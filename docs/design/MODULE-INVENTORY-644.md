@@ -594,6 +594,26 @@ the library revision. A pending read from an earlier revision must discard
 its result or failure and consult the current list again. The source list
 comparison under the preference lock still protects edits by other views.
 
+### Bibliographic import ownership (#659)
+
+References owns the BibTeX, RIS and CSL JSON picker patterns, reads through
+the host's storage callback and prepares the two destination previews.
+The request remembers the session and revision before opening the picker.
+Replacing either while the file is being read retires the result and any
+late read error. Draft edits in the same book leave the request alive.
+
+The project and device libraries keep their own commit checks. The
+workspace supplies the picker, the destination dialog and the localized
+success message. A canceled or retired preview supplies no destination.
+Only a committed project import triggers a content command refresh.
+
+Against `02112ee9`, the window adapter drops from 244 to 158 syntax tokens
+and 29 to 19 code lines. The 95th percentile falls from 28 to 27 tokens per
+line. Including the production References package, the total grows from
+42,019 to 42,312 syntax tokens and 2,922 to 2,953 code lines, with the same
+change in the 95th percentile. Only References and its consumer Zotero
+need new packages.
+
 ### Automation session ownership (#648)
 
 Both Studio hosts register `BookProof.Automation` through `StudioModules.targets`.

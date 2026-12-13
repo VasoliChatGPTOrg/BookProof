@@ -7,6 +7,36 @@ internal sealed partial class GuiSuite
 {
     private void ImportReferencesChecks()
     {
+        // #659 and #386 (4323b0db, 97857b05). A read can finish before a preview captures the new revision.
+        Test( "Bibliographic import never offers the replacement book for a file chosen in the previous book",
+            () =>
+        {
+            var studio = OpenRevision( LinkBook() );
+            var session = studio.Session;
+            var replacement = Sample( "revision.epub" );
+            var path = Path.Combine( TempDirectory, "earlier.bib" );
+            File.WriteAllText( path, "@book{first, title={Earlier book}}" );
+            var original = session.Project.Citations;
+            var offered = false;
+            studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( path );
+            studio.Files.ReadResource = ( file, _ ) =>
+            {
+                session.SetBook( BookSide.Revision, replacement );
+                return Task.FromResult<ImmutableArray<byte>>( [ .. File.ReadAllBytes( file ) ] );
+            };
+            studio.DialogAnswers.ReferenceDestination = _ =>
+            {
+                offered = true;
+                return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Project );
+            };
+
+            Execute( studio, "import-references" );
+            Check( ReferenceEquals( session.Project.After, replacement ) );
+            Check( !offered, "The import offered a destination in the replacement book" );
+            Check( ReferenceEquals( original, session.Project.Citations ) && session.HistoryCount == 0 );
+            Check( !File.Exists( Path.Combine( TempDirectory, "references.json" ) ) );
+        } );
+
         // #659: a project answer without a project preview must never write the device library.
         Test( "Bibliographic import never substitutes local storage for an unavailable project destination",
             () =>

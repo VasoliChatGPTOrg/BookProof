@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -11,7 +12,96 @@ internal sealed partial class ReferenceSuite
         await Test( "An unavailable project, dismissal and duplicate-only imports never write to the device", ImportDestinations );
         await Test( "A bibliographic project preview cannot write into a different revision of the same session", ReplacedImportRevision );
         await Test( "Each bibliographic preview commits only to its own unchanged library", ImportSnapshots );
+        await Test( "A bibliographic file choice and its read belong to the requesting revision", ImportDuringReplacement );
+        await Test( "A retired library read cannot report failure to a new session", ImportReadFailure );
+        await Test( "A local import is explicit and a retired preview cannot write either library", ImportChoice );
         await Test( "Import titles stop at eight and never split a surrogate pair", PreviewTitles );
+    }
+
+    private static Task<string?> PickReferences( ImmutableArray<string> patterns )
+    {
+        Check( patterns is [ "*.bib", "*.ris", "*.json" ] );
+        return Task.FromResult<string?>( Path.Combine( "books", "library.json" ) );
+    }
+
+    private static Task<ImmutableArray<byte>> ReadReferences( string path, CancellationToken ct )
+    {
+        Check( path == Path.Combine( "books", "library.json" ) );
+        ct.ThrowIfCancellationRequested();
+        return Task.FromResult<ImmutableArray<byte>>( [ .. Encoding.UTF8.GetBytes( CslImportFixture ) ] );
+    }
+
+    private static Task<ReferenceImportScope?> UnexpectedPreview( string name, ReferenceImportPlan plan )
+        => throw new CheckFailedException( "An obsolete read opened the preview" );
+
+    // #386 and #659 (4323b0db, 97857b05). Neither an old picker nor a delayed read may target another revision.
+    private static async Task ImportDuringReplacement()
+    {
+        var ( session, store, original, _ ) = await PrepareProjectImport();
+        ReferenceImportWorkflow workflow = new( () => session, new( store ) );
+        var next = await LocatorBook();
+        var canceled = await workflow.RunAsync( patterns =>
+        {
+            session.SetBook( BookSide.Revision, next );
+            return PickReferences( patterns );
+        }, ( _, _ ) => throw new CheckFailedException( "A retired picker started a read" ), UnexpectedPreview );
+        Check( canceled is null );
+
+        TaskCompletionSource<ImmutableArray<byte>> read = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        var pending = workflow.RunAsync( PickReferences, ( _, _ ) => read.Task, UnexpectedPreview );
+        Check( !pending.IsCompleted );
+        session.SetBook( BookSide.Revision, await LocatorBook() );
+        read.SetResult( [ .. Encoding.UTF8.GetBytes( CslImportFixture ) ] );
+        Check( await pending is null && ReferenceEquals( session.Project.Citations, original ) );
+        Check( store.Writes == 0 && session.HistoryCount == 0 );
+    }
+
+    // #648 and #659. Keep actionable errors for the invoking view and retire only superseded reads.
+    private static async Task ImportReadFailure()
+    {
+        EditingSession session = new();
+        LocalStore store = new();
+        ReferenceImportWorkflow workflow = new( () => session, new( store ) );
+        var failure = new IOException( "read failure" );
+        try
+        {
+            await workflow.RunAsync( PickReferences, ( _, _ ) => Task.FromException<ImmutableArray<byte>>( failure ), UnexpectedPreview );
+            throw new CheckFailedException( "The active view lost its read failure" );
+        }
+        catch ( IOException error ) when ( ReferenceEquals( error, failure ) )
+        {
+            Check( store.Writes == 0 );
+        }
+
+        var retired = await workflow.RunAsync( PickReferences, ( _, _ ) =>
+        {
+            session = new();
+            return Task.FromException<ImmutableArray<byte>>( failure );
+        }, UnexpectedPreview );
+        Check( retired is null && store.Writes == 0 );
+    }
+
+    // #386 and #659. A preview that outlives its view cannot silently choose the device as a fallback.
+    private static async Task ImportChoice()
+    {
+        EditingSession? active = new();
+        LocalStore store = new();
+        ReferenceImportWorkflow workflow = new( () => active, new( store ) );
+        var retired = await workflow.RunAsync( PickReferences,
+            ReadReferences,
+            ( name, plan ) =>
+        {
+            Check( name == "library.json" && plan.Project is null && plan.Local.CanImport );
+            active = null;
+            return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
+        } );
+        Check( retired is null && store.Writes == 0 );
+
+        active = new();
+        var result = await workflow.RunAsync( PickReferences, ReadReferences,
+            ( _, _ ) => Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local ) );
+        Check( result is { Destination: ReferenceImportScope.Local, Count: 1 } );
+        Check( store.Writes == 1 && !active.Dirty && !active.CanUndo );
     }
 
     private static Task<ReferenceImportPlan> PrepareImport( EditingSession session, LocalStore store ) =>

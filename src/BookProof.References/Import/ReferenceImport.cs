@@ -6,6 +6,12 @@ namespace Vipl.BookProof.References;
 
 public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, int Invalid )
 {
+    private const string BibTexExtension = ".bib";
+    private const string RisExtension = ".ris";
+    private const string CslJsonExtension = ".json";
+
+    internal static ImmutableArray<string> FilePatterns { get; } = [ "*" + BibTexExtension, "*" + RisExtension, "*" + CslJsonExtension ];
+
     private static readonly UTF8Encoding Utf8 = new( false, true );
     private static readonly byte[] Utf8Bom = [ 0xef, 0xbb, 0xbf ];
 
@@ -20,9 +26,9 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
             }
             return Path.GetExtension( filename ).ToLowerInvariant() switch
             {
-                ".bib" => BibTeXImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
-                ".ris" => RisImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
-                ".json" => ParseJson( bytes, library, ct ),
+                BibTexExtension => BibTeXImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
+                RisExtension => RisImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
+                CslJsonExtension => ParseJson( bytes, library, ct ),
                 _ => throw new InvalidDataException( ErrorText.ReferenceImportFormat )
             };
         }

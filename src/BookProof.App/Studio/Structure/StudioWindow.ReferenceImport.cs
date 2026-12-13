@@ -4,31 +4,17 @@ public sealed partial class StudioWindow
 {
     private Task ImportReferencesAsync() => _sourceEdits.RunAsync( async work =>
     {
-        var session = Session;
-        if ( await PickLiveAsync( UiText.ImportBibliographicLibrary, [ "*.bib", "*.ris", "*.json" ] ) is not { } path || !Current() )
+        ReferenceImportWorkflow import = new( () => work.IsCurrent && !_closed && !FileWriteInProgress ? Session : null, _runtime.LocalReferences );
+        var result = await import.RunAsync( patterns => PickLiveAsync( UiText.ImportBibliographicLibrary, [ .. patterns ] ),
+            Storage.ReadResourceAsync,
+            ( name, plan ) => _runtime.ReferenceDialogs.ImportReferencesAsync( this, name, plan.Local, plan.Project ),
+            work.Token );
+        if ( result is not { } imported )
             return;
-        var bytes = await Storage.ReadResourceAsync( path, work.Token );
-        if ( !Current() )
-            return;
-        var plan = await ReferenceImportPlan.PrepareAsync( session, _runtime.LocalReferences, path, bytes.AsMemory(), work.Token );
-        if ( !Current() )
-            return;
-
-        var selected = await _runtime.ReferenceDialogs.ImportReferencesAsync( this, Path.GetFileName( path ), plan.Local, plan.Project );
-        if ( !Current() )
-            return;
-
-        var count = await plan.ApplyAsync( selected, work.Token );
-        if ( count == 0 || !Current() )
-            return;
-        if ( selected == ReferenceImportScope.Project )
+        if ( imported.Destination == ReferenceImportScope.Project )
         {
             UpdateContentCommands();
         }
-
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceImportCompleted, count );
-        return;
-
-        bool Current() => work.IsCurrent && !_closed && !FileWriteInProgress && ReferenceEquals( Session, session );
+        GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceImportCompleted, imported.Count );
     } );
 }
