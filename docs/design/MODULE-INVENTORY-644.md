@@ -1194,6 +1194,18 @@ the change takes 8,395 tokens to 8,658 and 811 code lines to 860. The
 95th percentile falls from 30 to 29 tokens per line. Only the Findings
 package changes version.
 
+### Validation refresh after publication (#470, #602)
+
+Findings rechecks the exact published snapshot, committed input and
+analysis result after notifying subscribers. If a subscriber replaces
+an empty result with a new finding, the older refresh cannot update the
+ribbon, report or Problems table. An inspection failure for the current
+input is still shown. The next refresh retries the inspector.
+
+Compared with `f1e5a250`, the affected production file grows from 237
+syntax tokens to 317 and from 27 code lines to 33. The 95th percentile
+falls from 28 to 24 tokens per line. Only Findings changes version.
+
 ### Tracking the split in each build
 
 Run `python3 scripts/module_report.py scope` to reproduce the Actions

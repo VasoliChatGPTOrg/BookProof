@@ -20,8 +20,12 @@ public static class ValidationFindings
         var run = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         try
         {
-            return await analysis.PrepareAsync( project, session.ChangeVersion, true, ct ) &&
-                   registry.Publish( FindingsSnapshot.ForValidation( run, analysis.Validation ) );
+            if ( !await analysis.PrepareAsync( project, session.ChangeVersion, true, ct ) )
+                return false;
+
+            var result = FindingsSnapshot.ForValidation( run, analysis.Validation );
+            // Publication notifies listeners synchronously. A current failure still needs to reach the UI.
+            return registry.Publish( result ) && !ct.IsCancellationRequested && CanDisplay( registry, analysis, session, result );
         }
         finally
         {
@@ -31,5 +35,10 @@ public static class ValidationFindings
 
     private static bool CanReuse( FindingsRegistry registry, ReviewAnalysis analysis, EditingSession session, FindingsSnapshot published ) =>
         registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Completed &&
-        ReferenceEquals( published.Check, analysis.Validation ) && registry.IsCurrent( session, published ) && analysis.IsContentCurrent( session.Project );
+        published.Failure is null && CanDisplay( registry, analysis, session, published );
+
+    private static bool CanDisplay( FindingsRegistry registry, ReviewAnalysis analysis, EditingSession session, FindingsSnapshot result ) =>
+        ReferenceEquals( registry.Current( session, FindingSource.Validation ), result ) &&
+        ReferenceEquals( result.Check, analysis.Validation ) && result.Input.IsCurrent( FindingSource.Validation ) &&
+        analysis.IsContentCurrent( session.Project );
 }

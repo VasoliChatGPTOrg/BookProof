@@ -375,6 +375,12 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         await Test( "A superseded finding ID cannot publish a no-op correction", StaleResolution );
         // #602: pause the real inspector until a newer run has published, then deliver the old answer last.
         await Test( "An analysis that loses publication cannot complete the refresh", SupersededValidation );
+        // #470 and #602 (6f38d342). A listener can publish a newer validation while the original
+        // result is being announced. The older empty check cannot refresh the ribbon or table.
+        await Test( "A validation replaced during publication cannot refresh the workspace", ReplacedValidation );
+        // #470 and #602 (6f38d342). A failure is visible to the host but never counts as a clean
+        // result or serves as the next refresh's cached success.
+        await Test( "A current validation failure is shown and a later refresh retries the inspector", FailedValidation );
         // #602: an ordinary refresh keeps the selection, a forced check replaces it and a cancelled check preserves it.
         await Test( "Validation refresh keeps the same rows only for the same completed check", RefreshValidation );
         // #602: the Problems table filters both providers but never borrows rows or selection from another session.
@@ -484,6 +490,39 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         Check( ReferenceEquals( winner, registry.Current( session, FindingSource.Validation ) ) );
         Check( await registry.PrepareValidationAsync( analysis, session, false ) );
         Check( analysis.ValidationRuns == 2 && registry.Current( session, FindingSource.Validation ) is { Findings.IsEmpty: true } );
+    }
+
+    private static async Task ReplacedValidation()
+    {
+        var session = await RegistrySession();
+        var registry = new FindingsRegistry();
+        using var analysis = new ReviewAnalysis( _ => [] );
+        registry.Changed += Replace;
+        Check( !await registry.PrepareValidationAsync( analysis, session, true ) );
+        Check( analysis.Validation.Issues.IsEmpty && registry.Counts( session, FindingSource.Validation ).Errors == 1 );
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        Check( analysis.ValidationRuns == 2 && registry.Counts( session ) == default );
+        return;
+
+        void Replace( EditingSession context, FindingSource source )
+        {
+            registry.Changed -= Replace;
+            var run = registry.Begin( source, FindingsInput.Of( context ) );
+            Check( registry.Publish( Validated( run, "replacement" ) ) );
+        }
+    }
+
+    private static async Task FailedValidation()
+    {
+        var session = await RegistrySession();
+        var registry = new FindingsRegistry();
+        var attempts = 0;
+        using var analysis = new ReviewAnalysis( _ => ++ attempts == 1 ? throw new InvalidOperationException( "inspection failed" ) : [] );
+        Check( await registry.PrepareValidationAsync( analysis, session, true ) );
+        Check( registry.Current( session, FindingSource.Validation ) is { Failure: "inspection failed" } );
+        Check( registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Failed );
+        Check( await registry.PrepareValidationAsync( analysis, session, false ) );
+        Check( attempts == 2 && registry.RunState( session, FindingSource.Validation ) == FindingsRunState.Completed );
     }
 
     private static async Task RefreshValidation()
