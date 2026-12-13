@@ -66,8 +66,51 @@ internal sealed partial class GuiSuite
 
     private static string DialogText( Window dialog, string name ) => Find<TextBlock>( dialog, name ).Text ?? "";
 
+    // #392, #648 and #659. A replacement book can keep the same session and the same library.
+    // A confirmed dialog still belongs to the revision that supplied its preview.
+    private void ReplacedSettingsRevision( string name, Func<StudioWindow, Action> open ) => Test( name,
+        () =>
+    {
+        var studio = OpenRevision( NavigationBook() );
+        try
+        {
+            var session = studio.Session;
+            var library = session.Project.Citations;
+            var confirm = open( studio );
+            var replacement = NavigationBook();
+            session.SetBook( BookSide.Revision, replacement );
+            var version = session.ChangeVersion;
+            Check( ReferenceEquals( session.Project.Citations, library ) );
+
+            confirm();
+            Check( ReferenceEquals( replacement, session.Project.After ) );
+            Check( ReferenceEquals( session.Project.Citations, library ) );
+            Check( session.ChangeVersion == version && session.HistoryCount == 0 );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    } );
+
     private void CitationStyleChecks()
     {
+        ReplacedSettingsRevision( "Citation style confirmation cannot edit a replacement revision",
+            studio =>
+            {
+                var ( dialog, command ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+                SelectCitationStyle( dialog, "IEEE" );
+                return () => InvokeTextDialogButton( dialog, ReferenceUiText.CitationStyleUse, command );
+            } );
+
+        ReplacedSettingsRevision( "Bibliography settings confirmation cannot edit a replacement revision",
+            studio =>
+            {
+                var ( dialog, command ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+                Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = "Izvori";
+                Dispatcher.UIThread.RunJobs();
+                return () => InvokeTextDialogButton( dialog, ReferenceUiText.BibliographySettingsUse, command );
+            } );
         // #392, #648 and #659. Closing while search text is queued must retire both the list
         // update and any preview it would have started on the disposed dialog.
         Test( "A queued citation style search cannot refresh a closed picker",

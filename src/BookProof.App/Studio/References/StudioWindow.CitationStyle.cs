@@ -9,17 +9,10 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task ChooseCitationStyleAsync() => _sourceEdits.RunAsync( async work =>
     {
-        var session = Session;
-        var library = session.Project.Citations;
-        var revision = session.Project.After!;
-        var options = await Task.Run( () => CitationStyleOptions.Read( library, revision, work.Token ), work.Token );
-        if ( !Current() || await _runtime.ReferenceDialogs.CitationStyleAsync( this, options ) is not { } chosen || !Current() )
-            return;
-
-        session.ChangeCitations( library, CitationStyleCatalog.Choose( library, chosen ) );
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.CitationStyleChanged, chosen.Option.Title );
-        return;
-
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session );
+        var settings = new CitationSettingsWorkflow( () => work.IsCurrent && !_closed ? Session : null );
+        if ( await settings.ChooseStyleAsync( options => _runtime.ReferenceDialogs.CitationStyleAsync( this, options ), work.Token ) is { } message )
+        {
+            GlobalStatus.Text = message;
+        }
     } );
 }

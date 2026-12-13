@@ -7,6 +7,10 @@ internal sealed partial class ReferenceSuite
 {
     private async Task CitationStyleChecks()
     {
+        // #392, #393 and #659. The settings commands share the preview and Undo policy of the package.
+        await Test( "Citation style and bibliography settings save independently as one Undo step each", ProjectSettings );
+        await Test( "Citation settings cannot follow a replacement revision to its library", ReplacedSettingsTarget );
+        await Test( "Closing, switching and cancelling citation settings leave the project unchanged", DismissedSettings );
         await Test( "Style search keeps the saved style and offers one replacement per imported ID", ReimportStyle );
         await Test( "Style, bibliography and refresh previews share the finding count and first five messages", PreviewFindings );
 

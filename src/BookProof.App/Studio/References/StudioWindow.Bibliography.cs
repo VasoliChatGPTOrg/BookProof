@@ -105,24 +105,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task EditBibliographySettingsAsync() => _sourceEdits.RunAsync( async work =>
     {
-        var session = Session;
-        var library = session.Project.Citations;
-        var saved = ProjectBibliographySettings;
-        var style = await Task.Run( () => CitationStyleCatalog.Resolve( library, work.Token ), work.Token );
-        if ( !Current() )
+        var settings = new CitationSettingsWorkflow( () => work.IsCurrent && !_closed ? Session : null );
+        var message = await settings.EditBibliographyAsync(
+            ( saved, style, records ) => _runtime.ReferenceDialogs.BibliographySettingsAsync( this, saved, style, records ), work.Token );
+        if ( message is null )
             return;
 
-        if ( await _runtime.ReferenceDialogs.BibliographySettingsAsync( this, saved, style, library.Items ) is not { } chosen || !Current() )
-            return;
-
-        session.ChangeCitations( library, library with
-        {
-            Bibliography = chosen
-        } );
         UpdateContentCommands();
-        GlobalStatus.Text = ReferenceUiText.BibliographySettingsChanged;
-        return;
-
-        bool Current() => work.IsCurrent && !_closed && ReferenceEquals( Session, session ) && ReferenceEquals( session.Project.Citations, library );
+        GlobalStatus.Text = message;
     } );
 }
