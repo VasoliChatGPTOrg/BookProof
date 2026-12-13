@@ -12,10 +12,18 @@ internal enum CommandTone
 /// <summary>
 /// A command's identity, presentation and optional shortcut. A localized missing-handler reason allows the command
 /// to be declared by an edition even when the appropriate feature module is absent. A content feature may also
-/// declare the source capabilities its handlers must cover.
+/// declare the source capabilities its handlers must cover. Commands opt into a fresh availability check when
+/// the current book, draft or selection changes, independently of the number of controls that display them.
 /// </summary>
-internal sealed record CommandDefinition( string Id, string Title, string Category, CommandShortcut? Shortcut = null,
-    CommandTone Tone = CommandTone.Neutral, string? Icon = null, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration, ISearchableCommand;
+internal sealed record CommandDefinition( string Id,
+    string Title,
+    string Category,
+    CommandShortcut? Shortcut = null,
+    CommandTone Tone = CommandTone.Neutral,
+    string? Icon = null,
+    string? MissingHandlerReason = null,
+    ContentCommandScope? RequiredContentScope = null,
+    bool RefreshOnContentChange = false ) : ICommandDeclaration, ISearchableCommand;
 
 internal enum ShortcutScope
 {
@@ -52,6 +60,20 @@ internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyLi
     : CommandRegistry<CommandDefinition>( unavailable, definitions ?? Catalog )
 {
     private static IReadOnlyList<CommandDefinition> Catalog() => StudioCommandCatalog.Definitions;
+
+    /// <summary>Identities are stable across language changes. Availability itself is always live.</summary>
+    internal ImmutableArray<string> ContentChangeCommands
+    {
+        get
+        {
+            if ( field.IsDefault )
+            {
+                field = [ .. Definitions.Where( definition => definition.RefreshOnContentChange )
+                    .Select( definition => definition.Id ) ];
+            }
+            return field;
+        }
+    }
 
     internal void VerifyCatalog( IReadOnlyCollection<string> placements )
     {

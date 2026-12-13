@@ -5,6 +5,69 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #646: all three navigation actions must see both manifest replacements and draft-only changes.
+    private void NavigationCommandAvailability() => Test( "Navigation commands follow manifest and draft changes independently",
+        () =>
+    {
+        var studio = OpenNavigationRevision();
+        var book = studio.Session.Project.After!;
+        var original = book.Resources[ book.PackagePath! ];
+        VerifyReason( null );
+        EditPackage( book,
+            ( package, ns ) => package.Descendants( ns + "item" ).Single( item => ( string? ) item.Attribute( "properties" ) == "nav" ).Attribute( "properties" )!.Remove() );
+        VerifyReason( UiText.OpenAnEPUBRevisionWithANavigationDocument );
+        book.Resources[ book.PackagePath! ] = original;
+        VerifyReason( null );
+
+        var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
+        studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
+        VerifyReason( UiText.ApplyOrDiscardTheNavigationDraftFirst );
+        buffer.Discard();
+        VerifyReason( null );
+        studio.CloseTestSession();
+        return;
+
+        void VerifyReason( string? expected )
+        {
+            Check( studio.CommandUnavailable( "toc" ) == expected );
+            Check( studio.CommandUnavailable( "generate-toc" ) == expected );
+            Check( studio.CommandUnavailable( "page-list" ) == expected );
+        }
+    } );
+
+    // #646 and #659: these References actions were enabled on an empty project because
+    // the editor's manual refresh list missed both. Placements must follow the shared router.
+    private void ReferenceCommandAvailability() => Test( "References buttons and search follow the active revision when the book changes",
+        () =>
+    {
+        var studio = OpenStudio( "edit" );
+        SelectRibbonPage( studio, StudioRibbonTab.References );
+        VerifyActions( UiText.OpenARevisionEPUBFirst );
+        Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
+        SelectRibbonPage( studio, StudioRibbonTab.References );
+        VerifyActions( null );
+        studio.CloseTestSession();
+        return;
+
+        void VerifyActions( string? expected )
+        {
+            string[] commands = [ "citation-style", "bibliography-settings", "next-note", "previous-note", "toc", "generate-toc", "insert-index", "list-of-figures" ];
+            foreach ( var id in commands )
+            {
+                var controls = studio.Commands[ id ];
+                var offered = studio.SearchCommandsFor( id ).Single( match => match.Id == id );
+                var reason = studio.CommandUnavailable( id );
+                if ( id is "citation-style" or "bibliography-settings" )
+                {
+                    Check( reason == expected );
+                }
+                Check( offered.DisabledReason == reason && ( expected is null || reason is not null ) );
+                Check( controls.Count > 0 && controls.All( control => control.IsEnabled == ( reason is null ) ),
+                    $"References controls did not follow availability for {id}" );
+            }
+        }
+    } );
+
     private sealed record ScopedContentCommand( string Id, ContentCommandScope Scope ) : IStudioContentCommand
     {
         public Task ExecuteAsync( ContentCommandInvocation invocation ) => Task.CompletedTask;

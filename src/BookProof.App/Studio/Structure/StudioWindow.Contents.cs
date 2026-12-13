@@ -119,9 +119,19 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.PageListChanged, changed.Length );
     }
 
+    // The three navigation commands share one manifest lookup across caret moves.
+    // Draft changes do not advance the resource revision, so always check the live buffer.
+    private ( Book? Book, long Version, string? Path ) _navigationTarget;
+
     private string? ContentsUnavailable()
     {
-        if ( Session.Project.After is not { } revision || TableOfContents.NavigationPath( revision ) is not { } path )
+        var revision = Session.Project.After;
+        var version = revision?.Resources.Revision ?? 0;
+        if ( !ReferenceEquals( _navigationTarget.Book, revision ) || _navigationTarget.Version != version )
+        {
+            _navigationTarget = ( revision, version, revision is null ? null : TableOfContents.NavigationPath( revision ) );
+        }
+        if ( _navigationTarget.Path is not { } path )
             return UiText.OpenAnEPUBRevisionWithANavigationDocument;
         return Session.FindBuffer( BookSide.Revision, path ) is { Modified: true } ? UiText.ApplyOrDiscardTheNavigationDraftFirst : null;
     }

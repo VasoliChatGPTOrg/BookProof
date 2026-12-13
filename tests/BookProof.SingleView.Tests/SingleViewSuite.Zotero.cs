@@ -39,6 +39,11 @@ internal sealed partial class SingleViewSuite
         } )
         {
             Check( studio.CommandUnavailable( command ) == UiText.ReferencesNotIncluded, "Missing edition reason for " + command );
+            // #646 and #659: omitting the References provider must also disable each retained placement.
+            if ( studio.Commands.TryGetValue( command, out var placements ) )
+            {
+                Check( placements.All( control => !control.IsEnabled ), "An omitted feature left an enabled control for " + command );
+            }
             var execution = studio.ExecuteAsync( command );
             Wait( () => execution );
             execution.GetAwaiter().GetResult();
