@@ -46,6 +46,19 @@ public static class DictionaryLookupText
             } )
             .Where( text => text.Length > 0 ) );
 
+    /// <summary>Display readable dictionaries first. A missing file keeps its saved path for removal.</summary>
+    public static IEnumerable<( string Path, string Caption )> Sources( LexicalDictionaries dictionaries )
+    {
+        foreach ( var dictionary in dictionaries.Available )
+        {
+            yield return ( dictionary.Info.Source, Row( dictionary.Info ) );
+        }
+        foreach ( var ( source, reason ) in dictionaries.Unavailable )
+        {
+            yield return ( source.Path, Row( source.Path, reason ) );
+        }
+    }
+
     public static string Row( LexicalDictionaryInfo info ) => string.Join( "\n",
         new[]
         {

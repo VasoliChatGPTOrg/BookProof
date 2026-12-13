@@ -1,10 +1,39 @@
 using System.Globalization;
 using System.Text;
+using Vipl.BookProof.Lexicon.Localization;
 
 namespace Vipl.BookProof.Lexicon.Tests;
 
 internal static partial class LexiconChecks
 {
+    // #653 and #440: the input belongs to the reader. Normalize only for search and keep the
+    // saved source identity, even when an unreadable dictionary is selected for removal.
+    private static async Task LookupPresentation( string folder )
+    {
+        var path = WriteStarDict( folder, "srpski", [ ( "ljubav", Encoding.UTF8.GetBytes( "osećanje" ) ) ] );
+        var dictionary = await ReadDictionaryAsync( path, "sr" );
+        var missing = new LexicalDictionarySource( Path.Combine( folder, "lost.ifo" ), "en" );
+        LexicalDictionaries dictionaries = new( [ dictionary ], [ ( missing, "Missing file" ) ] );
+        var sources = DictionaryLookupText.Sources( dictionaries ).ToArray();
+        Check( sources.Length == 2 && sources[ 0 ] == ( path, DictionaryLookupText.Row( dictionary.Info ) ) );
+        Check( sources[ 1 ] == ( missing.Path, DictionaryLookupText.Row( missing.Path, "Missing file" ) ) );
+
+        const string word = " љубав ";
+        DictionaryLookupQuery query = new( word, " sr-Cyrl " );
+        var ( status, articles ) = query.LookUp( dictionaries, OtherScript );
+        Check( articles is [ var article ] && article.Contains( "ljubav — srpski dictionary", StringComparison.Ordinal ) &&
+            article.EndsWith( "osećanje", StringComparison.Ordinal ) );
+        Check( status == string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupFound, 1, word.Trim() ) );
+        Check( query.CanOpenOnline );
+        Check( query.Choose( DictionaryLookupAction.RemoveDictionary, sources[ 1 ].Path ) ==
+            new DictionaryLookupChoice( DictionaryLookupAction.RemoveDictionary, word, "sr-Cyrl", missing.Path ) );
+
+        DictionaryLookupQuery blank = new( null, " " );
+        Check( !blank.CanOpenOnline && blank.Choose( DictionaryLookupAction.AddDictionary ) is { Word: "", Language: null, Path: null } );
+        var empty = blank.LookUp( dictionaries, OtherScript );
+        Check( empty.Articles.IsEmpty && empty.Status == DictionaryUiText.DictionaryLookupNoWord );
+    }
+
     // #653 and #440: dictionary markup is displayed as text. A quoted greater-than sign must not reveal the rest of the tag.
     private static async Task ArticleText( string folder )
     {

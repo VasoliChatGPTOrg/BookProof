@@ -574,6 +574,10 @@ internal static partial class LexiconChecks
                     "A damaged article blocked later independent lookups" );
             } ) );
 
+        // #653 and #440: verify the native dialog's query and source choices in the package without a desktop.
+        await Test( "Dictionary queries preserve edited text, article attribution and the path of an unavailable source",
+            () => InLexiconFolder( LookupPresentation ) );
+
         // #440 and #653: the package owns the lookup loop without a desktop, a browser or an editor.
         await Test( "The lookup keeps the edited query and opens only the explicitly requested word",
             () => InLexiconFolder( LookupActions ) );

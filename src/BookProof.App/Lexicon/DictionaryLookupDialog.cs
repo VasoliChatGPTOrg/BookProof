@@ -10,16 +10,16 @@ namespace Vipl.BookProof.App.Lexicon;
 /// </summary>
 internal sealed class DictionaryLookupDialog : StudioDialog
 {
-    private readonly DictionaryLookupRequest _request;
+    private readonly LexicalDictionaries _sources;
     private readonly TextBox _word, _language;
     private readonly ListBox _results, _dictionaries;
     private readonly TextBlock _status;
 
-    private LexicalLookupResult? Result { get; set; }
+    private DictionaryLookupQuery Query => new( _word.Text, _language.Text );
 
     internal DictionaryLookupDialog( DictionaryLookupRequest request )
     {
-        _request = request;
+        _sources = request.Dictionaries;
         Title = DictionaryUiText.DictionaryLookupCommandTitle;
         Classes.Add( StudioClasses.DictionaryLookupDialog );
         _word = TextField( "DictionaryLookupWord", request.Word, DictionaryUiText.DictionaryLookupWord );
@@ -38,41 +38,36 @@ internal sealed class DictionaryLookupDialog : StudioDialog
 
         _results = WrappedList( "DictionaryLookupResults", DictionaryUiText.DictionaryLookupResults );
         _dictionaries = WrappedList( "DictionaryLookupDictionaries", DictionaryUiText.DictionaryLookupDictionaries );
-        _dictionaries.ItemsSource = request.Dictionaries.Available
-            .Select( dictionary => new DialogOption<string>( dictionary.Info.Source, DictionaryLookupText.Row( dictionary.Info ) ) )
-            .Concat( request.Dictionaries.Unavailable.Select( missing => new DialogOption<string>( missing.Source.Path, DictionaryLookupText.Row( missing.Source.Path, missing.Reason ) ) ) )
+        _dictionaries.ItemsSource = DictionaryLookupText.Sources( _sources )
+            .Select( item => new DialogOption<string>( item.Path, item.Caption ) )
             .ToArray();
         var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 
         var close = ActionButton( "DictionaryLookupClose", UiText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
-        var add = ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Choice( DictionaryLookupAction.AddDictionary ) ) );
+        var add = ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Query.Choose( DictionaryLookupAction.AddDictionary ) ) );
         var remove = ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,
-            () => Close( Choice( DictionaryLookupAction.RemoveDictionary, ( _dictionaries.SelectedItem as DialogOption<string> )?.Value ) ) );
+            () => Close( Query.Choose( DictionaryLookupAction.RemoveDictionary, ( _dictionaries.SelectedItem as DialogOption<string> )?.Value ) ) );
         remove.IsEnabled = false;
         // The online page is opened only by this button; typing or looking a word up sends nothing.
-        var online = ActionButton( "DictionaryLookupOnline", DictionaryUiText.DictionaryLookupOnline, () => Close( Choice( DictionaryLookupAction.OpenOnline ) ) );
+        var online = ActionButton( "DictionaryLookupOnline", DictionaryUiText.DictionaryLookupOnline, () => Close( Query.Choose( DictionaryLookupAction.OpenOnline ) ) );
         ToolTip.SetTip( online, DictionaryUiText.DictionaryLookupOnlineHelp );
         _word.WhenTextChanges( OfferOnline );
+        _language.WhenTextChanges( OfferOnline );
         OfferOnline();
         _dictionaries.SelectionChanged += ( _, _ ) => remove.IsEnabled = _dictionaries.SelectedItem is not null;
         Content = ChoiceForm( [ DialogTitle( DictionaryUiText.DictionaryLookupCommandTitle ), WrappedText( DictionaryUiText.DictionaryLookupHelp ), query, _status ], body, close, add, remove, online );
         LookUp();
         return;
-        void OfferOnline() => online.IsEnabled = OnlineLexicalLookup.Address( _word.Text, Language ) is not null;
+
+        void OfferOnline() => online.IsEnabled = Query.CanOpenOnline;
     }
-
-    private string? Language => string.IsNullOrWhiteSpace( _language.Text ) ? null : _language.Text.Trim();
-
-    private DictionaryLookupChoice Choice( DictionaryLookupAction action, string? path = null ) => new( action, _word.Text ?? "", Language, path );
 
     private void LookUp()
     {
-        Result = LexicalLookup.Find( _request.Dictionaries.Available, _word.Text ?? "", Language, SerbianScript.OtherScript );
-        _results.ItemsSource = Result.Matches
-            .Select( match => new DialogOption<LexicalMatch>( match, DictionaryLookupText.Row( match ) ) )
-            .ToArray();
-        _status.Text = DictionaryLookupText.Status( Result );
-        Describe( _status, _status.Text );
+        var ( status, articles ) = Query.LookUp( _sources, SerbianScript.OtherScript );
+        _results.ItemsSource = articles;
+        _status.Text = status;
+        Describe( _status, status );
     }
 }
