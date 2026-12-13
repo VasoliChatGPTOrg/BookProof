@@ -11,7 +11,7 @@
     "Navigation and search providers": ["BookProof.Module.Navigation"],
     "Lexicon": ["BookProof.Module.Lexicon"],
     "PDF evidence": ["BookProof.Module.PdfEvidence"],
-    "Compare / OCR proofing": ["BookProof.Module.Synchronization"],
+    "Compare / OCR proofing": ["BookProof.Module.Synchronization", "BookProof.Module.Review"],
     "Print": ["BookProof.Module.Print"],
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
@@ -434,6 +434,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Synchronization.Tests/BookProof.Synchronization.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Review",
+      "version": "1.0.0",
+      "project": "src/BookProof.Review/BookProof.Review.csproj",
+      "assets": ["lib/net11.0/BookProof.Review.dll"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Review.Tests/BookProof.Review.Tests.csproj",
           "kind": "run",
           "macos": true
         }

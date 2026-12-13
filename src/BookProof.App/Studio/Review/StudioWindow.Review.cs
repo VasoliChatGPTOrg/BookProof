@@ -314,8 +314,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "previous", () => MoveLiveChangeAsync( - 1 ), ChangeQueueUnavailable );
         _commandRouter.Register( "next", () => MoveLiveChangeAsync( 1 ), ChangeQueueUnavailable );
         _changeNavigationCommands = _commandRouter.RegisterGroup( RegisterChangeNavigation );
-        RegisterReviewActionCommands();
-        RegisterReviewBatchCommands();
+        RegisterDecisionCommands();
         RegisterReviewReportCommand();
         _commandRouter.Register( "reviewed",
             () =>

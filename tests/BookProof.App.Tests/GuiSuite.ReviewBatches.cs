@@ -165,5 +165,34 @@ internal sealed partial class GuiSuite
                 StudioAppearance.Show( AppearancePreference.Light );
             }
         } );
+
+        // #324, #646 and #648. A pending queue can lose a skipped item even if its filter name and query are unchanged.
+        Test( "A stale visible review preview cannot accept a newly skipped change", StaleVisibleQueue );
+    }
+
+    private void StaleVisibleQueue()
+    {
+        var books = ReviewBooks();
+        var studio = OpenComparison( books.Original, books.Revision );
+        var filter = Find<ComboBox>( studio, "StudioReviewFilter" );
+        filter.SelectedIndex = 1;
+        var changes = Find<ListBox>( studio, "StudioChanges" );
+        Check( changes.ItemCount == 2 );
+        var skipped = changes.Items.OfType<TextChange>().Last().Fingerprint;
+        var asked = false;
+        studio.DialogAnswers.ReviewBatch = request =>
+        {
+            asked = true;
+            Check( request.Preview.Targets.Length == 2 );
+            studio.State.SkippedChanges.Add( skipped );
+            filter.SelectedIndex = 0;
+            filter.SelectedIndex = 1;
+            Check( changes.ItemCount == 1 );
+            return Task.FromResult( true );
+        };
+        Execute( studio, "accept-visible" );
+        Check( asked && studio.Session.Project.Reviewed.Count == 0 );
+        Check( studio.State.SkippedChanges.Contains( skipped ) && !studio.Session.CanUndo );
+        Check( studio.GlobalStatus.Text == UiText.ReviewBatchChanged );
     }
 }

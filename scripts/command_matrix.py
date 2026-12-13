@@ -43,6 +43,10 @@ SOURCE_PROJECTION = ('.. SourceCommands.Definitions.Select( command => new Comma
 SOURCE_IDS = 'SourceCommands.Definitions'
 PDF_COMMANDS = ROOT / 'src/BookProof.PdfEvidence/PdfCommands.cs'
 PDF_PANEL = ROOT / 'src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs'
+REVIEW_COMMANDS = ROOT / 'src/BookProof.Review/ReviewCommands.cs'
+REVIEW_PANEL = ROOT / 'src/BookProof.App/Studio/Review/Decisions/StudioWindow.ReviewBatches.cs'
+REVIEW_PROJECTION = ('.. ReviewCommands.Acceptance.Select( command => new CommandDefinition( command.Id,\n'
+                     '            UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),')
 SYNC_COMMANDS = ROOT / 'src/BookProof.Synchronization/SyncCommands.cs'
 SYNC_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Sync.cs'
 SYNC_PROJECTION = ('.. SyncCommands.Alignment.Select( command => new CommandDefinition( command.Id,\n'
@@ -256,6 +260,17 @@ def bound_pdf_commands(sources):
     return exact_module_bindings(PDF_COMMANDS, sources)
 
 
+def bound_review_commands(sources):
+    """The comparison startup binds decisions to the window router and keeps the registered IDs for refresh."""
+    for path, method in ((EDITING_STARTUP, 'RegisterComparisonCommands'), (PROBLEM_STARTUP, 'RegisterDecisionCommands')):
+        if not re.search(rf'^\s*{method}\(\);', without_comments(sources[path]), re.MULTILINE):
+            return set()
+    panel = without_comments(sources[REVIEW_PANEL])
+    if not re.search(r'\bReviewCommands (\w+) = new\( [^;]+;\s*_decisionCommands = \1\.Register\( _commandRouter,', panel):
+        return set()
+    return exact_module_bindings(REVIEW_COMMANDS, sources)
+
+
 def bound_sync_commands(sources):
     """Mode and pane choices must register every option. Sync now and smoothing require exact bindings."""
     start = without_comments(sources[EDITING_STARTUP])
@@ -373,6 +388,8 @@ def feature_entries():
                                             (PDF_COMMANDS, 'Pages', 'PDF', False),
                                             (PDF_COMMANDS, 'Tools', 'PDF', False),
                                             (PDF_COMMANDS, 'RemoveAnchors', 'PDF', False),
+                                            (REVIEW_COMMANDS, 'Selection', 'Compare', False),
+                                            (REVIEW_COMMANDS, 'Corrections', 'Compare', False),
                                             (SYNC_COMMANDS, 'Scrolling', 'Sync', False),
                                             (EPUB_COMMANDS, 'Insert', 'Insert', True),
                                             (EPUB_COMMANDS, 'Files', 'EPUB', False),
@@ -427,6 +444,7 @@ def projected_commands():
         REFERENCE_PROJECTION: ('ReferenceSourceCommands.Definitions', projection(REFERENCE_PROJECTION, portable_commands(REFERENCE_SOURCES))),
         '.. TableEditingCommands.Definitions,': (TABLE_IDS, projection(actions, tables)),
         SOURCE_PROJECTION: (SOURCE_IDS, [(key, 'Source') for key in source_ids]),
+        REVIEW_PROJECTION: ('ReviewCommands.Acceptance', [(key, 'Compare') for key in portable_commands(REVIEW_COMMANDS, 'Acceptance')]),
         SYNC_PROJECTION: ('SyncCommands.Alignment', [(key, 'Synchronization') for key in portable_commands(SYNC_COMMANDS, 'Alignment')]),
         TAB_PROJECTION: ('DocumentTabCommands.Navigation', [(key, 'Documents') for key in portable_commands(TAB_COMMANDS, 'Navigation')]),
         PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
@@ -630,6 +648,8 @@ def rows():
         registrations.setdefault(SOURCE_COMMANDS, set()).add(SOURCE_IDS)
     if commands := bound_pdf_commands(sources):
         registrations.setdefault(PDF_COMMANDS, set()).update(commands)
+    if commands := bound_review_commands(sources):
+        registrations.setdefault(REVIEW_COMMANDS, set()).update(commands)
     if commands := bound_sync_commands(sources):
         registrations.setdefault(SYNC_COMMANDS, set()).update(commands)
     if commands := bound_epub_file_commands(sources):

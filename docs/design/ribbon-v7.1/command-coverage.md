@@ -330,7 +330,7 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Correction panel / Add to project dictionary | `add-project-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Add to personal dictionary | `add-personal-word` | Revision | `StudioWindow.AddProofingTermAsync` | Implemented |
 | Correction panel / Focus comparison correction editor | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
-| Correction panel / Apply manual comparison correction | `apply-next` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
+| Correction panel / Apply manual comparison correction | `apply-next` | Selected finding or active comparison | `ReviewCommands`, `CorrectionPanel` | Implemented |
 
 ## Compare
 
@@ -368,15 +368,15 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Changes / Types / HTML structure | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
 | Changes / Types / Whitespace | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
 | Changes / Types / Page markers | `change-types` | Required sources and current difference for review | `StudioWindow.ChangeTypes` | Implemented |
-| Review / Confirm change | `accept` | Required sources and current difference for review | `StudioWindow.Review` | Implemented |
-| Review / Restore original | `restore` | Required sources and current difference for review | `StudioWindow.Review` | Implemented |
+| Review / Confirm change | `accept` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
+| Review / Restore original | `restore` | Required sources and current difference for review | `ReviewCommands`, `StudioWindow.ReviewActions` | Implemented |
 | Review / Edit manually | `focus-correction` | Selected finding or active comparison | `StudioWindow.Review / CorrectionPanel` | Implemented |
 | Review / Skip change | `skip-change` | Comparison | `StudioWindow.Review` | Implemented [#321](https://github.com/VasoliChatGPTOrg/BookProof/issues/321) |
 | Review / Mark unresolved | `mark-unresolved` | Comparison | `StudioWindow.Review` | Implemented [#322](https://github.com/VasoliChatGPTOrg/BookProof/issues/322) |
-| Batch / Batch review / Selected changes | `batch-selected` | Comparison | `StudioWindow.Review` | Implemented [#323](https://github.com/VasoliChatGPTOrg/BookProof/issues/323) |
-| Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
-| Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `StudioWindow.ReviewBatches` | Implemented |
-| Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `StudioWindow.Review` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
+| Batch / Batch review / Selected changes | `batch-selected` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#323](https://github.com/VasoliChatGPTOrg/BookProof/issues/323) |
+| Batch / Batch review / Visible changes | `accept-visible` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
+| Batch / Batch review / Current section | `accept-file` | Required sources and current difference for review | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented |
+| Batch / Batch review / Entire book | `batch-whole-book` | Comparison | `ReviewCommands`, `ReviewSession`, `StudioWindow.ReviewBatches` | Implemented [#324](https://github.com/VasoliChatGPTOrg/BookProof/issues/324) |
 | Batch / Review report | `review-report` | Comparison | `StudioWindow.Review` | Implemented [#325](https://github.com/VasoliChatGPTOrg/BookProof/issues/325) |
 | Workspace and source lock / Return to editor | `mode-edit` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |
 | Workspace and source lock / Manual navigation | `sync-manual` | Visible sources in Compare | `StudioWindow.Sync / StudioWindow.Review` | Implemented |

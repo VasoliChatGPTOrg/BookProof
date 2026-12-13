@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Review" ProjectPath="../../src/BookProof.Review/BookProof.Review.csproj" />
+  </ItemGroup>
+</Project>

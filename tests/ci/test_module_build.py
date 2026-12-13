@@ -362,7 +362,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -432,11 +432,18 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.
         self.check_session_package('Synchronization', 'SynchronizationSession', 'Compare / OCR proofing')
 
+    def test_review_decisions_do_not_rebuild_synchronization_or_the_compare_workspace(self):
+        # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
+        self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing')
+
     def check_session_package(self, module, participant, function):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         owner = f'BookProof.Module.{module}'
-        self.assertEqual([owner], registry['functional_owners'][function])
+        # #646 and #667. Exercise the entire two-package Compare boundary on both isolation tests.
+        expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review'] if function == 'Compare / OCR proofing' else [owner]
+        self.assertIn(owner, expected)
+        self.assertEqual(expected, registry['functional_owners'][function])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
         self.assertEqual([(f'Vipl.BookProof.{module}.{module}Module', None)],
                          [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')

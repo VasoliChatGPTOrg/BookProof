@@ -51,6 +51,7 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.SourceEditing/SourceCommands', 'new('),
                              ('BookProof.PdfEvidence/PdfCommands', '('),
+                             ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
@@ -180,6 +181,26 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_pdf_commands(edited))
+
+    def test_review_actions_and_batches_require_current_comparison_registration(self):
+        # #646 and #632. Replace each action key from 2019c944 and the batch key from f2f414a9 on real bindings.
+        owner, panel = command_matrix.REVIEW_COMMANDS, command_matrix.REVIEW_PANEL
+        start, comparison = command_matrix.EDITING_STARTUP, command_matrix.PROBLEM_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, comparison)}
+        names = ('Accept', 'Restore', 'Apply', 'File', 'Visible', 'Selected', 'WholeBook')
+        expected = {'ReviewCommands.' + key for key in names}
+        self.assertEqual(expected, command_matrix.bound_review_commands(sources))
+        for key in names:
+            with self.subTest(key=key):
+                source = sources[owner].replace('router.Register( ' + key + ',', 'router.Register( other,')
+                self.assertEqual(expected - {'ReviewCommands.' + key},
+                                 command_matrix.bound_review_commands({**sources, owner: source}))
+        for path, old, new in (
+                (start, 'RegisterComparisonCommands();', '// RegisterComparisonCommands();'),
+                (comparison, 'RegisterDecisionCommands();', '// RegisterDecisionCommands();'),
+                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,')):
+            with self.subTest(change=new):
+                self.assertEqual(set(), command_matrix.bound_review_commands({**sources, path: sources[path].replace(old, new)}))
 
     def test_sync_choices_require_complete_mode_and_group_bindings(self):
         # #646, #471 and #632. Retain the f2f414a9 truncated list test against the live owner and cover both loops.
@@ -611,8 +632,22 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_literal_review_actions_require_the_matching_loop_key(self):
         # #646: a table entry proves a handler only when the router receives the ID from that entry.
-        path = ROOT / 'src/BookProof.App/Studio/Review/Decisions/StudioWindow.ReviewActions.cs'
-        source = path.read_text(encoding='utf-8')
+        # Keep 2019c944's original parser example after the move to exact bindings in ReviewCommands.
+        source = '''
+    private void RegisterReviewActionCommands()
+    {
+        foreach ( var ( id, action ) in new[]
+        {
+            ( "accept", ChangeReviewAction.AcceptRevision ),
+            ( "restore", ChangeReviewAction.RestoreOriginal ),
+            ( "apply-next", ChangeReviewAction.ApplyCorrection )
+        } )
+        {
+            _commandRouter.Register( id, () => ApplyReviewActionAsync( action ),
+                () => VisibleChangeUnavailable() ?? ( action != ChangeReviewAction.AcceptRevision ? DraftPolicy.RevisionChangeBlocked( Session.Buffers ) : null ) );
+        }
+    }
+        '''
         review = {'"accept"', '"restore"', '"apply-next"'}
         self.assertTrue(review.issubset(command_matrix.registration_keys(source)))
         wrong_key = source.replace('_commandRouter.Register( id,', '_commandRouter.Register( other,')
@@ -630,13 +665,28 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
                 ('Review/StudioWindow.CompareOptions.cs', 'ignore-whitespace', '.. ComparisonToggleCommands', '.. OtherIds'),
                 ('Documents/StudioWindow.ViewPreferences.cs', 'page-breaks-line', 'command => command.Id', 'command => command.Display'),
-                ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,'),
-                ('Review/Decisions/StudioWindow.ReviewBatches.cs', 'batch-selected', 'Register( id,', 'Register( other,')):
+                ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
             with self.subTest(key=key):
                 source = (studio / path).read_text(encoding='utf-8')
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
+
+    def test_review_batch_tuple_registration_uses_the_command_id(self):
+        # #646 and #632. Retain f2f414a9's multi-entry row parser mutation alongside live module mutations.
+        source = '''
+    private static readonly ( string Id, ReviewBatchScope Scope )[] ReviewBatchCommands = [
+        ( "accept-file", ReviewBatchScope.SelectedFile ), ( "accept-visible", ReviewBatchScope.VisibleQueue ),
+        ( "batch-whole-book", ReviewBatchScope.WholeBook ), ( "batch-selected", ReviewBatchScope.SelectedChanges )
+    ];
+        foreach ( var ( id, scope ) in ReviewBatchCommands )
+        {
+            _commandRouter.Register( id, () => AcceptReviewBatchAsync( scope ), () => ReviewBatchUnavailable( scope ) );
+        }
+        '''
+        self.assertIn('"batch-selected"', command_matrix.registration_keys(source))
+        wrong = source.replace('Register( id,', 'Register( other,')
+        self.assertNotIn('"batch-selected"', command_matrix.registration_keys(wrong))
 
     def test_local_tuple_registration_still_requires_complete_iteration(self):
         # #646 and #632. Preserve f2f414a9's original local parser case alongside the new module tests.

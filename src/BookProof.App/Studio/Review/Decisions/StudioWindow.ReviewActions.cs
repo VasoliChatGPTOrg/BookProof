@@ -5,20 +5,6 @@ public sealed partial class StudioWindow
     // Session: kept, a command run that reads the comparison and the session when it starts.
     private readonly LatestOperation _reviewActions = new();
 
-    private void RegisterReviewActionCommands()
-    {
-        foreach ( var ( id, action ) in new[]
-        {
-            ( "accept", ChangeReviewAction.AcceptRevision ),
-            ( "restore", ChangeReviewAction.RestoreOriginal ),
-            ( "apply-next", ChangeReviewAction.ApplyCorrection )
-        } )
-        {
-            _commandRouter.Register( id, () => ApplyReviewActionAsync( action ),
-                () => VisibleChangeUnavailable() ?? ( action != ChangeReviewAction.AcceptRevision ? DraftPolicy.RevisionChangeBlocked( Session.Buffers ) : null ) );
-        }
-    }
-
     private Task ApplyReviewActionAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
     {
         if ( LiveComparison is not { } comparison || _liveChange is not { } change )
@@ -83,7 +69,7 @@ public sealed partial class StudioWindow
     private void UpdateReviewCommandAvailability()
     {
         UpdateCommandAvailability( _changeNavigationCommands );
-        UpdateCommandAvailability( [ "accept", "reviewed", "restore", "apply-next" ] );
-        UpdateReviewBatchAvailability();
+        UpdateCommandAvailability( _decisionCommands );
+        UpdateCommandAvailability( [ "reviewed" ] );
     }
 }

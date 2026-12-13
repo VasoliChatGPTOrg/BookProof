@@ -133,6 +133,11 @@ def pdf_command_keys():
     return module_command_keys('BookProof.PdfEvidence/PdfCommands.cs') | module_command_keys('BookProof.PdfEvidence/PdfEvidenceSession.cs')
 
 
+def review_decision_keys():
+    """#646 and #477. Both command titles and pending approval refusals follow the current culture."""
+    return module_command_keys('BookProof.Review/ReviewCommands.cs') | module_command_keys('BookProof.Review/ReviewSession.cs')
+
+
 def synchronization_keys():
     """#646 and #477. Include short menu captions and pane availability diagnostics in every language."""
     folder = 'BookProof.Synchronization/'
@@ -218,7 +223,7 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys),
+               synchronization_keys, review_decision_keys),
 }
 
 
@@ -236,6 +241,15 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_review_decisions_include_batch_and_correction_reasons(self):
+        # #646, #477 and #324. Both review scopes and correction refusals are part of the localization gate.
+        keys = review_decision_keys()
+        self.assertEqual({'AcceptSelectedRevision', 'AcceptVisibleInFile', 'AcceptVisibleQueue', 'RibbonReviewSelectedChanges',
+                          'RestoreOriginalTextForSelectedChange', 'ApplyCorrectionAndNext', 'SelectAVisibleChangeFirst',
+                          'NoChangesMatchTheCurrentFilters', 'ReviewBatchChanged', 'ReviewBatchSelectFile',
+                          'ReviewBatchSelectChanges', 'ReviewBatchPendingCorrection'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_sync_menu_options_and_refusals_are_localized(self):

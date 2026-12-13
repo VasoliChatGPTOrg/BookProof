@@ -10,6 +10,7 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.Proofing;
 using Vipl.BookProof.Reading;
+using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Compare;
@@ -253,7 +254,7 @@ internal static class StudioCommandCatalog
         new( "remove-original-source", UiText.RibbonRemoveOriginalOcrSource, UiText.Compare, Icon: "trash" ),
         new( "remove-revision-source", UiText.RibbonRemoveCurrentEpubSource, UiText.Compare, Icon: "trash" ),
         new( "diff-granularity", UiText.RibbonTextGranularity, UiText.Compare ),
-        new( "batch-selected", UiText.RibbonReviewSelectedChanges, UiText.Compare ),
+        .. FeatureEntries( ReviewCommands.Selection, UiText.Compare ),
         new( "review-report", UiText.RibbonComparisonReviewReport, UiText.Compare, Icon: "export-epub" ),
         new( "footnote-remove", UiText.RibbonRemoveFootnote, UiText.Footnote, Icon: "trash", RefreshOnContentChange: true ),
         new( "footnote-renumber", UiText.RibbonRenumberFootnotes, UiText.Footnote, Icon: "ordered-list" ),
@@ -274,11 +275,9 @@ internal static class StudioCommandCatalog
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, Icon: "restore" ),
         new( "mark-unresolved", UiText.RibbonMarkUnresolved, UiText.Compare, Icon: "undo" ),
-        new( "accept", UiText.AcceptSelectedRevision, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
-        new( "accept-file", UiText.AcceptVisibleInFile, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
-        new( "accept-visible", UiText.AcceptVisibleQueue, UiText.Compare, Tone: CommandTone.Success, Icon: "accept" ),
-        new( "restore", UiText.RestoreOriginalTextForSelectedChange, UiText.Compare, Icon: "restore" ),
-        new( "apply-next", UiText.ApplyCorrectionAndNext, UiText.Compare, Icon: "apply-next" ),
+        .. ReviewCommands.Acceptance.Select( command => new CommandDefinition( command.Id,
+            UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),
+        .. FeatureEntries( ReviewCommands.Corrections, UiText.Compare ),
         new( "undo", UiText.UndoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command ), Icon: "undo" ),
         new( "redo", UiText.RedoActiveDraftOrCommittedTransaction, UiText.Edit, new( Key.Z, ShortcutKeys.Command | ShortcutKeys.Shift ), Icon: "redo" ),
         new( "history", UiText.History, UiText.Edit, Icon: "history" ),

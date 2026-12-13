@@ -1,0 +1,180 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.TestFixtures;
+
+namespace Vipl.BookProof.Review.Tests;
+
+internal sealed class ReviewSuite : BookFixtureSuite
+{
+    internal async Task<int> RunAsync()
+    {
+        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
+        var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #324 and #646. A filter can keep its name and search text when another view skips a member of the pending queue.
+        await WithQueue( "An approval cannot outlive its visible targets, filter, correction or comparison",
+            async ( decisions, session, queue ) =>
+        {
+            var approval = decisions.Prepare( queue, ReviewBatchScope.VisibleQueue )!;
+            Check( approval.Preview.Targets.Length == 2 );
+            var first = queue.Visible.First();
+            foreach ( var stale in new[]
+            {
+                queue with
+                {
+                    Visible = [ first ], VisibleCount = 1
+                },
+                queue with
+                {
+                    Visible = queue.Visible.Reverse()
+                },
+                queue with
+                {
+                    Filter = 2
+                },
+                queue with
+                {
+                    Query = "changed"
+                },
+                queue with
+                {
+                    Correction = "pending"
+                },
+                queue with
+                {
+                    IsCurrent = false
+                },
+                queue with
+                {
+                    Comparison = queue.Comparison! with
+                {
+                }
+                }
+            } )
+            {
+                Check( await decisions.AcceptAsync( approval, stale ) is null );
+            }
+            Check( session is { CanUndo: false, Project.Reviewed.Count: 0 } );
+            Check( await decisions.AcceptAsync( approval, queue ) is { NewDecisions: 2 } );
+            await session.UndoAsync();
+            Check( session is { CanUndo: false, Project.Reviewed.Count: 0 } );
+            Check( await decisions.AcceptAsync( approval, queue ) is null );
+        } );
+
+        // #324 and #646. A selection is intersected with the queue in display order. A different file needs fresh approval.
+        await WithQueue( "A selected file and a selection never absorb hidden differences",
+            async ( decisions, session, queue ) =>
+        {
+            var first = queue.Visible.First();
+            var last = queue.Visible.Last();
+            var file = decisions.Prepare( queue, ReviewBatchScope.SelectedFile )!;
+            Check( file.Preview.Targets is [ var item ] && item.Change == first );
+            Check( await decisions.AcceptAsync( file, queue with
+            {
+                Focus = last,
+                Correction = last.AfterText
+            } ) is null );
+
+            var selected = queue with
+            {
+                Visible = [ first ],
+                VisibleCount = 1,
+                Selected = [ last, first ]
+            };
+            var approval = decisions.Prepare( selected, ReviewBatchScope.SelectedChanges )!;
+            Check( approval.Preview.Targets is [ var target ] && target.Change == first );
+            Check( await decisions.AcceptAsync( approval, queue with
+            {
+                Selected = [ last ]
+            } ) is null );
+            Check( await decisions.AcceptAsync( approval, selected ) is { NewDecisions: 1 } );
+            Check( session.Project.Reviewed.SetEquals( [ first.Fingerprint ] ) );
+        } );
+
+        // #646 and #648. An empty filtered view can still review the entire book. Retired scopes cannot commit decisions.
+        await WithQueue( "Whole book ignores the empty queue but refuses a retired scope",
+            async ( decisions, session, queue ) =>
+        {
+            var empty = queue with
+            {
+                Visible = [],
+                VisibleCount = 0,
+                Focus = null
+            };
+            Check( decisions.Prepare( empty, ReviewBatchScope.VisibleQueue ) is null );
+            var approval = decisions.Prepare( empty, ReviewBatchScope.WholeBook )!;
+            Check( approval.Preview is { NewDecisions: 2, ExcludedChanges: 0 } );
+            using var second = new SessionScope<EditingSession>( factory, session );
+            Check( await second.Find<ReviewSession>()!.AcceptAsync( approval, queue ) is null );
+            decisions.Dispose();
+            Check( await decisions.AcceptAsync( approval, empty ) is null );
+            Check( session is { CanUndo: false, Project.Reviewed.Count: 0 } );
+        } );
+
+        // #646, #632 and #324. A malformed draft blocks writing content, while accepting a decision remains available.
+        await WithQueue( "Exact review commands distinguish decisions, corrections and selected scopes",
+            async ( decisions, session, queue ) =>
+        {
+            List<ChangeReviewAction> actions = [];
+            List<ReviewBatchScope> scopes = [];
+            var current = queue;
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            ReviewCommands commands = new( () => decisions, () => current, key => "sr " + key );
+            var ids = commands.Register( router,
+                action =>
+            {
+                actions.Add( action );
+                return Task.CompletedTask;
+            },
+                scope =>
+            {
+                scopes.Add( scope );
+                return Task.CompletedTask;
+            } );
+            Check( ids.Length == 7 && !router.HasHandler( "accept-next" ) );
+            Check( await router.ExecuteAsync( "batch-selected" ) == "sr ReviewBatchSelectChanges" );
+            current = queue with
+            {
+                Selected = queue.Visible
+            };
+            foreach ( var id in new[]
+            {
+                "batch-selected", "accept-visible", "accept-file", "batch-whole-book", "restore", "apply-next"
+            } )
+            {
+                Check( await router.ExecuteAsync( id ) is null );
+            }
+            var buffer = session.Open( BookSide.Revision, "a.xhtml" );
+            session.UpdateDraft( buffer, "<invalid" );
+            Check( await router.ExecuteAsync( "restore" ) is not null );
+            Check( await router.ExecuteAsync( "apply-next" ) is not null );
+            Check( await router.ExecuteAsync( "accept" ) is null );
+            decisions.Dispose();
+            Check( await router.ExecuteAsync( "accept" ) == "sr SelectAVisibleChangeFirst" );
+            Check( await router.ExecuteAsync( "accept-visible" ) == "sr NoChangesMatchTheCurrentFilters" );
+            Check( actions is [ ChangeReviewAction.RestoreOriginal, ChangeReviewAction.ApplyCorrection, ChangeReviewAction.AcceptRevision ] );
+            Check( scopes is [ ReviewBatchScope.SelectedChanges, ReviewBatchScope.VisibleQueue, ReviewBatchScope.SelectedFile, ReviewBatchScope.WholeBook ] );
+        } );
+        return Complete();
+
+        static Task<Book> QueueBook( string first, string last ) =>
+            ChapterBook( ( "a.xhtml", $"<p>Alpha {first} end.</p>" ), ( "b.xhtml", $"<p>Beta {last} end.</p>" ) );
+
+        Task WithQueue( string name, Func<ReviewSession, EditingSession, ReviewQueue, Task> verify ) => Test( name,
+            async () =>
+        {
+            var before = await QueueBook( "before", "before" );
+            var after = await QueueBook( "revised", "new" );
+            EditingSession session = new();
+            session.SetBook( BookSide.Original, before );
+            session.SetBook( BookSide.Revision, after );
+            var comparison = Compare( before, after, session.Project.Options.Scope );
+            var first = comparison.Changes.First();
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            await verify( scope.Find<ReviewSession>()!,
+                session,
+                new( comparison, true, first, first.AfterText, 0, "", comparison.Changes.Count, comparison.Changes, [] ) );
+        } );
+    }
+}

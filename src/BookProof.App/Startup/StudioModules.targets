@@ -5,6 +5,7 @@
     <BookProofModuleReference Include="BookProof.Module.Navigation" StudioModule="Vipl.BookProof.Navigation.NavigationModule" ProjectPath="../BookProof.Navigation/BookProof.Navigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Proofing" StudioModule="Vipl.BookProof.Proofing.ProofingModule" ProjectPath="../BookProof.Proofing/BookProof.Proofing.csproj" />
     <BookProofModuleReference Include="BookProof.Module.RichContent" StudioModule="Vipl.BookProof.RichContent.RichContentModule" ProjectPath="../BookProof.RichContent/BookProof.RichContent.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Review" StudioModule="Vipl.BookProof.Review.ReviewModule" ProjectPath="../BookProof.Review/BookProof.Review.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Synchronization" StudioModule="Vipl.BookProof.Synchronization.SynchronizationModule" ProjectPath="../BookProof.Synchronization/BookProof.Synchronization.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubStructure" StudioModule="Vipl.BookProof.EpubStructure.EpubStructureModule" ProjectPath="../BookProof.EpubStructure/BookProof.EpubStructure.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PdfEvidence" StudioModule="Vipl.BookProof.PdfEvidence.PdfEvidenceModule" ProjectPath="../BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />

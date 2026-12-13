@@ -72,8 +72,8 @@ scanned PDF pane has none. The status bar no longer repeats them; View keeps its
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Difference menu / Confirm, Restore original, Edit manually, Skip, Mark unresolved | `accept`, `restore`, `focus-correction`, `skip-change`, `mark-unresolved` | The command's own state, read when the menu opens | `StudioWindow.ChangeMenu` | Implemented, #367 |
-| Difference menu / Selected changes | `batch-selected` | Selected differences | `StudioWindow.ChangeMenu` | Implemented, #367 |
+| Difference menu / Confirm, Restore original, Edit manually, Skip, Mark unresolved | `accept`, `restore`, `focus-correction`, `skip-change`, `mark-unresolved` | The command's own state, read when the menu opens | `ReviewCommands`, `StudioWindow.ChangeMenu` | Implemented, #367 |
+| Difference menu / Selected changes | `batch-selected` | Selected differences | `ReviewCommands`, `StudioWindow.ChangeMenu` | Implemented, #367 |
 
 ## Resource and finding menus
 

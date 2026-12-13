@@ -1588,6 +1588,31 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Change decisions and batch approval (#646, #323, #324)
+
+Review registers six catalog actions and preserves the existing
+`batch-whole-book` invocation outside the palette. Invalid draft text
+blocks Restore and Apply. Accept can still record a decision. The module
+limits selected changes to visible entries in queue order and checks a
+pending correction before preparing a batch.
+
+An approval belongs to its session, comparison, edit version, filter and
+query. Before committing it, Review also checks the current targets. A
+skipped item can leave the pending queue without changing the filter name.
+The old approval cannot accept that item. File approvals compare only the
+chosen file's visible changes. The explicit whole-book action still works
+with an empty filtered list. Core owns the transaction and its undo step.
+
+The host reads controls, presents the confirmation dialog and restores
+focus and navigation after an action. Review and Synchronization share
+the Compare functional area and each depends on Composition and Core.
+Neither package requires a rebuild when only the other changes.
+
+Against `4a1b5c26` the affected desktop files go from 9,649 syntax tokens
+and 896 code lines to 9,150 and 853. Including the new package gives 10,476
+tokens and 991 lines. The 95th percentile stays at 26 tokens per line
+with one line above the density limit before and after.
+
 ### Cross-source synchronization (#646, #648, #523)
 
 Synchronization contributes eight actions through the shared router. Its
