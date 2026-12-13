@@ -104,6 +104,24 @@ A phase occupies one runner. Sum its runner minutes across jobs to estimate work
 and use the jobs' start and finish times to measure elapsed time across parallel branches.
 The phase totals exclude checkout, tool setup, caches and artifact transfer.
 
+To measure a run, save the GitHub Actions jobs response and optionally the raw log
+of each fresh or failing module job. The example uses the first page of up to 100 jobs.
+Pass additional pages as separate JSON files when the response reports more jobs.
+
+```sh
+gh api "repos/{owner}/{repo}/actions/runs/$RUN_ID/jobs?per_page=100" > jobs.json
+mkdir -p timings
+gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
+python3 scripts/module_timings.py jobs.json --logs timings
+```
+
+The matrix span includes gaps between completed module jobs. Runner minutes count
+each job separately, including setup and cache transfer. They measure work and do
+not include billing adjustments. A phase's active seconds count overlapping work
+once and exclude gaps. Different phases can overlap, so adding the rows will not
+give the matrix span. The report distinguishes reuse, failures and unfinished jobs.
+Without logs it still reports job durations. Keep raw logs outside version control.
+
 Integration test hosts are not module test hosts; they test composition and contracts. A persistent public NuGet
 registry and graph-aware per-platform/edition impact selection remain follow-up work under
 #663/#665/#666; no paid services or new secrets are needed for this initial infrastructure.

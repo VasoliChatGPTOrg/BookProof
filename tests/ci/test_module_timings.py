@@ -10,6 +10,7 @@ from unittest.mock import patch
 from test_module_build import FIRST_COMMIT, module
 import module_build as build
 import module_matrix as matrix
+import module_timings as timings
 import scoped_quality
 
 
@@ -99,3 +100,100 @@ class ModuleTimingTests(unittest.TestCase):
             output.assert_called_with('verified', 'true')
         self.assertIn('Reused a verified package', self.summary.read_text())
         self.assertNotIn('|', self.summary.read_text())
+
+
+class MatrixReportTests(unittest.TestCase):
+    """#670 extends 8319eb6a across runners without changing per-module verification."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.logs = Path(directory.name)
+
+    @staticmethod
+    def job(identifier, start=0, end=20, conclusion='success', check='success'):
+        return {
+            'id': identifier, 'name': f'BookProof.Module.M{identifier} / Cleanup, quality, tests and package',
+            'run_id': 7, 'run_attempt': 1, 'head_sha': FIRST_COMMIT, 'conclusion': conclusion,
+            'started_at': f'2026-12-13T05:00:{start:02}Z',
+            'completed_at': f'2026-12-13T05:00:{end:02}Z' if end is not None else None,
+            'steps': [
+                {'name': 'Clean, inspect, build and test the module', 'conclusion': check},
+                {'name': 'Verify cached package and its tested dependencies', 'conclusion': 'success'},
+                {'name': 'Publish verified package for dependent modules', 'conclusion': 'success'},
+            ],
+        }
+
+    def render(self, *jobs):
+        return timings.report([{'total_count': len(jobs), 'jobs': jobs}], self.logs)
+
+    # #670: all phase names may still be present when one of two inspections is missing.
+    def test_completed_job_needs_source_and_test_evidence_and_each_project_build(self):
+        inspections = ('Cleanup and Debug build', 'InspectCode', 'Qodana', 'CodeQL traced build', 'CodeQL analysis')
+        stages = [f'{scope} {name}' for scope in ('source', 'tests') for name in inspections]
+        stages.extend(['source Release build', 'source Pack and verify'])
+        for project in (1, 2):
+            stages.extend([f'test project {project} Release build', f'test project {project} Run tests'])
+        for omitted in (None, 'tests Qodana', 'source InspectCode', 'test project 2 Release build'):
+            lines = [f'2026-12-13T05:00:{i:02}Z BookProof.Module.M1: finished {stage} in 1.00s\n'
+                     for i, stage in enumerate(stages, 1) if stage != omitted]
+            (self.logs / '1.log').write_text(''.join(lines))
+            self.assertEqual('Missing or partial' in self.render(self.job(1)), omitted is not None, omitted)
+
+    # #670: a waiting gap belongs to the matrix span. Overlap counts once in a phase
+    # but both runners did work. Omit enclosing timers and another module's records.
+    def test_elapsed_activity_and_runner_minutes_have_different_denominators(self):
+        first = self.job(1)
+        second = self.job(2, 5, 25, 'failure', 'failure')
+        cached = self.job(3, 35, 45, check='skipped')
+        (self.logs / '1.log').write_text(
+            '2026-12-13T05:00:10.0000000Z BookProof.Module.M1: finished source Qodana in 10.00s\n'
+            '2026-12-13T05:00:11Z BookProof.Module.M1: finished source quality in 11.00s\n'
+            '2026-12-13T05:00:13Z BookProof.Module.M1: finished test project 1 Run tests in 2.00s\n'
+            '2026-12-13T05:00:17Z BookProof.Module.M1: finished test project 2 Run tests in 3.00s\n'
+            '2026-12-13T05:00:20Z BookProof.Module.M7: finished source Qodana in 20.00s\n')
+        (self.logs / '2.log').write_text(
+            '2026-12-13T05:00:15Z BookProof.Module.M2: failed source Qodana after 10.00s\n')
+        result = self.render(first, second, cached)
+        self.assertIn('1 built, 1 failure, 1 reused', result)
+        self.assertIn('/actions/runs/7/job/2) (failure)', result)
+        self.assertIn('45.0 seconds and used 0.83 runner minutes', result)
+        self.assertIn('| Qodana | 15.00 | 0.333 | 1 |', result)
+        self.assertIn('| Run tests | 5.00 | 0.083 | 0 |', result)
+        self.assertNotIn('source quality', result)
+        self.assertIn('Missing or partial phase data for BookProof.Module.M1.', result)
+
+    # #670: a skipped analysis on its own is never evidence of a valid cache hit.
+    def test_missing_evidence_and_unfinished_jobs_do_not_count_as_reuse(self):
+        skipped = self.job(1, check='skipped')
+        skipped['steps'].pop()
+        waiting = self.job(2, end=None, conclusion=None)
+        result = self.render(skipped, waiting, self.job(3, conclusion='skipped'))
+        self.assertIn('1 skipped, 1 unfinished, 1 unknown', result)
+        self.assertIn('Missing or partial phase data for BookProof.Module.M1.', result)
+        self.assertNotIn('reused', result)
+        self.assertNotIn('| Phase |', result)
+
+    # #670: never blend partial pages, retries or different source revisions into a benchmark.
+    def test_pages_must_cover_one_run_once(self):
+        first = {'total_count': 2, 'jobs': [self.job(1)]}
+        second = {'total_count': 2, 'jobs': [self.job(2)]}
+        self.assertIn('2 built', timings.report([first, second]))
+        for invalid in ([first], [first, first], [first, {'total_count': 2, 'jobs': [dict(self.job(2), run_attempt=2)]}]):
+            with self.assertRaises(ValueError):
+                timings.report(invalid)
+
+    # #670: an older log with the same module name cannot contribute phase timings to a new run.
+    def test_an_earlier_attempts_log_is_rejected(self):
+        (self.logs / '1.log').write_text(
+            '2026-12-12T05:00:10Z BookProof.Module.M1: finished source Qodana in 10.00s\n')
+        with self.assertRaisesRegex(ValueError, 'M1'):
+            self.render(self.job(1))
+
+    # #670: a cancellation while queued has no measured work and cannot hide completed modules.
+    def test_cancelled_job_without_timestamps_has_no_runner_minutes(self):
+        cancelled = dict(self.job(1, conclusion='cancelled'), started_at=None, completed_at=None)
+        result = self.render(cancelled, self.job(2, end=30, check='skipped'))
+        self.assertIn('1 cancelled, 1 reused', result)
+        self.assertIn('No job duration for BookProof.Module.M1.', result)
+        self.assertIn('30.0 seconds and used 0.50 runner minutes', result)
