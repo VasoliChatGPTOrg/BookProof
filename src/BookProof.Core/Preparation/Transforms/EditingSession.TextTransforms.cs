@@ -67,7 +67,7 @@ public sealed partial class EditingSession
             AutomationPreview automation => automation.NavigationFor( numbers ),
             _ => null
         };
-        await ApplySourceTransformationsAsync( files, navigation is null ? null : navigation.RequireCurrent, ct );
+        await ApplySourceTransformationsAsync( files, navigation is null ? null : staged => navigation.RequireCurrent( staged, files, ct ), ct );
         return files;
     }
 }

@@ -124,14 +124,18 @@ public static class SourceNavigation
             throw new InvalidDataException( ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan );
         }
 
+        var target = ResolveLocal( from, reference );
+        return paths.Contains( target.Path )
+            ? target
+            : throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, target.Path ) );
+    }
+
+    /// <summary>Resolve a local URI before checking membership in a book or a transform's narrower document scope.</summary>
+    internal static LocalSourceTarget ResolveLocal( string from, string reference )
+    {
         var parts = reference.Split( '#', 2 );
         var raw = parts[ 0 ].Split( '?', 2 )[ 0 ];
         var path = raw.Length == 0 ? from : Book.ResolvePath( from, parts[ 0 ] );
-        if ( !paths.Contains( path ) )
-        {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, path ) );
-        }
-
         var fragment = parts is [ _, { Length: > 0 } ] ? Uri.UnescapeDataString( parts[ 1 ] ) : null;
         return new( path, fragment );
     }

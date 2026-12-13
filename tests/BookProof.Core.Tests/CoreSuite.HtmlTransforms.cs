@@ -190,6 +190,37 @@ internal sealed partial class CoreSuite
                     "Applying the session preview took away the NCX target or changed the NCX" );
             } );
 
+        // #586 and #456. Protect a nested target linked by any XLink prefix, a query-only link into
+        // this chapter and a valid link after a broken path. A remote link and a foreign href cannot
+        // protect an unrelated id. Scoped automation must read the same links outside its edit scope.
+        await Test( "HTML transforms keep local targets after a broken path and resolve XLink aliases and query fragments",
+            () =>
+            {
+                const string path = "text/a.xhtml";
+                const string retained = "<section><p id='nested'>A</p></section><p id='later'>B</p><p id='self'>C</p>";
+                const string local = "<a href='?mode=reading#self'>Self</a>";
+                var chapter = new TransformSource( path, HtmlChapter( retained + "<p id='free'>D</p>" + local ) );
+                var diagram = new TransformSource( "diagram.xhtml", HtmlChapter(
+                    "<svg xmlns='http://www.w3.org/2000/svg' xmlns:jump='http://www.w3.org/1999/xlink'><a jump:href='text/a.xhtml#n%65sted'>A</a></svg>" ) );
+                var links = new TransformSource( "links.xhtml", HtmlChapter(
+                    "<a href='../missing#bad'>Broken</a><a href='text/a.xhtml#later'>B</a><a href='https://example.org/#free'>Remote</a><span xmlns:j='urn:other' j:href='text/a.xhtml#free'/>" ) );
+                TransformSource[] sources = [ chapter, diagram, links ];
+                var rules = new HtmlTransformRuleSet( [ HtmlRule( "section", "remove" ), HtmlRule( "p", "unset id" ) ] );
+                var preview = HtmlTransformPipeline.Preview( rules, sources );
+                var blocked = preview.Findings.Where( finding => finding.Blocked ).Select( finding => ( finding.BrokenTarget, finding.LinkedFrom ) ).ToArray();
+                Check( blocked.Contains( ( "nested", diagram.Path ) ) && blocked.Contains( ( "later", links.Path ) ) && blocked.Contains( ( "self", path ) ) );
+                var expected = HtmlChapter( retained + "<p>D</p>" + local );
+                Check( preview.AcceptAll() is [ { Path: path } edited ] && edited.After == expected );
+
+                var stage = AutomationStage.Of( "Protect links", rules ) with
+                {
+                    Scope = [ path ]
+                };
+                var plan = AutomationPipeline.Preview( new( [ stage ] ), sources, ImmutableDictionary<string, ImmutableArray<byte>>.Empty );
+                Check( plan.Refusal is null && plan.Files is [ { Path: path } file ] && file.After == expected );
+                return Task.CompletedTask;
+            } );
+
         // Issue #586: resolve the EPUB 2 package's NCX by its manifest entry and decode its original encoding.
         // Selecting an automation stage must keep the same read-only navigation input when replaying the stage.
         await Test( "HTML transforms honor a UTF-16 NCX at the path declared by the EPUB manifest",
@@ -334,6 +365,45 @@ internal sealed partial class CoreSuite
                 Check( staleAutomation == ErrorText.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter &&
                        session.Project.After.GetDocumentSource( navPath ) == editedNav,
                     "The old automation preview applied after an NCX added a link" );
+            } );
+
+        // #586 extends the #456 session guard from 2563687b. An out-of-scope chapter can add a link
+        // after preview. Only the accepted changes that remove its target make the preview unsafe.
+        await Test( "HTML and scoped automation recheck incoming links at apply and keep unrelated chapter edits",
+            async () =>
+            {
+                const string path = "a.xhtml";
+                const string other = "b.xhtml";
+                var chapter = HtmlChapter( "<p id='keep'>First</p><p id='free'>Second</p>" );
+                var revision = await SpineBook( "incoming.epub", [ ( path, chapter ), ( other, HtmlChapter( "<p>Initial</p>" ) ) ] );
+                var session = RevisionSession( revision );
+                var rules = new HtmlTransformRuleSet( [ HtmlRule( "p", "unset id" ) ] );
+                var html = await session.PreviewHtmlTransformsAsync( rules );
+                var stage = AutomationStage.Of( "Strip ids", rules ) with
+                {
+                    Scope = [ path ]
+                };
+                var automation = await session.PreviewAutomationAsync( new( [ stage ] ) );
+                var linked = HtmlChapter( "<svg xmlns='http://www.w3.org/2000/svg' xmlns:jump='http://www.w3.org/1999/xlink'><a jump:href='a.xhtml#k%65ep'>New</a></svg>" );
+                await revision.ReplaceDocumentSourceAsync( other, linked );
+                var before = revision.Resources.Snapshot();
+
+                var direct = await TransformRefusal( () => session.ApplyHtmlTransformsAsync( html ) );
+                var scoped = await TransformRefusal( () => session.ApplyAutomationAsync( automation, [ 1 ] ) );
+                Check( direct == ErrorText.SourceTransformationChanged && scoped == direct );
+                Check( session.HistoryCount == 0 && SameResources( before, session.Project.After!.Resources.Snapshot() ) );
+
+                var applied = await session.ApplyHtmlTransformsAsync( html, [ 2 ] );
+                Check( applied is [ { Path: path } edited ] && edited.After == HtmlChapter( "<p id='keep'>First</p><p>Second</p>" ) );
+                Check( session.Project.After!.GetDocumentSource( other ) == linked && session.HistoryCount == 1 );
+                await session.UndoAsync( CancellationToken.None );
+                Check( SameResources( before, session.Project.After!.Resources.Snapshot() ) );
+
+                var unrelated = HtmlChapter( "<p>Updated text</p>" );
+                await session.Project.After!.ReplaceDocumentSourceAsync( other, unrelated );
+                var stripped = await session.ApplyAutomationAsync( automation, [ 1 ] );
+                Check( stripped is [ { Path: path } file ] && file.After == HtmlChapter( "<p>First</p><p>Second</p>" ) );
+                Check( session.Project.After!.GetDocumentSource( other ) == unrelated );
             } );
 
         // Issue #456 (test invalid selectors; validate output; no arbitrary scripts): a rule that cannot run is named with its

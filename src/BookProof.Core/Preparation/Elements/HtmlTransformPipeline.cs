@@ -14,12 +14,6 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public static class HtmlTransformPipeline
 {
-    /// <summary>The attributes whose value may point at an element of a document by its id.</summary>
-    private static readonly string[] LinkAttributes = [ "href", "xlink:href" ];
-
-    /// <summary>The attribute by which an NCX navigation point or page target names its place in a content document.</summary>
-    private const string NcxTargetAttribute = "src";
-
     /// <param name="rules">The rules, run in the order listed.</param>
     /// <param name="documents">The XHTML content documents of the book, each under its own path; links in all of them are honoured.</param>
     /// <param name="references">
@@ -42,9 +36,7 @@ public static class HtmlTransformPipeline
     {
         ArgumentNullException.ThrowIfNull( rules );
         var ( sources, paths ) = TransformPipeline.Sources( documents );
-        var targets = new Dictionary<( string, string ), string>();
-        AddLinkTargets( targets, sources, LinkAttributes, ct );
-        AddLinkTargets( targets, references ?? [], [ .. LinkAttributes, NcxTargetAttribute ], ct );
+        var targets = LinkTargets( sources, references ?? [], ct );
         var navigation = sources.FirstOrDefault( source => source.IsNavigationDocument );
         if ( navigation is not null )
         {
@@ -61,7 +53,7 @@ public static class HtmlTransformPipeline
         run.Changes.ReadEach( sources, ( document, source ) => run.Read( document, source, ct ), ct );
         return new( owner, rules, run.Changes.Complete( sources ), run.Elements )
         {
-            Navigation = owner is null ? null : new( navigation, [ .. references ?? [] ] )
+            Navigation = owner is null ? null : new( documents, [ .. references ?? [] ] )
         };
     }
 
@@ -92,24 +84,33 @@ public static class HtmlTransformPipeline
     private static BookOperationRefusedException UnreadableNavigation( string path ) =>
         new( ErrorText.Format( ErrorText.HtmlTransformNavigationCannotBeRead, path ) );
 
+    /// <summary>Resolve the same targets for preview and for documents changed since preview.</summary>
+    internal static Dictionary<( string Path, string Id ), string> LinkTargets( IEnumerable<TransformSource> documents, IEnumerable<TransformSource> references, CancellationToken ct )
+    {
+        var targets = new Dictionary<( string, string ), string>();
+        AddLinkTargets( targets, documents, includeSource: false, ct );
+        AddLinkTargets( targets, references, includeSource: true, ct );
+        return targets;
+    }
+
     /// <summary>
     /// Adds every element id a link in the sources points to, by document path and id, with the first source that
     /// links to it. Unreadable EPUB navigation refuses the transform because its targets cannot be checked. Other
-    /// malformed references contribute no further links; a document is refused when a rule needs to edit it.
+    /// malformed documents are refused when a rule needs to edit them.
     /// </summary>
-    private static void AddLinkTargets( Dictionary<( string Path, string Id ), string> targets, IEnumerable<TransformSource> sources, string[] attributes, CancellationToken ct )
+    private static void AddLinkTargets( Dictionary<( string Path, string Id ), string> targets, IEnumerable<TransformSource> sources, bool includeSource, CancellationToken ct )
     {
         foreach ( var source in sources )
         {
             try
             {
-                foreach ( var link in SourceXml.Read( source.Source, ct ).SelectMany( element => element.Attributes ).Where( attribute => attributes.Contains( attribute.Name ) ) )
+                foreach ( var attribute in SourceXml.Read( source.Source, ct ).SelectMany( element => element.Attributes ) )
                 {
-                    var fragment = link.Value.IndexOf( '#' );
-                    if ( fragment < 0 || fragment == link.Value.Length - 1 || Book.IsRemote( link.Value ) )
-                        continue;
-                    var path = fragment == 0 ? source.Path : Book.ResolvePath( source.Path, link.Value );
-                    targets.TryAdd( ( path, Uri.UnescapeDataString( link.Value[ ( fragment + 1 ) .. ] ) ), source.Path );
+                    if ( attribute is { Local: MarkupAttributes.Href, Namespace: "" or XmlNamespaces.Xlink } ||
+                        includeSource && attribute is { Local: MarkupAttributes.Src, Namespace: "" } )
+                    {
+                        AddLinkTarget( targets, source, attribute.Value.Trim() );
+                    }
                 }
             }
             catch ( Exception error ) when ( error is XmlException or InvalidDataException )
@@ -119,6 +120,23 @@ public static class HtmlTransformPipeline
                     throw UnreadableNavigation( source.Path );
                 }
             }
+        }
+    }
+
+    private static void AddLinkTarget( Dictionary<( string Path, string Id ), string> targets, TransformSource source, string reference )
+    {
+        if ( !reference.Contains( '#' ) || Book.IsRemote( reference ) )
+            return;
+        try
+        {
+            if ( SourceNavigation.ResolveLocal( source.Path, reference ) is { Fragment: { } fragment } target )
+            {
+                targets.TryAdd( ( target.Path, fragment ), source.Path );
+            }
+        }
+        catch ( InvalidDataException ) when ( source is { IsNavigationDocument: false, IsNcxDocument: false } )
+        {
+            // A path outside the book cannot target a local id. Later links in the same chapter still can.
         }
     }
 
