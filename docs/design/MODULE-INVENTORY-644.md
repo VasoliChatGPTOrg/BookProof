@@ -961,6 +961,25 @@ Prioritize the scope and reuse of verified analysis inputs when assessing
 Core boundaries. The 51s matrix in run 1287 remains the comparison for a
 host-only change with every verified package available.
 
+### Measured cost of a change to Automation (13 December 2026)
+
+Both runs used the same 23 producers with integration and distribution
+paused. The host-only correction in run 1318 reused every package. The
+four plan commands in run 1319 changed only the Automation fingerprint.
+
+| Main commit | Rebuilt | Reused | Matrix elapsed | Matrix runner time | Whole workflow |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [e34524cf](https://github.com/VasoliChatGPTOrg/BookProof/commit/e34524cf) | 0 | 23 | 67s | 4.82 min | 1m53s |
+| [b54f0b70](https://github.com/VasoliChatGPTOrg/BookProof/commit/b54f0b70) | 1 | 22 | 483s | 12.58 min | 8m34s |
+
+The [Automation job](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49101407559/job/151040326599)
+took 455 seconds. Qodana ran for 132.86 seconds on production code and
+62.75 seconds on tests. Executing all eight checks against the package
+took 1.43 seconds. These measurements describe the observed jobs and
+include runner variability. The remaining 22 packages needed no new
+inspections. Use `scripts/module_timings.py --split-scopes` with the saved
+job records and logs to reproduce the matrix and phase measurements.
+
 ### Tracking the cost of a shared dependency
 
 The preparation summary from `python3 scripts/module_report.py scope`
@@ -1042,6 +1061,21 @@ The list follows section 5. Several producers can serve one owner. The
 first tracked nonblank C# source under a registered production project
 counts that owner once. Platform heads, the generator and tests contribute
 no additional owners. The mapping is outside the package build inputs.
+
+The preparation summary lists the areas and layouts that still lack
+packaged application code, in inventory order. The two counts are
+independent. For example, at `94827677` all 12 workspace layouts have
+packages, including Reading. The reader and its annotations still lack
+a functional package. Nine of 21 functional areas have at least one
+producer with application code. Automation contributes both a workspace
+and a separate participant for editing and running plans.
+
+At that commit, 23 packages own 63,533 of 115,979 nonblank C# application
+lines (54.8%). Outside Core and Generators the ratio is 11,732 of 64,178
+(18.3%). Integration still owns 52,446 lines including 24,696 in
+StudioWindow. The counts include partial extractions. An area leaves the
+missing list on its first qualifying source file and remains subject to
+the feature and edition acceptance criteria in its issue.
 
 At `4d75c60f`, seven of 21 owners (33.3%) have packaged code. This includes
 the Print engine while its workspace still lives in Studio. The eight

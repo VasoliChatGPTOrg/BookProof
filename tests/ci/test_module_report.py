@@ -11,6 +11,10 @@ from module_report import package_report, scope_report
 
 
 class ModuleReportTests(unittest.TestCase):
+    def assert_pending(self, report, heading, names):
+        entries = '\n'.join(f'- {name}' for name in names)
+        self.assertIn(f'<details><summary>{heading} without packaged application code</summary>\n\n{entries}\n\n</details>', report)
+
     def test_version_impact_matches_planning_with_shared_transitive_dependencies(self):
         # #644 and #666. Changing A reaches D through B and C. Count D once,
         # preserve case-insensitive package resolution and exclude unrelated E.
@@ -69,6 +73,9 @@ class ModuleReportTests(unittest.TestCase):
             self.assertIn('**1 of 1 functional owners (100.0%)**', report)
             self.assertIn('**1 of 2 built-in workspaces (50.0%)**', report)
             self.assertIn('Workspace packages cover Accessibility.', report)
+            # #644 and #647 (fe54f9f4). Report absent layouts separately, even when all feature owners are present.
+            self.assert_pending(report, '1 workspace', ['Review'])
+            self.assertNotIn('functional areas without packaged', report)
 
     def test_coverage_requires_production_source_and_counts_each_owner_once(self):
         # #644 and #643: two Print producers represent a single owner. Shared
@@ -90,6 +97,29 @@ class ModuleReportTests(unittest.TestCase):
             self.assertIn('Packaged code belongs to Print.', report)
             self.assertIn('**25.0% of application code**', report)
             self.assertIn('**0 of 4 functional owners (0.0%)**', scope_report(root, [], registry))
+            # #644 (88f21189). Include test-only, empty and unregistered areas in inventory order.
+            self.assert_pending(report, '3 functional areas', ['Search', 'Reading', 'Shared UI'])
+            self.assert_pending(scope_report(root, [], registry), '4 functional areas', list(registry['functional_owners']))
+
+    def test_one_feature_package_can_start_without_a_workspace_and_vice_versa(self):
+        # #644 and #647 (44dd63a6). Reading's layout can ship before its reader, and a shared
+        # command can be packaged before its own workspace. Report each missing side independently.
+        registry = {'modules': [module('Reader'), module('Layout'), module('Findings')],
+                    'functional_owners': {'Reading': ['BookProof.Module.Reader'], 'Review': ['BookProof.Module.Findings']},
+                    'workspaces': {'Reading': 'BookProof.Module.Layout', 'Review': None}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = ['src/Layout/Layout.cs', 'src/Findings/Check.cs', 'src/Reader/Reader.cs']
+            for source in paths:
+                path = root / source
+                path.parent.mkdir(parents=True)
+                path.write_text('class Example {}')
+            report = scope_report(root, paths[:2], registry)
+            self.assert_pending(report, '1 functional area', ['Reading'])
+            self.assert_pending(report, '1 workspace', ['Review'])
+            self.assert_pending(scope_report(root, [], registry), '2 workspaces', ['Reading', 'Review'])
+            registry['workspaces'] = {'Reading': 'BookProof.Module.Layout'}
+            self.assertNotIn('without packaged application code', scope_report(root, paths, registry))
 
     def test_ownership_is_distinct_from_the_integration_formatter_scope(self):
         # #644: linked files count once, shared fixtures stay central and formatter-only exceptions remain visible.

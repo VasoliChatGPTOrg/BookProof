@@ -32,6 +32,7 @@ def scope_report(root, paths, registry):
                      'have dedicated packages.'])
         if packaged:
             rows.append(f'Workspace packages cover {", ".join(packaged)}.')
+        rows.extend(missing_coverage(workspaces, packaged, 'workspace'))
     rows.extend(['This measures the source split. Feature acceptance is tracked separately.', '',
                  '| Owner | Application | Tests | Tools |', '| --- | ---: | ---: | ---: |'])
     rows.extend(owner_row(name, paths, sizes) for name, paths in owners.items())
@@ -75,6 +76,23 @@ def functional_coverage(plan, producers):
            'have packaged application code, including partial extractions.')
     if started:
         yield f'Packaged code belongs to {", ".join(started)}.'
+    yield from missing_coverage(plan, started, 'functional area')
+
+
+def missing_coverage(plan, started, kind):
+    """Keep inventory order and distinguish a missing feature from a missing layout."""
+    pending = [name for name in plan if name not in started]
+    if not pending:
+        return
+    noun = kind if len(pending) == 1 else kind + 's'
+    yield ''
+    yield f'<details><summary>{len(pending)} {noun} without packaged application code</summary>'
+    yield ''
+    for name in pending:
+        yield f'- {name}'
+    yield ''
+    yield '</details>'
+    yield ''
 
 
 def application_share(paths, integration, sizes):
