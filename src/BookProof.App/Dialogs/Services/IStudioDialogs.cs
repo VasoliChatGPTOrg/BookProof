@@ -1,4 +1,5 @@
 using Vipl.BookProof.Reading;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Dialogs;
 

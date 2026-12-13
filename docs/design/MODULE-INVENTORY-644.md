@@ -1588,6 +1588,28 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Editor choice and document view settings (#646, #345, #619, TD-84)
+
+DocumentSurfaces owns Code, Split, Design, Word Wrap, the source and
+document view dialogs' choices and Reset. The ribbon retains the Source
+toggle placement. The window supplies editor controls, PDF focus, reading
+capture, dialog presentation and the final refresh. Only Code and Split
+with an open text editor can toggle wrap. All three editor choices retain
+the same PDF refusal in command search, enabled state and execution.
+
+The initiating session, workspace, book, side and active path are checked
+after a dialog returns. A delayed choice cannot change the next document's
+paper, zoom or split arrangement. A delayed refresh cannot announce a
+change in a different view. Source settings are normalized per resource.
+Paper settings and zoom apply to one book side. Reset does not alter the
+other side, the PDF or the project drafts.
+
+Against `78f5cc7b` the affected host files go from 13,295 syntax tokens
+and 1,096 code lines to 12,586 and 1,025. Including DocumentSurfaces gives
+14,623 tokens and 1,245 lines. The host 95th percentile rises from 29 to
+30 tokens per line. The combined percentile stays at 29 with one line
+above the density limit before and after.
+
 ### Proofing corrections and confirmation scope (#646, #464)
 
 Proofing registers the three replacement actions, both ignore actions

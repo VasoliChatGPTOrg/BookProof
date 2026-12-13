@@ -1,18 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-internal sealed record SourceViewChoice( double FontSize,
-    double Zoom,
-    bool Stacked,
-    bool Overview = false,
-    bool WordWrap = false,
-    int IndentationSize = DocumentViewState.DefaultIndentation,
-    bool TabsToSpaces = true,
-    bool Folding = false,
-    bool Guides = false,
-    bool MatchBrackets = true );
 
 internal sealed class SourceViewDialog : StudioDialog
 {

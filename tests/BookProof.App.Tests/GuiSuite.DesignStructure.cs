@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Media;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 

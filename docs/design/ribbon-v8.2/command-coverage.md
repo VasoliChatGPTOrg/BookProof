@@ -49,7 +49,7 @@ header, source identity in the pane headers and the divider controls are tracked
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Textual pane header / Code, Split, Design | `view-code`, `view-split`, `view-design` for that pane | A resource is open in the pane; Split and Design need an HTML document | `StudioWindow.DocumentIdentity` | Implemented |
+| Textual pane header / Code, Split, Design | `view-code`, `view-split`, `view-design` for that pane | A resource is open in the pane; Split and Design need an HTML document | `StudioWindow.DocumentIdentity`, `DocumentViewCommands` | Implemented |
 
 Each textual pane carries its own three toggles; a choice activates that pane first and never changes another pane. A
 scanned PDF pane has none. The status bar no longer repeats them; View keeps its three commands.

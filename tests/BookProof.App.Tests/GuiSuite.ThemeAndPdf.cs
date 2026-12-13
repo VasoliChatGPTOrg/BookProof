@@ -6,6 +6,7 @@ using Avalonia.Styling;
 using AvaloniaEdit.Highlighting;
 using SkiaSharp;
 using TextEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 

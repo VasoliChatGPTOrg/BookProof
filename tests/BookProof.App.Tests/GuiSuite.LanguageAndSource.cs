@@ -9,6 +9,7 @@ using Avalonia.Media.Imaging;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using TextEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 

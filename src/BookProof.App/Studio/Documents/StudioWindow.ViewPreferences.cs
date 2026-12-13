@@ -1,83 +1,12 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private string? SourceWordWrapUnavailable() =>
-        !PdfFocused && State.Editor is EditorView.Code or EditorView.Split && State.ActivePath is { } path &&
-        Views[ State.ActiveSide ].Editors.ContainsKey( path ) ? null : UiText.SelectATextualBookResourceFirst;
-
-    private void ToggleSourceWordWrap()
-    {
-        if ( CommandRefused( SourceViewCommands.SourceWordWrapCommand ) )
-            return;
-        var side = State.ActiveSide;
-        var path = State.ActivePath!;
-        var view = State.ViewFor( side, path );
-        view.SourceWordWrap = !view.SourceWordWrap;
-        Views[ side ].Editors[ path ].WordWrap = view.SourceWordWrap;
-        UpdateEditorContext();
-    }
-
-    private async Task EditSourceViewAsync()
-    {
-        if ( CommandRefused( "source-view-preferences" ) )
-            return;
-        var side = State.ActiveSide;
-        var path = State.ActivePath!;
-        var view = State.ViewFor( side, path );
-        var current = new SourceViewChoice( view.SourceFontSize,
-            view.SourceZoom,
-            State.StackedSplits.GetValueOrDefault( side ),
-            view.ShowSourceOverview,
-            view.SourceWordWrap,
-            view.SourceIndentationSize,
-            view.SourceTabsToSpaces,
-            view.SourceFolding,
-            view.SourceIndentationGuides,
-            view.SourceMatchBrackets );
-        var choice = await Dialogs.SourceViewAsync( this, current );
-        if ( choice is null || _closed )
-            return;
-        CaptureWorkspaceReading();
-        view.SourceFontSize = DocumentViewState.NormalizeFontSize( choice.FontSize );
-        view.SourceZoom = DocumentViewState.NormalizeZoom( choice.Zoom );
-        view.ShowSourceOverview = choice.Overview;
-        view.SourceWordWrap = choice.WordWrap;
-        view.SourceIndentationSize = DocumentViewState.NormalizeIndentation( choice.IndentationSize );
-        view.SourceTabsToSpaces = choice.TabsToSpaces;
-        view.SourceFolding = choice.Folding;
-        view.SourceIndentationGuides = choice.Guides;
-        view.SourceMatchBrackets = choice.MatchBrackets;
-        State.StackedSplits[ side ] = choice.Stacked;
-        await RefreshAfterDraftEditAsync();
-        GlobalStatus.Text = UiText.CodeAndSplitViewPreferencesUpdated;
-    }
-
-    private async Task EditPresentationAsync( bool reset )
-    {
-        if ( CommandRefused( "document-view-preferences" ) )
-            return;
-        var side = State.ActiveSide;
-        var paper = DocumentPresentation.Normalize( State.PresentationFor( side ) );
-        var zoom = State.ViewFor( side, State.ActivePath! ).Zoom;
-        var choice = reset ? new PresentationChoice( new(), DocumentViewState.DefaultZoom ) : await Dialogs.PresentationAsync( this, paper, zoom );
-        if ( choice is null || _closed )
-            return;
-        CaptureWorkspaceReading();
-        State.Presentations[ side ] = DocumentPresentation.Normalize( choice.Paper );
-        foreach ( var resource in Session.BookFor( side )!.GetResourceCatalog().Where( r => r.IsText ) )
-        {
-            State.ViewFor( side, resource.Path ).Zoom = DocumentViewState.NormalizeZoom( choice.Zoom );
-        }
-
-        await RefreshAfterDraftEditAsync();
-        GlobalStatus.Text = reset ? UiText.DocumentPaperAndZoomReset : UiText.DocumentViewPreferencesUpdatedEPUBContentUnchanged;
-    }
-
     private readonly SuppressionScope _updatingZoom = new();
 
     private void AttachZoomActions()
@@ -142,15 +71,16 @@ public sealed partial class StudioWindow
 
     private void RegisterDocumentViewCommands()
     {
-        _commandRouter.Register( "view-code", () => SetActiveEditorAsync( EditorView.Code ),
-            () => PdfPresentationUnavailable() ?? ( BookSourceSelected && State.ActivePath is not null ? null : UiText.SelectABookSourceFirst ) );
-        _commandRouter.Register( "view-split", () => SetActiveEditorAsync( EditorView.Split ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
-        _commandRouter.Register( "view-design", () => SetActiveEditorAsync( EditorView.Design ), () => PdfPresentationUnavailable() ?? DesignViewUnavailable() );
-        _commandRouter.Register( SourceViewCommands.SourceWordWrapCommand, ToggleSourceWordWrap, SourceWordWrapUnavailable );
-        _commandRouter.Register( "source-view-preferences", EditSourceViewAsync,
-            () => SelectedSourceBook is { } book && WorkspaceState.IsTextResource( book, State.ActivePath ) ? null : UiText.SelectATextualBookResourceFirst );
-        _commandRouter.Register( "document-view-preferences", () => EditPresentationAsync( false ), PresentationUnavailable );
-        _commandRouter.Register( "reset-document-view", () => EditPresentationAsync( true ), PresentationUnavailable );
+        DocumentViewCommands commands = new( () => TabSession, () => PdfFocused, ( side, path ) => Views[ side ].Editors.ContainsKey( path ), UiText.Lookup );
+        commands.Register( _commandRouter,
+            new(
+                choice => Dialogs.SourceViewAsync( this, choice ),
+                ( paper, zoom ) => Dialogs.PresentationAsync( this, paper, zoom ),
+                CaptureWorkspaceReading,
+                RefreshAfterDraftEditAsync,
+                message => GlobalStatus.Text = message,
+                ApplyWrap,
+                SetActiveEditorAsync ) );
         _commandRouter.Register( "pages",
             async () =>
         {
@@ -230,5 +160,9 @@ public sealed partial class StudioWindow
 
     private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
 
-    private string? PresentationUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookSourceFirst;
+    private void ApplyWrap( BookSide side, string path, bool wrap )
+    {
+        Views[ side ].Editors[ path ].WordWrap = wrap;
+        UpdateEditorContext();
+    }
 }

@@ -1,10 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-internal sealed record PresentationChoice( DocumentPresentation Paper, double Zoom );
 
 internal sealed class UniformComparisonDialog : StudioDialog
 {

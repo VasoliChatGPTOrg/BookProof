@@ -5,6 +5,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Platform;
 using AvaloniaEdit.Editing;
+using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -52,6 +53,28 @@ internal sealed partial class GuiSuite
         // ignores the presentation and zoom the dialog opens with, so it comes from AnswerPresentation, shared with the
         // EPUB export test. Issue #503 (TD-56): the project round trip calls the shared ReopenProject, so renaming the
         // temp folder member to TempDirectory leaves no copied block.
+        // #646 and #619. The owner window can stay open while the active document changes underneath the dialog.
+        Test( "A delayed presentation choice cannot resize the next chapter",
+            () =>
+        {
+            var studio = OpenRevision( LinkBook() );
+            Execute( studio, "view-split" );
+            var state = studio.State;
+            var side = state.ActiveSide;
+            var first = state.ViewFor( side, "book.xhtml" );
+            var second = state.ViewFor( side, "second.xhtml" );
+            var zoom = ( first.Zoom, second.Zoom );
+            Check( state.ActivePath == "book.xhtml" );
+            studio.DialogAnswers.Presentation = ( paper, _ ) =>
+            {
+                state.ActivePath = "second.xhtml";
+                return Task.FromResult<PresentationChoice?>( new( paper, 1.75 ) );
+            };
+            Execute( studio, "document-view-preferences" );
+            Check( state.ActivePath == "second.xhtml" && zoom == ( first.Zoom, second.Zoom ) );
+            studio.CloseTestSession();
+        } );
+
         Test( "Document view preferences reflow one source preserve drafts and reset independently of PDF",
             () =>
         {

@@ -61,8 +61,8 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Settings / English | `interface-language-english` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Serbian Latin | `interface-language-serbian` | Window open | `StudioWindow.CommandMenus` | Implemented |
 | Settings / Serbian Cyrillic | `interface-language-serbian-cyrillic` | Window open | `StudioWindow.CommandMenus` | Implemented (#521) |
-| Settings / Document presentation defaults | `document-view-preferences` | Window open | `StudioWindow.CommandMenus` | Implemented |
-| Settings / Source editor and Split settings | `source-view-preferences` | Window open | `StudioWindow.CommandMenus` | Implemented |
+| Settings / Document presentation defaults | `document-view-preferences` | Window open | `StudioWindow.CommandMenus`, `DocumentViewCommands` | Implemented |
+| Settings / Source editor and Split settings | `source-view-preferences` | Window open | `StudioWindow.CommandMenus`, `DocumentViewCommands` | Implemented |
 
 ## Home
 
@@ -229,9 +229,9 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Source / Edit HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
+| Source / Edit HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Source / Edit CSS | `stylesheet` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
-| Source / Word Wrap | `source-word-wrap` | Code or Split | `StudioWindow.ViewPreferences` | Implemented [#345](https://github.com/VasoliChatGPTOrg/BookProof/issues/345) |
+| Source / Word Wrap | `source-word-wrap` | Code or Split | `DocumentViewCommands` | Implemented [#345](https://github.com/VasoliChatGPTOrg/BookProof/issues/345) |
 | Source / Complete While Typing | `source-auto-complete` | Always (kept preference) | `StudioWindow.SourceEditing` | Implemented [#407](https://github.com/VasoliChatGPTOrg/BookProof/issues/407): typing `<`, `</`, a space or an opening quote inside a tag offers completion after a short pause; prose, comments, CDATA, declarations and read-only sources stay silent; `source-complete` always works |
 | Source / Format Source Options | `source-format-options` | Writable XHTML or CSS | `StudioWindow.SourceLineFormatting` | Implemented [#346](https://github.com/VasoliChatGPTOrg/BookProof/issues/346) |
 | Source / Format source | `format-source` | Revision, active resource or pending drafts | `StudioWindow.SourceEditing` | Implemented |
@@ -399,9 +399,9 @@ A partial operation has working UI or a supported subset and a tracked remaining
 
 | Group / control | Stable ID | Eligibility | Production owner | Status and issue |
 | --- | --- | --- | --- | --- |
-| Document / Reading | `view-design` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
-| Document / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
-| Document / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
+| Document / Reading | `view-design` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
+| Document / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
+| Document / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
 | Document / Find in EPUB | `focus-find` | Window, command-specific source or panel | `StudioWindow.WorkspaceRibbon` | Implemented |
 | Document / Presentation / Continuous | `continuous` | Window, command-specific source or panel | `StudioWindow.ViewPreferences` | Implemented |
 | Document / Presentation / Paginated | `pages` | Window, command-specific source or panel | `StudioWindow.ViewPreferences` | Implemented |
@@ -554,6 +554,6 @@ A partial operation has working UI or a supported subset and a tracked remaining
 | Global status / Language of active element | `status:language` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
 | Global status / Work status and progress | `status:work` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
 | Global status / Active view zoom | `status:zoom` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
-| Global status / Reading | `view-design` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
-| Global status / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
-| Global status / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context` | Implemented |
+| Global status / Reading | `view-design` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
+| Global status / HTML | `view-code` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |
+| Global status / Split | `view-split` | Live workspace, active resource or focused scan | `StatusPanel / DocumentStatusText / StudioWindow.Context`, `DocumentViewCommands` | Implemented |

@@ -171,6 +171,10 @@ def epub_file_command_keys():
     return module_command_keys('BookProof.EpubStructure/EpubFileCommands.cs')
 
 
+def document_view_keys():
+    return module_command_keys('BookProof.DocumentSurfaces/DocumentViewCommands.cs')
+
+
 def document_tab_keys():
     """#646, #477 and #577. Include pinning and navigation in the same three catalogs."""
     return module_command_keys('BookProof.DocumentSurfaces/DocumentTabCommands.cs')
@@ -251,7 +255,8 @@ DYNAMIC_KEY_RULES = {
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_correction_keys, proofing_scan_keys,
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_command_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys,
+               workspace_command_keys, source_command_keys, document_view_keys, document_tab_keys,
+               document_tab_keys, pdf_command_keys, epub_file_command_keys,
                synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys),
 }
 
@@ -334,6 +339,16 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonSectionBreak', 'AddADocumentAfterTheSelection', 'RenameTheSelectedFile',
                           'FindReferencesToTheSelectedFile', 'RemoveTheSelectedFile', 'MoveTheSelectedDocumentEarlier',
                           'MoveTheSelectedDocumentLater', 'OpenAnEPUBRevisionToChangeItsFiles', 'SelectARevisionFileInBook'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_view_preferences_localize_the_pdf_refusal_and_all_three_statuses(self):
+        # #646, #477 and TD-84. The PDF focus refusal stays distinct from Select a textual resource.
+        keys = document_view_keys()
+        self.assertEqual({'SourceWordWrapCommand', 'CodeAndSplitPreferences2', 'DocumentViewPreferences2', 'ResetDocumentPaperAndZoom',
+                          'CodeViewHTMLXMLCSS', 'SplitViewCodeAndDesign', 'DesignView', 'SelectAnEPUBSourceToChangeItsEditorOr',
+                          'SelectAnHTMLXHTMLBookDocumentFirst', 'SelectABookSourceFirst', 'SelectATextualBookResourceFirst',
+                          'SelectAnHTMLXHTMLBookSourceFirst', 'WorkspaceNotIncluded', 'CodeAndSplitViewPreferencesUpdated',
+                          'DocumentPaperAndZoomReset', 'DocumentViewPreferencesUpdatedEPUBContentUnchanged'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_document_tab_titles_and_pin_boundary_explain_unavailable_actions(self):

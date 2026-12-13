@@ -64,6 +64,8 @@ EPUB_COMMANDS = ROOT / 'src/BookProof.EpubStructure/EpubFileCommands.cs'
 EPUB_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Files.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
+VIEW_COMMANDS = TAB_COMMANDS.with_name('DocumentViewCommands.cs')
+VIEW_PANEL = TAB_PANEL.with_name('StudioWindow.ViewPreferences.cs')
 TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
                   '            UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),')
 CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
@@ -349,6 +351,13 @@ def bound_epub_file_commands(sources):
     return exact_module_bindings(EPUB_COMMANDS, sources)
 
 
+def bound_document_views(sources):
+    """Source and document preferences share the same startup registration as the three editor modes."""
+    if not re.search(r'^\s*RegisterDocumentViewCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(VIEW_COMMANDS, sources) if shared_router(sources, VIEW_COMMANDS, VIEW_PANEL) else set()
+
+
 def bound_tab_commands(sources):
     """The workspace registers both the tab navigation group and the separate pin entry."""
     for path, method in ((EDITING_STARTUP, 'RegisterWorkspaceCommands'), (WORKSPACE_HOST, 'RegisterDocumentTabCommands')):
@@ -477,6 +486,10 @@ def feature_entries():
                                             (SYNC_COMMANDS, 'Scrolling', 'Sync', False),
                                             (EPUB_COMMANDS, 'Insert', 'Insert', True),
                                             (EPUB_COMMANDS, 'Files', 'EPUB', False),
+                                            (VIEW_COMMANDS, 'Wrap', 'Source', False),
+                                            (VIEW_COMMANDS, 'Preferences', 'View', False),
+                                            (VIEW_COMMANDS, 'Defaults', 'View', False),
+                                            (VIEW_COMMANDS, 'Editors', 'View', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
@@ -756,6 +769,8 @@ def rows():
         registrations.setdefault(SYNC_COMMANDS, set()).update(commands)
     if commands := bound_epub_file_commands(sources):
         registrations.setdefault(EPUB_COMMANDS, set()).update(commands)
+    if commands := bound_document_views(sources):
+        registrations.setdefault(VIEW_COMMANDS, set()).update(commands)
     if commands := bound_tab_commands(sources):
         registrations.setdefault(TAB_COMMANDS, set()).update(commands)
     if commands := bound_list_commands(sources):

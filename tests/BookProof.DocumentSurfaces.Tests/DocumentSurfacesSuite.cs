@@ -17,6 +17,82 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #646 and #619. The editor follows the active document. A delayed answer cannot update a different path on the same side.
+        await WithTabs( "Document view choices reject a changed path and preserve the PDF refusal for all editors",
+            async ( view, state ) =>
+        {
+            state.ActivePath = First.Path;
+            state.Editor = EditorView.Code;
+            var pdf = false;
+            var captured = 0;
+            var wrapped = false;
+            var moved = true;
+            var editor = EditorView.Code;
+            List<string> messages = [];
+            DocumentViewCommands commands = new( () => view, () => pdf, ( side, path ) => side == Side && path == First.Path, key => "sr " + key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            commands.Register( router, new( Source, Paper, () => captured ++, () => Task.CompletedTask, messages.Add,
+                ( _, _, wrap ) => wrapped = wrap, Select ) );
+            var first = state.ViewFor( Side, First.Path );
+            var zoom = first.Zoom;
+            var size = first.SourceFontSize;
+            var stacked = state.StackedSplits.GetValueOrDefault( Side );
+            Check( await router.ExecuteAsync( "source-view-preferences" ) is null && state.ActivePath == Second.Path );
+            Check( first.SourceFontSize == size && state.StackedSplits.GetValueOrDefault( Side ) == stacked );
+            state.ActivePath = First.Path;
+            Check( await router.ExecuteAsync( "document-view-preferences" ) is null && state.ActivePath == Second.Path );
+            Check( first.Zoom == zoom && captured == 0 && messages.Count == 0 );
+            state.ActivePath = First.Path;
+            moved = false;
+            Check( await router.ExecuteAsync( "source-word-wrap" ) is null && wrapped && first.SourceWordWrap );
+            Check( await router.ExecuteAsync( "source-view-preferences" ) is null && first is { SourceFontSize: 18, SourceWordWrap: true } );
+            Check( state.StackedSplits[ Side ] != stacked && messages.Single() == "sr CodeAndSplitViewPreferencesUpdated" );
+            Check( await router.ExecuteAsync( "document-view-preferences" ) is null && first.Zoom == 1.5 );
+            Check( state.ViewFor( Side, Second.Path ).Zoom == 1.5 && messages.Last() == "sr DocumentViewPreferencesUpdatedEPUBContentUnchanged" );
+            Check( await router.ExecuteAsync( "reset-document-view" ) is null && first.Zoom == DocumentViewState.DefaultZoom );
+            Check( captured == 3 && messages.Last() == "sr DocumentPaperAndZoomReset" );
+            foreach ( var ( id, kind ) in new[]
+            {
+                ( "view-split", EditorView.Split ), ( "view-design", EditorView.Design ), ( "view-code", EditorView.Code )
+            } )
+            {
+                Check( await router.ExecuteAsync( id ) is null && editor == kind );
+            }
+            pdf = true;
+            Check( DocumentViewCommands.Editors.All( row => router.Unavailable( row.Id ) == "sr SelectAnEPUBSourceToChangeItsEditorOr" ) );
+            Check( !router.HasHandler( "view-code-extra" ) && await router.ExecuteAsync( "source-word-wrap" ) == "sr SelectATextualBookResourceFirst" );
+            Check( await router.ExecuteAsync( "reset-document-view" ) == "sr SelectAnHTMLXHTMLBookSourceFirst" && captured == 3 );
+            return;
+
+            Task<SourceViewChoice?> Source( SourceViewChoice initial )
+            {
+                if ( moved )
+                {
+                    state.ActivePath = Second.Path;
+                }
+                return Task.FromResult<SourceViewChoice?>( initial with
+                {
+                    FontSize = 18,
+                    Stacked = !initial.Stacked
+                } );
+            }
+
+            Task<PresentationChoice?> Paper( DocumentPresentation paper, double _ )
+            {
+                if ( moved )
+                {
+                    state.ActivePath = Second.Path;
+                }
+                return Task.FromResult<PresentationChoice?>( new( paper, 1.5 ) );
+            }
+
+            Task Select( EditorView selected )
+            {
+                editor = selected;
+                return Task.CompletedTask;
+            }
+        } );
+
         // #619 (8d5b1e7c). Design may keep a stale selected tab. Compare displays book sides instead of document locations.
         await WithTabs( "Adjacent tabs wrap from the active document and fall back to the selected book in Compare",
             ( view, state ) =>

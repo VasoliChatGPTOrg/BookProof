@@ -58,6 +58,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Review/ReviewCommands', '('),
                              ('BookProof.Synchronization/SyncCommands', '('),
                              ('BookProof.EpubStructure/EpubFileCommands', '('),
+                             ('BookProof.DocumentSurfaces/DocumentViewCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
@@ -112,6 +113,9 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
+                ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
+                ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
+                ('View', 'view-code', 'view-design', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('Documents', 'previous-document-tab', 'close-document', 5, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
                 ('Workspace', 'pin-document-tab', 'pin-document-tab', 1, 'BookProof.DocumentSurfaces/DocumentTabCommands.cs'),
                 ('Validation', 'problem-filter-all', 'problem-filter-suggestions', 4,
@@ -303,6 +307,22 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(remaining, command_matrix.bound_epub_file_commands(edited))
+
+    def test_view_preferences_require_the_editor_startup_and_exact_keys(self):
+        # #646 and #647 (94b02abd). The Source toggle still has a ribbon placement if the document subscription goes missing.
+        owner, panel, start = command_matrix.VIEW_COMMANDS, command_matrix.VIEW_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Source', 'Document', 'Reset', 'WordWrap', 'Code', 'Split', 'Design')
+        expected = {'DocumentViewCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_document_views(sources))
+        for name in names:
+            call = 'router.Register( ' + name + ','
+            edited = {**sources, owner: sources[owner].replace(call, 'router.RegisterPrefix( ' + name + ',')}
+            self.assertEqual(expected - {'DocumentViewCommands.' + name}, command_matrix.bound_document_views(edited))
+        for path, call in ((start, 'RegisterDocumentViewCommands();'), (panel, 'commands.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_document_views(edited))
 
     def test_document_tabs_require_the_workspace_registration_and_exact_ids(self):
         # #646, #471 and #632. Dropping Pin loses exactly one handler while removing the shared route loses all six.
