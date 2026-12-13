@@ -262,28 +262,35 @@ internal sealed partial class GuiSuite
         // #647 and #470 (e271000b, 9ee6e251). Structure offers both pages. The same extension
         // must fit between their built-in groups without replacing either validation command.
         Test( "Structure accepts one ordered contribution on EPUB and Validation",
-            () =>
+            () => CheckOrderedGroups( "workspace-structure",
+                ( StudioRibbonTab.Epub, [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, UiText.Validation ] ),
+                ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
+
+        // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
+        // on Proofing and View while keeping the dictionaries and panels in their original order.
+        Test( "Review accepts one ordered contribution on Proofing and View",
+            () => CheckOrderedGroups( "workspace-review",
+                ( StudioRibbonTab.Proofing, [ UiText.Proofing, UiText.RibbonNotes, UiText.RibbonChecks, UiText.Language, UiText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
+                ( StudioRibbonTab.View, [ UiText.Document, UiText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
+
+        void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
         {
-            StudioRibbonTab[] pages = [ StudioRibbonTab.Epub, StudioRibbonTab.Validation ];
             var studio = OpenComposedStudio( services =>
             {
-                foreach ( var page in pages )
+                foreach ( var ( page, _ ) in pages )
                 {
                     services.AddRibbonGroup( page, "notes", 15,
                         () => new( UiText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
                 }
             } );
-            Execute( studio, "workspace-structure" );
-            foreach ( var page in pages )
+            Execute( studio, workspace );
+            foreach ( var ( page, expected ) in pages )
             {
                 var strip = ( RibbonStrip ) SelectRibbonPage( studio, page ).Content!;
                 var names = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-                string[] expected = page == StudioRibbonTab.Epub
-                    ? [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, UiText.Validation ]
-                    : [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ];
                 Check( names.SequenceEqual( expected ) );
             }
-        } );
+        }
 
         // #647 and #355 (d61c4aa8). A feature placed between Font and Paragraph
         // used to be appended after every Home group, regardless of its order.

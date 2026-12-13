@@ -13,37 +13,13 @@ public sealed partial class StudioWindow
     private Control? _ribbonIdentity;
     private Control? _ribbonActions;
 
-    /// <summary>Keep the V17 header order while migrating tabs with host-specific controls to independent registrations.</summary>
-    private IEnumerable<TabItem> BuildRibbonPages()
-    {
-        List<( int Order, Func<TabItem> Build )> pages = [
-            ( 70, ProofingRibbonTab ),
-            ( 110, ViewRibbonTab ) ];
-        foreach ( var page in _runtime.Ribbons.Pages )
-        {
-            pages.Add( ( page.Order, () => RibbonTab( page.Tab, page.Title() ) ) );
-        }
-
-        var seen = new HashSet<StudioRibbonTab>();
-        foreach ( var ( _, build ) in pages.OrderBy( entry => entry.Order ) )
-        {
-            var tab = build();
-            var id = ( StudioRibbonTab ) tab.Tag!;
-            if ( !seen.Add( id ) )
-            {
-                throw new InvalidOperationException( UiText.Format( UiText.InvalidRibbonRegistration, id ) );
-            }
-            yield return tab;
-        }
-    }
-
     private TabControl BuildRibbon()
     {
         Ribbon.VerticalAlignment = VerticalAlignment.Top;
         Ribbon.ZIndex = 1;
-        foreach ( var tab in BuildRibbonPages() )
+        foreach ( var page in _runtime.Ribbons.Pages )
         {
-            Ribbon.Items.Add( tab );
+            Ribbon.Items.Add( RibbonTab( page.Tab, page.Title() ) );
         }
 
         _contextTabs = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonTab( entry.Tab, entry.Title() ) ) ];

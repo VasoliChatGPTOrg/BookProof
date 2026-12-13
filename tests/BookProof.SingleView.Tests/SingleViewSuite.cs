@@ -64,6 +64,7 @@ internal sealed partial class SingleViewSuite( string? output )
                 CheckPrintPages( studio );
                 CheckWorkspacePage( studio, StudioRibbonTab.Publishing, "publishing" );
                 CheckWorkspacePage( studio, StudioRibbonTab.Automation, "automation" );
+                CheckSharedPages( studio );
                 CheckTouchLayout( view, host, studio, width, height, touch );
                 report?.Add( view, "single-view-" + name, "single-view", "light" );
                 view.Close();
@@ -171,6 +172,24 @@ internal sealed partial class SingleViewSuite( string? output )
         Check( pages == ( included ? 1 : 0 ), $"The {tab} page does not match the edition" );
         Check( studio.CommandUnavailable( "workspace-" + name ) == ( included ? null : UiText.WorkspaceNotIncluded ),
             $"The {tab} command does not match the edition" );
+    }
+
+    // #647, #399 and #470 (8f88023e, 7aa8e154). These pages are shared across workspaces.
+    // Removing Review, Accessibility or Structure must not remove or duplicate the tools of another workspace.
+    private static void CheckSharedPages( StudioWindow studio )
+    {
+        StudioRibbonTab[] shared = [ StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ];
+        var registeredOrder = studio.Ribbon.Items.OfType<TabItem>().Select( page => page.Tag ).OfType<StudioRibbonTab>().Where( shared.Contains );
+        Check( registeredOrder.SequenceEqual( shared ), "The shared ribbon pages changed identity, order or count" );
+        foreach ( var name in new[] { "Review", "Accessibility", "Structure" } )
+        {
+            var id = name.ToLowerInvariant();
+            var installed = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace." + id );
+            var binary = Path.Combine( AppContext.BaseDirectory, $"BookProof.Workspaces.{name}.dll" );
+            Check( File.Exists( binary ) == installed, $"The {name} binary does not match the edition" );
+            Check( studio.CommandUnavailable( "workspace-" + id ) == ( installed ? null : UiText.WorkspaceNotIncluded ),
+                $"The {name} command does not match the installed workspace" );
+        }
     }
 
     // #647 extends #399. Print has five page identities, all different from the package name.

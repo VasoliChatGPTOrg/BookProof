@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Workspaces.Edit;
 
 namespace Vipl.BookProof.App;
@@ -26,6 +27,10 @@ public sealed partial class StudioWindow
         RibbonSplitButton split => RibbonSplit( split.Id, split.Label, split.Icon, [ .. split.Choices ] ),
         RibbonControl<EditRibbonField> edit => CreateEditField( edit.Placement ),
         RibbonControl<ValidationRibbonField> validation => CreateValidationField( validation.Placement ),
+        RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.Dictionaries } => ProofingDictionariesMenu(),
+        RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.IssueCount } => _proofingCounter,
+        RibbonControl<ViewRibbonField> { Placement: ViewRibbonField.Appearance } => AppearanceGallery(),
+        RibbonControl<ViewRibbonField> { Placement: ViewRibbonField.PanelToggles } => PanelToggleControls(),
         RibbonControl<PrintRibbonPlacement> print => PrintPlaced( print.Placement ),
         RibbonCheckBox check => RibbonCheck( check.Id, check.Label ),
         RibbonField { Kind: RibbonFieldKind.ComparisonOptions } => CompareOptionsMenu(),
@@ -55,10 +60,9 @@ public sealed partial class StudioWindow
         return control;
     }
 
-    private TabItem RibbonTab( StudioRibbonTab id, string title, params RibbonGroup?[] groups )
+    private TabItem RibbonTab( StudioRibbonTab id, string title )
     {
         var strip = new RibbonStrip();
-        strip.Children.AddRange( groups.OfType<RibbonGroup>() );
         strip.Children.AddRange( _runtime.Ribbons.Sections( id ).Select( CreateGroup ).OfType<RibbonGroup>() );
         return new TabItem
         {
@@ -136,8 +140,6 @@ public sealed partial class StudioWindow
         return menu;
     }
 
-    private Button RibbonMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonMenuButton( label, icon, true, options );
-
     private Button RibbonIconMenu( string label, string icon, params ( string Label, string Id )[] options ) => RibbonMenuButton( label, icon, false, options );
 
     private Button RibbonMenuButton( string label, string icon, bool showLabel, ( string Label, string Id )[] options )
@@ -166,21 +168,4 @@ public sealed partial class StudioWindow
         split.Click += ( _, _ ) => StartCommand( id );
         return split;
     }
-
-    private Button PresentationOptionsMenu() => RibbonIconMenu( UiText.Presentation,
-        "eye",
-        ( UiText.Continuous, "continuous" ),
-        ( UiText.RibbonPaginated, "pages" ),
-        ( UiText.PageBreaksZigzag, "page-breaks-zigzag" ),
-        ( UiText.PageBreaksLine, "page-breaks-line" ),
-        ( UiText.PageBreaksHidden, "page-breaks-hidden" ),
-        ( UiText.CurrentHtml, "current-html" ),
-        ( UiText.EntireEpub, "entire-epub" ),
-        ( UiText.Ruler, "ruler" ),
-        ( UiText.DarkDocumentPaper, "paper-theme" ),
-        ( UiText.CodeAndSplitPreferences, "source-view-preferences" ),
-        ( UiText.DocumentViewPreferences, "document-view-preferences" ),
-        ( UiText.ResetPaperAndZoom, "reset-document-view" ),
-        ( UiText.ContinuousPdfView, "pdf-continuous" ),
-        ( UiText.FitWidth, "pdf-fit" ) );
 }

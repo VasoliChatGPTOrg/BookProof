@@ -445,6 +445,40 @@ types also rebuild the workspaces that use them. Changes to one workspace page
 rebuild only its package, such as `BookProof.Module.Workspaces.Publishing`
 or `BookProof.Module.Workspaces.Automation`.
 
+#### Ribbon ownership in Full (#647)
+
+All 19 ordinary pages come from registrations. The table uses the stable
+tab IDs so translated titles and workspace names can change independently.
+
+| Package under `BookProof.Module` | Page IDs | Count |
+| --- | --- | ---: |
+| Workspaces.Edit | Home, Styles, Design, Insert | 4 |
+| Workspaces.Compare | Compare | 1 |
+| Workspaces.Reading | Reading, Annotations | 2 |
+| Workspaces.Print | PageLayout, Typesetting, Preparation, BookMatter, PrintOutput | 5 |
+| Workspaces.Publishing | Publishing | 1 |
+| Workspaces.Automation | Automation | 1 |
+| Ribbon | References, Epub, Proofing, Validation, View | 5 |
+
+Ribbon also supplies Table, Image, Footnote, Link and Source when the
+selection supports them. Removing Review, Accessibility or Structure
+leaves shared pages available to the remaining layouts. A workspace
+can therefore own its layout without owning an exclusive page.
+
+`RibbonContributions` orders pages by order and then tab ID. Each group
+has an ID unique within its page. Groups sort by order and then ordinal
+ID. For example, a group at 15 fits between Source (10) and Drafts (20)
+on Epub. The same ID at 15 on View fits between Document and Appearance.
+Overflow priority applies only when fitting a strip to the measured width.
+Duplicate registrations fail before rendering and empty pages are omitted.
+
+The window renders the registered groups and binds live controls such as
+the proofing counter, the installed dictionaries and the view galleries.
+The command router still determines availability and executes actions.
+The shared page tests run in `BookProof.Ribbon.Tests`. The desktop tests
+exercise group placement and dispatch through a real window, and
+`BookProof.SingleView.Tests` checks the installed pages in reduced editions.
+
 ### Modules, edges and platform capabilities
 
 R = required (typed, mandatory, fails composition when absent). O = optional

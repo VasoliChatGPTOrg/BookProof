@@ -87,7 +87,8 @@ def workspace_ribbon_keys():
     # #647 and #477. RibbonTools reads the group key first and the button caption
     # second. Pairs are two (command, caption key, glyph) tuples.
     sources = ROOT / 'src'
-    for path in (*sources.glob('BookProof.Workspaces.*/*Ribbon.cs'), *sources.glob('BookProof.Ribbon/*Ribbon*.cs')):
+    for path in (*sources.glob('BookProof.Workspaces.*/*Ribbon.cs'), *sources.glob('BookProof.Ribbon/*Ribbon*.cs'),
+                 *sources.glob('BookProof.Ribbon/Pages/*Ribbon.cs')):
         text = path.read_text(encoding='utf-8')
         keys.update(re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', text))
         if 'new RibbonTools(' not in text:
@@ -137,6 +138,9 @@ class SerbianCatalogTests(unittest.TestCase):
         # #647 and #470 (e271000b, 9ee6e251). Include both forms of Cancel and the profile/report menus.
         self.assertTrue({'EPUB', 'RibbonBookLanguage', 'RibbonIdentifiers', 'RibbonApplySelected', 'RibbonSourceScope',
                          'CancelRunningValidation', 'Cancel', 'RibbonValidationProfiles', 'RibbonExportReport'} <= keys)
+        # #647 and #239 (8891740c). Proofing and View use both long icon and short menu captions.
+        self.assertTrue({'RibbonLiveCheck', 'RibbonTransliterate', 'RibbonIgnoreOnce', 'RibbonReplacementLists',
+                         'RibbonSearchPanel', 'RibbonSearch', 'RibbonSourceEditor', 'Source', 'PageBreaksZigzag'} <= keys)
         self.assertIn('VisibleReferenceSources', keys)
         self.assertIn('RibbonDiffOptions', keys)
         self.assertIn('RibbonPublishing', keys)

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Pages;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
 
@@ -24,6 +25,8 @@ internal sealed class RibbonModule : IBookProofModule
         services.AddSingleton<WorkspaceRibbonFactory>( ReferencesRibbon.Create );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Epub );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Validation );
+        services.AddSingleton<WorkspaceRibbonFactory>( ProofingRibbon.Create );
+        services.AddSingleton<WorkspaceRibbonFactory>( ViewRibbon.Create );
         services.AddSingleton( provider =>
         {
             var ribbons = provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( UiText.Lookup ) ).ToArray();

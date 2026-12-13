@@ -1,6 +1,7 @@
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Ribbon.Workspaces;
 
 var passed = 0;
@@ -223,19 +224,28 @@ var epub = ValidationRibbons.Epub( Translate );
 
 var validation = ValidationRibbons.Validation( Translate );
 
-var checks = new RibbonContributions( [],
-    [ .. validation.Sections.Reverse(), .. epub.Sections.Reverse() ],
+// #647 and #239 (8891740c, 7aa8e154). Interleave Proofing and View with the two
+// checking pages. Order and language are independent of registration order.
+var proofing = ProofingRibbon.Create( Translate );
+
+var view = ViewRibbon.Create( Translate );
+
+WorkspaceRibbon[] reversed = [ view, validation, proofing, epub ];
+
+var sharedTools = new RibbonContributions( [],
+    reversed.SelectMany( ribbon => ribbon.Sections.Reverse() ),
     InvalidRegistration,
-    [ validation.Page, epub.Page ] );
+    reversed.Select( ribbon => ribbon.Page ) );
 
 locale = "sr";
 
-Check( checks.Pages.Select( page => ( page.Order, page.Title() ) ).SequenceEqual( [ ( 60, "sr/EPUB" ), ( 90, "sr/Validation" ) ] ),
-    "Shared checking pages resolve their headings in the current language" );
+Check( sharedTools.Pages.Select( page => ( page.Order, page.Title() ) ).SequenceEqual(
+    [ ( 60, "sr/EPUB" ), ( 70, "sr/Review" ), ( 90, "sr/Validation" ), ( 110, "sr/View" ) ] ),
+    "Shared checking and review pages resolve their headings in the current language and retain their header positions" );
 
-var sourceGroups = checks.Sections( StudioRibbonTab.Epub ).Select( section => section.Create() ).ToArray();
+var sourceGroups = sharedTools.Sections( StudioRibbonTab.Epub ).Select( section => section.Create() ).ToArray();
 
-var checkingGroups = checks.Sections( StudioRibbonTab.Validation ).Select( section => section.Create() ).ToArray();
+var checkingGroups = sharedTools.Sections( StudioRibbonTab.Validation ).Select( section => section.Create() ).ToArray();
 
 Check( sourceGroups.Select( group => group.Priority ).SequenceEqual( [ 1, 0, 1, 1, 0 ] )
     && checkingGroups.Select( group => group.Priority ).SequenceEqual( [ 0, 0, 1 ] ),
@@ -261,6 +271,44 @@ Check( checkingGroups[ 0 ].Items.Last() is RibbonColumn
     Items: [ RibbonControl<PrintRibbonPlacement> { Placement: { Command: "print-preflight", Size: PrintRibbonSize.Small } } ]
 },
     "Print preflight retains its live availability and full title through the print placement" );
+
+var reviewTools = sharedTools.Sections( StudioRibbonTab.Proofing ).Select( section => section.Create() ).ToArray();
+
+var viewTools = sharedTools.Sections( StudioRibbonTab.View ).Select( section => section.Create() ).ToArray();
+
+Check( reviewTools.Select( group => group.Priority ).SequenceEqual( [ 0, 1, 1, 0, 2, 0 ] )
+    && viewTools.Select( group => group.Priority ).SequenceEqual( [ 0, 1, 1, 0 ] ),
+    "Proofing keeps text cleanup lower priority than the dictionary and issue groups" );
+
+// #653 (763ea6c1). The host projects installed dictionaries each time the group is built.
+Check( reviewTools[ 3 ].Items.Single() is RibbonColumn
+{
+    Items: [ _, RibbonRow { Items: [ RibbonControl<ProofingRibbonField> { Placement: ProofingRibbonField.Dictionaries }, _ ] } ]
+},
+    "The proofing dictionary menu still accepts installed lookup commands" );
+
+// #647 (3e8a4855) and #239. The two panel rows and the More menu toggle the same
+// eight targets. Only the Search and Source captions differ in the menu.
+var panelItems = viewTools.Last().Items;
+
+var rows = ( ( RibbonColumn ) panelItems[ 0 ] ).Items.Cast<RibbonRow>().ToArray();
+
+var icons = rows.SelectMany( row => row.Items ).Cast<RibbonButton>().ToArray();
+
+var panelChoices = ( ( RibbonChoiceMenu ) panelItems[ 1 ] ).Choices;
+
+Check( rows is [ { Items.Length: 4 }, { Items.Length: 4 } ] && icons.Select( button => button.Id ).SequenceEqual(
+    [ "toggle-panel:book", "toggle-panel:styles", "toggle-panel:issues", "toggle-panel:bookmarks",
+        "toggle-panel:find", "toggle-panel:source", "toggle-panel:dictionaries", "toggle-panel:history" ] ),
+    "View keeps two rows of four panel shortcuts in their original order" );
+
+Check( panelChoices.Take( icons.Length ).Select( choice => choice.Id ).SequenceEqual( icons.Select( button => button.Id ) )
+    && panelChoices.Skip( icons.Length ).Select( choice => choice.Id ).SequenceEqual( [ "tool-docking", "auto-panels", "focus-source-divider", "balance-source-columns" ] ),
+    "The More menu follows the shortcuts with the four layout actions" );
+
+Check( icons[ 4 ].Label == "sr/RibbonSearchPanel" && panelChoices[ 4 ].Label == "sr/RibbonSearch"
+    && icons[ 5 ].Label == "sr/RibbonSourceEditor" && panelChoices[ 5 ].Label == "sr/Source",
+    "Short menu captions preserve the longer accessible names of the Search and Source buttons" );
 
 // #667 moves the #647 registry cases from bf8cd0d6 and 94b02abd here. Only populated
 // contexts appear. The same group ID is valid on two tabs and no factory runs during registration.
