@@ -856,6 +856,9 @@
   <data name="SearchProblemsHelp" xml:space="preserve">
     <value>Филтрирајте табелу по тексту налаза, правилу, озбиљности, категорији, статусу или месту у извору.</value>
   </data>
+  <data name="FindNotIncluded" xml:space="preserve">
+    <value>Ово издање не укључује претрагу.</value>
+  </data>
   <data name="Find" xml:space="preserve">
     <value>Пронађи</value>
   </data>
@@ -3239,6 +3242,9 @@ ID: {1}
   </data>
   <data name="UndoDraftHistoryHelp" xml:space="preserve">
     <value>опозива измену нацрта активног ресурса · једна историја заједничка за Код и Дизајн.</value>
+  </data>
+  <data name="NoReplacementToUndo" xml:space="preserve">
+    <value>У овом приказу нема замене коју можете да поништите.</value>
   </data>
   <data name="UndoReplacement" xml:space="preserve">
     <value>Поништи замену</value>

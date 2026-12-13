@@ -1437,6 +1437,25 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Find panel commands (#646, #159)
+
+Navigation registers eight exact IDs as one group on the shared router.
+They cover panel focus, running a search, stepping in either direction,
+opening the selected result, both replacement previews and batch Undo.
+The panel and the F3 gesture use those same IDs. They remain panel
+actions with their existing shortcut scope.
+
+The router resolves the current view on each invocation. Without the
+participant it reports a localized missing-feature reason. Batch Undo
+also requires an inverse in that view. Only a successful Undo refreshes
+the editor. The button and direct execution use the same decision.
+Navigation cannot claim proofing's separate `replace-all-proof` command.
+
+Against `4f142518`, the two host files change from 4,029 to 3,970 syntax
+tokens and 550 to 551 code lines. Including the new command group the
+totals become 4,356 tokens and 597 code lines. The 95th percentile stays
+at 22 tokens per line. Only Navigation changes package version.
+
 ### Compare command ownership (#646, #433)
 
 The Compare package declares `reference-original` and `reference-pdf` and

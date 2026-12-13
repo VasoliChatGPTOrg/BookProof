@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Vipl.BookProof.Navigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Search;
@@ -100,9 +101,9 @@ internal sealed class FindPanel : ToolPanel
         } );
         _optionsButton.Click += ( _, _ ) => menu.Open( _optionsButton );
         Describe( _optionsButton, UiText.FindOptions, UiText.Format( UiText.FindOptionsHelp, SourceSearch.RegexTimeout.TotalMilliseconds ) );
-        _previous = icon( "find-previous", UiText.PreviousResult, "previous" );
-        _next = icon( "find-next", UiText.NextResult, "next" );
-        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( "find-run", UiText.Find, "search" ), _previous, _next ) );
+        _previous = icon( FindCommands.Previous, UiText.PreviousResult, "previous" );
+        _next = icon( FindCommands.Next, UiText.NextResult, "next" );
+        Children.Add( Wrap( _query, _scope, _representation, _optionsButton, command( FindCommands.Run, UiText.Find, "search" ), _previous, _next ) );
         _status = Named( "StudioFindStatus", new TextBlock
         {
             Text = UiText.SelectASearchTargetAndEnterText,
@@ -116,13 +117,13 @@ internal sealed class FindPanel : ToolPanel
         } );
         AutomationProperties.SetName( Results, UiText.FindResults );
         Place( this, Results, 2 );
-        var undo = command( "undo-replacement", UiText.UndoReplacement, "undo" );
+        var undo = command( FindCommands.Undo, UiText.UndoReplacement, "undo" );
         undo.IsEnabled = false;
         _replacementTools = Named( "StudioReplacementTools",
             new Expander
             {
                 Header = UiText.ReplacementTools,
-                Content = Wrap( _replacement, command( "replace", UiText.PreviewReplace, "replace" ), command( "replace-all", UiText.PreviewReplaceAll, null ), undo )
+                Content = Wrap( _replacement, command( FindCommands.Replace, UiText.PreviewReplace, "replace" ), command( FindCommands.ReplaceAll, UiText.PreviewReplaceAll, null ), undo )
             } );
         Place( this, _replacementTools, 3 );
     }
@@ -147,7 +148,7 @@ internal sealed class FindPanel : ToolPanel
         {
             if ( !_settingResults.Suppressed )
             {
-                execute( "find-selected" );
+                execute( FindCommands.Selected );
             }
         };
         _query.KeyDown += ( _, e ) =>
@@ -155,7 +156,7 @@ internal sealed class FindPanel : ToolPanel
             if ( e.Key != Key.Enter )
                 return;
             e.Handled = true;
-            execute( "find-next" );
+            execute( FindCommands.Next );
         };
     }
 

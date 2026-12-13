@@ -147,11 +147,12 @@ DYNAMIC_KEY_RULES = {
 class SerbianCatalogTests(unittest.TestCase):
     def test_book_search_resolves_targets_and_skipped_sources_in_the_host(self):
         # #647, #223 and #477 (0a615f82). Nested draft refusals and localized book sides must remain discoverable.
+        # #646 and #648 (4f142518). An absent feature and a view without a replacement need distinct refusals.
         keys = book_search_keys()
         self.assertEqual({'CurrentDocumentSelectAnOriginalRevisionBookSourceFirst', 'FindCurrentDocumentTarget',
                           'SearchLoadedBooks', 'RevisionEPUBOpenARevisionFirst', 'FindRevisionTarget',
                           'FindSkippedResource', 'RenderedSearchRequiresContent', 'RenderedSearchInvalidDraft',
-                          'SearchStructureDetail', 'TwoPartDetail'}, keys)
+                          'SearchStructureDetail', 'TwoPartDetail', 'FindNotIncluded', 'NoReplacementToUndo'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_problem_severity_commands_use_existing_palette_titles(self):

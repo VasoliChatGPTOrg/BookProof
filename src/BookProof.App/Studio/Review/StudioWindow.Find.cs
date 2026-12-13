@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
             if ( e.Key != Key.F3 || string.IsNullOrEmpty( _findPanel.Query ) )
                 return;
             e.Handled = true;
-            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? "find-previous" : "find-next" );
+            await ExecuteAsync( e.KeyModifiers.HasFlag( KeyModifiers.Shift ) ? FindCommands.Previous : FindCommands.Next );
         } ),
             RoutingStrategies.Tunnel,
             true );
@@ -322,10 +322,8 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
     }
 
-    private async Task UndoFindReplacementAsync()
+    private async Task RefreshAfterReplacementUndoAsync()
     {
-        if ( ActiveFind?.UndoReplacement() != true )
-            return;
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
         GlobalStatus.Text = UiText.ReplacementBatchUndoneOtherDraftsRetained;
@@ -333,26 +331,29 @@ public sealed partial class StudioWindow
 
     private void UpdateReplacementUndo()
     {
-        foreach ( var control in Commands.GetValueOrDefault( "undo-replacement" ) ?? [] )
+        if ( _actionsAttached )
         {
-            control.IsEnabled = ActiveFind?.CanUndo == true;
+            UpdateCommandAvailability( [ FindCommands.Undo ] );
         }
     }
 
     private void RegisterFindCommands()
     {
-        _commandRouter.Register( "find", () => FocusToolAsync( WorkspaceDockingState.FindPane ) );
-        _commandRouter.Register( "find-run", async () =>
+        FindCommands commands = new( () => ActiveFind, UiText.Lookup );
+        commands.Register( _commandRouter,
+            () => FocusToolAsync( WorkspaceDockingState.FindPane ),
+            RunPanelSearch,
+            MoveFindAsync,
+            NavigateFindResultAsync,
+            PreviewFindReplacementAsync,
+            RefreshAfterReplacementUndoAsync );
+        return;
+
+        Task RunPanelSearch()
         {
             QueueFind( true );
-            await FindTask;
-        } );
-        _commandRouter.Register( "find-next", () => MoveFindAsync( 1 ) );
-        _commandRouter.Register( "find-previous", () => MoveFindAsync( - 1 ) );
-        _commandRouter.Register( "find-selected", NavigateFindResultAsync );
-        _commandRouter.Register( "replace", () => PreviewFindReplacementAsync( false ) );
-        _commandRouter.Register( "replace-all", () => PreviewFindReplacementAsync( true ) );
-        _commandRouter.Register( "undo-replacement", UndoFindReplacementAsync );
+            return FindTask;
+        }
     }
 
     private string EmptyFindStatus()

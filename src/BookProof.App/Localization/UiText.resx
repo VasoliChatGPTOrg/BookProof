@@ -855,6 +855,9 @@
   <data name="SearchProblemsHelp" xml:space="preserve">
     <value>Filter the table by finding text, rule, severity, category, status, or source location.</value>
   </data>
+  <data name="FindNotIncluded" xml:space="preserve">
+    <value>This edition does not include Find.</value>
+  </data>
   <data name="Find" xml:space="preserve">
     <value>Find</value>
   </data>
@@ -3238,6 +3241,9 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UndoDraftHistoryHelp" xml:space="preserve">
     <value>undo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="NoReplacementToUndo" xml:space="preserve">
+    <value>There is no replacement to undo in this view.</value>
   </data>
   <data name="UndoReplacement" xml:space="preserve">
     <value>Undo replacement</value>
