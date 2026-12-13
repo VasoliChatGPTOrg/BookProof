@@ -551,8 +551,11 @@ internal sealed partial class GuiSuite
                 WaitForUi( () => gate.Entered.IsSet );
                 Check( !validation.IsCompleted && studio.CommandUnavailable( "validation-cancel" ) is null && studio.Commands[ "validation-cancel" ].All( control => control.IsEnabled ),
                     "Cancel is not available while validation runs" );
+                // #646 and #470 (914ca121). Interrupt the running check without replacing the router's pending command.
+                var pending = studio.CommandTask;
                 epubCancel.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
                 WaitForUi( () => studio.GlobalStatus.Text == UiText.ValidationCanceled );
+                Check( ReferenceEquals( studio.CommandTask, pending ) );
                 Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
                     && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
                 Check( counter.Text == UiText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),

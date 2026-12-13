@@ -35,6 +35,71 @@ internal sealed partial class FindingsSuite
     private static CommandRegistry<FilterDeclaration> NavigationRouter() => new( () => null,
         () => [ .. ProblemNavigationCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
 
+    private static CommandRegistry<FilterDeclaration> RunRouter() => new( () => null,
+        () => [ .. ValidationRunCommands.Definitions.Select( command => new FilterDeclaration( command.Id ) ) ] );
+
+    private static async Task ValidationRunControls()
+    {
+        Check( ValidationRunCommands.Definitions is [
+            ( "validation-epubcheck", "RunEpubCheck", "reviewed" ),
+            ( "validation-cancel", "CancelRunningValidation", "close" )
+        ] );
+        var router = RunRouter();
+        var running = false;
+        var cancelled = 0;
+        var language = "first";
+        var ids = ValidationRunCommands.Register( router, () => running, Cancel, key => $"{language} {key}" );
+        Check( ids.SequenceEqual( [ "validation-epubcheck", "validation-cancel" ] ) );
+        Check( !router.HasHandler( "validation-cancel-all" ) && !router.HasHandler( "validation-epubcheck-extra" ) );
+        Check( await router.ExecuteAsync( ids[ 0 ] ) == "first EpubCheckUnavailable" );
+        Check( await router.ExecuteAsync( ids[ 1 ] ) == "first NoValidationRunning" && cancelled == 0 );
+
+        language = "second";
+        running = true;
+        Check( router.Unavailable( ids[ 0 ] ) == "second EpubCheckUnavailable" && router.Unavailable( ids[ 1 ] ) is null );
+        Check( await router.ExecuteAsync( ids[ 1 ] ) is null && cancelled == 1 );
+        Check( await router.ExecuteAsync( ids[ 1 ] ) == "second NoValidationRunning" && cancelled == 1 );
+        return;
+
+        void Cancel()
+        {
+            running = false;
+            cancelled ++;
+        }
+    }
+
+    private static async Task SuppliedEpubCheck()
+    {
+        var available = RunRouter();
+        var absent = RunRouter();
+        var finished = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        var calls = 0;
+        ValidationRunCommands.Register( absent, () => false, () => calls --, key => key );
+        ValidationRunCommands.Register( available, () => false, () => calls --, key => key, RunAsync );
+        var checking = available.ExecuteAsync( ValidationRunCommands.EpubCheck );
+        Check( calls == 1 && !checking.IsCompleted && available.CurrentId == ValidationRunCommands.EpubCheck );
+        Check( await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) == "EpubCheckUnavailable" );
+        finished.SetResult();
+        Check( await checking is null && calls == 1 && !available.IsExecuting );
+        return;
+
+        Task RunAsync()
+        {
+            calls ++;
+            return finished.Task;
+        }
+    }
+
+    private static async Task ValidationRunCollision()
+    {
+        var router = RunRouter();
+        var original = 0;
+        router.Register( ValidationRunCommands.CancelValidation, () => original ++ );
+        Check( Throws<InvalidOperationException>( () => ValidationRunCommands.Register( router, () => true, () => original --, key => key ) ) );
+        Check( !router.HasHandler( ValidationRunCommands.EpubCheck ) );
+        Check( await router.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && original == 1 );
+    }
+
     private static async Task NavigationCommands()
     {
         Check( ProblemNavigationCommands.Definitions is [

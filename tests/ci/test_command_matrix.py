@@ -53,6 +53,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
                              ('BookProof.Findings/Navigation/ProblemNavigationCommands', '('),
+                             ('BookProof.Findings/Navigation/ValidationRunCommands', '('),
                              ('BookProof.Findings/ProblemFilterCommands', '(')):
             source = (ROOT / 'src' / (owner + '.cs')).read_text(encoding='utf-8')
             # #646 and #470. The filter owner contributes both severity and category rows.
@@ -117,6 +118,30 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
                 self.assertEqual(expected, command_matrix.bound_problem_navigation(edited))
+
+    def test_validation_run_controls_require_exact_bindings_on_the_active_ribbon(self):
+        # #646, #470 and #632 (914ca121). A placement or a cancellation shortcut alone cannot provide the handler.
+        ids = [row['id'] for row in self.rows]
+        start = ids.index('validation-epubcheck')
+        self.assertEqual(['problem-category-original-audit', 'validation-epubcheck', 'validation-cancel', 'replace-resource'],
+                         ids[start - 1:start + 3])
+        owner, ribbon = command_matrix.VALIDATION_RUNS, command_matrix.FILTER_RIBBON
+        startup, panel = command_matrix.PROBLEM_STARTUP, command_matrix.PROBLEM_PANEL
+        for row in self.rows[start:start + 2]:
+            self.assertEqual('Validation', row['category'])
+            self.assertEqual(['src/BookProof.Findings/Navigation/ValidationRunCommands.cs'], row['handlers'])
+            self.assertIn('src/BookProof.Ribbon/ValidationRibbons.cs', row['placements'])
+            self.assertIn('tests/BookProof.Findings.Tests/FindingsSuite.Commands.cs', row['tests'])
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, ribbon, panel, startup)}
+        for path, old, new, expected in (
+                (startup, 'RegisterContentGroup( RegisterProblemNavigation', 'RegisterContentGroup( Other', set()),
+                (panel, 'RegisterValidationRibbonCommands();', '// RegisterValidationRibbonCommands();', set()),
+                (ribbon, 'ValidationRunCommands.Register( _commandRouter,', 'ValidationRunCommands.Register( other,', set()),
+                (owner, 'router.Register( EpubCheck,', 'router.RegisterPrefix( EpubCheck,', {'ValidationRunCommands.CancelValidation'}),
+                (owner, 'router.Register( CancelValidation,', '// router.Register( CancelValidation,', {'ValidationRunCommands.EpubCheck'})):
+            with self.subTest(change=old):
+                edited = {**sources, path: sources[path].replace(old, new)}
+                self.assertEqual(expected, command_matrix.bound_validation_runs(edited))
 
     def test_problem_filters_require_the_shared_router_and_each_complete_id_column(self):
         # #646, #470 and #632 (e271000b, 0615b97b). Menu choices and partial lists cannot supply handlers.

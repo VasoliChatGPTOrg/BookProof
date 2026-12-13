@@ -3,6 +3,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -300,7 +301,7 @@ public sealed partial class StudioWindow
 
                 return;
             // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
-            case CancelValidationCommand:
+            case ValidationRunCommands.CancelValidation when CommandExecuting:
                 if ( !CommandRefused( id ) )
                 {
                     CancelValidation();

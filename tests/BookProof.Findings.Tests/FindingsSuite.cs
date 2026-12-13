@@ -394,6 +394,13 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         // #646 and #470: preserve every stable ID and its target family, including the distinct reset command.
         await Test( "Validation commands map exactly to the selectable problem families in order", CategoryCommands );
         await FilterCommandChecks();
+        // #646 and #470 (914ca121). Keep both placements on one live cancellation rule,
+        // and never use the built-in validator to claim a successful EPUBCheck.
+        await Test( "Validation run controls reject an absent EPUBCheck and cancel only an active check", ValidationRunControls );
+        // #646 and #470. A supplied provider owns the asynchronous result and only its own workspace.
+        await Test( "EPUBCheck waits for the bound provider without affecting an independent workspace", SuppliedEpubCheck );
+        // #646 and #632 (3b1c0de4). An existing cancel binding must roll back the provider command too.
+        await Test( "A validation command collision preserves the prior handler and removes the partial group", ValidationRunCollision );
         // #646 and #470 (ad637116, 2de9b417). A newer publication cannot authorize the previous run's rows.
         await Test( "Previous and Next follow the displayed check and refuse replaced runs before selection changes", NavigationCommands );
         // #646 and #632 (3b1c0de4). Neither direction may leak into another registration on collision.

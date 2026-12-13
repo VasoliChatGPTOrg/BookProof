@@ -1557,6 +1557,27 @@ Studio supplies the current language, preserves reading positions,
 reconciles focus and refreshes the panes. Toggling a pane preserves the
 attached sources and their alignment.
 
+### Validation run controls (#646, #470)
+
+Findings registers EPUBCheck and Cancel together on the shared command
+router. The module owns their IDs, title keys, icons and availability.
+Cancel checks the live validation activity at invocation. The window
+can interrupt a running command without replacing its pending task.
+When idle, it uses normal dispatch. The desktop supplies no EPUBCheck
+provider, so that command still gives the localized backend refusal.
+A host with a provider awaits its own asynchronous check.
+
+The matrix follows registration from Review through the Problems panel
+to the validation ribbon and requires exact bindings. The two controls
+retain their previous palette positions. Removing the startup call,
+using another router or replacing an exact binding with a prefix loses
+the corresponding coverage.
+
+Against `32fa4a4e`, the three desktop files go from 8,870 syntax tokens
+and 822 code lines to 8,834 and 814. Including the new group, the totals
+are 9,037 tokens and 835 code lines. The 95th percentile changes from 23
+to 25 tokens per line. Only Findings changes package version.
+
 ### Validation filter commands (#646, #470)
 
 Findings registers the four severity choices and eight category choices

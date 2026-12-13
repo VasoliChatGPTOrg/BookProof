@@ -1,11 +1,10 @@
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string EpubCheckCommand = "validation-epubcheck";
-    private const string CancelValidationCommand = "validation-cancel";
     private const string FamilyCountSeparator = " · ";
 
     /// <summary>The validation state of the committed revision as the Validation ribbon counts it.</summary>
@@ -37,9 +36,7 @@ public sealed partial class StudioWindow
     private void RegisterValidationRibbonCommands()
     {
         ProblemFilterCommands.Register( _commandRouter, _problems, RevisionUnavailable );
-        // EPUBCheck is a separate validator that this build does not include; the command says so instead of passing a book.
-        _commandRouter.Register( EpubCheckCommand, () => GlobalStatus.Text = UiText.EpubCheckUnavailable, () => UiText.EpubCheckUnavailable );
-        _commandRouter.Register( CancelValidationCommand, CancelValidation, () => Work.IsRunning( WorkKind.Validating ) ? null : UiText.NoValidationRunning );
+        ValidationRunCommands.Register( _commandRouter, () => Work.IsRunning( WorkKind.Validating ), CancelValidation, UiText.Lookup );
         Work.Changed += ShowValidationCancelAvailability;
     }
 
@@ -55,13 +52,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.ValidationCanceled;
     }
 
-    private void ShowValidationCancelAvailability()
-    {
-        foreach ( var control in Commands.GetValueOrDefault( CancelValidationCommand ) ?? [] )
-        {
-            control.IsEnabled = CommandUnavailable( CancelValidationCommand ) is null;
-        }
-    }
+    private void ShowValidationCancelAvailability() => UpdateCommandAvailability( [ ValidationRunCommands.CancelValidation ] );
 
     /// <summary>
     /// Counts the findings of the registry's validation result by rule family, with the stale state of the severity counter,

@@ -123,6 +123,11 @@ def automation_keys():
     return module_command_keys('BookProof.Automation/AutomationCommands.cs')
 
 
+def validation_run_keys():
+    """#646 and #470. Both run controls resolve titles and current availability through the host."""
+    return module_command_keys('BookProof.Findings/Navigation/ValidationRunCommands.cs')
+
+
 def severity_keys():
     """#646, #470 and #477. Severity titles are looked up while composing the command palette."""
     source = (ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs').read_text(encoding='utf-8')
@@ -140,7 +145,7 @@ def book_search_keys():
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
-               reference_source_keys, automation_keys, severity_keys, book_search_keys),
+               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys),
 }
 
 
@@ -153,6 +158,12 @@ class SerbianCatalogTests(unittest.TestCase):
                           'SearchLoadedBooks', 'RevisionEPUBOpenARevisionFirst', 'FindRevisionTarget',
                           'FindSkippedResource', 'RenderedSearchRequiresContent', 'RenderedSearchInvalidDraft',
                           'SearchStructureDetail', 'TwoPartDetail', 'FindNotIncluded', 'NoReplacementToUndo'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_validation_run_controls_resolve_titles_and_refusals_from_the_host(self):
+        # #646, #470 and #477 (914ca121). Include the distinct long EPUBCheck title and the idle cancel reason.
+        keys = validation_run_keys()
+        self.assertEqual({'RunEpubCheck', 'CancelRunningValidation', 'EpubCheckUnavailable', 'NoValidationRunning'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_problem_severity_commands_use_existing_palette_titles(self):

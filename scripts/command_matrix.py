@@ -39,6 +39,7 @@ CATEGORY_MENU = ROOT / 'src/BookProof.App/Commands/ValidationCategoryMenu.cs'
 FILTER_COMMANDS = ROOT / 'src/BookProof.Findings/ProblemFilterCommands.cs'
 FILTER_RIBBON = ROOT / 'src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs'
 PROBLEM_NAVIGATION = ROOT / 'src/BookProof.Findings/Navigation/ProblemNavigationCommands.cs'
+VALIDATION_RUNS = PROBLEM_NAVIGATION.with_name('ValidationRunCommands.cs')
 PROBLEM_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Problems.cs'
 PROBLEM_STARTUP = PROBLEM_PANEL.with_name('StudioWindow.Review.cs')
 PROBLEM_GROUP = '_commandRouter.RegisterContentGroup( RegisterProblemNavigation );'
@@ -47,6 +48,8 @@ PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command 
 SEVERITY_IDS = 'ProblemFilterCommands.Severities'
 SEVERITY_PROJECTION = ('.. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( '
                        'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
+RUN_PROJECTION = ('.. ValidationRunCommands.Definitions.Select( command => new CommandDefinition( '
+                  'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
 FILTER_BINDING = re.compile(
     r'^\s*foreach \( var (\w+) in (Severities|ValidationCategoryCommands\.Commands) \)\s*\{\s*'
     r'router\.Register\( \1\.Id,', re.MULTILINE)
@@ -175,14 +178,24 @@ def bound_problem_navigation(sources):
     return exact_module_bindings(PROBLEM_NAVIGATION, sources)
 
 
+def validation_registration(sources):
+    """The Review startup subscribes the Problems panel, which also binds the validation ribbon."""
+    for path, step in ((PROBLEM_STARTUP, PROBLEM_GROUP), (PROBLEM_PANEL, 'RegisterValidationRibbonCommands();')):
+        if not re.search(r'^\s*' + re.escape(step), without_comments(sources[path]), re.MULTILINE):
+            return ''
+    return without_comments(sources[FILTER_RIBBON])
+
+
+def bound_validation_runs(sources):
+    """Only the run controls bound to the desktop router can supply their exact command IDs."""
+    if not re.search(r'^\s*ValidationRunCommands\.Register\( _commandRouter,', validation_registration(sources), re.MULTILINE):
+        return set()
+    return exact_module_bindings(VALIDATION_RUNS, sources)
+
+
 def bound_filter_commands(sources):
     """Only complete loops on the shared Problems router prove handler coverage."""
-    steps = (PROBLEM_GROUP, 'RegisterValidationRibbonCommands();')
-    for step in steps:
-        if not any(re.search(r'^\s*' + re.escape(step), without_comments(code), re.MULTILINE)
-                   for path, code in sources.items() if path.name.startswith('StudioWindow.') and step in code):
-            return set()
-    ribbon = without_comments(sources[FILTER_RIBBON])
+    ribbon = validation_registration(sources)
     if not re.search(r'^\s*ProblemFilterCommands\.Register\( _commandRouter, _problems, RevisionUnavailable \);', ribbon, re.MULTILINE):
         return set()
     groups = {'Severities': SEVERITY_IDS, 'ValidationCategoryCommands.Commands': CATEGORY_IDS}
@@ -226,6 +239,7 @@ def projected_commands():
         PROBLEM_PROJECTION: ('ProblemNavigationCommands.Definitions', projection(PROBLEM_PROJECTION, portable_commands(PROBLEM_NAVIGATION))),
         SEVERITY_PROJECTION: (SEVERITY_IDS, projection(SEVERITY_PROJECTION, severities)),
         '.. ValidationCategoryMenu.Definitions(),': (CATEGORY_IDS, projection(menu, filters)),
+        RUN_PROJECTION: ('ValidationRunCommands.Definitions', projection(RUN_PROJECTION, portable_commands(VALIDATION_RUNS))),
     }
 
 
@@ -401,6 +415,8 @@ def rows():
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if commands := bound_problem_navigation(sources):
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
+    if commands := bound_validation_runs(sources):
+        registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):
         registrations.setdefault(FILTER_COMMANDS, set()).update(groups)
     if workspace_registered(sources):
