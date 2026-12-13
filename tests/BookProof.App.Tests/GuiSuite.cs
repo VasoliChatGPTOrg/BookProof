@@ -280,6 +280,7 @@ internal sealed partial class GuiSuite : IDisposable
         SourceCoordinatesChecks();
         RetiredCoordinateChecks();
         ReferenceLocatorChecks();
+        ReferenceLocatorExportPicker();
         ReferenceLocatorExportSnapshot();
         EditionComparisonChecks();
         StaleEditionComparison();

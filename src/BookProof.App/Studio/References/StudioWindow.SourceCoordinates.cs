@@ -27,13 +27,16 @@ public sealed partial class StudioWindow
         var message = await workbench.ShowAsync( id,
             () => _closed ? null : Session,
             page => SetLivePdfPageAsync( page, false ),
-            ( place, current ) => RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, place.Path )
-            {
-                SourceOffset = place.Offset
-            }, place.Length, current ) );
+            RevealReferenceRangeAsync );
         if ( message is not null )
         {
             GlobalStatus.Text = message;
         }
     }
+
+    private Task<bool> RevealReferenceRangeAsync( ( string Path, int Offset, int Length ) place, Func<bool> current ) =>
+        RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, place.Path )
+        {
+            SourceOffset = place.Offset
+        }, place.Length, current );
 }

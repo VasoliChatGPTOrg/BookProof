@@ -11,6 +11,8 @@ internal sealed partial class ReferenceSuite
         await Test( "Defining a scan scheme is undoable and a missing text layer never creates a second edit", DefineScanScheme );
         await Test( "A retired scan view stops between opening a page and revealing its text", RetiredCoordinateNavigation );
         await Test( "A coordinate removed while opening Code can no longer select text", ChangedCoordinateSelection );
+        await Test( "A locator export requires the same session and drafts after choosing a file", PendingLocatorExport );
+        await Test( "A locator no longer selects text after its marker changes while opening the editor", PendingLocatorSelection );
         await Test( "A backwards selection copies its canonical quotation once and a changed source cannot be quoted", CopySelectedQuotation );
         await Test( "The same Bekker label finds both editions once and names each source in Serbian", CompareSelectedEditions );
     }
@@ -77,6 +79,74 @@ internal sealed partial class ReferenceSuite
         } );
         Check( message == ReferenceUiText.SourceCoordinatesContextChanged );
         Check( !session.Project.References.Coordinates.Contains( target ) );
+    }
+
+    // #608 and #659 (9db97e3e, 367149f9). Applying drafts belongs to the actual export.
+    // Picking its path cannot silently adopt a newer draft or a new view of the same book.
+    private static async Task PendingLocatorExport()
+    {
+        var ( session, _, _ ) = await CoordinateNavigation();
+        var active = session;
+        ReferenceLocatorRequest request = new( session, () => active );
+        ReferenceLocatorChoice choice = new( ExportScheme: KantA.Id, PageList: true );
+        List<( string Path, string Scheme, bool Pages )> writes = [];
+        Check( await Pick( () => null ) is null );
+        Check( await Pick( () => "first.epub" ) is null );
+        Check( writes.Single() == ( "first.epub", KantA.Id, true ) );
+
+        var retired = await Pick( () =>
+        {
+            active = new( session.Project );
+            return "retired.epub";
+        } );
+        Check( retired is null && writes.Count == 1 );
+
+        active = session;
+        var changed = await Pick( () =>
+        {
+            var buffer = session.Open( BookSide.Revision, LocatorChapterOne );
+            session.UpdateDraft( buffer, buffer.Draft + " " );
+            return "changed.epub";
+        } );
+        Check( changed == ReferenceUiText.ReferenceLocatorsContextChanged && writes.Count == 1 );
+        return;
+
+        Task<string?> Pick( Func<string?> destination ) => request.ApplyAsync( choice,
+            ( _, _ ) => throw new InvalidOperationException(),
+            book =>
+        {
+            Check( ReferenceEquals( book, session.Project.After ) );
+            return Task.FromResult( destination() );
+        },
+            ( path, scheme, pages ) =>
+        {
+            writes.Add( ( path, scheme, pages ) );
+            return Task.CompletedTask;
+        } );
+    }
+
+    // #608 and #659 (9db97e3e, db64c4db). An editor can reopen asynchronously just like
+    // a scan page. Check ownership immediately before selecting and before reporting success.
+    private static async Task PendingLocatorSelection()
+    {
+        var ( session, _, target ) = await CoordinateNavigation();
+        var library = session.Project.References;
+        ReferenceLocatorRequest request = new( session, () => session );
+        ReferenceLocatorChoice choice = new( new( 0, LocatorChapterOne, 11 ), new( 0, LocatorChapterOne, 19 ), "A19" );
+        var status = await request.ApplyAsync( choice,
+            ( place, current ) =>
+        {
+            Check( current() && place == ( LocatorChapterOne, 11, 8 ) );
+            session.ChangeReferences( library, library with
+            {
+                Coordinates = library.Coordinates.Remove( target )
+            } );
+            Check( !current() );
+            return Task.FromResult( true );
+        },
+            _ => throw new InvalidOperationException(),
+            ( _, _, _ ) => throw new InvalidOperationException() );
+        Check( status == ReferenceUiText.ReferenceLocatorsContextChanged );
     }
 
     // #659, #607. The same session owns the undo history with or without the Studio dialog.

@@ -67,6 +67,41 @@ internal sealed partial class GuiSuite
         return offered ?? throw new InvalidOperationException( $"The {command} command offered no workbench" );
     }
 
+    // #608 and #659 (9db97e3e, 367149f9). A marker removed before the destination is chosen
+    // invalidates the requested export. A fresh choice can export the updated edition.
+    private void ReferenceLocatorExportPicker() => Test( "Reference locator export refuses a changed library in the save picker",
+        () =>
+        {
+            var studio = OpenLocatorRevision();
+            var session = studio.Session;
+            var library = session.Project.References;
+            var path = Path.Combine( TempDirectory, "locator-picker.epub" );
+            var updated = library with
+            {
+                Coordinates = library.Coordinates.RemoveAt( 0 )
+            };
+            studio.Files.SavePath = ( _, _ ) =>
+            {
+                session.ChangeReferences( library, updated );
+                return Task.FromResult<string?>( path );
+            };
+
+            OfferedLocators( studio, Export );
+            Check( ReferenceEquals( updated, session.Project.References ) );
+            Check( !File.Exists( path ), "A pending export wrote a different set of markers" );
+            Check( studio.GlobalStatus.Text == ReferenceUiText.ReferenceLocatorsContextChanged );
+
+            studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
+            OfferedLocators( studio, Export );
+            var reading = Book.LoadAsync( path );
+            Pump( reading );
+            Check( ReferenceExport.Read( reading.GetAwaiter().GetResult() ).Length == 1 );
+            studio.CloseTestSession();
+            return;
+
+            static ReferenceLocatorChoice Export( ReferenceLocatorWorkbench _ ) => new( ExportScheme: LocatorKantA.Id, PageList: true );
+        } );
+
     // #608, #659 and UI-09: a reference export must not overwrite the shared snapshot warning with
     // marker counts when a later edit arrives before the write reports completion.
     private void ReferenceLocatorExportSnapshot() => Test( "Reference locator export keeps the newer draft warning and the original copy",

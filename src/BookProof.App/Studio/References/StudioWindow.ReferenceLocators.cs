@@ -20,11 +20,7 @@ public sealed partial class StudioWindow
     private async Task ShowReferenceLocatorsAsync()
     {
         var session = Session;
-        if ( session.Project.After is not { } book )
-            return;
-
-        var library = session.Project.References;
-        var version = session.ChangeVersion;
+        ReferenceLocatorRequest request = new( session, () => _closed ? null : Session );
         ReferenceSelection? selection = null;
         if ( ActiveBuffer is { Side: BookSide.Revision } buffer && ContentSelectionUnavailable() is null )
         {
@@ -32,12 +28,11 @@ public sealed partial class StudioWindow
             selection = new( buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
         }
 
-        ReferenceLocatorWorkbench workbench = new( book, library, selection, text => ClipboardService.WriteTextAsync( this, text ) )
-        {
-            ShowStatus = ReferenceStatusVisible
-        };
+        var workbench = request.Open( selection, text => ClipboardService.WriteTextAsync( this, text ), ReferenceStatusVisible );
+        if ( workbench is null )
+            return;
         var choice = await _runtime.ReferenceDialogs.ReferenceLocatorsAsync( this, workbench );
-        if ( _closed )
+        if ( _closed || !ReferenceEquals( session, Session ) )
             return;
         if ( workbench.ShowStatus != ReferenceStatusVisible )
         {
@@ -45,53 +40,20 @@ public sealed partial class StudioWindow
             QueuePositionStatus();
         }
 
-        if ( choice is null )
-            return;
-        if ( !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !ReferenceEquals( library, session.Project.References ) ||
-            version != session.ChangeVersion )
+        var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );
+        if ( message is not null )
         {
-            GlobalStatus.Text = ReferenceUiText.ReferenceLocatorsContextChanged;
-            return;
-        }
-
-        if ( choice.ExportScheme is { } scheme )
-        {
-            await ExportReferencesAsync( book, scheme, choice.PageList );
-            return;
-        }
-
-        if ( choice.Start is not { } start )
-            return;
-        if ( session.FindBuffer( BookSide.Revision, start.Path ) is { Modified: true } )
-        {
-            GlobalStatus.Text = ReferenceUiText.ReferenceLocatorsContextChanged;
-            return;
-        }
-
-        var length = choice.End is { } end && end.Path == start.Path ? end.Offset - start.Offset : 0;
-        if ( await RevealSourceRangeAsync( new DocumentLocation( BookSide.Revision, start.Path )
-        {
-            SourceOffset = start.Offset
-        }, length ) )
-        {
-            GlobalStatus.Text = UiText.Format( ReferenceUiText.ReferenceLocatorShown, choice.Label ?? "", start.Path );
+            GlobalStatus.Text = message;
         }
     }
 
-    private async Task ExportReferencesAsync( Book book, string scheme, bool pageList )
+    private Task<string?> ChooseReferenceExportPathAsync( Book book )
     {
-        if ( OperatingSystem.IsBrowser() )
-        {
-            GlobalStatus.Text = ReferenceUiText.ReferenceExportBrowser;
-            return;
-        }
+        if ( !OperatingSystem.IsBrowser() )
+            return SaveLivePathAsync( FilePatterns.ExportBookFileName( book.Name, State.Mode ), FilePatterns.Epub );
 
-        var session = Session;
-        var path = await SaveLivePathAsync( FilePatterns.ExportBookFileName( book.Name, State.Mode ), FilePatterns.Epub );
-        if ( path is null || !ReplacementSessionCurrent( session ) )
-            return;
-
-        await ExportReferencesToAsync( path, scheme, pageList );
+        GlobalStatus.Text = ReferenceUiText.ReferenceExportBrowser;
+        return Task.FromResult<string?>( null );
     }
 
     /// <summary>
