@@ -28,6 +28,16 @@ internal static partial class LexiconChecks
         return Task.CompletedTask;
     }
 
+    private static async Task<IReadOnlyList<string>> RunRemoval( LexicalDictionaryLibrary library, string word, string language,
+        Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>> choose )
+    {
+        List<string> statuses = [];
+        DictionaryLookupHost host = new( () => true, choose, () => throw new InvalidOperationException(), _ => throw new InvalidOperationException(), statuses.Add );
+        await DictionaryLookup.RunAsync( library, host, word, language, CancellationToken.None );
+        return statuses;
+    }
+
+    // #653 and #440 (435f5b07). Removing an unavailable source cannot discard a later language assignment.
     private static async Task StaleRemoval( string folder )
     {
         var path = Path.Combine( folder, "missing.ifo" );
@@ -46,10 +56,8 @@ internal static partial class LexiconChecks
         {
             Language = "sr"
         };
-        List<string> statuses = [];
         var requests = 0;
-        DictionaryLookupHost host = new( () => true, Choose, () => throw new InvalidOperationException(), _ => throw new InvalidOperationException(), statuses.Add );
-        await DictionaryLookup.RunAsync( library, host, "reč", "sr", CancellationToken.None );
+        var statuses = await RunRemoval( library, "reč", "sr", Choose );
         Check( requests == 2 && library.Sources.Single() == changed, "The old selection deleted the replacement source" );
         Check( statuses.Count == 1 && statuses.Single() == DictionaryUiText.DictionaryLookupSourceChanged );
         return;

@@ -594,6 +594,18 @@ the library revision. A pending read from an earlier revision must discard
 its result or failure and consult the current list again. The source list
 comparison under the preference lock still protects edits by other views.
 
+The library captures the assignments and revision together before an
+import or lookup. Within that library each cached import remembers the
+revision that installed its articles. A delayed import or an older
+dialog cannot overwrite or remove those articles after a re-import
+with identical settings. A read into an empty cache does not count as
+an import. Choices for unrelated dictionaries remain valid. The saved
+format still contains just the path and assigned language.
+
+Against `4f312f9f`, the two affected production files grow from 1,897 to
+1,972 syntax tokens and 243 to 248 code lines. The 95th percentile stays
+at 21 tokens per line. Only Lexicon changes package version.
+
 ### Bibliographic import ownership (#659)
 
 References owns the BibTeX, RIS and CSL JSON picker patterns, reads through

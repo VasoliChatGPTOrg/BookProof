@@ -145,6 +145,54 @@ internal static partial class LexiconChecks
         Check( store.Writes == 2 && library.Sources.IsEmpty && File.Exists( path ) );
     }
 
+    private static async Task Reimport( LexicalDictionaryLibrary library, string folder, string name, string word, byte[] article )
+    {
+        var path = WriteStarDict( folder, name, [ ( word, article ) ] );
+        Check( await library.AddAsync( path, "en", CancellationToken.None ) is not null );
+    }
+
+    // #653 and #440 (08b08fcf, 54cf084b). Two imports can return different articles under the same assignment.
+    private static async Task ConcurrentReimport( string folder )
+    {
+        var path = WriteStarDict( folder, "replace", [ ( "bank", [ .. "first"u8 ] ) ] );
+        var stale = await ReadDictionaryAsync( path, "en" );
+        var provider = new DelayedProvider();
+        var store = new SharedSources( new LexicalDictionarySource( path, "en" ) );
+        var library = new LexicalDictionaryLibrary( store, provider );
+        var delayed = library.AddAsync( Path.Combine( folder, ".", "replace.ifo" ), "en", CancellationToken.None );
+        Check( provider.Reads == 1 && !delayed.IsCompleted );
+        await Reimport( library, folder, "replace", "bank", [ .. "second"u8 ] );
+        provider.First.SetResult( stale );
+        Check( await delayed is null && store.Writes == 1, "The older import overwrote a newer copy of the same dictionary" );
+        var loaded = await library.LoadAsync( CancellationToken.None );
+        Check( loaded.Available.Single().Find( "bank" ) is [ { Entry.Parts: [ { Text: "second" } ] } ] );
+        Check( provider.Reads == 2 );
+    }
+
+    // #653 and #440 (2c394284, 08b08fcf). Only the reimported path loses its old dialog choices.
+    private static async Task ReplacedChoice( string folder )
+    {
+        var path = WriteStarDict( folder, "selected", [ ( "book", [ .. "old"u8 ] ) ] );
+        var other = WriteStarDict( folder, "other", [ ( "book", [ .. "other"u8 ] ) ] );
+        var store = new SharedSources( new LexicalDictionarySource( path, "en" ), new LexicalDictionarySource( other, "en" ) );
+        var library = new LexicalDictionaryLibrary( store, tag => tag );
+        var requests = 0;
+        var statuses = await RunRemoval( library, "book", "en", Choose );
+        Check( requests == 3 && store.Writes == 3 );
+        Check( statuses.Count == 2 && statuses[ 0 ] == DictionaryUiText.DictionaryLookupSourceChanged );
+        Check( library.Sources.Single().Path == path && File.Exists( other ) );
+        return;
+
+        async Task<DictionaryLookupChoice?> Choose( DictionaryLookupRequest request )
+        {
+            if ( ++ requests == 3 )
+                return null;
+            Check( requests < 3 && request.Dictionaries.Available.Length == 2, "Removing a stale selection discarded the new dictionary" );
+            await Reimport( library, folder, "selected", "book", [ .. "fresh"u8 ] );
+            return new( DictionaryLookupAction.RemoveDictionary, request.Word, request.Language, requests == 1 ? path : other );
+        }
+    }
+
     private sealed class SharedSources( params LexicalDictionarySource[] initial ) : ILexicalDictionarySourceStore
     {
         public IReadOnlyList<LexicalDictionarySource> Current { get; private set; } = initial;

@@ -603,6 +603,10 @@ internal static partial class LexiconChecks
         await Test( "A delayed dictionary load respects the latest import even with the same file and language",
             () => InLexiconFolder( LateDictionaryRead ) );
 
+        // #653 and #440 (08b08fcf). Import and removal must respect newer articles even when the saved settings match.
+        await Test( "A second import of the same path and language keeps its newer articles", () => InLexiconFolder( ConcurrentReimport ) );
+        await Test( "Dialog removal respects a reimport while allowing removal of another dictionary", () => InLexiconFolder( ReplacedChoice ) );
+
         // #653 and #440: package upgrades must keep existing dictionaries in order, including unavailable paths.
         await Test( "Saved dictionary paths keep their first language across upgrades", () => InLexiconFolder( SavedSources ) );
 

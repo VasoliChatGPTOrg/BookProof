@@ -28,11 +28,13 @@ public interface ILexicalDictionarySourceStore
         change( Current ) is { } updated && TryWrite( updated );
 }
 
+internal readonly record struct DictionaryAssignments( ImmutableArray<LexicalDictionarySource> Sources, long Revision );
+
 /// <summary>The dictionaries that could be read and, for each one that could not, why.</summary>
 public sealed record LexicalDictionaries( ImmutableArray<ILexicalDictionary> Available, ImmutableArray<( LexicalDictionarySource Source, string Reason )> Unavailable )
 {
     // Keep the original language assignment even when a provider normalizes the displayed language tag.
-    internal ImmutableArray<LexicalDictionarySource> Sources { get; init; } = [];
+    internal DictionaryAssignments Assignments { get; init; } = new( [], 0 );
 }
 
 internal enum DictionaryEdit
@@ -48,7 +50,7 @@ internal enum DictionaryEdit
 public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, ILexicalDictionaryProvider provider )
 {
     private static readonly StringComparer PathComparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
-    private readonly Dictionary<LexicalDictionarySource, ILexicalDictionary> _loaded = [];
+    private readonly Dictionary<LexicalDictionarySource, ( ILexicalDictionary Dictionary, long ImportedAt )> _loaded = [];
     private long _sourceRevision;
 
     public LexicalDictionaryLibrary( ILexicalDictionarySourceStore store, Func<string, string> normalizeLanguage )
@@ -60,6 +62,8 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
 
     public ImmutableArray<LexicalDictionarySource> Sources => [ .. store.Current ];
 
+    private DictionaryAssignments Assignments => new( Sources, _sourceRevision );
+
     /// <summary>
     /// Reads the dictionary to make sure it can be used and then remembers it, replacing an earlier entry for the same
     /// file. Returns null when the assignment changed during import or the list could not be saved.
@@ -67,12 +71,12 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
     public async Task<LexicalDictionaryInfo?> AddAsync( string infoPath, string? language, CancellationToken cancellationToken )
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var ( result, info ) = await AddAsync( infoPath, language, Sources, () => true, cancellationToken );
+        var ( result, info ) = await AddAsync( infoPath, language, Assignments, () => true, cancellationToken );
         return result == DictionaryEdit.Saved ? info : null;
     }
 
     internal async Task<( DictionaryEdit Result, LexicalDictionaryInfo Info )> AddAsync( string infoPath, string? language,
-        ImmutableArray<LexicalDictionarySource> displayed, Func<bool> isCurrent, CancellationToken cancellationToken )
+        DictionaryAssignments displayed, Func<bool> isCurrent, CancellationToken cancellationToken )
     {
         var dictionary = await provider.LoadAsync( infoPath, language, cancellationToken );
         cancellationToken.ThrowIfCancellationRequested();
@@ -84,7 +88,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         var result = Edit( path, displayed, source );
         if ( result == DictionaryEdit.Saved )
         {
-            _loaded[ source ] = dictionary;
+            _loaded[ source ] = ( dictionary, _sourceRevision );
         }
         return ( result, dictionary.Info );
     }
@@ -94,12 +98,15 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
 
     /// <summary>Remove only the source the reader saw. Retain unrelated additions made while the dialog was open.</summary>
     internal DictionaryEdit Remove( string? infoPath, LexicalDictionaries? displayed ) =>
-        infoPath is null ? DictionaryEdit.SourceChanged : Edit( PathKey( infoPath ), displayed?.Sources ?? Sources, null );
+        infoPath is null ? DictionaryEdit.SourceChanged : Edit( PathKey( infoPath ), displayed?.Assignments ?? Assignments, null );
 
     // Compare the chosen path under the store's edit lock. An absent path is part of the snapshot too.
-    private DictionaryEdit Edit( string path, ImmutableArray<LexicalDictionarySource> displayed, LexicalDictionarySource? replacement )
+    private DictionaryEdit Edit( string path, DictionaryAssignments displayed, LexicalDictionarySource? replacement )
     {
-        var selected = displayed.FirstOrDefault( Matches );
+        var selected = displayed.Sources.FirstOrDefault( Matches );
+        // A new edition can replace the articles without changing the saved path or language.
+        if ( selected is not null && _loaded.TryGetValue( selected, out var cached ) && cached.ImportedAt > displayed.Revision )
+            return DictionaryEdit.SourceChanged;
         if ( selected is null && replacement is null )
             return DictionaryEdit.SourceChanged;
         var refusal = DictionaryEdit.NotSaved;
@@ -130,34 +137,36 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         while ( true )
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var snapshot = await ReadSnapshotAsync( Sources, _sourceRevision, cancellationToken );
+            var snapshot = await ReadSnapshotAsync( Assignments, cancellationToken );
             if ( snapshot is not null )
                 return snapshot;
         }
     }
 
-    private async Task<LexicalDictionaries?> ReadSnapshotAsync( ImmutableArray<LexicalDictionarySource> sources, long revision, CancellationToken cancellationToken )
+    private async Task<LexicalDictionaries?> ReadSnapshotAsync( DictionaryAssignments assignments, CancellationToken cancellationToken )
     {
         var available = ImmutableArray.CreateBuilder<ILexicalDictionary>();
         var unavailable = ImmutableArray.CreateBuilder<( LexicalDictionarySource, string )>();
-        foreach ( var source in sources )
+        foreach ( var source in assignments.Sources )
         {
             try
             {
-                if ( !_loaded.TryGetValue( source, out var dictionary ) )
+                if ( !_loaded.TryGetValue( source, out var cached ) )
                 {
-                    dictionary = await provider.LoadAsync( source.Path, source.Language, cancellationToken );
+                    var dictionary = await provider.LoadAsync( source.Path, source.Language, cancellationToken );
                     cancellationToken.ThrowIfCancellationRequested();
-                    if ( revision != _sourceRevision )
+                    if ( assignments.Revision != _sourceRevision )
                         return null;
-                    _loaded[ source ] = dictionary;
+                    // A cold read does not supersede any pending edit.
+                    cached = ( dictionary, 0 );
+                    _loaded[ source ] = cached;
                 }
 
-                available.Add( dictionary );
+                available.Add( cached.Dictionary );
             }
             catch ( Exception error ) when ( error is IOException or InvalidDataException or UnauthorizedAccessException )
             {
-                if ( revision != _sourceRevision )
+                if ( assignments.Revision != _sourceRevision )
                     return null;
                 unavailable.Add( ( source, error.Message ) );
             }
@@ -166,7 +175,7 @@ public sealed class LexicalDictionaryLibrary( ILexicalDictionarySourceStore stor
         cancellationToken.ThrowIfCancellationRequested();
         return new( available.ToImmutable(), unavailable.ToImmutable() )
         {
-            Sources = sources
+            Assignments = assignments
         };
     }
 

@@ -99,7 +99,7 @@ public static class DictionaryLookup
             return null;
         try
         {
-            var ( result, info ) = await library.AddAsync( path, language, displayed.Sources, host.IsCurrent, cancellationToken );
+            var ( result, info ) = await library.AddAsync( path, language, displayed.Assignments, host.IsCurrent, cancellationToken );
             return result switch
             {
                 DictionaryEdit.Saved => string.Format( CultureInfo.CurrentCulture, DictionaryUiText.DictionaryLookupAdded, info.Name, info.WordCount ),
