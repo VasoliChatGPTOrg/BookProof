@@ -7,6 +7,44 @@ namespace Vipl.BookProof.Zotero.Tests;
 
 internal sealed partial class ZoteroSuite
 {
+    // #659, #385 and #646. Preserve provider refusal priority, live revision state and the original asynchronous actions.
+    private static async Task ProviderBindings()
+    {
+        using var store = new PendingCredentialStore();
+        var connected = false;
+        using var desktop = new ZoteroConnection( () => connected, value => connected = value );
+        ZoteroCommandState commands = new( new( desktop, store.Web ), isBrowser: false );
+        Dictionary<string, ( Func<Task> Run, Func<string?> Reason )> bindings = [];
+        var revision = "revision";
+        List<string> calls = [];
+        commands.Register( ( id, run, reason ) => bindings.Add( id, ( run, reason ) ),
+            () => revision,
+            new( Record( "citation-library" ), Record( "zotero-connect" ), Record( "zotero-web-connect" ),
+                Record( "zotero-web-refresh" ), Record( "zotero-web-disconnect" ) ) );
+
+        var browse = bindings[ "citation-library" ];
+        Check( browse.Reason() == ZoteroUiText.ZoteroConnectFirst && calls.Count == 0 );
+        desktop.Remember( true );
+        Check( browse.Reason() == revision && bindings[ "zotero-connect" ].Reason() is null );
+        revision = null;
+        string[] expected = [ "citation-library", "zotero-connect", "zotero-web-connect", "zotero-web-refresh", "zotero-web-disconnect" ];
+        Check( bindings.Count == expected.Length );
+        foreach ( var id in expected )
+        {
+            var action = bindings[ id ];
+            Check( action.Reason() is null );
+            await action.Run();
+        }
+        Check( calls.SequenceEqual( expected ) );
+        return;
+
+        Func<Task> Record( string id ) => () =>
+        {
+            calls.Add( id );
+            return Task.CompletedTask;
+        };
+    }
+
     // #659, #385 and #603. Querying a command must never perform the connection it offers.
     // The ribbon and keyboard share the same translated explanation, including after a language change.
     private static Task CommandAvailability()

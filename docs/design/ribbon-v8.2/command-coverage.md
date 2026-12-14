@@ -186,7 +186,7 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Notes / Next note, Previous note | `next-note`, `previous-note` | Book | `StudioWindow.NoteNavigation` | Implemented |
 | Notes / Show notes | `show-notes` | Book | `RibbonGaps` | Missing, #382 |
 | Citations / Add citation | `add-citation` | Editable, project library | `ReferenceCommandBindings`, `StudioWindow.CitationLinks`, `CitationInsertDialog` | Implemented, #388 |
-| Citations / Zotero library | `citation-library` | Book, Zotero Desktop or the web API connected | `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog`, `ReferenceProviders` | Implemented |
+| Citations / Zotero library | `citation-library` | Book, Zotero Desktop or the web API connected | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroLibraryDialog`, `ReferenceProviders` | Implemented |
 | Search Everywhere / Import bibliographic library | `import-references` | Desktop | `ReferenceCommandBindings`, `StudioWindow.ReferenceImport` | Implemented, #386 |
 | Citations / Edit citation | `edit-citation` | Editable | `ReferenceCommandBindings`, `StudioWindow.CitationEditing`, `BookProof.References/Citations/CitationEditing` | Implemented, #389. Covered by `ReferenceSuite.CitationEditing`. |
 | Citations / Link existing | `link-citation` | Editable | `ReferenceCommandBindings`, `StudioWindow.CitationLinks` | Implemented, #390 |
@@ -201,10 +201,10 @@ Icon-only commands keep their full label as accessible name and tooltip.
 | Captions & index / Mark index entry | `insert-index-entry` | Editable | `StudioWindow.AuthoringRibbon` | Implemented; remaining scope in #266 |
 | Captions & index / List of figures | `list-of-figures` | Editable | `StudioWindow.TableEditing`, `FigureList` | Implemented; figures without a unique identifier are listed without a link |
 | Captions & index / Insert index | `insert-index` | Editable | `StudioWindow.Footnotes`, `SourceIndex` | Implemented; subentries and printed-page locators are not generated |
-| Zotero / Connect | `zotero-connect` | Desktop | `StudioWindow.ZoteroConnection` | Implemented |
-| Zotero / Web API | `zotero-web-connect` | Desktop application with no active connection | `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385 and #603. Session by default, optional protected device storage. |
-| Zotero / Refresh web API (icon) | `zotero-web-refresh` | An active or remembered key that the API has not refused | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
-| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | An active or remembered key, including a refused connection | `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Connect | `zotero-connect` | Desktop | `ZoteroCommandState`, `StudioWindow.ZoteroConnection` | Implemented |
+| Zotero / Web API | `zotero-web-connect` | Desktop application with no active connection | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroWebConnectionDialog` | Implemented, #385 and #603. Session by default, optional protected device storage. |
+| Zotero / Refresh web API (icon) | `zotero-web-refresh` | An active or remembered key that the API has not refused | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
+| Zotero / Disconnect web API (icon) | `zotero-web-disconnect` | An active or remembered key, including a refused connection | `ZoteroCommandState`, `StudioWindow.ZoteroConnection`, `ZoteroWebConnection` | Implemented, #385 |
 | Zotero / Unlink citations | `unlink-citations` | Editable | `ReferenceCommandBindings`, `StudioWindow.CitationUnlinking`, `BookProof.References/Citations/CitationUnlinking` | Implemented, #395. Covered by `ReferenceSuite.CitationEditing`. |
 
 ### Availability by edition

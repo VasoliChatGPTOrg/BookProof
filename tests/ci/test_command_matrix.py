@@ -7,6 +7,7 @@ number of commands that no test names from growing; they do not pin the generate
 from pathlib import Path
 import importlib.util
 import re
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -791,6 +792,37 @@ class CommandMatrixTests(unittest.TestCase):
                 self.assertIn(command_matrix.relative(picker), row['placements'])
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
+
+    def test_provider_commands_require_both_modules_and_the_exact_reference_delegate(self):
+        # #659, #646, #632. Omitting Zotero leaves the five identities but no connected provider handler.
+        owner, provider = command_matrix.ZOTERO_STATE, command_matrix.ZOTERO_PANEL
+        panel, startup = command_matrix.REFERENCE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {p: p.read_text(encoding='utf-8') for p in (owner, provider, panel, startup)}
+        names = ('Library', 'Desktop', 'ConnectWeb', 'RefreshWeb', 'DisconnectWeb')
+        expected = {owner.stem + '.' + key for key in names}
+        bound = command_matrix.bound_zotero_commands
+        self.assertEqual(expected, bound(sources))
+        self.assertEqual(set(), bound(sources, ROOT / 'src/BookProof.App/References/ZoteroFeature.targets'))
+        with tempfile.TemporaryDirectory() as directory:
+            offline = Path(directory) / 'References.targets'
+            feature = ROOT / 'src/BookProof.App/References/ReferencesFeature.targets'
+            offline.write_text(feature.read_text(encoding='utf-8').replace('<Import Project="ZoteroFeature.targets" />', ''), encoding='utf-8')
+            self.assertIn('Vipl.BookProof.App.References.ReferencesModule', command_matrix.studio_modules(offline))
+            self.assertEqual(set(), bound(sources, offline))
+        for path, old, new in ((startup, 'RegisterReferenceCommands();', ''),
+                               (panel, 'RegisterZoteroCommands();', '// RegisterZoteroCommands();'),
+                               (provider, '_commandRouter.Register,', '_commandRouter.RegisterPrefix,')):
+            with self.subTest(disconnected=old):
+                self.assertIn(old, sources[path])
+                self.assertEqual(set(), bound({**sources, path: sources[path].replace(old, new)}))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'register( ' + name + ','
+                changed = sources[owner].replace(call, 'registerPrefix( ' + name + ',')
+                self.assertEqual(expected - {owner.stem + '.' + name}, bound({**sources, owner: changed}))
+        handled = [row['id'] for row in self.rows if row['handlers'] == [command_matrix.relative(owner)]]
+        self.assertEqual(['citation-library', 'zotero-connect', 'zotero-web-connect',
+                          'zotero-web-refresh', 'zotero-web-disconnect'], handled)
 
     def test_offline_reference_bindings_require_the_optional_module_and_exact_router(self):
         # #659, #646 and #632. A disabled feature retains declaration metadata but supplies no executable bindings.

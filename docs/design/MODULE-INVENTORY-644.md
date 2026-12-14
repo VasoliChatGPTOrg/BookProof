@@ -1588,6 +1588,25 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Optional Zotero bindings (#659, #646, #385, #603)
+
+The installed provider binds all five actions through the References
+registration delegate. Only browsing the library needs an open revision.
+The provider checks for a readable source first. Connection management
+continues to work without a book. Each query reads the current state.
+Native dialogs and source selection remain with the desktop adapter.
+
+The catalog retains its five stable identities when an edition omits
+the provider. The command matrix requires both feature imports, the
+startup hooks, the exact delegate and the individual registered keys.
+
+Against `4960908d`, the desktop adapter goes from 626 syntax tokens and
+86 code lines to 579 and 81. Its 95th percentile drops from 22 to 20
+tokens per line. Including the provider gives 855 to 962 tokens and
+115 to 124 lines, with the 95th percentile unchanged at 22. Neither
+file has lines over the limit. The five bindings bring the count of
+catalog commands handled entirely by packages to 296 of 372.
+
 ### Reading navigation and annotation display (#646, #441, #438)
 
 Reading owns seven navigation and preference commands plus seven display

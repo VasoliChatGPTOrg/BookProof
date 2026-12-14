@@ -134,6 +134,8 @@ WORKSPACE_BINDING = re.compile(
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
 REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
+ZOTERO_STATE = ROOT / 'src/BookProof.Zotero/Presentation/ZoteroCommandState.cs'
+ZOTERO_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.ZoteroConnection.cs'
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
@@ -216,26 +218,46 @@ def module_catalog(sources, manifest=COMPOSITION):
     return '\n'.join(definitions), handlers, surfaces
 
 
+def installed_references(sources, manifest):
+    """The optional provider is reachable only through the offline reference contribution."""
+    return ('Vipl.BookProof.App.References.ReferencesModule' in studio_modules(manifest)
+            and re.search(r'^\s*RegisterReferenceCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE))
+
+
+def reference_handlers(sources, owner, group):
+    """Match exact delegate registrations inside the selected action group only."""
+    code = without_comments(sources[owner])
+    constants = dict(CONSTANT.findall(code))
+    body = code.partition(f'public void {group}( RegisterReferenceCommand register,')[2].partition('\n    }')[0]
+    return {owner.stem + '.' + key for key in re.findall(r'^\s*register\( (\w+),', body, re.MULTILINE)
+            if key in constants}
+
+
 def bound_reference_commands(sources, manifest=COMPOSITION):
     """An optional assembly gets the exact router method, never a prefix or a UI callback."""
-    startup = without_comments(sources[EDITING_STARTUP])
-    if 'Vipl.BookProof.App.References.ReferencesModule' not in studio_modules(manifest):
-        return set()
-    if not re.search(r'^\s*RegisterReferenceCommands\(\);', startup, re.MULTILINE):
+    if not installed_references(sources, manifest):
         return set()
     panel = without_comments(sources[REFERENCE_PANEL])
     if not re.search(r'^\s*ReferenceCommandBindings references = new\(', panel, re.MULTILINE):
         return set()
-    code = without_comments(sources[REFERENCE_BINDINGS])
-    constants = dict(CONSTANT.findall(code))
     result = set()
     for group in ('RegisterLibrary', 'RegisterTools'):
-        if not re.search(rf'^\s*references\.{group}\( _commandRouter\.Register,', panel, re.MULTILINE):
-            continue
-        body = code.partition(f'public void {group}( RegisterReferenceCommand register,')[2].partition('\n    }')[0]
-        result.update(REFERENCE_BINDINGS.stem + '.' + key for key in re.findall(r'^\s*register\( (\w+),', body, re.MULTILINE)
-                      if key in constants)
+        if re.search(rf'^\s*references\.{group}\( _commandRouter\.Register,', panel, re.MULTILINE):
+            result.update(reference_handlers(sources, REFERENCE_BINDINGS, group))
     return result
+
+
+def bound_zotero_commands(sources, manifest=COMPOSITION):
+    """A provider's place in the ribbon is independent of the optional provider installation."""
+    if not installed_references(sources, manifest) or 'Vipl.BookProof.App.References.ZoteroModule' not in studio_modules(manifest):
+        return set()
+    panel = without_comments(sources[REFERENCE_PANEL])
+    if not re.search(r'^\s*RegisterZoteroCommands\(\);', panel, re.MULTILINE):
+        return set()
+    hook = r'partial void RegisterZoteroCommands\(\)\s*=>\s*ZoteroState\.Register\( _commandRouter\.Register,'
+    if not re.search(hook, without_comments(sources[ZOTERO_PANEL])):
+        return set()
+    return reference_handlers(sources, ZOTERO_STATE, 'Register')
 
 
 def bound_draft_commands(sources):
@@ -1028,6 +1050,8 @@ def rows():
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     if commands := bound_reference_commands(sources):
         registrations.setdefault(REFERENCE_BINDINGS, set()).update(commands)
+    if commands := bound_zotero_commands(sources):
+        registrations.setdefault(ZOTERO_STATE, set()).update(commands)
     if commands := bound_draft_commands(sources):
         registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
     if commands := bound_project_files(sources):

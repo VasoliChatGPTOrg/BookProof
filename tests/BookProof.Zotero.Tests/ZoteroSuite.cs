@@ -39,6 +39,8 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
         await PendingCredentialChecks();
         await Test( "Zotero library imports require confirmation and keep one Undo step for each change", LibraryConfirmation );
         await Test( "A Zotero library choice cannot change another revision of the same session", SupersededLibrary );
+        // #659 and #646. The optional provider owns exactly five bindings and reads the current revision on each query.
+        await Test( "Zotero binds its actions without borrowing a revision for connection management", ProviderBindings );
         await Test( "Zotero command availability follows the current platform, sources and language without opening a connection", CommandAvailability );
         await Test( "The Zotero commands track connected, offline, refused and disconnected states", CommandTransitions );
         await Test( "Device and session choices keep their numeric format and separate file names", StoredChoices );
