@@ -62,7 +62,7 @@ public static class PrintInputEncoding
         {
             var name = Book.SourceEncodingName( bytes );
             Book.Decode( bytes );
-            return Encoding.GetEncoding( name ) is var stated && stated.CodePage is 65001 or 1200 or 1201 or 12000 or 12001 ? stated : null;
+            return Encoding.GetEncoding( name ) is { CodePage: 65001 or 1200 or 1201 or 12000 or 12001 } stated ? stated : null;
         }
         catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException or ArgumentException )
         {
