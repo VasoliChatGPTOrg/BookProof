@@ -25,6 +25,27 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-14 — Taking over the modularization work (#646)
+
+- **Owner instruction.** This runner continues the command migration that VasoliChatGPT left at f596b700. Verification
+  follows the pipeline: a changed module is checked with its dependents, and the integrated GUI suite runs once the
+  module migration is finished.
+- **Local module check.** For each changed module: scoped InspectCode (2026.3.0.2, HINT, zero findings) on its source
+  and test projects, Release build and the package tests. The host still has to compile, so every slice also passes
+  the Release build of `BookProof.slnx`, the format and clone checks, the command matrix check and `tests/ci`.
+  CodeQL and Qodana are not available locally; the module jobs on GitHub cover them.
+- **Baseline.** `BookProof.slnx` at f596b700 builds in Release with zero warnings.
+- **1a6fb912 — inline formatting and the format painter in Formatting.** Nine exact handlers. Formatting: InspectCode
+  clean on source and tests, 7 package tests passed. 353 CI tests passed. Formatting has no dependent module.
+- **f73ed37d — footnote, endnote and index commands in RichContent.** Six exact handlers. RichContent: InspectCode
+  clean on source and tests, 7 package tests passed. 355 CI tests passed. RichContent has no dependent module.
+- **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
+  shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
+  2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.
+  Check it in the integrated pass.
+- **Next slices.** Page markers, thematic break and anchor (`StudioWindow.PageMarkers.cs`), style management
+  (`StudioWindow.Styles.cs`), contents and metadata (`Structure/`).
+
 ## 2026-12-14 — Resync after the weekly usage stop
 
 - **Stop.** The runner and its five helper agents stopped on 2026-12-10 at the weekly usage limit. Main moved by 498
