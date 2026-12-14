@@ -24,11 +24,7 @@ internal sealed partial class GuiSuite
         Test( "The transform review stacks its rows and compares side by side, and a palette row keeps its three columns",
             () =>
         {
-            var studio = OpenTransformBooks();
-            Execute( studio, "workspace-print" );
-            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
-            AddTransformRule( dialog, "Crtice", "--", "—" );
-            RunTransformDryRun( dialog );
+            var ( studio, dialog, command ) = PreviewDashRule();
             dialog.UpdateLayout();
             var dryRun = Origin( Find<Button>( dialog, "TransformDryRun" ), dialog );
             var accept = Origin( Find<Button>( dialog, "TransformAccept" ), dialog );

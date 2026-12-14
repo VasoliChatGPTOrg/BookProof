@@ -39,6 +39,9 @@ internal sealed class StudioRuntime : IDisposable
     internal NamedLayoutStore NamedLayouts { get; }
     internal CustomWorkspaceStore CustomWorkspaces { get; }
     internal PrintProfileStore PrintProfiles { get; }
+
+    /// <summary>The person's transform rules for projects that have none of their own (#585).</summary>
+    internal RuleLibraryStore RuleLibrary { get; }
     internal PaperFavorites PaperFavorites { get; }
 #if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
@@ -83,6 +86,7 @@ internal sealed class StudioRuntime : IDisposable
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();
         CustomWorkspaces = provider.GetRequiredService<CustomWorkspaceStore>();
         PrintProfiles = provider.GetRequiredService<PrintProfileStore>();
+        RuleLibrary = provider.GetRequiredService<RuleLibraryStore>();
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
 #if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
@@ -156,6 +160,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton( provider => new NamedLayoutStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "layouts.json" ) ) );
         services.AddSingleton( provider => new CustomWorkspaceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "workspaces.json" ) ) );
         services.AddSingleton( provider => new PrintProfileStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PrintProfileStore.SettingsFileName ) ) );
+        services.AddSingleton( provider => new RuleLibraryStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, RuleLibraryStore.SettingsFileName ) ) );
         services.AddSingleton( provider => new PaperFavorites( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, PaperFavorites.SettingsFileName ) ) );
         services.AddSingleton( provider => new PersonalProofingDictionary( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "proofing-dictionary.json" ) ) );
         services.AddSingleton<InstalledSpellingDictionaries>();

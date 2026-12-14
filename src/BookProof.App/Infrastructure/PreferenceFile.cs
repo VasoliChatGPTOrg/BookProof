@@ -55,4 +55,5 @@ internal static class PreferenceFile
 [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
 [ JsonSerializable( typeof( CustomWorkspace[] ) ) ]
 [ JsonSerializable( typeof( ImmutableArray<ProofingTerm> ) ) ]
+[ JsonSerializable( typeof( Files.UserRuleLibrary ) ) ]
 internal sealed partial class PreferenceJson : JsonSerializerContext;
