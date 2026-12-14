@@ -67,6 +67,7 @@ internal sealed partial class CoreSuite
                 [
                     PrintMargins.SettingKeys,
                     PrintPreparation.SettingKeys,
+                    PrintOutputStructure.SettingKeys,
                     PrintPageSizes.SettingKeys,
                     PrintStylePolicy.SettingKeys,
                     [ PrintExtraCss.SettingKey ],

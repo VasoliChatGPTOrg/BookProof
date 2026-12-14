@@ -126,6 +126,7 @@ public static class BookPrintService
                 breaks.Css,
                 columns.Css,
                 PrintFlow.Style,
+                PrintOutputStructure.Css,
                 PrintFlow.TitlePageStyle,
                 PrintFootnotes.Style,
                 PrintFootnotes.CollectedStyle,

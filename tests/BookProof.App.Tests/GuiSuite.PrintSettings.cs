@@ -560,10 +560,12 @@ internal sealed partial class GuiSuite
             "The unit, the gutter or the page offsets do not say how the print uses them: " + panel.StateOf( "unit" ) );
 
         // The ribbon: a toggle the print does not apply says so beside its state, a field in its status tooltip and a
-        // revealing command beside its name; an applied toggle keeps its plain tooltip.
+        // revealing command beside its name; an applied toggle keeps its plain tooltip. Issue #690 (#453 structure items), changing
+        // this check: PrintOutputStructure applies the break XPath to the print copy, so the page-break rules command lost its
+        // "not applied (#453)" notice; fake margins still carry it.
         Check( Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), UiText.CommandStateOff, NotApplied( 453 ) ) )
             && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOff ) )
-            && Equals( Tip( "print-page-break-rules" ), Joined( Title( "print-page-break-rules" ), NotApplied( 453 ) ) )
+            && Equals( Tip( "print-page-break-rules" ), Title( "print-page-break-rules" ) )
             && ( ToolTip.GetTip( studio.Commands[ "print-copies" ].OfType<NumericUpDown>().Single() ) as string )!.EndsWith( NotApplied( 418 ), StringComparison.Ordinal )
             && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), UiText.CommandStateOff ) ),
             "A print command does not say whether the print applies its setting: " + Tip( "print-fake-margins" ) );

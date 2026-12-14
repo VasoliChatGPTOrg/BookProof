@@ -42,6 +42,21 @@ public static class PrintPreparation
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
+        var content = await PrepareContentAsync( book, profile, ct ).ConfigureAwait( false );
+
+        // The structure marks are written last, on the final text, so the offsets of the steps before them stay exact (#690).
+        var refusals = content.Refusals.ToBuilder();
+        var ( structured, marked ) = PrintOutputStructure.Apply( content.Book, profile, refusals, ct );
+        return content with
+        {
+            Book = structured,
+            Applied = content.Applied + marked,
+            Refusals = refusals.ToImmutable()
+        };
+    }
+
+    private static async Task<PrintPreparationResult> PrepareContentAsync( BookSnapshot book, PrintProfile profile, CancellationToken ct )
+    {
         var unreadable = ImmutableArray.CreateBuilder<string>();
         var sources = ReadSources( book, book.ReadingOrder, unreadable, ct );
         var original = new Dictionary<string, string>( sources, StringComparer.Ordinal );
