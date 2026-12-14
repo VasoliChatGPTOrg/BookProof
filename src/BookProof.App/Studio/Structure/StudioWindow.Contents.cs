@@ -1,16 +1,14 @@
+using Vipl.BookProof.EpubStructure;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
     private void RegisterContentsCommands()
     {
-        _commandRouter.Register( "toc", () => EditTableOfContentsAsync( null ), ContentsUnavailable );
-        _commandRouter.Register( "generate-toc", GenerateTableOfContentsAsync, ContentsUnavailable );
-        _commandRouter.Register( "page-list", EditPageListAsync, ContentsUnavailable );
-        _commandRouter.Register( StructureOverviewCommand, ShowStructureOverviewAsync, MetadataUnavailable );
+        ContentsCommands contents = new( ContentsUnavailable, MetadataUnavailable );
+        contents.Register( _commandRouter, new( () => EditTableOfContentsAsync( null ), GenerateTableOfContentsAsync, EditPageListAsync, ShowStructureOverviewAsync ) );
     }
-
-    private const string StructureOverviewCommand = "structure-overview";
 
     /// <summary>
     /// Shows the contents, spine and manifest of the committed revision as linked lists (#463), opened on the active

@@ -71,6 +71,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.RichContent/ApparatusCommands', '('),
                              ('BookProof.RichContent/MarkerCommands', '('),
+                             ('BookProof.EpubStructure/ContentsCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -124,6 +125,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Review', 'manage-ignore', 'manage-ignore', 1, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
+                ('EPUB', 'page-list', 'page-list', 1, 'BookProof.EpubStructure/ContentsCommands.cs'),
+                ('EPUB', 'toc', 'generate-toc', 3, 'BookProof.EpubStructure/ContentsCommands.cs'),
                 ('Edit', 'insert-page', 'insert-page', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-thematic-break', 'insert-thematic-break', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-anchor', 'page-from-pdf', 3, 'BookProof.RichContent/MarkerCommands.cs'),
@@ -920,6 +923,23 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterPageMarkerCommands();'), (panel, 'markers.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_marker_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_contents_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The four contents and overview handlers are direct EpubStructure registrations.
+        owner, panel, start = command_matrix.CONTENTS_COMMANDS, command_matrix.CONTENTS_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Edit', 'Generate', 'PageList', 'Overview')
+        expected = {'ContentsCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_contents_commands(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'ContentsCommands.' + name},
+                                 command_matrix.bound_contents_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterContentsCommands();'), (panel, 'contents.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_contents_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
 
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.

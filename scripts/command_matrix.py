@@ -139,6 +139,8 @@ APPARATUS_COMMANDS = ROOT / 'src/BookProof.RichContent/ApparatusCommands.cs'
 APPARATUS_PANEL = EDITING_PANEL.with_name('StudioWindow.Footnotes.cs')
 MARKER_COMMANDS = APPARATUS_COMMANDS.with_name('MarkerCommands.cs')
 MARKER_PANEL = EDITING_PANEL.parent / 'Pages/StudioWindow.PageMarkers.cs'
+CONTENTS_COMMANDS = ROOT / 'src/BookProof.EpubStructure/ContentsCommands.cs'
+CONTENTS_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Contents.cs'
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -513,6 +515,13 @@ def bound_marker_commands(sources):
     return exact_module_bindings(MARKER_COMMANDS, sources) if shared_router(sources, MARKER_COMMANDS, MARKER_PANEL) else set()
 
 
+def bound_contents_commands(sources):
+    """The navigation document commands and the structure overview register once at window startup."""
+    if not re.search(r'^\s*RegisterContentsCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(CONTENTS_COMMANDS, sources) if shared_router(sources, CONTENTS_COMMANDS, CONTENTS_PANEL) else set()
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -639,6 +648,10 @@ def feature_entries():
                                             (MARKER_COMMANDS, 'Pages', 'Edit', True),
                                             (MARKER_COMMANDS, 'Breaks', 'Insert', True),
                                             (MARKER_COMMANDS, 'Targets', 'Insert', True),
+                                            (CONTENTS_COMMANDS, 'Pages', 'EPUB', True),
+                                            (CONTENTS_COMMANDS, 'Editing', 'EPUB', True),
+                                            (CONTENTS_COMMANDS, 'Structure', 'EPUB', False),
+                                            (CONTENTS_COMMANDS, 'Generation', 'EPUB', True),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -914,6 +927,8 @@ def rows():
         registrations.setdefault(APPARATUS_COMMANDS, set()).update(commands)
     if commands := bound_marker_commands(sources):
         registrations.setdefault(MARKER_COMMANDS, set()).update(commands)
+    if commands := bound_contents_commands(sources):
+        registrations.setdefault(CONTENTS_COMMANDS, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):

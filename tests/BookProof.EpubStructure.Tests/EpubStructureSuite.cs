@@ -17,6 +17,37 @@ internal sealed class EpubStructureSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #646, #471 and #632. Contents and the page list follow the navigation document. The structure overview (#463)
+        // follows the package rule instead, so a book without a navigation document can still show its structure.
+        await Test( "Contents commands follow the navigation document and the overview follows the package",
+            async () =>
+        {
+            var navigation = "no navigation document";
+            string? package = null;
+            string? action = null;
+            ContentsCommands commands = new( () => navigation, () => package );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            string[] contents = [ "toc", "generate-toc", "page-list" ];
+            commands.Register( router, new( Record( contents[ 0 ] ), Record( contents[ 1 ] ), Record( contents[ 2 ] ), Record( ContentsCommands.Overview ) ) );
+            Check( contents.All( id => router.Unavailable( id ) == navigation ) );
+            Check( await router.ExecuteAsync( "toc" ) == navigation && action is null );
+            Check( await router.ExecuteAsync( "structure-overview" ) is null && action == "structure-overview" );
+            package = "package draft";
+            navigation = null;
+            Check( router.Unavailable( "structure-overview" ) == package );
+            foreach ( var id in contents )
+            {
+                Check( await router.ExecuteAsync( id ) is null && action == id );
+            }
+            return;
+
+            Func<Task> Record( string id ) => () =>
+            {
+                action = id;
+                return Task.CompletedTask;
+            };
+        } );
+
         // #39 (fe7d0cf7) and #646. Editing the spine is one Core transaction per action, independent of the tree control.
         await WithRevision( "Add follows the selected spine item and moving, renaming and removing each undo separately",
             async ( view, session ) =>
