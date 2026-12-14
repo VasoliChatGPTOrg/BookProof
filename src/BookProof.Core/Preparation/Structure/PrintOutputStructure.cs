@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>
@@ -99,7 +101,7 @@ public static class PrintOutputStructure
         {
             return Book.Decode( bytes );
         }
-        catch ( Exception error ) when ( error is System.Text.DecoderFallbackException or InvalidDataException )
+        catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
         {
             return null;
         }
