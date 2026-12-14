@@ -39,12 +39,18 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   clean on source and tests, 7 package tests passed. 353 CI tests passed. Formatting has no dependent module.
 - **f73ed37d — footnote, endnote and index commands in RichContent.** Six exact handlers. RichContent: InspectCode
   clean on source and tests, 7 package tests passed. 355 CI tests passed. RichContent has no dependent module.
+- **766dac23 — page marker, thematic break and anchor commands in RichContent.** Five exact handlers. RichContent:
+  InspectCode clean on source and tests, 8 package tests passed. 357 CI tests passed. 1e6a605b regenerates the
+  command matrix that 766dac23 left stale by one test file name; a piped check had hidden its exit code.
+- **885d0266 — contents, page list and structure overview commands in EpubStructure.** Four exact handlers.
+  EpubStructure: InspectCode clean on source and tests, 5 package tests passed. 359 CI tests passed. The three
+  metadata commands stay in the host: they register with the session group and share the package rule.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.
   Check it in the integrated pass.
-- **Next slices.** Page markers, thematic break and anchor (`StudioWindow.PageMarkers.cs`), style management
-  (`StudioWindow.Styles.cs`), contents and metadata (`Structure/`).
+- **Next slices.** Metadata, cover and manifest (`Structure/StudioWindow.Metadata.cs`, session group), style
+  management (`StudioWindow.Styles.cs`), links and images, application menu and interface language.
 
 ## 2026-12-14 — Resync after the weekly usage stop
 
