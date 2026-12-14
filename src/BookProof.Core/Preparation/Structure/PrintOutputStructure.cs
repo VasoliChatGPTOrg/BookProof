@@ -25,7 +25,7 @@ public static class PrintOutputStructure
     public static ImmutableArray<string> SettingKeys { get; } = [ "chapterMark", "breakXpath", "removeFirstImage" ];
 
     /// <summary>The print stylesheet of the structure classes.</summary>
-    public static string Css { get; } = $".{PageBreakClass} {{ break-before: page }} .{RectoBreakClass} {{ break-before: recto }} "
+    public const string Css = $".{PageBreakClass} {{ break-before: page }} .{RectoBreakClass} {{ break-before: recto }} "
         + $".{VersoBreakClass} {{ break-before: verso }} .{ChapterRuleClass} {{ border-top: 0.5pt solid currentColor; padding-top: 0.5em }}";
 
     /// <summary>

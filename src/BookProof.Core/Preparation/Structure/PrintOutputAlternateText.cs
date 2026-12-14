@@ -23,7 +23,7 @@ public static class PrintOutputAlternateText
         {
             ct.ThrowIfCancellationRequested();
             var edits = SourceXml.Read( source, ct )
-                .Where( element => element.Local == HtmlTags.Image && element.Namespace == XmlNamespaces.Xhtml
+                .Where( element => element is { Local: HtmlTags.Image, Namespace: XmlNamespaces.Xhtml }
                     && string.IsNullOrWhiteSpace( element.Attribute( MarkupAttributes.Alt, "" ) ) )
                 .Select( element => ( element, Description: Description( book, path, element, descriptions ) ) )
                 .Where( image => image.Description is not null )
@@ -56,12 +56,11 @@ public static class PrintOutputAlternateText
             return null;
         }
 
-        if ( !read.TryGetValue( path, out var description ) )
-        {
-            description = book.TryGetResource( path, out var bytes ) ? ImageDescription.Read( bytes.AsSpan() ) : null;
-            read[ path ] = description;
-        }
+        if ( read.TryGetValue( path, out var description ) )
+            return description;
 
+        description = book.TryGetResource( path, out var bytes ) ? ImageDescription.Read( bytes.AsSpan() ) : null;
+        read[ path ] = description;
         return description;
     }
 }

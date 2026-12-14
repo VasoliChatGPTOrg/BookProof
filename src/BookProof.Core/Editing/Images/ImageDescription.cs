@@ -62,11 +62,13 @@ public static class ImageDescription
                 return;
             var type = Encoding.ASCII.GetString( image.Slice( position + 4, 4 ) );
             var data = image.Slice( position + 8, ( int ) length );
-            if ( type == "IEND" )
-                return;
-            if ( type is "tEXt" or "zTXt" or "iTXt" )
+            switch ( type )
             {
-                ReadPngText( type, data, stated );
+                case "IEND":
+                    return;
+                case "tEXt" or "zTXt" or "iTXt":
+                    ReadPngText( type, data, stated );
+                    break;
             }
 
             position += ( int ) length + 12;
@@ -88,17 +90,17 @@ public static class ImageDescription
         };
         if ( text is null )
             return;
-        if ( keyword == XmpKeyword )
+        switch ( keyword )
         {
-            ReadXmp( text, stated );
-        }
-        else if ( keyword == PngDescriptionKeyword )
-        {
-            stated.FileDescription ??= text;
-        }
-        else if ( keyword == PngTitleKeyword )
-        {
-            stated.FileTitle ??= text;
+            case XmpKeyword:
+                ReadXmp( text, stated );
+                break;
+            case PngDescriptionKeyword:
+                stated.FileDescription ??= text;
+                break;
+            case PngTitleKeyword:
+                stated.FileTitle ??= text;
+                break;
         }
     }
 
@@ -126,7 +128,7 @@ public static class ImageDescription
             return null;
         try
         {
-            using var input = new ZLibStream( new MemoryStream( compressed.ToArray() ), CompressionMode.Decompress );
+            using var input = new ZLibStream( new MemoryStream( [ .. compressed ] ), CompressionMode.Decompress );
             var buffer = new byte[ MaximumTextBytes + 1 ];
             var total = 0;
             int read;
@@ -170,7 +172,7 @@ public static class ImageDescription
     {
         if ( segment.StartsWith( "Exif\0\0"u8 ) )
         {
-            stated.ExifDescription ??= ExifDescription( segment[ 6 .. ] );
+            stated.ExifDescription ??= ExifImageDescription( segment[ 6 .. ] );
         }
         else if ( segment.StartsWith( Encoding.ASCII.GetBytes( XmpSignature ) ) )
         {
@@ -179,7 +181,7 @@ public static class ImageDescription
     }
 
     // The first image file directory of a TIFF header, which holds ImageDescription as ASCII.
-    private static string? ExifDescription( ReadOnlySpan<byte> tiff )
+    private static string? ExifImageDescription( ReadOnlySpan<byte> tiff )
     {
         if ( tiff.Length < 8 )
             return null;

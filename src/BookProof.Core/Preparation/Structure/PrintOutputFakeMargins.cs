@@ -28,7 +28,7 @@ public static partial class PrintOutputFakeMargins
     public const int MinimumParagraphs = 6;
 
     /// <summary>The print stylesheet of the removal classes.</summary>
-    public static string Css { get; } = $".{LeftClass} {{ margin-left: 0 !important }} .{RightClass} {{ margin-right: 0 !important }}";
+    public const string Css = $".{LeftClass} {{ margin-left: 0 !important }} .{RightClass} {{ margin-right: 0 !important }}";
 
     private static readonly ( string Property, string Class )[] Sides = [ ( "margin-left", LeftClass ), ( "margin-right", RightClass ) ];
 
@@ -39,14 +39,14 @@ public static partial class PrintOutputFakeMargins
     private static ( BookSnapshot Book, int Changed ) Unmargin( BookSnapshot book, CancellationToken ct )
     {
         var sources = PrintOutputStructure.ReadingDocuments( book ).ToDictionary( document => document.Path, document => document.Source, StringComparer.Ordinal );
-        var paragraphs = sources.SelectMany( document => Margins( document.Key, document.Value, book.Resources, ct ) ).ToList();
+        var paragraphs = sources.SelectMany( document => StylesheetMargins( document.Key, document.Value, book.Resources, ct ) ).ToList();
 
         var removed = Removed( paragraphs );
         return Write( book, sources, removed, ct );
     }
 
     /// <summary>The stylesheet margins of each paragraph of one document, side by side.</summary>
-    private static IEnumerable<Paragraph> Margins( string path, string source, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
+    private static IEnumerable<Paragraph> StylesheetMargins( string path, string source, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
     {
         using var model = DesignDocument.WithResources( source, path, resources );
         var cascade = CssInspection.StylesheetCascade( model, path );
