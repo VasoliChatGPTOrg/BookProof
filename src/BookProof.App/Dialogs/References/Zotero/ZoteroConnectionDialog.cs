@@ -61,18 +61,8 @@ internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
             return;
         }
 
-        ( _status.Text, _instructions.Text ) = Describe( status );
+        ( _status.Text, _instructions.Text ) = ZoteroUiText.DescribeDesktopStatus( status );
         _again.IsEnabled = true;
         _connect.IsEnabled = status == ReferenceProviderStatus.Connected;
     }
-
-    /// <summary>What a state means to the reader and what to do about it.</summary>
-    internal static ( string Status, string Instructions ) Describe( ReferenceProviderStatus status ) => status switch
-    {
-        ReferenceProviderStatus.Connected => ( ZoteroUiText.ZoteroStatusAvailable, "" ),
-        ReferenceProviderStatus.NotRunning => ( ZoteroUiText.ZoteroStatusNotRunning, ZoteroUiText.ZoteroStartInstructions ),
-        ReferenceProviderStatus.Disabled => ( ZoteroUiText.ZoteroStatusDisabled, ZoteroUiText.ZoteroEnableInstructions ),
-        ReferenceProviderStatus.Unsupported => ( ZoteroUiText.ZoteroStatusUnsupported, ZoteroUiText.ZoteroUpdateInstructions ),
-        _ => ( ZoteroUiText.ZoteroStatusInvalid, ZoteroUiText.ZoteroPortInstructions )
-    };
 }

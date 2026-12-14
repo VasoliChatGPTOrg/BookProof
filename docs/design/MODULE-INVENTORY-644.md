@@ -1588,6 +1588,23 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Zotero connection dialogs (#659, #384, #385, #603)
+
+The provider pairs desktop status with recovery advice. Its web prompt
+validates input, offers protected storage only when available and
+reports the result of the current submission. Editing clears a previous
+refusal without contacting the API. A second submission cannot start
+during a check. A late response cannot accept a closed dialog. The
+adapter owns the masked field, the window and the cancellation token.
+The prompt retains no key in its fields.
+
+Against `81a5919d`, the two host dialogs shrink from 1,161 syntax tokens
+and 179 code lines to 952 and 146. Including the changed provider files
+gives 1,309 to 1,481 tokens and 198 to 229 code lines. Both measurements
+keep the 95th percentile at 17 tokens per line, with no lines over the
+limit. The application scope report counts nonblank lines, including
+comments, and records 36 fewer lines outside packages.
+
 ### Optional Zotero bindings (#659, #646, #385, #603)
 
 The installed provider binds all five actions through the References

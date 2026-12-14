@@ -113,6 +113,13 @@ internal sealed partial class GuiSuite
                 "A refused key closed the dialog, was stored or connected: " + status.Text );
             SaveCapture( dialog, "zotero-web-connection.png" );
 
+            // #659 and #385. An edited key has no answer yet. Only Connect may contact the provider.
+            var beforeEdit = ScriptedZoteroWeb.Requests.Count;
+            key.Text = ScriptedZoteroWeb.ValidKey;
+            Dispatcher.UIThread.RunJobs();
+            Check( connect.IsEnabled && string.IsNullOrEmpty( status.Text ) );
+            Check( ScriptedZoteroWeb.Requests.Count == beforeEdit && StoredKey() is null );
+
             // An accepted key connects for the session without asking the store; the status line and the ribbon name the account, never the key.
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
             Pump( command );

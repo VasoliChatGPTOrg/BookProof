@@ -1,3 +1,5 @@
+using Vipl.BookProof.Zotero.Presentation;
+
 namespace Vipl.BookProof.App.Dialogs.References;
 
 /// <summary>
@@ -12,13 +14,12 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     /// <summary>The character that stands for each character of the key, which is never shown.</summary>
     private const char KeyMask = '•';
 
-    private readonly Func<string, bool, CancellationToken, Task<ReferenceProviderStatus>> _connect;
+    private readonly ZoteroWebPrompt _prompt;
     private readonly CancellationTokenSource _closing = new();
     private readonly TextBox _key;
     private readonly TextBlock _status = WrappedText( "" );
     private readonly Button _connectButton;
     private readonly CheckBox? _remember;
-    private bool _checking;
     private bool _disposed;
 
     /// <summary>The check that is running or last ran; the dialog shows its answer, or closes, when it ends.</summary>
@@ -29,13 +30,13 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
     /// <param name="connect">Checks a key with the API and, when it is accepted, connects and keeps it as the reader chose.</param>
     internal ZoteroWebConnectionDialog( CredentialStoreAvailability storage, bool rememberedBefore, Func<string, bool, CancellationToken, Task<ReferenceProviderStatus>> connect )
     {
-        _connect = connect;
+        _prompt = new( storage, connect );
         Title = UiText.ZoteroWebConnectionTitle;
         Classes.Add( StudioClasses.PresentationDialog );
         SizeToContent = SizeToContent.Height;
         _key = TextField( "ZoteroWebKey", "", ZoteroUiText.ZoteroWebKeyLabel );
         _key.PasswordChar = KeyMask;
-        _key.TextChanged += ( _, _ ) => Update();
+        _key.TextChanged += ( _, _ ) => Edited();
         Register( "ZoteroWebStatus", _status, UiText.ZoteroWebConnectionTitle );
         _connectButton = Register( "ZoteroWebConnect", new Button
         {
@@ -44,8 +45,8 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
             Classes = { StudioClasses.Primary }
         }, ZoteroUiText.ZoteroConnect );
         _connectButton.Click += ( _, _ ) => Connecting = ConnectAsync();
-        Control[] storageChoice = [ Register( "ZoteroWebStorage", WrappedText( StorageNote( storage ) ) ) ];
-        if ( storage == CredentialStoreAvailability.Available )
+        Control[] storageChoice = [ Register( "ZoteroWebStorage", WrappedText( _prompt.StorageNote ) ) ];
+        if ( _prompt.CanRemember )
         {
             _remember = Register( "ZoteroWebRemember", new CheckBox
             {
@@ -75,71 +76,40 @@ internal sealed class ZoteroWebConnectionDialog : StudioDialog, IDisposable
         _closing.Dispose();
     }
 
-    /// <summary>What happens to the key on a device that can remember it, or why this one cannot.</summary>
-    private static string StorageNote( CredentialStoreAvailability storage ) => storage switch
+    private void Edited()
     {
-        CredentialStoreAvailability.Available => ZoteroUiText.ZoteroWebStoredNote,
-        CredentialStoreAvailability.SecretServiceMissing => ZoteroUiText.ZoteroWebNoSecretServiceNote,
-        _ => ZoteroUiText.ZoteroWebSessionOnlyNote
-    };
-
-    private string Key => _key.Text?.Trim() ?? "";
-
-    private bool Remember => _remember?.IsChecked == true;
+        if ( _disposed )
+            return;
+        _prompt.Edit( _key.Text );
+        Update();
+    }
 
     private async Task ConnectAsync()
     {
-        var key = Key;
-        if ( _checking || !ZoteroWebProvider.IsWellFormedKey( key ) )
+        if ( _disposed || _prompt.Checking )
             return;
-        _checking = true;
+        var pending = _prompt.ConnectAsync( _key.Text, _remember?.IsChecked == true, _closing.Token );
         Update();
-        _status.Text = ZoteroUiText.ZoteroWebChecking;
-        ReferenceProviderStatus status;
-        try
-        {
-            status = await _connect( key, Remember, _closing.Token );
-        }
-        catch ( OperationCanceledException )
-        {
+        var connected = await pending;
+        if ( _disposed )
             return;
-        }
-        finally
-        {
-            _checking = false;
-        }
-
-        if ( status == ReferenceProviderStatus.Connected )
+        if ( connected )
         {
             Close( true );
             return;
         }
 
-        _status.Text = ZoteroUiText.DescribeWebStatus( status );
         Update();
     }
 
-    /// <summary>Connect is offered for a key of the right form while no check runs; a malformed key is named as such.</summary>
     private void Update()
     {
-        var key = Key;
-        var wellFormed = ZoteroWebProvider.IsWellFormedKey( key );
-        _connectButton.IsEnabled = wellFormed && !_checking;
-        _key.IsEnabled = !_checking;
+        _status.Text = _prompt.Message;
+        _connectButton.IsEnabled = _prompt.CanConnect;
+        _key.IsEnabled = !_prompt.Checking;
         if ( _remember is not null )
         {
-            _remember.IsEnabled = !_checking;
-        }
-
-        if ( _checking )
-            return;
-        if ( key.Length > 0 && !wellFormed )
-        {
-            _status.Text = ZoteroUiText.ZoteroWebKeyMalformedHint;
-        }
-        else if ( _status.Text == ZoteroUiText.ZoteroWebKeyMalformedHint )
-        {
-            _status.Text = "";
+            _remember.IsEnabled = !_prompt.Checking;
         }
     }
 }
