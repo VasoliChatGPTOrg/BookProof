@@ -241,6 +241,10 @@ def workspace_command_keys():
     return module_command_keys('BookProof.Shell/ShellSession.cs')
 
 
+def apparatus_command_keys():
+    return module_command_keys('BookProof.RichContent/ApparatusCommands.cs')
+
+
 def list_command_keys():
     """#646. Palette and editing buttons use the same four paragraph titles from c6cc7615."""
     return module_command_keys('BookProof.RichContent/ListCommands.cs')
@@ -305,7 +309,7 @@ DYNAMIC_KEY_RULES = {
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
                document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, reference_binding_keys, draft_command_keys, project_file_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, apparatus_command_keys, reference_binding_keys, draft_command_keys, project_file_keys),
 }
 
 
@@ -517,6 +521,13 @@ class SerbianCatalogTests(unittest.TestCase):
     def test_workspace_availability_preserves_both_source_requirements(self):
         # #647 and #412. Compare needs either source. The other built-in workspaces need a revision.
         self.assertEqual({'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'OpenABookSourceBeforeUsingOrSavingA'}, workspace_command_keys())
+
+    def test_note_and_index_commands_keep_their_six_titles(self):
+        # #646 and #477. RichContent names the titles that the window's catalog already translates.
+        keys = apparatus_command_keys()
+        self.assertEqual({'RibbonInsertIndex', 'InsertOrEditFootnote', 'RibbonRemoveFootnote', 'RibbonRenumberFootnotes',
+                          'RibbonEndnote', 'RibbonIndexEntry'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_list_commands_name_the_original_paragraph_titles(self):
         # #646 and #477. Include the missing view explanation in both Serbian catalogs.

@@ -1588,6 +1588,16 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Notes and index commands (#646, #471, #632)
+
+RichContent registers the six footnote, endnote and index handlers once at
+window startup. The module states which condition each command depends on:
+renumbering needs a writable revision, the four writing commands need an
+editable content position, and removal needs the caret in a footnote
+before it reports the editing state. The editor keeps the dialogs, the
+footnote catalog and the edits. The six catalog entries stay at their
+original palette positions with the same refresh policy.
+
 ### Inline formatting and the format painter (#646, #471, #632)
 
 Formatting registers the six inline toggles, Clear formatting and the two

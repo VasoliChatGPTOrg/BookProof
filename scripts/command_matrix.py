@@ -135,6 +135,8 @@ REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.Refer
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
 INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
+APPARATUS_COMMANDS = ROOT / 'src/BookProof.RichContent/ApparatusCommands.cs'
+APPARATUS_PANEL = EDITING_PANEL.with_name('StudioWindow.Footnotes.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -495,6 +497,13 @@ def bound_inline_formatting(sources):
     return exact_module_bindings(INLINE_COMMANDS, sources) if editing_adapter(sources, INLINE_COMMANDS, INLINE_PANEL) else set()
 
 
+def bound_apparatus_commands(sources):
+    """The note and index adapter runs once at window startup, outside the content refresh group."""
+    if not re.search(r'^\s*RegisterFootnoteCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(APPARATUS_COMMANDS, sources) if shared_router(sources, APPARATUS_COMMANDS, APPARATUS_PANEL) else set()
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -612,6 +621,12 @@ def feature_entries():
                                             (SOURCE_LANGUAGE, 'Root', 'Language', False),
                                             (SOURCE_COMPLETION, 'Typing', 'Source', False),
                                             (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
+                                            (APPARATUS_COMMANDS, 'Indexes', 'RibbonReferences', True),
+                                            (APPARATUS_COMMANDS, 'Footnotes', 'Edit', True),
+                                            (APPARATUS_COMMANDS, 'Removal', 'Footnote', True),
+                                            (APPARATUS_COMMANDS, 'Numbering', 'Footnote', False),
+                                            (APPARATUS_COMMANDS, 'Endnotes', 'Insert', True),
+                                            (APPARATUS_COMMANDS, 'Entries', 'Insert', True),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -883,6 +898,8 @@ def rows():
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_apparatus_commands(sources):
+        registrations.setdefault(APPARATUS_COMMANDS, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):

@@ -69,6 +69,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.DocumentSurfaces/DocumentViewCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
+                             ('BookProof.RichContent/ApparatusCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -122,6 +123,11 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Review', 'manage-ignore', 'manage-ignore', 1, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
+                ('RibbonReferences', 'insert-index', 'insert-index', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Edit', 'insert-footnote', 'insert-footnote', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Footnote', 'footnote-remove', 'footnote-renumber', 2, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Insert', 'insert-endnote', 'insert-endnote', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Insert', 'insert-index-entry', 'insert-index-entry', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
@@ -876,6 +882,23 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterFileCommands();'), (panel, 'files.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_project_files({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_notes_and_index_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The six handlers are direct RichContent registrations made once at window startup.
+        owner, panel, start = command_matrix.APPARATUS_COMMANDS, command_matrix.APPARATUS_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Renumber', 'Footnote', 'Endnote', 'IndexEntry', 'Index', 'Remove')
+        expected = {'ApparatusCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_apparatus_commands(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'ApparatusCommands.' + name},
+                                 command_matrix.bound_apparatus_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterFootnoteCommands();'), (panel, 'apparatus.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_apparatus_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
 
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.
