@@ -23,7 +23,7 @@ internal sealed partial class AutomationSuite
                 && reconsidered.Rejected.SetEquals( [ rejected ] ) && reconsidered.Changes.Skip( 1 ).All( reconsidered.Writes ) );
             var restored = await editor.ChooseChangeAsync( rejected, accepted: true );
             Check( restored is { Rejected.IsEmpty: true } && restored.Writes( rejected ) );
-            reconsidered = await editor.ChooseChangeAsync( rejected, accepted: false );
+            await editor.ChooseChangeAsync( rejected, accepted: false );
             var applied = await editor.ApplyAsync( [ 0 ] );
             var written = session.Project.After!.GetDocumentSource( "book.xhtml" );
             Check( applied is { Files: 1 } && session.HistoryCount == 1 && written.Contains( "The judgement of taste", StringComparison.Ordinal )
