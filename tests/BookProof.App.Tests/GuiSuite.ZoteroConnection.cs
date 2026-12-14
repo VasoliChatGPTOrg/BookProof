@@ -212,7 +212,7 @@ internal sealed partial class GuiSuite
             // Every state the client can be in is named with what to do about it, and none of them can be connected.
             var ( command, dialog ) = OpenZoteroConnection( studio );
             var connect = Find<Button>( dialog, "ZoteroConnect" );
-            bool Shows( ReferenceProviderStatus state ) => ( Find<TextBlock>( dialog, "ZoteroStatus" ).Text, Find<TextBlock>( dialog, "ZoteroInstructions" ).Text ) == ZoteroConnectionDialog.Describe( state );
+            bool Shows( ReferenceProviderStatus state ) => ( Find<TextBlock>( dialog, "ZoteroStatus" ).Text, Find<TextBlock>( dialog, "ZoteroInstructions" ).Text ) == ZoteroUiText.DescribeDesktopStatus( state );
             Check( Shows( ReferenceProviderStatus.NotRunning ) && !connect.IsEnabled && !Find<Button>( dialog, "ZoteroDisconnect" ).IsVisible, "An absent client is not reported, or can be connected" );
             foreach ( var state in new[]
             {

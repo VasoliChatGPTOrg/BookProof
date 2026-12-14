@@ -43,6 +43,10 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
         await Test( "Zotero binds its actions without borrowing a revision for connection management", ProviderBindings );
         await Test( "Zotero command availability follows the current platform, sources and language without opening a connection", CommandAvailability );
         await Test( "The Zotero commands track connected, offline, refused and disconnected states", CommandTransitions );
+        // #659, #384, #385 and #603. Provider feedback must follow the current dialog and its edited input.
+        await Test( "Desktop statuses explain the applicable recovery steps", DesktopFeedback );
+        await Test( "A refusal belongs only to the submitted key and editing does not send a request", EditAfterRefusal );
+        await Test( "A closed web dialog ignores late acceptance and cannot submit twice", CancelPrompt );
         await Test( "Device and session choices keep their numeric format and separate file names", StoredChoices );
         await Test( "Zotero keeps loopback requests local and refuses redirects and cookies on both transports", TransportPolicies );
         await Test( "Simultaneous Zotero requests share one lazily opened transport", SharedTransport );
