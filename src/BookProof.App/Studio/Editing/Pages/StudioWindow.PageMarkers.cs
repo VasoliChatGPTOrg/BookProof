@@ -1,8 +1,10 @@
+using Vipl.BookProof.RichContent;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditPageMarkerAsync() => EditPageMarkerAsync( "insert-page", null );
+    private Task EditPageMarkerAsync() => EditPageMarkerAsync( MarkerCommands.Page, null );
 
     /// <summary>
     /// Proposes the label after the preceding printed page marker in reading order for a new marker at the caret; a label
@@ -11,10 +13,10 @@ public sealed partial class StudioWindow
     private Task InsertNextPageMarkerAsync()
     {
         if ( Session.Project.After is not { } book || ActiveBuffer is not { } buffer )
-            return EditPageMarkerAsync( PageAutoIncrementCommand, null );
+            return EditPageMarkerAsync( MarkerCommands.NextPage, null );
         var path = buffer.Path;
         string[] preceding = [ .. book.Documents.TakeWhile( document => document.Path != path ).Select( document => LiveRevisionSource( book, document.Path ) ) ];
-        return EditPageMarkerAsync( PageAutoIncrementCommand,
+        return EditPageMarkerAsync( MarkerCommands.NextPage,
             ( input, target ) => target.Existing ? target
             : target with
             {
@@ -22,10 +24,6 @@ public sealed partial class StudioWindow
             } );
     }
 
-    private const string PageAutoIncrementCommand = "page-auto-increment";
-    private const string PageFromPdfCommand = "page-from-pdf";
-
-    private string? PageFromPdfUnavailable() => ContentEditingUnavailable() ?? ( Session.Project.PdfContent.IsDefault ? UiText.PageFromPdfRequiresScan : null );
 
     /// <summary>
     /// Proposes the printed label that the calibration assigns to the current physical PDF page and inserts it only after
@@ -41,7 +39,7 @@ public sealed partial class StudioWindow
             [] => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageHasNoPrintedLabel, physical ) ),
             _ => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageLabelAmbiguous, physical ) )
         };
-        await EditPageMarkerAsync( PageFromPdfCommand, ( _, target ) => target.Existing ? target : target with
+        await EditPageMarkerAsync( MarkerCommands.ScanPage, ( _, target ) => target.Existing ? target : target with
         {
             Label = page.Label
         } );
@@ -72,21 +70,17 @@ public sealed partial class StudioWindow
 
     private void RegisterPageMarkerCommands()
     {
-        _commandRouter.Register( "insert-page", EditPageMarkerAsync, ContentEditingUnavailable );
-        _commandRouter.Register( PageAutoIncrementCommand, InsertNextPageMarkerAsync, ContentEditingUnavailable );
-        _commandRouter.Register( PageFromPdfCommand, InsertPdfPageMarkerAsync, PageFromPdfUnavailable );
-        _commandRouter.Register( ThematicBreakCommand, InsertThematicBreakAsync, ContentEditingUnavailable );
-        _commandRouter.Register( AnchorCommand, InsertAnchorAsync, ContentEditingUnavailable );
+        MarkerCommands markers = new( ContentEditingUnavailable, () => !Session.Project.PdfContent.IsDefault, UiText.Lookup );
+        markers.Register( _commandRouter, new( EditPageMarkerAsync, InsertNextPageMarkerAsync, InsertPdfPageMarkerAsync, InsertThematicBreakAsync, InsertAnchorAsync ) );
     }
 
-    private const string AnchorCommand = "insert-anchor";
     private const string AnchorIdPrefix = "anchor-";
 
     /// <summary>
     /// Asks for an ID that the active resource does not use and inserts an empty target with it at the caret, after
     /// checking that the source and caret are still the ones the dialog was opened for.
     /// </summary>
-    private Task InsertAnchorAsync() => RunContentDialogAsync( AnchorCommand,
+    private Task InsertAnchorAsync() => RunContentDialogAsync( MarkerCommands.Anchor,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -104,12 +98,11 @@ public sealed partial class StudioWindow
         await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) );
     } );
 
-    private const string ThematicBreakCommand = "insert-thematic-break";
 
     /// <summary>Inserts a thematic break at the caret as one undoable draft edit, splitting a paragraph when the caret is inside it.</summary>
     private async Task InsertThematicBreakAsync()
     {
-        if ( CommandRefused( ThematicBreakCommand ) )
+        if ( CommandRefused( MarkerCommands.ThematicBreak ) )
             return;
         await TransformContentAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted );
     }

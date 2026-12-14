@@ -67,13 +67,13 @@ None.
 | `apply-selected-drafts` | EPUB | `DraftCommands.cs` | `ContextRibbons.cs`<br>`ValidationRibbons.cs` | `GuiSuite.PendingChanges.cs`<br>`GuiSuite.RightToLeft.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `image-align` | Image | `StudioWindow.ImageEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1 |
 | `insert-footnote` | Edit | `ApparatusCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-page` | Edit | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.PageMarkerEditing.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-thematic-break` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-page` | Edit | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.PageMarkerEditing.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-thematic-break` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-section-break` | Insert | `EpubFileCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page-break` | Insert | `StudioWindow.FormatCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-anchor` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `page-auto-increment` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `page-from-pdf` | Insert | `StudioWindow.PageMarkers.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-anchor` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `page-auto-increment` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `page-from-pdf` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paste` | Edit | `StudioWindow.Paste.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`CoreSuite.CustomWorkspaces.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `clear-formatting` | Edit | `InlineFormattingCommands.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`StudioWindow.Galleries.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `font-size-increase` | Font | `StudioWindow.Fonts.cs` | `PrintRibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
@@ -297,7 +297,7 @@ None.
 | `review-report` | Compare | `ComparisonTools.cs` | `CompareRibbon.cs` | `GuiSuite.ReviewReport.cs`<br>`ReviewSuite.cs` | ribbon-v7.1 |
 | `footnote-remove` | Footnote | `ApparatusCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 |
 | `footnote-renumber` | Footnote | `ApparatusCommands.cs` | `ContextRibbons.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1 |
-| `page-list` | EPUB | `StudioWindow.Contents.cs` | `ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageList.cs`<br>`CoreSuite.Contents.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `page-list` | EPUB | `ContentsCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.PageList.cs`<br>`CoreSuite.Contents.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-cover` | EPUB | `StudioWindow.Metadata.cs` | `ValidationRibbons.cs`<br>`PublishingRibbon.cs` | `GuiSuite.PageList.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `edit-manifest` | EPUB | `StudioWindow.Metadata.cs` | `ValidationRibbons.cs` | `GuiSuite.PageList.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `rename-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.DesignGallery.cs`<br>`StudioWindow.Galleries.cs`<br>`EditRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -345,9 +345,9 @@ None.
 | `validation-cancel` | Validation | `ValidationRunCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`FindingsSuite.Commands.cs`<br>`Program.cs` | ribbon-v7.1, workspaces-v17 |
 | `replace-resource` | EPUB | `StudioWindow.ResourceInspection.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.ResourceReplacement.cs` | workspaces-v17 |
 | `metadata` | EPUB | `StudioWindow.Metadata.cs` | `PrintRibbonCommands.cs`<br>`ValidationRibbons.cs`<br>`PublishingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Metadata.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`CoreSuite.VocabularyCompletion.cs`<br>`LexiconChecks.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `toc` | EPUB | `StudioWindow.Contents.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`CoreSuite.BibliographySettings.cs`<br>`CoreSuite.Contents.cs`<br>`CoreSuite.ReportsAndPdf.cs`<br>`ReferenceSuite.Navigation.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
-| `structure-overview` | EPUB | `StudioWindow.Contents.cs` | — | `GuiSuite.StructureOverview.cs` | workspaces-v17 |
-| `generate-toc` | EPUB | `StudioWindow.Contents.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `toc` | EPUB | `ContentsCommands.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`CoreSuite.BibliographySettings.cs`<br>`CoreSuite.Contents.cs`<br>`CoreSuite.ReportsAndPdf.cs`<br>`EpubStructureSuite.cs`<br>`ReferenceSuite.Navigation.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
+| `structure-overview` | EPUB | `ContentsCommands.cs` | — | `GuiSuite.StructureOverview.cs`<br>`EpubStructureSuite.cs` | workspaces-v17 |
+| `generate-toc` | EPUB | `ContentsCommands.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `element-attributes` | EPUB | `StudioWindow.Attributes.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.Attributes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `file-add-document` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
 | `file-rename` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |

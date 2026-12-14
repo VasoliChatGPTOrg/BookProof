@@ -1588,6 +1588,24 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Contents, page list and structure overview (#646, #471, #632)
+
+EpubStructure registers the table of contents editor, its generation, the
+page list and the structure overview once at window startup. The first
+three depend on the navigation document. The overview depends on the
+package rule that also guards metadata. The host still computes both
+reasons, because the handlers recheck them and metadata registers with
+the session group; those three metadata commands remain in the host.
+
+### Page markers, breaks and anchors (#646, #471, #632)
+
+RichContent registers the five handlers for page markers, the thematic
+break and the anchor once at window startup. All five need an editable
+content position. The marker taken from the scan also needs a loaded PDF;
+the module orders that refusal after the editing state and resolves its
+text in the current language. The editor keeps the marker dialog, the
+label proposals and the edits.
+
 ### Notes and index commands (#646, #471, #632)
 
 RichContent registers the six footnote, endnote and index handlers once at
