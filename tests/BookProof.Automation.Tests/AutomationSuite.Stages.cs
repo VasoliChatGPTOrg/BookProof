@@ -8,6 +8,29 @@ internal sealed partial class AutomationSuite
 {
     private async Task StageChecks( IServiceScopeFactory factory )
     {
+        // #598 (per-change staged selection), owner decision of 2026-12-10: the view rejects one change of its dry run and the
+        // reconsidered run becomes the shown one, so Apply writes the remaining changes only; accepting the change again restores it.
+        await WithEditor( "Rejecting one change of the shown dry run reconsiders the plan and Apply writes only the accepted changes",
+            async ( session, _, editor ) =>
+        {
+            TransformRuleSet spelling = new( [ TextTransformRule.Create( "Spelling", TextMatchKind.Literal, "judgement", "judgment" ) ] );
+            editor.Keep( new( [ AutomationStage.Of( "Spelling", spelling ) ] ) );
+            var preview = await PreviewPlan( editor );
+            Check( preview is { Refusal: null, Changes.Length: 2 }, "The dry run did not list both spellings" );
+            var rejected = preview!.Changes[ 0 ];
+            var reconsidered = await editor.ChooseChangeAsync( rejected, accepted: false );
+            Check( reconsidered is not null && ReferenceEquals( editor.Preview, reconsidered ) && !reconsidered.Writes( rejected )
+                && reconsidered.Rejected.SetEquals( [ rejected ] ) && reconsidered.Changes.Skip( 1 ).All( reconsidered.Writes ) );
+            var restored = await editor.ChooseChangeAsync( rejected, accepted: true );
+            Check( restored is { Rejected.IsEmpty: true } && restored.Writes( rejected ) );
+            reconsidered = await editor.ChooseChangeAsync( rejected, accepted: false );
+            var applied = await editor.ApplyAsync( [ 0 ] );
+            var written = session.Project.After!.GetDocumentSource( "book.xhtml" );
+            Check( applied is { Files: 1 } && session.HistoryCount == 1 && written.Contains( "The judgement of taste", StringComparison.Ordinal )
+                && written.Contains( "a judgment of knowledge", StringComparison.Ordinal ),
+                "Apply did not keep the rejected change as written and write the others" );
+        } );
+
         // #648 and #598 (3a186129). Selected rows can arrive out of order. Only stages that ran can be applied.
         await WithEditor( "A partial Apply preserves execution order, ignores disabled rows and creates one undo step",
             async ( session, _, editor ) =>

@@ -8,6 +8,38 @@ internal sealed partial class CoreSuite
 {
     private async Task AutomationChecks()
     {
+        // Issue #598 (per-change staged selection), owner decision of 2026-12-10: rejecting a change re-runs the stages after it
+        // over the text the accepted changes leave; a later change keeps its choice by identity, a change the re-run no longer
+        // proposes is listed, a change that builds on a rejected one in the same stage is left out with it, and applying a
+        // reconsidered preview writes exactly what it shows.
+        await Test( "Rejecting an automation change re-runs the later stages, keeps choices by identity and lists what is no longer proposed",
+            () =>
+            {
+                TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p>a a</p>" ) ) ];
+                var plan = new AutomationPlan( [ LiteralStage( "First", ( "a", "b" ) ), LiteralStage( "Second", ( "b", "c" ) ) ] );
+                var preview = AutomationPipeline.Preview( plan, book );
+                var first = preview.Changes.Where( change => change.Stage == 1 ).ToArray();
+                var second = preview.Changes.Where( change => change.Stage == 2 ).ToArray();
+                Check( first.Select( change => change.Occurrence ).SequenceEqual( [ 0, 1 ] ) && second.Length == 2 && preview.LeftOut.IsEmpty
+                       && BodyOf( preview.Files.Single().After ).Trim() == "<p>c c</p>",
+                    "The stages did not list their changes by identity: " + string.Join( " | ", preview.Changes ) );
+
+                var reconsidered = preview.Reconsider( [ first[ 0 ] ] );
+                Check( BodyOf( reconsidered.Files.Single().After ).Trim() == "<p>a c</p>" && reconsidered.Rejected.SetEquals( [ first[ 0 ] ] )
+                       && !reconsidered.Writes( first[ 0 ] ) && reconsidered.Writes( first[ 1 ] ) && reconsidered.Changes.Count( change => change.Stage == 2 ) == 1
+                       && reconsidered.NoLongerProposed.SequenceEqual( [ second[ 1 ] ] ) && reconsidered.New.IsEmpty && reconsidered.AcceptAll().Single().After == reconsidered.Files.Single().After,
+                    "Rejecting a change did not re-run the later stage over the accepted text: " + BodyOf( reconsidered.Files.Single().After ) );
+                Check( BodyOf( reconsidered.Reconsider( [] ).Files.Single().After ).Trim() == "<p>c c</p>" && reconsidered.Reconsider( [] ).New.SetEquals( [ second[ 1 ] ] ),
+                    "Accepting the change again did not restore the later change and mark it new" );
+
+                // Within one stage, a change that reads what a rejected change wrote is left out with it.
+                var chained = AutomationPipeline.Preview( new AutomationPlan( [ LiteralStage( "Chain", ( "a", "b" ), ( "b", "c" ) ) ] ),
+                    [ new( "a.xhtml", HtmlChapter( "<p>a</p>" ) ) ] );
+                var withoutFirst = chained.Reconsider( [ chained.Changes[ 0 ] ] );
+                Check( withoutFirst.Files.IsEmpty && withoutFirst.LeftOut.SetEquals( chained.Changes ),
+                    "A change that builds on a rejected change was written: " + string.Join( " | ", withoutFirst.LeftOut ) );
+                return Task.CompletedTask;
+            } );
         // Issue #469 (order/enable/reorder rules; scope resources; invalid rules): each stage reads what the stages before
         // it wrote, so moving, disabling or limiting a stage changes what the later ones find, and a stage that cannot run
         // stops the plan and makes it impossible to apply.
@@ -185,8 +217,7 @@ internal sealed partial class CoreSuite
             {
                 TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<section id='s'><h2>Title</h2></section><aside><p class='note'>Alpha</p></aside>" ) ) ];
                 var move = new HtmlMoveRule( "Notes in", "aside p", "section#s", HtmlMovePosition.LastChild );
-                var plan = new AutomationPlan( [ AutomationStage.Of( "Rename", new TransformRuleSet( [ TextTransformRule.Create( "Alpha", TextMatchKind.Literal, "Alpha", "Gamma" ) ] ) ),
-                    AutomationStage.Of( "Notes in", move ) ] );
+                var plan = new AutomationPlan( [ LiteralStage( "Rename", ( "Alpha", "Gamma" ) ), AutomationStage.Of( "Notes in", move ) ] );
                 var preview = AutomationPipeline.Preview( plan, book );
                 Check( preview.Refusal is null && preview.Stages[ 1 ] is { Kind: AutomationStageKind.Move, Ran: true, Changes: 1 }
                        && BodyOf( preview.Files.Single().After ).Contains( "<section id='s'><h2>Title</h2><p class='note'>Gamma</p></section><aside></aside>", StringComparison.Ordinal ),
@@ -287,4 +318,8 @@ internal sealed partial class CoreSuite
             return refused.Message;
         }
     }
+
+    /// <summary>A text stage of literal replacements, each its own rule named after what it finds, run in the order given.</summary>
+    private static AutomationStage LiteralStage( string name, params ( string Find, string Replace )[] replacements ) =>
+        AutomationStage.Of( name, new TransformRuleSet( [ .. replacements.Select( item => TextTransformRule.Create( item.Find, TextMatchKind.Literal, item.Find, item.Replace ) ) ] ) );
 }
