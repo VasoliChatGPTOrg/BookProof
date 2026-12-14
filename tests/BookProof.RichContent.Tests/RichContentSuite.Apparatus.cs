@@ -14,20 +14,19 @@ internal sealed partial class RichContentSuite
             string? revision = null;
             string? editing = null;
             var footnote = "outside a footnote";
-            string? action = null;
             ApparatusCommands commands = new( () => revision, () => editing, () => footnote );
-            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            var ( router, record, last ) = Recorder();
             ( string Id, string Target )[] writing =
             [
                 ( "insert-footnote", "footnote" ), ( "insert-endnote", "endnote" ), ( "insert-index-entry", "entry" ), ( "insert-index", "index" )
             ];
-            commands.Register( router, new( Record( "footnote" ), Record( "endnote" ), Record( "remove" ), Record( "renumber" ), Record( "entry" ), Record( "index" ) ) );
+            commands.Register( router, new( record( "footnote" ), record( "endnote" ), record( "remove" ), record( "renumber" ), record( "entry" ), record( "index" ) ) );
 
-            Check( await router.ExecuteAsync( "footnote-remove" ) == footnote && action is null );
+            Check( await router.ExecuteAsync( "footnote-remove" ) == footnote && last() is null );
             editing = "read-only";
             Check( writing.All( command => router.Unavailable( command.Id ) == editing ) );
             Check( router.Unavailable( "footnote-remove" ) == footnote );
-            Check( await router.ExecuteAsync( "footnote-renumber" ) is null && action == "renumber" );
+            Check( await router.ExecuteAsync( "footnote-renumber" ) is null && last() == "renumber" );
             footnote = null;
             Check( router.Unavailable( "footnote-remove" ) == editing );
             revision = "no revision";
@@ -35,16 +34,22 @@ internal sealed partial class RichContentSuite
             editing = null;
             foreach ( var ( id, target ) in writing )
             {
-                Check( await router.ExecuteAsync( id ) is null && action == target );
+                Check( await router.ExecuteAsync( id ) is null && last() == target );
             }
-            Check( await router.ExecuteAsync( "footnote-remove" ) is null && action == "remove" );
-            return;
-
-            Func<Task> Record( string id ) => () =>
-            {
-                action = id;
-                return Task.CompletedTask;
-            };
+            Check( await router.ExecuteAsync( "footnote-remove" ) is null && last() == "remove" );
         } );
+    }
+
+    /// <summary>A router for handler tests with actions that record the name they were created with.</summary>
+    private static ( CommandRegistry<ICommandDeclaration> Router, Func<string, Func<Task>> Record, Func<string?> Last ) Recorder()
+    {
+        string? action = null;
+        return ( new( () => null, () => [] ), Record, () => action );
+
+        Func<Task> Record( string id ) => () =>
+        {
+            action = id;
+            return Task.CompletedTask;
+        };
     }
 }

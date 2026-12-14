@@ -1588,6 +1588,15 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Page markers, breaks and anchors (#646, #471, #632)
+
+RichContent registers the five handlers for page markers, the thematic
+break and the anchor once at window startup. All five need an editable
+content position. The marker taken from the scan also needs a loaded PDF;
+the module orders that refusal after the editing state and resolves its
+text in the current language. The editor keeps the marker dialog, the
+label proposals and the edits.
+
 ### Notes and index commands (#646, #471, #632)
 
 RichContent registers the six footnote, endnote and index handlers once at
