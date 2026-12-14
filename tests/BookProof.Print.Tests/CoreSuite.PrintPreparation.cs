@@ -55,13 +55,13 @@ internal sealed partial class CoreSuite
         await Test( "Print removes the margin most paragraphs share from the output copy and keeps a margin only some paragraphs take",
             async () =>
             {
-                var css = "p { margin: 0 3em } p.quote { margin-left: 5em }";
+                const string css = "p { margin: 0 3em } p.quote { margin-left: 5em }";
                 var body = string.Concat( Enumerable.Range( 1, 6 ).Select( index => $"<p>Line {index}.</p>\n" ) ) + "<p class='quote'>Quoted.</p>";
                 var book = await PrintBodyBook( css, "", body, "sr" );
                 var before = ResourceBytes( book );
                 var profile = PrintProfileStating( ( PrintOutputFakeMargins.SettingKey, true ) );
                 var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
-                var both = $"<p class=\"{PrintOutputFakeMargins.LeftClass} {PrintOutputFakeMargins.RightClass}\">Line 1.</p>";
+                const string both = $"<p class=\"{PrintOutputFakeMargins.LeftClass} {PrintOutputFakeMargins.RightClass}\">Line 1.</p>";
                 Check( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter && chapter.Contains( both, StringComparison.Ordinal )
                     && chapter.Contains( $"<p class='quote {PrintOutputFakeMargins.RightClass}'>Quoted.</p>", StringComparison.Ordinal ) && prepared.Applied == 7
                     && PrintOutputFakeMargins.Css.Contains( "margin-left: 0 !important", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
@@ -100,6 +100,7 @@ internal sealed partial class CoreSuite
                     && refused.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingNotDecodable, "OEBPS/glava.xhtml", "utf-8" ) ] )
                     && declared is { Applied: 0 } && declared.Book.TryGetResource( "OEBPS/glava.xhtml", out var asDeclared ) && asDeclared.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
                     "A Unicode document was reinterpreted, undecodable bytes were not refused, or the default changed the copy: " + string.Join( " ", kept.Refusals.Concat( refused.Refusals ) ) );
+                return;
 
                 async Task<Book> Legacy( string chapter )
                 {
