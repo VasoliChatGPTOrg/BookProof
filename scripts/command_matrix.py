@@ -141,6 +141,8 @@ MARKER_COMMANDS = APPARATUS_COMMANDS.with_name('MarkerCommands.cs')
 MARKER_PANEL = EDITING_PANEL.parent / 'Pages/StudioWindow.PageMarkers.cs'
 CONTENTS_COMMANDS = ROOT / 'src/BookProof.EpubStructure/ContentsCommands.cs'
 CONTENTS_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Contents.cs'
+PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
+PACKAGE_PANEL = CONTENTS_PANEL.with_name('StudioWindow.Metadata.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -522,6 +524,17 @@ def bound_contents_commands(sources):
     return exact_module_bindings(CONTENTS_COMMANDS, sources) if shared_router(sources, CONTENTS_COMMANDS, CONTENTS_PANEL) else set()
 
 
+def bound_package_commands(sources):
+    """Metadata, the cover and the manifest refresh with the session group, like drafts."""
+    startup = without_comments(sources[EDITING_STARTUP])
+    if not re.search(r'^\s*_sessionCommands = _commandRouter\.RegisterGroup\( RegisterSessionCommands \);', startup, re.MULTILINE):
+        return set()
+    group = without_comments(sources[FILE_PANEL]).partition('private void RegisterSessionCommands()')[2].partition('\n    }')[0]
+    if not re.search(r'^\s*RegisterMetadataCommands\(\);', group, re.MULTILINE):
+        return set()
+    return exact_module_bindings(PACKAGE_COMMANDS, sources) if shared_router(sources, PACKAGE_COMMANDS, PACKAGE_PANEL) else set()
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -652,6 +665,8 @@ def feature_entries():
                                             (CONTENTS_COMMANDS, 'Editing', 'EPUB', True),
                                             (CONTENTS_COMMANDS, 'Structure', 'EPUB', False),
                                             (CONTENTS_COMMANDS, 'Generation', 'EPUB', True),
+                                            (PACKAGE_COMMANDS, 'Assets', 'EPUB', False),
+                                            (PACKAGE_COMMANDS, 'Description', 'EPUB', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -929,6 +944,8 @@ def rows():
         registrations.setdefault(MARKER_COMMANDS, set()).update(commands)
     if commands := bound_contents_commands(sources):
         registrations.setdefault(CONTENTS_COMMANDS, set()).update(commands)
+    if commands := bound_package_commands(sources):
+        registrations.setdefault(PACKAGE_COMMANDS, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):

@@ -72,6 +72,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.RichContent/ApparatusCommands', '('),
                              ('BookProof.RichContent/MarkerCommands', '('),
                              ('BookProof.EpubStructure/ContentsCommands', '('),
+                             ('BookProof.EpubStructure/PackageCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -127,6 +128,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
                 ('EPUB', 'page-list', 'page-list', 1, 'BookProof.EpubStructure/ContentsCommands.cs'),
                 ('EPUB', 'toc', 'generate-toc', 3, 'BookProof.EpubStructure/ContentsCommands.cs'),
+                ('EPUB', 'book-cover', 'edit-manifest', 2, 'BookProof.EpubStructure/PackageCommands.cs'),
+                ('EPUB', 'metadata', 'metadata', 1, 'BookProof.EpubStructure/PackageCommands.cs'),
                 ('Edit', 'insert-page', 'insert-page', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-thematic-break', 'insert-thematic-break', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-anchor', 'page-from-pdf', 3, 'BookProof.RichContent/MarkerCommands.cs'),
@@ -940,6 +943,27 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterContentsCommands();'), (panel, 'contents.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_contents_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_package_commands_require_exact_handlers_in_the_session_refresh_group(self):
+        # #646, #471 and #632. Metadata, the cover and the manifest are direct EpubStructure registrations that
+        # refresh with the session, as the host registrations did.
+        owner, panel = command_matrix.PACKAGE_COMMANDS, command_matrix.PACKAGE_PANEL
+        start, files = command_matrix.EDITING_STARTUP, command_matrix.FILE_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, files)}
+        names = ('Metadata', 'Cover', 'Manifest')
+        expected = {'PackageCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_package_commands(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'PackageCommands.' + name},
+                                 command_matrix.bound_package_commands({**sources, owner: changed}))
+        for path, call in ((start, '_sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );'),
+                           (files, 'RegisterMetadataCommands();'), (panel, 'package.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_package_commands(edited))
 
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.

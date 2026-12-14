@@ -1,12 +1,15 @@
+using Vipl.BookProof.EpubStructure;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private PackageCommands PackageRules => field ??= new( () => Session, UiText.Lookup );
+
     private void RegisterMetadataCommands()
     {
-        _commandRouter.Register( "metadata", EditMetadataAsync, MetadataUnavailable );
-        _commandRouter.Register( "book-cover", ChooseBookCoverAsync, MetadataUnavailable );
-        _commandRouter.Register( "edit-manifest", EditManifestAsync, MetadataUnavailable );
+        PackageCommands package = new( () => Session, UiText.Lookup );
+        package.Register( _commandRouter, new( EditMetadataAsync, ChooseBookCoverAsync, EditManifestAsync ) );
     }
 
     /// <summary>Edits manifest IDs, media types and properties; a renamed ID moves its package references in the same undoable transaction.</summary>
@@ -86,12 +89,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
     }
 
-    private string? MetadataUnavailable()
-    {
-        if ( Session.Project.After is not { } revision || !PackageMetadata.CanEdit( revision ) )
-            return UiText.OpenAnEPUBRevisionToEditItsMetadata;
-        return Session.FindBuffer( BookSide.Revision, revision.PackagePath ) is { Modified: true } ? UiText.ApplyOrDiscardThePackageDraftFirst : null;
-    }
+    private string? MetadataUnavailable() => PackageRules.Unavailable();
 
     /// <summary>
     /// Edits the revision's package metadata. Only the values the user changed are written, as one undoable
