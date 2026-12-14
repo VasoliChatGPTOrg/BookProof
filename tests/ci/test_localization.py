@@ -253,6 +253,10 @@ def contents_command_keys():
     return module_command_keys('BookProof.EpubStructure/ContentsCommands.cs')
 
 
+def package_command_keys():
+    return module_command_keys('BookProof.EpubStructure/PackageCommands.cs')
+
+
 def list_command_keys():
     """#646. Palette and editing buttons use the same four paragraph titles from c6cc7615."""
     return module_command_keys('BookProof.RichContent/ListCommands.cs')
@@ -317,7 +321,7 @@ DYNAMIC_KEY_RULES = {
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
                document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, apparatus_command_keys, marker_command_keys, contents_command_keys, reference_binding_keys, draft_command_keys, project_file_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, apparatus_command_keys, marker_command_keys, contents_command_keys, package_command_keys, reference_binding_keys, draft_command_keys, project_file_keys),
 }
 
 
@@ -548,6 +552,13 @@ class SerbianCatalogTests(unittest.TestCase):
         # #646 and #477. EpubStructure names the titles that the window's catalog already translates.
         keys = contents_command_keys()
         self.assertEqual({'RibbonPageList', 'EditTableOfContents', 'StructureOverviewCommandTitle', 'RibbonGenerateToc'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_package_commands_localize_titles_and_both_refusals(self):
+        # #646 and #477. EpubStructure resolves three titles and the two package refusals from the window's catalog.
+        keys = package_command_keys()
+        self.assertEqual({'RibbonBookCover', 'RibbonManifest', 'EditBookMetadata', 'OpenAnEPUBRevisionToEditItsMetadata',
+                          'ApplyOrDiscardThePackageDraftFirst'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_list_commands_name_the_original_paragraph_titles(self):

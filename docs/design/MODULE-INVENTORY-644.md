@@ -1588,6 +1588,15 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Package metadata, cover and manifest (#646, #471, #632)
+
+EpubStructure registers the three package commands in the session refresh
+group and now owns their rule: an editable EPUB revision first, then no
+pending draft of the package document. The module reads the session and
+resolves both refusals in the current language. The host handlers and the
+structure overview ask the module for the same answer, so the rule has
+one owner. The editor keeps the three dialogs and the transactions.
+
 ### Contents, page list and structure overview (#646, #471, #632)
 
 EpubStructure registers the table of contents editor, its generation, the

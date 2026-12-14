@@ -49,6 +49,38 @@ internal sealed class EpubStructureSuite : BookFixtureSuite
         } );
 
         // #39 (fe7d0cf7) and #646. Editing the spine is one Core transaction per action, independent of the tree control.
+        // #646, #471 and #632. EpubStructure owns the package rule that the host applied to metadata, the cover and the
+        // manifest: an editable EPUB revision first, then no pending draft of its package document.
+        await Test( "Package commands need an EPUB revision and refuse while its package document has a draft",
+            async () =>
+        {
+            EditingSession session = new();
+            var executed = 0;
+            PackageCommands commands = new( () => session, key => "sr" + key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            string[] ids = [ "metadata", "book-cover", "edit-manifest" ];
+            commands.Register( router, new( Count, Count, Count ) );
+            Check( ids.All( id => router.Unavailable( id ) == "srOpenAnEPUBRevisionToEditItsMetadata" ) );
+            var book = await TwoChapters();
+            session.SetBook( BookSide.Revision, book );
+            foreach ( var id in ids )
+            {
+                Check( await router.ExecuteAsync( id ) is null );
+            }
+            Check( executed == ids.Length );
+            var package = session.Open( BookSide.Revision, book.PackagePath! );
+            session.UpdateDraft( package, package.Draft + "\n" );
+            Check( ids.All( id => router.Unavailable( id ) == "srApplyOrDiscardThePackageDraftFirst" ) );
+            Check( await router.ExecuteAsync( "metadata" ) == commands.Unavailable() && executed == ids.Length );
+            return;
+
+            Task Count()
+            {
+                executed ++;
+                return Task.CompletedTask;
+            }
+        } );
+
         await WithRevision( "Add follows the selected spine item and moving, renaming and removing each undo separately",
             async ( view, session ) =>
         {
