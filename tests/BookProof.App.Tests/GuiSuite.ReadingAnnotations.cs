@@ -189,6 +189,10 @@ internal sealed partial class GuiSuite
         }
 
         Check( studio.State.AnnotationDisplay.MarginWidth == AnnotationDisplay.MinimumMarginWidth, "Narrower went past the minimum margin width" );
+        // #646 extends #604 (a11c7cf3). Hitting the saved minimum again cannot create another project edit.
+        var atMinimum = studio.Session.ChangeVersion;
+        Execute( studio, "annotation-margin-narrower" );
+        Check( studio.Session.ChangeVersion == atMinimum );
         Execute( studio, "annotation-margin-none" );
         Check( studio.State.AnnotationDisplay.Margin == AnnotationMargin.None, "No margin was not chosen" );
 

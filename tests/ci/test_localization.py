@@ -295,7 +295,7 @@ def proofing_settings_keys():
 def reading_command_keys():
     """#646, #437 and #438. Each reading tool supplies its reason to the common view check."""
     keys = module_command_keys('BookProof.Reading/ReadingAvailability.cs')
-    for group in ('Bookmark', 'Annotation'):
+    for group in ('Bookmark', 'Annotation', 'AnnotationDisplay', 'ReadingNavigation'):
         owner = f'BookProof.Reading/{group}Commands.cs'
         keys.update(module_command_keys(owner))
         source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
@@ -624,6 +624,10 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonAddBookmark', 'RibbonRemoveBookmark', 'RibbonGoToBookmark', 'RenameBookmark',
                           'RibbonHighlightText', 'RibbonUnderlineText', 'RibbonAnnotationNote', 'RibbonEditAnnotation',
                           'RibbonRemoveAnnotation', 'RibbonGoToAnnotation', 'WorkspaceNotIncluded',
+                          'RibbonShowAnnotations', 'AnnotationMarginNone', 'AnnotationMarginLeft', 'AnnotationMarginRight',
+                          'AnnotationMarginBoth', 'AnnotationMarginWider', 'AnnotationMarginNarrower', 'ReadFirst', 'ReadLast',
+                          'ReadPreviousScreen', 'ReadNextScreen', 'ReadPreviousChapter', 'ReadNextChapter', 'Justify',
+                          'OpenARevisionEPUBFirst', 'ReadAtFirstChapter', 'ReadAtLastChapter', 'ReadOpenDesignFirst',
                           'OpenATextResourceToAddABookmark', 'SelectABookmark', 'SelectTextToAnnotate', 'SelectAnAnnotation'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 

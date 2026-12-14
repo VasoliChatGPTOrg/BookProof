@@ -85,6 +85,9 @@ READING_STARTUP = ROOT / 'src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCom
 BOOKMARK_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Bookmarks.cs'
 ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
+DISPLAY_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationDisplayCommands.cs')
+READING_NAVIGATION = BOOKMARK_COMMANDS.with_name('ReadingNavigationCommands.cs')
+READING_CONTROLS = READING_STARTUP.parent / 'Reading/StudioWindow.ReadingRibbons.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
 CORRECTION_COMMANDS = PROOFING_COMMANDS.with_name('ProofingCorrectionCommands.cs')
@@ -165,7 +168,6 @@ TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
 THEMES = ROOT / 'src/BookProof.App/Shell/StudioThemes.cs'
-ANNOTATIONS = ROOT / 'src/BookProof.Core/Workspace/ReadingAnnotations.cs'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
 REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
                       r'(\[[^\[\]]*\]|[\w.]+|"[a-z0-9-]+")\s*,', re.MULTILINE)
@@ -346,6 +348,17 @@ def bound_reading_commands(sources):
             continue
         adapter = without_comments(sources[panel])
         if re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+            yield owner, exact_module_bindings(owner, sources)
+
+
+def bound_reading_controls(sources):
+    """Only count registrations reachable through the actual Reading adapters."""
+    if not re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
+        return
+    startup = without_comments(sources[BOOKMARK_PANEL])
+    for owner, panel, call in ((DISPLAY_COMMANDS, ANNOTATION_PANEL, 'RegisterAnnotationCommands();'),
+                               (READING_NAVIGATION, READING_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );')):
+        if re.search(r'^\s*' + re.escape(call), startup, re.MULTILINE) and shared_router(sources, owner, panel):
             yield owner, exact_module_bindings(owner, sources)
 
 
@@ -702,6 +715,9 @@ def feature_entries():
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
+                                            (DISPLAY_COMMANDS, 'Visibility', 'RibbonAnnotations', False),
+                                            (DISPLAY_COMMANDS, 'Margins', 'RibbonAnnotations', False),
+                                            (READING_NAVIGATION, 'Definitions', 'RibbonReading', False),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
                                             (CORRECTION_COMMANDS, 'Exclusions', 'Review', False),
                                             (CORRECTION_COMMANDS, 'Actions', 'Review', False),
@@ -792,9 +808,6 @@ TUPLE_TABLE = re.compile(
 REGISTER_LOOP = re.compile(
     r'^\s*foreach \( var \( ([\w ,]+) \) in (\w+) \)\s*\{\s*_commandRouter\.Register\( (\w+),', re.MULTILINE)
 SELECT_IDS = re.compile(r'([\w.]+)\.Select\( (\w+) => \2\.(Id|Command) \)')
-MARGIN_LOOP = re.compile(
-    r'^\s*foreach \( var (\w+) in Enum\.GetValues<AnnotationMargin>\(\) \)\s*\{\s*'
-    r'_commandRouter\.Register\( "annotation-margin-" \+ \1\.ToString\(\)\.ToLowerInvariant\(\),', re.MULTILINE)
 
 
 class CommandTable(NamedTuple):
@@ -868,9 +881,6 @@ def registration_keys(source, shared=None):
                 spreads.add(key[3:])
     keys.update(spreads.intersection((CATEGORY_IDS,)))
     keys.update(table_keys(source, spreads, shared or {}))
-    if MARGIN_LOOP.search(source):
-        choices = ANNOTATIONS.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
-        keys.update(f'"annotation-margin-{item.strip().lower()}"' for item in choices.split(',') if item.strip().isidentifier())
     # A single declaration may contain several constants. Resolve additional names in their own file only.
     for declaration in re.findall(r'^\s*private const string ([^;]+);', source, re.MULTILINE):
         for name, literal in re.findall(r',\s*(\w+) = ("[a-z0-9-]+")', declaration):
@@ -951,6 +961,8 @@ def rows():
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if commands := bound_problem_navigation(sources):
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
+    for owner, commands in bound_reading_controls(sources):
+        registrations.setdefault(owner, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_apparatus_commands(sources):

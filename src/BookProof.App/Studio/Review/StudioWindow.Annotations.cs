@@ -12,9 +12,6 @@ public sealed partial class StudioWindow
 {
     private const string AnnotationsPane = "annotations";
 
-    /// <summary>How far one margin command widens or narrows the note margins.</summary>
-    private const double AnnotationMarginStep = 40;
-
     private readonly ConditionalWeakTable<RenderedDesignDocument, AnnotationSpan[]> _annotationSpans = [];
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
@@ -25,26 +22,8 @@ public sealed partial class StudioWindow
     {
         AnnotationCommands commands = new( () => ActiveAnnotations, () => SelectedAnnotation, () => ActiveBuffer is not null, UiText.Lookup );
         commands.Register( _commandRouter, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedAnnotationAsync, GoToSelectedAnnotationAsync );
-        _commandRouter.Register( "annotations-show", () => ChangeAnnotationDisplayAsync( display => display with
-        {
-            Shown = !display.Shown
-        } ) );
-        foreach ( var margin in Enum.GetValues<AnnotationMargin>() )
-        {
-            _commandRouter.Register( "annotation-margin-" + margin.ToString().ToLowerInvariant(), () => ChangeAnnotationDisplayAsync( display => display with
-            {
-                Margin = margin
-            } ) );
-        }
-
-        _commandRouter.Register( "annotation-margin-wider", () => ChangeAnnotationDisplayAsync( display => display with
-        {
-            MarginWidth = Math.Min( AnnotationDisplay.MaximumMarginWidth, display.MarginWidth + AnnotationMarginStep )
-        } ) );
-        _commandRouter.Register( "annotation-margin-narrower", () => ChangeAnnotationDisplayAsync( display => display with
-        {
-            MarginWidth = Math.Max( AnnotationDisplay.MinimumMarginWidth, display.MarginWidth - AnnotationMarginStep )
-        } ) );
+        AnnotationDisplayCommands display = new( () => ActiveAnnotations, UiText.Lookup );
+        display.Register( _commandRouter, RefreshAnnotationDisplayAsync );
     }
 
     private AnnotationSession? ActiveAnnotations => _sessionScope?.Find<AnnotationSession>();
@@ -112,10 +91,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    private async Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change )
+    private Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) =>
+        ActiveAnnotations?.ChangeDisplay( change ) == true ? RefreshAnnotationDisplayAsync() : Task.CompletedTask;
+
+    private async Task RefreshAnnotationDisplayAsync()
     {
-        State.AnnotationDisplay = change( State.AnnotationDisplay );
-        Session.Touch();
         if ( await ShowAnnotationsAsync( SelectedAnnotation?.Id ) )
         {
             UpdateAnnotationToggles();
@@ -143,7 +123,7 @@ public sealed partial class StudioWindow
 
     private void UpdateAnnotationToggles()
     {
-        foreach ( var control in Commands.GetValueOrDefault( "annotations-show" ) ?? [] )
+        foreach ( var control in Commands.GetValueOrDefault( AnnotationDisplayCommands.Show ) ?? [] )
         {
             control.Classes.Set( StudioClasses.PanelShown, State.AnnotationDisplay.Shown );
         }
@@ -175,7 +155,7 @@ public sealed partial class StudioWindow
                 Cmd( "annotation-go", UiText.RibbonGoToAnnotation, "next" ),
                 Cmd( "annotation-edit", UiText.RibbonEditAnnotation, "edit" ),
                 Cmd( "annotation-remove", UiText.RibbonRemoveAnnotation, "trash" ),
-                Cmd( "annotations-show", UiText.RibbonShowAnnotations, "eye" ),
+                Cmd( AnnotationDisplayCommands.Show, UiText.RibbonShowAnnotations, "eye" ),
                 InkToolControls()
             }
         };

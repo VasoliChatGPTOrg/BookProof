@@ -1588,6 +1588,30 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Reading navigation and annotation display (#646, #441, #438)
+
+Reading owns seven navigation and preference commands plus seven display
+commands. It chooses spine targets, reports boundaries and checks that a
+delayed open still belongs to the active book before scrolling. Native
+scrolling and reading preferences stay in the adapter. The display
+session shares margin changes between direct fields and the palette.
+Selecting a value already in effect, including a width at its limit,
+preserves the project version. Only the four swatches understood by
+persistence register handlers. Exact registrations replace the old
+dynamic margin loop and unrestricted color prefix (#632).
+
+Column reflow (#434) can put different paragraphs at the same height.
+The native panel retains the restored block and fraction until the
+reader scrolls, so the next scale change follows that block. After a
+scroll, zoom and resize both use the first visible item in reading
+order even if a later column starts higher on the page.
+
+Against `74a74bc4` the affected desktop files go from 16,052 syntax
+tokens and 1,704 code lines to 15,754 and 1,686. Including Reading gives
+16,856 to 17,881 tokens and 1,789 to 1,911 lines. Both measurements
+keep the 95th percentile at 27 tokens per line and 15 lines above the
+limit.
+
 ### Links and images (#646, #471, #632)
 
 RichContent registers the link, the cross-reference and the three image

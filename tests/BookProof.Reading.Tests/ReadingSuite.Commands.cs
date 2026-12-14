@@ -22,6 +22,117 @@ internal sealed partial class ReadingSuite
 
     private async Task Commands( IServiceScopeFactory factory )
     {
+        // #646, #438 and #632. Only supported swatches may change a saved project. Replaying a limit must not make it dirty.
+        await WithView( "Note margins stop at both limits and only a supported color can change the next mark",
+            async ( session, scope, router ) =>
+        {
+            AnnotationSession? view = null;
+            AnnotationDisplayCommands display = new( () => view, key => key );
+            var refreshes = 0;
+            var pending = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            display.Register( router, () =>
+            {
+                refreshes ++;
+                return pending.Task;
+            } );
+            var state = session.Workspace;
+            Check( await router.ExecuteAsync( "annotations-show" ) == "WorkspaceNotIncluded" && state.AnnotationDisplay.Shown );
+            view = scope.Find<AnnotationSession>()!;
+            var toggle = router.ExecuteAsync( "annotations-show" );
+            Check( !toggle.IsCompleted && !state.AnnotationDisplay.Shown );
+            pending.SetResult();
+            Check( await toggle is null && refreshes == 1 );
+            foreach ( var margin in Enum.GetValues<AnnotationMargin>() )
+            {
+                var id = "annotation-margin-" + margin.ToString().ToLowerInvariant();
+                Check( await router.ExecuteAsync( id ) is null && state.AnnotationDisplay.Margin == margin );
+            }
+            Check( !router.HasHandler( "annotation-margin-other" ) && !router.HasHandler( "annotation-color:purple" ) );
+            foreach ( var color in ReadingAnnotations.Colors )
+            {
+                Check( await router.ExecuteAsync( "annotation-color:" + color ) is null && state.AnnotationDisplay.Color == color );
+            }
+
+            var initial = state.AnnotationDisplay.MarginWidth;
+            Check( await router.ExecuteAsync( "annotation-margin-wider" ) is null && state.AnnotationDisplay.MarginWidth == initial + 40 );
+            await AtLimit( "annotation-margin-wider", AnnotationDisplay.MaximumMarginWidth );
+            await AtLimit( "annotation-margin-narrower", AnnotationDisplay.MinimumMarginWidth );
+            scope.Dispose();
+            Check( !view.ChangeDisplay( _ => new() ) );
+            return;
+
+            async Task AtLimit( string id, double limit )
+            {
+                for ( var count = 0; count < 12 && state.AnnotationDisplay.MarginWidth != limit; count ++ )
+                {
+                    Check( await router.ExecuteAsync( id ) is null );
+                }
+                Check( state.AnnotationDisplay.MarginWidth == limit );
+                var before = ( session.ChangeVersion, refreshes );
+                Check( await router.ExecuteAsync( id ) is null && ( session.ChangeVersion, refreshes ) == before );
+            }
+        } );
+
+        // #646 and #441. A delayed chapter open must not scroll a replacement project that happens to share its path.
+        await WithView( "Reading follows the current spine and retires an old boundary request on project replacement",
+            async ( session, _, router ) =>
+        {
+            EditingSession? current = null;
+            ReadingNavigationCommands commands = new( () => current, key => key );
+            var pending = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+            var edges = new List<bool>();
+            string? status = null;
+            var direction = 0;
+            var justified = false;
+            ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message );
+            router.RegisterContentGroup( () => commands.Register( router, actions ) );
+            Check( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
+            Check( await router.ExecuteAsync( "read-first" ) == "WorkspaceNotIncluded" );
+            current = new();
+            Check( await router.ExecuteAsync( "read-last" ) == "OpenARevisionEPUBFirst" );
+            current = session;
+            Check( await router.ExecuteAsync( "reading-justify" ) is null && justified );
+            var old = router.ExecuteAsync( "read-last" );
+            Check( !old.IsCompleted && session.Workspace.ActivePath == End );
+            current = await Open( BookSide.Original );
+            var state = current.Workspace;
+            state.ActiveSide = BookSide.Original;
+            state.ActivePath = End;
+            pending.SetResult();
+            Check( await old is null && edges.Count == 0 );
+            Check( await router.ExecuteAsync( "read-first" ) is null && state.ActivePath == Start && edges is [ true ] );
+            Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == "ReadAtFirstChapter" );
+            Check( await router.ExecuteAsync( "read-next-chapter" ) is null && state.ActivePath == End );
+            Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == "ReadAtLastChapter" );
+            Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && state.ActivePath == Start );
+            Check( await router.ExecuteAsync( "read-last" ) is null && state.ActivePath == End && edges is [ true, false ] );
+            Check( await router.ExecuteAsync( "read-previous-screen" ) is null && direction == - 1 && status == "ReadOpenDesignFirst" );
+            status = null;
+            Check( await router.ExecuteAsync( "read-next-screen" ) is null && direction == 1 && status is null );
+            return;
+
+            Task Toggle()
+            {
+                justified = !justified;
+                return Task.CompletedTask;
+            }
+
+            Task OpenChapter( DocumentLocation location )
+            {
+                var workspace = current!.Workspace;
+                Check( location.Side == workspace.ActiveSide );
+                workspace.ActivePath = location.Path;
+                workspace.ReadingResources[ location.Side ] = location.Path;
+                return pending.Task;
+            }
+
+            bool Scroll( BookSide side, int step )
+            {
+                direction = step;
+                return side == BookSide.Original && step > 0;
+            }
+        } );
+
         // #646 and #471. These ten declarations predate the move from the shell in 8ee967aa.
         await Test( "Reading keeps the stable palette identities, resource keys and icon names",
             () =>

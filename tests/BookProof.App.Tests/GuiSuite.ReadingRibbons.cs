@@ -49,6 +49,8 @@ internal sealed partial class GuiSuite
         Check( studio.Commands[ "reading-justify" ].OfType<ToggleButton>().All( toggle => toggle.IsChecked == true ), "Justify does not show that it is on" );
 
         // A color swatch chooses the color of the next mark, and the margin fields set the note margins.
+        // #646 and #632 extend #441 (199af93d). Only the four colors accepted by persistence have commands.
+        Check( !studio.HandlesCommand( "annotation-color:other" ) );
         Execute( studio, "annotation-color:green" );
         Find<ComboBox>( studio, "AnnotationMarginSideField" ).SelectedIndex = 1;
         Find<NumericUpDown>( studio, "AnnotationMarginWidthField" ).Value = 240;

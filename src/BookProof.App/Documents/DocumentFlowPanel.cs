@@ -222,6 +222,29 @@ public sealed partial class DocumentFlowPanel : Panel
     private ( int Count, double Width )? _columnLayout;
 
     private ( int Index, double Fraction )? _pendingAnchor;
+    private ( Control Block, double Fraction )? _restoredColumn;
+
+    /// <summary>Use the same paragraph for resize and zoom. A later column can start higher than the first one.</summary>
+    internal ReadingPosition? ReadColumn()
+    {
+        if ( _columnLayout is not { Count: > 1 } || ReadingAnchor() is not { } anchor )
+            return null;
+        if ( Children[ anchor.Index + DecoratorCount ].Tag is not DocumentLocation { BlockIndex: not null } location )
+            return null;
+        return new( location with
+        {
+            SourceOffset = null
+        }, anchor.Fraction );
+    }
+
+    /// <summary>Two columns can begin at the same height. Retain the restored paragraph until the reader scrolls.</summary>
+    internal void RememberColumnBlock( Control block, double fraction )
+    {
+        if ( _columnLayout is { Count: > 1 } )
+        {
+            _restoredColumn = ( block, fraction );
+        }
+    }
 
     /// <summary>
     /// The first flow item in reading order that shows at the top of the viewport, and how far into it the viewport starts.
@@ -231,6 +254,8 @@ public sealed partial class DocumentFlowPanel : Panel
     {
         if ( _readingViewport is not { } scroll || _positions.Count == 0 )
             return null;
+        if ( _restoredColumn is { } kept && Children.IndexOf( kept.Block ) - DecoratorCount is var previous && previous >= 0 && previous < _positions.Count )
+            return ( previous, kept.Fraction );
         var top = scroll.Offset.Y;
         var bottom = top + scroll.Viewport.Height;
         var index = _positions.FindIndex( position => position.Bottom > top && position.Top < bottom );
@@ -259,7 +284,12 @@ public sealed partial class DocumentFlowPanel : Panel
             return;
         _pendingAnchor = null;
         var position = _positions[ anchor.Index ];
-        scroll.Offset = scroll.Offset.WithY( Math.Max( 0, position.Top + anchor.Fraction * position.Height ) );
+        var top = Math.Max( 0, position.Top + anchor.Fraction * position.Height );
+        scroll.Offset = scroll.Offset.WithY( top );
+        if ( LayoutValue.Unchanged( top, scroll.Offset.Y ) )
+        {
+            RememberColumnBlock( Children[ anchor.Index + DecoratorCount ], anchor.Fraction );
+        }
     }
 
     protected override void OnAttachedToVisualTree( VisualTreeAttachmentEventArgs e )
@@ -273,12 +303,17 @@ public sealed partial class DocumentFlowPanel : Panel
     {
         _readingViewport?.PropertyChanged -= OnReadingViewportChanged;
         _readingViewport = null;
+        _restoredColumn = null;
         base.OnDetachedFromVisualTree( e );
     }
 
     /// <summary>Column bands follow the viewport's height, so a taller or shorter window lays the columns out again.</summary>
     private void OnReadingViewportChanged( object? sender, AvaloniaPropertyChangedEventArgs change )
     {
+        if ( change.Property == ScrollViewer.OffsetProperty && !LayoutValue.Unchanged( change.GetOldValue<Vector>().Y, change.GetNewValue<Vector>().Y ) )
+        {
+            _restoredColumn = null;
+        }
         if ( change.Property == ScrollViewer.ViewportProperty && change.GetOldValue<Size>().Height is var old && !LayoutValue.Unchanged( old, change.GetNewValue<Size>().Height )
             && Flow == DocumentFlow.Continuous && Presentation.Columns != 1 )
         {

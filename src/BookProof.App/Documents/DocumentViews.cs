@@ -221,7 +221,10 @@ internal sealed class BookPaneViews
         if ( DesignScroll is not { } scroll || DesignBlockOffset( path, index, fraction ) is not { } offset )
             return null;
         scroll.Offset = new( scroll.Offset.X, offset );
-        TryGetDesignBlock( ( path, index ), out var target );
+        if ( TryGetDesignBlock( ( path, index ), out var target ) && scroll.Content is DocumentFlowPanel flow && offset < scroll.Extent.Height - scroll.Viewport.Height )
+        {
+            flow.RememberColumnBlock( target, fraction );
+        }
         return target;
     }
 

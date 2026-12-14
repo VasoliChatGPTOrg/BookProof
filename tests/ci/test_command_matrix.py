@@ -82,6 +82,8 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
                              ('BookProof.Reading/BookmarkCommands', '('),
+                             ('BookProof.Reading/AnnotationDisplayCommands', '('),
+                             ('BookProof.Reading/ReadingNavigationCommands', '('),
                              ('BookProof.Reading/AnnotationCommands', '('),
                              ('BookProof.Findings/Navigation/ProblemNavigationCommands', '('),
                              ('BookProof.Findings/Navigation/ValidationRunCommands', '('),
@@ -115,6 +117,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Compare', 'reference-original', 'reference-pdf', 2, 'BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs'),
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('RibbonAnnotations', 'annotations-show', 'annotation-margin-narrower', 7, 'BookProof.Reading/AnnotationDisplayCommands.cs'),
+                ('RibbonReading', 'read-first', 'reading-justify', 7, 'BookProof.Reading/ReadingNavigationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'proof-no-language', 'proof-no-language', 1, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
                 ('Review', 'ignore-once', 'replace-listed-proof', 5, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
@@ -1252,16 +1256,42 @@ class CommandMatrixTests(unittest.TestCase):
                 edited = source.replace('choice.Command', replacement)
                 self.assertNotIn('"theme-graphite"', command_matrix.registration_keys(edited, shared))
 
-    def test_annotation_margins_require_the_complete_enum_and_exact_loop_variable(self):
-        # #646 and #632: an arbitrary prefix must not masquerade as a finite list of registered commands.
-        path = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Annotations.cs'
-        source = path.read_text(encoding='utf-8')
-        ids = {f'"annotation-margin-{side}"' for side in ('left', 'right', 'none', 'both')}
-        self.assertTrue(ids.issubset(command_matrix.registration_keys(source)))
-        for wrong in (source.replace('AnnotationMargin>()', 'AnnotationMargin>().Take( 1 )'),
-                      source.replace('margin.ToString()', 'other.ToString()'),
-                      source.replace('_commandRouter.Register(', '// _commandRouter.Register(')):
-            self.assertTrue(ids.isdisjoint(command_matrix.registration_keys(wrong)))
+    def test_annotation_margins_cover_the_complete_enum_and_need_every_exact_command(self):
+        # #646 and #632 (f2f414a9). Exact registrations replace the enum loop. A subset, another key or a prefix must fail.
+        path = ROOT / 'src/BookProof.Core/Workspace/ReadingAnnotations.cs'
+        members = path.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
+        sides = {item.strip().lower() for item in members.split(',') if item.strip()}
+        self.assertEqual({'none', 'left', 'right', 'both'}, sides)
+        owner = command_matrix.DISPLAY_COMMANDS
+        self.assertEqual({'annotation-margin-' + side for side in sides} | {'annotation-margin-wider', 'annotation-margin-narrower'},
+                         set(command_matrix.portable_commands(owner, 'Margins')))
+
+    def test_reading_display_and_navigation_use_the_correct_groups_and_exact_router(self):
+        # #646, #441 and #632. Follow both independent registration paths through the bookmark adapter.
+        start, group = command_matrix.READING_STARTUP, command_matrix.BOOKMARK_PANEL
+        notes, ribbon = command_matrix.ANNOTATION_PANEL, command_matrix.READING_CONTROLS
+        display, navigation = command_matrix.DISPLAY_COMMANDS, command_matrix.READING_NAVIGATION
+        sources = {path: path.read_text(encoding='utf-8') for path in (start, group, notes, ribbon, display, navigation)}
+        expected = dict(command_matrix.bound_reading_controls(sources))
+        for owner, names in ((display, ('Show', 'None', 'Left', 'Right', 'Both', 'Wider', 'Narrower')),
+                             (navigation, ('First', 'Last', 'Previous', 'Next', 'ScreenBack', 'ScreenForward', 'Justify'))):
+            self.assertEqual({owner.stem + '.' + name for name in names}, expected[owner])
+            for name in names:
+                call = 'router.Register( ' + name + ','
+                for wrong in ('// ' + call, 'router.Register( Other,', 'router.RegisterPrefix( ' + name + ','):
+                    with self.subTest(owner=owner, command=name, invalid=wrong):
+                        changed = {**sources, owner: sources[owner].replace(call, wrong)}
+                        remaining = expected[owner] - {owner.stem + '.' + name}
+                        self.assertEqual({**expected, owner: remaining}, dict(command_matrix.bound_reading_controls(changed)))
+        for path, call, remaining in (
+                (start, 'RegisterBookmarkCommands();', {}),
+                (group, 'RegisterAnnotationCommands();', {navigation: expected[navigation]}),
+                (group, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );', {display: expected[display]}),
+                (notes, 'display.Register( _commandRouter,', {navigation: expected[navigation]}),
+                (ribbon, 'navigation.Register( _commandRouter,', {display: expected[display]})):
+            with self.subTest(call=call):
+                changed = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(remaining, dict(command_matrix.bound_reading_controls(changed)))
 
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])
