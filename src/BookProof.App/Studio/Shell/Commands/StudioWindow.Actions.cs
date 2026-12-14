@@ -4,6 +4,7 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -200,7 +201,7 @@ public sealed partial class StudioWindow
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
                 return;
             var id = CommandRouter.Shortcut( e );
-            if ( id is not null && !InlineCommandIds.Contains( id ) )
+            if ( id is not null && !InlineFormattingCommands.ToggleIds.Contains( id ) )
             {
                 e.Handled = true;
                 await ExecuteAsync( id );

@@ -1588,6 +1588,26 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Inline formatting and the format painter (#646, #471, #632)
+
+Formatting registers the six inline toggles, Clear formatting and the two
+format painter commands as nine exact handlers in the shared editing group.
+The module maps each toggle to its `InlineFormat` and owns the order of the
+refusals: editing state, then a selected range, and for Apply a captured
+format before either. It also declares the three keyboard shortcuts.
+The editor still inspects the native selection, holds the captured format,
+checks the profile for superscript and subscript, and applies the edit.
+Other host commands keep using the same range check for their own handlers.
+
+The catalog takes the four tables at their original palette positions.
+The matrix test that guarded the old local ID spread from f2f414a9 keeps
+that spread as a fixture and gains an exact-binding test for the module.
+
+Against `7387c0ee` the application sources go from 1,240,288 syntax tokens
+and 110,405 code lines to 1,240,826 and 110,455, including the new module
+file. The 95th percentile stays at 26 tokens per line. Local verification
+covered the Release build, the Formatting package suite and the CI checks.
+
 ### Typography and explicit characters (#646, #471, #632)
 
 Formatting registers the eight searchable commands and three exact

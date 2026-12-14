@@ -162,8 +162,8 @@ public sealed partial class StudioWindow
     /// <summary>Language, formatting, cleanup, view preference and content scope commands that follow the active editor.</summary>
     private static string[] EditorContextCommands =>
     [
-        .. InlineCommandIds,
-        .. CharacterFormattingCommandIds,
+        .. InlineFormattingCommands.ToggleIds,
+        .. InlineFormattingCommands.CharacterIds,
         .. TypographyCommands.Corrections.Select( entry => entry.Id ),
         .. TypographyCommands.Tools.Select( entry => entry.Id ),
         .. TypographyCommands.Characters.Select( entry => entry.Id ),

@@ -43,7 +43,6 @@ public sealed partial class StudioWindow
     private void RegisterEditingCommands()
     {
         RegisterInlineFormattingCommands();
-        RegisterCharacterFormattingCommands();
         RegisterFontCommands();
         RegisterParagraphCommands();
         RegisterFormatCommands();

@@ -56,6 +56,14 @@ internal static class StudioCommandCatalog
             tone,
             entry.Icon ) );
 
+    private static IEnumerable<CommandDefinition> FormatEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category ) =>
+        ShortcutEntries( entries, category, id => InlineFormattingCommands.Shortcut( id ) is { } key ? CommandKey( ( key, false ) ) : null );
+
+    private static IEnumerable<CommandDefinition> ShortcutEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
+        string category,
+        Func<string, CommandShortcut?> shortcut ) =>
+        entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, shortcut( entry.Id ), Icon: entry.Icon ) );
+
     private static IEnumerable<CommandDefinition> PanelEntries( ImmutableArray<PanelCommand> entries, string category ) =>
         entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category, PanelShortcut( entry ), Icon: entry.Icon ) );
 
@@ -78,8 +86,7 @@ internal static class StudioCommandCatalog
         id == SyncCommands.Now ? new( Key.J, ShortcutKeys.Command | ShortcutKeys.Shift ) : null;
 
     private static IEnumerable<CommandDefinition> DraftEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
-        string category ) => entries.Select( entry => new CommandDefinition( entry.Id, UiText.Lookup( entry.TitleKey ), category,
-            CommandKey( DraftCommands.Shortcut( entry.Id ) ), Icon: entry.Icon ) );
+        string category ) => ShortcutEntries( entries, category, id => CommandKey( DraftCommands.Shortcut( id ) ) );
 
     private static CommandShortcut TabShortcut( string id ) => CommandKey( DocumentTabCommands.Shortcut( id ) );
 
@@ -106,10 +113,7 @@ internal static class StudioCommandCatalog
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
     private static CommandDefinition[] CreateDefinitions() => [
-        new( "bold", UiText.Bold, UiText.Font, new( Key.B, ShortcutKeys.Command ), Icon: "bold" ),
-        new( "italic", UiText.Italic, UiText.Font, new( Key.I, ShortcutKeys.Command ), Icon: "italic" ),
-        new( "underline", UiText.Underline, UiText.Font, new( Key.U, ShortcutKeys.Command ), Icon: "underline" ),
-        new( "strikethrough", UiText.Strikethrough, UiText.Font, Icon: "strikethrough" ),
+        .. FormatEntries( InlineFormattingCommands.Toggles, UiText.Font ),
         .. FeatureEntries( ListCommands.Definitions, UiText.Paragraph ),
         new( "insert-link", UiText.InsertOrEditLink, UiText.Edit, Icon: "link" ),
         new( "insert-image", UiText.InsertOrEditImage, UiText.Edit, Icon: "image" ),
@@ -129,16 +133,14 @@ internal static class StudioCommandCatalog
         new( "page-auto-increment", UiText.RibbonAutoIncrementPrintedPage, UiText.Insert, Icon: "bookmark", RefreshOnContentChange: true ),
         new( "page-from-pdf", UiText.RibbonUsePdfPageForMarker, UiText.Insert, Icon: "bookmark", RefreshOnContentChange: true ),
         new( "paste", UiText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
-        new( "clear-formatting", UiText.ClearInlineFormatting, UiText.Edit, Icon: "clear-formatting" ),
+        .. FeatureEntries( InlineFormattingCommands.Removal, UiText.Edit ),
         new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Font, Icon: "font-size-increase" ),
         new( "font-size-decrease", UiText.RibbonDecreaseFontSize, UiText.Font, Icon: "font-size-decrease" ),
         new( "small-caps", UiText.RibbonSmallCaps, UiText.Font, Icon: "change-case" ),
-        new( "copy-formatting", UiText.CopyInlineFormatting, UiText.Edit, Icon: "copy" ),
-        new( "apply-formatting", UiText.ApplyCopiedInlineFormatting, UiText.Edit, Icon: "typography" ),
+        .. FeatureEntries( InlineFormattingCommands.Painter, UiText.Edit ),
         .. FeatureEntries( TypographyCommands.Corrections, UiText.Edit ),
         .. FeatureEntries( ProofingScanCommands.Cleanup, UiText.Review ),
-        new( "script-sub", UiText.RibbonSubscript, UiText.Font, Icon: "subscript" ),
-        new( "script-super", UiText.RibbonSuperscript, UiText.Font, Icon: "superscript" ),
+        .. FeatureEntries( InlineFormattingCommands.Scripts, UiText.Font ),
         .. FeatureEntries( TypographyCommands.Tools, UiText.TypographyGroup ),
         .. FeatureEntries( TypographyCommands.Characters, UiText.Edit ),
         .. TableEditingCommands.Definitions,

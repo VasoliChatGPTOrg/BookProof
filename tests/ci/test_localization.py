@@ -146,6 +146,10 @@ def typography_command_keys():
     return module_command_keys('BookProof.Formatting/TypographyCommands.cs')
 
 
+def inline_formatting_keys():
+    return module_command_keys('BookProof.Formatting/InlineFormattingCommands.cs')
+
+
 def draft_command_keys():
     return module_command_keys('BookProof.Shell/DraftCommands.cs')
 
@@ -301,7 +305,7 @@ DYNAMIC_KEY_RULES = {
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
                workspace_command_keys, source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
                document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, reference_binding_keys, draft_command_keys, project_file_keys),
+               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, reference_binding_keys, draft_command_keys, project_file_keys),
 }
 
 
@@ -343,6 +347,14 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RibbonDashVariants', 'RibbonQuotePairs', 'InsertNonbreakingSpace', 'InsertSoftHyphen',
                           'RibbonSentenceCase', 'RibbonLowercase', 'RibbonUppercase', 'NonbreakingSpaceInserted',
                           'SoftHyphenInserted', 'SelectTextForInlineFormatting'}, keys)
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+
+    def test_inline_formatting_localizes_titles_and_both_refusals(self):
+        # #646 and #477. Formatting resolves the nine titles and its two refusals from the window's catalog.
+        keys = inline_formatting_keys()
+        self.assertEqual({'Bold', 'Italic', 'Underline', 'Strikethrough', 'ClearInlineFormatting', 'CopyInlineFormatting',
+                          'ApplyCopiedInlineFormatting', 'RibbonSubscript', 'RibbonSuperscript',
+                          'SelectTextForInlineFormatting', 'CopyInlineFormattingFirst'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
     def test_draft_commands_localize_titles_and_busy_or_inactive_draft_refusals(self):

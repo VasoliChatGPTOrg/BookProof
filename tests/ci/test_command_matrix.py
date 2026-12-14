@@ -50,6 +50,7 @@ class CommandMatrixTests(unittest.TestCase):
         # #646 and #433. The two independent source commands also have a portable declaration table.
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.Formatting/TypographyCommands', '('),
+                             ('BookProof.Formatting/InlineFormattingCommands', '('),
                              ('BookProof.Shell/DraftCommands', '('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
@@ -125,6 +126,10 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('Source', 'source-format-options', 'source-format-options', 1, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
+                ('Font', 'bold', 'strikethrough', 4, 'BookProof.Formatting/InlineFormattingCommands.cs'),
+                ('Edit', 'clear-formatting', 'clear-formatting', 1, 'BookProof.Formatting/InlineFormattingCommands.cs'),
+                ('Edit', 'copy-formatting', 'apply-formatting', 2, 'BookProof.Formatting/InlineFormattingCommands.cs'),
+                ('Font', 'script-sub', 'script-super', 2, 'BookProof.Formatting/InlineFormattingCommands.cs'),
                 ('Edit', 'typography', 'typography', 1, 'BookProof.Formatting/TypographyCommands.cs'),
                 ('TypographyGroup', 'change-case', 'quote-pairs', 5, 'BookProof.Formatting/TypographyCommands.cs'),
                 ('Edit', 'insert-nbsp', 'insert-soft-hyphen', 2, 'BookProof.Formatting/TypographyCommands.cs'),
@@ -809,6 +814,26 @@ class CommandMatrixTests(unittest.TestCase):
                 changed = sources[path].replace(call, '// ' + call)
                 self.assertEqual(set(), command_matrix.bound_typography_commands({**sources, path: changed}))
 
+    def test_inline_formatting_requires_exact_bindings_and_the_content_subscription(self):
+        # #646, #471 and #632. Each of the nine handlers is a direct Formatting registration in the editing group.
+        owner, panel = command_matrix.INLINE_COMMANDS, command_matrix.INLINE_PANEL
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
+        names = ('Bold', 'Italic', 'Underline', 'Strikethrough', 'Superscript', 'Subscript', 'Clear', 'Copy', 'Apply')
+        expected = {'InlineFormattingCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_inline_formatting(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'InlineFormattingCommands.' + name},
+                                 command_matrix.bound_inline_formatting({**sources, owner: changed}))
+        for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                           (editing, 'RegisterInlineFormattingCommands();'), (panel, 'formatting.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                changed = sources[path].replace(call, '// ' + call)
+                self.assertEqual(set(), command_matrix.bound_inline_formatting({**sources, path: changed}))
+
     def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.
         owner, panel = command_matrix.DRAFT_COMMANDS, command_matrix.DRAFT_PANEL
@@ -1001,12 +1026,17 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_local_command_lists_must_reach_the_router_intact(self):
         # #646 and #632: partial lists, accidental keys and menu references must leave missing IDs visible.
+        # Inline formatting moved to exact Formatting bindings; its f2f414a9 spread stays here as a fixture.
         studio = ROOT / 'src/BookProof.App/Studio'
+        inline = '''
+            private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic" ];
+            _commandRouter.Register( [ .. InlineCommandIds ], ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );
+        '''
         for path, key, before, after in (
-                ('Editing/StudioWindow.InlineFormatting.cs', 'bold', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
+                (None, 'italic', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
                 ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
             with self.subTest(key=key):
-                source = (studio / path).read_text(encoding='utf-8')
+                source = (studio / path).read_text(encoding='utf-8') if path else inline
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))

@@ -133,6 +133,8 @@ WORKSPACE_REGISTRATION = re.compile(
 REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
+INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
+INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -250,6 +252,13 @@ def file_entries():
         group = f'ProjectFileCommands.{table}'
         marker = f'.. FileEntries( {group}, UiText.{category}{tone} ),'
         yield marker, (group, [(identifier, category) for identifier in portable_commands(PROJECT_FILES, table)])
+
+
+def format_entries():
+    """The four toggles keep their keyboard shortcuts through a dedicated catalog projection."""
+    group = 'InlineFormattingCommands.Toggles'
+    yield f'.. FormatEntries( {group}, UiText.Font ),', (group, [(identifier, 'Font')
+                                                                   for identifier in portable_commands(INLINE_COMMANDS, 'Toggles')])
 
 
 def bound_project_files(sources):
@@ -482,6 +491,10 @@ def bound_typography_commands(sources):
     return exact_module_bindings(TYPOGRAPHY_COMMANDS, sources)
 
 
+def bound_inline_formatting(sources):
+    return exact_module_bindings(INLINE_COMMANDS, sources) if editing_adapter(sources, INLINE_COMMANDS, INLINE_PANEL) else set()
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -599,6 +612,9 @@ def feature_entries():
                                             (SOURCE_LANGUAGE, 'Root', 'Language', False),
                                             (SOURCE_COMPLETION, 'Typing', 'Source', False),
                                             (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
+                                            (INLINE_COMMANDS, 'Removal', 'Edit', False),
+                                            (INLINE_COMMANDS, 'Painter', 'Edit', False),
+                                            (INLINE_COMMANDS, 'Scripts', 'Font', False),
                                             (TYPOGRAPHY_COMMANDS, 'Corrections', 'Edit', False),
                                             (TYPOGRAPHY_COMMANDS, 'Tools', 'TypographyGroup', False),
                                             (TYPOGRAPHY_COMMANDS, 'Characters', 'Edit', False),
@@ -662,6 +678,7 @@ def projected_commands():
     return {
         **dict(draft_entries()),
         **dict(file_entries()),
+        **dict(format_entries()),
         **dict(panel_entries()),
         **dict(feature_entries()),
         '.. StudioWorkspaces.Definitions,': (WORKSPACE_IDS, projection(adapter, workspaces)),
@@ -866,6 +883,8 @@ def rows():
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_inline_formatting(sources):
+        registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):
         registrations.setdefault(TYPOGRAPHY_COMMANDS, set()).update(commands)
     if commands := bound_proofing_commands(sources):

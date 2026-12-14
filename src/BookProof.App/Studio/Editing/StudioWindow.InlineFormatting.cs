@@ -1,13 +1,12 @@
 using Avalonia.Interactivity;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic", "underline", "strikethrough", "script-super", "script-sub" ];
-
-    private Control InlineFormattingControls() => ContentCommandControls( InlineCommandIds.Concat( CharacterFormattingCommandIds ) );
+    private Control InlineFormattingControls() => ContentCommandControls( InlineFormattingCommands.ToggleIds.Concat( InlineFormattingCommands.CharacterIds ) );
 
     private string? InlineFormattingUnavailable() => ContentEditingUnavailable() ?? ( HasInlineSelection() ? null : UiText.SelectTextForInlineFormatting );
 
@@ -20,20 +19,11 @@ public sealed partial class StudioWindow
         return selection is not null && selection.Anchor != selection.Active;
     }
 
-    private async Task ToggleInlineFormattingAsync( string command )
+    private async Task ToggleInlineFormattingAsync( string command, InlineFormat format )
     {
         if ( CommandRefused( command ) )
             return;
-        var format = command switch
-        {
-            "bold" => InlineFormat.Bold,
-            "italic" => InlineFormat.Italic,
-            "underline" => InlineFormat.Underline,
-            "script-super" => InlineFormat.Superscript,
-            "script-sub" => InlineFormat.Subscript,
-            _ => InlineFormat.Strikethrough
-        };
-        if ( format is InlineFormat.Superscript or InlineFormat.Subscript && !Session.Project.Profile.AllowedElements.Contains( command == "script-super" ? HtmlTags.Superscript : HtmlTags.Subscript ) )
+        if ( format is InlineFormat.Superscript or InlineFormat.Subscript && !Session.Project.Profile.AllowedElements.Contains( format == InlineFormat.Superscript ? HtmlTags.Superscript : HtmlTags.Subscript ) )
         {
             throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
         }
@@ -57,7 +47,7 @@ public sealed partial class StudioWindow
         }
         foreach ( var ( id, format, label ) in new[]
         {
-            ( "script-super", InlineFormat.Superscript, UiText.RibbonSuperscript ), ( "script-sub", InlineFormat.Subscript, UiText.RibbonSubscript )
+            ( InlineFormattingCommands.Superscript, InlineFormat.Superscript, UiText.RibbonSuperscript ), ( InlineFormattingCommands.Subscript, InlineFormat.Subscript, UiText.RibbonSubscript )
         } )
         {
             var selected = state.Common.HasFlag( format );
@@ -70,7 +60,11 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RegisterInlineFormattingCommands() => _commandRouter.Register( [ .. InlineCommandIds ], ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );
+    private void RegisterInlineFormattingCommands()
+    {
+        InlineFormattingCommands formatting = new( ContentEditingUnavailable, ContentSelectionUnavailable, HasInlineSelection, () => _copiedInlineFormatting is not null, UiText.Lookup );
+        formatting.Register( _commandRouter, new( ToggleInlineFormattingAsync, ClearInlineFormattingAsync, CopyInlineFormattingAsync, ApplyCopiedFormattingAsync ) );
+    }
 
     private void AttachInlineFormattingShortcuts()
     {
@@ -78,7 +72,7 @@ public sealed partial class StudioWindow
             ( _, args ) => Events.Start( async () =>
         {
             var id = CommandRouter.Shortcut( args );
-            if ( id is null || !InlineCommandIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
+            if ( id is null || !InlineFormattingCommands.ToggleIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;
             await ExecuteAsync( id );

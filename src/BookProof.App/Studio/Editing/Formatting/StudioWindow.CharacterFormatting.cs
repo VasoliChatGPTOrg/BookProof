@@ -1,13 +1,14 @@
+using Vipl.BookProof.Formatting;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private static readonly ImmutableArray<string> CharacterFormattingCommandIds = [ "clear-formatting", "copy-formatting", "apply-formatting" ];
     private InlineFormat? _copiedInlineFormatting;
 
     private Task CopyInlineFormattingAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( "copy-formatting" ) )
+        if ( CommandRefused( InlineFormattingCommands.Copy ) )
             return;
         var input = CaptureContentSelection();
         var formats = await DescribeContentAsync( input, work, SourceInlineFormatting.Capture );
@@ -20,14 +21,14 @@ public sealed partial class StudioWindow
 
     private async Task ClearInlineFormattingAsync()
     {
-        if ( CommandRefused( "clear-formatting" ) )
+        if ( CommandRefused( InlineFormattingCommands.Clear ) )
             return;
         await TransformContentAsync( SourceInlineFormatting.Clear, UiText.InlineFormattingCleared );
     }
 
     private async Task ApplyCopiedFormattingAsync()
     {
-        if ( CommandRefused( "apply-formatting" ) )
+        if ( CommandRefused( InlineFormattingCommands.Apply ) )
             return;
         var formats = _copiedInlineFormatting!.Value;
         var profile = Session.Project.Profile;
@@ -36,13 +37,5 @@ public sealed partial class StudioWindow
             ( source, anchor, active, ct ) => SourceInlineFormatting.Paint( source, anchor, active, formats, profile, ct ),
             UiText.CopiedFormattingApplied,
             () => Session.ChangeVersion == version );
-    }
-
-    private void RegisterCharacterFormattingCommands()
-    {
-        _commandRouter.Register( "clear-formatting", ClearInlineFormattingAsync, InlineFormattingUnavailable );
-        _commandRouter.Register( "copy-formatting", CopyInlineFormattingAsync, ContentSelectionUnavailable );
-        _commandRouter.Register( "apply-formatting", ApplyCopiedFormattingAsync,
-            () => _copiedInlineFormatting is null ? UiText.CopyInlineFormattingFirst : InlineFormattingUnavailable() );
     }
 }
