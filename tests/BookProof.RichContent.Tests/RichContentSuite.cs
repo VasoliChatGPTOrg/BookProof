@@ -103,6 +103,7 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
         await ListEditing( factory );
         await Apparatus();
         await Markers();
+        await LinksAndImages();
         return Complete();
     }
 

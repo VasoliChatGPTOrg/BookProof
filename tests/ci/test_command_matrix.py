@@ -71,6 +71,8 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.RichContent/ListCommands', '('),
                              ('BookProof.RichContent/ApparatusCommands', '('),
                              ('BookProof.RichContent/MarkerCommands', '('),
+                             ('BookProof.RichContent/LinkCommands', '('),
+                             ('BookProof.RichContent/ImageCommands', '('),
                              ('BookProof.EpubStructure/ContentsCommands', '('),
                              ('BookProof.EpubStructure/PackageCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
@@ -130,6 +132,10 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'toc', 'generate-toc', 3, 'BookProof.EpubStructure/ContentsCommands.cs'),
                 ('EPUB', 'book-cover', 'edit-manifest', 2, 'BookProof.EpubStructure/PackageCommands.cs'),
                 ('EPUB', 'metadata', 'metadata', 1, 'BookProof.EpubStructure/PackageCommands.cs'),
+                ('Edit', 'insert-link', 'insert-link', 1, 'BookProof.RichContent/LinkCommands.cs'),
+                ('Edit', 'insert-image', 'insert-image', 1, 'BookProof.RichContent/ImageCommands.cs'),
+                ('Image', 'image-align', 'image-align', 1, 'BookProof.RichContent/ImageCommands.cs'),
+                ('Insert', 'insert-cross-reference', 'insert-cross-reference', 1, 'BookProof.RichContent/LinkCommands.cs'),
                 ('Edit', 'insert-page', 'insert-page', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-thematic-break', 'insert-thematic-break', 1, 'BookProof.RichContent/MarkerCommands.cs'),
                 ('Insert', 'insert-anchor', 'page-from-pdf', 3, 'BookProof.RichContent/MarkerCommands.cs'),
@@ -964,6 +970,29 @@ class CommandMatrixTests(unittest.TestCase):
             with self.subTest(call=call):
                 edited = {**sources, path: sources[path].replace(call, '// ' + call)}
                 self.assertEqual(set(), command_matrix.bound_package_commands(edited))
+
+    def test_links_and_images_require_exact_bindings_and_the_content_subscription(self):
+        # #646, #471 and #632. Two link and three image handlers are direct RichContent registrations in the editing
+        # group. Remove image has no palette entry; only its exact registration makes the ribbon button work.
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        cases = ((command_matrix.LINK_COMMANDS, command_matrix.LINK_PANEL, ('Link', 'CrossReference'), 'links.Register( _commandRouter,'),
+                 (command_matrix.IMAGE_COMMANDS, command_matrix.IMAGE_PANEL, ('Edit', 'Align', 'Remove'), 'images.Register( _commandRouter,'))
+        paths = {start, editing, *(path for case in cases for path in case[:2])}
+        sources = {path: path.read_text(encoding='utf-8') for path in paths}
+        for owner, panel, names, adapter in cases:
+            expected = {owner.stem + '.' + name for name in names}
+            self.assertEqual(expected, dict(command_matrix.bound_object_commands(sources))[owner])
+            for name in names:
+                with self.subTest(handler=name):
+                    call = 'router.Register( ' + name + ','
+                    changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                    self.assertEqual(expected - {owner.stem + '.' + name},
+                                     dict(command_matrix.bound_object_commands({**sources, owner: changed}))[owner])
+            for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                               (editing, 'Register' + owner.stem + '();'), (panel, adapter)):
+                with self.subTest(call=call):
+                    changed = sources[path].replace(call, '// ' + call)
+                    self.assertNotIn(owner, dict(command_matrix.bound_object_commands({**sources, path: changed})))
 
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.

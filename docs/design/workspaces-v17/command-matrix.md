@@ -40,8 +40,8 @@ None.
 | `ordered-list` | Paragraph | `ListCommands.cs` | `PrintRibbonCommands.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.DesignInput.cs`<br>`GuiSuite.FileCommands.cs`<br>`GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `indent-list` | Paragraph | `ListCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `outdent-list` | Paragraph | `ListCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.ListEditing.cs`<br>`RichContentSuite.ListEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-link` | Edit | `StudioWindow.LinkEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LinkEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `insert-image` | Edit | `StudioWindow.ImageEditing.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-link` | Edit | `LinkCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LinkEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-image` | Edit | `ImageCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-caption` | Insert | `StudioWindow.TableEditing.cs` | `ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableEditing.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `list-of-figures` | RibbonReferences | `StudioWindow.TableEditing.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs` | ribbon-v8.2 |
 | `insert-index` | RibbonReferences | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.GeneratedLists.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v8.2 |
@@ -65,7 +65,7 @@ None.
 | `zotero-web-disconnect` | RibbonReferences | `StudioWindow.ZoteroConnection.cs` | `ReferencesRibbon.cs` | `GuiSuite.ZoteroWebConnection.cs`<br>`GuiSuite.ZoteroWebCredentials.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v8.2 |
 | `accessibility-audit` | Validation | `StudioWindow.FileOperations.cs` | `ValidationRibbons.cs`<br>`PublishingRibbon.cs` | `GuiSuite.AccessibilityAudit.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.PublishingRibbon.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`GuiSuite.Workspaces.cs`<br>`Program.cs` | ribbon-v8.2, workspaces-v17 |
 | `apply-selected-drafts` | EPUB | `DraftCommands.cs` | `ContextRibbons.cs`<br>`ValidationRibbons.cs` | `GuiSuite.PendingChanges.cs`<br>`GuiSuite.RightToLeft.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `image-align` | Image | `StudioWindow.ImageEditing.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ImageEditing.cs` | ribbon-v7.1 |
+| `image-align` | Image | `ImageCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ImageEditing.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1 |
 | `insert-footnote` | Edit | `ApparatusCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`ReferencesRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.FootnoteEditing.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs`<br>`SingleViewSuite.Zotero.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-page` | Edit | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.PageMarkerEditing.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-thematic-break` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -307,7 +307,7 @@ None.
 | `insert-endnote` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `next-note` | RibbonReferences | `StudioWindow.NoteNavigation.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `previous-note` | RibbonReferences | `StudioWindow.NoteNavigation.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
-| `insert-cross-reference` | Insert | `StudioWindow.LinkEditing.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `insert-cross-reference` | Insert | `LinkCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-index-entry` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `use-design-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs`<br>`StudioWindow.Galleries.cs`<br>`EditRibbon.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |

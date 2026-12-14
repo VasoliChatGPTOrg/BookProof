@@ -1588,6 +1588,15 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Links and images (#646, #471, #632)
+
+RichContent registers the link, the cross-reference and the three image
+handlers in the shared editing group. Image alignment reports the editing
+state before the missing image context, and removal before the missing
+image object, as the host did. Remove image has no palette entry and is
+reached only from the Image ribbon, so its exact binding is what keeps
+that button working. The editor keeps the dialogs and the edits.
+
 ### Package metadata, cover and manifest (#646, #471, #632)
 
 EpubStructure registers the three package commands in the session refresh

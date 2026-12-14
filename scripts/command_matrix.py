@@ -139,6 +139,10 @@ APPARATUS_COMMANDS = ROOT / 'src/BookProof.RichContent/ApparatusCommands.cs'
 APPARATUS_PANEL = EDITING_PANEL.with_name('StudioWindow.Footnotes.cs')
 MARKER_COMMANDS = APPARATUS_COMMANDS.with_name('MarkerCommands.cs')
 MARKER_PANEL = EDITING_PANEL.parent / 'Pages/StudioWindow.PageMarkers.cs'
+LINK_COMMANDS = APPARATUS_COMMANDS.with_name('LinkCommands.cs')
+LINK_PANEL = EDITING_PANEL.with_name('StudioWindow.LinkEditing.cs')
+IMAGE_COMMANDS = APPARATUS_COMMANDS.with_name('ImageCommands.cs')
+IMAGE_PANEL = EDITING_PANEL.with_name('StudioWindow.ImageEditing.cs')
 CONTENTS_COMMANDS = ROOT / 'src/BookProof.EpubStructure/ContentsCommands.cs'
 CONTENTS_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Contents.cs'
 PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
@@ -535,6 +539,13 @@ def bound_package_commands(sources):
     return exact_module_bindings(PACKAGE_COMMANDS, sources) if shared_router(sources, PACKAGE_COMMANDS, PACKAGE_PANEL) else set()
 
 
+def bound_object_commands(sources):
+    """Links and images each have their own adapter in the shared editing group."""
+    for owner, panel in ((LINK_COMMANDS, LINK_PANEL), (IMAGE_COMMANDS, IMAGE_PANEL)):
+        if editing_adapter(sources, owner, panel):
+            yield owner, exact_module_bindings(owner, sources)
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -667,6 +678,10 @@ def feature_entries():
                                             (CONTENTS_COMMANDS, 'Generation', 'EPUB', True),
                                             (PACKAGE_COMMANDS, 'Assets', 'EPUB', False),
                                             (PACKAGE_COMMANDS, 'Description', 'EPUB', False),
+                                            (LINK_COMMANDS, 'Editing', 'Edit', False),
+                                            (LINK_COMMANDS, 'References', 'Insert', False),
+                                            (IMAGE_COMMANDS, 'Editing', 'Edit', False),
+                                            (IMAGE_COMMANDS, 'Layout', 'Image', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -946,6 +961,8 @@ def rows():
         registrations.setdefault(CONTENTS_COMMANDS, set()).update(commands)
     if commands := bound_package_commands(sources):
         registrations.setdefault(PACKAGE_COMMANDS, set()).update(commands)
+    for owner, commands in bound_object_commands(sources):
+        registrations.setdefault(owner, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):

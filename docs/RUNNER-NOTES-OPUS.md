@@ -45,12 +45,17 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **885d0266 — contents, page list and structure overview commands in EpubStructure.** Four exact handlers.
   EpubStructure: InspectCode clean on source and tests, 5 package tests passed. 359 CI tests passed. The three
   metadata commands stay in the host: they register with the session group and share the package rule.
+- **cabb29ff — package metadata, cover and manifest commands and their rule in EpubStructure.** Three exact handlers
+  in the session refresh group. The module owns the package rule that the host and the structure overview now ask
+  for. EpubStructure: InspectCode clean, 6 package tests passed. 361 CI tests passed.
+- **Links and images in RichContent (this commit).** Five exact handlers in the editing group; Remove image has no
+  palette entry. RichContent: InspectCode clean, 9 package tests passed. 363 CI tests passed.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.
   Check it in the integrated pass.
-- **Next slices.** Metadata, cover and manifest (`Structure/StudioWindow.Metadata.cs`, session group), style
-  management (`StudioWindow.Styles.cs`), links and images, application menu and interface language.
+- **Next slices.** Style management (`StudioWindow.Styles.cs`), fonts and paragraph commands (`Documents/`),
+  application menu and interface language, reading ribbons, ink.
 
 ## 2026-12-14 — Resync after the weekly usage stop
 
