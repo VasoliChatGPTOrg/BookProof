@@ -11,21 +11,17 @@ public static class PrintOutputAlternateText
     public const string SettingKey = "altFromMetadata";
 
     /// <summary>The output copy with stated descriptions as alternate text, and how many images received one.</summary>
-    public static ( BookSnapshot Book, int Changed ) Apply( BookSnapshot book, PrintProfile profile, CancellationToken ct = default )
-    {
-        ArgumentNullException.ThrowIfNull( book );
-        ArgumentNullException.ThrowIfNull( profile );
-        if ( !PrintProfiles.Value( profile, SettingKey ).Flag )
-            return ( book, 0 );
+    public static ( BookSnapshot Book, int Changed ) Apply( BookSnapshot book, PrintProfile profile, CancellationToken ct = default ) =>
+        PrintOutputStructure.WhenRequested( book, profile, SettingKey, () => Describe( book, ct ) );
 
+    private static ( BookSnapshot Book, int Changed ) Describe( BookSnapshot book, CancellationToken ct )
+    {
         var descriptions = new Dictionary<string, string?>( StringComparer.Ordinal );
         var written = new Dictionary<string, string>( StringComparer.Ordinal );
         var count = 0;
-        foreach ( var path in book.ReadingOrder.Distinct( StringComparer.Ordinal ) )
+        foreach ( var ( path, source ) in PrintOutputStructure.ReadingDocuments( book ) )
         {
             ct.ThrowIfCancellationRequested();
-            if ( !book.TryGetResource( path, out var bytes ) || PrintOutputStructure.Decoded( bytes ) is not { } source )
-                continue;
             var edits = SourceXml.Read( source, ct )
                 .Where( element => element.Local == HtmlTags.Image && element.Namespace == XmlNamespaces.Xhtml
                     && string.IsNullOrWhiteSpace( element.Attribute( MarkupAttributes.Alt, "" ) ) )

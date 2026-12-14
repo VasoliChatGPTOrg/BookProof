@@ -70,7 +70,7 @@
   {"key": "chapterMark", "category": "StructureDetection", "kind": "Choice", "default": "none", "choices": ["none", "page-break", "rule", "both", "recto", "verso"]},
   {"key": "breakXpath", "category": "StructureDetection", "kind": "Text", "default": ""},
   {"key": "startXpath", "category": "StructureDetection", "kind": "Text", "default": "", "notApplied": 453},
-  {"key": "fakeMargins", "category": "StructureDetection", "kind": "Toggle", "default": false, "notApplied": 453},
+  {"key": "fakeMargins", "category": "StructureDetection", "kind": "Toggle", "default": false},
   {"key": "altFromMetadata", "category": "StructureDetection", "kind": "Toggle", "default": false},
   {"key": "removeFirstImage", "category": "StructureDetection", "kind": "Toggle", "default": false},
   {"key": "coverMode", "category": "CoverAndMetadata", "kind": "Choice", "default": "source-existing", "choices": ["source-existing", "generated-title-page", "omit"]},

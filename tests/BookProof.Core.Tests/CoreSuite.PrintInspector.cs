@@ -61,7 +61,8 @@ internal sealed partial class CoreSuite
         // Issue #690 (output-copy pipeline, transferred from #451/#452): PrintPreparation applies punctuation, transliterate and
         // every heuristic setting to the output copy, so their notices are gone; encoding still waits for #451. Issue #690
         // (transferred #453 structure items): PrintOutputStructure and PrintOutputAlternateText apply chapterMark, breakXpath,
-        // removeFirstImage and altFromMetadata to the output copy; startXpath and fakeMargins still wait for #453.
+        // removeFirstImage and altFromMetadata, and PrintOutputFakeMargins fakeMargins, to the output copy; startXpath still
+        // waits for #453.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
@@ -71,6 +72,7 @@ internal sealed partial class CoreSuite
                     PrintPreparation.SettingKeys,
                     PrintOutputStructure.SettingKeys,
                     [ PrintOutputAlternateText.SettingKey ],
+                    [ PrintOutputFakeMargins.SettingKey ],
                     PrintPageSizes.SettingKeys,
                     PrintStylePolicy.SettingKeys,
                     [ PrintExtraCss.SettingKey ],
@@ -102,7 +104,7 @@ internal sealed partial class CoreSuite
                     "Marked as applied but read by no mapping: " + string.Join( ", ", marked.Except( applied ) ) + "; applied but marked otherwise: " + string.Join( ", ", applied.Except( marked ) ) );
                 Check( PrintSettingRegistry.All.Where( definition => !definition.Printed ).All( definition => definition.NotAppliedIssue is > 0 != definition.InterfaceOnly )
                        && PrintSettingRegistry.All.Where( definition => definition.InterfaceOnly ).Select( definition => definition.Key ).SequenceEqual( [ "unit" ] )
-                       && PrintSettingRegistry.Find( "fakeMargins" ) is { NotAppliedIssue: 453, Printed: false } && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: null, Printed: true } && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
+                       && PrintSettingRegistry.Find( "startXpath" ) is { NotAppliedIssue: 453, Printed: false } && PrintSettingRegistry.Find( "fakeMargins" ) is { NotAppliedIssue: null, Printed: true } && PrintSettingRegistry.Find( "heuristics" ) is { NotAppliedIssue: null, Printed: true } && PrintSettingRegistry.Find( "hyphenation" ) is { NotAppliedIssue: null, Printed: true },
                     "A setting the print does not apply names no issue, or is marked both as waiting and as changing only the interface" );
                 Check( PrintRibbons.Commands.All( command => command.Setting is not { InterfaceOnly: true } ), "A print ribbon command states a setting that changes only the interface" );
                 return Task.CompletedTask;

@@ -48,10 +48,11 @@ public static class PrintPreparation
         var refusals = content.Refusals.ToBuilder();
         var ( structured, marked ) = PrintOutputStructure.Apply( content.Book, profile, refusals, ct );
         var ( described, labelled ) = PrintOutputAlternateText.Apply( structured, profile, ct );
+        var ( unindented, unmargined ) = PrintOutputFakeMargins.Apply( described, profile, ct );
         return content with
         {
-            Book = described,
-            Applied = content.Applied + marked + labelled,
+            Book = unindented,
+            Applied = content.Applied + marked + labelled + unmargined,
             Refusals = refusals.ToImmutable()
         };
     }

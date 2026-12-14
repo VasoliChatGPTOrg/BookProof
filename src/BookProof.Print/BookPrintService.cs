@@ -127,6 +127,7 @@ public static class BookPrintService
                 columns.Css,
                 PrintFlow.Style,
                 PrintOutputStructure.Css,
+                PrintOutputFakeMargins.Css,
                 PrintFlow.TitlePageStyle,
                 PrintFootnotes.Style,
                 PrintFootnotes.CollectedStyle,

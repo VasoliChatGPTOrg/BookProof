@@ -41,15 +41,7 @@ public static class PrintOutputStructure
         {
             StartXpath = ""
         };
-        var sources = new Dictionary<string, string>( StringComparer.Ordinal );
-        foreach ( var path in book.ReadingOrder.Distinct( StringComparer.Ordinal ) )
-        {
-            // A document that cannot be decoded prints as written; the content steps already report it.
-            if ( book.TryGetResource( path, out var bytes ) && Decoded( bytes ) is { } source )
-            {
-                sources[ path ] = source;
-            }
-        }
+        var sources = ReadingDocuments( book ).ToDictionary( document => document.Path, document => document.Source, StringComparer.Ordinal );
 
         OutputStructure structure;
         try
@@ -95,8 +87,30 @@ public static class PrintOutputStructure
         return ( book.WithDocuments( written ), count );
     }
 
-    /// <summary>The text of a document, or null when it cannot be decoded and prints as written.</summary>
-    internal static string? Decoded( ImmutableArray<byte> bytes )
+    /// <summary>Runs an output-copy step the profile switches on with its toggle; otherwise the copy stays as it is.</summary>
+    internal static ( BookSnapshot Book, int Changed ) WhenRequested( BookSnapshot book, PrintProfile profile, string settingKey, Func<( BookSnapshot Book, int Changed )> step )
+    {
+        ArgumentNullException.ThrowIfNull( book );
+        ArgumentNullException.ThrowIfNull( profile );
+        return PrintProfiles.Value( profile, settingKey ).Flag ? step() : ( book, 0 );
+    }
+
+    /// <summary>
+    /// The documents of the reading order with their text, each once. A document that cannot be decoded prints as written;
+    /// the content steps already report it.
+    /// </summary>
+    internal static IEnumerable<( string Path, string Source )> ReadingDocuments( BookSnapshot book )
+    {
+        foreach ( var path in book.ReadingOrder.Distinct( StringComparer.Ordinal ) )
+        {
+            if ( book.TryGetResource( path, out var bytes ) && Decoded( bytes ) is { } source )
+            {
+                yield return ( path, source );
+            }
+        }
+    }
+
+    private static string? Decoded( ImmutableArray<byte> bytes )
     {
         try
         {
@@ -120,6 +134,7 @@ public static class PrintOutputStructure
         .. mark.Rule ? [ ChapterRuleClass ] : Array.Empty<string>()
     ];
 
-    private static IEnumerable<string> Tokens( SourceElement element ) =>
+    /// <summary>The class tokens an element states.</summary>
+    internal static IEnumerable<string> Tokens( SourceElement element ) =>
         element.Attribute( MarkupAttributes.Class, "" )?.Split( ' ', StringSplitOptions.RemoveEmptyEntries ) ?? [];
 }

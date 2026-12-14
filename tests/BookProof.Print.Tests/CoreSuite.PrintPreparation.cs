@@ -49,6 +49,29 @@ internal sealed partial class CoreSuite
                     && plain.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept ) && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ) && PrintLeftBook( book, before ),
                     "The output copy did not take the image's own description, replaced a stated alt or changed the book: " + Book.Decode( bytes ) );
             } );
+        // Issue #690 (transferred #453 fakeMargins "Remove repeated fake margins", acceptance "fake margins ... explicit"): when
+        // most paragraphs take the same left and right margin from the stylesheet, the output copy marks them so the print sets
+        // those margins to zero; a margin few paragraphs share (the quotation's) stays, and so does a book with few paragraphs.
+        await Test( "Print removes the margin most paragraphs share from the output copy and keeps a margin only some paragraphs take",
+            async () =>
+            {
+                var css = "p { margin: 0 3em } p.quote { margin-left: 5em }";
+                var body = string.Concat( Enumerable.Range( 1, 6 ).Select( index => $"<p>Line {index}.</p>\n" ) ) + "<p class='quote'>Quoted.</p>";
+                var book = await PrintBodyBook( css, "", body, "sr" );
+                var before = ResourceBytes( book );
+                var profile = PrintProfileStating( ( PrintOutputFakeMargins.SettingKey, true ) );
+                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
+                var both = $"<p class=\"{PrintOutputFakeMargins.LeftClass} {PrintOutputFakeMargins.RightClass}\">Line 1.</p>";
+                Check( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter && chapter.Contains( both, StringComparison.Ordinal )
+                    && chapter.Contains( $"<p class='quote {PrintOutputFakeMargins.RightClass}'>Quoted.</p>", StringComparison.Ordinal ) && prepared.Applied == 7
+                    && PrintOutputFakeMargins.Css.Contains( "margin-left: 0 !important", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
+                    "The output copy did not remove the repeated margins only, or changed the book: " + Book.Decode( bytes ) );
+
+                var brief = await PrintBodyBook( css, "", "<p>One.</p><p>Two.</p>", "sr" );
+                Check( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( brief ), profile ) is { Applied: 0 }
+                    && await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() ) is { Applied: 0 },
+                    "A short text or a profile without the setting lost its margins" );
+            } );
         // Issue #690 (transferred #451/#452 acceptance: "output-only by default", "structure/output application ... output-copy
         // pipeline; keep originals untouched"; #452 "use evidence and context rather than unconditional guess"): the print applies
         // the profile's punctuation style, Serbian transliteration and heuristics to the output copy only, applies unattended only
