@@ -72,6 +72,42 @@ internal sealed partial class CoreSuite
                     && await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() ) is { Applied: 0 },
                     "A short text or a profile without the setting lost its margins" );
             } );
+        // Issue #690 (transferred #451 acceptance: "encoding at import with valid declared/auto and override handling, never
+        // reinterpret existing Unicode silently ... malformed encodings, unchanged EPUB"): an override reads a misdeclared or
+        // undeclared legacy document in the chosen encoding for the print, keeps a Unicode document with a refusal, refuses bytes
+        // the chosen encoding cannot hold, and the book and the declared/automatic default stay unchanged.
+        await Test( "Print reads legacy documents in the profile's input encoding and never reinterprets a Unicode document",
+            async () =>
+            {
+                Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+                var unicode = await PrintBodyBook( "", "", "<p>Čačak, Šabac i Žabljak.</p>", "sr" );
+                var text = Book.Decode( unicode.Resources[ "OEBPS/glava.xhtml" ] );
+                var misdeclared = await Legacy( text.Replace( "encoding='utf-8'", "encoding='windows-1252'", StringComparison.Ordinal ) );
+                var undeclared = await Legacy( text.Replace( "<?xml version='1.0' encoding='utf-8'?>", "", StringComparison.Ordinal ) );
+                var before = ResourceBytes( misdeclared );
+                var central = PrintProfileStating( ( PrintInputEncoding.SettingKey, "windows-1250" ) );
+                var fixedCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), central );
+                var readCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( undeclared ), central );
+                Check( new[] { fixedCopy, readCopy }.All( copy => copy is { Applied: 1, Refusals.IsEmpty: true } && copy.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes )
+                        && Book.Decode( bytes ).Contains( "<p>Čačak, Šabac i Žabljak.</p>", StringComparison.Ordinal ) ) && PrintLeftBook( misdeclared, before ),
+                    "A legacy document was not read in the chosen encoding, or the book changed" );
+
+                var kept = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( unicode ), central );
+                var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating( ( PrintInputEncoding.SettingKey, "utf-8" ) ) );
+                var declared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating() );
+                Check( kept.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingKeptUnicode, "OEBPS/glava.xhtml", "windows-1250" ) ] )
+                    && kept.Book.TryGetResource( "OEBPS/glava.xhtml", out var unchanged ) && unchanged.SequenceEqual( unicode.Resources[ "OEBPS/glava.xhtml" ] )
+                    && refused.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingNotDecodable, "OEBPS/glava.xhtml", "utf-8" ) ] )
+                    && declared is { Applied: 0 } && declared.Book.TryGetResource( "OEBPS/glava.xhtml", out var asDeclared ) && asDeclared.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
+                    "A Unicode document was reinterpreted, undecodable bytes were not refused, or the default changed the copy: " + string.Join( " ", kept.Refusals.Concat( refused.Refusals ) ) );
+
+                async Task<Book> Legacy( string chapter )
+                {
+                    var book = await PrintBodyBook( "", "", "<p>Čačak, Šabac i Žabljak.</p>", "sr" );
+                    book.Resources[ "OEBPS/glava.xhtml" ] = [ .. Encoding.GetEncoding( 1250 ).GetBytes( chapter ) ];
+                    return book;
+                }
+            } );
         // Issue #690 (transferred #451/#452 acceptance: "output-only by default", "structure/output application ... output-copy
         // pipeline; keep originals untouched"; #452 "use evidence and context rather than unconditional guess"): the print applies
         // the profile's punctuation style, Serbian transliteration and heuristics to the output copy only, applies unattended only

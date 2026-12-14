@@ -52,7 +52,7 @@
   {"key": "filterColors", "category": "Css", "kind": "Toggle", "default": false},
   {"key": "otherCss", "category": "Css", "kind": "Text", "default": ""},
   {"key": "expandCss", "category": "Css", "kind": "Toggle", "default": false},
-  {"key": "encoding", "category": "TextNormalization", "kind": "Choice", "default": "declared-automatic", "choices": ["declared-automatic", "utf-8", "utf-16", "windows-1250", "windows-1251", "windows-1252", "iso-8859-2", "iso-8859-5"], "help": true, "notApplied": 451},
+  {"key": "encoding", "category": "TextNormalization", "kind": "Choice", "default": "declared-automatic", "choices": ["declared-automatic", "utf-8", "utf-16", "windows-1250", "windows-1251", "windows-1252", "iso-8859-2", "iso-8859-5"], "help": true},
   {"key": "punctuation", "category": "TextNormalization", "kind": "Choice", "default": "preserve", "choices": ["preserve", "smart-punctuation", "plain-punctuation"]},
   {"key": "transliterate", "category": "TextNormalization", "kind": "Choice", "default": "none", "choices": ["none", "ascii-lossy", "serbian-cyrillic-latin"]},
   {"key": "heuristics", "category": "Heuristics", "kind": "Toggle", "default": false},

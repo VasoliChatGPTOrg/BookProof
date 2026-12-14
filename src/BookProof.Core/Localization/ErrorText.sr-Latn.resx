@@ -2703,6 +2703,12 @@ Osoba koja je sačuvala ove datoteke izabrala je da uključi tekst knjige: nalaz
   <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
     <value>Heuristike nisu mogle da pročitaju {0}; štampa se kako je napisan.</value>
   </data>
+  <data name="PrintEncodingKeptUnicode" xml:space="preserve">
+    <value>{0} je već Unicode tekst; ulazno kodiranje {1} se na njega ne primenjuje.</value>
+  </data>
+  <data name="PrintEncodingNotDecodable" xml:space="preserve">
+    <value>{0} ne može da se pročita kao {1}; štampa se onako kako se sam deklariše.</value>
+  </data>
   <data name="PrintPreparationIndentsKept" xml:space="preserve">
     <value>Otkucane uvlake ostaju u štampi kako su napisane jer njihova CSS uvlaka nije mogla da se postavi: {0}</value>
   </data>

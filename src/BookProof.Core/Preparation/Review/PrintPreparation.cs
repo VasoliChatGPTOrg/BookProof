@@ -42,17 +42,21 @@ public static class PrintPreparation
     {
         ArgumentNullException.ThrowIfNull( book );
         ArgumentNullException.ThrowIfNull( profile );
-        var content = await PrepareContentAsync( book, profile, ct ).ConfigureAwait( false );
+        // The input encoding is applied first, so every later step reads the text in the encoding the profile chose (#690).
+        var ( decoded, reread, decodingRefusals ) = PrintInputEncoding.Apply( book, profile, ct );
+        var content = await PrepareContentAsync( decoded, profile, ct ).ConfigureAwait( false );
 
         // The structure marks are written last, on the final text, so the offsets of the steps before them stay exact (#690).
-        var refusals = content.Refusals.ToBuilder();
+        var refusals = ImmutableArray.CreateBuilder<string>();
+        refusals.AddRange( decodingRefusals );
+        refusals.AddRange( content.Refusals );
         var ( structured, marked ) = PrintOutputStructure.Apply( content.Book, profile, refusals, ct );
         var ( described, labelled ) = PrintOutputAlternateText.Apply( structured, profile, ct );
         var ( unindented, unmargined ) = PrintOutputFakeMargins.Apply( described, profile, ct );
         return content with
         {
             Book = unindented,
-            Applied = content.Applied + marked + labelled + unmargined,
+            Applied = reread + content.Applied + marked + labelled + unmargined,
             Refusals = refusals.ToImmutable()
         };
     }
