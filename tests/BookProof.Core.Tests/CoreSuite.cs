@@ -63,6 +63,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await TableOfContentsEditing();
         await ReadingContents();
         await StructureDetectionChecks();
+        await ImageDescriptionChecks();
         await NotesOfABook();
         await AttributeEditing();
         await FileOperations();

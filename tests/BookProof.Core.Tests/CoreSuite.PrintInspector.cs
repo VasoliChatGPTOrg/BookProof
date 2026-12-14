@@ -59,7 +59,9 @@ internal sealed partial class CoreSuite
         // Issue #588 (columns/columnGap engine mapping): the column style reads columns and columnGap, so both are applied
         // and their notices are gone.
         // Issue #690 (output-copy pipeline, transferred from #451/#452): PrintPreparation applies punctuation, transliterate and
-        // every heuristic setting to the output copy, so their notices are gone; encoding still waits for #451.
+        // every heuristic setting to the output copy, so their notices are gone; encoding still waits for #451. Issue #690
+        // (transferred #453 structure items): PrintOutputStructure and PrintOutputAlternateText apply chapterMark, breakXpath,
+        // removeFirstImage and altFromMetadata to the output copy; startXpath and fakeMargins still wait for #453.
         await Test( "Every print setting is marked as applied exactly when an engine mapping applies it, and each one the print does not apply yet names its issue",
             () =>
             {
@@ -68,6 +70,7 @@ internal sealed partial class CoreSuite
                     PrintMargins.SettingKeys,
                     PrintPreparation.SettingKeys,
                     PrintOutputStructure.SettingKeys,
+                    [ PrintOutputAlternateText.SettingKey ],
                     PrintPageSizes.SettingKeys,
                     PrintStylePolicy.SettingKeys,
                     [ PrintExtraCss.SettingKey ],

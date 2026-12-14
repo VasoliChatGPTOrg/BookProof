@@ -47,10 +47,11 @@ public static class PrintPreparation
         // The structure marks are written last, on the final text, so the offsets of the steps before them stay exact (#690).
         var refusals = content.Refusals.ToBuilder();
         var ( structured, marked ) = PrintOutputStructure.Apply( content.Book, profile, refusals, ct );
+        var ( described, labelled ) = PrintOutputAlternateText.Apply( structured, profile, ct );
         return content with
         {
-            Book = structured,
-            Applied = content.Applied + marked,
+            Book = described,
+            Applied = content.Applied + marked + labelled,
             Refusals = refusals.ToImmutable()
         };
     }

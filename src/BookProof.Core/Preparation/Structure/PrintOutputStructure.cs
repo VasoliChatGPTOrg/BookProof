@@ -93,7 +93,8 @@ public static class PrintOutputStructure
         return ( book.WithDocuments( written ), count );
     }
 
-    private static string? Decoded( ImmutableArray<byte> bytes )
+    /// <summary>The text of a document, or null when it cannot be decoded and prints as written.</summary>
+    internal static string? Decoded( ImmutableArray<byte> bytes )
     {
         try
         {

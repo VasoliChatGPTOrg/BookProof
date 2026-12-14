@@ -31,6 +31,24 @@ internal sealed partial class CoreSuite
                     && refused.Refusals.Length == 1 && PrintOutputStructure.Css.Contains( "break-before: recto", StringComparison.Ordinal ),
                     "A recto mark or a refused expression was not handled: " + string.Join( " ", refused.Refusals ) );
             } );
+        // Issue #690 (transferred #453 acceptance "no fabricated alt text"; setting altFromMetadata "Populate missing alt from
+        // image metadata"): the output copy gives an image without alternate text the description its own file states, keeps
+        // a stated alt, and leaves the book and a profile without the setting unchanged.
+        await Test( "Print fills missing alternate text in the output copy from the image file's own description only when the profile asks",
+            async () =>
+            {
+                var image = Png( ( "tEXt", [ .. "Description"u8, 0, .. "Most na Drini"u8 ] ) );
+                var book = await PrintBodyBook( "", "", "<p><img src='slika.png'/></p>\n<p><img src='slika.png' alt=''/></p>\n<p><img src='slika.png' alt='Stari most'/></p>", "sr",
+                    font: ( "slika.png", "image/png", image ) );
+                var before = ResourceBytes( book );
+                var described = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating( ( PrintOutputAlternateText.SettingKey, true ) ) );
+                var plain = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() );
+                Check( described.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter
+                    && chapter.Contains( "<p><img src='slika.png' alt=\"Most na Drini\"/></p>\n<p><img src='slika.png' alt=\"Most na Drini\"/></p>", StringComparison.Ordinal )
+                    && chapter.Contains( "alt='Stari most'", StringComparison.Ordinal ) && described.Applied == 2
+                    && plain.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept ) && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ) && PrintLeftBook( book, before ),
+                    "The output copy did not take the image's own description, replaced a stated alt or changed the book: " + Book.Decode( bytes ) );
+            } );
         // Issue #690 (transferred #451/#452 acceptance: "output-only by default", "structure/output application ... output-copy
         // pipeline; keep originals untouched"; #452 "use evidence and context rather than unconditional guess"): the print applies
         // the profile's punctuation style, Serbian transliteration and heuristics to the output copy only, applies unattended only
