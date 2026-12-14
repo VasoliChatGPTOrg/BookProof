@@ -6,21 +6,64 @@ internal sealed partial class GuiSuite
 {
     private const string AutomationSource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Plan</title></head><body>\n<p>Alpha one</p>\n<p>Beta two</p>\n</body></html>";
 
+    /// <summary>A text stage of literal rules, each named and run in the order given.</summary>
+    private static AutomationStage LiteralStage( string name, params ( string Rule, string Find, string Replace )[] rules ) =>
+        AutomationStage.Of( name, new TransformRuleSet( [ .. rules.Select( rule => TextTransformRule.Create( rule.Rule, TextMatchKind.Literal, rule.Find, rule.Replace ) ) ] ) );
+
+    /// <summary>Opens the plan source with the given stages as the project's plan, dry runs it in the Automation panel and returns the Revision before.</summary>
+    private ( StudioWindow Studio, Dictionary<string, byte[]> Before ) DryRunAutomationPlan( params AutomationStage[] stages )
+    {
+        var studio = OpenRevisionSource( AutomationSource );
+        var before = Snapshot( studio.Session.Project.After! );
+        studio.State.AutomationPlan = AutomationPlanFile.Serialize( new( [ .. stages ] ) );
+        studio.Session.Touch();
+        Execute( studio, "workspace-automation", "panel-automation", "automation-dry-run" );
+        Settle( studio );
+        return ( studio, before );
+    }
+
+    // #598 (per-change staged selection), owner decision of 2026-12-10: the panel lists the dry run's changes checked; unchecking
+    // one runs the plan again so a later stage that read its text is no longer proposed and is listed as such, and Apply writes the
+    // remaining changes only, as one undoable step.
+    private void AutomationChangeSelection() => Test( "Unchecking an automation change re-runs the plan, lists what is no longer proposed and Apply writes the rest",
+        () =>
+    {
+        var ( studio, _ ) = DryRunAutomationPlan( LiteralStage( "First", ( "Gamma", "Alpha", "Gamma" ), ( "Zeta", "Beta", "Zeta" ) ),
+            LiteralStage( "Second", ( "Delta", "Gamma", "Delta" ) ) );
+        try
+        {
+            var changes = Find<ListBox>( studio, "StudioAutomationChanges" );
+            var rows = changes.Items.OfType<ViewChoice<AutomationChange>>().ToArray();
+            Check( rows.Length == 3 && changes.SelectedItems?.Count == 3, "The dry run did not list its three changes checked: " + string.Join( " | ", rows.Select( row => row.Caption ) ) );
+
+            changes.SelectedItems!.Remove( rows.Single( row => row.Value.Before == "Alpha" ) );
+            WaitForUi( () => studio.ShownAutomationPreview is { Rejected.Count: 1 }, () => studio.GlobalStatus.Text ?? "" );
+            Settle( studio );
+            var preview = studio.ShownAutomationPreview!;
+            Check( preview.NoLongerProposed is [ { Before: "Gamma", After: "Delta" } ] && Find<TextBlock>( studio, "StudioAutomationNoLongerProposed" ).IsVisible
+                && changes.Items.Count == 2 && changes.SelectedItems!.Count == 1,
+                "The reconsidered run did not drop the later change or list it: " + Find<TextBlock>( studio, "StudioAutomationNoLongerProposed" ).Text );
+
+            Execute( studio, "automation-apply" );
+            Settle( studio );
+            var written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
+            Check( written.Contains( "<p>Alpha one</p>", StringComparison.Ordinal ) && written.Contains( "<p>Zeta two</p>", StringComparison.Ordinal ) && studio.Session.CanUndo,
+                "Apply did not write only the accepted change: " + written );
+        }
+        finally
+        {
+            studio.CloseTestSession();
+        }
+    } );
+
     // #648 and #598 (3a186129, 02112ee9). A partial Apply reruns the chosen rules on a worker.
     // Saving a different plan before that worker returns must retire the old transaction.
     private void AutomationApplyRetirement() => Test( "Automation discards a pending partial Apply when another view replaces the plan",
         () =>
     {
-        var studio = OpenRevisionSource( AutomationSource );
+        var ( studio, before ) = DryRunAutomationPlan( LiteralStage( "First", ( "First", "Alpha", "Gamma" ) ), LiteralStage( "Second", ( "Second", "Beta", "Delta" ) ) );
         try
         {
-            var before = Snapshot( studio.Session.Project.After! );
-            TransformRuleSet first = new( [ TextTransformRule.Create( "First", TextMatchKind.Literal, "Alpha", "Gamma" ) ] );
-            TransformRuleSet second = new( [ TextTransformRule.Create( "Second", TextMatchKind.Literal, "Beta", "Delta" ) ] );
-            studio.State.AutomationPlan = AutomationPlanFile.Serialize( new( [ AutomationStage.Of( "First", first ), AutomationStage.Of( "Second", second ) ] ) );
-            studio.Session.Touch();
-            Execute( studio, "workspace-automation", "panel-automation", "automation-dry-run" );
-            Settle( studio );
             var results = Find<ListBox>( studio, "StudioAutomationResults" );
             Check( results.SelectedItems?.Count == 2 );
             results.Selection.Deselect( 1 );

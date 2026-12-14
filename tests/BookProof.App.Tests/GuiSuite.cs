@@ -320,6 +320,7 @@ internal sealed partial class GuiSuite : IDisposable
         AutomationSessionReplacement();
         AutomationFileRetirement();
         AutomationApplyRetirement();
+        AutomationChangeSelection();
         AutomationStageRetirement();
         AutomationMoveStage();
         AutomationStageScope();

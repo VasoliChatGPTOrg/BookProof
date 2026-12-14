@@ -11110,4 +11110,25 @@ ID: {1}
   <data name="PanelNotInstalled" xml:space="preserve">
     <value>Овај панел није инсталиран у овом издању.</value>
   </data>
+  <data name="AutomationChangesHeading" xml:space="preserve">
+    <value>Предложене измене</value>
+  </data>
+  <data name="AutomationChangeRow" xml:space="preserve">
+    <value>{0}. {1} · {2}: „{3}” → „{4}”</value>
+  </data>
+  <data name="AutomationChangeNew" xml:space="preserve">
+    <value>{0} (ново)</value>
+  </data>
+  <data name="AutomationChangeBuildsOnRejected" xml:space="preserve">
+    <value>{0} (зависи од одбијене измене)</value>
+  </data>
+  <data name="AutomationChangeSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="AutomationChangesNoLongerProposed" xml:space="preserve">
+    <value>Више се не предлаже после ранијег одбијања: {0}</value>
+  </data>
+  <data name="AutomationChangesReconsidered" xml:space="preserve">
+    <value>План је поново покренут: уписује се {0} измена, одбијено {1}, више се не предлаже {2}.</value>
+  </data>
 </root>

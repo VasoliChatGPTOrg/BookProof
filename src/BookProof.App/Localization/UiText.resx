@@ -11109,4 +11109,25 @@ Suggestion: {4}</value>
   <data name="PanelNotInstalled" xml:space="preserve">
     <value>This panel is not installed in this edition.</value>
   </data>
+  <data name="AutomationChangesHeading" xml:space="preserve">
+    <value>Proposed changes</value>
+  </data>
+  <data name="AutomationChangeRow" xml:space="preserve">
+    <value>{0}. {1} · {2}: “{3}” → “{4}”</value>
+  </data>
+  <data name="AutomationChangeNew" xml:space="preserve">
+    <value>{0} (new)</value>
+  </data>
+  <data name="AutomationChangeBuildsOnRejected" xml:space="preserve">
+    <value>{0} (builds on a rejected change)</value>
+  </data>
+  <data name="AutomationChangeSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="AutomationChangesNoLongerProposed" xml:space="preserve">
+    <value>No longer proposed after an earlier rejection: {0}</value>
+  </data>
+  <data name="AutomationChangesReconsidered" xml:space="preserve">
+    <value>The plan was run again: {0} changes are written, {1} rejected, {2} no longer proposed.</value>
+  </data>
 </root>
