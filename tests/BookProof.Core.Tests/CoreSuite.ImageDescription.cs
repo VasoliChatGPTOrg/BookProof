@@ -11,7 +11,7 @@ internal sealed partial class CoreSuite
         await Test( "An image file's stated description is read from its PNG text, XMP or Exif metadata and nothing is fabricated without it",
             () =>
             {
-                var xmp = "<x:xmpmeta xmlns:x='adobe:ns:meta/'><rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'><rdf:Description xmlns:dc='http://purl.org/dc/elements/1.1/'>"
+                const string xmp = "<x:xmpmeta xmlns:x='adobe:ns:meta/'><rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'><rdf:Description xmlns:dc='http://purl.org/dc/elements/1.1/'>"
                     + "<dc:title><rdf:Alt><rdf:li xml:lang='x-default'>Naslov</rdf:li></rdf:Alt></dc:title>"
                     + "<dc:description><rdf:Alt><rdf:li xml:lang='en'>A lighthouse</rdf:li><rdf:li xml:lang='x-default'>Svetionik u magli</rdf:li></rdf:Alt></dc:description>"
                     + "</rdf:Description></rdf:RDF></x:xmpmeta>";
@@ -26,6 +26,7 @@ internal sealed partial class CoreSuite
                     "An Exif description was not read, or a placeholder, an overlong text, a damaged file or a file without metadata gave a description" );
                 return Task.CompletedTask;
             } );
+        return;
 
         static byte[] Text( string keyword, string text ) => [ .. Encoding.Latin1.GetBytes( keyword ), 0, .. Encoding.UTF8.GetBytes( text ) ];
     }
