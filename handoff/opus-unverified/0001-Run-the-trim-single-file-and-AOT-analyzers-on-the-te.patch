@@ -1,0 +1,654 @@
+From aa03b405a4ccccb1072175f93225680e4e6be775 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 17:22:16 +0000
+Subject: [PATCH] Run the trim, single-file and AOT analyzers on the test
+ projects (TD-75, #621)
+
+Measured on 8 December 2026 by building each test project in Release with
+EnableTrimAnalyzer, EnableSingleFileAnalyzer and EnableAotAnalyzer set from the
+command line and warnings not treated as errors (unique file/line/column/code):
+
+  tests/BookProof.Tests             68 -> 0 (34 call sites; 52 at the previous
+                                    slice, the rest from the reflection-byte
+                                    compatibility checks added by 777f6ae3)
+  tests/BookProof.App.Tests          8 -> 0
+  tests/BookProof.SingleView.Tests   4 -> 0 (the linked GuiCaptureReport.cs)
+
+Policy: the test projects join src/ and tools/ in Directory.Build.targets, so
+a check that serializes a product format uses the product's generated
+metadata, and new reflection in a test fails the build. A check that uses
+reflection on purpose does so only in a named helper whose
+UnconditionalSuppressMessage carries a written justification; there is no
+NoWarn, pragma, assembly-level or .editorconfig suppression.
+
+Fixed (call mechanics only; every behavioral assertion is unchanged):
+- Saved workspace JSON in the Core checks (WorkspaceAndSource, ReadingInk,
+  NavigationAndValidation, ReportsAndPdf, Persistence) is read and written with
+  the project's generated WorkspaceState metadata (ValidationProfile.JsonOptions,
+  which ReviewProject uses). Three legacy fixtures were read with the default
+  reflection options before; the project metadata differs only in
+  case-insensitive names and the profile name-set converter, neither of which
+  their exact-case, profile-free input touches. A bookmark entry fixture uses
+  the project's BookBookmark metadata.
+- Values compared or inspected with default options (style snapshots, a
+  diagnostic string, InspectionRow and SourceLanguageTarget JsonIgnore
+  contracts, a legacy NamedWorkspaceLayout, the SavedEntries entry-by-entry
+  read) go through a test-local generated FixtureJson context with default
+  options; the web-defaults NamedStyle fixture through WebFixtureJson.
+- The direct formatting metadata fixture of StyleOptimization uses two private
+  records with the member names and order of the anonymous types it replaces.
+- CoreSuite.Generators finds System.Private.CoreLib in the host's trusted
+  platform assemblies instead of Assembly.Location (IL3000).
+- CrashReportChecks builds the entry assembly path from AppContext.BaseDirectory
+  instead of Assembly.Location (IL3000).
+- GuiCaptureReport adds nodes through JsonArray.Add(JsonNode) instead of the
+  reflection-based generic Add<T> (two one-line changes in the file linked into
+  the SingleView tests).
+
+Kept on purpose, in justified helpers:
+- CoreSuite.ReflectionReference: the reflection serializer is the independent
+  reference that the generated contracts of #499 (TD-52) and 777f6ae3 are
+  compared with (profile, workspace, manifest, recovery files, validation and
+  comparison review reports); comparing generated output with itself would
+  lose that coverage.
+- GuiSuite.DialogsDeclaringPlace (#616, TD-74) enumerates every dialog type,
+  and GuiSuite.BoundOption (#499) reads every bound option property, so new
+  dialogs and settings are covered without being listed.
+
+Touched tests carry TD-75 (#621) provenance comments. A new policy check in
+tests/ci/test_static_analysis_gate.py requires tests/ in the analyzer scope,
+no IL pragma or assembly-level suppression under tests/, a justification on
+every UnconditionalSuppressMessage there, and no NoWarn or analyzer override
+in the test projects.
+
+Verification: full GUI suite 757/757 on 631b62aa (756/756 before that rebase).
+After the final rebase onto b0ff9ccf: Release solution build 0 warnings (all
+test projects with the analyzers); Core 727/727; SingleView 6/6; format_code.py,
+check_clones.py and the CI policy suite (136 tests) pass.
+
+Remaining for TD-75: the Android and iOS heads, and matching CI evidence.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015ZYaeiFji7TyFkAwuAoMnB
+---
+ Directory.Build.targets                       | 10 ++--
+ .../BookProof.App.Tests/CrashReportChecks.cs  |  4 +-
+ tests/BookProof.App.Tests/GuiCaptureReport.cs |  5 +-
+ .../GuiSuite.ConfigurationAndStatus.cs        | 11 +++-
+ .../GuiSuite.DialogGridPlacement.cs           | 24 ++++++--
+ .../CoreSuite.BookDesignFile.cs               |  2 +-
+ .../CoreSuite.CustomWorkspaces.cs             |  2 +-
+ .../BookProof.Tests/CoreSuite.DesignRename.cs |  3 +-
+ tests/BookProof.Tests/CoreSuite.Editing.cs    |  2 +-
+ .../BookProof.Tests/CoreSuite.FixtureJson.cs  | 60 +++++++++++++++++++
+ tests/BookProof.Tests/CoreSuite.Generators.cs | 10 +++-
+ .../CoreSuite.NavigationAndValidation.cs      | 10 ++--
+ .../BookProof.Tests/CoreSuite.Persistence.cs  | 12 ++--
+ tests/BookProof.Tests/CoreSuite.ReadingInk.cs |  2 +-
+ .../CoreSuite.ReportsAndPdf.cs                |  6 +-
+ .../BookProof.Tests/CoreSuite.ReviewReport.cs |  4 +-
+ .../CoreSuite.StyleOptimization.cs            | 20 +++----
+ tests/BookProof.Tests/CoreSuite.StyleUsage.cs |  2 +-
+ .../CoreSuite.WorkspaceAndSource.cs           | 12 ++--
+ tests/ci/test_static_analysis_gate.py         | 23 +++++++
+ 20 files changed, 170 insertions(+), 54 deletions(-)
+ create mode 100644 tests/BookProof.Tests/CoreSuite.FixtureJson.cs
+
+diff --git a/Directory.Build.targets b/Directory.Build.targets
+index 8c1db8bb..3b70c6bb 100644
+--- a/Directory.Build.targets
++++ b/Directory.Build.targets
+@@ -1,11 +1,13 @@
+ <Project>
+   <!-- Trim, single-file and AOT analyzer policy (TD-75, #621; first recorded as #620). The target framework is known only
+        after the project body, so this lives here rather than in Directory.Build.props. Every first-party net11.0 project
+-       under src/ and tools/ reports reflection-based serialization and lookups as errors: JSON goes through generated
++       under src/, tools/ and tests/ reports reflection-based serialization and lookups as errors: JSON goes through generated
+        JsonSerializerContexts. Libraries are also marked trimmable. The browser build (net11.0-browser) is covered too and
+-       publishes fully trimmed (#576). The Android and iOS heads and the test projects are not covered yet;
+-       external/PeachPDF keeps its own policy. -->
+-  <PropertyGroup Condition="( '$(TargetFramework)' == 'net11.0' or '$(TargetFramework)' == 'net11.0-browser' ) and ( $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('src/')) or $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('tools/')) )">
++       publishes fully trimmed (#576). The test projects are covered so that a check uses the product's generated metadata;
++       the few checks that use reflection on purpose (the reflection serializer as the reference of a generated contract,
++       discovery of every dialog or option) do so in a named helper with a written justification. The Android and iOS heads
++       are not covered yet; external/PeachPDF keeps its own policy. -->
++  <PropertyGroup Condition="( '$(TargetFramework)' == 'net11.0' or '$(TargetFramework)' == 'net11.0-browser' ) and ( $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('src/')) or $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('tools/')) or $([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/').StartsWith('tests/')) )">
+     <IsTrimmable Condition="'$(OutputType)' == 'Library'">true</IsTrimmable>
+     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+diff --git a/tests/BookProof.App.Tests/CrashReportChecks.cs b/tests/BookProof.App.Tests/CrashReportChecks.cs
+index 1ac45970..1b06727e 100644
+--- a/tests/BookProof.App.Tests/CrashReportChecks.cs
++++ b/tests/BookProof.App.Tests/CrashReportChecks.cs
+@@ -65,7 +65,9 @@ internal static class CrashReportChecks
+         var arguments = new List<string>();
+         if ( Path.GetFileNameWithoutExtension( executable ).Equals( "dotnet", StringComparison.OrdinalIgnoreCase ) )
+         {
+-            arguments.Add( Assembly.GetExecutingAssembly().Location );
++            // TD-75 (#621): the entry assembly is found beside the host instead of through Assembly.Location, which a
++            // single-file host leaves empty.
++            arguments.Add( Path.Combine( AppContext.BaseDirectory, Assembly.GetExecutingAssembly().GetName().Name + ".dll" ) );
+         }
+ 
+         arguments.AddRange( [ "--crash-probe", scenario, primary, fallback ] );
+diff --git a/tests/BookProof.App.Tests/GuiCaptureReport.cs b/tests/BookProof.App.Tests/GuiCaptureReport.cs
+index fbc996ce..b933436d 100644
+--- a/tests/BookProof.App.Tests/GuiCaptureReport.cs
++++ b/tests/BookProof.App.Tests/GuiCaptureReport.cs
+@@ -48,7 +48,8 @@ internal sealed class GuiCaptureReport
+         };
+         File.WriteAllText( Path.Combine( _directory, name + ".tree.json" ), report.ToJsonString( Indented ) );
+ 
+-        _captures.Add( new JsonObject
++        // TD-75 (#621): the node overload adds the node; the generic Add<T> is the reflection-based one for arbitrary values.
++        _captures.Add( ( JsonNode ) new JsonObject
+         {
+             [ "name" ] = name,
+             [ "kind" ] = kind,
+@@ -118,7 +119,7 @@ internal sealed class GuiCaptureReport
+             {
+                 node[ "checked" ] = isChecked;
+             }
+-            controls.Add( node );
++            controls.Add( ( JsonNode ) node );
+         }
+         return controls;
+     }
+diff --git a/tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs b/tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs
+index 414f7a75..0b2f9d0a 100644
+--- a/tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs
++++ b/tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs
+@@ -1,4 +1,5 @@
+ using System.Collections;
++using System.Diagnostics.CodeAnalysis;
+ using System.Globalization;
+ using System.Text;
+ using System.Text.Json.Nodes;
+@@ -101,7 +102,7 @@ internal sealed partial class GuiSuite
+                 var options = typeof( StudioOptions ).GetProperty( groupName )!.GetValue( runtime.Options )!;
+                 foreach ( var ( name, value ) in group!.AsObject() )
+                 {
+-                    var bound = options.GetType().GetProperty( name )?.GetValue( options );
++                    var bound = BoundOption( options, name );
+                     Check( bound is not null && Convert.ToDecimal( bound, CultureInfo.InvariantCulture ) == value!.GetValue<decimal>(), $"{groupName}:{name} did not reach its option" );
+                 }
+             }
+@@ -246,4 +247,12 @@ internal sealed partial class GuiSuite
+             Check( text.EndsWith( "Exception and inner exceptions:" + Environment.NewLine + error + Environment.NewLine, StringComparison.Ordinal ) );
+         } );
+     }
++
++    /// <summary>
++    /// Reads the option that a setting named <paramref name="name"/> binds to by reflection, independently of the binding
++    /// generator under test (TD-52, #499), so a new setting of any option group is checked without being listed.
++    /// </summary>
++    [ UnconditionalSuppressMessage( "Trimming", "IL2075:DynamicallyAccessedMembers", Justification = "TD-75 (#621): the check discovers the " +
++        "properties of every option group by reflection on purpose; the test executable is never trimmed." ) ]
++    private static object? BoundOption( object options, string name ) => options.GetType().GetProperty( name )?.GetValue( options );
+ }
+diff --git a/tests/BookProof.App.Tests/GuiSuite.DialogGridPlacement.cs b/tests/BookProof.App.Tests/GuiSuite.DialogGridPlacement.cs
+index 48cbf36b..26d6a044 100644
+--- a/tests/BookProof.App.Tests/GuiSuite.DialogGridPlacement.cs
++++ b/tests/BookProof.App.Tests/GuiSuite.DialogGridPlacement.cs
+@@ -1,3 +1,4 @@
++using System.Diagnostics.CodeAnalysis;
+ using System.Reflection;
+ using Avalonia.VisualTree;
+ 
+@@ -16,12 +17,7 @@ internal sealed partial class GuiSuite
+         Test( "Dialogs place grid children with the shared row-then-column helper and declare no Place of their own",
+             () =>
+         {
+-            var shadowing = typeof( StudioDialog ).Assembly.GetTypes()
+-                .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) )
+-                .Where( type => type.GetMethods( BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance )
+-                    .Any( method => method.Name == "Place" ) )
+-                .Select( type => type.Name )
+-                .ToArray();
++            var shadowing = DialogsDeclaringPlace();
+             Check( shadowing.Length == 0, "A dialog hides the shared Place helper: " + string.Join( ", ", shadowing ) );
+         } );
+ 
+@@ -55,6 +51,22 @@ internal sealed partial class GuiSuite
+         } );
+     }
+ 
++    /// <summary>
++    /// The names of the dialog types in the application assembly that declare a method named Place. The check finds every
++    /// dialog by reflection, so a dialog added later is covered without being listed.
++    /// </summary>
++    [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = DialogDiscovery ) ]
++    [ UnconditionalSuppressMessage( "Trimming", "IL2070:DynamicallyAccessedMembers", Justification = DialogDiscovery ) ]
++    private static string[] DialogsDeclaringPlace() => typeof( StudioDialog ).Assembly.GetTypes()
++        .Where( type => typeof( StudioDialog ).IsAssignableFrom( type ) )
++        .Where( type => type.GetMethods( BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance )
++            .Any( method => method.Name == "Place" ) )
++        .Select( type => type.Name )
++        .ToArray();
++
++    private const string DialogDiscovery = "TD-75 (#621): the check enumerates every dialog type and its declared methods by reflection on purpose " +
++                                           "(#616); the test executable is never trimmed.";
++
+     private static Point Origin( Control control, Visual relativeTo ) => control.TranslatePoint( default, relativeTo )!.Value;
+ 
+     /// <summary>Shows a command palette over <paramref name="studio"/> that lists only <paramref name="match"/>, with its row.</summary>
+diff --git a/tests/BookProof.Tests/CoreSuite.BookDesignFile.cs b/tests/BookProof.Tests/CoreSuite.BookDesignFile.cs
+index bae3efd9..37a322b0 100644
+--- a/tests/BookProof.Tests/CoreSuite.BookDesignFile.cs
++++ b/tests/BookProof.Tests/CoreSuite.BookDesignFile.cs
+@@ -27,7 +27,7 @@ internal sealed partial class CoreSuite
+                 var path = Path.Combine( folder, "custom.bpdesign" );
+                 await BookDesignFile.WriteAsync( custom, palette, path, [] );
+                 var ( design, readPalette ) = BookDesignFile.Parse( await File.ReadAllTextAsync( path ) );
+-                Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles )
++                Check( design.Name == "Custom" && design.Id != custom.Id && JsonSerializer.Serialize( design.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ) == JsonSerializer.Serialize( BookThemes.Validate( custom ).Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot )
+                        && readPalette is { Name: "Warm" } && readPalette.Colors.SequenceEqual( palette.Colors ),
+                     "The design did not round-trip" );
+                 Check( design.Styles.Any( style => style.Properties.GetValueOrDefault( "font-size" ) == "1.2em" && style.Properties.GetValueOrDefault( "color" ) == "#7a2e1f" ),
+diff --git a/tests/BookProof.Tests/CoreSuite.CustomWorkspaces.cs b/tests/BookProof.Tests/CoreSuite.CustomWorkspaces.cs
+index 01b4afa6..1f003b4f 100644
+--- a/tests/BookProof.Tests/CoreSuite.CustomWorkspaces.cs
++++ b/tests/BookProof.Tests/CoreSuite.CustomWorkspaces.cs
+@@ -75,7 +75,7 @@ internal sealed partial class CoreSuite
+                     {
+                         InspectorPinned = true
+                     }
+-                } );
++                }, FixtureJson.Default.NamedWorkspaceLayout );
+                 var migrated = CustomWorkspaceFile.Parse( legacy, Known );
+                 Check( migrated is { Migrated: true, Unresolved.Length: 0, Workspace: { Name: "Wide compare", Base: WorkspaceKind.Compare, Layout: WorkspaceLayoutKind.Compare, Preset.InspectorPinned: true } }
+                        && migrated.Workspace.Tabs.SequenceEqual( WorkspaceCatalog.For( WorkspaceKind.Compare ).Tabs ) && migrated.Workspace.InitialTab == nameof( StudioRibbonTab.Compare ),
+diff --git a/tests/BookProof.Tests/CoreSuite.DesignRename.cs b/tests/BookProof.Tests/CoreSuite.DesignRename.cs
+index 37b7a14c..c87e9318 100644
+--- a/tests/BookProof.Tests/CoreSuite.DesignRename.cs
++++ b/tests/BookProof.Tests/CoreSuite.DesignRename.cs
+@@ -15,7 +15,8 @@ internal sealed partial class CoreSuite
+ 
+                 await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( mine, "Renamed" ) ) );
+                 var renamed = BookThemes.Catalog( session.Project.After! ).Single( theme => theme.Id == mine.Id );
+-                Check( renamed.Name == "Renamed" && System.Text.Json.JsonSerializer.Serialize( renamed.Styles ) == System.Text.Json.JsonSerializer.Serialize( mine.Styles ), "Renaming changed the identity or styles" );
++                Check( renamed.Name == "Renamed" && System.Text.Json.JsonSerializer.Serialize( renamed.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ) == System.Text.Json.JsonSerializer.Serialize( mine.Styles, FixtureJson.Default.ImmutableArrayNamedStyleSnapshot ),
++                    "Renaming changed the identity or styles" );
+ 
+                 foreach ( var name in new[] { "Classic", "classic", "my design", "Ｍｙ Ｄｅｓｉｇｎ" } )
+                 {
+diff --git a/tests/BookProof.Tests/CoreSuite.Editing.cs b/tests/BookProof.Tests/CoreSuite.Editing.cs
+index a2895ac3..e4ee5bb5 100644
+--- a/tests/BookProof.Tests/CoreSuite.Editing.cs
++++ b/tests/BookProof.Tests/CoreSuite.Editing.cs
+@@ -386,7 +386,7 @@ internal sealed partial class CoreSuite
+                     Check( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ) == 1 );
+                     Check( !xml.Descendants().Any( e => e.Attribute( "style" ) is not null ) );
+                     Check( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text == text,
+-                        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text ) );
++                        style.Id + " changed projection: " + System.Text.Json.JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions() ).Text, FixtureJson.Default.String ) + " vs " + System.Text.Json.JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
+                 }
+                 var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );
+                 var sheet = new AngleSharp.Css.Parser.CssParser().ParseStyleSheet( Encoding.UTF8.GetString( session.Project.After.Resources[ cssPath ].AsSpan() ) );
+diff --git a/tests/BookProof.Tests/CoreSuite.FixtureJson.cs b/tests/BookProof.Tests/CoreSuite.FixtureJson.cs
+new file mode 100644
+index 00000000..0b2a77a4
+--- /dev/null
++++ b/tests/BookProof.Tests/CoreSuite.FixtureJson.cs
+@@ -0,0 +1,60 @@
++using System.Diagnostics.CodeAnalysis;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using System.Text.Json.Serialization;
++using System.Text.Json.Serialization.Metadata;
++
++namespace Vipl.BookProof.Tests;
++
++// TD-75 (#621), acceptance "enable trim, single-file and AOT analyzers ... with narrowly justified exceptions only": the
++// checks serialize through generated metadata like the product does. A saved workspace is read and written with the
++// project's own metadata, values the checks compare or inspect with default options go through FixtureJson, and only the
++// checks that compare a generated contract with the reflection serializer use reflection, through ReflectionReference.
++internal sealed partial class CoreSuite
++{
++    /// <summary>The project's generated metadata for a saved workspace, which <see cref="ReviewProject"/> reads and writes.</summary>
++    private static readonly JsonTypeInfo<WorkspaceState> WorkspaceJson = ValidationProfile.JsonOptions.GetTypeInfo<WorkspaceState>();
++
++    /// <summary>Generated metadata, with the default options, for the values the checks compare or inspect as JSON.</summary>
++    [ JsonSerializable( typeof( string ) ) ]
++    [ JsonSerializable( typeof( ImmutableArray<NamedStyleSnapshot> ) ) ]
++    [ JsonSerializable( typeof( InspectionRow ) ) ]
++    [ JsonSerializable( typeof( SourceLanguageTarget ) ) ]
++    [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
++    [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
++    [ JsonSerializable( typeof( OptimizationMetadata ) ) ]
++    private sealed partial class FixtureJson : JsonSerializerContext;
++
++    /// <summary>Generated metadata with the web defaults, in which a style library writes its styles.</summary>
++    [ JsonSourceGenerationOptions( JsonSerializerDefaults.Web ) ]
++    [ JsonSerializable( typeof( NamedStyle ) ) ]
++    private sealed partial class WebFixtureJson : JsonSerializerContext;
++
++    /// <summary>
++    /// The reflection serializer as the independent reference of a generated JSON contract (TD-52, #499; TD-75, #621). A
++    /// generated context must write exactly what reflection writes with the same options, which a comparison of generated
++    /// output with itself cannot show, so these members deliberately serialize by reflection.
++    /// </summary>
++    private static class ReflectionReference
++    {
++        private const string Justification = "The reflection serializer is the reference that generated JSON contracts are compared with (TD-52, #499; " +
++                                             "TD-75, #621). The test executable runs on the JIT with every member present and is never trimmed, published " +
++                                             "as a single file or compiled ahead of time.";
++
++        [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = Justification ) ]
++        [ UnconditionalSuppressMessage( "AOT", "IL3050:RequiresDynamicCode", Justification = Justification ) ]
++        public static string Serialize<T>( T value, JsonSerializerOptions? options = null ) => JsonSerializer.Serialize( value, options );
++
++        [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = Justification ) ]
++        [ UnconditionalSuppressMessage( "AOT", "IL3050:RequiresDynamicCode", Justification = Justification ) ]
++        public static byte[] SerializeToUtf8Bytes<T>( T value, JsonSerializerOptions? options = null ) => JsonSerializer.SerializeToUtf8Bytes( value, options );
++
++        [ UnconditionalSuppressMessage( "Trimming", "IL2026:RequiresUnreferencedCode", Justification = Justification ) ]
++        [ UnconditionalSuppressMessage( "AOT", "IL3050:RequiresDynamicCode", Justification = Justification ) ]
++        public static JsonNode? SerializeToNode<T>( T value, JsonSerializerOptions options ) => JsonSerializer.SerializeToNode( value, options );
++
++        /// <summary>The enum converter of the reflection options, which creates its converters for each enum type at run time.</summary>
++        [ UnconditionalSuppressMessage( "AOT", "IL3050:RequiresDynamicCode", Justification = Justification ) ]
++        public static JsonStringEnumConverter EnumNames( JsonNamingPolicy namingPolicy ) => new( namingPolicy );
++    }
++}
+diff --git a/tests/BookProof.Tests/CoreSuite.Generators.cs b/tests/BookProof.Tests/CoreSuite.Generators.cs
+index 2d3b17ea..076b8ca7 100644
+--- a/tests/BookProof.Tests/CoreSuite.Generators.cs
++++ b/tests/BookProof.Tests/CoreSuite.Generators.cs
+@@ -79,6 +79,14 @@ internal sealed partial class CoreSuite
+             } );
+     }
+ 
++    /// <summary>
++    /// The core library the sample compilations reference, found in the host's list of trusted platform assemblies (TD-75,
++    /// #621) instead of through <see cref="System.Reflection.Assembly.Location"/>, which a single-file host leaves empty.
++    /// </summary>
++    private static readonly string CoreLibraryPath = ( ( string ) AppContext.GetData( "TRUSTED_PLATFORM_ASSEMBLIES" )! )
++        .Split( Path.PathSeparator )
++        .Single( path => Path.GetFileName( path ) == typeof( object ).Assembly.GetName().Name + ".dll" );
++
+     /// <summary>Runs the styled-property generator over declarations in namespace Sample and returns every generated source.</summary>
+     private static string GenerateStyledProperties( string declarations )
+     {
+@@ -97,7 +105,7 @@ internal sealed partial class CoreSuite
+         var parsing = new CSharpParseOptions( LanguageVersion.Latest );
+         var compilation = CSharpCompilation.Create( "Styles",
+             [ CSharpSyntaxTree.ParseText( source, parsing ) ],
+-            [ MetadataReference.CreateFromFile( typeof( object ).Assembly.Location ) ],
++            [ MetadataReference.CreateFromFile( CoreLibraryPath ) ],
+             new( OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable ) );
+         var driver = CSharpGeneratorDriver.Create( [ new StyledPropertyGenerator().AsSourceGenerator() ], parseOptions: parsing );
+         return string.Concat( driver.RunGenerators( compilation ).GetRunResult().GeneratedTrees.Select( tree => tree.ToString() ) );
+diff --git a/tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs b/tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs
+index af8820c6..f040a6fe 100644
+--- a/tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs
++++ b/tests/BookProof.Tests/CoreSuite.NavigationAndValidation.cs
+@@ -88,7 +88,7 @@ internal sealed partial class CoreSuite
+                 var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" );
+                 var context = Inspector.CompareSemantics( before, revisedContext ).Single( row => row.Name == "Page context changed" );
+                 Check( context.DisplayDetail == context.Detail && context.Detail.Contains( "BEFORE" ) && context.Detail.Contains( "AFTER" ) );
+-                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context ) );
++                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( context, FixtureJson.Default.InspectionRow ) );
+                 Check( json.RootElement.GetProperty( nameof( InspectionRow.Detail ) ).GetString() == context.Detail &&
+                        !json.RootElement.TryGetProperty( nameof( InspectionRow.DisplayDetail ), out _ ) );
+                 var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
+@@ -114,13 +114,13 @@ internal sealed partial class CoreSuite
+                     var loaded = await ReviewProject.LoadAsync( path );
+                     Check( loaded.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview );
+                     Check( bytes.All( item => loaded.After!.Resources[ item.Key ].SequenceEqual( item.Value ) ) && !loaded.Workspace.ViewFor( BookSide.Revision, "nav.xhtml" ).ShowSourceOverview );
+-                    var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, ValidationProfile.JsonOptions ) )!;
++                    var json = System.Text.Json.Nodes.JsonNode.Parse( System.Text.Json.JsonSerializer.Serialize( loaded.Workspace, WorkspaceJson ) )!;
+                     foreach ( var entry in json[ "Documents" ]!.AsObject() )
+                     {
+                         entry.Value!.AsObject().Remove( "ShowSourceOverview" );
+                     }
+ 
+-                    var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( json.ToJsonString(), ValidationProfile.JsonOptions );
++                    var legacy = System.Text.Json.JsonSerializer.Deserialize( json.ToJsonString(), WorkspaceJson );
+                     var restored = WorkspaceState.Restore( legacy, before, after, false );
+                     Check( restored.Documents.Values.All( view => !view.ShowSourceOverview ) );
+                 }
+@@ -648,8 +648,8 @@ internal sealed partial class CoreSuite
+                     }
+                 ];
+                 // The store reads entry by entry: a null or unreadable entry is dropped and the others are kept.
+-                var entries = System.Text.Json.JsonSerializer.Deserialize<NamedWorkspaceLayout[]>( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
+-                    SavedEntries.ForEntries<NamedWorkspaceLayout>( System.Text.Json.JsonSerializerOptions.Default ) );
++                var entries = System.Text.Json.JsonSerializer.Deserialize( """[ null, { "Name": null }, { "Name": "Kept", "Kind": 0, "Extra": 1 }, { "Name": "Other" } ]""",
++                    SavedEntries.ForEntries<NamedWorkspaceLayout>( FixtureJson.Default.Options ).GetTypeInfo<NamedWorkspaceLayout[]>() );
+                 Check( entries is [ { Name: "Kept" }, { Name: "Other" } ], "The stored layouts did not keep exactly the readable entries" );
+                 var read = NamedLayouts.Normalize( stored, reserved );
+                 Check( read.Select( layout => layout.Name ).SequenceEqual( [ "Kept", "Odd sizes" ] ), "Damaged, reserved, duplicate or unknown entries were kept: " + string.Join( ", ", read.Select( layout => layout.Name ) ) );
+diff --git a/tests/BookProof.Tests/CoreSuite.Persistence.cs b/tests/BookProof.Tests/CoreSuite.Persistence.cs
+index 4785f2f8..64ae77a1 100644
+--- a/tests/BookProof.Tests/CoreSuite.Persistence.cs
++++ b/tests/BookProof.Tests/CoreSuite.Persistence.cs
+@@ -186,8 +186,8 @@ internal sealed partial class CoreSuite
+                     .ToArray();
+                 Check( entryTypes.Length >= 7 && entryTypes.All( type => ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ),
+                     "The project context lacks the metadata of a saved entry type: " + string.Join( ", ", entryTypes.Where( type => !ValidationProfile.JsonOptions.TryGetTypeInfo( type, out _ ) ) ) );
+-                Check( profile.ToJson() == System.Text.Json.JsonSerializer.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
+-                Check( System.Text.Json.JsonSerializer.Serialize( state, ValidationProfile.JsonOptions ) == System.Text.Json.JsonSerializer.Serialize( state, reflection ),
++                Check( profile.ToJson() == ReflectionReference.Serialize( profile, reflection ), "The generated profile JSON differs from the reflection output" );
++                Check( System.Text.Json.JsonSerializer.Serialize( state, WorkspaceJson ) == ReflectionReference.Serialize( state, reflection ),
+                     "The generated workspace JSON differs from the reflection output" );
+                 Check( ValidationProfile.FromJson( profile.ToJson() ).AllowedClasses.SequenceEqual( profile.AllowedClasses ), "The profile name set lost its listed order" );
+ 
+@@ -206,8 +206,8 @@ internal sealed partial class CoreSuite
+                     var saved = await ProjectJsonBytes( path );
+                     var manifest = System.Text.Json.Nodes.JsonNode.Parse( saved )!;
+                     Check( System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Workspace" ],
+-                        System.Text.Json.JsonSerializer.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
+-                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], System.Text.Json.JsonSerializer.SerializeToNode( profile, reflection ) ),
++                        ReflectionReference.SerializeToNode( WorkspaceState.Restore( project.Workspace, project.Before, project.After, false ), reflection ) )
++                           && System.Text.Json.Nodes.JsonNode.DeepEquals( manifest[ "Profile" ], ReflectionReference.SerializeToNode( profile, reflection ) ),
+                         "The saved manifest does not embed the reflection workspace and profile" );
+ 
+                     var loaded = await ReviewProject.LoadAsync( path );
+@@ -222,8 +222,8 @@ internal sealed partial class CoreSuite
+                     session.UpdateDraft( book, book.Draft.Replace( "</body>", "<p>Čitanje</p></body>", StringComparison.Ordinal ) );
+                     var version = await recording.SaveAsync( session, path );
+                     var drafts = await RecoverySession.LoadDraftsAsync( version );
+-                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( drafts.ToArray() ) )
+-                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( version with
++                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( drafts.ToArray() ) )
++                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( version with
+                            {
+                                Directory = ""
+                            } ) ),
+diff --git a/tests/BookProof.Tests/CoreSuite.ReadingInk.cs b/tests/BookProof.Tests/CoreSuite.ReadingInk.cs
+index defa0785..ea451e03 100644
+--- a/tests/BookProof.Tests/CoreSuite.ReadingInk.cs
++++ b/tests/BookProof.Tests/CoreSuite.ReadingInk.cs
+@@ -95,7 +95,7 @@ internal sealed partial class CoreSuite
+ 
+         // Ink follows a renamed resource and is restored from the saved project after a restart; invalid saved strokes are dropped.
+         session.Workspace.RenameResource( BookSide.Revision, "a.xhtml", "b.xhtml" );
+-        var saved = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( System.Text.Json.JsonSerializer.Serialize( session.Workspace, ValidationProfile.JsonOptions ), ValidationProfile.JsonOptions );
++        var saved = System.Text.Json.JsonSerializer.Deserialize( System.Text.Json.JsonSerializer.Serialize( session.Workspace, WorkspaceJson ), WorkspaceJson );
+         var restored = WorkspaceState.Restore( saved, null, book, false );
+         Check( restored.Ink.Length == 3 && restored.Ink.All( stroke => stroke.Path == "b.xhtml" ) && restored.Ink[ 0 ].Points.SequenceEqual( underline.Points ) && restored.Ink[ 1 ] is { Tool: InkTool.Marker, Color: "#FFD54F" },
+             "Ink did not follow the rename or survive restoring the workspace" );
+diff --git a/tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs b/tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs
+index 06127f5d..a08e417c 100644
+--- a/tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs
++++ b/tests/BookProof.Tests/CoreSuite.ReportsAndPdf.cs
+@@ -88,10 +88,10 @@ internal sealed partial class CoreSuite
+                 {
+                     foreach ( var report in reports )
+                     {
+-                        Check( ValidationReportExport.ToJson( report ) == System.Text.Json.JsonSerializer.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
++                        Check( ValidationReportExport.ToJson( report ) == ReflectionReference.Serialize( report, reflection ), "The generated report JSON differs from the reflection output" );
+                         var path = Path.Combine( directory, "report.json" );
+                         await ValidationReportExport.WriteAsync( report, path, [] );
+-                        Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( System.Text.Json.JsonSerializer.SerializeToUtf8Bytes( report, reflection ) ),
++                        Check( ( await File.ReadAllBytesAsync( path ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( report, reflection ) ),
+                             "The saved report bytes differ from the reflection output" );
+                     }
+                 }
+@@ -193,7 +193,7 @@ internal sealed partial class CoreSuite
+                     File.Delete( path );
+                 }
+                 Check( !WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
+-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}" );
++                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );
+                 Check( !WorkspaceState.Restore( legacy, null, book, true ).PdfView.NightColors );
+             } );
+     }
+diff --git a/tests/BookProof.Tests/CoreSuite.ReviewReport.cs b/tests/BookProof.Tests/CoreSuite.ReviewReport.cs
+index f6ab0cfe..7797e905 100644
+--- a/tests/BookProof.Tests/CoreSuite.ReviewReport.cs
++++ b/tests/BookProof.Tests/CoreSuite.ReviewReport.cs
+@@ -73,7 +73,7 @@ internal sealed partial class CoreSuite
+                 {
+                     WriteIndented = true,
+                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+-                    Converters = { new JsonStringEnumConverter( JsonNamingPolicy.CamelCase ) }
++                    Converters = { ReflectionReference.EnumNames( JsonNamingPolicy.CamelCase ) }
+                 };
+                 var recorded = DateTimeOffset.Parse( "2026-11-16T01:00:00+01:00", CultureInfo.InvariantCulture );
+                 ImmutableArray<ComparisonReviewRow> rows =
+@@ -89,7 +89,7 @@ internal sealed partial class CoreSuite
+                     {
+                         var report = new ComparisonReviewReport( ComparisonReviewReports.FormatName, ComparisonReviewReports.CurrentVersion, "original.html", null, "scan.pdf",
+                             scope, granularity, 1, 1, 1, 1, rows );
+-                        Check( ComparisonReviewReports.Serialize( report ) == JsonSerializer.Serialize( report, reflection ),
++                        Check( ComparisonReviewReports.Serialize( report ) == ReflectionReference.Serialize( report, reflection ),
+                             $"The generated report JSON differs from the reflection output for {scope} and {granularity}" );
+                     }
+                 }
+diff --git a/tests/BookProof.Tests/CoreSuite.StyleOptimization.cs b/tests/BookProof.Tests/CoreSuite.StyleOptimization.cs
+index feadd5b6..b4a7e078 100644
+--- a/tests/BookProof.Tests/CoreSuite.StyleOptimization.cs
++++ b/tests/BookProof.Tests/CoreSuite.StyleOptimization.cs
+@@ -8,6 +8,12 @@ internal sealed partial class CoreSuite
+     private const string OptimizationNamespace = "bp-d-1234abcd-";
+     private const string OptimizationHeader = "/* BookProof direct formatting v1\n";
+ 
++    // TD-75 (#621): the direct formatting metadata the fixture writes into its stylesheet, with generated metadata instead
++    // of reflection over anonymous types; the members keep the order and names of the anonymous types they replace.
++    private sealed record OptimizationRule( string ClassName, Dictionary<string, string> Properties );
++
++    private sealed record OptimizationMetadata( string Namespace, int NextClassId, OptimizationRule[] Styles );
++
+     private static string OptimizationClass( int index ) => OptimizationNamespace + index;
+ 
+     private static string OptimizationClasses( int index ) => OptimizationNamespace.TrimEnd( '-' ) + " " + OptimizationClass( index );
+@@ -36,17 +42,9 @@ internal sealed partial class CoreSuite
+         await seed.ApplyCharacterStyleAsync( DirectTarget( seed ), CssProperties.FontFamily, CssFontFamilies.Monospace );
+         var book = seed.Project.After!;
+         var sheet = DirectSheet( book );
+-        var rules = ( properties ?? [ OptimizationProperties() ] ).Select( ( values, index ) => new
+-        {
+-            ClassName = OptimizationClass( index + 1 ),
+-            Properties = values.OrderBy( pair => pair.Key, StringComparer.Ordinal ).ToDictionary()
+-        } ).ToArray();
+-        var metadata = JsonSerializer.Serialize( new
+-        {
+-            Namespace = OptimizationNamespace,
+-            NextClassId = rules.Length + 1,
+-            Styles = rules
+-        } ).Replace( "/", "\\u002F", StringComparison.Ordinal );
++        var rules = ( properties ?? [ OptimizationProperties() ] ).Select( ( values, index ) => new OptimizationRule( OptimizationClass( index + 1 ),
++            values.OrderBy( pair => pair.Key, StringComparer.Ordinal ).ToDictionary() ) ).ToArray();
++        var metadata = JsonSerializer.Serialize( new OptimizationMetadata( OptimizationNamespace, rules.Length + 1, rules ), FixtureJson.Default.OptimizationMetadata ).Replace( "/", "\\u002F", StringComparison.Ordinal );
+         var css = OptimizationHeader + metadata + "\n*/\n\n" + string.Join( "\n\n",
+             rules.Select( rule =>
+             "." + OptimizationNamespace.TrimEnd( '-' ) + "." + rule.ClassName + " {\n" +
+diff --git a/tests/BookProof.Tests/CoreSuite.StyleUsage.cs b/tests/BookProof.Tests/CoreSuite.StyleUsage.cs
+index ef99c8db..8eb6b092 100644
+--- a/tests/BookProof.Tests/CoreSuite.StyleUsage.cs
++++ b/tests/BookProof.Tests/CoreSuite.StyleUsage.cs
+@@ -67,7 +67,7 @@ internal sealed partial class CoreSuite
+                 foreach ( var invalid in new[]
+                          {
+                              StyleLibrary.Serialize( [ lead ] ).Replace( "\"version\": 1", "\"version\": 2" ),
+-                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + System.Text.Json.JsonSerializer.Serialize( heading, new System.Text.Json.JsonSerializerOptions( System.Text.Json.JsonSerializerDefaults.Web ) ) + "," ),
++                             StyleLibrary.Serialize( [ lead ] ).Replace( lead.ClassName, heading.ClassName ).Replace( "\"styles\": [", "\"styles\": [ " + System.Text.Json.JsonSerializer.Serialize( heading, WebFixtureJson.Default.NamedStyle ) + "," ),
+                              "{ not json"
+                          } )
+                 {
+diff --git a/tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs b/tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs
+index 3454ae87..91fa1b53 100644
+--- a/tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs
++++ b/tests/BookProof.Tests/CoreSuite.WorkspaceAndSource.cs
+@@ -36,12 +36,12 @@ internal sealed partial class CoreSuite
+                         InspectorTab = InspectorTab.Css,
+                         ToolTab = BottomTool.Find
+                     }
+-                }, ValidationProfile.JsonOptions );
++                }, WorkspaceJson );
+                 Check( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal ) && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal ) && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal ) && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
+                     "Typed tabs changed the persisted numeric workspace format: " + json );
+-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", ValidationProfile.JsonOptions )!;
++                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
+                 Check( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
+-                var oldReview = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"RibbonTab\": 4}", ValidationProfile.JsonOptions )!;
++                var oldReview = System.Text.Json.JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
+                 Check( WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab == StudioRibbonTab.Compare );
+                 Check( WorkspaceLayouts.Normalize( new()
+                 {
+@@ -870,7 +870,7 @@ internal sealed partial class CoreSuite
+                 var inherited = SourceLanguage.Preview( preview.After, changed, new( LanguageMode.Inherit ), new() );
+                 var inheritedTarget = SourceLanguage.Describe( inherited.After, inherited.MapOffset( preview.MapOffset( offset ) ), inherited.MapOffset( preview.MapOffset( offset ) ) );
+                 Check( inheritedTarget.Language is null && inheritedTarget.XmlLanguage is null && inheritedTarget.InheritedLanguage == "de" && inherited.After.Contains( "id='s'" ) && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
+-                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target ) );
++                using var json = System.Text.Json.JsonDocument.Parse( System.Text.Json.JsonSerializer.Serialize( target, FixtureJson.Default.SourceLanguageTarget ) );
+                 Check( !json.RootElement.TryGetProperty( "Source", out _ ) );
+                 return Task.CompletedTask;
+             } );
+@@ -987,7 +987,7 @@ internal sealed partial class CoreSuite
+                 var restored = WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
+                 Check( restored is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
+                 Check( view.SourceIndentationSize == 999 );
+-                var legacy = System.Text.Json.JsonSerializer.Deserialize<WorkspaceState>( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}" )!;
++                var legacy = System.Text.Json.JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
+                 var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
+                 Check( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
+                 var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
+@@ -1313,7 +1313,7 @@ internal sealed partial class CoreSuite
+ 
+                     System.Text.Json.Nodes.JsonObject Entry( Action<System.Text.Json.Nodes.JsonObject> change )
+                     {
+-                        var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark )!.AsObject();
++                        var entry = System.Text.Json.JsonSerializer.SerializeToNode( mark, ValidationProfile.JsonOptions.GetTypeInfo<BookBookmark>() )!.AsObject();
+                         change( entry );
+                         return entry;
+                     }
+diff --git a/tests/ci/test_static_analysis_gate.py b/tests/ci/test_static_analysis_gate.py
+index 025ed357..5af03edd 100644
+--- a/tests/ci/test_static_analysis_gate.py
++++ b/tests/ci/test_static_analysis_gate.py
+@@ -154,6 +154,29 @@ class AnalyzerPolicyTests(unittest.TestCase):
+         editorconfig = (ROOT / '.editorconfig').read_text(encoding='utf-8')
+         self.assertNotRegex(editorconfig, r'dotnet_diagnostic\.IL\d+\.severity')
+ 
++    # TD-75 (#621), same acceptance; the remaining measured sites were in the test projects (Core 68, GUI 8, SingleView 4
++    # diagnostics on 8 December 2026). The test projects run the analyzers too, and a check that uses reflection on purpose
++    # suppresses an IL warning only on a named helper with a written justification, never in a whole file or project.
++    def test_test_projects_run_the_analyzers_and_suppress_only_on_justified_helpers(self):
++        targets = (ROOT / 'Directory.Build.targets').read_text(encoding='utf-8')
++        self.assertIn("StartsWith('tests/')", targets)
++        suppression = re.compile(r'UnconditionalSuppressMessage\(\s*"[^"]+",\s*"IL\d+:[A-Za-z]+",\s*Justification\s*=')
++        for path in sorted((ROOT / 'tests').rglob('*.cs')):
++            if 'bin' in path.parts or 'obj' in path.parts:
++                continue
++            text = path.read_text(encoding='utf-8')
++            with self.subTest(path=str(path.relative_to(ROOT))):
++                self.assertNotRegex(text, r'#pragma warning disable\s+IL\d+')
++                self.assertNotIn('assembly: UnconditionalSuppressMessage', text)
++                self.assertNotIn('assembly: System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage', text)
++                self.assertEqual(text.count('UnconditionalSuppressMessage('), len(suppression.findall(text)))
++        for name in ('BookProof.Tests', 'BookProof.App.Tests', 'BookProof.SingleView.Tests'):
++            project = (ROOT / 'tests' / name / f'{name}.csproj').read_text(encoding='utf-8')
++            with self.subTest(project=name):
++                self.assertNotIn('NoWarn', project)
++                self.assertNotIn('EnableTrimAnalyzer', project)
++                self.assertNotIn('EnableAotAnalyzer', project)
++
+     # Issue #576 (restored #406), acceptance "the browser build publishes with full trimming and zero trim warnings":
+     # the browser head trims every assembly, the application's own included, and roots none of them by hand. With
+     # warnings as errors a single trim warning fails the publish, and the browser build of the shared sources runs the
+-- 
+2.43.0
+
