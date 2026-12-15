@@ -2588,6 +2588,44 @@ with Findings. The owner decides (open question 1).
 8. **CI history.** Should baseline runs 855, 856 and 858 be kept, or their
    numbers recorded in #644, before the cleanup workflow deletes them?
 
+### Owner review of module ownership (2026-12-15)
+
+The owner inspected seven or eight workspace and feature modules and found
+that none owns its localization, its graphics or the appearance of its
+ribbon, and that the packages are far from owning their domain. Measured
+at `47788614` in nonblank C# lines:
+
+| Where | Lines | Share |
+| --- | ---: | ---: |
+| `BookProof.Core` | 52,466 | 44 % |
+| `BookProof.App` | 50,386 | 42 % |
+| References, Print, Zotero, Lexicon | 8,843 | 7 % |
+| All other packages together | about 8,500 | 7 % |
+
+Formatting has 340 lines, while its domain has about 4,000 lines in Core
+(`Editing/Styles`, `DirectFormatting`, `StylePromotion`, `StyleInventory`,
+`Characters`, `Optimization`) and about as many in App (`Studio/Documents`,
+`Dialogs/Styles`, `Dialogs/Formatting`, `Dialogs/Typography`). EpubStructure
+has 182 lines. Only App, Core, Modules, Lexicon, References and Zotero
+have a catalog, and every icon is in `BookProof.App/Assets/Icons`.
+
+The packages therefore own command identities, availability and ribbon
+layout (MOD-03, MOD-04), which is less than ADR-1 states. The owner's
+remarks answer two open questions:
+
+- **Question 4, localization.** A module owns its catalog. The catalog is
+  split per module with stable keys and the generated Serbian Cyrillic
+  (MOD-06 #649).
+- **Question 3, Core split.** A module owns everything of its domain. This
+  runner reads that as superseding ADR-5 for the functional modules: domain
+  code moves with its module, and Core keeps the shared document, the
+  transaction and the vocabulary other domains read. The reading is this
+  runner's; the owner has not yet confirmed it for Core in so many words.
+
+Further thin command slices stop. The next step extracts one module end
+to end as the pattern: Formatting (MOD-33 #677) with its domain logic,
+dialogs and controls, catalog and icons.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member
