@@ -111,7 +111,7 @@ internal sealed partial class CoreSuite
                     "A page of the PDF/UA-1 print paints content outside marked content: " + string.Join( ", ", pages.Select( UnmarkedPainting ) ) );
                 return;
 
-                static IEnumerable<string> PageContents( string file ) => Regex.Matches( file, "stream\\r?\\n(.*?)endstream", RegexOptions.Singleline )
+                static IEnumerable<string> PageContents( string file ) => Regex.Matches( file, @"stream\r?\n(.*?)endstream", RegexOptions.Singleline )
                     .Select( match => match.Groups[ 1 ].Value )
                     .Where( content => content.Contains( "BDC", StringComparison.Ordinal ) );
 
@@ -129,7 +129,7 @@ internal sealed partial class CoreSuite
                         {
                             depth --;
                         }
-                        else if ( depth == 0 && Regex.IsMatch( line, "(?:^|\\s)(?:f\\*?|S|B\\*?|Tj|TJ|Do|sh)$" ) )
+                        else if ( depth == 0 && Regex.IsMatch( line, @"(?:^|\s)(?:f\*?|S|B\*?|Tj|TJ|Do|sh)$" ) )
                         {
                             unmarked ++;
                         }
