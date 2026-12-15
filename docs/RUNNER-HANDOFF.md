@@ -81,8 +81,9 @@ confirm) is the first section of [the opus runner notes](RUNNER-NOTES-OPUS.md). 
   package suites pass; Core.Tests, the Formatting and References checks, the full `tests/ci` run and the full GUI
   verification are not run. The notes list exactly what is checked and what is not.
 - **Branches:** all of this runner's work is on main. The progress branch `claude/wizardly-darwin-2rw82a` is
-  merged, but this session may not delete remote branches; the owner deletes it. The notes list the four other
-  branches that still hold commits main lacks.
+  merged, and so are the two superseded draft branches `claude/focused-newton-aq9i6x` and
+  `claude/td82-availability-1796912058` (history only; main's content is unchanged). This session may not delete
+  remote branches; the owner deletes them. Two branches of VasoliChatGPT were not touched; see the notes.
 - **Left:** the print interface, the shell panels, the remaining dialogs, the studio window partials (23.4k), the
   Core domains Source, Editing and Review (20k) and the tests that still sit in the application's and Core's
   suites (63.5 % of the test lines). About 20 steps, 35 to 45 hours of runner time; the end state is about 18 to

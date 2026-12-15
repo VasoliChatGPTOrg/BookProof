@@ -39,13 +39,16 @@ how it is planned. The per-step evidence is in the next section.
   No work of this runner exists outside main. The session's credentials may not delete a remote branch (both
   `git push --delete` and the API were refused), so the owner deletes it; `claude/focused-pascal-dhscce` has no
   commit that main lacks and can go with it.
-- Four remote branches hold commits that main lacks and were neither merged nor deleted, because they are stale
-  (520 to 800 commits behind) or belong to another agent: `claude/focused-newton-aq9i6x` (one commit, the #543
-  shrinking baseline), `claude/td82-availability-1796912058` (one WIP commit, TD-82), `ci/deterministic-autofix`
-  (seven commits by VasoliChatGPT) and `maintenance/native-subissues-20261209` (four commits by VasoliChatGPT, one
-  of which deletes 1773 files and must not reach main). The dependabot branches back open pull requests and
+- `claude/focused-newton-aq9i6x` (one draft commit, the #543 shrinking baseline) and
+  `claude/td82-availability-1796912058` (one unverified draft commit, TD-82) are merged at the owner's request with
+  main's content kept (`dea4142f`, `33d664c0`): main delivered both differently since (the zero-finding gate of
+  2026-12-07; the router's content-sensitive commands of 2026-12-13, #646), and the drafts conflict with that. The
+  TD-82 draft's GUI check, that every placed control is enabled exactly when its command is available, was not
+  carried over; whoever closes #635 decides whether main should assert it. Both branches can be deleted.
+- Two remote branches of VasoliChatGPT hold commits that main lacks and were not touched:
+  `ci/deterministic-autofix` (seven commits) and `maintenance/native-subissues-20261209` (four commits, one of
+  which deletes 1773 files and must not reach main). The dependabot branches back open pull requests and
   `gh-pages` is the published site.
-- The PeachPDF submodule pointer is `3b3c0713` and was not changed.
 
 ### What is done (owner direction of 2026-12-15: a module owns its whole domain)
 
