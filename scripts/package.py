@@ -116,7 +116,7 @@ def package(runtime: str, publish_dir: Path, output_dir: Path, version=None) -> 
             shutil.copytree(publish_dir, binaries, dirs_exist_ok=True)
         for doc in ("LICENSE", "THIRD-PARTY-NOTICES.md", "README.md"):
             shutil.copy2(ROOT / doc, staging / doc)
-        shutil.copy2(ROOT / "src/BookProof.App/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
+        shutil.copy2(ROOT / "src/BookProof.UI/Assets/Fonts/LICENSE.txt", staging / "FONT-LICENSE.txt")
         bundled_notices.write(staging)
         (binaries / executable).chmod(0o755)
         if mac_text is not None:

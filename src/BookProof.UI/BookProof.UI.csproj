@@ -7,5 +7,6 @@
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/ControlsText.resx" CatalogNamespace="Vipl.BookProof.UI.Localization" CatalogAccess="public" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <AvaloniaResource Include="Assets/**" />
   </ItemGroup>
 </Project>

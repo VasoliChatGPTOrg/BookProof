@@ -14,8 +14,10 @@ internal sealed partial class GuiSuite
     /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
     private static readonly ImmutableDictionary<string, string> ReservedIcons = ImmutableDictionary<string, string>.Empty;
 
-    // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly.
-    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"" ) ]
+    // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly. Issues
+    // #647 and #646: the ribbon pages that modules contribute name their icons through the ribbon tools (Small, Large,
+    // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value.
+    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
     private static partial Regex PlacedIconSource();
 
     private void Editing()
@@ -554,7 +556,9 @@ internal sealed partial class GuiSuite
             var placed = studio.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Select( path => path.Data ).ToHashSet();
 
             // Other ribbon tabs, dock menus and validation rows exist only while shown, so their sources name the placement.
-            var sourcePlaced = Directory.EnumerateFiles( Path.Combine( _repositoryRoot, "src/BookProof.App" ), "*.cs", SearchOption.AllDirectories )
+            // Issues #646 and #677: ribbons and dialogs that place icons live in module packages, so every source
+            // project is read, not only the application's.
+            var sourcePlaced = Directory.EnumerateFiles( Path.Combine( _repositoryRoot, "src" ), "*.cs", SearchOption.AllDirectories )
                 .Where( path => !path.Split( Path.DirectorySeparatorChar ).Intersect( [ "bin", "obj" ] ).Any() )
                 .SelectMany( path => PlacedIconSource().Matches( File.ReadAllText( path ) ) )
                 .Select( match => match.Groups[ "icon" ].Value )
@@ -622,7 +626,7 @@ internal sealed partial class GuiSuite
         Test( "Semantic icon brushes match the shared light dark tokens and disabled command state",
             () =>
         {
-            using var tokens = JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/themes.json" ) ) );
+            using var tokens = JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.UI/Assets/Icons/themes.json" ) ) );
             var studio = Track( new StudioWindow( ScriptedRuntime(), "edit", mockup: true ) );
             var panel = new StackPanel();
             var paths = new Dictionary<string, Avalonia.Controls.Shapes.Path>();

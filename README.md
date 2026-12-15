@@ -102,7 +102,7 @@ See [workspace](docs/WORKSPACE.md), [editing/search/styles](docs/EDITING.md),
 [review/validation](docs/VALIDATION.md) and [projects](docs/PROJECT-FORMAT.md).
 Browse the [design epics](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+label%3Aepic), [open tasks](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aopen+label%3Adesign) and [completed work with verification](https://github.com/VasoliChatGPTOrg/BookProof/issues?q=is%3Aissue+is%3Aclosed+label%3Adesign).
 [Mockups](docs/design/README.md) define the visual direction; M08 is the latest
-preferred reference. [Icons](src/BookProof.App/Assets/Icons/README.md) share themeable
+preferred reference. [Icons](src/BookProof.UI/Assets/Icons/README.md) share themeable
 paths. External [EPUBCheck](docs/EPUBCHECK.md) is separate from internal validation.
 
 Unhandled managed errors write a crash report beside the executable, with writable

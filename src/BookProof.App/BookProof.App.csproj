@@ -25,8 +25,8 @@
     <EmbeddedResource Include="../../samples/original.html;../../samples/revision.epub;../../samples/source.pdf" LogicalName="BookProof.Bundled.Samples.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="BookProof.Bundled.LICENSE" />
     <EmbeddedResource Include="../../THIRD-PARTY-NOTICES.md" LogicalName="BookProof.Bundled.THIRD-PARTY-NOTICES.md" />
-    <EmbeddedResource Include="Assets/Fonts/LICENSE.txt" LogicalName="BookProof.Bundled.FONT-LICENSE.txt" />
-    <EmbeddedResource Include="Assets/Fonts/DejaVuSerif.ttf" LogicalName="BookProof.Bundled.DejaVuSerif.ttf" />
+    <EmbeddedResource Include="../BookProof.UI/Assets/Fonts/LICENSE.txt" LogicalName="BookProof.Bundled.FONT-LICENSE.txt" />
+    <EmbeddedResource Include="../BookProof.UI/Assets/Fonts/DejaVuSerif.ttf" LogicalName="BookProof.Bundled.DejaVuSerif.ttf" />
     <EmbeddedResource Include="Configuration/appsettings.json" LogicalName="BookProof.Configuration.appsettings.json" />
   </ItemGroup>
   <ItemGroup>

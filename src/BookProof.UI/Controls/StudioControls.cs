@@ -80,9 +80,9 @@ public static class StudioControls
     /// <summary>The caption of a field that has no value to show.</summary>
     public const string NoValue = "—";
 
-    public static FontFamily Serif => new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
+    public static FontFamily Serif => new( "avares://BookProof.UI/Assets/Fonts#DejaVu Serif" );
 
-    public static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
+    public static FontFamily Mono => new( "avares://BookProof.UI/Assets/Fonts#DejaVu Sans Mono" );
 
     public static TextBlock Text( string text, string? styleClass = null )
     {
@@ -322,7 +322,7 @@ public static class StudioControls
     /// <summary>Reads the icon grid, stroke width and geometries from the shared icon manifest.</summary>
     private static IconSet ReadIcons()
     {
-        using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Icons/icons.json" ) );
+        using var stream = AssetLoader.Open( new Uri( "avares://BookProof.UI/Assets/Icons/icons.json" ) );
         using var json = JsonDocument.Parse( stream );
         var root = json.RootElement;
         var geometries = root.GetProperty( "icons" ).EnumerateArray().ToDictionary( i => i.GetProperty( "id" ).GetString()!,

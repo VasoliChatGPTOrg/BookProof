@@ -106,7 +106,7 @@ requires an explicit user decision, never an automatic assumption.
 
 ## Design assets
 
-- [Icon source, SVG files, and Avalonia resources](../../src/BookProof.App/Assets/Icons/README.md)
+- [Icon source, SVG files, and Avalonia resources](../../src/BookProof.UI/Assets/Icons/README.md)
 - Exact contact sheets at 16, 20 and 24 px: [light](icons/contact-sheet-light.svg),
   [dark](icons/contact-sheet-dark.svg), [high-contrast light](icons/contact-sheet-high-contrast-light.svg)
   and [high-contrast dark](icons/contact-sheet-high-contrast-dark.svg)

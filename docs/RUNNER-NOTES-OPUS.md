@@ -323,7 +323,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Distribution after the print engine move:** App 51.7k and Core 44.0k hold 77.1 % of 124.2k source lines.
   References 8.8k (7.1 %), Print 4.5k (3.7 %), Formatting 3.5k (2.8 %). `App.Tests` 39.0k and `Core.Tests` 18.6k
   hold 70.5 % of 81.6k test lines.
-- **Remaining Formatting dialogs into the module (this commit, #677 step 8d, #649).** `BookPaletteDialog`,
+- **Remaining Formatting dialogs into the module (916f4619, #677 step 8d, #649).** `BookPaletteDialog`,
   `DesignDefinitionDialog`, `StyleOptimizationOptionsDialog`, `StyleOptimizationPreviewDialog` and `StyleEditorDialog`
   are dialog views in `src/BookProof.Formatting/Dialogs`; the application shows them through `DialogViewWindow`.
   `StylePresentation` and `FontCatalog` moved to `src/BookProof.Formatting/Presentation`; `BookFontFaces` stays with
@@ -346,15 +346,39 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `StudioLayout.Metric` does. A filtered run of the style editor checks had not shown it.
   After the full run InspectCode asked for the fallback as a null-coalescing expression; that one-line rewrite was
   checked by InspectCode, the gates and the 49 GUI checks whose names contain "style", not by another full run.
-- **Next step found by this move (#649).** The shared icon set and the bundled fonts belong in the UI package, which
-  already reads them. Until then no dialog view that draws a glyph or the serif face can be checked without the
-  application.
 - **Submodule note.** Main moved `external/PeachPDF` to 3b3c0713 in 09a84497 (#688, another runner). The local
   checkout was still at 3e637efd after the rebase; `git submodule update` aligned it before this commit, so the
   pointer is unchanged by this work.
 - **Distribution after step 8d:** App 50.6k and Core 44.0k hold 76.1 % of 124.2k source lines. References 8.8k
   (7.0 %), Formatting 4.6k (3.7 %), Print 4.6k (3.7 %). Test lines are unchanged in distribution (70.4 % in
   `App.Tests` and `Core.Tests`).
+- **Shared icons and fonts into the UI package; editor checks into the module (this commit, #649, #677).**
+  `src/BookProof.App/Assets/Icons` and `Assets/Fonts` moved to `src/BookProof.UI/Assets` (history kept by `git mv`);
+  `StudioControls` reads `avares://BookProof.UI/Assets`. The application and single-view projects embed the serif face
+  and the font licence from the new path under the same logical names. `scripts/generate_icons.py`,
+  `scripts/package.py`, `tests/ci/test_icons.py`, `tests/ci/test_architecture.py` and three GUI checks follow the
+  path; README links and the third-party notice name it.
+  Tests moved: the dialog halves of "The style editor offers the book's and installed fonts…" (#377, c7e4e722) and
+  "The book design editor edits each role on its own…" (#376, 878454d6) run in
+  `tests/BookProof.Formatting.Tests/FormattingSuite.EditorDialogs.cs` with their assertions. The application keeps the
+  command halves under the names "The modify-style command gives the style editor the live book and the real number
+  of uses, and cancelling changes nothing" and "The new-book-design command leaves the book when cancelled and saves
+  the definition without applying it". The saved design of the command half is built with `BookThemes.Validate`
+  instead of through the dialog. The untouched-role comparison (#500, TD-53) compares ordered keys and values, because
+  the clone gate refused a second copy of `SameEntries`. `Avalonia.Themes.Fluent` is a package of the Formatting
+  tests: flyouts need a templated window.
+  Test repaired: "Every supplied icon geometry represents a command or a placed control…" (#53). Requirement
+  unchanged. The scan reads all of `src` and the pattern knows `tools.Small/Large/Icon`, `Menu`/`Toggle` with catalog
+  captions and the dock action records, which is how 8cf24e30 (#647) and c99ac4d8 (#646) name icons. It reported cut,
+  draft, float, format-painter, new-document and sparkle as unplaced on main.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on source
+  and tests of UI and Formatting. Package tests: Formatting 63, UI 1. 368 CI tests passed; matrix, format and clone
+  gates clean.
+  Full GUI suite in four local shards: 888 of 889 passed. The icon check (#53) passes now. "A superseded manual
+  proofing check keeps the previous result…" reported "did not start" under the parallel load and passed alone, as
+  in earlier runs. Single-view checks: 16 passed.
+- **Distribution after the shared graphics move:** App 50.4k and Core 44.0k hold 76.0 % of 124.2k source lines.
+  `App.Tests` 38.8k and `Core.Tests` 18.6k hold 70.2 % of 81.8k test lines; Formatting.Tests 2.5k.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
@@ -368,11 +392,6 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   out twice ("UI task did not complete"). Each passed every time it ran alone, and each passed when its shard ran
   alone instead of beside three others. The proofing check asserts the Running state immediately after it starts the
   scan, so it depends on timing. GitHub's runners decide whether either is a real defect.
-- **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
-  (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
-  sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place
-  these icons now live in `BookProof.Ribbon` and `BookProof.Workspaces.Edit`. The integrated pass must widen the scan
-  to the module sources; module-owned icons (#649) change the same check.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

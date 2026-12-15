@@ -14,7 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "src/BookProof.App/Assets/Icons"
+ASSETS = ROOT / "src/BookProof.UI/Assets/Icons"
 PREVIEWS = ROOT / "docs/design/icons"
 SHEET_SIZES = (16, 20, 24)
 

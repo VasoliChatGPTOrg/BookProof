@@ -37,7 +37,7 @@ suite keeps its own copy of `ieee.csl` by Michael Berkowitz and its contributors
 of the CSL processor test suite (https://github.com/citation-style-language/test-suite, commit 6eefc5b0), whose repository
 states no license of its own; `tests/BookProof.References.Tests/ReferenceSuite.CslDisambiguation.cs` names each case.
 
-The DejaVu font license is included in `src/BookProof.App/Assets/Fonts/LICENSE.txt`. The PeachPDF fork's licence and the notices of the components its libraries embed, among them the hyphenation patterns with each language's own licence, ship as `PEACHPDF-LICENSE.txt` and `PEACHPDF-THIRD-PARTY-LICENSES.md`, taken unchanged from the `external/PeachPDF` submodule. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.
+The DejaVu font license is included in `src/BookProof.UI/Assets/Fonts/LICENSE.txt`. The PeachPDF fork's licence and the notices of the components its libraries embed, among them the hyphenation patterns with each language's own licence, ship as `PEACHPDF-LICENSE.txt` and `PEACHPDF-THIRD-PARTY-LICENSES.md`, taken unchanged from the `external/PeachPDF` submodule. The binary distribution includes the license/readme files supplied in the restored NuGet packages under `licenses/`; those are authoritative for the bundled components and their native dependencies.
 
 ## Earlier BookProof contributions
 

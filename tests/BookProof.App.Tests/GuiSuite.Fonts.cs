@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             var book = Sample( "revision.epub" );
             var source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Fonts</title><style>@font-face { font-family: 'Proof Face'; src: url(proof.woff2) } @font-face { font-family: 'Embedded Face'; src: url(fonts/embedded.ttf) } #a { font-family: 'Proof Face', serif } #b { font-family: 'No Such Family', monospace } #c { font-family: '"
                 + ( installed ?? CssFontFamilies.Serif ) + "', serif } #e { font-family: 'Embedded Face', serif }</style></head><body><p id='a'>Alpha</p><p id='b'>Beta</p><p id='c'>Gamma</p><p id='e'>Embedded</p></body></html>";
-            using ( var asset = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Fonts/DejaVuSansMono.ttf" ) ) )
+            using ( var asset = AssetLoader.Open( new Uri( "avares://BookProof.UI/Assets/Fonts/DejaVuSansMono.ttf" ) ) )
             {
                 using var bytes = new MemoryStream();
                 asset.CopyTo( bytes );
