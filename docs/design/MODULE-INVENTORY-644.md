@@ -3540,6 +3540,25 @@ contract suites share. Two checks of other packages used one print type
 each for half of an assertion; each keeps its own half and the print
 suites keep the other (see the runner notes).
 
+### Print interface move (#700, #658)
+
+`BookProof.Module.PrintSetup` belongs to the existing Print area. The shared Studio manifest supplies
+its controls, layout defaults and captions even when the Print workspace is omitted. It consumes the
+headless PrintModel and the bounded PdfEvidence cache. The desktop engine and its PeachPDF dependency
+stay outside the shared interface. The single-view host retains its unsupported-engine adapter.
+
+The package owns the settings inspector, paper and cover pickers, findings, preview, command
+presentation and preflight view. The host supplies validated options, paper favorites, fonts and file
+selection. The shared UI owns command-key recognition, bitmap decoding and the four titles that
+print commands share with Automation dialogs. PrintSetup owns 538 catalog keys, including the names
+derived from the settings registry. Saved geometry keys stay unchanged.
+
+The package suite covers both Serbian scripts, dynamic labels, command bindings, history isolation,
+host layout overrides, preview limits and explicit consent for diagnostic book text. The existing
+desktop tests still check the native dialog and rendered output. Single-view checks cover an
+edition without the workspace. The remaining window coordination and output adapters are tracked
+in #581 and #658. See #699 for the separate PrintModel verification.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

@@ -187,7 +187,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         DialogViewWindow.ShowAsync<string?>( owner, new PublicationReadinessDialog( readiness, PublicationCheckCommands.For, PublicationCheckCommands.Export ) );
 
     public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
-        await new PrintPreflightDialog( report ).ShowDialog<PrintPreflightChoice?>( owner ) ?? new( PrintPreflightAction.Close );
+        await DialogViewWindow.ShowAsync<PrintPreflightChoice?>( owner, new PrintPreflightDialog( report ) ) ?? new( PrintPreflightAction.Close );
 
     public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await DialogViewWindow.ShowAsync<bool?>( owner, new ReviewBatchDialog( request ) ) == true;
 

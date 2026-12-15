@@ -26,7 +26,7 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
         var bytes = ImmutableCollectionsMarshal.AsImmutableArray( await File.ReadAllBytesAsync( path, ct ).ConfigureAwait( false ) );
         if ( BinaryFormat.ImageExtension( bytes.AsSpan() ) is not null )
         {
-            using var image = DesignImages.Decode( bytes ) ?? throw new InvalidDataException( UiText.TheImageCannotBeDecoded );
+            using var image = DisplayImage.Decode( bytes ) ?? throw new InvalidDataException( UiText.TheImageCannotBeDecoded );
         }
 
         ct.ThrowIfCancellationRequested();

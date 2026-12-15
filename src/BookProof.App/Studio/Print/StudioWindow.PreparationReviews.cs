@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        ChangePrintProfile( edited, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Category( PrintSettingCategory.StructureDetection ) ) );
+        ChangePrintProfile( edited, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Category( PrintSettingCategory.StructureDetection ) ) );
         GlobalStatus.Text = UiText.StructureSettingsStored;
     }
 

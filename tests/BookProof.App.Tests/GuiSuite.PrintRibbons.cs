@@ -18,6 +18,9 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( Sample( "revision.epub" ) );
         ResizeStudio( studio, 1440 );
         var revision = Snapshot( studio.Session.Project.After! );
+        // #700 and #442 (5d4d26fc): the desktop resolves the shared captions even before activating the Print layout.
+        Check( FullStudioModules.Modules.OfType<PrintSetupModule>().Count() == 1 && UiText.Lookup( "PrintTabPageLayout" ) == PrintSetupText.PrintTabPageLayout,
+            "The desktop cannot resolve the print setup catalog" );
         Check( !Shown().Intersect( PrintRibbonTabs ).Any(), "The Edit workspace shows a print ribbon" );
 
         Execute( studio, "workspace-print" );
@@ -206,7 +209,7 @@ internal sealed partial class GuiSuite
 
         T Field<T>( string id ) where T : Control => studio.Commands[ id ].OfType<T>().Single();
 
-        string UndoName( string key ) => UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( key )! ) ) );
+        string UndoName( string key ) => UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( key )! ) ) );
     } );
 
     /// <summary>Gives a print ribbon field a value as a person would: a typed number or a chosen entry.</summary>

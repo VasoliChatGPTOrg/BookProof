@@ -170,7 +170,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.EpubStructure, BookProof.Module.PdfEvidence, BookProof.Module.Reading, BookProof.Module.Review, BookProof.Module.RichContent, BookProof.Module.SourceEditing]
+        module: [BookProof.Module.EpubStructure, BookProof.Module.Reading, BookProof.Module.Review, BookProof.Module.RichContent, BookProof.Module.SourceEditing]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
@@ -254,6 +254,21 @@ jobs:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
 
+  build-bookproof-module-pdfevidence:
+    name: ${{ matrix.module }}
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-ui]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.PdfEvidence]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.UI}'
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
   build-bookproof-module-preparation:
     name: ${{ matrix.module }}
     needs: [prepare, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-printmodel]
@@ -295,6 +310,21 @@ jobs:
     with:
       module: ${{ matrix.module }}
       upstream_pattern: 'module-package-{BookProof.Module.Core,BookProof.Module.Generators}'
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  build-bookproof-module-printsetup:
+    name: ${{ matrix.module }}
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-pdfevidence, build-bookproof-module-printmodel, build-bookproof-module-ui]
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [BookProof.Module.PrintSetup]
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.PdfEvidence,BookProof.Module.PrintModel,BookProof.Module.UI}'
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
@@ -436,7 +466,7 @@ jobs:
 
   module-builds:
     name: Verified module composition
-    needs: [prepare, build-bookproof-module-automation, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-documentsurfaces, build-bookproof-module-epubstructure, build-bookproof-module-findings, build-bookproof-module-formatting, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-navigation, build-bookproof-module-preparation, build-bookproof-module-print, build-bookproof-module-printmodel, build-bookproof-module-proofing, build-bookproof-module-references, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-shell, build-bookproof-module-ui, build-bookproof-module-workspaces-automation, build-bookproof-module-workspaces-print, build-bookproof-module-zotero]
+    needs: [prepare, build-bookproof-module-automation, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-documentsurfaces, build-bookproof-module-epubstructure, build-bookproof-module-findings, build-bookproof-module-formatting, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-navigation, build-bookproof-module-pdfevidence, build-bookproof-module-preparation, build-bookproof-module-print, build-bookproof-module-printmodel, build-bookproof-module-printsetup, build-bookproof-module-proofing, build-bookproof-module-references, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-shell, build-bookproof-module-ui, build-bookproof-module-workspaces-automation, build-bookproof-module-workspaces-print, build-bookproof-module-zotero]
   # End generated module jobs.
     if: needs.prepare.outputs.has_modules == 'true'
     runs-on: ubuntu-latest

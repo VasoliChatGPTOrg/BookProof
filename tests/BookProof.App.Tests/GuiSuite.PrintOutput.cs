@@ -1,6 +1,4 @@
 using System.IO.Compression;
-using Vipl.BookProof.App.Dialogs.Output;
-using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
@@ -75,7 +73,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-output.epub" );
         File.Delete( foreign );
         Pump( studio.ExportPrintPdfToAsync( foreign ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, PrintModelText.ChoosePrintPdfDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintPdfNotExported, PrintModelText.ChoosePrintPdfDestination ),
             "A destination that is not a PDF was written or not explained: " + studio.GlobalStatus.Text );
         StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "duplex", PrintSettingValue.Of( "off" ) ) );
         Execute( studio, "print-view-sheet" );
@@ -84,7 +82,7 @@ internal sealed partial class GuiSuite
         Check( !unfolded.Sheets.Problems.IsEmpty && unfolded.SheetsPdf.IsEmpty && File.ReadAllBytes( pdf ).SequenceEqual( kept )
             // Issue #591 (review the unimposable-sheet message): the refusal states the sizes of that same print, so the
             // problem text is taken from the print rather than from its plan alone, as f9d4f884 (#418) did.
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, PrintProblemText.Of( unfolded ) ),
+            && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintPdfNotExported, PrintProblemText.Of( unfolded ) ),
             "Sheets that cannot be imposed were exported, or the refusal replaced the earlier file: " + studio.GlobalStatus.Text );
 
         // Preflight reports that same print: blocking for the sheets it shows, a note once the pages are shown again.
@@ -109,12 +107,13 @@ internal sealed partial class GuiSuite
             "The report is not the preflight of the pages as text: " + text );
 
         // The native dialog lists the same lines and can ask for the report.
-        var dialog = new PrintPreflightDialog( pages );
+        // #700 preserves the native #461 check (f9d4f884) through the same window adapter as production.
+        using var dialog = new DialogViewWindow( new PrintPreflightDialog( pages ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
         Check( list.ItemCount == pages.Lines.Count() && dialog.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text == pages.Summary )
-            && dialog.GetVisualDescendants().OfType<Button>().Select( button => button.Content as string ).Intersect( [ ControlsText.CloseDialog, UiText.PrintPreflightSaveReport ] ).Count() == 2
+            && dialog.GetVisualDescendants().OfType<Button>().Select( button => button.Content as string ).Intersect( [ ControlsText.CloseDialog, PrintSetupText.PrintPreflightSaveReport ] ).Count() == 2
             && ControlsText.CloseDialog.IndexOf( '{' ) < 0,
             "The preflight dialog does not list the report with its summary and actions" );
         SaveCapture( dialog, "print-preflight-dialog.png" );
@@ -143,7 +142,7 @@ internal sealed partial class GuiSuite
             RefusesAfter( () => ChangeSurface( PrintPreviewSurface.Sheets ),
                 "The report switched to sheets during layout and replaced the destination" );
             Pump( studio.ExportPrintReportToAsync( report ) );
-            Check( File.ReadAllLines( report ).Contains( UiText.PrintPreflightOutputSheets ), "Retry did not report on the selected sheets" );
+            Check( File.ReadAllLines( report ).Contains( PrintSetupText.PrintPreflightOutputSheets ), "Retry did not report on the selected sheets" );
             ChangeSurface( PrintPreviewSurface.Pages );
 
             studio.Files.SavePath = ( _, _ ) => throw new CheckFailedException( "Preflight asked for a destination after the profile changed" );
@@ -254,11 +253,12 @@ internal sealed partial class GuiSuite
             "Diagnostics were written under a foreign extension or not explained: " + studio.GlobalStatus.Text );
 
         // The native dialog leaves the book's text out until the user ticks it, and closes with that choice.
-        var dialog = new PrintPreflightDialog( shown! );
+        // #700 preserves the #596 opt-in check (99ffc418) on the hosted dialog, including its result.
+        using var dialog = new DialogViewWindow( new PrintPreflightDialog( shown! ) );
         var closing = dialog.ShowDialog<PrintPreflightChoice?>( studio );
         Dispatcher.UIThread.RunJobs();
         var bookText = Find<CheckBox>( dialog, "PrintPreflightIncludeBookText" );
-        Check( bookText.IsChecked == false && Equals( bookText.Content, UiText.PrintPreflightIncludeBookText ), "The dialog includes the book's text before the user asks" );
+        Check( bookText.IsChecked == false && Equals( bookText.Content, PrintSetupText.PrintPreflightIncludeBookText ), "The dialog includes the book's text before the user asks" );
         bookText.IsChecked = true;
         SaveCapture( dialog, "print-preflight-diagnostics.png" );
         Find<Button>( dialog, "PrintPreflightSaveDiagnostics" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

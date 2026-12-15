@@ -1,6 +1,14 @@
 # Verification and architecture checkpoint
 
-## Modularization checkpoint — 2026-12-15
+## Resumed modularization — 2026-12-15
+
+[Opus handoff and work queue](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
+The new PrintSetup package (#700) shares the inspector, preview and preflight across the two hosts.
+App and Core together hold 50.9% of nonblank source lines after this move. The denominator remains
+21 functional areas. Print still has host coordination and pending verification in #658 and #699.
+Check GitHub for the exact SHA, module jobs and integrated verification before closing tickets.
+
+## Earlier modularization checkpoint — 2026-12-15
 
 The domain redistribution under #643 (owner direction of 2026-12-15: a module owns its whole domain) stopped at
 the owner's request. Main holds every step, the last one being the print model move (`56f22480`), which was merged

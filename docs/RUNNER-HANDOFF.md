@@ -66,6 +66,20 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - Closures that wait for a green integrated GUI job: #585, #595, #596, #598, #626 and TD-81/83/85/86.
 - Next: re-dispatch `run_integration` once main passes its module jobs, then close or fix from the result.
 
+## 2026-12-15 — Modularization resumed on main
+
+The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000)
+links the outstanding work and verification evidence. The [original Opus notes](https://github.com/VasoliChatGPTOrg/BookProof/blob/433e79c9/docs/RUNNER-NOTES-OPUS.md)
+remain the historical record. Use the tickets for current status.
+
+- #649 tracks the dialog cleanup failure and the fix in `2bdb9adb`. #699 tracks missing evidence for
+  PrintModel (`56f22480`), including the integration checks that are deferred during modularization.
+- #700 tracks the shared print interface and its package tests. The platform command key moved to UI
+  in `0e8f4162`. Desktop rendering and the single-view fallback stay in their respective hosts.
+- Continue with shell panels (#651), ribbon presentation (#647), dialogs (#649), window adapters
+  (#581), Core domains (#650) and test ownership (#667). Check current assignees before taking work.
+  Keep the default module-only verification mode until the owner resumes integration (#675).
+
 ## 2026-12-15 — Opus runner stop (modularization, #649, #677)
 
 The owner asked for a full stop and then for everything to be merged to main. The complete handoff (done,

@@ -10,6 +10,7 @@ using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.PrintSetup;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.SingleView.Tests;
@@ -196,6 +197,10 @@ internal sealed partial class SingleViewSuite( string? output )
     // #647 extends #399. Print has five page identities, all different from the package name.
     private static void CheckPrintPages( StudioWindow studio )
     {
+        // #700 and #647 (c9572e57): both single-view editions keep the inspector and its catalog without PeachPDF.
+        Check( FullStudioModules.Modules.OfType<PrintSetupModule>().Count() == 1, "The shared print setup module is missing or duplicated" );
+        Check( !File.Exists( Path.Combine( AppContext.BaseDirectory, "BookProof.Print.dll" ) ), "The single-view host ships the desktop print engine" );
+        Check( studio.PrintSettings.Profile.Name.Length > 0, "The inspector cannot open without a print engine" );
         var included = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace.print" );
         var binary = Path.Combine( AppContext.BaseDirectory, "BookProof.Workspaces.Print.dll" );
         Check( File.Exists( binary ) == included, "The Print workspace binary does not match the edition" );

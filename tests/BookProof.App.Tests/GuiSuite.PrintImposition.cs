@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Print;
 
 namespace Vipl.BookProof.App.Tests;
@@ -61,7 +60,7 @@ internal sealed partial class GuiSuite
         Pump( () => studio.PrintPreviewTask );
         var reaching = preview.Artifacts!;
         Check( reaching.Sheets.Problems.SequenceEqual( [ PrintImpositionProblem.OffsetsLeavePrintableArea ] ) && reaching.SheetsPdf.IsEmpty && preview.ShownUnits.Count == 0
-               && preview.Message == UiText.Format( UiText.PrintPreviewOffsetsLeavePrintableArea, 212, 296, 210, 297 ),
+               && preview.Message == UiText.Format( PrintSetupText.PrintPreviewOffsetsLeavePrintableArea, 212, 296, 210, 297 ),
             "Offsets into the printer margin were not a warning with their numbers: " + preview.Message );
 
         // With a printer margin of 5 mm on A3 the offset fits: the printed side moves by it, and Export PDF writes the same sheets.

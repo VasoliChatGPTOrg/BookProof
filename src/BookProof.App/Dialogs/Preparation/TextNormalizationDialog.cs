@@ -35,7 +35,7 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
         Forms.Register( "NormalizationKindHelp", _kindHelp );
         _kind.SelectionChanged += ( _, _ ) => KindChanged();
         _unspecified.IsCheckedChanged += ( _, _ ) => OptionsChanged();
-        Compose( UiText.PrintCommandNormalizeText, UiText.NormalizationHelp, Labeled( UiText.NormalizationKind, _kind ), _kindHelp, _unspecified );
+        Compose( PrintSetupText.PrintCommandNormalizeText, UiText.NormalizationHelp, Labeled( UiText.NormalizationKind, _kind ), _kindHelp, _unspecified );
         KindChanged();
     }
 

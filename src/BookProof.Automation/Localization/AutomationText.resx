@@ -96,9 +96,6 @@
   <data name="MoveDestinationSelector" xml:space="preserve">
     <value>Destination</value>
   </data>
-  <data name="MoveElements" xml:space="preserve">
-    <value>Move elements</value>
-  </data>
   <data name="MoveElementsHelp" xml:space="preserve">
     <value>Move the elements the source selector chooses before, after or into the one element the destination selector chooses in the same document. A CSS selector or an XPath expression starting with / or ( is accepted. The dry run changes nothing; ids move with their elements, so links keep resolving.</value>
   </data>
@@ -161,15 +158,6 @@
   </data>
   <data name="MoveSourceSelector" xml:space="preserve">
     <value>Elements to move</value>
-  </data>
-  <data name="PrintCommandCssRules" xml:space="preserve">
-    <value>CSS transform rules</value>
-  </data>
-  <data name="PrintCommandHtmlRules" xml:space="preserve">
-    <value>HTML transform rules</value>
-  </data>
-  <data name="PrintCommandTextRules" xml:space="preserve">
-    <value>Text transform rules</value>
   </data>
   <data name="TransformAccept" xml:space="preserve">
     <value>Accept</value>

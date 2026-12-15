@@ -12,7 +12,7 @@
     "Lexicon": ["BookProof.Module.Lexicon"],
     "PDF evidence": ["BookProof.Module.PdfEvidence"],
     "Compare / OCR proofing": ["BookProof.Module.Synchronization", "BookProof.Module.Review"],
-    "Print": ["BookProof.Module.Print", "BookProof.Module.PrintModel"],
+    "Print": ["BookProof.Module.Print", "BookProof.Module.PrintModel", "BookProof.Module.PrintSetup"],
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting"],
@@ -576,6 +576,25 @@
       "tests": [
         {
           "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.PrintSetup",
+      "version": "1.0.0",
+      "project": "src/BookProof.PrintSetup/BookProof.PrintSetup.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.PrintSetup.dll",
+        "lib/net11.0/sr-Latn/BookProof.PrintSetup.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.PrintSetup.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.PdfEvidence", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj",
           "kind": "run",
           "macos": true
         }

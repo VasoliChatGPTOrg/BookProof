@@ -260,12 +260,12 @@ internal sealed partial class GuiSuite
 
     private static string HeuristicRuleCaption( HeuristicRule rule ) => rule switch
     {
-        HeuristicRule.Unwrap => UiText.PrintSettingUnwrap,
-        HeuristicRule.BlankParagraphs => UiText.PrintSettingBlankParas,
-        HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
-        HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
-        HeuristicRule.RenumberHeadings => UiText.PrintSettingRenumberHeadings,
-        HeuristicRule.Italicize => UiText.PrintSettingItalicize,
-        _ => UiText.PrintSettingDetectHeadings
+        HeuristicRule.Unwrap => PrintSetupText.PrintSettingUnwrap,
+        HeuristicRule.BlankParagraphs => PrintSetupText.PrintSettingBlankParas,
+        HeuristicRule.SceneBreaks => PrintSetupText.PrintSettingSceneBreaks,
+        HeuristicRule.EntityIndent => PrintSetupText.PrintSettingEntityIndent,
+        HeuristicRule.RenumberHeadings => PrintSetupText.PrintSettingRenumberHeadings,
+        HeuristicRule.Italicize => PrintSetupText.PrintSettingItalicize,
+        _ => PrintSetupText.PrintSettingDetectHeadings
     };
 }

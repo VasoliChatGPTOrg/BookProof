@@ -55,21 +55,21 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
         // Nothing is applied to the book: the button stores the previewed settings in the print profile.
         ApplyButton.Content = UiText.StructureApply;
         AutomationProperties.SetName( ApplyButton, UiText.StructureApply );
-        _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, UiText.PrintSettingChapterXpath );
+        _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, PrintSetupText.PrintSettingChapterXpath );
         _chapterMark = Forms.ChoiceField( "StructureChapterMark",
             [ .. Enum.GetValues<ChapterMark>().Select( mark => new DialogOption<ChapterMark>( mark, MarkCaption( mark ) ) ) ],
             start.ChapterMark,
-            UiText.PrintSettingChapterMark );
+            PrintSetupText.PrintSettingChapterMark );
         _chapterMark.SelectionChanged += ( _, _ ) => SettingsChanged();
-        _breakXPath = XPathField( "StructureBreakXpath", start.BreakXpath, UiText.PrintSettingBreakXpath );
-        _startXPath = XPathField( "StructureStartXpath", start.StartXpath, UiText.PrintSettingStartXpath );
+        _breakXPath = XPathField( "StructureBreakXpath", start.BreakXpath, PrintSetupText.PrintSettingBreakXpath );
+        _startXPath = XPathField( "StructureStartXpath", start.StartXpath, PrintSetupText.PrintSettingStartXpath );
         _removeFirstImage = Forms.Register( "StructureRemoveFirstImage", new CheckBox
         {
-            Content = UiText.PrintSettingRemoveFirstImage,
+            Content = PrintSetupText.PrintSettingRemoveFirstImage,
             IsChecked = start.RemoveFirstImage
-        }, UiText.PrintSettingRemoveFirstImage );
+        }, PrintSetupText.PrintSettingRemoveFirstImage );
         _removeFirstImage.IsCheckedChanged += ( _, _ ) => SettingsChanged();
-        string[] levelLabels = [ UiText.PrintSettingTocLevel1, UiText.PrintSettingTocLevel2, UiText.PrintSettingTocLevel3 ];
+        string[] levelLabels = [ PrintSetupText.PrintSettingTocLevel1, PrintSetupText.PrintSettingTocLevel2, PrintSetupText.PrintSettingTocLevel3 ];
         _levelXPaths = [ .. request.Options.LevelXPaths.Select( ( expression, index ) => XPathField( "StructureLevelXpath" + ( index + 1 ), expression, levelLabels[ index ] ) ) ];
         _unreadable = Forms.WrappedList( "PreparationNotes", UiText.StructureUnreadable );
         ComposeOptionsReview( UiText.StructureReviewTitle,
@@ -77,10 +77,10 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
             UiText.StructureUnreadable,
             _unreadable,
             [
-                Labeled( UiText.PrintSettingChapterXpath, _chapterXPath ),
-                Labeled( UiText.PrintSettingChapterMark, _chapterMark ),
-                Labeled( UiText.PrintSettingBreakXpath, _breakXPath ),
-                Labeled( UiText.PrintSettingStartXpath, _startXPath ),
+                Labeled( PrintSetupText.PrintSettingChapterXpath, _chapterXPath ),
+                Labeled( PrintSetupText.PrintSettingChapterMark, _chapterMark ),
+                Labeled( PrintSetupText.PrintSettingBreakXpath, _breakXPath ),
+                Labeled( PrintSetupText.PrintSettingStartXpath, _startXPath ),
                 _removeFirstImage,
                 .. _levelXPaths.Select( ( field, index ) => Labeled( levelLabels[ index ], field ) )
             ] );

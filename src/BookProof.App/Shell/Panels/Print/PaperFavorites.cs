@@ -4,16 +4,16 @@ namespace Vipl.BookProof.App.Shell.Panels;
 /// The paper formats the reader marked as favorites, listed first in every paper picker. Only catalog formats can be
 /// favorites; an identifier the catalog no longer has is dropped when the file is read.
 /// </summary>
-internal sealed class PaperFavorites( string path )
+internal sealed class PaperFavorites( string path ) : IPaperFavorites
 {
     internal const string SettingsFileName = "paper-favorites.json";
 
     private readonly PreferenceStore<string[]> _store = new( path, [], PreferenceJson.Default.StringArray, normalize: Known );
 
-    internal bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
+    public bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
 
     /// <summary>Marks or unmarks a catalog format; the favorites stay as they were when they cannot be saved.</summary>
-    internal void Set( string id, bool favorite )
+    public void Set( string id, bool favorite )
     {
         if ( Contains( id ) == favorite || PaperCatalog.Resolve( id ) is not { IsCustom: false } )
             return;

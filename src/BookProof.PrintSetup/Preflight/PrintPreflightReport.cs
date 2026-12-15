@@ -1,36 +1,36 @@
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
-namespace Vipl.BookProof.App.Print;
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>The words for what a print cannot do as stated; the preview and the preflight say the same.</summary>
-internal static class PrintProblemText
+public static class PrintProblemText
 {
     private const decimal MicrometersPerMillimetre = 1000;
 
-    internal static string Of( PrintGuideProblem problem ) => problem switch
+    public static string Of( PrintGuideProblem problem ) => problem switch
     {
-        PrintGuideProblem.TextAreaIsEmpty => UiText.PrintPreviewNoTextArea,
-        PrintGuideProblem.PrintableAreaIsEmpty => UiText.PrintPreviewNoPrintableArea,
-        PrintGuideProblem.TextAreaOutsideTrim => UiText.PrintPreviewTextOutsideTrim,
-        _ => UiText.PrintPreviewPageOutsidePrintable
+        PrintGuideProblem.TextAreaIsEmpty => PrintSetupText.PrintPreviewNoTextArea,
+        PrintGuideProblem.PrintableAreaIsEmpty => PrintSetupText.PrintPreviewNoPrintableArea,
+        PrintGuideProblem.TextAreaOutsideTrim => PrintSetupText.PrintPreviewTextOutsideTrim,
+        _ => PrintSetupText.PrintPreviewPageOutsidePrintable
     };
 
     /// <summary>
     /// What a problem of the sheets of a print means. Pages that do not fit say what they need and what the sheet offers
     /// (#591), so the remedy can be read from the numbers instead of guessed.
     /// </summary>
-    internal static string Of( PrintImpositionProblem problem, PrintArtifacts print ) => Of( problem, print, UiText.PrintPreviewPagesDoNotFitSheet );
+    public static string Of( PrintImpositionProblem problem, PrintArtifacts print ) => Of( problem, print, PrintSetupText.PrintPreviewPagesDoNotFitSheet );
 
     /// <summary>Every problem of the sheets of a print, as the sheet view and a refused export say them.</summary>
-    internal static string Of( PrintArtifacts print ) => string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print ) ) );
+    public static string Of( PrintArtifacts print ) => string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print ) ) );
 
     /// <summary>
     /// The problems of the sheets as a note beside the pages, which are not what is looked at there (#591): the numbers
     /// stay, the remedies are left to the sheet view.
     /// </summary>
-    internal static string SheetNote( PrintArtifacts print ) =>
-        string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print, UiText.PrintPreviewSheetsDoNotFit ) ) );
+    public static string SheetNote( PrintArtifacts print ) =>
+        string.Join( " ", print.Sheets.Problems.Select( problem => Of( problem, print, PrintSetupText.PrintPreviewSheetsDoNotFit ) ) );
 
     private static string Of( PrintImpositionProblem problem, PrintArtifacts print, string doesNotFit )
     {
@@ -39,16 +39,16 @@ internal static class PrintProblemText
         var ( offsetX, offsetY ) = settings.Offsets.Largest;
         return problem switch
         {
-            PrintImpositionProblem.FoldedSheetsNeedBothSides => UiText.PrintPreviewFoldedNeedBothSides,
+            PrintImpositionProblem.FoldedSheetsNeedBothSides => PrintSetupText.PrintPreviewFoldedNeedBothSides,
 
             // Issue #597 (warnings/hardware limits): a signature whole sheets cannot make, and offsets that reach the printer margin, with their numbers.
-            PrintImpositionProblem.SignatureIsNotWholeSheets => UiText.Format( UiText.PrintPreviewSignatureNotWholeSheets, settings.SignaturePages ),
-            PrintImpositionProblem.OffsetsLeavePrintableArea => UiText.Format( UiText.PrintPreviewOffsetsLeavePrintableArea,
+            PrintImpositionProblem.SignatureIsNotWholeSheets => ControlsText.Format( PrintSetupText.PrintPreviewSignatureNotWholeSheets, settings.SignaturePages ),
+            PrintImpositionProblem.OffsetsLeavePrintableArea => ControlsText.Format( PrintSetupText.PrintPreviewOffsetsLeavePrintableArea,
                 Millimetres( fit.NeededWidth + 2 * offsetX ),
                 Millimetres( fit.NeededHeight + 2 * offsetY ),
                 Millimetres( fit.PrintableWidth ),
                 Millimetres( fit.PrintableHeight ) ),
-            _ => UiText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) )
+            _ => ControlsText.Format( doesNotFit, Millimetres( fit.NeededWidth ), Millimetres( fit.NeededHeight ), Millimetres( fit.PrintableWidth ), Millimetres( fit.PrintableHeight ) )
         };
     }
 
@@ -57,27 +57,27 @@ internal static class PrintProblemText
 }
 
 /// <summary>How much a preflight item matters: it is only said, it deserves a look, or the output cannot be written with it.</summary>
-internal enum PrintPreflightSeverity
+public enum PrintPreflightSeverity
 {
     Note, Warning, Blocking
 }
 
 /// <summary>What the preflight dialog was closed with (#596): nothing to save, the report, or the diagnostics.</summary>
-internal enum PrintPreflightAction
+public enum PrintPreflightAction
 {
     Close, SaveReport, SaveDiagnostics
 }
 
 /// <summary>The answer of the preflight dialog: what to save and whether the diagnostics include the book's text, which they leave out unless the user asks.</summary>
-internal sealed record PrintPreflightChoice( PrintPreflightAction Action, bool IncludesBookText = false );
+public sealed record PrintPreflightChoice( PrintPreflightAction Action, bool IncludesBookText = false );
 
-internal sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string Message )
+public sealed record PrintPreflightItem( PrintPreflightSeverity Severity, string Message )
 {
-    internal string Line => UiText.Format( Severity switch
+    public string Line => ControlsText.Format( Severity switch
     {
-        PrintPreflightSeverity.Blocking => UiText.PrintPreflightBlocking,
-        PrintPreflightSeverity.Warning => UiText.PrintPreflightWarning,
-        _ => UiText.PrintPreflightNote
+        PrintPreflightSeverity.Blocking => PrintSetupText.PrintPreflightBlocking,
+        PrintPreflightSeverity.Warning => PrintSetupText.PrintPreflightWarning,
+        _ => PrintSetupText.PrintPreflightNote
     },
         Message );
 }
@@ -89,41 +89,41 @@ internal sealed record PrintPreflightItem( PrintPreflightSeverity Severity, stri
 /// of the profile, its fonts, the resolution of its images, its tagged structure and the conformance it claims, a claim
 /// the file contradicts blocking the output. The report reads the print; it changes neither the print nor the book.
 /// </summary>
-internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
+public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Profile, PrintPreviewSurface Surface, ImmutableArray<PrintPreflightItem> Items )
 {
     /// <summary>What the written PDF of the surface holds; null where there is none or it cannot be read back.</summary>
-    internal PrintPdfInspection? Inspection { get; private init; }
+    public PrintPdfInspection? Inspection { get; private init; }
 
     /// <summary>The statements about the written PDF, which the items include.</summary>
-    internal ImmutableArray<PrintPdfCheck> Checks { get; private init; } = [];
+    public ImmutableArray<PrintPdfCheck> Checks { get; private init; } = [];
 
     /// <summary>The PDF the output of this surface writes: the pages of the book, or the sides of its sheets.</summary>
-    internal ImmutableArray<byte> Pdf => Print.Pdf( Surface );
+    public ImmutableArray<byte> Pdf => Print.Pdf( Surface );
 
     /// <summary>The count of PDF pages the output writes.</summary>
-    internal int OutputPages => Surface == PrintPreviewSurface.Sheets ? Print.Sheets.Sides.Length : Print.PageCount;
+    public int OutputPages => Surface == PrintPreviewSurface.Sheets ? Print.Sheets.Sides.Length : Print.PageCount;
 
-    internal bool CanWrite => Items.All( item => item.Severity != PrintPreflightSeverity.Blocking );
+    public bool CanWrite => Items.All( item => item.Severity != PrintPreflightSeverity.Blocking );
 
     /// <summary>The reasons the output cannot be written, in one text; empty when it can.</summary>
-    internal string Blocking => string.Join( " ", Items.Where( item => item.Severity == PrintPreflightSeverity.Blocking ).Select( item => item.Message ) );
+    public string Blocking => string.Join( " ", Items.Where( item => item.Severity == PrintPreflightSeverity.Blocking ).Select( item => item.Message ) );
 
-    internal int Warnings => Items.Count( item => item.Severity == PrintPreflightSeverity.Warning );
+    public int Warnings => Items.Count( item => item.Severity == PrintPreflightSeverity.Warning );
 
-    internal string Summary => UiText.Format( UiText.PrintPreflightSummary, Profile.Name, Print.PageCount, Print.Sheets.SheetCount, Print.Sheets.Sides.Length );
+    public string Summary => ControlsText.Format( PrintSetupText.PrintPreflightSummary, Profile.Name, Print.PageCount, Print.Sheets.SheetCount, Print.Sheets.Sides.Length );
 
-    internal string Output => Surface == PrintPreviewSurface.Sheets ? UiText.PrintPreflightOutputSheets : UiText.PrintPreflightOutputPages;
+    public string Output => Surface == PrintPreviewSurface.Sheets ? PrintSetupText.PrintPreflightOutputSheets : PrintSetupText.PrintPreflightOutputPages;
 
     /// <summary>The items as the report lists them; a print without any says so.</summary>
-    internal IEnumerable<string> Lines => Items.IsEmpty ? [ UiText.PrintPreflightClean ] : Items.Select( item => item.Line );
+    public IEnumerable<string> Lines => Items.IsEmpty ? [ PrintSetupText.PrintPreflightClean ] : Items.Select( item => item.Line );
 
-    internal string ToText() => string.Join( Environment.NewLine, [ UiText.PrintPreflightTitle, Summary, Output, "", .. Lines, "" ] );
+    public string ToText() => string.Join( Environment.NewLine, [ PrintSetupText.PrintPreflightTitle, Summary, Output, "", .. Lines, "" ] );
 
     /// <summary>
     /// The diagnostics of this print as a ZIP file (#596): without the book's text unless the user includes it, with the
     /// stages <c>debugStages</c> kept and as much detail as <c>verbose</c> asks.
     /// </summary>
-    internal byte[] Diagnostics( bool includesBookText ) => PrintDiagnostics.Write( new( Profile,
+    public byte[] Diagnostics( bool includesBookText ) => PrintDiagnostics.Write( new( Profile,
         Surface.ToString(),
         Print.PageCount,
         Print.Sheets.SheetCount,
@@ -134,12 +134,12 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         ToText() ),
         includesBookText );
 
-    internal static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
+    public static PrintPreflightReport Create( PrintArtifacts print, PrintProfile profile, PrintPreviewSurface surface )
     {
         List<PrintPreflightItem> items = [];
         if ( print.PageCount == 0 )
         {
-            items.Add( new( PrintPreflightSeverity.Blocking, UiText.PrintPreviewNoPages ) );
+            items.Add( new( PrintPreflightSeverity.Blocking, PrintSetupText.PrintPreviewNoPages ) );
         }
 
         // Sheets that cannot be imposed stop the output of sheets; the pages of the book can still be written.

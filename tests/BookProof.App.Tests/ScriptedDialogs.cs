@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.DocumentSurfaces;
 

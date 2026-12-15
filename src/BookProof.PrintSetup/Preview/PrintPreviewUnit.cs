@@ -1,11 +1,11 @@
 using Avalonia.Media.Imaging;
 
-namespace Vipl.BookProof.App.Print;
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>One guide box of a unit: what it marks and where it lies, in micrometres from the unit's top-left corner.</summary>
-internal readonly record struct PrintGuide( PrintGuideKind Kind, PrintBox Box );
+public readonly record struct PrintGuide( PrintGuideKind Kind, PrintBox Box );
 
-internal enum PrintGuideKind
+public enum PrintGuideKind
 {
     Trim, Bleed, Text, Printable
 }
@@ -14,7 +14,7 @@ internal enum PrintGuideKind
 /// One page or sheet side of the print preview: its image at the size the view's scale gives it, and its guides drawn
 /// over the image, each kind in its own color. The guides may reach outside the image, as a bleed does.
 /// </summary>
-internal sealed partial class PrintPreviewUnit : Panel
+public sealed partial class PrintPreviewUnit : Panel
 {
     private const double GuideThickness = 1;
     private static readonly DashStyle GuideDashes = new( [ 4, 3 ], 0 );
@@ -59,16 +59,16 @@ internal sealed partial class PrintPreviewUnit : Panel
     }
 
     /// <summary>The zero-based page or side the unit shows.</summary>
-    internal int Unit { get; }
+    public int Unit { get; }
 
-    internal ImmutableArray<PrintGuide> Guides { get; }
+    public ImmutableArray<PrintGuide> Guides { get; }
 
-    internal bool GuidesShown => _overlay.IsVisible;
+    public bool GuidesShown => _overlay.IsVisible;
 
-    internal Bitmap? Image
+    public Bitmap? Image
     {
         get => _image.Source as Bitmap;
-        set
+        internal set
         {
             var shown = _image.Source as IDisposable;
             _image.Source = value;
@@ -86,7 +86,7 @@ internal sealed partial class PrintPreviewUnit : Panel
     }
 
     /// <summary>Where a guide lies on screen, from the unit's top-left corner.</summary>
-    internal Rect GuideBounds( PrintGuide guide ) =>
+    public Rect GuideBounds( PrintGuide guide ) =>
         new( guide.Box.Left * _pixelsPerMicrometer,
             guide.Box.Top * _pixelsPerMicrometer,
             Math.Max( guide.Box.Width, 0 ) * _pixelsPerMicrometer,

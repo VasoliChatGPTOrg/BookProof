@@ -47,19 +47,19 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
             Increment = UnwrapFactorStep,
             FormatString = "0.00",
             Value = ( decimal ) _start.UnwrapFactor
-        }, UiText.PrintSettingUnwrapFactor );
-        _sceneReplacement = Forms.TextField( "HeuristicSceneReplacement", _start.SceneReplacement, UiText.PrintSettingSceneReplacement );
+        }, PrintSetupText.PrintSettingUnwrapFactor );
+        _sceneReplacement = Forms.TextField( "HeuristicSceneReplacement", _start.SceneReplacement, PrintSetupText.PrintSettingSceneReplacement );
         Forms.Register( "HeuristicFindings", _findings );
         _unwrapFactor.ValueChanged += ( _, _ ) => OptionsChanged();
         _sceneReplacement.TextChanged += ( _, _ ) => OptionsChanged();
-        Compose( UiText.PrintCommandHeuristics,
+        Compose( PrintSetupText.PrintCommandHeuristics,
             UiText.HeuristicsHelp,
             _rules[ HeuristicRule.Unwrap ],
-            Labeled( UiText.PrintSettingUnwrapFactor, _unwrapFactor ),
+            Labeled( PrintSetupText.PrintSettingUnwrapFactor, _unwrapFactor ),
             _rules[ HeuristicRule.Dehyphenate ],
             _rules[ HeuristicRule.BlankParagraphs ],
             _rules[ HeuristicRule.SceneBreaks ],
-            Labeled( UiText.PrintSettingSceneReplacement, _sceneReplacement ),
+            Labeled( PrintSetupText.PrintSettingSceneReplacement, _sceneReplacement ),
             _rules[ HeuristicRule.Headings ],
             _rules[ HeuristicRule.RenumberHeadings ],
             _rules[ HeuristicRule.EntityIndent ],
@@ -113,14 +113,14 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
 
     private static string RuleCaption( HeuristicRule rule ) => rule switch
     {
-        HeuristicRule.Unwrap => UiText.PrintSettingUnwrap,
-        HeuristicRule.Dehyphenate => UiText.PrintSettingDehyphenate,
-        HeuristicRule.BlankParagraphs => UiText.PrintSettingBlankParas,
-        HeuristicRule.SceneBreaks => UiText.PrintSettingSceneBreaks,
-        HeuristicRule.EntityIndent => UiText.PrintSettingEntityIndent,
-        HeuristicRule.RenumberHeadings => UiText.PrintSettingRenumberHeadings,
-        HeuristicRule.Italicize => UiText.PrintSettingItalicize,
-        _ => UiText.PrintSettingDetectHeadings
+        HeuristicRule.Unwrap => PrintSetupText.PrintSettingUnwrap,
+        HeuristicRule.Dehyphenate => PrintSetupText.PrintSettingDehyphenate,
+        HeuristicRule.BlankParagraphs => PrintSetupText.PrintSettingBlankParas,
+        HeuristicRule.SceneBreaks => PrintSetupText.PrintSettingSceneBreaks,
+        HeuristicRule.EntityIndent => PrintSetupText.PrintSettingEntityIndent,
+        HeuristicRule.RenumberHeadings => PrintSetupText.PrintSettingRenumberHeadings,
+        HeuristicRule.Italicize => PrintSetupText.PrintSettingItalicize,
+        _ => PrintSetupText.PrintSettingDetectHeadings
     };
 
     private static string ConfidenceCaption( HeuristicConfidence confidence ) => confidence switch

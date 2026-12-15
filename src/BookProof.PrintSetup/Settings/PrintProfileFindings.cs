@@ -2,10 +2,9 @@ using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
-namespace Vipl.BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>
 /// The inspector's list of what a profile keeps without applying: values this version refuses, settings it does not
@@ -13,7 +12,7 @@ namespace Vipl.BookProof.App.Shell.Panels;
 /// the file and what it means here; selecting a refused value shows its field, and Enter or a double click moves the focus there. The list
 /// is hidden while there is none.
 /// </summary>
-internal sealed class PrintProfileFindings
+public sealed class PrintProfileFindings
 {
     private readonly TextBlock _heading = Heading( "" );
     private readonly Action<PrintSettingDefinition, bool> _reveal;
@@ -46,7 +45,7 @@ internal sealed class PrintProfileFindings
                 _reveal( setting, true );
             }
         };
-        var explained = WrappedText( UiText.PrintSettingsFindingsExplained );
+        var explained = WrappedText( PrintSetupText.PrintSettingsFindingsExplained );
         explained.Classes.Add( StudioClasses.Muted );
         Root = RegisterControl( names, "StudioPrintSettingsFindings", new StackPanel
         {
@@ -56,23 +55,23 @@ internal sealed class PrintProfileFindings
         } );
     }
 
-    internal StackPanel Root { get; }
+    public StackPanel Root { get; }
 
     /// <summary>The findings, one item each, in the order the file writes their fields.</summary>
-    internal ListBox List { get; }
+    public ListBox List { get; }
 
     /// <summary>The findings listed now.</summary>
-    internal IReadOnlyList<PrintProfileFinding> Shown => Rows.Select( row => row.Value ).ToArray();
+    public IReadOnlyList<PrintProfileFinding> Shown => Rows.Select( row => row.Value ).ToArray();
 
     /// <summary>What each listed finding says, as the list and assistive technology read it.</summary>
-    internal IReadOnlyList<string> Captions => Rows.Select( row => row.Caption ).ToArray();
+    public IReadOnlyList<string> Captions => Rows.Select( row => row.Caption ).ToArray();
 
     private ViewChoice<PrintProfileFinding>[] Rows => List.ItemsSource as ViewChoice<PrintProfileFinding>[] ?? [];
 
     private PrintProfileFinding? Selected => ( List.SelectedItem as ViewChoice<PrintProfileFinding> )?.Value;
 
     /// <summary>Lists the profile's findings; the same findings stay listed as they are, so a selection survives the field it revealed.</summary>
-    internal void Show( PrintProfile profile )
+    public void Show( PrintProfile profile )
     {
         var findings = PrintProfileFile.Findings( profile );
         Root.IsVisible = findings.Length > 0;
@@ -80,7 +79,7 @@ internal sealed class PrintProfileFindings
             return;
         using ( _showing.Enter() )
         {
-            _heading.Text = UiText.Format( UiText.PrintSettingsFindingsHeading, findings.Length );
+            _heading.Text = ControlsText.Format( PrintSetupText.PrintSettingsFindingsHeading, findings.Length );
             AutomationProperties.SetName( Root, _heading.Text );
             AutomationProperties.SetName( List, _heading.Text );
             List.ItemsSource = findings.Select( finding => new ViewChoice<PrintProfileFinding>( finding, Caption( finding ) ) ).ToArray();
@@ -94,9 +93,9 @@ internal sealed class PrintProfileFindings
     private static string Caption( PrintProfileFinding finding ) => finding switch
     {
         { Kind: PrintProfileFindingKind.RefusedEmbeddedCover } => PrintModelText.PrintProfileEmbeddedCoverNotValid,
-        { Setting: { } setting } => UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) ),
-        { Kind: PrintProfileFindingKind.UnsupportedSetting } => UiText.Format( UiText.PrintSettingsFindingUnsupportedSetting, finding.Path ),
-        _ => UiText.Format( UiText.PrintSettingsUnsupportedField, finding.Path )
+        { Setting: { } setting } => ControlsText.Format( PrintSetupText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) ),
+        { Kind: PrintProfileFindingKind.UnsupportedSetting } => ControlsText.Format( PrintSetupText.PrintSettingsFindingUnsupportedSetting, finding.Path ),
+        _ => ControlsText.Format( PrintSetupText.PrintSettingsUnsupportedField, finding.Path )
     };
 
     /// <summary>Enter moves the focus from the list to the field of the selected refused value.</summary>

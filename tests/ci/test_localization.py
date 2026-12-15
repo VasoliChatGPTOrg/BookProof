@@ -18,6 +18,7 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
             ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
             ROOT / 'src/BookProof.Reading/Localization/ReadingText',
+            ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText',
             ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
             ROOT / 'src/BookProof.PdfEvidence/Localization/PdfEvidenceText',
             ROOT / 'src/BookProof.Review/Localization/ReviewText',
@@ -33,6 +34,7 @@ MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / '
                    ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
                    ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
                    ROOT / 'src/BookProof.Reading/Localization/ReadingText',
+                   ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText',
                    ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
                    ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
                    ROOT / 'src/BookProof.PdfEvidence/Localization/PdfEvidenceText',
@@ -361,7 +363,9 @@ def book_search_keys():
 # Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, print_setting_keys, workspace_ribbon_keys,
+    # #700, #442 and #647: the setup module resolves print settings directly and the shared host resolves tab keys.
+    'PrintSetupText': (print_setting_keys, workspace_ribbon_keys),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_correction_keys, proofing_scan_keys,
                proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,

@@ -13,6 +13,7 @@
     <BookProofModuleReference Include="BookProof.Module.Synchronization" StudioModule="Vipl.BookProof.Synchronization.SynchronizationModule" ProjectPath="../BookProof.Synchronization/BookProof.Synchronization.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubStructure" StudioModule="Vipl.BookProof.EpubStructure.EpubStructureModule" ProjectPath="../BookProof.EpubStructure/BookProof.EpubStructure.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PdfEvidence" StudioModule="Vipl.BookProof.PdfEvidence.PdfEvidenceModule" ProjectPath="../BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.PrintSetup" StudioModule="Vipl.BookProof.PrintSetup.PrintSetupModule" ProjectPath="../BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" StudioModule="Vipl.BookProof.DocumentSurfaces.DocumentSurfacesModule" ProjectPath="../BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceEditing" StudioModule="Vipl.BookProof.SourceEditing.SourceEditingModule" ProjectPath="../BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Shell" StudioModule="Vipl.BookProof.Shell.ShellModule" ProjectPath="../BookProof.Shell/BookProof.Shell.csproj" />

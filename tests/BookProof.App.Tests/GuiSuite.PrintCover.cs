@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 
@@ -91,9 +90,9 @@ internal sealed partial class GuiSuite
         Check( offered.Contains( "*.png" ) && offered.Contains( "*.jpg" ) && PrintProfiles.Value( panel.Profile, "coverFile" ).Text == image && field.Path.Text == image,
             "Browse did not offer image files or state the picked one: " + string.Join( ", ", offered ) );
         Check( field.Preview.IsVisible && field.Preview.Source is Bitmap { PixelSize: var shown } && shown == PrintCoverPixels
-            && field.Details.Text == UiText.Format( UiText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
+            && field.Details.Text == UiText.Format( PrintSetupText.PrintCoverPreviewDetails, PrintCoverPixels.Width, PrintCoverPixels.Height, "image/png" )
             && panel.ProblemsOf( "coverFile" ) is null
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( PrintSettingRegistry.Find( "coverFile" )! ) ) ),
             "The picked cover is not previewed with its size and type: " + field.Details.Text );
         var covered = SettledPrint( studio );
         Check( covered.PageCount == plain.PageCount + 1 && covered.Findings.IsEmpty, $"The replacement cover did not add one page to the print: {plain.PageCount} and {covered.PageCount} pages" );
@@ -135,7 +134,7 @@ internal sealed partial class GuiSuite
         Pump( studio.ImportPrintProfileAsync() );
         var portablePrint = SettledPrint( studio );
         field = panel.FileFieldOf( "coverFile" )!;
-        Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( UiText.PrintCoverEmbedded, embeddedName ) &&
+        Check( field.Path.Text == "" && field.Preview.IsVisible && panel.StateOf( "coverFile" ) == UiText.Format( PrintSetupText.PrintCoverEmbedded, embeddedName ) &&
                portablePrint.PageCount == covered.PageCount,
             $"Import did not show and print the embedded cover independently of a local file path: {studio.GlobalStatus.Text}, path {field.Path.Text}, preview {field.Preview.IsVisible}, state {panel.StateOf( "coverFile" )}, pages {portablePrint.PageCount}/{covered.PageCount}" );
         Press( panel.ResetOf( "coverFile" )! );

@@ -24,26 +24,26 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
 
         // The sample chapter's own p rule states a line height of 1.5, which the print keeps.
-        var book = Line( UiText.PrintSettingComputedBookLine, 1.5m );
+        var book = Line( PrintSetupText.PrintSettingComputedBookLine, 1.5m );
         Check( panel.ShownCategory == PrintSettingCategory.Paragraphs && panel.ComputedOf( "leading" ) == book && panel.ComputedOf( "minLeading" ) == book
             && panel.ComputedOf( "exactLine" ) == book && panel.ComputedOf( "align" ) is null && panel.ComputedOf( "spaceAfter" ) is null
-            && panel.ComputedOf( "noParaSpace" ) == UiText.PrintSettingComputedStatedSpacing
+            && panel.ComputedOf( "noParaSpace" ) == PrintSetupText.PrintSettingComputedStatedSpacing
             && AutomationProperties.GetItemStatus( panel.Editor( "leading" )! ) == UiText.Format( ControlsText.TwoPartDetail, panel.StateOf( "leading" ), book ),
             "The paragraph fields do not show the book's line height and the stated spacing: " + panel.ComputedOf( "leading" ) );
 
         // The inspector's minimum keeps the book's higher line height and raises its lower class rule; the absolute one is counted.
         Number( "minLeading" ).Value = 140m;
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ComputedOf( "minLeading" ) == Lines( book, UiText.Format( UiText.PrintSettingComputedRaised, 1 ), UiText.Format( UiText.PrintSettingComputedNotRaised, 1 ) )
+        Check( panel.ComputedOf( "minLeading" ) == Lines( book, UiText.Format( PrintSetupText.PrintSettingComputedRaised, 1 ), UiText.Format( PrintSetupText.PrintSettingComputedNotRaised, 1 ) )
             && panel.ComputedOf( "leading" ) == book,
             "The minimum line height does not show the book's rules it raises and cannot compare: " + panel.ComputedOf( "minLeading" ) );
         // A higher minimum, then the ribbon's line height field, then the inspector's exact line height decide in their
         // order of precedence.
         ( Action Edit, string Shown )[] decisions =
         [
-            ( () => Number( "minLeading" ).Value = 160m, Line( UiText.PrintSettingComputedMinimumLine, 1.6m ) ),
-            ( () => RibbonNumber( "print-line-height" ).Value = 2m, Line( UiText.PrintSettingComputedNormalLine, 2m ) ),
-            ( () => Number( "exactLine" ).Value = 13m, Line( UiText.PrintSettingComputedExactLine, 13m ) )
+            ( () => Number( "minLeading" ).Value = 160m, Line( PrintSetupText.PrintSettingComputedMinimumLine, 1.6m ) ),
+            ( () => RibbonNumber( "print-line-height" ).Value = 2m, Line( PrintSetupText.PrintSettingComputedNormalLine, 2m ) ),
+            ( () => Number( "exactLine" ).Value = 13m, Line( PrintSetupText.PrintSettingComputedExactLine, 13m ) )
         ];
         foreach ( var ( edit, shown ) in decisions )
         {
@@ -58,15 +58,15 @@ internal sealed partial class GuiSuite
         Toggle( "blankLine" ).IsChecked = true;
         Number( "blankLineSize" ).Value = 0.8m;
         Dispatcher.UIThread.RunJobs();
-        var unused = UiText.Format( UiText.PrintSettingComputedUnusedWhile, Label( "blankLine" ) );
-        Check( panel.ComputedOf( "blankLine" ) == Line( UiText.PrintSettingComputedBlankLine, 0.8m ) && panel.ComputedOf( "blankLineSize" ) == panel.ComputedOf( "blankLine" )
+        var unused = UiText.Format( PrintSetupText.PrintSettingComputedUnusedWhile, Label( "blankLine" ) );
+        Check( panel.ComputedOf( "blankLine" ) == Line( PrintSetupText.PrintSettingComputedBlankLine, 0.8m ) && panel.ComputedOf( "blankLineSize" ) == panel.ComputedOf( "blankLine" )
             && panel.ComputedOf( "spaceAfter" ) == unused && panel.ComputedOf( "spaceBefore" ) == unused,
             "The blank line does not show its size or the stated space it replaces: " + panel.ComputedOf( "spaceAfter" ) );
         Toggle( "noParaSpace" ).IsChecked = true;
         RibbonNumber( "print-space-after" ).Value = 1m;
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ComputedOf( "noParaSpace" ) == UiText.PrintSettingComputedNoSpacing && Toggle( "blankLine" ).IsChecked == false
-            && panel.ComputedOf( "spaceAfter" ) == UiText.Format( UiText.PrintSettingComputedUnusedWhile, Label( "noParaSpace" ) ) && PrintProfiles.Value( panel.Profile, "spaceAfter" ).Number == 1m,
+        Check( panel.ComputedOf( "noParaSpace" ) == PrintSetupText.PrintSettingComputedNoSpacing && Toggle( "blankLine" ).IsChecked == false
+            && panel.ComputedOf( "spaceAfter" ) == UiText.Format( PrintSetupText.PrintSettingComputedUnusedWhile, Label( "noParaSpace" ) ) && PrintProfiles.Value( panel.Profile, "spaceAfter" ).Number == 1m,
             "No paragraph spacing does not show that the ribbon's space after is not used: " + panel.ComputedOf( "spaceAfter" ) );
 
         // The default leaves the book's style attribute out and says so; the ribbon's toggle keeps it. The colour filter
@@ -78,11 +78,11 @@ internal sealed partial class GuiSuite
             "Keeping the book's style attributes still says they are left out" );
         Execute( studio, "print-source-styles" );
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ComputedOf( "sourceCss" ) == UiText.Format( UiText.PrintSettingComputedStyleAttributesLeftOut, 1 ) && panel.ComputedOf( "filterColors" ) is null,
+        Check( panel.ComputedOf( "sourceCss" ) == UiText.Format( PrintSetupText.PrintSettingComputedStyleAttributesLeftOut, 1 ) && panel.ComputedOf( "filterColors" ) is null,
             "The default does not say that the print leaves out the book's style attribute: " + panel.ComputedOf( "sourceCss" ) );
         Toggle( "filterColors" ).IsChecked = true;
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ComputedOf( "filterColors" ) == UiText.Format( UiText.PrintSettingComputedNotFiltered, 1 ),
+        Check( panel.ComputedOf( "filterColors" ) == UiText.Format( PrintSetupText.PrintSettingComputedNotFiltered, 1 ),
             "The colour filter does not name the shorthand that keeps its colour: " + panel.ComputedOf( "filterColors" ) );
         CloseUntouchedPrintBook( studio, untouched, "The computed print preview changed the book or the draft" );
         return;

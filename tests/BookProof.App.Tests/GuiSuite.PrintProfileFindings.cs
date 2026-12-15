@@ -32,8 +32,8 @@ internal sealed partial class GuiSuite
 
         // The paragraph rule of the book's CSS supplies the space after a paragraph and wins over the body's indent.
         panel.Reveal( PrintSettingCategory.Paragraphs );
-        Check( panel.StateOf( "spaceAfter" ) == FromBook( "spaceAfter", 0.5m, UiText.PrintSettingSourceParagraphRule ) && ( ( NumericUpDown ) panel.Editor( "spaceAfter" )! ).Value == 0.5m
-            && panel.StateOf( "indent" ) == FromBook( "indent", 0m, UiText.PrintSettingSourceParagraphRule ) && !PrintProfiles.States( panel.Profile, "spaceAfter" ),
+        Check( panel.StateOf( "spaceAfter" ) == FromBook( "spaceAfter", 0.5m, PrintSetupText.PrintSettingSourceParagraphRule ) && ( ( NumericUpDown ) panel.Editor( "spaceAfter" )! ).Value == 0.5m
+            && panel.StateOf( "indent" ) == FromBook( "indent", 0m, PrintSetupText.PrintSettingSourceParagraphRule ) && !PrintProfiles.States( panel.Profile, "spaceAfter" ),
             "The paragraph rule of the book's CSS is not shown as the source: " + panel.StateOf( "spaceAfter" ) + " / " + panel.StateOf( "indent" ) );
 
         // A file with refused values loads with everything else it states, and every finding is listed with its place.
@@ -44,15 +44,15 @@ internal sealed partial class GuiSuite
             && findings.Captions.SequenceEqual( [
                 Refused( "gutter", "9.0E1" ),
                 Refused( "size", "\"big\"" ),
-                UiText.Format( UiText.PrintSettingsFindingUnsupportedSetting, "settings.laterSetting" ),
-                UiText.Format( UiText.PrintSettingsUnsupportedField, "rules[0].scope" ),
-                UiText.Format( UiText.PrintSettingsUnsupportedField, "assets" ) ] )
-            && AutomationProperties.GetName( findings.List ) == UiText.Format( UiText.PrintSettingsFindingsHeading, 5 ),
+                UiText.Format( PrintSetupText.PrintSettingsFindingUnsupportedSetting, "settings.laterSetting" ),
+                UiText.Format( PrintSetupText.PrintSettingsUnsupportedField, "rules[0].scope" ),
+                UiText.Format( PrintSetupText.PrintSettingsUnsupportedField, "assets" ) ] )
+            && AutomationProperties.GetName( findings.List ) == UiText.Format( PrintSetupText.PrintSettingsFindingsHeading, 5 ),
             "The refused values, the unsupported setting or the unknown fields are not listed truthfully: " + string.Join( " | ", findings.Captions ) + " / " + studio.GlobalStatus.Text );
 
         // Selecting a refused value shows its field, which says what it refused and what it inherits instead; Enter moves there.
         Select( "settings.size" );
-        var refusedSize = UiText.Format( UiText.PrintSettingStateRefused, "\"big\"", FromBook( "size", 12m, UiText.PrintSettingSourceStyleRule ) );
+        var refusedSize = UiText.Format( PrintSetupText.PrintSettingStateRefused, "\"big\"", FromBook( "size", 12m, PrintSetupText.PrintSettingSourceStyleRule ) );
         Check( panel.ShownCategory == PrintSettingCategory.Fonts && panel.StateOf( "size" ) == refusedSize && ( ( NumericUpDown ) panel.Editor( "size" )! ).Value == 12m
             && AutomationProperties.GetItemStatus( panel.Editor( "size" )! ) == refusedSize && panel.ResetOf( "size" )!.IsEnabled && findings.List.SelectedIndex == 1,
             "Selecting the refused size did not show its field with the refused value and the book's size: " + panel.StateOf( "size" ) );
@@ -65,7 +65,7 @@ internal sealed partial class GuiSuite
         Check( panel.ShownCategory == PrintSettingCategory.Fonts, "Selecting a field this version does not know revealed a setting" );
         Select( "settings.gutter" );
         Check( panel.ShownCategory == PrintSettingCategory.PageSetup
-            && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateRefused, "9.0E1", UiText.Format( UiText.PrintSettingStateInherited, Shown( "gutter", 4m ) ) ),
+            && panel.StateOf( "gutter" ) == UiText.Format( PrintSetupText.PrintSettingStateRefused, "9.0E1", UiText.Format( PrintSetupText.PrintSettingStateInherited, Shown( "gutter", 4m ) ) ),
             "The refused gutter does not inherit its default: " + panel.StateOf( "gutter" ) );
 
         // The refused values stay with the project as written; resetting one field is one step that undo returns.
@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
             "The project did not keep the refused values as written" );
         panel.ResetOf( "gutter" )!.RaiseEvent( new( Button.ClickEvent ) );
         Check( !panel.Profile.RefusedSettings.ContainsKey( "gutter" ) && panel.FindingsShown.Count == 4 && !panel.ResetOf( "gutter" )!.IsEnabled
-            && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateInherited, Shown( "gutter", 4m ) ),
+            && panel.StateOf( "gutter" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, Shown( "gutter", 4m ) ),
             "Resetting the refused gutter did not remove it alone" );
         Check( panel.UndoChange() && panel.Profile == imported && PrintProfileFile.Parse( studio.State.PrintProfile! ) == imported && panel.FindingsShown.Count == 5,
             "Undo did not return the refused gutter" );
@@ -86,10 +86,10 @@ internal sealed partial class GuiSuite
 
         string Shown( string key, decimal value ) => PrintSettingText.Value( Definition( key ), PrintSettingValue.Of( value ) );
 
-        string FromBook( string key, decimal value, string rule ) => UiText.Format( UiText.PrintSettingStateFromBookCss, Shown( key, value ), rule );
+        string FromBook( string key, decimal value, string rule ) => UiText.Format( PrintSetupText.PrintSettingStateFromBookCss, Shown( key, value ), rule );
 
         string Refused( string key, string written ) =>
-            UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( Definition( key ) ), "settings." + key, written );
+            UiText.Format( PrintSetupText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( Definition( key ) ), "settings." + key, written );
 
         void Select( string path )
         {
