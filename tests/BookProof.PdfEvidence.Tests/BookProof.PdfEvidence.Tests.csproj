@@ -6,5 +6,6 @@
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PdfEvidence" ProjectPath="../../src/BookProof.PdfEvidence/BookProof.PdfEvidence.csproj" />
+    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
   </ItemGroup>
 </Project>

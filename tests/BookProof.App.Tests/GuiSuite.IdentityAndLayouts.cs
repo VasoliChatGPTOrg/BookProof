@@ -2,6 +2,8 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Vipl.BookProof.Navigation.Localization;
+using Vipl.BookProof.Review.Localization;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App.Tests;
@@ -345,8 +347,8 @@ internal sealed partial class GuiSuite
             foreach ( var ( command, label, caption ) in new[]
             {
                 ( "compare-notes", UiText.FootnotesAndEndnotes, UiText.OptionsNotes ),
-                ( "compare-all", UiText.MainTextAndFootnotes, UiText.OptionsAllText ),
-                ( "compare-main", UiText.MainText, UiText.Options2 )
+                ( "compare-all", ReviewText.MainTextAndFootnotes, UiText.OptionsAllText ),
+                ( "compare-main", ReviewText.MainText, ControlsText.Options2 )
             } )
             {
                 Check( Option( command ).Header as string == label );
@@ -366,11 +368,11 @@ internal sealed partial class GuiSuite
             }
 
             Execute( studio, "include-hidden" );
-            Check( options.Header as string == UiText.Options2 + UiText.CustomOptionsSuffix + " ▾" );
-            Check( AutomationProperties.GetHelpText( options ) == UiText.Format( UiText.ComparisonOptionsSummary, UiText.MainText, UiText.On, UiText.On, UiText.Included ) );
+            Check( options.Header as string == ControlsText.Options2 + UiText.CustomOptionsSuffix + " ▾" );
+            Check( AutomationProperties.GetHelpText( options ) == UiText.Format( UiText.ComparisonOptionsSummary, ReviewText.MainText, UiText.On, UiText.On, UiText.Included ) );
             Execute( studio, "include-hidden" );
 
-            Check( Find<MenuItem>( studio, "StudioFindMatchCase" ).Header as string == UiText.MatchCase && Find<MenuItem>( studio, "StudioFindRegex" ).Header as string == UiText.RegularExpressionDotNet );
+            Check( Find<MenuItem>( studio, "StudioFindMatchCase" ).Header as string == NavigationText.MatchCase && Find<MenuItem>( studio, "StudioFindRegex" ).Header as string == NavigationText.RegularExpressionDotNet );
             Check( AutomationProperties.GetHelpText( Find<Button>( studio, "StudioFindOptions" ) )!.Contains( SourceSearch.RegexTimeout.TotalMilliseconds + " ms", StringComparison.Ordinal ),
                 "Find help diverged from the regex timeout" );
 
@@ -504,12 +506,12 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, path );
             Pump( studio.RefreshLiveAsync( false ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ path ];
-            Check( !source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
+            Check( !source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ControlsText.Editable );
             foreach ( var resource in new[] { "book.xhtml", "second.xhtml", book.PackagePath!, "book.xhtml" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, resource );
                 Pump( studio.RefreshLiveAsync( false ) );
-                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
+                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ControlsText.Editable );
             }
         } );
 

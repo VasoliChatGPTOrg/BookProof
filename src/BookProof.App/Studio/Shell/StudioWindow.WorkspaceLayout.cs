@@ -1,6 +1,7 @@
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 
@@ -18,10 +19,10 @@ public sealed partial class StudioWindow
 
     private string ToolTitle( string id ) => id switch
     {
-        ChangesPane => UiText.Changes,
+        ChangesPane => ControlsText.Changes,
         BookPane => UiText.Contents,
         InspectorPane => UiText.Inspector,
-        CorrectionPane => UiText.Correction,
+        CorrectionPane => ReviewText.Correction,
         ValidationPane => ControlsText.Validation,
         FindPane => UiText.FindInEPUB,
         PdfAlignmentPane => UiText.PDFAlignment,

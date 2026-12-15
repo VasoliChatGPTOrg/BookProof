@@ -1,6 +1,7 @@
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -47,7 +48,7 @@ internal sealed partial class GuiSuite
             };
 
             Inspect( BookSide.Revision, "images/cover.png" );
-            Check( inspection.IsVisible && Previewed( 2, 3 ) && previewStatus.Text == UiText.Format( UiText.ImagePixelSize, 2, 3 ) && replace.IsEnabled
+            Check( inspection.IsVisible && Previewed( 2, 3 ) && previewStatus.Text == UiText.Format( DocumentSurfacesText.ImagePixelSize, 2, 3 ) && replace.IsEnabled
                 && details.Text!.Contains( "image/png", StringComparison.Ordinal ) && details.Text.Contains( UiText.ReplacementKeepsThePathReferencesAndManifestEntry, StringComparison.Ordinal ),
                 "The inspector did not preview a replaceable revision image: " + previewStatus.Text );
             Inspect( BookSide.Revision, "fonts/body.ttf" );

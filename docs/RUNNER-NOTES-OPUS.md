@@ -501,6 +501,93 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k,
   SourceEditing 1.8k. `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (no test changed
   project in this step).
+- **Document views, PDF display and source editor to their modules (ef4e3bab, #649, owner direction of
+  2026-12-15).** Forty-five files and one options class (5.0k lines) left the application: 26 to
+  `BookProof.DocumentSurfaces` (now 37 files, 3.9k lines, with two more from Formatting), 9 to
+  `BookProof.PdfEvidence/Display`, 7 to `BookProof.SourceEditing/Editor`, and four shared helpers to the UI and
+  composition packages. DocumentSurfaces and PdfEvidence own a catalog (35 and 3 entries) and
+  DocumentSurfaces its styles; `SourceEditingText` has 119 entries. The inventory section "Document views, PDF display
+  and source editor move" has the detail.
+  - *Decisions taken without the owner (to confirm).* `StylePresentation` and `FontCatalog` moved from Formatting
+    down to DocumentSurfaces and Formatting references it, because the renderers and the style dialogs read each
+    other's classes and the surface is the lower layer. `SourceContextMenu` stays in the application: it composes
+    commands of several modules. PdfEvidence states its platforms for the whole assembly because of PDFium.
+  - *Host seams.* `SourceEditorFeatures` takes the analysis delay as a `TimeSpan`; `DocumentEditState.Caption` gives
+    the application's status text the caption of a document's edit state; `PdfCacheOptions` is a public options class
+    of the module that the application binds from its configuration as before.
+  - *Tests moved with their classes (same assertions).* "Worker slots retired while jobs hold them…" (#484, 4303454a)
+    from `GuiSuite.WindowDisposal` to `BookProof.Modules.Tests`; it waits on the tasks instead of pumping a UI thread,
+    which the slots never used. "PDF zoom fits width or the whole page…" (0b12b648, no issue cited) and "PDF page
+    cache coalesces workers…" (591061a4, no issue cited) from the GUI suite to `BookProof.PdfEvidence.Tests`, the
+    cache check on a headless UI thread because it asserts that rendering stays off that thread.
+  - *Test mechanics changed, assertions kept.* The generator suite's fixture declares the styled property attribute
+    in `Vipl.BookProof.UI.Controls`, where the attribute lives now. `tests/ci/test_module_build.py` accepts a stated
+    module-to-module dependency (`uses=`) and expects Formatting to reference DocumentSurfaces; DocumentSurfaces and
+    PdfEvidence are expected to own a catalog and views. `tests/ci/test_localization.py` and the Core Serbian catalog
+    check list the two new catalogs. The GUI checks construct `SourceEditorFeatures` with the delay as a `TimeSpan`
+    and read the edit-state caption from `DocumentEditState`. Three CI expectations follow the stated dependencies:
+    a DocumentSurfaces edit also rebuilds Formatting (`dependents=`), the shared catalog fixtures also rebuild
+    DocumentSurfaces and PdfEvidence, and the fold and matching-tag titles are looked up in the module catalogs.
+  - *Owed.* The view-only GUI checks of the moved classes (design renderers, ruler, flow panel, source overview)
+    still run in the application's suite; they need the shared view-test harness.
+  - *Checks.* On 8315b8a9, this commit before two InspectCode corrections (`DocumentViews`, `DocumentFlowPanel`), in a
+    clean worktree: Release build of the solution 0 errors; single-view tests build; GUI 886 passed and 1 failed of
+    887 in four shards. "Automation discards a pending partial Apply when another view replaces the plan" failed under
+    the four-shard load and passed 3 of 3 alone: the worker can finish before the test replaces the plan, so Apply
+    commits first. That is a timing race of the test, not a product defect; it is listed with the timing-sensitive
+    checks to repair. Single view 16; Core Serbian 3; module checks UI, Modules, PdfEvidence (7), SourceEditing (19),
+    Formatting and DocumentSurfaces (6; its two source findings are the corrections in this commit); format, clones,
+    module matrix, command matrix, CI unittest and the Zotero edition 0. The commit itself is covered by the full
+    verification of the next step (dbc68f57). My pushes start no GitHub workflow, so there is no run link.
+- **Distribution after this step:** App 39.4k and Core 36.1k hold 60.7 % of 124.5k source lines (64.7 % before). The largest
+  module is References (10.1k, 8.1 %), then Preparation (7.1k) and Formatting (4.8k).
+- **Review, findings, find and scan panels to their modules (dbc68f57, #649, owner direction of 2026-12-15).**
+  Twenty-six files (2.8k lines) left the application: 10 to `BookProof.Review` (panels, change overview, the three
+  comparison dialogs), 7 to `BookProof.Findings` (Problems panel, findings table, validation status text, two
+  dialogs), 4 to `BookProof.Navigation/Panels` (Find, results, Search everywhere, document search), 2 each to
+  `BookProof.PdfEvidence/Panels` and `BookProof.Proofing/Panels`, the bookmarks panel to `BookProof.Reading`, and
+  `ToolPanel` and `TrimmingRow` to the UI package. Review, Findings and Navigation own a catalog (122, 86 and 44
+  entries) and a layout file now; PdfEvidence and Proofing received a layout file. The application's `Review`,
+  `Search`, `Dialogs/Comparison` and `Dialogs/Validation` folders are gone. The inventory section "Review, findings,
+  find and scan panels move" has the detail.
+  - *Decisions taken without the owner (to confirm).* Proofing references Findings, because the proofing issues
+    panel shows its rows in the findings table and Findings is the lower package. The label of a change in the Find
+    results is built by Review and passed to Navigation as a function, so Navigation does not reference Review. The
+    correction panel belongs to Review. `DocumentPlaceSearch` stays in the application (`Startup`) as host
+    composition of several modules' providers. Seven captions shared by several modules moved to `ControlsText`.
+  - *Host seams.* `ChangesPanel.ShowCurrency` takes the draft summary as text instead of reading the host's
+    validation presentation. `UiText.Format` reads the captions of a change kind and a validation family from their
+    owners (`ChangeTypeText.Caption`, `FindingCaptions.Caption`); `UiText.Caption( ChangeKind )` is gone.
+  - *Tests moved with their classes (same assertions).* "Find summaries report target count truncation mode…"
+    (cdcfcca8, #648) from `GuiSuite.ValidationAndFind` to `BookProof.Navigation.Tests`; its expected text is built
+    with `ControlsText.Format`, which formats text and numbers exactly as the host formatter does. "Validation
+    presentation distinguishes every phase…" (a869759f, #602, #470) from `GuiSuite.ValidationState` to
+    `BookProof.Findings.Tests`; it states the neutral interface language because its expected texts are English
+    literals and a package suite does not fix the culture as the GUI suite does.
+  - *Test mechanics changed, assertions kept.* The GUI checks of the three comparison dialogs and the validation
+    profile dialog host the module's `DialogView` in the application's dialog window and read the view's own members
+    (`Rows`, `CurrentFile`, `Candidate`) from the view. Captions of rules, families and change kinds are read from
+    their owners. `tests/ci/test_module_build.py` expects the stated dependencies of Review, Findings, Navigation
+    and Proofing (Proofing uses Findings) and lists the three packages among the consumers of the shared catalog
+    fixtures; `tests/ci/test_localization.py` and the Core Serbian catalog check list the three new catalogs.
+    Two localization checks (#646, #477: queue labels, comparison tool titles) look their keys up in the host and
+    module catalogs, where `UiText.Lookup` resolves them, because *Previous change*, *Next change* and *Change
+    types* moved to `ReviewText`. One expectation changed with the stated dependency: a Findings edit rebuilds
+    Findings and Proofing (#602 required that Core and the other consumers stay reusable; they still do).
+  - *Owed.* The GUI checks that construct the moved panels and dialogs without the studio window (two Problems
+    panel checks, the source comparison and validation profile dialogs, the Find panel half of "Find and problem
+    panels own selection…") still run in the application's suite; they need the shared view-test harness.
+  - *Checks.* On dbc68f57 in a clean worktree: Release build of the solution 0 errors; single-view tests build; GUI
+    884 passed and 1 failed of 885 in four shards. "The status bar reports a running operation and its Cancel stops
+    it…" timed out under the four-shard load (`UI task did not complete`) and passed 3 of 3 alone; it joins the
+    timing-sensitive checks to repair. Single view 16; Core Serbian 3; module checks (InspectCode at HINT on source
+    and tests, Release build, package tests) UI, Review (10), Findings (30), Navigation (15), PdfEvidence (7),
+    Proofing (10), Reading (18), DocumentSurfaces and Formatting (63) all ok; format 0, clones 0 (allowlist 341,
+    unchanged), module matrix 0, command matrix 0, CI unittest 368 OK, Zotero edition 0. My pushes start no GitHub
+    workflow, so there is no run link.
+- **Distribution after this step:** App 36.6k and Core 36.1k hold 58.4 % of 124.7k source lines (60.7 % before). The largest
+  module is still References (10.1k, 8.1 %); Review, Findings and Navigation hold 1.7k, 1.9k and 0.9k. Tests: the
+  application's and Core's suites hold 65.7 % of 82.0k lines.
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

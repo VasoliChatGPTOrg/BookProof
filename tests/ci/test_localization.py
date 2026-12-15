@@ -16,7 +16,12 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.Preparation/Localization/PreparationText',
             ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
             ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
-            ROOT / 'src/BookProof.Reading/Localization/ReadingText')
+            ROOT / 'src/BookProof.Reading/Localization/ReadingText',
+            ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
+            ROOT / 'src/BookProof.PdfEvidence/Localization/PdfEvidenceText',
+            ROOT / 'src/BookProof.Review/Localization/ReviewText',
+            ROOT / 'src/BookProof.Findings/Localization/FindingsText',
+            ROOT / 'src/BookProof.Navigation/Localization/NavigationText')
 # #649. The application's catalog, the catalog of the shared controls and the catalogs of the modules that own their
 # interface text. The host resolves a key that a command table or a ribbon names in the first of them that has it
 # (UiText.Lookup); the validation ribbon names Cancel, which the shared dialog base owns since #677.
@@ -27,7 +32,12 @@ MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / '
                    ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
                    ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
                    ROOT / 'src/BookProof.Reading/Localization/ReadingText',
-                   ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText')
+                   ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
+                   ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
+                   ROOT / 'src/BookProof.PdfEvidence/Localization/PdfEvidenceText',
+                   ROOT / 'src/BookProof.Review/Localization/ReviewText',
+                   ROOT / 'src/BookProof.Findings/Localization/FindingsText',
+                   ROOT / 'src/BookProof.Navigation/Localization/NavigationText')
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
@@ -383,7 +393,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RibbonSkipChange', 'RibbonMarkUnresolved', 'FirstVisibleChange', 'LastVisibleChange',
                           'ChangeSkipped', 'ChangeMarkedUnresolved', 'NoChangesMatchTheCurrentFilters',
                           'SelectAVisibleChangeFirst', 'ChangeAlreadyUnresolved'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' panels keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_offline_reference_bindings_use_the_host_for_shared_session_reasons(self):
         # #659 and #477. Citation-specific refusals come from the independent reference package.
@@ -471,7 +483,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'ChangeTypesUnavailable', 'ChangeTypesStale', 'WaitForTheCurrentFileWriteToFinish',
                           'CompareBothBooksBeforeExportingTheReviewReport', 'OpenAnOriginalAndRevisionToCompareContent',
                           'UniformTypographyRequiresCompare'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' panels keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_comparison_setting_labels_include_both_sources_guard(self):
         # #646 and #477. Normalization, granularity and scope stay available to translators.
@@ -577,7 +591,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'MatchingTagsRequiresXMLOrXHTMLSource', 'ThisSourceIsReadOnlyUseFindToInspect',
                           'EnableFoldingInCodeAndSplitPreferencesForThis', 'SourceFoldingIsRefreshingRetryShortly',
                           'ThisSourceHasNoCompleteMultilineFoldableRegions'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the fold and matching-tag titles moved to SourceEditing's catalog with the source editor that shows
+        # them, so the keys are looked up where the host resolves a named key: its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_workspace_availability_preserves_both_source_requirements(self):
         # #647 and #412. Compare needs either source. The other built-in workspaces need a revision.

@@ -57,4 +57,10 @@
   <data name="SourcePagesUnresolved" xml:space="preserve">
     <value>{0} stavki liste strana ne vodi nikuda i nisu navedene.</value>
   </data>
+  <data name="FilterBookmarks" xml:space="preserve">
+    <value>Filtriraj obeleživače</value>
+  </data>
+  <data name="RibbonBookmarks" xml:space="preserve">
+    <value>Obeleživači</value>
+  </data>
 </root>

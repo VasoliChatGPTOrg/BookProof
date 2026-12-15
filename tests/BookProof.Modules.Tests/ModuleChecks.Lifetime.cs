@@ -4,6 +4,9 @@ namespace Vipl.BookProof.Modules.Tests;
 
 internal static partial class ModuleChecks
 {
+    /// <summary>How long a slot may take to reach a waiting job before the check fails instead of hanging.</summary>
+    private static readonly TimeSpan SlotWaitLimit = TimeSpan.FromSeconds( 20 );
+
     private static void LifetimeChecks( Action<string, Action> test )
     {
         // #648 and #667: the ticket contract from 87151af5 moved here from GuiSuite.ShellAndSources.
@@ -112,6 +115,35 @@ internal static partial class ModuleChecks
                     return;
                 }
                 Check( false, "Activation returned a workspace after failure" );
+            } );
+
+        // #484 (4303454a): slots retired while jobs hold them stay usable for those jobs and refuse new ones. The check
+        // moved here from GuiSuite.WindowDisposal with the slots (#649); it waits on the tasks instead of pumping a UI thread.
+        test( "Worker slots retired while jobs hold them let those jobs finish, hand a waiting slot on and refuse new jobs",
+            () =>
+            {
+                var slots = new WorkerSlots( 1 );
+                var first = slots.EnterAsync( CancellationToken.None );
+                Check( first.Wait( SlotWaitLimit ) );
+                var waiting = slots.EnterAsync( CancellationToken.None );
+                Check( !waiting.IsCompleted, "A second job entered a single slot." );
+                slots.Dispose();
+                Check( slots.Retired );
+                first.Result.Dispose();
+                Check( waiting.Wait( SlotWaitLimit ) );
+                waiting.Result.Dispose();
+                waiting.Result.Dispose();
+                var refused = false;
+                try
+                {
+                    slots.EnterAsync( CancellationToken.None ).GetAwaiter().GetResult();
+                }
+                catch ( ObjectDisposedException )
+                {
+                    refused = true;
+                }
+
+                Check( refused, "Retired slots accepted a new job." );
             } );
     }
 

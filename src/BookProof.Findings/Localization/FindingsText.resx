@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Findings name what is missing and where; no description is invented. Color contrast is not checked.</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Accessibility audit: {0} error(s), {1} warning(s).</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Repeated heading at the same level</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Empty heading</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Image without alternative text</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Link without text</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>The package declares no book language</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>The document declares no language</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Heading skips a level</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG without a title or label</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Table without header cells</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="AllSeverities" xml:space="preserve">
+    <value>All severities</value>
+  </data>
+  <data name="AllowInlineStyleAttributes" xml:space="preserve">
+    <value>Allow inline style attributes</value>
+  </data>
+  <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
+    <value>Allow verified generated style classes</value>
+  </data>
+  <data name="AllowedAttributes" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="AllowedClasses" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="AllowedCssProperties" xml:space="preserve">
+    <value>CSS properties</value>
+  </data>
+  <data name="AllowedElements" xml:space="preserve">
+    <value>Elements</value>
+  </data>
+  <data name="AllowedMetadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="AllowedMetadataProperties" xml:space="preserve">
+    <value>Metadata properties</value>
+  </data>
+  <data name="ApplyValidationProfile" xml:space="preserve">
+    <value>Apply profile</value>
+  </data>
+  <data name="BlockExportOnValidationErrors" xml:space="preserve">
+    <value>Block export while validation reports errors</value>
+  </data>
+  <data name="CommittedRevision" xml:space="preserve">
+    <value>Committed revision</value>
+  </data>
+  <data name="CommittedRevisionAudit" xml:space="preserve">
+    <value>Committed revision + original semantic audit</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DraftAnalysisFailed" xml:space="preserve">
+    <value>Draft analysis failed. {0}</value>
+  </data>
+  <data name="DraftAnalysisSummary" xml:space="preserve">
+    <value>Draft preview · {0} changes · {1} errors · {2} warnings</value>
+  </data>
+  <data name="DraftValidationSummary" xml:space="preserve">
+    <value>Draft preview · {0} errors · {1} warnings</value>
+  </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorsFilter" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Filter validation problems by category</value>
+  </data>
+  <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
+    <value>Filter validation problems by severity</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Stale</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="InternalValidationSuffix" xml:space="preserve">
+    <value> · BookProof internal checks · EPUBCheck not run</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>No accessibility findings in the book's XHTML.</value>
+  </data>
+  <data name="NoRevisionValidated" xml:space="preserve">
+    <value>No revision validated.</value>
+  </data>
+  <data name="NoRevisionValidatedCounts" xml:space="preserve">
+    <value>No revision validated</value>
+  </data>
+  <data name="OpenARevisionToValidateIt" xml:space="preserve">
+    <value>Open a revision to validate it.</value>
+  </data>
+  <data name="OpenSelectedProblemSource" xml:space="preserve">
+    <value>Open selected problem source</value>
+  </data>
+  <data name="OpenSource" xml:space="preserve">
+    <value>Open source</value>
+  </data>
+  <data name="ProfileNameCannotContainWhitespace" xml:space="preserve">
+    <value>“{0}” in {1} contains whitespace; write one name per line.</value>
+  </data>
+  <data name="RevisionNotValidatedYet" xml:space="preserve">
+    <value>Revision not validated yet.</value>
+  </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Accessibility audit</value>
+  </data>
+  <data name="SearchProblems" xml:space="preserve">
+    <value>Search problems</value>
+  </data>
+  <data name="SearchProblemsHelp" xml:space="preserve">
+    <value>Filter the table by finding text, rule, severity, category, status, or source location.</value>
+  </data>
+  <data name="SuggestionLabel" xml:space="preserve">
+    <value>Suggestion</value>
+  </data>
+  <data name="SuggestionsFilter" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="ValidationActivationHelp" xml:space="preserve">
+    <value>{0}. Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.</value>
+  </data>
+  <data name="ValidationBookWideLocation" xml:space="preserve">
+    <value>{0} · book-wide finding</value>
+  </data>
+  <data name="ValidationCommittedDetail" xml:space="preserve">
+    <value>{0} · project version {1} · {2} errors · {3} warnings</value>
+  </data>
+  <data name="ValidationCounts" xml:space="preserve">
+    <value>{0} errors · {1} warnings</value>
+  </data>
+  <data name="ValidationDraftSummary" xml:space="preserve">
+    <value>Drafts not validated · last committed check: {0}</value>
+  </data>
+  <data name="ValidationDraftsUnvalidated" xml:space="preserve">
+    <value>Drafts unvalidated</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>Validation failed</value>
+  </data>
+  <data name="ValidationFailedDetail" xml:space="preserve">
+    <value>Validation failed · results unavailable · {0}</value>
+  </data>
+  <data name="ValidationFailedSummary" xml:space="preserve">
+    <value>Validation failed · results unavailable</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Links and IDs</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Markup</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Original audit</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="ValidationInvalidDraftsSuffix" xml:space="preserve">
+    <value> · Drafts not validated ({0} pending, {1} invalid)</value>
+  </data>
+  <data name="ValidationNoRevision" xml:space="preserve">
+    <value>Validation: no revision</value>
+  </data>
+  <data name="ValidationPending" xml:space="preserve">
+    <value>Validation pending</value>
+  </data>
+  <data name="ValidationPendingDraftsSuffix" xml:space="preserve">
+    <value> · Drafts not validated ({0} pending)</value>
+  </data>
+  <data name="ValidationProblemCounts" xml:space="preserve">
+    <value>{0} errors · {1} warnings · {2} suggestions</value>
+  </data>
+  <data name="ValidationProblems" xml:space="preserve">
+    <value>Validation problems</value>
+  </data>
+  <data name="ValidationProblemsHelp" xml:space="preserve">
+    <value>Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained.</value>
+  </data>
+  <data name="ValidationProfile" xml:space="preserve">
+    <value>Validation profile</value>
+  </data>
+  <data name="ValidationProfileExplanation" xml:space="preserve">
+    <value>Validation and Export check the revision against this profile. Applying a change is recorded in this project and saved with it; one name per line.</value>
+  </data>
+  <data name="ValidationRule" xml:space="preserve">
+    <value>Rule: {0}</value>
+  </data>
+  <data name="ValidationStale" xml:space="preserve">
+    <value>Validation stale</value>
+  </data>
+  <data name="ValidationStaleSuffix" xml:space="preserve">
+    <value> · Stale results; run Validation</value>
+  </data>
+  <data name="ValidationStaleSummary" xml:space="preserve">
+    <value>Stale results · run Validation</value>
+  </data>
+  <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
+    <value>Allow classes from unchanged BookProof-generated named and direct-formatting stylesheets. Their declarations must use the CSS properties allowed by this profile. A class prefix alone does not grant approval.</value>
+  </data>
+  <data name="WarningLabel" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="WarningsFilter" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
+</root>

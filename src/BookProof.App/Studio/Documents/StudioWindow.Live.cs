@@ -299,7 +299,7 @@ public sealed partial class StudioWindow
                 title,
                 book.Name,
                 SourcePlaceholder( UiText.NoDocumentOpenChooseAResourceFromBook, Cmd( "focus-book", UiText.ChooseADocument, "outline" ) ),
-                role: side == BookSide.Original ? UiText.ReadOnly : UiText.Editable );
+                role: side == BookSide.Original ? ControlsText.ReadOnly : ControlsText.Editable );
         }
 
         var buffers = State.ScopeFor( side, book ) == BookViewScope.EntireEpub
@@ -389,7 +389,7 @@ public sealed partial class StudioWindow
 
     private static void DescribeCodeEditor( NativeCodeEditor source, SourceBuffer buffer )
     {
-        var sourceName = UiText.Format( UiText.SourceEditorIdentity, UiText.Caption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
+        var sourceName = UiText.Format( UiText.SourceEditorIdentity, UiText.Caption( buffer.Side ), buffer.Path, buffer.ReadOnly ? ControlsText.ReadOnly : UiText.EditableDraft );
         AutomationProperties.SetName( source, sourceName );
         AutomationProperties.SetName( source.TextArea, sourceName );
         AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );

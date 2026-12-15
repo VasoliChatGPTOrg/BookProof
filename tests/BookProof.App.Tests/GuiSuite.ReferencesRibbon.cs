@@ -5,6 +5,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Ribbon;
 
@@ -289,7 +290,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "focus-book" );
         Check( Title( "Left" ) == UiText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
         Execute( studio, "focus-changes" );
-        Check( Title( "Left" ) == UiText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
+        Check( Title( "Left" ) == ControlsText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
 
         var pin = ( ToggleButton ) Action( "Left", UiText.PinPanel );
         Click( pin );

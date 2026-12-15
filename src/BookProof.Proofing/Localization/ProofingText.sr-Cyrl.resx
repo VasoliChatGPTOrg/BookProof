@@ -230,4 +230,60 @@
   <data name="TypographyGroup" xml:space="preserve">
     <value>Типографија</value>
   </data>
+  <data name="FilterProofingIssues" xml:space="preserve">
+    <value>Филтрирај налазе</value>
+  </data>
+  <data name="FilterProofingIssuesHelp" xml:space="preserve">
+    <value>Приказује само налазе чији текст, образложење, датотека или предлог садржи овај текст; претходни и следећи иду кроз филтрирани списак.</value>
+  </data>
+  <data name="NoProofingReplacement" xml:space="preserve">
+    <value>Овај налаз нема аутоматску замену.</value>
+  </data>
+  <data name="ProofingDictionaryPanelHeading" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ProofingFindingLocation" xml:space="preserve">
+    <value>{0} · знак {1}</value>
+  </data>
+  <data name="ProofingFindingRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProofingIssueContext" xml:space="preserve">
+    <value>…{0}[{1}]{2}…</value>
+  </data>
+  <data name="ProofingIssueDetails" xml:space="preserve">
+    <value>{0} · {1} · Језик {2}
+{3}
+Предлог: {4}</value>
+  </data>
+  <data name="ProofingIssueLine" xml:space="preserve">
+    <value>ред {0}, колона {1}</value>
+  </data>
+  <data name="ProofingNoReferenceBasis" xml:space="preserve">
+    <value>{0} · провера једне књиге према речницима и правилима; референтна књига није потребна.</value>
+  </data>
+  <data name="ProofingQueueRequiresCheck" xml:space="preserve">
+    <value>Покрените проверу да бисте добили налазе за тренутну ревизију.</value>
+  </data>
+  <data name="ProofingStatusAccepted" xml:space="preserve">
+    <value>Прихваћено</value>
+  </data>
+  <data name="ProofingStatusIgnored" xml:space="preserve">
+    <value>Занемарено</value>
+  </data>
+  <data name="ProofingSuggestionChoices" xml:space="preserve">
+    <value>Предлози</value>
+  </data>
+  <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
+    <value>Изаберите замену која се примењује на изабрани налаз и на налазе који му одговарају.</value>
+  </data>
+  <data name="ProofingSuggestionsEmpty" xml:space="preserve">
+    <value>Ниједан предлог за проверу није изабран</value>
+  </data>
+  <data name="RibbonProofingIssuesPanel" xml:space="preserve">
+    <value>Панел језичких налаза</value>
+  </data>
+  <data name="RibbonUnresolved" xml:space="preserve">
+    <value>Нерешено</value>
+  </data>
 </root>

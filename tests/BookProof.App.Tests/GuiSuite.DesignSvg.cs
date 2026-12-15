@@ -2,7 +2,7 @@ using System.Text;
 using Avalonia.Automation;
 using Avalonia.Media.Imaging;
 using SkiaSharp;
-using Vipl.BookProof.App.Documents.Images;
+using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -47,7 +47,7 @@ internal sealed partial class GuiSuite
         Check( external.PixelSize is { Width: 80, Height: 40 } && Pixel( external ).Red > 240 );
         Check( Pixel( FindSvgImage( "Inline gradient" ) ).Green > 150 );
         Check( Pixel( FindSvgImage( "Cover SVG" ) ).Blue > 240 );
-        WaitForUi( () => flow.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text == UiText.Format( UiText.DesignImageOpenInCode, "Invalid SVG" ) ) );
+        WaitForUi( () => flow.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text == UiText.Format( DocumentSurfacesText.DesignImageOpenInCode, "Invalid SVG" ) ) );
         Check( Preserved( book, snapshot ) && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
         return;

@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
         };
         var paste = new MenuItem
         {
-            Header = UiText.PasteWithOptions
+            Header = ControlsText.PasteWithOptions
         };
         var all = new MenuItem
         {

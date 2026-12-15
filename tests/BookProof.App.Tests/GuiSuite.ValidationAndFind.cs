@@ -1,7 +1,9 @@
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using AvaloniaEdit.Editing;
+using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Navigation;
+using Vipl.BookProof.Navigation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,26 +11,6 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
-        // cdcfcca8 and #648. A view-scoped snapshot must retain the target, completeness and settings in the status.
-        Test( "Find summaries report target count truncation mode unmapped and unreadable sources before the active settings",
-            () =>
-        {
-            var settings = new SourceSearchOptions( MatchCase: true );
-            var snapshot = new SearchSnapshot( new EditingSession(), new Dictionary<BookSide, Book>(), new SourceSearchResult( [], true )
-            {
-                Unmapped = 2
-            }, "Revision", [ "cover.xhtml" ] );
-            var ( status, details ) = FindResults.Summary( snapshot, 3, false, settings );
-            var expected = UiText.Format( UiText.FindResultsStatus, "Revision", 3, "+", UiText.FindRawResultMode ) + UiText.Format( UiText.FindUnmappedSuffix, 2 )
-                + UiText.Format( UiText.FindUnreadableSuffix, 1 ) + UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) );
-            Check( status == expected && details == expected + "\ncover.xhtml" );
-            var ( rendered, renderedDetails ) = FindResults.Summary( snapshot with
-            {
-                Result = new SourceSearchResult( [], false ),
-                Skipped = []
-            }, 0, true, settings );
-            Check( rendered == renderedDetails && rendered == UiText.Format( UiText.FindResultsStatus, "Revision", 0, "", UiText.FindRenderedResultMode ) + UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( settings ) ) );
-        } );
         // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
         // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
         // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.
@@ -319,7 +301,7 @@ internal sealed partial class GuiSuite
             Check( checks.All( placed.Contains ), "The Validation ribbon lacks " + string.Join( ", ", checks.Where( id => !placed.Contains( id ) ) ) );
             var counter = Find<TextBlock>( studio, "StudioValidationCounter" );
             var counts = analysis.Validation.Counts;
-            Check( counts.Errors >= 1 && counter.Text == UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings ) && !counter.Classes.Contains( "studio-validation-stale" ),
+            Check( counts.Errors >= 1 && counter.Text == UiText.Format( FindingsText.ValidationCounts, counts.Errors, counts.Warnings ) && !counter.Classes.Contains( "studio-validation-stale" ),
                 "The ribbon counter does not count the current validation: " + counter.Text );
 
             // The severity filter of the ribbon is the Problems panel's own filter, and the steps follow it.
@@ -360,7 +342,7 @@ internal sealed partial class GuiSuite
 
             // A draft makes the shared counter stale in every workspace until it is applied and validated.
             var ( buffer, pending ) = AppendPendingDraft( studio, "<!-- pending validation ribbon draft -->" );
-            Check( counter.Text == UiText.ValidationDraftsUnvalidated && counter.Classes.Contains( "studio-validation-stale" ), "A pending draft was counted as validated" );
+            Check( counter.Text == FindingsText.ValidationDraftsUnvalidated && counter.Classes.Contains( "studio-validation-stale" ), "A pending draft was counted as validated" );
             foreach ( var ( workspace, first ) in new[]
             {
                 ( "workspace-review", false ), ( "workspace-publishing", false ), ( "workspace-automation", false ), ( "workspace-accessibility", true )
@@ -374,7 +356,7 @@ internal sealed partial class GuiSuite
             Check( !validationTab.IsVisible, "Print shows the optional Validation ribbon before it is chosen" );
             studio.Ribbon.SelectedItem = validationTab;
             Dispatcher.UIThread.RunJobs();
-            Check( validationTab.IsVisible && counter.Text == UiText.ValidationDraftsUnvalidated, "Print does not open the optional Validation ribbon with the shared state" );
+            Check( validationTab.IsVisible && counter.Text == FindingsText.ValidationDraftsUnvalidated, "Print does not open the optional Validation ribbon with the shared state" );
             Check( buffer.Modified && buffer.Draft == pending && Preserved( book, bytes ),
                 "The Validation ribbon changed the draft or the book" );
             studio.CloseTestSession();
@@ -409,11 +391,11 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "workspace-structure", "problem-next" );
             Pump( studio.ProblemNavigationTask );
-            Check( severity.SelectedIndex == 1 && category.SelectedItem?.ToString() == UiText.Caption( ValidationRuleFamily.LinksAndIds )
+            Check( severity.SelectedIndex == 1 && category.SelectedItem?.ToString() == FindingCaptions.Caption( ValidationRuleFamily.LinksAndIds )
                 && search.Text == "second.xhtml" && list.SelectedItem is InspectionRow { Family: ValidationRuleFamily.LinksAndIds, Level: FindingLevel.Error, Source.Path: "second.xhtml" },
                 "Structure did not restore its filters or navigate to the filtered problem" );
             Execute( studio, "workspace-review" );
-            Check( severity.SelectedIndex == 2 && category.SelectedItem?.ToString() == UiText.Caption( ValidationRuleFamily.Css )
+            Check( severity.SelectedIndex == 2 && category.SelectedItem?.ToString() == FindingCaptions.Caption( ValidationRuleFamily.Css )
                 && search.Text == "no-matching-resource.xhtml" && list.ItemCount == 0 && analysis.ValidationRuns == runs && Preserved( book, bytes ),
                 "Review did not restore its filters or switching workspaces changed the validation input" );
             studio.CloseTestSession();
@@ -461,7 +443,7 @@ internal sealed partial class GuiSuite
 
             var families = analysis.Validation.FamilyCounts;
             var counter = Find<TextBlock>( studio, "StudioValidationCategoryCounter" );
-            var expected = string.Join( " · ", families.Select( count => UiText.Format( UiText.ValidationFamilyCount, UiText.Caption( count.Family ), count.Count ) ) );
+            var expected = string.Join( " · ", families.Select( count => UiText.Format( UiText.ValidationFamilyCount, FindingCaptions.Caption( count.Family ), count.Count ) ) );
             Check( families.Select( count => count.Family ).Contains( ValidationRuleFamily.LinksAndIds ) && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Css )
                 && families.Select( count => count.Family ).Contains( ValidationRuleFamily.Markup ) && counter.IsVisible && counter.Text == expected
                 && AutomationProperties.GetName( counter ) == UiText.Format( UiText.ValidationFamilyCountsName, expected ) && !counter.Classes.Contains( "studio-validation-stale" ),
@@ -497,7 +479,7 @@ internal sealed partial class GuiSuite
                 "Every severity of the chosen category was not listed again" );
 
             // The panel's category filter is named and moves with the arrow keys like the severity filter.
-            Check( AutomationProperties.GetName( category ) == UiText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
+            Check( AutomationProperties.GetName( category ) == FindingsText.FilterValidationProblemsByCategory, "The category filter has no accessible name" );
             Execute( studio, ValidationCategoryCommands.All );
             category.Focus();
             category.RaiseEvent( new KeyEventArgs
@@ -558,7 +540,7 @@ internal sealed partial class GuiSuite
                 Check( ReferenceEquals( studio.CommandTask, pending ) );
                 Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && studio.CommandUnavailable( "validation-cancel" ) == UiText.NoValidationRunning
                     && !Find<StackPanel>( studio, "StudioWork" ).IsVisible, "Cancel did not stop the reported validation" );
-                Check( counter.Text == UiText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
+                Check( counter.Text == FindingsText.ValidationStale && counter.Classes.Contains( "studio-validation-stale" ),
                     "A cancelled validation presented the result of the earlier profile as current: " + counter.Text );
             }
             finally
@@ -567,7 +549,7 @@ internal sealed partial class GuiSuite
             }
             Pump( validation );
             Check( analysis.ValidationRuns == runs && ReferenceEquals( analysis.Validation, completed ) && list.Items.OfType<InspectionRow>().All( completed.Issues.Contains )
-                && counter.Text == UiText.ValidationStale,
+                && counter.Text == FindingsText.ValidationStale,
                 "The cancelled run recorded a result" );
             Check( studio.GlobalStatus.Text == UiText.ValidationCanceled && Preserved( book, bytes ), "The cancelled run changed the status or the book" );
 

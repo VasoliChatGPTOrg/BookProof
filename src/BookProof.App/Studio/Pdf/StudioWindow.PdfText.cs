@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            if ( OperationFailure( ex, UiText.PDFSource, UiText.PdfTextUnreadable ) is { } failure && operation.IsCurrent )
+            if ( OperationFailure( ex, PdfEvidenceText.PDFSource, UiText.PdfTextUnreadable ) is { } failure && operation.IsCurrent )
             {
                 GlobalStatus.Text = failure;
             }

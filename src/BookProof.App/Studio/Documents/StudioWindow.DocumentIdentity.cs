@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
             }
             else
             {
-                Describe( heading, UiText.Format( UiText.ThreePartDetail, title, filename, role ) );
+                Describe( heading, UiText.Format( ControlsText.ThreePartDetail, title, filename, role ) );
                 if ( kind == SourcePaneKind.Pdf )
                 {
                     heading.Name = "StudioPdfSourceHeader";

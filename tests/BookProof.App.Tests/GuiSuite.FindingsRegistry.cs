@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Shell.Panels;
+using Vipl.BookProof.Findings.Localization;
 using InputPointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
@@ -142,7 +143,7 @@ internal sealed partial class GuiSuite
             Check( list.Items.Contains( row ) && list.Items.Contains( audit ), "Source-path search did not find both kinds of problem" );
             Filter( row.DisplayName );
             Check( ReferenceEquals( list.Items.Single(), row ), "Rule search did not return the published validation row" );
-            Filter( UiText.RibbonAccessibilityAudit );
+            Filter( FindingsText.RibbonAccessibilityAudit );
             Check( ReferenceEquals( list.Items.Single(), audit ) && studio.CommandUnavailable( "problem-next" ) == UiText.NoValidationProblemsListed,
                 "Search did not scope the audit and validation navigation independently" );
             list.SelectedItem = audit;
@@ -150,7 +151,7 @@ internal sealed partial class GuiSuite
             search.Text = row.DisplayName;
             Check( ReferenceEquals( list.Items.Single(), row ) && list.SelectedItem is null && !open.IsEnabled,
                 "An audit row hidden by typing could still be opened before the UI refreshed" );
-            Filter( UiText.RibbonAccessibilityAudit );
+            Filter( FindingsText.RibbonAccessibilityAudit );
             list.SelectedItem = audit;
             Execute( studio, "problem-filter-suggestions" );
             Check( list.ItemCount == 0 && list.SelectedItem is null && !open.IsEnabled, "A filtered-out result stayed available to open" );
@@ -273,7 +274,7 @@ internal sealed partial class GuiSuite
                 "The cancelled run replaced the registry result" );
             Check( list.Items.OfType<InspectionRow>().All( row => completed.Findings.OfType<ValidationFinding>().Any( finding => ReferenceEquals( finding.Row, row ) ) ),
                 "The Problems table lists findings of the cancelled run" );
-            Check( Find<TextBlock>( studio, "StudioValidationCounter" ).Text == UiText.ValidationStale, "The cancelled run was counted as current" );
+            Check( Find<TextBlock>( studio, "StudioValidationCounter" ).Text == FindingsText.ValidationStale, "The cancelled run was counted as current" );
             Check( book.GetDocumentSource( "second.xhtml" ).Contains( "id='late'", StringComparison.Ordinal ) );
             studio.CloseTestSession();
         } );
@@ -356,7 +357,7 @@ internal sealed partial class GuiSuite
             Execute( audit, "accessibility-audit" );
             var published = audit.Findings.Current( audit.Session, FindingSource.Accessibility );
             Check( published is not null && offered is not null && offered.SequenceEqual( published.Findings.OfType<AccessibilityAuditFinding>() )
-                && audit.GlobalStatus.Text == UiText.Format( UiText.AccessibilityAuditSummary, published.Counts.Errors, published.Counts.Warnings ),
+                && audit.GlobalStatus.Text == UiText.Format( FindingsText.AccessibilityAuditSummary, published.Counts.Errors, published.Counts.Warnings ),
                 "The audit did not offer and count the findings it published" );
             audit.CloseTestSession();
             return;
@@ -536,7 +537,7 @@ internal sealed partial class GuiSuite
     private static void SelectAccessibilityProblemCategory( StudioWindow studio )
     {
         var category = Find<ComboBox>( studio, "StudioProblemCategoryFilter" );
-        category.SelectedItem = category.Items.Single( option => option?.ToString() == UiText.RibbonAccessibilityAudit );
+        category.SelectedItem = category.Items.Single( option => option?.ToString() == FindingsText.RibbonAccessibilityAudit );
         Dispatcher.UIThread.RunJobs();
     }
 
@@ -552,11 +553,11 @@ internal sealed partial class GuiSuite
         var families = string.Join( " · ", RuleFamilyCount.For( rows.Select( row => row.Family ) ).Select( count => UiText.Format( UiText.ValidationFamilyCount, count.Family, count.Count ) ) );
         Check( counts.Errors > 0 && list.ItemCount == rows.Length && list.Items.OfType<InspectionRow>().All( row => rows.Any( listed => ReferenceEquals( listed, row ) ) ),
             "The Problems table does not list the registry's validation findings" );
-        Check( Find<TextBlock>( studio, "StudioProblemCounts" ).Text == UiText.Format( UiText.ValidationProblemCounts, counts.Errors, counts.Warnings, counts.Suggestions ),
+        Check( Find<TextBlock>( studio, "StudioProblemCounts" ).Text == UiText.Format( FindingsText.ValidationProblemCounts, counts.Errors, counts.Warnings, counts.Suggestions ),
             "The Problems counts do not count the registry result" );
         Check( Find<TextBlock>( studio, "StudioValidationCategoryCounter" ).Text == families, "The category counter does not count the registry result" );
         var counter = Find<TextBlock>( studio, "StudioValidationCounter" ).Text;
-        Check( counter == UiText.Format( UiText.ValidationCounts, counts.Errors, counts.Warnings ) || counter == UiText.ValidationDraftsUnvalidated,
+        Check( counter == UiText.Format( FindingsText.ValidationCounts, counts.Errors, counts.Warnings ) || counter == FindingsText.ValidationDraftsUnvalidated,
             "The ribbon counter does not count the registry result: " + counter );
         return results;
     }

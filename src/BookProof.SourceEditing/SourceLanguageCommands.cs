@@ -1,5 +1,3 @@
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Document language targets the revision root. An element needs the current Code caret or a matching Design paragraph.</summary>

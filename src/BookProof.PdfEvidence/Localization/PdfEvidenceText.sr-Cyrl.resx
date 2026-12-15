@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from PdfEvidenceText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
+    <value>Ниједан PDF није повезан са исцртавањем.</value>
+  </data>
+  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
+    <value>Слика за приказ PDF-а не може да се алоцира.</value>
+  </data>
+  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
+    <value>Слика PDF стране не може да се декодира.</value>
+  </data>
+  <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
+    <value>Изаберите одштампану EPUB ознаку без померања докумената. Постави / ажурирај је везује за тренутну физичку PDF страну.</value>
+  </data>
+  <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
+    <value>Постојећа калибрациона сидра PDF-а</value>
+  </data>
+  <data name="FallbackOffset" xml:space="preserve">
+    <value>Резервни померај</value>
+  </data>
+  <data name="IncludePDFInSyncGroup" xml:space="preserve">
+    <value>Укључи PDF у групу синхронизације</value>
+  </data>
+  <data name="NoPDFLoaded" xml:space="preserve">
+    <value>Ниједан PDF није учитан.</value>
+  </data>
+  <data name="NoSourcePageSelected" xml:space="preserve">
+    <value>Ниједна страна извора није изабрана</value>
+  </data>
+  <data name="OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF" xml:space="preserve">
+    <value>Опциони преглед тренутне физичке PDF стране само за читање. Проширите га за компактну референцу или користите тросмерни приказ за пуну колону извора.</value>
+  </data>
+  <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
+    <value>Ознака оригиналног EPUB-а за PDF калибрацију</value>
+  </data>
+  <data name="PDFSource" xml:space="preserve">
+    <value>PDF извор</value>
+  </data>
+  <data name="PDFSourcePreview" xml:space="preserve">
+    <value>Преглед PDF извора</value>
+  </data>
+  <data name="PhysicalPDFPage" xml:space="preserve">
+    <value>Физичка PDF страна</value>
+  </data>
+  <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
+    <value>Изаберите постојеће сидро да га подесите или уклоните. Избор задржава све позиције у документу.</value>
+  </data>
+</root>

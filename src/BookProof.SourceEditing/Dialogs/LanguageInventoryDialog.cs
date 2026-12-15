@@ -29,7 +29,7 @@ public sealed class LanguageInventoryDialog : DialogView
         };
         if ( excluded > 0 )
         {
-            fields.Children.Add( WrappedText( ControlsText.Format( SourceEditingText.LanguageInventoryExcluded, excluded ) ) );
+            fields.Children.Add( WrappedText( ControlsText.Format( ControlsText.LanguageInventoryExcluded, excluded ) ) );
         }
         fields.Children.Add( choose );
         fields.Children.Add( locations );

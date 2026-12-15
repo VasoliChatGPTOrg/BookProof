@@ -32,33 +32,13 @@ internal static partial class UiText
     /// <summary>Formats a catalog template, presenting domain enums by their localized captions instead of invariant names.</summary>
     internal static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, [ .. arguments.Select( Present ) ] );
 
-    internal static string Caption( BookSide side ) => side == BookSide.Original ? Original : Revision;
-
-    internal static string Caption( AccessibilityRule rule ) => rule switch
-    {
-        AccessibilityRule.MissingBookLanguage => AccessibilityMissingBookLanguage,
-        AccessibilityRule.MissingDocumentLanguage => AccessibilityMissingDocumentLanguage,
-        AccessibilityRule.ImageWithoutAlternative => AccessibilityImageWithoutAlternative,
-        AccessibilityRule.SvgWithoutName => AccessibilitySvgWithoutName,
-        AccessibilityRule.EmptyHeading => AccessibilityEmptyHeading,
-        AccessibilityRule.SkippedHeadingLevel => AccessibilitySkippedHeadingLevel,
-        AccessibilityRule.DuplicateHeading => AccessibilityDuplicateHeading,
-        AccessibilityRule.LinkWithoutText => AccessibilityLinkWithoutText,
-        _ => AccessibilityTableWithoutHeaders
-    };
+    internal static string Caption( BookSide side ) => side == BookSide.Original ? ControlsText.Original : ControlsText.Revision;
 
     private static string Caption( EditorView view ) => view switch
     {
         EditorView.Code => Code,
         EditorView.Split => Split,
         _ => Design
-    };
-
-    internal static string Caption( ChangeKind kind ) => kind switch
-    {
-        ChangeKind.Added => ChangeAdded,
-        ChangeKind.Removed => ChangeRemoved,
-        _ => ChangeChanged
     };
 
     internal static string Caption( AppearancePreference preference ) => preference switch
@@ -68,18 +48,6 @@ internal static partial class UiText
         AppearancePreference.Graphite => Graphite,
         AppearancePreference.WarmLight => WarmLight,
         _ => System
-    };
-
-    internal static string Caption( ValidationRuleFamily family ) => family switch
-    {
-        ValidationRuleFamily.LinksAndIds => ValidationFamilyLinksAndIds,
-        ValidationRuleFamily.Css => ValidationFamilyCss,
-        ValidationRuleFamily.Notes => ValidationFamilyNotes,
-        ValidationRuleFamily.Pages => ValidationFamilyPages,
-        ValidationRuleFamily.Package => ValidationFamilyPackage,
-        ValidationRuleFamily.Markup => ValidationFamilyMarkup,
-        ValidationRuleFamily.OriginalAudit => ValidationFamilyOriginalAudit,
-        _ => ValidationFamilyOther
     };
 
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
@@ -95,10 +63,10 @@ internal static partial class UiText
     {
         BookSide side => Caption( side ),
         EditorView view => Caption( view ),
-        ChangeKind kind => Caption( kind ),
+        ChangeKind kind => ChangeTypeText.Caption( kind ),
         AppearancePreference preference => Caption( preference ),
         InterfaceLanguage language => Caption( language ),
-        ValidationRuleFamily family => Caption( family ),
+        ValidationRuleFamily family => FindingCaptions.Caption( family ),
         _ => argument
     };
 }

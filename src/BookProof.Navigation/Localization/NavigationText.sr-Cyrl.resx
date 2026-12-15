@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from NavigationText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnyText" xml:space="preserve">
+    <value>Било који текст</value>
+  </data>
+  <data name="BookStructure" xml:space="preserve">
+    <value>Структура књиге</value>
+  </data>
+  <data name="DotNetRegex" xml:space="preserve">
+    <value>.NET регуларни израз</value>
+  </data>
+  <data name="Find" xml:space="preserve">
+    <value>Пронађи</value>
+  </data>
+  <data name="Find2" xml:space="preserve">
+    <value>Пронађи…</value>
+  </data>
+  <data name="FindCurrentDocument" xml:space="preserve">
+    <value>Тренутни документ</value>
+  </data>
+  <data name="FindMatchBlockSuffix" xml:space="preserve">
+    <value> · блок {0}, текст {1}</value>
+  </data>
+  <data name="FindMatchLocation" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3} · {4}</value>
+  </data>
+  <data name="FindOptions" xml:space="preserve">
+    <value>Опције претраге</value>
+  </data>
+  <data name="FindOptionsHelp" xml:space="preserve">
+    <value>Дословно поклапање чува тачне Unicode знакове. Цела реч сматра Unicode слова, дијакритике, бројеве и доњу црту знаковима речи. Регуларни израз користи .NET UTF-16 поклапање независно од културе, са вишередним сидрима, без имплицитне једноредне тачке и са временским ограничењем од {0} ms. Дијакритици се не уклањају и нормализација се не врши. Измене користе сопствени филтер исечака без разликовања великих и малих слова.</value>
+  </data>
+  <data name="FindRawResultMode" xml:space="preserve">
+    <value>сирови извор укључујући нацрте · отвара Код</value>
+  </data>
+  <data name="FindRawSource" xml:space="preserve">
+    <value>Сирови извор</value>
+  </data>
+  <data name="FindRenderedResultMode" xml:space="preserve">
+    <value>исцртани текст за коректуру из исправних извора/нацрта · отвара активни уређивач (опсег у Коду може обухватити ознаке)</value>
+  </data>
+  <data name="FindRenderedText" xml:space="preserve">
+    <value>Исцртани текст</value>
+  </data>
+  <data name="FindResults" xml:space="preserve">
+    <value>Резултати претраге</value>
+  </data>
+  <data name="FindResultsStatus" xml:space="preserve">
+    <value>{0} · {1}{2} резултата · {3}</value>
+  </data>
+  <data name="FindRevisionEpub" xml:space="preserve">
+    <value>EPUB ревизије</value>
+  </data>
+  <data name="FindSettingsDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · Unicode, без нормализације</value>
+  </data>
+  <data name="FindSettingsSuffix" xml:space="preserve">
+    <value> · {0}</value>
+  </data>
+  <data name="FindSkippedSuffix" xml:space="preserve">
+    <value> · {0} прескочених ресурса</value>
+  </data>
+  <data name="FindUnmappedSuffix" xml:space="preserve">
+    <value> · {0} поклапања прелази границе датотека/генерисаног садржаја или нема поуздане опсеге извора</value>
+  </data>
+  <data name="FindUnreadableSuffix" xml:space="preserve">
+    <value> · {0} нечитљивих ресурса</value>
+  </data>
+  <data name="IgnoreCase" xml:space="preserve">
+    <value>Занемари велика и мала слова</value>
+  </data>
+  <data name="LiteralMatching" xml:space="preserve">
+    <value>Дословно</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>Разликуј велика и мала слова</value>
+  </data>
+  <data name="NextResult" xml:space="preserve">
+    <value>Следећи резултат</value>
+  </data>
+  <data name="PreviewReplace" xml:space="preserve">
+    <value>Преглед замене</value>
+  </data>
+  <data name="PreviewReplaceAll" xml:space="preserve">
+    <value>Преглед замене свега</value>
+  </data>
+  <data name="PreviousResult" xml:space="preserve">
+    <value>Претходни резултат</value>
+  </data>
+  <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
+    <value>Сирови извор претражује ознаке, атрибуте и тачне знакове извора. Исцртани текст претражује видљиву пројекцију за коректуру, без скривеног текста, ознака, скрипти и ознака страна/референци; навигација кроз извор може обухватити ознаке између.</value>
+  </data>
+  <data name="RegularExpressionDotNet" xml:space="preserve">
+    <value>Регуларни израз (.NET)</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Замени…</value>
+  </data>
+  <data name="ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre" xml:space="preserve">
+    <value>Замена је дословни текст. Замене захваћених група и контекста регуларног израза нису подржане. Замена исцртаног текста чува inline структуру и избегава уметнути текст; сирови извор мора остати исправан XHTML.</value>
+  </data>
+  <data name="ReplacementTools" xml:space="preserve">
+    <value>Алати за замену</value>
+  </data>
+  <data name="RevisionSource" xml:space="preserve">
+    <value>Извор ревизије</value>
+  </data>
+  <data name="SearchActions" xml:space="preserve">
+    <value>Акције</value>
+  </data>
+  <data name="SearchAll" xml:space="preserve">
+    <value>Све</value>
+  </data>
+  <data name="SearchFiles" xml:space="preserve">
+    <value>Датотеке</value>
+  </data>
+  <data name="SearchRepresentation" xml:space="preserve">
+    <value>Представа за претрагу</value>
+  </data>
+  <data name="SearchTarget" xml:space="preserve">
+    <value>Циљ претраге</value>
+  </data>
+  <data name="SelectASearchTargetAndEnterText" xml:space="preserve">
+    <value>Изаберите циљ претраге и унесите текст.</value>
+  </data>
+  <data name="UndoReplacement" xml:space="preserve">
+    <value>Поништи замену</value>
+  </data>
+  <data name="UnicodeNoAccentStrippingOrNormalization" xml:space="preserve">
+    <value>Unicode · без уклањања дијакритика и нормализације</value>
+  </data>
+  <data name="WholeWord" xml:space="preserve">
+    <value>Цела реч</value>
+  </data>
+</root>

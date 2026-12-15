@@ -106,4 +106,52 @@
   <data name="OptimizationAffectedFiles" xml:space="preserve">
     <value>Обухваћене датотеке</value>
   </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Грешка</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Упозорење</value>
+  </data>
+  <data name="FontSlantItalic" xml:space="preserve">
+    <value>курзив</value>
+  </data>
+  <data name="PasteWithOptions" xml:space="preserve">
+    <value>Налепи са опцијама</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Оригинал</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>Ревизија</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Нацрт</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Може се уређивати</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Само за читање</value>
+  </data>
+  <data name="Footnotes" xml:space="preserve">
+    <value>Фусноте</value>
+  </data>
+  <data name="FourPartDetail" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="ThreePartDetail" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Изостављени неважећи нацрти ({0})</value>
+  </data>
+  <data name="Options2" xml:space="preserve">
+    <value>Опције</value>
+  </data>
+  <data name="Changes" xml:space="preserve">
+    <value>Измене</value>
+  </data>
 </root>

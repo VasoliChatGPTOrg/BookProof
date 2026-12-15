@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Review;
 
 /// <summary>Retains the visible queue order across a correction or a skipped change, including grouping and active filters.</summary>

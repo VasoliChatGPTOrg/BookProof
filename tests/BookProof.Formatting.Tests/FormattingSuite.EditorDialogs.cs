@@ -6,6 +6,7 @@ using Avalonia.Media;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Themes;
 

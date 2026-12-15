@@ -1,6 +1,4 @@
-using System.Collections.Immutable;
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;

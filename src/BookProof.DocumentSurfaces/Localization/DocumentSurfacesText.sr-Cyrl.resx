@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from DocumentSurfacesText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
+    <value>Активни извор. </value>
+  </data>
+  <data name="BookSourceIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="CompareAlignmentHelp" xml:space="preserve">
+    <value>Усправне тачкасте линије означавају неупарени садржај. Водоравне тачкасте линије означавају размак додат ради поравнања текста који се подудара.</value>
+  </data>
+  <data name="DesignBookImage" xml:space="preserve">
+    <value>Слика књиге</value>
+  </data>
+  <data name="DesignImageOpenInCode" xml:space="preserve">
+    <value>Референцу слике за {0} погледајте у Коду.</value>
+  </data>
+  <data name="DesignMediaOpenInCode" xml:space="preserve">
+    <value>Отворите елемент &lt;{0}&gt; у Коду да видите његов садржај.</value>
+  </data>
+  <data name="DirectFormattingRanges" xml:space="preserve">
+    <value>Опсега са директним форматирањем: {0}</value>
+  </data>
+  <data name="DocumentRulerName" xml:space="preserve">
+    <value>Лењир приказа документа у CSS пикселима</value>
+  </data>
+  <data name="DraftHelpPrefix" xml:space="preserve">
+    <value>Непримењени нацрт. </value>
+  </data>
+  <data name="EditDesignParagraphHelp" xml:space="preserve">
+    <value>Кликните где желите да куцате или притисните F2 да уредите изабрани текст.</value>
+  </data>
+  <data name="EditImageHelp" xml:space="preserve">
+    <value>Изаберите ову слику, па користите Уметни или измени слику да промените њен извор и приступачни опис.</value>
+  </data>
+  <data name="FontPreviewDetails" xml:space="preserve">
+    <value>{0} · дебљина {1} · ширина {2} · {3} · {4:N0} глифова</value>
+  </data>
+  <data name="FontPreviewSample" xml:space="preserve">
+    <value>AaBbCc 0123 ЧћЂђШшЖж</value>
+  </data>
+  <data name="FontSlantOblique" xml:space="preserve">
+    <value>косо</value>
+  </data>
+  <data name="FontSlantUpright" xml:space="preserve">
+    <value>усправно</value>
+  </data>
+  <data name="ImagePixelSize" xml:space="preserve">
+    <value>{0} × {1} пиксела</value>
+  </data>
+  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
+    <value>Неисправан непримењени нацрт. </value>
+  </data>
+  <data name="NoPreviewForThisResource" xml:space="preserve">
+    <value>За ову врсту ресурса нема прегледа.</value>
+  </data>
+  <data name="OpenElementInCode" xml:space="preserve">
+    <value>Отвори у Коду</value>
+  </data>
+  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
+    <value>Изаберите и копирајте текст. Овај извор се не може мењати.</value>
+  </data>
+  <data name="ResizeAndSourceColumns" xml:space="preserve">
+    <value>Промени величину колона извора {0} и {1}</value>
+  </data>
+  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
+    <value>Промени величину окана Кода и Дизајна</value>
+  </data>
+  <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
+    <value>Превуците или користите стрелице лево/десно да промените величину. Home или двоструки клик уравнотежује окна.</value>
+  </data>
+  <data name="ResizeStackedPanesHelp" xml:space="preserve">
+    <value>Превуците или користите стрелице горе/доле да промените величину. Home или двоструки клик уравнотежује окна.</value>
+  </data>
+  <data name="SourceColumnDividerHelp" xml:space="preserve">
+    <value>Превуците или користите стрелице лево/десно да промените величину. Home или двоструки клик уравнотежује све колоне извора.</value>
+  </data>
+  <data name="SourceFileAndResource" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
+    <value>Нема прегледа: ови бајтови нису читљив фонт.</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
+    <value>Нема прегледа: ови бајтови нису читљива слика.</value>
+  </data>
+  <data name="WritableSourceHeaderHelp" xml:space="preserve">
+    <value>Измене мењају нацрт ревизије. Примена, чување и извоз никада не преписују оригинални извор.</value>
+  </data>
+  <data name="InvalidDraft" xml:space="preserve">
+    <value>Неисправан нацрт</value>
+  </data>
+  <data name="InvalidSource" xml:space="preserve">
+    <value>Неисправан извор</value>
+  </data>
+  <data name="ReadOnlyInvalidSource" xml:space="preserve">
+    <value>Само за читање · Неисправан извор</value>
+  </data>
+  <data name="BookFontChoice" xml:space="preserve">
+    <value>{0} — у књизи</value>
+  </data>
+  <data name="GenericFontChoice" xml:space="preserve">
+    <value>{0} — општа CSS породица</value>
+  </data>
+  <data name="MissingFontChoice" xml:space="preserve">
+    <value>{0} — није инсталиран</value>
+  </data>
+</root>

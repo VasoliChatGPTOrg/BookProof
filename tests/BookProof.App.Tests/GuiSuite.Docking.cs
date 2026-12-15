@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -206,7 +207,7 @@ internal sealed partial class GuiSuite
             var owner = Track( new Window() );
             var root = new Grid();
             owner.Content = root;
-            var reduced = DockTools( owner, root, ( "changes", UiText.Changes, new TextBox() ), ( "book", UiText.Contents, new TextBox() ) );
+            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", UiText.Contents, new TextBox() ) );
             owner.Show();
             reduced.RestoreProjectState( original );
             Check( !reduced.PaneIds.Contains( "source" ) && !reduced.PaneIds.Contains( "history" ) );

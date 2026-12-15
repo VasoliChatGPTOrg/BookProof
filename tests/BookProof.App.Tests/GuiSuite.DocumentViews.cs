@@ -195,7 +195,7 @@ internal sealed partial class GuiSuite
             var current = true;
             var notifications = 0;
             using var runtime = StudioRuntime.Create();
-            using var features = new SourceEditorFeatures( themeHost, editor, view, SourceGrammar.Xml, () => current, () => notifications ++, runtime.Options.Timing );
+            using var features = new SourceEditorFeatures( themeHost, editor, view, SourceGrammar.Xml, () => current, () => notifications ++, TimeSpan.FromMilliseconds( runtime.Options.Timing.SourceAnalysisMilliseconds ) );
             Pump( features.UpdateNow() );
             Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Any() && notifications == 1 );
             var previous = features.UpdateNow();

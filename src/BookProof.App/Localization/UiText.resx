@@ -21,9 +21,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
-  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
-    <value>Active source. </value>
-  </data>
   <data name="ActiveSourceZoom" xml:space="preserve">
     <value>Active source zoom</value>
   </data>
@@ -39,20 +36,8 @@
   <data name="After2" xml:space="preserve">
     <value>After · {0}</value>
   </data>
-  <data name="AllChangesFilter" xml:space="preserve">
-    <value>All</value>
-  </data>
-  <data name="AllSeverities" xml:space="preserve">
-    <value>All severities</value>
-  </data>
-  <data name="AllCategories" xml:space="preserve">
-    <value>All categories</value>
-  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
-  </data>
-  <data name="AnyText" xml:space="preserve">
-    <value>Any text</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Appearance</value>
@@ -147,9 +132,6 @@
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>BookProof licenses and notices</value>
   </data>
-  <data name="BookSourceIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
   <data name="BookSourcePositionDetail" xml:space="preserve">
     <value>{0} source: {1}. {2}</value>
   </data>
@@ -162,9 +144,6 @@
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
   </data>
-  <data name="BundledSourceGrammarIsMissing" xml:space="preserve">
-    <value>Bundled source grammar is missing: {0}</value>
-  </data>
   <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
     <value>CSS bracket indexing reached its region limit. Use explicit source coordinates.</value>
   </data>
@@ -176,21 +155,6 @@
   </data>
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Change 1 of 24 · OCR correction</value>
-  </data>
-  <data name="ChangeAdded" xml:space="preserve">
-    <value>Added</value>
-  </data>
-  <data name="ChangeChanged" xml:space="preserve">
-    <value>Changed</value>
-  </data>
-  <data name="ChangeFileCaption" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ChangeGroupMany" xml:space="preserve">
-    <value>{0} · {1} changes</value>
-  </data>
-  <data name="ChangeGroupOne" xml:space="preserve">
-    <value>{0} · {1} change</value>
   </data>
   <data name="ChangeLocatedInActivePane" xml:space="preserve">
     <value>Selected change located · active pane only</value>
@@ -222,17 +186,8 @@
   <data name="ChangePdfVerificationStale" xml:space="preserve">
     <value>Previous PDF verification is stale for this change/context. Verify again after checking the scan.</value>
   </data>
-  <data name="ChangeRemoved" xml:space="preserve">
-    <value>Removed</value>
-  </data>
   <data name="ChangeSourceAnchor" xml:space="preserve">
     <value>{0}: {1}</value>
-  </data>
-  <data name="ChangeUnknownResource" xml:space="preserve">
-    <value>Unknown resource</value>
-  </data>
-  <data name="Changes" xml:space="preserve">
-    <value>Changes</value>
   </data>
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} changes · local processing</value>
@@ -248,9 +203,6 @@
   </data>
   <data name="ChooseADocument" xml:space="preserve">
     <value>Choose a document</value>
-  </data>
-  <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
-    <value>Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.</value>
   </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Clean HTML</value>
@@ -269,9 +221,6 @@
   </data>
   <data name="ClearReferenceRectangle" xml:space="preserve">
     <value>Clear reference rectangle</value>
-  </data>
-  <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
-    <value>Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map.</value>
   </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Clipboard</value>
@@ -348,9 +297,6 @@
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Collapse ribbon</value>
   </data>
-  <data name="CollapseSourceFolds" xml:space="preserve">
-    <value>Collapse source folds</value>
-  </data>
   <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
     <value>Collecting local XHTML suggestions…</value>
   </data>
@@ -368,12 +314,6 @@
   </data>
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
-  </data>
-  <data name="CommittedRevision" xml:space="preserve">
-    <value>Committed revision</value>
-  </data>
-  <data name="CommittedRevisionAudit" xml:space="preserve">
-    <value>Committed revision + original semantic audit</value>
   </data>
   <data name="CommittedSource" xml:space="preserve">
     <value>Committed source</value>
@@ -399,15 +339,6 @@
   <data name="ComparisonContentCommittedSources" xml:space="preserve">
     <value>Comparison content: {0} · committed sources</value>
   </data>
-  <data name="ComparisonCurrentHelp" xml:space="preserve">
-    <value>Comparison describes the current committed sources.</value>
-  </data>
-  <data name="ComparisonDraftsPendingHelp" xml:space="preserve">
-    <value>Comparison describes committed sources; revision drafts are pending and have not been compared.</value>
-  </data>
-  <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
-    <value> · committed / drafts pending</value>
-  </data>
   <data name="ComparisonOptions" xml:space="preserve">
     <value>Comparison options</value>
   </data>
@@ -416,12 +347,6 @@
   </data>
   <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
     <value>Comparison options updated · committed sources · drafts retained</value>
-  </data>
-  <data name="ComparisonStaleHelp" xml:space="preserve">
-    <value>The committed source changed. Comparison will update on refresh.</value>
-  </data>
-  <data name="ComparisonStaleSuffix" xml:space="preserve">
-    <value> · stale</value>
   </data>
   <data name="CompatibilityCopy" xml:space="preserve">
     <value>Compatibility copy</value>
@@ -453,14 +378,8 @@
   <data name="Copy" xml:space="preserve">
     <value>Copy</value>
   </data>
-  <data name="CopySelectedSource" xml:space="preserve">
-    <value>Copy selected source</value>
-  </data>
   <data name="CopySelectedText" xml:space="preserve">
     <value>Copy selected text</value>
-  </data>
-  <data name="Correction" xml:space="preserve">
-    <value>Correction</value>
   </data>
   <data name="CorrectionPanel" xml:space="preserve">
     <value>Correction panel</value>
@@ -525,23 +444,11 @@
   <data name="DesignAndSplitAreAvailableForHTMLXHTMLDocuments" xml:space="preserve">
     <value>Design and Split are available for HTML/XHTML documents. This resource uses Code.</value>
   </data>
-  <data name="DesignBookImage" xml:space="preserve">
-    <value>Book image</value>
-  </data>
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.</value>
   </data>
-  <data name="DesignImageOpenInCode" xml:space="preserve">
-    <value>See the image reference for {0} in Code.</value>
-  </data>
-  <data name="DesignMediaOpenInCode" xml:space="preserve">
-    <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
-  </data>
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Interface language</value>
-  </data>
-  <data name="OpenElementInCode" xml:space="preserve">
-    <value>Open in Code</value>
   </data>
   <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
     <value>Design shows last valid XHTML · invalid Code: {0}</value>
@@ -551,9 +458,6 @@
   </data>
   <data name="DesignViewHelp" xml:space="preserve">
     <value>Preview the book with supported typography and colors. Open Code or Split for the full XHTML and CSS. Book scripts remain inert in Design.</value>
-  </data>
-  <data name="Details" xml:space="preserve">
-    <value>Details</value>
   </data>
   <data name="Discard" xml:space="preserve">
     <value>Discard</value>
@@ -594,9 +498,6 @@
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Document paper and zoom reset</value>
   </data>
-  <data name="DocumentRulerName" xml:space="preserve">
-    <value>Document view ruler in CSS pixels</value>
-  </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
@@ -612,29 +513,11 @@
   <data name="Documents" xml:space="preserve">
     <value>Documents</value>
   </data>
-  <data name="DotNetRegex" xml:space="preserve">
-    <value>.NET regex</value>
-  </data>
-  <data name="Draft" xml:space="preserve">
-    <value>Draft</value>
-  </data>
-  <data name="DraftAnalysisSummary" xml:space="preserve">
-    <value>Draft preview · {0} changes · {1} errors · {2} warnings</value>
-  </data>
-  <data name="DraftAnalysisFailed" xml:space="preserve">
-    <value>Draft analysis failed. {0}</value>
-  </data>
-  <data name="DraftValidationSummary" xml:space="preserve">
-    <value>Draft preview · {0} errors · {1} warnings</value>
-  </data>
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.</value>
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
-  </data>
-  <data name="DraftHelpPrefix" xml:space="preserve">
-    <value>Unapplied draft. </value>
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Drag to move this tab; drag outside the workspace to float.</value>
@@ -660,14 +543,8 @@
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
-  <data name="EditDesignParagraphHelp" xml:space="preserve">
-    <value>Click where you want to type, or press F2 to edit the selected text.</value>
-  </data>
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>
-  </data>
-  <data name="Editable" xml:space="preserve">
-    <value>Editable</value>
   </data>
   <data name="EditableDraft" xml:space="preserve">
     <value>Editable draft</value>
@@ -708,23 +585,11 @@
   <data name="EpubExportHelp" xml:space="preserve">
     <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
   </data>
-  <data name="ErrorLabel" xml:space="preserve">
-    <value>Error</value>
-  </data>
-  <data name="ErrorsFilter" xml:space="preserve">
-    <value>Errors</value>
-  </data>
   <data name="Excluded" xml:space="preserve">
     <value>Excluded</value>
   </data>
-  <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
-    <value>Existing PDF calibration anchors</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
-  </data>
-  <data name="ExpandSourceFolds" xml:space="preserve">
-    <value>Expand source folds</value>
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
@@ -744,9 +609,6 @@
   <data name="ExportingEPUB" xml:space="preserve">
     <value>Exporting…</value>
   </data>
-  <data name="FallbackOffset" xml:space="preserve">
-    <value>Fallback offset</value>
-  </data>
   <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
     <value>Fallback offset for numeric EPUB labels</value>
   </data>
@@ -756,41 +618,17 @@
   <data name="FileWriteRetryHelp" xml:space="preserve">
     <value>Last attempt failed: {0} Retry when ready.</value>
   </data>
-  <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
-    <value>Filter validation problems by severity</value>
-  </data>
-  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
-    <value>Filter validation problems by category</value>
-  </data>
-  <data name="SearchProblems" xml:space="preserve">
-    <value>Search problems</value>
-  </data>
-  <data name="SearchProblemsHelp" xml:space="preserve">
-    <value>Filter the table by finding text, rule, severity, category, status, or source location.</value>
-  </data>
   <data name="FindNotIncluded" xml:space="preserve">
     <value>This edition does not include Find.</value>
   </data>
-  <data name="Find" xml:space="preserve">
-    <value>Find</value>
-  </data>
-  <data name="Find2" xml:space="preserve">
-    <value>Find…</value>
-  </data>
   <data name="FindChangeExcerptRepresentation" xml:space="preserve">
     <value>Committed change excerpt</value>
-  </data>
-  <data name="FindChangeLocation" xml:space="preserve">
-    <value>Change {0} · {1} · {2}</value>
   </data>
   <data name="FindChangesNeedComparison" xml:space="preserve">
     <value>Changes · open an original and revision to compare first.</value>
   </data>
   <data name="FindChangesStatus" xml:space="preserve">
     <value>Changes · {0} filter · {1} results · excerpts from committed comparison</value>
-  </data>
-  <data name="FindCurrentDocument" xml:space="preserve">
-    <value>Current document</value>
   </data>
   <data name="FindCurrentDocumentTarget" xml:space="preserve">
     <value>Current document · {0} · {1}</value>
@@ -807,65 +645,17 @@
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Find in EPUB panel</value>
   </data>
-  <data name="FindMatchBlockSuffix" xml:space="preserve">
-    <value> · block {0}, text {1}</value>
-  </data>
-  <data name="FindMatchLocation" xml:space="preserve">
-    <value>{0} · {1} · {2}:{3} · {4}</value>
-  </data>
-  <data name="FindOptions" xml:space="preserve">
-    <value>Find options</value>
-  </data>
-  <data name="FindOptionsHelp" xml:space="preserve">
-    <value>Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a {0} ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.</value>
-  </data>
   <data name="FindRawRepresentation" xml:space="preserve">
     <value>Raw-source</value>
-  </data>
-  <data name="FindRawResultMode" xml:space="preserve">
-    <value>raw source including drafts · opens Code</value>
-  </data>
-  <data name="FindRawSource" xml:space="preserve">
-    <value>Raw source</value>
   </data>
   <data name="FindRenderedRepresentation" xml:space="preserve">
     <value>Rendered proofreading text</value>
   </data>
-  <data name="FindRenderedResultMode" xml:space="preserve">
-    <value>rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)</value>
-  </data>
-  <data name="FindRenderedText" xml:space="preserve">
-    <value>Rendered text</value>
-  </data>
-  <data name="FindResults" xml:space="preserve">
-    <value>Find results</value>
-  </data>
-  <data name="FindResultsStatus" xml:space="preserve">
-    <value>{0} · {1}{2} results · {3}</value>
-  </data>
-  <data name="FindRevisionEpub" xml:space="preserve">
-    <value>Revision EPUB</value>
-  </data>
   <data name="FindRevisionTarget" xml:space="preserve">
     <value>Revision EPUB · {0}</value>
   </data>
-  <data name="FindSettingsDescription" xml:space="preserve">
-    <value>{0} · {1} · {2} · Unicode, no normalization</value>
-  </data>
-  <data name="FindSettingsSuffix" xml:space="preserve">
-    <value> · {0}</value>
-  </data>
   <data name="FindSkippedResource" xml:space="preserve">
     <value>{0}: {1}</value>
-  </data>
-  <data name="FindSkippedSuffix" xml:space="preserve">
-    <value> · {0} skipped resources</value>
-  </data>
-  <data name="FindUnmappedSuffix" xml:space="preserve">
-    <value> · {0} matches cross file/generated boundaries or lack reliable source ranges</value>
-  </data>
-  <data name="FindUnreadableSuffix" xml:space="preserve">
-    <value> · {0} unreadable resources</value>
   </data>
   <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
     <value>Finding the paired source tag or bracket…</value>
@@ -909,9 +699,6 @@
   <data name="FloatInSeparateWindow" xml:space="preserve">
     <value>Float in separate window</value>
   </data>
-  <data name="Folding" xml:space="preserve">
-    <value>Folding</value>
-  </data>
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
@@ -923,9 +710,6 @@
   </data>
   <data name="Footnote" xml:space="preserve">
     <value>Footnote</value>
-  </data>
-  <data name="Footnotes" xml:space="preserve">
-    <value>Footnotes</value>
   </data>
   <data name="FootnotesAndEndnotes" xml:space="preserve">
     <value>Footnotes/endnotes</value>
@@ -941,9 +725,6 @@
   </data>
   <data name="GoToLine" xml:space="preserve">
     <value>Go to line</value>
-  </data>
-  <data name="GoToMatchingXMLTag" xml:space="preserve">
-    <value>Go to matching XML tag</value>
   </data>
   <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
     <value>Go to matching XML tag or CSS bracket</value>
@@ -990,9 +771,6 @@
   <data name="HtmlSourceHeading" xml:space="preserve">
     <value>HTML SOURCE</value>
   </data>
-  <data name="IgnoreCase" xml:space="preserve">
-    <value>Ignore case</value>
-  </data>
   <data name="IgnoreSoftHyphens" xml:space="preserve">
     <value>Ignore soft hyphens</value>
   </data>
@@ -1020,9 +798,6 @@
   <data name="IncludeHiddenTextHelp" xml:space="preserve">
     <value>Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched.</value>
   </data>
-  <data name="IncludePDFInSyncGroup" xml:space="preserve">
-    <value>Include PDF in sync group</value>
-  </data>
   <data name="Included" xml:space="preserve">
     <value>Included</value>
   </data>
@@ -1044,47 +819,26 @@
   <data name="InterfaceLanguageAppliesAtNextStart" xml:space="preserve">
     <value>Interface language: {0} · applies when BookProof starts again · the book language is unchanged</value>
   </data>
-  <data name="InternalValidationSuffix" xml:space="preserve">
-    <value> · BookProof internal checks · EPUBCheck not run</value>
-  </data>
   <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
     <value>Position describes the last-valid Design preview; its Code draft is invalid.</value>
   </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
   </data>
-  <data name="InvalidDraft" xml:space="preserve">
-    <value>Invalid draft</value>
-  </data>
   <data name="InvalidDraftDesignHelp" xml:space="preserve">
     <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
-  </data>
-  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
-    <value>Invalid unapplied draft. </value>
   </data>
   <data name="InvalidDraftTabHelp" xml:space="preserve">
     <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
   </data>
-  <data name="InvalidSource" xml:space="preserve">
-    <value>Invalid source</value>
-  </data>
   <data name="Justify" xml:space="preserve">
     <value>Justify</value>
-  </data>
-  <data name="Label24Changes" xml:space="preserve">
-    <value>24 changes</value>
   </data>
   <data name="Label2Way" xml:space="preserve">
     <value>2-way</value>
   </data>
   <data name="Label3Way" xml:space="preserve">
     <value>3-way</value>
-  </data>
-  <data name="Label8Of24Reviewed" xml:space="preserve">
-    <value>8 of 24 reviewed</value>
-  </data>
-  <data name="Label8Reviewed" xml:space="preserve">
-    <value>8 reviewed</value>
   </data>
   <data name="Language2" xml:space="preserve">
     <value>Language…</value>
@@ -1143,9 +897,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
   </data>
-  <data name="LiteralMatching" xml:space="preserve">
-    <value>Literal</value>
-  </data>
   <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
     <value>Load saved Compare workspace layout</value>
   </data>
@@ -1170,12 +921,6 @@
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
   </data>
-  <data name="MainText" xml:space="preserve">
-    <value>Main text</value>
-  </data>
-  <data name="MainTextAndFootnotes" xml:space="preserve">
-    <value>Main text + footnotes</value>
-  </data>
   <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
     <value>Manual PDF reference rectangle set · no review verification recorded</value>
   </data>
@@ -1193,9 +938,6 @@
   </data>
   <data name="MarkReviewed" xml:space="preserve">
     <value>Mark reviewed</value>
-  </data>
-  <data name="MatchCase" xml:space="preserve">
-    <value>Match case</value>
   </data>
   <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
     <value>{0} matches · {1} files · Before / After · literal replacement text (no regex substitution)
@@ -1258,14 +1000,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Next document tab</value>
   </data>
-  <data name="NextChange" xml:space="preserve">
-    <value>Next change</value>
-  </data>
   <data name="NextPDFPage" xml:space="preserve">
     <value>Next PDF page</value>
-  </data>
-  <data name="NextResult" xml:space="preserve">
-    <value>Next result</value>
   </data>
   <data name="NextVisibleChange" xml:space="preserve">
     <value>Next visible change ({0})</value>
@@ -1284,9 +1020,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoBookSelected" xml:space="preserve">
     <value>no book selected</value>
-  </data>
-  <data name="NoChangeTextAnchor" xml:space="preserve">
-    <value>No text anchor</value>
   </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
@@ -1321,12 +1054,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
   </data>
-  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
-    <value>No PDF is bound to the renderer.</value>
-  </data>
-  <data name="NoPDFLoaded" xml:space="preserve">
-    <value>No PDF loaded.</value>
-  </data>
   <data name="NoPDFLoaded2" xml:space="preserve">
     <value>No PDF loaded</value>
   </data>
@@ -1335,12 +1062,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoPdfRegionHelp" xml:space="preserve">
     <value>No coordinate-backed reference region.</value>
-  </data>
-  <data name="NoRevisionValidated" xml:space="preserve">
-    <value>No revision validated.</value>
-  </data>
-  <data name="NoRevisionValidatedCounts" xml:space="preserve">
-    <value>No revision validated</value>
   </data>
   <data name="NoSelectedChange" xml:space="preserve">
     <value>No selected change.</value>
@@ -1353,9 +1074,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoSourcePageMarkerAtThisLocationChangeChoose" xml:space="preserve">
     <value>No source page marker at this location/change. Choose an original EPUB marker.</value>
-  </data>
-  <data name="NoSourcePageSelected" xml:space="preserve">
-    <value>No source page selected</value>
   </data>
   <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
     <value>No validation snapshot is available. Run Validation first.</value>
@@ -1396,9 +1114,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="EpubEditor" xml:space="preserve">
     <value>EPUB editor</value>
   </data>
-  <data name="OpenARevisionToValidateIt" xml:space="preserve">
-    <value>Open a revision to validate it.</value>
-  </data>
   <data name="OpenAnOriginalAndRevisionToCompareContent" xml:space="preserve">
     <value>Open an original and revision to compare content.</value>
   </data>
@@ -1426,12 +1141,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OpenEpub" xml:space="preserve">
     <value>Open EPUB</value>
   </data>
-  <data name="OpenSelectedProblemSource" xml:space="preserve">
-    <value>Open selected problem source</value>
-  </data>
-  <data name="OpenSource" xml:space="preserve">
-    <value>Open source</value>
-  </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Open stylesheet</value>
   </data>
@@ -1447,26 +1156,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
     <value>Optional line map for this resource. Click or use arrow keys to navigate source lines without changing text.</value>
   </data>
-  <data name="OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF" xml:space="preserve">
-    <value>Optional read-only preview of the current physical PDF page. Expand for a compact reference or use 3-way for the full source column.</value>
-  </data>
   <data name="Options" xml:space="preserve">
     <value>Options ▾</value>
-  </data>
-  <data name="Options2" xml:space="preserve">
-    <value>Options</value>
   </data>
   <data name="OptionsAllText" xml:space="preserve">
     <value>Options · All text</value>
   </data>
   <data name="OptionsNotes" xml:space="preserve">
     <value>Options · Notes</value>
-  </data>
-  <data name="Original" xml:space="preserve">
-    <value>Original</value>
-  </data>
-  <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
-    <value>Original EPUB marker for PDF calibration</value>
   </data>
   <data name="OriginalEpubSourceHeader" xml:space="preserve">
     <value>ORIGINAL EPUB</value>
@@ -1518,12 +1215,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF replaced · calibration reset for the new scan</value>
-  </data>
-  <data name="PDFSource" xml:space="preserve">
-    <value>PDF source</value>
-  </data>
-  <data name="PDFSourcePreview" xml:space="preserve">
-    <value>PDF source preview</value>
   </data>
   <data name="PDFVerificationCleared" xml:space="preserve">
     <value>PDF verification cleared</value>
@@ -1697,12 +1388,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Pending" xml:space="preserve">
     <value>Pending</value>
   </data>
-  <data name="PendingChangesFilter" xml:space="preserve">
-    <value>Pending</value>
-  </data>
-  <data name="PhysicalPDFPage" xml:space="preserve">
-    <value>Physical PDF page</value>
-  </data>
   <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
     <value>Physical PDF page for calibration</value>
   </data>
@@ -1739,27 +1424,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
     <value>Preview Clean HTML transformations</value>
   </data>
-  <data name="PreviewItalicStyle" xml:space="preserve">
-    <value>Italic style</value>
-  </data>
-  <data name="PreviewMissingWord" xml:space="preserve">
-    <value>Missing word</value>
-  </data>
-  <data name="PreviewOcrCorrection" xml:space="preserve">
-    <value>OCR correction</value>
-  </data>
-  <data name="PreviewParagraphBreak" xml:space="preserve">
-    <value>Paragraph break</value>
-  </data>
-  <data name="PreviewPunctuation" xml:space="preserve">
-    <value>Punctuation</value>
-  </data>
-  <data name="PreviewReplace" xml:space="preserve">
-    <value>Preview replace</value>
-  </data>
-  <data name="PreviewReplaceAll" xml:space="preserve">
-    <value>Preview replace all</value>
-  </data>
   <data name="PreviewReplacement" xml:space="preserve">
     <value>Preview replacement</value>
   </data>
@@ -1769,14 +1433,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
   </data>
-  <data name="PreviousChange" xml:space="preserve">
-    <value>Previous change</value>
-  </data>
   <data name="PreviousPDFPage" xml:space="preserve">
     <value>Previous PDF page</value>
-  </data>
-  <data name="PreviousResult" xml:space="preserve">
-    <value>Previous result</value>
   </data>
   <data name="PreviousVisibleChange" xml:space="preserve">
     <value>Previous visible change ({0})</value>
@@ -1824,23 +1482,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Proofing" xml:space="preserve">
     <value>Proofing</value>
   </data>
-  <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
-    <value>Raw source searches tags, attributes and exact source characters. Rendered text searches the visible proofreading projection, excluding hidden text, tags, scripts, page/ref labels; source navigation can include intervening markup.</value>
-  </data>
-  <data name="ReadOnly" xml:space="preserve">
-    <value>Read-only</value>
-  </data>
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
   </data>
   <data name="ReadOnlyCommaSuffix" xml:space="preserve">
     <value>, read only</value>
-  </data>
-  <data name="ReadOnlyInvalidSource" xml:space="preserve">
-    <value>Read-only · Invalid source</value>
-  </data>
-  <data name="ReadOnlyLowercaseSuffix" xml:space="preserve">
-    <value> · read-only</value>
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
@@ -1853,9 +1499,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
-  </data>
-  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
-    <value>Select and copy text. This source cannot be changed.</value>
   </data>
   <data name="ReadOnlySuffix" xml:space="preserve">
     <value> · Read-only</value>
@@ -1971,9 +1614,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RegionY" xml:space="preserve">
     <value>Y</value>
   </data>
-  <data name="RegularExpressionDotNet" xml:space="preserve">
-    <value>Regular expression (.NET)</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Remove anchor</value>
   </data>
@@ -2013,9 +1653,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Rendering PDF page {0}…</value>
   </data>
-  <data name="Replace" xml:space="preserve">
-    <value>Replace…</value>
-  </data>
   <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
     <value>Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.</value>
   </data>
@@ -2033,12 +1670,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
     <value>Replacement batch undone · other drafts retained</value>
-  </data>
-  <data name="ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre" xml:space="preserve">
-    <value>Replacement is literal text. Regex capture/context substitutions are unsupported. Rendered replacement preserves inline structure and escapes inserted text; raw source must remain valid XHTML.</value>
-  </data>
-  <data name="ReplacementTools" xml:space="preserve">
-    <value>Replacement tools</value>
   </data>
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · drafts excluded</value>
@@ -2073,23 +1704,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ResetZoom" xml:space="preserve">
     <value>Reset zoom</value>
   </data>
-  <data name="ResizeAndSourceColumns" xml:space="preserve">
-    <value>Resize {0} and {1} source columns</value>
-  </data>
-  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
-    <value>Resize Code and Design panes</value>
-  </data>
-  <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
-    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.</value>
-  </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Resize source columns…</value>
   </data>
   <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
     <value>Resize source columns with keyboard</value>
-  </data>
-  <data name="ResizeStackedPanesHelp" xml:space="preserve">
-    <value>Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.</value>
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Resize the visible sources without replacing their editors.</value>
@@ -2130,20 +1749,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Review" xml:space="preserve">
     <value>Review</value>
   </data>
-  <data name="ReviewFilter" xml:space="preserve">
-    <value>Review filter</value>
-  </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Review the selected book-wide validation problem. No files were written.</value>
   </data>
   <data name="Reviewed" xml:space="preserve">
     <value>Reviewed</value>
-  </data>
-  <data name="ReviewedChangesFilter" xml:space="preserve">
-    <value>Reviewed</value>
-  </data>
-  <data name="ReviewedCount" xml:space="preserve">
-    <value>{0} reviewed</value>
   </data>
   <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
     <value>Reviewed EPUB exported · project save is separate</value>
@@ -2151,26 +1761,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Reviewed EPUB snapshot exported; newer changes remain unsaved</value>
   </data>
-  <data name="ReviewedProgress" xml:space="preserve">
-    <value>{0} of {1} reviewed</value>
-  </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
-  </data>
-  <data name="Revision" xml:space="preserve">
-    <value>Revision</value>
   </data>
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>Revision EPUB · open a revision first.</value>
   </data>
   <data name="RevisionEpubTarget" xml:space="preserve">
     <value>Revision EPUB</value>
-  </data>
-  <data name="RevisionNotValidatedYet" xml:space="preserve">
-    <value>Revision not validated yet.</value>
-  </data>
-  <data name="RevisionSource" xml:space="preserve">
-    <value>Revision source</value>
   </data>
   <data name="RevisionSourceName" xml:space="preserve">
     <value>revision</value>
@@ -2217,9 +1815,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
     <value>Search by command, panel or style…</value>
   </data>
-  <data name="SearchChanges" xml:space="preserve">
-    <value>Search changes…</value>
-  </data>
   <data name="SearchCommands" xml:space="preserve">
     <value>Search commands…</value>
   </data>
@@ -2229,14 +1824,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
   </data>
-  <data name="SearchRepresentation" xml:space="preserve">
-    <value>Search representation</value>
-  </data>
   <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
     <value>Search results changed; run Find again.</value>
-  </data>
-  <data name="SearchTarget" xml:space="preserve">
-    <value>Search target</value>
   </data>
   <data name="SearchingLocalProcessing" xml:space="preserve">
     <value>Searching… · local processing</value>
@@ -2262,9 +1851,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelectARevisionParagraphInDesignOrPlaceThe" xml:space="preserve">
     <value>Select a revision paragraph in Design, or place the Code caret in an element.</value>
   </data>
-  <data name="SelectASearchTargetAndEnterText" xml:space="preserve">
-    <value>Select a search target and enter text.</value>
-  </data>
   <data name="SelectATextualBookResourceFirst" xml:space="preserve">
     <value>Select a textual book resource first.</value>
   </data>
@@ -2279,9 +1865,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
     <value>Select an EPUB source to change its editor or document presentation. PDF has its own page controls.</value>
-  </data>
-  <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
-    <value>Select an existing anchor to adjust or remove it. Selection retains all document positions.</value>
   </data>
   <data name="SelectAnHTMLXHTMLBookDocumentFirst" xml:space="preserve">
     <value>Select an HTML/XHTML book document first.</value>
@@ -2309,9 +1892,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectParagraph" xml:space="preserve">
     <value>Select paragraph</value>
-  </data>
-  <data name="SelectResourceSource" xml:space="preserve">
-    <value>Select resource source</value>
   </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Select text or navigate to a supported paragraph.</value>
@@ -2427,29 +2007,17 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Source2" xml:space="preserve">
     <value>{0} · {1} · source {2}:{3}</value>
   </data>
-  <data name="SourceAnalysisFailed" xml:space="preserve">
-    <value>Source folding/matching unavailable: {0}</value>
-  </data>
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · folding/matching unavailable</value>
   </data>
   <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
     <value>Source attributes are already formatted</value>
   </data>
-  <data name="SourceCleanHtmlMenu" xml:space="preserve">
-    <value>Preview Clean HTML…</value>
-  </data>
   <data name="SourceColumn" xml:space="preserve">
     <value>Source column</value>
   </data>
-  <data name="SourceColumnDividerHelp" xml:space="preserve">
-    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.</value>
-  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
-  </data>
-  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
-    <value>Complete XHTML…</value>
   </data>
   <data name="SourceCompletionTruncated" xml:space="preserve">
     <value> of {0}; type more to narrow</value>
@@ -2469,23 +2037,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceDiff" xml:space="preserve">
     <value>Source diff</value>
   </data>
-  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
-    <value>Current HTML document language…</value>
-  </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
   </data>
   <data name="SourceEditorIdentity" xml:space="preserve">
     <value>{0} source code · {1} · {2}</value>
   </data>
-  <data name="SourceElementLanguageMenu" xml:space="preserve">
-    <value>Element language…</value>
-  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
-  </data>
-  <data name="SourceFindMenu" xml:space="preserve">
-    <value>Find in current source…</value>
   </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Source folding is refreshing; retry shortly.</value>
@@ -2495,12 +2054,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
-  </data>
-  <data name="SourceFormatAttributesMenu" xml:space="preserve">
-    <value>Format source attributes</value>
-  </data>
-  <data name="SourceGoToLineMenu" xml:space="preserve">
-    <value>Go to line and column…</value>
   </data>
   <data name="SourceLine" xml:space="preserve">
     <value>Source line</value>
@@ -2518,14 +2071,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceMatch" xml:space="preserve">
     <value>{0} · {1} · source match {2}:{3}</value>
   </data>
-  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
-    <value>Go to matching CSS bracket</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
-  </data>
-  <data name="SourceOpenReferenceMenu" xml:space="preserve">
-    <value>Open local reference</value>
   </data>
   <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
     <value>Source or caret changed; paired source navigation was not applied.</value>
@@ -2542,9 +2089,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Source or target changed; reference navigation was not applied.</value>
   </data>
-  <data name="SourceOverviewDescription" xml:space="preserve">
-    <value>{0} · {1} · source overview · {2} lines · caret line {3}</value>
-  </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Source {2}:{3}</value>
   </data>
@@ -2557,12 +2101,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SourceRegionLimitSuffix" xml:space="preserve">
     <value> · folding/highlight region limit reached</value>
-  </data>
-  <data name="SourceRenameMenu" xml:space="preserve">
-    <value>Rename containing element…</value>
-  </data>
-  <data name="SourceReplaceMenu" xml:space="preserve">
-    <value>Replace in current source…</value>
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Selected element language…</value>
@@ -2581,15 +2119,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
-  </data>
-  <data name="SourceToggleFoldMenu" xml:space="preserve">
-    <value>Toggle current fold</value>
-  </data>
-  <data name="SourceUnwrapMenu" xml:space="preserve">
-    <value>Unwrap containing inline element</value>
-  </data>
-  <data name="SourceWrapMenu" xml:space="preserve">
-    <value>Wrap selection…</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
@@ -2623,12 +2152,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Styles</value>
-  </data>
-  <data name="SuggestionLabel" xml:space="preserve">
-    <value>Suggestion</value>
-  </data>
-  <data name="SuggestionsFilter" xml:space="preserve">
-    <value>Suggestions</value>
   </data>
   <data name="Sync" xml:space="preserve">
     <value>Sync</value>
@@ -2753,9 +2276,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SynchronizationOptions" xml:space="preserve">
     <value>Synchronization options</value>
   </data>
-  <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
-    <value> · syntax error at line {0}</value>
-  </data>
   <data name="System" xml:space="preserve">
     <value>System</value>
   </data>
@@ -2770,9 +2290,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TargetLanguageIsUnchanged" xml:space="preserve">
     <value>Target language is unchanged.</value>
-  </data>
-  <data name="Text" xml:space="preserve">
-    <value>Text</value>
   </data>
   <data name="TextContent" xml:space="preserve">
     <value>Text content</value>
@@ -2809,12 +2326,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
     <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
-  </data>
-  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
-    <value>The PDF display image cannot be allocated.</value>
-  </data>
-  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
-    <value>The PDF page image cannot be decoded.</value>
   </data>
   <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
     <value>The project was not fully saved. The document remains open.</value>
@@ -2880,18 +2391,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ThisSourceIsReadOnlyUseFindToInspect" xml:space="preserve">
     <value>This source is read-only. Use Find to inspect it; replacement requires writable revision XHTML.</value>
-  </data>
-  <data name="ChangeReviewedState" xml:space="preserve">
-    <value>Reviewed</value>
-  </data>
-  <data name="ChangePendingState" xml:space="preserve">
-    <value>Pending review</value>
-  </data>
-  <data name="FourPartDetail" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
-  <data name="ThreePartDetail" xml:space="preserve">
-    <value>{0} · {1} · {2}</value>
   </data>
   <data name="ThreeWayPDFComparison" xml:space="preserve">
     <value>Three-way PDF comparison</value>
@@ -2962,14 +2461,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>There is no replacement to undo in this view.</value>
   </data>
-  <data name="UndoReplacement" xml:space="preserve">
-    <value>Undo replacement</value>
-  </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Unhandled non-Exception object: {0}</value>
-  </data>
-  <data name="UnicodeNoAccentStrippingOrNormalization" xml:space="preserve">
-    <value>Unicode · no accent stripping or normalization</value>
   </data>
   <data name="Units" xml:space="preserve">
     <value>Units</value>
@@ -3013,83 +2506,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidateCommittedRevision" xml:space="preserve">
     <value>Validate EPUB</value>
   </data>
-  <data name="ValidationProfile" xml:space="preserve">
-    <value>Validation profile</value>
-  </data>
   <data name="ValidationProfileCommand" xml:space="preserve">
     <value>Profile</value>
   </data>
   <data name="EditValidationProfile" xml:space="preserve">
     <value>Edit validation profile…</value>
   </data>
-  <data name="ValidationProfileExplanation" xml:space="preserve">
-    <value>Validation and Export check the revision against this profile. Applying a change is recorded in this project and saved with it; one name per line.</value>
-  </data>
-  <data name="BlockExportOnValidationErrors" xml:space="preserve">
-    <value>Block export while validation reports errors</value>
-  </data>
-  <data name="AllowInlineStyleAttributes" xml:space="preserve">
-    <value>Allow inline style attributes</value>
-  </data>
-  <data name="AllowedElements" xml:space="preserve">
-    <value>Elements</value>
-  </data>
-  <data name="AllowedAttributes" xml:space="preserve">
-    <value>Attributes</value>
-  </data>
-  <data name="AllowedClasses" xml:space="preserve">
-    <value>Classes</value>
-  </data>
-  <data name="AllowedCssProperties" xml:space="preserve">
-    <value>CSS properties</value>
-  </data>
-  <data name="AllowedMetadata" xml:space="preserve">
-    <value>Metadata</value>
-  </data>
-  <data name="AllowedMetadataProperties" xml:space="preserve">
-    <value>Metadata properties</value>
-  </data>
-  <data name="ApplyValidationProfile" xml:space="preserve">
-    <value>Apply profile</value>
-  </data>
-  <data name="ProfileNameCannotContainWhitespace" xml:space="preserve">
-    <value>“{0}” in {1} contains whitespace; write one name per line.</value>
-  </data>
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Validation profile changed · validation and Export use it · save the project to keep it</value>
-  </data>
-  <data name="ValidationActivationHelp" xml:space="preserve">
-    <value>{0}. Activate to validate committed content and open Validation. Pending drafts are retained and are not included in this check.</value>
-  </data>
-  <data name="ValidationBookWideLocation" xml:space="preserve">
-    <value>{0} · book-wide finding</value>
-  </data>
-  <data name="FindingsColumnSeverity" xml:space="preserve">
-    <value>Severity</value>
-  </data>
-  <data name="FindingsColumnCategory" xml:space="preserve">
-    <value>Category</value>
-  </data>
-  <data name="FindingsColumnStatus" xml:space="preserve">
-    <value>Status</value>
-  </data>
-  <data name="FindingStatusCurrent" xml:space="preserve">
-    <value>Current</value>
-  </data>
-  <data name="FindingStatusStale" xml:space="preserve">
-    <value>Stale</value>
-  </data>
-  <data name="ValidationCommittedDetail" xml:space="preserve">
-    <value>{0} · project version {1} · {2} errors · {3} warnings</value>
-  </data>
-  <data name="ValidationCounts" xml:space="preserve">
-    <value>{0} errors · {1} warnings</value>
-  </data>
-  <data name="ValidationDraftSummary" xml:space="preserve">
-    <value>Drafts not validated · last committed check: {0}</value>
-  </data>
-  <data name="ValidationDraftsUnvalidated" xml:space="preserve">
-    <value>Drafts unvalidated</value>
   </data>
   <data name="ValidationExportBlocked" xml:space="preserve">
     <value>Export blocked by validation errors. Open Validation to review the committed revision.</value>
@@ -3097,62 +2521,20 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>Validation failed</value>
-  </data>
-  <data name="ValidationFailedDetail" xml:space="preserve">
-    <value>Validation failed · results unavailable · {0}</value>
-  </data>
   <data name="ValidationFailedError" xml:space="preserve">
     <value>Validation failed: {0}</value>
-  </data>
-  <data name="ValidationFailedSummary" xml:space="preserve">
-    <value>Validation failed · results unavailable</value>
-  </data>
-  <data name="ValidationInvalidDraftsSuffix" xml:space="preserve">
-    <value> · Drafts not validated ({0} pending, {1} invalid)</value>
   </data>
   <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
     <value>Validation JSON report exported · {0} · captured project version {1}{2}{3}</value>
   </data>
-  <data name="ValidationNoRevision" xml:space="preserve">
-    <value>Validation: no revision</value>
-  </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
-  </data>
-  <data name="ValidationPending" xml:space="preserve">
-    <value>Validation pending</value>
-  </data>
-  <data name="ValidationPendingDraftsSuffix" xml:space="preserve">
-    <value> · Drafts not validated ({0} pending)</value>
-  </data>
-  <data name="ValidationProblemCounts" xml:space="preserve">
-    <value>{0} errors · {1} warnings · {2} suggestions</value>
   </data>
   <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
     <value>Validation problem is stale; run Validation and select the current finding.</value>
   </data>
-  <data name="ValidationProblems" xml:space="preserve">
-    <value>Validation problems</value>
-  </data>
-  <data name="ValidationProblemsHelp" xml:space="preserve">
-    <value>Errors, warnings and suggestions from committed content. Press Enter or double-click to open the checked source. Pending drafts are retained.</value>
-  </data>
-  <data name="ValidationRule" xml:space="preserve">
-    <value>Rule: {0}</value>
-  </data>
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Validation source changed; run Validation before navigating this finding.</value>
-  </data>
-  <data name="ValidationStale" xml:space="preserve">
-    <value>Validation stale</value>
-  </data>
-  <data name="ValidationStaleSuffix" xml:space="preserve">
-    <value> · Stale results; run Validation</value>
-  </data>
-  <data name="ValidationStaleSummary" xml:space="preserve">
-    <value>Stale results · run Validation</value>
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validation: {0}</value>
@@ -3177,9 +2559,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ViewPreference" xml:space="preserve">
     <value>{0} view preference</value>
-  </data>
-  <data name="VisibleChangeCount" xml:space="preserve">
-    <value>{0} of {1} changes{2}</value>
   </data>
   <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
     <value>Wait for the current document or file operation.</value>
@@ -3223,15 +2602,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
     <value>Wait for the selected PDF page to render successfully.</value>
   </data>
-  <data name="WarningLabel" xml:space="preserve">
-    <value>Warning</value>
-  </data>
-  <data name="WarningsFilter" xml:space="preserve">
-    <value>Warnings</value>
-  </data>
-  <data name="WholeWord" xml:space="preserve">
-    <value>Whole word</value>
-  </data>
   <data name="Workspace" xml:space="preserve">
     <value>Workspace</value>
   </data>
@@ -3252,9 +2622,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Wrap source selection in an inline tag</value>
-  </data>
-  <data name="WritableSourceHeaderHelp" xml:space="preserve">
-    <value>Edits change the revision draft. Apply, Save and Export never overwrite the original source.</value>
   </data>
   <data name="WritableTabHelp" xml:space="preserve">
     <value>Editable. No unapplied draft.</value>
@@ -3328,9 +2695,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ImageUpdatedDraft" xml:space="preserve">
     <value>Image attributes updated in the active draft. Undo restores the previous markup.</value>
   </data>
-  <data name="EditImageHelp" xml:space="preserve">
-    <value>Select this image, then use Insert or edit image to change its source and accessible description.</value>
-  </data>
   <data name="TableUpdatedDraft" xml:space="preserve">
     <value>Table updated in the active draft. Undo restores its previous content and structure.</value>
   </data>
@@ -3351,9 +2715,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>The system clipboard is unavailable.</value>
-  </data>
-  <data name="PasteWithOptions" xml:space="preserve">
-    <value>Paste with options</value>
   </data>
   <data name="PastePlainText" xml:space="preserve">
     <value>Plain text</value>
@@ -3425,33 +2786,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ResourceReplaced" xml:space="preserve">
     <value>Replaced {0} with {1:N0} bytes; its path, references and manifest entry are unchanged. Undo restores the previous bytes.</value>
-  </data>
-  <data name="NoPreviewForThisResource" xml:space="preserve">
-    <value>No preview for this kind of resource.</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
-    <value>No preview: these bytes are not a readable image.</value>
-  </data>
-  <data name="ImagePixelSize" xml:space="preserve">
-    <value>{0} × {1} pixels</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
-    <value>No preview: these bytes are not a readable font.</value>
-  </data>
-  <data name="FontPreviewSample" xml:space="preserve">
-    <value>AaBbCc 0123 ČćĐđŠšŽž</value>
-  </data>
-  <data name="FontPreviewDetails" xml:space="preserve">
-    <value>{0} · weight {1} · width {2} · {3} · {4:N0} glyphs</value>
-  </data>
-  <data name="FontSlantUpright" xml:space="preserve">
-    <value>upright</value>
-  </data>
-  <data name="FontSlantItalic" xml:space="preserve">
-    <value>italic</value>
-  </data>
-  <data name="FontSlantOblique" xml:space="preserve">
-    <value>oblique</value>
   </data>
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Replace…</value>
@@ -3603,9 +2937,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Edit attributes of the selected element</value>
   </data>
-  <data name="SourceAttributesMenu" xml:space="preserve">
-    <value>Attributes…</value>
-  </data>
   <data name="AttributesContextChanged" xml:space="preserve">
     <value>The selection changed before the attributes were applied.</value>
   </data>
@@ -3696,60 +3027,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="OpenCssRule" xml:space="preserve">
     <value>Open the rule: {0}</value>
   </data>
-  <data name="ChangeParagraphDetail" xml:space="preserve">
-    <value>{0} · {1} ¶ {2}</value>
-  </data>
-  <data name="ChangeLineSuffix" xml:space="preserve">
-    <value> · line {0}</value>
-  </data>
-  <data name="ChangePageSuffix" xml:space="preserve">
-    <value> · page {0}</value>
-  </data>
-  <data name="SourceComparisonTitle" xml:space="preserve">
-    <value>Source comparison</value>
-  </data>
-  <data name="SourceComparisonFileEntry" xml:space="preserve">
-    <value>{0} · {1} changes</value>
-  </data>
-  <data name="SourceComparisonFileLabel" xml:space="preserve">
-    <value>Changed file</value>
-  </data>
-  <data name="SideBySide" xml:space="preserve">
-    <value>Side by side</value>
-  </data>
-  <data name="InlineView" xml:space="preserve">
-    <value>Inline</value>
-  </data>
-  <data name="SourceComparisonExplanation" xml:space="preserve">
-    <value>Compares the committed XHTML and CSS sources line by line, separately from the text comparison. Files pair by path, and documents with different names follow the reading order. Line numbers belong to each side.</value>
-  </data>
-  <data name="PreviousFile" xml:space="preserve">
-    <value>Previous file</value>
-  </data>
-  <data name="NextFile" xml:space="preserve">
-    <value>Next file</value>
-  </data>
-  <data name="SourceFileAdded" xml:space="preserve">
-    <value>{0} (only in the revision)</value>
-  </data>
-  <data name="SourceFileRemoved" xml:space="preserve">
-    <value>{0} (only in the Original)</value>
-  </data>
-  <data name="SourceFilePaired" xml:space="preserve">
-    <value>{0} → {1}</value>
-  </data>
-  <data name="RemovedLineMarker" xml:space="preserve">
-    <value>− </value>
-  </data>
-  <data name="AddedLineMarker" xml:space="preserve">
-    <value>+ </value>
-  </data>
-  <data name="SourceComparisonNoChanges" xml:space="preserve">
-    <value>This file has no changed lines.</value>
-  </data>
-  <data name="SourceComparisonChangePosition" xml:space="preserve">
-    <value>Change {0} of {1} · file {2} of {3}</value>
-  </data>
   <data name="CompareXhtmlAndCssSources" xml:space="preserve">
     <value>Compare XHTML and CSS sources</value>
   </data>
@@ -3774,107 +3051,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="MergeCommandWithDirection" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="ChangeOverviewHelp" xml:space="preserve">
-    <value>Top: Original. Bottom: Revision. Filled marks cover changed text; hollow marks are insertion or deletion anchors. Outlines connect the selected change. Diagonal marks are reviewed. Click a track to select the nearest visible change. Arrow keys move in comparison order; Home/End jump to the first/last change; Enter returns to the selected change. Dense marks may overlap; the keyboard visits every visible change. Pending drafts are excluded.</value>
-  </data>
-  <data name="ChangeOverviewAccessible" xml:space="preserve">
-    <value>Change overview. {0}</value>
-  </data>
-  <data name="ChangeOverviewEmpty" xml:space="preserve">
-    <value>No visible changes in the overview.</value>
-  </data>
-  <data name="ChangeOverviewChoose" xml:space="preserve">
-    <value>Choose a mark to locate a change.</value>
-  </data>
-  <data name="ChangeOverviewPosition" xml:space="preserve">
-    <value>{0} / {1} · {2}</value>
-  </data>
-  <data name="ChangeOverviewSelection" xml:space="preserve">
-    <value>Change {0} of {1}: {2}; {3}.
-Original: {4}
-Revision: {5}</value>
-  </data>
-  <data name="ChangeTypes" xml:space="preserve">
-    <value>Change types and evidence</value>
-  </data>
-  <data name="AllChangeTypes" xml:space="preserve">
-    <value>All types</value>
-  </data>
-  <data name="ChangeTypeFilter" xml:space="preserve">
-    <value>Change type</value>
-  </data>
-  <data name="ChangeAspectText" xml:space="preserve">
-    <value>Text</value>
-  </data>
-  <data name="ChangeAspectPunctuation" xml:space="preserve">
-    <value>Punctuation</value>
-  </data>
-  <data name="ChangeAspectMissingWords" xml:space="preserve">
-    <value>Possible missing words</value>
-  </data>
-  <data name="ChangeAspectParagraph" xml:space="preserve">
-    <value>Paragraph structure</value>
-  </data>
-  <data name="ChangeAspectStyle" xml:space="preserve">
-    <value>Style</value>
-  </data>
-  <data name="ChangeAspectSemantic" xml:space="preserve">
-    <value>Semantic structure</value>
-  </data>
-  <data name="ChangeEvidenceText" xml:space="preserve">
-    <value>Text differs. Its cause and correctness require review.</value>
-  </data>
-  <data name="ChangeEvidencePunctuation" xml:space="preserve">
-    <value>Only punctuation differs in this text hunk. This does not establish which version is correct.</value>
-  </data>
-  <data name="ChangeEvidenceWords" xml:space="preserve">
-    <value>Words occur on only one side. A possible omission is an automatic suggestion; an intentional addition or deletion is also possible.</value>
-  </data>
-  <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
-    <value>Bold, italic, superscript or subscript coverage differs in identical matched text.</value>
-  </data>
-  <data name="ChangeEvidenceStylesheet" xml:space="preserve">
-    <value>CSS source text differs. Its computed visual effect may be equivalent.</value>
-  </data>
-  <data name="ChangeEvidenceEmbeddedStyle" xml:space="preserve">
-    <value>Embedded CSS source differs in the same resource. Its computed visual effect may be equivalent.</value>
-  </data>
-  <data name="ChangeEvidenceBlockRole" xml:space="preserve">
-    <value>Matched text has different block tags. The semantic role changed; author intent still requires review.</value>
-  </data>
-  <data name="ChangeEvidenceSemantic" xml:space="preserve">
-    <value>The note or metadata audit found a difference. Automatic matching and its significance require review.</value>
-  </data>
-  <data name="ChangeTypeSuggestion" xml:space="preserve">
-    <value>Suggestion — review required</value>
-  </data>
-  <data name="ChangeTypeObserved" xml:space="preserve">
-    <value>Observed difference</value>
-  </data>
-  <data name="ChangeObservationDescription" xml:space="preserve">
-    <value>{0} · {1}
-{2}
-{3}</value>
-  </data>
-  <data name="ChangeTypesHelp" xml:space="preserve">
-    <value>Read-only overview of committed evidence. Possible missing words require review. Inline formatting and CSS source changes do not establish a visual error. Paragraph evidence ignores file boundaries. Text and structure follow the selected comparison scope; page, note and metadata findings are also included. Pending drafts are excluded.</value>
-  </data>
-  <data name="ChangeTypesSummary" xml:space="preserve">
-    <value>{0} observations · text scope: {1}</value>
-  </data>
-  <data name="NoComparisonObservations" xml:space="preserve">
-    <value>No observations in this type.</value>
-  </data>
-  <data name="ChangeObservationLocations" xml:space="preserve">
-    <value>Original: {0}
-Revision: {1}</value>
-  </data>
-  <data name="OpenOriginalSource" xml:space="preserve">
-    <value>Open Original source</value>
-  </data>
-  <data name="OpenRevisionSource" xml:space="preserve">
-    <value>Open Revision source</value>
-  </data>
   <data name="ChangeTypesUnavailable" xml:space="preserve">
     <value>Open an Original and Revision to inspect change types.</value>
   </data>
@@ -3889,12 +3065,6 @@ Revision: {1}</value>
   </data>
   <data name="AnalyzedResourcePosition" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="ChangeEvidenceStyleDeclarations" xml:space="preserve">
-    <value>Classes or inline style source declarations differ in matched text. Their computed visual effect may be equivalent.</value>
-  </data>
-  <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
-    <value>Semantic tags, language, roles or link targets differ in matched text. Their correspondence and significance require review.</value>
   </data>
   <data name="AcceptSelectedRevision" xml:space="preserve">
     <value>Accept Revision for the selected change</value>
@@ -3925,33 +3095,6 @@ Revision: {1}</value>
   </data>
   <data name="AcceptVisibleQueue" xml:space="preserve">
     <value>Accept visible Changes queue…</value>
-  </data>
-  <data name="ReviewBatchTitle" xml:space="preserve">
-    <value>Preview batch Revision decisions</value>
-  </data>
-  <data name="ReviewBatchFiles" xml:space="preserve">
-    <value>Files in this batch</value>
-  </data>
-  <data name="AcceptPreviewedRevisionChanges" xml:space="preserve">
-    <value>Accept these Revision decisions</value>
-  </data>
-  <data name="ReviewBatchSelectedFile" xml:space="preserve">
-    <value>Scope: visible hunks anchored in {0}. Revision is retained.</value>
-  </data>
-  <data name="ReviewBatchVisibleQueue" xml:space="preserve">
-    <value>Scope: the Changes queue matching the current filters, across the listed files.</value>
-  </data>
-  <data name="ReviewBatchCounts" xml:space="preserve">
-    <value>Visible hunks: {0}; new decisions: {1}; already reviewed: {2}; files: {3}; excluded hunks: {4}.</value>
-  </data>
-  <data name="ReviewBatchFile" xml:space="preserve">
-    <value>{0} · visible hunks: {1} · new decisions: {2}</value>
-  </data>
-  <data name="ReviewBatchHelp" xml:space="preserve">
-    <value>Only hunks in the listed files matching the current Changes filters are included. This scope is independent of the editor viewport. Accept retains Revision text and records decisions without copying source content. The whole batch has one committed Undo step; Undo restores only its decisions and preserves later decisions outside the batch.</value>
-  </data>
-  <data name="ReviewBatchDrafts" xml:space="preserve">
-    <value>Pending source drafts excluded: {0}. Undo follows the shared draft/Revision history policy.</value>
   </data>
   <data name="ReviewBatchFilters" xml:space="preserve">
     <value>Review filter: {0}; search: {1}; text scope: {2}.</value>
@@ -4010,12 +3153,6 @@ Revision: {1}</value>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
   </data>
-  <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
-    <value>Allow verified generated style classes</value>
-  </data>
-  <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
-    <value>Allow classes from unchanged BookProof-generated named and direct-formatting stylesheets. Their declarations must use the CSS properties allowed by this profile. A class prefix alone does not grant approval.</value>
-  </data>
   <data name="CommandFailedMessage" xml:space="preserve">
     <value>Could not complete {0}: {1}</value>
   </data>
@@ -4073,18 +3210,6 @@ Revision: {1}</value>
   <data name="SearchCategories" xml:space="preserve">
     <value>Search categories</value>
   </data>
-  <data name="SearchAll" xml:space="preserve">
-    <value>All</value>
-  </data>
-  <data name="SearchActions" xml:space="preserve">
-    <value>Actions</value>
-  </data>
-  <data name="BookStructure" xml:space="preserve">
-    <value>Book structure</value>
-  </data>
-  <data name="SearchFiles" xml:space="preserve">
-    <value>Files</value>
-  </data>
   <data name="SearchStructureDetail" xml:space="preserve">
     <value>{0} · {1} · line {2}</value>
   </data>
@@ -4108,60 +3233,6 @@ Revision: {1}</value>
   </data>
   <data name="PageBreaksHelp" xml:space="preserve">
     <value>Draws the book's own printed page markers (doc-pagebreak) with their page labels. BookProof never invents page breaks: a book without markers shows none.</value>
-  </data>
-  <data name="ChangeAspectPageBreak" xml:space="preserve">
-    <value>Printed page breaks</value>
-  </data>
-  <data name="ChangeEvidenceParagraphMerged" xml:space="preserve">
-    <value>Paragraphs were merged: matched text crosses an original paragraph break within one revision paragraph. A resource boundary alone is excluded.</value>
-  </data>
-  <data name="ChangeEvidenceParagraphSplit" xml:space="preserve">
-    <value>A paragraph was split: matched text crosses a revision paragraph break within one original paragraph. A resource boundary alone is excluded.</value>
-  </data>
-  <data name="ChangeEvidencePageBreakMissing" xml:space="preserve">
-    <value>A printed page break of the Original has no match in the Revision. Automatic matching requires review.</value>
-  </data>
-  <data name="ChangeEvidencePageBreakAdded" xml:space="preserve">
-    <value>The Revision has a printed page break without a match in the Original. Automatic matching requires review.</value>
-  </data>
-  <data name="ChangeEvidencePageBreakRelabeled" xml:space="preserve">
-    <value>A matched printed page break has a different page label.</value>
-  </data>
-  <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
-    <value>A matched printed page break stands in different text: the break moved.</value>
-  </data>
-  <data name="ChangeAspectFootnote" xml:space="preserve">
-    <value>Footnotes</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteMoved" xml:space="preserve">
-    <value>A footnote moved within its file or into another file; its pair is found by its text and reference, and any text change inside it is shown here. Automatic pairing requires review.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteMovedIntoText" xml:space="preserve">
-    <value>A footnote of the Original stands in the Revision's running text. Automatic pairing requires review.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteMovedOutOfText" xml:space="preserve">
-    <value>Running text of the Original is a footnote in the Revision. Automatic pairing requires review.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteRenumbered" xml:space="preserve">
-    <value>The reference to a paired footnote has a different number or label.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteReferenceMoved" xml:space="preserve">
-    <value>The reference to a paired footnote stands in different text.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteTextChanged" xml:space="preserve">
-    <value>The text of a paired footnote differs.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteMissing" xml:space="preserve">
-    <value>A footnote of the Original has no pair in the Revision's notes or running text. Automatic pairing requires review.</value>
-  </data>
-  <data name="ChangeEvidenceFootnoteAdded" xml:space="preserve">
-    <value>A footnote of the Revision has no pair in the Original's notes or running text. Automatic pairing requires review.</value>
-  </data>
-  <data name="OpenOriginalReference" xml:space="preserve">
-    <value>Open Original reference</value>
-  </data>
-  <data name="OpenRevisionReference" xml:space="preserve">
-    <value>Open Revision reference</value>
   </data>
   <data name="MacLaunchPermissionPrompt" xml:space="preserve">
     <value>macOS has quarantined this unsigned copy of BookProof. If you trust its source, allow only this copy to open? [y/N]</value>
@@ -4532,30 +3603,6 @@ Revision: {1}</value>
   <data name="RibbonProblemCategory" xml:space="preserve">
     <value>Category</value>
   </data>
-  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
-    <value>Links and IDs</value>
-  </data>
-  <data name="ValidationFamilyCss" xml:space="preserve">
-    <value>CSS</value>
-  </data>
-  <data name="ValidationFamilyNotes" xml:space="preserve">
-    <value>Notes</value>
-  </data>
-  <data name="ValidationFamilyPages" xml:space="preserve">
-    <value>Pages</value>
-  </data>
-  <data name="ValidationFamilyPackage" xml:space="preserve">
-    <value>Package</value>
-  </data>
-  <data name="ValidationFamilyMarkup" xml:space="preserve">
-    <value>Markup</value>
-  </data>
-  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
-    <value>Original audit</value>
-  </data>
-  <data name="ValidationFamilyOther" xml:space="preserve">
-    <value>Other</value>
-  </data>
   <data name="ValidationFamilyCount" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
@@ -4606,9 +3653,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonOcr" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="RibbonUnresolved" xml:space="preserve">
-    <value>Unresolved</value>
   </data>
   <data name="RibbonIssueFilter" xml:space="preserve">
     <value>Issue filter</value>
@@ -4720,9 +3764,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonDisplay" xml:space="preserve">
     <value>Display</value>
-  </data>
-  <data name="RibbonBookmarks" xml:space="preserve">
-    <value>Bookmarks</value>
   </data>
   <data name="RibbonSearchPanel" xml:space="preserve">
     <value>Search panel</value>
@@ -4877,9 +3918,6 @@ Revision: {1}</value>
   <data name="RibbonComparisonReviewReport" xml:space="preserve">
     <value>Comparison review report</value>
   </data>
-  <data name="RibbonProofingIssuesPanel" xml:space="preserve">
-    <value>Proofing issues panel</value>
-  </data>
   <data name="FeatureNotImplemented" xml:space="preserve">
     <value>Feature not implemented</value>
   </data>
@@ -4958,14 +3996,8 @@ Revision: {1}</value>
   <data name="ToolSelection" xml:space="preserve">
     <value>Selected text</value>
   </data>
-  <data name="ProofingSuggestionsEmpty" xml:space="preserve">
-    <value>No proofing suggestion selected</value>
-  </data>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Switch to Design or Split to show block boundaries.</value>
-  </data>
-  <data name="DirectFormattingRanges" xml:space="preserve">
-    <value>{0} direct formatting ranges</value>
   </data>
   <data name="DirectFormattingRequiresDesign" xml:space="preserve">
     <value>Switch to Design or Split to show direct formatting.</value>
@@ -5006,9 +4038,6 @@ Revision: {1}</value>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
   </data>
-  <data name="ReviewBatchWholeBook" xml:space="preserve">
-    <value>Whole-book review</value>
-  </data>
   <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
     <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
   </data>
@@ -5048,9 +4077,6 @@ Revision: {1}</value>
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Skipped headings without an ID: {1}</value>
   </data>
-  <data name="ChangeSkippedState" xml:space="preserve">
-    <value>Skipped</value>
-  </data>
   <data name="ChangeSkipped" xml:space="preserve">
     <value>Skipped change {0}; it stays unreviewed and the books are unchanged.</value>
   </data>
@@ -5059,15 +4085,6 @@ Revision: {1}</value>
   </data>
   <data name="ChangeMarkedUnresolved" xml:space="preserve">
     <value>Change {0} is unresolved again; the books keep every edit.</value>
-  </data>
-  <data name="SkippedChangesFilter" xml:space="preserve">
-    <value>Skipped</value>
-  </data>
-  <data name="RestoredChangesFilter" xml:space="preserve">
-    <value>Restored</value>
-  </data>
-  <data name="RestoredChangesCount" xml:space="preserve">
-    <value>{0} restored to the original text; they no longer differ</value>
   </data>
   <data name="RemoveSourceTitle" xml:space="preserve">
     <value>Remove {0} from the project?</value>
@@ -5101,9 +4118,6 @@ Revision: {1}</value>
   </data>
   <data name="DiffGranularityCharacters" xml:space="preserve">
     <value>characters</value>
-  </data>
-  <data name="ReviewBatchSelectedChanges" xml:space="preserve">
-    <value>Scope: only the changes selected in the Changes list that the current filters show.</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>
@@ -5189,9 +4203,6 @@ Revision: {1}</value>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Language applied to the selected range.</value>
   </data>
-  <data name="ProofingQueueRequiresCheck" xml:space="preserve">
-    <value>Run Check to populate the proofing issues for the current revision.</value>
-  </data>
   <data name="ProofingFilterEmpty" xml:space="preserve">
     <value>No proofing findings match this filter.</value>
   </data>
@@ -5200,27 +4211,6 @@ Revision: {1}</value>
   </data>
   <data name="ProofingFindingResolved" xml:space="preserve">
     <value>This finding is already accepted or ignored.</value>
-  </data>
-  <data name="ProofingFindingRow" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ProofingFindingLocation" xml:space="preserve">
-    <value>{0} · character {1}</value>
-  </data>
-  <data name="ProofingStatusAccepted" xml:space="preserve">
-    <value>Accepted</value>
-  </data>
-  <data name="ProofingStatusIgnored" xml:space="preserve">
-    <value>Ignored</value>
-  </data>
-  <data name="ProofingSuggestionChoices" xml:space="preserve">
-    <value>Suggestions</value>
-  </data>
-  <data name="ProofingSuggestionChoicesHelp" xml:space="preserve">
-    <value>Choose the replacement to apply to the selected finding and to the findings that match it.</value>
-  </data>
-  <data name="ProofingNoReferenceBasis" xml:space="preserve">
-    <value>{0} · single-book proofing against dictionaries and rules; no reference book is needed.</value>
   </data>
   <data name="ProofingReadOnlyPane" xml:space="preserve">
     <value>The original and the PDF are read-only. Go to the finding in the revision to correct or ignore it.</value>
@@ -5264,9 +4254,6 @@ Revision: {1}</value>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>This range follows inherited proofing again.</value>
   </data>
-  <data name="NoProofingReplacement" xml:space="preserve">
-    <value>This finding has no automatic replacement.</value>
-  </data>
   <data name="ProofingReplacementsApplied" xml:space="preserve">
     <value>Applied proofing replacements: {0}.</value>
   </data>
@@ -5278,11 +4265,6 @@ Revision: {1}</value>
   </data>
   <data name="LiveProofingWaiting" xml:space="preserve">
     <value>Waiting for valid revision text to check.</value>
-  </data>
-  <data name="ProofingIssueDetails" xml:space="preserve">
-    <value>{0} · {1} · Language {2}
-{3}
-Suggestion: {4}</value>
   </data>
   <data name="PersonalDictionaryChanged" xml:space="preserve">
     <value>The personal dictionary changed. Reopen it before saving edits.</value>
@@ -5298,9 +4280,6 @@ Suggestion: {4}</value>
   </data>
   <data name="ProofingDictionaryExportFailed" xml:space="preserve">
     <value>Dictionary export failed.</value>
-  </data>
-  <data name="ProofingDictionaryPanelHeading" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="RibbonAddBookmark" xml:space="preserve">
     <value>Add bookmark</value>
@@ -5367,9 +4346,6 @@ Suggestion: {4}</value>
   </data>
   <data name="UniformTypographyHelp" xml:space="preserve">
     <value>Use the same font, zoom and column width in both Design panes. Dotted margins mark unpaired content. Spaces align the next reliable match. Book styles and the PDF keep their own settings.</value>
-  </data>
-  <data name="CompareAlignmentHelp" xml:space="preserve">
-    <value>Vertical dotted lines mark unpaired content. Horizontal dotted lines mark space added to align matching text.</value>
   </data>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Open Compare to use uniform typography in both Design panes.</value>
@@ -5463,9 +4439,6 @@ Suggestion: {4}</value>
   </data>
   <data name="OriginalOcrSourceHeader" xml:space="preserve">
     <value>ORIGINAL OCR</value>
-  </data>
-  <data name="SourceFileAndResource" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Swap text panes</value>
@@ -5788,9 +4761,6 @@ Suggestion: {4}</value>
   <data name="BookmarkRenamed" xml:space="preserve">
     <value>Bookmark renamed: {0}</value>
   </data>
-  <data name="FilterBookmarks" xml:space="preserve">
-    <value>Filter bookmarks</value>
-  </data>
   <data name="BookmarkListDetail" xml:space="preserve">
     <value>{0} — {1} · {2}</value>
   </data>
@@ -6013,59 +4983,8 @@ Suggestion: {4}</value>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Completion is offered on request only.</value>
   </data>
-  <data name="RibbonAccessibilityAudit" xml:space="preserve">
-    <value>Accessibility audit</value>
-  </data>
-  <data name="AccessibilityAuditSummary" xml:space="preserve">
-    <value>Accessibility audit: {0} error(s), {1} warning(s).</value>
-  </data>
-  <data name="NoAccessibilityFindings" xml:space="preserve">
-    <value>No accessibility findings in the book's XHTML.</value>
-  </data>
-  <data name="AccessibilityAuditLimits" xml:space="preserve">
-    <value>Findings name what is missing and where; no description is invented. Color contrast is not checked.</value>
-  </data>
-  <data name="AccessibilityFindingLine" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
-  <data name="AccessibilityError" xml:space="preserve">
-    <value>Error</value>
-  </data>
-  <data name="AccessibilityWarning" xml:space="preserve">
-    <value>Warning</value>
-  </data>
-  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
-    <value>The package declares no book language</value>
-  </data>
-  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
-    <value>The document declares no language</value>
-  </data>
-  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
-    <value>Image without alternative text</value>
-  </data>
-  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
-    <value>SVG without a title or label</value>
-  </data>
-  <data name="AccessibilityEmptyHeading" xml:space="preserve">
-    <value>Empty heading</value>
-  </data>
-  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
-    <value>Heading skips a level</value>
-  </data>
-  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
-    <value>Repeated heading at the same level</value>
-  </data>
-  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
-    <value>Link without text</value>
-  </data>
-  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
-    <value>Table without header cells</value>
-  </data>
   <data name="AccessibilityFindingsStale" xml:space="preserve">
     <value>The book changed after the audit; run it again.</value>
-  </data>
-  <data name="SourceFindingTooltip" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
@@ -7938,18 +6857,6 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintSettingsUnsupportedField" xml:space="preserve">
     <value>{0}: not supported, kept unchanged</value>
-  </data>
-  <data name="FilterProofingIssues" xml:space="preserve">
-    <value>Filter findings</value>
-  </data>
-  <data name="FilterProofingIssuesHelp" xml:space="preserve">
-    <value>Shows only the findings whose text, evidence, file or suggestion contains this text; previous and next follow the filtered list.</value>
-  </data>
-  <data name="ProofingIssueLine" xml:space="preserve">
-    <value>line {0}, column {1}</value>
-  </data>
-  <data name="ProofingIssueContext" xml:space="preserve">
-    <value>…{0}[{1}]{2}…</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>

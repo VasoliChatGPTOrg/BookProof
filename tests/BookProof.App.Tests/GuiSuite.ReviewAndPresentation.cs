@@ -4,6 +4,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -57,11 +58,11 @@ internal sealed partial class GuiSuite
             var before = studio.Session.Project.Before!.GetDocumentSource( "original.html" );
             var after = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var pending = ReviewStateOfSelectedChange( studio );
-            Check( pending.State == UiText.ChangePendingState && !pending.Icon && pending.Name!.Contains( UiText.ChangePendingState ), "A pending change shows its state only by color" );
+            Check( pending.State == ReviewText.ChangePendingState && !pending.Icon && pending.Name!.Contains( ReviewText.ChangePendingState ), "A pending change shows its state only by color" );
             Execute( studio, "reviewed" );
             Check( studio.Session.Project.Reviewed.Contains( selected.Fingerprint ) );
             var marked = ReviewStateOfSelectedChange( studio );
-            Check( marked.State == UiText.ChangeReviewedState && marked.Icon && marked.Name!.Contains( UiText.ChangeReviewedState ), "A reviewed change lost its text and icon" );
+            Check( marked.State == ReviewText.ChangeReviewedState && marked.Icon && marked.Name!.Contains( ReviewText.ChangeReviewedState ), "A reviewed change lost its text and icon" );
             Check( Find<TextBlock>( studio, "StudioReviewProgressLabel" ).Text == $"1 of {allCount} reviewed" );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Findings.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -20,7 +22,7 @@ public sealed partial class StudioWindow
         };
         monitor.Failed += error =>
         {
-            if ( OperationFailure( error, UiText.Review, UiText.DraftAnalysisFailed ) is { } failure )
+            if ( OperationFailure( error, UiText.Review, FindingsText.DraftAnalysisFailed ) is { } failure )
             {
                 GlobalStatus.Text = failure;
             }

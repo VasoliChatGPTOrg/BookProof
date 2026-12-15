@@ -119,6 +119,7 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
         await FindSessions( available.GetRequiredService<IServiceScopeFactory>() );
         await CommandBindings( available.GetRequiredService<IServiceScopeFactory>() );
         await ProviderChecks();
+        await SummaryChecks();
         return Complete();
     }
 }

@@ -1,4 +1,4 @@
-<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:Vipl.BookProof.App.Documents" xmlns:editing="clr-namespace:Vipl.BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -455,29 +455,6 @@
     <Setter Property="Padding" Value="9,4" />
     <Setter Property="FontSize" Value="12" />
   </Style>
-  <Style Selector="documents|DocumentFlowPanel">
-    <Setter Property="Paper" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <Style Selector="documents|DocumentRuler">
-    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
-    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="Surface" Value="{DynamicResource Studio.Source}" />
-  </Style>
-  <Style Selector="editing|SourceOverview">
-    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
-    <Setter Property="Density" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
-    <Setter Property="Accent" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="Error" Value="{DynamicResource Studio.Danger}" />
-  </Style>
-  <Style Selector="editing|SourceOverview:pointerover, editing|SourceOverview:focus-visible">
-    <Setter Property="Density" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="editing|SourceOverview:disabled">
-    <Setter Property="Density" Value="{DynamicResource Studio.Disabled}" />
-    <Setter Property="Accent" Value="{DynamicResource Studio.Disabled}" />
-  </Style>
   <Style Selector="edit|TextEditor:disabled">
     <Setter Property="Opacity" Value="0.55" />
   </Style>
@@ -654,9 +631,6 @@
   <Style Selector="Window.studio ScrollViewer.studio-print-preview-viewport">
     <Setter Property="Background" Value="{DynamicResource Studio.Border}" />
   </Style>
-  <Style Selector="Window.studio Border.studio-pdf-continuous-page">
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
   <Style Selector="Window.studio Button.studio-pdf-icon-command.selected">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
   </Style>
@@ -825,23 +799,6 @@
   <Style Selector="Window.studio TreeView">
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
   </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem">
-    <Setter Property="Margin" Value="4,2" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Border Name="ChangeCard" Padding="6,0" BorderThickness="3,0,0,0" BorderBrush="Transparent" CornerRadius="4" Background="Transparent">
-          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" />
-        </Border>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard">
-    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
-    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
-  </Style>
   <!-- Selected rows and pressed buttons use the Studio selection surface, where text keeps 4.5:1 and semantic icons 3:1 in every theme. -->
   <Style Selector="Window.studio ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
@@ -865,34 +822,5 @@
     <Setter Property="Background" Value="{DynamicResource Studio.Surface}" />
     <Setter Property="Foreground" Value="{DynamicResource Studio.Foreground}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source-removed">
-    <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source-removed TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source-added">
-    <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
-  </Style>
-  <Style Selector="Window.studio Border.studio-source-added TextBlock">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
-  </Style>
-  <Style Selector="Window.studio TextBlock.studio-source-line-number">
-    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <Style Selector="overview|ChangeOverview">
-    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
-    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Diff.DeleteText}" />
-    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Diff.InsertText}" />
-    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
-  </Style>
-  <Style Selector="overview|ChangeOverview:focus-visible">
-    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="overview|ChangeOverview:disabled">
-    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Disabled}" />
-    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Disabled}" />
-    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Disabled}" />
   </Style>
 </Styles>

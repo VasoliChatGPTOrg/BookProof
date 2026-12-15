@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -23,7 +25,7 @@ public sealed partial class StudioWindow
     {
         FindingRefusal.ReadOnly => UiText.ProofingReadOnlyPane,
         FindingRefusal.Resolved => UiText.ProofingFindingResolved,
-        FindingRefusal.NotCorrectable => UiText.NoProofingReplacement,
-        _ => UiText.ProofingQueueRequiresCheck
+        FindingRefusal.NotCorrectable => ProofingText.NoProofingReplacement,
+        _ => ProofingText.ProofingQueueRequiresCheck
     };
 }

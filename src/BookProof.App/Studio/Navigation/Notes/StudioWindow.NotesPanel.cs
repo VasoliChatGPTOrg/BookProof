@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
         _notesFilter.ItemsSource = new ViewChoice<NotesFilter>[]
         {
             new( NotesFilter.All, UiText.AllNotes ),
-            new( NotesFilter.Footnotes, UiText.Footnotes ),
+            new( NotesFilter.Footnotes, ControlsText.Footnotes ),
             new( NotesFilter.Endnotes, UiText.RibbonEndnotes ),
             new( NotesFilter.Problems, UiText.NotesWithProblems )
         };

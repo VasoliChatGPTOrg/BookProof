@@ -80,7 +80,7 @@ public sealed partial class StudioWindow
         if ( !work.IsCurrent || !ReferenceEquals( queue, CurrentProofingQueue ) || ProofingCorrectionPaneUnavailable() is not null ||
             ( startedFrom is not null && _activeProofingIssue != startedFrom ) || batch?.StillListed( VisibleProofingIssues() ) == false )
         {
-            GlobalStatus.Text = UiText.ProofingQueueRequiresCheck;
+            GlobalStatus.Text = ProofingText.ProofingQueueRequiresCheck;
             return;
         }
         await ApplyProofingReplacementsAsync( queue, findings, work.Token );

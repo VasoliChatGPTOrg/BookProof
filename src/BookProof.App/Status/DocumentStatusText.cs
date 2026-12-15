@@ -9,23 +9,13 @@ internal static class DocumentStatusText
     internal static string Book( BookSide side, string path, SourceBuffer? buffer, EditorView editor, BookViewScope scope )
     {
         var text = UiText.Format( UiText.BookDocumentStatus,
-            side == BookSide.Original ? UiText.Original : UiText.Revision,
+            side == BookSide.Original ? ControlsText.Original : ControlsText.Revision,
             path,
-            EditState( side == BookSide.Original || buffer?.ReadOnly == true, buffer?.Modified == true, buffer?.Error is not null ),
+            DocumentEditState.Caption( side == BookSide.Original || buffer?.ReadOnly == true, buffer?.Modified == true, buffer?.Error is not null ),
             EditorName( editor ),
             scope == BookViewScope.CurrentHtml ? ControlsText.CurrentHtml : UiText.EntireEpub );
         return buffer?.Error is { } error ? UiText.Format( UiText.DocumentStatusWithError, text, error ) : text;
     }
-
-    internal static string EditState( bool readOnly, bool modified, bool invalid ) => ( readOnly, modified, invalid ) switch
-    {
-        ( true, _, true ) => UiText.ReadOnlyInvalidSource,
-        ( false, true, true ) => UiText.InvalidDraft,
-        ( false, false, true ) => UiText.InvalidSource,
-        ( _, true, false ) => UiText.Draft,
-        ( true, false, false ) => UiText.ReadOnly,
-        _ => UiText.Editable
-    };
 
     private static string EditorName( EditorView editor ) => editor switch
     {
@@ -68,6 +58,6 @@ internal static class DocumentStatusText
         var extension = Path.GetExtension( path ).TrimStart( '.' ).ToUpperInvariant();
         if ( extension.Length != 0 )
             return extension;
-        return book.GetResource( path ).Group == ResourceGroup.Styles ? UiText.Css : UiText.Text;
+        return book.GetResource( path ).Group == ResourceGroup.Styles ? UiText.Css : ControlsText.Text;
     }
 }

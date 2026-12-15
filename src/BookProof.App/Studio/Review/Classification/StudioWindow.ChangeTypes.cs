@@ -1,3 +1,5 @@
+using Vipl.BookProof.Review.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -22,7 +24,7 @@ public sealed partial class StudioWindow
 
             return;
         }
-        GlobalStatus.Text = UiText.Format( UiText.ChangeTypesSummary, report.Observations.Length, ContentScopeLabel( report.Options.Scope ) );
+        GlobalStatus.Text = UiText.Format( ReviewText.ChangeTypesSummary, report.Observations.Length, ContentScopeLabel( report.Options.Scope ) );
         var source = await Dialogs.ComparisonDetailsAsync( this, report );
         if ( source is null || !Current() )
             return;

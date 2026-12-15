@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.PdfEvidence.Tests;
 
-internal sealed class PdfEvidenceSuite : BookFixtureSuite
+internal sealed partial class PdfEvidenceSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
@@ -140,6 +140,7 @@ internal sealed class PdfEvidenceSuite : BookFixtureSuite
             Check( scan.Events.Count == 0 && !scan.Session.Project.PdfContent.IsDefault );
             Check( await scan.Router.ExecuteAsync( "pdf-next" ) == "sr OpenAnOriginalPDFFirst" );
         } );
+        await DisplayChecks();
         return Complete();
     }
 

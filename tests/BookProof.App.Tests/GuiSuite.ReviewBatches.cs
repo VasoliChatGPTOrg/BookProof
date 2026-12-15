@@ -1,4 +1,5 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Review.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -123,12 +124,12 @@ internal sealed partial class GuiSuite
                     var studio = OpenComparison( original, revision );
                     var comparison = ComparisonEngine.Compare( original, revision, studio.Session.Project.Options );
                     var preview = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
-                    var dialog = Track( new ReviewBatchDialog( new( preview, UiText.AllChangesFilter, 0 ) )
+                    var dialog = Track( new DialogViewWindow( new ReviewBatchDialog( new( preview, ReviewText.AllChangesFilter, 0 ) ) )
                     {
                         Width = 680
                     } );
                     var result = dialog.ShowDialog<bool?>( studio );
-                    Check( Find<TextBlock>( dialog, "ReviewBatchCounts" ).Text == UiText.Format( UiText.ReviewBatchCounts, 2, 2, 0, 2, 0 ), "The native counts did not follow the interface language" );
+                    Check( Find<TextBlock>( dialog, "ReviewBatchCounts" ).Text == UiText.Format( ReviewText.ReviewBatchCounts, 2, 2, 0, 2, 0 ), "The native counts did not follow the interface language" );
                     Check( Find<ListBox>( dialog, "ReviewBatchFiles" ).ItemCount == 2, "The preview omitted a file" );
                     var ( actions, buttons ) = ShellActions( dialog );
                     Check( actions.HorizontalAlignment == HorizontalAlignment.Right && buttons[ ^ 1 ].Name == "ReviewBatchAccept" && buttons[ ^ 2 ].IsCancel,
@@ -151,7 +152,7 @@ internal sealed partial class GuiSuite
                     }
 
                     var reviewed = studio.Session.PreviewAcceptBatch( comparison, comparison.Changes, ReviewBatchScope.VisibleQueue );
-                    var disabled = Track( new ReviewBatchDialog( new( reviewed, UiText.AllChangesFilter, 0 ) ) );
+                    var disabled = TrackView( new ReviewBatchDialog( new( reviewed, ReviewText.AllChangesFilter, 0 ) ) );
                     var closed = disabled.ShowDialog<bool?>( studio );
                     Check( !Find<Button>( disabled, "ReviewBatchAccept" ).IsEnabled, "An already reviewed batch offered another transaction" );
                     disabled.Close( null );

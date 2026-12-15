@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Vipl.BookProof.App.Shell.Geometry;
 
 namespace Vipl.BookProof.App.Workspace;
 

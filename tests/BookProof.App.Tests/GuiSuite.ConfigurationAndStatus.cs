@@ -308,7 +308,7 @@ internal sealed partial class GuiSuite
             };
             foreach ( var ( readOnly, modified, invalid, expected ) in cases )
             {
-                Check( DocumentStatusText.EditState( readOnly, modified, invalid ) == expected );
+                Check( DocumentEditState.Caption( readOnly, modified, invalid ) == expected );
             }
             var buffer = new SourceBuffer( BookSide.Revision, "chapter.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><body/></html>", false );
             buffer.Update( "<html" );

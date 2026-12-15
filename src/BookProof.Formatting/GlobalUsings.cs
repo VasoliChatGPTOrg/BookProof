@@ -5,6 +5,7 @@ global using Avalonia.Media;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Core.Markup;
+global using Vipl.BookProof.DocumentSurfaces;
 global using Vipl.BookProof.Formatting.Localization;
 global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Dialogs;

@@ -1,7 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.App.Shell.Geometry;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;

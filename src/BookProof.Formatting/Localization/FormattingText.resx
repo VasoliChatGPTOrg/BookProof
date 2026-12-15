@@ -123,9 +123,6 @@
   <data name="BookDesignName" xml:space="preserve">
     <value>Design name</value>
   </data>
-  <data name="BookFontChoice" xml:space="preserve">
-    <value>{0} — in this book</value>
-  </data>
   <data name="BookPaletteBurgundy" xml:space="preserve">
     <value>Burgundy</value>
   </data>
@@ -282,9 +279,6 @@
   <data name="GalleryHoverHint" xml:space="preserve">
     <value>Hover to preview · Click to apply</value>
   </data>
-  <data name="GenericFontChoice" xml:space="preserve">
-    <value>{0} — generic CSS family</value>
-  </data>
   <data name="GuillemetQuotes" xml:space="preserve">
     <value>Guillemets</value>
   </data>
@@ -359,9 +353,6 @@ Class: {2}</value>
   </data>
   <data name="ManageStyles" xml:space="preserve">
     <value>Manage styles</value>
-  </data>
-  <data name="MissingFontChoice" xml:space="preserve">
-    <value>{0} — not installed</value>
   </data>
   <data name="MixedFormattingValues" xml:space="preserve">
     <value>Mixed</value>

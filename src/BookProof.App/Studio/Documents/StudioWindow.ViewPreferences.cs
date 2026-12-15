@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App;
 

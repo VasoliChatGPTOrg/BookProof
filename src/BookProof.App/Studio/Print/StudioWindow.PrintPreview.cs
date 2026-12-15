@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
         }
 
         QueuePrintPreview();
-        return SourcePane( SourcePaneKind.Pdf, UiText.PrintPreviewCaption, PrintSettings.Profile.Name, panel, role: UiText.ReadOnly );
+        return SourcePane( SourcePaneKind.Pdf, UiText.PrintPreviewCaption, PrintSettings.Profile.Name, panel, role: ControlsText.ReadOnly );
     }
 
     /// <summary>

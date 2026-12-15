@@ -1,6 +1,8 @@
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Navigation;
+using Vipl.BookProof.Navigation.Localization;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -67,7 +69,7 @@ public sealed partial class StudioWindow
     {
         _findContext = null;
         _findAppliedChangeQuery = null;
-        _findPanel.ShowResults( [], UiText.SelectASearchTargetAndEnterText );
+        _findPanel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
         if ( ActiveFind is { } find )
         {
             find.UndoChanged += UpdateReplacementUndo;
@@ -108,7 +110,7 @@ public sealed partial class StudioWindow
             ct.ThrowIfCancellationRequested();
             if ( request.Scope != FindScope.Changes )
                 return await _search.FindAsync( Session, request, ct );
-            if ( SearchSnapshot.ForChanges( Session, _analysis, UiText.Changes ) is not { } snapshot )
+            if ( SearchSnapshot.ForChanges( Session, _analysis, ControlsText.Changes ) is not { } snapshot )
             {
                 _findPanel.ShowResults( [], LiveComparison is null ? UiText.FindChangesNeedComparison : UiText.SearchResultsChangedRunFindAgain );
                 return null;
@@ -122,7 +124,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            var failure = OperationFailure( ex, UiText.Find, UiText.SearchFailed );
+            var failure = OperationFailure( ex, NavigationText.Find, UiText.SearchFailed );
             if ( !ct.IsCancellationRequested && !_closed && failure is not null )
             {
                 _findPanel.ShowResults( [], failure );
@@ -146,7 +148,7 @@ public sealed partial class StudioWindow
     {
         if ( request.Scope == FindScope.Changes )
         {
-            var changes = FindResults.ChangeRows( _navigation.Changes.Results.Items.OfType<TextChange>(), Session.Project.Options.Scope );
+            var changes = FindResults.Rows( _navigation.Changes.Results.Items.OfType<TextChange>(), change => ChangeDescriptions.SearchLabel( change, Session.Project.Options.Scope ) );
             var filter = _navigation.Changes.Filter.SelectedItem;
             _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
             return;
@@ -364,12 +366,12 @@ public sealed partial class StudioWindow
     {
         var target = _findPanel.Scope switch
         {
-            FindScope.Changes => UiText.Changes,
+            FindScope.Changes => ControlsText.Changes,
             FindScope.Revision => UiText.RevisionEpubTarget,
             _ => UiText.Format( UiText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? UiText.NoBookSelected )
         };
         var changes = _findPanel.Scope == FindScope.Changes;
         var representation = changes ? UiText.FindChangeExcerptRepresentation : _findPanel.Rendered ? UiText.FindRenderedRepresentation : UiText.FindRawRepresentation;
-        return UiText.Format( UiText.FindEnterTextStatus, target, representation, changes ? UiText.IgnoreCase : FindPanel.DescribeSettings( _findPanel.Settings ) );
+        return UiText.Format( UiText.FindEnterTextStatus, target, representation, changes ? NavigationText.IgnoreCase : FindPanel.DescribeSettings( _findPanel.Settings ) );
     }
 }

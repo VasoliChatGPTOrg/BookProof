@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Review.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -41,7 +42,7 @@ public sealed partial class StudioWindow
         }
         if ( State.Mode == WorkMode.Compare && LiveComparison is not null )
         {
-            text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.ReviewedCount, Session.Project.Reviewed.Count ) );
+            text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( ReviewText.ReviewedCount, Session.Project.Reviewed.Count ) );
         }
         DocumentStatus.Text = text;
         Describe( DocumentStatus, text );

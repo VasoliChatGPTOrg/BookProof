@@ -1,0 +1,10 @@
+using Avalonia.Markup.Xaml;
+using Avalonia.Styling;
+
+namespace Vipl.BookProof.Navigation.Themes;
+
+/// <summary>Geometry and styles of the Find panel.</summary>
+public sealed class NavigationLayout : Styles
+{
+    public NavigationLayout() => AvaloniaXamlLoader.Load( this );
+}

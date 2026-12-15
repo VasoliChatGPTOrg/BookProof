@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
+    <value>Active source. </value>
+  </data>
+  <data name="BookSourceIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="CompareAlignmentHelp" xml:space="preserve">
+    <value>Vertical dotted lines mark unpaired content. Horizontal dotted lines mark space added to align matching text.</value>
+  </data>
+  <data name="DesignBookImage" xml:space="preserve">
+    <value>Book image</value>
+  </data>
+  <data name="DesignImageOpenInCode" xml:space="preserve">
+    <value>See the image reference for {0} in Code.</value>
+  </data>
+  <data name="DesignMediaOpenInCode" xml:space="preserve">
+    <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
+  </data>
+  <data name="DirectFormattingRanges" xml:space="preserve">
+    <value>{0} direct formatting ranges</value>
+  </data>
+  <data name="DocumentRulerName" xml:space="preserve">
+    <value>Document view ruler in CSS pixels</value>
+  </data>
+  <data name="DraftHelpPrefix" xml:space="preserve">
+    <value>Unapplied draft. </value>
+  </data>
+  <data name="EditDesignParagraphHelp" xml:space="preserve">
+    <value>Click where you want to type, or press F2 to edit the selected text.</value>
+  </data>
+  <data name="EditImageHelp" xml:space="preserve">
+    <value>Select this image, then use Insert or edit image to change its source and accessible description.</value>
+  </data>
+  <data name="FontPreviewDetails" xml:space="preserve">
+    <value>{0} · weight {1} · width {2} · {3} · {4:N0} glyphs</value>
+  </data>
+  <data name="FontPreviewSample" xml:space="preserve">
+    <value>AaBbCc 0123 ČćĐđŠšŽž</value>
+  </data>
+  <data name="FontSlantOblique" xml:space="preserve">
+    <value>oblique</value>
+  </data>
+  <data name="FontSlantUpright" xml:space="preserve">
+    <value>upright</value>
+  </data>
+  <data name="ImagePixelSize" xml:space="preserve">
+    <value>{0} × {1} pixels</value>
+  </data>
+  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
+    <value>Invalid unapplied draft. </value>
+  </data>
+  <data name="NoPreviewForThisResource" xml:space="preserve">
+    <value>No preview for this kind of resource.</value>
+  </data>
+  <data name="OpenElementInCode" xml:space="preserve">
+    <value>Open in Code</value>
+  </data>
+  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
+    <value>Select and copy text. This source cannot be changed.</value>
+  </data>
+  <data name="ResizeAndSourceColumns" xml:space="preserve">
+    <value>Resize {0} and {1} source columns</value>
+  </data>
+  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
+    <value>Resize Code and Design panes</value>
+  </data>
+  <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
+    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.</value>
+  </data>
+  <data name="ResizeStackedPanesHelp" xml:space="preserve">
+    <value>Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.</value>
+  </data>
+  <data name="SourceColumnDividerHelp" xml:space="preserve">
+    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.</value>
+  </data>
+  <data name="SourceFileAndResource" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
+    <value>No preview: these bytes are not a readable font.</value>
+  </data>
+  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
+    <value>No preview: these bytes are not a readable image.</value>
+  </data>
+  <data name="WritableSourceHeaderHelp" xml:space="preserve">
+    <value>Edits change the revision draft. Apply, Save and Export never overwrite the original source.</value>
+  </data>
+  <data name="InvalidDraft" xml:space="preserve">
+    <value>Invalid draft</value>
+  </data>
+  <data name="InvalidSource" xml:space="preserve">
+    <value>Invalid source</value>
+  </data>
+  <data name="ReadOnlyInvalidSource" xml:space="preserve">
+    <value>Read-only · Invalid source</value>
+  </data>
+  <data name="BookFontChoice" xml:space="preserve">
+    <value>{0} — in this book</value>
+  </data>
+  <data name="GenericFontChoice" xml:space="preserve">
+    <value>{0} — generic CSS family</value>
+  </data>
+  <data name="MissingFontChoice" xml:space="preserve">
+    <value>{0} — not installed</value>
+  </data>
+</root>

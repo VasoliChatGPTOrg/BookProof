@@ -174,9 +174,6 @@
   <data name="LanguageInventoryDeclared" xml:space="preserve">
     <value>Declared on element</value>
   </data>
-  <data name="LanguageInventoryExcluded" xml:space="preserve">
-    <value>Invalid drafts excluded ({0})</value>
-  </data>
   <data name="LanguageInventoryMixed" xml:space="preserve">
     <value>Content uses multiple languages.</value>
   </data>
@@ -278,5 +275,89 @@
   </data>
   <data name="UsePreviewAsDraft" xml:space="preserve">
     <value>Use preview as draft</value>
+  </data>
+  <data name="BundledSourceGrammarIsMissing" xml:space="preserve">
+    <value>Bundled source grammar is missing: {0}</value>
+  </data>
+  <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
+    <value>Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map.</value>
+  </data>
+  <data name="CollapseSourceFolds" xml:space="preserve">
+    <value>Collapse source folds</value>
+  </data>
+  <data name="CopySelectedSource" xml:space="preserve">
+    <value>Copy selected source</value>
+  </data>
+  <data name="ExpandSourceFolds" xml:space="preserve">
+    <value>Expand source folds</value>
+  </data>
+  <data name="Folding" xml:space="preserve">
+    <value>Folding</value>
+  </data>
+  <data name="GoToMatchingXMLTag" xml:space="preserve">
+    <value>Go to matching XML tag</value>
+  </data>
+  <data name="ReadOnlyLowercaseSuffix" xml:space="preserve">
+    <value> · read-only</value>
+  </data>
+  <data name="SelectResourceSource" xml:space="preserve">
+    <value>Select resource source</value>
+  </data>
+  <data name="SourceAnalysisFailed" xml:space="preserve">
+    <value>Source folding/matching unavailable: {0}</value>
+  </data>
+  <data name="SourceAttributesMenu" xml:space="preserve">
+    <value>Attributes…</value>
+  </data>
+  <data name="SourceCleanHtmlMenu" xml:space="preserve">
+    <value>Preview Clean HTML…</value>
+  </data>
+  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
+    <value>Complete XHTML…</value>
+  </data>
+  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
+    <value>Current HTML document language…</value>
+  </data>
+  <data name="SourceElementLanguageMenu" xml:space="preserve">
+    <value>Element language…</value>
+  </data>
+  <data name="SourceFindMenu" xml:space="preserve">
+    <value>Find in current source…</value>
+  </data>
+  <data name="SourceFindingTooltip" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="SourceFormatAttributesMenu" xml:space="preserve">
+    <value>Format source attributes</value>
+  </data>
+  <data name="SourceGoToLineMenu" xml:space="preserve">
+    <value>Go to line and column…</value>
+  </data>
+  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
+    <value>Go to matching CSS bracket</value>
+  </data>
+  <data name="SourceOpenReferenceMenu" xml:space="preserve">
+    <value>Open local reference</value>
+  </data>
+  <data name="SourceOverviewDescription" xml:space="preserve">
+    <value>{0} · {1} · source overview · {2} lines · caret line {3}</value>
+  </data>
+  <data name="SourceRenameMenu" xml:space="preserve">
+    <value>Rename containing element…</value>
+  </data>
+  <data name="SourceReplaceMenu" xml:space="preserve">
+    <value>Replace in current source…</value>
+  </data>
+  <data name="SourceToggleFoldMenu" xml:space="preserve">
+    <value>Toggle current fold</value>
+  </data>
+  <data name="SourceUnwrapMenu" xml:space="preserve">
+    <value>Unwrap containing inline element</value>
+  </data>
+  <data name="SourceWrapMenu" xml:space="preserve">
+    <value>Wrap selection…</value>
+  </data>
+  <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
+    <value> · syntax error at line {0}</value>
   </data>
 </root>

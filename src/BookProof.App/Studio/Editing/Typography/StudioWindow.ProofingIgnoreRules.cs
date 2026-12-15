@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -20,7 +22,7 @@ public sealed partial class StudioWindow
             return;
         if ( !ReferenceEquals( queue, CurrentProofingQueue ) || _activeProofingIssue != issue )
         {
-            GlobalStatus.Text = UiText.ProofingQueueRequiresCheck;
+            GlobalStatus.Text = ProofingText.ProofingQueueRequiresCheck;
             return;
         }
         State.ProofingIgnoreRules.Add( rule );

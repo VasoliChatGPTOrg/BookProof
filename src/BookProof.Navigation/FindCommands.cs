@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Navigation;

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Manual suggestions and typing use the same vocabulary. The preference controls typing only.</summary>

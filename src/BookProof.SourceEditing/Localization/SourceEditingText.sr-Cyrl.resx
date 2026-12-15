@@ -175,9 +175,6 @@
   <data name="LanguageInventoryDeclared" xml:space="preserve">
     <value>Наведен на елементу</value>
   </data>
-  <data name="LanguageInventoryExcluded" xml:space="preserve">
-    <value>Изостављени неважећи нацрти ({0})</value>
-  </data>
   <data name="LanguageInventoryMixed" xml:space="preserve">
     <value>Садржај користи више језика.</value>
   </data>
@@ -279,5 +276,89 @@
   </data>
   <data name="UsePreviewAsDraft" xml:space="preserve">
     <value>Користи преглед као нацрт</value>
+  </data>
+  <data name="BundledSourceGrammarIsMissing" xml:space="preserve">
+    <value>Недостаје приложена граматика извора: {0}</value>
+  </data>
+  <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
+    <value>Кликните да изаберете ред извора. Горе/Доле, Page Up/Page Down, Home и End померају по редовима. Мапа није мапа одштампаних страна ни PDF-а.</value>
+  </data>
+  <data name="CollapseSourceFolds" xml:space="preserve">
+    <value>Склопи делове извора</value>
+  </data>
+  <data name="CopySelectedSource" xml:space="preserve">
+    <value>Копирај изабрани извор</value>
+  </data>
+  <data name="ExpandSourceFolds" xml:space="preserve">
+    <value>Расклопи делове извора</value>
+  </data>
+  <data name="Folding" xml:space="preserve">
+    <value>Склапање</value>
+  </data>
+  <data name="GoToMatchingXMLTag" xml:space="preserve">
+    <value>Иди на одговарајућу XML ознаку</value>
+  </data>
+  <data name="ReadOnlyLowercaseSuffix" xml:space="preserve">
+    <value> · само за читање</value>
+  </data>
+  <data name="SelectResourceSource" xml:space="preserve">
+    <value>Изабери извор ресурса</value>
+  </data>
+  <data name="SourceAnalysisFailed" xml:space="preserve">
+    <value>Склапање и упаривање у извору нису доступни: {0}</value>
+  </data>
+  <data name="SourceAttributesMenu" xml:space="preserve">
+    <value>Атрибути…</value>
+  </data>
+  <data name="SourceCleanHtmlMenu" xml:space="preserve">
+    <value>Преглед чишћења HTML-а…</value>
+  </data>
+  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
+    <value>Доврши XHTML…</value>
+  </data>
+  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
+    <value>Језик тренутног HTML документа…</value>
+  </data>
+  <data name="SourceElementLanguageMenu" xml:space="preserve">
+    <value>Језик елемента…</value>
+  </data>
+  <data name="SourceFindMenu" xml:space="preserve">
+    <value>Пронађи у тренутном извору…</value>
+  </data>
+  <data name="SourceFindingTooltip" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="SourceFormatAttributesMenu" xml:space="preserve">
+    <value>Форматирај атрибуте извора</value>
+  </data>
+  <data name="SourceGoToLineMenu" xml:space="preserve">
+    <value>Иди на ред и колону…</value>
+  </data>
+  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
+    <value>Иди на одговарајућу CSS заграду</value>
+  </data>
+  <data name="SourceOpenReferenceMenu" xml:space="preserve">
+    <value>Отвори локалну референцу</value>
+  </data>
+  <data name="SourceOverviewDescription" xml:space="preserve">
+    <value>{0} · {1} · преглед извора · {2} редова · ред курсора {3}</value>
+  </data>
+  <data name="SourceRenameMenu" xml:space="preserve">
+    <value>Преименуј елемент који садржи избор…</value>
+  </data>
+  <data name="SourceReplaceMenu" xml:space="preserve">
+    <value>Замени у тренутном извору…</value>
+  </data>
+  <data name="SourceToggleFoldMenu" xml:space="preserve">
+    <value>Склопи или расклопи тренутни део</value>
+  </data>
+  <data name="SourceUnwrapMenu" xml:space="preserve">
+    <value>Уклони inline елемент који садржи избор</value>
+  </data>
+  <data name="SourceWrapMenu" xml:space="preserve">
+    <value>Обухвати избор…</value>
+  </data>
+  <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
+    <value> · синтаксна грешка у реду {0}</value>
   </data>
 </root>

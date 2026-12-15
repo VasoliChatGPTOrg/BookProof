@@ -2,9 +2,19 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Description>PDF navigation, calibration and evidence commands for BookProof.</Description>
+    <!-- Generated P/Invoke marshalling (LibraryImport, Display/PdfTextReader.cs) emits unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Rider loads its project settings directly from this sidecar. -->
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <AdditionalFiles Include="Localization/PdfEvidenceText.resx" CatalogNamespace="Vipl.BookProof.PdfEvidence.Localization" CatalogAccess="public" />
+    <PackageReference Include="PDFtoImage" Version="$(PdfToImageVersion)" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
   </ItemGroup>
 </Project>

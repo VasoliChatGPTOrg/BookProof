@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AcceptPreviewedRevisionChanges" xml:space="preserve">
+    <value>Accept these Revision decisions</value>
+  </data>
+  <data name="AddedLineMarker" xml:space="preserve">
+    <value>+ </value>
+  </data>
+  <data name="AllChangeTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="AllChangesFilter" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="ChangeAdded" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="ChangeAspectFootnote" xml:space="preserve">
+    <value>Footnotes</value>
+  </data>
+  <data name="ChangeAspectMissingWords" xml:space="preserve">
+    <value>Possible missing words</value>
+  </data>
+  <data name="ChangeAspectPageBreak" xml:space="preserve">
+    <value>Printed page breaks</value>
+  </data>
+  <data name="ChangeAspectParagraph" xml:space="preserve">
+    <value>Paragraph structure</value>
+  </data>
+  <data name="ChangeAspectPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="ChangeAspectSemantic" xml:space="preserve">
+    <value>Semantic structure</value>
+  </data>
+  <data name="ChangeAspectStyle" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="ChangeAspectText" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ChangeChanged" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="ChangeEvidenceBlockRole" xml:space="preserve">
+    <value>Matched text has different block tags. The semantic role changed; author intent still requires review.</value>
+  </data>
+  <data name="ChangeEvidenceEmbeddedStyle" xml:space="preserve">
+    <value>Embedded CSS source differs in the same resource. Its computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteAdded" xml:space="preserve">
+    <value>A footnote of the Revision has no pair in the Original's notes or running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMissing" xml:space="preserve">
+    <value>A footnote of the Original has no pair in the Revision's notes or running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMoved" xml:space="preserve">
+    <value>A footnote moved within its file or into another file; its pair is found by its text and reference, and any text change inside it is shown here. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedIntoText" xml:space="preserve">
+    <value>A footnote of the Original stands in the Revision's running text. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Running text of the Original is a footnote in the Revision. Automatic pairing requires review.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteReferenceMoved" xml:space="preserve">
+    <value>The reference to a paired footnote stands in different text.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteRenumbered" xml:space="preserve">
+    <value>The reference to a paired footnote has a different number or label.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteTextChanged" xml:space="preserve">
+    <value>The text of a paired footnote differs.</value>
+  </data>
+  <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
+    <value>Semantic tags, language, roles or link targets differ in matched text. Their correspondence and significance require review.</value>
+  </data>
+  <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
+    <value>Bold, italic, superscript or subscript coverage differs in identical matched text.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakAdded" xml:space="preserve">
+    <value>The Revision has a printed page break without a match in the Original. Automatic matching requires review.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMissing" xml:space="preserve">
+    <value>A printed page break of the Original has no match in the Revision. Automatic matching requires review.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
+    <value>A matched printed page break stands in different text: the break moved.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakRelabeled" xml:space="preserve">
+    <value>A matched printed page break has a different page label.</value>
+  </data>
+  <data name="ChangeEvidenceParagraphMerged" xml:space="preserve">
+    <value>Paragraphs were merged: matched text crosses an original paragraph break within one revision paragraph. A resource boundary alone is excluded.</value>
+  </data>
+  <data name="ChangeEvidenceParagraphSplit" xml:space="preserve">
+    <value>A paragraph was split: matched text crosses a revision paragraph break within one original paragraph. A resource boundary alone is excluded.</value>
+  </data>
+  <data name="ChangeEvidencePunctuation" xml:space="preserve">
+    <value>Only punctuation differs in this text hunk. This does not establish which version is correct.</value>
+  </data>
+  <data name="ChangeEvidenceSemantic" xml:space="preserve">
+    <value>The note or metadata audit found a difference. Automatic matching and its significance require review.</value>
+  </data>
+  <data name="ChangeEvidenceStyleDeclarations" xml:space="preserve">
+    <value>Classes or inline style source declarations differ in matched text. Their computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceStylesheet" xml:space="preserve">
+    <value>CSS source text differs. Its computed visual effect may be equivalent.</value>
+  </data>
+  <data name="ChangeEvidenceText" xml:space="preserve">
+    <value>Text differs. Its cause and correctness require review.</value>
+  </data>
+  <data name="ChangeEvidenceWords" xml:space="preserve">
+    <value>Words occur on only one side. A possible omission is an automatic suggestion; an intentional addition or deletion is also possible.</value>
+  </data>
+  <data name="ChangeFileCaption" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeGroupMany" xml:space="preserve">
+    <value>{0} · {1} changes</value>
+  </data>
+  <data name="ChangeGroupOne" xml:space="preserve">
+    <value>{0} · {1} change</value>
+  </data>
+  <data name="ChangeLineSuffix" xml:space="preserve">
+    <value> · line {0}</value>
+  </data>
+  <data name="ChangeObservationDescription" xml:space="preserve">
+    <value>{0} · {1}
+{2}
+{3}</value>
+  </data>
+  <data name="ChangeObservationLocations" xml:space="preserve">
+    <value>Original: {0}
+Revision: {1}</value>
+  </data>
+  <data name="ChangeOverviewAccessible" xml:space="preserve">
+    <value>Change overview. {0}</value>
+  </data>
+  <data name="ChangeOverviewChoose" xml:space="preserve">
+    <value>Choose a mark to locate a change.</value>
+  </data>
+  <data name="ChangeOverviewEmpty" xml:space="preserve">
+    <value>No visible changes in the overview.</value>
+  </data>
+  <data name="ChangeOverviewHelp" xml:space="preserve">
+    <value>Top: Original. Bottom: Revision. Filled marks cover changed text; hollow marks are insertion or deletion anchors. Outlines connect the selected change. Diagonal marks are reviewed. Click a track to select the nearest visible change. Arrow keys move in comparison order; Home/End jump to the first/last change; Enter returns to the selected change. Dense marks may overlap; the keyboard visits every visible change. Pending drafts are excluded.</value>
+  </data>
+  <data name="ChangeOverviewPosition" xml:space="preserve">
+    <value>{0} / {1} · {2}</value>
+  </data>
+  <data name="ChangeOverviewSelection" xml:space="preserve">
+    <value>Change {0} of {1}: {2}; {3}.
+Original: {4}
+Revision: {5}</value>
+  </data>
+  <data name="ChangePageSuffix" xml:space="preserve">
+    <value> · page {0}</value>
+  </data>
+  <data name="ChangeParagraphDetail" xml:space="preserve">
+    <value>{0} · {1} ¶ {2}</value>
+  </data>
+  <data name="ChangePendingState" xml:space="preserve">
+    <value>Pending review</value>
+  </data>
+  <data name="ChangeRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="ChangeReviewedState" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="ChangeSkippedState" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="ChangeTypeFilter" xml:space="preserve">
+    <value>Change type</value>
+  </data>
+  <data name="ChangeTypeObserved" xml:space="preserve">
+    <value>Observed difference</value>
+  </data>
+  <data name="ChangeTypeSuggestion" xml:space="preserve">
+    <value>Suggestion — review required</value>
+  </data>
+  <data name="ChangeTypes" xml:space="preserve">
+    <value>Change types and evidence</value>
+  </data>
+  <data name="ChangeTypesHelp" xml:space="preserve">
+    <value>Read-only overview of committed evidence. Possible missing words require review. Inline formatting and CSS source changes do not establish a visual error. Paragraph evidence ignores file boundaries. Text and structure follow the selected comparison scope; page, note and metadata findings are also included. Pending drafts are excluded.</value>
+  </data>
+  <data name="ChangeTypesSummary" xml:space="preserve">
+    <value>{0} observations · text scope: {1}</value>
+  </data>
+  <data name="ChangeUnknownResource" xml:space="preserve">
+    <value>Unknown resource</value>
+  </data>
+  <data name="ComparisonCurrentHelp" xml:space="preserve">
+    <value>Comparison describes the current committed sources.</value>
+  </data>
+  <data name="ComparisonDraftsPendingHelp" xml:space="preserve">
+    <value>Comparison describes committed sources; revision drafts are pending and have not been compared.</value>
+  </data>
+  <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
+    <value> · committed / drafts pending</value>
+  </data>
+  <data name="ComparisonStaleHelp" xml:space="preserve">
+    <value>The committed source changed. Comparison will update on refresh.</value>
+  </data>
+  <data name="ComparisonStaleSuffix" xml:space="preserve">
+    <value> · stale</value>
+  </data>
+  <data name="InlineView" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Label24Changes" xml:space="preserve">
+    <value>24 changes</value>
+  </data>
+  <data name="Label8Of24Reviewed" xml:space="preserve">
+    <value>8 of 24 reviewed</value>
+  </data>
+  <data name="Label8Reviewed" xml:space="preserve">
+    <value>8 reviewed</value>
+  </data>
+  <data name="MainText" xml:space="preserve">
+    <value>Main text</value>
+  </data>
+  <data name="MainTextAndFootnotes" xml:space="preserve">
+    <value>Main text + footnotes</value>
+  </data>
+  <data name="NextChange" xml:space="preserve">
+    <value>Next change</value>
+  </data>
+  <data name="NextFile" xml:space="preserve">
+    <value>Next file</value>
+  </data>
+  <data name="NoChangeTextAnchor" xml:space="preserve">
+    <value>No text anchor</value>
+  </data>
+  <data name="NoComparisonObservations" xml:space="preserve">
+    <value>No observations in this type.</value>
+  </data>
+  <data name="OpenOriginalReference" xml:space="preserve">
+    <value>Open Original reference</value>
+  </data>
+  <data name="OpenOriginalSource" xml:space="preserve">
+    <value>Open Original source</value>
+  </data>
+  <data name="OpenRevisionReference" xml:space="preserve">
+    <value>Open Revision reference</value>
+  </data>
+  <data name="OpenRevisionSource" xml:space="preserve">
+    <value>Open Revision source</value>
+  </data>
+  <data name="PendingChangesFilter" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="PreviewItalicStyle" xml:space="preserve">
+    <value>Italic style</value>
+  </data>
+  <data name="PreviewMissingWord" xml:space="preserve">
+    <value>Missing word</value>
+  </data>
+  <data name="PreviewOcrCorrection" xml:space="preserve">
+    <value>OCR correction</value>
+  </data>
+  <data name="PreviewParagraphBreak" xml:space="preserve">
+    <value>Paragraph break</value>
+  </data>
+  <data name="PreviewPunctuation" xml:space="preserve">
+    <value>Punctuation</value>
+  </data>
+  <data name="PreviousChange" xml:space="preserve">
+    <value>Previous change</value>
+  </data>
+  <data name="PreviousFile" xml:space="preserve">
+    <value>Previous file</value>
+  </data>
+  <data name="RemovedLineMarker" xml:space="preserve">
+    <value>− </value>
+  </data>
+  <data name="RestoredChangesCount" xml:space="preserve">
+    <value>{0} restored to the original text; they no longer differ</value>
+  </data>
+  <data name="RestoredChangesFilter" xml:space="preserve">
+    <value>Restored</value>
+  </data>
+  <data name="ReviewBatchCounts" xml:space="preserve">
+    <value>Visible hunks: {0}; new decisions: {1}; already reviewed: {2}; files: {3}; excluded hunks: {4}.</value>
+  </data>
+  <data name="ReviewBatchDrafts" xml:space="preserve">
+    <value>Pending source drafts excluded: {0}. Undo follows the shared draft/Revision history policy.</value>
+  </data>
+  <data name="ReviewBatchFile" xml:space="preserve">
+    <value>{0} · visible hunks: {1} · new decisions: {2}</value>
+  </data>
+  <data name="ReviewBatchFiles" xml:space="preserve">
+    <value>Files in this batch</value>
+  </data>
+  <data name="ReviewBatchHelp" xml:space="preserve">
+    <value>Only hunks in the listed files matching the current Changes filters are included. This scope is independent of the editor viewport. Accept retains Revision text and records decisions without copying source content. The whole batch has one committed Undo step; Undo restores only its decisions and preserves later decisions outside the batch.</value>
+  </data>
+  <data name="ReviewBatchSelectedChanges" xml:space="preserve">
+    <value>Scope: only the changes selected in the Changes list that the current filters show.</value>
+  </data>
+  <data name="ReviewBatchSelectedFile" xml:space="preserve">
+    <value>Scope: visible hunks anchored in {0}. Revision is retained.</value>
+  </data>
+  <data name="ReviewBatchTitle" xml:space="preserve">
+    <value>Preview batch Revision decisions</value>
+  </data>
+  <data name="ReviewBatchVisibleQueue" xml:space="preserve">
+    <value>Scope: the Changes queue matching the current filters, across the listed files.</value>
+  </data>
+  <data name="ReviewBatchWholeBook" xml:space="preserve">
+    <value>Whole-book review</value>
+  </data>
+  <data name="ReviewFilter" xml:space="preserve">
+    <value>Review filter</value>
+  </data>
+  <data name="ReviewedChangesFilter" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="ReviewedCount" xml:space="preserve">
+    <value>{0} reviewed</value>
+  </data>
+  <data name="ReviewedProgress" xml:space="preserve">
+    <value>{0} of {1} reviewed</value>
+  </data>
+  <data name="SearchChanges" xml:space="preserve">
+    <value>Search changes…</value>
+  </data>
+  <data name="SideBySide" xml:space="preserve">
+    <value>Side by side</value>
+  </data>
+  <data name="SkippedChangesFilter" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="SourceComparisonChangePosition" xml:space="preserve">
+    <value>Change {0} of {1} · file {2} of {3}</value>
+  </data>
+  <data name="SourceComparisonExplanation" xml:space="preserve">
+    <value>Compares the committed XHTML and CSS sources line by line, separately from the text comparison. Files pair by path, and documents with different names follow the reading order. Line numbers belong to each side.</value>
+  </data>
+  <data name="SourceComparisonFileEntry" xml:space="preserve">
+    <value>{0} · {1} changes</value>
+  </data>
+  <data name="SourceComparisonFileLabel" xml:space="preserve">
+    <value>Changed file</value>
+  </data>
+  <data name="SourceComparisonNoChanges" xml:space="preserve">
+    <value>This file has no changed lines.</value>
+  </data>
+  <data name="SourceComparisonTitle" xml:space="preserve">
+    <value>Source comparison</value>
+  </data>
+  <data name="SourceFileAdded" xml:space="preserve">
+    <value>{0} (only in the revision)</value>
+  </data>
+  <data name="SourceFilePaired" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="SourceFileRemoved" xml:space="preserve">
+    <value>{0} (only in the Original)</value>
+  </data>
+  <data name="VisibleChangeCount" xml:space="preserve">
+    <value>{0} of {1} changes{2}</value>
+  </data>
+  <data name="FindChangeLocation" xml:space="preserve">
+    <value>Change {0} · {1} · {2}</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>Correction</value>
+  </data>
+</root>

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs;
 namespace Vipl.BookProof.App.References;
 
 internal interface IReferenceDialogs

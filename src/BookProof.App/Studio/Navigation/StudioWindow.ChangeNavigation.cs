@@ -1,4 +1,5 @@
 using Avalonia.VisualTree;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -53,8 +54,8 @@ public sealed partial class StudioWindow
         }
 
         var text = UiText.Format( UiText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
-                   + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
-                   + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
+                   + "\n" + Detail( comparison.Before, change.BeforeStart, ControlsText.Original )
+                   + "\n" + Detail( comparison.After, change.AfterStart, ControlsText.Revision );
         if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
         {
             text += "\n" + UiText.CommittedChangeDraftsExcluded;
@@ -82,7 +83,7 @@ public sealed partial class StudioWindow
         {
             var block = projection.BlockAt( start );
             var page = projection.PageAt( start );
-            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? UiText.NoChangeTextAnchor );
+            var source = UiText.Format( UiText.ChangeSourceAnchor, role, block?.Document ?? ReviewText.NoChangeTextAnchor );
             return page is null ? source : JoinPosition( source, UiText.Format( UiText.PdfPositionLabel, page.Label ) );
         }
     }
@@ -146,7 +147,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            var failure = OperationFailure( ex, UiText.Changes, UiText.ChangeNavigationFailedMessage );
+            var failure = OperationFailure( ex, ControlsText.Changes, UiText.ChangeNavigationFailedMessage );
             if ( !ct.IsCancellationRequested && failure is not null )
             {
                 GlobalStatus.Text = failure;

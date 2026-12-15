@@ -5,7 +5,7 @@ internal sealed class PasteDialog : StudioDialog
     internal PasteDialog( SanitizedClipboard content )
     {
         Classes.Add( StudioClasses.PasteDialog );
-        Title = UiText.PasteWithOptions;
+        Title = ControlsText.PasteWithOptions;
         SizeToContent = SizeToContent.Height;
         var modes = ChoiceField( "PasteMode",
             [

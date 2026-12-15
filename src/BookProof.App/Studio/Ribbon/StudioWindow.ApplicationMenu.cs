@@ -227,8 +227,8 @@ public sealed partial class StudioWindow
         var fields = new[]
         {
             ( UiText.Project, _liveProjectPath ),
-            ( UiText.Original, project.Before?.Name ),
-            ( UiText.Revision, project.After?.Name ),
+            ( ControlsText.Original, project.Before?.Name ),
+            ( ControlsText.Revision, project.After?.Name ),
             ( UiText.PDF, project.PdfName )
         };
         return new RibbonNoticeDialog( UiText.ProjectProperties,

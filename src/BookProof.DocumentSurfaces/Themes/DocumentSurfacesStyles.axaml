@@ -1,0 +1,28 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="using:Vipl.BookProof.DocumentSurfaces" x:Class="Vipl.BookProof.DocumentSurfaces.Themes.DocumentSurfacesStyles">
+  <!-- The appearance of the document views DocumentSurfaces owns (#649): the page and the ruler take their colors from
+       the host's palette, and the editable paragraph gets its template. The host adds these styles after its own. -->
+  <Style Selector="views|DocumentFlowPanel">
+    <Setter Property="Paper" Value="{DynamicResource Studio.Surface}" />
+    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="views|DocumentRuler">
+    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
+    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
+    <Setter Property="Surface" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="TextBox.studio-design-paragraph">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="views:DesignParagraphTextBox">
+        <ScrollViewer Name="PART_ScrollViewer" Background="{TemplateBinding Background}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Cursor="IBeam">
+          <Grid>
+            <views:DesignParagraphPresenter x:Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" CaretBrush="{TemplateBinding CaretBrush}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" LineHeight="{TemplateBinding LineHeight}" TextDecorations="{TemplateBinding TextDecorations}" InlineStyles="{TemplateBinding InlineStyles}" />
+            <views:DesignEditorGuides Presenter="{CompiledBinding ElementName=PART_TextPresenter}" Guides="{TemplateBinding Guides}" IsHitTestVisible="False" />
+          </Grid>
+        </ScrollViewer>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>
