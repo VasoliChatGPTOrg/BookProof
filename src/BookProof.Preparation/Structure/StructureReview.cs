@@ -1,3 +1,5 @@
+using Vipl.BookProof.PrintModel;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>What a match of a structure review stands for in the print output.</summary>

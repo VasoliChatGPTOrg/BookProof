@@ -3,6 +3,7 @@ using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -76,13 +77,13 @@ internal sealed partial class CoreSuite
                     "A font field does not accept an installed family, or another choice accepts any name" );
 
                 var profile = PrintProfileStating( ( "font", "Nema 592" ), ( "serif", "Zabranjen" ), ( "mono", "Alfa Sans" ), ( "embedFamily", "Nema 592" ) );
-                Check( Problems( "font" ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nema 592" ) ] )
-                       && Problems( "embedFamily" ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nema 592" ) ] )
-                       && Problems( "serif" ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintFontLicenseForbidsEmbedding, "Zabranjen", "0x0002" ) ] ) && Problems( "mono" ).IsEmpty
+                Check( Problems( "font" ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, "Nema 592" ) ] )
+                       && Problems( "embedFamily" ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, "Nema 592" ) ] )
+                       && Problems( "serif" ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintFontLicenseForbidsEmbedding, "Zabranjen", "0x0002" ) ] ) && Problems( "mono" ).IsEmpty
                        && PrintSettingStatuses.Of( profile, font, PrintAuthorStyle.None ).Problems.IsEmpty,
                     "The inspector does not report the stated family that is not installed or may not be embedded" );
-                Check( PrintFontCatalog.RightsMessage( "F", new( 0x0108 ) ) == ErrorText.Format( ErrorText.PrintFontLicenseForbidsSubsetting, "F", "0x0108" )
-                       && PrintFontCatalog.RightsMessage( "F", new( 0x0200 ) ) == ErrorText.Format( ErrorText.PrintFontLicensePermitsBitmapsOnly, "F", "0x0200" ),
+                Check( PrintFontCatalog.RightsMessage( "F", new( 0x0108 ) ) == ErrorText.Format( PrintModelText.PrintFontLicenseForbidsSubsetting, "F", "0x0108" )
+                       && PrintFontCatalog.RightsMessage( "F", new( 0x0200 ) ) == ErrorText.Format( PrintModelText.PrintFontLicensePermitsBitmapsOnly, "F", "0x0200" ),
                     "A license that forbids subsets or outlines is not named as such" );
                 return Task.CompletedTask;
 
@@ -130,9 +131,9 @@ internal sealed partial class CoreSuite
                 const string css = "@font-face { font-family: 'Probni 592'; src: url(fonts/probni.ttf) } body { font-family: 'Probni 592', serif }";
                 ( ushort FsType, string? Reason )[] cases =
                 [
-                    ( FontEmbeddingRights.RestrictedLicense, ErrorText.PrintFontLicenseForbidsEmbedding ),
-                    ( FontEmbeddingRights.NoSubsetting, ErrorText.PrintFontLicenseForbidsSubsetting ),
-                    ( FontEmbeddingRights.BitmapOnly, ErrorText.PrintFontLicensePermitsBitmapsOnly ),
+                    ( FontEmbeddingRights.RestrictedLicense, PrintModelText.PrintFontLicenseForbidsEmbedding ),
+                    ( FontEmbeddingRights.NoSubsetting, PrintModelText.PrintFontLicenseForbidsSubsetting ),
+                    ( FontEmbeddingRights.BitmapOnly, PrintModelText.PrintFontLicensePermitsBitmapsOnly ),
                     ( FontEmbeddingRights.PreviewAndPrint | FontEmbeddingRights.RestrictedLicense, null ),
                     ( FontEmbeddingRights.Editable, null )
                 ];

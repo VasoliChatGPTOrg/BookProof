@@ -1,3 +1,5 @@
+using Vipl.BookProof.PrintModel;
+
 namespace Vipl.BookProof.Preparation.Tests;
 
 // The structure review over the Revision (#453): the print profile's structure settings read and stored, and their preview over

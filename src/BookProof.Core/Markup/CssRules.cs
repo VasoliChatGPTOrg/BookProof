@@ -13,7 +13,7 @@ public static class CssRules
     internal const string CharsetRule = "@charset";
     public const string UrlFunctionName = "url";
     public const string UrlFunction = UrlFunctionName + "(";
-    internal const string RootPseudoClass = ":root";
+    public const string RootPseudoClass = ":root";
     private const string BeforePseudoElement = "::before";
     private const string AfterPseudoElement = "::after";
 

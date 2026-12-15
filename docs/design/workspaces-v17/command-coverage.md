@@ -159,7 +159,7 @@ result and draft are current.
 | Checks / Validate source (syntax of the active source) | `validate-active-source` | A source is active | `StudioWindow.RibbonCommands` | Implemented, [#409](https://github.com/VasoliChatGPTOrg/BookProof/issues/409) |
 | Checks / Accessibility audit | `accessibility-audit` | A revision is open | `StudioWindow.AccessibilityAudit`, `Review/ProblemsPanel` | Findings appear in both the audit dialog and Problems ([#468](https://github.com/VasoliChatGPTOrg/BookProof/issues/468), [#602](https://github.com/VasoliChatGPTOrg/BookProof/issues/602)) |
 | Checks / EPUBCheck | `validation-epubcheck` | Never: EPUBCheck is not included, and the command says so instead of reporting a result | `StudioWindow.ValidationRibbon` | Explicitly unavailable, [#151](https://github.com/VasoliChatGPTOrg/BookProof/issues/151) |
-| Checks / Preflight | `print-preflight` | A revision is open | `Core/Print/PrintRibbons`, `StudioWindow.PrintOutput`, `Print/PrintPreflightReport` | Implemented: lists what the current print holds and what could not be printed as stated, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Checks / Preflight | `print-preflight` | A revision is open | `PrintModel/PrintRibbons`, `StudioWindow.PrintOutput`, `Print/PrintPreflightReport` | Implemented: lists what the current print holds and what could not be printed as stated, [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Findings / Problems | `focus-validation` | Always | `StudioWindow` docking | Implemented |
 | Findings / Previous and next problem | `problem-previous`, `problem-next` | Listed validation problems, or listed current audit findings when the Problems table is filtered to the Accessibility Audit category. A stale audit keeps its rows and disables stepping. | `StudioWindow.Problems`, `Review/ProblemsPanel` | Implemented, #470 |
 | Findings / Severity (all, errors, warnings, suggestions) | `problem-filter-all`, `problem-filter-errors`, `problem-filter-warnings`, `problem-filter-suggestions` | A revision is open | `StudioWindow.ValidationRibbon`, `Review/ProblemsPanel` | Implemented, #470 |
@@ -230,7 +230,7 @@ Regression: "The ribbon editor builds a workspace's own tab from the command cat
 
 The Print workspace shows five ribbons of its own before View: Page Layout, Typography (`StudioRibbonTab.Typesetting`),
 Preparation, Book Matter and Print Output ([#442](https://github.com/VasoliChatGPTOrg/BookProof/issues/442)), one for
-each `PrintSettingGroup` and named after it. Their layout is the Core table `Core/Print/PrintRibbons`: each command's
+each `PrintSettingGroup` and named after it. Their layout is the print model table `PrintModel/PrintRibbons`: each command's
 stable ID, owning issue and binding (`PrintRibbonBinding`: the registry setting it edits, states, flips or reveals, the
 category it opens, or what it waits for), and each visual group's large commands and fixed grid of at most two rows of
 small commands, icons and compact fields. `Commands/Print/PrintRibbonCommands` adds the title, short label and icon;
@@ -516,7 +516,7 @@ The settings behind the print ribbons and the inspector are one typed model in `
 Choice values are invariant tokens (`portrait`, `long-edge`, `pdf-a-2b`); font families are data. A valid paper value is a
 catalog identifier (`A5`, `JIS-B5`, `Trade-6x9`) or `custom:<width>x<height>` in whole micrometers between 10 mm and
 5 m, and a device value is a device profile identifier (`kindle_pw`); other values inherit on import and are reported in the inspector. The paper
-catalog (`Core/Print/Paper/PaperFormats.json`, version 1, 62 formats) records each format's standard, aliases and
+catalog (`PrintModel/Paper/PaperFormats.json`, version 1, 62 formats) records each format's standard, aliases and
 whether its standard was withdrawn; the device profiles (`DeviceProfiles.json`, 40 profiles) record their source.
 `PaperUnits` converts exactly between micrometers and millimeters, centimeters, inches, points, picas, Didot points
 and ciceros. `PrintPageSizes` resolves the trim (profile, then the book's CSS, then the device only for a

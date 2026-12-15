@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../../src/BookProof.PrintModel/BookProof.PrintModel.csproj" />
+  </ItemGroup>
+</Project>

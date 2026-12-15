@@ -8,9 +8,6 @@
     <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
     <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
-    <EmbeddedResource Include="Print/PrintSettings.json" LogicalName="BookProof.PrintSettings.json" />
-    <EmbeddedResource Include="Print/Paper/PaperFormats.json" LogicalName="BookProof.PaperFormats.json" />
-    <EmbeddedResource Include="Print/Paper/DeviceProfiles.json" LogicalName="BookProof.DeviceProfiles.json" />
     <AdditionalFiles Include="Localization/ErrorText.resx" CatalogNamespace="Vipl.BookProof.Core.Localization" CatalogAccess="public" />
   </ItemGroup>
 </Project>

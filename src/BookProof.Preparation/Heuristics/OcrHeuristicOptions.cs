@@ -1,3 +1,5 @@
+using Vipl.BookProof.PrintModel;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>

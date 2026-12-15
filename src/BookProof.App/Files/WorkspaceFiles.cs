@@ -16,6 +16,9 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 
         // Core carries the saved rules files and automation plan as text; their owner drops one that no longer reads (#585, #598).
         SavedRuleFiles.Restore( project.Workspace );
+
+        // The same holds for the print profile: its owner rereads it and drops one that no longer reads (#444, #649).
+        PrintProfileFile.RestoreSaved( project.Workspace );
         var prepared = project.PdfContent.IsDefault ? null : await PreparePdfAsync( project.PdfContent, cancellationToken );
         return ( project, prepared );
     }

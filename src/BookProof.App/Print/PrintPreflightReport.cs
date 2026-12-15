@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Print;
 
@@ -161,7 +162,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         var ( inspection, checks ) = Inspect( print, profile, surface );
         if ( print.Pdf( surface ).IsDefaultOrEmpty && items.All( item => item.Severity != PrintPreflightSeverity.Blocking ) )
         {
-            items.Add( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintHasNothingToWrite ) );
+            items.Add( new( PrintPreflightSeverity.Blocking, PrintModelText.ThePrintHasNothingToWrite ) );
         }
 
         items.AddRange( checks.Select( check => new PrintPreflightItem( check.Severity switch
@@ -198,7 +199,7 @@ internal sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile 
         }
         catch ( InvalidDataException )
         {
-            return ( null, [ new( PrintPdfCheckSeverity.Unreadable, ErrorText.ThePrintPdfCannotBeReadBack ) ] );
+            return ( null, [ new( PrintPdfCheckSeverity.Unreadable, PrintModelText.ThePrintPdfCannotBeReadBack ) ] );
         }
     }
 }

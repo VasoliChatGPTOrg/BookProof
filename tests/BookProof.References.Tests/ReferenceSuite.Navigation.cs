@@ -377,8 +377,9 @@ internal sealed partial class ReferenceSuite
         var meiner = ReferenceNavigation.Search( book, session.Project.References, "93", MeinerPages.Id ).Single();
         Check( meiner.Span?.Start.Path == LocatorChapterOne && pages.Pages[ 0 ].Path == LocatorChapterTwo,
             "The printed page 93 of the edition's coordinates was confused with the book's own page marker 93" );
-        var print = new PrintPageNumbering( 1, null, "", PrintLabelStyle.LowerRoman, 1 );
-        Check( print.Label( 2 ) == "ii" && ReferenceNavigation.Search( book, session.Project.References, print.Label( 2 ), KantA.Id ).IsEmpty,
+        // #608 (9db97e3e). "ii" is the label a lower-roman print numbering gives its second page. The print model left
+        // Core (#649), so the label is stated here and its generation stays with the print suites (PrintPageMap, PrintRunning).
+        Check( ReferenceNavigation.Search( book, session.Project.References, "ii", KantA.Id ).IsEmpty,
             "A generated print page label was read as a canonical locator" );
         Check( book.GetDocumentSource( LocatorChapterTwo ) == two, "Looking up locators changed the revision" );
         return;

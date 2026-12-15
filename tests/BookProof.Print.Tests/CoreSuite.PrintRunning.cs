@@ -2,6 +2,7 @@ using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -104,7 +105,7 @@ internal sealed partial class CoreSuite
                 var wide = await PrintOnA6( book, PrintProfileStating( ( "header", "custom" ), ( "headerText", string.Concat( Enumerable.Repeat( "Предугачко zaglavlje ", 8 ) ) + "{glava}" ), ( "pageMap", "kraj" ) ) );
                 Check( wide.Layout.Findings.Select( finding => finding.Kind ).SequenceEqual( [ PrintFindingKind.RunningTokenUnknown, PrintFindingKind.PageMapNotValid, PrintFindingKind.RunningTextDoesNotFit ] )
                        && wide.Layout.Findings[ 0 ].Message == ErrorText.Format( PrintText.PrintRunningTokenUnknown, "{glava}" )
-                       && wide.Layout.Findings[ 1 ].Message == ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "kraj" )
+                       && wide.Layout.Findings[ 1 ].Message == ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 1, "kraj" )
                        && PrintPagesText( wide.Layout ) == PrintPagesText( near.Layout ),
                     "A header wider than the text area, an unknown token and an unreadable page-map statement were not reported: "
                     + string.Join( "; ", wide.Layout.Findings.Select( finding => finding.Kind ) ) );

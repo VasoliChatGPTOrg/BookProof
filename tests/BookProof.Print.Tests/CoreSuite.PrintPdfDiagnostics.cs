@@ -4,6 +4,7 @@ using PeachImage.Formats.Jpeg;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -37,11 +38,11 @@ internal sealed partial class CoreSuite
                 var a6 = new PrintPdfExpectation( 105_000, 148_000, 3_000 );
                 var checks = PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( PrintProfileStating() ), a6 );
                 var a5 = PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( PrintProfileStating() ), new( 148_000, 210_000, 0 ) );
-                var a6Box = ErrorText.Format( ErrorText.PrintPdfBoxSize, 105.0, 148.0 );
-                Check( checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfPageBoxes, inspection.Pages.Length, a6Box, ErrorText.PrintPdfNoBox, ErrorText.PrintPdfNoBox ) )
-                       && checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfNoBleedBox, 3.0 ) )
+                var a6Box = ErrorText.Format( PrintModelText.PrintPdfBoxSize, 105.0, 148.0 );
+                Check( checks.Any( check => check.Message == ErrorText.Format( PrintModelText.PrintPdfPageBoxes, inspection.Pages.Length, a6Box, PrintModelText.PrintPdfNoBox, PrintModelText.PrintPdfNoBox ) )
+                       && checks.Any( check => check.Message == ErrorText.Format( PrintModelText.PrintPdfNoBleedBox, 3.0 ) )
                        && checks.All( check => check.Severity == PrintPdfCheckSeverity.Note )
-                       && a5.Any( check => check.Severity == PrintPdfCheckSeverity.Warning && check.Message == ErrorText.Format( ErrorText.PrintPdfPageSizeDiffers, 1, a6Box, 148.0, 210.0 ) ),
+                       && a5.Any( check => check.Severity == PrintPdfCheckSeverity.Warning && check.Message == ErrorText.Format( PrintModelText.PrintPdfPageSizeDiffers, 1, a6Box, 148.0, 210.0 ) ),
                     "The checks did not state the actual boxes, the missing bleed box or the different size: " + string.Join( " | ", checks.Concat( a5 ).Select( check => check.Message ) ) );
             } );
 
@@ -56,15 +57,15 @@ internal sealed partial class CoreSuite
                 var checks = PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-a-2b" ) ) ), new( 210_000, 297_000, 0 ) );
                 string[] contradicted =
                 [
-                    ErrorText.Format( ErrorText.PrintPdfClaimContradicted, "PDF/A-2B", ErrorText.PrintPdfMissingOutputIntent ),
-                    ErrorText.Format( ErrorText.PrintPdfClaimContradicted, "PDF/A-2B", ErrorText.PrintPdfMissingEmbeddedFonts ),
-                    ErrorText.Format( ErrorText.PrintPdfClaimContradicted, "PDF/UA-1", ErrorText.PrintPdfMissingStructureTree ),
-                    ErrorText.Format( ErrorText.PrintPdfFontNotEmbedded, "Helvetica" )
+                    ErrorText.Format( PrintModelText.PrintPdfClaimContradicted, "PDF/A-2B", PrintModelText.PrintPdfMissingOutputIntent ),
+                    ErrorText.Format( PrintModelText.PrintPdfClaimContradicted, "PDF/A-2B", PrintModelText.PrintPdfMissingEmbeddedFonts ),
+                    ErrorText.Format( PrintModelText.PrintPdfClaimContradicted, "PDF/UA-1", PrintModelText.PrintPdfMissingStructureTree ),
+                    ErrorText.Format( PrintModelText.PrintPdfFontNotEmbedded, "Helvetica" )
                 ];
                 Check( inspection is { Claims: { PdfA: "2B", PdfUa: 1, HasXmpMetadata: true, HasOutputIntent: false }, Fonts: [ { Name: "Helvetica", Embedded: false } ], Images: [ { PixelWidth: 2, PixelHeight: 2 } image ] }
                        && Math.Abs( image.WidthPoints - 144 ) < 0.01 && Math.Abs( image.Resolution - 1 ) < 0.01
                        && contradicted.All( message => checks.Any( check => check.Severity == PrintPdfCheckSeverity.Contradiction && check.Message == message ) )
-                       && checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfClaimNotValidated, "PDF/A-2B, PDF/UA-1" ) ),
+                       && checks.Any( check => check.Message == ErrorText.Format( PrintModelText.PrintPdfClaimNotValidated, "PDF/A-2B, PDF/UA-1" ) ),
                     "A claim made only in the metadata was not contradicted by the file: " + string.Join( " | ", checks.Select( check => $"{check.Severity} {check.Message}" ) ) );
                 Check( Throws<InvalidDataException>( () => PrintPdfInspection.Read( "no PDF"u8 ) ), "Bytes that are no PDF were inspected" );
                 return Task.CompletedTask;
@@ -89,7 +90,7 @@ internal sealed partial class CoreSuite
                 var inspection = PrintPdfInspection.Read( accessible.Pdf.AsSpan() );
                 var checks = PrintPdfPreflight.Read( inspection, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) ), new( 105_000, 148_000, 0 ) );
                 Check( inspection is { Claims: { PdfUa: 1, PdfA: null }, Structure: { HasStructureTree: true, Marked: true, Language: "sr-Latn", DisplaysTitle: true } }
-                       && checks.All( check => check.Severity != PrintPdfCheckSeverity.Contradiction ) && checks.Any( check => check.Message == ErrorText.Format( ErrorText.PrintPdfClaimNotValidated, "PDF/UA-1" ) )
+                       && checks.All( check => check.Severity != PrintPdfCheckSeverity.Contradiction ) && checks.Any( check => check.Message == ErrorText.Format( PrintModelText.PrintPdfClaimNotValidated, "PDF/UA-1" ) )
                        && accessible.Layout.Findings.IsEmpty && PrintPagesText( accessible.Layout ) == PrintPagesText( plain.Layout ),
                     "PDF/UA-1 was not claimed with its tags and language: " + string.Join( " | ", checks.Select( check => check.Message ) ) );
 
@@ -98,7 +99,7 @@ internal sealed partial class CoreSuite
                 Check( unclaimed is { Claims.PdfUa: null, Structure.HasStructureTree: true }
                        && unstated.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.PdfAccessibilityNotClaimed, PrintText.PrintAccessibilityNeedsLanguage ) ] )
                        && PrintPdfPreflight.Read( unclaimed, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) ), new( 105_000, 148_000, 0 ) )
-                           .Any( check => check is { Severity: PrintPdfCheckSeverity.Warning } && check.Message == ErrorText.PrintPdfAccessibleNotClaimed ),
+                           .Any( check => check is { Severity: PrintPdfCheckSeverity.Warning } && check.Message == PrintModelText.PrintPdfAccessibleNotClaimed ),
                     "A book without a language claimed PDF/UA-1, or was not reported: " + string.Join( "; ", unstated.Layout.Findings.Select( finding => finding.Message ) ) );
             } );
 
@@ -164,10 +165,10 @@ internal sealed partial class CoreSuite
                        && redacted[ "findings.txt" ].Contains( "UnavailableResource | page", StringComparison.Ordinal )
                        && redacted[ "stages/prepared.xhtml" ].Contains( "<h1", StringComparison.Ordinal ) && redacted[ "stages/prepared.xhtml" ].Contains( $"[{PrintSecretText.Length + 1}]", StringComparison.Ordinal )
                        && redacted[ "stages/layout.txt" ].Contains( "  [", StringComparison.Ordinal ) && redacted[ "inspection.txt" ].Contains( "page 1 media:", StringComparison.Ordinal )
-                       && redacted[ "README.txt" ] == ErrorText.PrintDiagnosticsWithoutBookText,
+                       && redacted[ "README.txt" ] == PrintModelText.PrintDiagnosticsWithoutBookText,
                     "The diagnostics without the book's text leak it or lack an entry: " + string.Join( "\n---\n", redacted.Select( entry => entry.Key + "\n" + entry.Value ) ) );
                 Check( secrets.Take( 6 ).All( secret => included.Values.Any( text => text.Contains( secret, StringComparison.Ordinal ) ) ) && included.ContainsKey( "report.txt" )
-                       && included[ "README.txt" ] == ErrorText.PrintDiagnosticsWithBookText
+                       && included[ "README.txt" ] == PrintModelText.PrintDiagnosticsWithBookText
                        && PrintDiagnostics.Write( content, false ).SequenceEqual( PrintDiagnostics.Write( content, false ) ),
                     "The diagnostics with the book's text do not hold it, or the same content gave other bytes" );
 

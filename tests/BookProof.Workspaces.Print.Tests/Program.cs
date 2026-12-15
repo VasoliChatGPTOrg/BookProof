@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Workspaces.Print;
 using Vipl.BookProof.Workspaces.TestFixtures;

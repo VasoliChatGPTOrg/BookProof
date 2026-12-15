@@ -3,6 +3,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -92,7 +93,7 @@ internal sealed class PrintProfileFindings
     /// </summary>
     private static string Caption( PrintProfileFinding finding ) => finding switch
     {
-        { Kind: PrintProfileFindingKind.RefusedEmbeddedCover } => ErrorText.PrintProfileEmbeddedCoverNotValid,
+        { Kind: PrintProfileFindingKind.RefusedEmbeddedCover } => PrintModelText.PrintProfileEmbeddedCoverNotValid,
         { Setting: { } setting } => UiText.Format( UiText.PrintSettingsFindingRefusedValue, PrintSettingText.Label( setting ), finding.Path, PrintSettingText.WrittenValue( finding.WrittenValue ) ),
         { Kind: PrintProfileFindingKind.UnsupportedSetting } => UiText.Format( UiText.PrintSettingsFindingUnsupportedSetting, finding.Path ),
         _ => UiText.Format( UiText.PrintSettingsUnsupportedField, finding.Path )

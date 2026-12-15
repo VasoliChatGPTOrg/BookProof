@@ -124,7 +124,7 @@ internal sealed partial class CoreSuite
                 Check( pdf.StartsWith( "%PDF-", StringComparison.Ordinal ) && pdf.TrimEnd().EndsWith( "%%EOF", StringComparison.Ordinal )
                                                                            && pdf.Contains( "/Count " + first.Layout.PageCount.ToString( CultureInfo.InvariantCulture ), StringComparison.Ordinal ),
                     "The PDF is not a document with the layout's pages" );
-                Check( PrintModelText( first.Layout ) == PrintModelText( second.Layout ), "The same input gave another page model" );
+                Check( PageModelText( first.Layout ) == PageModelText( second.Layout ), "The same input gave another page model" );
                 Check( first.Pdf.AsSpan().SequenceEqual( second.Pdf.AsSpan() ) && !pdf.Contains( "/CreationDate", StringComparison.Ordinal ), "The same input gave other PDF bytes or a clock time" );
             } );
 
@@ -148,7 +148,7 @@ internal sealed partial class CoreSuite
     }
 
     /// <summary>The page model as text, for comparing two layouts: sizes, lines, their places and their sources.</summary>
-    private static string PrintModelText( PrintLayout layout ) => string.Join( "\n",
+    private static string PageModelText( PrintLayout layout ) => string.Join( "\n",
         layout.Pages.SelectMany( page => page.TextRuns
         .Select( run => string.Create( CultureInfo.InvariantCulture,
             $"{page.Index} {page.WidthPoints}x{page.HeightPoints} {run.Bounds} {run.Baseline} {run.Text} {run.Source}" ) ) )

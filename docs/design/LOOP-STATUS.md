@@ -1,5 +1,14 @@
 # Verification and architecture checkpoint
 
+## Modularization checkpoint — 2026-12-15
+
+The domain redistribution under #643 (owner direction of 2026-12-15: a module owns its whole domain) stopped at
+the owner's request with main at the review and findings panel move (`dbc68f57`). The App and Core hold 58.4 % of
+124.7k source lines; the print model move that brings it to 52.9 % waits unverified on the progress branch
+`claude/wizardly-darwin-2rw82a`. The state, the remaining steps and the plan are in
+[the opus runner notes](../RUNNER-NOTES-OPUS.md) and summarized in [the handoff](../RUNNER-HANDOFF.md). All of it is
+verified locally only; no GitHub run covers these commits yet.
+
 ## December checkpoint
 
 [Build 706](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/46985315860)

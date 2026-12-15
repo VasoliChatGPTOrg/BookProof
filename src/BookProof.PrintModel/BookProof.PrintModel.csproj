@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>The platform-neutral model of a print: profiles and their settings, paper and device catalogs, print styles, running matter, imposition and preview plans, and PDF inspection.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Rider loads its project settings directly from this sidecar. -->
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <InternalsVisibleTo Include="BookProof.PrintModel.Tests" />
+    <EmbeddedResource Include="PrintSettings.json" LogicalName="BookProof.PrintSettings.json" />
+    <EmbeddedResource Include="Paper/PaperFormats.json" LogicalName="BookProof.PaperFormats.json" />
+    <EmbeddedResource Include="Paper/DeviceProfiles.json" LogicalName="BookProof.DeviceProfiles.json" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/PrintModelText.resx" CatalogNamespace="Vipl.BookProof.PrintModel.Localization" CatalogAccess="public" />
+  </ItemGroup>
+</Project>

@@ -2,6 +2,7 @@ using System.IO.Compression;
 using Vipl.BookProof.App.Dialogs.Output;
 using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -37,9 +38,9 @@ internal sealed partial class GuiSuite
         {
             PagesPdf = [ .. "Invalid PDF"u8 ]
         }, profile, PrintPreviewSurface.Pages );
-        Check( !absent.CanWrite && absent.Items.Contains( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintHasNothingToWrite ) ),
+        Check( !absent.CanWrite && absent.Items.Contains( new( PrintPreflightSeverity.Blocking, PrintModelText.ThePrintHasNothingToWrite ) ),
             "Preflight allowed export of a render with no PDF" );
-        Check( !unreadable.CanWrite && unreadable.Items.Contains( new( PrintPreflightSeverity.Blocking, ErrorText.ThePrintPdfCannotBeReadBack ) ),
+        Check( !unreadable.CanWrite && unreadable.Items.Contains( new( PrintPreflightSeverity.Blocking, PrintModelText.ThePrintPdfCannotBeReadBack ) ),
             "Preflight allowed export of a render whose PDF could not be read" );
 
         // The command asks for a PDF named after the book and writes the shown pages, byte for byte.
@@ -74,7 +75,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-output.epub" );
         File.Delete( foreign );
         Pump( studio.ExportPrintPdfToAsync( foreign ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, ErrorText.ChoosePrintPdfDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintPdfNotExported, PrintModelText.ChoosePrintPdfDestination ),
             "A destination that is not a PDF was written or not explained: " + studio.GlobalStatus.Text );
         StatePrint( studio, ( "imposition", PrintSettingValue.Of( "booklet" ) ), ( "duplex", PrintSettingValue.Of( "off" ) ) );
         Execute( studio, "print-view-sheet" );
@@ -236,7 +237,7 @@ internal sealed partial class GuiSuite
         Check( File.Exists( zip ) && shown is { Inspection.Structure.HasStructureTree: true, CanWrite: true } && shown.Print == print
                && File.ReadAllBytes( zip ).SequenceEqual( shown.Diagnostics( false ) ) && redacted.ContainsKey( "stages/prepared.xhtml" ) && redacted.ContainsKey( "inspection.txt" )
                && !redacted.Values.Any( text => text.Contains( "quick brown fox", StringComparison.Ordinal ) || text.Contains( "First 1", StringComparison.Ordinal ) )
-               && shown.Checks.Any( check => check.Message.StartsWith( ErrorText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
+               && shown.Checks.Any( check => check.Message.StartsWith( PrintModelText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
                && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Note
                                            && item.Message == ErrorText.Format( ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
                && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
@@ -249,7 +250,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-diagnostics.txt" );
         File.Delete( foreign );
         Pump( studio.ExportPrintDiagnosticsToAsync( foreign, false ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, ErrorText.ChoosePrintDiagnosticsDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, PrintModelText.ChoosePrintDiagnosticsDestination ),
             "Diagnostics were written under a foreign extension or not explained: " + studio.GlobalStatus.Text );
 
         // The native dialog leaves the book's text out until the user ticks it, and closes with that choice.

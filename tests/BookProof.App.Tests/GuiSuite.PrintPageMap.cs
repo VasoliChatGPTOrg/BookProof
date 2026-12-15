@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -18,9 +19,9 @@ internal sealed partial class GuiSuite
 
         map.Text = "1-4 = i\n5- = 1\n3 = A-1\nodd heder = {title}";
         Dispatcher.UIThread.RunJobs();
-        var problems = string.Join( Environment.NewLine, ErrorText.Format( ErrorText.PrintPageMapRangeOverlaps, 3, "3" ),
-            ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 4, "odd heder = {title}" ) );
-        Check( panel.ProblemsOf( "pageMap" ) == problems && AutomationProperties.GetItemStatus( map )?.EndsWith( ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 4, "odd heder = {title}" ), StringComparison.Ordinal ) == true,
+        var problems = string.Join( Environment.NewLine, ErrorText.Format( PrintModelText.PrintPageMapRangeOverlaps, 3, "3" ),
+            ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 4, "odd heder = {title}" ) );
+        Check( panel.ProblemsOf( "pageMap" ) == problems && AutomationProperties.GetItemStatus( map )?.EndsWith( ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 4, "odd heder = {title}" ), StringComparison.Ordinal ) == true,
             "The statements the page map leaves out are not listed under its field: " + panel.ProblemsOf( "pageMap" ) );
 
         map.Text = "1-4 = i\n5- = 1\nodd header = {title}\nalign = outside";

@@ -2,6 +2,7 @@ using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -140,8 +141,8 @@ internal sealed partial class CoreSuite
                     ( PrintStyleProblemKind.UnsupportedRule, 7 ),
                     ( PrintStyleProblemKind.Import, 8 ),
                     ( PrintStyleProblemKind.Resource, 8 ) ] )
-                       && read.Problems[ 0 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) && read.Problems[ 1 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" )
-                       && read.Problems[ 2 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssScriptRefused, 4, "width" ) && read.Problems[ 3 ].Message == ErrorText.Format( ErrorText.PrintOnlyCssRuleNotSupported, 5, "@font-face" ),
+                       && read.Problems[ 0 ].Message == ErrorText.Format( PrintModelText.PrintOnlyCssImportRefused, 1 ) && read.Problems[ 1 ].Message == ErrorText.Format( PrintModelText.PrintOnlyCssResourceRefused, 3, "background" )
+                       && read.Problems[ 2 ].Message == ErrorText.Format( PrintModelText.PrintOnlyCssScriptRefused, 4, "width" ) && read.Problems[ 3 ].Message == ErrorText.Format( PrintModelText.PrintOnlyCssRuleNotSupported, 5, "@font-face" ),
                     "The refused parts were not each reported with their kind, line and reason: " + string.Join( " | ", read.Problems.Select( problem => problem.Kind + "@" + problem.Line ) ) );
 
                 foreach ( var open in new[]
@@ -149,7 +150,7 @@ internal sealed partial class CoreSuite
                              "p { color: red", "p { content: \"a }", "/* p { }", "p { width: calc( 1px }", "p { } }"
                          } )
                 {
-                    Check( PrintExtraCss.Read( open ) is { Css: "", Problems: [ { Kind: PrintStyleProblemKind.NotClosed } problem ] } && problem.Message == ErrorText.PrintOnlyCssNotClosed,
+                    Check( PrintExtraCss.Read( open ) is { Css: "", Problems: [ { Kind: PrintStyleProblemKind.NotClosed } problem ] } && problem.Message == PrintModelText.PrintOnlyCssNotClosed,
                         "Print-only CSS that does not close was used: " + open );
                 }
 
@@ -191,9 +192,9 @@ internal sealed partial class CoreSuite
                 var expected = await Pages( await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt } p { font-size: 15pt }", "" ), PrintStyleProfile( ( "sourceCss", true ) ) );
                 Check( PrintPagesText( layout ) == expected, "The print-only CSS did not win over the book's stylesheets as a later stylesheet does" );
                 Check( layout.Findings.Select( reported => ( reported.Kind, reported.Message ) ).SequenceEqual( [
-                    ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "12px" ) ),
-                    ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 2 ) ),
-                    ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
+                    ( PrintFindingKind.StyleFilterNameIgnored, ErrorText.Format( PrintModelText.PrintStylePropertyNameNotValid, "12px" ) ),
+                    ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( PrintModelText.PrintOnlyCssImportRefused, 2 ) ),
+                    ( PrintFindingKind.PrintOnlyCssNotUsed, ErrorText.Format( PrintModelText.PrintOnlyCssResourceRefused, 3, "background" ) ) ] ),
                     "The unused parts were not the layout's only findings, so something was loaded or went unreported: " + string.Join( " | ", layout.Findings.Select( reported => reported.Kind + ": " + reported.Message ) ) );
 
                 var uncertain = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ) ), PrintStyleProfile( ( "expandCss", true ) ) ) ).Layout;

@@ -51,6 +51,11 @@ The preparation domain owns `PreparationText` (src/BookProof.Preparation/Localiz
 rules, rule files, heuristics, structure detection and automation plans raise. They moved from `ErrorText` with the
 domain (#649); the package is headless, so the catalog is public and has no module class of its own.
 
+The print model owns `PrintModelText` (src/BookProof.PrintModel/Localization): the 83 messages of print profiles,
+settings, paper, print styles, the page map and PDF inspection. They moved from `ErrorText` with the model (#649); the
+package is headless, so the catalog is public. The labels of a printed title page are read in the book's language
+through `PrintModelText.Lookup`.
+
 EpubStructure owns `EpubStructureText` (103 entries: file names, manifest, metadata, contents, page list, cover,
 structure overview and publication readiness), RichContent owns `RichContentText` (72 entries: images, tables,
 captions, footnotes, page markers, anchors, cross references, index entries and generated lists, with the twelve

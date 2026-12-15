@@ -2,6 +2,7 @@ using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -194,7 +195,7 @@ internal sealed partial class CoreSuite
 
                 var limited = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) );
                 Check( limited.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                    ( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
+                    ( PrintFindingKind.FontNotAvailable, ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
                     ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( PrintText.PrintFontSizeScaleNotValid, 8 ) ),
                     ( PrintFindingKind.FontEmbeddingNotAdjustable, PrintText.PrintFontEmbeddingNotAdjustable ) ] )
                        && PrintPagesText( limited.Layout ) == PrintPagesText( letters ),

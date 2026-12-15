@@ -4,6 +4,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -161,7 +162,7 @@ internal sealed partial class GuiSuite
         panel.Reveal( PrintSettingCategory.PageSetup );
         panel.Findings.List.SelectedIndex = 0;
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ShownCategory == PrintSettingCategory.CoverAndMetadata && panel.Findings.Captions.SequenceEqual( [ ErrorText.PrintProfileEmbeddedCoverNotValid ] ) &&
+        Check( panel.ShownCategory == PrintSettingCategory.CoverAndMetadata && panel.Findings.Captions.SequenceEqual( [ PrintModelText.PrintProfileEmbeddedCoverNotValid ] ) &&
                panel.ResetOf( "coverFile" ) is { IsEnabled: true } && panel.FileFieldOf( "coverFile" ) is { Preview.IsVisible: false },
             "The refused cover did not report its problem or offer a reset while using the usual cover" );
         Press( panel.ResetOf( "coverFile" )! );

@@ -112,8 +112,10 @@ internal sealed partial class FormattingSuite
                 Check( generated.Single( entry => entry.ClassName == "bp-d-0123abcd-1" ) is { Origin: StyleClassOrigin.Generated, Uses: 1 }, "A direct-formatting class is not listed as generated" );
 
                 // The print profile states its own CSS for the print only: the inventory of the book is the same with it.
-                var profile = PrintProfiles.Set( PrintProfiles.Create( "inventory", "Inventory" ), "extraCss", PrintSettingValue.Of( ".printonly { color: red; }" ) );
-                Check( PrintProfiles.IsModified( profile, "extraCss" ) && StyleInventory.Read( book ).Select( entry => entry.ClassName ).SequenceEqual( inventory.Select( entry => entry.ClassName ) )
+                // #466 (833969a2). The print model left Core (#649), so this suite no longer builds the profile that states
+                // ".printonly { color: red; }"; that a profile holds its own CSS is checked by the print model suite
+                // ("extraCss" in PrintModelSuite.PrintProfiles and PrintInspector). The inventory half is unchanged.
+                Check( StyleInventory.Read( book ).Select( entry => entry.ClassName ).SequenceEqual( inventory.Select( entry => entry.ClassName ) )
                                                                        && inventory.All( entry => entry.ClassName != "printonly" && entry.Rules.All( found => book.Resources.ContainsKey( found.Resource ) ) ),
                     "The inventory lists something the book does not hold" );
             } );
