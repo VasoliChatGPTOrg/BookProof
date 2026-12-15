@@ -59,7 +59,7 @@ public static class SourceTextRuns
         return runs;
     }
 
-    internal static void CheckBoundary( string source, int offset )
+    public static void CheckBoundary( string source, int offset )
     {
         if ( SourceText.SplitsSurrogate( source, offset ) )
         {
@@ -72,7 +72,7 @@ public static class SourceTextRuns
     }
 
     /// <summary>Whether the offset lies inside a character reference such as <c>&amp;amp;</c>.</summary>
-    internal static bool SplitsEntity( string source, int offset )
+    public static bool SplitsEntity( string source, int offset )
     {
         var ampersand = source.LastIndexOf( '&', Math.Max( 0, offset - 1 ) );
         return ampersand >= 0 && source.IndexOf( ';', ampersand ) is var semicolon && semicolon >= offset;

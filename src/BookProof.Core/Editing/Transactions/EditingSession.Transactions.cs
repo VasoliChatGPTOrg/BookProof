@@ -5,7 +5,11 @@ public sealed partial class EditingSession
     private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
         ( string From, string To )? ResourceMove = null, CitationLibrary? Citations = null );
 
-    private void RequireRevisionContent( SourceBuffer buffer )
+    /// <summary>
+    /// Refuses an edit of content that is not an open, writable document of the revision, or whose draft is invalid.
+    /// A feature outside Core calls it before it reads the draft its edit starts from.
+    /// </summary>
+    public void RequireRevisionContent( SourceBuffer buffer )
     {
         if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
         {
@@ -33,6 +37,21 @@ public sealed partial class EditingSession
             edit( book );
             return Task.CompletedTask;
         }, staleMessage, ct );
+
+    /// <summary>
+    /// Runs an edit that returns the book to commit, under the same contract. An edit that adds or removes files reloads
+    /// the book, so the result may be another instance than the staged copy the edit received.
+    /// </summary>
+    public Task ReplaceRevisionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct = default )
+        => RevisionTransactionAsync( edit, staleMessage, ct );
+
+    /// <summary>
+    /// Runs an edit of the revision that also replaces the citation library, as one undoable transaction under the same
+    /// contract. The edit returns the library to commit with the book, or null to keep the current one; every new or
+    /// moved anchor of the returned library must resolve in the committed book exactly where it was saved.
+    /// </summary>
+    public Task EditRevisionWithCitationsAsync( Func<Book, CancellationToken, Task<CitationLibrary?>> edit, string staleMessage, CancellationToken ct = default )
+        => RevisionTransactionAsync( async ( book, token ) => new RevisionEdit( book, [], Citations: await edit( book, token ).ConfigureAwait( false ) ), staleMessage, ct );
 
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) =>

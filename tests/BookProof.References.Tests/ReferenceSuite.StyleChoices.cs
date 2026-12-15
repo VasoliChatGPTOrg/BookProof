@@ -1,7 +1,4 @@
-using System.Collections.Immutable;
 using System.Globalization;
-using System.Text;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.References.Tests;
 

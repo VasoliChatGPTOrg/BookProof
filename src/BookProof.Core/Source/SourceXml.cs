@@ -24,9 +24,9 @@ public sealed record SourceElement( int Start,
 
     internal string? XmlLanguage => Attribute( MarkupAttributes.Lang, XmlNamespaces.Xml );
 
-    internal string? Effective => Language ?? XmlLanguage ?? Inherited;
+    public string? Effective => Language ?? XmlLanguage ?? Inherited;
 
-    internal string? Id => Attribute( MarkupAttributes.Id, "" );
+    public string? Id => Attribute( MarkupAttributes.Id, "" );
 
     internal int AttributeCount => Attributes.Length;
 
@@ -36,18 +36,18 @@ public sealed record SourceElement( int Start,
 
     internal bool IsPageMarker => InBody && Namespace == XmlNamespaces.Xhtml && PageSemantics.IsMarker( Types, Role );
 
-    internal bool IsNote => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsNote( Types, Role );
+    public bool IsNote => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsNote( Types, Role );
 
-    internal bool IsNoteReference => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsReference( Types, Role );
+    public bool IsNoteReference => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsReference( Types, Role );
 
-    internal bool IsNoteBacklink => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsBacklink( Types, Role );
+    public bool IsNoteBacklink => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsBacklink( Types, Role );
 
     internal bool IsSemanticReference => IsPageMarker || IsNoteReference || IsNoteBacklink;
 
-    internal string? Attribute( string local, string ns ) => Attributes.FirstOrDefault( attribute => attribute.Local == local && attribute.Namespace == ns )?.Value;
+    public string? Attribute( string local, string ns ) => Attributes.FirstOrDefault( attribute => attribute.Local == local && attribute.Namespace == ns )?.Value;
 }
 
-internal static class SourceXml
+public static class SourceXml
 {
     internal static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )
     {
@@ -57,7 +57,7 @@ internal static class SourceXml
             .OrderBy( element => element.End - element.Start ).FirstOrDefault();
     }
 
-    internal static IEnumerable<SourceElement> Read( string source, CancellationToken ct = default )
+    public static IEnumerable<SourceElement> Read( string source, CancellationToken ct = default )
     {
         var lines = SourceText.LineStarts( source, ct );
         using var reader = SourceText.ReadXml( source );

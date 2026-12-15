@@ -156,7 +156,7 @@ public static class SourceStructure
         return parent;
     }
 
-    internal static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
+    public static SourceElement[] ReadRange( string source, int anchor, int active, CancellationToken ct )
     {
         CheckRange( source, anchor, active, ct );
         return [ .. SourceXml.Read( source, ct ) ];

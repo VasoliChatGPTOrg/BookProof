@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.Core.Markup;
 
 namespace Vipl.BookProof.References;
 

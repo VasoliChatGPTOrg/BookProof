@@ -5,12 +5,6 @@ internal sealed partial class CoreSuite
     private const string UnmarkedCitationChapter = "kant.xhtml";
     private const string UnmarkedCitation = "(Kant, 1790)";
 
-    private static ( int Start, int End ) RangeOf( string source, string from, string through )
-    {
-        var start = source.IndexOf( from, StringComparison.Ordinal );
-        return ( start, source.IndexOf( through, start, StringComparison.Ordinal ) + through.Length );
-    }
-
     private async Task CitationLinkChecks()
     {
         await Test( "Linking selected citation text across inline markup records the exact visible range without changing the book, and Undo removes only the link",

@@ -607,7 +607,8 @@
       "kind": "run",
       "dependencies": [
         "BookProof.Module.Core",
-        "BookProof.Module.Print"
+        "BookProof.Module.Print",
+        "BookProof.Module.References"
       ],
       "inputs": [
         "tests/BookProof.TestFixtures"
