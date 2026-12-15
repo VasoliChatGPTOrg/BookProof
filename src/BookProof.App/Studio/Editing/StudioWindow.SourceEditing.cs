@@ -327,7 +327,7 @@ public sealed partial class StudioWindow
         foreach ( var ( title, id ) in new[]
         {
             ( UiText.SourceSelectedLanguageMenu, SourceLanguageCommands.Element ),
-            ( UiText.SourceDocumentLanguageMenu, SourceLanguageCommands.Document )
+            ( SourceEditingText.SourceDocumentLanguageMenu, SourceLanguageCommands.Document )
         } )
         {
             var item = new MenuItem

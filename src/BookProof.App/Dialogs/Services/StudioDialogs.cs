@@ -1,5 +1,3 @@
-using Vipl.BookProof.DocumentSurfaces;
-
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Shows each editor as a themed dialog owned by the requesting window.</summary>

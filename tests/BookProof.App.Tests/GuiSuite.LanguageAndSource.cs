@@ -44,12 +44,12 @@ internal sealed partial class GuiSuite
 
             var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution );
             var items = menu.Items.OfType<MenuItem>().ToArray();
-            Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == UiText.CopySelectedSource && items[ 2 ].Header as string == UiText.SelectResourceSource );
-            items.Single( item => item.Header as string == UiText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == SourceEditingText.CopySelectedSource && items[ 2 ].Header as string == SourceEditingText.SelectResourceSource );
+            items.Single( item => item.Header as string == SourceEditingText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( executed.SequenceEqual( [ "source-match-bracket" ] ) && activations == 1 );
-            var folding = items.Single( item => item.Header as string == UiText.Folding );
-            Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == UiText.SourceRenameMenu ) && items.All( item => item.Header as string != UiText.GoToMatchingXMLTag ) );
+            var folding = items.Single( item => item.Header as string == SourceEditingText.Folding );
+            Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == SourceEditingText.SourceRenameMenu ) && items.All( item => item.Header as string != SourceEditingText.GoToMatchingXMLTag ) );
             return;
 
             void History( ContextMenu history ) => history.Items.Add( new MenuItem
@@ -304,7 +304,7 @@ internal sealed partial class GuiSuite
         Test( "Formatted domain values dialog choices and region labels come from the UI catalog",
             () =>
         {
-            Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", UiText.Original, UiText.Revision, UiText.Code, UiText.ChangeAdded ),
+            Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, UiText.ChangeAdded ),
                 "Templates received invariant enum names" );
             var owner = OpenStudio( "edit" );
             var dialog = new SourceViewDialog( new( 13, 1, false ) );

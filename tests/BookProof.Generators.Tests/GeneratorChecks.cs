@@ -118,11 +118,14 @@ internal static class GeneratorChecks
         .Split( Path.PathSeparator )
         .Single( path => Path.GetFileName( path ) == typeof( object ).Assembly.GetName().Name + ".dll" );
 
-    /// <summary>Runs the styled-property generator over declarations in namespace Sample and returns every generated source.</summary>
+    /// <summary>
+    /// Runs the styled-property generator over declarations in namespace Sample and returns every generated source. The
+    /// sample declares the attribute where the shared UI package declares it (#649), which is the name the generator reads.
+    /// </summary>
     private static string GenerateStyledProperties( string declarations )
     {
         const string attribute = """
-            namespace Vipl.BookProof.App.Infrastructure
+            namespace Vipl.BookProof.UI.Controls
             {
                 [ System.AttributeUsage( System.AttributeTargets.Property ) ]
                 internal sealed class StyledPropertyAttribute( System.Type? registeredBy = null ) : System.Attribute
@@ -132,7 +135,7 @@ internal static class GeneratorChecks
                 }
             }
             """;
-        var source = attribute + "\nnamespace Sample\n{\nusing System.Collections.Generic;\nusing Vipl.BookProof.App.Infrastructure;\n" + declarations + "\n}\n";
+        var source = attribute + "\nnamespace Sample\n{\nusing System.Collections.Generic;\nusing Vipl.BookProof.UI.Controls;\n" + declarations + "\n}\n";
         var parsing = new CSharpParseOptions( LanguageVersion.Latest );
         var compilation = CSharpCompilation.Create( "Styles",
             [ CSharpSyntaxTree.ParseText( source, parsing ) ],

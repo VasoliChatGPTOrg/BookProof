@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
+    <value>Nijedan PDF nije povezan sa iscrtavanjem.</value>
+  </data>
+  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
+    <value>Slika za prikaz PDF-a ne može da se alocira.</value>
+  </data>
+  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
+    <value>Slika PDF strane ne može da se dekodira.</value>
+  </data>
+</root>

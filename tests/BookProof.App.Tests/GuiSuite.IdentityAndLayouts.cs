@@ -504,12 +504,12 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Revision, path );
             Pump( studio.RefreshLiveAsync( false ) );
             var source = studio.Views[ BookSide.Revision ].Editors[ path ];
-            Check( !source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
+            Check( !source.IsReadOnly && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ControlsText.Editable );
             foreach ( var resource in new[] { "book.xhtml", "second.xhtml", book.PackagePath!, "book.xhtml" } )
             {
                 studio.ActivateBookSource( BookSide.Revision, resource );
                 Pump( studio.RefreshLiveAsync( false ) );
-                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == UiText.Editable );
+                Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceFile" ).Text!.EndsWith( resource, StringComparison.Ordinal ) && studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Single( item => item.Name == "StudioRevisionSourceRole" ).Text == ControlsText.Editable );
             }
         } );
 

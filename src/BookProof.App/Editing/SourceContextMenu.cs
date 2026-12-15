@@ -16,11 +16,11 @@ internal static class SourceContextMenu
         addHistory( menu );
         var copy = new MenuItem
         {
-            Header = UiText.CopySelectedSource
+            Header = SourceEditingText.CopySelectedSource
         };
         var all = new MenuItem
         {
-            Header = UiText.SelectResourceSource
+            Header = SourceEditingText.SelectResourceSource
         };
         copy.Click += ( _, _ ) => editor.Copy();
         all.Click += ( _, _ ) => editor.SelectAll();
@@ -40,7 +40,7 @@ internal static class SourceContextMenu
         AddCommands( menu, NavigationCommands( grammar ) );
         var folding = new MenuItem
         {
-            Header = UiText.Folding
+            Header = SourceEditingText.Folding
         };
         menu.Items.Add( folding );
         AddCommands( folding, FoldingCommands );
@@ -70,38 +70,38 @@ internal static class SourceContextMenu
     /// <summary>Line, matching CSS bracket or XML tag, reference, find and replace navigation for the resource's grammar.</summary>
     private static ( string Title, string Id )[] NavigationCommands( SourceGrammar grammar ) =>
     [
-        ( UiText.SourceGoToLineMenu, "source-go-line" ),
-        grammar == SourceGrammar.Css ? ( UiText.SourceMatchCssBracketMenu, "source-match-bracket" ) : ( UiText.GoToMatchingXMLTag, "source-match-tag" ),
-        ( UiText.SourceOpenReferenceMenu, "source-open-reference" ),
-        ( UiText.SourceFindMenu, "source-find" ),
-        ( UiText.SourceReplaceMenu, "source-replace" )
+        ( SourceEditingText.SourceGoToLineMenu, "source-go-line" ),
+        grammar == SourceGrammar.Css ? ( SourceEditingText.SourceMatchCssBracketMenu, "source-match-bracket" ) : ( SourceEditingText.GoToMatchingXMLTag, "source-match-tag" ),
+        ( SourceEditingText.SourceOpenReferenceMenu, "source-open-reference" ),
+        ( SourceEditingText.SourceFindMenu, "source-find" ),
+        ( SourceEditingText.SourceReplaceMenu, "source-replace" )
     ];
 
     private static ( string Title, string Id )[] FoldingCommands =>
     [
-        ( UiText.SourceToggleFoldMenu, "source-toggle-fold" ),
-        ( UiText.CollapseSourceFolds, "source-collapse-folds" ),
-        ( UiText.ExpandSourceFolds, "source-expand-folds" )
+        ( SourceEditingText.SourceToggleFoldMenu, "source-toggle-fold" ),
+        ( SourceEditingText.CollapseSourceFolds, "source-collapse-folds" ),
+        ( SourceEditingText.ExpandSourceFolds, "source-expand-folds" )
     ];
 
     /// <summary>Completion, formatting, cleanup, language, wrapping and rename commands that change the source draft.</summary>
     private static ( string Title, string Id )[] TransformCommands =>
     [
-        ( UiText.PasteWithOptions, "paste" ),
+        ( ControlsText.PasteWithOptions, "paste" ),
         ( FormattingText.ClearInlineFormatting, "clear-formatting" ),
         ( FormattingText.CopyInlineFormatting, "copy-formatting" ),
         ( FormattingText.ApplyCopiedInlineFormatting, "apply-formatting" ),
         ( FormattingText.TypographyCorrections, "typography" ),
         ( FormattingText.InsertNonbreakingSpace, "insert-nbsp" ),
         ( FormattingText.InsertSoftHyphen, "insert-soft-hyphen" ),
-        ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
-        ( UiText.SourceFormatAttributesMenu, "format-source" ),
-        ( UiText.SourceCleanHtmlMenu, "clean-html" ),
-        ( UiText.SourceElementLanguageMenu, "element-language" ),
-        ( UiText.SourceDocumentLanguageMenu, "document-language" ),
-        ( UiText.SourceWrapMenu, "source-wrap" ),
-        ( UiText.SourceUnwrapMenu, "source-unwrap" ),
-        ( UiText.SourceRenameMenu, "source-rename" ),
-        ( UiText.SourceAttributesMenu, "element-attributes" )
+        ( SourceEditingText.SourceCompleteXhtmlMenu, "source-complete" ),
+        ( SourceEditingText.SourceFormatAttributesMenu, "format-source" ),
+        ( SourceEditingText.SourceCleanHtmlMenu, "clean-html" ),
+        ( SourceEditingText.SourceElementLanguageMenu, "element-language" ),
+        ( SourceEditingText.SourceDocumentLanguageMenu, "document-language" ),
+        ( SourceEditingText.SourceWrapMenu, "source-wrap" ),
+        ( SourceEditingText.SourceUnwrapMenu, "source-unwrap" ),
+        ( SourceEditingText.SourceRenameMenu, "source-rename" ),
+        ( SourceEditingText.SourceAttributesMenu, "element-attributes" )
     ];
 }

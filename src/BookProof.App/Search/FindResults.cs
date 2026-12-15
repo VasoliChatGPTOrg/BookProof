@@ -21,7 +21,7 @@ internal static class FindResults
     internal static string Location( SourceSearchMatch match )
     {
         var document = match.Document;
-        var location = UiText.Format( UiText.FindMatchLocation, document.Side, document.Path, match.Line, match.Column, document.ReadOnly ? UiText.ReadOnly : UiText.RevisionSource );
+        var location = UiText.Format( UiText.FindMatchLocation, document.Side, document.Path, match.Line, match.Column, document.ReadOnly ? ControlsText.ReadOnly : UiText.RevisionSource );
         if ( match.Selection?.Anchor is not { BlockIndex: { } block } anchor )
             return location;
 

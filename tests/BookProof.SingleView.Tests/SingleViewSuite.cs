@@ -4,11 +4,11 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Localization;
-using Vipl.BookProof.App.Pdf;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.PdfEvidence;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.SingleView.Tests;

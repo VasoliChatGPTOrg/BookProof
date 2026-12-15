@@ -18,7 +18,7 @@ internal sealed class AccessibilityFindingsDialog : FindingNavigationDialog<Acce
     ];
 
     private static string Caption( AccessibilityFinding finding ) => UiText.Format( UiText.AccessibilityFindingLine,
-        finding.Severity == AccessibilitySeverity.Error ? UiText.AccessibilityError : UiText.AccessibilityWarning,
+        finding.Severity == AccessibilitySeverity.Error ? ControlsText.AccessibilityError : ControlsText.AccessibilityWarning,
         UiText.Caption( finding.Rule ),
         finding.Path,
         finding.Evidence );

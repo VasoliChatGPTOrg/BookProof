@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -15,7 +16,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-code" );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text += "<!-- Code draft -->";
-            Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.Draft && PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" ) );
+            Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Draft && PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" ) );
             Execute( studio, "view-design" );
             var paragraph = ( EditableDesignParagraph ) studio.Views[ BookSide.Revision ].DesignBlocks
                 .First( item => item.Key.Path == buffer.Path && item.Value is EditableDesignParagraph ).Value;
@@ -23,10 +24,10 @@ internal sealed partial class GuiSuite
             paragraph.Editor.Text += " Design draft";
             var draft = buffer.Draft;
             Execute( studio, "view-code" );
-            Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == draft && studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.Draft );
+            Check( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].Text == draft && studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Draft );
             Execute( studio, "apply-drafts" );
             Check( !buffer.Modified && !PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" )
-                && studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.Editable );
+                && studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Editable );
             Check( studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
             Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
@@ -55,7 +56,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ActivePath == css.Path && studio.State.Editor == EditorView.Code );
             var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
             Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
-            Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == UiText.InvalidDraft && Preserved( book, baseline ) );
+            Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == DocumentSurfacesText.InvalidDraft && Preserved( book, baseline ) );
             var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
         } );

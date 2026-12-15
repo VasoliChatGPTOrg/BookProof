@@ -1,4 +1,3 @@
-
 using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.Formatting;

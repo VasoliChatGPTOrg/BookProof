@@ -31,8 +31,8 @@ internal sealed class CorrectionPanel
         };
         Grid.SetColumnSpan( Caption, 3 );
         correction.Children.Add( Caption );
-        Place( correction, Labeled( UiText.Original, Before ), 1 );
-        Place( correction, Labeled( UiText.Revision, After ), 1, 1 );
+        Place( correction, Labeled( ControlsText.Original, Before ), 1 );
+        Place( correction, Labeled( ControlsText.Revision, After ), 1, 1 );
         ProofingStatus = RegisterControl( names, "StudioLiveProofingStatus", Text( "", StudioClasses.Muted ) );
         ProofingStatus.IsVisible = false;
         var tools = new StackPanel

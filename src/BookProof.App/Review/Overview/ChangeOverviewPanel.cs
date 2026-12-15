@@ -16,8 +16,8 @@ internal sealed class ChangeOverviewPanel : ToolPanel
             ColumnDefinitions = StudioLayout.Columns( "ChangeOverview.Columns" ),
             Classes = { StudioClasses.ChangeOverviewTracks }
         };
-        tracks.Children.Add( Text( UiText.Original, StudioClasses.Muted ) );
-        Place( tracks, Text( UiText.Revision, StudioClasses.Muted ), 1 );
+        tracks.Children.Add( Text( ControlsText.Original, StudioClasses.Muted ) );
+        Place( tracks, Text( ControlsText.Revision, StudioClasses.Muted ), 1 );
         Map = Named( "StudioChangeOverview", new ChangeOverview( navigate ) );
         Place( tracks, Map, 0, 1 );
         SetRowSpan( Map, 2 );

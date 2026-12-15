@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -185,7 +186,7 @@ internal sealed partial class GuiSuite
                 .OrderBy( entry => entry.Key.Index )
                 .Select( entry => EditableDesignParagraph.DisplayOf( entry.Value ) is { } display ? AutomationProperties.GetItemStatus( display ) : null )
                 .ToArray();
-            Check( statuses.SequenceEqual( [ null, UiText.Format( UiText.DirectFormattingRanges, 1 ), UiText.Format( UiText.DirectFormattingRanges, 1 ) ] ),
+            Check( statuses.SequenceEqual( [ null, UiText.Format( DocumentSurfacesText.DirectFormattingRanges, 1 ), UiText.Format( DocumentSurfacesText.DirectFormattingRanges, 1 ) ] ),
                 "Assistive technology did not hear which paragraphs carry direct formatting" );
             Execute( studio, "show-formatting" );
             Check( !studio.State.ShowDirectFormatting && DirectFormattingRuns( studio ).Length == 0, "Turning the marks off left them drawn" );

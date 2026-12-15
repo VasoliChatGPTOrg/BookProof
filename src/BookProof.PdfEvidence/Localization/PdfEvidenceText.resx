@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
+    <value>No PDF is bound to the renderer.</value>
+  </data>
+  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
+    <value>The PDF display image cannot be allocated.</value>
+  </data>
+  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
+    <value>The PDF page image cannot be decoded.</value>
+  </data>
+</root>

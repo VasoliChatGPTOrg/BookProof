@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Layout changes rebuild the surfaces. Guide changes only repaint the open editors.</summary>

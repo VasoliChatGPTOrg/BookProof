@@ -53,8 +53,8 @@ public sealed partial class StudioWindow
         }
 
         var text = UiText.Format( UiText.CommittedChangeHeader, change.Number, ChangesPanel.KindLabel( change.Category ) )
-                   + "\n" + Detail( comparison.Before, change.BeforeStart, UiText.Original )
-                   + "\n" + Detail( comparison.After, change.AfterStart, UiText.Revision );
+                   + "\n" + Detail( comparison.Before, change.BeforeStart, ControlsText.Original )
+                   + "\n" + Detail( comparison.After, change.AfterStart, ControlsText.Revision );
         if ( Session.Buffers.Any( b => b is { Side: BookSide.Revision, Modified: true } ) )
         {
             text += "\n" + UiText.CommittedChangeDraftsExcluded;

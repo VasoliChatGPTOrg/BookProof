@@ -1,4 +1,4 @@
-<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:documents="clr-namespace:Vipl.BookProof.App.Documents" xmlns:editing="clr-namespace:Vipl.BookProof.App.Editing" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
+<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -454,29 +454,6 @@
   <Style Selector="Window.studio TabItem">
     <Setter Property="Padding" Value="9,4" />
     <Setter Property="FontSize" Value="12" />
-  </Style>
-  <Style Selector="documents|DocumentFlowPanel">
-    <Setter Property="Paper" Value="{DynamicResource Studio.Surface}" />
-    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
-  </Style>
-  <Style Selector="documents|DocumentRuler">
-    <Setter Property="Ink" Value="{DynamicResource Studio.Muted}" />
-    <Setter Property="Edge" Value="{DynamicResource Studio.Border}" />
-    <Setter Property="Surface" Value="{DynamicResource Studio.Source}" />
-  </Style>
-  <Style Selector="editing|SourceOverview">
-    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
-    <Setter Property="Density" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
-    <Setter Property="Accent" Value="{DynamicResource Studio.Accent}" />
-    <Setter Property="Error" Value="{DynamicResource Studio.Danger}" />
-  </Style>
-  <Style Selector="editing|SourceOverview:pointerover, editing|SourceOverview:focus-visible">
-    <Setter Property="Density" Value="{DynamicResource Studio.Accent}" />
-  </Style>
-  <Style Selector="editing|SourceOverview:disabled">
-    <Setter Property="Density" Value="{DynamicResource Studio.Disabled}" />
-    <Setter Property="Accent" Value="{DynamicResource Studio.Disabled}" />
   </Style>
   <Style Selector="edit|TextEditor:disabled">
     <Setter Property="Opacity" Value="0.55" />

@@ -153,17 +153,17 @@ internal sealed partial class GuiSuite
         Find<ComboBox>( dialog, "EditionComparisonScheme" ).SelectedIndex = 1;
 
         var a19 = Compare( "A19" );
-        Check( a19.SequenceEqual( [ Own( "A19", UiText.Revision, Exact( "Transcendental aesthetic" ) ),
-            Own( "A19", UiText.Original, ReferenceUiText.EditionComparisonMissing ),
-            Row( "B33", "Kant B", Basis(), UiText.Revision, ReferenceUiText.EditionComparisonMissing ),
-            Row( "B33", "Kant B", Basis(), UiText.Original, Exact( "Transcendental aesthetic" ) ) ] ) &&
+        Check( a19.SequenceEqual( [ Own( "A19", ControlsText.Revision, Exact( "Transcendental aesthetic" ) ),
+            Own( "A19", ControlsText.Original, ReferenceUiText.EditionComparisonMissing ),
+            Row( "B33", "Kant B", Basis(), ControlsText.Revision, ReferenceUiText.EditionComparisonMissing ),
+            Row( "B33", "Kant B", Basis(), ControlsText.Original, Exact( "Transcendental aesthetic" ) ) ] ) &&
             Text( "EditionComparisonSummary" ) == UiText.Format( ReferenceUiText.EditionComparisonSummary, 2, 0, 0, 0, 2, 0 ),
             "A19 was not matched through its confirmed correspondence: " + string.Join( " | ", a19 ) );
         var a21 = Compare( "A21" );
         Check( a21.Length == 6 && Text( "EditionComparisonSummary" ).EndsWith( UiText.Format( ReferenceUiText.EditionComparisonOneToMany, "Kant B" ), StringComparison.Ordinal ),
             "The split passage was not reported one-to-many: " + Text( "EditionComparisonSummary" ) );
-        var a341 = Own( "A341", UiText.Revision, Exact( "Of the paralogisms" ) );
-        Check( Compare( "A341" ).SequenceEqual( [ a341, Own( "A341", UiText.Original, ReferenceUiText.EditionComparisonMissing ) ] ),
+        var a341 = Own( "A341", ControlsText.Revision, Exact( "Of the paralogisms" ) );
+        Check( Compare( "A341" ).SequenceEqual( [ a341, Own( "A341", ControlsText.Original, ReferenceUiText.EditionComparisonMissing ) ] ),
             "An A-only passage was matched in the B edition" );
 
         // Two sources, then one: the revision's rows stay the same when the original is no longer compared.
@@ -179,7 +179,7 @@ internal sealed partial class GuiSuite
         Click( "EditionComparisonConfirm" );
         Check( Text( "EditionComparisonStatus" ) == UiText.Format( ReferenceUiText.EditionComparisonConfirmedStatus, "A20", "B34" ) && session.HistoryCount == history + 1 &&
             session.Project.References.Correspondences[ ^ 1 ].Provenance is { Certainty: ReferenceCertainty.Verified, Evidence: EditionBasis } &&
-            Rows().Contains( Row( "B34", "Kant B", Basis(), UiText.Original, Exact( "Space is no" ) ) ),
+            Rows().Contains( Row( "B34", "Kant B", Basis(), ControlsText.Original, Exact( "Space is no" ) ) ),
             "The confirmed correspondence was not recorded with its basis or not listed: " + Text( "EditionComparisonStatus" ) );
         var results = Find<ListBox>( dialog, "EditionComparisonResults" );
         results.SelectedItem = results.Items.OfType<EditionComparisonRow>().First( row => row.Equivalent.Correspondence is not null );
@@ -198,7 +198,7 @@ internal sealed partial class GuiSuite
         var ( sync, group ) = ( studio.State.SyncMode, studio.State.EffectiveSyncGroup );
         OfferedComparison( studio, offered => Choose( offered, "A341", row => row.Match.Witness.Kind == ReferenceWitnessKind.Revision ) );
         Check( revision.SelectedText.StartsWith( "Of the paralogisms", StringComparison.Ordinal ) && original.SelectedText == "Refutation" &&
-            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A341", UiText.Revision ),
+            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A341", ControlsText.Revision ),
             $"Showing a revision match moved the original: '{revision.SelectedText}' / '{original.SelectedText}' {studio.GlobalStatus.Text}" );
 
         // Showing in each source selects A19 in the revision and its confirmed B33 in the original, each in its own pane.
@@ -211,7 +211,7 @@ internal sealed partial class GuiSuite
         } );
         Check( revision.SelectedText.StartsWith( "Transcendental aesthetic as the first", StringComparison.Ordinal ) &&
             original.SelectedText.StartsWith( "Transcendental aesthetic as the second", StringComparison.Ordinal ) &&
-            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A19", UiText.Revision + ", " + UiText.Original ) &&
+            studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.EditionComparisonShown, "A19", ControlsText.Revision + ", " + ControlsText.Original ) &&
             studio.State.SyncMode == sync && studio.State.EffectiveSyncGroup == group,
             $"A19 was not shown in each pane: '{revision.SelectedText}' / '{original.SelectedText}' {studio.GlobalStatus.Text}" );
 

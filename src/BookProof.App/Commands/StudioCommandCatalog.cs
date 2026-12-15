@@ -4,10 +4,8 @@ using Avalonia.Input;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Synchronization;
-using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
@@ -126,7 +124,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( EpubFileCommands.Insert, ControlsText.Insert, true ),
         new( "insert-page-break", UiText.RibbonPageBreak, ControlsText.Insert, Icon: "page-break" ),
         .. FeatureEntries( MarkerCommands.Targets, ControlsText.Insert, true ),
-        new( "paste", UiText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
+        new( "paste", ControlsText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
         .. FeatureEntries( InlineFormattingCommands.Removal, UiText.Edit ),
         new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Font, Icon: "font-size-increase" ),
         new( "font-size-decrease", UiText.RibbonDecreaseFontSize, UiText.Font, Icon: "font-size-decrease" ),

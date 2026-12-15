@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.PdfEvidence;
 
 /// <summary>Scan identity is the immutable buffer installed in this view, even when a replacement has the same name and bytes.</summary>

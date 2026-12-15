@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Dialogs;
 

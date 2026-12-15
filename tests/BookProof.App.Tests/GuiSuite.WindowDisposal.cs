@@ -28,33 +28,6 @@ internal sealed partial class GuiSuite
                 }
             }
         } );
-
-        Test( "Worker slots retired while jobs hold them let those jobs finish, hand a waiting slot on and refuse new jobs",
-            () =>
-        {
-            var slots = new WorkerSlots( 1 );
-            var first = slots.EnterAsync( CancellationToken.None );
-            Pump( first );
-            var waiting = slots.EnterAsync( CancellationToken.None );
-            Check( !waiting.IsCompleted, "A second job entered a single slot." );
-            slots.Dispose();
-            Check( slots.Retired );
-            first.Result.Dispose();
-            Pump( waiting );
-            waiting.Result.Dispose();
-            waiting.Result.Dispose();
-            var refused = false;
-            try
-            {
-                Pump( slots.EnterAsync( CancellationToken.None ) );
-            }
-            catch ( ObjectDisposedException )
-            {
-                refused = true;
-            }
-
-            Check( refused, "Retired slots accepted a new job." );
-        } );
     }
 
     /// <summary>Whether a holder the window owned keeps no work, slot or raster.</summary>

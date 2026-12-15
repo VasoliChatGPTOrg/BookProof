@@ -22,9 +22,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Нацрт активног извора није исправан; исправите га пре поравнавања из Кода.</value>
   </data>
-  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
-    <value>Активни извор. </value>
-  </data>
   <data name="ActiveSourceZoom" xml:space="preserve">
     <value>Увећање активног извора</value>
   </data>
@@ -148,9 +145,6 @@
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>Лиценце и напомене за BookProof</value>
   </data>
-  <data name="BookSourceIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
   <data name="BookSourcePositionDetail" xml:space="preserve">
     <value>{0} извор: {1}. {2}</value>
   </data>
@@ -162,9 +156,6 @@
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Приложене књиге нису дале очекиване уредничке разлике.</value>
-  </data>
-  <data name="BundledSourceGrammarIsMissing" xml:space="preserve">
-    <value>Недостаје приложена граматика извора: {0}</value>
   </data>
   <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
     <value>Индексирање CSS заграда је достигло ограничење области. Користите експлицитне координате извора.</value>
@@ -271,9 +262,6 @@
   <data name="ClearReferenceRectangle" xml:space="preserve">
     <value>Уклони референтни правоугаоник</value>
   </data>
-  <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
-    <value>Кликните да изаберете ред извора. Горе/Доле, Page Up/Page Down, Home и End померају по редовима. Мапа није мапа одштампаних страна ни PDF-а.</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Остава</value>
   </data>
@@ -348,9 +336,6 @@
   </data>
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Скупи траку</value>
-  </data>
-  <data name="CollapseSourceFolds" xml:space="preserve">
-    <value>Склопи делове извора</value>
   </data>
   <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
     <value>Прикупљање локалних XHTML предлога…</value>
@@ -454,9 +439,6 @@
   <data name="Copy" xml:space="preserve">
     <value>Копирај</value>
   </data>
-  <data name="CopySelectedSource" xml:space="preserve">
-    <value>Копирај изабрани извор</value>
-  </data>
   <data name="CopySelectedText" xml:space="preserve">
     <value>Копирај изабрани текст</value>
   </data>
@@ -526,23 +508,11 @@
   <data name="DesignAndSplitAreAvailableForHTMLXHTMLDocuments" xml:space="preserve">
     <value>Дизајн и Подељено су доступни за HTML/XHTML документе. Овај ресурс користи Код.</value>
   </data>
-  <data name="DesignBookImage" xml:space="preserve">
-    <value>Слика књиге</value>
-  </data>
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>У Дизајну је уклоњени текст Оригинала прецртан, а уметнути текст Ревизије подвучен. Боја је додатни знак. Измене такође наводе Додат, Уклоњен или Измењен текст.</value>
   </data>
-  <data name="DesignImageOpenInCode" xml:space="preserve">
-    <value>Референцу слике за {0} погледајте у Коду.</value>
-  </data>
-  <data name="DesignMediaOpenInCode" xml:space="preserve">
-    <value>Отворите елемент &lt;{0}&gt; у Коду да видите његов садржај.</value>
-  </data>
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Језик интерфејса</value>
-  </data>
-  <data name="OpenElementInCode" xml:space="preserve">
-    <value>Отвори у Коду</value>
   </data>
   <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
     <value>Дизајн приказује последњи исправан XHTML · неисправан Код: {0}</value>
@@ -595,9 +565,6 @@
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Папир и увећање документа су враћени на почетно</value>
   </data>
-  <data name="DocumentRulerName" xml:space="preserve">
-    <value>Лењир приказа документа у CSS пикселима</value>
-  </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
@@ -616,9 +583,6 @@
   <data name="DotNetRegex" xml:space="preserve">
     <value>.NET регуларни израз</value>
   </data>
-  <data name="Draft" xml:space="preserve">
-    <value>Нацрт</value>
-  </data>
   <data name="DraftAnalysisSummary" xml:space="preserve">
     <value>Преглед нацрта · {0} измена · {1} грешака · {2} упозорења</value>
   </data>
@@ -633,9 +597,6 @@
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} измена нацрта · заједничка историја Кода и Дизајна · потврђена књига је непромењена</value>
-  </data>
-  <data name="DraftHelpPrefix" xml:space="preserve">
-    <value>Непримењени нацрт. </value>
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Превуците да померите ову картицу; превуците изван радног простора да је одвојите.</value>
@@ -661,14 +622,8 @@
   <data name="Edit" xml:space="preserve">
     <value>Уређивање</value>
   </data>
-  <data name="EditDesignParagraphHelp" xml:space="preserve">
-    <value>Кликните где желите да куцате или притисните F2 да уредите изабрани текст.</value>
-  </data>
   <data name="EditMode" xml:space="preserve">
     <value>Режим уређивања</value>
-  </data>
-  <data name="Editable" xml:space="preserve">
-    <value>Може се уређивати</value>
   </data>
   <data name="EditableDraft" xml:space="preserve">
     <value>Нацрт који се може уређивати</value>
@@ -723,9 +678,6 @@
   </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Прошири траку</value>
-  </data>
-  <data name="ExpandSourceFolds" xml:space="preserve">
-    <value>Расклопи делове извора</value>
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} експлицитних сидара. Изаберите ред да га подесите или уклоните.</value>
@@ -910,9 +862,6 @@
   <data name="FloatInSeparateWindow" xml:space="preserve">
     <value>Одвоји у засебан прозор</value>
   </data>
-  <data name="Folding" xml:space="preserve">
-    <value>Склапање</value>
-  </data>
   <data name="Font" xml:space="preserve">
     <value>Фонт</value>
   </data>
@@ -942,9 +891,6 @@
   </data>
   <data name="GoToLine" xml:space="preserve">
     <value>Иди на ред</value>
-  </data>
-  <data name="GoToMatchingXMLTag" xml:space="preserve">
-    <value>Иди на одговарајућу XML ознаку</value>
   </data>
   <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
     <value>Иди на одговарајућу XML ознаку или CSS заграду</value>
@@ -1054,20 +1000,11 @@
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Неисправна конфигурација Студија. Димензије прозора, одлагања операција и ограничења PDF исцртавања и кеша морају бити исправне позитивне вредности; одлагања уноса могу бити нула.</value>
   </data>
-  <data name="InvalidDraft" xml:space="preserve">
-    <value>Неисправан нацрт</value>
-  </data>
   <data name="InvalidDraftDesignHelp" xml:space="preserve">
     <value>Неисправан нацрт је задржан. Дизајн га не може заменити; исправите Код или изричито одбаците нацрт.</value>
   </data>
-  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
-    <value>Неисправан непримењени нацрт. </value>
-  </data>
   <data name="InvalidDraftTabHelp" xml:space="preserve">
     <value>Неисправан непримењени нацрт. Исправите извор пре примене, чувања или извоза.</value>
-  </data>
-  <data name="InvalidSource" xml:space="preserve">
-    <value>Неисправан извор</value>
   </data>
   <data name="Justify" xml:space="preserve">
     <value>Обострано поравнање</value>
@@ -1322,9 +1259,6 @@
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>Нема одговарајућих команди</value>
   </data>
-  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
-    <value>Ниједан PDF није повезан са исцртавањем.</value>
-  </data>
   <data name="NoPDFLoaded" xml:space="preserve">
     <value>Ниједан PDF није учитан.</value>
   </data>
@@ -1462,9 +1396,6 @@
   </data>
   <data name="OptionsNotes" xml:space="preserve">
     <value>Опције · Напомене</value>
-  </data>
-  <data name="Original" xml:space="preserve">
-    <value>Оригинал</value>
   </data>
   <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
     <value>Ознака оригиналног EPUB-а за PDF калибрацију</value>
@@ -1828,20 +1759,11 @@
   <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
     <value>Сирови извор претражује ознаке, атрибуте и тачне знакове извора. Исцртани текст претражује видљиву пројекцију за коректуру, без скривеног текста, ознака, скрипти и ознака страна/референци; навигација кроз извор може обухватити ознаке између.</value>
   </data>
-  <data name="ReadOnly" xml:space="preserve">
-    <value>Само за читање</value>
-  </data>
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Извор само за читање. Изаберите и копирајте текст; садржај књиге се овде не може уређивати. </value>
   </data>
   <data name="ReadOnlyCommaSuffix" xml:space="preserve">
     <value>, само за читање</value>
-  </data>
-  <data name="ReadOnlyInvalidSource" xml:space="preserve">
-    <value>Само за читање · Неисправан извор</value>
-  </data>
-  <data name="ReadOnlyLowercaseSuffix" xml:space="preserve">
-    <value> · само за читање</value>
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Оригинал само за читање</value>
@@ -1854,9 +1776,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · метаподаци ресурса само за читање</value>
-  </data>
-  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
-    <value>Изаберите и копирајте текст. Овај извор се не може мењати.</value>
   </data>
   <data name="ReadOnlySuffix" xml:space="preserve">
     <value> · Само за читање</value>
@@ -2074,23 +1993,11 @@
   <data name="ResetZoom" xml:space="preserve">
     <value>Врати увећање</value>
   </data>
-  <data name="ResizeAndSourceColumns" xml:space="preserve">
-    <value>Промени величину колона извора {0} и {1}</value>
-  </data>
-  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
-    <value>Промени величину окана Кода и Дизајна</value>
-  </data>
-  <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
-    <value>Превуците или користите стрелице лево/десно да промените величину. Home или двоструки клик уравнотежује окна.</value>
-  </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Промени величину колона извора…</value>
   </data>
   <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
     <value>Промени величину колона извора тастатуром</value>
-  </data>
-  <data name="ResizeStackedPanesHelp" xml:space="preserve">
-    <value>Превуците или користите стрелице горе/доле да промените величину. Home или двоструки клик уравнотежује окна.</value>
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Мења величину видљивих извора без замене њихових уређивача.</value>
@@ -2157,9 +2064,6 @@
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>РЕВИДИРАНИ EPUB</value>
-  </data>
-  <data name="Revision" xml:space="preserve">
-    <value>Ревизија</value>
   </data>
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>EPUB ревизије · прво отворите ревизију.</value>
@@ -2311,9 +2215,6 @@
   <data name="SelectParagraph" xml:space="preserve">
     <value>Изабери пасус</value>
   </data>
-  <data name="SelectResourceSource" xml:space="preserve">
-    <value>Изабери извор ресурса</value>
-  </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Изаберите текст или пређите на подржани пасус.</value>
   </data>
@@ -2428,29 +2329,17 @@
   <data name="Source2" xml:space="preserve">
     <value>{0} · {1} · извор {2}:{3}</value>
   </data>
-  <data name="SourceAnalysisFailed" xml:space="preserve">
-    <value>Склапање и упаривање у извору нису доступни: {0}</value>
-  </data>
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · склапање/упаривање није доступно</value>
   </data>
   <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
     <value>Атрибути извора су већ форматирани</value>
   </data>
-  <data name="SourceCleanHtmlMenu" xml:space="preserve">
-    <value>Преглед чишћења HTML-а…</value>
-  </data>
   <data name="SourceColumn" xml:space="preserve">
     <value>Колона извора</value>
   </data>
-  <data name="SourceColumnDividerHelp" xml:space="preserve">
-    <value>Превуците или користите стрелице лево/десно да промените величину. Home или двоструки клик уравнотежује све колоне извора.</value>
-  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Колоне извора су уравнотежене</value>
-  </data>
-  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
-    <value>Доврши XHTML…</value>
   </data>
   <data name="SourceCompletionTruncated" xml:space="preserve">
     <value> од {0}; куцајте даље да сузите</value>
@@ -2470,23 +2359,14 @@
   <data name="SourceDiff" xml:space="preserve">
     <value>Разлике извора</value>
   </data>
-  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
-    <value>Језик тренутног HTML документа…</value>
-  </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Изворни документ</value>
   </data>
   <data name="SourceEditorIdentity" xml:space="preserve">
     <value>{0} изворни код · {1} · {2}</value>
   </data>
-  <data name="SourceElementLanguageMenu" xml:space="preserve">
-    <value>Језик елемента…</value>
-  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · грешка извора {2}:{3}</value>
-  </data>
-  <data name="SourceFindMenu" xml:space="preserve">
-    <value>Пронађи у тренутном извору…</value>
   </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Склапање извора се освежава; покушајте поново ускоро.</value>
@@ -2496,12 +2376,6 @@
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Склапање извора је ажурирано · текст књиге и историја нацрта су непромењени{0}</value>
-  </data>
-  <data name="SourceFormatAttributesMenu" xml:space="preserve">
-    <value>Форматирај атрибуте извора</value>
-  </data>
-  <data name="SourceGoToLineMenu" xml:space="preserve">
-    <value>Иди на ред и колону…</value>
   </data>
   <data name="SourceLine" xml:space="preserve">
     <value>Ред извора</value>
@@ -2519,14 +2393,8 @@
   <data name="SourceMatch" xml:space="preserve">
     <value>{0} · {1} · поклапање у извору {2}:{3}</value>
   </data>
-  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
-    <value>Иди на одговарајућу CSS заграду</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Навигација кроз извор није доступна: {0}</value>
-  </data>
-  <data name="SourceOpenReferenceMenu" xml:space="preserve">
-    <value>Отвори локалну референцу</value>
   </data>
   <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
     <value>Извор или курсор су се променили; упарена навигација кроз извор није примењена.</value>
@@ -2543,9 +2411,6 @@
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Извор или циљ су се променили; навигација до референце није примењена.</value>
   </data>
-  <data name="SourceOverviewDescription" xml:space="preserve">
-    <value>{0} · {1} · преглед извора · {2} редова · ред курсора {3}</value>
-  </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Извор {2}:{3}</value>
   </data>
@@ -2558,12 +2423,6 @@
   </data>
   <data name="SourceRegionLimitSuffix" xml:space="preserve">
     <value> · достигнуто је ограничење области склапања/истицања</value>
-  </data>
-  <data name="SourceRenameMenu" xml:space="preserve">
-    <value>Преименуј елемент који садржи избор…</value>
-  </data>
-  <data name="SourceReplaceMenu" xml:space="preserve">
-    <value>Замени у тренутном извору…</value>
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Језик изабраног елемента…</value>
@@ -2582,15 +2441,6 @@
   </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Атрибути ознака извора су форматирани · белине текста су сачуване · {0} поништава ову измену</value>
-  </data>
-  <data name="SourceToggleFoldMenu" xml:space="preserve">
-    <value>Склопи или расклопи тренутни део</value>
-  </data>
-  <data name="SourceUnwrapMenu" xml:space="preserve">
-    <value>Уклони inline елемент који садржи избор</value>
-  </data>
-  <data name="SourceWrapMenu" xml:space="preserve">
-    <value>Обухвати избор…</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Извори</value>
@@ -2754,9 +2604,6 @@
   <data name="SynchronizationOptions" xml:space="preserve">
     <value>Опције синхронизације</value>
   </data>
-  <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
-    <value> · синтаксна грешка у реду {0}</value>
-  </data>
   <data name="System" xml:space="preserve">
     <value>Систем</value>
   </data>
@@ -2810,12 +2657,6 @@
   </data>
   <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
     <value>PDF се променио или правоугаоник није исправан. Поново изаберите референтну област.</value>
-  </data>
-  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
-    <value>Слика за приказ PDF-а не може да се алоцира.</value>
-  </data>
-  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
-    <value>Слика PDF стране не може да се декодира.</value>
   </data>
   <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
     <value>Пројекат није у потпуности сачуван. Документ остаје отворен.</value>
@@ -3254,9 +3095,6 @@
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Обухвати избор у извору inline ознаком</value>
   </data>
-  <data name="WritableSourceHeaderHelp" xml:space="preserve">
-    <value>Измене мењају нацрт ревизије. Примена, чување и извоз никада не преписују оригинални извор.</value>
-  </data>
   <data name="WritableTabHelp" xml:space="preserve">
     <value>Може се уређивати. Нема непримењеног нацрта.</value>
   </data>
@@ -3329,9 +3167,6 @@
   <data name="ImageUpdatedDraft" xml:space="preserve">
     <value>Атрибути слике су ажурирани у активном нацрту. Опозови враћа претходне ознаке.</value>
   </data>
-  <data name="EditImageHelp" xml:space="preserve">
-    <value>Изаберите ову слику, па користите Уметни или измени слику да промените њен извор и приступачни опис.</value>
-  </data>
   <data name="TableUpdatedDraft" xml:space="preserve">
     <value>Табела је ажурирана у активном радном нацрту. Поништавање враћа претходни садржај и структуру.</value>
   </data>
@@ -3352,9 +3187,6 @@
   </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>Системска остава није доступна.</value>
-  </data>
-  <data name="PasteWithOptions" xml:space="preserve">
-    <value>Налепи са опцијама</value>
   </data>
   <data name="PastePlainText" xml:space="preserve">
     <value>Обичан текст</value>
@@ -3426,33 +3258,6 @@
   </data>
   <data name="ResourceReplaced" xml:space="preserve">
     <value>{0} је замењен са {1:N0} бајтова; путања, референце и ставка манифеста нису промењене. Опозови враћа претходне бајтове.</value>
-  </data>
-  <data name="NoPreviewForThisResource" xml:space="preserve">
-    <value>За ову врсту ресурса нема прегледа.</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
-    <value>Нема прегледа: ови бајтови нису читљива слика.</value>
-  </data>
-  <data name="ImagePixelSize" xml:space="preserve">
-    <value>{0} × {1} пиксела</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
-    <value>Нема прегледа: ови бајтови нису читљив фонт.</value>
-  </data>
-  <data name="FontPreviewSample" xml:space="preserve">
-    <value>AaBbCc 0123 ЧћЂђШшЖж</value>
-  </data>
-  <data name="FontPreviewDetails" xml:space="preserve">
-    <value>{0} · дебљина {1} · ширина {2} · {3} · {4:N0} глифова</value>
-  </data>
-  <data name="FontSlantUpright" xml:space="preserve">
-    <value>усправно</value>
-  </data>
-  <data name="FontSlantItalic" xml:space="preserve">
-    <value>курзив</value>
-  </data>
-  <data name="FontSlantOblique" xml:space="preserve">
-    <value>косо</value>
   </data>
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Замени…</value>
@@ -3603,9 +3408,6 @@
   </data>
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Уреди атрибуте изабраног елемента</value>
-  </data>
-  <data name="SourceAttributesMenu" xml:space="preserve">
-    <value>Атрибути…</value>
   </data>
   <data name="AttributesContextChanged" xml:space="preserve">
     <value>Избор се променио пре него што су атрибути примењени.</value>
@@ -4965,9 +4767,6 @@
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Пређите на Дизајн или Подељено да бисте приказали границе блокова.</value>
   </data>
-  <data name="DirectFormattingRanges" xml:space="preserve">
-    <value>Опсега са директним форматирањем: {0}</value>
-  </data>
   <data name="DirectFormattingRequiresDesign" xml:space="preserve">
     <value>Пређите на Дизајн или Подељено да бисте приказали директно форматирање.</value>
   </data>
@@ -5369,9 +5168,6 @@
   <data name="UniformTypographyHelp" xml:space="preserve">
     <value>Користи исти фонт, увећање и ширину текста у оба приказа Дизајн. Тачкасте линије у маргини означавају неупарени садржај. Размаци поравнавају следеће поуздано подударање. Стилови књиге и PDF задржавају своја подешавања.</value>
   </data>
-  <data name="CompareAlignmentHelp" xml:space="preserve">
-    <value>Усправне тачкасте линије означавају неупарени садржај. Водоравне тачкасте линије означавају размак додат ради поравнања текста који се подудара.</value>
-  </data>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Отвори Поређење да користиш уједначену типографију у оба приказа Дизајн.</value>
   </data>
@@ -5464,9 +5260,6 @@
   </data>
   <data name="OriginalOcrSourceHeader" xml:space="preserve">
     <value>ОРИГИНАЛНИ OCR</value>
-  </data>
-  <data name="SourceFileAndResource" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Замени места текстуалним панелима</value>
@@ -6029,12 +5822,6 @@
   <data name="AccessibilityFindingLine" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}</value>
   </data>
-  <data name="AccessibilityError" xml:space="preserve">
-    <value>Грешка</value>
-  </data>
-  <data name="AccessibilityWarning" xml:space="preserve">
-    <value>Упозорење</value>
-  </data>
   <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
     <value>Пакет не наводи језик књиге</value>
   </data>
@@ -6064,9 +5851,6 @@
   </data>
   <data name="AccessibilityFindingsStale" xml:space="preserve">
     <value>Књига је измењена после провере; покрените је поново.</value>
-  </data>
-  <data name="SourceFindingTooltip" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>

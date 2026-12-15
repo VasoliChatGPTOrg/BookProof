@@ -124,9 +124,6 @@
   <data name="BookDesignName" xml:space="preserve">
     <value>Назив дизајна</value>
   </data>
-  <data name="BookFontChoice" xml:space="preserve">
-    <value>{0} — у књизи</value>
-  </data>
   <data name="BookPaletteBurgundy" xml:space="preserve">
     <value>Бордо</value>
   </data>
@@ -283,9 +280,6 @@
   <data name="GalleryHoverHint" xml:space="preserve">
     <value>Пређите мишем за преглед · Кликните за примену</value>
   </data>
-  <data name="GenericFontChoice" xml:space="preserve">
-    <value>{0} — општа CSS породица</value>
-  </data>
   <data name="GuillemetQuotes" xml:space="preserve">
     <value>Угласти наводници</value>
   </data>
@@ -360,9 +354,6 @@ ID: {1}
   </data>
   <data name="ManageStyles" xml:space="preserve">
     <value>Управљање стиловима</value>
-  </data>
-  <data name="MissingFontChoice" xml:space="preserve">
-    <value>{0} — није инсталиран</value>
   </data>
   <data name="MixedFormattingValues" xml:space="preserve">
     <value>Мешовито</value>

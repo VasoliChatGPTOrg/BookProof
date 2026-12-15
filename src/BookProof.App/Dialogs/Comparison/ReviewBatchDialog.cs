@@ -48,5 +48,5 @@ internal sealed class ReviewBatchDialog : StudioDialog
     }
 
     private static string FileCaption( ComparedFile? file ) => file is null ? UiText.ChangeUnknownResource :
-        UiText.Format( UiText.ChangeFileCaption, file.Side == BookSide.Original ? UiText.Original : UiText.Revision, file.Path );
+        UiText.Format( UiText.ChangeFileCaption, file.Side == BookSide.Original ? ControlsText.Original : ControlsText.Revision, file.Path );
 }

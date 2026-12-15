@@ -501,6 +501,37 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k,
   SourceEditing 1.8k. `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (no test changed
   project in this step).
+- **Document views, PDF display and source editor to their modules (SHA_B5, #649, owner direction of
+  2026-12-15).** Forty-five files and one options class (5.0k lines) left the application: 26 to
+  `BookProof.DocumentSurfaces` (now 37 files, 3.9k lines, with two more from Formatting), 9 to
+  `BookProof.PdfEvidence/Display`, 7 to `BookProof.SourceEditing/Editor`, and four shared helpers to the UI and
+  composition packages. DocumentSurfaces and PdfEvidence own a catalog (35 and 3 entries) and
+  DocumentSurfaces its styles; `SourceEditingText` has 119 entries. The inventory section "Document views, PDF display
+  and source editor move" has the detail.
+  - *Decisions taken without the owner (to confirm).* `StylePresentation` and `FontCatalog` moved from Formatting
+    down to DocumentSurfaces and Formatting references it, because the renderers and the style dialogs read each
+    other's classes and the surface is the lower layer. `SourceContextMenu` stays in the application: it composes
+    commands of several modules. PdfEvidence states its platforms for the whole assembly because of PDFium.
+  - *Host seams.* `SourceEditorFeatures` takes the analysis delay as a `TimeSpan`; `DocumentEditState.Caption` gives
+    the application's status text the caption of a document's edit state; `PdfCacheOptions` is a public options class
+    of the module that the application binds from its configuration as before.
+  - *Tests moved with their classes (same assertions).* "Worker slots retired while jobs hold them…" (#484, 4303454a)
+    from `GuiSuite.WindowDisposal` to `BookProof.Modules.Tests`; it waits on the tasks instead of pumping a UI thread,
+    which the slots never used. "PDF zoom fits width or the whole page…" (0b12b648, no issue cited) and "PDF page
+    cache coalesces workers…" (591061a4, no issue cited) from the GUI suite to `BookProof.PdfEvidence.Tests`, the
+    cache check on a headless UI thread because it asserts that rendering stays off that thread.
+  - *Test mechanics changed, assertions kept.* The generator suite's fixture declares the styled property attribute
+    in `Vipl.BookProof.UI.Controls`, where the attribute lives now. `tests/ci/test_module_build.py` accepts a stated
+    module-to-module dependency (`uses=`) and expects Formatting to reference DocumentSurfaces; DocumentSurfaces and
+    PdfEvidence are expected to own a catalog and views. `tests/ci/test_localization.py` and the Core Serbian catalog
+    check list the two new catalogs. The GUI checks construct `SourceEditorFeatures` with the delay as a `TimeSpan`
+    and read the edit-state caption from `DocumentEditState`. Three CI expectations follow the stated dependencies:
+    a DocumentSurfaces edit also rebuilds Formatting (`dependents=`), the shared catalog fixtures also rebuild
+    DocumentSurfaces and PdfEvidence, and the fold and matching-tag titles are looked up in the module catalogs.
+  - *Owed.* The view-only GUI checks of the moved classes (design renderers, ruler, flow panel, source overview)
+    still run in the application's suite; they need the shared view-test harness.
+  - *Checks.* CHECKS_B5
+- **Distribution after this step:** DIST_B5
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

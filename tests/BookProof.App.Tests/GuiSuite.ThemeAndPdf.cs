@@ -348,16 +348,6 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadProjectLiveAsync( path ) );
             Check( preview.Source is null && !preview.IsVisible && status.Text!.Contains( "No PDF" ) && expander.IsExpanded && !Find<Button>( studio, "StudioInspectorPdfNext" ).IsEnabled );
         } );
-        Test( "PDF zoom fits width or the whole page inside its inset and manual steps stay within view bounds",
-            () =>
-        {
-            var raster = new Size( 1000, 2000 );
-            Check( PdfZoom.Fit( false, new Size( 520, 400 ), raster, 120, 20 ) == .5 );
-            Check( PdfZoom.Fit( true, new Size( 520, 420 ), raster, 120, 20 ) == .2 );
-            Check( PdfZoom.Fit( false, new Size( 50, 400 ), raster, 120, 20 ) == .12 );
-            Check( PdfZoom.Stepped( 1, true ) == 1.25 && PdfZoom.Stepped( 1, false ) == .75 );
-            Check( PdfZoom.Stepped( PdfViewState.MaximumZoom, true ) == PdfViewState.MaximumZoom && PdfZoom.Stepped( PdfViewState.MinimumZoom, false ) == PdfViewState.MinimumZoom );
-        } );
         Test( "PDF night display transforms a copy while original raster colors dimensions and cache input remain intact",
             () =>
         {

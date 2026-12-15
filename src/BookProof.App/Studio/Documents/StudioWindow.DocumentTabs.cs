@@ -2,7 +2,6 @@ using System.Diagnostics;
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App;
 

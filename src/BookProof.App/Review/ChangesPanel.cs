@@ -131,7 +131,7 @@ internal sealed class ChangesPanel : ToolPanel
     {
         var file = _comparison?.FileOf( change );
         var side = file?.Side ?? ( change.Category == ChangeKind.Removed ? BookSide.Original : BookSide.Revision );
-        return UiText.Format( UiText.ChangeFileCaption, side == BookSide.Original ? UiText.Original : UiText.Revision, file?.Path ?? UiText.ChangeUnknownResource );
+        return UiText.Format( UiText.ChangeFileCaption, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision, file?.Path ?? UiText.ChangeUnknownResource );
     }
 
     private Control RenderRow( TextChange? change )

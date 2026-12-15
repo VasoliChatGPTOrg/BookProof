@@ -21,9 +21,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
-  <data name="ActiveSourceHelpPrefix" xml:space="preserve">
-    <value>Active source. </value>
-  </data>
   <data name="ActiveSourceZoom" xml:space="preserve">
     <value>Active source zoom</value>
   </data>
@@ -147,9 +144,6 @@
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>BookProof licenses and notices</value>
   </data>
-  <data name="BookSourceIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
   <data name="BookSourcePositionDetail" xml:space="preserve">
     <value>{0} source: {1}. {2}</value>
   </data>
@@ -161,9 +155,6 @@
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
-  </data>
-  <data name="BundledSourceGrammarIsMissing" xml:space="preserve">
-    <value>Bundled source grammar is missing: {0}</value>
   </data>
   <data name="CSSBracketIndexingReachedItsRegionLimitUseExplicit" xml:space="preserve">
     <value>CSS bracket indexing reached its region limit. Use explicit source coordinates.</value>
@@ -270,9 +261,6 @@
   <data name="ClearReferenceRectangle" xml:space="preserve">
     <value>Clear reference rectangle</value>
   </data>
-  <data name="ClickToSelectASourceLineUpDownPage" xml:space="preserve">
-    <value>Click to select a source line. Up/Down, Page Up/Page Down, Home and End navigate lines. The map is not a printed-page or PDF map.</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Clipboard</value>
   </data>
@@ -347,9 +335,6 @@
   </data>
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Collapse ribbon</value>
-  </data>
-  <data name="CollapseSourceFolds" xml:space="preserve">
-    <value>Collapse source folds</value>
   </data>
   <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
     <value>Collecting local XHTML suggestions…</value>
@@ -453,9 +438,6 @@
   <data name="Copy" xml:space="preserve">
     <value>Copy</value>
   </data>
-  <data name="CopySelectedSource" xml:space="preserve">
-    <value>Copy selected source</value>
-  </data>
   <data name="CopySelectedText" xml:space="preserve">
     <value>Copy selected text</value>
   </data>
@@ -525,23 +507,11 @@
   <data name="DesignAndSplitAreAvailableForHTMLXHTMLDocuments" xml:space="preserve">
     <value>Design and Split are available for HTML/XHTML documents. This resource uses Code.</value>
   </data>
-  <data name="DesignBookImage" xml:space="preserve">
-    <value>Book image</value>
-  </data>
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.</value>
   </data>
-  <data name="DesignImageOpenInCode" xml:space="preserve">
-    <value>See the image reference for {0} in Code.</value>
-  </data>
-  <data name="DesignMediaOpenInCode" xml:space="preserve">
-    <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
-  </data>
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Interface language</value>
-  </data>
-  <data name="OpenElementInCode" xml:space="preserve">
-    <value>Open in Code</value>
   </data>
   <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
     <value>Design shows last valid XHTML · invalid Code: {0}</value>
@@ -594,9 +564,6 @@
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Document paper and zoom reset</value>
   </data>
-  <data name="DocumentRulerName" xml:space="preserve">
-    <value>Document view ruler in CSS pixels</value>
-  </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
@@ -615,9 +582,6 @@
   <data name="DotNetRegex" xml:space="preserve">
     <value>.NET regex</value>
   </data>
-  <data name="Draft" xml:space="preserve">
-    <value>Draft</value>
-  </data>
   <data name="DraftAnalysisSummary" xml:space="preserve">
     <value>Draft preview · {0} changes · {1} errors · {2} warnings</value>
   </data>
@@ -632,9 +596,6 @@
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
-  </data>
-  <data name="DraftHelpPrefix" xml:space="preserve">
-    <value>Unapplied draft. </value>
   </data>
   <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
     <value>Drag to move this tab; drag outside the workspace to float.</value>
@@ -660,14 +621,8 @@
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
-  <data name="EditDesignParagraphHelp" xml:space="preserve">
-    <value>Click where you want to type, or press F2 to edit the selected text.</value>
-  </data>
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>
-  </data>
-  <data name="Editable" xml:space="preserve">
-    <value>Editable</value>
   </data>
   <data name="EditableDraft" xml:space="preserve">
     <value>Editable draft</value>
@@ -722,9 +677,6 @@
   </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
-  </data>
-  <data name="ExpandSourceFolds" xml:space="preserve">
-    <value>Expand source folds</value>
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
@@ -909,9 +861,6 @@
   <data name="FloatInSeparateWindow" xml:space="preserve">
     <value>Float in separate window</value>
   </data>
-  <data name="Folding" xml:space="preserve">
-    <value>Folding</value>
-  </data>
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
@@ -941,9 +890,6 @@
   </data>
   <data name="GoToLine" xml:space="preserve">
     <value>Go to line</value>
-  </data>
-  <data name="GoToMatchingXMLTag" xml:space="preserve">
-    <value>Go to matching XML tag</value>
   </data>
   <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
     <value>Go to matching XML tag or CSS bracket</value>
@@ -1053,20 +999,11 @@
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
   </data>
-  <data name="InvalidDraft" xml:space="preserve">
-    <value>Invalid draft</value>
-  </data>
   <data name="InvalidDraftDesignHelp" xml:space="preserve">
     <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
   </data>
-  <data name="InvalidDraftHelpPrefix" xml:space="preserve">
-    <value>Invalid unapplied draft. </value>
-  </data>
   <data name="InvalidDraftTabHelp" xml:space="preserve">
     <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
-  </data>
-  <data name="InvalidSource" xml:space="preserve">
-    <value>Invalid source</value>
   </data>
   <data name="Justify" xml:space="preserve">
     <value>Justify</value>
@@ -1321,9 +1258,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
   </data>
-  <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
-    <value>No PDF is bound to the renderer.</value>
-  </data>
   <data name="NoPDFLoaded" xml:space="preserve">
     <value>No PDF loaded.</value>
   </data>
@@ -1461,9 +1395,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="OptionsNotes" xml:space="preserve">
     <value>Options · Notes</value>
-  </data>
-  <data name="Original" xml:space="preserve">
-    <value>Original</value>
   </data>
   <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
     <value>Original EPUB marker for PDF calibration</value>
@@ -1827,20 +1758,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
     <value>Raw source searches tags, attributes and exact source characters. Rendered text searches the visible proofreading projection, excluding hidden text, tags, scripts, page/ref labels; source navigation can include intervening markup.</value>
   </data>
-  <data name="ReadOnly" xml:space="preserve">
-    <value>Read-only</value>
-  </data>
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
   </data>
   <data name="ReadOnlyCommaSuffix" xml:space="preserve">
     <value>, read only</value>
-  </data>
-  <data name="ReadOnlyInvalidSource" xml:space="preserve">
-    <value>Read-only · Invalid source</value>
-  </data>
-  <data name="ReadOnlyLowercaseSuffix" xml:space="preserve">
-    <value> · read-only</value>
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
@@ -1853,9 +1775,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
-  </data>
-  <data name="ReadOnlySourceHeaderHelp" xml:space="preserve">
-    <value>Select and copy text. This source cannot be changed.</value>
   </data>
   <data name="ReadOnlySuffix" xml:space="preserve">
     <value> · Read-only</value>
@@ -2073,23 +1992,11 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ResetZoom" xml:space="preserve">
     <value>Reset zoom</value>
   </data>
-  <data name="ResizeAndSourceColumns" xml:space="preserve">
-    <value>Resize {0} and {1} source columns</value>
-  </data>
-  <data name="ResizeCodeAndDesignPanes" xml:space="preserve">
-    <value>Resize Code and Design panes</value>
-  </data>
-  <data name="ResizeSideBySidePanesHelp" xml:space="preserve">
-    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances the panes.</value>
-  </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Resize source columns…</value>
   </data>
   <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
     <value>Resize source columns with keyboard</value>
-  </data>
-  <data name="ResizeStackedPanesHelp" xml:space="preserve">
-    <value>Drag or use Up/Down arrow keys to resize. Home or double-click balances the panes.</value>
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Resize the visible sources without replacing their editors.</value>
@@ -2156,9 +2063,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
-  </data>
-  <data name="Revision" xml:space="preserve">
-    <value>Revision</value>
   </data>
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>Revision EPUB · open a revision first.</value>
@@ -2310,9 +2214,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelectParagraph" xml:space="preserve">
     <value>Select paragraph</value>
   </data>
-  <data name="SelectResourceSource" xml:space="preserve">
-    <value>Select resource source</value>
-  </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Select text or navigate to a supported paragraph.</value>
   </data>
@@ -2427,29 +2328,17 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Source2" xml:space="preserve">
     <value>{0} · {1} · source {2}:{3}</value>
   </data>
-  <data name="SourceAnalysisFailed" xml:space="preserve">
-    <value>Source folding/matching unavailable: {0}</value>
-  </data>
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · folding/matching unavailable</value>
   </data>
   <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
     <value>Source attributes are already formatted</value>
   </data>
-  <data name="SourceCleanHtmlMenu" xml:space="preserve">
-    <value>Preview Clean HTML…</value>
-  </data>
   <data name="SourceColumn" xml:space="preserve">
     <value>Source column</value>
   </data>
-  <data name="SourceColumnDividerHelp" xml:space="preserve">
-    <value>Drag or use Left/Right arrow keys to resize. Home or double-click balances all source columns.</value>
-  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
-  </data>
-  <data name="SourceCompleteXhtmlMenu" xml:space="preserve">
-    <value>Complete XHTML…</value>
   </data>
   <data name="SourceCompletionTruncated" xml:space="preserve">
     <value> of {0}; type more to narrow</value>
@@ -2469,23 +2358,14 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceDiff" xml:space="preserve">
     <value>Source diff</value>
   </data>
-  <data name="SourceDocumentLanguageMenu" xml:space="preserve">
-    <value>Current HTML document language…</value>
-  </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
   </data>
   <data name="SourceEditorIdentity" xml:space="preserve">
     <value>{0} source code · {1} · {2}</value>
   </data>
-  <data name="SourceElementLanguageMenu" xml:space="preserve">
-    <value>Element language…</value>
-  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
-  </data>
-  <data name="SourceFindMenu" xml:space="preserve">
-    <value>Find in current source…</value>
   </data>
   <data name="SourceFoldingIsRefreshingRetryShortly" xml:space="preserve">
     <value>Source folding is refreshing; retry shortly.</value>
@@ -2495,12 +2375,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
-  </data>
-  <data name="SourceFormatAttributesMenu" xml:space="preserve">
-    <value>Format source attributes</value>
-  </data>
-  <data name="SourceGoToLineMenu" xml:space="preserve">
-    <value>Go to line and column…</value>
   </data>
   <data name="SourceLine" xml:space="preserve">
     <value>Source line</value>
@@ -2518,14 +2392,8 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceMatch" xml:space="preserve">
     <value>{0} · {1} · source match {2}:{3}</value>
   </data>
-  <data name="SourceMatchCssBracketMenu" xml:space="preserve">
-    <value>Go to matching CSS bracket</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
-  </data>
-  <data name="SourceOpenReferenceMenu" xml:space="preserve">
-    <value>Open local reference</value>
   </data>
   <data name="SourceOrCaretChangedPairedSourceNavigationWasNot" xml:space="preserve">
     <value>Source or caret changed; paired source navigation was not applied.</value>
@@ -2542,9 +2410,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Source or target changed; reference navigation was not applied.</value>
   </data>
-  <data name="SourceOverviewDescription" xml:space="preserve">
-    <value>{0} · {1} · source overview · {2} lines · caret line {3}</value>
-  </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Source {2}:{3}</value>
   </data>
@@ -2557,12 +2422,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SourceRegionLimitSuffix" xml:space="preserve">
     <value> · folding/highlight region limit reached</value>
-  </data>
-  <data name="SourceRenameMenu" xml:space="preserve">
-    <value>Rename containing element…</value>
-  </data>
-  <data name="SourceReplaceMenu" xml:space="preserve">
-    <value>Replace in current source…</value>
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Selected element language…</value>
@@ -2581,15 +2440,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
     <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
-  </data>
-  <data name="SourceToggleFoldMenu" xml:space="preserve">
-    <value>Toggle current fold</value>
-  </data>
-  <data name="SourceUnwrapMenu" xml:space="preserve">
-    <value>Unwrap containing inline element</value>
-  </data>
-  <data name="SourceWrapMenu" xml:space="preserve">
-    <value>Wrap selection…</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
@@ -2753,9 +2603,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SynchronizationOptions" xml:space="preserve">
     <value>Synchronization options</value>
   </data>
-  <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
-    <value> · syntax error at line {0}</value>
-  </data>
   <data name="System" xml:space="preserve">
     <value>System</value>
   </data>
@@ -2809,12 +2656,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
     <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
-  </data>
-  <data name="ThePDFDisplayImageCannotBeAllocated" xml:space="preserve">
-    <value>The PDF display image cannot be allocated.</value>
-  </data>
-  <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
-    <value>The PDF page image cannot be decoded.</value>
   </data>
   <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
     <value>The project was not fully saved. The document remains open.</value>
@@ -3253,9 +3094,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Wrap source selection in an inline tag</value>
   </data>
-  <data name="WritableSourceHeaderHelp" xml:space="preserve">
-    <value>Edits change the revision draft. Apply, Save and Export never overwrite the original source.</value>
-  </data>
   <data name="WritableTabHelp" xml:space="preserve">
     <value>Editable. No unapplied draft.</value>
   </data>
@@ -3328,9 +3166,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ImageUpdatedDraft" xml:space="preserve">
     <value>Image attributes updated in the active draft. Undo restores the previous markup.</value>
   </data>
-  <data name="EditImageHelp" xml:space="preserve">
-    <value>Select this image, then use Insert or edit image to change its source and accessible description.</value>
-  </data>
   <data name="TableUpdatedDraft" xml:space="preserve">
     <value>Table updated in the active draft. Undo restores its previous content and structure.</value>
   </data>
@@ -3351,9 +3186,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>The system clipboard is unavailable.</value>
-  </data>
-  <data name="PasteWithOptions" xml:space="preserve">
-    <value>Paste with options</value>
   </data>
   <data name="PastePlainText" xml:space="preserve">
     <value>Plain text</value>
@@ -3425,33 +3257,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ResourceReplaced" xml:space="preserve">
     <value>Replaced {0} with {1:N0} bytes; its path, references and manifest entry are unchanged. Undo restores the previous bytes.</value>
-  </data>
-  <data name="NoPreviewForThisResource" xml:space="preserve">
-    <value>No preview for this kind of resource.</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableImage" xml:space="preserve">
-    <value>No preview: these bytes are not a readable image.</value>
-  </data>
-  <data name="ImagePixelSize" xml:space="preserve">
-    <value>{0} × {1} pixels</value>
-  </data>
-  <data name="TheseBytesAreNotAReadableFont" xml:space="preserve">
-    <value>No preview: these bytes are not a readable font.</value>
-  </data>
-  <data name="FontPreviewSample" xml:space="preserve">
-    <value>AaBbCc 0123 ČćĐđŠšŽž</value>
-  </data>
-  <data name="FontPreviewDetails" xml:space="preserve">
-    <value>{0} · weight {1} · width {2} · {3} · {4:N0} glyphs</value>
-  </data>
-  <data name="FontSlantUpright" xml:space="preserve">
-    <value>upright</value>
-  </data>
-  <data name="FontSlantItalic" xml:space="preserve">
-    <value>italic</value>
-  </data>
-  <data name="FontSlantOblique" xml:space="preserve">
-    <value>oblique</value>
   </data>
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Replace…</value>
@@ -3602,9 +3407,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Edit attributes of the selected element</value>
-  </data>
-  <data name="SourceAttributesMenu" xml:space="preserve">
-    <value>Attributes…</value>
   </data>
   <data name="AttributesContextChanged" xml:space="preserve">
     <value>The selection changed before the attributes were applied.</value>
@@ -4964,9 +4766,6 @@ Revision: {1}</value>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Switch to Design or Split to show block boundaries.</value>
   </data>
-  <data name="DirectFormattingRanges" xml:space="preserve">
-    <value>{0} direct formatting ranges</value>
-  </data>
   <data name="DirectFormattingRequiresDesign" xml:space="preserve">
     <value>Switch to Design or Split to show direct formatting.</value>
   </data>
@@ -5368,9 +5167,6 @@ Suggestion: {4}</value>
   <data name="UniformTypographyHelp" xml:space="preserve">
     <value>Use the same font, zoom and column width in both Design panes. Dotted margins mark unpaired content. Spaces align the next reliable match. Book styles and the PDF keep their own settings.</value>
   </data>
-  <data name="CompareAlignmentHelp" xml:space="preserve">
-    <value>Vertical dotted lines mark unpaired content. Horizontal dotted lines mark space added to align matching text.</value>
-  </data>
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Open Compare to use uniform typography in both Design panes.</value>
   </data>
@@ -5463,9 +5259,6 @@ Suggestion: {4}</value>
   </data>
   <data name="OriginalOcrSourceHeader" xml:space="preserve">
     <value>ORIGINAL OCR</value>
-  </data>
-  <data name="SourceFileAndResource" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Swap text panes</value>
@@ -6028,12 +5821,6 @@ Suggestion: {4}</value>
   <data name="AccessibilityFindingLine" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}</value>
   </data>
-  <data name="AccessibilityError" xml:space="preserve">
-    <value>Error</value>
-  </data>
-  <data name="AccessibilityWarning" xml:space="preserve">
-    <value>Warning</value>
-  </data>
   <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
     <value>The package declares no book language</value>
   </data>
@@ -6063,9 +5850,6 @@ Suggestion: {4}</value>
   </data>
   <data name="AccessibilityFindingsStale" xml:space="preserve">
     <value>The book changed after the audit; run it again.</value>
-  </data>
-  <data name="SourceFindingTooltip" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>

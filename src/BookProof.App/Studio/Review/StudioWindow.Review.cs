@@ -1,7 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Review;
 
 namespace Vipl.BookProof.App;

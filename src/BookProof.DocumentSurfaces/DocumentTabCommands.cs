@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.DocumentSurfaces;
 
 public sealed class DocumentTabCommands( Func<DocumentSurfacesSession?> current, Func<int> count, Func<bool> pdfFocused, Func<string, string> text )

@@ -1,4 +1,4 @@
-<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns:shell="using:Vipl.BookProof.App.Shell" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.App.Editing" xmlns:documents="using:Vipl.BookProof.App.Documents" xmlns:guides="using:Vipl.BookProof.App.Documents.Guides">
+<Styles xmlns:overview="using:Vipl.BookProof.App.Review.Overview" xmlns:shell="using:Vipl.BookProof.App.Shell" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.SourceTagDialog.Width">490</x:Double>
@@ -279,8 +279,6 @@
       <x:String x:Key="Studio.Layout.ChangeOverview.Columns">Auto,*</x:String>
       <x:Double x:Key="Studio.Layout.ChangeOverview.Height">64</x:Double>
       <x:Double x:Key="Studio.Layout.ChangeOverview.LabelGap">6</x:Double>
-      <x:Double x:Key="Studio.Layout.SourceOverview.MaxHeight">320</x:Double>
-      <x:Double x:Key="Studio.Layout.SourceOverview.Width">16</x:Double>
       <x:Double x:Key="Studio.Layout.SourcePane.MinimumStackedHeight">72</x:Double>
       <x:Double x:Key="Studio.Layout.SourcePane.MinimumWidth">96</x:Double>
       <x:Double x:Key="Studio.Layout.SourcePane.PreferredMinimumWidth">180</x:Double>
@@ -1022,10 +1020,6 @@
     <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.Panel.SurfaceBorder}" />
     <Setter Property="CornerRadius" Value="{DynamicResource Studio.Layout.Panel.SurfaceRadius}" />
   </Style>
-  <Style Selector="editing|SourceOverview">
-    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceOverview.Width}" />
-    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceOverview.MaxHeight}" />
-  </Style>
   <Style Selector="Window.studio Grid.studio-dialog-content">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.Dialog.ContentInset}" />
     <Setter Property="RowSpacing" Value="{DynamicResource Studio.Layout.Dialog.FormGap}" />
@@ -1515,20 +1509,6 @@
   </Style>
   <Style Selector="Window.studio :is(TemplatedControl).studio-code-surface">
     <Setter Property="Padding" Value="{DynamicResource Studio.Layout.CodeSurface.Padding}" />
-  </Style>
-  <Style Selector="TextBox.studio-design-paragraph">
-    <Setter Property="MinWidth" Value="0" />
-    <Setter Property="MinHeight" Value="0" />
-    <Setter Property="Template">
-      <ControlTemplate TargetType="documents:DesignParagraphTextBox">
-        <ScrollViewer Name="PART_ScrollViewer" Background="{TemplateBinding Background}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" Cursor="IBeam">
-          <Grid>
-            <documents:DesignParagraphPresenter x:Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" CaretBrush="{TemplateBinding CaretBrush}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" LineHeight="{TemplateBinding LineHeight}" TextDecorations="{TemplateBinding TextDecorations}" InlineStyles="{TemplateBinding InlineStyles}" />
-            <guides:DesignEditorGuides Presenter="{CompiledBinding ElementName=PART_TextPresenter}" Guides="{TemplateBinding Guides}" IsHitTestVisible="False" />
-          </Grid>
-        </ScrollViewer>
-      </ControlTemplate>
-    </Setter>
   </Style>
   <Style Selector="Window.studio StackPanel.studio-resource-stack">
     <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ResourceStack.Gap}" />

@@ -3,7 +3,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
-using Vipl.BookProof.PdfEvidence;
 
 namespace Vipl.BookProof.App;
 
@@ -96,7 +95,7 @@ public sealed partial class StudioWindow
         Place( grid, continuous ? LivePdfContinuous() : LivePdfViewport( LivePdfImage() ), 1 );
         Place( grid, LivePdfRenderStatus(), 1 );
         UpdatePdfRenderStatus();
-        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: UiText.ReadOnly );
+        var pane = SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, Session.Project.PdfName ?? UiText.PDF, grid, role: ControlsText.ReadOnly );
         ActivateOnPdfInput( pane );
         return pane;
     }

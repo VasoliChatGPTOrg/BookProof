@@ -32,7 +32,7 @@ internal static partial class UiText
     /// <summary>Formats a catalog template, presenting domain enums by their localized captions instead of invariant names.</summary>
     internal static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, [ .. arguments.Select( Present ) ] );
 
-    internal static string Caption( BookSide side ) => side == BookSide.Original ? Original : Revision;
+    internal static string Caption( BookSide side ) => side == BookSide.Original ? ControlsText.Original : ControlsText.Revision;
 
     internal static string Caption( AccessibilityRule rule ) => rule switch
     {

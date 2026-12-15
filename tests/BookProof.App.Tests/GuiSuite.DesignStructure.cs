@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Media;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.DocumentSurfaces.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -31,7 +32,7 @@ internal sealed partial class GuiSuite
             var expected = draft.IndexOf( "<widget", StringComparison.Ordinal );
             var button = studio.EditorHost.GetVisualDescendants().OfType<Button>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "book-widget" } );
-            Check( AutomationProperties.GetHelpText( button ) == UiText.Format( UiText.DesignMediaOpenInCode, "widget" ) );
+            Check( AutomationProperties.GetHelpText( button ) == UiText.Format( DocumentSurfacesText.DesignMediaOpenInCode, "widget" ) );
             button.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => studio.Views[ BookSide.Revision ].Editors.TryGetValue( path, out var code ) && code.CaretOffset == expected );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
@@ -137,9 +138,9 @@ internal sealed partial class GuiSuite
             var diagram = flow.GetVisualDescendants().OfType<Image>().Single( image => image.Source is not null && AutomationProperties.GetName( image ) == imageName );
             Check( AutomationProperties.GetName( diagram ) == imageName, "The picture lost its alternate text" );
             var fallbacks = flow.GetVisualDescendants().OfType<TextBlock>().Select( item => item.Text ).ToArray();
-            Check( fallbacks.Contains( UiText.Format( UiText.DesignImageOpenInCode, missingImage ) ) );
+            Check( fallbacks.Contains( UiText.Format( DocumentSurfacesText.DesignImageOpenInCode, missingImage ) ) );
             WaitForUi( () => flow.GetVisualDescendants().OfType<Image>().Any( image => image.Source is not null &&
-                AutomationProperties.GetName( image ) == UiText.DesignBookImage ) );
+                AutomationProperties.GetName( image ) == DocumentSurfacesText.DesignBookImage ) );
             var mixed = flow.GetVisualDescendants().OfType<SelectableTextBlock>()
                 .Single( item => item.Tag is DocumentLocation { ElementId: "mixed-media" } );
             Check( mixed.Parent is not EditableDesignParagraph, "An editor exposed text that Design could not display" );

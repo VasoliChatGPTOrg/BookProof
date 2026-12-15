@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>

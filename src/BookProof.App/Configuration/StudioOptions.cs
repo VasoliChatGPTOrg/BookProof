@@ -110,18 +110,3 @@ internal sealed class OperationTimingOptions
         .All( value => value is >= 0 and <= MaximumDelayMilliseconds ) && DockScreenPollMilliseconds is > 0 and <= MaximumDelayMilliseconds
         && RecoveryMilliseconds is > 0 and <= MaximumDelayMilliseconds && DoubleShiftMilliseconds is > 0 and <= MaximumDelayMilliseconds;
 }
-
-internal sealed class PdfCacheOptions
-{
-    private const int MaximumPreviewDpi = 600;
-    private const int MaximumConcurrentRenders = 8;
-    private const int MaximumPermittedInputMiB = 768;
-
-    public int CachedPages { get; set; }
-    public long CacheBytes { get; set; }
-    public int PreviewDpi { get; set; }
-    public int ConcurrentRenders { get; set; }
-    public int MaximumInputMiB { get; set; }
-
-    internal bool IsValid => CachedPages > 0 && CacheBytes > 0 && PreviewDpi is > 0 and <= MaximumPreviewDpi && ConcurrentRenders is > 0 and <= MaximumConcurrentRenders && MaximumInputMiB is > 0 and <= MaximumPermittedInputMiB;
-}

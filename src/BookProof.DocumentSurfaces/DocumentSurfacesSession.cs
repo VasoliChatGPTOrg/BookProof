@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Coordinates the active book tab with the order kept in the project. The strip can display book sides in Compare.</summary>

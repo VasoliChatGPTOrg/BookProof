@@ -11,8 +11,8 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
     public string Path => Buffer.Path;
 
     public override string ToString() => UiText.Format( UiText.SourceFindingIdentity,
-        Diagnostic.Severity == SourceDiagnosticSeverity.Error ? UiText.AccessibilityError : UiText.AccessibilityWarning,
-        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, UiText.Caption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
+        Diagnostic.Severity == SourceDiagnosticSeverity.Error ? ControlsText.AccessibilityError : ControlsText.AccessibilityWarning,
+        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? ControlsText.Draft : UiText.CommittedSource, UiText.Caption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
 }
 
 public sealed partial class StudioWindow
@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             syntax,
             () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ),
             () => UpdateSourceFeatureContext( editor ),
-            Options.Timing );
+            TimeSpan.FromMilliseconds( Options.Timing.SourceAnalysisMilliseconds ) );
         SourceFeatures.Add( editor, feature );
         var markers = new SourceDiagnosticMarkers( this,
             editor,

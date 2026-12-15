@@ -105,4 +105,31 @@
   <data name="OptimizationAffectedFiles" xml:space="preserve">
     <value>Affected files</value>
   </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="FontSlantItalic" xml:space="preserve">
+    <value>italic</value>
+  </data>
+  <data name="PasteWithOptions" xml:space="preserve">
+    <value>Paste with options</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>Revision</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Editable</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
 </root>

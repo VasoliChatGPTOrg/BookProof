@@ -105,4 +105,31 @@
   <data name="OptimizationAffectedFiles" xml:space="preserve">
     <value>Obuhvaćene datoteke</value>
   </data>
+  <data name="AccessibilityError" xml:space="preserve">
+    <value>Greška</value>
+  </data>
+  <data name="AccessibilityWarning" xml:space="preserve">
+    <value>Upozorenje</value>
+  </data>
+  <data name="FontSlantItalic" xml:space="preserve">
+    <value>kurziv</value>
+  </data>
+  <data name="PasteWithOptions" xml:space="preserve">
+    <value>Nalepi sa opcijama</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>Revizija</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Nacrt</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Može se uređivati</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Samo za čitanje</value>
+  </data>
 </root>

@@ -3353,6 +3353,71 @@ the four preparation dialogs, and the shell's own dialogs (layouts,
 workspace designer, history, drafts, recovery, presentation, reading
 settings, confirmation).
 
+### Document views, PDF display and source editor move (#649)
+
+Forty-five files and one options class (about 5.0k lines) that the
+application compiled in `Documents`, `Pdf`, `Editing/Source`,
+`Infrastructure` and `Shell/Geometry` belong to the packages that own
+their domain now. The application's `Documents` and `Pdf` folders and
+`Shell/Geometry` are gone:
+
+- `BookProof.DocumentSurfaces` (37 files, 3.9k lines; it held five
+  files before, 26 came from the application and two from Formatting):
+  the Code and Design view set of a book side
+  (`DocumentViews`), the design renderers and the paragraph text box,
+  the document flow panel with its notes, the ruler and its guides,
+  linked split and source column layout, virtualization, the design
+  alignment of the two sides, reading columns, book font faces, SVG and
+  image previews, the reading preferences record and the caption of a
+  document's edit state.
+- `BookProof.PdfEvidence/Display` (9 files, 0.7k lines): the continuous
+  PDF view, the page cache, the rasterizer, the display bitmap with its
+  night transform, the text reader, the zoom policy, the reference image
+  and the live scan, with `PdfCacheOptions`.
+- `BookProof.SourceEditing/Editor` (7 files, 0.8k lines): source and
+  embedded syntax highlighting, annotation and diagnostic markers, the
+  overview strip, the selection and `SourceEditorFeatures`.
+
+Shared helpers went to the lowest package that all of their users can
+reference: the styled property attribute, `LayoutValue` and
+`ViewportClip` to the UI package, `WorkerSlots` to the composition
+package (it has no UI or domain dependency).
+
+Placement decisions:
+
+- `StylePresentation` and `FontCatalog` were in Formatting. The design
+  renderers read them, and Formatting's dialogs preview with the
+  renderers' font faces, so one of the two packages has to reference the
+  other. The document surface is the lower layer: both classes moved to
+  DocumentSurfaces and Formatting references it. The dependency is
+  stated in `build/modules.json` and checked by
+  `tests/ci/test_module_build.py`.
+- `SourceContextMenu` stays in the application. It composes commands of
+  SourceEditing, Formatting and the shared controls into one menu, and
+  SourceEditing cannot reference Formatting.
+- `ReadingPreferences` is a value of the document surface; the store
+  that reads and writes it with the application's settings
+  (`ReadingPreferenceStore`) stays in the host.
+- The PDF display renders through PDFium, so PdfEvidence states the
+  platforms of both hosts once for the whole assembly. Its commands and
+  session remain independent of native PDF support at run time.
+- `SourceEditorFeatures` takes its analysis delay as a `TimeSpan`; the
+  application passes the value of its timing options, so the module
+  does not read the host's configuration.
+
+Styles and geometry. DocumentSurfaces states the styles of the flow
+panel, the ruler and the design paragraph template in its own
+`Themes/DocumentSurfacesStyles.axaml` and gives them to the host through
+`IStyledModule`; the source overview's four styles and two metrics moved
+to SourceEditing's layout file.
+
+Tests that moved with their classes: the worker slot retirement check to
+`BookProof.Modules.Tests`, and the PDF zoom and page cache checks to
+`BookProof.PdfEvidence.Tests`, which runs them on a headless UI thread.
+The other checks of these classes drive them through the studio window
+and stay in the GUI suite; the view-only ones are owed to the package
+suites together with a shared view-test harness.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member
