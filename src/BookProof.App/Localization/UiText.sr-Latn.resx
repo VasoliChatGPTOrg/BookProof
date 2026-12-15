@@ -21,9 +21,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Nacrt aktivnog izvora nije ispravan; ispravite ga pre poravnavanja iz Koda.</value>
   </data>
-  <data name="ActiveSourceZoom" xml:space="preserve">
-    <value>Uvećanje aktivnog izvora</value>
-  </data>
   <data name="ActiveViewPrefix" xml:space="preserve">
     <value>Aktivni prikaz. </value>
   </data>
@@ -110,9 +107,6 @@
   </data>
   <data name="Book2" xml:space="preserve">
     <value>{0} knjiga {1}{2}</value>
-  </data>
-  <data name="BookContentIsProcessedLocally" xml:space="preserve">
-    <value>Sadržaj knjige se obrađuje lokalno</value>
   </data>
   <data name="BookCss" xml:space="preserve">
     <value>book.css</value>
@@ -357,9 +351,6 @@
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Dovršava XHTML nazive, klase, ID-ove, veze i resurse</value>
   </data>
-  <data name="ComputedPreview" xml:space="preserve">
-    <value>Izračunati pregled</value>
-  </data>
   <data name="Content" xml:space="preserve">
     <value>Sadržaj</value>
   </data>
@@ -395,9 +386,6 @@
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Izričito zabeležite ručno poređenje ove potvrđene izmene sa vidljivom stranom skena. Ovo ne prihvata reviziju.</value>
-  </data>
-  <data name="Css" xml:space="preserve">
-    <value>CSS</value>
   </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -474,20 +462,8 @@
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Prikazuje tamni papir dokumenta bez menjanja boja knjige ili PDF skena.</value>
   </data>
-  <data name="DockBottom" xml:space="preserve">
-    <value>Usidri dole</value>
-  </data>
   <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
     <value>Usidri, odvoji, zakači ili sakrij alate radnog prostora</value>
-  </data>
-  <data name="DockLeft" xml:space="preserve">
-    <value>Usidri levo</value>
-  </data>
-  <data name="DockRight" xml:space="preserve">
-    <value>Usidri desno</value>
-  </data>
-  <data name="DockedToolsRequireControlContent" xml:space="preserve">
-    <value>Usidreni alati zahtevaju kontrolni sadržaj.</value>
   </data>
   <data name="Document" xml:space="preserve">
     <value>Dokument</value>
@@ -518,9 +494,6 @@
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} izmena nacrta · zajednička istorija Koda i Dizajna · potvrđena knjiga je nepromenjena</value>
-  </data>
-  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
-    <value>Prevucite da pomerite ovu karticu; prevucite izvan radnog prostora da je odvojite.</value>
   </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
@@ -696,9 +669,6 @@
   <data name="Float" xml:space="preserve">
     <value>Odvoji</value>
   </data>
-  <data name="FloatInSeparateWindow" xml:space="preserve">
-    <value>Odvoji u zaseban prozor</value>
-  </data>
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
@@ -749,12 +719,6 @@
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Sakrij Inspektor</value>
-  </data>
-  <data name="HidePanel" xml:space="preserve">
-    <value>Sakrij panel</value>
-  </data>
-  <data name="HidePanelReopenFromView" xml:space="preserve">
-    <value>Sakrij panel (ponovo ga otvorite iz Prikaza)</value>
   </data>
   <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
     <value>Ističi odgovarajuće XML oznake / CSS zagrade</value>
@@ -906,9 +870,6 @@
   <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
     <value>Učitaj sačuvani raspored radnog prostora PDF trosmerno</value>
   </data>
-  <data name="LocalProcessing" xml:space="preserve">
-    <value>Lokalna obrada</value>
-  </data>
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
   </data>
@@ -975,9 +936,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
     <value>Pomeri karticu trenutnog dokumenta udesno</value>
-  </data>
-  <data name="MoveFloatOrHidePanel" xml:space="preserve">
-    <value>Pomeri, odvoji ili sakrij panel</value>
   </data>
   <data name="MoveTabLeft" xml:space="preserve">
     <value>Pomeri karticu ulevo</value>
@@ -1062,9 +1020,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="NoPdfRegionHelp" xml:space="preserve">
     <value>Nema referentne oblasti zasnovane na koordinatama.</value>
-  </data>
-  <data name="NoSelectedChange" xml:space="preserve">
-    <value>Nije izabrana nijedna izmena.</value>
   </data>
   <data name="NoSelectedChange2" xml:space="preserve">
     <value>Nije izabrana nijedna izmena</value>
@@ -1156,9 +1111,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
     <value>Opciona mapa redova za ovaj resurs. Kliknite ili koristite strelice da se krećete po redovima izvora bez menjanja teksta.</value>
   </data>
-  <data name="Options" xml:space="preserve">
-    <value>Opcije ▾</value>
-  </data>
   <data name="OptionsAllText" xml:space="preserve">
     <value>Opcije · Sav tekst</value>
   </data>
@@ -1246,9 +1198,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="Panel" xml:space="preserve">
     <value>Panel {0} · {1}</value>
   </data>
-  <data name="PanelOptionsFor" xml:space="preserve">
-    <value>Opcije panela za {0}</value>
-  </data>
   <data name="Panels" xml:space="preserve">
     <value>Paneli</value>
   </data>
@@ -1257,9 +1206,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="PaperWidth" xml:space="preserve">
     <value>Širina papira</value>
-  </data>
-  <data name="Paragraph" xml:space="preserve">
-    <value>Pasus</value>
   </data>
   <data name="ParagraphNumber" xml:space="preserve">
     <value>¶{0}</value>
@@ -1400,9 +1346,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="Pin" xml:space="preserve">
     <value>Zakači</value>
   </data>
-  <data name="PinPanel" xml:space="preserve">
-    <value>Zakači panel</value>
-  </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Postavite kursor na upareni CSS graničnik.</value>
   </data>
@@ -1505,9 +1448,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="ReadOnlyTabHelp" xml:space="preserve">
     <value>Samo za čitanje. Izaberite i kopirajte tekst.</value>
-  </data>
-  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
-    <value>Čitanje, uređivanje, poređenje, validacija i iscrtavanje PDF-a obrađuju sadržaj knjige lokalno.</value>
   </data>
   <data name="ReadingPosition" xml:space="preserve">
     <value>Čitanje: {0}</value>
@@ -1701,9 +1641,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="ResetPaperAndZoom" xml:space="preserve">
     <value>Vrati papir i uvećanje</value>
   </data>
-  <data name="ResetZoom" xml:space="preserve">
-    <value>Vrati uvećanje</value>
-  </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Promeni veličinu kolona izvora…</value>
   </data>
@@ -1803,9 +1740,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Sačuvati trenutni projekat pre zamene PDF-a? Zamena bez čuvanja zadržava sve nacrte knjige, ali vraća kalibraciju i PDF proveru na početno za novi sken.</value>
   </data>
-  <data name="Saved" xml:space="preserve">
-    <value>✓ Sačuvano</value>
-  </data>
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> sačuvano</value>
   </data>
@@ -1835,15 +1769,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="SelectACommittedChangeFirst" xml:space="preserve">
     <value>Prvo izaberite potvrđenu izmenu.</value>
-  </data>
-  <data name="SelectAParagraph" xml:space="preserve">
-    <value>Izaberite pasus</value>
-  </data>
-  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
-    <value>Izaberite pasus da pregledate njegovu strukturu.</value>
-  </data>
-  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
-    <value>Izaberite pasus da ga pregledate ili stilizujete.</value>
   </data>
   <data name="SelectARevisionParagraphInDesignOrCodeFirst" xml:space="preserve">
     <value>Prvo izaberite pasus revizije u Dizajnu ili Kodu.</value>
@@ -2141,14 +2066,8 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Otvorite EPUB da započnete</value>
   </data>
-  <data name="StaticPreviewStatus" xml:space="preserve">
-    <value>Pregled Dizajna · bez radnji nad knjigom · lokalna obrada</value>
-  </data>
   <data name="Structure" xml:space="preserve">
     <value>Struktura</value>
-  </data>
-  <data name="Style" xml:space="preserve">
-    <value>Stil</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Stilovi</value>
@@ -2641,9 +2560,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Umanji PDF</value>
   </data>
-  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
-    <value>Izračunati autorski CSS za izbor, pre zamena fonta za čitanje i uvećanja. Mešovito znači da izabrani pasusi imaju različite vrednosti.</value>
-  </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Lista sa oznakama</value>
   </data>
@@ -3011,9 +2927,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="MoreDomElements" xml:space="preserve">
     <value>Još {0} elemenata</value>
-  </data>
-  <data name="CssCascade" xml:space="preserve">
-    <value>Kaskada</value>
   </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
@@ -4491,33 +4404,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="LineHeight" xml:space="preserve">
     <value>Visina reda</value>
   </data>
-  <data name="Element" xml:space="preserve">
-    <value>Element</value>
-  </data>
-  <data name="Typography" xml:space="preserve">
-    <value>Tipografija</value>
-  </data>
-  <data name="Semantics" xml:space="preserve">
-    <value>Semantika</value>
-  </data>
-  <data name="Formatting" xml:space="preserve">
-    <value>Formatiranje</value>
-  </data>
-  <data name="InspectorDom" xml:space="preserve">
-    <value>DOM</value>
-  </data>
-  <data name="StatusDraftCount" xml:space="preserve">
-    <value>Nacrta: {0}</value>
-  </data>
-  <data name="StatusIssueCount" xml:space="preserve">
-    <value>Problema: {0}</value>
-  </data>
-  <data name="ZoomIn" xml:space="preserve">
-    <value>Uvećaj</value>
-  </data>
-  <data name="ZoomOut" xml:space="preserve">
-    <value>Umanji</value>
-  </data>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Trenutni EPUB</value>
   </data>
@@ -4535,9 +4421,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="BookProofProject" xml:space="preserve">
     <value>BookProof projekat</value>
-  </data>
-  <data name="StatusReviewedOfTotal" xml:space="preserve">
-    <value>Pregledano {0} / {1}</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Sadržaj knjige</value>
@@ -4871,9 +4754,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne sadrži taj radni prostor.</value>
-  </data>
-  <data name="InvalidStatusRegistration" xml:space="preserve">
-    <value>Neispravna ili ponovljena stavka statusne trake {0}.</value>
   </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Neispravna ili ponovljena kategorija pretrage {0}.</value>
@@ -5318,9 +5198,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Izaberite zamensku sliku korica</value>
-  </data>
-  <data name="PrintSettingsTab" xml:space="preserve">
-    <value>Štampa</value>
   </data>
   <data name="PrintSettingRevealed" xml:space="preserve">
     <value>{0} je u inspektoru podešavanja štampe.</value>

@@ -75,6 +75,8 @@ class ModuleBuildTests(unittest.TestCase):
         consumers = {registry['workspaces'][name] for name in RIBBON_WORKSPACES}
         # #647 (0a615f82, c0bf84be). Book providers use the portable search contract without the renderer.
         consumers.add('BookProof.Module.Navigation')
+        # #651: the shared status contribution contract is portable, independent of the ribbon renderer.
+        consumers.add('BookProof.Module.Shell')
         self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
@@ -443,7 +445,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
-        self.check_session_package('Shell', 'ShellSession', 'Shell')
+        # #651: the shell hosts its own panels and status fields, still without concrete feature dependencies.
+        self.check_session_package('Shell', 'ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
+                                   uses=('BookProof.Module.Ribbon.Contracts',))
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
@@ -608,6 +612,8 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
                               # #700: the hosted print controls have their own catalog and satellite checks.
                               'BookProof.Module.PrintSetup',
+                              # #651: the shell's permanent controls consume the UI package too.
+                              'BookProof.Module.Shell',
                               # #649: the review, findings and find panels consume the shared UI package as well.
                               'BookProof.Module.Review', 'BookProof.Module.Findings', 'BookProof.Module.Navigation'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,

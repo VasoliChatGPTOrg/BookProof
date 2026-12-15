@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
                 { InheritedFrom: { } ancestor } => UiText.Format( FormattingText.PropertySourceInherited, ancestor, property.Specified ),
                 _ when local => UiText.Format( FormattingText.PropertySourceLocal, applied!.Value ),
                 _ when applied is not null => UiText.Format( FormattingText.PropertySourceRule, applied.Selector, applied.Origin, applied.Line, applied.Value ),
-                _ => UiText.ParagraphFormattingValuesHelp
+                _ => ShellText.ParagraphFormattingValuesHelp
             } );
     }
 

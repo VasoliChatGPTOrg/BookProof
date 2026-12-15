@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     private static string BlockCaption( string? tag )
     {
         if ( tag is null or HtmlTags.Paragraph )
-            return UiText.Paragraph;
+            return ControlsText.Paragraph;
         var style = BookStyles.Defaults.FirstOrDefault( candidate => candidate.Id == BookStyles.DefaultIdFor( tag ) );
         return style is null ? tag : BookStyles.DisplayName( style );
     }

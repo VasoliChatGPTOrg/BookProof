@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
         var comparison = LiveComparison;
         if ( change is null || comparison is null )
         {
-            label.Text = UiText.NoSelectedChange;
+            label.Text = ShellText.NoSelectedChange;
             return;
         }
 

@@ -15,9 +15,9 @@ internal static class DockCommands
 {
     internal static ImmutableArray<DockAction> Actions => [
         new( "show", UiText.Show, "panels" ),
-        new( "left", UiText.DockLeft, "dock" ),
-        new( "right", UiText.DockRight, "dock" ),
-        new( "bottom", UiText.DockBottom, "dock" ),
+        new( "left", ShellText.DockLeft, "dock" ),
+        new( "right", ShellText.DockRight, "dock" ),
+        new( "bottom", ShellText.DockBottom, "dock" ),
         new( "float", UiText.Float, "float" ),
         new( "pin", UiText.Pin, "pin" ),
         new( "hide", UiText.Hide, "close" ) ];

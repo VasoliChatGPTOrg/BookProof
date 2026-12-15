@@ -1,9 +1,10 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Modules;
 
-namespace Vipl.BookProof.App.Status;
+namespace Vipl.BookProof.Shell.Status;
 
 /// <summary>What an announcement reports; each topic is spoken again only when its own text changes.</summary>
-internal enum AnnouncementTopic
+public enum AnnouncementTopic
 {
     Save, Validation, Selection, Appearance
 }
@@ -14,16 +15,16 @@ internal enum AnnouncementTopic
 /// <see cref="QuietPeriod"/>; text that a topic already spoke is not spoken again; and caret, scroll, zoom and
 /// position status never announce, so typing and scrolling do not flood a screen reader.
 /// </summary>
-internal sealed class StatusAnnouncer : IDisposable
+public sealed class StatusAnnouncer : IDisposable
 {
     /// <summary>How long updates must pause before the latest ones are spoken.</summary>
-    internal static readonly TimeSpan QuietPeriod = TimeSpan.FromMilliseconds( 600 );
+    public static readonly TimeSpan QuietPeriod = TimeSpan.FromMilliseconds( 600 );
 
     private readonly LatestOperation _quiet = new();
     private readonly Dictionary<AnnouncementTopic, string> _spoken = [];
     private readonly SortedDictionary<AnnouncementTopic, string> _pending = [];
 
-    internal StatusAnnouncer()
+    public StatusAnnouncer()
     {
         Region = new TextBlock
         {
@@ -34,11 +35,11 @@ internal sealed class StatusAnnouncer : IDisposable
     }
 
     /// <summary>The visually hidden element whose name screen readers announce.</summary>
-    internal TextBlock Region { get; }
+    public TextBlock Region { get; }
 
-    internal int SpokenCount { get; private set; }
+    public int SpokenCount { get; private set; }
 
-    internal void Announce( AnnouncementTopic topic, string message )
+    public void Announce( AnnouncementTopic topic, string message )
     {
         if ( _spoken.GetValueOrDefault( topic ) == message && !_pending.ContainsKey( topic ) )
             return;
@@ -75,7 +76,7 @@ internal sealed class StatusAnnouncer : IDisposable
             _spoken[ topic ] = message;
         }
 
-        var text = changed.Select( entry => entry.Value ).Aggregate( ( first, next ) => UiText.Format( ControlsText.TwoPartDetail, first, next ) );
+        var text = changed.Select( entry => entry.Value ).Aggregate( ( first, next ) => ControlsText.Format( ControlsText.TwoPartDetail, first, next ) );
         Region.Text = text;
         AutomationProperties.SetName( Region, text );
         SpokenCount ++;

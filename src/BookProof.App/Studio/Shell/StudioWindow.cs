@@ -13,7 +13,7 @@ namespace Vipl.BookProof.App;
 /// <summary>The new native workspace. The mockup entry point has no book actions.</summary>
 public sealed partial class StudioWindow : Window
 {
-    private readonly NavigationPanel _navigation;
+    private readonly NavigationPanel<ChangesPanel> _navigation;
     private readonly DocumentSurface _document;
     private readonly RibbonPanel _ribbon;
     private readonly ValidationPanel _validation;
@@ -127,9 +127,9 @@ public sealed partial class StudioWindow : Window
         MinHeight = Options.Window.MinimumHeight;
         Classes.Add( StudioClasses.Studio );
         ConfigureRibbonTitleBar();
-        _navigation = new( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null );
+        _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null ) );
         _document = new( _names, this );
-        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, StyleGallery( BookStyles.Defaults ) );
+        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), StyleGallery( BookStyles.Defaults ) );
         _validation = new( _names );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
@@ -192,6 +192,7 @@ public sealed partial class StudioWindow : Window
         _status = new( _names,
             _runtime.StatusItems,
             Mockup,
+            FindingsText.ValidationPending,
             Announcer.Region,
             // Code, Split and Design belong to each pane's own header; the status bar keeps synchronization only.
             Row( SyncControl() ),
@@ -287,7 +288,7 @@ public sealed partial class StudioWindow : Window
     };
 
     /// <summary>The document area's rows after its tabs and editors: the divider above the bottom tools and the bottom tool region.</summary>
-    internal const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
+    internal const int DocumentToolDividerRow = DocumentSurface.DocumentToolDividerRow, DocumentToolRow = DocumentSurface.DocumentToolRow;
 
     private Grid BuildDocument( string screen )
     {

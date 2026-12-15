@@ -109,7 +109,7 @@ internal static class StudioCommandCatalog
 
     private static CommandDefinition[] CreateDefinitions() => [
         .. FormatEntries( InlineFormattingCommands.Toggles, UiText.Font ),
-        .. FeatureEntries( ListCommands.Definitions, UiText.Paragraph ),
+        .. FeatureEntries( ListCommands.Definitions, ControlsText.Paragraph ),
         .. FeatureEntries( LinkCommands.Editing, UiText.Edit ),
         .. FeatureEntries( ImageCommands.Editing, UiText.Edit ),
         new( "insert-caption", UiText.RibbonInsertCaption, ControlsText.Insert, Icon: "comment" ),
@@ -275,7 +275,7 @@ internal static class StudioCommandCatalog
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         .. FeatureEntries( EpubFileCommands.Files, UiText.EPUB ),
         .. FeatureEntries( StyleCommands.Editing, FormattingText.Styles ),
-        new( "paragraph-properties", FormattingText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),
+        new( "paragraph-properties", FormattingText.DirectParagraphFormatting, ControlsText.Paragraph, Icon: "settings" ),
         .. FeatureEntries( StyleCommands.Library, FormattingText.Styles ),
         .. FeatureEntries( SourceCompletionCommands.Styles, UiText.EPUB, true ),
         .. PanelEntries( PanelFocusCommands.Navigation, UiText.Panels ),

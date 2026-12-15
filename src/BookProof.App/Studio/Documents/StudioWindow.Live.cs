@@ -198,7 +198,7 @@ public sealed partial class StudioWindow
     }
 
     private string RefreshStatus( bool selectionLost, Book? after ) => selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
-        : State.Mode == WorkMode.Edit ? after is null ? UiText.LocalProcessing : UiText.EditingEpubLocalProcessing
+        : State.Mode == WorkMode.Edit ? after is null ? ShellText.LocalProcessing : UiText.EditingEpubLocalProcessing
         : UiText.Format( UiText.ChangesLocalProcessing, LiveComparison?.Changes.Count ?? 0 );
 
     /// <summary>Restores reading positions, ends the <paramref name="restoring"/> scope the rebuild began, then restores linked selections.</summary>

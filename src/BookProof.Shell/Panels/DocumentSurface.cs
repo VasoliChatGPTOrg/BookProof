@@ -1,15 +1,17 @@
-namespace Vipl.BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>Creates the document hosts and tab containers before their contents are composed.</summary>
-internal sealed class DocumentSurface
+public sealed class DocumentSurface
 {
-    internal Grid Root { get; }
-    internal TabControl Documents { get; }
-    internal TabControl Tools { get; }
-    internal ContentControl Editor { get; }
-    internal ContentControl Bottom { get; }
+    public const int DocumentToolDividerRow = 2, DocumentToolRow = 3;
 
-    internal DocumentSurface( INameScope names, StyledElement layoutHost )
+    public Grid Root { get; }
+    public TabControl Documents { get; }
+    public TabControl Tools { get; }
+    public ContentControl Editor { get; }
+    public ContentControl Bottom { get; }
+
+    public DocumentSurface( INameScope names, StyledElement layoutHost )
     {
         Documents = RegisterControl( names, "StudioDocumentTabs", new TabControl
         {
@@ -28,7 +30,7 @@ internal sealed class DocumentSurface
         };
         Root.Children.Add( Documents );
         Place( Root, Editor, 1 );
-        Place( Root, Splitter( true ), StudioWindow.DocumentToolDividerRow );
-        Place( Root, Bottom, StudioWindow.DocumentToolRow );
+        Place( Root, Splitter( true ), DocumentToolDividerRow );
+        Place( Root, Bottom, DocumentToolRow );
     }
 }

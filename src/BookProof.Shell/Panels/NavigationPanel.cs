@@ -1,13 +1,13 @@
-namespace Vipl.BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>The navigator retains one tree, tab container and changes panel for the window lifetime.</summary>
-internal sealed class NavigationPanel
+public sealed class NavigationPanel<TChanges>
 {
-    internal TabControl Tabs { get; }
-    internal TreeView Tree { get; }
-    internal ChangesPanel Changes { get; }
+    public TabControl Tabs { get; }
+    public TreeView Tree { get; }
+    public TChanges Changes { get; }
 
-    internal NavigationPanel( NameScope names, Func<string, Control> icon, string[]? preview )
+    public NavigationPanel( NameScope names, TChanges changes )
     {
         Tabs = RegisterControl( names, "StudioNavigator", new TabControl
         {
@@ -18,6 +18,6 @@ internal sealed class NavigationPanel
             Classes = { StudioClasses.BookTree },
             ClipToBounds = true
         } );
-        Changes = new( names, icon, preview );
+        Changes = changes;
     }
 }

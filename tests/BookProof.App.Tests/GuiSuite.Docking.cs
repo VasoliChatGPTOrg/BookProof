@@ -10,18 +10,6 @@ internal sealed partial class GuiSuite
 {
     private void Docking()
     {
-        Test( "Dock drops choose the tab strip under the pointer or the nearest workspace edge and insert before the next header center",
-            () =>
-        {
-            var size = new Size( 1000, 800 );
-            ( DockRegion, Rect )[] strips = [ ( DockRegion.Left, new Rect( 0, 0, 200, 600 ) ), ( DockRegion.Right, new Rect( 800, 0, 200, 600 ) ) ];
-            Check( DockDropTargets.RegionAt( new Point( 100, 100 ), size, strips ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 900, 100 ), size, strips ) == DockRegion.Right );
-            Check( DockDropTargets.RegionAt( new Point( 500, 700 ), size, strips ) == DockRegion.Bottom );
-            Check( DockDropTargets.RegionAt( new Point( 150, 500 ), size, [] ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 750, 100 ), size, [] ) == DockRegion.Right );
-            Check( DockDropTargets.RegionAt( new Point( 500, 100 ), size, [] ) == DockRegion.Bottom );
-            Rect?[] headers = [ new Rect( 0, 0, 100, 20 ), null, new Rect( 200, 0, 100, 20 ) ];
-            Check( DockDropTargets.InsertionIndex( 10, headers ) == 0 && DockDropTargets.InsertionIndex( 60, headers ) == 2 && DockDropTargets.InsertionIndex( 260, headers ) == 3 );
-        } );
         Test( "View panel toggles follow each panel's visibility, hide visible panels where they are docked and show hidden ones",
             () =>
         {
@@ -335,7 +323,7 @@ internal sealed partial class GuiSuite
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.Panel, UiText.FindInEPUB, UiText.DockRight ) );
+            Check( studio.GlobalStatus.Text == UiText.Format( UiText.Panel, UiText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();
             studio.CloseTestSession();
         } );

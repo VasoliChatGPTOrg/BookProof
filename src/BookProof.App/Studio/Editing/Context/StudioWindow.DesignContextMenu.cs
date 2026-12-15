@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     private ContextCommandGroup[] DesignContextGroups() =>
     [
         new( null, null, "bold", "italic", "underline", "clear-formatting" ),
-        new( UiText.Paragraph, null, "paragraph-properties", "list", "ordered-list", "indent-list", "outdent-list" ),
+        new( ControlsText.Paragraph, null, "paragraph-properties", "list", "ordered-list", "indent-list", "outdent-list" ),
         new( FormattingText.Styles, null, "update-style-from-selection", "new-style", "modify-style" ),
         new( null, null, [ "element-language", .. StudioCommandCatalog.On( StudioCommandSurface.DesignText ).Select( command => command.Id ),
             "insert-link", "insert-footnote", "element-attributes" ] ),

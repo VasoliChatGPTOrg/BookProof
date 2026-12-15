@@ -275,9 +275,10 @@ internal sealed partial class GuiSuite
             {
                 setting.Apply();
                 var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
-                var englishSaved = UiText.Resources.GetString( nameof( UiText.Saved ), CultureInfo.InvariantCulture );
-                Check( CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag && UiText.Saved != englishSaved
-                    && UiText.Saved == UiText.Resources.GetString( nameof( UiText.Saved ), serbian ) );
+                // #651 and #521: the save state comes from the shell and Home still checks the host satellite.
+                var englishSaved = ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture );
+                Check( CultureInfo.CurrentUICulture.Name == InterfaceLanguageSetting.SerbianLatinTag && ShellText.Saved != englishSaved
+                    && ShellText.Saved == ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) );
                 var translated = OpenStudio();
                 var homeTab = translated.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home );
                 Check( UiText.Home != UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture ) && Equals( homeTab.Header, UiText.Home ),

@@ -307,7 +307,7 @@ internal sealed partial class GuiSuite
             var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
             var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
             Check( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
+                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, ControlsText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
             var preview = OpenRibbonGroup( home, ControlsText.Preview );
             var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
             Check( studio.Commands[ "maximize-editor" ].Contains( button ) );

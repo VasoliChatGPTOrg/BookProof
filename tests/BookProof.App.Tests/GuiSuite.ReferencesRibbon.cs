@@ -231,7 +231,7 @@ internal sealed partial class GuiSuite
         var drafts = Find<Button>( studio, "StudioStatusDrafts" );
         var issues = Find<Button>( studio, "StudioStatusIssues" );
 
-        Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( UiText.StatusIssueCount, 0 ),
+        Check( save.Text == studio.SaveLabel.Text && Shown( drafts ) == UiText.Format( ShellText.StatusDraftCount, 0 ) && Shown( issues ) == UiText.Format( ShellText.StatusIssueCount, 0 ),
             "The segments do not start from the saved book: " + save.Text + ", " + Shown( drafts ) + ", " + Shown( issues ) );
         var accent = SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Accent" )! );
         Check( SolidColor( Caption( drafts ).Foreground ) == accent && SolidColor( save.Foreground ) == accent
@@ -245,7 +245,7 @@ internal sealed partial class GuiSuite
         code.Document.Insert( start, "x" );
         Dispatcher.UIThread.RunJobs();
         Pump( studio.RefreshLiveAsync() );
-        Check( Shown( drafts ) == UiText.Format( UiText.StatusDraftCount, 1 ) && save.Text == studio.SaveLabel.Text, "A draft did not reach the status segments: " + Shown( drafts ) );
+        Check( Shown( drafts ) == UiText.Format( ShellText.StatusDraftCount, 1 ) && save.Text == studio.SaveLabel.Text, "A draft did not reach the status segments: " + Shown( drafts ) );
 
         // The editor header reads title, book file, resource and edit state from the left.
         var header = SourceHeader( studio, BookSide.Revision );
@@ -262,7 +262,7 @@ internal sealed partial class GuiSuite
         var zoom = Find<Slider>( studio, "StudioZoom" );
         var before = zoom.Value;
         var steps = studio.GetVisualDescendants().OfType<Button>().Where( button => button.Classes.Contains( "studio-status-zoom-step" ) ).ToArray();
-        Check( steps.Length == 2 && steps.Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.ZoomOut, UiText.ZoomIn ] ), "The zoom slider lacks its two named step buttons" );
+        Check( steps.Length == 2 && steps.Select( AutomationProperties.GetName ).SequenceEqual( [ ShellText.ZoomOut, ShellText.ZoomIn ] ), "The zoom slider lacks its two named step buttons" );
         steps[ 1 ].RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
         var enlarged = zoom.Value;
@@ -292,22 +292,22 @@ internal sealed partial class GuiSuite
         Execute( studio, "focus-changes" );
         Check( Title( "Left" ) == ControlsText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
 
-        var pin = ( ToggleButton ) Action( "Left", UiText.PinPanel );
+        var pin = ( ToggleButton ) Action( "Left", ShellText.PinPanel );
         Click( pin );
         Check( dock.IsPinned( "changes" ) && pin.IsChecked == true && studio.State.NavigatorPinned, "Pin did not pin the selected panel" );
         Click( pin );
         Check( !dock.IsPinned( "changes" ) && pin.IsChecked == false, "Pin did not release the selected panel" );
 
-        Click( Action( "Left", UiText.HidePanel ) );
+        Click( Action( "Left", ShellText.HidePanel ) );
         Check( dock.IsHidden( "changes" ) && Title( "Left" ) == UiText.Contents, "Hide did not close only the selected panel" );
-        Click( Action( "Right", UiText.HidePanel ) );
+        Click( Action( "Right", ShellText.HidePanel ) );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.InspectorHidden, "The Inspector header did not hide the Inspector" );
         // The status bar reports the review progress only while a comparison is open.
         var reviewed = Find<TextBlock>( studio, "StudioStatusReviewed" );
         Execute( studio, "two-way" );
         var total = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
-        Check( reviewed.IsVisible && reviewed.Text == UiText.Format( UiText.StatusReviewedOfTotal, studio.Session.Project.Reviewed.Count, total ),
+        Check( reviewed.IsVisible && reviewed.Text == UiText.Format( ShellText.StatusReviewedOfTotal, studio.Session.Project.Reviewed.Count, total ),
             $"Review progress: {reviewed.Text} for {total} changes" );
         Execute( studio, "mode-edit" );
         Check( !reviewed.IsVisible, "The editing workspace still shows review progress" );

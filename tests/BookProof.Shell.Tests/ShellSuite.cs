@@ -1,6 +1,9 @@
+using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Docking;
+using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Shell.Tests;
@@ -14,6 +17,37 @@ internal sealed class ShellSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #651 moves the tab-strip, hidden-region and insertion checks from GuiSuite.Docking (850b1229)
+        // unchanged to the package that now chooses the destination. The desktop suite still exercises real drags.
+        await Test( "Dock drops choose the tab strip under the pointer or the nearest workspace edge and insert before the next header center",
+            () =>
+        {
+            var size = new Size( 1000, 800 );
+            ( DockRegion, Rect )[] strips = [ ( DockRegion.Left, new Rect( 0, 0, 200, 600 ) ), ( DockRegion.Right, new Rect( 800, 0, 200, 600 ) ) ];
+            Check( DockDropTargets.RegionAt( new Point( 100, 100 ), size, strips ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 900, 100 ), size, strips ) == DockRegion.Right );
+            Check( DockDropTargets.RegionAt( new Point( 500, 700 ), size, strips ) == DockRegion.Bottom );
+            Check( DockDropTargets.RegionAt( new Point( 150, 500 ), size, [] ) == DockRegion.Left && DockDropTargets.RegionAt( new Point( 750, 100 ), size, [] ) == DockRegion.Right );
+            Check( DockDropTargets.RegionAt( new Point( 500, 100 ), size, [] ) == DockRegion.Bottom );
+            Rect?[] headers = [ new Rect( 0, 0, 100, 20 ), null, new Rect( 200, 0, 100, 20 ) ];
+            Check( DockDropTargets.InsertionIndex( 10, headers ) == 0 && DockDropTargets.InsertionIndex( 60, headers ) == 2 && DockDropTargets.InsertionIndex( 260, headers ) == 3 );
+            return Task.CompletedTask;
+        } );
+
+        // #651: closing a superseded report must leave the current status and its cancellation action intact.
+        await Test( "Cancel only the current status operation",
+            () =>
+        {
+            WorkProgress progress = new();
+            var cancelled = 0;
+            var prior = progress.Begin( WorkKind.Searching, "Old", () => cancelled -- );
+            using var current = progress.Begin( WorkKind.Searching, "Current", () => cancelled ++ );
+            prior.Dispose();
+            Check( progress.Running is [ { Label: "Current" } ] );
+            Check( progress.Cancel( WorkKind.Searching ) && !progress.Cancel( WorkKind.Searching ) );
+            Check( cancelled == 1 && !progress.IsRunning( WorkKind.Searching ) );
+            return Task.CompletedTask;
+        } );
 
         // #647 and #412. Prior to this extraction fdbeb901 accepted undefined tabs in both lists.
         await Test( "Composition rejects unknown tabs, invalid arrangements and duplicate or missing layouts",

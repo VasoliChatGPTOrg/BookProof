@@ -1,34 +1,34 @@
 using Avalonia.Automation;
-using Vipl.BookProof.Findings.Localization;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
-namespace Vipl.BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>Owns the global status controls and their responsive document-context layout.</summary>
-internal sealed class StatusPanel
+public sealed class StatusPanel
 {
-    internal Grid Root { get; }
+    public Grid Root { get; }
     private Grid Messages { get; }
     private Grid Document { get; }
     private StackPanel Work { get; }
     private StackPanel Zoom { get; }
-    internal Button ValidationStatus { get; }
-    internal TextBlock SaveState { get; }
-    internal Button Drafts { get; }
-    internal Button Issues { get; }
+    public Button ValidationStatus { get; }
+    public TextBlock SaveState { get; }
+    public Button Drafts { get; }
+    public Button Issues { get; }
 
     private readonly List<( StatusContribution Entry, TextBlock Label, Border Divider )> _fields = [];
 
-    internal MenuItem ResetZoom { get; }
-    internal Slider ZoomSlider { get; }
-    internal TextBlock GlobalStatus { get; }
-    internal TextBlock DocumentStatus { get; }
-    internal TextBlock SourcePositionStatus { get; }
-    internal TextBlock PositionStatus { get; }
-    internal TextBlock ValidationText { get; }
-    internal TextBlock ZoomLabel { get; }
+    public MenuItem ResetZoom { get; }
+    public Slider ZoomSlider { get; }
+    public TextBlock GlobalStatus { get; }
+    public TextBlock DocumentStatus { get; }
+    public TextBlock SourcePositionStatus { get; }
+    public TextBlock PositionStatus { get; }
+    public TextBlock ValidationText { get; }
+    public TextBlock ZoomLabel { get; }
 
-    internal StatusPanel( INameScope names, StatusContributions contributions, bool preview, Control announcer, Control views, Control work )
+    public StatusPanel( INameScope names, StatusContributions contributions, bool preview, string validationPending, Control announcer, Control views, Control work )
     {
         Root = new Grid
         {
@@ -36,8 +36,8 @@ internal sealed class StatusPanel
             RowDefinitions = new( "Auto,Auto,Auto,Auto" ),
             Classes = { StudioClasses.Status }
         };
-        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, StudioClasses.Muted ) );
-        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( FindingsText.ValidationPending, StudioClasses.Muted ) );
+        GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? ShellText.StaticPreviewStatus : ShellText.LocalProcessing, StudioClasses.Muted ) );
+        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( validationPending, StudioClasses.Muted ) );
         ValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
         ValidationStatus = RegisterControl( names, "StudioValidationStatus", new Button
         {
@@ -77,7 +77,7 @@ internal sealed class StatusPanel
         Place( transient, announcer, 0, messageColumn );
         Place( messages, transient, 0, segments.Length * 2 );
         Root.Children.Add( messages );
-        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? UiText.Format( ControlsText.TwoPartDetail, BookSide.Revision, "Predgovor.xhtml" ) : "", StudioClasses.Muted ) );
+        DocumentStatus = RegisterControl( names, "StudioDocumentStatus", Text( preview ? ControlsText.Format( ControlsText.TwoPartDetail, ControlsText.Revision, "Predgovor.xhtml" ) : "", StudioClasses.Muted ) );
         DocumentStatus.TextTrimming = TextTrimming.CharacterEllipsis;
         SourcePositionStatus = RegisterControl( names, "StudioSourcePosition", Text( "", StudioClasses.Muted ) );
         SourcePositionStatus.IsVisible = false;
@@ -93,10 +93,10 @@ internal sealed class StatusPanel
                 Value = DocumentViewState.PercentScale,
                 Classes = { StudioClasses.StatusZoom }
             } );
-        AutomationProperties.SetName( ZoomSlider, UiText.ActiveSourceZoom );
+        AutomationProperties.SetName( ZoomSlider, ShellText.ActiveSourceZoom );
         ResetZoom = new MenuItem
         {
-            Header = UiText.ResetZoom
+            Header = ShellText.ResetZoom
         };
         ZoomSlider.ContextMenu = new ContextMenu
         {
@@ -104,9 +104,9 @@ internal sealed class StatusPanel
         };
         PositionStatus = RegisterControl( names, "StudioPositionStatus", Text( "", StudioClasses.Muted ) );
         PositionStatus.TextTrimming = TextTrimming.CharacterEllipsis;
-        var localProcessing = RegisterControl( names, "StudioLocalProcessing", Text( UiText.LocalProcessing, StudioClasses.Muted ) );
-        AutomationProperties.SetName( localProcessing, UiText.BookContentIsProcessedLocally );
-        ToolTip.SetTip( localProcessing, UiText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
+        var localProcessing = RegisterControl( names, "StudioLocalProcessing", Text( ShellText.LocalProcessing, StudioClasses.Muted ) );
+        AutomationProperties.SetName( localProcessing, ShellText.BookContentIsProcessedLocally );
+        ToolTip.SetTip( localProcessing, ShellText.ReadingEditingComparisonValidationAndPDFRenderingProcessBook );
         Place( Root,
             Work = Row( [ work,
                 localProcessing,
@@ -114,7 +114,7 @@ internal sealed class StatusPanel
                 .. CreateFields( StatusPosition.BeforePosition ),
                 PositionStatus,
                 Separator(),
-                Zoom = Row( ZoomStep( "zoom-out", UiText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", UiText.ZoomIn, 1 ), ZoomLabel ) ] ),
+                Zoom = Row( ZoomStep( "zoom-out", ShellText.ZoomOut, - 1 ), ZoomSlider, ZoomStep( "zoom-in", ShellText.ZoomIn, 1 ), ZoomLabel ) ] ),
             0,
             2 );
         return;
@@ -133,10 +133,10 @@ internal sealed class StatusPanel
         }
     }
 
-    internal void ShowDrafts( int count ) => ( ( TextBlock ) Drafts.Content! ).Text = UiText.Format( UiText.StatusDraftCount, count );
+    public void ShowDrafts( int count ) => ( ( TextBlock ) Drafts.Content! ).Text = ControlsText.Format( ShellText.StatusDraftCount, count );
 
     /// <summary>Each provider owns its visibility. Empty text also hides its adjacent separator.</summary>
-    internal void ShowContext( StatusContext context )
+    public void ShowContext( StatusContext context )
     {
         foreach ( var ( entry, label, divider ) in _fields )
         {
@@ -146,7 +146,7 @@ internal sealed class StatusPanel
         }
     }
 
-    internal void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = UiText.Format( UiText.StatusIssueCount, count );
+    public void ShowIssues( int count ) => ( ( TextBlock ) Issues.Content! ).Text = ControlsText.Format( ShellText.StatusIssueCount, count );
 
     private static Button Segment( string styleClass ) => new()
     {
@@ -177,7 +177,7 @@ internal sealed class StatusPanel
     /// messages, the document context, the work state and the zoom each take a full row, so that no segment overlaps
     /// another (#573).
     /// </summary>
-    internal void Arrange( double width )
+    public void Arrange( double width )
     {
         var oneRow = width >= StudioLayout.Number( "Status.SingleRowWidth", Root );
         var stacked = width < StudioLayout.Number( "Status.StackedBelow", Root );

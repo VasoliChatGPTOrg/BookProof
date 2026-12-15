@@ -1,17 +1,17 @@
-namespace Vipl.BookProof.App.Workspace;
+namespace Vipl.BookProof.Shell.Docking;
 
 /// <summary>
 /// Where a dragged tool lands: the visible tab strip under the pointer, otherwise the workspace edge nearest to it,
 /// and before the first tab whose header center lies right of the pointer.
 /// </summary>
-internal static class DockDropTargets
+public static class DockDropTargets
 {
     private const double BottomDropFraction = .8;
     private const double LeftDropFraction = .2;
     private const double RightDropFraction = .7;
 
     /// <summary>The region for a drop at <paramref name="point"/> inside a workspace of <paramref name="size"/>.</summary>
-    internal static DockRegion RegionAt( Point point, Size size, IEnumerable<( DockRegion Region, Rect Bounds )> visibleStrips )
+    public static DockRegion RegionAt( Point point, Size size, IEnumerable<( DockRegion Region, Rect Bounds )> visibleStrips )
     {
         foreach ( var ( region, bounds ) in visibleStrips )
         {
@@ -29,7 +29,7 @@ internal static class DockDropTargets
     /// The area a drop into <paramref name="region"/> would occupy: its visible tab strip, or else the workspace edge
     /// that a drop there opens.
     /// </summary>
-    internal static Rect PreviewBounds( DockRegion region, Size size, IEnumerable<( DockRegion Region, Rect Bounds )> visibleStrips )
+    public static Rect PreviewBounds( DockRegion region, Size size, IEnumerable<( DockRegion Region, Rect Bounds )> visibleStrips )
     {
         foreach ( var ( visible, bounds ) in visibleStrips )
         {
@@ -46,5 +46,5 @@ internal static class DockDropTargets
     }
 
     /// <summary>The insertion index among tab headers; a header without a known position does not stop the scan.</summary>
-    internal static int InsertionIndex( double x, IEnumerable<Rect?> headers ) => headers.TakeWhile( header => header is not { } bounds || x > bounds.X + bounds.Width / 2 ).Count();
+    public static int InsertionIndex( double x, IEnumerable<Rect?> headers ) => headers.TakeWhile( header => header is not { } bounds || x > bounds.X + bounds.Width / 2 ).Count();
 }

@@ -21,9 +21,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
-  <data name="ActiveSourceZoom" xml:space="preserve">
-    <value>Active source zoom</value>
-  </data>
   <data name="ActiveViewPrefix" xml:space="preserve">
     <value>Active view. </value>
   </data>
@@ -110,9 +107,6 @@
   </data>
   <data name="Book2" xml:space="preserve">
     <value>{0} book {1}{2}</value>
-  </data>
-  <data name="BookContentIsProcessedLocally" xml:space="preserve">
-    <value>Book content is processed locally</value>
   </data>
   <data name="BookCss" xml:space="preserve">
     <value>book.css</value>
@@ -357,9 +351,6 @@
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Complete XHTML names classes IDs links and resources</value>
   </data>
-  <data name="ComputedPreview" xml:space="preserve">
-    <value>Computed preview</value>
-  </data>
   <data name="Content" xml:space="preserve">
     <value>Content</value>
   </data>
@@ -395,9 +386,6 @@
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
-  </data>
-  <data name="Css" xml:space="preserve">
-    <value>CSS</value>
   </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -474,20 +462,8 @@
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Display dark document paper without changing book colors or the PDF scan.</value>
   </data>
-  <data name="DockBottom" xml:space="preserve">
-    <value>Dock bottom</value>
-  </data>
   <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
     <value>Dock float pin or hide workspace tools</value>
-  </data>
-  <data name="DockLeft" xml:space="preserve">
-    <value>Dock left</value>
-  </data>
-  <data name="DockRight" xml:space="preserve">
-    <value>Dock right</value>
-  </data>
-  <data name="DockedToolsRequireControlContent" xml:space="preserve">
-    <value>Docked tools require control content.</value>
   </data>
   <data name="Document" xml:space="preserve">
     <value>Document</value>
@@ -518,9 +494,6 @@
   </data>
   <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
     <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
-  </data>
-  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
-    <value>Drag to move this tab; drag outside the workspace to float.</value>
   </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
@@ -696,9 +669,6 @@
   <data name="Float" xml:space="preserve">
     <value>Float</value>
   </data>
-  <data name="FloatInSeparateWindow" xml:space="preserve">
-    <value>Float in separate window</value>
-  </data>
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
@@ -749,12 +719,6 @@
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Hide Inspector</value>
-  </data>
-  <data name="HidePanel" xml:space="preserve">
-    <value>Hide panel</value>
-  </data>
-  <data name="HidePanelReopenFromView" xml:space="preserve">
-    <value>Hide panel (reopen from View)</value>
   </data>
   <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
     <value>Highlight matching XML tags / CSS brackets</value>
@@ -906,9 +870,6 @@
   <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
     <value>Load saved PDF 3-way workspace layout</value>
   </data>
-  <data name="LocalProcessing" xml:space="preserve">
-    <value>Local processing</value>
-  </data>
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · local reference opened</value>
   </data>
@@ -975,9 +936,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
     <value>Move current document tab right</value>
-  </data>
-  <data name="MoveFloatOrHidePanel" xml:space="preserve">
-    <value>Move, float or hide panel</value>
   </data>
   <data name="MoveTabLeft" xml:space="preserve">
     <value>Move tab left</value>
@@ -1062,9 +1020,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoPdfRegionHelp" xml:space="preserve">
     <value>No coordinate-backed reference region.</value>
-  </data>
-  <data name="NoSelectedChange" xml:space="preserve">
-    <value>No selected change.</value>
   </data>
   <data name="NoSelectedChange2" xml:space="preserve">
     <value>No selected change</value>
@@ -1156,9 +1111,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
     <value>Optional line map for this resource. Click or use arrow keys to navigate source lines without changing text.</value>
   </data>
-  <data name="Options" xml:space="preserve">
-    <value>Options ▾</value>
-  </data>
   <data name="OptionsAllText" xml:space="preserve">
     <value>Options · All text</value>
   </data>
@@ -1246,9 +1198,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Panel" xml:space="preserve">
     <value>{0} panel · {1}</value>
   </data>
-  <data name="PanelOptionsFor" xml:space="preserve">
-    <value>Panel options for {0}</value>
-  </data>
   <data name="Panels" xml:space="preserve">
     <value>Panels</value>
   </data>
@@ -1257,9 +1206,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="PaperWidth" xml:space="preserve">
     <value>Paper width</value>
-  </data>
-  <data name="Paragraph" xml:space="preserve">
-    <value>Paragraph</value>
   </data>
   <data name="ParagraphNumber" xml:space="preserve">
     <value>¶{0}</value>
@@ -1400,9 +1346,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Pin" xml:space="preserve">
     <value>Pin</value>
   </data>
-  <data name="PinPanel" xml:space="preserve">
-    <value>Pin panel</value>
-  </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Place the caret on a paired CSS delimiter.</value>
   </data>
@@ -1505,9 +1448,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ReadOnlyTabHelp" xml:space="preserve">
     <value>Read-only. Select and copy text.</value>
-  </data>
-  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
-    <value>Reading, editing, comparison, validation and PDF rendering process book content locally.</value>
   </data>
   <data name="ReadingPosition" xml:space="preserve">
     <value>Reading {0}</value>
@@ -1701,9 +1641,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ResetPaperAndZoom" xml:space="preserve">
     <value>Reset paper and zoom</value>
   </data>
-  <data name="ResetZoom" xml:space="preserve">
-    <value>Reset zoom</value>
-  </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Resize source columns…</value>
   </data>
@@ -1803,9 +1740,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Save the current project before replacing the PDF? Replace without saving retains all book drafts, but resets calibration and PDF verification for the new scan.</value>
   </data>
-  <data name="Saved" xml:space="preserve">
-    <value>✓ Saved</value>
-  </data>
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> saved</value>
   </data>
@@ -1835,15 +1769,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectACommittedChangeFirst" xml:space="preserve">
     <value>Select a committed change first.</value>
-  </data>
-  <data name="SelectAParagraph" xml:space="preserve">
-    <value>Select a paragraph</value>
-  </data>
-  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
-    <value>Select a paragraph to inspect its structure.</value>
-  </data>
-  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
-    <value>Select a paragraph to inspect or style it.</value>
   </data>
   <data name="SelectARevisionParagraphInDesignOrCodeFirst" xml:space="preserve">
     <value>Select a revision paragraph in Design or Code first.</value>
@@ -2141,14 +2066,8 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Open an EPUB to begin</value>
   </data>
-  <data name="StaticPreviewStatus" xml:space="preserve">
-    <value>Design preview · no book actions · local processing</value>
-  </data>
   <data name="Structure" xml:space="preserve">
     <value>Structure</value>
-  </data>
-  <data name="Style" xml:space="preserve">
-    <value>Style</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Styles</value>
@@ -2641,9 +2560,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
-  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
-    <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
-  </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Bulleted list</value>
   </data>
@@ -3011,9 +2927,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="MoreDomElements" xml:space="preserve">
     <value>{0} more elements</value>
-  </data>
-  <data name="CssCascade" xml:space="preserve">
-    <value>Cascade</value>
   </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>applied: {0} {{ {1} }} · {2}:{3}</value>
@@ -4491,33 +4404,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="LineHeight" xml:space="preserve">
     <value>Line height</value>
   </data>
-  <data name="Element" xml:space="preserve">
-    <value>Element</value>
-  </data>
-  <data name="Typography" xml:space="preserve">
-    <value>Typography</value>
-  </data>
-  <data name="Semantics" xml:space="preserve">
-    <value>Semantics</value>
-  </data>
-  <data name="Formatting" xml:space="preserve">
-    <value>Formatting</value>
-  </data>
-  <data name="InspectorDom" xml:space="preserve">
-    <value>DOM</value>
-  </data>
-  <data name="StatusDraftCount" xml:space="preserve">
-    <value>{0} drafts</value>
-  </data>
-  <data name="StatusIssueCount" xml:space="preserve">
-    <value>{0} issues</value>
-  </data>
-  <data name="ZoomIn" xml:space="preserve">
-    <value>Zoom in</value>
-  </data>
-  <data name="ZoomOut" xml:space="preserve">
-    <value>Zoom out</value>
-  </data>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Current EPUB</value>
   </data>
@@ -4535,9 +4421,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="BookProofProject" xml:space="preserve">
     <value>BookProof project</value>
-  </data>
-  <data name="StatusReviewedOfTotal" xml:space="preserve">
-    <value>{0} / {1} reviewed</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Book contents</value>
@@ -4871,9 +4754,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>This edition does not include that workspace.</value>
-  </data>
-  <data name="InvalidStatusRegistration" xml:space="preserve">
-    <value>Invalid or duplicate status item {0}.</value>
   </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Invalid or duplicate search category {0}.</value>
@@ -5318,9 +5198,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Choose a replacement cover image</value>
-  </data>
-  <data name="PrintSettingsTab" xml:space="preserve">
-    <value>Print</value>
   </data>
   <data name="PrintSettingRevealed" xml:space="preserve">
     <value>{0} is in the print settings inspector.</value>

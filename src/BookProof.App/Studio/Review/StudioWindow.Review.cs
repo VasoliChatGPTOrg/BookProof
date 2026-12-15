@@ -9,7 +9,7 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private CorrectionPanel BuildCorrection() => new( _names,
-        UiText.NoSelectedChange,
+        ShellText.NoSelectedChange,
         "",
         "",
         State.Mode == WorkMode.Compare,

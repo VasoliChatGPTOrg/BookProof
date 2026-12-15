@@ -30,7 +30,7 @@ internal sealed partial class GuiSuite
                 && studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Editable );
             Check( studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
-            Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == UiText.Saved
+            Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == ShellText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
         } );
 

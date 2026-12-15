@@ -11,7 +11,7 @@ using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
-using Vipl.BookProof.App.Workspace;
+using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.SingleView.Tests;

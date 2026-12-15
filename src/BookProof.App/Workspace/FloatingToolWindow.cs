@@ -1,12 +1,14 @@
 namespace Vipl.BookProof.App.Workspace;
 
 /// <summary>A tool pane's own window: the themed pane header above the pane content, which it releases intact for redocking.</summary>
-internal sealed class FloatingToolWindow : Window
+public sealed class FloatingToolWindow : Window, IFloatingTool
 {
+    private readonly Window _owner;
     private readonly DockPanel _panel = new();
 
-    internal FloatingToolWindow( string title, Control header, Control content )
+    internal FloatingToolWindow( Window owner, string title, Control header, Control content )
     {
+        _owner = owner;
         Title = UiText.Format( UiText.BookProof, title );
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         // A tool window belongs to the workspace that owns it: it stays with that window instead of adding its own taskbar entry.
@@ -23,8 +25,15 @@ internal sealed class FloatingToolWindow : Window
         Content = _panel;
     }
 
+    public void ShowTool() => Show( _owner );
+
+    public FloatingToolBounds CaptureBounds() => FloatingWindowPlacement.Capture( this );
+
+    public void Place( FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null ) =>
+        FloatingWindowPlacement.Place( this, _owner, saved, screens ?? FloatingWindowPlacement.WorkAreas( _owner ) );
+
     /// <summary>Takes the pane content out of the window so a dock region can show it again.</summary>
-    internal void Release( Control content )
+    public void Release( Control content )
     {
         _panel.Children.Remove( content );
         Content = null;

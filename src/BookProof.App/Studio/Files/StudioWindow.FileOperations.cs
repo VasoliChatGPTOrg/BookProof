@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
         var dirty = Session.Dirty || Session.HasDrafts;
         var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
         SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
-            : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : UiText.Saved;
+            : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : ShellText.Saved;
         SaveLabel.Classes.Set( StudioClasses.FileError, saveFailure is not null );
         if ( saveFailure is not null )
         {
@@ -286,7 +286,7 @@ public sealed partial class StudioWindow
                 if ( _closed )
                     return;
                 await RefreshAfterStructureChangeAsync();
-                SaveLabel.Text = current ? UiText.Saved : UiText.Unsaved;
+                SaveLabel.Text = current ? ShellText.Saved : UiText.Unsaved;
                 GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
                 Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
             } );

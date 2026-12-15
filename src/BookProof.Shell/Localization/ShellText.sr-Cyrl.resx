@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ShellText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceZoom" xml:space="preserve">
+    <value>Увећање активног извора</value>
+  </data>
+  <data name="BookContentIsProcessedLocally" xml:space="preserve">
+    <value>Садржај књиге се обрађује локално</value>
+  </data>
+  <data name="ComputedPreview" xml:space="preserve">
+    <value>Израчунати преглед</value>
+  </data>
+  <data name="CssCascade" xml:space="preserve">
+    <value>Каскада</value>
+  </data>
+  <data name="DockBottom" xml:space="preserve">
+    <value>Усидри доле</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>Усидри лево</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>Усидри десно</value>
+  </data>
+  <data name="DockedToolsRequireControlContent" xml:space="preserve">
+    <value>Усидрени алати захтевају контролни садржај.</value>
+  </data>
+  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
+    <value>Превуците да померите ову картицу; превуците изван радног простора да је одвојите.</value>
+  </data>
+  <data name="FloatInSeparateWindow" xml:space="preserve">
+    <value>Одвоји у засебан прозор</value>
+  </data>
+  <data name="HidePanel" xml:space="preserve">
+    <value>Сакриј панел</value>
+  </data>
+  <data name="HidePanelReopenFromView" xml:space="preserve">
+    <value>Сакриј панел (поново га отворите из Приказа)</value>
+  </data>
+  <data name="InspectorDom" xml:space="preserve">
+    <value>DOM</value>
+  </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Неисправна или поновљена ставка статусне траке {0}.</value>
+  </data>
+  <data name="LocalProcessing" xml:space="preserve">
+    <value>Локална обрада</value>
+  </data>
+  <data name="MoveFloatOrHidePanel" xml:space="preserve">
+    <value>Помери, одвоји или сакриј панел</value>
+  </data>
+  <data name="NoSelectedChange" xml:space="preserve">
+    <value>Није изабрана ниједна измена.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Опције ▾</value>
+  </data>
+  <data name="PanelOptionsFor" xml:space="preserve">
+    <value>Опције панела за {0}</value>
+  </data>
+  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
+    <value>Израчунати ауторски CSS за избор, пре замена фонта за читање и увећања. Мешовито значи да изабрани пасуси имају различите вредности.</value>
+  </data>
+  <data name="PinPanel" xml:space="preserve">
+    <value>Закачи панел</value>
+  </data>
+  <data name="PrintSettingsTab" xml:space="preserve">
+    <value>Штампа</value>
+  </data>
+  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
+    <value>Читање, уређивање, поређење, валидација и исцртавање PDF-а обрађују садржај књиге локално.</value>
+  </data>
+  <data name="ResetZoom" xml:space="preserve">
+    <value>Врати увећање</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Сачувано</value>
+  </data>
+  <data name="SelectAParagraph" xml:space="preserve">
+    <value>Изаберите пасус</value>
+  </data>
+  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
+    <value>Изаберите пасус да прегледате његову структуру.</value>
+  </data>
+  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
+    <value>Изаберите пасус да га прегледате или стилизујете.</value>
+  </data>
+  <data name="Semantics" xml:space="preserve">
+    <value>Семантика</value>
+  </data>
+  <data name="StaticPreviewStatus" xml:space="preserve">
+    <value>Преглед Дизајна · без радњи над књигом · локална обрада</value>
+  </data>
+  <data name="StatusDraftCount" xml:space="preserve">
+    <value>Нацрта: {0}</value>
+  </data>
+  <data name="StatusIssueCount" xml:space="preserve">
+    <value>Проблема: {0}</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Прегледано {0} / {1}</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Увећај</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Умањи</value>
+  </data>
+</root>

@@ -141,7 +141,6 @@ internal sealed class StudioRuntime : IDisposable
         }
         services.AddSingleton<DocumentSearch>();
         DocumentPlaceSearch.Register( services );
-        DocumentStatusFields.Register( services );
         services.AddSingleton<ICrashReports, LocalCrashReports>();
         services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton<IDraftStyleScheduler, StudioDraftStyleScheduler>();

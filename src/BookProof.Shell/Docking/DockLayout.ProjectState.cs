@@ -1,6 +1,8 @@
-namespace Vipl.BookProof.App.Workspace;
+using Vipl.BookProof.Core;
 
-public sealed partial class DockWorkspace
+namespace Vipl.BookProof.Shell.Docking;
+
+public abstract partial class DockLayout<TWindow> where TWindow : ContentControl, IFloatingTool
 {
     private readonly Dictionary<DockRegion, List<string>> _logicalOrder = [];
     private readonly SuppressionScope _restoringProjectLayout = new();
@@ -36,9 +38,9 @@ public sealed partial class DockWorkspace
         }
     }
 
-    private sealed class LayoutMutation( DockWorkspace owner ) : IDisposable
+    private sealed class LayoutMutation( DockLayout<TWindow> owner ) : IDisposable
     {
-        private DockWorkspace? _owner = owner;
+        private DockLayout<TWindow>? _owner = owner;
 
         public void Dispose()
         {
@@ -66,13 +68,6 @@ public sealed partial class DockWorkspace
         }
     }
 
-    private IReadOnlyList<MonitorWorkArea> WorkAreas() => FloatingWindowPlacement.WorkAreas( _owner );
-
-    private static FloatingToolBounds CaptureBounds( Window window ) => FloatingWindowPlacement.Capture( window );
-
-    private void PlaceFloatingWindow( Window window, FloatingToolBounds? saved, IReadOnlyList<MonitorWorkArea>? screens = null ) =>
-        FloatingWindowPlacement.Place( window, _owner, saved, screens ?? WorkAreas() );
-
     public void EnsureFloatingReachable( IReadOnlyList<MonitorWorkArea>? screens = null )
     {
         if ( CanModifyLayout?.Invoke() == false )
@@ -81,8 +76,8 @@ public sealed partial class DockWorkspace
         {
             if ( pane.Floating is not { } window )
                 continue;
-            PlaceFloatingWindow( window, CaptureBounds( window ), screens );
-            pane.Bounds = CaptureBounds( window );
+            window.Place( window.CaptureBounds(), screens );
+            pane.Bounds = window.CaptureBounds();
         }
     }
 
@@ -112,7 +107,7 @@ public sealed partial class DockWorkspace
                 Hidden = pane.Tab is null && pane.Floating is null,
                 Floating = pane.Floating is not null,
                 Pinned = pane.Pinned,
-                Bounds = pane.Floating is { } window ? CaptureBounds( window ) : WorkspaceDockingState.NormalizeBounds( pane.Bounds )
+                Bounds = pane.Floating is { } window ? window.CaptureBounds() : WorkspaceDockingState.NormalizeBounds( pane.Bounds )
             };
         }
         foreach ( var region in _regions.Keys )

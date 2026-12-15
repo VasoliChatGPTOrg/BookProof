@@ -1,32 +1,35 @@
-namespace Vipl.BookProof.App.Shell.Panels;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Markup;
+
+namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>Owns the inspector's permanent controls before any document or selection handler can use them.</summary>
-internal sealed class InspectorPanel
+public sealed class InspectorPanel
 {
-    internal ComboBox Style { get; }
-    internal TextBlock Selection { get; }
-    internal TextBlock Tag { get; }
-    internal StackPanel StructurePanel { get; }
-    internal TextBlock Structure { get; }
-    internal WrapPanel Breadcrumb { get; }
-    internal TreeView DomTree { get; }
-    internal TextBox Css { get; }
-    internal StackPanel Cascade { get; }
-    internal StackPanel Resource { get; }
-    internal SelectableTextBlock ResourceDetails { get; }
-    internal Image ResourcePreview { get; }
-    internal TextBlock ResourceStatus { get; }
-    internal TextBlock ChangeDetails { get; }
-    internal TabControl Tabs { get; }
-    internal Border Root { get; }
+    public ComboBox Style { get; }
+    public TextBlock Selection { get; }
+    public TextBlock Tag { get; }
+    public StackPanel StructurePanel { get; }
+    public TextBlock Structure { get; }
+    public WrapPanel Breadcrumb { get; }
+    public TreeView DomTree { get; }
+    public TextBox Css { get; }
+    public StackPanel Cascade { get; }
+    public StackPanel Resource { get; }
+    public SelectableTextBlock ResourceDetails { get; }
+    public Image ResourcePreview { get; }
+    public TextBlock ResourceStatus { get; }
+    public TextBlock ChangeDetails { get; }
+    public TabControl Tabs { get; }
+    public Border Root { get; }
 
     private static readonly string[] TypographyProperties = [ CssProperties.FontFamily, CssProperties.FontSize, CssProperties.LineHeight ];
 
     private readonly Dictionary<string, TextBlock> _formatting = [];
 
-    internal IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
+    public IReadOnlyDictionary<string, TextBlock> Formatting => _formatting;
 
-    internal InspectorPanel( INameScope names,
+    public InspectorPanel( INameScope names,
         IEnumerable<( string Property, string Label, string Name )> formatting,
         IEnumerable<( string Label, Control Field )> choices,
         IEnumerable<Control> actions,
@@ -39,17 +42,17 @@ internal sealed class InspectorPanel
         Style = RegisterControl( names, "StudioInspectorStyle", new ComboBox
         {
             ItemsSource = BookStyles.Defaults,
-            PlaceholderText = UiText.SelectAParagraph,
+            PlaceholderText = ShellText.SelectAParagraph,
             IsEnabled = false
         } );
         Selection = RegisterControl( names, "StudioParagraphSelection", new TextBlock
         {
-            Text = UiText.SelectAParagraphToInspectOrStyleIt,
+            Text = ShellText.SelectAParagraphToInspectOrStyleIt,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
         Tag = RegisterControl( names, "StudioParagraphTag", Text( NoValue ) );
-        Structure = RegisterControl( names, "StudioParagraphStructure", WrappedText( UiText.SelectAParagraphToInspectItsStructure ) );
+        Structure = RegisterControl( names, "StudioParagraphStructure", WrappedText( ShellText.SelectAParagraphToInspectItsStructure ) );
         Breadcrumb = RegisterControl( names, "StudioBreadcrumb", new WrapPanel() );
         DomTree = RegisterControl( names, "StudioDomTree", new TreeView
         {
@@ -92,7 +95,7 @@ internal sealed class InspectorPanel
         } );
         ChangeDetails = RegisterControl( names, "StudioSelectedChangeDetails", new TextBlock
         {
-            Text = UiText.NoSelectedChange,
+            Text = ShellText.NoSelectedChange,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
@@ -101,22 +104,22 @@ internal sealed class InspectorPanel
             Classes = { StudioClasses.ToolTabs }
         } );
         Tabs.Items.Add( Tab( ControlsText.Text, InspectorTab.Text, TextFields( names, formatting, choices, actions ) ) );
-        Tabs.Items.Add( Tab( UiText.InspectorDom, InspectorTab.Structure, new Grid
+        Tabs.Items.Add( Tab( ShellText.InspectorDom, InspectorTab.Structure, new Grid
         {
             Classes = { StudioClasses.InspectorDetail },
             Children = { StructurePanel, Resource }
         } ) );
-        Tabs.Items.Add( Tab( UiText.Css,
+        Tabs.Items.Add( Tab( ControlsText.Css,
             InspectorTab.Css,
             new StackPanel
             {
                 Classes = { StudioClasses.InspectorDetail, StudioClasses.InspectorCss },
                 Children =
                 {
-                    Text( UiText.ComputedPreview, StudioClasses.Muted ), Css, Text( UiText.CssCascade, StudioClasses.Muted ), Cascade, stylesheet
+                    Text( ShellText.ComputedPreview, StudioClasses.Muted ), Css, Text( ShellText.CssCascade, StudioClasses.Muted ), Cascade, stylesheet
                 }
             } ) );
-        Tabs.Items.Add( Tab( UiText.PrintSettingsTab, InspectorTab.Print, print ) );
+        Tabs.Items.Add( Tab( ShellText.PrintSettingsTab, InspectorTab.Print, print ) );
         Root = Surface( new ScrollViewer
         {
             Content = new StackPanel
@@ -135,7 +138,7 @@ internal sealed class InspectorPanel
             Classes = { StudioClasses.InspectorText },
             Children =
             {
-                Selection, PropertySection( UiText.Typography ), InspectorField( UiText.Style, Style )
+                Selection, PropertySection( ControlsText.Typography ), InspectorField( ControlsText.Style, Style )
             }
         };
         var paragraph = false;
@@ -145,24 +148,24 @@ internal sealed class InspectorPanel
             if ( !paragraph && !TypographyProperties.Contains( property ) )
             {
                 paragraph = true;
-                fields.Children.Add( PropertySection( UiText.Paragraph ) );
+                fields.Children.Add( PropertySection( ControlsText.Paragraph ) );
             }
 
             var value = RegisterControl( names, name, Text( NoValue ) );
             value.TextTrimming = TextTrimming.CharacterEllipsis;
-            ToolTip.SetTip( value, UiText.ParagraphFormattingValuesHelp );
+            ToolTip.SetTip( value, ShellText.ParagraphFormattingValuesHelp );
             _formatting.Add( property, value );
             fields.Children.Add( InspectorField( label, value ) );
         }
 
-        fields.Children.Add( PropertySection( UiText.Semantics ) );
-        fields.Children.Add( InspectorField( UiText.Element, Tag ) );
+        fields.Children.Add( PropertySection( ShellText.Semantics ) );
+        fields.Children.Add( InspectorField( ControlsText.Element, Tag ) );
         foreach ( var ( label, control ) in choices )
         {
             fields.Children.Add( InspectorField( label, control ) );
         }
 
-        fields.Children.Add( PropertySection( UiText.Formatting ) );
+        fields.Children.Add( PropertySection( ControlsText.Formatting ) );
         fields.Children.AddRange( actions );
         return fields;
     }

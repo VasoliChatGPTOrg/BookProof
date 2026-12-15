@@ -42,9 +42,9 @@ public sealed partial class StudioWindow
                 StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.DockAction
             }
         };
-        Describe( pin, UiText.PinPanel );
+        Describe( pin, ShellText.PinPanel );
         var options = DockAction( "more", UiText.PanelOptions );
-        var hide = DockAction( "close", UiText.HidePanel );
+        var hide = DockAction( "close", ShellText.HidePanel );
         var header = Named( $"Studio{region}DockHeader",
             new Grid
             {

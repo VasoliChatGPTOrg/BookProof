@@ -422,8 +422,12 @@
       "id": "BookProof.Module.Shell",
       "version": "1.0.0",
       "project": "src/BookProof.Shell/BookProof.Shell.csproj",
-      "assets": ["lib/net11.0/BookProof.Shell.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Shell.dll",
+        "lib/net11.0/sr-Latn/BookProof.Shell.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Shell.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

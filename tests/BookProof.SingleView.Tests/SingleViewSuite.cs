@@ -11,6 +11,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
+using Vipl.BookProof.UI.Localization;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.SingleView.Tests;
@@ -251,7 +252,7 @@ internal sealed partial class SingleViewSuite( string? output )
                 var reading = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Reading ) );
                 var strip = ( RibbonStrip ) reading.Content!;
                 var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-                Check( captions.SequenceEqual( [ UiText.RibbonNavigation, UiText.RibbonChapters, UiText.Typography, UiText.RibbonFlow, UiText.RibbonSourcePages ] ),
+                Check( captions.SequenceEqual( [ UiText.RibbonNavigation, UiText.RibbonChapters, ControlsText.Typography, UiText.RibbonFlow, UiText.RibbonSourcePages ] ),
                     "The edition without Lexicon did not retain exactly the five Reading groups" );
             }
             finally

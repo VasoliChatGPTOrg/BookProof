@@ -1,22 +1,24 @@
-namespace Vipl.BookProof.App.Shell.Panels;
+using System.Collections.Immutable;
+
+namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>The Styles tab gallery and the Home quick gallery of one style catalog, with every command control they hold.</summary>
-internal sealed record StyleGalleryPresentation( Control Content, Control Quick, ImmutableArray<( string Id, Control Control )> Commands );
+public sealed record StyleGalleryPresentation( Control Content, Control Quick, ImmutableArray<( string Id, Control Control )> Commands );
 
 /// <summary>Keeps the ribbon and its persistent document chrome together across template changes.</summary>
-internal sealed class RibbonPanel
+public sealed class RibbonPanel
 {
-    internal TabControl Tabs { get; }
-    internal ContentControl Gallery { get; }
-    internal ContentControl QuickGallery { get; }
-    internal Border Mark { get; }
-    internal TextBlock Project { get; }
-    internal TextBlock Save { get; }
-    internal MenuItem ComparisonOptions { get; }
-    internal Grid DocumentTitle { get; }
-    internal StyleGalleryPresentation CurrentGallery { get; private set; }
+    public TabControl Tabs { get; }
+    public ContentControl Gallery { get; }
+    public ContentControl QuickGallery { get; }
+    public Border Mark { get; }
+    public TextBlock Project { get; }
+    public TextBlock Save { get; }
+    public MenuItem ComparisonOptions { get; }
+    public Grid DocumentTitle { get; }
+    public StyleGalleryPresentation CurrentGallery { get; private set; }
 
-    internal RibbonPanel( INameScope names, string title, bool preview, StyleGalleryPresentation gallery )
+    public RibbonPanel( INameScope names, string title, bool preview, Border mark, StyleGalleryPresentation gallery )
     {
         Tabs = RegisterControl( names, "StudioRibbon", new TabControl
         {
@@ -31,12 +33,12 @@ internal sealed class RibbonPanel
         {
             Content = gallery.Quick
         } );
-        Mark = RegisterControl( names, "StudioBrandMark", BrandMark.Create() );
+        Mark = RegisterControl( names, "StudioBrandMark", mark );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
-        Save = RegisterControl( names, "StudioSaveState", Text( preview ? ControlsText.Preview : UiText.Saved, StudioClasses.Muted ) );
+        Save = RegisterControl( names, "StudioSaveState", Text( preview ? ControlsText.Preview : ShellText.Saved, StudioClasses.Muted ) );
         ComparisonOptions = RegisterControl( names, "StudioComparisonOptions", new MenuItem
         {
-            Header = UiText.Options
+            Header = ShellText.Options
         } );
         DocumentTitle = new Grid
         {
@@ -47,7 +49,7 @@ internal sealed class RibbonPanel
         Place( DocumentTitle, Save, 0, 1 );
     }
 
-    internal void ReplaceGallery( StyleGalleryPresentation gallery )
+    public void ReplaceGallery( StyleGalleryPresentation gallery )
     {
         CurrentGallery = gallery;
         Gallery.Content = gallery.Content;

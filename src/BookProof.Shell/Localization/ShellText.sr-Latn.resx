@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ActiveSourceZoom" xml:space="preserve">
+    <value>Uvećanje aktivnog izvora</value>
+  </data>
+  <data name="BookContentIsProcessedLocally" xml:space="preserve">
+    <value>Sadržaj knjige se obrađuje lokalno</value>
+  </data>
+  <data name="ComputedPreview" xml:space="preserve">
+    <value>Izračunati pregled</value>
+  </data>
+  <data name="CssCascade" xml:space="preserve">
+    <value>Kaskada</value>
+  </data>
+  <data name="DockBottom" xml:space="preserve">
+    <value>Usidri dole</value>
+  </data>
+  <data name="DockLeft" xml:space="preserve">
+    <value>Usidri levo</value>
+  </data>
+  <data name="DockRight" xml:space="preserve">
+    <value>Usidri desno</value>
+  </data>
+  <data name="DockedToolsRequireControlContent" xml:space="preserve">
+    <value>Usidreni alati zahtevaju kontrolni sadržaj.</value>
+  </data>
+  <data name="DragToMoveThisTabDragOutsideTheWorkspace" xml:space="preserve">
+    <value>Prevucite da pomerite ovu karticu; prevucite izvan radnog prostora da je odvojite.</value>
+  </data>
+  <data name="FloatInSeparateWindow" xml:space="preserve">
+    <value>Odvoji u zaseban prozor</value>
+  </data>
+  <data name="HidePanel" xml:space="preserve">
+    <value>Sakrij panel</value>
+  </data>
+  <data name="HidePanelReopenFromView" xml:space="preserve">
+    <value>Sakrij panel (ponovo ga otvorite iz Prikaza)</value>
+  </data>
+  <data name="InspectorDom" xml:space="preserve">
+    <value>DOM</value>
+  </data>
+  <data name="InvalidStatusRegistration" xml:space="preserve">
+    <value>Neispravna ili ponovljena stavka statusne trake {0}.</value>
+  </data>
+  <data name="LocalProcessing" xml:space="preserve">
+    <value>Lokalna obrada</value>
+  </data>
+  <data name="MoveFloatOrHidePanel" xml:space="preserve">
+    <value>Pomeri, odvoji ili sakrij panel</value>
+  </data>
+  <data name="NoSelectedChange" xml:space="preserve">
+    <value>Nije izabrana nijedna izmena.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Opcije ▾</value>
+  </data>
+  <data name="PanelOptionsFor" xml:space="preserve">
+    <value>Opcije panela za {0}</value>
+  </data>
+  <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
+    <value>Izračunati autorski CSS za izbor, pre zamena fonta za čitanje i uvećanja. Mešovito znači da izabrani pasusi imaju različite vrednosti.</value>
+  </data>
+  <data name="PinPanel" xml:space="preserve">
+    <value>Zakači panel</value>
+  </data>
+  <data name="PrintSettingsTab" xml:space="preserve">
+    <value>Štampa</value>
+  </data>
+  <data name="ReadingEditingComparisonValidationAndPDFRenderingProcessBook" xml:space="preserve">
+    <value>Čitanje, uređivanje, poređenje, validacija i iscrtavanje PDF-a obrađuju sadržaj knjige lokalno.</value>
+  </data>
+  <data name="ResetZoom" xml:space="preserve">
+    <value>Vrati uvećanje</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>✓ Sačuvano</value>
+  </data>
+  <data name="SelectAParagraph" xml:space="preserve">
+    <value>Izaberite pasus</value>
+  </data>
+  <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
+    <value>Izaberite pasus da pregledate njegovu strukturu.</value>
+  </data>
+  <data name="SelectAParagraphToInspectOrStyleIt" xml:space="preserve">
+    <value>Izaberite pasus da ga pregledate ili stilizujete.</value>
+  </data>
+  <data name="Semantics" xml:space="preserve">
+    <value>Semantika</value>
+  </data>
+  <data name="StaticPreviewStatus" xml:space="preserve">
+    <value>Pregled Dizajna · bez radnji nad knjigom · lokalna obrada</value>
+  </data>
+  <data name="StatusDraftCount" xml:space="preserve">
+    <value>Nacrta: {0}</value>
+  </data>
+  <data name="StatusIssueCount" xml:space="preserve">
+    <value>Problema: {0}</value>
+  </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>Pregledano {0} / {1}</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Uvećaj</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Umanji</value>
+  </data>
+</root>
