@@ -60,14 +60,14 @@ public sealed partial class StudioWindow
     }
 
     private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash,
-        () => new TextChoiceDialog( FormattingText.RibbonDash,
-            [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], ControlsText.Insert ).ShowDialog<string?>( this ) );
+        () => DialogViewWindow.ShowAsync<string?>( this, new TextChoiceDialog( FormattingText.RibbonDash,
+            [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], ControlsText.Insert ) ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, UiText.Format( FormattingText.CharacterChoice, character == SourceDashes.SoftHyphen ? FormattingText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
 
     private Task InsertDashVariantAsync() => InsertCharacterAsync( TypographyCommands.Variants,
-        () => new TextChoiceDialog( FormattingText.RibbonDash,
+        () => DialogViewWindow.ShowAsync<string?>( this, new TextChoiceDialog( FormattingText.RibbonDash,
             [
                 DashChoice( SourceDashes.HyphenMinus, FormattingText.DashHyphenMinus ),
                 DashChoice( SourceDashes.Hyphen, FormattingText.DashHyphen ),
@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
                 DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
                 DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen )
         ],
-            ControlsText.Insert ).ShowDialog<string?>( this ) );
+            ControlsText.Insert ) ) );
 
     /// <summary>The author picks a pair by its exact characters; the locale in a label describes common use, not a rule.</summary>
     private static ViewChoice<string>[] QuotationChoices()
@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
     private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( TypographyCommands.Quotes,
         async ( context, work ) =>
     {
-        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), ControlsText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
+        if ( await DialogViewWindow.ShowAsync<string?>( this, new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), ControlsText.Insert ) ) is not { } chosen )
             return;
         if ( !Current() )
         {

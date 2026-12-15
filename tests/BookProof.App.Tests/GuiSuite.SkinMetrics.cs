@@ -245,7 +245,7 @@ internal sealed partial class GuiSuite
 
             // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
-                ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
+                ( "notice", () => new DialogViewWindow( new RibbonNoticeDialog( "Notice", "A command notice." ) ), 1, false ),
                 ( "proofing run", () => new DialogViewWindow( new ProofingRunDialog( "chapter.xhtml", 2 ) ), 1, false ),
                 ( "recovery", () => new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ), 3, true ),
                 ( "history", () => new DialogViewWindow( new HistoryDialog( owner.Session.CaptureHistory( null ) ) ), 3, true ),

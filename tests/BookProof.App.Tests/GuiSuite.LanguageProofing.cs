@@ -62,7 +62,7 @@ internal sealed partial class GuiSuite
             Check( suggestions is { IsVisible: true, ItemCount: 3, SelectedIndex: 0 }, "The panel did not list the selected finding's suggestions" );
             suggestions.SelectedIndex = 1;
             Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).EndsWith( "Ten", StringComparison.Ordinal ), "The detail did not name the chosen suggestion" );
-            var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+            var ( confirmation, apply ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
             InvokeTextDialogButton( confirmation, ControlsText.Apply, apply );
             ExpectBook( source.Replace( "Teh end", "Ten end", StringComparison.Ordinal ), "Replace did not apply the chosen suggestion" );
             Execute( studio, "undo" );
@@ -130,7 +130,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "view-code", "proof-issue-reveal" );
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( code.SelectedText == original && code.Text == source );
-        var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        var ( confirmation, apply ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
         InvokeTextDialogButton( confirmation, ControlsText.Apply, apply );
         var corrected = source.Remove( finding.Range.Offset, finding.Range.Length ).Insert( finding.Range.Offset, replacement );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );

@@ -69,8 +69,8 @@ internal sealed partial class GuiSuite
             var floating = studio.ToolDock!.FloatingWindow( "find" )!;
             Window[] dialogs =
             [
-                new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", ShellText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-                    ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
+                new DialogViewWindow( new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", ShellText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
+                    ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ) ),
                 new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ),
                 new DialogViewWindow( new SourceTagDialog( true ) ),
                 new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ),

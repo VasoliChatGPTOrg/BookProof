@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "proof-issue-next" );
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( list.SelectedIndex == 1 && editor.SelectedText == "ﬃ", "Next did not skip the ignored finding: " + studio.GlobalStatus.Text );
-        var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
+        var ( dialog, command ) = OpenViewDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
         InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         var corrected = source.Replace( "ﬃ", "ffi", StringComparison.Ordinal );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );

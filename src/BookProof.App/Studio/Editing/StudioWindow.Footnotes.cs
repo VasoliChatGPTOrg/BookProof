@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
             return;
         if ( plan.Entries.Count == 0 )
         {
-            await new RibbonNoticeDialog( UiText.RibbonInsertIndex, UiText.NoIndexTerms ).ShowDialog( this );
+            await new DialogViewWindow( new RibbonNoticeDialog( UiText.RibbonInsertIndex, UiText.NoIndexTerms ) ).ShowDialog( this );
             return;
         }
         string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];

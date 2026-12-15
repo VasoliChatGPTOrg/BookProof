@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
             }
             else
             {
-                await new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ).ShowDialog( this );
+                await new DialogViewWindow( new RibbonNoticeDialog( UiText.RibbonValidateSource, UiText.Format( UiText.SourceHasNoDiagnostics, buffer.Path ) ) ).ShowDialog( this );
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
@@ -126,8 +126,8 @@ public sealed partial class StudioWindow
         RegisterColorCommands();
     }
 
-    private Task ShowRibbonGapAsync( RibbonGap gap ) => new RibbonNoticeDialog( UiText.FeatureNotImplemented,
-        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ).ShowDialog( this );
+    private Task ShowRibbonGapAsync( RibbonGap gap ) => new DialogViewWindow( new RibbonNoticeDialog( UiText.FeatureNotImplemented,
+        UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) ).ShowDialog( this );
 
     private string? ContextUnavailable( StudioRibbonTab tab ) => _availableContexts.Contains( tab ) ? null : UiText.SelectMatchingDocumentObject;
 

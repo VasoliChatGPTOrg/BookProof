@@ -95,7 +95,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => ShowViewAsync<BookDesignPalette?>( owner, new BookPaletteDialog( initial, takenNames ) );
 
     public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
-        => new TextChoiceDialog( UiText.RibbonApplyBookColors, palettes, UiText.ApplyBookColors ).ShowDialog<string?>( owner );
+        => DialogViewWindow.ShowAsync<string?>( owner, new TextChoiceDialog( UiText.RibbonApplyBookColors, palettes, UiText.ApplyBookColors ) );
 
     public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => DialogViewWindow.ShowAsync<string?>( owner, new IndexEntryDialog( target ) );
 

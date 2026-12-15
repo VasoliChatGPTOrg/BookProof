@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
             return;
         if ( figures.Length == 0 )
         {
-            await new RibbonNoticeDialog( UiText.RibbonListOfFigures, UiText.NoCaptionedFigures ).ShowDialog( this );
+            await new DialogViewWindow( new RibbonNoticeDialog( UiText.RibbonListOfFigures, UiText.NoCaptionedFigures ) ).ShowDialog( this );
             return;
         }
         var unlinked = figures.Count( figure => figure.Id is null );

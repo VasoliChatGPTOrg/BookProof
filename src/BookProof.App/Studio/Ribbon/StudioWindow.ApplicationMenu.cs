@@ -231,8 +231,8 @@ public sealed partial class StudioWindow
             ( ControlsText.Revision, project.After?.Name ),
             ( UiText.PDF, project.PdfName )
         };
-        return new RibbonNoticeDialog( UiText.ProjectProperties,
+        return new DialogViewWindow( new RibbonNoticeDialog( UiText.ProjectProperties,
             string.Join( Environment.NewLine,
-                fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( UiText.SettingsChoice, field.Item1, field.Item2 ) ) ) ).ShowDialog( this );
+                fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( UiText.SettingsChoice, field.Item1, field.Item2 ) ) ) ) ).ShowDialog( this );
     }
 }

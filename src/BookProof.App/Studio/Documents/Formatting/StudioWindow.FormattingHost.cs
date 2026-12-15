@@ -141,7 +141,7 @@ public sealed partial class StudioWindow
         public Task<bool> ImportDesignAsync( BookDesignImport import ) => window.Dialogs.ImportBookDesignAsync( window, import );
 
         public Task PreviewDesignAsync( BookTheme design ) =>
-            new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) ).ShowDialog( window );
+            new DialogViewWindow( new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) ) ).ShowDialog( window );
 
         public Task<BookDesignPalette?> CustomPaletteAsync( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames ) =>
             window.Dialogs.CustomBookPaletteAsync( window, initial, takenNames );

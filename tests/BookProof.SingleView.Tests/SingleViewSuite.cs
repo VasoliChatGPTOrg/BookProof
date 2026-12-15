@@ -11,6 +11,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
+using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using BookProofApp = Vipl.BookProof.App.App;
 
@@ -150,7 +151,8 @@ internal sealed partial class SingleViewSuite( string? output )
             var ( view, host, studio ) = Open( 1440, 900 );
             var answer = studio.Choices.ReplacePdfAsync( studio );
             Settle( view );
-            var dialog = host.GetVisualDescendants().OfType<ConfirmationDialog>().SingleOrDefault();
+            // #649: the same modal host now displays the shared confirmation view.
+            var dialog = host.GetVisualDescendants().OfType<DialogViewWindow>().SingleOrDefault( window => window.Content is ConfirmationDialog );
             Check( dialog is { Name: "StudioReplacePdfDialog", IsOpen: true, IsModal: true }, "The replace-scan confirmation did not open in the view" );
             dialog!.Close( ConfirmationChoice.Replace );
             Settle( view );

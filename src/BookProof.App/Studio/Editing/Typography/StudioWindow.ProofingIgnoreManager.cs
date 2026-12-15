@@ -32,9 +32,9 @@ public sealed partial class StudioWindow
             return;
         var all = choice.Action == ProofingIgnoreAction.RemoveAll;
         var title = all ? ProofingText.RemoveAllProofingIgnores : ProofingText.RemoveProofingIgnore;
-        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
+        var confirmation = new DialogViewWindow( new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
-            ( title, ConfirmationChoice.Discard ) );
+            ( title, ConfirmationChoice.Discard ) ) );
         if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )
             return;
         RemoveProofingIgnores( all ? entries : [ selected! ] );

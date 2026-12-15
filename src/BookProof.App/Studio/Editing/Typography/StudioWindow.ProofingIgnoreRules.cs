@@ -16,8 +16,8 @@ public sealed partial class StudioWindow
         var rule = new ProofingIgnoreRule( issue.OcrArtifact, text, issue.Language, request.Kind,
             request.Kind == ProofingScopeKind.Book ? null : issue.Path, start, end, issue.Kind );
         var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? ControlsText.NotSpecified, request.Label );
-        var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", StudioClasses.ConfirmChangesDialog, UiText.RibbonIgnoreAll,
-            message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) );
+        var dialog = new DialogViewWindow( new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", StudioClasses.ConfirmChangesDialog, UiText.RibbonIgnoreAll,
+            message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
         if ( !ReferenceEquals( queue, CurrentProofingQueue ) || _activeProofingIssue != issue )
