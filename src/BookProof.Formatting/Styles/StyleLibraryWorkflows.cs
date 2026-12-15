@@ -140,7 +140,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
     public Task RemoveUnusedAsync() => host.RunAsync( async work =>
     {
         var target = _targets.Capture();
-        var unused = BookStyles.FindUnused( target.Book );
+        var unused = StyleCatalogMaintenance.FindUnused( target.Book );
         if ( unused.Styles.IsEmpty )
         {
             host.Report( FormattingText.NoUnusedStyles );

@@ -41,9 +41,6 @@ public sealed record NamedStyle( string Id, string Name, string? Tag, string Cla
     }
 }
 
-/// <summary>Owned user styles that nothing in the book references, and the resources whose references are uncertain.</summary>
-public sealed record UnusedStyles( ImmutableArray<NamedStyle> Styles, ImmutableArray<string> UncertainResources );
-
 /// <summary>Named styles have one reusable class and one rule in a registered EPUB stylesheet.</summary>
 public static partial class BookStyles
 {
@@ -308,7 +305,8 @@ public static partial class BookStyles
 
     internal sealed record Definition( string Path, ImmutableArray<byte> Bytes );
 
-    internal static IReadOnlyList<NamedStyle> SavedCatalog( Book book ) => ReadManaged( book ).Styles.Select( Copy ).ToArray();
+    /// <summary>The definitions the named-styles stylesheet holds, as copies.</summary>
+    public static IReadOnlyList<NamedStyle> SavedCatalog( Book book ) => ReadManaged( book ).Styles.Select( Copy ).ToArray();
 
     internal static Definition PrepareDefinition( Book book, NamedStyle requested )
         => PrepareCatalog( book, SavedCatalog( book ).Where( style => style.Id != requested.Id ).Append( requested ), preserveSelectors: true );
@@ -349,93 +347,19 @@ public static partial class BookStyles
 
     public static bool IsUserStyle( NamedStyle style ) => style.Id.StartsWith( UserStyleIdPrefix, StringComparison.Ordinal );
 
-    /// <summary>Removes an unused owned user style. Existing consumers must be reassigned explicitly first.</summary>
-    public static void Delete( Book book, string id )
-    {
-        var managed = ReadManaged( book ).Styles;
-        var style = managed.FirstOrDefault( style => style.Id == id );
-        if ( style is null || !IsUserStyle( style ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
-        }
-        var references = book.ClassReferences( CancellationToken.None );
-        if ( !references.UncertainResources.IsEmpty )
-        {
-            throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
-        }
-        if ( references.Counts.ContainsKey( style.ClassName ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.StyleIsStillUsed );
-        }
-        SaveCatalog( book, managed.Where( entry => entry.Id != id ) );
-    }
-
-    /// <summary>
-    /// Gives a named style a new display name while its identity, class and selector stay the same, so no reference in the
-    /// book changes. Names must stay unique, and classes of the book's own stylesheets are renamed in their source.
-    /// </summary>
-    public static NamedStyle Rename( Book book, string id, string name )
-    {
-        var catalog = Catalog( book );
-        var style = catalog.FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
-        if ( id.StartsWith( ClassStyleIdPrefix, StringComparison.Ordinal ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BookClassStylesCannotBeRenamed, style.ClassName ) );
-        }
-
-        var trimmed = name.Trim();
-        RequireUniqueName( catalog, id, trimmed );
-        var renamed = Validate( style with
-        {
-            Name = trimmed
-        } );
-        Save( book, renamed );
-        return renamed;
-    }
+    /// <summary>Whether the style stands for a class of the book's own stylesheets, which the catalog only reads.</summary>
+    public static bool IsBookClassStyle( NamedStyle style ) => style.Id.StartsWith( ClassStyleIdPrefix, StringComparison.Ordinal );
 
     /// <summary>Removes owned definitions whose references the caller has already moved, in one catalog write.</summary>
     public static void RemoveDefinitions( Book book, IReadOnlyCollection<string> ids ) => SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ) );
 
     /// <summary>Refuses a name that another style of the catalog already shows, ignoring case.</summary>
-    internal static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
+    public static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
     {
         if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.OrdinalIgnoreCase ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, name ) );
         }
-    }
-
-    /// <summary>
-    /// The owned user styles that no XHTML, inline SVG or embedded stylesheet of the book references, and the resources
-    /// whose references could not be read, which may still use them.
-    /// </summary>
-    public static UnusedStyles FindUnused( Book book )
-    {
-        var references = book.ClassReferences( CancellationToken.None );
-        var unused = ReadManaged( book ).Styles
-            .Where( style => IsUserStyle( style ) && !CharacterStyles.Owns( style ) && !references.Counts.ContainsKey( style.ClassName ) )
-            .Select( Copy );
-        return new( [ .. unused ], references.UncertainResources );
-    }
-
-    /// <summary>
-    /// Removes the approved unused styles in one catalog write after finding the unused styles again. Uncertain references
-    /// refuse the removal unless the caller accepted them explicitly.
-    /// </summary>
-    public static void RemoveUnused( Book book, IReadOnlyCollection<string> ids, bool acceptUncertain )
-    {
-        var current = FindUnused( book );
-        if ( !current.UncertainResources.IsEmpty && !acceptUncertain )
-        {
-            throw new BookOperationRefusedException( ErrorText.StyleUsageCannotBeVerified );
-        }
-
-        if ( ids.Count == 0 || ids.Any( id => current.Styles.All( style => style.Id != id ) ) )
-        {
-            throw new BookOperationRefusedException( ErrorText.OnlyUnusedUserStylesCanBeDeleted );
-        }
-
-        SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ) );
     }
 
     /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>
@@ -486,7 +410,7 @@ public static partial class BookStyles
 
             element.ClassList.Add( style.ClassName );
         } );
-        if ( style.Properties.Count > 0 || !style.Id.StartsWith( ClassStyleIdPrefix, StringComparison.Ordinal ) )
+        if ( style.Properties.Count > 0 || !IsBookClassStyle( style ) )
         {
             Save( book, style );
         }

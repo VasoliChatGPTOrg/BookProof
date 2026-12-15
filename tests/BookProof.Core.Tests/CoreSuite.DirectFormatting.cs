@@ -3,17 +3,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private static async Task StyleHistoryRoundtripAsync( EditingSession session, Dictionary<string, byte[]> before, string selector, bool onlyEdit = false )
-    {
-        await session.UndoAsync();
-        Check( await HistoryMatchesAsync( session.Project.After!, before ) && ( !onlyEdit || !session.CanUndo ), "One Undo did not restore the complete preceding book" );
-        await session.RedoAsync();
-        CheckDirectValue( session.Project.After!, selector, CssProperties.FontFamily, CssFontFamilies.Monospace, "Redo lost the requested font" );
-    }
-
-    private static void CheckDirectValue( Book book, string selector, string property, string expected, string message )
-        => Check( DirectValue( book, selector, property ) == expected, message );
-
     private static bool HasUnapprovedClass( Book book, ValidationProfile profile, string? value = null ) => EditConformance.Findings( book, profile ).Profile.Keys
         .Any( finding => finding.Rule == "UnapprovedClass" && ( value is null || finding.Value == "." + value ) );
 

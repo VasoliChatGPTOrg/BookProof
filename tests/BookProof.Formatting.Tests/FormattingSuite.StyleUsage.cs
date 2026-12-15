@@ -2,8 +2,9 @@ using System.Text.Json;
 
 namespace Vipl.BookProof.Formatting.Tests;
 
-// Style usage and the style library file. Both checks moved here from the Core suite (CoreSuite.StyleUsage.cs) with the
-// code they protect when the Formatting module took over the style library domain (#677); their assertions are unchanged.
+// Style usage, the style library file and the removal of unused styles. The checks moved here from the Core suite
+// (CoreSuite.StyleUsage.cs) with the code they protect when the Formatting module took over the style library domain
+// (#677); their assertions are unchanged.
 internal sealed partial class FormattingSuite
 {
     private async Task StyleUsageChecks()
@@ -71,6 +72,31 @@ internal sealed partial class FormattingSuite
                 }
 
                 return Task.CompletedTask;
+            } );
+
+        // Issue #251 ("Remove approved unused styles in one undoable step", introduced with 5dacd0ec): the removal validates the named stylesheet
+        // before it writes, so a damaged one is refused with every resource unchanged.
+        await Test( "Removing unused styles refuses a damaged named stylesheet and leaves every resource unchanged",
+            async () =>
+            {
+                var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) );
+                var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
+                BookStyles.Save( book, spare );
+                Check( StyleCatalogMaintenance.FindUnused( book ).Styles.Single().Id == spare.Id, "The saved spare style was not unused" );
+                var path = book.StylesheetPaths.Single( candidate => Encoding.UTF8.GetString( book.Resources[ candidate ].AsSpan() ).StartsWith( "/* BookProof named styles", StringComparison.Ordinal ) );
+                book.Resources[ path ] = [ .. book.Resources[ path ], .. "\n.broken { color: red; "u8 ];
+                var resources = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
+                var refused = false;
+                try
+                {
+                    StyleCatalogMaintenance.RemoveUnused( book, [ spare.Id ], false );
+                }
+                catch ( InvalidDataException )
+                {
+                    refused = true;
+                }
+
+                Check( refused && resources.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) ), "A damaged named stylesheet was rewritten by the removal" );
             } );
     }
 }

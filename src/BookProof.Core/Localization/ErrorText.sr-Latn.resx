@@ -1157,29 +1157,11 @@ POSLE
   <data name="DirectStylesheetLinkChange" xml:space="preserve">
     <value>Povezivanje CSS-a za direktno formatiranje iza ostalih stilova u zaglavlju knjige.</value>
   </data>
-  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
-    <value>Pre ažuriranja izaberite pasuse koji svi koriste ciljni imenovani stil.</value>
-  </data>
-  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
-    <value>Izbor nema generisane lokalne izmene stila za prenošenje. Najpre primenite lokalno formatiranje.</value>
-  </data>
   <data name="StyleUpdateTargetChanged" xml:space="preserve">
     <value>Izabrani sadržaj ili imenovani stil promenjen je tokom pripreme ažuriranja. Ponovo pregledajte trenutni izbor.</value>
   </data>
-  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
-    <value>Izaberite samo svojstva ponuđena u pregledu lokalnog formatiranja.</value>
-  </data>
-  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
-    <value>Imenovani stil ne može da odredi {0} u {1} jer važi jače autorsko pravilo. Izmene nisu potvrđene.</value>
-  </data>
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>Podržani CSS model nije mogao da utvrdi jednak izgled pri uklanjanju lokalnih svojstava. Izmene nisu potvrđene.</value>
-  </data>
-  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
-    <value>Mogu se obrisati samo nekorišćeni stilovi napravljeni u BookProof-u. Napravite kopiju uvezenog stila da upravljate odvojenom verzijom.</value>
-  </data>
-  <data name="StyleIsStillUsed" xml:space="preserve">
-    <value>Ovaj stil se još koristi u knjizi. Primenite drugi stil na te pasuse pre brisanja.</value>
   </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Preskočeno: izvorne oznake, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
@@ -1223,9 +1205,6 @@ POSLE
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
   </data>
-  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
-    <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
-  </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Fusnota je dodata</value>
   </data>
@@ -1240,9 +1219,6 @@ POSLE
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Fusnota je premeštena iz tekućeg teksta</value>
-  </data>
-  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
-    <value>{0} je klasa sopstvenih stilskih listova knjige; preimenujte klasu u izvoru.</value>
   </data>
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Drugi stil se već zove {0}.</value>

@@ -3,9 +3,9 @@ using AngleSharp.Dom;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Removes only owned declarations whose absence preserves the complete supported computed appearance.</summary>
-internal static class GeneratedStyleCleanup
+public static class GeneratedStyleCleanup
 {
-    internal static void RemoveRedundantProperties( Book book, string path, ImmutableArray<int> ordinals, IReadOnlySet<string> properties, CancellationToken ct )
+    public static void RemoveRedundantProperties( Book book, string path, ImmutableArray<int> ordinals, IReadOnlySet<string> properties, CancellationToken ct )
     {
         var layer = DirectStylesheet.Open( book, ct );
         var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );

@@ -1189,4 +1189,28 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
     <value>Ovaj BookProof čita biblioteku stilova verzije 1, ne verzije {0}.</value>
   </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>Izbor nema generisane lokalne izmene stila za prenošenje. Najpre primenite lokalno formatiranje.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>Imenovani stil ne može da odredi {0} u {1} jer važi jače autorsko pravilo. Izmene nisu potvrđene.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Izaberite samo svojstva ponuđena u pregledu lokalnog formatiranja.</value>
+  </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Pre ažuriranja izaberite pasuse koji svi koriste ciljni imenovani stil.</value>
+  </data>
+  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
+    <value>{0} je klasa sopstvenih stilskih listova knjige; preimenujte klasu u izvoru.</value>
+  </data>
+  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
+    <value>Mogu se obrisati samo nekorišćeni stilovi napravljeni u BookProof-u. Napravite kopiju uvezenog stila da upravljate odvojenom verzijom.</value>
+  </data>
+  <data name="StyleIsStillUsed" xml:space="preserve">
+    <value>Ovaj stil se još koristi u knjizi. Primenite drugi stil na te pasuse pre brisanja.</value>
+  </data>
+  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
+    <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
+  </data>
 </root>

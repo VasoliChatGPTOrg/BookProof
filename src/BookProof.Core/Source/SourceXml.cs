@@ -2,9 +2,9 @@ using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
-internal sealed record SourceAttribute( string Name, string Local, string Namespace, string Value, int Start, int End, int ValueStart, int ValueLength );
+public sealed record SourceAttribute( string Name, string Local, string Namespace, string Value, int Start, int End, int ValueStart, int ValueLength );
 
-internal sealed record SourceElement( int Start,
+public sealed record SourceElement( int Start,
     int NameStart,
     string Name,
     string Local,

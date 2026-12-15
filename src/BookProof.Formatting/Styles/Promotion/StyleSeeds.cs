@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// One local property of the selection: every value the selected elements give it, and the value the paragraph's current
@@ -60,7 +60,7 @@ internal static class StyleSeeds
         var first = model.Blocks[ indices[ 0 ] ];
         var template = catalog.FirstOrDefault( style => first.ClassList.Contains( style.ClassName ) )
             ?? catalog.First( style => style.Id == BookStyles.DefaultIdFor( first.LocalName ) );
-        var layer = DirectStylesheet.Open( book, ct );
+        var layer = DirectFormattingLayer.Read( book, ct );
         var values = new SortedDictionary<string, SortedSet<string>>( StringComparer.Ordinal );
         foreach ( var element in indices.SelectMany( index => model.Blocks[ index ].Descendants<IElement>().Prepend( model.Blocks[ index ] ) ) )
         {
@@ -77,7 +77,7 @@ internal static class StyleSeeds
 
         if ( values.Count == 0 )
         {
-            throw new InvalidDataException( ErrorText.NoLocalStyleChangesToPromote );
+            throw new InvalidDataException( FormattingText.NoLocalStyleChangesToPromote );
         }
 
         var properties = values.Select( pair => new StyleSeedProperty( pair.Key, [ .. pair.Value ], template.Properties.GetValueOrDefault( pair.Key ) ) );
@@ -93,7 +93,7 @@ internal static class StyleSeeds
     {
         if ( chosen.Count == 0 || chosen.Keys.Any( property => seed.Properties.All( offered => offered.Property != property ) ) )
         {
-            throw new InvalidDataException( ErrorText.StyleUpdateChooseOfferedProperties );
+            throw new InvalidDataException( FormattingText.StyleUpdateChooseOfferedProperties );
         }
 
         var trimmed = name.Trim();

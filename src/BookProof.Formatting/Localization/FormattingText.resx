@@ -1189,4 +1189,28 @@ A named style keeps your book consistent.</value>
   <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
     <value>This BookProof reads style library version 1, not version {0}.</value>
   </data>
+  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
+    <value>The selection has no generated local style changes to promote. Apply local formatting first.</value>
+  </data>
+  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
+    <value>The named style cannot determine {0} in {1} because a stronger author rule applies. No changes were committed.</value>
+  </data>
+  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
+    <value>Choose only properties offered by the local-formatting preview.</value>
+  </data>
+  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
+    <value>Select paragraphs that all use the target named style before updating it.</value>
+  </data>
+  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
+    <value>{0} is a class of the book's own stylesheets; rename the class in the source instead.</value>
+  </data>
+  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
+    <value>Only unused styles created in BookProof can be deleted. Duplicate an imported style to manage a separate copy.</value>
+  </data>
+  <data name="StyleIsStillUsed" xml:space="preserve">
+    <value>This style is still used in the book. Apply another style to those paragraphs before deleting it.</value>
+  </data>
+  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
+    <value>Style usage cannot be verified while scripts or unreadable XML may reference it.</value>
+  </data>
 </root>

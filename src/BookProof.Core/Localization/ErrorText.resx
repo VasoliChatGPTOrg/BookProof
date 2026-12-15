@@ -1157,29 +1157,11 @@ AFTER
   <data name="DirectStylesheetLinkChange" xml:space="preserve">
     <value>Link the direct-formatting stylesheet after the book's other head styles.</value>
   </data>
-  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
-    <value>Select paragraphs that all use the target named style before updating it.</value>
-  </data>
-  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
-    <value>The selection has no generated local style changes to promote. Apply local formatting first.</value>
-  </data>
   <data name="StyleUpdateTargetChanged" xml:space="preserve">
     <value>The selected content or named style changed while its update was being prepared. Preview the current selection again.</value>
   </data>
-  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
-    <value>Choose only properties offered by the local-formatting preview.</value>
-  </data>
-  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
-    <value>The named style cannot determine {0} in {1} because a stronger author rule applies. No changes were committed.</value>
-  </data>
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
-  </data>
-  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
-    <value>Only unused styles created in BookProof can be deleted. Duplicate an imported style to manage a separate copy.</value>
-  </data>
-  <data name="StyleIsStillUsed" xml:space="preserve">
-    <value>This style is still used in the book. Apply another style to those paragraphs before deleting it.</value>
   </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
@@ -1223,9 +1205,6 @@ AFTER
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Select an offered pattern and approve a name for its new style.</value>
   </data>
-  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
-    <value>Style usage cannot be verified while scripts or unreadable XML may reference it.</value>
-  </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Footnote added</value>
   </data>
@@ -1240,9 +1219,6 @@ AFTER
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Footnote moved out of the running text</value>
-  </data>
-  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
-    <value>{0} is a class of the book's own stylesheets; rename the class in the source instead.</value>
   </data>
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Another style is already named {0}.</value>

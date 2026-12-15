@@ -63,6 +63,15 @@ def add_import(text, namespace):
     return '\n'.join(lines)
 
 
+def imported_globally(path, namespace):
+    """Whether the project that holds the file imports the namespace in its GlobalUsings.cs."""
+    for folder in path.parents:
+        if any(folder.glob('*.csproj')):
+            usings = folder / 'GlobalUsings.cs'
+            return usings.is_file() and f'global using {namespace};' in usings.read_text(encoding='utf-8')
+    return False
+
+
 def rewrite_accessors(origin, accessor, namespace, keys):
     pattern = re.compile(r'\b' + re.escape(origin) + r'\.(' + '|'.join(map(re.escape, keys)) + r')\b')
     changed = 0
@@ -73,7 +82,9 @@ def rewrite_accessors(origin, accessor, namespace, keys):
             text = path.read_text(encoding='utf-8')
             rewritten = pattern.sub(accessor + r'.\1', text)
             if rewritten != text:
-                path.write_text(add_import(rewritten, namespace), encoding='utf-8')
+                if not imported_globally(path, namespace):
+                    rewritten = add_import(rewritten, namespace)
+                path.write_text(rewritten, encoding='utf-8')
                 changed += 1
     return changed
 

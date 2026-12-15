@@ -16,6 +16,9 @@ public sealed partial class EditingSession
 
     public event EventHandler? Changed;
 
+    /// <summary>Identifies this session, so a preview can state which session it was read from.</summary>
+    public Guid Id { get; } = Guid.NewGuid();
+
     public long ChangeVersion { get; private set; }
 
     public bool HasDrafts => Buffers.Any( b => b.Modified );

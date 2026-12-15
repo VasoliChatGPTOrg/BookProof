@@ -169,7 +169,7 @@ internal sealed partial class GuiSuite
             var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
             Pump( studio.Session.ModifyStyleAsync( spare ) );
             var book = studio.Session.Project.After!;
-            var unused = BookStyles.FindUnused( book );
+            var unused = StyleCatalogMaintenance.FindUnused( book );
             Check( unused is { UncertainResources: [ "book.xhtml" ] } && unused.Styles.Single().Id == spare.Id, "Scripted resources were not reported as uncertain references" );
             var dialog = new UnusedStylesDialog( unused );
             Check( !Find<CheckBox>( dialog, "UnusedStyle-" + spare.Id ).IsChecked.GetValueOrDefault() && !Find<Button>( dialog, "UnusedStylesRemove" ).IsEnabled
@@ -181,7 +181,7 @@ internal sealed partial class GuiSuite
             var refused = false;
             try
             {
-                BookStyles.RemoveUnused( book, [ spare.Id ], false );
+                StyleCatalogMaintenance.RemoveUnused( book, [ spare.Id ], false );
             }
             catch ( BookOperationRefusedException )
             {
@@ -253,7 +253,7 @@ internal sealed partial class GuiSuite
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A name collision was not refused: " + studio.GlobalStatus.Text );
             Execute( studio, "rename-style:class:prose" );
-            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.BookClassStylesCannotBeRenamed, "prose" ) )
+            Check( studio.GlobalStatus.Text!.Contains( ErrorText.Format( FormattingText.BookClassStylesCannotBeRenamed, "prose" ) )
                 && Preserved( studio.Session.Project.After!, baseline ),
                 "A book class was renamed: " + studio.GlobalStatus.Text );
 
