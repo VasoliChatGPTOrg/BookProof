@@ -27,23 +27,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-15 — Handoff: modularization stopped at the owner's request (#649, #677, epic #643)
 
-The owner asked for a full stop and a complete handoff. Nothing is running. This section says what is done, what
-is in flight, what is left and how it is planned. The per-step evidence is in the next section.
+The owner asked for a full stop and a complete handoff, and then for everything to be merged to main and the
+working branches to be deleted. Nothing is running. This section says what is done, what is owed, what is left and
+how it is planned. The per-step evidence is in the next section.
 
 ### State of the branches
 
-- **main** holds every verified step up to the review, findings, find and scan panels (`dbc68f57`), the record of
-  its checks (`ae61ade7`) and this handoff.
-- **`claude/wizardly-darwin-2rw82a`** (progress branch) holds main plus one unverified commit: batch 7, the print
-  model out of Core. That commit is the second parent of the branch tip and its parent is the main commit with this
-  handoff:
-
-  ```bash
-  git fetch origin claude/wizardly-darwin-2rw82a
-  git log -1 --format=%H FETCH_HEAD^2
-  ```
-
-  `git merge --ff-only <that commit>` applies it while main has not moved; otherwise cherry-pick it.
+- **main** holds everything: every verified step up to the review, findings, find and scan panels (`dbc68f57`)
+  and batch 7, the print model out of Core (`56f22480`), which the owner had merged before its full verification.
+- The progress branch `claude/wizardly-darwin-2rw82a` is merged and deleted. No work of this runner exists outside
+  main.
 - The PeachPDF submodule pointer is `3b3c0713` and was not changed.
 
 ### What is done (owner direction of 2026-12-15: a module owns its whole domain)
@@ -59,14 +52,14 @@ is in flight, what is left and how it is planned. The per-step evidence is in th
 | Publication, rich content, reading and source dialogs | `2d8fa3a9` | to EpubStructure, RichContent, Reading and SourceEditing |
 | Document views, PDF display, source editor | `ef4e3bab` | to DocumentSurfaces, PdfEvidence and SourceEditing |
 | Review, findings, find and scan panels | `dbc68f57` | to Review, Findings, Navigation, PdfEvidence, Proofing and Reading |
-| Print model (batch 7, **not on main**) | progress branch | Core/Print to the headless `BookProof.PrintModel` |
+| Print model (batch 7, **full verification owed**) | `56f22480` | Core/Print to the headless `BookProof.PrintModel` |
 
 Every module that received interface code owns its localization catalog, its layout file and the tests that moved
 with its classes. Twenty package catalogs exist on main beside the host's `UiText` and Core's `ErrorText`.
 
 ### Measured distribution (nonblank `.cs` and `.axaml` lines)
 
-| | main (`dbc68f57`) | with batch 7 |
+| | before batch 7 (`dbc68f57`) | main with batch 7 (`56f22480`) |
 |---|---|---|
 | Source total | 124.7k | 124.7k |
 | App | 36.6k (29.4 %) | 36.6k |
@@ -77,29 +70,14 @@ The share was 72.0 % before the Preparation move (`519f80c3`). The largest modul
 7.1k, PrintModel 6.9k (batch 7), Formatting 4.8k, Print 4.6k, DocumentSurfaces 3.9k and SourceEditing 2.6k; no
 module dominates. The tests lag: the application's suite holds 38.7k and Core's 13.4k of 82.1k lines (63.5 %).
 
-### Batch 7 in flight: the print model to `BookProof.PrintModel`
+### Batch 7 on main, full verification owed: the print model to `BookProof.PrintModel`
 
 The entry "Print model to its own headless package" below and the inventory section "Print model move (#649)"
-describe the step; both are in the batch 7 commit, not on main. The notes entry still has the placeholders
-`SHA_B7`, `CHECKS_B7` and `DIST_B7`.
+describe the step. Its *Checks* line states exactly what was run on the final tree and what was not.
 
-- *Done and checked before the stop.* Release builds with 0 errors of PrintModel, Preparation, Print, Ribbon,
-  Workspaces.Print, the App, SingleView and the test projects PrintModel.Tests, Print.Tests, Print.Contracts,
-  Core.Tests, Preparation.Tests, Formatting.Tests, References.Tests, Ribbon.Tests, Workspaces.Print.Tests,
-  App.Tests, SingleView.Tests and BookProof.Tests. Package tests: PrintModel 50 passed (all 50 moved checks),
-  Preparation 87, Print 114, Ribbon 70, Workspaces.Print passed. InspectCode at HINT with zero findings: PrintModel
-  source and tests, Preparation source and tests, Print source, Ribbon and Workspaces.Print source and tests, Core
-  source. The clone gate passes (2 blocks in `src`, 341 in `tests`, allowlist unchanged);
-  `tests.ci.test_module_build` passes (53). The Serbian Cyrillic catalogs and the module workflow matrix are
-  regenerated.
-- *Edited after those checks and not compiled or inspected again.* `ErrorText.Lookup( catalog, key, culture )` in
-  Core and `PrintModelText.Lookup` calling it (the clone gate asked for one owner); one redundant `using` removed
-  from `tests/BookProof.Print.Tests/CoreSuite.cs`; two dependency expectations in `tests/ci/test_module_build.py`.
-- *Not run.* Core.Tests and its InspectCode; the Formatting and References module checks; the format check and
-  the full `tests/ci` run after the last edits (the run before them had exactly the two failures that are fixed);
-  the full verification in a clean worktree (solution build, GUI suite, single view, Core Serbian, Zotero edition).
-- *To finish.* Build, run those checks, fill the three placeholders (distribution: App 36.6k and Core 29.3k hold
-  52.9 % of 124.7k), commit with the message of the batch 7 commit, push to main, update the progress branch.
+- *Owed.* Core.Tests, Formatting.Tests and References.Tests; InspectCode of the Core tests, Formatting, References
+  and the Print tests; the full `tests/ci` run; the verification in a clean worktree (solution build, GUI suite in
+  four shards, single view, Core Serbian, Zotero edition). A failure there is a defect of `56f22480` to fix on main.
 - *Decision to confirm.* The ribbon renderer names PrintModel because the validation ribbon places the print
   preflight control with `PrintRibbonPlacement`. The alternative is to move the two placement types to
   `BookProof.Ribbon.Contracts` and let PrintModel reference the contracts.
@@ -110,7 +88,7 @@ Priority stays the owner's: redistribute what exists before writing anything new
 block and prefer the specialized module over a core one; keep any module from becoming dominant; report the
 distribution after every step.
 
-1. **Batch 7**, as above.
+1. **The owed verification of batch 7**, as above.
 2. **Batch 8, print interface (about 2.4k lines).** `App/Print` (6 files), `App/Shell/Panels/Print` (5 files),
    `Localization/PrintSettingText`, `Dialogs/Output/PrintPreflightDialog`, `Commands/Print/PrintRibbonCommands` and
    119 `UiText` keys to a new session module that both hosts always reference (working name
@@ -159,7 +137,7 @@ Rendering, Infrastructure, the document model), that is 18 to 20 % of the source
 5. Before pushing, verify the commit in a clean worktree: Release build of `BookProof.slnx`, the single-view tests,
    the GUI suite in four shards (`BOOKPROOF_TEST_SHARD=index/4`), the Core Serbian check and the Zotero edition.
    A GUI failure counts as timing only when the same binaries pass the check alone three times.
-6. Push to main, record the commit, the checks and the distribution here, update the progress branch.
+6. Push to main and record the commit, the checks and the distribution here.
 
 A source folder holds at most twelve `.cs` files; style classes go through `StudioClasses`; a module suite may
 reference only the declared dependencies of its module, so an assertion that spans two modules is either split
@@ -756,7 +734,7 @@ with both halves kept or placed in a contract project of `build/modules.json`.
 - **Distribution after this step:** App 36.6k and Core 36.1k hold 58.4 % of 124.7k source lines (60.7 % before). The largest
   module is still References (10.1k, 8.1 %); Review, Findings and Navigation hold 1.7k, 1.9k and 0.9k. Tests: the
   application's and Core's suites hold 65.7 % of 82.0k lines.
-- **Print model to its own headless package (SHA_B7, #649, owner direction of 2026-12-15).** 47 files (6.9k nonblank lines)
+- **Print model to its own headless package (56f22480, #649, owner direction of 2026-12-15).** 47 files (6.9k nonblank lines)
   left Core for `BookProof.PrintModel`: profiles and their files, the settings registry, paper and device tables,
   sheets, running heads, front and back matter, print styles, fonts, preview data and PDF inspection data. Core has
   no `Print` folder now. Preparation, the engine, Ribbon, the Print workspace and both hosts consume the package. The
@@ -790,8 +768,20 @@ with both halves kept or placed in a contract project of `build/modules.json`.
     `ReferenceSuite.Navigation` (#608, 9db97e3e) built the label "ii" with `PrintPageNumbering.Label( 2 )` and
     asserted that a canonical locator search does not match it; the search half stays with the literal "ii", and the
     label generation is asserted by the engine's `PrintPageMap` and `PrintRunning` checks.
-  - *Checks.* CHECKS_B7
-- **Distribution after this step:** DIST_B7
+  - *Checks.* Merged to main at the owner's request before the full verification. Checked on the final tree: Release
+    builds with 0 errors of PrintModel, Preparation, Print, Ribbon, Workspaces.Print, the App, SingleView and the
+    test projects PrintModel.Tests, Print.Tests, Print.Contracts, Core.Tests, Preparation.Tests, Formatting.Tests,
+    References.Tests, Ribbon.Tests, Workspaces.Print.Tests, App.Tests, SingleView.Tests and BookProof.Tests (the App,
+    PrintModel.Tests, Print.Tests and Core.Tests again after the last edit); package tests PrintModel 50 (all moved
+    checks), Preparation 87, Print 114, Ribbon 70, Workspaces.Print; InspectCode at HINT with zero findings on
+    PrintModel, Preparation, Ribbon and Workspaces.Print (source and tests), Print source and Core source; format
+    0; clones 0 (2 blocks in `src`, 341 in `tests`); `tests.ci.test_module_build` 53 OK. **Not run:** Core.Tests,
+    Formatting.Tests and References.Tests; InspectCode of Core tests, Formatting, References and the Print tests
+    after one removed `using`; the full `tests/ci` run after its two failing expectations were corrected; the
+    clean-worktree verification (solution build, GUI suite, single view, Core Serbian, Zotero edition). No GitHub
+    run covers the commit.
+- **Distribution after this step:** App 36.6k and Core 29.3k hold 52.9 % of 124.7k source lines (58.4 % before).
+  PrintModel (6.9k) is the third-largest module after References (10.1k) and Preparation (7.1k).
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

@@ -68,21 +68,23 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-15 — Opus runner stop (modularization, #649, #677)
 
-The owner asked for a full stop. The complete handoff (done, in flight, left, plan, procedure, decisions to
+The owner asked for a full stop and then for everything to be merged to main. The complete handoff (done,
+owed, left, plan, procedure, decisions to
 confirm) is the first section of [the opus runner notes](RUNNER-NOTES-OPUS.md). In short:
 
 - **On main and verified locally:** the module moves through `dbc68f57` (Formatting, UI, References, Preparation,
   the dialogs, the document views, the PDF display, the source editor and the review, findings, find and scan
-  panels). The App and Core hold 58.4 % of 124.7k source lines (72.0 % before the Preparation move); the largest
-  module is References with 10.1k.
-- **In flight, not on main:** batch 7, the print model from Core to the headless `BookProof.PrintModel` (6.9k
-  lines; App and Core then hold 52.9 %). It is the second parent of the tip of `claude/wizardly-darwin-2rw82a`.
-  It builds and its package suites pass; the last small edits, Core.Tests, the format and CI checks after them and
-  the full GUI verification are not run. The notes list exactly what is checked and what is not.
+  panels). At that commit the App and Core held 58.4 % of 124.7k source lines (72.0 % before the Preparation
+  move); the largest module is References with 10.1k.
+- **On main at the owner's request, full verification owed:** batch 7 (`56f22480`), the print model from Core to
+  the headless `BookProof.PrintModel` (6.9k lines; the App and Core now hold 52.9 %). Everything builds and its
+  package suites pass; Core.Tests, the Formatting and References checks, the full `tests/ci` run and the full GUI
+  verification are not run. The notes list exactly what is checked and what is not.
+- **Branches:** the progress branch is merged and deleted; all of this runner's work is on main.
 - **Left:** the print interface, the shell panels, the remaining dialogs, the studio window partials (23.4k), the
   Core domains Source, Editing and Review (20k) and the tests that still sit in the application's and Core's
   suites (63.5 % of the test lines). About 20 steps, 35 to 45 hours of runner time; the end state is about 18 to
   20 % in the host and the Core kernel.
-- **No CI evidence:** this runner's pushes start no workflow. Every step was verified locally with the CI
-  commands; an integrated run has to be dispatched by another account.
+- **No CI evidence:** this runner's pushes start no workflow. Every step through `dbc68f57` was verified locally
+  with the CI commands; an integrated run has to be dispatched by another account.
 - **Labels:** `active` is removed from #649 and #677; `runner: opus` stays.

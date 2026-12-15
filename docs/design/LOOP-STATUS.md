@@ -3,9 +3,9 @@
 ## Modularization checkpoint — 2026-12-15
 
 The domain redistribution under #643 (owner direction of 2026-12-15: a module owns its whole domain) stopped at
-the owner's request with main at the review and findings panel move (`dbc68f57`). The App and Core hold 58.4 % of
-124.7k source lines; the print model move that brings it to 52.9 % waits unverified on the progress branch
-`claude/wizardly-darwin-2rw82a`. The state, the remaining steps and the plan are in
+the owner's request. Main holds every step, the last one being the print model move (`56f22480`), which was merged
+before its full verification: the App and Core hold 52.9 % of 124.7k source lines (58.4 % at the last fully
+verified step, `dbc68f57`). The state, the owed verification, the remaining steps and the plan are in
 [the opus runner notes](../RUNNER-NOTES-OPUS.md) and summarized in [the handoff](../RUNNER-HANDOFF.md). All of it is
 verified locally only; no GitHub run covers these commits yet.
 
