@@ -162,6 +162,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   passed. Core: InspectCode clean, 601 package tests passed (607 before the 6 moved). 368 CI tests passed, matrix,
   format and clone gates clean. Filtered GUI checks (style, promot, format, selection): 157 passed, 0 failed. Core
   Serbian catalog checks: 3 passed.
+- **Catalog maintenance out of Core (this commit, #677 step 5).** Renaming a style, deleting an unused user style
+  and finding and removing unused styles moved from `BookStyles` to
+  `src/BookProof.Formatting/Styles/Catalog/StyleCatalogMaintenance.cs` (with `UnusedStyles`); the three session
+  operations are the `StyleCatalogSession` extension block and four `ErrorText` entries moved to `FormattingText`
+  (401; `ErrorText` 855). Core states `Book.ReadClassUsage` (`ClassUsage`), `BookStyles.SavedCatalog`,
+  `BookStyles.IsBookClassStyle` and `CharacterStyles.Owns` as public API, and its private style transaction now calls
+  the public seam. "Removing unused styles refuses a damaged named stylesheet…" (#251, 5dacd0ec) moved to the package
+  tests with unchanged assertions. The inventory states what stays in Core after step 5 and why (the named-styles
+  storage, the session's basic style edits that Core's own tests use, direct formatting, optimization).
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 49 package tests
+  passed. Core: InspectCode clean, 600 package tests passed (601 before the one moved). 368 CI tests passed, matrix,
+  format and clone gates clean. Filtered GUI checks (style, unused, renam, delet, theme): 100 passed, 0 failed. Core
+  Serbian catalog checks: 3 passed.
 - **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
   (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
   sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place

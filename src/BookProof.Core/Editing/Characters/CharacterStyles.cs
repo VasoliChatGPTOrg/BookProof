@@ -25,7 +25,7 @@ public static partial class CharacterStyles
     private static partial Regex SlugSeparators();
 
     /// <summary>Whether a managed style is a character style rather than a paragraph style.</summary>
-    internal static bool Owns( NamedStyle style ) => style.Id.StartsWith( IdPrefix, StringComparison.Ordinal );
+    public static bool Owns( NamedStyle style ) => style.Id.StartsWith( IdPrefix, StringComparison.Ordinal );
 
     /// <summary>The CSS value that selects one family: a generic family as written, any other family quoted.</summary>
     public static string FamilyValue( string family ) => CssFontFamilies.IsGeneric( family ) ? family.ToLowerInvariant() : "\"" + family + "\"";

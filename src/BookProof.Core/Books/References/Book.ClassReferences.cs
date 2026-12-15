@@ -1,5 +1,11 @@
 namespace Vipl.BookProof.Core;
 
+/// <summary>
+/// How often each class is referenced in the book's XHTML, inline SVG and embedded stylesheets, and the resources whose
+/// references could not be read, which may reference any class.
+/// </summary>
+public sealed record ClassUsage( ImmutableDictionary<string, int> Counts, ImmutableArray<string> UncertainResources );
+
 public sealed partial class Book
 {
     private readonly ClassReferenceIndex _classReferences = new();
@@ -17,6 +23,13 @@ public sealed partial class Book
             }
         }
         return resources;
+    }
+
+    /// <summary>The class references of the book as it stands now, uncommitted document edits included.</summary>
+    public ClassUsage ReadClassUsage( CancellationToken ct )
+    {
+        var references = ClassReferences( ct );
+        return new( references.Counts, references.UncertainResources );
     }
 
     internal ClassReferenceIndex.Snapshot ClassReferences( CancellationToken ct )

@@ -4,31 +4,6 @@ internal sealed partial class CoreSuite
 {
     private async Task StyleUsageChecks()
     {
-        // Issue #251 ("Remove approved unused styles in one undoable step", introduced with 5dacd0ec): the removal validates the named stylesheet
-        // before it writes, so a damaged one is refused with every resource unchanged.
-        await Test( "Removing unused styles refuses a damaged named stylesheet and leaves every resource unchanged",
-            async () =>
-            {
-                var book = await ChapterBook( ( "one.xhtml", "<p>Body text.</p>" ) );
-                var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
-                BookStyles.Save( book, spare );
-                Check( BookStyles.FindUnused( book ).Styles.Single().Id == spare.Id, "The saved spare style was not unused" );
-                var path = book.StylesheetPaths.Single( candidate => Encoding.UTF8.GetString( book.Resources[ candidate ].AsSpan() ).StartsWith( "/* BookProof named styles", StringComparison.Ordinal ) );
-                book.Resources[ path ] = [ .. book.Resources[ path ], .. "\n.broken { color: red; "u8 ];
-                var resources = book.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
-                var refused = false;
-                try
-                {
-                    BookStyles.RemoveUnused( book, [ spare.Id ], false );
-                }
-                catch ( InvalidDataException )
-                {
-                    refused = true;
-                }
-
-                Check( refused && resources.All( pair => book.Resources[ pair.Key ].SequenceEqual( pair.Value ) ), "A damaged named stylesheet was rewritten by the removal" );
-            } );
-
         // Issue #268: Insert offers a thematic break at a block boundary; this protects splitting paragraph text with
         // attributes and IDs kept on one side and the refusal inside headings, lists and inline formatting.
         await Test( "A thematic break splits paragraph text keeping attributes and IDs on one side, goes between blocks and refuses headings, lists and inline formatting",

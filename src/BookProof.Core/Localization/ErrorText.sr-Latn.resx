@@ -1163,12 +1163,6 @@ POSLE
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>Podržani CSS model nije mogao da utvrdi jednak izgled pri uklanjanju lokalnih svojstava. Izmene nisu potvrđene.</value>
   </data>
-  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
-    <value>Mogu se obrisati samo nekorišćeni stilovi napravljeni u BookProof-u. Napravite kopiju uvezenog stila da upravljate odvojenom verzijom.</value>
-  </data>
-  <data name="StyleIsStillUsed" xml:space="preserve">
-    <value>Ovaj stil se još koristi u knjizi. Primenite drugi stil na te pasuse pre brisanja.</value>
-  </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Preskočeno: izvorne oznake, autorski selektori, uslovna pravila ili nepodržan CSS sprečavaju pouzdan dokaz očuvanja izgleda.</value>
   </data>
@@ -1211,9 +1205,6 @@ POSLE
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
   </data>
-  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
-    <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
-  </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Fusnota je dodata</value>
   </data>
@@ -1228,9 +1219,6 @@ POSLE
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Fusnota je premeštena iz tekućeg teksta</value>
-  </data>
-  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
-    <value>{0} je klasa sopstvenih stilskih listova knjige; preimenujte klasu u izvoru.</value>
   </data>
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Drugi stil se već zove {0}.</value>

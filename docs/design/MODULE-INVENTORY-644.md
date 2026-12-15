@@ -2779,10 +2779,30 @@ Character formatting stays a kernel entry point: `ApplyCharacterPropertiesAsync`
 only validates and calls `DirectFormatting.TextAsync`, which images and
 the preparation heuristics use too.
 
+Catalog maintenance followed. Renaming a style, deleting an unused user
+style and finding and removing unused styles left `BookStyles` for
+`src/BookProof.Formatting/Styles/Catalog/StyleCatalogMaintenance.cs`,
+with `UnusedStyles`; their three session operations are the
+`StyleCatalogSession` extension block and the four `ErrorText` entries
+only they raise moved to `FormattingText`. The check of the removal
+(#251) moved to the package tests. Core states `Book.ReadClassUsage`
+(`ClassUsage`: reference counts and unreadable resources),
+`BookStyles.SavedCatalog`, `BookStyles.IsBookClassStyle` and
+`CharacterStyles.Owns` as public API.
+
+**What stays in Core after step 5, and why.**
+
+| Core part | Reason |
+| --- | --- |
+| `BookStyles`: `NamedStyle`, the catalog, validation and the named-styles stylesheet (`Save`, links) | direct formatting validates through it, inspection reads the approved classes, and designs and the library write through it: it is the storage kernel |
+| `ApplyStyleAsync`, `ModifyStyleAsync`, `RetagParagraphsAsync`, paragraph and character properties on `EditingSession` | Core's own history, persistence, resource and workspace tests use them as the representative revision edit; moving them needs those tests reworked first |
+| `Editing/DirectFormatting` | images and the preparation heuristics format through it too |
+| `Editing/Optimization` (step 9) | the kernel normalizes generated styles after each direct-formatting edit and on draft commit, and the preview stages drafts on a book snapshot inside the session; it needs a transaction seam that returns file transformations before it can move |
+
 The shared test fixtures gained the helpers both test packages use
-(`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). The next
-clusters are the `BookStyles` commands (apply, retag, rename, delete,
-unused styles) and the user-facing half of `Editing/Optimization`.
+(`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). Step 5
+is delivered to this boundary; the next step is the shared UI package
+(step 6), which the dialogs (step 7) need.
 
 ## 12. What could not be assessed
 

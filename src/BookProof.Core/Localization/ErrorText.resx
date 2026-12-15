@@ -1163,12 +1163,6 @@ AFTER
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>The supported CSS model could not establish equivalent appearance for the local override cleanup. No changes were committed.</value>
   </data>
-  <data name="OnlyUnusedUserStylesCanBeDeleted" xml:space="preserve">
-    <value>Only unused styles created in BookProof can be deleted. Duplicate an imported style to manage a separate copy.</value>
-  </data>
-  <data name="StyleIsStillUsed" xml:space="preserve">
-    <value>This style is still used in the book. Apply another style to those paragraphs before deleting it.</value>
-  </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
   </data>
@@ -1211,9 +1205,6 @@ AFTER
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Select an offered pattern and approve a name for its new style.</value>
   </data>
-  <data name="StyleUsageCannotBeVerified" xml:space="preserve">
-    <value>Style usage cannot be verified while scripts or unreadable XML may reference it.</value>
-  </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Footnote added</value>
   </data>
@@ -1228,9 +1219,6 @@ AFTER
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Footnote moved out of the running text</value>
-  </data>
-  <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
-    <value>{0} is a class of the book's own stylesheets; rename the class in the source instead.</value>
   </data>
   <data name="StyleNameAlreadyUsed" xml:space="preserve">
     <value>Another style is already named {0}.</value>
