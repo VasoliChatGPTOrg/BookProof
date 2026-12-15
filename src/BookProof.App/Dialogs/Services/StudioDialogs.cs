@@ -68,6 +68,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
                 [ PrintSetupText.PrintSettingTocLevel1, PrintSetupText.PrintSettingTocLevel2, PrintSetupText.PrintSettingTocLevel3 ],
                 MarkCaption ) ) );
 
+    /// <summary>A chapter separator as the print setting names its choice.</summary>
     private static string MarkCaption( ChapterMark mark ) =>
         PrintSettingText.Choice( PrintSettingRegistry.Find( "chapterMark" )!, StructureReviewOptions.ChapterMarkChoices[ ( int ) mark ] );
 

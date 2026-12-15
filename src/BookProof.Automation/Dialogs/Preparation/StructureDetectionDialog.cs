@@ -194,5 +194,4 @@ public sealed class StructureDetectionDialog : TransformReviewDialog<StructureDe
         };
         return mark.Rule ? ControlsText.Format( AutomationText.StructureRuleAbove, page ) : page;
     }
-
-    /// <summary>A chapter separator as the print setting names its choice.</summary>}
+}
