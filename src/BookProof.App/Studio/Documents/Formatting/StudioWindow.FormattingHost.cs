@@ -7,8 +7,18 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private FormattingHost FormattingAdapter => field ??= new( this );
+
+    private FormattingDialogs FormattingQuestions => field ??= new( this );
+
+    /// <summary>Captures and completes the style operations the window still runs itself.</summary>
+    private BookStyleTargets StyleTargets => field ??= new( FormattingAdapter );
+
     /// <summary>The style library's workflows, which the Formatting module owns. The window hosts them and shows their dialogs.</summary>
-    private StyleLibraryWorkflows StyleWorkflows => field ??= new( new StyleLibraryHost( this ), new StyleLibraryDialogs( this ) );
+    private StyleLibraryWorkflows StyleWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
+
+    /// <summary>The workflows of the book's designs and colors, which the Formatting module owns.</summary>
+    private BookDesignWorkflows DesignWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
@@ -21,8 +31,8 @@ public sealed partial class StudioWindow
         yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( FormattingText.UpdateStyleToMatchSelection, name ), UiText.Styles );
     }
 
-    /// <summary>Gives the style library the window's session, selection, status line and files.</summary>
-    private sealed class StyleLibraryHost( StudioWindow window ) : IStyleLibraryHost
+    /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
+    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost
     {
         public EditingSession Session => window.Session;
 
@@ -65,10 +75,29 @@ public sealed partial class StudioWindow
                 await window.Storage.WriteStyleLibraryAsync( styles, path, window.ProtectedFileInputs() );
                 window.GlobalStatus.Text = written;
             } );
+
+        public string? CandidateDesign
+        {
+            get => window._candidateDesign;
+            set => window._candidateDesign = value;
+        }
+
+        public Task<string?> PickDesignAsync() => window.PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );
+
+        public Task<string?> SaveDesignPathAsync( string designName ) => window.SaveLivePathAsync( FilePatterns.BookDesignFileName( designName ), FilePatterns.BookDesignPattern );
+
+        public Task<string> ReadDesignAsync( string path, CancellationToken cancellation ) => ReadLibraryAsync( path, cancellation );
+
+        public Task WriteDesignAsync( BookTheme design, string path, string written ) => window.WriteFileAsync( FileWrite.StyleLibrary,
+            async () =>
+            {
+                await window.Storage.WriteBookDesignAsync( design, null, path, window.ProtectedFileInputs() );
+                window.GlobalStatus.Text = written;
+            } );
     }
 
-    /// <summary>Shows the style library's questions as the window's dialogs, which a test may answer instead.</summary>
-    private sealed class StyleLibraryDialogs( StudioWindow window ) : IStyleLibraryDialogs
+    /// <summary>Shows the Formatting module's questions as the window's dialogs, which a test may answer instead.</summary>
+    private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs
     {
         public Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context ) => window.Dialogs.StyleAsync( window, style, create, context );
 
@@ -87,5 +116,20 @@ public sealed partial class StudioWindow
         public Task<UnusedStyleRemoval?> RemoveUnusedAsync( UnusedStyles unused ) => window.Dialogs.UnusedStylesAsync( window, unused );
 
         public Task<BookThemeChange?> ThemesAsync( BookThemeRequest request ) => window.Dialogs.BookThemesAsync( window, request );
+
+        public Task<BookTheme?> DefineDesignAsync( BookTheme initial, bool create ) => window.Dialogs.DesignDefinitionAsync( window, initial, create );
+
+        public Task<string?> RenameDesignAsync( BookTheme design ) => window.Dialogs.RenameBookDesignAsync( window, design );
+
+        public Task<bool> ImportDesignAsync( BookDesignImport import ) => window.Dialogs.ImportBookDesignAsync( window, import );
+
+        public Task PreviewDesignAsync( BookTheme design ) =>
+            new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) ).ShowDialog( window );
+
+        public Task<BookDesignPalette?> CustomPaletteAsync( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames ) =>
+            window.Dialogs.CustomBookPaletteAsync( window, initial, takenNames );
+
+        public Task<string?> ChoosePaletteAsync( IReadOnlyList<BookPaletteOption> palettes ) =>
+            window.Dialogs.ChooseBookPaletteAsync( window, [ .. palettes.Select( palette => new ViewChoice<string>( palette.Key, palette.Name ) ) ] );
     }
 }

@@ -12,7 +12,7 @@ internal sealed partial class FormattingSuite
     private const string LibraryPath = "exports/house.styles";
 
     /// <summary>A workspace without a window: it records what the style library reports, refreshes and writes.</summary>
-    private sealed class LibraryHost( EditingSession session ) : IStyleLibraryHost
+    private sealed class LibraryHost( EditingSession session ) : IStyleLibraryHost, IBookDesignHost
     {
         internal List<string> Reports { get; } = [];
         internal int Refreshes { get; private set; }
@@ -20,6 +20,7 @@ internal sealed partial class FormattingSuite
         internal string? PickedPath { get; set; }
         internal string LibraryText { get; set; } = "";
         internal ( IReadOnlyList<NamedStyle> Styles, string Path )? Written { get; private set; }
+        internal ( BookTheme Design, string Path )? WrittenDesign { get; private set; }
 
         public EditingSession Session => session;
 
@@ -60,6 +61,21 @@ internal sealed partial class FormattingSuite
             Report( written );
             return Task.CompletedTask;
         }
+
+        public string? CandidateDesign { get; set; }
+
+        public Task<string?> PickDesignAsync() => Task.FromResult( PickedPath );
+
+        public Task<string?> SaveDesignPathAsync( string designName ) => Task.FromResult( SavePath() );
+
+        public Task<string> ReadDesignAsync( string path, CancellationToken cancellation ) => Task.FromResult( LibraryText );
+
+        public Task WriteDesignAsync( BookTheme design, string path, string written )
+        {
+            WrittenDesign = ( design, path );
+            Report( written );
+            return Task.CompletedTask;
+        }
     }
 
     /// <summary>Answers the style library's questions as a test scripts them; an unscripted question fails the test.</summary>
@@ -81,7 +97,7 @@ internal sealed partial class FormattingSuite
             Task.FromResult( Scripted( Replace )( catalog, activePath ) );
 
         public Task<StyleMergeChoice?> MergeAsync( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates,
-            Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview ) => throw Unscripted();
+            Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview ) => throw new InvalidOperationException( UnscriptedQuestion );
 
         public Task<ImmutableArray<string>?> ExportAsync( IReadOnlyList<NamedStyle> styles ) => Task.FromResult( Scripted( Export )( styles ) );
 
@@ -90,11 +106,11 @@ internal sealed partial class FormattingSuite
         public Task<UnusedStyleRemoval?> RemoveUnusedAsync( UnusedStyles unused ) => Task.FromResult( Scripted( RemoveUnused )( unused ) );
 
         public Task<BookThemeChange?> ThemesAsync( BookThemeRequest request ) => Task.FromResult( Scripted( Themes )( request ) );
-
-        private static T Scripted<T>( T? answer ) where T : class => answer ?? throw Unscripted();
-
-        private static InvalidOperationException Unscripted() => new( "The style library asked a question that the test did not script" );
     }
+
+    private const string UnscriptedQuestion = "The module asked a question that the test did not script";
+
+    private static T Scripted<T>( T? answer ) where T : class => answer ?? throw new InvalidOperationException( UnscriptedQuestion );
 
     /// <summary>A revision with two paragraphs and one saved user style, and the library that works on it.</summary>
     private sealed record LibraryCase( EditingSession Session, LibraryHost Host, LibraryDialogs Dialogs, StyleLibraryWorkflows Workflows, NamedStyle Lead )

@@ -47,22 +47,12 @@ public interface IStyleLibraryDialogs
 }
 
 /// <summary>
-/// What the style library needs from the workspace that hosts it: the session and the selection it changes, the place
-/// it reports to, and the files it reads and writes. The host owns the windows, the pickers and the write guard.
+/// What the style library needs from the workspace that hosts it beyond a style target: the selected style, the edit
+/// queue, and the files it reads and writes. The host owns the windows, the pickers and the write guard.
 /// </summary>
-public interface IStyleLibraryHost
+public interface IStyleLibraryHost : IStyleTargetHost
 {
-    EditingSession Session { get; }
-
-    /// <summary>Whether the workspace has closed, so a late answer must change nothing.</summary>
-    bool Closed { get; }
-
-    /// <summary>The refusal shown when no revision is open.</summary>
-    string RevisionRequired { get; }
-
     string SelectedStyleId { get; set; }
-
-    ParagraphSelection? StyleSelection { get; set; }
 
     /// <summary>The path of the active document when it is on the revision side.</summary>
     string? ActiveRevisionPath { get; }
@@ -75,11 +65,6 @@ public interface IStyleLibraryHost
     /// ticket stops being current and its token is cancelled.
     /// </summary>
     Task RunAsync( Func<LatestOperation.Ticket, Task> workflow );
-
-    void Report( string status );
-
-    /// <summary>Shows the changed book; a structure change also captures the reading positions again.</summary>
-    Task RefreshAsync( bool structureChanged );
 
     Task<string?> PickLibraryAsync( string title );
 

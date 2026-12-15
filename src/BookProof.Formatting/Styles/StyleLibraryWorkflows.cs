@@ -11,36 +11,11 @@ namespace Vipl.BookProof.Formatting;
 /// </summary>
 public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibraryDialogs dialogs )
 {
-    /// <summary>The book and the selection an operation started with.</summary>
-    public sealed record Target( EditingSession Session, Book Book, long Version, ParagraphSelection? Selection );
-
-    public Target Capture() => new( host.Session,
-        host.Session.Project.After ?? throw new BookOperationRefusedException( host.RevisionRequired ),
-        host.Session.ChangeVersion, host.StyleSelection );
-
-    public bool IsCurrent( Target target ) => !host.Closed && ReferenceEquals( host.Session, target.Session )
-        && ReferenceEquals( target.Book, host.Session.Project.After ) && target.Version == host.Session.ChangeVersion;
-
-    /// <summary>Shows the result of an operation on <paramref name="target"/>, keeping its selection on the new revision of its document.</summary>
-    public async Task CompleteAsync( Target target, string message, bool structureChanged = true )
-    {
-        if ( host.Closed || !ReferenceEquals( host.Session, target.Session ) )
-            return;
-        if ( target.Selection is { } selection && host.StyleSelection == selection )
-        {
-            host.StyleSelection = selection with
-            {
-                Revision = host.Session.Open( selection.Side, selection.Path ).Revision
-            };
-        }
-
-        await host.RefreshAsync( structureChanged );
-        host.Report( message );
-    }
+    private readonly BookStyleTargets _targets = new( host );
 
     public Task EditAsync( string command, string id ) => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var template = BookStyles.Catalog( target.Book ).FirstOrDefault( style => style.Id == id )
             ?? ( command == StyleCommands.New ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists ) );
         var create = command != StyleCommands.Modify;
@@ -54,32 +29,32 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
 
         await host.Session.ModifyStyleAsync( selected, work.Token );
         host.SelectedStyleId = selected.Id;
-        await CompleteAsync( target, FormattingText.Format( FormattingText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
     } );
 
     public Task DeleteAsync( string id ) => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         await host.Session.DeleteStyleAsync( id, work.Token );
         if ( host.SelectedStyleId == id )
         {
             host.SelectedStyleId = BookStyles.BodyId;
         }
 
-        await CompleteAsync( target, FormattingText.NamedStyleDeleted );
+        await _targets.CompleteAsync( target, FormattingText.NamedStyleDeleted );
     } );
 
     /// <summary>Renames a style after the user confirms its new name; its selector and the book's references stay unchanged.</summary>
     public Task RenameAsync( string id ) => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var style = BookStyles.Catalog( target.Book ).FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
         var name = await dialogs.RenameAsync( style );
         if ( string.IsNullOrWhiteSpace( name ) || !StillCurrent( work, target ) )
             return;
 
         await host.Session.RenameStyleAsync( id, name, work.Token );
-        await CompleteAsync( target, FormattingText.Format( FormattingText.StyleRenamed, name.Trim(), style.Selector ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StyleRenamed, name.Trim(), style.Selector ) );
     } );
 
     /// <summary>
@@ -88,7 +63,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
     /// </summary>
     public Task ReplaceAsync() => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var activePath = host.ActiveRevisionPath is { } path && target.Book.FindDocument( path ) is not null ? path : null;
         var choice = await dialogs.ReplaceAsync( Catalog( target ), activePath, host.Session.PreviewStyleReplacement );
         if ( choice is null || !StillCurrent( work, target ) )
@@ -96,7 +71,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
 
         var preview = host.Session.PreviewStyleReplacement( choice.SourceId, choice.TargetId, choice.Path );
         await host.Session.ReplaceStyleAsync( preview, work.Token );
-        await CompleteAsync( target, FormattingText.Format( FormattingText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
     } );
 
     /// <summary>
@@ -105,7 +80,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
     /// </summary>
     public Task MergeAsync() => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var choice = await dialogs.MergeAsync( Catalog( target ), host.Session.StyleMergeCandidates(), host.Session.PreviewStyleMerge );
         if ( choice is null || !StillCurrent( work, target ) )
             return;
@@ -117,7 +92,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             host.SelectedStyleId = choice.SurvivorId;
         }
 
-        await CompleteAsync( target, FormattingText.Format( FormattingText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
     } );
 
     /// <summary>
@@ -126,7 +101,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
     /// </summary>
     public async Task ExportAsync()
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var catalog = BookStyles.Catalog( target.Book );
         var ids = await dialogs.ExportAsync( catalog );
         if ( ids is not { IsEmpty: false } chosen )
@@ -134,7 +109,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
         var path = await host.SaveLibraryPathAsync();
         if ( path is null )
             return;
-        if ( !IsCurrent( target ) )
+        if ( !_targets.IsCurrent( target ) )
         {
             host.Report( FormattingText.BookStyleTargetChanged );
             return;
@@ -150,7 +125,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
     /// </summary>
     public Task ImportAsync() => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var path = await host.PickLibraryAsync( FormattingText.RibbonImportStyleLibrary );
         if ( path is null || !work.IsCurrent )
             return;
@@ -161,13 +136,13 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             return;
 
         var saved = await host.Session.ImportStylesAsync( [ .. entries.Zip( chosen ) ], work.Token );
-        await CompleteAsync( target, FormattingText.Format( FormattingText.StylesImported, saved, Path.GetFileName( path ) ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StylesImported, saved, Path.GetFileName( path ) ) );
     } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
     public Task RemoveUnusedAsync() => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var unused = BookStyles.FindUnused( target.Book );
         if ( unused.Styles.IsEmpty )
         {
@@ -185,12 +160,12 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             host.SelectedStyleId = BookStyles.BodyId;
         }
 
-        await CompleteAsync( target, FormattingText.Format( FormattingText.UnusedStylesRemoved, removal.Ids.Length ) );
+        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.UnusedStylesRemoved, removal.Ids.Length ) );
     } );
 
     public Task ThemesAsync() => host.RunAsync( async work =>
     {
-        var target = Capture();
+        var target = _targets.Capture();
         var change = await dialogs.ThemesAsync( new( BookThemes.Catalog( target.Book ), BookThemes.Capture( target.Book, FormattingText.NewBookTheme ) ) );
         if ( change is null || !StillCurrent( work, target ) )
             return;
@@ -202,17 +177,17 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             BookThemeOperation.Save => FormattingText.BookThemeSaved,
             _ => FormattingText.BookThemeDeleted
         };
-        await CompleteAsync( target, message );
+        await _targets.CompleteAsync( target, message );
     } );
 
-    private StyleCatalogRequest Catalog( Target target ) => new( BookStyles.Catalog( target.Book ), host.SelectedStyleId );
+    private StyleCatalogRequest Catalog( StyleTarget target ) => new( BookStyles.Catalog( target.Book ), host.SelectedStyleId );
 
     /// <summary>Whether a confirmed answer still belongs to the latest operation and the book it was given for; otherwise says so.</summary>
-    private bool StillCurrent( LatestOperation.Ticket work, Target target )
+    private bool StillCurrent( LatestOperation.Ticket work, StyleTarget target )
     {
         if ( !work.IsCurrent )
             return false;
-        if ( IsCurrent( target ) )
+        if ( _targets.IsCurrent( target ) )
             return true;
         host.Report( FormattingText.BookStyleTargetChanged );
         return false;

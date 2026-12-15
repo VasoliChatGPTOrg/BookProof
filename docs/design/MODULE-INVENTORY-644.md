@@ -2704,9 +2704,21 @@ records the dialogs exchange. The window keeps a 91-line adapter. Nine
 package tests drive the workflows without a window. The 55 entries only
 these workflows and the theme, palette and design galleries read moved
 with them, so the module's catalog has 358 entries and the application's
-3,341. Style promotion, optimization, the style gallery and the
-typography, paragraph, font and character workflows follow the same
-contracts.
+3,341.
+
+The workflows of the book's designs and colors followed:
+`src/BookProof.Formatting/Designs/BookDesignWorkflows.cs` owns apply,
+delete, new, modify, duplicate, rename, export, import, preview and
+restore of a design, and choosing, saving and removing the book's
+palette, with the built-in palettes in `BookColorPresets`. Both workflow
+classes start and end an operation in `BookStyleTargets`, the one owner
+of "is this answer still for the book it was asked for". The window
+keeps the command registration and one adapter,
+`StudioWindow.FormattingHost.cs`, which implements `IStyleLibraryHost`,
+`IBookDesignHost` and the two dialog contracts. Five more package tests
+cover the designs and colors. Style promotion, optimization, the style
+gallery and the typography, paragraph, font and character workflows
+follow the same contracts.
 
 ## 12. What could not be assessed
 
