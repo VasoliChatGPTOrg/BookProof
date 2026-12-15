@@ -1648,6 +1648,19 @@ tokens and 1,704 code lines to 15,754 and 1,686. Including Reading gives
 keep the 95th percentile at 27 tokens per line and 15 lines above the
 limit.
 
+### Style library and selection commands (#646, #471, #632)
+
+Formatting registers the fifteen style library handlers and the two
+selection handlers at window startup, together with the six per-style
+command namespaces. The module states the three conditions: a revision
+for the library, no file write in progress for export, and a writable
+revision paragraph for applying a style, updating it from the selection
+or creating one from it. It keeps the two refresh groups apart, so the
+library follows the session and the selection commands follow the caret.
+The gallery selection stays in the editor, which supplies it when a
+command without a style ID runs. The editor keeps the dialogs, the
+per-style palette entries and the edits.
+
 ### Links and images (#646, #471, #632)
 
 RichContent registers the link, the cross-reference and the three image

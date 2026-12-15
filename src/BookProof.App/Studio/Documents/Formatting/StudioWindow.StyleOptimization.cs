@@ -4,7 +4,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string OptimizeStylesCommand = "optimize-styles";
     private readonly SuppressionScope _optimizingStyles = new();
     private readonly SuppressionScope _applyingDraftStyles = new();
 

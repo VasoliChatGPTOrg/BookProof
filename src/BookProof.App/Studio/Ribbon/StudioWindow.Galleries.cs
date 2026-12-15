@@ -4,6 +4,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Input;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 
@@ -215,10 +216,10 @@ public sealed partial class StudioWindow
 
         return GalleryWithActions( panel,
             flyout,
-            ( NewStyleCommand, UiText.CreateAStyle, "plus" ),
+            ( StyleCommands.New, UiText.CreateAStyle, "plus" ),
             ( "style-from-selection", UiText.CreateStyleFromSelection, "new-document" ),
             ( "update-style-from-selection", UiText.UpdateStyleFromSelection, "refresh" ),
-            ( ModifyStyleCommand, UiText.ManageStyles, "layers" ),
+            ( StyleCommands.Modify, UiText.ManageStyles, "layers" ),
             ( "clear-formatting", UiText.RibbonClearFormatting, "clear-formatting" ) );
     }
 

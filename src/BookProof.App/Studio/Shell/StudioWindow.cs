@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
+using Vipl.BookProof.Formatting;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -335,7 +336,7 @@ public sealed partial class StudioWindow : Window
                     FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
                 }
             } ),
-            Cmd( ModifyStyleCommand, UiText.ModifyStyle, "stylesheet" ),
+            Cmd( StyleCommands.Modify, UiText.ModifyStyle, "stylesheet" ),
             Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ),
             Row( InlineFormattingControls(), CharacterColorControls() ),
             ListEditingControls(),

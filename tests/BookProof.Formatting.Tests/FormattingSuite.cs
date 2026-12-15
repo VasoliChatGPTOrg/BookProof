@@ -58,6 +58,7 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
     {
         await TypographyAsync();
         await InlineFormattingAsync();
+        await StyleCommandsAsync();
         var schedule = new Schedule();
         var services = new ServiceCollection();
         services.AddSingleton<IDraftStyleScheduler>( schedule );

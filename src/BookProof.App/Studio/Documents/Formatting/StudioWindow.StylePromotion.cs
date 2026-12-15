@@ -1,14 +1,12 @@
+using Vipl.BookProof.Formatting;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string UpdateStyleCommand = "update-style-from-selection";
-    private const string UpdateStylePrefix = "update-style:";
-    private const string StyleFromSelectionCommand = "style-from-selection";
-
     private Task UpdateNamedStyleAsync( string id ) => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( UpdateStyleCommand ) )
+        if ( CommandRefused( StyleCommands.Update ) )
             return;
         var context = CaptureParagraphDialog();
         var preview = Session.PreviewStyleUpdate( context.Selection, id, context.Range, work.Token );
@@ -36,7 +34,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task CreateStyleFromSelectionAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( StyleFromSelectionCommand ) )
+        if ( CommandRefused( StyleCommands.FromSelection ) )
             return;
         var context = CaptureParagraphDialog();
         var seed = Session.PreviewStyleFromSelection( context.Selection, UiText.NewStyle, context.Range, work.Token );
