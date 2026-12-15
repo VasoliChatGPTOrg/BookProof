@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "undo" );
 
         Execute( studio, "scope-source-book" );
-        foreach ( var action in new[] { UiText.Cancel, UiText.Apply } )
+        foreach ( var action in new[] { ControlsText.Cancel, UiText.Apply } )
         {
             var ( options, cleaning ) = OpenTextDialog<ScopedSourceCleanupOptionsDialog>( studio, "clean-html" );
             var preview = OpenSourceTransformPreview( studio, options, cleaning );
@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        static string Expected( string source, string action ) => action == UiText.Cancel ? source : source.Replace( "class=''", "", StringComparison.Ordinal );
+        static string Expected( string source, string action ) => action == ControlsText.Cancel ? source : source.Replace( "class=''", "", StringComparison.Ordinal );
     }
 
     private void CheckConfiguredSourceFormatting()
@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
         Find<NumericUpDown>( options, "SourceFormatWidth" ).Value = 52;
         Find<NumericUpDown>( options, "SourceFormatIndentation" ).Value = 3;
         var firstPreview = OpenSourceTransformPreview( studio, options, configuring );
-        InvokeTextDialogButton( firstPreview, UiText.Cancel, configuring );
+        InvokeTextDialogButton( firstPreview, ControlsText.Cancel, configuring );
         Check( buffer is { Draft: source, CanUndo: false } );
 
         var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );

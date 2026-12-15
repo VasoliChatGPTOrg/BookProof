@@ -33,15 +33,21 @@ and a module's, or in two modules'. Text that several features use (for example 
 and the module names it by its key. A reason that belongs to the shell, such as a file write in progress, is
 passed to the module by the window instead of being looked up there.
 
+The shared UI package owns `ControlsText` (src/BookProof.UI/Localization): the text its dialog builders and layout
+metrics show, *Cancel* and the refusal of an invalid layout metric
+([#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It is not a module contribution, so
+`UiText.Lookup` reads it directly, after the application's catalog and before the module catalogs: the validation
+ribbon names `Cancel` by key.
+
 `scripts/move_catalog_keys.py <catalog> <namespace> KEY...` moves entries from `UiText` and its Serbian Latin
 satellite into a module catalog and rewrites the typed accessors. Run the catalog tool afterwards to regenerate
 the Cyrillic satellites.
 
-The Lexicon, References, Zotero and Formatting test hosts each check their own interface catalog
+The Lexicon, References, Zotero, Formatting and shared UI test hosts each check their own interface catalog
 ([#667](https://github.com/VasoliChatGPTOrg/BookProof/issues/667)). They request the Latin and Cyrillic
 resource sets without fallback and verify every English key, nonblank translation, composite format
 and placeholder index. The shared check lives in `tests/BookProof.Catalog.TestFixtures`. Its inputs
-affect those four packages only. Desktop tests still exercise live language changes and the
+affect those five packages only. Desktop tests still exercise live language changes and the
 interface and error catalogs used by the shell.
 
 [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)

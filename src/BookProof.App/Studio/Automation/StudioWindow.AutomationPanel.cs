@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
-        _automationCancel = PanelButton( "StudioAutomationCancel", UiText.Cancel, CancelAutomationRun );
+        _automationCancel = PanelButton( "StudioAutomationCancel", ControlsText.Cancel, CancelAutomationRun );
         _automationResults = RegisterControl( _names, "StudioAutomationResults", RowList() );
         _automationResults.SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle;
         Describe( _automationResults, UiText.AutomationStageResults );

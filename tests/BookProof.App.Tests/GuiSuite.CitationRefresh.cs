@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
                 DialogText( preview, "CitationRefreshKept" ) == "• " + CitationRefreshDialog.KeptText( expected.Kept[ 0 ] ) &&
                 Find<Button>( preview, "CitationRefreshApply" ).IsEnabled,
                 "The dialog did not preview the change with its location and the linked text it keeps: " + string.Join( " | ", RefreshChangeTexts( preview ) ) );
-            InvokeTextDialogButton( preview, UiText.Cancel, cancelling );
+            InvokeTextDialogButton( preview, ControlsText.Cancel, cancelling );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty && ReferenceEquals( studio.Session.Project.Citations, library ),
                 "Cancelling the refresh changed the book, the library or the history" );
 
@@ -98,7 +98,7 @@ internal sealed partial class GuiSuite
             var ( current, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( DialogText( current, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( current, "CitationRefreshApply" ).IsEnabled &&
                 RefreshChangeTexts( current ).Length == 0, "A refreshed book offered another refresh" );
-            InvokeTextDialogButton( current, UiText.Cancel, closing );
+            InvokeTextDialogButton( current, ControlsText.Cancel, closing );
             Execute( studio, "undo" );
             Check( buffer.Draft == before && studio.Session.Project.Citations.HasSameContent( library ), "Undo did not restore the citation and the library in one step" );
             studio.CloseTestSession();

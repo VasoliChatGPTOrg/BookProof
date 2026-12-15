@@ -82,7 +82,7 @@ internal sealed partial class GuiSuite
 
             new SourceSelection( code.CaretOffset, code.CaretOffset ).Restore( code, true );
             ( dialog, _, command ) = OpenTextChoices( studio, "quote-pairs" );
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( code.Text.Contains( "<em>«»hello</em>", StringComparison.Ordinal ), "Cancelling the picker changed the source" );
             studio.CloseTestSession();
         } );

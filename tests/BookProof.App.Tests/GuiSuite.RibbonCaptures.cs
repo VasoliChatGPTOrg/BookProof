@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();
                 report.Add( dialog, "reference-import-" + theme + "-" + size, "popup-or-dialog", theme );
-                InvokeTextDialogButton( dialog, UiText.Cancel, importing );
+                InvokeTextDialogButton( dialog, ControlsText.Cancel, importing );
             }
         }
         studio.CloseTestSession();
@@ -364,7 +364,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         dialog.UpdateLayout();
         report.Add( dialog, name, "popup-or-dialog", theme );
-        InvokeTextDialogButton( dialog, UiText.Cancel, command );
+        InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
     }
 
     // Shared by the source coordinate (#607), reference locator (#608) and edition comparison (#609) dialog captures: one owner for

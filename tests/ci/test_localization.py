@@ -9,11 +9,12 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProof.Core/Localization/ErrorText',
             ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText',
             ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText',
-            ROOT / 'src/BookProof.Formatting/Localization/FormattingText')
-# #649. The application's catalog and the catalogs of the modules that own their interface text. The host resolves
-# a key that a command table or a ribbon names in the first of them that has it (UiText.Lookup).
+            ROOT / 'src/BookProof.Formatting/Localization/FormattingText', ROOT / 'src/BookProof.UI/Localization/ControlsText')
+# #649. The application's catalog, the catalog of the shared controls and the catalogs of the modules that own their
+# interface text. The host resolves a key that a command table or a ribbon names in the first of them that has it
+# (UiText.Lookup); the validation ribbon names Cancel, which the shared dialog base owns since #677.
 APPLICATION_CATALOG = ROOT / 'src/BookProof.App/Localization/UiText'
-MODULE_CATALOGS = (ROOT / 'src/BookProof.Formatting/Localization/FormattingText',)
+MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / 'src/BookProof.Formatting/Localization/FormattingText')
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes

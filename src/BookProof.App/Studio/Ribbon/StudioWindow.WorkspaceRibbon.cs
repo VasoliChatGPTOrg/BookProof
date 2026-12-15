@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
 
         static Border Block( string kind ) => new()
         {
-            Classes = { StudioClasses.Prefixes.LayoutSchematic + kind }
+            Classes = { StudioClasses.Prefixes.LayoutSchematicKind + kind }
         };
 
         void Place( string kind, string width )

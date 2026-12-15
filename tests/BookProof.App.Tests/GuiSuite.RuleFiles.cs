@@ -1,3 +1,4 @@
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -29,7 +30,7 @@ internal sealed partial class GuiSuite
             && Find<TextBlock>( text, "TransformRuleFileStatus" ).Text == UiText.Format( UiText.TransformRulesExported, 2, "rules.bprules" ),
             "The export did not write both rules in order with their state" );
         SaveCapture( text, "rule-files.png" );
-        InvokeTextDialogButton( text, UiText.Cancel, closing );
+        InvokeTextDialogButton( text, ControlsText.Cancel, closing );
 
         var ( css, cssClosing ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
         var cssRules = RuleRows( css );
@@ -39,7 +40,7 @@ internal sealed partial class GuiSuite
                == UiText.Format( UiText.TransformRulesNotImported, CoreErrorText.Format( CoreErrorText.UnsupportedTransformRuleKind, "text" ) )
                && RuleRows( css ).SequenceEqual( cssRules ),
             "The CSS editor took a text rules file or did not say why it refused it: " + Find<TextBlock>( css, "TransformRuleFileStatus" ).Text );
-        InvokeTextDialogButton( css, UiText.Cancel, cssClosing );
+        InvokeTextDialogButton( css, ControlsText.Cancel, cssClosing );
 
         var ( again, againClosing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
         RunTransformDryRun( again );
@@ -49,7 +50,7 @@ internal sealed partial class GuiSuite
                && Find<TextBlock>( again, "TransformRuleFileStatus" ).Text == UiText.Format( UiText.TransformRulesImported, 2, "rules.bprules" )
                && !Find<Button>( again, "TransformApply" ).IsEnabled,
             "The import did not restore both rules, or the earlier dry run still offers Apply: " + string.Join( " | ", RuleRows( again ) ) );
-        InvokeTextDialogButton( again, UiText.Cancel, againClosing );
+        InvokeTextDialogButton( again, ControlsText.Cancel, againClosing );
         Directory.Delete( directory, true );
         Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo && studio.TransformRules.Rules.IsEmpty,
             "Exporting or importing rules changed the book, the history or the window's rules" );

@@ -1,3 +1,4 @@
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -66,7 +67,7 @@ internal sealed partial class GuiSuite
 
             ( dialog, command ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
             Find<TextBox>( dialog, "CssRuleSelector" ).Text = "h1";
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( studio.CssTransformRules.Rules.Single().Selector == "p" && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first, "Cancel kept an edited rule or changed the book" );
         } );
     }

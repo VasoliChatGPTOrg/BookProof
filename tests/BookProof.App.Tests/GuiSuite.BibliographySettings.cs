@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
                 var summary = UiText.Format( ReferenceUiText.BibliographySummary, 1, 1 ) + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, 1 );
                 Check( DialogText( preview, "BibliographySummary" ) == summary,
                     "The preview retained a record whose only citation was removed by a draft" );
-                InvokeTextDialogButton( preview, UiText.Cancel, closing );
+                InvokeTextDialogButton( preview, ControlsText.Cancel, closing );
                 Check( session.HistoryCount == history && buffer is { Modified: true, Error: null } && citations.Draft == citationDraft &&
                        buffer.Draft == ( ReferenceEquals( buffer, citations ) ? citationDraft : draft ) &&
                        session.Project.After!.GetDocumentSource( path ) == source,
@@ -169,7 +169,7 @@ internal sealed partial class GuiSuite
             Check( DialogText( preview, "BibliographyEntries" ).Contains( "Necitirani rukopis", StringComparison.Ordinal ) &&
                 DialogText( preview, "BibliographySummary" ) == UiText.Format( ReferenceUiText.BibliographySummary, 3, 2 ),
                 "Insert did not preview the extra record with the two cited records" );
-            InvokeTextDialogButton( preview, UiText.Cancel, closing );
+            InvokeTextDialogButton( preview, ControlsText.Cancel, closing );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history + 2, "Cancelling changed the book or history" );
             studio.CloseTestSession();
         } );
@@ -199,7 +199,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = "  ";
             Dispatcher.UIThread.RunJobs();
             Check( !Find<Button>( dialog, "BibliographySettingsUse" ).IsEnabled, "A blank heading could be used" );
-            InvokeTextDialogButton( dialog, UiText.Cancel, cancelling );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, cancelling );
             Check( ReferenceEquals( studio.Session.Project.Citations, library ) && studio.Session.HistoryCount == history && !studio.Session.Dirty,
                 "Previewing and cancelling changed the project" );
 
@@ -289,7 +289,7 @@ internal sealed partial class GuiSuite
         var ( dialog, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
         Check( ShownSettings( dialog ) == ( saved.Heading, UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, saved.HeadingLevel ), ReferenceUiText.BibliographyPlacementEndOfBook ),
             "The dialog did not show the saved settings " + when );
-        InvokeTextDialogButton( dialog, UiText.Cancel, closing );
+        InvokeTextDialogButton( dialog, ControlsText.Cancel, closing );
     }
 
     // Issue #392 (record relevant native screenshots): the settings dialog with a saved heading, level and placement previewed and the

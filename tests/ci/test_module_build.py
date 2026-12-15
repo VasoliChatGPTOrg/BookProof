@@ -513,9 +513,10 @@ class ModuleBuildTests(unittest.TestCase):
         references = provider | {'BookProof.Module.References'}
         cases = {
             # #667. Shared satellite coverage belongs to the test hosts of the packages that own a catalog.
-            # #649 and #677 add Formatting to the three; no other package is rebuilt.
+            # #649 and #677 add Formatting to the three, and the shared UI package with its own catalog (ControlsText);
+            # no other package is rebuilt.
             'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs':
-                references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting'},
+                references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting', 'BookProof.Module.UI'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,

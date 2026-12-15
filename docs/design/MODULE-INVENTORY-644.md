@@ -2804,6 +2804,58 @@ The shared test fixtures gained the helpers both test packages use
 is delivered to this boundary; the next step is the shared UI package
 (step 6), which the dialogs (step 7) need.
 
+Step 6 is delivered. `src/BookProof.UI` (package `BookProof.Module.UI`,
+functional owner Shared UI) is the first library project that references
+Avalonia. It holds what a dialog outside the application needs, as public
+API in namespaces that follow its folders:
+
+| Folder | Content | Came from |
+| --- | --- | --- |
+| `Themes` | `StudioClasses`: still the one owner of style class names (TD-30 #529), at the same relative path | `src/BookProof.App/Themes` |
+| `Dialogs` | `DialogView`: the base of a dialog's content. `DialogForms`: the fields, buttons and shells every dialog builds with | the builders of `StudioDialog` in `src/BookProof.App/Dialogs` |
+| `Controls` | `StudioControls`, `ViewChoice<T>` and `StudioLayout` | `src/BookProof.App/Shell` |
+| `Diagnostics` | `EventWork` | `src/BookProof.App/Diagnostics` |
+| `Localization` | `ControlsText`: `Cancel` and `InvalidLayoutMetric`, with both Serbian satellites | `UiText` |
+
+**A module owns the content of its dialog, not a window.** The mobile and
+browser heads (`src/BookProof.SingleView`) compile the application's
+sources against their own `Window`, a `ContentControl` that the single
+view shows as an overlay. A class that derives from Avalonia's `Window`
+in a compiled library therefore serves the desktop head only: moving
+`StudioDialog` into the package broke the single-view build at every
+caller. So the split is:
+
+- `DialogView` (package) is a `ContentControl`. It carries the title, the
+  sizing, the name scope, its event work and a `Close( result )` request.
+  A module's dialog derives from it and builds its content with
+  `Forms`, a `DialogForms`.
+- `DialogForms` (package) holds the builders once. It closes through a
+  delegate, so a view and a window use the same code.
+- `StudioDialog` (application, compiled per head) stays the window base
+  of the application's own dialogs and forwards its builders to a
+  `DialogForms`.
+- `DialogViewWindow` (application) shows a module's `DialogView`: it
+  adopts the view's title, sizing, style classes and names, closes with
+  the view's result, reports the view's failed events through the window
+  and disposes the view when it closes.
+
+A failed event in a module's view reaches `StudioWindow` through
+`DialogView.FailureReport`, which the hosting window sets; the package
+knows no application type. `SideCaption` named a book side from `UiText`,
+so it stayed in the application as `UiText.Caption( BookSide )`. The host
+resolves `Cancel` by name for the validation ribbon, so `UiText.Lookup`
+reads `ControlsText` after the application's catalog and before the
+module catalogs.
+
+The AXAML themes (`StudioStyles.axaml`, `StudioLayout.axaml`), the icon
+geometries and the fonts stay in the application for now: the package
+reads them at run time through the application's resources and
+`avares://BookProof/Assets`. They move to their owners with the icons
+(#649). `tests/BookProof.UI.Tests` runs the package's contract on the
+headless platform, including a dialog view built only from the package;
+the TD-30 architecture check reads the owner file at its new project and
+accepts public members, with every assertion kept.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

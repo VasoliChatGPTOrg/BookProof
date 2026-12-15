@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
             var ( unstyledPreview, closing ) = OpenTextDialog<BibliographyDialog>( unstyled, "insert-bibliography" );
             Check( BibliographyRefusal( unstyled ) is null && DialogText( unstyledPreview, "BibliographyEntries" ).Split( Environment.NewLine ).Length == 2,
                 "The default style did not list the two cited editions: " + DialogText( unstyledPreview, "BibliographyEntries" ) );
-            InvokeTextDialogButton( unstyledPreview, UiText.Cancel, closing );
+            InvokeTextDialogButton( unstyledPreview, ControlsText.Cancel, closing );
             unstyled.CloseTestSession();
 
             var ( studio, original, originalBytes, revision, library, history ) = OpenBibliographyBaseline();
@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( !Find<Button>( preview, "BibliographyInsert" ).IsEnabled &&
                 DialogText( preview, "BibliographySummary" ) == CoreErrorText.BibliographyHeadingInvalidCharacters );
-            InvokeTextDialogButton( preview, UiText.Cancel, cancelling );
+            InvokeTextDialogButton( preview, ControlsText.Cancel, cancelling );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty, "Cancelling changed the draft or the project" );
 
             var ( stale, moving ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
@@ -116,7 +116,7 @@ internal sealed partial class GuiSuite
             WaitForUi( () => repeated.IsCompleted || studio.OwnedWindows.OfType<BibliographyDialog>().Any() );
             if ( studio.OwnedWindows.OfType<BibliographyDialog>().SingleOrDefault() is { } duplicate )
             {
-                InvokeTextDialogButton( duplicate, UiText.Cancel, repeated );
+                InvokeTextDialogButton( duplicate, ControlsText.Cancel, repeated );
             }
             Pump( repeated );
             Check( studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.BibliographyAlreadyGenerated, "book.xhtml" ) &&

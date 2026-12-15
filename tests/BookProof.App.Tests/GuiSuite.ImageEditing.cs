@@ -149,12 +149,12 @@ internal sealed partial class GuiSuite
         } )
         {
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
-            foreach ( var label in new[] { UiText.Cancel, UiText.Apply } )
+            foreach ( var label in new[] { ControlsText.Cancel, UiText.Apply } )
             {
                 var ( dialog, command ) = OpenTextDialog<ImageAlignmentDialog>( studio, "image-align" );
                 InvokeTextDialogButton( dialog, label, command );
                 var book = studio.Session.Project.After!;
-                if ( label == UiText.Cancel )
+                if ( label == ControlsText.Cancel )
                 {
                     Check( code.Text == source && book.GetDocumentSource( "book.xhtml" ) == source );
                     continue;
@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
         var original = code.Text;
-        foreach ( var label in new[] { UiText.Cancel, confirm } )
+        foreach ( var label in new[] { ControlsText.Cancel, confirm } )
         {
             var command = studio.ExecuteAsync( id );
             WaitForUi( () => studio.OwnedWindows.Any( window => window.Name == dialogName ) || command.IsCompleted );
@@ -193,7 +193,7 @@ internal sealed partial class GuiSuite
             choice.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( command );
             var updated = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            Check( label == UiText.Cancel ? updated == original : updated.Contains( remaining, StringComparison.Ordinal ) && !updated.Contains( marker, StringComparison.Ordinal ) );
+            Check( label == ControlsText.Cancel ? updated == original : updated.Contains( remaining, StringComparison.Ordinal ) && !updated.Contains( marker, StringComparison.Ordinal ) );
         }
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == original );

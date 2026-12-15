@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
-using Vipl.BookProof.App.Themes;
+using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -536,7 +536,7 @@ internal sealed partial class GuiSuite
         var ( settings, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, "bibliography-settings" );
         Check( studio.Commands[ "bibliography-settings" ].Any( control => control.GetVisualAncestors().Contains( references ) ) && settings.Title == UiText.RibbonBibliographySettings,
             "Bibliography settings is not a References command with its own dialog" );
-        InvokeTextDialogButton( settings, UiText.Cancel, closing );
+        InvokeTextDialogButton( settings, ControlsText.Cancel, closing );
 
         Check( Preserved( studio.Session.Project.After!, initial ) && studio.Session.ChangeVersion == version, "A placeholder changed the book" );
         studio.CloseTestSession();

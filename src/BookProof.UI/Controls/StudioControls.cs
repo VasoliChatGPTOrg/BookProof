@@ -1,4 +1,3 @@
-global using static Vipl.BookProof.App.Shell.StudioControls;
 using System.Collections;
 using System.Globalization;
 using System.Text.Json;
@@ -8,16 +7,16 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using Path = Avalonia.Controls.Shapes.Path;
 
-namespace Vipl.BookProof.App.Shell;
+namespace Vipl.BookProof.UI.Controls;
 
-internal sealed record ViewChoice<T>( T Value, string Caption )
+public sealed record ViewChoice<T>( T Value, string Caption )
 {
     public override string ToString() => Caption;
 }
 
-internal static class StudioControls
+public static class StudioControls
 {
-    internal static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control
+    public static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control
     {
         control.Name = name;
         names.Register( name, control );
@@ -29,7 +28,7 @@ internal static class StudioControls
     /// text-changed event is raised later, after the caller has gone on, so a dialog that must be consistent at once
     /// follows the text property through this one owner.
     /// </summary>
-    internal static void WhenTextChanges( this TextBox field, Action changed ) => field.PropertyChanged += ( _, change ) =>
+    public static void WhenTextChanges( this TextBox field, Action changed ) => field.PropertyChanged += ( _, change ) =>
     {
         if ( change.Property == TextBox.TextProperty )
         {
@@ -44,12 +43,10 @@ internal static class StudioControls
 
     private static readonly Lazy<IconSet> Icons = new( ReadIcons );
 
-    internal static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
-
-    internal static string SideCaption( BookSide side ) => UiText.Caption( side );
+    public static bool ExceedsDragThreshold( Point origin, Point current ) => Math.Abs( current.X - origin.X ) + Math.Abs( current.Y - origin.Y ) > DragThreshold;
 
     /// <summary>Selects the tab whose tag identifies it, so selection never depends on insertion order.</summary>
-    internal static void SelectTab( TabControl tabs, object identity )
+    public static void SelectTab( TabControl tabs, object identity )
     {
         if ( tabs.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, identity ) ) is { } tab )
         {
@@ -57,34 +54,34 @@ internal static class StudioControls
         }
     }
 
-    internal static T SelectedTab<T>( TabControl tabs, T fallback ) where T : struct, Enum => tabs.SelectedItem is TabItem { Tag: T tag } ? tag : fallback;
+    public static T SelectedTab<T>( TabControl tabs, T fallback ) where T : struct, Enum => tabs.SelectedItem is TabItem { Tag: T tag } ? tag : fallback;
 
     /// <summary>Reads the dock pane identity of the selected tool tab; the dock workspace owns these tags.</summary>
-    internal static string? SelectedPane( TabControl tabs ) => ( tabs.SelectedItem as TabItem )?.Tag as string;
+    public static string? SelectedPane( TabControl tabs ) => ( tabs.SelectedItem as TabItem )?.Tag as string;
 
-    internal static void Describe( Control control, string? name )
+    public static void Describe( Control control, string? name )
     {
         AutomationProperties.SetName( control, name );
         ToolTip.SetTip( control, name );
     }
 
-    internal static void Describe( Control control, string? name, string? help )
+    public static void Describe( Control control, string? name, string? help )
     {
         AutomationProperties.SetName( control, name );
         Explain( control, help );
     }
 
-    internal static void Explain( Control control, string? help )
+    public static void Explain( Control control, string? help )
     {
         AutomationProperties.SetHelpText( control, help );
         ToolTip.SetTip( control, help );
     }
 
-    internal static FontFamily Serif => new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
+    public static FontFamily Serif => new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
 
-    internal static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
+    public static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );
 
-    internal static TextBlock Text( string text, string? styleClass = null )
+    public static TextBlock Text( string text, string? styleClass = null )
     {
         var c = new TextBlock
         {
@@ -99,7 +96,7 @@ internal static class StudioControls
         return c;
     }
 
-    internal static TextBlock ChromeText( string value, string? styleClass = null )
+    public static TextBlock ChromeText( string value, string? styleClass = null )
     {
         var text = Text( value, styleClass );
         text.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -119,20 +116,20 @@ internal static class StudioControls
     }
 
     /// <summary>Explanatory text that wraps to the width of its container.</summary>
-    internal static TextBlock WrappedText( string text ) => new()
+    public static TextBlock WrappedText( string text ) => new()
     {
         Text = text,
         TextWrapping = TextWrapping.Wrap
     };
 
-    internal static TextBlock Heading( string text ) => new()
+    public static TextBlock Heading( string text ) => new()
     {
         Text = text,
         FontWeight = FontWeight.SemiBold,
         Classes = { StudioClasses.PanelHeading }
     };
 
-    internal static TextBox Field( string placeholder )
+    public static TextBox Field( string placeholder )
     {
         var t = new TextBox
         {
@@ -143,14 +140,14 @@ internal static class StudioControls
         return t;
     }
 
-    internal static ComboBox Choice( string label, params string[] values ) => ChoiceItems( label, values );
+    public static ComboBox Choice( string label, params string[] values ) => ChoiceItems( label, values );
 
     /// <summary>
     /// Runs a choice's consequences once its drop-down has closed. Avalonia raises SelectionChanged for an item picked in
     /// the open drop-down before it closes the popup; replacing the box's items, its panel or the box itself at that point
     /// changes visuals the closing popup is still detaching. Changes to a closed box, by code or keys, run at once.
     /// </summary>
-    internal static void AfterDropDownCloses( this ComboBox box, Action consequence )
+    public static void AfterDropDownCloses( this ComboBox box, Action consequence )
     {
         if ( !box.IsDropDownOpen )
         {
@@ -160,7 +157,7 @@ internal static class StudioControls
         Dispatcher.UIThread.Post( consequence );
     }
 
-    internal static ComboBox Choice<T>( string label, params ViewChoice<T>[] values ) => ChoiceItems( label, values );
+    public static ComboBox Choice<T>( string label, params ViewChoice<T>[] values ) => ChoiceItems( label, values );
 
     private static ComboBox ChoiceItems( string label, IEnumerable values )
     {
@@ -175,7 +172,7 @@ internal static class StudioControls
     }
 
     /// <summary>One row of a property grid: the whole label on the left, its value or editor at the right edge, a rule below.</summary>
-    internal static Control InspectorField( string label, Control control )
+    public static Control InspectorField( string label, Control control )
     {
         var row = new Grid
         {
@@ -194,9 +191,9 @@ internal static class StudioControls
     }
 
     /// <summary>The caption of a group of property rows.</summary>
-    internal static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
+    public static TextBlock PropertySection( string caption ) => Text( caption.ToUpper( CultureInfo.CurrentUICulture ), StudioClasses.PropertySection );
 
-    internal static Control Labeled( string label, Control control )
+    public static Control Labeled( string label, Control control )
     {
         NameField( control, label );
         return new StackPanel
@@ -207,7 +204,7 @@ internal static class StudioControls
     }
 
     /// <summary>Gives a field the accessible name of its visible label unless it already has a more specific one.</summary>
-    internal static void NameField( Control field, string label )
+    public static void NameField( Control field, string label )
     {
         if ( string.IsNullOrEmpty( AutomationProperties.GetName( field ) ) )
         {
@@ -215,7 +212,7 @@ internal static class StudioControls
         }
     }
 
-    internal static WrapPanel Wrap( params Control[] controls )
+    public static WrapPanel Wrap( params Control[] controls )
     {
         var panel = new WrapPanel
         {
@@ -233,7 +230,7 @@ internal static class StudioControls
     /// A horizontal row of the controls in order. The row only reads them, so an array of buttons or another derived control
     /// type is passed as the sequence it is, without a covariant conversion to an array of controls.
     /// </summary>
-    internal static StackPanel Row( params IEnumerable<Control> controls )
+    public static StackPanel Row( params IEnumerable<Control> controls )
     {
         var s = new StackPanel
         {
@@ -249,13 +246,13 @@ internal static class StudioControls
         return s;
     }
 
-    internal static Border Surface( Control control ) => new()
+    public static Border Surface( Control control ) => new()
     {
         Classes = { StudioClasses.Surface },
         Child = control
     };
 
-    internal static Control Columns( params Control[] panes )
+    public static Control Columns( params Control[] panes )
     {
         var grid = new Grid
         {
@@ -272,22 +269,22 @@ internal static class StudioControls
         return grid;
     }
 
-    internal static GridSplitter Splitter( bool horizontal = false ) => new()
+    public static GridSplitter Splitter( bool horizontal = false ) => new()
     {
         Background = Brushes.Transparent,
         ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns
     };
 
-    internal static T At<T>( T c, int row, int column = 0 ) where T : Control
+    public static T At<T>( T c, int row, int column = 0 ) where T : Control
     {
         Grid.SetRow( c, row );
         Grid.SetColumn( c, column );
         return c;
     }
 
-    internal static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
+    public static void Place( Grid grid, Control control, int row, int col = 0 ) => grid.Children.Add( At( control, row, col ) );
 
-    internal static Viewbox Glyph( string id, string? role = null )
+    public static Viewbox Glyph( string id, string? role = null )
     {
         if ( role is not null && role is not ( "muted" or "selected" or "success" or "danger" or "warning" or "disabled" ) )
         {
@@ -307,7 +304,7 @@ internal static class StudioControls
         };
         if ( role is not null )
         {
-            path.Classes.Add( StudioClasses.Prefixes.Icon + role );
+            path.Classes.Add( StudioClasses.Prefixes.IconRole + role );
         }
 
         return new Viewbox
@@ -317,7 +314,7 @@ internal static class StudioControls
         };
     }
 
-    internal static StreamGeometry IconGeometry( string id ) => Icons.Value.Geometries.GetValueOrDefault( id, Icons.Value.Geometries[ "document" ] );
+    public static StreamGeometry IconGeometry( string id ) => Icons.Value.Geometries.GetValueOrDefault( id, Icons.Value.Geometries[ "document" ] );
 
     /// <summary>Reads the icon grid, stroke width and geometries from the shared icon manifest.</summary>
     private static IconSet ReadIcons()

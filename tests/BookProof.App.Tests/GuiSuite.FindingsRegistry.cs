@@ -314,7 +314,7 @@ internal sealed partial class GuiSuite
                 var unexpected = studio.OwnedWindows.OfType<ProofingResultsDialog>().SingleOrDefault();
                 if ( unexpected is not null )
                 {
-                    InvokeTextDialogButton( unexpected, UiText.Cancel, scan );
+                    InvokeTextDialogButton( unexpected, ControlsText.Cancel, scan );
                 }
                 Pump( scan );
                 Check( unexpected is null && ReferenceEquals( studio.Findings.Current( session, FindingSource.Proofing ), shown ) &&

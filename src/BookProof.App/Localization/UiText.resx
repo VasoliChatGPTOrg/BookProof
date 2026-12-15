@@ -195,9 +195,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Calibrate PDF page anchor</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
   <data name="Center" xml:space="preserve">
     <value>Center</value>
   </data>
@@ -1154,9 +1151,6 @@
   </data>
   <data name="InvalidDraftTabHelp" xml:space="preserve">
     <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
-  </data>
-  <data name="InvalidLayoutMetric" xml:space="preserve">
-    <value>The layout resource must be a finite positive number: {0}</value>
   </data>
   <data name="InvalidSource" xml:space="preserve">
     <value>Invalid source</value>

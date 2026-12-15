@@ -1,5 +1,5 @@
 using Avalonia.LogicalTree;
-using Vipl.BookProof.App.Themes;
+using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 

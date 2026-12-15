@@ -3,7 +3,7 @@
   "functional_owners": {
     "Core document services": ["BookProof.Module.Core"],
     "Module contracts": ["BookProof.Module.Composition"],
-    "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts"],
+    "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
     "Shell": ["BookProof.Module.Shell"],
     "Book document surfaces": ["BookProof.Module.DocumentSurfaces"],
     "Edit workspace and source editor": ["BookProof.Module.SourceEditing"],
@@ -287,6 +287,25 @@
         {
           "project": "tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj",
           "kind": "run"
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.UI",
+      "version": "1.0.0",
+      "project": "src/BookProof.UI/BookProof.UI.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.UI.dll",
+        "lib/net11.0/sr-Latn/BookProof.UI.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.UI.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Generators"],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.UI.Tests/BookProof.UI.Tests.csproj",
+          "kind": "run",
+          "macos": true
         }
       ]
     },

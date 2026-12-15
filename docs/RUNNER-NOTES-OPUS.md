@@ -175,6 +175,43 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   passed. Core: InspectCode clean, 600 package tests passed (601 before the one moved). 368 CI tests passed, matrix,
   format and clone gates clean. Filtered GUI checks (style, unused, renam, delet, theme): 100 passed, 0 failed. Core
   Serbian catalog checks: 3 passed.
+- **Shared UI package (this commit, #677 step 6, #649).** `src/BookProof.UI` (`BookProof.Module.UI`) is the first
+  library project with Avalonia. It took `StudioClasses` (same relative path, still the one owner, TD-30 #529),
+  `StudioControls`, `ViewChoice<T>`, `StudioLayout` and `EventWork` from the application, and it owns `ControlsText`
+  (`Cancel`, `InvalidLayoutMetric`; `UiText` 3,339). New in the package: `DialogForms` (the builders that
+  `StudioDialog` held) and `DialogView` (the content base of a module's dialog). The application keeps
+  `StudioDialog : Window`, which now forwards to a `DialogForms`, and gains `DialogViewWindow`, which shows a
+  module's `DialogView`.
+  **Why the window base did not move.** The first design moved `StudioDialog` into the package. The desktop build,
+  the gates and the full GUI suite passed, and then `tests/BookProof.SingleView.Tests` failed to build with 141
+  errors: the single-view head compiles the application's sources against its own `Window` (a `ContentControl`),
+  so a compiled dialog base that derives from Avalonia's `Window` cannot serve both heads. The single-view tests are
+  not in `BookProof.slnx`; build them separately after any change to shared UI.
+  Test changes, with their source: the TD-30 architecture check reads the owner file in `src/BookProof.UI` and
+  accepts `public` members (#529; every assertion kept); the static-analysis gate and the module-build check follow
+  the new path and the new consumer of the catalog fixtures; `CATALOGS`/`MODULE_CATALOGS` and the Core Serbian
+  catalog list gain `ControlsText` (#649, #521); `SingleViewSuite.Touch.cs` imports the package's controls. No
+  behavioral assertion changed. `tests/BookProof.UI.Tests` adds 12 checks with provenance comments (#495, #529,
+  #649, #521, #677, #572, #484).
+  `SideCaption` stayed in the application as `UiText.Caption( BookSide )` because it reads `UiText`. The AXAML
+  themes, icons and fonts are still in the application (step 7b and #649).
+  Release build of `BookProof.slnx`: 0 warnings. Single-view tests build with 0 warnings; 16 passed. UI package:
+  InspectCode clean on source and tests, 12 package tests passed. 368 CI tests passed, matrix, format and clone
+  gates clean. Full GUI suite in four local shards: 888 of
+  891 checks passed. The three failures are the icon check (#53, below) and two checks that pass alone, twice each
+  (the load observation below). Core Serbian catalog checks: 3 passed.
+- **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
+  `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
+  the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
+- **Unresolved observation (scoped InspectCode on the application).** A single-project solution over
+  `BookProof.App` reported 48 findings at HINT level (list kept in the session scratchpad, not in the repository).
+  None is on a line this work changes; two unused imports left by 999d44cf are removed here. The other 46
+  (`InvertIf`, `CheckNamespace` in `Startup/Credentials`, `UseCollectionExpression` and similar) were not traced:
+  they may come from the scoped solution or already be on main. Check them in the whole-solution pass.
+- **Unresolved observation (checks under local load).** In four-shard local runs "A superseded manual proofing check
+  keeps the previous result…" reported "did not start" twice and "The status bar reports a running operation…" timed
+  out once ("UI task did not complete"). Each passed every time it ran alone. A second InspectCode process shared the
+  machine during the last run. GitHub's runners decide whether either is a real timing defect.
 - **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
   (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
   sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place

@@ -30,11 +30,11 @@ internal sealed partial class GuiSuite
         Check( list.Items.OfType<ViewChoice<ProofingTerm>>().Single().Value == new ProofingTerm( "fr", "café" ) );
         list.SelectedIndex = 0;
         Find<Button>( reopened, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        InvokeTextDialogButton( reopened, UiText.Cancel, pending );
+        InvokeTextDialogButton( reopened, ControlsText.Cancel, pending );
         var ( unchanged, cancelling ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
         Find<ComboBox>( unchanged, "DictionaryScope" ).SelectedIndex = 1;
         Check( Find<ListBox>( unchanged, "DictionaryEntries" ).Items.Count == 1 );
-        InvokeTextDialogButton( unchanged, UiText.Cancel, cancelling );
+        InvokeTextDialogButton( unchanged, ControlsText.Cancel, cancelling );
 
         var buffer = second.Session.Open( BookSide.Revision, "book.xhtml" );
         const string draft = "<html><p>";
@@ -62,13 +62,13 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         Check( ReadProofingCandidates( studio ).Length == 1 );
         PickProofingTerm( studio, term );
-        foreach ( var answer in new[] { UiText.Cancel, UiText.Apply } )
+        foreach ( var answer in new[] { ControlsText.Cancel, UiText.Apply } )
         {
             var ( dialog, adding ) = OpenTextDialog<ProofingTermDialog>( studio, "add-project-word" );
             Check( Find<TextBox>( dialog, "ProofingTermLanguage" ).Text == "en" );
             Check( Find<TextBox>( dialog, "ProofingNewTerm" ).Text == term );
             InvokeTextDialogButton( dialog, answer, adding );
-            Check( studio.State.ProjectDictionary.Count == ( answer == UiText.Cancel ? 0 : 1 ) );
+            Check( studio.State.ProjectDictionary.Count == ( answer == ControlsText.Cancel ? 0 : 1 ) );
         }
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Length == 0 );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
@@ -102,7 +102,7 @@ internal sealed partial class GuiSuite
         Find<ComboBox>( dictionary, "DictionaryScope" ).SelectedIndex = 1;
         var terms = Find<ListBox>( dictionary, "DictionaryEntries" ).Items.OfType<ViewChoice<ProofingTerm>>().Select( row => row.Value ).ToArray();
         Check( terms.ToHashSet().SetEquals( [ new( "sr-Latn", "čita" ), new( "sr-Cyrl", "čita" ) ] ) );
-        InvokeTextDialogButton( dictionary, UiText.Cancel, showing );
+        InvokeTextDialogButton( dictionary, ControlsText.Cancel, showing );
         Check( other.State.ProjectDictionary.Count == 0 );
         other.CloseTestSession();
     }

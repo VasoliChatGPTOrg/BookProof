@@ -166,12 +166,12 @@ public sealed partial class StudioWindow
         var original = side == BookSide.Original;
         var range = map.RangeAt( original ? comparison.Before : comparison.After, side, original ? change.BeforeStart : change.AfterStart, original ? change.BeforeLength : change.AfterLength );
         if ( range is null )
-            return UiText.Format( UiText.ChangeNavigationNoAnchor, SideCaption( side ) );
+            return UiText.Format( UiText.ChangeNavigationNoAnchor, UiText.Caption( side ) );
         if ( SynchronizedLocationUnavailable( range.Start ) is { } unavailable )
             return unavailable;
         _ = PositionSynchronizedBook( Session.Open( side, range.Start.Path ), range.Start, 0, true, glides );
         SelectChangeRange( range, focusCode, focusDesign );
-        return range.Truncated ? UiText.Format( UiText.ChangeNavigationTruncated, SideCaption( side ) ) : null;
+        return range.Truncated ? UiText.Format( UiText.ChangeNavigationTruncated, UiText.Caption( side ) ) : null;
     }
 
     /// <summary>Shows the scan page mapped from the change's printed page; false when the page does not map into the scan.</summary>

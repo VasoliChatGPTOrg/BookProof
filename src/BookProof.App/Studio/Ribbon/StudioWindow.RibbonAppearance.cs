@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         {
             var part = new Border
             {
-                Classes = { StudioClasses.Prefixes.ThemeMiniature + kind }
+                Classes = { StudioClasses.Prefixes.ThemeMiniatureKind + kind }
             };
             part.Bind( Border.BackgroundProperty, part.GetResourceObservable( brush ) );
             return part;

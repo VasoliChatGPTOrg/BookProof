@@ -21,9 +21,11 @@ internal static partial class UiText
 
     /// <summary>
     /// Reads an entry whose key is chosen at run time, such as a palette name, in the current interface language.
-    /// A command table or a ribbon may name an entry that its owning module keeps, so the module catalogs follow the application's.
+    /// A command table or a ribbon may name an entry that the shared controls or its owning module keep, so their catalogs
+    /// follow the application's.
     /// </summary>
     internal static string Lookup( string key ) => Resources.GetString( key, CultureInfo.CurrentUICulture )
+        ?? ControlsText.Resources.GetString( key, CultureInfo.CurrentUICulture )
         ?? ModuleCatalogs.Select( catalog => catalog.GetString( key, CultureInfo.CurrentUICulture ) ).FirstOrDefault( text => text is not null )
         ?? throw new MissingManifestResourceException( key );
 

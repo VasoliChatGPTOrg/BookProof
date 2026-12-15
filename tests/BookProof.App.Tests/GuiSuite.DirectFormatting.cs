@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Media;
-using Vipl.BookProof.App.Themes;
+using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Formatting.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 

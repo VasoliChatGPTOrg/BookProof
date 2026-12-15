@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
 
     private static string DesignSourceCaption => UiText.Design.ToUpper( CultureInfo.CurrentUICulture );
 
-    private static string SideSourceCaption( BookSide side ) => SideCaption( side ).ToUpper( CultureInfo.CurrentUICulture );
+    private static string SideSourceCaption( BookSide side ) => UiText.Caption( side ).ToUpper( CultureInfo.CurrentUICulture );
 
     /// <summary>
     /// Code, Split and Design for one textual pane, in that pane's own header. A choice first makes the pane active, so it
@@ -254,7 +254,7 @@ public sealed partial class StudioWindow
             Header = header,
             Tag = location
         };
-        var label = UiText.Format( UiText.BookTabIdentity, SideCaption( location.Side ), location.Path );
+        var label = UiText.Format( UiText.BookTabIdentity, UiText.Caption( location.Side ), location.Path );
         Describe( tab, label );
         AttachDocumentTab( tab, location );
         return tab;

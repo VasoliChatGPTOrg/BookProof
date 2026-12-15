@@ -9,9 +9,9 @@ public sealed partial class StudioWindow
 
     private Grid ComparisonColumns( IReadOnlyList<Control> panes )
     {
-        string[] names = panes.Count == 3 ? [ UiText.PDF, SideCaption( BookSide.Original ), SideCaption( BookSide.Revision ) ]
-            : _printPreviewPaneShown ? [ SideCaption( BookSide.Revision ), UiText.PrintPreviewCaption ]
-            : [ SideCaption( BookSide.Original ), SideCaption( BookSide.Revision ) ];
+        string[] names = panes.Count == 3 ? [ UiText.PDF, UiText.Caption( BookSide.Original ), UiText.Caption( BookSide.Revision ) ]
+            : _printPreviewPaneShown ? [ UiText.Caption( BookSide.Revision ), UiText.PrintPreviewCaption ]
+            : [ UiText.Caption( BookSide.Original ), UiText.Caption( BookSide.Revision ) ];
         // The print preview keeps its own widths (#591): resizing it beside the revision leaves the two book sides of Compare as they were.
         var printPreview = _printPreviewPaneShown;
         var layout = new SourceColumnLayout( panes,

@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
             Check( !ImportButton( first ).IsEnabled );
             SelectScope( first, ReferenceUiText.ReferenceImportProject );
             Check( HasSummary( first, 1, 1 ) && ImportButton( first ).IsEnabled );
-            InvokeTextDialogButton( first, UiText.Cancel, canceled );
+            InvokeTextDialogButton( first, ControlsText.Cancel, canceled );
             Check( studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && !File.Exists( local ) );
 
             var ( project, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
@@ -139,7 +139,7 @@ internal sealed partial class GuiSuite
             var ( repeated, unchanged ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
             SelectScope( repeated, ReferenceUiText.ReferenceImportLocal );
             Check( HasSummary( repeated, 0, 2 ) && !ImportButton( repeated ).IsEnabled );
-            InvokeTextDialogButton( repeated, UiText.Cancel, unchanged );
+            InvokeTextDialogButton( repeated, ControlsText.Cancel, unchanged );
             Check( buffer.Draft == malformed && studio.Session.Project.Citations.Items.Length == 1 );
         } );
     }

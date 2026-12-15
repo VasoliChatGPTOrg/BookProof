@@ -36,8 +36,8 @@ public sealed partial class StudioWindow
         new SourceSelection( offset, offset + source.Length ).Restore( editor, true );
         RevealCodeCaret( source.Side, editor );
         var location = source.Offset.HasValue
-            ? UiText.Format( UiText.AnalyzedSourcePosition, SideCaption( source.Side ), source.Path, source.Line, source.Column )
-            : UiText.Format( UiText.AnalyzedResourcePosition, SideCaption( source.Side ), source.Path );
+            ? UiText.Format( UiText.AnalyzedSourcePosition, UiText.Caption( source.Side ), source.Path, source.Line, source.Column )
+            : UiText.Format( UiText.AnalyzedResourcePosition, UiText.Caption( source.Side ), source.Path );
         GlobalStatus.Text = location + ( source.Offset.HasValue ? UiText.CheckedSourceSelectedSuffix : UiText.ResourceOpenedWithoutRangeSuffix );
         return;
 

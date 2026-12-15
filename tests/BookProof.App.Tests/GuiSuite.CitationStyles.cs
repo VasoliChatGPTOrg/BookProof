@@ -159,7 +159,7 @@ internal sealed partial class GuiSuite
                 "The IEEE preview did not number the book's citations: " + DialogText( dialog, "CitationStylePreviewCitations" ) );
             Check( DialogText( dialog, "CitationStyleDetails" ).Contains( ReferenceUiText.CitationFormatNumeric, StringComparison.Ordinal ), "The details do not name the numeric format" );
             SelectCitationLocale( dialog, ReferenceUiText.CitationLocaleSerbianLatin );
-            InvokeTextDialogButton( dialog, UiText.Cancel, canceled );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, canceled );
             Check( ReferenceEquals( studio.Session.Project.Citations, library ) && studio.Session.HistoryCount == history && !studio.Session.Dirty,
                 "Previewing and cancelling changed the project" );
 
@@ -223,7 +223,7 @@ internal sealed partial class GuiSuite
             Check( Find<ListBox>( reopened, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleProjectMarker,
                 UiText.Format( ReferenceUiText.CitationStyleImported, "BookProof GUI test style" ) ) && !Find<Button>( reopened, "CitationStyleUse" ).IsEnabled,
                 "The saved imported style was not offered as the project style without its file" );
-            InvokeTextDialogButton( reopened, UiText.Cancel, closing );
+            InvokeTextDialogButton( reopened, ControlsText.Cancel, closing );
             studio.CloseTestSession();
         } );
     }
@@ -259,7 +259,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             dialog.UpdateLayout();
             report.Add( dialog, name + "-" + theme, "popup-or-dialog", theme );
-            InvokeTextDialogButton( dialog, UiText.Cancel, closing );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, closing );
         }
         studio.CloseTestSession();
     }

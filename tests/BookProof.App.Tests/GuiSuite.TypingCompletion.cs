@@ -156,7 +156,7 @@ internal sealed partial class GuiSuite
         WaitForUi( () => studio.OwnedWindows.OfType<ReferenceImportDialog>().Any() || importing.IsCompleted );
         var preview = studio.OwnedWindows.OfType<ReferenceImportDialog>().SingleOrDefault()
             ?? throw new CheckFailedException( "The import ended without its preview after typing completion: " + studio.GlobalStatus.Text );
-        InvokeTextDialogButton( preview, UiText.Cancel, importing );
+        InvokeTextDialogButton( preview, ControlsText.Cancel, importing );
         Check( ReferenceEquals( citations, studio.Session.Project.Citations ), "Cancelling the import preview changed the project library" );
         studio.CloseTestSession();
     } );

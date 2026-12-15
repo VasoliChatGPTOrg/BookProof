@@ -1,3 +1,4 @@
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -52,7 +53,7 @@ internal sealed partial class GuiSuite
             studio.Session.UpdateDraft( buffer, "<html" );
             var ( dialog, operation ) = OpenTextDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
             var headings = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();
-            InvokeTextDialogButton( dialog, UiText.Cancel, operation );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, operation );
 
             var warning = UiText.Format( UiText.LanguageInventoryExcluded, 1 );
             Check( buffer is { Draft: "<html", Error: not null } );
