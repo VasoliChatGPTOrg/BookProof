@@ -11,8 +11,8 @@ public static class CssRules
     internal const string FontFaceRule = "@font-face";
     internal const string NamespaceRule = "@namespace";
     internal const string CharsetRule = "@charset";
-    internal const string UrlFunctionName = "url";
-    internal const string UrlFunction = UrlFunctionName + "(";
+    public const string UrlFunctionName = "url";
+    public const string UrlFunction = UrlFunctionName + "(";
     internal const string RootPseudoClass = ":root";
     private const string BeforePseudoElement = "::before";
     private const string AfterPseudoElement = "::after";
@@ -65,7 +65,7 @@ public static class CssRules
     /// <summary>The one-based line of an offset in a text.</summary>
     public static int LineAt( string text, int offset ) => text[ .. offset ].Count( character => character == '\n' ) + 1;
 
-    internal static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
+    public static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
     {
         foreach ( var rule in rules )
         {

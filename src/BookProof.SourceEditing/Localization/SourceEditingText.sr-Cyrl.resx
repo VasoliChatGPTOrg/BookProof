@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from SourceEditingText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CompletionAttributeHelp" xml:space="preserve">
+    <value>Атрибут који активни профил дозвољава; унесите његову вредност експлицитно</value>
+  </data>
+  <data name="CompletionAttributeName" xml:space="preserve">
+    <value>Назив атрибута</value>
+  </data>
+  <data name="CompletionAttributeValue" xml:space="preserve">
+    <value>Вредност {0}</value>
+  </data>
+  <data name="CompletionClassHelp" xml:space="preserve">
+    <value>Класа из активног профила, књиге или стилског листа</value>
+  </data>
+  <data name="CompletionClosingTag" xml:space="preserve">
+    <value>Затварајућа ознака</value>
+  </data>
+  <data name="CompletionCssAtRule" xml:space="preserve">
+    <value>At-правило</value>
+  </data>
+  <data name="CompletionCssAtRuleHelp" xml:space="preserve">
+    <value>CSS at-правило; увод и блок допуните изричито</value>
+  </data>
+  <data name="CompletionCssElementHelp" xml:space="preserve">
+    <value>Елемент који дозвољава активни профил</value>
+  </data>
+  <data name="CompletionCssIdHelp" xml:space="preserve">
+    <value>ID који се користи у књизи</value>
+  </data>
+  <data name="CompletionCssProperty" xml:space="preserve">
+    <value>CSS својство</value>
+  </data>
+  <data name="CompletionCssPropertyHelp" xml:space="preserve">
+    <value>CSS својство или прилагођено својство; вредност унесите изричито</value>
+  </data>
+  <data name="CompletionCssResource" xml:space="preserve">
+    <value>Локални ресурс</value>
+  </data>
+  <data name="CompletionCssSelector" xml:space="preserve">
+    <value>Селектор</value>
+  </data>
+  <data name="CompletionCssValueHelp" xml:space="preserve">
+    <value>Кључна реч коју ово својство прихвата</value>
+  </data>
+  <data name="CompletionCssVariable" xml:space="preserve">
+    <value>Прилагођено својство</value>
+  </data>
+  <data name="CompletionCssVariableHelp" xml:space="preserve">
+    <value>Прилагођено својство декларисано у стиловима књиге</value>
+  </data>
+  <data name="CompletionElementHelp" xml:space="preserve">
+    <value>Назив XHTML ознаке; преосталу синтаксу ознаке довршите експлицитно</value>
+  </data>
+  <data name="CompletionElementName" xml:space="preserve">
+    <value>Назив елемента</value>
+  </data>
+  <data name="CompletionIdHelp" xml:space="preserve">
+    <value>ID у тренутном ресурсу</value>
+  </data>
+  <data name="CompletionPathHelp" xml:space="preserve">
+    <value>Локални EPUB ресурс или циљ фрагмента</value>
+  </data>
+  <data name="CompletionUnusedIdHelp" xml:space="preserve">
+    <value>Неискоришћен ID у тренутном ресурсу</value>
+  </data>
+  <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
+    <value>Атрибут који овај формат дефинише за елемент; унесите његову вредност експлицитно</value>
+  </data>
+  <data name="CompletionVocabularyElementHelp" xml:space="preserve">
+    <value>Елемент који овај формат дозвољава овде; преосталу синтаксу ознаке довршите експлицитно</value>
+  </data>
+  <data name="CompletionVocabularyValueHelp" xml:space="preserve">
+    <value>Вредност коју овај формат дефинише за атрибут</value>
+  </data>
+  <data name="CssBlockFold" xml:space="preserve">
+    <value>CSS блок</value>
+  </data>
+</root>

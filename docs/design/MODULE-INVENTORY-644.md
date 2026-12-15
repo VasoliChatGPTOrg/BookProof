@@ -3047,6 +3047,40 @@ single-view heads, they need a platform-neutral print package beside the
 engine package. If Print is omitted there, they move into `BookProof.Print`
 with the print panels.
 
+### Source completion and folding move (#644)
+
+Completion and the fold and pair analysis of a source text are read only
+by the source editor: the SourceEditing commands and the editor features
+the application hosts. Nothing else in Core read them, so they left Core
+for `BookProof.SourceEditing`, the specialized package of that domain:
+
+- `Completion/SourceCompletion.cs` (the catalog captured from a book, the
+  XHTML suggestions and the places where typing offers completion),
+  `Completion/CssCompletion.cs` and `Completion/VocabularyCompletion.cs`
+  (package, NCX, SVG and MathML).
+- `Layout/SourceLayout.cs` (fold ranges and matching tags and brackets).
+
+The package owns the catalog `SourceEditingText` with the 25 captions only
+this code shows (the completion kinds and help texts and the label of a
+CSS fold); they came from `ErrorText`. Core made public the markup
+constants and helpers the moved code reads (`XmlSyntax` delimiters,
+`HtmlGrammar` executable-content tests, `CssRules.Descendants` and
+`UrlFunction`, `NavigationVocabulary.StructuralSemantics`,
+`SourceText.SplitsSurrogate` and `SourceFormatting.TagEnd`).
+
+Their checks moved from the integrated Core suite to the package suite
+(`SourceEditingSuite.Completion.cs`, `SourceEditingSuite.Layout.cs`): XHTML
+completion (#150, #407), CSS completion (#408), vocabulary completion
+(#408) and the XML and CSS layout checks (#173). The Core check that mixed
+the bounds of the analysis with the restored workspace preferences is
+split: the analysis half moved, the workspace half stays in Core. The two
+layout assertions of the caption check (3f7c027b) moved with the fold
+label.
+
+Still in `Core/Source` and read by other Core domains, so not free to
+move yet: search, navigation, lint, language, structure edits, clipboard
+and typography.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

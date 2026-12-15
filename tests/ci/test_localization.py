@@ -10,7 +10,7 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText',
             ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText',
             ROOT / 'src/BookProof.Formatting/Localization/FormattingText', ROOT / 'src/BookProof.UI/Localization/ControlsText',
-            ROOT / 'src/BookProof.Print/Localization/PrintText')
+            ROOT / 'src/BookProof.Print/Localization/PrintText', ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText')
 # #649. The application's catalog, the catalog of the shared controls and the catalogs of the modules that own their
 # interface text. The host resolves a key that a command table or a ribbon names in the first of them that has it
 # (UiText.Lookup); the validation ribbon names Cancel, which the shared dialog base owns since #677.

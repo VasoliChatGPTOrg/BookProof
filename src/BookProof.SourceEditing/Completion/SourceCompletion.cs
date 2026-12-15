@@ -6,7 +6,7 @@ using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 public sealed record CompletionTarget( string Path, string Id );
 
@@ -244,12 +244,12 @@ public static partial class SourceCompletion
     {
         var prefix = source[ tag.NameStart .. caret ];
         if ( tag.Closing )
-            return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), ErrorText.CompletionElementHelp );
+            return Result( tag.NameStart, tag.NameEnd, SourceEditingText.CompletionClosingTag, prefix, tag.Stack.TakeLast( 1 ).Select( scope => scope.Name ), SourceEditingText.CompletionElementHelp );
         var namespaces = NamespacesInScope( tag.Fragment, tag.ParentNamespaces );
         if ( tag.Stack is [ .., var owner ] && Namespace( owner.Name, owner.Namespaces ) != XmlNamespaces.Xhtml )
             return VocabularyCompletion.SuggestChild( owner, namespaces, prefix, tag );
         if ( tag.Stack.Count == 0 && XmlVocabulary.ForPath( path ) is { } rooted )
-            return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, [ rooted.Root ], ErrorText.CompletionVocabularyElementHelp );
+            return Result( tag.NameStart, tag.NameEnd, SourceEditingText.CompletionElementName, prefix, [ rooted.Root ], SourceEditingText.CompletionVocabularyElementHelp );
         var alias = XhtmlAlias( prefix, namespaces, tag.Stack.Count == 0 );
         if ( alias.Length > 0 && namespaces.GetValueOrDefault( alias[ .. ^ 1 ] ) != XmlNamespaces.Xhtml )
             return null;
@@ -259,7 +259,7 @@ public static partial class SourceCompletion
             .Where( name => HtmlGrammar.CanCompleteChild( parent, name ) )
             .Where( name => !HtmlGrammar.IsExecutableElement( name ) )
             .Select( name => alias + name );
-        return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, names, ErrorText.CompletionElementHelp );
+        return Result( tag.NameStart, tag.NameEnd, SourceEditingText.CompletionElementName, prefix, names, SourceEditingText.CompletionElementHelp );
     }
 
     /// <summary>The prefix for XHTML element names here: the typed one, none by default or at the root, or the in-scope XHTML alias.</summary>
@@ -314,12 +314,12 @@ public static partial class SourceCompletion
         var elements = active.All.ToArray();
         var ( values, detail ) = attribute switch
         {
-            MarkupAttributes.Class => ( ClassValues( catalog, elements, tagStart, WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ), cancellationToken ), ErrorText.CompletionClassHelp ),
-            MarkupAttributes.Href or MarkupAttributes.Src => ( PathValues( catalog, path, attribute == MarkupAttributes.Href, elements ), ErrorText.CompletionPathHelp ),
-            MarkupAttributes.Id => ( UnusedIds( elements, source[ quoted.ValueStart .. caret ] ), ErrorText.CompletionUnusedIdHelp ),
-            _ => ( ElementIds( elements ), ErrorText.CompletionIdHelp )
+            MarkupAttributes.Class => ( ClassValues( catalog, elements, tagStart, WebUtility.HtmlDecode( source[ replaceStart .. replaceEnd ] ), cancellationToken ), SourceEditingText.CompletionClassHelp ),
+            MarkupAttributes.Href or MarkupAttributes.Src => ( PathValues( catalog, path, attribute == MarkupAttributes.Href, elements ), SourceEditingText.CompletionPathHelp ),
+            MarkupAttributes.Id => ( UnusedIds( elements, source[ quoted.ValueStart .. caret ] ), SourceEditingText.CompletionUnusedIdHelp ),
+            _ => ( ElementIds( elements ), SourceEditingText.CompletionIdHelp )
         };
-        return Result( replaceStart, replaceEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
+        return Result( replaceStart, replaceEnd, ErrorText.Format( SourceEditingText.CompletionAttributeValue, attribute ), source[ replaceStart .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
     }
 
     /// <summary>The part of a quoted value that a suggestion replaces: the whole value, or the token around the caret in a token list.</summary>
@@ -385,7 +385,7 @@ public static partial class SourceCompletion
             .Where( ValidName )
             .Where( name => !existing.Contains( name ) && !HtmlGrammar.IsEventHandlerAttribute( name ) )
             .Where( name => !name.Contains( ':' ) || name.StartsWith( XmlnsPrefix, StringComparison.Ordinal ) || name.StartsWith( XmlPrefix, StringComparison.Ordinal ) || namespaces.ContainsKey( name[ .. name.IndexOf( ':' ) ] ) );
-        return Result( word, wordEnd, ErrorText.CompletionAttributeName, source[ word .. caret ], names, ErrorText.CompletionAttributeHelp );
+        return Result( word, wordEnd, SourceEditingText.CompletionAttributeName, source[ word .. caret ], names, SourceEditingText.CompletionAttributeHelp );
     }
 
     /// <summary>

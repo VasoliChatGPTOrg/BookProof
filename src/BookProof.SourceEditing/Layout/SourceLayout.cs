@@ -1,4 +1,5 @@
-namespace Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.SourceEditing;
 
 public sealed record SourceFoldRange( int Offset, int Length, string Label, int HeaderOffset );
 
@@ -185,7 +186,7 @@ public static class SourceLayout
             Pair( start, 1, index, 1, SourceBracketKind.CssDelimiter );
             if ( opening == '{' )
             {
-                Fold( start + 1, index, ErrorText.CssBlockFold, start );
+                Fold( start + 1, index, SourceEditingText.CssBlockFold, start );
             }
         }
 

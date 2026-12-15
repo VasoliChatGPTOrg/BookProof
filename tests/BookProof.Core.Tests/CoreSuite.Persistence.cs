@@ -832,10 +832,6 @@ internal sealed partial class CoreSuite
                 {
                     CultureInfo.CurrentUICulture = interfaceCulture;
                 }
-                var xml = SourceLayout.Analyze( "<html>\n<body>\n<p>x</p>\n</body>\n</html>" );
-                Check( xml.Pairs.Count > 0 && xml.Pairs.All( pair => pair.Kind == SourceBracketKind.XmlTag ) );
-                var css = SourceLayout.Analyze( ".a {\n  color: red;\n}\n", true );
-                Check( css.Pairs.All( pair => pair.Kind == SourceBracketKind.CssDelimiter ) && css.Folds.Single().Label == ErrorText.CssBlockFold );
                 const string import = "@import \"base.css\";\np { background: url(paper.png) }";
                 Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Kind == "@import" );
                 Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Kind == "url" );

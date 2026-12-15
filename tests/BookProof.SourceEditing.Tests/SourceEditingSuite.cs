@@ -1,11 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 
-internal sealed class SourceEditingSuite : BookFixtureSuite
+internal sealed partial class SourceEditingSuite : BookFixtureSuite
 {
     private const string Path = "first.xhtml";
 
@@ -283,6 +281,8 @@ internal sealed class SourceEditingSuite : BookFixtureSuite
             session.Workspace.ActiveSide = BookSide.Original;
             Check( view.Router.Unavailable( "document-language" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
         } );
+        await CompletionChecks();
+        await LayoutChecks();
         return Complete();
 
         Task WithEditor( string name, Func<Editor, EditingSession, Task> verify ) => Test( name,

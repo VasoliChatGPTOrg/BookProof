@@ -75,39 +75,6 @@
   <data name="CompatibilityCopyRequired" xml:space="preserve">
     <value>Save a compatibility copy with a different filename. The original project is protected from overwrite.</value>
   </data>
-  <data name="CompletionAttributeHelp" xml:space="preserve">
-    <value>Attribute allowed by the active profile; enter its value explicitly</value>
-  </data>
-  <data name="CompletionAttributeName" xml:space="preserve">
-    <value>Attribute name</value>
-  </data>
-  <data name="CompletionAttributeValue" xml:space="preserve">
-    <value>{0} value</value>
-  </data>
-  <data name="CompletionClassHelp" xml:space="preserve">
-    <value>Class from the active profile, book or stylesheet</value>
-  </data>
-  <data name="CompletionClosingTag" xml:space="preserve">
-    <value>Closing tag</value>
-  </data>
-  <data name="CompletionElementHelp" xml:space="preserve">
-    <value>XHTML tag name; complete the remaining tag syntax explicitly</value>
-  </data>
-  <data name="CompletionElementName" xml:space="preserve">
-    <value>Element name</value>
-  </data>
-  <data name="CompletionIdHelp" xml:space="preserve">
-    <value>ID in the current resource</value>
-  </data>
-  <data name="CompletionPathHelp" xml:space="preserve">
-    <value>Local EPUB resource or fragment target</value>
-  </data>
-  <data name="CompletionUnusedIdHelp" xml:space="preserve">
-    <value>Unused ID in the current resource</value>
-  </data>
-  <data name="CssBlockFold" xml:space="preserve">
-    <value>CSS block</value>
-  </data>
   <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
     <value>Edit this paragraph in Code to preserve its XHTML markup.</value>
   </data>
@@ -1760,39 +1727,6 @@ AFTER
   <data name="NumberedWorkspaceName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
-  <data name="CompletionCssProperty" xml:space="preserve">
-    <value>CSS property</value>
-  </data>
-  <data name="CompletionCssPropertyHelp" xml:space="preserve">
-    <value>CSS property or custom property; enter its value explicitly</value>
-  </data>
-  <data name="CompletionCssValueHelp" xml:space="preserve">
-    <value>Keyword this property accepts</value>
-  </data>
-  <data name="CompletionCssVariable" xml:space="preserve">
-    <value>Custom property</value>
-  </data>
-  <data name="CompletionCssVariableHelp" xml:space="preserve">
-    <value>Custom property declared in the book’s stylesheets</value>
-  </data>
-  <data name="CompletionCssAtRule" xml:space="preserve">
-    <value>At-rule</value>
-  </data>
-  <data name="CompletionCssAtRuleHelp" xml:space="preserve">
-    <value>CSS at-rule; complete its prelude and block explicitly</value>
-  </data>
-  <data name="CompletionCssSelector" xml:space="preserve">
-    <value>Selector</value>
-  </data>
-  <data name="CompletionCssIdHelp" xml:space="preserve">
-    <value>ID used in the book</value>
-  </data>
-  <data name="CompletionCssElementHelp" xml:space="preserve">
-    <value>Element allowed by the active profile</value>
-  </data>
-  <data name="CompletionCssResource" xml:space="preserve">
-    <value>Local resource</value>
-  </data>
   <data name="SelectExistingCitationText" xml:space="preserve">
     <value>Select the citation text inside one paragraph, without splitting a tag.</value>
   </data>
@@ -1819,15 +1753,6 @@ AFTER
   </data>
   <data name="UnknownCssProperty" xml:space="preserve">
     <value>Unknown CSS property “{0}”.</value>
-  </data>
-  <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
-    <value>Attribute this format defines for the element; enter its value explicitly</value>
-  </data>
-  <data name="CompletionVocabularyElementHelp" xml:space="preserve">
-    <value>Element this format allows here; complete the remaining tag syntax explicitly</value>
-  </data>
-  <data name="CompletionVocabularyValueHelp" xml:space="preserve">
-    <value>Value this format defines for the attribute</value>
   </data>
   <data name="CredentialIdentityInvalid" xml:space="preserve">
     <value>A credential name consists of 1 to 64 ASCII letters, digits, hyphens, underscores or periods.</value>

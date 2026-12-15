@@ -24,6 +24,11 @@ output preparation raise, such as the index, contents, note, font-embedding and 
 ([#658](https://github.com/VasoliChatGPTOrg/BookProof/issues/658)). They came from `ErrorText` with the code that
 raises them. Messages that the print settings model in Core also reads stay in `ErrorText`.
 
+Source editing owns `SourceEditingText` (src/BookProof.SourceEditing/Localization): the 25 captions of source
+completion (the kinds and help texts of elements, attributes, values, CSS properties, selectors and resources) and the
+label of a CSS fold ([#644](https://github.com/VasoliChatGPTOrg/BookProof/issues/644)). They came from `ErrorText`
+with the completion and layout code.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

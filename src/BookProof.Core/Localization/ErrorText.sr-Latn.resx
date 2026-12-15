@@ -75,39 +75,6 @@
   <data name="CompatibilityCopyRequired" xml:space="preserve">
     <value>Sačuvajte kompatibilnu kopiju pod drugim imenom datoteke. Originalni projekat je zaštićen od prepisivanja.</value>
   </data>
-  <data name="CompletionAttributeHelp" xml:space="preserve">
-    <value>Atribut koji aktivni profil dozvoljava; unesite njegovu vrednost eksplicitno</value>
-  </data>
-  <data name="CompletionAttributeName" xml:space="preserve">
-    <value>Naziv atributa</value>
-  </data>
-  <data name="CompletionAttributeValue" xml:space="preserve">
-    <value>Vrednost {0}</value>
-  </data>
-  <data name="CompletionClassHelp" xml:space="preserve">
-    <value>Klasa iz aktivnog profila, knjige ili stilskog lista</value>
-  </data>
-  <data name="CompletionClosingTag" xml:space="preserve">
-    <value>Zatvarajuća oznaka</value>
-  </data>
-  <data name="CompletionElementHelp" xml:space="preserve">
-    <value>Naziv XHTML oznake; preostalu sintaksu oznake dovršite eksplicitno</value>
-  </data>
-  <data name="CompletionElementName" xml:space="preserve">
-    <value>Naziv elementa</value>
-  </data>
-  <data name="CompletionIdHelp" xml:space="preserve">
-    <value>ID u trenutnom resursu</value>
-  </data>
-  <data name="CompletionPathHelp" xml:space="preserve">
-    <value>Lokalni EPUB resurs ili cilj fragmenta</value>
-  </data>
-  <data name="CompletionUnusedIdHelp" xml:space="preserve">
-    <value>Neiskorišćen ID u trenutnom resursu</value>
-  </data>
-  <data name="CssBlockFold" xml:space="preserve">
-    <value>CSS blok</value>
-  </data>
   <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
     <value>Uredite ovaj pasus u Kodu da sačuvate njegove XHTML oznake.</value>
   </data>
@@ -1760,39 +1727,6 @@ POSLE
   <data name="NumberedWorkspaceName" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
-  <data name="CompletionCssProperty" xml:space="preserve">
-    <value>CSS svojstvo</value>
-  </data>
-  <data name="CompletionCssPropertyHelp" xml:space="preserve">
-    <value>CSS svojstvo ili prilagođeno svojstvo; vrednost unesite izričito</value>
-  </data>
-  <data name="CompletionCssValueHelp" xml:space="preserve">
-    <value>Ključna reč koju ovo svojstvo prihvata</value>
-  </data>
-  <data name="CompletionCssVariable" xml:space="preserve">
-    <value>Prilagođeno svojstvo</value>
-  </data>
-  <data name="CompletionCssVariableHelp" xml:space="preserve">
-    <value>Prilagođeno svojstvo deklarisano u stilovima knjige</value>
-  </data>
-  <data name="CompletionCssAtRule" xml:space="preserve">
-    <value>At-pravilo</value>
-  </data>
-  <data name="CompletionCssAtRuleHelp" xml:space="preserve">
-    <value>CSS at-pravilo; uvod i blok dopunite izričito</value>
-  </data>
-  <data name="CompletionCssSelector" xml:space="preserve">
-    <value>Selektor</value>
-  </data>
-  <data name="CompletionCssIdHelp" xml:space="preserve">
-    <value>ID koji se koristi u knjizi</value>
-  </data>
-  <data name="CompletionCssElementHelp" xml:space="preserve">
-    <value>Element koji dozvoljava aktivni profil</value>
-  </data>
-  <data name="CompletionCssResource" xml:space="preserve">
-    <value>Lokalni resurs</value>
-  </data>
   <data name="SelectExistingCitationText" xml:space="preserve">
     <value>Izaberite tekst citata unutar jednog pasusa, bez presecanja oznake.</value>
   </data>
@@ -1819,15 +1753,6 @@ POSLE
   </data>
   <data name="UnknownCssProperty" xml:space="preserve">
     <value>Nepoznato CSS svojstvo „{0}“.</value>
-  </data>
-  <data name="CompletionVocabularyAttributeHelp" xml:space="preserve">
-    <value>Atribut koji ovaj format definiše za element; unesite njegovu vrednost eksplicitno</value>
-  </data>
-  <data name="CompletionVocabularyElementHelp" xml:space="preserve">
-    <value>Element koji ovaj format dozvoljava ovde; preostalu sintaksu oznake dovršite eksplicitno</value>
-  </data>
-  <data name="CompletionVocabularyValueHelp" xml:space="preserve">
-    <value>Vrednost koju ovaj format definiše za atribut</value>
   </data>
   <data name="CredentialIdentityInvalid" xml:space="preserve">
     <value>Naziv akreditiva sadrži od 1 do 64 ASCII slova, cifara, crtica, donjih crta ili tačaka.</value>
