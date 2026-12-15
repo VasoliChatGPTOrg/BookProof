@@ -31,7 +31,7 @@ public sealed partial record PrintSourcePixels( decimal PixelsPerInch )
     {
         ArgumentNullException.ThrowIfNull( profile );
         var device = PrintProfiles.Value( profile, SettingKey ).Text;
-        return PrintProfiles.States( profile, SettingKey ) && device != ReferenceDeviceId && DeviceProfileCatalog.Find( device )?.Input is { } screen && screen.PixelsPerInch > 0
+        return PrintProfiles.States( profile, SettingKey ) && device != ReferenceDeviceId && DeviceProfileCatalog.Find( device )?.Input is { PixelsPerInch: > 0 } screen
             ? new( screen.PixelsPerInch )
             : null;
     }
