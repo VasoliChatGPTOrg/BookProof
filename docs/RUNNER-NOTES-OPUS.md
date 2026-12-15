@@ -463,7 +463,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
   fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
   owns a catalog or a layout yet.
-- **Publication, rich content, reading and source dialogs to their modules (SHA_B4, #649, owner direction of
+- **Publication, rich content, reading and source dialogs to their modules (2d8fa3a9, #649, owner direction of
   2026-12-15).** Thirty-three dialog files (1.75k lines) left the application: 9 to `BookProof.EpubStructure/Dialogs`,
   12 to `BookProof.RichContent/Dialogs`, 3 to `BookProof.Reading/Dialogs`, 9 to `BookProof.SourceEditing/Dialogs`.
   EpubStructure, RichContent and Reading own a catalog now (103, 72 and 17 entries); `SourceEditingText` has 91.
@@ -487,7 +487,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     *Validation* category from `ControlsText`; the generated matrix is byte-identical.
   - *Owed.* The checks that only build a view without the window belong in the package suites; they need a
     view-test harness the packages can share.
-  - *Checks.* CHECKS_B4
+  - *Checks.* On a clean worktree of 2d8fa3a9: Release build of the solution with 0 warnings and 0 errors; the
+    single-view test project builds; the full GUI suite in four shards 223 + 223 + 222 + 222 = 890 passed, 0
+    failed; 16 single-view checks and the 3 Core Serbian catalog checks passed; format, clone (allowlist unchanged
+    at 341) and module-matrix gates exit 0. Per module (Debug build, InspectCode of source and tests with zero
+    findings, Release build, package tests): EpubStructure 6 passed, RichContent 9, Reading 18, SourceEditing 19,
+    UI and Formatting 63 passed. The first InspectCode pass reported two redundant default arguments in
+    EpubStructure and two redundant imports in RichContent; they were removed and both modules were inspected
+    again on the pushed tree. The CI Python suite and the Zotero edition check passed on the tree before those
+    four one-line corrections, and its architecture, module-build, module-report and print-engine tests (82)
+    passed after them. This account's push starts no GitHub workflow, so no run link exists for this SHA.
 - **Distribution after this step:** App 44.5k and Core 36.1k hold 64.7 % of 124.5k source lines (66.3 % before).
   References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k,
   SourceEditing 1.8k. `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (no test changed
