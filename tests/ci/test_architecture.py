@@ -115,12 +115,14 @@ class ArchitectureTests(unittest.TestCase):
         # TD-30 (#529): ParagraphFormattingDialog applied "studio-error", which no theme declares, so its validation
         # message lost the error role, and 26 other names styled and identified nothing. Code applies classes only through
         # StudioClasses; each member there has a theme selector, each marker a reader, each prefix completed selectors.
-        owner = ROOT / 'src/BookProof.App/Themes/StudioClasses.cs'
+        # #677 and #649 (owner direction 2026-12-15): the owner file moved unchanged in role to the shared UI package,
+        # where its members are public so that feature modules apply the same names; every assertion below is retained.
+        owner = ROOT / 'src/BookProof.UI/Themes/StudioClasses.cs'
         declared = owner.read_text(encoding='utf-8')
-        groups = {'styled': declared.split('internal static class Markers')[0],
-                  'markers': declared.split('internal static class Markers')[1].split('internal static class Prefixes')[0],
-                  'prefixes': declared.split('internal static class Prefixes')[1]}
-        members = {group: dict(re.findall(r'internal const string (\w+) = "([^"]+)";', text)) for group, text in groups.items()}
+        groups = {'styled': declared.split('public static class Markers')[0],
+                  'markers': declared.split('public static class Markers')[1].split('public static class Prefixes')[0],
+                  'prefixes': declared.split('public static class Prefixes')[1]}
+        members = {group: dict(re.findall(r'public const string (\w+) = "([^"]+)";', text)) for group, text in groups.items()}
         selectors = set()
         for theme in (ROOT / 'src').rglob('*.axaml'):
             if not {'obj', 'bin'} & set(theme.parts):
@@ -138,7 +140,7 @@ class ArchitectureTests(unittest.TestCase):
         # names no selector, so the floating document title lost its weight and the status counts their color (TD-30).
         role = re.compile(r'(?<![.\w])(?:Chrome)?Text\(\s*[^()]*?,\s*"[^"]*"\s*\)')
         bare = [f'{source.relative_to(ROOT)}: {match.group(0)}' for source, text in code.items()
-                if 'BookProof.App' in source.parts for match in role.finditer(text)]
+                if {'BookProof.App', 'BookProof.UI'} & set(source.parts) for match in role.finditer(text)]
         self.assertEqual([], bare, 'Pass the full StudioClasses member to Text and ChromeText')
         everything = ''.join(code.values())
         for group, prefix in (('styled', 'StudioClasses.'), ('markers', 'StudioClasses.Markers.'), ('prefixes', 'StudioClasses.Prefixes.')):

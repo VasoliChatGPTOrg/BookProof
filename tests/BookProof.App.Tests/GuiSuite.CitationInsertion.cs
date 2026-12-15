@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
             var caret = code.CaretOffset;
             var history = studio.Session.HistoryCount;
             var ( cancel, cancelling ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
-            InvokeTextDialogButton( cancel, UiText.Cancel, cancelling );
+            InvokeTextDialogButton( cancel, ControlsText.Cancel, cancelling );
             Check( code.Text == original && code.CaretOffset == caret && studio.Session.HistoryCount == history && !studio.Session.Dirty
                 && studio.Session.Project.Citations.Occurrences.IsEmpty, "Cancelling the citation dialog changed the source, caret, history or library" );
 
@@ -226,7 +226,7 @@ internal sealed partial class GuiSuite
             Check( DialogText( refresh, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( refresh, "CitationRefreshApply" ).IsEnabled &&
                    RefreshChangeTexts( refresh ).Length == 0,
                 "Refresh citations offered to rewrite the citation just added: " + string.Join( " | ", RefreshChangeTexts( refresh ) ) );
-            InvokeTextDialogButton( refresh, UiText.Cancel, closing );
+            InvokeTextDialogButton( refresh, ControlsText.Cancel, closing );
             Check( studio.Session.HistoryCount == history && shown.Text == studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ), "Closing the refresh preview changed the book" );
             studio.CloseTestSession();
         } );

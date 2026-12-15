@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
     /// <summary>The status bar's report of the running operation, with the button that cancels every running operation.</summary>
     private StackPanel WorkStatus()
     {
-        _workCancelControl.Content = UiText.Cancel;
+        _workCancelControl.Content = ControlsText.Cancel;
         AutomationProperties.SetName( _workCancelControl, UiText.CancelRunningWork );
         _workCancelControl.Click += ( _, _ ) => CancelRunningWork();
         _workStatusControl.Children.AddRange( [ Named( "StudioWorkProgress", _workProgressControl ), Named( "StudioWorkLabel", _workLabelControl ), Named( "StudioWorkCancel", _workCancelControl ) ] );

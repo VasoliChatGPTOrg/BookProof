@@ -111,7 +111,8 @@ dotnet_diagnostic.CA1711.severity = none
 
 # Disposal ownership (TD-38): a type that owns disposable fields disposes them, and a local that is created
 # disposable is disposed or handed to an owner. Passing it to a constructor or a registry transfers ownership.
-[src/BookProof.App/**.cs]
+# The shared UI package holds the dialog base that releases a dialog's work on close, so the rules follow it (#677).
+[src/BookProof.{App,UI}/**.cs]
 dotnet_diagnostic.CA1001.severity = warning
 dotnet_diagnostic.CA2000.severity = warning
 dotnet_diagnostic.CA2213.severity = warning

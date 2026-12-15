@@ -197,7 +197,7 @@ public sealed partial class StudioWindow
             text = JoinPosition( text, PdfIndex() );
         }
 
-        var detail = UiText.Format( UiText.BookSourcePositionDetail, SideCaption( side ), location.Path, marker is null
+        var detail = UiText.Format( UiText.BookSourcePositionDetail, UiText.Caption( side ), location.Path, marker is null
             ? UiText.MissingPrintedPageAtPosition : UiText.Format( UiText.PrintedPageAtPosition, marker.Label, marker.Key ) );
         var ( sheet, sheetDetail ) = RenderedSheet( normalized, reading );
         if ( sheet is not null )

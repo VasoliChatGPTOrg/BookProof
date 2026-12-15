@@ -196,9 +196,6 @@
   <data name="CalibratePDFPageAnchor" xml:space="preserve">
     <value>Калибриши сидро PDF стране</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Откажи</value>
-  </data>
   <data name="Center" xml:space="preserve">
     <value>Средина</value>
   </data>
@@ -1155,9 +1152,6 @@
   </data>
   <data name="InvalidDraftTabHelp" xml:space="preserve">
     <value>Неисправан непримењени нацрт. Исправите извор пре примене, чувања или извоза.</value>
-  </data>
-  <data name="InvalidLayoutMetric" xml:space="preserve">
-    <value>Ресурс распореда мора бити коначан позитиван број: {0}</value>
   </data>
   <data name="InvalidSource" xml:space="preserve">
     <value>Неисправан извор</value>

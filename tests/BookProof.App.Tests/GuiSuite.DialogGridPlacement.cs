@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
                 $"The review rows overlap: dry run {dryRun}, decisions {accept}, changes {changes}, compare {before}" );
             Check( Math.Abs( before.Y - after.Y ) < .5 && after.X > before.X + Find<Control>( dialog, "TransformCompareBefore" ).Bounds.Width / 2,
                 $"The compare panes are not side by side: before {before}, after {after}" );
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
 
             var ( palette, row ) = ShowPaletteRow( studio, new CommandMatch( "save", "Save", "File", "Ctrl+S", null ) );
             var columns = row.Children.Select( Grid.GetColumn ).ToArray();

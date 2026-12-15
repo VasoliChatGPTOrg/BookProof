@@ -23,7 +23,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
         var apply = Choice( "StudioConfirmReplacement", UiText.ApplyToDrafts, true );
         apply.IsDefault = true;
         apply.Classes.Add( StudioClasses.Primary );
-        var cancel = Choice( "StudioCancelReplacement", UiText.Cancel, false );
+        var cancel = Choice( "StudioCancelReplacement", ControlsText.Cancel, false );
         cancel.IsCancel = true;
         var summary = new TextBlock
         {

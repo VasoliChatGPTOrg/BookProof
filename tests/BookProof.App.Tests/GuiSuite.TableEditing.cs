@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
         {
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
             var ( cancelled, pending ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );
-            InvokeTextDialogButton( cancelled, UiText.Cancel, pending );
+            InvokeTextDialogButton( cancelled, ControlsText.Cancel, pending );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
 
             var ( dialog, command ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );

@@ -156,7 +156,7 @@ internal sealed partial class GuiSuite
         var invalid = other.Draft;
         var history = studio.Session.HistoryCount;
         var ( cancelled, preview ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
-        InvokeTextDialogButton( cancelled, UiText.Cancel, preview );
+        InvokeTextDialogButton( cancelled, ControlsText.Cancel, preview );
         Check( first.Draft == edited && studio.Session.HistoryCount == history && other.CaptureEditState() == untouched );
 
         var ( dialog, command ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );

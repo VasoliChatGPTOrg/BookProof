@@ -121,7 +121,7 @@ internal sealed partial class GuiSuite
         Check( finding.Suggestion?.After == replacement && finding.Range.Length == original.Length );
         Check( finding.Range.Offset == source.IndexOf( marker, StringComparison.Ordinal ) );
         Check( dialog.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( unsupported, StringComparison.Ordinal ) == true ) );
-        InvokeTextDialogButton( dialog, UiText.Cancel, command );
+        InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
         Execute( studio, "view-design", "proof-filter-" + commandName, "proof-issue-next" );
         var design = studio.State.ViewFor( BookSide.Revision, "book.xhtml" ).Selection;
         Check( studio.State.Editor == EditorView.Design && design?.Anchor.SourceOffset == finding.Range.Offset );

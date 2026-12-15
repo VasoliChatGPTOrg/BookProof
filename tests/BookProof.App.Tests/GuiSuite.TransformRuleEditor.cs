@@ -1,3 +1,4 @@
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -93,7 +94,7 @@ internal sealed partial class GuiSuite
             ClickNamed( dialog, "TransformRuleRemove" );
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Crtice", "2. Navodnici" ] ) && rules.SelectedIndex == 1, "Remove did not take out the selected rule" );
 
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( ReviewLeftUnchanged( studio, baseline ) && studio.TransformRules.Rules.IsEmpty,
                 "Cancel kept a rule or changed a book, a draft, the dirty state or the history" );
         } );
@@ -208,7 +209,7 @@ internal sealed partial class GuiSuite
             Check( status.Text == Refused( CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) ) && !apply.IsEnabled && buffer.Draft == broken && buffer.Error is not null,
                 "An invalid draft did not refuse the dry run, or was changed: " + status.Text );
 
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && buffer.Draft == broken && studio.TransformRules.Rules.IsEmpty,
                 "A refused dry run or Cancel changed the book, the draft or the history" );
             return;
@@ -349,7 +350,7 @@ internal sealed partial class GuiSuite
     /// <summary>Cancels a review and checks that both books, the drafts, the dirty state and the history are as they were before it opened.</summary>
     private static void CheckReviewCanceled( StudioWindow studio, Window dialog, Task command, ReviewBaseline baseline )
     {
-        InvokeTextDialogButton( dialog, UiText.Cancel, command );
+        InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
         Check( ReviewLeftUnchanged( studio, baseline ), "Cancel changed a book, a draft, the dirty state or the history" );
     }
 

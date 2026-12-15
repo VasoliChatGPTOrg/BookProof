@@ -50,7 +50,7 @@ internal sealed partial class GuiSuite
             DialogText( dialog, "CitationRefreshKept" ) == ( expected.Kept.IsEmpty ? ReferenceUiText.RefreshCitationsNothingKept
                 : string.Join( Environment.NewLine, expected.Kept.Select( entry => "• " + CitationRefreshDialog.KeptText( entry ) ) ) ),
             "The refresh preview did not list the planned changes and what it keeps: " + string.Join( " | ", RefreshChangeTexts( dialog ) ) );
-        InvokeTextDialogButton( dialog, expected.Changes.IsEmpty ? UiText.Cancel : ReferenceUiText.RefreshCitationsApply, closing );
+        InvokeTextDialogButton( dialog, expected.Changes.IsEmpty ? ControlsText.Cancel : ReferenceUiText.RefreshCitationsApply, closing );
         return expected;
     }
 

@@ -1,3 +1,4 @@
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -51,7 +52,7 @@ internal sealed partial class GuiSuite
             ( dialog, command ) = OpenTextDialog<HtmlRulesDialog>( studio, "print-html-rules" );
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Citati" ] ) && Find<TextBox>( dialog, "HtmlRuleOperation" ).Text == "rename to blockquote", "The editor did not start from the kept rules" );
             Find<TextBox>( dialog, "HtmlRuleSelector" ).Text = "h1";
-            InvokeTextDialogButton( dialog, UiText.Cancel, command );
+            InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( Preserved( studio.Session.Project.After!, revision ) && studio.HtmlTransformRules.Rules.Single().Selector == "p", "Cancel kept an edited rule or changed the book" );
         } );
     }

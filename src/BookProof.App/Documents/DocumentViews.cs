@@ -307,7 +307,7 @@ internal sealed record BookPaneHeader( Border Heading, TextBlock BookName, TextB
         Heading.Classes.Set( StudioClasses.ActiveSource, active );
         Heading.Classes.Set( StudioClasses.ReadOnly, readOnly );
         Heading.Tag = new DocumentLocation( side, path );
-        Describe( Heading, UiText.Format( UiText.BookSourceIdentity, SideCaption( side ), book.Name, path, role ) );
+        Describe( Heading, UiText.Format( UiText.BookSourceIdentity, UiText.Caption( side ), book.Name, path, role ) );
         var help = ( active ? UiText.ActiveSourceHelpPrefix : "" ) +
             ( buffer?.Modified == true ? buffer.Error is not null ? UiText.InvalidDraftHelpPrefix : UiText.DraftHelpPrefix : "" ) +
             ( readOnly ? UiText.ReadOnlySourceHeaderHelp : UiText.WritableSourceHeaderHelp );

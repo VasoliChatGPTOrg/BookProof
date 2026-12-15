@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;

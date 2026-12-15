@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
             var linked = studio.Session.Project.Citations;
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var ( cancel, cancelling ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
-            InvokeTextDialogButton( cancel, UiText.Cancel, cancelling );
+            InvokeTextDialogButton( cancel, ControlsText.Cancel, cancelling );
             Check( ReferenceEquals( studio.Session.Project.Citations, linked ), "Cancelling the unlink changed the links" );
 
             var ( dialog, unlinking ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );

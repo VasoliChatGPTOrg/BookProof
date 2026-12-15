@@ -1,14 +1,14 @@
-namespace Vipl.BookProof.App.Diagnostics;
+namespace Vipl.BookProof.UI.Diagnostics;
 
 /// <summary>
 /// Starts asynchronous work from an event whose delegate returns void. It is the only place that leaves a task
 /// unawaited: the task is observed, and a failure after its first await reaches the owner's failure report instead
 /// of the dispatcher, which would treat it as fatal.
 /// </summary>
-internal sealed class EventWork( Action<Exception> report )
+public sealed class EventWork( Action<Exception> report )
 {
     /// <summary>Runs <paramref name="work"/> synchronously up to its first await, as an async handler would.</summary>
-    internal void Start( Func<Task> work ) => _ = ObserveAsync( work );
+    public void Start( Func<Task> work ) => _ = ObserveAsync( work );
 
     private async Task ObserveAsync( Func<Task> work )
     {

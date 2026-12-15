@@ -173,7 +173,7 @@ public sealed partial class StudioWindow
                 Child = blocks
             }
         };
-        AutomationProperties.SetName( view, UiText.Format( UiText.SecondViewIdentity, SideCaption( buffer.Side ), buffer.Path ) );
+        AutomationProperties.SetName( view, UiText.Format( UiText.SecondViewIdentity, UiText.Caption( buffer.Side ), buffer.Path ) );
         var model = new OwnedDesignModel();
         var pending = false;
         LayOutBlocks();
@@ -260,7 +260,7 @@ public sealed partial class StudioWindow
         ApplyCodeGuides( view );
         view.Document.UndoStack.SizeLimit = 0;
         AttachDraftHistory( view, buffer, EditorView.Code );
-        var name = UiText.Format( UiText.SecondViewIdentity, SideCaption( buffer.Side ), buffer.Path );
+        var name = UiText.Format( UiText.SecondViewIdentity, UiText.Caption( buffer.Side ), buffer.Path );
         AutomationProperties.SetName( view, name );
         AutomationProperties.SetName( view.TextArea, name );
         view.TextChanged += ( _, _ ) =>

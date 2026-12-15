@@ -12,7 +12,7 @@ internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, 
 
     public override string ToString() => UiText.Format( UiText.SourceFindingIdentity,
         Diagnostic.Severity == SourceDiagnosticSeverity.Error ? UiText.AccessibilityError : UiText.AccessibilityWarning,
-        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, SideCaption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
+        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? UiText.Draft : UiText.CommittedSource, UiText.Caption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
 }
 
 public sealed partial class StudioWindow

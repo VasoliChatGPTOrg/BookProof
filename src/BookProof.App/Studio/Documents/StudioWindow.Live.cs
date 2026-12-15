@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
 
         SetWorkMode( State.Mode );
         await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, SideCaption( side ) );
+        GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, UiText.Caption( side ) );
     }
 
     // Session: kept, the replacement shows its workspace through RefreshAfterStructureChangeAsync on this slot, which supersedes an earlier refresh or validation.
@@ -389,7 +389,7 @@ public sealed partial class StudioWindow
 
     private static void DescribeCodeEditor( NativeCodeEditor source, SourceBuffer buffer )
     {
-        var sourceName = UiText.Format( UiText.SourceEditorIdentity, SideCaption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
+        var sourceName = UiText.Format( UiText.SourceEditorIdentity, UiText.Caption( buffer.Side ), buffer.Path, buffer.ReadOnly ? UiText.ReadOnly : UiText.EditableDraft );
         AutomationProperties.SetName( source, sourceName );
         AutomationProperties.SetName( source.TextArea, sourceName );
         AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? UiText.ReadOnlyCodeHelpPrefix : "" ) + UiText.ResourceEditingHelp );

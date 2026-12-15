@@ -12,8 +12,8 @@ public sealed partial class StudioWindow
 
     private static string DescribeNotice( SyncNotice notice ) => notice switch
     {
-        SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( BookSide.Original ) ),
-        SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, SideCaption( BookSide.Revision ) ),
+        SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
+        SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
         SyncNotice.PdfTextUnmatched => UiText.SyncPdfTextUnmatched,
         SyncNotice.NoPdfMarker => UiText.SyncNoPdfMarker,
         SyncNotice.NeedsPdfCalibration => UiText.SyncNeedsPdfCalibration,
@@ -530,7 +530,7 @@ public sealed partial class StudioWindow
                     var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
                     if ( buffer.Error is not null && targetView.Editor is EditorView.Code or EditorView.Split )
                     {
-                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, SideCaption( target.Location.Side ) ) );
+                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, UiText.Caption( target.Location.Side ) ) );
                         continue;
                     }
                     if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading, operation ) is { } motion )
@@ -540,7 +540,7 @@ public sealed partial class StudioWindow
 
                     if ( target.Approximate )
                     {
-                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, SideCaption( target.Location.Side ) ) );
+                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, UiText.Caption( target.Location.Side ) ) );
                     }
                 }
                 UpdateLayout();

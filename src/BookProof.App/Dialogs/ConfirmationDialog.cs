@@ -17,7 +17,7 @@ internal sealed class ConfirmationDialog : StudioDialog
         Title = title;
         SizeToContent = fixedHeight ? SizeToContent.Manual : SizeToContent.Height;
         Classes.Add( style );
-        var cancel = ChoiceButton( ( UiText.Cancel, ConfirmationChoice.Cancel ) );
+        var cancel = ChoiceButton( ( ControlsText.Cancel, ConfirmationChoice.Cancel ) );
         cancel.IsCancel = true;
         // The shell's order: an alternative first, then Cancel, then the action the prompt is about.
         Button[] choices = secondary is { } alternative ? [ ChoiceButton( alternative ), cancel, ChoiceButton( primary ) ] : [ cancel, ChoiceButton( primary ) ];
