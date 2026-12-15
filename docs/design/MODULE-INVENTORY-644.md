@@ -2585,6 +2585,9 @@ with Findings. The owner decides (open question 1).
 7. **Preparation.** Should OCR heuristics and normalization belong to
    Automation (proposed) while their ribbon tab stays in the Print workspace as
    a contribution?
+   *Runner default, 2026-12-15, not confirmed by the owner:* the domain is the
+   headless `BookProof.Preparation` package, because Print runs it and must
+   not reference a user interface; see "Preparation domain move (#649)".
 8. **CI history.** Should baseline runs 855, 856 and 858 be kept, or their
    numbers recorded in #644, before the cleanup workflow deletes them?
 
@@ -3206,6 +3209,68 @@ suite. `tests/ci/test_localization.py` reads every catalog the host
 resolves a named key in for the proofing command titles, and
 `tests/ci/test_module_build.py` expects Automation and Proofing to
 consume the accessor generator and the shared UI package.
+
+### Preparation domain move (#649)
+
+The preparation domain left Core for a package of its own,
+`BookProof.Preparation` (`BookProof.Module.Preparation`, 56 files, 7.1k
+lines, namespace `Vipl.BookProof.Preparation`). It is headless: it
+references Core and the catalog generator, no user interface. It holds
+the ordered text, CSS and HTML rules with their files, pipelines and
+previews (`Transforms`, `Styles`, `Elements`), the OCR heuristics and
+their rules (`Heuristics`), text normalization and the reviewed
+preparations (`Review`), structure detection and its review
+(`Structure`) and the automation plan with its file and pipeline
+(`Automation`). `InlineStyle` stays in Core (`Source/Styles`), because
+the print, the review and the rendering code of Core read it too.
+
+Why a package of its own and not Automation: the print engine runs
+structure detection, the heuristics, normalization and the rule
+pipelines while it prepares its output, and it must not reference a
+package with a user interface. Automation, Print and both hosts consume
+the one headless package; the functional area *Automation and
+preparation* lists both packages. This is the runner's default for open
+question 7 and for the Preparation part of question 3; the owner has
+not confirmed it, and a rename or a merge into another package stays a
+mechanical change.
+
+Session seam. The six `EditingSession` partials of the domain are
+extension members over two public members of the session now:
+`PreviewRevisionAsync` (a dry run over a private copy of the Revision
+with its valid drafts) and the `ApplySourceTransformationsAsync`
+overload that validates the staged Revision before writing and may edit
+the written book within the same undoable step (the OCR heuristics give
+an accepted entity indent its direct formatting there). A reviewed
+preparation is applied by its preview (`PreparationPreview.ApplyAsync`),
+which replaces the generic session member. Eight Core types
+and 38 members that the pipelines read became public; none changed
+behavior.
+
+Saved rules files. `WorkspaceState` still carries the text, CSS and HTML
+rules files and the automation plan, as text Core does not read.
+`WorkspaceState.Restore` no longer rereads them, because their codecs
+left Core; `SavedRuleFiles.Restore` in the package does, and the
+application's project reader (`WorkspaceFiles.ReadProjectAsync`) calls
+it for every project it opens. The requirement of #585 and #598 (a file
+that is no longer readable is dropped rather than failing to open the
+project) holds at that point instead of inside Core.
+
+Text. 106 messages that only this domain raises moved from Core's
+`ErrorText` to the new `PreparationText`
+(`BookProof.Preparation/Localization`), with their Serbian texts.
+
+Tests. Ten files of the Core suite (3.1k lines, 87 checks) are
+`tests/BookProof.Preparation.Tests` now, with their assertions and
+provenance. The fixtures both suites use (sources, a Revision session, a
+draft edit, archive comparison, refusal and cancellation readers) have
+one owner in `tests/BookProof.TestFixtures`. Two assertions of the Core
+print inspector check that read `OcrHeuristicOptions` moved to the
+heuristics switch check of the new suite.
+
+Still in the application: the four preparation dialogs
+(`Dialogs/Preparation`, 0.4k lines). Seventeen of their field labels are
+print setting labels that the print settings compose by key, so their
+move depends on where those labels live.
 
 ## 12. What could not be assessed
 

@@ -2,7 +2,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private const string NoteNamespace = "http://www.idpf.org/2007/ops";
     private const string ExistingNote = "<p id='paragraph'>Text <a id='ref' epub:type='noteref' href='#note'>[<em id='label'>1</em>]</a> continues.</p>" +
         "<!-- exact boundary --><aside id='note' epub:type='footnote' class='author'><p id='note-text'>Old <em id='word'>word</em></p><a id='back' epub:type='backlink' href='#ref'>back</a></aside>";
 
@@ -223,8 +222,6 @@ internal sealed partial class CoreSuite
         }
         return session;
     }
-
-    private static string NoteSource( string body ) => XhtmlSource( body ).Replace( "<html ", "<html xmlns:epub='" + NoteNamespace + "' ", StringComparison.Ordinal );
 
     private static IEnumerable<XElement> NoteElements( XDocument document, string type ) => document.Descendants().Where( element =>
         ( string? ) element.Attribute( XName.Get( "type", NoteNamespace ) ) == type );

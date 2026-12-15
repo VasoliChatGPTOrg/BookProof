@@ -84,7 +84,7 @@ public static class DirectFormatting
         return linked;
     }
 
-    internal static async Task ParagraphsAsync( Book book, string path, ImmutableArray<int> indices,
+    public static async Task ParagraphsAsync( Book book, string path, ImmutableArray<int> indices,
         IReadOnlyDictionary<string, string> properties, ValidationProfile profile, CancellationToken ct )
     {
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );

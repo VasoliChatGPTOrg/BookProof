@@ -47,6 +47,10 @@ through `ILocalizedModule`. Thirteen captions that dialogs of several modules sh
 `ControlsText.Format` fills a template in the current culture for every module; a module catalog has no formatter of
 its own.
 
+The preparation domain owns `PreparationText` (src/BookProof.Preparation/Localization): the 106 messages that only its
+rules, rule files, heuristics, structure detection and automation plans raise. They moved from `ErrorText` with the
+domain (#649); the package is headless, so the catalog is public and has no module class of its own.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

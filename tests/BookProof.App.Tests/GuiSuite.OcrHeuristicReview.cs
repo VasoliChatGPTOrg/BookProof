@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
             changes.SelectedIndex = 3;
             var note = Find<TextBlock>( dialog, "TransformCompareNote" ).Text ?? "";
             Check( note.StartsWith( UiText.Format( UiText.PreparationCompareChange, 4, HeuristicKind( HeuristicRule.Headings ), "second.xhtml", AutomationText.TransformChangeStateAccepted, "" ), StringComparison.Ordinal )
-                && note.Contains( UiText.Format( UiText.HeuristicEvidenceFor, CoreErrorText.HeuristicEvidenceCapitals ), StringComparison.Ordinal )
+                && note.Contains( UiText.Format( UiText.HeuristicEvidenceFor, PreparationText.HeuristicEvidenceCapitals ), StringComparison.Ordinal )
                 && CompareMarked( dialog, "TransformCompareBefore" ) == "<p>CHAPTER 3</p>" && CompareMarked( dialog, "TransformCompareAfter" ) == "<h1>CHAPTER 3</h1>",
                 "The heading was not compared in its source with its evidence: " + note );
             changes.SelectedIndex = 2;
@@ -93,7 +93,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "HeuristicSceneReplacement" ).Text = new string( '*', OcrHeuristicOptions.MaximumSceneReplacementLength + 1 );
             RunTransformDryRun( dialog );
             CheckRefusalCorrected( dialog,
-                CoreErrorText.Format( CoreErrorText.HeuristicSceneReplacementInvalid, OcrHeuristicOptions.MaximumSceneReplacementLength ),
+                CoreErrorText.Format( PreparationText.HeuristicSceneReplacementInvalid, OcrHeuristicOptions.MaximumSceneReplacementLength ),
                 Find<TextBox>( dialog, "HeuristicSceneReplacement" ),
                 "",
                 3 );

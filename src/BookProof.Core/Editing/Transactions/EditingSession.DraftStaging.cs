@@ -40,6 +40,23 @@ public sealed partial class EditingSession
     }
 
     /// <summary>
+    /// Runs a dry run over a private copy of the Revision as it stands with its valid drafts, off the caller's context. The
+    /// Revision, its drafts and the history are left as they were; a feature outside Core previews its edit with it.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">No Revision is open, or a draft is invalid or conflicts with its source.</exception>
+    public async Task<TPreview> PreviewRevisionAsync<TPreview>( Func<Book, TPreview> run, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( run );
+        var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var drafts = CaptureRevisionDrafts( book );
+        var snapshot = BookSnapshot.Capture( book, ct );
+        var profile = Project.Profile;
+        var preview = await Task.Run( async () => run( await StageRevisionDraftsAsync( snapshot, drafts, profile, ct ).ConfigureAwait( false ) ), ct );
+        ct.ThrowIfCancellationRequested();
+        return preview;
+    }
+
+    /// <summary>
     /// The revision with the given text sources replaced, staged on a copy without the edit-conformance policy, which
     /// governs what may be saved, not what may be read; the committed book when there is nothing to replace. Nothing
     /// is committed.

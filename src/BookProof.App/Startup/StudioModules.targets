@@ -1,5 +1,7 @@
 <Project>
   <ItemGroup>
+    <!-- The headless preparation domain: both hosts read its rules, previews and saved files; its dialogs come with Automation. -->
+    <BookProofModuleReference Include="BookProof.Module.Preparation" ProjectPath="../BookProof.Preparation/BookProof.Preparation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.App.Shell.Ribbon.RibbonModule" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Automation" StudioModule="Vipl.BookProof.Automation.AutomationModule" ProjectPath="../BookProof.Automation/BookProof.Automation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Navigation" StudioModule="Vipl.BookProof.Navigation.NavigationModule" ProjectPath="../BookProof.Navigation/BookProof.Navigation.csproj" />

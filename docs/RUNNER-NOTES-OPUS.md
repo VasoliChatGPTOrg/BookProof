@@ -463,7 +463,37 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
   fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
   owns a catalog or a layout yet.
-- **Transform, proofing and typography dialogs to their modules (SHA_B2, #649, owner direction of 2026-12-15).**
+- **Preparation domain to its own headless package (SHA_B3, #649, owner direction of 2026-12-15).** 56 files
+  (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
+  normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core
+  suite files (3.1k lines, 87 checks) are `tests/BookProof.Preparation.Tests`; 106 messages moved from `ErrorText` to
+  the new `PreparationText`. The inventory section "Preparation domain move" has the detail.
+  - *Decision taken without the owner (to confirm).* A package of its own instead of Automation, because Print runs
+    the domain and must not reference a user interface. Announced to the owner as the default; no answer yet.
+  - *Core seam.* `EditingSession.PreviewRevisionAsync` and an `ApplySourceTransformationsAsync` overload with input
+    validation and an after-write step are public; 8 Core types and 38 members the pipelines read became public.
+  - *Behavior moved, not changed (#585, #598).* `WorkspaceState.Restore` no longer rereads the saved rules files and
+    the automation plan; `SavedRuleFiles.Restore` does, called by `WorkspaceFiles.ReadProjectAsync`. A damaged file
+    is still dropped when a project opens. `ReviewProject.SaveAsync` no longer rereads them either; the setters only
+    ever store serialized rule sets.
+  - *Test changes (traceability).* "A project's workspace state keeps its rules files…" (#585, #598) reads the
+    state as the host does (`WorkspaceState.Restore`, then `SavedRuleFiles.Restore`) with its original assertions.
+    New GUI check "Reading a project drops a saved rules file that can no longer be read…" protects the host call.
+    The Core print inspector check "Switching on one paragraph spacing mode…" (#443, #448) keeps its status
+    assertions; its two `OcrHeuristicOptions` assertions moved to "OCR heuristics are off by default…" in the new
+    suite. `test_automation_session_is_independent…` (#648, #667) expects both packages in the functional area and
+    Preparation among Automation's dependencies; `test_the_print_project_references_only_core…` (#522, #663) expects
+    Preparation beside Core. `CoreSuite.SerbianCatalogs` (#521) lists the new catalog. Shared fixtures moved to
+    `BookFixtureSuite.Sessions.cs` unchanged. Ten calls read `preview.ApplyAsync( session, accepted )` instead of
+    `session.ApplyPreparationAsync( preview, accepted )`: InspectCode reported a false `CS8714` on the generic member of
+    an extension block and asks for a block instead of a classic extension, so the preview applies itself.
+  - *Not done.* The four preparation dialogs stay in the application: 17 of their labels are print setting labels
+    composed by key, which belongs to the Print decision that is still open.
+  - *Checks.* CHECKS_B3
+- **Distribution after this step:** App 46.3k and Core 36.1k hold 66.3 % of 124.4k source lines (72.0 % before).
+  References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k.
+  `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (69.9 % before).
+- **Transform, proofing and typography dialogs to their modules (2e66d56c, #649, owner direction of 2026-12-15).**
   Thirty dialog files (2.3k lines) left the application: 8 to `BookProof.Automation/Dialogs`, 17 to
   `BookProof.Proofing/Dialogs`, 4 to `BookProof.Formatting/Dialogs/Typography`, and the finding list base to the
   shared UI package. Automation and Proofing own a catalog now (`AutomationText` 114 entries, `ProofingText` 74) and

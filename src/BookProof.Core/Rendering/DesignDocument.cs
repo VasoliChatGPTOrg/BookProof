@@ -21,7 +21,7 @@ public sealed partial class DesignDocument : IDisposable
 
     internal bool HasUnresolvedStylesheets { get; }
 
-    internal bool IsInjectedStylesheet( IElement element ) => _injectedStylesheets.Contains( element );
+    public bool IsInjectedStylesheet( IElement element ) => _injectedStylesheets.Contains( element );
 
     public DesignDocument( string source, Book? book = null, string? path = null )
         : this( source, path, book?.Resources.Snapshot() )

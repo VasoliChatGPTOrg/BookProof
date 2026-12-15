@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
             var ( dialog, command ) = OpenFromPreparationRibbon<CssRulesDialog>( studio, "print-css-rules" );
             CheckNewElementRule( dialog, "Pasusi", "CssRuleSelector" );
             Find<TextBox>( dialog, "CssRuleSelector" ).Text = "p";
-            EnterRuleField( dialog, "CssRuleOperations", "text-align", CoreErrorText.Format( CoreErrorText.CssRuleOperationNotValid, "Pasusi", "text-align" ), "An unreadable operation was not named" );
+            EnterRuleField( dialog, "CssRuleOperations", "text-align", CoreErrorText.Format( PreparationText.CssRuleOperationNotValid, "Pasusi", "text-align" ), "An unreadable operation was not named" );
             EnterRuleField( dialog, "CssRuleOperations", "text-align: right; text-indent: 0", "", "A complete rule was named as one that cannot run" );
 
             RunTransformDryRun( dialog );

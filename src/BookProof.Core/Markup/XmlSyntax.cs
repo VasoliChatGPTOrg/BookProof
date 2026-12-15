@@ -30,7 +30,7 @@ public static partial class XmlSyntax
         .Replace( "'", "&apos;", StringComparison.Ordinal );
 
     /// <summary>A value as it stands between quotes of the given kind: only what would end the value or start markup is escaped.</summary>
-    internal static string EscapeQuoted( string value, char quote ) => value
+    public static string EscapeQuoted( string value, char quote ) => value
         .Replace( "&", "&amp;", StringComparison.Ordinal )
         .Replace( "<", "&lt;", StringComparison.Ordinal )
         .Replace( quote.ToString(), quote == '"' ? "&quot;" : "&apos;", StringComparison.Ordinal );

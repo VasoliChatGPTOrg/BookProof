@@ -395,7 +395,11 @@ class ModuleBuildTests(unittest.TestCase):
         # rebuild the layout, Print or the document engine, even when the workspace is omitted.
         # #649 with the owner direction of 2026-12-15 under #644: Automation owns its dialogs and their text, so it
         # consumes the accessor generator and the shared UI package as well.
-        self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True)
+        # #649 with the same direction (a module owns its whole domain, and a specialized module ranks before a core one): the
+        # rules, heuristics and plans that Automation runs left Core for the headless Preparation package, so the functional
+        # area lists both packages and Automation consumes that domain. Preparation is neither a layout nor the editor.
+        self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True,
+                                   domain=('BookProof.Module.Preparation',))
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
@@ -449,12 +453,12 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
         self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing')
 
-    def check_session_package(self, module, participant, function, owns_catalog=False, owns_dialogs=False):
+    def check_session_package(self, module, participant, function, owns_catalog=False, owns_dialogs=False, domain=()):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         owner = f'BookProof.Module.{module}'
         # #646 and #667. Exercise the entire two-package Compare boundary on both isolation tests.
-        expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review'] if function == 'Compare / OCR proofing' else [owner]
+        expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review'] if function == 'Compare / OCR proofing' else [owner, *domain]
         self.assertIn(owner, expected)
         self.assertEqual(expected, registry['functional_owners'][function])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
@@ -464,7 +468,7 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         generators = ['BookProof.Module.Generators'] if owns_catalog else []
         shared_ui = ['BookProof.Module.UI'] if owns_dialogs else []
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', *generators, *shared_ui], before[owner]['dependencies'])
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', *domain, *generators, *shared_ui], before[owner]['dependencies'])
         self.assertEqual([f'tests/BookProof.{module}.Tests/BookProof.{module}.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
         for path in (f'src/BookProof.{module}/{participant}.cs', f'src/BookProof.{module}/{module}Module.cs',

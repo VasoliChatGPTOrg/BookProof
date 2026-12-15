@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Preparation.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
 
@@ -194,7 +195,7 @@ internal sealed partial class CoreSuite
                 var firstName = ErrorText.Format( PrintText.PrintPreparationRuleName, 1 );
                 string[] expected =
                 [
-                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, firstName ) ),
+                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( PreparationText.HtmlRuleOperationNotValid, firstName ) ),
                     ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 2, PrintText.PrintPreparationCssRuleNeedsInlineStyles ),
                     ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 3, PrintText.PrintPreparationRegexNeedsTextRule ),
                     ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 4, PrintText.PrintPreparationRegexNeedsTextRule )

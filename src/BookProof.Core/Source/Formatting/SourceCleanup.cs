@@ -19,7 +19,7 @@ public sealed record SourceCleanupPreview( string Before, string After, IReadOnl
     public ImmutableArray<SourceCleanupChange> Unchanged { get; init; } = [];
 
     /// <summary>Applies edits to an XHTML source and refuses a result that is not well-formed XHTML.</summary>
-    internal static SourceCleanupPreview Apply( string source, IEnumerable<SourceCleanupChange> edits, CancellationToken cancellationToken = default )
+    public static SourceCleanupPreview Apply( string source, IEnumerable<SourceCleanupChange> edits, CancellationToken cancellationToken = default )
     {
         var changes = edits.OrderBy( edit => edit.Start ).ToImmutableArray();
         var updated = SourceText.ApplyEdits( source, changes.Select( edit => ( edit.Start, edit.Length, edit.After ) ), cancellationToken );

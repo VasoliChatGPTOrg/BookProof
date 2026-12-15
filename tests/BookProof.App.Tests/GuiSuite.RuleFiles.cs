@@ -39,7 +39,7 @@ internal sealed partial class GuiSuite
         ClickNamed( css, "TransformRuleImport" );
         Pump( () => ViewOf<CssRulesDialog>( css ).FileTask );
         Check( Find<TextBlock>( css, "TransformRuleFileStatus" ).Text
-               == UiText.Format( AutomationText.TransformRulesNotImported, CoreErrorText.Format( CoreErrorText.UnsupportedTransformRuleKind, "text" ) )
+               == UiText.Format( AutomationText.TransformRulesNotImported, CoreErrorText.Format( PreparationText.UnsupportedTransformRuleKind, "text" ) )
                && RuleRows( css ).SequenceEqual( cssRules ),
             "The CSS editor took a text rules file or did not say why it refused it: " + Find<TextBlock>( css, "TransformRuleFileStatus" ).Text );
         InvokeTextDialogButton( css, ControlsText.Cancel, cssClosing );

@@ -17,7 +17,7 @@ public static class CssRules
     private const string BeforePseudoElement = "::before";
     private const string AfterPseudoElement = "::after";
 
-    internal static bool GeneratesContent( string selector ) => selector.Contains( BeforePseudoElement, StringComparison.Ordinal ) || selector.Contains( AfterPseudoElement, StringComparison.Ordinal );
+    public static bool GeneratesContent( string selector ) => selector.Contains( BeforePseudoElement, StringComparison.Ordinal ) || selector.Contains( AfterPseudoElement, StringComparison.Ordinal );
 
     internal static bool HidesContent( ICssStyleDeclaration? style )
         => CssProperties.HidesContent( style?.GetPropertyValue( CssProperties.Display ), style?.GetPropertyValue( CssProperties.Visibility ) );

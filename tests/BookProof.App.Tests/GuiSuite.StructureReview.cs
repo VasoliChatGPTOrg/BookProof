@@ -74,11 +74,11 @@ internal sealed partial class GuiSuite
             var ( baseline, dialog, command ) = OpenReview<StructureDetectionDialog>( studio, "print-page-break-rules" );
             Find<TextBox>( dialog, "StructureChapterXpath" ).Text = "//h1[";
             RunTransformDryRun( dialog );
-            CheckRefusalCorrected( dialog, CoreErrorText.Format( CoreErrorText.XPathExpressionNotValid, "//h1[" ), Find<TextBox>( dialog, "StructureChapterXpath" ), "//h1", 5 );
+            CheckRefusalCorrected( dialog, CoreErrorText.Format( PreparationText.XPathExpressionNotValid, "//h1[" ), Find<TextBox>( dialog, "StructureChapterXpath" ), "//h1", 5 );
             Find<TextBox>( dialog, "StructureLevelXpath3" ).Text = "//span";
             RunTransformDryRun( dialog );
             CheckRefusalCorrected( dialog,
-                CoreErrorText.Format( CoreErrorText.XPathMatchLimitReached, "//span", StructureDetection.MaximumMatchesPerDocument, StructureDetection.MaximumMatches ),
+                CoreErrorText.Format( PreparationText.XPathMatchLimitReached, "//span", StructureDetection.MaximumMatchesPerDocument, StructureDetection.MaximumMatches ),
                 Find<TextBox>( dialog, "StructureLevelXpath3" ),
                 "//h3",
                 5 );

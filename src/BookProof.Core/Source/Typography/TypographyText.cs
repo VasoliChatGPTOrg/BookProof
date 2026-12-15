@@ -6,7 +6,7 @@ using System.Xml;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Author-text groups with one source range per decoded UTF-16 character; inline markup counts nothing.</summary>
-internal sealed partial record TypographyText( string Text, ImmutableArray<SourceTextRange> Origins, string Language )
+public sealed partial record TypographyText( string Text, ImmutableArray<SourceTextRange> Origins, string Language )
 {
     /// <summary>Sentence punctuation and closing marks that may follow an address without belonging to it.</summary>
     private const string AddressTrailingPunctuation = ".,;:!?)]}'\"»“”’‘…";
@@ -30,7 +30,7 @@ internal sealed partial record TypographyText( string Text, ImmutableArray<Sourc
     }
 
     /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
-    internal static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
+    public static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
     {
         for ( var offset = start; offset < end; )
         {
@@ -87,7 +87,7 @@ internal sealed partial record TypographyText( string Text, ImmutableArray<Sourc
         return Read( source, start, end, "", ct );
     }
 
-    internal static IReadOnlyList<TypographyText> Read( string source, int start, int end, string language, CancellationToken ct )
+    public static IReadOnlyList<TypographyText> Read( string source, int start, int end, string language, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
         var groups = new List<Group>();
@@ -201,7 +201,7 @@ internal sealed partial record TypographyText( string Text, ImmutableArray<Sourc
         return graphemes;
     }
 
-    internal ImmutableArray<SourceTextRange> Ranges( int start, int length )
+    public ImmutableArray<SourceTextRange> Ranges( int start, int length )
     {
         var result = ImmutableArray.CreateBuilder<SourceTextRange>();
         foreach ( var range in Origins.Skip( start ).Take( length ).Distinct() )

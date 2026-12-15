@@ -2,8 +2,9 @@ using System.Collections.Immutable;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preparation;
+using Vipl.BookProof.Preparation.Localization;
 
 namespace Vipl.BookProof.Automation.Tests;
 
@@ -46,7 +47,7 @@ internal sealed partial class AutomationSuite
             var index = bytes.AsSpan().IndexOf( "colour"u8 );
             Check( index >= 0 );
             var refused = await editor.ImportPlanAsync( PickPlan, ( _, _ ) => Task.FromResult( bytes.SetItem( index, 0xff ) ) );
-            Check( refused?.Refusal == ErrorText.TheAutomationPlanFileCannotBeRead );
+            Check( refused?.Refusal == PreparationText.TheAutomationPlanFileCannotBeRead );
             Check( session.Workspace.AutomationPlan == text && session.ChangeVersion == version && !session.Dirty );
         } );
 

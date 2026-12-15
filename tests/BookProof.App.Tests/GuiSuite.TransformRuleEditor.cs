@@ -37,6 +37,26 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // Issues #585 and #598 ("drops a file that is no longer readable rather than failing to open the project"): Core carries a
+        // project's saved rules files as text since the rules left it (#649), so the application's project reader is where their
+        // owner rereads them. A damaged file is dropped there and a readable one is kept, before any editor parses either.
+        Test( "Reading a project drops a saved rules file that can no longer be read and keeps a readable one",
+            () =>
+        {
+            var studio = OpenRevision( Sample( "revision.epub" ) );
+            var kept = TransformRuleFile.Serialize( new( [ TextTransformRule.Create( "Projekat", TextMatchKind.Literal, "a", "b" ) ] ) );
+            studio.State.TextTransformRules = kept;
+            studio.State.CssTransformRules = "{";
+            var path = Path.Combine( TempDirectory, "damaged-rules.bookproof" );
+            Pump( studio.Session.Project.SaveAsync( path ) );
+
+            var read = new WorkspaceFiles( new StudioOptions().Pdf ).ReadProjectAsync( path, CancellationToken.None );
+            Pump( read );
+            Check( read.Result.Project.Workspace is { CssTransformRules: null } workspace && workspace.TextTransformRules == kept,
+                "A damaged rules file reached the workspace, or a readable one was dropped" );
+            studio.CloseTestSession();
+        } );
+
         // Issue #454 (ordered unlimited enable/reorder/add/remove rules, literal/regex matches, scope, validation; no implicit
         // canonical edit): the Preparation ribbon's Text rules and Add rule open the editor, which adds, edits, reorders,
         // switches off and removes rules and names a rule that cannot run, while CSS and HTML rules still wait (#455, #456);
@@ -60,7 +80,7 @@ internal sealed partial class GuiSuite
             var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
             var rules = Find<ListBox>( dialog, "TransformRuleList" );
             var firstName = UiText.Format( AutomationText.TransformRuleDefaultName, 1 );
-            Check( rules.ItemCount == 1 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleNeedsPattern, firstName )
+            Check( rules.ItemCount == 1 && RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.TransformRuleNeedsPattern, firstName )
                 && !Find<Button>( dialog, "TransformApply" ).IsEnabled && Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.TransformDryRunRequired,
                 "Add rule did not open the editor with one new rule that says what it needs" );
 
@@ -76,18 +96,18 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "TransformRulePattern" ).Text = "(Dj";
             Find<ComboBox>( dialog, "TransformRuleKind" ).SelectedIndex = 1;
             Check( RuleRows( dialog )[ 1 ] == UiText.Format( AutomationText.TransformRuleRowOff, "2. Đorđe" )
-                && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleInvalidRegex, "Đorđe", 3 ),
+                && RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.TransformRuleInvalidRegex, "Đorđe", 3 ),
                 "A rule switched off, or its invalid expression, is not shown" );
 
             Find<TextBox>( dialog, "TransformRuleName" ).Text = " ";
-            Check( RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleNameNotValid, TransformRuleSet.MaximumNameLength ) && RuleRows( dialog )[ 1 ].Contains( "Đorđe", StringComparison.Ordinal ),
+            Check( RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.TransformRuleNameNotValid, TransformRuleSet.MaximumNameLength ) && RuleRows( dialog )[ 1 ].Contains( "Đorđe", StringComparison.Ordinal ),
                 "A blank name was taken or not refused" );
 
             rules.SelectedIndex = 2;
             Check( Find<TextBox>( dialog, "TransformRulePattern" ).Text == "„([^“]*)“" && Find<ComboBox>( dialog, "TransformRuleKind" ).SelectedIndex == 1 && RuleProblem( dialog ) == "",
                 "Selecting a rule did not load it into the editor" );
             Find<ComboBox>( dialog, "TransformRuleScope" ).SelectedIndex = 1;
-            Check( RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleListsNoResources, "Navodnici" ) && Find<ListBox>( dialog, "TransformRuleDocuments" ).IsVisible,
+            Check( RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.TransformRuleListsNoResources, "Navodnici" ) && Find<ListBox>( dialog, "TransformRuleDocuments" ).IsVisible,
                 "A scope that lists no document was not refused" );
             Find<ListBox>( dialog, "TransformRuleDocuments" ).SelectedItems!.Add( "second.xhtml" );
             Check( RuleProblem( dialog ) == "", "A listed document did not make the scope usable" );
@@ -176,20 +196,20 @@ internal sealed partial class GuiSuite
             var apply = Find<Button>( dialog, "TransformApply" );
 
             EnterTransformRule( dialog, "Izraz", "(ab", "x", regex: true );
-            Check( RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleInvalidRegex, "Izraz", 3 ), "An invalid expression was not named" );
+            Check( RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.TransformRuleInvalidRegex, "Izraz", 3 ), "An invalid expression was not named" );
             RunTransformDryRun( dialog );
             Check( status.Text == Refused( RuleProblem( dialog ) ) && !apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 0,
                 "A dry run of an invalid expression was not refused with its reason: " + status.Text );
 
             Find<TextBox>( dialog, "TransformRulePattern" ).Text = "(a+)+\\1$";
             RunTransformDryRun( dialog );
-            Check( status.Text == Refused( CoreErrorText.Format( CoreErrorText.TransformRuleTimedOut, "Izraz", "book.xhtml" ) ) && !apply.IsEnabled,
+            Check( status.Text == Refused( CoreErrorText.Format( PreparationText.TransformRuleTimedOut, "Izraz", "book.xhtml" ) ) && !apply.IsEnabled,
                 "A backtracking pattern was not stopped by its timeout: " + status.Text );
 
             Find<ComboBox>( dialog, "TransformRuleKind" ).SelectedIndex = 0;
             Find<TextBox>( dialog, "TransformRulePattern" ).Text = "x";
             RunTransformDryRun( dialog );
-            Check( status.Text == Refused( CoreErrorText.Format( CoreErrorText.TransformRuleTooManyMatches, "Izraz", TransformPipeline.MaximumMatchesPerRule ) ) && !apply.IsEnabled,
+            Check( status.Text == Refused( CoreErrorText.Format( PreparationText.TransformRuleTooManyMatches, "Izraz", TransformPipeline.MaximumMatchesPerRule ) ) && !apply.IsEnabled,
                 "A rule with too many matches was not refused: " + status.Text );
 
             var ( buffer, draft ) = EditTransformDraft( studio, "!</p>", "!</p><p>Nacrt!</p>" );
@@ -489,11 +509,11 @@ internal sealed partial class GuiSuite
     private static void CheckNewElementRule( Window dialog, string name, string selectorField )
     {
         var unnamed = UiText.Format( AutomationText.TransformRuleDefaultName, 1 );
-        Check( RuleRows( dialog ).Length == 1 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.CssRuleNeedsSelector, unnamed ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
+        Check( RuleRows( dialog ).Length == 1 && RuleProblem( dialog ) == CoreErrorText.Format( PreparationText.CssRuleNeedsSelector, unnamed ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
             "The editor did not open with one new rule that says what it needs" );
         Find<TextBox>( dialog, "TransformRuleName" ).Text = name;
         Find<TextBox>( dialog, selectorField ).Text = "p[";
-        Check( RuleProblem( dialog ).StartsWith( CoreErrorText.Format( CoreErrorText.CssRuleSelectorNotValid, name, "" ), StringComparison.Ordinal ), "A malformed selector was not named: " + RuleProblem( dialog ) );
+        Check( RuleProblem( dialog ).StartsWith( CoreErrorText.Format( PreparationText.CssRuleSelectorNotValid, name, "" ), StringComparison.Ordinal ), "A malformed selector was not named: " + RuleProblem( dialog ) );
     }
 
     /// <summary>Writes a field of the selected rule and checks what the editor then says the rule needs; an empty problem means it can run.</summary>

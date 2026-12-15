@@ -109,10 +109,10 @@ public static class SourceNavigation
     public static LocalSourceTarget Resolve( Book book, string from, string reference )
         => Resolve( book.Resources.Keys.ToImmutableHashSet( StringComparer.Ordinal ), from, reference );
 
-    internal static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
+    public static bool DeclaresBase( SourceElement element ) => element.Attribute( "base", XmlNamespaces.Xml ) is not null ||
         element.Local == HtmlTags.Base && element.Attributes.Any( attribute => attribute.Name == MarkupAttributes.Href );
 
-    internal static LocalSourceTarget Resolve( IReadOnlySet<string> paths, string from, string reference )
+    public static LocalSourceTarget Resolve( IReadOnlySet<string> paths, string from, string reference )
     {
         if ( reference.Length == 0 || reference != reference.Trim() )
         {
@@ -131,7 +131,7 @@ public static class SourceNavigation
     }
 
     /// <summary>Resolve a local URI before checking membership in a book or a transform's narrower document scope.</summary>
-    internal static LocalSourceTarget ResolveLocal( string from, string reference )
+    public static LocalSourceTarget ResolveLocal( string from, string reference )
     {
         var parts = reference.Split( '#', 2 );
         var raw = parts[ 0 ].Split( '?', 2 )[ 0 ];
@@ -283,7 +283,7 @@ public static class SourceNavigation
         }
     }
 
-    internal static int SkipWhiteSpace( string source, int index, int end )
+    public static int SkipWhiteSpace( string source, int index, int end )
     {
         while ( index < end && char.IsWhiteSpace( source[ index ] ) )
         {

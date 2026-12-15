@@ -51,7 +51,7 @@ public sealed record PrintContentsSettings( PrintContentsSource Source, Immutabl
     public PrintContentsLinks Links { get; init; } = new( 0, 0, false );
 
     /// <summary>The settings of the level expressions, from level 1.</summary>
-    internal static ImmutableArray<string> LevelKeys { get; } = [ "tocLevel1", "tocLevel2", "tocLevel3" ];
+    public static ImmutableArray<string> LevelKeys { get; } = [ "tocLevel1", "tocLevel2", "tocLevel3" ];
 
     /// <summary>The settings read here, by key.</summary>
     public static ImmutableArray<string> SettingKeys { get; } = [ ModeKey, .. LevelKeys, FilterKey, DuplicateKey, ChaptersKey, MaxLinksKey, ThresholdKey, ChapterXPathKey, PlacementKey, TitleKey, OutlineKey ];

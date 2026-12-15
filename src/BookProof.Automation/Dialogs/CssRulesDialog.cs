@@ -1,3 +1,5 @@
+using Vipl.BookProof.Preparation.Localization;
+
 namespace Vipl.BookProof.Automation;
 
 /// <summary>What the CSS rule editor starts from: the rules, the content documents a scope may list and the dry run.</summary>
@@ -113,7 +115,7 @@ public sealed class CssRulesDialog : OrderedRulesDialog<CssTransformRule, CssTra
         .Select( problem => _unreadable.TryGetValue( problem.RuleId, out var piece )
             ? problem with
             {
-                Message = ErrorText.Format( ErrorText.CssRuleOperationNotValid, Rules.First( rule => rule.Id == problem.RuleId ).Name, piece )
+                Message = ErrorText.Format( PreparationText.CssRuleOperationNotValid, Rules.First( rule => rule.Id == problem.RuleId ).Name, piece )
             }
             : problem );
 

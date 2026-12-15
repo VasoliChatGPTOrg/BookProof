@@ -109,4 +109,4 @@ public static class ComparisonReviewReports
 internal sealed partial class ComparisonReviewReportJson : JsonSerializerContext;
 
 /// <summary>Writes an enum value by its camel-case member name; a generated JSON contract names its converters by type.</summary>
-internal sealed class CamelCaseEnumConverter<TEnum>() : JsonStringEnumConverter<TEnum>( JsonNamingPolicy.CamelCase ) where TEnum : struct, Enum;
+public sealed class CamelCaseEnumConverter<TEnum>() : JsonStringEnumConverter<TEnum>( JsonNamingPolicy.CamelCase ) where TEnum : struct, Enum;

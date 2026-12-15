@@ -710,20 +710,6 @@ internal sealed partial class CoreSuite
             } );
     }
 
-    /// <summary>The message a print model operation is refused with, or an empty text when it is accepted.</summary>
-    private static string Refusal( Action action )
-    {
-        try
-        {
-            action();
-            return "";
-        }
-        catch ( InvalidDataException refused )
-        {
-            return refused.Message;
-        }
-    }
-
     /// <summary>The message stating <paramref name="value"/> in <paramref name="profile"/> is refused with, or an empty text.</summary>
     private static string SetRefusal( PrintProfile profile, string key, PrintSettingValue value ) => Refusal( () => PrintProfiles.Set( profile, key, value ) );
 }

@@ -5,7 +5,7 @@ using AngleSharp.Css.Parser;
 
 namespace Vipl.BookProof.Core;
 
-internal enum ResourceSyntax
+public enum ResourceSyntax
 {
     PlainText, Xml, Css
 }
@@ -13,9 +13,9 @@ internal enum ResourceSyntax
 internal sealed record TextResourceEdit( string Path, string Source );
 
 /// <summary>Validates editable non-content resources while retaining their exact source.</summary>
-internal static class ResourceSource
+public static class ResourceSource
 {
-    internal static ResourceSyntax SyntaxFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? ResourceSyntax.Css :
+    public static ResourceSyntax SyntaxFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? ResourceSyntax.Css :
         resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? ResourceSyntax.Xml : ResourceSyntax.PlainText;
 
     internal static SourceDiagnostic? Diagnose( string source, ResourceSyntax syntax )

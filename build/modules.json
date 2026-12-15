@@ -20,7 +20,7 @@
     "EPUB structure": ["BookProof.Module.EpubStructure"],
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
-    "Automation and preparation": ["BookProof.Module.Automation"],
+    "Automation and preparation": ["BookProof.Module.Automation", "BookProof.Module.Preparation"],
     "Publishing": []
   },
   "workspaces": {
@@ -324,6 +324,25 @@
       ]
     },
     {
+      "id": "BookProof.Module.Preparation",
+      "version": "1.0.0",
+      "project": "src/BookProof.Preparation/BookProof.Preparation.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.Preparation.dll",
+        "lib/net11.0/sr-Latn/BookProof.Preparation.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Preparation.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
+      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Preparation.Tests/BookProof.Preparation.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Automation",
       "version": "1.0.0",
       "project": "src/BookProof.Automation/BookProof.Automation.csproj",
@@ -332,7 +351,7 @@
         "lib/net11.0/sr-Latn/BookProof.Automation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Automation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -600,6 +619,7 @@
       ],
       "dependencies": [
         "BookProof.Module.Core",
+        "BookProof.Module.Preparation",
         "BookProof.Module.Generators"
       ],
       "inputs": [

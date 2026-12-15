@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
             var first = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var second = studio.Session.Project.After!.GetDocumentSource( "second.xhtml" );
             CheckNewElementRule( dialog, "Citati", "HtmlRuleSelector" );
-            var unusable = CoreErrorText.Format( CoreErrorText.HtmlRuleOperationNotValid, "Citati" );
+            var unusable = CoreErrorText.Format( PreparationText.HtmlRuleOperationNotValid, "Citati" );
             EnterRuleField( dialog, "HtmlRuleSelector", "//h:p", unusable, "A rule without an operation was not named" );
             EnterRuleField( dialog, "HtmlRuleOperation", "script", unusable, "An operation that adds a script was not refused" );
             EnterRuleField( dialog, "HtmlRuleOperation", "blockquote", "", "A complete XPath rule was named as one that cannot run" );

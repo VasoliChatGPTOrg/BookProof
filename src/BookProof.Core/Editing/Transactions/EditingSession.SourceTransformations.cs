@@ -3,18 +3,32 @@ namespace Vipl.BookProof.Core;
 public sealed partial class EditingSession
 {
     public Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, CancellationToken ct = default ) =>
-        ApplySourceTransformationsAsync( previews, null, ct );
+        ApplySourceTransformationsAsync( previews, null, null, ct );
 
-    private Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, Action<Book>? validateInputs, CancellationToken ct )
+    /// <summary>
+    /// Writes previewed transformations as one undoable step for a feature outside Core. <paramref name="validateInputs"/>
+    /// reads the staged Revision before anything is written and refuses by throwing; <paramref name="afterWrite"/> edits the
+    /// written book within the same step.
+    /// </summary>
+    /// <exception cref="BookOperationRefusedException">A document changed since the preview, or the edit is refused.</exception>
+    public Task ApplySourceTransformationsAsync( IReadOnlyList<SourceFileTransformation> previews, Action<Book>? validateInputs,
+        Func<Book, CancellationToken, Task>? afterWrite = null, CancellationToken ct = default )
     {
         if ( previews.Count == 0 )
             return Task.CompletedTask;
         var profile = Project.Profile;
-        return RevisionTransactionAsync( ( book, token ) =>
+        return RevisionTransactionAsync( async ( book, token ) =>
         {
             validateInputs?.Invoke( book );
-            return WriteTransformationsAsync( book, previews, profile, token );
-        }, ErrorText.SourceTransformationChanged, ct );
+            var written = await WriteTransformationsAsync( book, previews, profile, token ).ConfigureAwait( false );
+            if ( afterWrite is not null )
+            {
+                await afterWrite( written.Book, token ).ConfigureAwait( false );
+            }
+            return written;
+        },
+            ErrorText.SourceTransformationChanged,
+            ct );
     }
 
     /// <summary>Writes previewed transformations into the staged Revision, refusing any whose document changed since the preview.</summary>
