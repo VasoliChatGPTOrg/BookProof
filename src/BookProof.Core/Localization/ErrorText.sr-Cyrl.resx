@@ -1281,41 +1281,8 @@
   <data name="CanonicalNormalizationChange" xml:space="preserve">
     <value>Канонска Unicode нормализација</value>
   </data>
-  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
-    <value>Изаберите заменски стил са другом класом.</value>
-  </data>
-  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
-    <value>Примените или одбаците нацрте датотека {0} пре замене стила у њима.</value>
-  </data>
-  <data name="NoStyleReferencesToReplace" xml:space="preserve">
-    <value>Ниједан елемент у изабраном опсегу не може да добије заменски стил.</value>
-  </data>
   <data name="ExpandPresentationLigature" xml:space="preserve">
     <value>Разложи типографску лигатуру</value>
-  </data>
-  <data name="ChooseStylesToMerge" xml:space="preserve">
-    <value>Изаберите бар један стил за спајање, различит од стила који остаје.</value>
-  </data>
-  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
-    <value>Библиотека стилова не може да се прочита: потребне су јединствено означене дефиниције са подржаним CSS-ом.</value>
-  </data>
-  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
-    <value>Овај BookProof чита библиотеку стилова верзије 1, не верзије {0}.</value>
-  </data>
-  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
-    <value>Изаберите .bpstyles одредиште за библиотеку стилова.</value>
-  </data>
-  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
-    <value>Библиотека стилова мора да користи другу путању од оригинала, ревизије, PDF-а или пројекта.</value>
-  </data>
-  <data name="StyleImportActionNotAllowed" xml:space="preserve">
-    <value>Стил {0} не може тако да се увезе; додајте копију или га прескочите.</value>
-  </data>
-  <data name="NoStylesChosenForImport" xml:space="preserve">
-    <value>Изаберите бар један стил за увоз.</value>
-  </data>
-  <data name="ImportedStyleCopyName" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="PlaceTheCaretWhereTheThematicBreakGoes" xml:space="preserve">
     <value>Поставите курсор где иде тематски прелом, без избора.</value>

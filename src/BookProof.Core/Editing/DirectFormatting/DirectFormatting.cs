@@ -5,6 +5,9 @@ public static class DirectFormatting
     private sealed record PreparedFormatting( EditFindings Findings, DirectStylesheet Layer, DirectStyle Style,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> LegacyClasses );
 
+    /// <summary>Whether a class name belongs to the generated direct-formatting layer.</summary>
+    public static bool OwnsClass( string className ) => DirectStylesheet.OwnsClass( className );
+
     public static ImmutableSortedDictionary<string, string> ValidateProperties( IReadOnlyDictionary<string, string> properties )
     {
         if ( properties.Count == 0 || properties.Any( pair => string.IsNullOrEmpty( pair.Key ) || pair.Value is null ) )

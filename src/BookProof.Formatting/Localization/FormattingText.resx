@@ -1156,4 +1156,37 @@ A named style keeps your book consistent.</value>
   <data name="UnsupportedBookDesignVersion" xml:space="preserve">
     <value>Book design files of version {0} are not supported.</value>
   </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Choose a replacement style with another class.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Choose a .bpstyles destination for the style library.</value>
+  </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Choose at least one style to merge, other than the surviving style.</value>
+  </data>
+  <data name="ImportedStyleCopyName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>No element in the chosen scope can take the replacement style.</value>
+  </data>
+  <data name="NoStylesChosenForImport" xml:space="preserve">
+    <value>Choose at least one style to import.</value>
+  </data>
+  <data name="StyleImportActionNotAllowed" xml:space="preserve">
+    <value>{0} cannot be imported that way; add a copy or skip it.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Apply or discard the drafts of {0} before replacing the style there.</value>
+  </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>The style library cannot be read: it needs uniquely identified definitions with supported CSS.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>The style library must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>This BookProof reads style library version 1, not version {0}.</value>
+  </data>
 </root>

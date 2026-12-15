@@ -101,7 +101,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await PaperCatalogChecks();
         await TransformRuleChecks();
         await CssTransformChecks();
-        await StyleInventoryChecks();
         await PublicationReadinessChecks();
         await BookStructureChecks();
         await HtmlTransformChecks();

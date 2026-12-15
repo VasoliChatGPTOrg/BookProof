@@ -26,6 +26,14 @@ public sealed partial class EditingSession
     public Task EditRevisionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct = default )
         => RevisionTransactionAsync( edit, staleMessage, ct );
 
+    /// <summary>Runs a synchronous edit of the revision as one undoable transaction, under the same contract.</summary>
+    public Task EditRevisionAsync( Action<Book> edit, string staleMessage, CancellationToken ct = default )
+        => RevisionTransactionAsync( ( book, _ ) =>
+        {
+            edit( book );
+            return Task.CompletedTask;
+        }, staleMessage, ct );
+
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) =>
         {

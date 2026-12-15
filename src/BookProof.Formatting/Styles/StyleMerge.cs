@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// A merge of styles into a surviving one: one replacement preview per merged style and the merged user definitions that
@@ -46,7 +46,7 @@ internal static class StyleMerge
     {
         if ( mergedIds.Count == 0 || mergedIds.Contains( survivorId ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ChooseStylesToMerge );
+            throw new BookOperationRefusedException( FormattingText.ChooseStylesToMerge );
         }
 
         var drafts = draftPaths.ToArray();

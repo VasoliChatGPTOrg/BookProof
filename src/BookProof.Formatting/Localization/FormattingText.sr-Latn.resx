@@ -1156,4 +1156,37 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="UnsupportedBookDesignVersion" xml:space="preserve">
     <value>Datoteke dizajna knjige verzije {0} nisu podržane.</value>
   </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Izaberite zamenski stil sa drugom klasom.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Izaberite .bpstyles odredište za biblioteku stilova.</value>
+  </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Izaberite bar jedan stil za spajanje, različit od stila koji ostaje.</value>
+  </data>
+  <data name="ImportedStyleCopyName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>Nijedan element u izabranom opsegu ne može da dobije zamenski stil.</value>
+  </data>
+  <data name="NoStylesChosenForImport" xml:space="preserve">
+    <value>Izaberite bar jedan stil za uvoz.</value>
+  </data>
+  <data name="StyleImportActionNotAllowed" xml:space="preserve">
+    <value>Stil {0} ne može tako da se uveze; dodajte kopiju ili ga preskočite.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte datoteka {0} pre zamene stila u njima.</value>
+  </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>Biblioteka stilova ne može da se pročita: potrebne su jedinstveno označene definicije sa podržanim CSS-om.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>Biblioteka stilova mora da koristi drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>Ovaj BookProof čita biblioteku stilova verzije 1, ne verzije {0}.</value>
+  </data>
 </root>

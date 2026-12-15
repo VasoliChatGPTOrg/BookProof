@@ -2743,11 +2743,26 @@ API:
 | `BookColorStylesheet.Marker`, `Path` | the kernel keeps the color stylesheet linked last; Formatting owns its content |
 | `Book.LocalStylesheetPaths`, `BookFiles.Remove`, `OutputFile.WriteTextAsync`, `NamedStyleSnapshot.Capture`/`ToStyle`, the CSS and JSON constants of `EpubFormat` | shared book, file and markup facts |
 
+The style library operations followed. `StyleUsage`, `StyleReplacement`,
+`StyleMerge`, `StyleLibrary`, `StyleLibraryImport` and `StyleInventory`
+(689 lines) left `src/BookProof.Core/Editing` for
+`src/BookProof.Formatting/Styles`, their seven session operations became
+the `StyleLibrarySession` extension block, and the 11 `ErrorText`
+entries only they raise moved to `FormattingText`. The two inventory
+tests and the usage and library-file tests moved to the package tests.
+For them Core states four more kernel facts:
+
+| Kernel API | Why it stays in Core |
+| --- | --- |
+| `EditingSession.EditRevisionAsync( Action<Book>, staleMessage, ct )` | the synchronous form of the transaction seam, so a module does not wrap each edit in a task |
+| `BookStyles.RemoveDefinitions` | the named-styles stylesheet stays with its kernel owner; a merge removes definitions through it |
+| `DirectFormatting.OwnsClass` | which class names the generated direct-formatting layer owns |
+| `CssRules.Parsed`, `SelectorPlace`, `LineAt`, `DesignDocument.Document`, `GetBlocks` | shared markup and rendering facts the inventory reads |
+
 The shared test fixtures gained the helpers both test packages use
 (`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). The next
-clusters are the style library operations (usage, replacement, merge,
-library file and import, inventory), style promotion and character
-styles, then the `BookStyles` commands and `Editing/Optimization`.
+clusters are style promotion and character styles, then the `BookStyles`
+commands and `Editing/Optimization`.
 
 ## 12. What could not be assessed
 

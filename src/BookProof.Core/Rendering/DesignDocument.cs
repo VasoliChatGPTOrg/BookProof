@@ -17,7 +17,7 @@ public sealed partial class DesignDocument : IDisposable
 
     public IElement? Body => Document.Body;
 
-    internal IDocument Document { get; }
+    public IDocument Document { get; }
 
     internal bool HasUnresolvedStylesheets { get; }
 
@@ -85,7 +85,7 @@ public sealed partial class DesignDocument : IDisposable
     private static readonly string ContextBlockSelector = string.Join( ",",
         HtmlGrammar.ContextTextBlocks.Concat( HtmlGrammar.ContextParagraphContainers ).Distinct( StringComparer.Ordinal ) );
 
-    internal static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( ContextBlockSelector )
+    public static IReadOnlyList<IElement> GetBlocks( IDocument document ) => document.Body?.QuerySelectorAll( ContextBlockSelector )
         .Where( RenderedBlock )
         .Where( element => !element.QuerySelectorAll( ContextBlockSelector ).Any( RenderedBlock ) )
         .Where( element => !element.Ancestors<IElement>().Any( parent => HtmlGrammar.DesignExcludedContainers.Contains( parent.LocalName ) ||

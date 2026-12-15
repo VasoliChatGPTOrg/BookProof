@@ -12,7 +12,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
     /// <summary>The preview line: the drafts that block the change, or the change's summary.</summary>
     protected static string PreviewStatus( ImmutableArray<string> draftConflicts, string summary ) => draftConflicts.IsEmpty
         ? summary
-        : ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) );
+        : ErrorText.Format( FormattingText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) );
 
     /// <summary>One check box per style, named by style ID, that enables <paramref name="action"/> while any box is checked.</summary>
     protected CheckBox[] StyleCheckList( IEnumerable<NamedStyle> styles, Func<NamedStyle, bool> initiallyChecked, string namePrefix, Button action )

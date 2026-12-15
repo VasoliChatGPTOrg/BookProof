@@ -93,6 +93,8 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         await BookDesignFileChecks();
         await BookPaletteChecks();
         await DesignOriginChecks();
+        await StyleUsageChecks();
+        await StyleInventoryChecks();
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();

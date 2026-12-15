@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>An element whose class reference a style replacement changes, or skips because the target style needs another tag.</summary>
 public sealed record StyleReplacementMatch( string Path, int BlockIndex, string Tag, string Excerpt, bool Replaced );
@@ -50,7 +50,7 @@ internal static class StyleReplacement
         var target = catalog.FirstOrDefault( style => style.Id == targetId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
         if ( source.ClassName == target.ClassName )
         {
-            throw new BookOperationRefusedException( ErrorText.ChooseADifferentReplacementStyle );
+            throw new BookOperationRefusedException( FormattingText.ChooseADifferentReplacementStyle );
         }
 
         var documents = Scope( book, path ).ToArray();
@@ -70,12 +70,12 @@ internal static class StyleReplacement
     {
         if ( !draftConflicts.IsEmpty )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( FormattingText.StyleReplacementBlockedByDrafts, string.Join( ", ", draftConflicts ) ) );
         }
 
         if ( !changes )
         {
-            throw new BookOperationRefusedException( ErrorText.NoStyleReferencesToReplace );
+            throw new BookOperationRefusedException( FormattingText.NoStyleReferencesToReplace );
         }
     }
 

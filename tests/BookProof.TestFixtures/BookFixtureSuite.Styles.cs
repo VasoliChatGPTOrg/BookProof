@@ -95,4 +95,30 @@ public abstract partial class BookFixtureSuite
         var buffer = session.Open( BookSide.Revision, "a.xhtml" );
         return new( buffer.Side, buffer.Path, index, buffer.Revision );
     }
+
+    /// <summary>The author stylesheet of the stylesheet fixture.</summary>
+    protected const string CssSheet = "styles/book.css";
+
+    /// <summary>A chapter of the stylesheet fixture, which links the author stylesheet.</summary>
+    protected static string CssPage( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{CssSheet}'/></head><body>\n{body}\n</body></html>";
+
+    /// <summary>A session whose Revision holds two chapters that link one stylesheet with a class rule and an important rule.</summary>
+    protected static async Task<EditingSession> CssSession()
+    {
+        return new( new ReviewProject
+        {
+            Before = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ) ),
+            After = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ), ( "b.xhtml", "<p class='note fixed'>Beta</p>" ) )
+        } );
+
+        static Task<Book> Styled( params ( string Path, string Body )[] chapters )
+        {
+            var items = chapters.Select( ( chapter, index ) => $"<item id='c{index}' href='{chapter.Path}' media-type='application/xhtml+xml'/>" );
+            var order = chapters.Select( ( _, index ) => $"<itemref idref='c{index}'/>" );
+            var files = chapters.ToDictionary( chapter => chapter.Path, chapter => CssPage( chapter.Body ) );
+            files[ CssSheet ] = "p.note { text-align: justify; } .fixed { text-align: end !important; }";
+            files[ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='css' href='{CssSheet}' media-type='text/css'/>{string.Concat( items )}</manifest><spine>{string.Concat( order )}</spine></package>";
+            return EpubBook( "css.epub", "package.opf", files );
+        }
+    }
 }

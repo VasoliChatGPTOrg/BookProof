@@ -65,55 +65,6 @@ public sealed partial class EditingSession
     public Task DeleteStyleAsync( string id, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Delete( book, id ), ct );
 
-    /// <summary>Lists the references a style replacement would change in the book or in one document, without changing anything.</summary>
-    public StyleReplacementPreview PreviewStyleReplacement( string sourceId, string targetId, string? path )
-        => StyleReplacement.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
-            sourceId,
-            targetId,
-            path,
-            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
-            ChangeVersion );
-
-    /// <summary>Replaces the previewed references as one undoable transaction after checking that the book did not change since.</summary>
-    public Task ReplaceStyleAsync( StyleReplacementPreview preview, CancellationToken ct = default )
-    {
-        return preview.Version == ChangeVersion
-            ? StyleTransactionAsync( book => StyleReplacement.Apply( book, preview ), ct )
-            : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
-    }
-
-    /// <summary>Groups of styles that define the same tag with the same properties.</summary>
-    public ImmutableArray<ImmutableArray<NamedStyle>> StyleMergeCandidates()
-        => StyleMerge.Candidates( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ) );
-
-    /// <summary>Previews merging the chosen styles into the survivor across the book, without changing anything.</summary>
-    public StyleMergePreview PreviewStyleMerge( string survivorId, IReadOnlyCollection<string> mergedIds )
-        => StyleMerge.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ),
-            survivorId,
-            mergedIds,
-            Buffers.Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } ).Select( buffer => buffer.Path ),
-            ChangeVersion );
-
-    /// <summary>Merges the previewed styles as one undoable transaction after checking that the book did not change since.</summary>
-    public Task MergeStylesAsync( StyleMergePreview preview, CancellationToken ct = default )
-    {
-        return preview.Version == ChangeVersion
-            ? StyleTransactionAsync( book => StyleMerge.Apply( book, preview ), ct )
-            : throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
-    }
-
-    /// <summary>Compares a style library with the book's catalog without changing anything.</summary>
-    public ImmutableArray<StyleImportEntry> PreviewStyleImport( StyleLibraryDocument library )
-        => StyleLibraryImport.Preview( Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ), library );
-
-    /// <summary>Imports the chosen mapping as one undoable transaction and returns how many definitions it saved.</summary>
-    public async Task<int> ImportStylesAsync( IReadOnlyList<( StyleImportEntry Entry, StyleImportAction Action )> mapping, CancellationToken ct = default )
-    {
-        var saved = 0;
-        await StyleTransactionAsync( book => saved = StyleLibraryImport.Apply( book, mapping ), ct );
-        return saved;
-    }
-
     /// <summary>Renames a named style as one undoable revision transaction without changing its selector.</summary>
     public Task RenameStyleAsync( string id, string name, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.Rename( book, id, name ), ct );

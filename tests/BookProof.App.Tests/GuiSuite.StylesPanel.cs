@@ -309,7 +309,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.StyleReplacement = _ => Task.FromResult<StyleReplacementChoice?>( new( "class:prose", lead.Id, null ) );
             Execute( studio, "replace-style" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked && buffer.Draft.Contains( "Drafted" ) && buffer.Modified
-                && studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
+                && studio.GlobalStatus.Text!.Contains( ErrorText.Format( FormattingText.StyleReplacementBlockedByDrafts, "book.xhtml" ) ),
                 "A replacement went through a document with a pending draft: " + studio.GlobalStatus.Text );
             return;
             string? Classes( int index ) => ( string? ) replaced[ index ].Attribute( "class" );
@@ -418,7 +418,7 @@ internal sealed partial class GuiSuite
             var undoDepth = studio.Session.HistoryCount;
             File.WriteAllText( path, "{ \"version\": 1, \"styles\": [ { \"id\": \"\" } ] }" );
             Execute( studio, "import-styles" );
-            Check( studio.GlobalStatus.Text!.Contains( ErrorText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( ErrorText.Format( ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
+            Check( studio.GlobalStatus.Text!.Contains( FormattingText.TheStyleLibraryCannotBeRead ) || studio.GlobalStatus.Text.Contains( ErrorText.Format( ErrorText.StyleNameAndIdLimits, BookStyles.MaximumNameLength ) ),
                 "An invalid library was not refused: " + studio.GlobalStatus.Text );
             Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == undoDepth, "An invalid library changed the book" );
 

@@ -4,7 +4,7 @@ using AngleSharp.Css.Dom;
 
 namespace Vipl.BookProof.Core.Markup;
 
-internal static class CssRules
+public static class CssRules
 {
     internal static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
     internal const string ImportRule = "@import";
@@ -34,7 +34,7 @@ internal static class CssRules
     /// AngleSharp.Css keeps a rule whose selector it could not parse, without a selector or selector text, although its
     /// annotations declare both present. Such a rule matches nothing.
     /// </summary>
-    internal static bool Parsed( ICssStyleRule rule ) => rule is { SelectorText.Length: > 0 };
+    public static bool Parsed( ICssStyleRule rule ) => rule is { SelectorText.Length: > 0 };
 
     /// <summary>
     /// The parsed top-level style rules of a stylesheet in order, each with the offset of its selector in the stylesheet's
@@ -55,7 +55,7 @@ internal static class CssRules
     /// Where a rule's first selector stands at or after <paramref name="cursor"/>, followed by a comma or its block, and
     /// where the search goes on; a rule that cannot be found stays at the cursor.
     /// </summary>
-    internal static ( int Index, int Next ) SelectorPlace( ICssStyleRule rule, string text, int cursor )
+    public static ( int Index, int Next ) SelectorPlace( ICssStyleRule rule, string text, int cursor )
     {
         var first = rule.SelectorText.Split( ',' )[ 0 ].Trim();
         var match = first.Length == 0 ? Match.Empty : new Regex( Regex.Escape( first ) + @"(?=\s*[{,])" ).Match( text, cursor );
@@ -63,7 +63,7 @@ internal static class CssRules
     }
 
     /// <summary>The one-based line of an offset in a text.</summary>
-    internal static int LineAt( string text, int offset ) => text[ .. offset ].Count( character => character == '\n' ) + 1;
+    public static int LineAt( string text, int offset ) => text[ .. offset ].Count( character => character == '\n' ) + 1;
 
     internal static IEnumerable<ICssRule> Descendants( IEnumerable<ICssRule> rules, CancellationToken cancellationToken = default )
     {
