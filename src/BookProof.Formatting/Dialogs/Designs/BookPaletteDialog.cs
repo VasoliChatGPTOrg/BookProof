@@ -1,14 +1,13 @@
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// Names a custom palette and edits its five color roles against a page specimen. Save stays disabled while a color is invalid or the
 /// name is empty or already taken; Cancel changes nothing.
 /// </summary>
-internal sealed class BookPaletteDialog : StudioDialog
+public sealed class BookPaletteDialog : DialogView
 {
-    internal BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
+    public BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
     {
         Title = FormattingText.BookColorEdit;
         Classes.Add( StudioClasses.PresentationDialog );
@@ -33,10 +32,11 @@ internal sealed class BookPaletteDialog : StudioDialog
         {
             Classes = { StudioClasses.DialogForm }
         };
-        var inputs = roles.Select( ( label, index ) => TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
-        var name = TextField( "BookPaletteName", FormattingText.CustomBookPalette, FormattingText.BookPaletteName );
+        var inputs = roles.Select( ( label, index ) => Forms.TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
+        var name = Forms.TextField( "BookPaletteName", FormattingText.CustomBookPalette, FormattingText.BookPaletteName );
         var error = WrappedText( FormattingText.BookColorInvalid );
-        var apply = Register( "BookPaletteSave", PrimaryButton( FormattingText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
+        var apply = Forms.Register( "BookPaletteSave",
+            Forms.PrimaryButton( FormattingText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
         fields.Children.Add( Row( Text( FormattingText.BookPaletteName ), name ) );
         name.TextChanged += ( _, _ ) => Refresh();
         for ( var i = 0; i < inputs.Length; i ++ )
@@ -45,7 +45,7 @@ internal sealed class BookPaletteDialog : StudioDialog
             inputs[ i ].TextChanged += ( _, _ ) => Refresh();
         }
         fields.Children.AddRange( [ error, preview ] );
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
         Refresh();
         return;
 

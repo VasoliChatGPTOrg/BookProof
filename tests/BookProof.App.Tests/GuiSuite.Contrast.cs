@@ -70,7 +70,7 @@ internal sealed partial class GuiSuite
             [
                 new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
                     ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
-                new StyleEditorDialog( BookStyles.Defaults[ 0 ] ),
+                new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ),
                 new SourceTagDialog( true ),
                 new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ),
                 new CommandPaletteWindow( studio.SearchCommandsFor )

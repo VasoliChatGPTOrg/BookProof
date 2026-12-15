@@ -46,9 +46,6 @@
   <data name="AlignLeft" xml:space="preserve">
     <value>Поравнај лево</value>
   </data>
-  <data name="Alignment" xml:space="preserve">
-    <value>Поравнање</value>
-  </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>Све</value>
   </data>
@@ -513,9 +510,6 @@
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Изричито забележите ручно поређење ове потврђене измене са видљивом страном скена. Ово не прихвата ревизију.</value>
-  </data>
-  <data name="CreateStyle" xml:space="preserve">
-    <value>Направи стил</value>
   </data>
   <data name="Css" xml:space="preserve">
     <value>CSS</value>
@@ -985,12 +979,6 @@
   <data name="FontResources" xml:space="preserve">
     <value>Фонтови</value>
   </data>
-  <data name="FontSize" xml:space="preserve">
-    <value>Величина фонта</value>
-  </data>
-  <data name="FontStyle" xml:space="preserve">
-    <value>Стил фонта</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Фонтови</value>
   </data>
@@ -1213,9 +1201,6 @@
   <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
     <value>Распоред {0} је сачуван у овом пројекту · сачувајте пројекат да би остао</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Лева маргина</value>
-  </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Лиценце и напомене трећих страна</value>
   </data>
@@ -1230,9 +1215,6 @@
   </data>
   <data name="Line" xml:space="preserve">
     <value>Ред</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Проред</value>
   </data>
   <data name="Link" xml:space="preserve">
     <value>Веза</value>
@@ -2302,9 +2284,6 @@
   <data name="RevisionSourceName" xml:space="preserve">
     <value>ревизија</value>
   </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Десна маргина</value>
-  </data>
   <data name="Ruler" xml:space="preserve">
     <value>Лењир</value>
   </data>
@@ -2771,9 +2750,6 @@
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Стилови</value>
-  </data>
-  <data name="Stylesheet" xml:space="preserve">
-    <value>Стилски лист</value>
   </data>
   <data name="SuggestionLabel" xml:space="preserve">
     <value>Предлог</value>
@@ -4554,15 +4530,6 @@
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>Упарени прелом штампане стране стоји у другачијем тексту: прелом је померен.</value>
   </data>
-  <data name="OptimizationSelection" xml:space="preserve">
-    <value>Селекција</value>
-  </data>
-  <data name="OptimizationCurrentHtml" xml:space="preserve">
-    <value>Тренутни XHTML</value>
-  </data>
-  <data name="OptimizationAffectedFiles" xml:space="preserve">
-    <value>Обухваћене датотеке</value>
-  </data>
   <data name="ChangeAspectFootnote" xml:space="preserve">
     <value>Фусноте</value>
   </data>
@@ -4757,12 +4724,6 @@
   </data>
   <data name="RibbonApplyTheme" xml:space="preserve">
     <value>Примени дизајн</value>
-  </data>
-  <data name="RibbonNewTheme" xml:space="preserve">
-    <value>Нови дизајн</value>
-  </data>
-  <data name="RibbonEditTheme" xml:space="preserve">
-    <value>Уреди дизајн</value>
   </data>
   <data name="RibbonThemeProperties" xml:space="preserve">
     <value>Својства дизајна</value>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Reading;
 using Vipl.BookProof.Ribbon;
 
@@ -29,7 +30,7 @@ public sealed partial class StudioWindow
                 Scale = value / 100
             } ),
         RibbonFieldKind.ReadingLeading => ReadingNumberField( "ReadingLeadingField",
-            UiText.LineSpacing,
+            FormattingText.LineSpacing,
             "line-spacing",
             1,
             3,

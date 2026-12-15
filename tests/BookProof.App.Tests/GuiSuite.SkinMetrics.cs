@@ -136,7 +136,7 @@ internal sealed partial class GuiSuite
             ( string Role, Func<Window> Create )[] cases = [
                 ( "SourceLineDialog", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "SourceCleanupDialog", () => new SourceCleanupDialog( source ) ),
-                ( "StyleEditorDialog", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ),
+                ( "StyleEditorDialog", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) ),
                 ( "PresentationDialog", () => new PresentationDialog( new(), 1 ) ),
                 ( "PdfRegionDialog", () => new PdfRegionDialog( new( new string( 'a', 64 ), 1, .1, .1, .5, .5 ), 3 ) ),
                 ( "SourceViewDialog", () => new SourceViewDialog( new( 13, 1, false ) ) ),
@@ -183,7 +183,7 @@ internal sealed partial class GuiSuite
             Check( Classed<StackPanel>( tag, "studio-dialog-panel" ).Spacing == StudioLayout.Number( "Dialog.PanelGap" ) && Classed<TextBlock>( tag, "studio-dialog-title" ).FontSize == StudioLayout.Number( "Dialog.Title.FontSize" ) );
             var presentation = Open( new PresentationDialog( new(), 1 ) );
             Check( Classed<Grid>( presentation, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "PresentationDialog.Pair.ColumnGap" ) && Classed<TextBlock>( presentation, "studio-dialog-title-large" ).FontSize == StudioLayout.Number( "Dialog.LargeTitle.FontSize" ) );
-            var style = Open( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
+            var style = Open( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) );
             Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
             var cleanup = Open( new SourceCleanupDialog( source ) );
             Check( Classed<Border>( cleanup, "studio-dialog-preview" ).Padding == Inset( "Dialog.ScrollInset" ) && Classed<Grid>( cleanup, "studio-source-cleanup-preview" ).RowSpacing == StudioLayout.Number( "Dialog.PanelGap" ) );
@@ -229,7 +229,7 @@ internal sealed partial class GuiSuite
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
                 ( "clean HTML", () => new SourceCleanupDialog( shellSource ) ),
                 ( "typography", () => new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
-                ( "style editor", () => new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) )
+                ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) )
             ];
 
             foreach ( var ( role, create ) in cases )

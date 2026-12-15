@@ -323,6 +323,38 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Distribution after the print engine move:** App 51.7k and Core 44.0k hold 77.1 % of 124.2k source lines.
   References 8.8k (7.1 %), Print 4.5k (3.7 %), Formatting 3.5k (2.8 %). `App.Tests` 39.0k and `Core.Tests` 18.6k
   hold 70.5 % of 81.6k test lines.
+- **Remaining Formatting dialogs into the module (this commit, #677 step 8d, #649).** `BookPaletteDialog`,
+  `DesignDefinitionDialog`, `StyleOptimizationOptionsDialog`, `StyleOptimizationPreviewDialog` and `StyleEditorDialog`
+  are dialog views in `src/BookProof.Formatting/Dialogs`; the application shows them through `DialogViewWindow`.
+  `StylePresentation` and `FontCatalog` moved to `src/BookProof.Formatting/Presentation`; `BookFontFaces` stays with
+  the Design surface. 13 captions moved from `UiText` to `FormattingText`; 35 layout metrics and 21 styles moved from
+  the application's `StudioLayout.axaml` to `FormattingLayout.axaml`. `InspectorPanel.NoValue` is
+  `StudioControls.NoValue`. The design editor catches `InvalidDataException` and `BookOperationRefusedException`,
+  the two refusals its validation raises, instead of the application's `CommandFailurePolicy.IsExpected`.
+  Tests: no assertion changed. The GUI checks construct the views inside `DialogViewWindow` and read `Candidate` from
+  the view; "The style editor offers…" gained its provenance comment (#377, c7e4e722). The checks stay in the
+  application's suite because the views need the icon set and the bundled fonts that only the application's assembly
+  serves (`avares://BookProof/Assets`); a package test of them failed with "icons.json could not be found" and
+  "Could not create glyphTypeface". The drafted package checks are not in the repository.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on source
+  and tests of Formatting and UI. Package tests: Formatting 61, UI 1. 368 CI tests passed; matrix, format and clone
+  gates clean; the matrix document is unchanged.
+  Full GUI suite in four local shards: 888 of 889 passed; only the icon check (#53) failed, as on main. Single-view
+  checks: 16 passed. The first full run failed 61 checks with one cause: the style editor read its paper ink from its
+  own resources while it was built, which a view without a window cannot resolve, and the deferred text-changed job
+  then threw inside whichever check ran next. `PaperInk()` falls back to the application's resources, as
+  `StudioLayout.Metric` does. A filtered run of the style editor checks had not shown it.
+  After the full run InspectCode asked for the fallback as a null-coalescing expression; that one-line rewrite was
+  checked by InspectCode, the gates and the 49 GUI checks whose names contain "style", not by another full run.
+- **Next step found by this move (#649).** The shared icon set and the bundled fonts belong in the UI package, which
+  already reads them. Until then no dialog view that draws a glyph or the serif face can be checked without the
+  application.
+- **Submodule note.** Main moved `external/PeachPDF` to 3b3c0713 in 09a84497 (#688, another runner). The local
+  checkout was still at 3e637efd after the rebase; `git submodule update` aligned it before this commit, so the
+  pointer is unchanged by this work.
+- **Distribution after step 8d:** App 50.6k and Core 44.0k hold 76.1 % of 124.2k source lines. References 8.8k
+  (7.0 %), Formatting 4.6k (3.7 %), Print 4.6k (3.7 %). Test lines are unchanged in distribution (70.4 % in
+  `App.Tests` and `Core.Tests`).
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.

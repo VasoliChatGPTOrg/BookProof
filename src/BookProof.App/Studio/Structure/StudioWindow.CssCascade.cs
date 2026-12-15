@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Stylesheet );
+            ShowOperationFailure( error, FormattingText.Stylesheet );
         }
     }
 }

@@ -1,20 +1,19 @@
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Documents.Fonts;
+namespace Vipl.BookProof.Formatting;
 
-internal enum FontSource
+public enum FontSource
 {
     Book, Generic, Installed, Missing
 }
 
 /// <summary>A font family offered for the selection, with where it comes from. The caption names book and missing families as such.</summary>
-internal sealed record FontChoice( string Family, FontSource Source )
+public sealed record FontChoice( string Family, FontSource Source )
 {
     public override string ToString() => Source switch
     {
-        FontSource.Book => UiText.Format( FormattingText.BookFontChoice, Family ),
-        FontSource.Generic => UiText.Format( FormattingText.GenericFontChoice, Family ),
-        FontSource.Missing => UiText.Format( FormattingText.MissingFontChoice, Family ),
+        FontSource.Book => FormattingText.Format( FormattingText.BookFontChoice, Family ),
+        FontSource.Generic => FormattingText.Format( FormattingText.GenericFontChoice, Family ),
+        FontSource.Missing => FormattingText.Format( FormattingText.MissingFontChoice, Family ),
         _ => Family
     };
 }
@@ -23,19 +22,19 @@ internal sealed record FontChoice( string Family, FontSource Source )
 /// The font families BookProof offers and renders: families the book declares with @font-face, the CSS generic families,
 /// and the families installed on this system, which the platform font manager reports once per run.
 /// </summary>
-internal static class FontCatalog
+public static class FontCatalog
 {
     private static readonly Lazy<ImmutableSortedSet<string>> InstalledFamilies = new( () => FontManager.Current.SystemFonts
         .Select( family => family.Name )
         .Where( name => name.Length > 0 )
         .ToImmutableSortedSet( StringComparer.OrdinalIgnoreCase ) );
 
-    internal static IReadOnlyCollection<string> Installed => InstalledFamilies.Value;
+    public static IReadOnlyCollection<string> Installed => InstalledFamilies.Value;
 
     private static bool IsInstalled( string family ) => InstalledFamilies.Value.Contains( family );
 
     /// <summary>The book's declared families, then the generic families, then every installed family, each family once.</summary>
-    internal static ImmutableArray<FontChoice> Choices( Book? book )
+    public static ImmutableArray<FontChoice> Choices( Book? book )
     {
         var declared = book is null ? [] : FontFamilies.Declared( book ).Select( font => new FontChoice( font.Family, FontSource.Book ) );
         var generic = CssFontFamilies.Generic.Select( family => new FontChoice( family, FontSource.Generic ) );
@@ -44,7 +43,7 @@ internal static class FontCatalog
     }
 
     /// <summary>The offered choice for the first family of a CSS font-family value, or a missing choice when nothing offers it.</summary>
-    internal static FontChoice? Selected( IReadOnlyList<FontChoice> choices, string? css ) => FontFamilies.Parse( css ) is [ var first, .. ]
+    public static FontChoice? Selected( IReadOnlyList<FontChoice> choices, string? css ) => FontFamilies.Parse( css ) is [ var first, .. ]
         ? choices.FirstOrDefault( choice => string.Equals( choice.Family, first, StringComparison.OrdinalIgnoreCase ) ) ?? new FontChoice( first, FontSource.Missing )
         : null;
 
@@ -52,7 +51,7 @@ internal static class FontCatalog
     /// The face that renders a CSS font-family value: the first family in the list that is generic, embedded in the book with
     /// faces that load, or installed. Other families fall through as in a reader without them, and the bundled serif ends the list.
     /// </summary>
-    internal static FontFamily Resolve( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null )
+    public static FontFamily Resolve( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null )
     {
         foreach ( var family in FontFamilies.Parse( css ) )
         {

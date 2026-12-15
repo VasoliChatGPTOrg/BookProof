@@ -468,25 +468,26 @@ internal sealed partial class GuiSuite
             () =>
         {
             var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
-            var dialog = new StyleEditorDialog( style );
+            StyleEditorDialog editor = new( style );
+            var dialog = new DialogViewWindow( editor );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Find<TextBox>( dialog, "Style-font-size" ).Text = "18pt";
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate?.Properties[ "font-size" ] == "18pt" );
+            Check( editor.Candidate?.Properties[ "font-size" ] == "18pt" );
             Check( Find<TextBox>( dialog, "StyleCssPreview" ).Text!.Contains( "font-size: 18pt;" ) );
             Find<TextBox>( dialog, "Style-color" ).Text = "red; background:url(x)";
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate is null && !Find<Button>( dialog, "StyleApply" ).IsEnabled );
+            Check( editor.Candidate is null && !Find<Button>( dialog, "StyleApply" ).IsEnabled );
             Find<TextBox>( dialog, "Style-color" ).Text = "#33445580";
             Dispatcher.UIThread.RunJobs();
             Check( ( ( ISolidColorBrush ) Find<TextBlock>( dialog, "StyleVisualPreview" ).Foreground! ).Color == Color.FromArgb( 128, 51, 68, 85 ),
                 "CSS RGBA color preview used native ARGB ordering" );
             Find<TextBox>( dialog, "Style-color" ).Text = "#445566";
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate is not null );
+            Check( editor.Candidate is not null );
             SaveCapture( dialog, "modify-style.png" );
-            var chosen = dialog.Candidate;
+            var chosen = editor.Candidate;
             dialog.Close();
             var studio = OpenRevision( Sample( "revision.epub" ) );
             studio.DialogAnswers.Style = _ => Task.FromResult( chosen );
@@ -509,7 +510,8 @@ internal sealed partial class GuiSuite
             var heavy = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
             heavy.Properties[ CssProperties.FontWeight ] = "700";
             heavy.Properties[ CssProperties.FontStyle ] = "oblique";
-            var dialog = new StyleEditorDialog( heavy );
+            StyleEditorDialog editor = new( heavy );
+            var dialog = new DialogViewWindow( editor );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             var preview = Find<TextBlock>( dialog, "StyleVisualPreview" );
@@ -519,12 +521,12 @@ internal sealed partial class GuiSuite
             Check( tag.Items.Skip( 1 ).Select( item => item?.ToString() ).SequenceEqual( HtmlGrammar.StyleBlocks ), "Tag choices diverged from the validated style blocks" );
             tag.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Candidate is { Tag: null } );
+            Check( editor.Candidate is { Tag: null } );
             var slant = dialog.GetVisualDescendants().OfType<ComboBox>().Single( box => box.Items.Any( item => item?.ToString() == "oblique" ) );
             Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == FormattingText.Inherit );
             slant.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Check( Find<TextBox>( dialog, "Style-" + CssProperties.FontStyle ).Text == "" && dialog.Candidate is { } inherited && !inherited.Properties.ContainsKey( CssProperties.FontStyle ),
+            Check( Find<TextBox>( dialog, "Style-" + CssProperties.FontStyle ).Text == "" && editor.Candidate is { } inherited && !inherited.Properties.ContainsKey( CssProperties.FontStyle ),
                 "The inherit choice did not remove the declaration" );
             dialog.Close();
 

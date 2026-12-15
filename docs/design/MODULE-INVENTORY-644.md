@@ -2924,6 +2924,36 @@ The dialog checks that never needed the window left the application's GUI
 suite for the package tests; the application keeps the checks that run a
 command through the window.
 
+Step 8d is delivered. The last four Formatting dialogs left the
+application as dialog views: the custom palette prompt, the book design
+editor (`DesignDefinitionDialog`, with the page sample the ribbon
+galleries draw), the two style optimization dialogs and the style
+definition editor. The module also took what only they and the Design
+surface share: `Presentation/StylePresentation.cs` (CSS values as
+Avalonia weights, lengths, brushes and decorations) and
+`Presentation/FontCatalog.cs` (the offered and resolved font families).
+The application's Design renderer reads both from the module. Thirteen
+captions moved from `UiText` to `FormattingText` (alignment, font size
+and style, margins, line spacing, stylesheet, the two theme commands
+and the three optimization scopes); other domains that show the same
+words read the owner's catalog. Thirty-five layout metrics and
+twenty-one styles of these dialogs moved from the application's
+`StudioLayout.axaml` to `Themes/FormattingLayout.axaml`, including the
+height of the design sample in the ribbon and in the expanded gallery.
+`NoValue`, the caption of a field with no value, is a constant of the
+shared controls instead of the inspector panel.
+
+The GUI checks of these four dialogs stay in the application's suite.
+The style editor draws a glyph from the icon set and both editors draw
+the bundled serif face; `StudioControls` in the UI package reads both
+from `avares://BookProof/Assets`, which only the application's assembly
+serves. A package test without the application therefore cannot build
+these views. Moving the shared icon set and the bundled fonts into the
+UI package removes the obstacle and is the next step of #649; the
+halves of "The style editor offers the book's and installed fonts…"
+(#377) and "The book design editor edits each role on its own…" (#376)
+that never use the window move to the module's suite with it.
+
 **Owner direction of 2026-12-15 (second part).** The first priority is
 the redistribution of the existing code and of its existing tests by
 domain, not new contracts or new tests. Only checks that cannot run

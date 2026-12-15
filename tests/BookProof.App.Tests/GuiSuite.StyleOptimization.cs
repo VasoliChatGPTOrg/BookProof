@@ -139,7 +139,7 @@ internal sealed partial class GuiSuite
                 previews ++;
                 Check( ReferenceEquals( committed, studio.Session.Project.After ) && !studio.Session.CanUndo && preview.Summary.MergedSpans == 1,
                     "Optimization mutated the book before approval or omitted its changes" );
-                var dialog = Track( new StyleOptimizationPreviewDialog( preview ) );
+                var dialog = Track( new DialogViewWindow( new StyleOptimizationPreviewDialog( preview ) ) );
                 dialog.Show();
                 Dispatcher.UIThread.RunJobs();
                 Check( dialog.Width == StudioLayout.Number( "StyleOptimization.PreviewWidth", dialog )
@@ -197,11 +197,11 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( committed, studio.Session.Project.After ) && buffer.Modified
                 && buffer.Draft.Contains( "<!-- newer draft -->", StringComparison.Ordinal ) && studio.GlobalStatus.Text == FormattingText.BookStyleTargetChanged,
                 "A stale optimization approval overwrote a newer source draft" );
-            var options = Track( new StyleOptimizationOptionsDialog( currentAvailable: true, selectionAvailable: false ) );
+            var options = Track( new DialogViewWindow( new StyleOptimizationOptionsDialog( currentAvailable: true, selectionAvailable: false ) ) );
             options.Show();
             Dispatcher.UIThread.RunJobs();
             Check( Find<ComboBox>( options, "OptimizationScope" ).Items.OfType<object>().Select( option => option.ToString() )
-                    .SequenceEqual( [ UiText.OptimizationCurrentHtml, FormattingText.OptimizationEntireEpub ] )
+                    .SequenceEqual( [ FormattingText.OptimizationCurrentHtml, FormattingText.OptimizationEntireEpub ] )
                 && Find<ComboBox>( options, "OptimizationMode" ).Items.Count == 3,
                 "The scope chooser offered an unavailable selection or lost an optimization mode" );
             options.Close();
@@ -246,7 +246,7 @@ internal sealed partial class GuiSuite
             {
                 var suggestion = preview.Suggestions.Single();
                 approved = suggestion.Style.Id;
-                var dialog = Track( new StyleOptimizationPreviewDialog( preview ) );
+                var dialog = Track( new DialogViewWindow( new StyleOptimizationPreviewDialog( preview ) ) );
                 dialog.Show();
                 Dispatcher.UIThread.RunJobs();
                 Find<TextBox>( dialog, "OptimizationName" ).Text = "";

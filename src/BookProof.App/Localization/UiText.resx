@@ -45,9 +45,6 @@
   <data name="AlignLeft" xml:space="preserve">
     <value>Align left</value>
   </data>
-  <data name="Alignment" xml:space="preserve">
-    <value>Alignment</value>
-  </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>All</value>
   </data>
@@ -512,9 +509,6 @@
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
-  </data>
-  <data name="CreateStyle" xml:space="preserve">
-    <value>Create style</value>
   </data>
   <data name="Css" xml:space="preserve">
     <value>CSS</value>
@@ -984,12 +978,6 @@
   <data name="FontResources" xml:space="preserve">
     <value>Fonts</value>
   </data>
-  <data name="FontSize" xml:space="preserve">
-    <value>Font size</value>
-  </data>
-  <data name="FontStyle" xml:space="preserve">
-    <value>Font style</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fonts</value>
   </data>
@@ -1212,9 +1200,6 @@
   <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
     <value>{0} layout stored in this project · Save project to persist it</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Left margin</value>
-  </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Licenses and third-party notices</value>
   </data>
@@ -1229,9 +1214,6 @@
   </data>
   <data name="Line" xml:space="preserve">
     <value>Line</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Line spacing</value>
   </data>
   <data name="Link" xml:space="preserve">
     <value>Link</value>
@@ -2301,9 +2283,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RevisionSourceName" xml:space="preserve">
     <value>revision</value>
   </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Right margin</value>
-  </data>
   <data name="Ruler" xml:space="preserve">
     <value>Ruler</value>
   </data>
@@ -2770,9 +2749,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Styles</value>
-  </data>
-  <data name="Stylesheet" xml:space="preserve">
-    <value>Stylesheet</value>
   </data>
   <data name="SuggestionLabel" xml:space="preserve">
     <value>Suggestion</value>
@@ -4553,15 +4529,6 @@ Revision: {1}</value>
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>A matched printed page break stands in different text: the break moved.</value>
   </data>
-  <data name="OptimizationSelection" xml:space="preserve">
-    <value>Selection</value>
-  </data>
-  <data name="OptimizationCurrentHtml" xml:space="preserve">
-    <value>Current XHTML</value>
-  </data>
-  <data name="OptimizationAffectedFiles" xml:space="preserve">
-    <value>Affected files</value>
-  </data>
   <data name="ChangeAspectFootnote" xml:space="preserve">
     <value>Footnotes</value>
   </data>
@@ -4756,12 +4723,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonApplyTheme" xml:space="preserve">
     <value>Apply theme</value>
-  </data>
-  <data name="RibbonNewTheme" xml:space="preserve">
-    <value>New theme</value>
-  </data>
-  <data name="RibbonEditTheme" xml:space="preserve">
-    <value>Edit theme</value>
   </data>
   <data name="RibbonThemeProperties" xml:space="preserve">
     <value>Theme properties</value>

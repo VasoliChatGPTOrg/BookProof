@@ -1231,4 +1231,43 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="Styles" xml:space="preserve">
     <value>Stilovi</value>
   </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Poravnanje</value>
+  </data>
+  <data name="CreateStyle" xml:space="preserve">
+    <value>Napravi stil</value>
+  </data>
+  <data name="FontSize" xml:space="preserve">
+    <value>Veličina fonta</value>
+  </data>
+  <data name="FontStyle" xml:space="preserve">
+    <value>Stil fonta</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Leva margina</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Prored</value>
+  </data>
+  <data name="OptimizationAffectedFiles" xml:space="preserve">
+    <value>Obuhvaćene datoteke</value>
+  </data>
+  <data name="OptimizationCurrentHtml" xml:space="preserve">
+    <value>Trenutni XHTML</value>
+  </data>
+  <data name="OptimizationSelection" xml:space="preserve">
+    <value>Selekcija</value>
+  </data>
+  <data name="RibbonEditTheme" xml:space="preserve">
+    <value>Uredi dizajn</value>
+  </data>
+  <data name="RibbonNewTheme" xml:space="preserve">
+    <value>Novi dizajn</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Desna margina</value>
+  </data>
+  <data name="Stylesheet" xml:space="preserve">
+    <value>Stilski list</value>
+  </data>
 </root>

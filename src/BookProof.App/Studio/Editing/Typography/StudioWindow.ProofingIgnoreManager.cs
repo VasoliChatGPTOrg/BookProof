@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -96,7 +97,7 @@ public sealed partial class StudioWindow
     {
         var scope = rule.Scope switch
         {
-            ProofingScopeKind.Selection => UiText.OptimizationSelection,
+            ProofingScopeKind.Selection => FormattingText.OptimizationSelection,
             ProofingScopeKind.Section => UiText.RibbonCurrentSection,
             _ => UiText.RibbonEntireBook
         };

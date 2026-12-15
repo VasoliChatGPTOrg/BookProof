@@ -3,8 +3,6 @@ namespace Vipl.BookProof.App.Shell.Panels;
 /// <summary>Owns the inspector's permanent controls before any document or selection handler can use them.</summary>
 internal sealed class InspectorPanel
 {
-    internal const string NoValue = "—";
-
     internal ComboBox Style { get; }
     internal TextBlock Selection { get; }
     internal TextBlock Tag { get; }

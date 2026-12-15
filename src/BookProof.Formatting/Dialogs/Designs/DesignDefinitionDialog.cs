@@ -1,27 +1,26 @@
 
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// Edits a whole-book design by role: body text, each heading level, quotations and the other styles of the design, and
 /// the page. Every role keeps its own values while another is shown, a blank field leaves the property to the book, and
 /// nothing reaches the book until the design is saved.
 /// </summary>
-internal sealed class DesignDefinitionDialog : StudioDialog
+public sealed class DesignDefinitionDialog : DialogView
 {
     private const int RoleFormColumns = 2;
 
     private static readonly ( string Property, Func<string> Label )[] TextFields =
     [
         ( CssProperties.FontFamily, () => FormattingText.DesignFont ),
-        ( CssProperties.FontSize, () => UiText.FontSize ),
+        ( CssProperties.FontSize, () => FormattingText.FontSize ),
         ( CssProperties.FontWeight, () => FormattingText.Weight ),
-        ( CssProperties.FontStyle, () => UiText.FontStyle ),
+        ( CssProperties.FontStyle, () => FormattingText.FontStyle ),
         ( CssProperties.Color, () => FormattingText.TextColor ),
-        ( CssProperties.TextAlign, () => UiText.Alignment ),
-        ( CssProperties.LineHeight, () => UiText.LineSpacing ),
+        ( CssProperties.TextAlign, () => FormattingText.Alignment ),
+        ( CssProperties.LineHeight, () => FormattingText.LineSpacing ),
         ( CssProperties.TextIndent, () => FormattingText.FirstLineIndent ),
         ( CssProperties.MarginTop, () => FormattingText.BookDesignBefore ),
         ( CssProperties.MarginBottom, () => FormattingText.BookDesignAfter )
@@ -29,7 +28,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
 
     private static readonly ( string Property, Func<string> Label )[] PageFields =
     [
-        ( CssProperties.BackgroundColor, () => FormattingText.DesignPaper ), ( CssProperties.MarginLeft, () => UiText.LeftMargin ), ( CssProperties.MarginRight, () => UiText.RightMargin )
+        ( CssProperties.BackgroundColor, () => FormattingText.DesignPaper ), ( CssProperties.MarginLeft, () => FormattingText.LeftMargin ), ( CssProperties.MarginRight, () => FormattingText.RightMargin )
     ];
 
     private sealed record Role( string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
@@ -48,16 +47,16 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     private readonly Button _save;
     private bool _showing;
 
-    internal DesignDefinitionDialog( BookTheme initial, bool create )
+    public DesignDefinitionDialog( BookTheme initial, bool create )
     {
         _initial = initial;
-        Title = create ? UiText.RibbonNewTheme : UiText.RibbonEditTheme;
+        Title = create ? FormattingText.RibbonNewTheme : FormattingText.RibbonEditTheme;
         Classes.Add( StudioClasses.BookThemesDialog );
         _values = initial.Styles.ToDictionary( style => style.Id, style => style.Properties.ToDictionary( StringComparer.Ordinal ), StringComparer.Ordinal );
-        _name = TextField( "DesignName", initial.Name, FormattingText.BookThemeName );
+        _name = Forms.TextField( "DesignName", initial.Name, FormattingText.BookThemeName );
         _name.IsReadOnly = !create;
         _name.MaxLength = BookThemes.MaximumNameLength;
-        _roles = Register( "DesignRoles", new ListBox
+        _roles = Forms.Register( "DesignRoles", new ListBox
         {
             ItemsSource = Roles( initial ),
             SelectedIndex = 0,
@@ -68,19 +67,19 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             Columns = RoleFormColumns,
             Classes = { StudioClasses.DesignRoleForm }
         };
-        _css = Register( "DesignRoleCss", new TextBox
+        _css = Forms.Register( "DesignRoleCss", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
             FontFamily = Mono,
             Classes = { StudioClasses.DesignRoleCss }
         }, FormattingText.GeneratedCSS );
-        _error = Register( "DesignError", new TextBlock
+        _error = Forms.Register( "DesignError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.FileError }
         } );
-        _save = PrimaryButton( ControlsText.Save, Candidate );
+        _save = Forms.PrimaryButton( ControlsText.Save, Candidate );
         var editor = new Grid
         {
             ColumnDefinitions = StudioLayout.Columns( "DesignDefinition.Columns" ),
@@ -96,7 +95,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
                 Text( FormattingText.BookThemeName ), _name, WrappedText( FormattingText.DesignRolesHelp ), editor, _error, _preview, Text( FormattingText.GeneratedCSS ), _css
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ) ], _save, fields );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ], _save, fields );
         _name.TextChanged += ( _, _ ) => Update();
         _roles.SelectionChanged += ( _, _ ) => ShowRole();
         CreateFields();
@@ -123,7 +122,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
     {
         foreach ( var ( property, label ) in TextFields.Concat( PageFields ) )
         {
-            var field = TextField( "Design-" + property, "", label() );
+            var field = Forms.TextField( "Design-" + property, "", label() );
             // The property change is immediate, so the value always reaches the role that was shown when it was typed.
             field.PropertyChanged += ( _, change ) =>
             {
@@ -158,7 +157,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             ( ( Control ) field.Parent! ).IsVisible = role.Fields.Any( entry => entry.Property == property );
             field.Text = own.GetValueOrDefault( property ) ?? "";
-            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? UiText.Format( FormattingText.DesignInheritedValue, inherited ) : FormattingText.Inherit;
+            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? FormattingText.Format( FormattingText.DesignInheritedValue, inherited ) : FormattingText.Inherit;
         }
 
         _showing = false;
@@ -201,7 +200,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
                 }
                 catch ( InvalidDataException invalid )
                 {
-                    throw new InvalidDataException( UiText.Format( UiText.SettingsChoice, style, invalid.Message ) );
+                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, style, invalid.Message ) );
                 }
             }
 
@@ -211,7 +210,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             _error.Text = "";
             _save.IsEnabled = true;
         }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        catch ( Exception error ) when ( error is InvalidDataException or BookOperationRefusedException )
         {
             _save.IsEnabled = false;
             _error.Text = error.Message;
@@ -235,7 +234,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         }
     }
 
-    internal static Control PageSample( BookTheme theme, bool small )
+    public static Control PageSample( BookTheme theme, bool small )
     {
         var page = new StackPanel();
         var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];

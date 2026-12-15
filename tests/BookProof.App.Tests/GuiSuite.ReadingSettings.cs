@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Media;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -17,11 +18,11 @@ internal sealed partial class GuiSuite
             Left = 30
         };
 
-        string[] labels = [ UiText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
+        string[] labels = [ FormattingText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
 
         // Fields that follow the book show the book's own numbers, not an empty box.
         var dialog = Open( new(), out var untouched );
-        Check( Shown( Number( dialog, UiText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
+        Check( Shown( Number( dialog, FormattingText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
             "A followed field does not show the book's value: " + string.Join( " | ", labels.Select( label => Shown( Number( dialog, label ) ) ) ) );
         Check( labels.All( label => Follows( dialog, label ).IsChecked == true ), "A field of the default preferences does not follow the book" );
         var sample = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-reading-sample" ) );
@@ -36,7 +37,7 @@ internal sealed partial class GuiSuite
         dialog = Open( new(), out var edited );
         var width = Number( dialog, UiText.PaperWidth );
         width.Value = 600;
-        Number( dialog, UiText.LineSpacing ).Value = 2;
+        Number( dialog, FormattingText.LineSpacing ).Value = 2;
         Dispatcher.UIThread.RunJobs();
         var paper = dialog.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
         var paragraph = ( ( StackPanel ) paper.Child! ).Children.OfType<TextBlock>().ElementAt( 1 );
@@ -107,10 +108,10 @@ internal sealed partial class GuiSuite
         Func<Window>[] dialogs =
         [
             () => new ReadingSettingsDialog( new() ),
-            () => new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ),
+            () => new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ),
             () => new TocLevelDialog(),
             () => new LayoutNameDialog( new( [], [] ) ),
-            () => new TextChoiceDialog( UiText.Alignment, [ new( "left", UiText.AlignLeft ), new( "right", UiText.AlignRight ) ], UiText.Apply )
+            () => new TextChoiceDialog( FormattingText.Alignment, [ new( "left", UiText.AlignLeft ), new( "right", UiText.AlignRight ) ], UiText.Apply )
         ];
         foreach ( var create in dialogs )
         {

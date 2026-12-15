@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
     /// <summary>A font size choice of the ribbon or the Inspector.</summary>
     private ComboBox FontSizeChoice( string name )
     {
-        var choice = CharacterChoice( name, UiText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
+        var choice = CharacterChoice( name, FormattingText.FontSize, _fontSizeControls, item => item is string size ? FontSizeCommandPrefix + size : null );
         choice.Classes.Add( StudioClasses.FontSizeChoice );
         return choice;
     }

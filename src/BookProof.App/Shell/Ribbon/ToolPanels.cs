@@ -12,7 +12,7 @@ internal static class ToolPanels
         services.AddSingleton( new PanelDefinition( "styles", () => FormattingText.Styles ) );
         services.AddSingleton( new PanelPlacement( "styles", "new-style", 10, () => FormattingText.NewStyle, "plus" ) );
         services.AddSingleton( new PanelPlacement( "styles", "modify-style", 20, () => UiText.ModifyStyle, "edit" ) );
-        services.AddSingleton( new PanelPlacement( "styles", "stylesheet", 30, () => UiText.Stylesheet, "stylesheet" ) );
+        services.AddSingleton( new PanelPlacement( "styles", "stylesheet", 30, () => FormattingText.Stylesheet, "stylesheet" ) );
 
         services.AddSingleton( new PanelDefinition( "source", () => UiText.RibbonSourceEditor ) );
         services.AddSingleton( new PanelPlacement( "source", "view-code", 10, () => UiText.RibbonEditHtml, "code" ) );

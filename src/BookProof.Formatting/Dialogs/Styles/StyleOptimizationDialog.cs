@@ -1,15 +1,14 @@
 using Avalonia.Layout;
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
-internal sealed record StyleOptimizationSettings( StyleOptimizationScope Scope, StyleOptimizationMode Mode );
+public sealed record StyleOptimizationSettings( StyleOptimizationScope Scope, StyleOptimizationMode Mode );
 
-internal sealed record StyleOptimizationChoice( string? SuggestionId = null, string? Name = null );
+public sealed record StyleOptimizationChoice( string? SuggestionId = null, string? Name = null );
 
-internal sealed class StyleOptimizationOptionsDialog : StudioDialog
+public sealed class StyleOptimizationOptionsDialog : DialogView
 {
-    internal StyleOptimizationOptionsDialog( bool currentAvailable, bool selectionAvailable )
+    public StyleOptimizationOptionsDialog( bool currentAvailable, bool selectionAvailable )
     {
         Title = FormattingText.OptimizeStyles;
         Classes.Add( StudioClasses.StyleOptimizationOptions );
@@ -17,16 +16,16 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         [
             .. selectionAvailable ? new[]
             {
-                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, UiText.OptimizationSelection )
+                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, FormattingText.OptimizationSelection )
             } : [],
             .. currentAvailable ? new[]
             {
-                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, UiText.OptimizationCurrentHtml )
+                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.CurrentHtml, FormattingText.OptimizationCurrentHtml )
             } : [],
             new( StyleOptimizationScope.EntireEpub, FormattingText.OptimizationEntireEpub )
         ];
-        var scope = ChoiceField( "OptimizationScope", scopes, scopes[ 0 ].Value, FormattingText.OptimizationScope );
-        var mode = ChoiceField( "OptimizationMode",
+        var scope = Forms.ChoiceField( "OptimizationScope", scopes, scopes[ 0 ].Value, FormattingText.OptimizationScope );
+        var mode = Forms.ChoiceField( "OptimizationMode",
             [
                 new( StyleOptimizationMode.Conservative, FormattingText.OptimizationConservative ),
                 new( StyleOptimizationMode.Consolidate, FormattingText.OptimizationConsolidate ),
@@ -34,10 +33,10 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         ],
             StyleOptimizationMode.Conservative,
             FormattingText.OptimizationMode );
-        var preview = PrimaryButton( ControlsText.Preview, () => new StyleOptimizationSettings(
+        var preview = Forms.PrimaryButton( ControlsText.Preview, () => new StyleOptimizationSettings(
             ( ( DialogOption<StyleOptimizationScope> ) scope.SelectedItem! ).Value,
             ( ( DialogOption<StyleOptimizationMode> ) mode.SelectedItem! ).Value ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.OptimizationExplanation ) ],
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.OptimizationExplanation ) ],
             preview,
             new StackPanel
             {
@@ -50,7 +49,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
     }
 }
 
-internal sealed class StyleOptimizationPreviewDialog : StudioDialog
+public sealed class StyleOptimizationPreviewDialog : DialogView
 {
     private readonly StyleOptimizationPreview _preview;
     private readonly ComboBox _suggestions;
@@ -61,39 +60,39 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     private readonly TextBox _css;
     private readonly Button _apply;
 
-    internal StyleOptimizationPreviewDialog( StyleOptimizationPreview preview )
+    public StyleOptimizationPreviewDialog( StyleOptimizationPreview preview )
     {
         _preview = preview;
         Title = FormattingText.OptimizeStyles;
         Classes.Add( StudioClasses.StyleOptimizationPreview );
         var refactor = preview.Request.Mode == StyleOptimizationMode.RefactorSuggestions;
-        _suggestions = Register( "OptimizationSuggestions", new ComboBox
+        _suggestions = Forms.Register( "OptimizationSuggestions", new ComboBox
         {
             ItemsSource = preview.Suggestions,
             SelectedItem = preview.Suggestions.FirstOrDefault(),
             IsVisible = refactor,
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, FormattingText.OptimizationRefactor );
-        _name = TextField( "OptimizationName", preview.Suggestions.FirstOrDefault()?.Style.Name ?? "", FormattingText.OptimizationStyleName );
+        _name = Forms.TextField( "OptimizationName", preview.Suggestions.FirstOrDefault()?.Style.Name ?? "", FormattingText.OptimizationStyleName );
         _name.MaxLength = BookStyles.MaximumNameLength;
         _name.IsVisible = refactor;
-        _css = SourceField( "OptimizationCss", UiText.Stylesheet );
+        _css = SourceField( "OptimizationCss", FormattingText.Stylesheet );
         _css.IsVisible = refactor;
-        _files = Register( "OptimizationFiles", new ComboBox
+        _files = Forms.Register( "OptimizationFiles", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, UiText.OptimizationAffectedFiles );
+        }, FormattingText.OptimizationAffectedFiles );
         _before = SourceField( "OptimizationBefore", FormattingText.OptimizationBefore );
         _after = SourceField( "OptimizationAfter", FormattingText.OptimizationAfter );
-        _apply = Register( "OptimizationApply",
-            PrimaryButton( FormattingText.ApplyOptimization,
+        _apply = Forms.Register( "OptimizationApply",
+            Forms.PrimaryButton( FormattingText.ApplyOptimization,
                 () => refactor ? new StyleOptimizationChoice( ( _suggestions.SelectedItem as StyleRefactorSuggestion )?.Style.Id, _name.Text?.Trim() ) : new() ),
             FormattingText.ApplyOptimization );
         var summary = preview.Summary;
-        var counts = UiText.Format( FormattingText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
+        var counts = FormattingText.Format( FormattingText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
             summary.Rules, summary.Consolidated, summary.Skipped );
         var notices = string.Join( "\n", preview.Notices.Select( notice => notice.Path.Length == 0 ? notice.Message : notice.Path + ": " + notice.Message ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( counts ),
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( counts ),
             WrappedText( refactor ? FormattingText.OptimizationRefactorApproval : FormattingText.OptimizationPreviewExplanation ) ],
             _apply,
             new StackPanel
@@ -104,7 +103,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
                     _suggestions,
                     _name,
                     _css,
-                    Text( UiText.OptimizationAffectedFiles ),
+                    Text( FormattingText.OptimizationAffectedFiles ),
                     _files,
                     Text( FormattingText.OptimizationBefore ),
                     _before,
@@ -119,7 +118,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
         RefreshFiles();
     }
 
-    private TextBox SourceField( string name, string label ) => Register( name, new TextBox
+    private TextBox SourceField( string name, string label ) => Forms.Register( name, new TextBox
     {
         IsReadOnly = true,
         AcceptsReturn = true,

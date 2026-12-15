@@ -23,7 +23,6 @@ global using Vipl.BookProof.App.Search;
 global using Vipl.BookProof.App.Workspace;
 global using Vipl.BookProof.App.Documents;
 global using Vipl.BookProof.App.Documents.Guides;
-global using Vipl.BookProof.App.Documents.Fonts;
 global using Vipl.BookProof.App.Documents.Virtualization;
 global using Vipl.BookProof.App.Editing;
 global using Vipl.BookProof.SourceEditing;
