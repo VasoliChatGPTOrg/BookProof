@@ -200,6 +200,33 @@ internal sealed partial class CoreSuite
                        && finding.Message == ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
                     "A shorthand that could not be expanded was not reported once with its stylesheet: " + string.Join( " | ", uncertain.Findings.Select( item => item.Kind + ": " + item.Message ) ) );
             } );
+
+        // Issue #417 (input device profile; V17 mockup field inputProfile "Legacy interpretation of device-relative units";
+        // "physical units"; "no author EPUB changes"): a stated source device reads the pixel lengths of the book's stylesheets
+        // and kept style attributes as its own pixels, so a 200px margin of a 200 ppi device is one inch, laid out as 96 CSS
+        // pixels; quoted text and url() stay as written, and the reference device or no stated device keeps CSS pixels.
+        await Test( "A stated input device reads the book's pixel lengths as its own pixels for the print, and the reference device keeps CSS pixels",
+            async () =>
+            {
+                var device = PrintProfiles.Set( PrintStyleProfile( ( "sourceCss", true ) ), PrintSourcePixels.SettingKey, PrintSettingValue.Of( "hanlinv5" ) );
+                var reference = PrintProfiles.Set( PrintStyleProfile(), PrintSourcePixels.SettingKey, PrintSettingValue.Of( PrintSourcePixels.ReferenceDeviceId ) );
+                var policy = PrintStylePolicy.Read( device );
+                Check( policy is { SourcePixels.PixelsPerInch: 200, ChangesDeclarations: true } && PrintStylePolicy.Read( reference ).SourcePixels is null
+                       && PrintStylePolicy.Read( PrintStyleProfile() ).SourcePixels is null,
+                    "The input device was not read as the resolution of the book's pixels, or the reference device changed them" );
+                Check( policy.Stylesheet( "p { margin-left: 200PX; content: \"10px\"; background: url(a10px.png) 50px 0; text-indent: -.5px } h1 { font-size: 2em }" ) is
+                {
+                    Reinterpreted: 3, Changed: true, Text: "p { margin-left: 96px; content: \"10px\"; background: url(a10px.png) 24px 0; text-indent: -0.24px } h1 { font-size: 2em }"
+                }
+                       && policy.InlineStyle( "margin: 100px 0" ) is { Reinterpreted: 1, Text: "margin: 48px 0" },
+                    "The pixel lengths were not written as the CSS pixels of the same length, or quoted text and url() changed" );
+
+                var deviceBook = await PrintStyleBook( "p { margin: 0 0 0 200px }", "", " style='text-indent: 100px'" );
+                var before = ResourceBytes( deviceBook );
+                Check( await Pages( deviceBook, device ) == await Pages( await PrintStyleBook( "p { margin: 0 0 0 96px }", "", " style='text-indent: 48px'" ), PrintStyleProfile( ( "sourceCss", true ) ) )
+                       && await Pages( deviceBook, reference ) == await Pages( deviceBook, PrintStyleProfile() ) && SameResources( deviceBook, before ),
+                    "The print did not lay the device's pixels out as their physical length, the reference device changed the layout, or the book changed" );
+            } );
         return;
 
         async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source ), profile ) ).Layout );
