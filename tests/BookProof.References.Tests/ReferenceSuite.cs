@@ -1,7 +1,5 @@
 using System.Globalization;
-using System.Text;
 using Vipl.BookProof.Catalog.TestFixtures;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.References.Tests;
@@ -165,8 +163,23 @@ internal sealed partial class ReferenceSuite : BookFixtureSuite
         await ReferenceNavigationChecks();
         await ReferenceComparisonChecks();
         await CoordinateWorkbenchChecks();
+
+        // The citation engine's checks came from the Core suite with the engine itself (#659, owner direction of 2026-12-15
+        // under #644): the CSL processor, style catalog, insertion, notes, refresh and bibliography generation. Their
+        // assertions are unchanged.
+        await CitationInsertionChecks();
+        await CslProcessorChecks();
+        await CslDisambiguationChecks();
+        await CitationStyleCatalogChecks();
+        await BibliographyGenerationChecks();
+        await BibliographySettingsChecks();
+        await CitationRefreshPlanChecks();
+        await CitationNoteChecks();
         return Complete();
     }
+
+    private static CitationStyleChoice BundledStyle( string id, string? locale = null ) =>
+        new( CitationStyleCatalog.Bundled.Single( option => option.Id == id ), locale );
 
     private static ReferenceImport ParseReferences( string name, string text ) =>
         ReferenceImport.Parse( name, "fixture", Encoding.UTF8.GetBytes( text ) );

@@ -1,5 +1,4 @@
 using Vipl.BookProof.App.Dialogs.References;
-using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -203,7 +202,7 @@ internal sealed partial class GuiSuite
             var import = Find<Button>( dialog, "CitationStyleImport" );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => dialog.Importing.IsCompleted );
-            var parent = CoreErrorText.Format( CoreErrorText.CslStyleDependent, "http://www.zotero.org/styles/apa" );
+            var parent = UiText.Format( ReferenceUiText.CslStyleDependent, "http://www.zotero.org/styles/apa" );
             Check( DialogText( dialog, "CitationStyleProblem" ) == UiText.Format( ReferenceUiText.CitationStyleImportFailed, parent ) && !Find<Button>( dialog, "CitationStyleUse" ).IsEnabled,
                 "The dependent style was not refused with its parent: " + DialogText( dialog, "CitationStyleProblem" ) );
 

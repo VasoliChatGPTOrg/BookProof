@@ -152,7 +152,7 @@ public static partial class Inspector
             }
 
             if ( !profile.AllowInlineStyles && e.GetAttribute( MarkupAttributes.Style ) is { } inlineStyle &&
-                !( generatedBibliography && e.LocalName == HtmlTags.Span && CslOutput.WritesInlineStyle( inlineStyle ) ) )
+                !( generatedBibliography && e.LocalName == HtmlTags.Span && BibliographySemantics.WritesInlineStyle( inlineStyle ) ) )
             {
                 Issue( InspectionRule.InlineStyle, inlineStyle, location );
             }

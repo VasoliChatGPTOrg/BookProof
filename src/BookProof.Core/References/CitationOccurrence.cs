@@ -22,7 +22,7 @@ public sealed record CitationAnchor( string Path, string ElementId, string Text,
 public sealed record CitationItem( BibliographicKey Key, string? LocatorType = null, string? LocatorValue = null,
     string? Prefix = null, string? Suffix = null, bool SuppressAuthor = false )
 {
-    internal bool HasValidLocator => LocatorType is null && LocatorValue is null ||
+    public bool HasValidLocator => LocatorType is null && LocatorValue is null ||
         !string.IsNullOrWhiteSpace( LocatorType ) && !string.IsNullOrWhiteSpace( LocatorValue );
 
     internal long HistoryBytes => Key.HistoryBytes + CitationLibrary.TextBytes( LocatorType, LocatorValue, Prefix, Suffix ) + sizeof( bool );

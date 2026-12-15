@@ -150,13 +150,22 @@ public static class BibliographySemantics
     public const string Generated = "bibliography";
     public const string SectionClass = "bibliography";
     public const string LegacyGeneratedClass = "bookproof-generated-bibliography";
-    internal const string GeneratedContainers = HtmlTags.Section + ", " + HtmlTags.Div + "." + LegacyGeneratedClass;
+    public const string GeneratedContainers = HtmlTags.Section + ", " + HtmlTags.Div + "." + LegacyGeneratedClass;
     public const string BodyClass = "csl-bib-body";
     public const string EntryClass = "csl-entry";
     public const string BlockClass = "csl-block";
     public const string LeftMarginClass = "csl-left-margin";
     public const string RightInlineClass = "csl-right-inline";
     public const string IndentClass = "csl-indent";
+
+    // The complete style attributes the citation formatter writes on a span of a generated bibliography.
+    public const string NormalWeightStyle = "font-weight:normal";
+    public const string UprightStyle = "font-style:normal";
+    public const string SmallCapsStyle = "font-variant:small-caps";
+    public const string UnderlineStyle = "text-decoration:underline";
+
+    /// <summary>Whether the value is a complete style attribute written by the citation formatter.</summary>
+    public static bool WritesInlineStyle( string value ) => value is NormalWeightStyle or UprightStyle or SmallCapsStyle or UnderlineStyle;
 
     /// <summary>
     /// The classes BookProof writes inside a generated bibliography: the section, its body and entries, and the CSL display
@@ -165,7 +174,7 @@ public static class BibliographySemantics
     public static readonly FrozenSet<string> GeneratedClasses = FrozenSet.Create( StringComparer.Ordinal,
         SectionClass, LegacyGeneratedClass, BodyClass, EntryClass, BlockClass, LeftMarginClass, RightInlineClass, IndentClass );
 
-    internal static bool IsGeneratedContainer( string tag, string? namespaceUri, string? marker, string? classes ) =>
+    public static bool IsGeneratedContainer( string tag, string? namespaceUri, string? marker, string? classes ) =>
         namespaceUri == XmlNamespaces.Xhtml && ( tag == HtmlTags.Section && marker == Generated ||
             tag == HtmlTags.Div && classes?.Split( [ ' ', '\t', '\n', '\f', '\r' ], StringSplitOptions.RemoveEmptyEntries ).Contains( LegacyGeneratedClass, StringComparer.Ordinal ) == true );
 }

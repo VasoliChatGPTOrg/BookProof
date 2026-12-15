@@ -129,7 +129,7 @@ public sealed class BookSnapshot
     },
         ct );
 
-    internal Task<Book> RestoreAsync( CancellationToken ct = default ) => RestoreAsync( true, ct );
+    public Task<Book> RestoreAsync( CancellationToken ct = default ) => RestoreAsync( true, ct );
 
     /// <param name="preserveMetadata">Whether the book gets the captured metadata back; false keeps the metadata its package reads.</param>
     /// <param name="ct">Cancels the restore.</param>

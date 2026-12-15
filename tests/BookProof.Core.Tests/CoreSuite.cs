@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Xml;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Tests;
@@ -40,7 +39,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await CitationChecks();
         await ReferenceCoordinateChecks();
         await CitationLinkChecks();
-        await CitationInsertionChecks();
         await AccessibilityAuditChecks();
         await SourceLintChecks();
         await ReadingAnnotationChecks();
@@ -48,13 +46,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await VocabularyCompletionChecks();
         await CredentialStoreChecks();
         await CitationEqualityChecks();
-        await CslProcessorChecks();
-        await CslDisambiguationChecks();
-        await CitationStyleChecks();
-        await BibliographyChecks();
-        await BibliographySettingsChecks();
-        await CitationRefreshChecks();
-        await CitationNoteChecks();
         await Recovery();
         await ProfileChanges();
         await ResourceReplacements();
@@ -148,8 +139,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         return Complete();
     }
 
-    private static Task<Book> Html( string body, string head = "", string name = "test.html" ) => Book.LoadBytesAsync( name, Encoding.UTF8.GetBytes( $"<html xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Test</title>{head}</head><body>{body}</body></html>" ) );
-
     private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
 
     // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
@@ -175,31 +164,5 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
         return session;
-    }
-
-    private static void SourceRejected( Action edit )
-    {
-        try
-        {
-            edit();
-        }
-        catch ( Exception error ) when ( error is InvalidDataException or XmlException )
-        {
-            return;
-        }
-        Check( false, "The invalid source operation should have been rejected" );
-    }
-
-    private static void Canceled( Action operation )
-    {
-        try
-        {
-            operation();
-        }
-        catch ( OperationCanceledException )
-        {
-            return;
-        }
-        Check( false, "The operation should have stopped for its canceled token" );
     }
 }

@@ -1715,116 +1715,11 @@ AFTER
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
   </data>
-  <data name="CslStyleMalformed" xml:space="preserve">
-    <value>The citation style is not a well-formed CSL 1.0 style.</value>
-  </data>
-  <data name="CslStyleTooLarge" xml:space="preserve">
-    <value>The citation style is larger than {0} characters.</value>
-  </data>
-  <data name="CslStyleVersion" xml:space="preserve">
-    <value>CSL version “{0}” is not supported; choose a CSL 1.0 style.</value>
-  </data>
-  <data name="CslStyleDependent" xml:space="preserve">
-    <value>This is a dependent citation style. Install its parent style ({0}) and choose that one.</value>
-  </data>
-  <data name="CitationStyleUnavailable" xml:space="preserve">
-    <value>The project's citation style “{0}” is not available in this BookProof. Choose another style; citation text in the book is unchanged.</value>
-  </data>
-  <data name="CitationStyleUnreadable" xml:space="preserve">
-    <value>The project's imported citation style “{0}” cannot be read: {1} Choose another style; citation text in the book is unchanged.</value>
-  </data>
-  <data name="BibliographyHasNoCitations" xml:space="preserve">
-    <value>The book has no resolved citations or explicitly included records. Link a citation or select records in Bibliography settings.</value>
-  </data>
-  <data name="BibliographyStyleHasNone" xml:space="preserve">
-    <value>The citation style “{0}” defines no bibliography. Choose a style with a bibliography.</value>
-  </data>
-  <data name="BibliographyIsEmpty" xml:space="preserve">
-    <value>The style renders every cited record as an empty entry, so no bibliography was inserted. Complete the records’ metadata or choose another style.</value>
-  </data>
   <data name="BibliographyHeadingInvalid" xml:space="preserve">
     <value>Enter a bibliography heading of at most {0} characters.</value>
   </data>
   <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
     <value>A bibliography heading cannot contain characters that are invalid in XHTML.</value>
-  </data>
-  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
-    <value>This document already holds the generated bibliography, and a book holds one. Edit or remove it before generating another.</value>
-  </data>
-  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
-    <value>The book already holds the generated bibliography in {0}, and a book holds one. Edit or remove it before generating another.</value>
-  </data>
-  <data name="BibliographyNeedsCaret" xml:space="preserve">
-    <value>Place the caret where the bibliography goes instead of selecting text.</value>
-  </data>
-  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
-    <value>A bibliography goes between blocks or at a paragraph boundary, not inside a heading, list, table or inline element.</value>
-  </data>
-  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
-    <value>The book has no editable spine document that could hold the bibliography.</value>
-  </data>
-  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
-    <value>This document writes XHTML with a namespace prefix; the bibliography can be inserted only in a document that uses the default XHTML namespace.</value>
-  </data>
-  <data name="CslStyleUnknownMacro" xml:space="preserve">
-    <value>The citation style calls the macro “{0}”, which it does not define.</value>
-  </data>
-  <data name="CslStyleMacroDepth" xml:space="preserve">
-    <value>The citation style calls macros recursively or more than {0} levels deep.</value>
-  </data>
-  <data name="CslDocumentTooComplex" xml:space="preserve">
-    <value>The citation style or locale has more than {0} elements or nests them more than {1} levels deep.</value>
-  </data>
-  <data name="CslLocaleMalformed" xml:space="preserve">
-    <value>The citation locale is not a well-formed CSL locale file.</value>
-  </data>
-  <data name="CslLocaleTooLarge" xml:space="preserve">
-    <value>The citation locale is larger than {0} characters.</value>
-  </data>
-  <data name="CslItemsMalformed" xml:space="preserve">
-    <value>The bibliographic data is not valid CSL JSON, or an item has no ID.</value>
-  </data>
-  <data name="CslItemsTooLarge" xml:space="preserve">
-    <value>The bibliographic data is larger than {0} bytes.</value>
-  </data>
-  <data name="CslTooManyItems" xml:space="preserve">
-    <value>More than {0} bibliographic items cannot be rendered at once.</value>
-  </data>
-  <data name="CslDuplicateItem" xml:space="preserve">
-    <value>The bibliographic data contains the item ID “{0}” more than once.</value>
-  </data>
-  <data name="CslTooManyCites" xml:space="preserve">
-    <value>More than {0} cited items cannot be rendered at once.</value>
-  </data>
-  <data name="CslRenderBudgetExceeded" xml:space="preserve">
-    <value>The citation style needs more than {0} rendering steps for one citation or entry.</value>
-  </data>
-  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
-    <value>Disambiguating the citations needs more than {0} citation renderings.</value>
-  </data>
-  <data name="CslFindingUnsupportedElement" xml:space="preserve">
-    <value>Line {1}: the style element “{0}” is not supported and renders nothing.</value>
-  </data>
-  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
-    <value>Line {1}: the style attribute “{0}” is not supported and has no effect.</value>
-  </data>
-  <data name="CslFindingUnsupportedValue" xml:space="preserve">
-    <value>Line {1}: the style setting “{0}” is not supported; the default applies.</value>
-  </data>
-  <data name="CslFindingLocaleFallback" xml:space="preserve">
-    <value>No citation locale matches the language: {0}.</value>
-  </data>
-  <data name="CslFindingMissingTerm" xml:space="preserve">
-    <value>No citation locale defines the term “{0}”; it renders nothing.</value>
-  </data>
-  <data name="CslFindingUnresolvedItem" xml:space="preserve">
-    <value>A citation cites “{0}”, which is not in the bibliographic data; it is left out.</value>
-  </data>
-  <data name="CslFindingEmptyOutput" xml:space="preserve">
-    <value>“{0}” renders empty with this style, because its metadata is missing.</value>
-  </data>
-  <data name="CslFindingsOmitted" xml:space="preserve">
-    <value>{0} more citation findings are not listed.</value>
   </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>The workspace file cannot be read.</value>
@@ -1906,36 +1801,6 @@ AFTER
   </data>
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>This text is already linked to the same records.</value>
-  </data>
-  <data name="CitationCaretRequired" xml:space="preserve">
-    <value>Place the caret in the text of a paragraph or other text block, outside a tag or link, to add a citation.</value>
-  </data>
-  <data name="CitationOutsideReadingOrder" xml:space="preserve">
-    <value>This document is not in the book’s reading order (spine), so a citation in it would be neither numbered nor listed in the bibliography. Add the citation in a spine document.</value>
-  </data>
-  <data name="CitationRefreshHasNothing" xml:space="preserve">
-    <value>The book has no citations in its reading order and no generated bibliography, so there is nothing to refresh. Add or link citations first.</value>
-  </data>
-  <data name="CitationRefreshOutOfDate" xml:space="preserve">
-    <value>The book or its citations changed after the refresh was previewed. Refresh again to review the current changes.</value>
-  </data>
-  <data name="CitationRefreshDraftPending" xml:space="preserve">
-    <value>Apply or discard the draft of {0} before refreshing citations; the refresh rewrites that document.</value>
-  </data>
-  <data name="CitationInsideCitation" xml:space="preserve">
-    <value>The caret is inside the text of another citation. Place it before or after that citation.</value>
-  </data>
-  <data name="CitationReplacementRefused" xml:space="preserve">
-    <value>Only a selection inside one paragraph that holds whole inline elements without IDs and no citation text can be replaced. Add the citation at the caret instead.</value>
-  </data>
-  <data name="CitationRendersNoText" xml:space="preserve">
-    <value>The citation style renders no text for these records. Choose other records or add their metadata.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
-    <value>The active validation profile does not allow the span element and ID attribute a citation needs.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
-    <value>The active validation profile does not allow the note markup a citation in a note style needs: the a, aside, p and span elements with the id, href, epub:type, role and xmlns:epub attributes.</value>
   </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Duplicate ID</value>

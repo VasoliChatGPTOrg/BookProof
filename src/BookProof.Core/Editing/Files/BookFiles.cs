@@ -37,7 +37,7 @@ public static partial class BookFiles
     /// Adds an XHTML document after <paramref name="after"/> in the spine, linked to the same stylesheets, whose body is a title heading
     /// or, when given, the block markup <paramref name="body"/>.
     /// </summary>
-    internal static string AddDocument( Book book, string name, string title, string? after, string? body = null )
+    public static string AddDocument( Book book, string name, string title, string? after, string? body = null )
     {
         var package = Package( book );
         if ( !name.EndsWith( DocumentExtension, StringComparison.OrdinalIgnoreCase ) )

@@ -4,9 +4,9 @@ using System.Xml.Linq;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Reads and writes the EPUB package document while keeping its declaration and whitespace.</summary>
-internal static class PackageDocument
+public static class PackageDocument
 {
-    internal static XDocument Read( Book book ) => Book.ReadXml( book.Resources[ book.PackagePath ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) ] );
+    public static XDocument Read( Book book ) => Book.ReadXml( book.Resources[ book.PackagePath ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) ] );
 
     /// <summary>Writes the package as UTF-8 with its declaration and derives the book's metadata from it.</summary>
     internal static void Write( Book book, XDocument package )

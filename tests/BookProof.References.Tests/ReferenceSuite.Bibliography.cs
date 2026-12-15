@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.References.Tests;
@@ -55,7 +54,7 @@ internal sealed partial class ReferenceSuite
                 }
                 catch ( BookOperationRefusedException refused )
                 {
-                    Check( refused.Message == ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, path ) && session.ChangeVersion == version );
+                    Check( refused.Message == ErrorText.Format( ReferenceUiText.BibliographyAlreadyGenerated, path ) && session.ChangeVersion == version );
                     return;
                 }
                 Check( false, "The second bibliography preview was allowed" );
@@ -158,7 +157,7 @@ internal sealed partial class ReferenceSuite
             Check( placement == BibliographyPlacement.EndOfBook ? path == "b.xhtml" : path != "b.xhtml" );
             Check( result is { Placed: true, AtCaret: null, Message: not null } && result.Message.Contains( path, StringComparison.Ordinal ) );
             var duplicate = await workflow.RunAsync( null );
-            Check( duplicate == new BibliographyResult( ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, path ) ) );
+            Check( duplicate == new BibliographyResult( ErrorText.Format( ReferenceUiText.BibliographyAlreadyGenerated, path ) ) );
             Check( prompts == 2 && session.HistoryCount == history + 1 );
             await session.UndoAsync();
             Check( BibliographyGeneration.GeneratedIn( session.Project.After! ) is null );

@@ -536,9 +536,6 @@ internal sealed partial class CoreSuite
         Check( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
     }
 
-    private static string HtmlChapter( string body ) =>
-        $"<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>t</title></head><body>\n{body}\n</body></html>";
-
     /// <summary>An enabled rule named after its selector whose operation is read from its one-line text.</summary>
     private static HtmlTransformRule HtmlRule( string selector, string operation ) => HtmlTransformRule.Create( selector, selector, HtmlElementOperations.Parse( operation ) );
 

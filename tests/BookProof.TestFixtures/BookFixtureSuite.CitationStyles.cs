@@ -66,9 +66,6 @@ public abstract partial class BookFixtureSuite
         } )
     };
 
-    protected static CitationStyleChoice BundledStyle( string id, string? locale = null ) =>
-        new( CitationStyleCatalog.Bundled.Single( option => option.Id == id ), locale );
-
     /// <summary>The project saved to a temporary file, optionally rewritten there, and loaded again; the file is removed afterwards.</summary>
     protected static async Task<ReviewProject> SavedAndReopened( ReviewProject project, Action<string>? rewrite = null )
     {

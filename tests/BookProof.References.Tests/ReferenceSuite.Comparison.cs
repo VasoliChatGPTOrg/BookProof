@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.References.Tests;

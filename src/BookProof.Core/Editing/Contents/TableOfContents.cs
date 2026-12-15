@@ -121,7 +121,7 @@ public static partial class TableOfContents
     }
 
     /// <summary>Appends a spine document to the EPUB 3 table of contents without rewriting the existing list or other navigation.</summary>
-    internal static Task AppendDocumentAsync( Book book, string navigationPath, string documentPath, string label, CancellationToken ct )
+    public static Task AppendDocumentAsync( Book book, string navigationPath, string documentPath, string label, CancellationToken ct )
     {
         var source = book.GetDocumentSource( navigationPath );
         var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
