@@ -76,6 +76,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.RichContent/ImageCommands', '('),
                              ('BookProof.EpubStructure/ContentsCommands', '('),
                              ('BookProof.EpubStructure/PackageCommands', '('),
+                             ('BookProof.Formatting/StyleCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -182,6 +183,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'source-complete', 'source-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
                 ('Source', 'source-auto-complete', 'source-auto-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
                 ('EPUB', 'stylesheet', 'stylesheet', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
+                ('Styles', 'modify-style', 'update-style-from-selection', 2, 'BookProof.Formatting/StyleCommands.cs'),
+                ('Styles', 'new-style', 'optimize-styles', 5, 'BookProof.Formatting/StyleCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
@@ -652,8 +655,6 @@ class CommandMatrixTests(unittest.TestCase):
         studio = ROOT / 'src/BookProof.App/Studio'
         for command, owner, argument in (
                 ('paste-plain', 'Editing/Clipboard/StudioWindow.Paste.cs', '"paste-plain"'),
-                ('style-inventory', 'Documents/StudioWindow.Styles.cs', 'StyleInventoryCommand'),
-                ('merge-styles', 'Documents/StudioWindow.Styles.cs', '"merge-styles"'),
                 ('apply-book-design', 'Ribbon/StudioWindow.DesignGallery.cs', '"apply-book-design"')):
             with self.subTest(command=command):
                 handler = (studio / owner).read_text(encoding='utf-8')
@@ -661,6 +662,18 @@ class CommandMatrixTests(unittest.TestCase):
                 self.assertIn(argument, command_matrix.registration_keys(handler))
                 if not argument.startswith('"'):
                     self.assertEqual(command, dict(command_matrix.CONSTANT.findall(handler))[argument])
+
+        # #646 moved the style library to Formatting. The same two ribbon actions (8cf24e30, #647) now need an exact
+        # registration of the module's constant, reached through the window's startup adapter.
+        owner = command_matrix.STYLE_COMMANDS
+        paths = (owner, command_matrix.STYLE_PANEL, command_matrix.EDITING_STARTUP)
+        bound = command_matrix.bound_style_commands({path: path.read_text(encoding='utf-8') for path in paths})
+        constants = dict(command_matrix.CONSTANT.findall(owner.read_text(encoding='utf-8')))
+        for command, constant in (('style-inventory', 'Inventory'), ('merge-styles', 'Merge')):
+            with self.subTest(command=command):
+                self.assertIn(f'"{command}"', ribbon)
+                self.assertIn('StyleCommands.' + constant, bound)
+                self.assertEqual(command, constants[constant])
 
     def test_automation_commands_use_the_session_module_and_only_actual_router_bindings(self):
         # #646 and #471 (9a429d0c). The original palette slot and the two separate ribbon groups
@@ -985,6 +998,26 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterContentsCommands();'), (panel, 'contents.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_contents_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_style_commands_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The fifteen library and two selection handlers are direct Formatting registrations.
+        # The per-style namespaces are dynamic prefixes and never count as a fixed command.
+        owner, panel, start = command_matrix.STYLE_COMMANDS, command_matrix.STYLE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Modify', 'New', 'Duplicate', 'Delete', 'Usage', 'RemoveUnused', 'FindInstances', 'Inventory', 'Replace',
+                 'Merge', 'Import', 'Export', 'Rename', 'Themes', 'Optimize', 'Update', 'FromSelection')
+        expected = {'StyleCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_style_commands(sources))
+        self.assertEqual(6, sources[owner].count('router.RegisterPrefix( '))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'StyleCommands.' + name},
+                                 command_matrix.bound_style_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterStyleCommands();'), (panel, 'styles.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_style_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
 
     def test_package_commands_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. Metadata, the cover and the manifest are direct EpubStructure registrations that

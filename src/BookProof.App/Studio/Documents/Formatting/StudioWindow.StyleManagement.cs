@@ -1,13 +1,12 @@
 using System.Text;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string BookThemesCommand = "book-themes";
-
     private sealed record StyleManagementContext( EditingSession Session, Book Book, long Version, ParagraphSelection? Selection );
 
     private StyleManagementContext CaptureStyleManagement() => new( Session,
@@ -40,21 +39,21 @@ public sealed partial class StudioWindow
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
         var name = BookStyles.DisplayName( style );
-        yield return new( SelectStylePrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, name ), UiText.Styles );
-        yield return new( ModifyStylePrefix + style.Id, UiText.Format( UiText.ModifyNamedStyleAction, name ), UiText.Styles );
-        yield return new( DuplicateStylePrefix + style.Id, UiText.Format( UiText.DuplicateNamedStyleAction, name ), UiText.Styles );
-        yield return new( RenameStylePrefix + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
-        yield return new( DeleteStylePrefix + style.Id, UiText.Format( UiText.DeleteNamedStyleAction, name ), UiText.Styles );
-        yield return new( UpdateStylePrefix + style.Id, UiText.Format( UiText.UpdateStyleToMatchSelection, name ), UiText.Styles );
+        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, name ), UiText.Styles );
+        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( UiText.ModifyNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( UiText.DuplicateNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( UiText.DeleteNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( UiText.UpdateStyleToMatchSelection, name ), UiText.Styles );
     }
 
     private Task EditNamedStyleAsync( string command, string id ) => _sourceEdits.RunAsync( async work =>
     {
         var context = CaptureStyleManagement();
         var template = BookStyles.Catalog( Session.Project.After! ).FirstOrDefault( style => style.Id == id )
-            ?? ( command == NewStyleCommand ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists ) );
-        var create = command != ModifyStyleCommand;
-        var name = command == DuplicateStyleCommand ? UiText.Format( UiText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : UiText.NewStyle;
+            ?? ( command == StyleCommands.New ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists ) );
+        var create = command != StyleCommands.Modify;
+        var name = command == StyleCommands.Duplicate ? UiText.Format( UiText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : UiText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
         var book = Session.Project.After!;
         // A new style has no uses yet; an existing one says how many elements its definition changes.

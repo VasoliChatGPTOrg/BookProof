@@ -3,23 +3,12 @@ using Avalonia.Automation;
 using Avalonia.Layout;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string SelectStylePrefix = "select-style:";
-    private const string ModifyStyleCommand = "modify-style";
-    private const string NewStyleCommand = "new-style";
-    private const string DuplicateStyleCommand = "duplicate-style";
-    private const string DeleteStyleCommand = "delete-style";
-    private const string StyleUsageCommand = "style-usage";
-    private const string StyleInventoryCommand = "style-inventory";
-    private const string RenameStyleCommand = "rename-style";
-    private const string RenameStylePrefix = RenameStyleCommand + ":";
-    private const string ModifyStylePrefix = ModifyStyleCommand + ":";
-    private const string DuplicateStylePrefix = DuplicateStyleCommand + ":";
-    private const string DeleteStylePrefix = DeleteStyleCommand + ":";
     private const string StyleSpecimen = "AaBbCc";
     private const string HeadingStyleSpecimen = "AaBb";
     private const double StyleSpecimenBasisSize = 14;
@@ -172,12 +161,12 @@ public sealed partial class StudioWindow
         };
     }
 
-    private static string SelectStyleCommand( string styleId ) => SelectStylePrefix + styleId;
+    private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;
 
     private IReadOnlyList<NamedStyle> CurrentStyleCatalog() => Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
 
     private IEnumerable<( string Id, Control Control )> StyleSelectionControls() => Commands
-        .Where( pair => pair.Key.StartsWith( SelectStylePrefix, StringComparison.Ordinal ) )
+        .Where( pair => pair.Key.StartsWith( StyleCommands.SelectPrefix, StringComparison.Ordinal ) )
         .SelectMany( pair => pair.Value.Select( control => ( pair.Key, control ) ) );
 
     private void UpdateStyleCatalog()
@@ -376,38 +365,14 @@ public sealed partial class StudioWindow
 
     private void RegisterStyleCommands()
     {
-        _styleManagementCommands = _commandRouter.RegisterGroup( RegisterStyleManagementCommands );
-        _styleSelectionCommands = _commandRouter.RegisterGroup( RegisterStyleSelectionCommands );
-    }
-
-    private void RegisterStyleManagementCommands()
-    {
-        _commandRouter.Register( [ ModifyStyleCommand, NewStyleCommand, DuplicateStyleCommand ],
-            id => EditNamedStyleAsync( id, _selectedStyleId ), _ => RevisionUnavailable() );
-        _commandRouter.Register( DeleteStyleCommand, () => DeleteNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
-        _commandRouter.Register( StyleUsageCommand, ShowStyleUsageAsync, RevisionUnavailable );
-        _commandRouter.Register( "remove-unused-styles", RemoveUnusedStylesAsync, RevisionUnavailable );
-        _commandRouter.Register( "find-style-instances", FindStyleInstancesAsync, RevisionUnavailable );
-        _commandRouter.Register( StyleInventoryCommand, ShowStyleInventoryAsync, RevisionUnavailable );
-        _commandRouter.Register( "replace-style", ReplaceStyleAsync, RevisionUnavailable );
-        _commandRouter.Register( "merge-styles", MergeStylesAsync, RevisionUnavailable );
-        _commandRouter.Register( "import-styles", ImportStylesAsync, RevisionUnavailable );
-        _commandRouter.Register( "export-styles", ExportStylesAsync, () => RevisionUnavailable() ?? ( FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null ) );
-        _commandRouter.Register( RenameStyleCommand, () => RenameNamedStyleAsync( _selectedStyleId ), RevisionUnavailable );
-        _commandRouter.RegisterPrefix( RenameStylePrefix, id => RenameNamedStyleAsync( id[ RenameStylePrefix.Length .. ] ), RevisionUnavailable );
-        _commandRouter.Register( BookThemesCommand, ManageBookThemesAsync, RevisionUnavailable );
-        _commandRouter.Register( OptimizeStylesCommand, OptimizeStylesAsync, RevisionUnavailable );
-        _commandRouter.RegisterPrefix( ModifyStylePrefix, id => EditNamedStyleAsync( ModifyStyleCommand, id[ ModifyStylePrefix.Length .. ] ), RevisionUnavailable );
-        _commandRouter.RegisterPrefix( DuplicateStylePrefix, id => EditNamedStyleAsync( DuplicateStyleCommand, id[ DuplicateStylePrefix.Length .. ] ), RevisionUnavailable );
-        _commandRouter.RegisterPrefix( DeleteStylePrefix, id => DeleteNamedStyleAsync( id[ DeleteStylePrefix.Length .. ] ), RevisionUnavailable );
-    }
-
-    private void RegisterStyleSelectionCommands()
-    {
-        _commandRouter.Register( UpdateStyleCommand, () => UpdateNamedStyleAsync( _selectedStyleId ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
-        _commandRouter.Register( StyleFromSelectionCommand, CreateStyleFromSelectionAsync, () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
-        _commandRouter.RegisterPrefix( UpdateStylePrefix, id => UpdateNamedStyleAsync( id[ UpdateStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
-        _commandRouter.RegisterPrefix( SelectStylePrefix, id => ApplySelectedStyleAsync( id[ SelectStylePrefix.Length .. ] ), () => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst );
+        StyleCommands styles = new( RevisionUnavailable, () => FileWriteInProgress, CanApplyNamedStyle, () => _selectedStyleId, UiText.Lookup );
+        styles.Register( _commandRouter,
+            new( EditNamedStyleAsync, RenameNamedStyleAsync, DeleteNamedStyleAsync, ShowStyleUsageAsync, RemoveUnusedStylesAsync,
+                FindStyleInstancesAsync, ShowStyleInventoryAsync, ReplaceStyleAsync, MergeStylesAsync, ImportStylesAsync,
+                ExportStylesAsync, ManageBookThemesAsync, OptimizeStylesAsync ),
+            new( ApplySelectedStyleAsync, UpdateNamedStyleAsync, CreateStyleFromSelectionAsync ) );
+        _styleManagementCommands = styles.LibraryCommands;
+        _styleSelectionCommands = styles.SelectionCommands;
     }
 
     /// <summary>The source a style use is located in: the valid draft of an open document, else the committed source.</summary>

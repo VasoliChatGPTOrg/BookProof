@@ -1648,6 +1648,19 @@ tokens and 1,704 code lines to 15,754 and 1,686. Including Reading gives
 keep the 95th percentile at 27 tokens per line and 15 lines above the
 limit.
 
+### Style library and selection commands (#646, #471, #632)
+
+Formatting registers the fifteen style library handlers and the two
+selection handlers at window startup, together with the six per-style
+command namespaces. The module states the three conditions: a revision
+for the library, no file write in progress for export, and a writable
+revision paragraph for applying a style, updating it from the selection
+or creating one from it. It keeps the two refresh groups apart, so the
+library follows the session and the selection commands follow the caret.
+The gallery selection stays in the editor, which supplies it when a
+command without a style ID runs. The editor keeps the dialogs, the
+per-style palette entries and the edits.
+
 ### Links and images (#646, #471, #632)
 
 RichContent registers the link, the cross-reference and the three image
@@ -2574,6 +2587,44 @@ with Findings. The owner decides (open question 1).
    a contribution?
 8. **CI history.** Should baseline runs 855, 856 and 858 be kept, or their
    numbers recorded in #644, before the cleanup workflow deletes them?
+
+### Owner review of module ownership (2026-12-15)
+
+The owner inspected seven or eight workspace and feature modules and found
+that none owns its localization, its graphics or the appearance of its
+ribbon, and that the packages are far from owning their domain. Measured
+at `47788614` in nonblank C# lines:
+
+| Where | Lines | Share |
+| --- | ---: | ---: |
+| `BookProof.Core` | 52,466 | 44 % |
+| `BookProof.App` | 50,386 | 42 % |
+| References, Print, Zotero, Lexicon | 8,843 | 7 % |
+| All other packages together | about 8,500 | 7 % |
+
+Formatting has 340 lines, while its domain has about 4,000 lines in Core
+(`Editing/Styles`, `DirectFormatting`, `StylePromotion`, `StyleInventory`,
+`Characters`, `Optimization`) and about as many in App (`Studio/Documents`,
+`Dialogs/Styles`, `Dialogs/Formatting`, `Dialogs/Typography`). EpubStructure
+has 182 lines. Only App, Core, Modules, Lexicon, References and Zotero
+have a catalog, and every icon is in `BookProof.App/Assets/Icons`.
+
+The packages therefore own command identities, availability and ribbon
+layout (MOD-03, MOD-04), which is less than ADR-1 states. The owner's
+remarks answer two open questions:
+
+- **Question 4, localization.** A module owns its catalog. The catalog is
+  split per module with stable keys and the generated Serbian Cyrillic
+  (MOD-06 #649).
+- **Question 3, Core split.** A module owns everything of its domain. This
+  runner reads that as superseding ADR-5 for the functional modules: domain
+  code moves with its module, and Core keeps the shared document, the
+  transaction and the vocabulary other domains read. The reading is this
+  runner's; the owner has not yet confirmed it for Core in so many words.
+
+Further thin command slices stop. The next step extracts one module end
+to end as the pattern: Formatting (MOD-33 #677) with its domain logic,
+dialogs and controls, catalog and icons.
 
 ## 12. What could not be assessed
 

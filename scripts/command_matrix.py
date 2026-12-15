@@ -140,6 +140,8 @@ REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.Refer
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
 INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
+STYLE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('StyleCommands.cs')
+STYLE_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.Styles.cs'
 APPARATUS_COMMANDS = ROOT / 'src/BookProof.RichContent/ApparatusCommands.cs'
 APPARATUS_PANEL = EDITING_PANEL.with_name('StudioWindow.Footnotes.cs')
 MARKER_COMMANDS = APPARATUS_COMMANDS.with_name('MarkerCommands.cs')
@@ -542,25 +544,31 @@ def bound_inline_formatting(sources):
     return exact_module_bindings(INLINE_COMMANDS, sources) if editing_adapter(sources, INLINE_COMMANDS, INLINE_PANEL) else set()
 
 
+def startup_adapter(sources, owner, panel, method):
+    """Follow an adapter that the window calls once at startup, outside the content refresh group."""
+    if not re.search(rf'^\s*{method}\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(owner, sources) if shared_router(sources, owner, panel) else set()
+
+
 def bound_apparatus_commands(sources):
     """The note and index adapter runs once at window startup, outside the content refresh group."""
-    if not re.search(r'^\s*RegisterFootnoteCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
-        return set()
-    return exact_module_bindings(APPARATUS_COMMANDS, sources) if shared_router(sources, APPARATUS_COMMANDS, APPARATUS_PANEL) else set()
+    return startup_adapter(sources, APPARATUS_COMMANDS, APPARATUS_PANEL, 'RegisterFootnoteCommands')
 
 
 def bound_marker_commands(sources):
     """Page markers, breaks and anchors register once at window startup, like notes."""
-    if not re.search(r'^\s*RegisterPageMarkerCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
-        return set()
-    return exact_module_bindings(MARKER_COMMANDS, sources) if shared_router(sources, MARKER_COMMANDS, MARKER_PANEL) else set()
+    return startup_adapter(sources, MARKER_COMMANDS, MARKER_PANEL, 'RegisterPageMarkerCommands')
 
 
 def bound_contents_commands(sources):
     """The navigation document commands and the structure overview register once at window startup."""
-    if not re.search(r'^\s*RegisterContentsCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
-        return set()
-    return exact_module_bindings(CONTENTS_COMMANDS, sources) if shared_router(sources, CONTENTS_COMMANDS, CONTENTS_PANEL) else set()
+    return startup_adapter(sources, CONTENTS_COMMANDS, CONTENTS_PANEL, 'RegisterContentsCommands')
+
+
+def bound_style_commands(sources):
+    """The style library and the selection commands register at window startup as two groups the module refreshes separately."""
+    return startup_adapter(sources, STYLE_COMMANDS, STYLE_PANEL, 'RegisterStyleCommands')
 
 
 def bound_package_commands(sources):
@@ -717,6 +725,8 @@ def feature_entries():
                                             (LINK_COMMANDS, 'References', 'Insert', False),
                                             (IMAGE_COMMANDS, 'Editing', 'Edit', False),
                                             (IMAGE_COMMANDS, 'Layout', 'Image', False),
+                                            (STYLE_COMMANDS, 'Editing', 'Styles', False),
+                                            (STYLE_COMMANDS, 'Library', 'Styles', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -997,6 +1007,8 @@ def rows():
         registrations.setdefault(PACKAGE_COMMANDS, set()).update(commands)
     for owner, commands in bound_object_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_style_commands(sources):
+        registrations.setdefault(STYLE_COMMANDS, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):

@@ -50,12 +50,24 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   for. EpubStructure: InspectCode clean, 6 package tests passed. 361 CI tests passed.
 - **Links and images in RichContent (this commit).** Five exact handlers in the editing group; Remove image has no
   palette entry. RichContent: InspectCode clean, 9 package tests passed. 363 CI tests passed.
+- **Style library and selection commands in Formatting (this commit).** Fifteen library and two selection handlers
+  with six per-style namespaces; the module keeps the two refresh groups apart. Formatting: InspectCode clean on
+  source and tests, 8 package tests passed. 367 CI tests passed. Release build of `BookProof.slnx`: 0 warnings.
+- **Owner feedback on the module split (2026-12-15).** The owner inspected seven or eight modules and found that none
+  owns its localization, graphics or ribbon appearance, and that the modules are far from owning their domain.
+  Measured at 47788614: Core 52,466 and App 50,386 nonblank C# lines (86 % together); References, Print, Zotero and
+  Lexicon 8,843; all other module packages about 8,500 together. Formatting has 340 lines while its domain has about
+  4,000 lines in Core and as many in App. The command slices of #646 move registrations, not domains. MOD-06 (#649)
+  and the functional extractions MOD-11…MOD-19 and MOD-33…MOD-40 are open and not started, and ADR-5 keeps domains
+  in Core. Direction taken from the owner's remarks: stop adding thin command slices and extract one module end to
+  end as the pattern, starting with Formatting (#677): domain logic, dialogs and controls, its own catalog and
+  icons. ADR-5 needs the owner's explicit revision before Core domain folders move.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.
   Check it in the integrated pass.
-- **Next slices.** Style management (`StudioWindow.Styles.cs`), fonts and paragraph commands (`Documents/`),
-  application menu and interface language, reading ribbons, ink.
+- **Next.** The Formatting extraction (#677) with its own resources (#649). The remaining thin command slices
+  (fonts, colors, paragraphs, application menu, reading ribbons, ink) follow inside their domain extractions.
 
 ## 2026-12-14 — Resync after the weekly usage stop
 
