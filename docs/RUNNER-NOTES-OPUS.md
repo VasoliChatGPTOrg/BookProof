@@ -501,7 +501,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k,
   SourceEditing 1.8k. `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (no test changed
   project in this step).
-- **Document views, PDF display and source editor to their modules (SHA_B5, #649, owner direction of
+- **Document views, PDF display and source editor to their modules (ef4e3bab, #649, owner direction of
   2026-12-15).** Forty-five files and one options class (5.0k lines) left the application: 26 to
   `BookProof.DocumentSurfaces` (now 37 files, 3.9k lines, with two more from Formatting), 9 to
   `BookProof.PdfEvidence/Display`, 7 to `BookProof.SourceEditing/Editor`, and four shared helpers to the UI and
@@ -530,9 +530,18 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     DocumentSurfaces and PdfEvidence, and the fold and matching-tag titles are looked up in the module catalogs.
   - *Owed.* The view-only GUI checks of the moved classes (design renderers, ruler, flow panel, source overview)
     still run in the application's suite; they need the shared view-test harness.
-  - *Checks.* CHECKS_B5
-- **Distribution after this step:** DIST_B5
-- **Review, findings, find and scan panels to their modules (SHA_B6, #649, owner direction of 2026-12-15).**
+  - *Checks.* On 8315b8a9, this commit before two InspectCode corrections (`DocumentViews`, `DocumentFlowPanel`), in a
+    clean worktree: Release build of the solution 0 errors; single-view tests build; GUI 886 passed and 1 failed of
+    887 in four shards. "Automation discards a pending partial Apply when another view replaces the plan" failed under
+    the four-shard load and passed 3 of 3 alone: the worker can finish before the test replaces the plan, so Apply
+    commits first. That is a timing race of the test, not a product defect; it is listed with the timing-sensitive
+    checks to repair. Single view 16; Core Serbian 3; module checks UI, Modules, PdfEvidence (7), SourceEditing (19),
+    Formatting and DocumentSurfaces (6; its two source findings are the corrections in this commit); format, clones,
+    module matrix, command matrix, CI unittest and the Zotero edition 0. The commit itself is covered by the full
+    verification of the next step (dbc68f57). My pushes start no GitHub workflow, so there is no run link.
+- **Distribution after this step:** App 39.4k and Core 36.1k hold 60.7 % of 124.5k source lines (64.7 % before). The largest
+  module is References (10.1k, 8.1 %), then Preparation (7.1k) and Formatting (4.8k).
+- **Review, findings, find and scan panels to their modules (dbc68f57, #649, owner direction of 2026-12-15).**
   Twenty-six files (2.8k lines) left the application: 10 to `BookProof.Review` (panels, change overview, the three
   comparison dialogs), 7 to `BookProof.Findings` (Problems panel, findings table, validation status text, two
   dialogs), 4 to `BookProof.Navigation/Panels` (Find, results, Search everywhere, document search), 2 each to
@@ -568,8 +577,17 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   - *Owed.* The GUI checks that construct the moved panels and dialogs without the studio window (two Problems
     panel checks, the source comparison and validation profile dialogs, the Find panel half of "Find and problem
     panels own selection…") still run in the application's suite; they need the shared view-test harness.
-  - *Checks.* CHECKS_B6
-- **Distribution after this step:** DIST_B6
+  - *Checks.* On dbc68f57 in a clean worktree: Release build of the solution 0 errors; single-view tests build; GUI
+    884 passed and 1 failed of 885 in four shards. "The status bar reports a running operation and its Cancel stops
+    it…" timed out under the four-shard load (`UI task did not complete`) and passed 3 of 3 alone; it joins the
+    timing-sensitive checks to repair. Single view 16; Core Serbian 3; module checks (InspectCode at HINT on source
+    and tests, Release build, package tests) UI, Review (10), Findings (30), Navigation (15), PdfEvidence (7),
+    Proofing (10), Reading (18), DocumentSurfaces and Formatting (63) all ok; format 0, clones 0 (allowlist 341,
+    unchanged), module matrix 0, command matrix 0, CI unittest 368 OK, Zotero edition 0. My pushes start no GitHub
+    workflow, so there is no run link.
+- **Distribution after this step:** App 36.6k and Core 36.1k hold 58.4 % of 124.7k source lines (60.7 % before). The largest
+  module is still References (10.1k, 8.1 %); Review, Findings and Navigation hold 1.7k, 1.9k and 0.9k. Tests: the
+  application's and Core's suites hold 65.7 % of 82.0k lines.
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core
