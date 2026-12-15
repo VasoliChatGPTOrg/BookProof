@@ -1,5 +1,6 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.References;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Print.Contracts;
@@ -37,7 +38,8 @@ internal sealed class PrintContractSuite : BookFixtureSuite
         } );
 
         // Issue #393 (portable EPUB export and paginated PDF): generated entries from actual citations retain their order and anchors.
-        // Issue #667: this contract consumes the exact locked Core and Print packages.
+        // Issue #667: this contract consumes the exact locked Core and Print packages; since the citation engine moved to its
+        // module (#644 owner direction of 2026-12-15) the bibliography comes from the locked References package.
         await Test( "Generated bibliography survives EPUB export and lands on an anchored PDF page after the chapter",
             async () =>
         {

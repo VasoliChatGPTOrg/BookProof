@@ -262,6 +262,38 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Distribution at this commit** (nonblank `.cs` and `.axaml` lines): App 51.7k and Core 50.8k hold 82.6 % of
   124.1k source lines; the largest modules are References 3.5k, Formatting 3.5k and Print 2.9k. `App.Tests` and
   `Core.Tests` hold 73.9 % of 81.6k test lines.
+- **Citation engine to References (this commit, #659, owner direction of 2026-12-15).** 26 source files left
+  `Core/References` for `src/BookProof.References`: the CSL processor (`Csl`, `Csl/Processing`), citation
+  insertion, notes and reading order (`Citations/Placement`), refresh, bibliography generation and the style
+  catalog (`Rendering`), with the bundled CSL locales and styles and `CslVocabulary`. The session operations
+  (insert, refresh, collect, inspect and place the bibliography) are extension members in `CitationSession` over
+  five public session seams (`ReplaceRevisionAsync`, `EditRevisionWithCitationsAsync`, `RequireRevisionContent`,
+  `StageRevisionAsync`, `StageRevisionSourcesAsync`); bodies are unchanged apart from those calls. Core keeps the
+  citation kernel that the project file, undo, comparison and inspection read. Source helpers the engine calls
+  (`SourceXml`, `SourceText`, `ContentEquality`, `PackageDocument`, `NcxContents`, `XmlSyntax` and single members
+  of `SourceBreaks`, `SourceStructure`, `BookFiles`, `BookAssets`, `CitationLinks`) became public.
+  45 messages that only the engine raises moved from `ErrorText` to `ReferenceUiText`; the Cyrillic catalogs were
+  regenerated.
+  Tests: 58 existing checks in eight files moved from `Core.Tests` to `References.Tests` with their CSL fixtures
+  (`CoreSuite.Bibliography`, `BibliographySettings`, `CitationInsertion`, `CitationNotes`, `CitationRefresh`,
+  `CitationStyles`, `CslDisambiguation`, `CslProcessor`; three were renamed because the module suite already had
+  files of those names). No assertion changed; the only edits are the suite class, the catalog that owns a message
+  and the assembly that embeds the fixtures. `Html`, `HtmlChapter`, `RangeOf`, `SourceRejected` and `Canceled`
+  moved from `CoreSuite` to the shared `BookFixtureSuite`. The Core/Print contract (#667) gained the References
+  package as a dependency, because its bibliography check (#393) generates the bibliography it prints.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on
+  source and tests of References and Core, and on Zotero. Package tests: References 133 (58 of them moved here),
+  Core 542 (after the 58 left), Zotero 37, Print 111, Core/Print contract 2. 368 CI tests passed; matrix, format and clone
+  gates clean. The command matrix document changed only in the names of the moved test files (372 rows).
+  Full GUI suite in four local shards: 888 of 889 passed; the icon check (#53) failed as on main. Single-view
+  checks: 16 passed. Core Serbian catalog checks: 3 passed.
+- **Open question for the owner (vocabulary).** `CslVocabulary` moved out of `Core/Markup/Vocabularies` with its
+  only reader. AGENTS.md keeps HTML, CSS and XML vocabulary in `Core/Markup`; CSL names are the vocabulary of the
+  citation domain, so the move follows the module ownership direction. It is one file to move back if the owner
+  reads the rule the other way.
+- **Distribution after the citation engine move:** App 51.7k and Core 45.6k hold 78.4 % of 124.1k source lines
+  (82.6 % before). References is the largest module with 8.8k (7.1 %), then Formatting 3.5k and Print 2.9k.
+  `App.Tests` 39.0k and `Core.Tests` 18.6k hold 70.6 % of 81.6k test lines (73.9 % before).
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.

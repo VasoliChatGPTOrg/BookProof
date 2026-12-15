@@ -3,7 +3,7 @@ using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
-internal static class SourceText
+public static class SourceText
 {
     private const int CancellationPollMask = 4095;
 
@@ -32,7 +32,7 @@ internal static class SourceText
         return ( index + 1, offset - starts[ index ] + 1 );
     }
 
-    internal static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
+    public static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
         var updated = Splice( source, ordered, cancellationToken );
         SourceBuffer.ValidateXhtml( updated );

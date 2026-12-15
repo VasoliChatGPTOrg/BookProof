@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.References.Tests;
 
 internal sealed partial class ReferenceSuite

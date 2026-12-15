@@ -55,13 +55,13 @@ public static partial class CitationLinks
     }
 
     /// <summary>The first citation element ID that no spine document of the book and no element of the edited source uses.</summary>
-    internal static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
+    public static string NewElementId( Book revision, IEnumerable<SourceElement> source ) => ElementIds( revision, source )( LinkIdStem );
 
     /// <summary>
     /// Gives new element IDs from a stem: the first numbered ID that no spine document of the book, no element of the edited source and no
     /// ID given before uses.
     /// </summary>
-    internal static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source )
+    public static Func<string, string> ElementIds( Book revision, IEnumerable<SourceElement> source )
     {
         var ids = revision.Documents
             .SelectMany( document => document.Dom.All.Select( element => element.Id ) )
@@ -79,7 +79,7 @@ public static partial class CitationLinks
     }
 
     /// <summary>Gives new citation element IDs, as <see cref="ElementIds"/> does.</summary>
-    internal static string NewElementId( Func<string, string> ids ) => ids( LinkIdStem );
+    public static string NewElementId( Func<string, string> ids ) => ids( LinkIdStem );
 
     /// <summary>The source with the target block given its new ID; the visible text and every other byte stay as they were.</summary>
     internal static string GiveId( string source, CitationLinkTarget target, CancellationToken ct = default )
@@ -110,9 +110,9 @@ public static partial class CitationLinks
     }
 
     /// <summary>Whether the offset lies inside the element's start or end tag.</summary>
-    internal static bool InsideTag( SourceElement element, int offset ) =>
+    public static bool InsideTag( SourceElement element, int offset ) =>
         offset > element.Start && offset < element.OpenEnd || offset > element.CloseStart && offset < element.End;
 
     /// <summary>The DOM text of a source range: markup removed and character references decoded.</summary>
-    internal static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
+    public static string Visible( string source, int start, int end ) => WebUtility.HtmlDecode( Tags().Replace( source[ start .. end ], "" ) );
 }

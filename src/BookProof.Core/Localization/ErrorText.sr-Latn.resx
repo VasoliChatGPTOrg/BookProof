@@ -1715,116 +1715,11 @@ POSLE
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Izaberite datoteku BibTeX (.bib), RIS (.ris) ili CSL JSON (.json).</value>
   </data>
-  <data name="CslStyleMalformed" xml:space="preserve">
-    <value>Stil citiranja nije ispravno oblikovan CSL 1.0 stil.</value>
-  </data>
-  <data name="CslStyleTooLarge" xml:space="preserve">
-    <value>Stil citiranja ima više od {0} znakova.</value>
-  </data>
-  <data name="CslStyleVersion" xml:space="preserve">
-    <value>CSL verzija „{0}“ nije podržana; izaberite CSL 1.0 stil.</value>
-  </data>
-  <data name="CslStyleDependent" xml:space="preserve">
-    <value>Ovo je zavisni stil citiranja. Instalirajte njegov roditeljski stil ({0}) i izaberite njega.</value>
-  </data>
-  <data name="CitationStyleUnavailable" xml:space="preserve">
-    <value>Stil citiranja projekta „{0}“ nije dostupan u ovom BookProof-u. Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
-  </data>
-  <data name="CitationStyleUnreadable" xml:space="preserve">
-    <value>Uvezeni stil citiranja projekta „{0}“ ne može da se pročita: {1} Izaberite drugi stil; tekst citata u knjizi je nepromenjen.</value>
-  </data>
-  <data name="BibliographyHasNoCitations" xml:space="preserve">
-    <value>Knjiga nema razrešenih citata ni izričito uključenih zapisa. Povežite citat ili izaberite zapise u podešavanjima bibliografije.</value>
-  </data>
-  <data name="BibliographyStyleHasNone" xml:space="preserve">
-    <value>Stil citiranja „{0}“ ne definiše bibliografiju. Izaberite stil sa bibliografijom.</value>
-  </data>
-  <data name="BibliographyIsEmpty" xml:space="preserve">
-    <value>Stil prikazuje svaki citirani zapis kao praznu stavku, pa bibliografija nije umetnuta. Dopunite metapodatke zapisa ili izaberite drugi stil.</value>
-  </data>
   <data name="BibliographyHeadingInvalid" xml:space="preserve">
     <value>Unesite naslov bibliografije od najviše {0} znakova.</value>
   </data>
   <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
     <value>Naslov bibliografije ne može da sadrži znakove koji nisu dozvoljeni u XHTML-u.</value>
-  </data>
-  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
-    <value>Ovaj dokument već sadrži generisanu bibliografiju, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
-  </data>
-  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
-    <value>Knjiga već sadrži generisanu bibliografiju u {0}, a knjiga ima samo jednu. Izmenite je ili uklonite pre nego što generišete novu.</value>
-  </data>
-  <data name="BibliographyNeedsCaret" xml:space="preserve">
-    <value>Postavite kursor na mesto bibliografije umesto da birate tekst.</value>
-  </data>
-  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
-    <value>Bibliografija ide između blokova ili na granicu pasusa, a ne u naslov, listu, tabelu ili linijski element.</value>
-  </data>
-  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
-    <value>Knjiga nema dokument u kičmi koji se može uređivati i u koji bi bibliografija mogla da se smesti.</value>
-  </data>
-  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
-    <value>Ovaj dokument piše XHTML sa prefiksom imenskog prostora; bibliografija može da se umetne samo u dokument koji koristi podrazumevani XHTML imenski prostor.</value>
-  </data>
-  <data name="CslStyleUnknownMacro" xml:space="preserve">
-    <value>Stil citiranja poziva makro „{0}“, koji ne definiše.</value>
-  </data>
-  <data name="CslStyleMacroDepth" xml:space="preserve">
-    <value>Stil citiranja poziva makroe rekurzivno ili dublje od {0} nivoa.</value>
-  </data>
-  <data name="CslDocumentTooComplex" xml:space="preserve">
-    <value>Stil ili lokalizacija citiranja ima više od {0} elemenata ili ih ugnežđuje dublje od {1} nivoa.</value>
-  </data>
-  <data name="CslLocaleMalformed" xml:space="preserve">
-    <value>Lokalizacija citiranja nije ispravno oblikovana CSL datoteka lokalizacije.</value>
-  </data>
-  <data name="CslLocaleTooLarge" xml:space="preserve">
-    <value>Lokalizacija citiranja ima više od {0} znakova.</value>
-  </data>
-  <data name="CslItemsMalformed" xml:space="preserve">
-    <value>Bibliografski podaci nisu ispravan CSL JSON ili neka jedinica nema ID.</value>
-  </data>
-  <data name="CslItemsTooLarge" xml:space="preserve">
-    <value>Bibliografski podaci imaju više od {0} bajtova.</value>
-  </data>
-  <data name="CslTooManyItems" xml:space="preserve">
-    <value>Više od {0} bibliografskih jedinica ne može se prikazati odjednom.</value>
-  </data>
-  <data name="CslDuplicateItem" xml:space="preserve">
-    <value>Bibliografski podaci sadrže ID jedinice „{0}“ više puta.</value>
-  </data>
-  <data name="CslTooManyCites" xml:space="preserve">
-    <value>Više od {0} citiranih jedinica ne može se prikazati odjednom.</value>
-  </data>
-  <data name="CslRenderBudgetExceeded" xml:space="preserve">
-    <value>Stilu citiranja treba više od {0} koraka prikaza za jedan citat ili unos.</value>
-  </data>
-  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
-    <value>Razlikovanje citata zahteva više od {0} prikaza citata.</value>
-  </data>
-  <data name="CslFindingUnsupportedElement" xml:space="preserve">
-    <value>Red {1}: element stila „{0}“ nije podržan i ništa ne prikazuje.</value>
-  </data>
-  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
-    <value>Red {1}: atribut stila „{0}“ nije podržan i nema efekta.</value>
-  </data>
-  <data name="CslFindingUnsupportedValue" xml:space="preserve">
-    <value>Red {1}: podešavanje stila „{0}“ nije podržano; primenjuje se podrazumevana vrednost.</value>
-  </data>
-  <data name="CslFindingLocaleFallback" xml:space="preserve">
-    <value>Nijedna lokalizacija citiranja ne odgovara jeziku: {0}.</value>
-  </data>
-  <data name="CslFindingMissingTerm" xml:space="preserve">
-    <value>Nijedna lokalizacija citiranja ne definiše termin „{0}“; on se ne prikazuje.</value>
-  </data>
-  <data name="CslFindingUnresolvedItem" xml:space="preserve">
-    <value>Citat navodi „{0}“, čega nema u bibliografskim podacima; izostavljeno je.</value>
-  </data>
-  <data name="CslFindingEmptyOutput" xml:space="preserve">
-    <value>„{0}“ je prazno u ovom stilu jer nedostaju metapodaci.</value>
-  </data>
-  <data name="CslFindingsOmitted" xml:space="preserve">
-    <value>Još {0} nalaza o citiranju nije navedeno.</value>
   </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>Datoteka radnog prostora ne može da se pročita.</value>
@@ -1906,36 +1801,6 @@ POSLE
   </data>
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>Ovaj tekst je već povezan sa istim zapisima.</value>
-  </data>
-  <data name="CitationCaretRequired" xml:space="preserve">
-    <value>Postavite kursor u tekst pasusa ili drugog tekstualnog bloka, izvan oznake ili veze, da biste dodali citat.</value>
-  </data>
-  <data name="CitationOutsideReadingOrder" xml:space="preserve">
-    <value>Ovaj dokument nije u redosledu čitanja knjige (spine), pa citat u njemu ne bi bio ni numerisan ni naveden u bibliografiji. Dodajte citat u dokument iz redosleda čitanja.</value>
-  </data>
-  <data name="CitationRefreshHasNothing" xml:space="preserve">
-    <value>Knjiga nema citata u redosledu čitanja ni generisanu bibliografiju, pa nema šta da se osveži. Prvo dodajte ili povežite citate.</value>
-  </data>
-  <data name="CitationRefreshOutOfDate" xml:space="preserve">
-    <value>Knjiga ili njeni citati su izmenjeni posle pregleda osvežavanja. Ponovo pokrenite osvežavanje da biste pregledali trenutne izmene.</value>
-  </data>
-  <data name="CitationRefreshDraftPending" xml:space="preserve">
-    <value>Primenite ili odbacite nacrt dokumenta {0} pre osvežavanja citata; osvežavanje menja taj dokument.</value>
-  </data>
-  <data name="CitationInsideCitation" xml:space="preserve">
-    <value>Kursor je unutar teksta drugog citata. Postavite ga ispred ili iza tog citata.</value>
-  </data>
-  <data name="CitationReplacementRefused" xml:space="preserve">
-    <value>Može se zameniti samo izbor unutar jednog pasusa koji sadrži cele linijske elemente bez ID-a i nijedan tekst citata. Umesto toga dodajte citat na mestu kursora.</value>
-  </data>
-  <data name="CitationRendersNoText" xml:space="preserve">
-    <value>Stil citiranja za ove zapise ne daje nikakav tekst. Izaberite druge zapise ili dopunite njihove metapodatke.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
-    <value>Aktivni profil validacije ne dozvoljava element span i atribut ID koji su potrebni citatu.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
-    <value>Aktivni profil validacije ne dozvoljava oznake fusnote koje su potrebne citatu u stilu sa fusnotama: elemente a, aside, p i span sa atributima id, href, epub:type, role i xmlns:epub.</value>
   </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Ponovljen ID</value>

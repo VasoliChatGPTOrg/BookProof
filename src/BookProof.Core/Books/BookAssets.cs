@@ -12,7 +12,7 @@ public static class BookAssets
     internal static bool IsRegistered( Book book, string path ) => ManifestPaths( book ).Contains( path, StringComparer.Ordinal );
 
     /// <summary>Resolved local paths reserved by the manifest, including resources missing from the archive.</summary>
-    internal static IEnumerable<string> ManifestPaths( Book book ) => Items( book ).Select( item => Target( book, item ) ).OfType<string>();
+    public static IEnumerable<string> ManifestPaths( Book book ) => Items( book ).Select( item => Target( book, item ) ).OfType<string>();
 
     /// <summary>A path next to the package for <paramref name="stem"/> that no resource has yet.</summary>
     public static string AvailablePath( Book book, string stem, string extension )

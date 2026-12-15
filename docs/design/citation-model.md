@@ -42,7 +42,7 @@ registering its anchor.
 
 ## Reference providers
 
-`IReferenceProvider` (Core/References/Providers) reads bibliographic records from outside the project: its state,
+`IReferenceProvider` (`BookProof.References/Providers`) reads bibliographic records from outside the project: its state,
 libraries, collections and pages of items. Reading never changes the provider or the project; a record enters a
 project only when a command adds its snapshot to `ReviewProject.Citations`.
 
@@ -198,7 +198,7 @@ reader's library. `CoreSuite.Citations` checks both the readable text and the ab
 
 ## CSL processor
 
-`CslProcessor` (Core/References/Csl, #391) renders citation clusters and bibliography entries from a CSL 1.0 style,
+`CslProcessor` (`BookProof.References/Csl`, #391) renders citation clusters and bibliography entries from a CSL 1.0 style,
 CSL JSON items and a locale. No maintained .NET CSL 1.0.2 processor was available when it was written: the CSL
 project lists only CiteProc-.NET (CSL 1.0.1, Unlicense, last changed in 2016, not on NuGet, about half of the CSL test
 suite passing), and the .NET citation packages on NuGet format fixed APA/MLA output in code rather than from CSL.
@@ -253,7 +253,7 @@ References → Citation style (`citation-style`, #392) chooses the project's CSL
 (null for the style's default) and, for a style imported from a local `.csl` file, `CustomStyle` with the file's
 source, so that the project renders it offline after reopening on another computer. Projects written before these
 fields existed load with only `Style`. `CitationStyleCatalog` offers the bundled unmodified CSL styles APA 7th edition,
-Chicago 18th edition (notes and bibliography, author-date) and IEEE (`Core/References/Csl/Styles`, CC BY-SA 3.0)
+Chicago 18th edition (notes and bibliography, author-date) and IEEE (`BookProof.References/Csl/Styles`, CC BY-SA 3.0)
 beside the BookProof author-date style, and
 reads an imported file with the processor's safe parsing and limits; a dependent style is refused with its parent's ID,
 and nothing is fetched from the network. A project without a style setting renders with the bundled BookProof

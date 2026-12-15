@@ -20,7 +20,7 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
         var destination = atCaret ? caretDocument : revision.Documents.LastOrDefault( document => revision.CanEditSource( document.Path ) )?.Path;
         if ( destination is null )
         {
-            throw new BookOperationRefusedException( ErrorText.BibliographyNeedsEditableDocument );
+            throw new BookOperationRefusedException( ReferenceUiText.BibliographyNeedsEditableDocument );
         }
 
         var ( scope, existing ) = atCaret ? await InspectCaretAsync( session, destination, ct ).ConfigureAwait( false ) :
@@ -32,7 +32,7 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
             var duplicate = atCaret ? BibliographyGeneration.GeneratedIn( revision, ct ) ?? existing : existing;
             if ( duplicate is not null )
             {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.BibliographyAlreadyGenerated, duplicate ) );
+                throw new BookOperationRefusedException( ReferenceUiText.Format( ReferenceUiText.BibliographyAlreadyGenerated, duplicate ) );
             }
 
             var choice = CitationStyles.Choice( library, ct );

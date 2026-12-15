@@ -15,17 +15,17 @@ public static partial class SourceBreaks
             new( ErrorText.PlaceTheCaretWhereTheThematicBreakGoes, ErrorText.ThematicBreaksBelongBetweenBlocks ), ct );
 
     /// <summary>The refusals of a block insertion: a selection instead of a caret, and a caret where the block cannot go.</summary>
-    internal sealed record BlockPlacement( string CaretRequired, string Misplaced );
+    public sealed record BlockPlacement( string CaretRequired, string Misplaced );
 
     /// <summary>
     /// Inserts the block markup at the caret as <see cref="InsertThematicBreak"/> places a break: between blocks of the body or a
     /// sectioning container, or splitting the paragraph that holds the caret. <paramref name="markup"/> receives the namespace
     /// prefix of the container, empty for the default XHTML namespace.
     /// </summary>
-    internal static SourceStructureResult InsertBlock( string source, int anchor, int active, Func<string, string> markup, BlockPlacement placement, CancellationToken ct )
+    public static SourceStructureResult InsertBlock( string source, int anchor, int active, Func<string, string> markup, BlockPlacement placement, CancellationToken ct )
         => InsertBlock( source, SourceStructure.ReadRange( source, anchor, active, ct ), anchor, active, markup, placement );
 
-    internal static SourceStructureResult InsertBlock( string source, SourceElement[] elements, int anchor, int active, Func<string, string> markup, BlockPlacement placement )
+    public static SourceStructureResult InsertBlock( string source, SourceElement[] elements, int anchor, int active, Func<string, string> markup, BlockPlacement placement )
     {
         if ( anchor != active )
         {

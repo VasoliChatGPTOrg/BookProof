@@ -5,13 +5,13 @@ using System.Security;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Appends a spine entry to the legacy EPUB navigation file without rebuilding its existing lists.</summary>
-internal static class NcxContents
+public static class NcxContents
 {
     private const string NavigationMap = "navMap", NavigationPoint = "navPoint", NavigationLabel = "navLabel";
     private const string Text = "text", Content = "content", PlayOrder = "playOrder", Source = "src";
     private const string IdStem = "bookproof-bibliography";
 
-    internal static Task<Book> AppendDocumentAsync( Book book, string ncxPath, string documentPath, string label, CancellationToken ct )
+    public static Task<Book> AppendDocumentAsync( Book book, string ncxPath, string documentPath, string label, CancellationToken ct )
     {
         var source = book.GetResourceSource( ncxPath );
         var elements = SourceXml.Read( source, ct ).ToArray();

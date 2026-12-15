@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite
             var inserted = buffer.Draft;
             var ( again, repeating ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
             InvokeTextDialogButton( again, ReferenceUiText.BibliographyInsert, repeating );
-            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( CoreErrorText.BibliographyAlreadyInDocument, StringComparison.Ordinal ),
+            Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( ReferenceUiText.BibliographyAlreadyInDocument, StringComparison.Ordinal ),
                 "A second bibliography was inserted in the document: " + studio.GlobalStatus.Text );
 
             // Issue #393 (repeat generation): a pending bibliography prevents creating another one in a different chapter.
@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
                 InvokeTextDialogButton( duplicate, ControlsText.Cancel, repeated );
             }
             Pump( repeated );
-            Check( studio.GlobalStatus.Text == CoreErrorText.Format( CoreErrorText.BibliographyAlreadyGenerated, "book.xhtml" ) &&
+            Check( studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.BibliographyAlreadyGenerated, "book.xhtml" ) &&
                    buffer.Draft == inserted && other.Draft == otherText && Preserved( studio.Session.Project.After!, revision ),
                 "The bibliography in the other draft did not prevent a duplicate preview, or the check changed a source" );
 

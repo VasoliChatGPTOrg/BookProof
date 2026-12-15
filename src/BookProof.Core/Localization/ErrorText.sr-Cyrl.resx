@@ -1716,116 +1716,11 @@
   <data name="ReferenceImportFormat" xml:space="preserve">
     <value>Изаберите датотеку BibTeX (.bib), RIS (.ris) или CSL JSON (.json).</value>
   </data>
-  <data name="CslStyleMalformed" xml:space="preserve">
-    <value>Стил цитирања није исправно обликован CSL 1.0 стил.</value>
-  </data>
-  <data name="CslStyleTooLarge" xml:space="preserve">
-    <value>Стил цитирања има више од {0} знакова.</value>
-  </data>
-  <data name="CslStyleVersion" xml:space="preserve">
-    <value>CSL верзија „{0}“ није подржана; изаберите CSL 1.0 стил.</value>
-  </data>
-  <data name="CslStyleDependent" xml:space="preserve">
-    <value>Ово је зависни стил цитирања. Инсталирајте његов родитељски стил ({0}) и изаберите њега.</value>
-  </data>
-  <data name="CitationStyleUnavailable" xml:space="preserve">
-    <value>Стил цитирања пројекта „{0}“ није доступан у овом BookProof-у. Изаберите други стил; текст цитата у књизи је непромењен.</value>
-  </data>
-  <data name="CitationStyleUnreadable" xml:space="preserve">
-    <value>Увезени стил цитирања пројекта „{0}“ не може да се прочита: {1} Изаберите други стил; текст цитата у књизи је непромењен.</value>
-  </data>
-  <data name="BibliographyHasNoCitations" xml:space="preserve">
-    <value>Књига нема разрешених цитата ни изричито укључених записа. Повежите цитат или изаберите записе у подешавањима библиографије.</value>
-  </data>
-  <data name="BibliographyStyleHasNone" xml:space="preserve">
-    <value>Стил цитирања „{0}“ не дефинише библиографију. Изаберите стил са библиографијом.</value>
-  </data>
-  <data name="BibliographyIsEmpty" xml:space="preserve">
-    <value>Стил приказује сваки цитирани запис као празну ставку, па библиографија није уметнута. Допуните метаподатке записа или изаберите други стил.</value>
-  </data>
   <data name="BibliographyHeadingInvalid" xml:space="preserve">
     <value>Унесите наслов библиографије од највише {0} знакова.</value>
   </data>
   <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
     <value>Наслов библиографије не може да садржи знакове који нису дозвољени у XHTML-у.</value>
-  </data>
-  <data name="BibliographyAlreadyInDocument" xml:space="preserve">
-    <value>Овај документ већ садржи генерисану библиографију, а књига има само једну. Измените је или уклоните пре него што генеришете нову.</value>
-  </data>
-  <data name="BibliographyAlreadyGenerated" xml:space="preserve">
-    <value>Књига већ садржи генерисану библиографију у {0}, а књига има само једну. Измените је или уклоните пре него што генеришете нову.</value>
-  </data>
-  <data name="BibliographyNeedsCaret" xml:space="preserve">
-    <value>Поставите курсор на место библиографије уместо да бирате текст.</value>
-  </data>
-  <data name="BibliographyBelongsBetweenBlocks" xml:space="preserve">
-    <value>Библиографија иде између блокова или на границу пасуса, а не у наслов, листу, табелу или линијски елемент.</value>
-  </data>
-  <data name="BibliographyNeedsEditableDocument" xml:space="preserve">
-    <value>Књига нема документ у кичми који се може уређивати и у који би библиографија могла да се смести.</value>
-  </data>
-  <data name="BibliographyNeedsDefaultNamespace" xml:space="preserve">
-    <value>Овај документ пише XHTML са префиксом именског простора; библиографија може да се уметне само у документ који користи подразумевани XHTML именски простор.</value>
-  </data>
-  <data name="CslStyleUnknownMacro" xml:space="preserve">
-    <value>Стил цитирања позива макро „{0}“, који не дефинише.</value>
-  </data>
-  <data name="CslStyleMacroDepth" xml:space="preserve">
-    <value>Стил цитирања позива макрое рекурзивно или дубље од {0} нивоа.</value>
-  </data>
-  <data name="CslDocumentTooComplex" xml:space="preserve">
-    <value>Стил или локализација цитирања има више од {0} елемената или их угнежђује дубље од {1} нивоа.</value>
-  </data>
-  <data name="CslLocaleMalformed" xml:space="preserve">
-    <value>Локализација цитирања није исправно обликована CSL датотека локализације.</value>
-  </data>
-  <data name="CslLocaleTooLarge" xml:space="preserve">
-    <value>Локализација цитирања има више од {0} знакова.</value>
-  </data>
-  <data name="CslItemsMalformed" xml:space="preserve">
-    <value>Библиографски подаци нису исправан CSL JSON или нека јединица нема ID.</value>
-  </data>
-  <data name="CslItemsTooLarge" xml:space="preserve">
-    <value>Библиографски подаци имају више од {0} бајтова.</value>
-  </data>
-  <data name="CslTooManyItems" xml:space="preserve">
-    <value>Више од {0} библиографских јединица не може се приказати одједном.</value>
-  </data>
-  <data name="CslDuplicateItem" xml:space="preserve">
-    <value>Библиографски подаци садрже ID јединице „{0}“ више пута.</value>
-  </data>
-  <data name="CslTooManyCites" xml:space="preserve">
-    <value>Више од {0} цитираних јединица не може се приказати одједном.</value>
-  </data>
-  <data name="CslRenderBudgetExceeded" xml:space="preserve">
-    <value>Стилу цитирања треба више од {0} корака приказа за један цитат или унос.</value>
-  </data>
-  <data name="CslDisambiguationBudgetExceeded" xml:space="preserve">
-    <value>Разликовање цитата захтева више од {0} приказа цитата.</value>
-  </data>
-  <data name="CslFindingUnsupportedElement" xml:space="preserve">
-    <value>Ред {1}: елемент стила „{0}“ није подржан и ништа не приказује.</value>
-  </data>
-  <data name="CslFindingUnsupportedAttribute" xml:space="preserve">
-    <value>Ред {1}: атрибут стила „{0}“ није подржан и нема ефекта.</value>
-  </data>
-  <data name="CslFindingUnsupportedValue" xml:space="preserve">
-    <value>Ред {1}: подешавање стила „{0}“ није подржано; примењује се подразумевана вредност.</value>
-  </data>
-  <data name="CslFindingLocaleFallback" xml:space="preserve">
-    <value>Ниједна локализација цитирања не одговара језику: {0}.</value>
-  </data>
-  <data name="CslFindingMissingTerm" xml:space="preserve">
-    <value>Ниједна локализација цитирања не дефинише термин „{0}“; он се не приказује.</value>
-  </data>
-  <data name="CslFindingUnresolvedItem" xml:space="preserve">
-    <value>Цитат наводи „{0}“, чега нема у библиографским подацима; изостављено је.</value>
-  </data>
-  <data name="CslFindingEmptyOutput" xml:space="preserve">
-    <value>„{0}“ је празно у овом стилу јер недостају метаподаци.</value>
-  </data>
-  <data name="CslFindingsOmitted" xml:space="preserve">
-    <value>Још {0} налаза о цитирању није наведено.</value>
   </data>
   <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
     <value>Датотека радног простора не може да се прочита.</value>
@@ -1907,36 +1802,6 @@
   </data>
   <data name="CitationAlreadyLinked" xml:space="preserve">
     <value>Овај текст је већ повезан са истим записима.</value>
-  </data>
-  <data name="CitationCaretRequired" xml:space="preserve">
-    <value>Поставите курсор у текст пасуса или другог текстуалног блока, изван ознаке или везе, да бисте додали цитат.</value>
-  </data>
-  <data name="CitationOutsideReadingOrder" xml:space="preserve">
-    <value>Овај документ није у редоследу читања књиге (spine), па цитат у њему не би био ни нумерисан ни наведен у библиографији. Додајте цитат у документ из редоследа читања.</value>
-  </data>
-  <data name="CitationRefreshHasNothing" xml:space="preserve">
-    <value>Књига нема цитата у редоследу читања ни генерисану библиографију, па нема шта да се освежи. Прво додајте или повежите цитате.</value>
-  </data>
-  <data name="CitationRefreshOutOfDate" xml:space="preserve">
-    <value>Књига или њени цитати су измењени после прегледа освежавања. Поново покрените освежавање да бисте прегледали тренутне измене.</value>
-  </data>
-  <data name="CitationRefreshDraftPending" xml:space="preserve">
-    <value>Примените или одбаците нацрт документа {0} пре освежавања цитата; освежавање мења тај документ.</value>
-  </data>
-  <data name="CitationInsideCitation" xml:space="preserve">
-    <value>Курсор је унутар текста другог цитата. Поставите га испред или иза тог цитата.</value>
-  </data>
-  <data name="CitationReplacementRefused" xml:space="preserve">
-    <value>Може се заменити само избор унутар једног пасуса који садржи целе линијске елементе без ID-а и ниједан текст цитата. Уместо тога додајте цитат на месту курсора.</value>
-  </data>
-  <data name="CitationRendersNoText" xml:space="preserve">
-    <value>Стил цитирања за ове записе не даје никакав текст. Изаберите друге записе или допуните њихове метаподатке.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitation" xml:space="preserve">
-    <value>Активни профил валидације не дозвољава елемент span и атрибут ID који су потребни цитату.</value>
-  </data>
-  <data name="ActiveProfileDisallowsCitationNote" xml:space="preserve">
-    <value>Активни профил валидације не дозвољава ознаке фусноте које су потребне цитату у стилу са фуснотама: елементе a, aside, p и span са атрибутима id, href, epub:type, role и xmlns:epub.</value>
   </data>
   <data name="DuplicateIdRule" xml:space="preserve">
     <value>Поновљен ID</value>

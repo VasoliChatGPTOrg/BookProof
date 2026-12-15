@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-
 namespace Vipl.BookProof.References.Tests;
 
 internal sealed partial class ReferenceSuite

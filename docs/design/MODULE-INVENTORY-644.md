@@ -2933,6 +2933,38 @@ priority over a more general one. No module may become the new dominant
 owner. After each move the runner reports the lines left in App and Core
 and the largest module.
 
+### Citation engine move (#659)
+
+The citation engine left Core for the References module with its existing
+checks. `src/BookProof.References` now holds the CSL processor (`Csl`,
+`Csl/Processing`), the bundled CSL locales and styles, citation insertion,
+notes and reading order (`Citations/Placement`), and citation refresh,
+bibliography generation and the style catalog (`Rendering`). The CSL
+vocabulary (`CslVocabulary`) moved with its only reader.
+
+The session operations of the engine are extension members on
+`EditingSession` in `CitationSession` (insert, refresh, collect, inspect
+and place the bibliography). They use five public seams of the session:
+`ReplaceRevisionAsync`, `EditRevisionWithCitationsAsync`,
+`RequireRevisionContent`, `StageRevisionAsync` and
+`StageRevisionSourcesAsync`.
+
+Core keeps the citation kernel that the project file, undo, comparison and
+inspection read: `BibliographicItem`, `CitationLibrary`,
+`CitationOccurrence`, `CitationAnchors`, `CitationLinks`,
+`BibliographySettings`, `CslLimits`, the citation undo records in
+`EditingSession.Citations.cs` and the reference coordinates.
+
+Forty-five error messages that only the engine raises moved from Core's
+`ErrorText` to the module's `ReferenceUiText`.
+
+Eight files with 58 existing checks moved from `Core.Tests` to
+`References.Tests` with their CSL fixtures. Five source helpers that both
+suites use (`Html`, `HtmlChapter`, `RangeOf`, `SourceRejected`,
+`Canceled`) moved to the shared `BookFixtureSuite`. The Core/Print contract
+(#667) now also consumes the References package, because its bibliography
+check generates the bibliography before printing it.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member
