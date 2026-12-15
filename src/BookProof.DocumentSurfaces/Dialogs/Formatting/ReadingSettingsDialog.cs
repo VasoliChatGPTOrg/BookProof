@@ -1,18 +1,17 @@
-using Vipl.BookProof.Formatting.Localization;
-
-namespace Vipl.BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>
 /// Reading preferences change how the book is shown on this computer and never the book. Every numeric field shows the
 /// value in use: the book's own while the field follows the book, and the reader's once it is edited.
 /// </summary>
-internal sealed class ReadingSettingsDialog : StudioDialog
+public sealed class ReadingSettingsDialog : DialogView
 {
     private readonly List<Action> _followBook = [];
 
-    internal ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
+    public ReadingSettingsDialog( ReadingPreferences value, DocumentPresentation? book = null )
     {
-        Title = UiText.ReadingSettings;
+        CanResize = true;
+        Title = DocumentSurfacesText.ReadingSettings;
         Classes.Add( StudioClasses.PresentationDialog );
         Classes.Add( StudioClasses.ReadingDialog );
         var bookPaper = DocumentPresentation.Normalize( book );
@@ -22,31 +21,31 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             Classes = { StudioClasses.ReadingFields }
         };
         Action? refresh = null;
-        var scheme = Field( UiText.RibbonReadingStyle,
+        var scheme = Field( DocumentSurfacesText.RibbonReadingStyle,
             value.Scheme,
             ReadingScheme.Book,
-            ( ReadingScheme.Book, UiText.FollowBookCss ),
-            ( ReadingScheme.Light, UiText.Light ),
-            ( ReadingScheme.Sepia, UiText.ReadingSepia ),
-            ( ReadingScheme.Dark, UiText.Dark ) );
-        var font = Field( UiText.Font,
+            ( ReadingScheme.Book, DocumentSurfacesText.FollowBookCss ),
+            ( ReadingScheme.Light, DocumentSurfacesText.Light ),
+            ( ReadingScheme.Sepia, DocumentSurfacesText.ReadingSepia ),
+            ( ReadingScheme.Dark, DocumentSurfacesText.Dark ) );
+        var font = Field( DocumentSurfacesText.Font,
             value.Font,
             ReadingFont.Book,
-            ( ReadingFont.Book, UiText.FollowBookCss ),
-            ( ReadingFont.Serif, UiText.ReadingSerif ),
-            ( ReadingFont.SansSerif, UiText.ReadingSans ),
-            ( ReadingFont.Monospace, UiText.ReadingMono ) );
-        var scale = Field( UiText.Zoom, value.Scale, 1d, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
-        var leading = Number( FormattingText.LineSpacing, value.Leading, ReadingPreferences.BookLeading, 1, 3, .1m, "0.0" );
-        var width = Number( UiText.PaperWidth, value.Width, bookPaper.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10, "0" );
-        var margin = Number( UiText.ReadingMargins, value.Margin, bookPaper.Left, 0, 150, 5, "0" );
+            ( ReadingFont.Book, DocumentSurfacesText.FollowBookCss ),
+            ( ReadingFont.Serif, DocumentSurfacesText.ReadingSerif ),
+            ( ReadingFont.SansSerif, DocumentSurfacesText.ReadingSans ),
+            ( ReadingFont.Monospace, DocumentSurfacesText.ReadingMono ) );
+        var scale = Field( DocumentSurfacesText.Zoom, value.Scale, 1d, ( .8, "80%" ), ( 1d, "100%" ), ( 1.2, "120%" ), ( 1.5, "150%" ), ( 2d, "200%" ) );
+        var leading = Number( ControlsText.LineSpacing, value.Leading, ReadingPreferences.BookLeading, 1, 3, .1m, "0.0" );
+        var width = Number( DocumentSurfacesText.PaperWidth, value.Width, bookPaper.Width, DocumentPresentation.MinimumDimension, DocumentPresentation.MaximumWidth, 10, "0" );
+        var margin = Number( DocumentSurfacesText.ReadingMargins, value.Margin, bookPaper.Left, 0, 150, 5, "0" );
         var alignment = Field( ControlsText.Alignment,
             value.Alignment,
             null,
-            ( null, UiText.FollowBookCss ),
+            ( null, DocumentSurfacesText.FollowBookCss ),
             ( TextAlignment.Left, ControlsText.AlignLeft ),
-            ( TextAlignment.Justify, UiText.Justify ),
-            ( TextAlignment.Center, UiText.Center ),
+            ( TextAlignment.Justify, DocumentSurfacesText.Justify ),
+            ( TextAlignment.Center, DocumentSurfacesText.Center ),
             ( TextAlignment.Right, ControlsText.AlignRight ) );
         var page = new Border
         {
@@ -63,7 +62,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             page.Child = SamplePage( renderer );
         };
         Opened += ( _, _ ) => refresh();
-        var reset = ActionButton( "ResetReadingPreferences", UiText.FollowBookCss, () =>
+        var reset = Forms.ActionButton( "ResetReadingPreferences", DocumentSurfacesText.FollowBookCss, () =>
         {
             foreach ( var follow in _followBook )
             {
@@ -78,8 +77,8 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             Classes = { StudioClasses.DialogForm, StudioClasses.ReadingForm },
             Children = { fields, reset, page }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ) ],
-            PrimaryButton( ControlsText.Apply, Choice ),
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ],
+            Forms.PrimaryButton( ControlsText.Apply, Choice ),
             form );
         return;
 
@@ -126,10 +125,10 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             };
             var follows = new CheckBox
             {
-                Content = UiText.FollowBookCss,
+                Content = DocumentSurfacesText.FollowBookCss,
                 IsChecked = current is null
             };
-            Describe( follows, UiText.Format( ControlsText.TwoPartDetail, label, UiText.FollowBookCss ) );
+            Describe( follows, ControlsText.Format( ControlsText.TwoPartDetail, label, DocumentSurfacesText.FollowBookCss ) );
             var restoring = false;
 
             // An edited value is the reader's own; following the book again shows the book's value.
@@ -174,13 +173,13 @@ internal sealed class ReadingSettingsDialog : StudioDialog
         };
         ( string Tag, string Text, Dictionary<string, string> Css )[] blocks =
         [
-            ( HtmlTags.Heading1, UiText.ReadingSampleTitle, new()
+            ( HtmlTags.Heading1, DocumentSurfacesText.ReadingSampleTitle, new()
             {
                 [ CssProperties.FontSize ] = "24px", [ CssProperties.FontWeight ] = "bold"
             } ),
-            ( HtmlTags.Paragraph, UiText.ReadingSampleFirst, [] ),
-            ( HtmlTags.Paragraph, UiText.ReadingSampleSecond, [] ),
-            ( HtmlTags.Paragraph, UiText.ReadingSampleNote, new()
+            ( HtmlTags.Paragraph, DocumentSurfacesText.ReadingSampleFirst, [] ),
+            ( HtmlTags.Paragraph, DocumentSurfacesText.ReadingSampleSecond, [] ),
+            ( HtmlTags.Paragraph, DocumentSurfacesText.ReadingSampleNote, new()
             {
                 [ CssProperties.FontSize ] = "13px"
             } )
@@ -196,19 +195,20 @@ internal sealed class ReadingSettingsDialog : StudioDialog
     }
 }
 
-internal sealed class RibbonColorDialog : StudioDialog
+public sealed class RibbonColorDialog : DialogView
 {
-    internal RibbonColorDialog()
+    public RibbonColorDialog()
     {
-        Title = UiText.ColorCssValue;
+        CanResize = true;
+        Title = DocumentSurfacesText.ColorCssValue;
         Classes.Add( StudioClasses.RibbonNotice );
-        var input = TextField( "RibbonColorValue", "#000000", Title );
+        var input = Forms.TextField( "RibbonColorValue", "#000000", Title );
         var swatch = new Border
         {
             Classes = { StudioClasses.PaletteSample },
             Background = Brushes.Black
         };
-        var apply = PrimaryButton( ControlsText.Apply, () => input.Text );
+        var apply = Forms.PrimaryButton( ControlsText.Apply, () => input.Text );
         input.TextChanged += ( _, _ ) =>
         {
             var color = input.Text;
@@ -219,6 +219,6 @@ internal sealed class RibbonColorDialog : StudioDialog
             }
         };
         SizeToContent = SizeToContent.WidthAndHeight;
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, Row( swatch, input ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ], apply, Row( swatch, input ) );
     }
 }

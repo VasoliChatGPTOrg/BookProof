@@ -33,8 +33,6 @@ global using Vipl.BookProof.Shell.Localization;
 global using Vipl.BookProof.App.Editing;
 global using Vipl.BookProof.SourceEditing;
 global using Vipl.BookProof.App.Dialogs;
-global using Vipl.BookProof.App.Dialogs.Formatting;
-global using Vipl.BookProof.App.Dialogs.Clipboard;
 global using Vipl.BookProof.App.Editing.Clipboard;
 global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.UI.Controls;

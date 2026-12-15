@@ -155,8 +155,8 @@ internal sealed partial class GuiSuite
         Capture( "on" );
 
         var edit = studio.ExecuteAsync( "uniform-typography-settings" );
-        WaitForUi( () => studio.OwnedWindows.OfType<UniformComparisonDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<UniformComparisonDialog>().Single();
+        WaitForUi( () => studio.OwnedWindows.Any( window => window.Content is UniformComparisonDialog ) );
+        var dialog = studio.OwnedWindows.Single( window => window.Content is UniformComparisonDialog );
         Find<NumericUpDown>( dialog, "UniformComparisonSize" ).Value = 17;
         Find<NumericUpDown>( dialog, "UniformComparisonWidth" ).Value = 280;
         Find<Button>( dialog, "UniformComparisonApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

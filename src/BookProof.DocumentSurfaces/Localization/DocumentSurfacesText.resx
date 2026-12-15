@@ -111,4 +111,196 @@
   <data name="MissingFontChoice" xml:space="preserve">
     <value>{0} — not installed</value>
   </data>
+  <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
+    <value>Active book source only. View pixels control reading geometry, not printed page labels or exported CSS.</value>
+  </data>
+  <data name="ApplyView" xml:space="preserve">
+    <value>Apply view</value>
+  </data>
+  <data name="BookFont" xml:space="preserve">
+    <value>Book font</value>
+  </data>
+  <data name="BookTypography" xml:space="preserve">
+    <value>EPUB typography</value>
+  </data>
+  <data name="BottomMargin" xml:space="preserve">
+    <value>Bottom margin</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="CodeAboveDesign" xml:space="preserve">
+    <value>Code above Design</value>
+  </data>
+  <data name="CodeAndSplitPreferences2" xml:space="preserve">
+    <value>Code and Split preferences</value>
+  </data>
+  <data name="CodeBesideDesign" xml:space="preserve">
+    <value>Code beside Design</value>
+  </data>
+  <data name="CodeFontSize" xml:space="preserve">
+    <value>Code font size</value>
+  </data>
+  <data name="CodeFontSizeActiveResource" xml:space="preserve">
+    <value>Code font size · active resource</value>
+  </data>
+  <data name="CodeScaleMultipliesDocumentZoom" xml:space="preserve">
+    <value>Code scale (%) · multiplies document zoom</value>
+  </data>
+  <data name="CodeScalePercent" xml:space="preserve">
+    <value>Code scale percent</value>
+  </data>
+  <data name="ColorCssValue" xml:space="preserve">
+    <value>CSS color (#RRGGBB)</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="DocumentViewPreferences2" xml:space="preserve">
+    <value>Document view preferences</value>
+  </data>
+  <data name="EachMarginMustBeAtMost30OfIts" xml:space="preserve">
+    <value>Each margin must be at most 30% of its paper dimension.</value>
+  </data>
+  <data name="EnableXMLCSSFolding" xml:space="preserve">
+    <value>Enable XML/CSS folding</value>
+  </data>
+  <data name="FollowBookCss" xml:space="preserve">
+    <value>Follow book CSS</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
+    <value>Highlight matching XML tags / CSS brackets</value>
+  </data>
+  <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
+    <value>Indentation columns · Tab / Shift+Tab edit the draft</value>
+  </data>
+  <data name="Justify" xml:space="preserve">
+    <value>Justify</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="MonospaceFontFamily" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="NeutralProofingTypography" xml:space="preserve">
+    <value>Neutral proofing</value>
+  </data>
+  <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
+    <value>Optional line map for this resource. Click or use arrow keys to navigate source lines without changing text.</value>
+  </data>
+  <data name="PaperHeight" xml:space="preserve">
+    <value>Paper height</value>
+  </data>
+  <data name="PaperWidth" xml:space="preserve">
+    <value>Paper width</value>
+  </data>
+  <data name="ProofingTypography" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="ReadingFont" xml:space="preserve">
+    <value>Reading font</value>
+  </data>
+  <data name="ReadingMargins" xml:space="preserve">
+    <value>Reading margins</value>
+  </data>
+  <data name="ReadingMono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="ReadingSampleFirst" xml:space="preserve">
+    <value>A reader chooses the size, the spacing and the width of the text without changing a single byte of the book.</value>
+  </data>
+  <data name="ReadingSampleNote" xml:space="preserve">
+    <value>1 A footnote is set smaller than the body text.</value>
+  </data>
+  <data name="ReadingSampleSecond" xml:space="preserve">
+    <value>A second paragraph shows the space between paragraphs and how the lines break at the chosen width and alignment.</value>
+  </data>
+  <data name="ReadingSampleTitle" xml:space="preserve">
+    <value>The measure of a page</value>
+  </data>
+  <data name="ReadingSans" xml:space="preserve">
+    <value>Sans-serif</value>
+  </data>
+  <data name="ReadingSepia" xml:space="preserve">
+    <value>Sepia</value>
+  </data>
+  <data name="ReadingSerif" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ReadingSettings" xml:space="preserve">
+    <value>Reading settings</value>
+  </data>
+  <data name="ReadingZoomPercent" xml:space="preserve">
+    <value>Reading zoom (%)</value>
+  </data>
+  <data name="ReflowPaperToPaneWidth" xml:space="preserve">
+    <value>Reflow paper to pane width</value>
+  </data>
+  <data name="ReflowWrapsTextWithinThePaneFixedPaperWidth" xml:space="preserve">
+    <value>Reflow wraps text within the pane. Fixed paper width allows horizontal scrolling. Code and PDF retain their own layouts.</value>
+  </data>
+  <data name="ResetPaperAndZoom" xml:space="preserve">
+    <value>Reset paper and zoom</value>
+  </data>
+  <data name="RibbonReadingStyle" xml:space="preserve">
+    <value>Reading style</value>
+  </data>
+  <data name="SansFontFamily" xml:space="preserve">
+    <value>Sans</value>
+  </data>
+  <data name="SerifFontFamily" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ShowIndentationGuides" xml:space="preserve">
+    <value>Show indentation guides</value>
+  </data>
+  <data name="ShowSourceOverview" xml:space="preserve">
+    <value>Show source overview</value>
+  </data>
+  <data name="ShowSourceOverviewLineMap" xml:space="preserve">
+    <value>Show source overview (line map)</value>
+  </data>
+  <data name="SplitLayout" xml:space="preserve">
+    <value>Split layout</value>
+  </data>
+  <data name="SplitLayoutActiveBookSource" xml:space="preserve">
+    <value>Split layout · active book source</value>
+  </data>
+  <data name="TopMargin" xml:space="preserve">
+    <value>Top margin</value>
+  </data>
+  <data name="UniformTypographyColumnWidth" xml:space="preserve">
+    <value>Maximum text width (px)</value>
+  </data>
+  <data name="UniformTypographyHelp" xml:space="preserve">
+    <value>Use the same font, zoom and column width in both Design panes. Dotted margins mark unpaired content. Spaces align the next reliable match. Book styles and the PDF keep their own settings.</value>
+  </data>
+  <data name="UniformTypographyPointSize" xml:space="preserve">
+    <value>Font size (pt)</value>
+  </data>
+  <data name="UniformTypographySettings" xml:space="preserve">
+    <value>Uniform typography settings</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="UseSpacesWhenIndenting" xml:space="preserve">
+    <value>Use spaces when indenting</value>
+  </data>
+  <data name="ViewPixels" xml:space="preserve">
+    <value>View pixels</value>
+  </data>
+  <data name="ViewPreference" xml:space="preserve">
+    <value>{0} view preference</value>
+  </data>
+  <data name="WrapSourceLines" xml:space="preserve">
+    <value>Wrap source lines</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
 </root>

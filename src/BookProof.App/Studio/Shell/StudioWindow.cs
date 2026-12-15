@@ -344,7 +344,7 @@ public sealed partial class StudioWindow : Window
             ListEditingControls(),
             TableEditingControls(),
             Row( IconCommand( "align-left", ControlsText.AlignLeft, "align-left" ), IconCommand( "align-center", ControlsText.AlignCenter, "align-center" ),
-                IconCommand( "justify", UiText.Justify, "justify" ), ParagraphLayoutControls() )
+                IconCommand( "justify", DocumentSurfacesText.Justify, "justify" ), ParagraphLayoutControls() )
         ],
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
         Cmd( "stylesheet", UiText.OpenStylesheet, "stylesheet" ),

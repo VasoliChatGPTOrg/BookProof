@@ -1,16 +1,17 @@
 using Avalonia.Automation;
 using Avalonia.Layout;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.DocumentSurfaces;
 
-internal sealed class SourceViewDialog : StudioDialog
+public sealed class SourceViewDialog : DialogView
 {
-    private static readonly ViewChoice<bool>[] SplitLayouts = [ new( false, UiText.CodeBesideDesign ), new( true, UiText.CodeAboveDesign ) ];
+    private static readonly ViewChoice<bool>[] SplitLayouts = [ new( false, DocumentSurfacesText.CodeBesideDesign ), new( true, DocumentSurfacesText.CodeAboveDesign ) ];
 
-    internal SourceViewDialog( SourceViewChoice current )
+    public SourceViewDialog( SourceViewChoice current )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.SourceViewDialog );
-        Title = UiText.CodeAndSplitPreferences2;
+        Title = DocumentSurfacesText.CodeAndSplitPreferences2;
         var font = Field( "SourceFontSize", new NumericUpDown
         {
             Minimum = DocumentViewState.MinimumFontSize,
@@ -32,14 +33,14 @@ internal sealed class SourceViewDialog : StudioDialog
         } );
         var overview = Field( "SourceOverview", new CheckBox
         {
-            Content = UiText.ShowSourceOverviewLineMap,
+            Content = DocumentSurfacesText.ShowSourceOverviewLineMap,
             IsChecked = current.Overview
         } );
-        AutomationProperties.SetName( overview, UiText.ShowSourceOverview );
-        ToolTip.SetTip( overview, UiText.OptionalLineMapForThisResourceClickOrUse );
+        AutomationProperties.SetName( overview, DocumentSurfacesText.ShowSourceOverview );
+        ToolTip.SetTip( overview, DocumentSurfacesText.OptionalLineMapForThisResourceClickOrUse );
         var wrap = Field( "SourceWordWrap", new CheckBox
         {
-            Content = UiText.WrapSourceLines,
+            Content = DocumentSurfacesText.WrapSourceLines,
             IsChecked = current.WordWrap
         } );
         var indent = Field( "SourceIndentationSize",
@@ -49,30 +50,30 @@ internal sealed class SourceViewDialog : StudioDialog
                 SelectedItem = DocumentViewState.NormalizeIndentation( current.IndentationSize ),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             } );
-        AutomationProperties.SetName( indent, SourceEditingText.IndentationSizeInColumns );
+        AutomationProperties.SetName( indent, ControlsText.IndentationSizeInColumns );
         var spaces = Field( "SourceTabsToSpaces", new CheckBox
         {
-            Content = UiText.UseSpacesWhenIndenting,
+            Content = DocumentSurfacesText.UseSpacesWhenIndenting,
             IsChecked = current.TabsToSpaces
         } );
         var folding = Field( "SourceFolding", new CheckBox
         {
-            Content = UiText.EnableXMLCSSFolding,
+            Content = DocumentSurfacesText.EnableXMLCSSFolding,
             IsChecked = current.Folding
         } );
         var guides = Field( "SourceIndentationGuides", new CheckBox
         {
-            Content = UiText.ShowIndentationGuides,
+            Content = DocumentSurfacesText.ShowIndentationGuides,
             IsChecked = current.Guides
         } );
         var matching = Field( "SourceMatchBrackets", new CheckBox
         {
-            Content = UiText.HighlightMatchingXMLTagsCSSBrackets,
+            Content = DocumentSurfacesText.HighlightMatchingXMLTagsCSSBrackets,
             IsChecked = current.MatchBrackets
         } );
         var apply = Field( "SourceViewApply", new Button
         {
-            Content = UiText.ApplyView,
+            Content = DocumentSurfacesText.ApplyView,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
         } );
@@ -99,23 +100,23 @@ internal sealed class SourceViewDialog : StudioDialog
             {
                 new TextBlock
                 {
-                    Text = UiText.CodeFontSizeActiveResource
+                    Text = DocumentSurfacesText.CodeFontSizeActiveResource
                 },
                 font,
                 new TextBlock
                 {
-                    Text = UiText.CodeScaleMultipliesDocumentZoom
+                    Text = DocumentSurfacesText.CodeScaleMultipliesDocumentZoom
                 },
                 zoom,
                 new TextBlock
                 {
-                    Text = UiText.SplitLayoutActiveBookSource
+                    Text = DocumentSurfacesText.SplitLayoutActiveBookSource
                 },
                 layout,
                 wrap,
                 new TextBlock
                 {
-                    Text = UiText.IndentationColumnsTabShiftTabEditTheDraft
+                    Text = DocumentSurfacesText.IndentationColumnsTabShiftTabEditTheDraft
                 },
                 indent,
                 spaces,
@@ -125,19 +126,19 @@ internal sealed class SourceViewDialog : StudioDialog
                 overview
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ) ], apply, fields );
         return;
 
         T Field<T>( string name, T field ) where T : Control
         {
-            Register( name, field );
+            Forms.Register( name, field );
             AutomationProperties.SetName( field,
                 field is ContentControl { Content: string label } ? label : name switch
                 {
-                    "SourceFontSize" => UiText.CodeFontSize,
-                    "SourceZoom" => UiText.CodeScalePercent,
-                    "SourceLayout" => UiText.SplitLayout,
-                    "SourceIndentationSize" => SourceEditingText.IndentationSizeInColumns,
+                    "SourceFontSize" => DocumentSurfacesText.CodeFontSize,
+                    "SourceZoom" => DocumentSurfacesText.CodeScalePercent,
+                    "SourceLayout" => DocumentSurfacesText.SplitLayout,
+                    "SourceIndentationSize" => ControlsText.IndentationSizeInColumns,
                     _ => name
                 } );
             return field;

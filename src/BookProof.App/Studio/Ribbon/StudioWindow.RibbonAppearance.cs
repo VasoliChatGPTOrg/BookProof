@@ -104,10 +104,10 @@ public sealed partial class StudioWindow
             button.Click += ( _, _ ) => flyout.Hide();
             panel.Children.Add( button );
         }
-        var settings = Cmd( "reading-settings", UiText.ReadingSettings, "settings" );
+        var settings = Cmd( "reading-settings", DocumentSurfacesText.ReadingSettings, "settings" );
         settings.Click += ( _, _ ) => flyout.Hide();
         panel.Children.Add( settings );
-        return ChoiceTrigger( UiText.RibbonReadingStyle, flyout, () => ReadingCaption( _runtime.Reading.Current.Scheme ) );
+        return ChoiceTrigger( DocumentSurfacesText.RibbonReadingStyle, flyout, () => ReadingCaption( _runtime.Reading.Current.Scheme ) );
     }
 
     private static readonly ( string Id, ReadingScheme Scheme )[] ReadingSchemes =
@@ -118,10 +118,10 @@ public sealed partial class StudioWindow
 
     private static string ReadingCaption( ReadingScheme scheme ) => scheme switch
     {
-        ReadingScheme.Light => UiText.Light,
-        ReadingScheme.Dark => UiText.Dark,
-        ReadingScheme.Sepia => UiText.ReadingSepia,
-        _ => UiText.FollowBookCss
+        ReadingScheme.Light => DocumentSurfacesText.Light,
+        ReadingScheme.Dark => DocumentSurfacesText.Dark,
+        ReadingScheme.Sepia => DocumentSurfacesText.ReadingSepia,
+        _ => DocumentSurfacesText.FollowBookCss
     };
 
     private readonly List<Action> _choiceValueUpdates = [];

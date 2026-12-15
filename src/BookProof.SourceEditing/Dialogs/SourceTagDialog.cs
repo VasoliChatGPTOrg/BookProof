@@ -1,13 +1,14 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.SourceEditing;
 
-internal sealed class SourceTagDialog : StudioDialog
+public sealed class SourceTagDialog : DialogView
 {
-    internal SourceTagDialog( bool wrap )
+    public SourceTagDialog( bool wrap )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.SourceTagDialog );
-        Title = wrap ? UiText.WrapSourceSelection : UiText.RenameSourceElement;
+        Title = wrap ? SourceEditingText.WrapSourceSelection : SourceEditingText.RenameSourceElement;
         SizeToContent = SizeToContent.Height;
         var tag = new ComboBox
         {
@@ -15,10 +16,10 @@ internal sealed class SourceTagDialog : StudioDialog
             SelectedItem = wrap ? "span" : "strong",
             Classes = { StudioClasses.SourceTagTagChoice }
         };
-        AutomationProperties.SetName( tag, UiText.XHTMLTag );
+        AutomationProperties.SetName( tag, SourceEditingText.XHTMLTag );
         var apply = new Button
         {
-            Content = wrap ? UiText.WrapSelection : UiText.RenameElement,
+            Content = wrap ? SourceEditingText.WrapSelection : SourceEditingText.RenameElement,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
         };
@@ -29,6 +30,6 @@ internal sealed class SourceTagDialog : StudioDialog
                 Close( name );
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( wrap ? UiText.WrapSelectionHelp : UiText.RenameElementHelp ) ], apply, FormFields( tag ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( wrap ? SourceEditingText.WrapSelectionHelp : SourceEditingText.RenameElementHelp ) ], apply, FormFields( tag ) );
     }
 }

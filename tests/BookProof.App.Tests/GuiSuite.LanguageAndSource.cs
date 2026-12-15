@@ -17,6 +17,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private ( StudioWindow Studio, TextEditor Editor ) OpenRevisionNavigationCode()
     {
         var studio = OpenRevision( NavigationBook() );
@@ -281,11 +282,11 @@ internal sealed partial class GuiSuite
             modes.SelectedItem = modes.Items.OfType<ViewChoice<LanguageMode>>().Single( choice => choice.Value == LanguageMode.Unknown );
             Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Unknown ) );
 
-            var presentation = new PresentationDialog( new DocumentPresentation(), 1 );
+            var presentation = new DialogViewWindow( new PresentationDialog( new DocumentPresentation(), 1 ) );
             presentation.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( UiText.ViewPreference, UiText.PaperWidth ) );
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( UiText.ViewPreference, UiText.ReadingZoomPercent ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationWidth" ) ) == UiText.Format( DocumentSurfacesText.ViewPreference, DocumentSurfacesText.PaperWidth ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( presentation, "PresentationZoom" ) ) == UiText.Format( DocumentSurfacesText.ViewPreference, DocumentSurfacesText.ReadingZoomPercent ) );
             presentation.Close();
 
             Check( FindPanel.DescribeSettings( new SourceSearchOptions() ) == "Ignore case · Any text · Literal · Unicode, no normalization" );
@@ -309,21 +310,21 @@ internal sealed partial class GuiSuite
             Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, ReviewText.ChangeAdded ),
                 "Templates received invariant enum names" );
             var owner = OpenStudio( "edit" );
-            var dialog = new SourceViewDialog( new( 13, 1, false ) );
+            var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false ) ) );
             var result = dialog.ShowDialog<SourceViewChoice?>( owner );
             Dispatcher.UIThread.RunJobs();
             var layout = Find<ComboBox>( dialog, "SourceLayout" );
-            Check( layout.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.CodeBesideDesign, UiText.CodeAboveDesign ] ) && layout.SelectedItem is ViewChoice<bool> { Value: false } );
+            Check( layout.Items.Select( item => item?.ToString() ).SequenceEqual( [ DocumentSurfacesText.CodeBesideDesign, DocumentSurfacesText.CodeAboveDesign ] ) && layout.SelectedItem is ViewChoice<bool> { Value: false } );
             layout.SelectedItem = layout.Items.OfType<ViewChoice<bool>>().Single( choice => choice.Value );
             Find<Button>( dialog, "SourceViewApply" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( result );
             Check( result.GetAwaiter().GetResult() is { Stacked: true }, "The stacked layout choice was read by position" );
 
-            var region = new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 );
+            var region = new DialogViewWindow( new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) );
             region.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( UiText.RegionPercentOfImage, UiText.RegionWidth ) );
-            Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( UiText.RegionPercentLabel, UiText.RegionHeight ) ) );
+            Check( AutomationProperties.GetName( Find<NumericUpDown>( region, "RegionWidth" ) ) == UiText.Format( PdfEvidenceText.RegionPercentOfImage, PdfEvidenceText.RegionWidth ) );
+            Check( region.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == UiText.Format( PdfEvidenceText.RegionPercentLabel, PdfEvidenceText.RegionHeight ) ) );
             region.Close();
             owner.CloseTestSession();
         } );
@@ -566,7 +567,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-split", "source-word-wrap" );
             Check( !state.SourceWordWrap && !studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].WordWrap );
             Execute( studio, "source-word-wrap" );
-            var dialog = new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) );
+            var dialog = new DialogViewWindow( new SourceViewDialog( new( 13, 1, false, WordWrap: true, IndentationSize: 8, TabsToSpaces: false, Folding: true, Guides: true, MatchBrackets: false ) ) );
             dialog.Show( studio );
             Check( Find<CheckBox>( dialog, "SourceWordWrap" ).IsChecked == true && Find<ComboBox>( dialog, "SourceIndentationSize" ).SelectedItem is 8 && Find<CheckBox>( dialog, "SourceFolding" ).IsChecked == true && Find<CheckBox>( dialog, "SourceMatchBrackets" ).IsChecked == false && dialog.GetVisualDescendants().OfType<ScrollViewer>().Any() );
             if ( Environment.GetEnvironmentVariable( "BOOKPROOF_CAPTURE_DIR" ) is { Length: > 0 } captures )
@@ -968,7 +969,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor is { SelectionStart: 3, SelectionLength: 2 } && editor.Text == before );
-            var dialog = new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) );
+            var dialog = new DialogViewWindow( new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) ) );
             dialog.Show( studio );
             var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
             var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );

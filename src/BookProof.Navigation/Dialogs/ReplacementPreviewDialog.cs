@@ -1,14 +1,15 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Navigation;
 
 /// <summary>Shows each document's draft before and after a planned replacement; closing with true applies the plan.</summary>
-internal sealed class ReplacementPreviewDialog : StudioDialog
+public sealed class ReplacementPreviewDialog : DialogView
 {
-    internal ReplacementPreviewDialog( DraftReplacementPlan plan )
+    public ReplacementPreviewDialog( DraftReplacementPlan plan )
     {
+        CanResize = true;
         Name = "StudioReplacementPreview";
-        Title = UiText.PreviewReplacement;
+        Title = NavigationText.PreviewReplacement;
         Classes.Add( StudioClasses.ReplacePreviewDialog );
         var pages = new TabControl();
         foreach ( var edit in plan.Edits )
@@ -27,7 +28,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
         cancel.IsCancel = true;
         var summary = new TextBlock
         {
-            Text = UiText.Format( UiText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
+            Text = ControlsText.Format( NavigationText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
             TextWrapping = TextWrapping.Wrap
         };
         Content = ChoiceForm( [ summary ], pages, cancel, apply );
@@ -35,7 +36,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
 
     private Button Choice( string name, string caption, bool result )
     {
-        var button = Register( name, new Button
+        var button = Forms.Register( name, new Button
         {
             Content = caption
         } );
@@ -57,8 +58,8 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
             ColumnDefinitions = new( "*,*" ),
             Classes = { StudioClasses.ReplacePreviewPage }
         };
-        Place( grid, Draft( edit.Before, UiText.Before, UiText.Format( UiText.Before2, edit.Path ), StudioClasses.ReplacePreviewBefore, first ), 0 );
-        Place( grid, Draft( edit.After, UiText.After, UiText.Format( UiText.After2, edit.Path ), StudioClasses.ReplacePreviewAfter, first ), 0, 1 );
+        Place( grid, Draft( edit.Before, NavigationText.Before, ControlsText.Format( NavigationText.Before2, edit.Path ), StudioClasses.ReplacePreviewBefore, first ), 0 );
+        Place( grid, Draft( edit.After, NavigationText.After, ControlsText.Format( NavigationText.After2, edit.Path ), StudioClasses.ReplacePreviewAfter, first ), 0, 1 );
         return grid;
     }
 

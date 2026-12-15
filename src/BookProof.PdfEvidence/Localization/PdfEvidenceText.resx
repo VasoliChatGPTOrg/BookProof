@@ -51,4 +51,37 @@
   <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
     <value>Select an existing anchor to adjust or remove it. Selection retains all document positions.</value>
   </data>
+  <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
+    <value>Enter percentages of the scanned page measured from its top-left corner. This is a manual reference, not OCR or proof of textual equivalence.</value>
+  </data>
+  <data name="PDFReferenceRegion" xml:space="preserve">
+    <value>PDF reference region</value>
+  </data>
+  <data name="ReferenceRectanglePDFPage" xml:space="preserve">
+    <value>Reference rectangle · PDF page {0}</value>
+  </data>
+  <data name="RegionHeight" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="RegionPercentLabel" xml:space="preserve">
+    <value>{0} (%)</value>
+  </data>
+  <data name="RegionPercentOfImage" xml:space="preserve">
+    <value>{0} percent of PDF image</value>
+  </data>
+  <data name="RegionWidth" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="RegionX" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="RegionY" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="SetReferenceRectangle" xml:space="preserve">
+    <value>Set reference rectangle</value>
+  </data>
+  <data name="UseANonemptyRectangleCompletelyInsideThePage" xml:space="preserve">
+    <value>Use a nonempty rectangle completely inside the page.</value>
+  </data>
 </root>

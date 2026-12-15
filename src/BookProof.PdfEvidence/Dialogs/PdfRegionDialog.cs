@@ -1,19 +1,20 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.PdfEvidence;
 
-internal sealed class PdfRegionDialog : StudioDialog
+public sealed class PdfRegionDialog : DialogView
 {
-    internal PdfRegionDialog( PdfReferenceRegion current, int pages )
+    public PdfRegionDialog( PdfReferenceRegion current, int pages )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.PdfRegionDialog );
-        Title = UiText.PDFReferenceRegion;
+        Title = PdfEvidenceText.PDFReferenceRegion;
         var fields = new Dictionary<string, NumericUpDown>();
         var form = FormFields();
         foreach ( var ( key, label, value ) in new[]
         {
-            ( "X", UiText.RegionX, current.X ),
-            ( "Y", UiText.RegionY, current.Y ),
-            ( "Width", UiText.RegionWidth, current.Width ),
-            ( "Height", UiText.RegionHeight, current.Height )
+            ( "X", PdfEvidenceText.RegionX, current.X ),
+            ( "Y", PdfEvidenceText.RegionY, current.Y ),
+            ( "Width", PdfEvidenceText.RegionWidth, current.Width ),
+            ( "Height", PdfEvidenceText.RegionHeight, current.Height )
         } )
         {
             var field = new NumericUpDown
@@ -23,11 +24,11 @@ internal sealed class PdfRegionDialog : StudioDialog
                 Value = ( decimal ) ( value * 100 ),
                 Increment = 1
             };
-            Register( "Region" + key, field, UiText.Format( UiText.RegionPercentOfImage, label ) );
+            Forms.Register( "Region" + key, field, ControlsText.Format( PdfEvidenceText.RegionPercentOfImage, label ) );
             fields[ key ] = field;
             form.Children.Add( Row( new TextBlock
             {
-                Text = UiText.Format( UiText.RegionPercentLabel, label ),
+                Text = ControlsText.Format( PdfEvidenceText.RegionPercentLabel, label ),
                 Classes = { StudioClasses.PdfRegionLabel }
             }, field ) );
         }
@@ -38,11 +39,11 @@ internal sealed class PdfRegionDialog : StudioDialog
         form.Children.Add( error );
         var apply = new Button
         {
-            Content = UiText.SetReferenceRectangle,
+            Content = PdfEvidenceText.SetReferenceRectangle,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
         };
-        Register( "RegionApply", apply );
+        Forms.Register( "RegionApply", apply );
 
         apply.Click += ( _, _ ) =>
         {
@@ -51,7 +52,7 @@ internal sealed class PdfRegionDialog : StudioDialog
                 Close( Candidate() );
             }
         };
-        Content = ScrollingForm( [ DialogTitle( UiText.Format( UiText.ReferenceRectanglePDFPage, current.Page ) ), WrappedText( UiText.EnterPercentagesOfTheScannedPageMeasuredFromIts ) ],
+        Content = Forms.ScrollingForm( [ DialogTitle( ControlsText.Format( PdfEvidenceText.ReferenceRectanglePDFPage, current.Page ) ), WrappedText( PdfEvidenceText.EnterPercentagesOfTheScannedPageMeasuredFromIts ) ],
             apply,
             form );
         foreach ( var field in fields.Values )
@@ -74,7 +75,7 @@ internal sealed class PdfRegionDialog : StudioDialog
         {
             var valid = fields.Values.All( f => f.Value is not null ) && Candidate().IsValid( pages );
             apply.IsEnabled = valid;
-            error.Text = valid ? "" : UiText.UseANonemptyRectangleCompletelyInsideThePage;
+            error.Text = valid ? "" : PdfEvidenceText.UseANonemptyRectangleCompletelyInsideThePage;
         }
     }
 }

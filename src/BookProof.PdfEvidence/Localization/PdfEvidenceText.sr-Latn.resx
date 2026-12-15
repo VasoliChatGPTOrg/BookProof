@@ -51,4 +51,37 @@
   <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
     <value>Izaberite postojeće sidro da ga podesite ili uklonite. Izbor zadržava sve pozicije u dokumentu.</value>
   </data>
+  <data name="EnterPercentagesOfTheScannedPageMeasuredFromIts" xml:space="preserve">
+    <value>Unesite procente skenirane strane mereno od njenog gornjeg levog ugla. Ovo je ručna referenca, ne OCR niti dokaz tekstualne podudarnosti.</value>
+  </data>
+  <data name="PDFReferenceRegion" xml:space="preserve">
+    <value>Referentna oblast PDF-a</value>
+  </data>
+  <data name="ReferenceRectanglePDFPage" xml:space="preserve">
+    <value>Referentni pravougaonik · PDF strana {0}</value>
+  </data>
+  <data name="RegionHeight" xml:space="preserve">
+    <value>Visina</value>
+  </data>
+  <data name="RegionPercentLabel" xml:space="preserve">
+    <value>{0} (%)</value>
+  </data>
+  <data name="RegionPercentOfImage" xml:space="preserve">
+    <value>{0} procenata PDF slike</value>
+  </data>
+  <data name="RegionWidth" xml:space="preserve">
+    <value>Širina</value>
+  </data>
+  <data name="RegionX" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="RegionY" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="SetReferenceRectangle" xml:space="preserve">
+    <value>Postavi referentni pravougaonik</value>
+  </data>
+  <data name="UseANonemptyRectangleCompletelyInsideThePage" xml:space="preserve">
+    <value>Koristite neprazan pravougaonik potpuno unutar strane.</value>
+  </data>
 </root>

@@ -17,7 +17,7 @@ public sealed class SourceFormatOptionsDialog : DialogView
             Minimum = DocumentViewState.MinimumIndentation,
             Maximum = DocumentViewState.MaximumIndentation,
             Value = current.Indentation
-        }, SourceEditingText.IndentationSizeInColumns );
+        }, ControlsText.IndentationSizeInColumns );
         var tabs = new CheckBox
         {
             Content = SourceEditingText.SourceFormattingUseTabs,
@@ -37,7 +37,7 @@ public sealed class SourceFormatOptionsDialog : DialogView
                 Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    Text( SourceEditingText.SourceFormattingWidth ), width, Text( SourceEditingText.IndentationSizeInColumns ), indentation, tabs, reflow
+                    Text( SourceEditingText.SourceFormattingWidth ), width, Text( ControlsText.IndentationSizeInColumns ), indentation, tabs, reflow
                 }
             } );
     }

@@ -393,9 +393,9 @@ internal sealed partial class GuiSuite
         Check( Marked().SequenceEqual( [ "theme-warm-light" ] ) && Shown( UiText.ApplicationTheme ) == UiText.Caption( AppearancePreference.WarmLight ), "Warm light was not chosen and marked" );
         Execute( studio, StudioThemes.Choices.Single( choice => choice.Preference == before ).Command );
 
-        var reading = Shown( UiText.RibbonReadingStyle );
+        var reading = Shown( DocumentSurfacesText.RibbonReadingStyle );
         Execute( studio, "reading-sepia" );
-        Check( Shown( UiText.RibbonReadingStyle ) != reading && Shown( UiText.RibbonReadingStyle ).Length > 0, "The reading style choice kept its previous value" );
+        Check( Shown( DocumentSurfacesText.RibbonReadingStyle ) != reading && Shown( DocumentSurfacesText.RibbonReadingStyle ).Length > 0, "The reading style choice kept its previous value" );
         Execute( studio, "reading-book" );
         studio.CloseTestSession();
         return;

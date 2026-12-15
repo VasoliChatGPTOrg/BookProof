@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     /// <summary>EPUB 2 reading systems read the older property; both request the same break.</summary>
     private const string CssLegacyPageBreak = "always";
 
-    private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", FormattingText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) );
+    private Button LineSpacingMenu() => WithCommandMenu( IconCommand( "line-spacing", ControlsText.LineSpacing, "line-spacing" ), MenuItems( LineSpacings, LineSpacingPrefix ) );
 
     private StackPanel CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
 

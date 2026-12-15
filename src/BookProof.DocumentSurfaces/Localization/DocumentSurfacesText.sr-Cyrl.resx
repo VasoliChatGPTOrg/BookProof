@@ -112,4 +112,196 @@
   <data name="MissingFontChoice" xml:space="preserve">
     <value>{0} — није инсталиран</value>
   </data>
+  <data name="ActiveBookSourceOnlyViewPixelsControlReadingGeometry" xml:space="preserve">
+    <value>Само активни извор књиге. Пиксели приказа одређују геометрију читања, не одштампане ознаке страна ни извезени CSS.</value>
+  </data>
+  <data name="ApplyView" xml:space="preserve">
+    <value>Примени приказ</value>
+  </data>
+  <data name="BookFont" xml:space="preserve">
+    <value>Фонт књиге</value>
+  </data>
+  <data name="BookTypography" xml:space="preserve">
+    <value>EPUB типографија</value>
+  </data>
+  <data name="BottomMargin" xml:space="preserve">
+    <value>Доња маргина</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Средина</value>
+  </data>
+  <data name="CodeAboveDesign" xml:space="preserve">
+    <value>Код изнад Дизајна</value>
+  </data>
+  <data name="CodeAndSplitPreferences2" xml:space="preserve">
+    <value>Подешавања Кода и Подељеног приказа</value>
+  </data>
+  <data name="CodeBesideDesign" xml:space="preserve">
+    <value>Код поред Дизајна</value>
+  </data>
+  <data name="CodeFontSize" xml:space="preserve">
+    <value>Величина фонта кода</value>
+  </data>
+  <data name="CodeFontSizeActiveResource" xml:space="preserve">
+    <value>Величина фонта кода · активни ресурс</value>
+  </data>
+  <data name="CodeScaleMultipliesDocumentZoom" xml:space="preserve">
+    <value>Размера кода (%) · множи увећање документа</value>
+  </data>
+  <data name="CodeScalePercent" xml:space="preserve">
+    <value>Проценат размере кода</value>
+  </data>
+  <data name="ColorCssValue" xml:space="preserve">
+    <value>CSS боја (#RRGGBB)</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Тамна</value>
+  </data>
+  <data name="DocumentViewPreferences2" xml:space="preserve">
+    <value>Подешавања приказа документа</value>
+  </data>
+  <data name="EachMarginMustBeAtMost30OfIts" xml:space="preserve">
+    <value>Свака маргина може бити највише 30% одговарајуће димензије папира.</value>
+  </data>
+  <data name="EnableXMLCSSFolding" xml:space="preserve">
+    <value>Укључи склапање XML/CSS-а</value>
+  </data>
+  <data name="FollowBookCss" xml:space="preserve">
+    <value>Прати CSS књиге</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Фонт</value>
+  </data>
+  <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
+    <value>Истичи одговарајуће XML ознаке / CSS заграде</value>
+  </data>
+  <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
+    <value>Колоне увлачења · Tab / Shift+Tab мењају нацрт</value>
+  </data>
+  <data name="Justify" xml:space="preserve">
+    <value>Обострано поравнање</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Светла</value>
+  </data>
+  <data name="MonospaceFontFamily" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="NeutralProofingTypography" xml:space="preserve">
+    <value>Неутрална коректура</value>
+  </data>
+  <data name="OptionalLineMapForThisResourceClickOrUse" xml:space="preserve">
+    <value>Опциона мапа редова за овај ресурс. Кликните или користите стрелице да се крећете по редовима извора без мењања текста.</value>
+  </data>
+  <data name="PaperHeight" xml:space="preserve">
+    <value>Висина папира</value>
+  </data>
+  <data name="PaperWidth" xml:space="preserve">
+    <value>Ширина папира</value>
+  </data>
+  <data name="ProofingTypography" xml:space="preserve">
+    <value>Типографија</value>
+  </data>
+  <data name="ReadingFont" xml:space="preserve">
+    <value>Фонт за читање</value>
+  </data>
+  <data name="ReadingMargins" xml:space="preserve">
+    <value>Маргине за читање</value>
+  </data>
+  <data name="ReadingMono" xml:space="preserve">
+    <value>Фиксне ширине</value>
+  </data>
+  <data name="ReadingSampleFirst" xml:space="preserve">
+    <value>Читалац бира величину, размак и ширину текста, а да притом не промени ниједан бајт књиге.</value>
+  </data>
+  <data name="ReadingSampleNote" xml:space="preserve">
+    <value>1 Фуснота се слаже ситније од основног текста.</value>
+  </data>
+  <data name="ReadingSampleSecond" xml:space="preserve">
+    <value>Други пасус показује размак између пасуса и прелом редова при изабраној ширини и поравнању.</value>
+  </data>
+  <data name="ReadingSampleTitle" xml:space="preserve">
+    <value>Мера једне странице</value>
+  </data>
+  <data name="ReadingSans" xml:space="preserve">
+    <value>Безсерифни</value>
+  </data>
+  <data name="ReadingSepia" xml:space="preserve">
+    <value>Сепија</value>
+  </data>
+  <data name="ReadingSerif" xml:space="preserve">
+    <value>Серифни</value>
+  </data>
+  <data name="ReadingSettings" xml:space="preserve">
+    <value>Подешавања читања</value>
+  </data>
+  <data name="ReadingZoomPercent" xml:space="preserve">
+    <value>Увећање за читање (%)</value>
+  </data>
+  <data name="ReflowPaperToPaneWidth" xml:space="preserve">
+    <value>Преломи папир на ширину окна</value>
+  </data>
+  <data name="ReflowWrapsTextWithinThePaneFixedPaperWidth" xml:space="preserve">
+    <value>Преламање распоређује текст унутар окна. Фиксна ширина папира дозвољава водоравно померање. Код и PDF задржавају сопствене распореде.</value>
+  </data>
+  <data name="ResetPaperAndZoom" xml:space="preserve">
+    <value>Врати папир и увећање</value>
+  </data>
+  <data name="RibbonReadingStyle" xml:space="preserve">
+    <value>Стил читања</value>
+  </data>
+  <data name="SansFontFamily" xml:space="preserve">
+    <value>Sans</value>
+  </data>
+  <data name="SerifFontFamily" xml:space="preserve">
+    <value>Serif</value>
+  </data>
+  <data name="ShowIndentationGuides" xml:space="preserve">
+    <value>Прикажи водиље увлачења</value>
+  </data>
+  <data name="ShowSourceOverview" xml:space="preserve">
+    <value>Прикажи преглед извора</value>
+  </data>
+  <data name="ShowSourceOverviewLineMap" xml:space="preserve">
+    <value>Прикажи преглед извора (мапа редова)</value>
+  </data>
+  <data name="SplitLayout" xml:space="preserve">
+    <value>Подељени распоред</value>
+  </data>
+  <data name="SplitLayoutActiveBookSource" xml:space="preserve">
+    <value>Подељени распоред · активни извор књиге</value>
+  </data>
+  <data name="TopMargin" xml:space="preserve">
+    <value>Горња маргина</value>
+  </data>
+  <data name="UniformTypographyColumnWidth" xml:space="preserve">
+    <value>Највећа ширина текста (px)</value>
+  </data>
+  <data name="UniformTypographyHelp" xml:space="preserve">
+    <value>Користи исти фонт, увећање и ширину текста у оба приказа Дизајн. Тачкасте линије у маргини означавају неупарени садржај. Размаци поравнавају следеће поуздано подударање. Стилови књиге и PDF задржавају своја подешавања.</value>
+  </data>
+  <data name="UniformTypographyPointSize" xml:space="preserve">
+    <value>Величина фонта (pt)</value>
+  </data>
+  <data name="UniformTypographySettings" xml:space="preserve">
+    <value>Подешавања уједначене типографије</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Јединице</value>
+  </data>
+  <data name="UseSpacesWhenIndenting" xml:space="preserve">
+    <value>Користи размаке при увлачењу</value>
+  </data>
+  <data name="ViewPixels" xml:space="preserve">
+    <value>Пиксели приказа</value>
+  </data>
+  <data name="ViewPreference" xml:space="preserve">
+    <value>Подешавање приказа {0}</value>
+  </data>
+  <data name="WrapSourceLines" xml:space="preserve">
+    <value>Преламај редове извора</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Увећање</value>
+  </data>
 </root>

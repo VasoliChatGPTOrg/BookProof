@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PasteEditing()
     {
         foreach ( var mode in Enum.GetValues<PasteMode>() )
@@ -109,17 +110,17 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var dialog = Track( new PasteDialog( new( "<literal> č😀", "<em>preview</em>", true ) ) );
+            var dialog = Track( new DialogViewWindow( new PasteDialog( new( "<literal> č😀", "<em>preview</em>", true ) ) ) );
             var editing = dialog.ShowDialog<PasteMode?>( studio );
             Dispatcher.UIThread.RunJobs();
             var modes = dialog.FindControl<ComboBox>( "PasteMode" )!;
             var preview = dialog.FindControl<TextBox>( "PastePreview" )!;
-            Check( modes.Items.Count == 3 && AutomationProperties.GetName( modes ) == UiText.PasteMode );
-            Check( preview is { IsReadOnly: true, Text: "<literal> č😀" } && AutomationProperties.GetName( preview ) == UiText.PastePreview );
+            Check( modes.Items.Count == 3 && AutomationProperties.GetName( modes ) == SourceEditingText.PasteMode );
+            Check( preview is { IsReadOnly: true, Text: "<literal> č😀" } && AutomationProperties.GetName( preview ) == SourceEditingText.PastePreview );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.PasteDialog.Width" )! );
             Check( preview.Height == ( double ) dialog.FindResource( "Studio.Layout.PasteDialog.PreviewHeight" )! );
             modes.SelectedIndex = 1;
-            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Paste ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, SourceEditingText.Paste ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() == PasteMode.SupportedFormatting );
         } );

@@ -1231,12 +1231,6 @@ A named style keeps your book consistent.</value>
   <data name="FontStyle" xml:space="preserve">
     <value>Font style</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Left margin</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Line spacing</value>
-  </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Current XHTML</value>
   </data>
@@ -1245,9 +1239,6 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="RibbonNewTheme" xml:space="preserve">
     <value>New theme</value>
-  </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Right margin</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stylesheet</value>

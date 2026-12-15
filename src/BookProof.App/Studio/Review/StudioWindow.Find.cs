@@ -319,7 +319,7 @@ public sealed partial class StudioWindow
         var list = _findPanel.Results;
         var hits = ( all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
-        if ( !await new ReplacementPreviewDialog( plan ).ShowDialog<bool>( this ) )
+        if ( !await DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) )
             return;
         if ( !find.ApplyReplacement( plan ) )
             return;

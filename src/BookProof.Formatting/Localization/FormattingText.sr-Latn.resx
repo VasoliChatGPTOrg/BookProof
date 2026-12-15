@@ -1231,12 +1231,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="FontStyle" xml:space="preserve">
     <value>Stil fonta</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Leva margina</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Prored</value>
-  </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Trenutni XHTML</value>
   </data>
@@ -1245,9 +1239,6 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="RibbonNewTheme" xml:space="preserve">
     <value>Novi dizajn</value>
-  </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Desna margina</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stilski list</value>

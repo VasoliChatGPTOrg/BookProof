@@ -19,11 +19,11 @@ internal sealed partial class GuiSuite
             Left = 30
         };
 
-        string[] labels = [ FormattingText.LineSpacing, UiText.PaperWidth, UiText.ReadingMargins ];
+        string[] labels = [ ControlsText.LineSpacing, DocumentSurfacesText.PaperWidth, DocumentSurfacesText.ReadingMargins ];
 
         // Fields that follow the book show the book's own numbers, not an empty box.
         var dialog = Open( new(), out var untouched );
-        Check( Shown( Number( dialog, FormattingText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, UiText.PaperWidth ) ) == "900" && Shown( Number( dialog, UiText.ReadingMargins ) ) == "30",
+        Check( Shown( Number( dialog, ControlsText.LineSpacing ) ) == 1.5.ToString( "0.0", CultureInfo.InvariantCulture ) && Shown( Number( dialog, DocumentSurfacesText.PaperWidth ) ) == "900" && Shown( Number( dialog, DocumentSurfacesText.ReadingMargins ) ) == "30",
             "A followed field does not show the book's value: " + string.Join( " | ", labels.Select( label => Shown( Number( dialog, label ) ) ) ) );
         Check( labels.All( label => Follows( dialog, label ).IsChecked == true ), "A field of the default preferences does not follow the book" );
         var sample = dialog.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( "studio-reading-sample" ) );
@@ -36,14 +36,14 @@ internal sealed partial class GuiSuite
 
         // An edit is the reader's own value and shows at once; following the book again restores the book's number.
         dialog = Open( new(), out var edited );
-        var width = Number( dialog, UiText.PaperWidth );
+        var width = Number( dialog, DocumentSurfacesText.PaperWidth );
         width.Value = 600;
-        Number( dialog, FormattingText.LineSpacing ).Value = 2;
+        Number( dialog, ControlsText.LineSpacing ).Value = 2;
         Dispatcher.UIThread.RunJobs();
         var paper = dialog.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );
         var paragraph = ( ( StackPanel ) paper.Child! ).Children.OfType<TextBlock>().ElementAt( 1 );
-        Check( Follows( dialog, UiText.PaperWidth ).IsChecked == false && paper.MaxWidth == 600 && Math.Abs( paragraph.LineHeight - paragraph.FontSize * 2 ) < .01, "An edited value did not become the reader's and reach the preview" );
-        Follows( dialog, UiText.PaperWidth ).IsChecked = true;
+        Check( Follows( dialog, DocumentSurfacesText.PaperWidth ).IsChecked == false && paper.MaxWidth == 600 && Math.Abs( paragraph.LineHeight - paragraph.FontSize * 2 ) < .01, "An edited value did not become the reader's and reach the preview" );
+        Follows( dialog, DocumentSurfacesText.PaperWidth ).IsChecked = true;
         Dispatcher.UIThread.RunJobs();
         Check( width.Value == 900 && paper.MaxWidth == 900, "Following the book again kept the reader's width" );
         width.Value = 640;
@@ -54,10 +54,10 @@ internal sealed partial class GuiSuite
         // Follow book CSS resets every field in place; the dialog stays open and Cancel still discards.
         var custom = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42, TextAlignment.Justify );
         dialog = Open( custom, out var reset );
-        Check( Shown( Number( dialog, UiText.PaperWidth ) ) == "760" && labels.All( label => Follows( dialog, label ).IsChecked == false ), "Saved values are not shown as the reader's own" );
+        Check( Shown( Number( dialog, DocumentSurfacesText.PaperWidth ) ) == "760" && labels.All( label => Follows( dialog, label ).IsChecked == false ), "Saved values are not shown as the reader's own" );
         dialog.FindControl<Button>( "ResetReadingPreferences" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
-        Check( dialog.IsVisible && labels.All( label => Follows( dialog, label ).IsChecked == true ) && Number( dialog, UiText.PaperWidth ).Value == 900, "Follow book CSS did not reset the fields in place" );
+        Check( dialog.IsVisible && labels.All( label => Follows( dialog, label ).IsChecked == true ) && Number( dialog, DocumentSurfacesText.PaperWidth ).Value == 900, "Follow book CSS did not reset the fields in place" );
 
         // A narrow dialog keeps every field and its value inside the window.
         dialog.Width = dialog.MinWidth;
@@ -87,9 +87,9 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
         return;
 
-        ReadingSettingsDialog Open( ReadingPreferences current, out Task<ReadingPreferences?> result )
+        DialogViewWindow Open( ReadingPreferences current, out Task<ReadingPreferences?> result )
         {
-            var opened = Track( new ReadingSettingsDialog( current, book ) );
+            var opened = Track( new DialogViewWindow( new ReadingSettingsDialog( current, book ) ) );
             result = opened.ShowDialog<ReadingPreferences?>( studio );
             Dispatcher.UIThread.RunJobs();
             return opened;
@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
 
         NumericUpDown Number( Window window, string label ) => window.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
 
-        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( ControlsText.TwoPartDetail, label, UiText.FollowBookCss ) );
+        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( ControlsText.TwoPartDetail, label, DocumentSurfacesText.FollowBookCss ) );
         string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
         Button Primary( Window window ) => window.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
     } );
@@ -108,7 +108,7 @@ internal sealed partial class GuiSuite
         var studio = OpenDemoDesign();
         Func<Window>[] dialogs =
         [
-            () => new ReadingSettingsDialog( new() ),
+            () => new DialogViewWindow( new ReadingSettingsDialog( new() ) ),
             () => new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ),
             () => new DialogViewWindow( new TocLevelDialog() ),
             () => new DialogViewWindow( new LayoutNameDialog( new( [], [] ) ) ),

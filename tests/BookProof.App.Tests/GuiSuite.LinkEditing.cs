@@ -6,6 +6,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void LinkEditing()
     {
         foreach ( var mode in new[] { "view-code", "view-design" } )
@@ -101,17 +102,17 @@ internal sealed partial class GuiSuite
         Test( "The link editor exposes accessible reference and ID choices with themed geometry and profile-aware actions",
             () =>
         {
-            var dialog = Track( new SourceLinkDialog( new( new( true, "#target" ), [ "#target" ], false ) ) );
+            var dialog = Track( new DialogViewWindow( new SourceLinkDialog( new( new( true, "#target" ), [ "#target" ], false ) ) ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             var reference = dialog.FindControl<TextBox>( "LinkReference" )!;
             var targets = dialog.FindControl<ComboBox>( "LinkTargets" )!;
-            Check( AutomationProperties.GetName( reference ) == UiText.LinkReference && AutomationProperties.GetName( targets ) == UiText.ExistingLinkTargets );
+            Check( AutomationProperties.GetName( reference ) == RichContentText.LinkReference && AutomationProperties.GetName( targets ) == RichContentText.ExistingLinkTargets );
             Check( reference.Text == "#target" && targets.Items.Count == 1 );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.SourceLinkDialog.Width" )! );
             var buttons = dialog.GetVisualDescendants().OfType<Button>().ToArray();
             Check( !buttons.Single( button => Equals( button.Content, ControlsText.ApplyToDrafts ) ).IsEnabled );
-            Check( buttons.Single( button => Equals( button.Content, UiText.RemoveLink ) ).IsEnabled );
+            Check( buttons.Single( button => Equals( button.Content, RichContentText.RemoveLink ) ).IsEnabled );
             dialog.Close();
         } );
     }

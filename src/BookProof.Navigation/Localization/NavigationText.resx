@@ -138,4 +138,41 @@
   <data name="WholeWord" xml:space="preserve">
     <value>Whole word</value>
   </data>
+  <data name="After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="After2" xml:space="preserve">
+    <value>After · {0}</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Before2" xml:space="preserve">
+    <value>Before · {0}</value>
+  </data>
+  <data name="Column" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="GoToLine" xml:space="preserve">
+    <value>Go to line</value>
+  </data>
+  <data name="GoToSourceLine" xml:space="preserve">
+    <value>Go to source line</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
+    <value>{0} matches · {1} files · Before / After · literal replacement text (no regex substitution)
+Changes remain source drafts. Undo replacement restores this entire batch; Apply drafts commits it.</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Preview replacement</value>
+  </data>
+  <data name="SourceColumn" xml:space="preserve">
+    <value>Source column</value>
+  </data>
+  <data name="SourceLine" xml:space="preserve">
+    <value>Source line</value>
+  </data>
 </root>

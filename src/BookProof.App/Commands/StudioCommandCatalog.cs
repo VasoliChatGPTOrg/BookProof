@@ -108,7 +108,7 @@ internal static class StudioCommandCatalog
     private static CommandShortcut ProblemShortcut( string id ) => new( Key.F8, id == ProblemNavigationCommands.Previous ? ShortcutKeys.Shift : ShortcutKeys.None );
 
     private static CommandDefinition[] CreateDefinitions() => [
-        .. FormatEntries( InlineFormattingCommands.Toggles, UiText.Font ),
+        .. FormatEntries( InlineFormattingCommands.Toggles, DocumentSurfacesText.Font ),
         .. FeatureEntries( ListCommands.Definitions, ControlsText.Paragraph ),
         .. FeatureEntries( LinkCommands.Editing, UiText.Edit ),
         .. FeatureEntries( ImageCommands.Editing, UiText.Edit ),
@@ -127,13 +127,13 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( MarkerCommands.Targets, ControlsText.Insert, true ),
         new( "paste", ControlsText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
         .. FeatureEntries( InlineFormattingCommands.Removal, UiText.Edit ),
-        new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Font, Icon: "font-size-increase" ),
-        new( "font-size-decrease", UiText.RibbonDecreaseFontSize, UiText.Font, Icon: "font-size-decrease" ),
-        new( "small-caps", UiText.RibbonSmallCaps, UiText.Font, Icon: "change-case" ),
+        new( "font-size-increase", UiText.RibbonIncreaseFontSize, DocumentSurfacesText.Font, Icon: "font-size-increase" ),
+        new( "font-size-decrease", UiText.RibbonDecreaseFontSize, DocumentSurfacesText.Font, Icon: "font-size-decrease" ),
+        new( "small-caps", UiText.RibbonSmallCaps, DocumentSurfacesText.Font, Icon: "change-case" ),
         .. FeatureEntries( InlineFormattingCommands.Painter, UiText.Edit ),
         .. FeatureEntries( TypographyCommands.Corrections, UiText.Edit ),
         .. FeatureEntries( ProofingScanCommands.Cleanup, UiText.Review ),
-        .. FeatureEntries( InlineFormattingCommands.Scripts, UiText.Font ),
+        .. FeatureEntries( InlineFormattingCommands.Scripts, DocumentSurfacesText.Font ),
         .. FeatureEntries( TypographyCommands.Tools, ProofingText.TypographyGroup ),
         .. FeatureEntries( TypographyCommands.Characters, UiText.Edit ),
         .. TableEditingCommands.Definitions,

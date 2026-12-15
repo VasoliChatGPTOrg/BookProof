@@ -1232,12 +1232,6 @@ ID: {1}
   <data name="FontStyle" xml:space="preserve">
     <value>Стил фонта</value>
   </data>
-  <data name="LeftMargin" xml:space="preserve">
-    <value>Лева маргина</value>
-  </data>
-  <data name="LineSpacing" xml:space="preserve">
-    <value>Проред</value>
-  </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Тренутни XHTML</value>
   </data>
@@ -1246,9 +1240,6 @@ ID: {1}
   </data>
   <data name="RibbonNewTheme" xml:space="preserve">
     <value>Нови дизајн</value>
-  </data>
-  <data name="RightMargin" xml:space="preserve">
-    <value>Десна маргина</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Стилски лист</value>

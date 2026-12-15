@@ -11,6 +11,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>Supplied icons that a feature reserves before it places them, by the feature that will; every icon is placed now.</summary>
     private static readonly ImmutableDictionary<string, string> ReservedIcons = ImmutableDictionary<string, string>.Empty;
 
@@ -31,7 +32,7 @@ internal sealed partial class GuiSuite
                 Left = 40,
                 FitToPane = false
             };
-            var dialog = new PresentationDialog( paper, 1.5 );
+            var dialog = new DialogViewWindow( new PresentationDialog( paper, 1.5 ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Find<NumericUpDown>( dialog, "PresentationLeft" ).Value = 500;
@@ -282,7 +283,7 @@ internal sealed partial class GuiSuite
         Test( "PDF region dialog rejects empty and out-of-page coordinates",
             () =>
         {
-            var dialog = new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 );
+            var dialog = new DialogViewWindow( new PdfRegionDialog( new( new string( 'A', 64 ), 1, .1, .1, .2, .2 ), 3 ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Check( Find<Button>( dialog, "RegionApply" ).IsEnabled );

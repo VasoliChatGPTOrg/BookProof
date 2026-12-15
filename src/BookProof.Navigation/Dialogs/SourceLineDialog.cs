@@ -1,13 +1,14 @@
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Navigation;
 
-internal sealed record SourceLineChoice( int Line, int Column );
+public sealed record SourceLineChoice( int Line, int Column );
 
-internal sealed class SourceLineDialog : StudioDialog
+public sealed class SourceLineDialog : DialogView
 {
-    internal SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
+    public SourceLineDialog( string path, int[] lengths, SourceLineChoice current )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.SourceLineDialog );
-        Title = UiText.GoToSourceLine;
+        Title = NavigationText.GoToSourceLine;
         var line = new NumericUpDown
         {
             Name = "SourceGoLine",
@@ -16,7 +17,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Value = current.Line,
             ShowButtonSpinner = true
         };
-        Register( line.Name!, line, UiText.SourceLine );
+        Forms.Register( line.Name!, line, NavigationText.SourceLine );
         var column = new NumericUpDown
         {
             Name = "SourceGoColumn",
@@ -24,7 +25,7 @@ internal sealed class SourceLineDialog : StudioDialog
             Maximum = lengths[ current.Line - 1 ] + 1,
             Value = current.Column
         };
-        Register( column.Name!, column, UiText.SourceColumn );
+        Forms.Register( column.Name!, column, NavigationText.SourceColumn );
         line.ValueChanged += ( _, _ ) =>
         {
             column.Maximum = lengths[ Math.Clamp( ( int ) ( line.Value ?? 1 ), 1, lengths.Length ) - 1 ] + 1;
@@ -36,11 +37,11 @@ internal sealed class SourceLineDialog : StudioDialog
         var go = new Button
         {
             Name = "SourceGoConfirm",
-            Content = UiText.GoToLine,
+            Content = NavigationText.GoToLine,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
         };
-        Register( go.Name!, go );
+        Forms.Register( go.Name!, go );
         go.Click += ( _, _ ) =>
         {
             if ( line.Value is not null && column.Value is not null )
@@ -55,7 +56,7 @@ internal sealed class SourceLineDialog : StudioDialog
             MaxLines = 1
         };
         Describe( file, path );
-        Content = ScrollingForm( [ file ], go, FormFields( Text( UiText.Line ), line, Text( UiText.Column ), column ) );
+        Content = Forms.ScrollingForm( [ file ], go, FormFields( Text( NavigationText.Line ), line, Text( NavigationText.Column ), column ) );
         Opened += ( _, _ ) => line.Focus();
     }
 }

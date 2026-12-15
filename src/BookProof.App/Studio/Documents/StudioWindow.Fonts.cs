@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
     /// <summary>A font family choice of the ribbon or the Inspector: the book's declared families, the generic families and the installed families.</summary>
     private ComboBox FontFamilyChoice( string name )
     {
-        var choice = CharacterChoice( name, UiText.Font, _fontFamilyControls, item => item is FontChoice font ? FontFamilyCommandPrefix + font.Family : null );
+        var choice = CharacterChoice( name, DocumentSurfacesText.Font, _fontFamilyControls, item => item is FontChoice font ? FontFamilyCommandPrefix + font.Family : null );
         choice.Classes.Add( StudioClasses.FontFamilyChoice );
         return choice;
     }
@@ -110,7 +110,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Font, FormattingText.CharacterFormattingCouldNotBeApplied );
+            ShowOperationFailure( error, DocumentSurfacesText.Font, FormattingText.CharacterFormattingCouldNotBeApplied );
             return;
         }
         await ShowContentTransactionAsync( input, result, FormattingText.CharacterFormattingApplied );

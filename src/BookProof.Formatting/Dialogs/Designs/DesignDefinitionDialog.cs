@@ -19,7 +19,7 @@ public sealed class DesignDefinitionDialog : DialogView
         ( CssProperties.FontStyle, () => FormattingText.FontStyle ),
         ( CssProperties.Color, () => FormattingText.TextColor ),
         ( CssProperties.TextAlign, () => ControlsText.Alignment ),
-        ( CssProperties.LineHeight, () => FormattingText.LineSpacing ),
+        ( CssProperties.LineHeight, () => ControlsText.LineSpacing ),
         ( CssProperties.TextIndent, () => FormattingText.FirstLineIndent ),
         ( CssProperties.MarginTop, () => FormattingText.BookDesignBefore ),
         ( CssProperties.MarginBottom, () => FormattingText.BookDesignAfter )
@@ -27,7 +27,7 @@ public sealed class DesignDefinitionDialog : DialogView
 
     private static readonly ( string Property, Func<string> Label )[] PageFields =
     [
-        ( CssProperties.BackgroundColor, () => FormattingText.DesignPaper ), ( CssProperties.MarginLeft, () => FormattingText.LeftMargin ), ( CssProperties.MarginRight, () => FormattingText.RightMargin )
+        ( CssProperties.BackgroundColor, () => FormattingText.DesignPaper ), ( CssProperties.MarginLeft, () => ControlsText.LeftMargin ), ( CssProperties.MarginRight, () => ControlsText.RightMargin )
     ];
 
     private sealed record Role( string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )

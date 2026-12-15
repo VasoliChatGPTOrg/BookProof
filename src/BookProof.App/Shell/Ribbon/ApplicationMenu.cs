@@ -40,8 +40,8 @@ internal static class ApplicationMenu
 
     private static void RegisterSettings( IServiceCollection services )
     {
-        services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-light", 10, () => UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Light ) ) );
-        services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-dark", 20, () => UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.Dark ) ) );
+        services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-light", 10, () => UiText.Format( UiText.SettingsChoice, UiText.Theme, DocumentSurfacesText.Light ) ) );
+        services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-dark", 20, () => UiText.Format( UiText.SettingsChoice, UiText.Theme, DocumentSurfacesText.Dark ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-system", 30, () => UiText.Format( UiText.SettingsChoice, UiText.Theme, UiText.System ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "interface-language-system", 40, () => UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.System ) ) );
         services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "interface-language-english", 50, () => UiText.Format( UiText.SettingsChoice, UiText.InterfaceLanguageTitle, UiText.EnglishLanguageName ) ) );

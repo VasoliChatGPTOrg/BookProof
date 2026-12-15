@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
         uniform.Click += ( _, _ ) => StartCommand( UniformTypographyCommand );
         var settings = new MenuItem
         {
-            Header = UiText.UniformTypographySettings,
+            Header = DocumentSurfacesText.UniformTypographySettings,
             Tag = UniformTypographySettingsCommand
         };
         settings.Click += ( _, _ ) => StartCommand( UniformTypographySettingsCommand );

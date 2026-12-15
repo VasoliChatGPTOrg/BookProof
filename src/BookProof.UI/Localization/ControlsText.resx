@@ -192,4 +192,16 @@
   <data name="RibbonPreviousGalleryItems" xml:space="preserve">
     <value>Previous gallery items</value>
   </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Indentation size in columns</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Left margin</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Line spacing</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Right margin</value>
+  </data>
 </root>

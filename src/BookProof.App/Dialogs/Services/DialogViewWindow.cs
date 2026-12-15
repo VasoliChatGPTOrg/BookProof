@@ -12,6 +12,7 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
         : base( view.Names )
     {
         _view = view;
+        Name = view.Name;
         Title = view.Title;
         SizeToContent = view.SizeToContent;
         CanResize = view.CanResize;

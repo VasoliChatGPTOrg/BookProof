@@ -139,4 +139,41 @@
   <data name="WholeWord" xml:space="preserve">
     <value>Цела реч</value>
   </data>
+  <data name="After" xml:space="preserve">
+    <value>После</value>
+  </data>
+  <data name="After2" xml:space="preserve">
+    <value>После · {0}</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Пре</value>
+  </data>
+  <data name="Before2" xml:space="preserve">
+    <value>Пре · {0}</value>
+  </data>
+  <data name="Column" xml:space="preserve">
+    <value>Колона</value>
+  </data>
+  <data name="GoToLine" xml:space="preserve">
+    <value>Иди на ред</value>
+  </data>
+  <data name="GoToSourceLine" xml:space="preserve">
+    <value>Иди на ред извора</value>
+  </data>
+  <data name="Line" xml:space="preserve">
+    <value>Ред</value>
+  </data>
+  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
+    <value>{0} поклапања · {1} датотека · Пре / После · дословни текст замене (без замене регуларним изразом)
+Измене остају нацрти извора. Поништавање замене враћа целу групу; Примени нацрте је потврђује.</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Преглед замене</value>
+  </data>
+  <data name="SourceColumn" xml:space="preserve">
+    <value>Колона извора</value>
+  </data>
+  <data name="SourceLine" xml:space="preserve">
+    <value>Ред извора</value>
+  </data>
 </root>

@@ -156,9 +156,6 @@
   <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
     <value>Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.</value>
   </data>
-  <data name="IndentationSizeInColumns" xml:space="preserve">
-    <value>Indentation size in columns</value>
-  </data>
   <data name="InheritFromParent" xml:space="preserve">
     <value>Inherit from parent</value>
   </data>
@@ -359,5 +356,47 @@
   </data>
   <data name="SyntaxErrorAtLineSuffix" xml:space="preserve">
     <value> · syntax error at line {0}</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="PasteMatchTargetStyle" xml:space="preserve">
+    <value>Match target style</value>
+  </data>
+  <data name="PasteMode" xml:space="preserve">
+    <value>Paste mode</value>
+  </data>
+  <data name="PastePlainText" xml:space="preserve">
+    <value>Plain text</value>
+  </data>
+  <data name="PastePreview" xml:space="preserve">
+    <value>Clipboard text preview</value>
+  </data>
+  <data name="PasteSanitizationHelp" xml:space="preserve">
+    <value>Plain text uses the paragraph style. Supported formatting keeps semantic emphasis and safe external links. Matching the target retains the current inline style. Scripts, events, embedded objects, clipboard IDs and imported CSS are removed. Paste into one paragraph; existing page markers, note links and IDs stay protected.</value>
+  </data>
+  <data name="PasteSupportedFormatting" xml:space="preserve">
+    <value>Supported formatting</value>
+  </data>
+  <data name="RenameElement" xml:space="preserve">
+    <value>Rename element</value>
+  </data>
+  <data name="RenameElementHelp" xml:space="preserve">
+    <value>Rename the element containing the source selection. Inline tags can become other supported inline tags; paragraphs and headings can become other paragraph/heading tags. IDs and all attributes are retained. CSS matching and semantics can change.</value>
+  </data>
+  <data name="RenameSourceElement" xml:space="preserve">
+    <value>Rename source element</value>
+  </data>
+  <data name="WrapSelection" xml:space="preserve">
+    <value>Wrap selection</value>
+  </data>
+  <data name="WrapSelectionHelp" xml:space="preserve">
+    <value>Wrap complete phrasing content inside the XHTML body. Text and existing markup are retained. The new semantic tag can change styling.</value>
+  </data>
+  <data name="WrapSourceSelection" xml:space="preserve">
+    <value>Wrap source selection</value>
+  </data>
+  <data name="XHTMLTag" xml:space="preserve">
+    <value>XHTML tag</value>
   </data>
 </root>

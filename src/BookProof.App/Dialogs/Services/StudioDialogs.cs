@@ -5,9 +5,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 {
     public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => DialogViewWindow.ShowAsync<SourceCleanupPreview?>( owner, new SourceCleanupDialog( source ) );
 
-    public Task<string?> SourceTagAsync( Window owner, bool wrap ) => new SourceTagDialog( wrap ).ShowDialog<string?>( owner );
+    public Task<string?> SourceTagAsync( Window owner, bool wrap ) => DialogViewWindow.ShowAsync<string?>( owner, new SourceTagDialog( wrap ) );
 
-    public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => new SourceLinkDialog( request ).ShowDialog<LinkEdit?>( owner );
+    public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => DialogViewWindow.ShowAsync<LinkEdit?>( owner, new SourceLinkDialog( request ) );
 
     public Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request ) =>
         DialogViewWindow.ShowAsync<ImageDialogChoice?>( owner, new SourceImageDialog( ImageFilesOf( storage ), request ) );
@@ -22,7 +22,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => DialogViewWindow.ShowAsync<PageMarkerEdit?>( owner, new PageMarkerDialog( target, canSet ) );
 
-    public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => new PasteDialog( content ).ShowDialog<PasteMode?>( owner );
+    public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => DialogViewWindow.ShowAsync<PasteMode?>( owner, new PasteDialog( content ) );
 
     public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) =>
         DialogViewWindow.ShowAsync<TypographyPreview?>( owner, new TypographyDialog( request ) );
@@ -149,20 +149,20 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => DialogViewWindow.ShowAsync<LanguageSetting?>( owner, new LanguageDialog( path, target, canSet ) );
 
     public Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current )
-        => new SourceLineDialog( path, lengths, current ).ShowDialog<SourceLineChoice?>( owner );
+        => DialogViewWindow.ShowAsync<SourceLineChoice?>( owner, new SourceLineDialog( path, lengths, current ) );
 
-    public Task<SourceViewChoice?> SourceViewAsync( Window owner, SourceViewChoice current ) => new SourceViewDialog( current ).ShowDialog<SourceViewChoice?>( owner );
+    public Task<SourceViewChoice?> SourceViewAsync( Window owner, SourceViewChoice current ) => DialogViewWindow.ShowAsync<SourceViewChoice?>( owner, new SourceViewDialog( current ) );
 
     public Task<PresentationChoice?> PresentationAsync( Window owner, DocumentPresentation paper, double zoom )
-        => new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( owner );
+        => DialogViewWindow.ShowAsync<PresentationChoice?>( owner, new PresentationDialog( paper, zoom ) );
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create, StyleEditorContext? context = null ) =>
         ShowViewAsync<NamedStyle?>( owner, new StyleEditorDialog( style, create, context ) );
 
     public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book ) =>
-        new ReadingSettingsDialog( current, book ).ShowDialog<ReadingPreferences?>( owner );
+        DialogViewWindow.ShowAsync<ReadingPreferences?>( owner, new ReadingSettingsDialog( current, book ) );
 
-    public Task<string?> ColorAsync( Window owner ) => new RibbonColorDialog().ShowDialog<string?>( owner );
+    public Task<string?> ColorAsync( Window owner ) => DialogViewWindow.ShowAsync<string?>( owner, new RibbonColorDialog() );
 
     public Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create ) =>
         ShowViewAsync<BookTheme?>( owner, new DesignDefinitionDialog( initial, create ) );
@@ -183,7 +183,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => ShowViewAsync<ImmutableDictionary<string, string>?>( owner, new StyleUpdateDialog( preview ) );
 
     public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
-        => new PdfRegionDialog( current, pages ).ShowDialog<PdfReferenceRegion?>( owner );
+        => DialogViewWindow.ShowAsync<PdfReferenceRegion?>( owner, new PdfRegionDialog( current, pages ) );
 
     public Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current )
         => DialogViewWindow.ShowAsync<ValidationProfile?>( owner, new ValidationProfileDialog( current ) );

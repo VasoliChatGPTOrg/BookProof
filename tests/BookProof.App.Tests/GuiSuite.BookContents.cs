@@ -621,7 +621,7 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Buffers.All( buffer => !buffer.Modified ), "Uniform typography touched the book or made a draft" );
 
         var options = ( ( StackPanel ) Dividers()[ 0 ].Child! ).Children.OfType<Button>().Single( button => button.Classes.Contains( "studio-divider-sync-options" ) );
-        Check( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, UiText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
+        Check( ( ( MenuFlyout ) options.Flyout! ).Items.OfType<MenuItem>().Any( item => Equals( item.Header, DocumentSurfacesText.UniformTypographySettings ) ), "The divider's options lack the uniform typography settings" );
         var widths = Dividers().Select( divider => ( ( Grid ) divider.Parent! ).ColumnDefinitions[ Grid.GetColumn( divider ) ].ActualWidth ).ToArray();
         Check( widths.All( width => width <= StudioLayout.Number( "Shell.Divider", studio ) + .5 ), "The control widened the splitter" );
 

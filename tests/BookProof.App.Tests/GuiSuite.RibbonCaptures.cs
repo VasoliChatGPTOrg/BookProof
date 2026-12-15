@@ -10,6 +10,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>Ribbon widths that exercise the collapsed, default and fully expanded group layouts.</summary>
     private static readonly ( string Name, double Width )[] CaptureWidths = [ ( "narrow", 1040 ), ( "normal", 1440 ), ( "wide", 1920 ) ];
 
@@ -577,9 +578,9 @@ internal sealed partial class GuiSuite
             OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
             DialogFrame( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ), "style-editor" );
             DialogFrame( new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ), "design-editor" );
-            var reading = Track( new ReadingSettingsDialog( new() ) );
+            var reading = Track( new DialogViewWindow( new ReadingSettingsDialog( new() ) ) );
             reading.Show( studio );
-            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );
+            var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == DocumentSurfacesText.RibbonReadingStyle );
             choices.SelectedItem = choices.Items.OfType<ViewChoice<ReadingScheme>>().Single( choice => choice.Value == ReadingScheme.Sepia );
             Frame( reading, "reading-settings" );
             var sample = reading.GetVisualDescendants().OfType<Border>().Single( border => border.Classes.Contains( "studio-design-paper" ) );

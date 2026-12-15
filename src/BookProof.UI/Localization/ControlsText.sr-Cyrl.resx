@@ -193,4 +193,16 @@
   <data name="RibbonPreviousGalleryItems" xml:space="preserve">
     <value>Претходне ставке галерије</value>
   </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Величина увлачења у колонама</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Лева маргина</value>
+  </data>
+  <data name="LineSpacing" xml:space="preserve">
+    <value>Проред</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Десна маргина</value>
+  </data>
 </root>

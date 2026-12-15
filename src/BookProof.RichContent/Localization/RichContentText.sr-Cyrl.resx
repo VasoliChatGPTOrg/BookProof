@@ -223,4 +223,25 @@
   <data name="ToggleTableHeaderRow" xml:space="preserve">
     <value>Укључи или искључи ред заглавља</value>
   </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Постојећи циљни ID-ови у тренутним нацртима</value>
+  </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Уметни или измени везу</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Изаберите постојећи ID или унесите локалну референцу у књизи или http, https, mailto или tel URL. Интерни циљеви се проверавају према тренутним нацртима. Измене користе заједнички нацрт и историју опозива.</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Референца везе</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#postojeci-id, chapter.xhtml#postojeci-id или https://example.com</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава нове ни измењене везе. Постојећу везу можете уклонити уз чување њеног текста и ауторских атрибута.</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Уклони везу</value>
+  </data>
 </root>

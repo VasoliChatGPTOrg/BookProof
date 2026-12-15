@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         RibbonFieldKind.ReadingGallery => ReadingGallery(),
         RibbonFieldKind.ReadingFont => ReadingFontField(),
         RibbonFieldKind.ReadingScale => ReadingNumberField( "ReadingScaleField",
-            UiText.Zoom,
+            DocumentSurfacesText.Zoom,
             "zoom-in",
             80,
             200,
@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
                 Scale = value / 100
             } ),
         RibbonFieldKind.ReadingLeading => ReadingNumberField( "ReadingLeadingField",
-            FormattingText.LineSpacing,
+            ControlsText.LineSpacing,
             "line-spacing",
             1,
             3,
@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
                 Leading = value
             } ),
         RibbonFieldKind.ReadingWidth => ReadingNumberField( "ReadingWidthField",
-            UiText.PaperWidth,
+            DocumentSurfacesText.PaperWidth,
             "fit-width",
             DocumentPresentation.MinimumDimension,
             DocumentPresentation.MaximumWidth,
@@ -141,9 +141,9 @@ public sealed partial class StudioWindow
     private Control ReadingFontField()
     {
         ( ReadingFont Font, string Label )[] fonts =
-            [ ( ReadingFont.Book, UiText.FollowBookCss ), ( ReadingFont.Serif, UiText.ReadingSerif ), ( ReadingFont.SansSerif, UiText.ReadingSans ), ( ReadingFont.Monospace, UiText.ReadingMono ) ];
+            [ ( ReadingFont.Book, DocumentSurfacesText.FollowBookCss ), ( ReadingFont.Serif, DocumentSurfacesText.ReadingSerif ), ( ReadingFont.SansSerif, DocumentSurfacesText.ReadingSans ), ( ReadingFont.Monospace, DocumentSurfacesText.ReadingMono ) ];
         return ReadingChoiceField( "ReadingFontField",
-            UiText.Font,
+            DocumentSurfacesText.Font,
             "typography",
             [ .. fonts.Select( font => new ViewChoice<ReadingFont>( font.Font, font.Label ) ) ],
             () => _runtime.Reading.Current.Font,

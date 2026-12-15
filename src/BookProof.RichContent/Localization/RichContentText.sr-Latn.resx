@@ -222,4 +222,25 @@
   <data name="ToggleTableHeaderRow" xml:space="preserve">
     <value>Uključi ili isključi red zaglavlja</value>
   </data>
+  <data name="ExistingLinkTargets" xml:space="preserve">
+    <value>Postojeći ciljni ID-ovi u trenutnim nacrtima</value>
+  </data>
+  <data name="InsertOrEditLink" xml:space="preserve">
+    <value>Umetni ili izmeni vezu</value>
+  </data>
+  <data name="LinkEditingHelp" xml:space="preserve">
+    <value>Izaberite postojeći ID ili unesite lokalnu referencu u knjizi ili http, https, mailto ili tel URL. Interni ciljevi se proveravaju prema trenutnim nacrtima. Izmene koriste zajednički nacrt i istoriju opoziva.</value>
+  </data>
+  <data name="LinkReference" xml:space="preserve">
+    <value>Referenca veze</value>
+  </data>
+  <data name="LinkReferencePlaceholder" xml:space="preserve">
+    <value>#postojeci-id, chapter.xhtml#postojeci-id ili https://example.com</value>
+  </data>
+  <data name="ProfileDisallowsLinksHelp" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava nove ni izmenjene veze. Postojeću vezu možete ukloniti uz čuvanje njenog teksta i autorskih atributa.</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Ukloni vezu</value>
+  </data>
 </root>
