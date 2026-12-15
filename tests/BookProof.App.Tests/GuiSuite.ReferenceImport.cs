@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -115,28 +114,28 @@ internal sealed partial class GuiSuite
                 @book{citanka, title={Čitanka}, author={Žić, Ana}, year=2024}
                 """ );
 
-            var ( first, canceled ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
+            var ( first, canceled ) = OpenViewDialog<ReferenceImportDialog>( studio, command );
             Check( !ImportButton( first ).IsEnabled );
             SelectScope( first, ReferenceUiText.ReferenceImportProject );
             Check( HasSummary( first, 1, 1 ) && ImportButton( first ).IsEnabled );
             InvokeTextDialogButton( first, ControlsText.Cancel, canceled );
             Check( studio.Session.ChangeVersion == version && studio.Session.HistoryCount == history && !File.Exists( local ) );
 
-            var ( project, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
+            var ( project, importing ) = OpenViewDialog<ReferenceImportDialog>( studio, command );
             SelectScope( project, ReferenceUiText.ReferenceImportProject );
-            InvokeTextDialogButton( project, UiText.RibbonImport, importing );
+            InvokeTextDialogButton( project, ControlsText.RibbonImport, importing );
             Check( studio.Session.Project.Citations.Items.Single().Metadata.Title == "Čitanka" && studio.Session.HistoryCount == history + 1 );
             Check( buffer is { Draft: malformed, Error: not null } && !File.Exists( local ) );
 
-            var ( saving, storing ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
+            var ( saving, storing ) = OpenViewDialog<ReferenceImportDialog>( studio, command );
             SelectScope( saving, ReferenceUiText.ReferenceImportProject );
             Check( HasSummary( saving, 0, 2 ) && !ImportButton( saving ).IsEnabled );
             SelectScope( saving, ReferenceUiText.ReferenceImportLocal );
             Check( HasSummary( saving, 1, 1 ) && ImportButton( saving ).IsEnabled );
-            InvokeTextDialogButton( saving, UiText.RibbonImport, storing );
+            InvokeTextDialogButton( saving, ControlsText.RibbonImport, storing );
             Check( File.Exists( local ) && studio.Session.HistoryCount == history + 1 );
 
-            var ( repeated, unchanged ) = OpenTextDialog<ReferenceImportDialog>( studio, command );
+            var ( repeated, unchanged ) = OpenViewDialog<ReferenceImportDialog>( studio, command );
             SelectScope( repeated, ReferenceUiText.ReferenceImportLocal );
             Check( HasSummary( repeated, 0, 2 ) && !ImportButton( repeated ).IsEnabled );
             InvokeTextDialogButton( repeated, ControlsText.Cancel, unchanged );
@@ -144,15 +143,15 @@ internal sealed partial class GuiSuite
         } );
     }
 
-    private static Button ImportButton( ReferenceImportDialog dialog ) => dialog.GetVisualDescendants().OfType<Button>()
-        .Single( button => Equals( button.Content, UiText.RibbonImport ) );
+    private static Button ImportButton( Window dialog ) => dialog.GetVisualDescendants().OfType<Button>()
+        .Single( button => Equals( button.Content, ControlsText.RibbonImport ) );
 
-    private static void SelectScope( ReferenceImportDialog dialog, string label )
+    private static void SelectScope( Window dialog, string label )
     {
         var scope = Find<ComboBox>( dialog, "ReferenceImportDestination" );
         scope.SelectedItem = scope.Items.Cast<object>().Single( item => item.ToString() == label );
     }
 
-    private static bool HasSummary( ReferenceImportDialog dialog, int added, int duplicates ) => dialog.GetVisualDescendants().OfType<TextBlock>()
+    private static bool HasSummary( Window dialog, int added, int duplicates ) => dialog.GetVisualDescendants().OfType<TextBlock>()
         .Any( block => block.Text == UiText.Format( ReferenceUiText.ReferenceImportSummary, 2, added, duplicates, 0, 0 ) );
 }

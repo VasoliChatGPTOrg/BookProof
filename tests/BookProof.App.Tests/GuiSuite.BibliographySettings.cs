@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -10,12 +9,12 @@ internal sealed partial class GuiSuite
     /// <summary>Opens Bibliography settings, fills the heading, level and placement, and uses them through the dialog's own button.</summary>
     private static void UseBibliographySettings( StudioWindow studio, string heading, int level, BibliographyPlacement placement )
     {
-        var ( dialog, confirming ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+        var ( dialog, confirming ) = OpenViewDialog<BibliographySettingsDialog>( studio, SettingsCommand );
         FillBibliographySettings( dialog, heading, level, placement );
         InvokeTextDialogButton( dialog, ReferenceUiText.BibliographySettingsUse, confirming );
     }
 
-    private static void FillBibliographySettings( BibliographySettingsDialog dialog, string heading, int level, BibliographyPlacement placement )
+    private static void FillBibliographySettings( Window dialog, string heading, int level, BibliographyPlacement placement )
     {
         Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = heading;
         SelectSettingsOption( dialog, "BibliographySettingsLevel", UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, level ) );
@@ -35,7 +34,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>The heading, level and placement the settings dialog shows, as the reader sees them.</summary>
-    private static ( string? Heading, string? Level, string? Placement ) ShownSettings( BibliographySettingsDialog dialog ) =>
+    private static ( string? Heading, string? Level, string? Placement ) ShownSettings( Window dialog ) =>
         ( Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text, Find<ComboBox>( dialog, "BibliographySettingsLevel" ).SelectedItem?.ToString(),
             Find<ComboBox>( dialog, "BibliographySettingsPlacement" ).SelectedItem?.ToString() );
 
@@ -57,7 +56,7 @@ internal sealed partial class GuiSuite
                 Pump( source.ReplaceDocumentSourceAsync( "nav.xhtml", navigation ) );
                 Execute( studio, "workspace-references" );
                 UseBibliographySettings( studio, heading, 2, BibliographyPlacement.OwnDocument );
-                var ( preview, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                var ( preview, inserting ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
                 InvokeTextDialogButton( preview, ReferenceUiText.BibliographyInsert, inserting );
                 var revision = studio.Session.Project.After!;
                 var path = BibliographyGeneration.GeneratedIn( revision ) ?? throw new CheckFailedException( studio.GlobalStatus.Text ?? "No bibliography was generated" );
@@ -99,7 +98,7 @@ internal sealed partial class GuiSuite
             {
                 var ( studio, _, _ ) = OpenBibliographyBook();
                 UseBibliographySettings( studio, "Stari izvori", 2, BibliographyPlacement.EndOfBook );
-                var ( first, placing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                var ( first, placing ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
                 InvokeTextDialogButton( first, ReferenceUiText.BibliographyInsert, placing );
 
                 var session = studio.Session;
@@ -119,7 +118,7 @@ internal sealed partial class GuiSuite
                 session.UpdateDraft( citations, citationDraft );
                 var history = session.HistoryCount;
 
-                var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                var ( preview, closing ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
                 // Issue #393: the deleted anchor remains in the library as one unresolved citation, separate from the preview entries.
                 var summary = UiText.Format( ReferenceUiText.BibliographySummary, 1, 1 ) + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, 1 );
                 Check( DialogText( preview, "BibliographySummary" ) == summary,
@@ -129,7 +128,7 @@ internal sealed partial class GuiSuite
                        buffer.Draft == ( ReferenceEquals( buffer, citations ) ? citationDraft : draft ) &&
                        session.Project.After!.GetDocumentSource( path ) == source,
                     "Cancelling the replacement changed the draft or committed bibliography" );
-                var ( replacement, confirming ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+                var ( replacement, confirming ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
                 Find<TextBox>( replacement, "BibliographyHeading" ).Text = "Novi izvori";
                 InvokeTextDialogButton( replacement, ReferenceUiText.BibliographyInsert, confirming );
                 var placed = session.Project.After!.GetDocumentSource( path );
@@ -156,7 +155,7 @@ internal sealed partial class GuiSuite
                 Items = library.Items.Add( extra )
             } );
             Execute( studio, "workspace-references" );
-            var ( dialog, saving ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+            var ( dialog, saving ) = OpenViewDialog<BibliographySettingsDialog>( studio, SettingsCommand );
             var choices = Find<ListBox>( dialog, "BibliographySettingsAdditionalItems" );
             Check( choices.SelectedItems?.Count == 0, "Uncited records were selected by default" );
             choices.SelectedItems!.Add( choices.Items.OfType<ViewChoice<BibliographicKey>>().Single( row => row.Value == extra.Key ) );
@@ -165,7 +164,7 @@ internal sealed partial class GuiSuite
                 studio.Session.HistoryCount == history + 2 && Preserved( studio.Session.Project.After!, revision ),
                 "Saving the selection did not keep only the chosen record and leave the book intact" );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
-            var ( preview, closing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( preview, closing ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             Check( DialogText( preview, "BibliographyEntries" ).Contains( "Necitirani rukopis", StringComparison.Ordinal ) &&
                 DialogText( preview, "BibliographySummary" ) == UiText.Format( ReferenceUiText.BibliographySummary, 3, 2 ),
                 "Insert did not preview the extra record with the two cited records" );
@@ -187,7 +186,7 @@ internal sealed partial class GuiSuite
             empty.CloseTestSession();
 
             var ( studio, original, originalBytes, revision, library, history ) = OpenBibliographyBaseline();
-            var ( dialog, cancelling ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+            var ( dialog, cancelling ) = OpenViewDialog<BibliographySettingsDialog>( studio, SettingsCommand );
             Check( ShownSettings( dialog ) == ( ReferenceUiText.BibliographyDefaultHeading, UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, 2 ), ReferenceUiText.BibliographyPlacementCaret ),
                 "The dialog did not start from the default settings" );
             Check( DialogText( dialog, "BibliographySettingsFormat" ).Contains( ReferenceUiText.BibliographySettingsInTextStyle, StringComparison.Ordinal ),
@@ -243,7 +242,7 @@ internal sealed partial class GuiSuite
             UseBibliographySettings( studio, "Izvori", 3, BibliographyPlacement.Caret );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-            var ( atCaret, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( atCaret, inserting ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             Check( Find<TextBox>( atCaret, "BibliographyHeading" ).Text == "Izvori", "The insert dialog did not start from the saved heading" );
             InvokeTextDialogButton( atCaret, ReferenceUiText.BibliographyInsert, inserting );
             Check( buffer.Draft.Contains( "<h3>Izvori</h3>", StringComparison.Ordinal ) && buffer.Draft.IndexOf( "<section", StringComparison.Ordinal ) < buffer.Draft.IndexOf( "<p id='c2'>", StringComparison.Ordinal ),
@@ -256,7 +255,7 @@ internal sealed partial class GuiSuite
             Check( BibliographyRefusal( studio ) is null, "Insert bibliography at the end of the book was refused: " + BibliographyRefusal( studio ) );
             var history = studio.Session.HistoryCount;
             var last = LastEditableDocument( studio.Session.Project.After! );
-            var ( atEnd, placing ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( atEnd, placing ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             Check( DialogText( atEnd, "BibliographyIntro" ).Contains( last, StringComparison.Ordinal ), "The dialog did not name the last document" );
             InvokeTextDialogButton( atEnd, ReferenceUiText.BibliographyInsert, placing );
             var placed = studio.Session.Project.After!.GetDocumentSource( last );
@@ -269,7 +268,7 @@ internal sealed partial class GuiSuite
             UseBibliographySettings( studio, "Literatura i izvori", 2, BibliographyPlacement.EndOfBook );
             var plan = CitationRefresh.Prepare( studio.Session.Project.Citations, studio.Session.Project.After! );
             var heading = plan.Changes.Single( change => change.Target == CitationRefreshTarget.BibliographyHeading );
-            var ( refresh, applying ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( refresh, applying ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( RefreshChangeTexts( refresh ).Contains( CitationRefreshDialog.ChangeText( heading ) ) && heading.After == "h2 · Literatura i izvori",
                 "Refresh did not preview the saved heading" );
             InvokeTextDialogButton( refresh, ReferenceUiText.RefreshCitationsApply, applying );
@@ -286,7 +285,7 @@ internal sealed partial class GuiSuite
     /// <summary>Opens Bibliography settings, checks that it shows <paramref name="saved"/>, and cancels.</summary>
     private static void ExpectShownSettings( StudioWindow studio, BibliographySettings saved, string when )
     {
-        var ( dialog, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+        var ( dialog, closing ) = OpenViewDialog<BibliographySettingsDialog>( studio, SettingsCommand );
         Check( ShownSettings( dialog ) == ( saved.Heading, UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, saved.HeadingLevel ), ReferenceUiText.BibliographyPlacementEndOfBook ),
             "The dialog did not show the saved settings " + when );
         InvokeTextDialogButton( dialog, ControlsText.Cancel, closing );

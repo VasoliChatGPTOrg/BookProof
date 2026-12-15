@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     private Task ImportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "import-dictionary",
         async ( _, _, isCurrent, token ) =>
     {
-        if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.ProofingDictionaryPattern ] ) is not { } path || !isCurrent() )
+        if ( await PickLiveAsync( ControlsText.RibbonImport, [ FilePatterns.ProofingDictionaryPattern ] ) is not { } path || !isCurrent() )
             return;
         var bytes = await Storage.ReadResourceAsync( path, token );
         var import = await Task.Run( () => ProofingDictionaryFile.Parse( bytes.AsSpan() ), token );

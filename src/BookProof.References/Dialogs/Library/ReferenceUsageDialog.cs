@@ -1,4 +1,5 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Shows the records of the project's own library with the places of the revision that cite each (#467). Choosing a
@@ -6,7 +7,7 @@ namespace Vipl.BookProof.App.Dialogs.References;
 /// is no longer found says so and cannot be opened. The search narrows the records by their own fields. The dialog
 /// changes nothing: it closes with the place to open, or with nothing.
 /// </summary>
-internal sealed class ReferenceUsageDialog : StudioDialog
+public sealed class ReferenceUsageDialog : DialogView
 {
     private readonly ReferenceUsage _usage;
     private readonly ListBox _sources, _locations;
@@ -14,26 +15,26 @@ internal sealed class ReferenceUsageDialog : StudioDialog
     private readonly TextBlock _note, _details;
     private readonly Button _goTo;
 
-    internal ReferenceUsageDialog( ReferenceUsage usage )
+    public ReferenceUsageDialog( string title, ReferenceUsage usage )
     {
-        Title = UiText.ReferenceUsageCommandTitle;
+        Title = title;
         Classes.Add( StudioClasses.ReferenceUsageDialog );
-        _sources = WrappedList( "ReferenceUsageSources", ReferenceUiText.ReferenceUsageSources );
-        _locations = WrappedList( "ReferenceUsageLocations", ReferenceUiText.ReferenceUsageLocations );
+        _sources = Forms.WrappedList( "ReferenceUsageSources", ReferenceUiText.ReferenceUsageSources );
+        _locations = Forms.WrappedList( "ReferenceUsageLocations", ReferenceUiText.ReferenceUsageLocations );
         _usage = usage;
-        _filter = TextField( "ReferenceUsageFilter", "", ReferenceUiText.ReferenceUsageFilter );
+        _filter = Forms.TextField( "ReferenceUsageFilter", "", ReferenceUiText.ReferenceUsageFilter );
         _filter.PlaceholderText = ReferenceUiText.ReferenceUsageFilter;
         var body = HeadedPanes( "ReferenceUsage.Columns", StudioClasses.ReferenceUsage, ( ReferenceUiText.ReferenceUsageSources, _sources ), ( ReferenceUiText.ReferenceUsageLocations, _locations ) );
-        _note = Register( "ReferenceUsageNote", WrappedText( "" ) );
-        _details = Register( "ReferenceUsageDetails", WrappedText( "" ) );
-        _goTo = ActionButton( "ReferenceUsageGoTo", ReferenceUiText.ReferenceUsageGoTo, () => Close( Chosen ) );
-        var close = ActionButton( "ReferenceUsageClose", ControlsText.CloseDialog, () => Close( null ) );
+        _note = Forms.Register( "ReferenceUsageNote", WrappedText( "" ) );
+        _details = Forms.Register( "ReferenceUsageDetails", WrappedText( "" ) );
+        _goTo = Forms.ActionButton( "ReferenceUsageGoTo", ReferenceUiText.ReferenceUsageGoTo, () => Close( Chosen ) );
+        var close = Forms.ActionButton( "ReferenceUsageClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
         Content = ChoiceForm(
             [
-                DialogTitle( UiText.ReferenceUsageCommandTitle ),
+                DialogTitle( title ),
                 WrappedText( ReferenceUiText.ReferenceUsageHelp ),
-                Register( "ReferenceUsageSummary", WrappedText( ReferenceUsageText.Summary( usage ) ) ),
+                Forms.Register( "ReferenceUsageSummary", WrappedText( ReferenceUsageText.Summary( usage ) ) ),
                 _filter,
                 _details,
                 _note

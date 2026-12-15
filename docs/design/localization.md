@@ -29,6 +29,13 @@ completion (the kinds and help texts of elements, attributes, values, CSS proper
 label of a CSS fold ([#644](https://github.com/VasoliChatGPTOrg/BookProof/issues/644)). They came from `ErrorText`
 with the completion and layout code.
 
+The reference tools own `ReferenceUiText` (src/BookProof.References) and the provider owns `ZoteroUiText`
+(src/BookProof.Zotero). Their dialogs live in the packages too
+([#659](https://github.com/VasoliChatGPTOrg/BookProof/issues/659)). A dialog that is titled as its command receives the
+title from the host: the titles of the reference and Zotero commands stay in `UiText`, because the host names those
+commands in the editions without the packages as well. `ControlsText` holds the captions several features share, such
+as `TwoPartDetail` and `RibbonImport`.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

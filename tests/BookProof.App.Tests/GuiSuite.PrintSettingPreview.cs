@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
         Check( panel.ShownCategory == PrintSettingCategory.Paragraphs && panel.ComputedOf( "leading" ) == book && panel.ComputedOf( "minLeading" ) == book
             && panel.ComputedOf( "exactLine" ) == book && panel.ComputedOf( "align" ) is null && panel.ComputedOf( "spaceAfter" ) is null
             && panel.ComputedOf( "noParaSpace" ) == UiText.PrintSettingComputedStatedSpacing
-            && AutomationProperties.GetItemStatus( panel.Editor( "leading" )! ) == UiText.Format( UiText.TwoPartDetail, panel.StateOf( "leading" ), book ),
+            && AutomationProperties.GetItemStatus( panel.Editor( "leading" )! ) == UiText.Format( ControlsText.TwoPartDetail, panel.StateOf( "leading" ), book ),
             "The paragraph fields do not show the book's line height and the stated spacing: " + panel.ComputedOf( "leading" ) );
 
         // The inspector's minimum keeps the book's higher line height and raises its lower class rule; the absolute one is counted.

@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
             row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
             row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
-            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
+            ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
             grid.Children.Add( row );
         }
         return grid;

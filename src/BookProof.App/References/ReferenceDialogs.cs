@@ -1,6 +1,4 @@
-using Vipl.BookProof.App.Dialogs.Coordinates;
-using Vipl.BookProof.App.Dialogs.References;
-
+using Vipl.BookProof.App.Dialogs;
 namespace Vipl.BookProof.App.References;
 
 internal interface IReferenceDialogs
@@ -41,47 +39,46 @@ internal sealed class ReferenceDialogs( IWorkspaceStorage storage ) : IReference
     private const string CitationStylePattern = "*.csl";
 
     public Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
-        => new ReferenceImportDialog( filename, local, project ).ShowDialog<ReferenceImportScope?>( owner );
+        => DialogViewWindow.ShowAsync<ReferenceImportScope?>( owner, new ReferenceImportDialog( UiText.ImportBibliographicLibrary, filename, local, project ) );
 
     public async Task<CitationStyleChoice?> CitationStyleAsync( Window owner, CitationStyleOptions options )
     {
-        using var dialog = new CitationStyleDialog( options, ReadCitationStyleFileAsync );
-        return await dialog.ShowDialog<CitationStyleChoice?>( owner );
+        return await DialogViewWindow.ShowAsync<CitationStyleChoice?>( owner, new CitationStyleDialog( UiText.RibbonCitationStyle, options, ReadCitationStyleFileAsync ) );
     }
 
     public Task<bool?> RefreshCitationsAsync( Window owner, CitationRefreshPlan plan )
-        => new CitationRefreshDialog( plan ).ShowDialog<bool?>( owner );
+        => DialogViewWindow.ShowAsync<bool?>( owner, new CitationRefreshDialog( UiText.RefreshCitationsTitle, plan ) );
 
     public Task<string?> BibliographyHeadingAsync( Window owner, GeneratedBibliography preview, string intro, int citations )
-        => new BibliographyDialog( preview, intro, citations ).ShowDialog<string?>( owner );
+        => DialogViewWindow.ShowAsync<string?>( owner, new BibliographyDialog( UiText.RibbonBibliography, preview, intro, citations ) );
 
     public Task<BibliographySettings?> BibliographySettingsAsync( Window owner, BibliographySettings saved, CitationStyleResolution style, ImmutableArray<BibliographicItem> records )
-        => new BibliographySettingsDialog( saved, style.Option, style.Problem, records ).ShowDialog<BibliographySettings?>( owner );
+        => DialogViewWindow.ShowAsync<BibliographySettings?>( owner, new BibliographySettingsDialog( UiText.RibbonBibliographySettings, saved, style.Option, style.Problem, records ) );
 
     public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
-        => new CitationInsertDialog( context ).ShowDialog<CitationInsertChoice?>( owner );
+        => DialogViewWindow.ShowAsync<CitationInsertChoice?>( owner, new CitationInsertDialog( UiText.RibbonAddCitation, context ) );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
-        => new CitationLinkDialog( target, records ).ShowDialog<CitationItem[]?>( owner );
+        => DialogViewWindow.ShowAsync<CitationItem[]?>( owner, new CitationLinkDialog( UiText.RibbonLinkExistingCitation, target, records ) );
 
     public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => new CitationEditDialog( occurrence, records ).ShowDialog<CitationItem[]?>( owner );
+        => DialogViewWindow.ShowAsync<CitationItem[]?>( owner, new CitationEditDialog( UiText.RibbonEditCitation, occurrence, records ) );
 
     public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => new UnlinkCitationsDialog( scopes, initial ).ShowDialog<CitationUnlinkScope?>( owner );
+        => DialogViewWindow.ShowAsync<CitationUnlinkScope?>( owner, new UnlinkCitationsDialog( UiText.RibbonUnlinkCitations, scopes, initial ) );
 
-    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => new ReferenceUsageDialog( usage ).ShowDialog<ReferenceLocation?>( owner );
+    public Task<ReferenceLocation?> ReferenceUsageAsync( Window owner, ReferenceUsage usage ) => DialogViewWindow.ShowAsync<ReferenceLocation?>( owner, new ReferenceUsageDialog( UiText.ReferenceUsageCommandTitle, usage ) );
 
-    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => new SourceCoordinatesDialog( workbench ).ShowDialog<Guid?>( owner );
+    public Task<Guid?> SourceCoordinatesAsync( Window owner, SourceCoordinateWorkbench workbench ) => DialogViewWindow.ShowAsync<Guid?>( owner, new SourceCoordinatesDialog( UiText.SourceCoordinatesTitle, workbench ) );
 
     public Task<EditionComparisonChoice?> EditionComparisonAsync( Window owner, EditionComparisonWorkbench workbench ) =>
-        new EditionComparisonDialog( workbench ).ShowDialog<EditionComparisonChoice?>( owner );
+        DialogViewWindow.ShowAsync<EditionComparisonChoice?>( owner, new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
 
     public Task<ReferenceLocatorChoice?> ReferenceLocatorsAsync( Window owner, ReferenceLocatorWorkbench workbench ) =>
-        new ReferenceLocatorDialog( workbench ).ShowDialog<ReferenceLocatorChoice?>( owner );
+        DialogViewWindow.ShowAsync<ReferenceLocatorChoice?>( owner, new ReferenceLocatorDialog( UiText.ReferenceLocatorsTitle, workbench ) );
 
     /// <summary>The bytes of a CSL file picked from the dialog, within the resource size limit; null when the reader cancels.</summary>
-    private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Window owner, CancellationToken ct )
+    private async Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Visual owner, CancellationToken ct )
     {
         if ( TopLevel.GetTopLevel( owner ) is not { } top
             || await storage.PickAsync( top.StorageProvider, ReferenceUiText.CitationStyleImport, [ CitationStylePattern ] ) is not { } path )

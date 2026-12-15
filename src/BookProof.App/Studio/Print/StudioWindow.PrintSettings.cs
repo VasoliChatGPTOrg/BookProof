@@ -136,7 +136,7 @@ public sealed partial class StudioWindow
         if ( command.Waiting is not null || command.Binding.Setting is not { } definition || PrintSettingText.Effect( definition ) is not { } effect )
             return null;
         var named = CommandTip( command.Id, command.Title );
-        return UiText.Format( UiText.TwoPartDetail, state is { } on ? UiText.Format( UiText.TwoPartDetail, named, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : named, effect );
+        return UiText.Format( ControlsText.TwoPartDetail, state is { } on ? UiText.Format( ControlsText.TwoPartDetail, named, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : named, effect );
     }
 
     /// <summary>Enables each print command that can run now; one that waits for a missing part stays disabled and its tooltip says why.</summary>

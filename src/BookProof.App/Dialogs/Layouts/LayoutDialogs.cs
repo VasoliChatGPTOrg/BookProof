@@ -118,7 +118,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
                 list.Items.Add( new ListBoxItem
                 {
                     Tag = layout.Name,
-                    Content = UiText.Format( UiText.TwoPartDetail, layout.Name, kindTitle( layout.Kind ) )
+                    Content = UiText.Format( ControlsText.TwoPartDetail, layout.Name, kindTitle( layout.Kind ) )
                 } );
             }
             list.SelectedItem = list.Items.OfType<ListBoxItem>().FirstOrDefault( item => string.Equals( item.Tag as string, select, StringComparison.OrdinalIgnoreCase ) );

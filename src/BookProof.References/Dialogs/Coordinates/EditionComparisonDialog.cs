@@ -1,4 +1,5 @@
-namespace Vipl.BookProof.App.Dialogs.Coordinates;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Compares a canonical reference across the revision, the read-only original and the scan (#609). The reader chooses a scheme or all
@@ -7,28 +8,28 @@ namespace Vipl.BookProof.App.Dialogs.Coordinates;
 /// its basis. The reader confirms a correspondence with a locator of another scheme and its basis, or removes the selected one, each one
 /// Undo step. The dialog closes with the matches to show, each in its own pane, or with nothing.
 /// </summary>
-internal sealed class EditionComparisonDialog : ReferenceSchemeDialog
+public sealed class EditionComparisonDialog : ReferenceSchemeDialog
 {
     private readonly EditionComparisonWorkbench _workbench;
     private readonly ComboBox _schemes, _targetSchemes;
-    private readonly TextBox _locator, _target, _basis;
+    private readonly TextBox _locator;
     private readonly ListBox _results;
     private readonly TextBlock _summary, _status;
     private readonly Dictionary<ReferenceWitnessKind, CheckBox> _sources = [];
     private readonly Button _show, _showAll, _confirm, _remove;
 
-    internal EditionComparisonDialog( EditionComparisonWorkbench workbench )
+    public EditionComparisonDialog( string title, EditionComparisonWorkbench workbench )
     {
         _workbench = workbench;
-        Title = UiText.EditionComparisonTitle;
+        Title = title;
         Classes.Add( StudioClasses.EditionComparisonDialog );
         _schemes = SchemeField( "EditionComparisonScheme", workbench.Schemes, true, ReferenceUiText.ReferenceLocatorScheme );
-        _locator = TextField( "EditionComparisonLocator", "", ReferenceUiText.ReferenceLocatorText );
+        _locator = Forms.TextField( "EditionComparisonLocator", "", ReferenceUiText.ReferenceLocatorText );
         var sources = new WrapPanel();
         foreach ( var kind in workbench.Available )
         {
             var name = EditionComparisonWorkbench.SourceName( kind );
-            var source = Register( "EditionComparisonSource" + kind, new CheckBox
+            var source = Forms.Register( "EditionComparisonSource" + kind, new CheckBox
             {
                 Content = name,
                 IsChecked = true
@@ -38,41 +39,41 @@ internal sealed class EditionComparisonDialog : ReferenceSchemeDialog
             sources.Children.Add( source );
         }
 
-        _results = WrappedList( "EditionComparisonResults", ReferenceUiText.ReferenceLocatorResults );
-        _summary = Register( "EditionComparisonSummary", WrappedText( "" ) );
-        _status = Register( "EditionComparisonStatus", WrappedText( "" ) );
-        var compare = ActionButton( "EditionComparisonCompare", ReferenceUiText.EditionComparisonCompare, Start );
+        _results = Forms.WrappedList( "EditionComparisonResults", ReferenceUiText.ReferenceLocatorResults );
+        _summary = Forms.Register( "EditionComparisonSummary", WrappedText( "" ) );
+        _status = Forms.Register( "EditionComparisonStatus", WrappedText( "" ) );
+        var compare = Forms.ActionButton( "EditionComparisonCompare", ReferenceUiText.EditionComparisonCompare, Start );
         compare.IsDefault = true;
         _targetSchemes = SchemeField( "EditionComparisonTargetScheme", workbench.Schemes, false, ReferenceUiText.EditionComparisonTargetScheme );
-        _target = TextField( "EditionComparisonTarget", "", ReferenceUiText.EditionComparisonTarget );
-        _basis = TextField( "EditionComparisonBasis", "", ReferenceUiText.EditionComparisonBasis );
-        _confirm = ActionButton( "EditionComparisonConfirm", ReferenceUiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, _target.Text ?? "", _basis.Text ?? "" ) ) );
-        _remove = ActionButton( "EditionComparisonRemove",
+        var target = Forms.TextField( "EditionComparisonTarget", "", ReferenceUiText.EditionComparisonTarget );
+        var basis = Forms.TextField( "EditionComparisonBasis", "", ReferenceUiText.EditionComparisonBasis );
+        _confirm = Forms.ActionButton( "EditionComparisonConfirm", ReferenceUiText.EditionComparisonConfirm, () => Change( row => _workbench.Confirm( row.Comparison.Query, TargetScheme, target.Text ?? "", basis.Text ?? "" ) ) );
+        _remove = Forms.ActionButton( "EditionComparisonRemove",
             ReferenceUiText.EditionComparisonRemove,
             () => Change( row => row.Equivalent.Correspondence is { } correspondence ? _workbench.Remove( correspondence ) : "" ) );
-        _show = ActionButton( "EditionComparisonShow",
+        _show = Forms.ActionButton( "EditionComparisonShow",
             ReferenceUiText.EditionComparisonShow,
             () => Close( Chosen is { Match.Navigable: true } row
                 ? new EditionComparisonChoice( [ row.Match ], EditionComparisonWorkbench.Format( _workbench.Library, row.Equivalent.Locator ) )
                 : null ) );
-        _showAll = ActionButton( "EditionComparisonShowAll", ReferenceUiText.EditionComparisonShowAll, () => Close( Compared is { } comparison ? EditionComparisonWorkbench.Targets( comparison, _workbench.Library ) : null ) );
-        var close = ActionButton( "EditionComparisonClose", ControlsText.CloseDialog, () => Close( null ) );
+        _showAll = Forms.ActionButton( "EditionComparisonShowAll", ReferenceUiText.EditionComparisonShowAll, () => Close( Compared is { } comparison ? EditionComparisonWorkbench.Targets( comparison, _workbench.Library ) : null ) );
+        var close = Forms.ActionButton( "EditionComparisonClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
 
         var correspondence = FormFields( WrappedText( ReferenceUiText.EditionComparisonConfirmHelp ),
-            Pair( ReferenceUiText.EditionComparisonTargetScheme, _targetSchemes, ReferenceUiText.EditionComparisonTarget, _target ),
+            Pair( ReferenceUiText.EditionComparisonTargetScheme, _targetSchemes, ReferenceUiText.EditionComparisonTarget, target ),
             new TextBlock
             {
                 Text = ReferenceUiText.EditionComparisonBasis
             },
-            _basis,
+            basis,
             Row( _confirm, _remove ),
             _show );
         var body = HeadedPanes( "EditionComparison.Columns", StudioClasses.EditionComparison, ( ReferenceUiText.ReferenceLocatorResults, _results ),
             ( ReferenceUiText.EditionComparisonCorrespondence, correspondence ) );
         Content = ChoiceForm(
             [
-                DialogTitle( UiText.EditionComparisonTitle ),
+                DialogTitle( title ),
                 WrappedText( ReferenceUiText.EditionComparisonHelp ),
                 Pair( ReferenceUiText.ReferenceLocatorScheme, _schemes, ReferenceUiText.ReferenceLocatorText, _locator ),
                 new TextBlock
@@ -92,7 +93,7 @@ internal sealed class EditionComparisonDialog : ReferenceSchemeDialog
     }
 
     /// <summary>The comparison the Compare button, a source choice or a correspondence change started last, which checks and captures wait for.</summary>
-    internal Task Comparing { get; private set; } = Task.CompletedTask;
+    public Task Comparing { get; private set; } = Task.CompletedTask;
 
     private string? Scheme => ChosenScheme( _schemes );
 

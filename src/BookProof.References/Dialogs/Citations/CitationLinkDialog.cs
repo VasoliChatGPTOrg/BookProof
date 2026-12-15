@@ -1,26 +1,27 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Chooses the project records that selected printed or OCR citation text refers to, with an optional shared locator. The text itself is
 /// shown read-only; nothing is matched automatically, so similar editions stay a reader's explicit choice.
 /// </summary>
-internal sealed class CitationLinkDialog : CitationDialog
+public sealed class CitationLinkDialog : CitationDialog
 {
-    internal CitationLinkDialog( CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
+    public CitationLinkDialog( string title, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
     {
-        Title = UiText.RibbonLinkExistingCitation;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
         var rows = records.Select( record => new ViewChoice<BibliographicItem>( record, CitationRecordText.Describe( record ) ) ).ToArray();
-        var filter = TextField( "CitationLinkFilter", "", ReferenceUiText.CitationLinkFilter );
-        var list = Register( "CitationLinkRecords", new ListBox
+        var filter = Forms.TextField( "CitationLinkFilter", "", ReferenceUiText.CitationLinkFilter );
+        var list = Forms.Register( "CitationLinkRecords", new ListBox
         {
             SelectionMode = SelectionMode.Multiple,
             ItemsSource = rows,
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         }, ReferenceUiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( "CitationLink" );
-        var link = Register( "CitationLinkApply", PrimaryButton( ReferenceUiText.LinkCitation, Result ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( ReferenceUiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
+        var link = Forms.Register( "CitationLinkApply", Forms.PrimaryButton( ReferenceUiText.LinkCitation, Result ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.Format( ReferenceUiText.CitationLinkSelectedText, target.Text, target.Path ) ) ],
             link,
             FormFields( filter, list, locatorType, locatorValue ) );
 

@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
     /// <summary>A book with one folder per resource group, the text group expanded on first fill.</summary>
     private TreeViewItem ExplorerBookRoot( ExplorerBuild build, BookSide side, Book book )
     {
-        var root = build.Branch( UiText.Format( UiText.TwoPartDetail, side, book.Name ) + ( side == BookSide.Original ? UiText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
+        var root = build.Branch( UiText.Format( ControlsText.TwoPartDetail, side, book.Name ) + ( side == BookSide.Original ? UiText.ReadOnlySuffix : "" ), side + ":root", true, 1 );
         AutomationProperties.SetName( root, UiText.Format( UiText.Book2, side, book.Name, side == BookSide.Original ? UiText.ReadOnlyCommaSuffix : "" ) );
         var catalog = book.GetResourceCatalog();
         foreach ( var group in Enum.GetValues<ResourceGroup>() )

@@ -1,47 +1,36 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>
 /// Shows what Zotero Desktop answered and what to do when it cannot be read, and lets the reader connect or
 /// disconnect. It closes with true to connect, false to disconnect and null when nothing was chosen.
 /// </summary>
-internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
+public sealed class ZoteroConnectionDialog : DialogView
 {
     private readonly Func<CancellationToken, Task<ReferenceProviderState>> _check;
-    private readonly CancellationTokenSource _closing = new();
-    private bool _disposed;
     private readonly TextBlock _status = WrappedText( ZoteroUiText.ZoteroStatusChecking );
     private readonly TextBlock _instructions = WrappedText( "" );
     private readonly Button _connect;
     private readonly Button _again;
 
     /// <summary>The check that is running or last ran; the dialog shows its answer when it ends.</summary>
-    internal Task Checking { get; private set; } = Task.CompletedTask;
+    public Task Checking { get; private set; } = Task.CompletedTask;
 
-    internal ZoteroConnectionDialog( bool connected, Func<CancellationToken, Task<ReferenceProviderState>> check )
+    public ZoteroConnectionDialog( string title, bool connected, Func<CancellationToken, Task<ReferenceProviderState>> check )
     {
         _check = check;
-        Title = UiText.ZoteroConnectionTitle;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
         SizeToContent = SizeToContent.Height;
-        Register( "ZoteroStatus", _status, UiText.ZoteroConnectionTitle );
-        Register( "ZoteroInstructions", _instructions );
-        _connect = Register( "ZoteroConnect", PrimaryButton( ZoteroUiText.ZoteroConnect, () => true ) );
+        Forms.Register( "ZoteroStatus", _status, title );
+        Forms.Register( "ZoteroInstructions", _instructions );
+        _connect = Forms.Register( "ZoteroConnect", Forms.PrimaryButton( ZoteroUiText.ZoteroConnect, () => true ) );
         _connect.IsEnabled = false;
-        _again = ActionButton( "ZoteroCheck", ZoteroUiText.ZoteroCheckAgain, Check );
-        var disconnect = ActionButton( "ZoteroDisconnect", ZoteroUiText.ZoteroDisconnect, () => Close( false ) );
+        _again = Forms.ActionButton( "ZoteroCheck", ZoteroUiText.ZoteroCheckAgain, Check );
+        var disconnect = Forms.ActionButton( "ZoteroDisconnect", ZoteroUiText.ZoteroDisconnect, () => Close( false ) );
         disconnect.IsVisible = connected;
-        Content = ChoiceForm( [ DialogTitle( Title ), _status, _instructions, WrappedText( ZoteroUiText.ZoteroReadOnlyNote ) ], null, _again, disconnect, CancelButton(), _connect );
+        Content = ChoiceForm( [ DialogTitle( Title ), _status, _instructions, WrappedText( ZoteroUiText.ZoteroReadOnlyNote ) ], null, _again, disconnect, Forms.CancelButton(), _connect );
         Opened += ( _, _ ) => Check();
-    }
-
-    /// <summary>Closing cancels the status check in progress.</summary>
-    public void Dispose()
-    {
-        if ( _disposed )
-            return;
-        _disposed = true;
-        _closing.Cancel();
-        _closing.Dispose();
     }
 
     private void Check() => Checking = CheckAsync();
@@ -54,7 +43,7 @@ internal sealed class ZoteroConnectionDialog : StudioDialog, IDisposable
         ReferenceProviderStatus status;
         try
         {
-            status = ( await _check( _closing.Token ) ).Status;
+            status = ( await _check( Closing ) ).Status;
         }
         catch ( OperationCanceledException )
         {

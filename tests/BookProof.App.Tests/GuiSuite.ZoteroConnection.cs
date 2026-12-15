@@ -1,25 +1,24 @@
-using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     /// <summary>Runs Connect Zotero and returns its dialog once the first check has answered.</summary>
-    private static ( Task Command, ZoteroConnectionDialog Dialog ) OpenZoteroConnection( StudioWindow studio )
+    private static ( Task Command, Window Dialog ) OpenZoteroConnection( StudioWindow studio )
     {
         var command = studio.ExecuteAsync( "zotero-connect" );
-        WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroConnectionDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<ZoteroConnectionDialog>().Single();
-        WaitForUi( () => dialog.Checking.IsCompleted );
+        WaitForUi( () => command.IsCompleted || ViewWindows<ZoteroConnectionDialog>( studio ).Any() );
+        var dialog = ViewWindows<ZoteroConnectionDialog>( studio ).Single();
+        WaitForUi( () => ViewOf<ZoteroConnectionDialog>( dialog ).Checking.IsCompleted );
         return ( command, dialog );
     }
 
     /// <summary>Sets what the scripted Zotero is, asks the dialog to check again and waits for the answer.</summary>
-    private static void RecheckZotero( ZoteroConnectionDialog dialog, ReferenceProviderStatus state )
+    private static void RecheckZotero( Window dialog, ReferenceProviderStatus state )
     {
         ScriptedZotero.State = state;
         Find<Button>( dialog, "ZoteroCheck" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        WaitForUi( () => dialog.Checking.IsCompleted );
+        WaitForUi( () => ViewOf<ZoteroConnectionDialog>( dialog ).Checking.IsCompleted );
     }
 
     /// <summary>Connects or disconnects the scripted Zotero through the connection dialog, as a reader does.</summary>
@@ -31,17 +30,17 @@ internal sealed partial class GuiSuite
         Pump( command );
     }
 
-    private static ( Task Command, ZoteroLibraryDialog Dialog ) OpenZoteroLibrary( StudioWindow studio )
+    private static ( Task Command, Window Dialog ) OpenZoteroLibrary( StudioWindow studio )
     {
         var command = studio.ExecuteAsync( "citation-library" );
-        WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroLibraryDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<ZoteroLibraryDialog>().SingleOrDefault() ?? throw new CheckFailedException( "The library did not open: " + studio.GlobalStatus.Text );
-        WaitForUi( () => dialog.Loading.IsCompleted );
+        WaitForUi( () => command.IsCompleted || ViewWindows<ZoteroLibraryDialog>( studio ).Any() );
+        var dialog = ViewWindows<ZoteroLibraryDialog>( studio ).SingleOrDefault() ?? throw new CheckFailedException( "The library did not open: " + studio.GlobalStatus.Text );
+        WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
         return ( command, dialog );
     }
 
     // #387 and #659. Share the real picker setup and cleanup from e23e1fc6 across both lifetime checks.
-    private void ZoteroPickerTest( string name, Action<StudioWindow, Task, ZoteroLibraryDialog> scenario ) =>
+    private void ZoteroPickerTest( string name, Action<StudioWindow, Task, Window> scenario ) =>
         Test( name,
             () =>
         {
@@ -63,12 +62,12 @@ internal sealed partial class GuiSuite
     private void ClosedZoteroSearch() => ZoteroPickerTest( "A queued Zotero search cannot restart work after the picker closes",
         ( studio, command, dialog ) =>
     {
-        var loading = dialog.Loading;
+        var loading = ViewOf<ZoteroLibraryDialog>( dialog ).Loading;
         Find<TextBox>( dialog, "ZoteroLibrarySearch" ).Text = "Kritik";
         dialog.Close();
         Pump( command );
         Dispatcher.UIThread.RunJobs();
-        Check( ReferenceEquals( loading, dialog.Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
+        Check( ReferenceEquals( loading, ViewOf<ZoteroLibraryDialog>( dialog ).Loading ) && studio.Session.Project.Citations.Items.IsEmpty );
     } );
 
     // Issue #387: the citation picker searches and browses the connected Zotero library; this protects paging, telling
@@ -96,14 +95,14 @@ internal sealed partial class GuiSuite
             {
                 search.Text = text;
                 Dispatcher.UIThread.RunJobs();
-                WaitForUi( () => dialog.Loading.IsCompleted );
+                WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
             }
 
             // A large library arrives a page at a time and nothing is chosen for the reader.
             Check( records.ItemCount == ReferenceQuery.MaximumPage && status.Text == UiText.Format( ZoteroUiText.ZoteroLibraryShowing, ReferenceQuery.MaximumPage, total ) && !add.IsEnabled,
                 "The first page is not shown with the library's size: " + status.Text );
             Find<Button>( dialog, "ZoteroLibraryMore" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => dialog.Loading.IsCompleted );
+            WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
             Check( records.ItemCount == 2 * ReferenceQuery.MaximumPage && Captions().Distinct().Count() == records.ItemCount, "Load more did not append the next page" );
 
             // #387 and #659: Load more must pass a page of skipped records and stop at the provider's end.
@@ -111,7 +110,7 @@ internal sealed partial class GuiSuite
             var more = Find<Button>( dialog, "ZoteroLibraryMore" );
             Check( records.ItemCount == 0 && more.IsEnabled, "A skipped record hid the rest of the library" );
             more.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => dialog.Loading.IsCompleted );
+            WaitForUi( () => ViewOf<ZoteroLibraryDialog>( dialog ).Loading.IsCompleted );
             Check( records.ItemCount == 1 && Captions().Single().Contains( "Paged book", StringComparison.Ordinal ) && !more.IsEnabled,
                 "Load more repeated the skipped record or stayed enabled at the end" );
 

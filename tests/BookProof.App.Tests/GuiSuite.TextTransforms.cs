@@ -447,6 +447,22 @@ internal sealed partial class GuiSuite
         return ( studio.OwnedWindows.OfType<T>().Single(), operation );
     }
 
+    // #649, #677 and the owner direction of 2026-12-15 under #644: a dialog that a module owns is a view shown in the
+    // application's dialog window, so a check finds that window by the type of the view it shows.
+    private static ( Window Dialog, Task Operation ) OpenViewDialog<T>( StudioWindow studio, string command ) where T : DialogView
+    {
+        var operation = studio.ExecuteAsync( command );
+        WaitForUi( () => ViewWindows<T>( studio ).Any() || operation.IsCompleted );
+        return ( ViewWindows<T>( studio ).Single(), operation );
+    }
+
+    /// <summary>The open dialog windows of a studio that show a view of the given type.</summary>
+    private static IEnumerable<Window> ViewWindows<T>( StudioWindow studio ) where T : DialogView =>
+        studio.OwnedWindows.OfType<DialogViewWindow>().Where( window => window.Content is T );
+
+    /// <summary>The module's view that a dialog window shows.</summary>
+    private static T ViewOf<T>( Window dialog ) where T : DialogView => ( T ) dialog.Content!;
+
     private static void InvokeTextDialogButton( Window dialog, string label, Task operation )
     {
         dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, label ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -64,7 +63,7 @@ internal sealed partial class GuiSuite
                 "Cancelling the link changed the project or did not offer the visible citation text: " + offered );
 
             studio.DialogAnswers.CitationLink = null;
-            var ( dialog, linking ) = OpenTextDialog<CitationLinkDialog>( studio, "link-citation" );
+            var ( dialog, linking ) = OpenViewDialog<CitationLinkDialog>( studio, "link-citation" );
             var records = Find<ListBox>( dialog, "CitationLinkRecords" );
             Find<TextBox>( dialog, "CitationLinkFilter" ).Text = "1793";
             Dispatcher.UIThread.RunJobs();
@@ -103,11 +102,11 @@ internal sealed partial class GuiSuite
             } );
             var linked = studio.Session.Project.Citations;
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
-            var ( cancel, cancelling ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
+            var ( cancel, cancelling ) = OpenViewDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
             InvokeTextDialogButton( cancel, ControlsText.Cancel, cancelling );
             Check( ReferenceEquals( studio.Session.Project.Citations, linked ), "Cancelling the unlink changed the links" );
 
-            var ( dialog, unlinking ) = OpenTextDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
+            var ( dialog, unlinking ) = OpenViewDialog<UnlinkCitationsDialog>( studio, "unlink-citations" );
             Find<ComboBox>( dialog, "UnlinkCitationsScope" ).SelectedIndex = 2;
             InvokeTextDialogButton( dialog, ReferenceUiText.UnlinkCitations, unlinking );
             Check( studio.Session.Project.Citations.Occurrences.IsEmpty && studio.Session.Project.Citations.Items.Length == CitationLinkRecords.Length
@@ -136,7 +135,7 @@ internal sealed partial class GuiSuite
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "1790", 0 );
 
-            var ( dialog, editing ) = OpenTextDialog<CitationEditDialog>( studio, "edit-citation" );
+            var ( dialog, editing ) = OpenViewDialog<CitationEditDialog>( studio, "edit-citation" );
             Find<ComboBox>( dialog, "CitationEditRecords" ).SelectedIndex = 1;
             foreach ( var button in new[] { "CitationEditAdd", "CitationEditUp" } )
             {

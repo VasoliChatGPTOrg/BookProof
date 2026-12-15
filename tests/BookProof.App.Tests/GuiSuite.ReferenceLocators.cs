@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Coordinates;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -145,7 +144,7 @@ internal sealed partial class GuiSuite
         var clipboard = ( ScriptedClipboard ) studio.ClipboardService;
         clipboard.Written.Clear();
         var workbench = OfferedLocators( studio );
-        var dialog = new ReferenceLocatorDialog( workbench );
+        var dialog = new DialogViewWindow( new ReferenceLocatorDialog( UiText.ReferenceLocatorsTitle, workbench ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var summary = Find<TextBlock>( dialog, "ReferenceLocatorSummary" );
@@ -156,7 +155,7 @@ internal sealed partial class GuiSuite
 
         Find<ComboBox>( dialog, "ReferenceLocatorScheme" ).SelectedIndex = 1;
         Click( "ReferenceLocatorCopy" );
-        Pump( () => dialog.Copying );
+        Pump( () => ViewOf<ReferenceLocatorDialog>( dialog ).Copying );
         var copied = UiText.Format( ReferenceUiText.ReferenceQuotationFormat, "transcendental aesthetic", "A19" );
         Check( clipboard.Written.SequenceEqual( [ copied ] ) && Find<TextBlock>( dialog, "ReferenceLocatorStatus" ).Text == UiText.Format( ReferenceUiText.ReferenceQuotationCopied, copied ),
             "The quotation was not copied with the chosen scheme's locator" );
@@ -218,7 +217,7 @@ internal sealed partial class GuiSuite
         {
             Find<TextBox>( dialog, "ReferenceLocatorText" ).Text = text;
             Click( "ReferenceLocatorFind" );
-            Pump( () => dialog.Searching );
+            Pump( () => ViewOf<ReferenceLocatorDialog>( dialog ).Searching );
             return [ .. Find<ListBox>( dialog, "ReferenceLocatorResults" ).Items.Select( row => row!.ToString()! ) ];
         }
 
@@ -238,8 +237,8 @@ internal sealed partial class GuiSuite
             "reference-locators",
             () =>
         {
-            var dialog = new ReferenceLocatorDialog( workbench );
-            return ShowSearched( studio, dialog, "ReferenceLocatorText", "A19–341", "ReferenceLocatorFind", () => dialog.Searching );
+            var dialog = new DialogViewWindow( new ReferenceLocatorDialog( UiText.ReferenceLocatorsTitle, workbench ) );
+            return ShowSearched( studio, dialog, "ReferenceLocatorText", "A19–341", "ReferenceLocatorFind", () => ViewOf<ReferenceLocatorDialog>( dialog ).Searching );
         } );
 
         studio.CloseTestSession();

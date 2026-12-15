@@ -193,7 +193,7 @@ internal sealed class ChangesPanel : ToolPanel
                     }
                 } )
         };
-        var accessibleTitle = UiText.Format( UiText.TwoPartDetail, title, ChangeTypeText.Caption( AssessmentOf( change ).Aspect ) );
+        var accessibleTitle = UiText.Format( ControlsText.TwoPartDetail, title, ChangeTypeText.Caption( AssessmentOf( change ).Aspect ) );
         AutomationProperties.SetName( border, UiText.Format( UiText.FourPartDetail, groupLabel, accessibleTitle, state, text ) );
         ToolTip.SetTip( border, groupLabel );
         row.Children.Add( border );

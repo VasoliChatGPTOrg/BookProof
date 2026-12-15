@@ -45,7 +45,7 @@ internal sealed class ProofingDictionariesPanel
         if ( section.Entries.ItemsSource is not ViewChoice<ProofingTerm>[] old || old.Length != terms.Count || !old.Select( row => row.Value ).SequenceEqual( terms ) )
         {
             var selected = ( section.Entries.SelectedItem as ViewChoice<ProofingTerm> )?.Value;
-            var rows = terms.Select( entry => new ViewChoice<ProofingTerm>( entry, UiText.Format( UiText.TwoPartDetail, entry.Language, entry.Text ) ) ).ToArray();
+            var rows = terms.Select( entry => new ViewChoice<ProofingTerm>( entry, UiText.Format( ControlsText.TwoPartDetail, entry.Language, entry.Text ) ) ).ToArray();
             section.Entries.ItemsSource = rows;
             section.Entries.SelectedItem = rows.FirstOrDefault( row => row.Value == selected );
         }

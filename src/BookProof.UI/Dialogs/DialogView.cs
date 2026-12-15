@@ -10,8 +10,11 @@ namespace Vipl.BookProof.UI.Dialogs;
 /// </summary>
 public class DialogView : ContentControl, IDisposable
 {
+    private readonly CancellationTokenSource _closing = new();
+
     protected DialogView()
     {
+        Closing = _closing.Token;
         Forms = new( Close );
         NameScope.SetNameScope( this, Forms.Names );
     }
@@ -46,6 +49,12 @@ public class DialogView : ContentControl, IDisposable
     /// <summary>Raised when the view is done; the argument is its result, or <see langword="null"/> when the user cancelled.</summary>
     public event Action<object?>? CloseRequested;
 
+    /// <summary>Raised when the window that shows the view has opened; a view starts its first work or takes focus here.</summary>
+    public event EventHandler? Opened;
+
+    /// <summary>The host reports that the window that shows the view has opened.</summary>
+    public void ReportOpened() => Opened?.Invoke( this, EventArgs.Empty );
+
     /// <summary>Asks the host to close the dialog with <paramref name="result"/>.</summary>
     public void Close( object? result = null ) => CloseRequested?.Invoke( result );
 
@@ -56,8 +65,23 @@ public class DialogView : ContentControl, IDisposable
         GC.SuppressFinalize( this );
     }
 
-    /// <summary>A view that owns background work releases it here.</summary>
+    /// <summary>
+    /// Cancelled when the window that showed the view has closed. The work a view starts observes it, so a view needs no
+    /// cancellation source of its own for the lifetime of its window.
+    /// </summary>
+    protected CancellationToken Closing { get; }
+
+    /// <summary>Whether the window that showed the view has closed; late results of the view's work are dropped then.</summary>
+    protected bool IsClosed { get; private set; }
+
+    /// <summary>A view that owns further background work releases it here and then calls the base, which cancels <see cref="Closing"/>.</summary>
     protected virtual void Dispose( bool disposing )
     {
+        if ( IsClosed )
+            return;
+
+        IsClosed = true;
+        _closing.Cancel();
+        _closing.Dispose();
     }
 }

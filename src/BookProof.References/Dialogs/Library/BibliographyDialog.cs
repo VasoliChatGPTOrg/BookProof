@@ -1,33 +1,34 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Shows the bibliography of the book's cited records in the project style before it is inserted, with the processor's findings,
 /// and asks for its heading, which starts as the project's saved heading (#392); <c>intro</c> says where it goes. Nothing changes
 /// until the dialog is confirmed; confirming returns only the heading.
 /// </summary>
-internal sealed class BibliographyDialog : StudioDialog
+public sealed class BibliographyDialog : DialogView
 {
     /// <summary>The entries the preview lists before the rest are counted only.</summary>
     private const int PreviewedEntries = 12;
 
-    internal BibliographyDialog( GeneratedBibliography preview, string intro, int citations )
+    public BibliographyDialog( string title, GeneratedBibliography preview, string intro, int citations )
     {
-        Title = UiText.RibbonBibliography;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
-        var heading = TextField( "BibliographyHeading", preview.Heading, ReferenceUiText.BibliographyHeading );
-        var summary = UiText.Format( ReferenceUiText.BibliographySummary, preview.Entries.Length, citations );
+        var heading = Forms.TextField( "BibliographyHeading", preview.Heading, ReferenceUiText.BibliographyHeading );
+        var summary = ReferenceUiText.Format( ReferenceUiText.BibliographySummary, preview.Entries.Length, citations );
         if ( preview.Unresolved > 0 )
         {
-            summary += Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, preview.Unresolved );
+            summary += Environment.NewLine + ReferenceUiText.Format( ReferenceUiText.CitationsLeftOut, preview.Unresolved );
         }
         List<string> entries = [ .. preview.Entries.Take( PreviewedEntries ).Select( entry => entry.Text ) ];
         if ( preview.Entries.Length > PreviewedEntries )
         {
-            entries.Add( UiText.Format( ReferenceUiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
+            entries.Add( ReferenceUiText.Format( ReferenceUiText.BibliographyMoreEntries, preview.Entries.Length - PreviewedEntries ) );
         }
-        var insert = Register( "BibliographyInsert", PrimaryButton( ReferenceUiText.BibliographyInsert,
+        var insert = Forms.Register( "BibliographyInsert", Forms.PrimaryButton( ReferenceUiText.BibliographyInsert,
             () => BibliographySettings.HeadingProblem( heading.Text ) is null ? heading.Text?.Trim() : null ) );
-        var summaryText = Register( "BibliographySummary", WrappedText( summary ) );
+        var summaryText = Forms.Register( "BibliographySummary", WrappedText( summary ) );
 
         var headingLabel = new TextBlock
         {
@@ -42,9 +43,9 @@ internal sealed class BibliographyDialog : StudioDialog
             heading,
             summaryText,
             entriesTitle,
-            Register( "BibliographyEntries", WrappedText( string.Join( Environment.NewLine, entries ) ) ),
-            Register( "BibliographyFindings", WrappedText( CitationStyleText.Findings( preview.Findings ) ) ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), Register( "BibliographyIntro", WrappedText( intro ) ) ], insert, fields );
+            Forms.Register( "BibliographyEntries", WrappedText( string.Join( Environment.NewLine, entries ) ) ),
+            Forms.Register( "BibliographyFindings", WrappedText( CitationStyleText.Findings( preview.Findings ) ) ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), Forms.Register( "BibliographyIntro", WrappedText( intro ) ) ], insert, fields );
         heading.TextChanged += ( _, _ ) =>
         {
             var problem = BibliographySettings.HeadingProblem( heading.Text );

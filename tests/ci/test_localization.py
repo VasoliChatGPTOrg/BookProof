@@ -638,7 +638,10 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RibbonAutocorrectOptions', 'RibbonManageLanguages', 'RibbonManageDictionaries', 'RibbonImport',
                           'RibbonExport', 'RibbonProjectDictionary', 'RibbonPersonalDictionary', 'RibbonManageIgnoreList',
                           'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'WaitForTheCurrentFileWriteToFinish'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): the dialogs of References
+        # read the Import caption too, so it moved to the catalog of the shared controls. The host resolves a named key
+        # in its own catalog and then in that one (UiText.Lookup), which is what this check now reads.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_proofing_navigation_titles_and_reasons_resolve_through_the_host(self):
         # #646, #477 and #464 (fe4c1153). Each unavailable action must have a current localized explanation.
@@ -669,7 +672,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'SearchLoadedBooks', 'RevisionEPUBOpenARevisionFirst', 'FindRevisionTarget',
                           'FindSkippedResource', 'RenderedSearchRequiresContent', 'RenderedSearchInvalidDraft',
                           'SearchStructureDetail', 'TwoPartDetail', 'FindNotIncluded', 'NoReplacementToUndo'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649 with the owner direction of 2026-12-15 under #644: module dialogs format with TwoPartDetail as well, so the
+        # shared control catalog owns it; the host still resolves every key the search names (UiText.Lookup).
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_validation_run_controls_resolve_titles_and_refusals_from_the_host(self):
         # #646, #470 and #477 (914ca121). Include the distinct long EPUBCheck title and the idle cancel reason.

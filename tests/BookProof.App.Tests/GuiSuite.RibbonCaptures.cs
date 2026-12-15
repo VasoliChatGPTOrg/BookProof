@@ -3,7 +3,6 @@ using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media.Imaging;
 using PeachDrawing.PDF;
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Formatting.Localization;
 
@@ -99,7 +98,7 @@ internal sealed partial class GuiSuite
             foreach ( var ( size, width ) in CaptureWidths )
             {
                 ResizeStudio( studio, width );
-                var ( dialog, importing ) = OpenTextDialog<ReferenceImportDialog>( studio, "import-references" );
+                var ( dialog, importing ) = OpenViewDialog<ReferenceImportDialog>( studio, "import-references" );
                 SelectScope( dialog, ReferenceUiText.ReferenceImportProject );
                 Dispatcher.UIThread.RunJobs();
                 dialog.UpdateLayout();

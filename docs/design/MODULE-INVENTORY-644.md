@@ -3081,6 +3081,66 @@ Still in `Core/Source` and read by other Core domains, so not free to
 move yet: search, navigation, lint, language, structure edits, clipboard
 and typography.
 
+### Reference and Zotero dialogs move (#659, #649)
+
+The 18 dialogs of the reference tools were compiled in the application
+(`Dialogs/References`, `Dialogs/References/Zotero`, `Dialogs/Coordinates`,
+about 1.75k lines), although they read only the shared dialog base, their
+domain and their own captions and geometry. They are dialog views of the
+packages that own the domain now:
+
+- `BookProof.References/Dialogs/Citations`: add, edit and link a citation,
+  the insert placement, the refresh preview, the citation style choice and
+  the unlink scopes.
+- `BookProof.References/Dialogs/Library`: the bibliography heading and
+  settings, the import scope and the reference usage list.
+- `BookProof.References/Dialogs/Coordinates`: source coordinates, reference
+  locators, edition comparison and the scheme choice.
+- `BookProof.Zotero/Dialogs`: the desktop and web connections and the
+  library picker.
+
+Both packages reference the shared UI package and the composition
+package (`LatestOperation`). The application keeps `ReferenceDialogs` and
+`ZoteroDialogs`, which show each view in the application's dialog window
+(`DialogViewWindow.ShowAsync`), and the file picker of the citation style
+import, which receives the view instead of a window.
+
+`DialogView` reports `Opened` when the host's window has opened, because
+the Zotero dialogs start their first request or take focus then. It also
+owns the lifetime of its window: `Closing` is cancelled and `IsClosed` is
+set when the host disposes the view, so the two connection dialogs no
+longer keep a cancellation source of their own. A view that owns further
+background work releases it in `Dispose( bool )`.
+
+Text. The sixteen dialogs that are titled as their command receive that
+title from the host that opens them. The command titles stay in the
+application's `UiText`, because `ReferenceCommands` names every reference
+command in the editions without the reference tools or without Zotero as
+well, to explain why it is unavailable (#659). Every other caption of the
+dialogs was in `ReferenceUiText` and `ZoteroUiText` already.
+`TwoPartDetail` and `RibbonImport`, which several features show, moved to
+the shared `ControlsText`.
+
+Geometry. Thirty-five layout metrics and thirteen styles of these dialogs
+moved from the application's `StudioLayout.axaml` to
+`BookProof.References/Themes/ReferencesLayout.axaml`, which the
+application's `ReferencesModule` gives to the host (`IStyledModule`). The
+citation and link dialogs still read `TypographyDialog.RulesHeight` from
+the application's layout; that metric needs a neutral name when the
+typography dialog moves.
+
+Tests. The GUI checks keep their assertions. A check that opened one of
+these dialogs through its command finds the dialog window by the type of
+the view it shows (`OpenViewDialog`, `ViewWindows`, `ViewOf` in
+`GuiSuite.TextTransforms.cs`); a check that built the dialog itself wraps
+the view in `DialogViewWindow`. The checks that build a workbench dialog
+without the window (reference usage, locators, source coordinates,
+edition comparison) can move to the package suites once those have a
+headless dialog fixture; they stay in the application suite for now.
+`tests/packaging/test_zotero_edition.py` checks that no host compiles the
+dialogs and that the provider's dialogs ship in the Zotero package; its
+two edition builds are what caught command titles that had left the host.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

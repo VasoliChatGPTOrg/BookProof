@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Dialogs.References;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -48,7 +47,7 @@ internal sealed partial class GuiSuite
     private static string? RefreshRefusal( StudioWindow studio ) =>
         studio.SearchCommandsFor( UiText.RefreshCitationsTitle ).Single( match => match.Id == "refresh-citations" ).DisabledReason;
 
-    private static string[] RefreshChangeTexts( CitationRefreshDialog dialog ) =>
+    private static string[] RefreshChangeTexts( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "CitationRefreshChanges" ).Items.OfType<ListBoxItem>().Select( item => AutomationProperties.GetName( item ) ?? "" ) ];
 
     private void CitationRefreshChecks()
@@ -75,7 +74,7 @@ internal sealed partial class GuiSuite
             var before = buffer.Draft;
             Check( RefreshRefusal( studio ) is null, "Refresh was not offered in the Revision: " + RefreshRefusal( studio ) );
 
-            var ( preview, cancelling ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( preview, cancelling ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( RefreshChangeTexts( preview ).SequenceEqual( [ CitationRefreshDialog.ChangeText( expected.Changes[ 0 ] ) ] ) &&
                 DialogText( preview, "CitationRefreshSummary" ) == UiText.Format( ReferenceUiText.RefreshCitationsSummary, 1, 1 ) &&
                 DialogText( preview, "CitationRefreshKept" ) == "• " + CitationRefreshDialog.KeptText( expected.Kept[ 0 ] ) &&
@@ -85,7 +84,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty && ReferenceEquals( studio.Session.Project.Citations, library ),
                 "Cancelling the refresh changed the book, the library or the history" );
 
-            var ( dialog, applying ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( dialog, applying ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             InvokeTextDialogButton( dialog, ReferenceUiText.RefreshCitationsApply, applying );
             Check( buffer.Draft == before.Replace( ">(Kant, 1793)</span>", ">[2]</span>", StringComparison.Ordinal ) && code.Text == buffer.Draft && code.CaretOffset == caret &&
                 studio.GlobalStatus.Text == UiText.Format( ReferenceUiText.RefreshCitationsApplied, 1, 1 ) && studio.Session.HistoryCount == history + 1,
@@ -95,7 +94,7 @@ internal sealed partial class GuiSuite
                 Preserved( original, originalBytes ),
                 "The refresh changed the linked text, the original or did not record the new text" );
 
-            var ( current, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( current, closing ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( DialogText( current, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( current, "CitationRefreshApply" ).IsEnabled &&
                 RefreshChangeTexts( current ).Length == 0, "A refreshed book offered another refresh" );
             InvokeTextDialogButton( current, ControlsText.Cancel, closing );
@@ -121,7 +120,7 @@ internal sealed partial class GuiSuite
             var version = session.ChangeVersion;
             var history = session.HistoryCount;
             var before = source.Draft;
-            var ( dialog, editing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( dialog, editing ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             studio.ActivateBookSource( BookSide.Original, path );
             Check( readOnly.ReadOnly && studio.State.ActiveSide == BookSide.Original );
             InvokeTextDialogButton( dialog, ReferenceUiText.RefreshCitationsApply, editing );
@@ -140,7 +139,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var ( before, history ) = ( buffer.Draft, studio.Session.HistoryCount );
 
-            var ( stale, changing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( stale, changing ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             studio.Session.ChangeCitations( studio.Session.Project.Citations, studio.Session.Project.Citations with
             {
                 StyleLocale = "sr-Latn-RS"

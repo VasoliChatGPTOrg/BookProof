@@ -723,7 +723,7 @@ internal sealed class PrintSettingsPanel
         row.Computed.IsVisible = computed.Length > 0;
         row.Problems.Text = string.Join( Environment.NewLine, status.Problems );
         row.Problems.IsVisible = !status.Problems.IsEmpty;
-        AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) ) );
+        AutomationProperties.SetItemStatus( row.Editor, computed.Concat( status.Problems ).Aggregate( row.State.Text, ( text, part ) => UiText.Format( ControlsText.TwoPartDetail, text, part ) ) );
         row.Reset.IsEnabled = PrintProfiles.Holds( Profile, row.Definition.Key );
     }
 }

@@ -1,7 +1,6 @@
 using System.IO.Compression;
 using System.Text;
 using Avalonia.Automation;
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Core.Localization;
 
@@ -10,21 +9,21 @@ namespace Vipl.BookProof.App.Tests;
 internal sealed partial class GuiSuite
 {
     /// <summary>Runs Connect Zotero web API and returns its dialog.</summary>
-    private static ( Task Command, ZoteroWebConnectionDialog Dialog ) OpenZoteroWebConnection( StudioWindow studio )
+    private static ( Task Command, Window Dialog ) OpenZoteroWebConnection( StudioWindow studio )
     {
         var command = studio.ExecuteAsync( "zotero-web-connect" );
-        WaitForUi( () => command.IsCompleted || studio.OwnedWindows.OfType<ZoteroWebConnectionDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<ZoteroWebConnectionDialog>().SingleOrDefault() ?? throw new CheckFailedException( "The web connection did not open: " + studio.GlobalStatus.Text );
+        WaitForUi( () => command.IsCompleted || ViewWindows<ZoteroWebConnectionDialog>( studio ).Any() );
+        var dialog = ViewWindows<ZoteroWebConnectionDialog>( studio ).SingleOrDefault() ?? throw new CheckFailedException( "The web connection did not open: " + studio.GlobalStatus.Text );
         return ( command, dialog );
     }
 
     /// <summary>Types <paramref name="key"/> into the dialog and presses Connect, as a reader does, and waits for the API's answer.</summary>
-    private static void EnterZoteroWebKey( ZoteroWebConnectionDialog dialog, string key )
+    private static void EnterZoteroWebKey( Window dialog, string key )
     {
         Find<TextBox>( dialog, "ZoteroWebKey" ).Text = key;
         Dispatcher.UIThread.RunJobs();
         Find<Button>( dialog, "ZoteroWebConnect" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        WaitForUi( () => dialog.Connecting.IsCompleted );
+        WaitForUi( () => ViewOf<ZoteroWebConnectionDialog>( dialog ).Connecting.IsCompleted );
     }
 
     /// <summary>Connects the scripted web API with its valid key through the dialog.</summary>
@@ -144,7 +143,7 @@ internal sealed partial class GuiSuite
                 "The library does not name both sources and the authorized group only: " + string.Join( ", ", scope.Items ) );
             scope.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
-            WaitForUi( () => library.Loading.IsCompleted );
+            WaitForUi( () => ViewOf<ZoteroLibraryDialog>( library ).Loading.IsCompleted );
             var records = Find<ListBox>( library, "ZoteroLibraryRecords" );
             Check( records.ItemCount == 2, "The web library's records are not listed" );
             records.SelectAll();
@@ -157,7 +156,7 @@ internal sealed partial class GuiSuite
             ( browse, library ) = OpenZoteroLibrary( studio );
             Find<TextBox>( library, "ZoteroLibrarySearch" ).Text = "Kritik";
             Dispatcher.UIThread.RunJobs();
-            WaitForUi( () => library.Loading.IsCompleted );
+            WaitForUi( () => ViewOf<ZoteroLibraryDialog>( library ).Loading.IsCompleted );
             var marked = Find<ListBox>( library, "ZoteroLibraryRecords" ).Items.OfType<ViewChoice<BibliographicItem>>().ToDictionary( row => row.Value.Key.Item, row => row.Caption.EndsWith( UiText.Format( ZoteroUiText.ZoteroRecordInProject, "" ), StringComparison.Ordinal ) );
             Check( marked is { Count: 2 } && marked[ "KANT1781" ] && !marked[ "KANT1787" ], "The same Zotero item read from the desktop is not recognized as the web record, or another edition is" );
             library.Close();

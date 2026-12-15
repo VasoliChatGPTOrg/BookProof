@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using Vipl.BookProof.App.Dialogs.Coordinates;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -136,7 +135,7 @@ internal sealed partial class GuiSuite
         var workbench = OfferedWorkbench( studio );
         Check( workbench.ScanName == CoordinateScanName && workbench.Schemes.IsEmpty && session.HistoryCount == history, "Opening the source coordinates changed the project" );
 
-        var dialog = new SourceCoordinatesDialog( workbench );
+        var dialog = new DialogViewWindow( new SourceCoordinatesDialog( UiText.SourceCoordinatesTitle, workbench ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var schemes = Find<ComboBox>( dialog, "SourceCoordinatesScheme" );
@@ -240,7 +239,7 @@ internal sealed partial class GuiSuite
         void Import()
         {
             Click( "SourceCoordinatesImport" );
-            Pump( () => dialog.Importing );
+            Pump( () => ViewOf<SourceCoordinatesDialog>( dialog ).Importing );
         }
 
         // An observed row: its label and certainty, the PDF and printed page it was read on, then what else it states.
@@ -267,7 +266,7 @@ internal sealed partial class GuiSuite
             "source-coordinates",
             () =>
         {
-            var dialog = new SourceCoordinatesDialog( workbench );
+            var dialog = new DialogViewWindow( new SourceCoordinatesDialog( UiText.SourceCoordinatesTitle, workbench ) );
             dialog.Show( studio );
             Find<ListBox>( dialog, "SourceCoordinatesList" ).SelectedIndex = 2;
             return dialog;

@@ -4,7 +4,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Ribbon;
@@ -533,7 +532,7 @@ internal sealed partial class GuiSuite
         Check( insert.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( [ UiText.Content, UiText.Structure, UiText.RibbonLinks ] ),
             "Insert groups differ from V8.2" );
 
-        var ( settings, closing ) = OpenTextDialog<BibliographySettingsDialog>( studio, "bibliography-settings" );
+        var ( settings, closing ) = OpenViewDialog<BibliographySettingsDialog>( studio, "bibliography-settings" );
         Check( studio.Commands[ "bibliography-settings" ].Any( control => control.GetVisualAncestors().Contains( references ) ) && settings.Title == UiText.RibbonBibliographySettings,
             "Bibliography settings is not a References command with its own dialog" );
         InvokeTextDialogButton( settings, ControlsText.Cancel, closing );

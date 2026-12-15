@@ -12,7 +12,7 @@ internal static class ChangeDescriptions
         var file = Path.GetFileName( block?.Document ?? "" );
         var part = string.IsNullOrEmpty( block?.Label ) ? block?.Kind ?? UiText.Text : block.Label;
         if ( projection?.LocationAt( start ) is not { } location )
-            return UiText.Format( UiText.TwoPartDetail, file, part );
+            return UiText.Format( ControlsText.TwoPartDetail, file, part );
         var detail = UiText.Format( UiText.ChangeParagraphDetail, file, part, location.Paragraph );
         if ( location.Line is { } line )
         {

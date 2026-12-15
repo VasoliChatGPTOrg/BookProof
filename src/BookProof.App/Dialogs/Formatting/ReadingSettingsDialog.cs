@@ -129,7 +129,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
                 Content = UiText.FollowBookCss,
                 IsChecked = current is null
             };
-            Describe( follows, UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+            Describe( follows, UiText.Format( ControlsText.TwoPartDetail, label, UiText.FollowBookCss ) );
             var restoring = false;
 
             // An edited value is the reader's own; following the book again shows the book's value.

@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         {
             AutomationProperties.SetHelpText( control, state );
             ToolTip.SetShowOnDisabled( control, true );
-            ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle ), state ) );
+            ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle ), state ) );
         }
     }
 
@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
             return;
         UpdateContentCommands();
         var connected = ZoteroState.WebDescription;
-        GlobalStatus.Text = ZoteroState.StorageNotice is { } notice ? UiText.Format( UiText.TwoPartDetail, connected, notice ) : connected;
+        GlobalStatus.Text = ZoteroState.StorageNotice is { } notice ? UiText.Format( ControlsText.TwoPartDetail, connected, notice ) : connected;
     }
 
     /// <summary>

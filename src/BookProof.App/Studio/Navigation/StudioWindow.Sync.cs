@@ -160,7 +160,7 @@ public sealed partial class StudioWindow
             var on = ActiveUniformComparison is not null;
             uniform.Classes.Set( StudioClasses.Locked, on );
             uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
-            ToolTip.SetTip( uniform, UiText.Format( UiText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+            ToolTip.SetTip( uniform, UiText.Format( ControlsText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
         }
     }
 

@@ -216,7 +216,7 @@ public sealed partial class StudioWindow
             else if ( control is ToggleButton && AutomationProperties.GetName( control ) is { Length: > 0 } name )
             {
                 // A toggle without its own help says what it is, how to reach it and whether it is on.
-                ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( id, name ), isChecked == true ? UiText.CommandStateOn : UiText.CommandStateOff ) );
+                ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( id, name ), isChecked == true ? UiText.CommandStateOn : UiText.CommandStateOff ) );
             }
         }
     }

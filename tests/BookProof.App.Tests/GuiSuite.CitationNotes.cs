@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -29,7 +28,7 @@ internal sealed partial class GuiSuite
     /// <summary>Adds a citation of the first record through the native dialog at the Code caret and returns its preview, the text and its findings.</summary>
     private static string AddFirstRecordThroughDialog( StudioWindow studio )
     {
-        var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+        var ( dialog, inserting ) = OpenViewDialog<CitationInsertDialog>( studio, "add-citation" );
         Find<ComboBox>( dialog, "CitationInsertRecords" ).SelectedIndex = 0;
         ClickNamed( dialog, "CitationInsertAdd" );
         Dispatcher.UIThread.RunJobs();
@@ -44,7 +43,7 @@ internal sealed partial class GuiSuite
     private static CitationRefreshPlan RefreshThroughDialog( StudioWindow studio )
     {
         var expected = CitationRefresh.Prepare( studio.Session.Project.Citations, studio.Session.Project.After! );
-        var ( dialog, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+        var ( dialog, closing ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
         Check( RefreshChangeTexts( dialog ).SequenceEqual( expected.Changes.Select( CitationRefreshDialog.ChangeText ) ) &&
             Find<Button>( dialog, "CitationRefreshApply" ).IsEnabled == !expected.Changes.IsEmpty &&
             DialogText( dialog, "CitationRefreshKept" ) == ( expected.Kept.IsEmpty ? ReferenceUiText.RefreshCitationsNothingKept

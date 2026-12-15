@@ -30,7 +30,7 @@ internal sealed class SourcePageDialog : StudioDialog
             }
         };
         var origin = request.Set.Origin == SourcePageOrigin.PageList ? UiText.SourcePagesFromPageList : UiText.SourcePagesFromMarkers;
-        var note = request.Set.Unresolved > 0 ? UiText.Format( UiText.TwoPartDetail, origin, UiText.Format( UiText.SourcePagesUnresolved, request.Set.Unresolved ) ) : origin;
+        var note = request.Set.Unresolved > 0 ? UiText.Format( ControlsText.TwoPartDetail, origin, UiText.Format( UiText.SourcePagesUnresolved, request.Set.Unresolved ) ) : origin;
         Content = ScrollingForm( [ DialogTitle( Title ), Register( "SourcePageNote", WrappedText( note ) ) ],
             go,
             FormFields( Text( UiText.SourcePageLabel ), label, list ) );
@@ -49,7 +49,7 @@ internal sealed class SourcePageDialog : StudioDialog
                 list.Items.Add( new ListBoxItem
                 {
                     Tag = index,
-                    Content = UiText.Format( UiText.TwoPartDetail, pages[ index ].Label, pages[ index ].Path )
+                    Content = UiText.Format( ControlsText.TwoPartDetail, pages[ index ].Label, pages[ index ].Path )
                 } );
             }
 

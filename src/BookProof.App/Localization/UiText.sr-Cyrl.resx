@@ -3065,9 +3065,6 @@
   <data name="TopMargin" xml:space="preserve">
     <value>Горња маргина</value>
   </data>
-  <data name="TwoPartDetail" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Двосмерно поређење</value>
   </data>
@@ -4701,9 +4698,6 @@
   <data name="RibbonOptimization" xml:space="preserve">
     <value>Оптимизација</value>
   </data>
-  <data name="RibbonImport" xml:space="preserve">
-    <value>Увези…</value>
-  </data>
   <data name="RibbonExport" xml:space="preserve">
     <value>Извези…</value>
   </data>
@@ -6267,32 +6261,8 @@
   <data name="RibbonCitations" xml:space="preserve">
     <value>Цитати</value>
   </data>
-  <data name="RibbonAddCitation" xml:space="preserve">
-    <value>Додај цитат</value>
-  </data>
-  <data name="RibbonZoteroLibrary" xml:space="preserve">
-    <value>Zotero библиотека</value>
-  </data>
-  <data name="RibbonEditCitation" xml:space="preserve">
-    <value>Уреди цитат</value>
-  </data>
-  <data name="RibbonLinkExistingCitation" xml:space="preserve">
-    <value>Повежи постојећи</value>
-  </data>
-  <data name="RibbonBibliography" xml:space="preserve">
-    <value>Библиографија</value>
-  </data>
-  <data name="RibbonCitationStyle" xml:space="preserve">
-    <value>Стил цитирања</value>
-  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Освежи</value>
-  </data>
-  <data name="RefreshCitationsTitle" xml:space="preserve">
-    <value>Освежавање цитата и библиографије</value>
-  </data>
-  <data name="RibbonBibliographySettings" xml:space="preserve">
-    <value>Подешавања библиографије</value>
   </data>
   <data name="RibbonCaptionsAndIndex" xml:space="preserve">
     <value>Натписи и индекс</value>
@@ -6320,9 +6290,6 @@
   </data>
   <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
     <value>Прекини везу са Zotero веб API-јем</value>
-  </data>
-  <data name="RibbonUnlinkCitations" xml:space="preserve">
-    <value>Раскини везе цитата</value>
   </data>
   <data name="RibbonIncreaseFontSize" xml:space="preserve">
     <value>Повећај величину фонта</value>
@@ -6605,9 +6572,6 @@
   </data>
   <data name="ReadingSampleNote" xml:space="preserve">
     <value>1 Фуснота се слаже ситније од основног текста.</value>
-  </data>
-  <data name="ImportBibliographicLibrary" xml:space="preserve">
-    <value>Увези библиографску библиотеку</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Уређивање</value>
@@ -7007,12 +6971,6 @@
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="ZoteroConnectionTitle" xml:space="preserve">
-    <value>Веза са Zoterom</value>
-  </data>
-  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
-    <value>Веза са Zotero веб API-јем</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Анотације</value>
@@ -9459,9 +9417,6 @@
   <data name="StructureOverviewContextChanged" xml:space="preserve">
     <value>Књига је промењена док је преглед структуре био отворен; ништа није отворено.</value>
   </data>
-  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
-    <value>Коришћени извори</value>
-  </data>
   <data name="InkPenCommandTitle" xml:space="preserve">
     <value>Цртај оловком за мастило</value>
   </data>
@@ -9897,20 +9852,11 @@
   <data name="PrintDiagnosticsNotExported" xml:space="preserve">
     <value>Дијагностика штампе није сачувана: {0}</value>
   </data>
-  <data name="SourceCoordinatesTitle" xml:space="preserve">
-    <value>Координате извора</value>
-  </data>
-  <data name="ReferenceLocatorsTitle" xml:space="preserve">
-    <value>Референтни локатори</value>
-  </data>
   <data name="CanonicalReferencePosition" xml:space="preserve">
     <value>Реф. {0}</value>
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Канонске референце овде (независно од изворних и штампаних страница): {0}</value>
-  </data>
-  <data name="EditionComparisonTitle" xml:space="preserve">
-    <value>Поређење издања</value>
   </data>
   <data name="AutomationAddMoveStage" xml:space="preserve">
     <value>Додај фазу премештања</value>
@@ -9971,5 +9917,53 @@
   </data>
   <data name="AutomationChangesReconsidered" xml:space="preserve">
     <value>План је поново покренут: уписује се {0} измена, одбијено {1}, више се не предлаже {2}.</value>
+  </data>
+  <data name="EditionComparisonTitle" xml:space="preserve">
+    <value>Поређење издања</value>
+  </data>
+  <data name="ImportBibliographicLibrary" xml:space="preserve">
+    <value>Увези библиографску библиотеку</value>
+  </data>
+  <data name="ReferenceLocatorsTitle" xml:space="preserve">
+    <value>Референтни локатори</value>
+  </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Коришћени извори</value>
+  </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Освежавање цитата и библиографије</value>
+  </data>
+  <data name="RibbonAddCitation" xml:space="preserve">
+    <value>Додај цитат</value>
+  </data>
+  <data name="RibbonBibliography" xml:space="preserve">
+    <value>Библиографија</value>
+  </data>
+  <data name="RibbonBibliographySettings" xml:space="preserve">
+    <value>Подешавања библиографије</value>
+  </data>
+  <data name="RibbonCitationStyle" xml:space="preserve">
+    <value>Стил цитирања</value>
+  </data>
+  <data name="RibbonEditCitation" xml:space="preserve">
+    <value>Уреди цитат</value>
+  </data>
+  <data name="RibbonLinkExistingCitation" xml:space="preserve">
+    <value>Повежи постојећи</value>
+  </data>
+  <data name="RibbonUnlinkCitations" xml:space="preserve">
+    <value>Раскини везе цитата</value>
+  </data>
+  <data name="SourceCoordinatesTitle" xml:space="preserve">
+    <value>Координате извора</value>
+  </data>
+  <data name="RibbonZoteroLibrary" xml:space="preserve">
+    <value>Zotero библиотека</value>
+  </data>
+  <data name="ZoteroConnectionTitle" xml:space="preserve">
+    <value>Веза са Zoterom</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Веза са Zotero веб API-јем</value>
   </data>
 </root>

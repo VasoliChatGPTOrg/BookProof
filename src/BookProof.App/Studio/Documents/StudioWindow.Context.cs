@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
         _status.ShowContext( new( language, State.Mode == WorkMode.Compare && LiveComparison is { } comparison ? ( Session.Project.Reviewed.Count, comparison.Changes.Count ) : null ) );
         if ( language is { Length: > 0 } )
         {
-            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
+            text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.StatusProofLanguage, language ) );
         }
         _proofContext.Text = path ?? UiText.NoDocumentSelected;
         UpdateSourcePanel();
@@ -37,11 +37,11 @@ public sealed partial class StudioWindow
         var drafts = Session.Buffers.Count( source => source.Modified );
         if ( drafts > 0 )
         {
-            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.RibbonDraftCount, drafts ) );
+            text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.RibbonDraftCount, drafts ) );
         }
         if ( State.Mode == WorkMode.Compare && LiveComparison is not null )
         {
-            text = UiText.Format( UiText.TwoPartDetail, text, UiText.Format( UiText.ReviewedCount, Session.Project.Reviewed.Count ) );
+            text = UiText.Format( ControlsText.TwoPartDetail, text, UiText.Format( UiText.ReviewedCount, Session.Project.Reviewed.Count ) );
         }
         DocumentStatus.Text = text;
         Describe( DocumentStatus, text );

@@ -29,12 +29,16 @@ class ZoteroEditionTests(unittest.TestCase):
         self.assertEqual({'BookProof.Module.Zotero'}, full - offline)
         self.assertIn('BookProof.Module.References', offline)
         self.assertIn('References/ReferenceDialogs.cs', included & omitted)
-        self.assertIn('Dialogs/References/ReferenceImportDialog.cs', included & omitted)
+        # #659 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): the local import and
+        # citation dialogs ship in the References binary, which both compositions install, and no host compiles them.
+        self.assertTrue((ROOT / 'src/BookProof.References/Dialogs/Library/ReferenceImportDialog.cs').is_file())
+        self.assertFalse(any(path.startswith(('Dialogs/References/', 'Dialogs/Coordinates/')) for path in included | omitted))
         self.assertIn('References/ZoteroDialogs.cs', included - omitted)
         # #659: provider enumeration ships in the Zotero binary and must not be compiled again by either host.
         self.assertNotIn('References/ReferenceProviders.cs', included | omitted)
         self.assertIn('References/ZoteroModule.cs', included - omitted)
-        self.assertTrue(any(path.startswith('Dialogs/References/Zotero/') for path in included))
+        # The provider's dialogs ship in the Zotero binary, so they leave with the package that the offline host omits.
+        self.assertTrue((ROOT / 'src/BookProof.Zotero/Dialogs/ZoteroLibraryDialog.cs').is_file())
         self.assertFalse(any('Zotero' in path for path in omitted))
 
     def test_desktop_cannot_reenable_the_provider_without_its_parent(self):

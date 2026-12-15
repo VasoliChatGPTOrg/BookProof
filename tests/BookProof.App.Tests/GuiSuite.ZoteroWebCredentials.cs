@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Shell.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -263,7 +262,7 @@ internal sealed partial class GuiSuite
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ValidKey );
             Pump( command );
             var connected = ZoteroUiText.DescribeWebStatus( ReferenceProviderStatus.Connected, "reader" );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ) && StoredKey() == ScriptedZoteroWeb.ValidKey && web.KeyRemembered,
+            Check( studio.GlobalStatus.Text == UiText.Format( ControlsText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyKeptOnDevice ) && StoredKey() == ScriptedZoteroWeb.ValidKey && web.KeyRemembered,
                 "Remembering the key was not done or not reported: " + studio.GlobalStatus.Text );
 
             // While the API cannot be reached a replacement key may be entered; the option starts from the reader's choice, and a
@@ -276,7 +275,7 @@ internal sealed partial class GuiSuite
             Check( Find<CheckBox>( dialog, "ZoteroWebRemember" ).IsChecked == true, "The option does not start from the reader's earlier choice" );
             EnterZoteroWebKey( dialog, ScriptedZoteroWeb.ReplacementKey );
             Pump( command );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ) && !web.KeyRemembered && web.Status == ReferenceProviderStatus.Connected,
+            Check( studio.GlobalStatus.Text == UiText.Format( ControlsText.TwoPartDetail, connected, ZoteroUiText.ZoteroWebKeyStoreRefused ) && !web.KeyRemembered && web.Status == ReferenceProviderStatus.Connected,
                 "A refused store was not reported: " + studio.GlobalStatus.Text );
             store.RefuseWrites = false;
 

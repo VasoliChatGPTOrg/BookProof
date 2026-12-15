@@ -3064,9 +3064,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TopMargin" xml:space="preserve">
     <value>Gornja margina</value>
   </data>
-  <data name="TwoPartDetail" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Dvosmerno poređenje</value>
   </data>
@@ -4700,9 +4697,6 @@ Revizija: {1}</value>
   <data name="RibbonOptimization" xml:space="preserve">
     <value>Optimizacija</value>
   </data>
-  <data name="RibbonImport" xml:space="preserve">
-    <value>Uvezi…</value>
-  </data>
   <data name="RibbonExport" xml:space="preserve">
     <value>Izvezi…</value>
   </data>
@@ -6266,32 +6260,8 @@ Predlog: {4}</value>
   <data name="RibbonCitations" xml:space="preserve">
     <value>Citati</value>
   </data>
-  <data name="RibbonAddCitation" xml:space="preserve">
-    <value>Dodaj citat</value>
-  </data>
-  <data name="RibbonZoteroLibrary" xml:space="preserve">
-    <value>Zotero biblioteka</value>
-  </data>
-  <data name="RibbonEditCitation" xml:space="preserve">
-    <value>Uredi citat</value>
-  </data>
-  <data name="RibbonLinkExistingCitation" xml:space="preserve">
-    <value>Poveži postojeći</value>
-  </data>
-  <data name="RibbonBibliography" xml:space="preserve">
-    <value>Bibliografija</value>
-  </data>
-  <data name="RibbonCitationStyle" xml:space="preserve">
-    <value>Stil citiranja</value>
-  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Osveži</value>
-  </data>
-  <data name="RefreshCitationsTitle" xml:space="preserve">
-    <value>Osvežavanje citata i bibliografije</value>
-  </data>
-  <data name="RibbonBibliographySettings" xml:space="preserve">
-    <value>Podešavanja bibliografije</value>
   </data>
   <data name="RibbonCaptionsAndIndex" xml:space="preserve">
     <value>Natpisi i indeks</value>
@@ -6319,9 +6289,6 @@ Predlog: {4}</value>
   </data>
   <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
     <value>Prekini vezu sa Zotero veb API-jem</value>
-  </data>
-  <data name="RibbonUnlinkCitations" xml:space="preserve">
-    <value>Raskini veze citata</value>
   </data>
   <data name="RibbonIncreaseFontSize" xml:space="preserve">
     <value>Povećaj veličinu fonta</value>
@@ -6604,9 +6571,6 @@ Predlog: {4}</value>
   </data>
   <data name="ReadingSampleNote" xml:space="preserve">
     <value>1 Fusnota se slaže sitnije od osnovnog teksta.</value>
-  </data>
-  <data name="ImportBibliographicLibrary" xml:space="preserve">
-    <value>Uvezi bibliografsku biblioteku</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Uređivanje</value>
@@ -7006,12 +6970,6 @@ Predlog: {4}</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="ZoteroConnectionTitle" xml:space="preserve">
-    <value>Veza sa Zoterom</value>
-  </data>
-  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
-    <value>Veza sa Zotero veb API-jem</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Anotacije</value>
@@ -9458,9 +9416,6 @@ Predlog: {4}</value>
   <data name="StructureOverviewContextChanged" xml:space="preserve">
     <value>Knjiga je promenjena dok je pregled strukture bio otvoren; ništa nije otvoreno.</value>
   </data>
-  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
-    <value>Korišćeni izvori</value>
-  </data>
   <data name="InkPenCommandTitle" xml:space="preserve">
     <value>Crtaj olovkom za mastilo</value>
   </data>
@@ -9896,20 +9851,11 @@ Predlog: {4}</value>
   <data name="PrintDiagnosticsNotExported" xml:space="preserve">
     <value>Dijagnostika štampe nije sačuvana: {0}</value>
   </data>
-  <data name="SourceCoordinatesTitle" xml:space="preserve">
-    <value>Koordinate izvora</value>
-  </data>
-  <data name="ReferenceLocatorsTitle" xml:space="preserve">
-    <value>Referentni lokatori</value>
-  </data>
   <data name="CanonicalReferencePosition" xml:space="preserve">
     <value>Ref. {0}</value>
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
-  </data>
-  <data name="EditionComparisonTitle" xml:space="preserve">
-    <value>Poređenje izdanja</value>
   </data>
   <data name="AutomationAddMoveStage" xml:space="preserve">
     <value>Dodaj fazu premeštanja</value>
@@ -9970,5 +9916,53 @@ Predlog: {4}</value>
   </data>
   <data name="AutomationChangesReconsidered" xml:space="preserve">
     <value>Plan je ponovo pokrenut: upisuje se {0} izmena, odbijeno {1}, više se ne predlaže {2}.</value>
+  </data>
+  <data name="EditionComparisonTitle" xml:space="preserve">
+    <value>Poređenje izdanja</value>
+  </data>
+  <data name="ImportBibliographicLibrary" xml:space="preserve">
+    <value>Uvezi bibliografsku biblioteku</value>
+  </data>
+  <data name="ReferenceLocatorsTitle" xml:space="preserve">
+    <value>Referentni lokatori</value>
+  </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Korišćeni izvori</value>
+  </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Osvežavanje citata i bibliografije</value>
+  </data>
+  <data name="RibbonAddCitation" xml:space="preserve">
+    <value>Dodaj citat</value>
+  </data>
+  <data name="RibbonBibliography" xml:space="preserve">
+    <value>Bibliografija</value>
+  </data>
+  <data name="RibbonBibliographySettings" xml:space="preserve">
+    <value>Podešavanja bibliografije</value>
+  </data>
+  <data name="RibbonCitationStyle" xml:space="preserve">
+    <value>Stil citiranja</value>
+  </data>
+  <data name="RibbonEditCitation" xml:space="preserve">
+    <value>Uredi citat</value>
+  </data>
+  <data name="RibbonLinkExistingCitation" xml:space="preserve">
+    <value>Poveži postojeći</value>
+  </data>
+  <data name="RibbonUnlinkCitations" xml:space="preserve">
+    <value>Raskini veze citata</value>
+  </data>
+  <data name="SourceCoordinatesTitle" xml:space="preserve">
+    <value>Koordinate izvora</value>
+  </data>
+  <data name="RibbonZoteroLibrary" xml:space="preserve">
+    <value>Zotero biblioteka</value>
+  </data>
+  <data name="ZoteroConnectionTitle" xml:space="preserve">
+    <value>Veza sa Zoterom</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Veza sa Zotero veb API-jem</value>
   </data>
 </root>

@@ -17,7 +17,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "import-dictionary" );
         Check( studio.State.ProjectDictionary.Count == 1 && !studio.OwnedWindows.OfType<ProofingDictionaryImportDialog>().Any() );
         File.WriteAllText( path, valid, encoding );
-        foreach ( var answer in new[] { ControlsText.Cancel, UiText.RibbonImport } )
+        foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.RibbonImport } )
         {
             var ( dialog, importing ) = OpenTextDialog<ProofingDictionaryImportDialog>( studio, "import-dictionary" );
             var preview = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();

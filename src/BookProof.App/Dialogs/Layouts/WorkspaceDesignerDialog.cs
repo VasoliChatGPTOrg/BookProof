@@ -266,7 +266,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _catalog.ItemsSource = _request.Catalog
             .Where( definition => query.Length == 0 || definition.Title.Contains( query, StringComparison.CurrentCultureIgnoreCase ) || definition.Id.Contains( query, StringComparison.OrdinalIgnoreCase ) )
             .OrderBy( definition => definition.Title, StringComparer.CurrentCultureIgnoreCase )
-            .Select( definition => new DialogOption<string>( definition.Id, UiText.Format( UiText.TwoPartDetail, definition.Title, definition.Category ) ) )
+            .Select( definition => new DialogOption<string>( definition.Id, UiText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) ) )
             .ToArray();
     }
 
@@ -284,7 +284,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
                     var entry = _workspace.Ribbons[ tab ].Groups[ group ];
                     rows.Add( new( new( tab, group ), GroupIndent + entry.Name ) );
                     rows.AddRange( entry.Commands.Select( ( placement, command ) => new DialogOption<RibbonEntry>( new( tab, group, command ),
-                        CommandIndent + UiText.Format( UiText.TwoPartDetail, CommandTitle( placement.Command ), SizeTitle( placement.Size ) ) ) ) );
+                        CommandIndent + UiText.Format( ControlsText.TwoPartDetail, CommandTitle( placement.Command ), SizeTitle( placement.Size ) ) ) ) );
                 }
             }
 

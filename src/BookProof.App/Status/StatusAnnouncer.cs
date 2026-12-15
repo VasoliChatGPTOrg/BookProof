@@ -75,7 +75,7 @@ internal sealed class StatusAnnouncer : IDisposable
             _spoken[ topic ] = message;
         }
 
-        var text = changed.Select( entry => entry.Value ).Aggregate( ( first, next ) => UiText.Format( UiText.TwoPartDetail, first, next ) );
+        var text = changed.Select( entry => entry.Value ).Aggregate( ( first, next ) => UiText.Format( ControlsText.TwoPartDetail, first, next ) );
         Region.Text = text;
         AutomationProperties.SetName( Region, text );
         SpokenCount ++;
