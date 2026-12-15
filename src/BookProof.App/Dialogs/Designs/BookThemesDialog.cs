@@ -1,9 +1,8 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-internal sealed record BookThemeRequest( ImmutableArray<BookTheme> Themes, BookTheme Current );
 
 internal sealed class BookThemesDialog : StudioDialog
 {
@@ -24,8 +23,8 @@ internal sealed class BookThemesDialog : StudioDialog
             ItemsSource = request.Themes,
             SelectedItem = request.Themes.FirstOrDefault(),
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, UiText.AvailableBookThemes );
-        _name = TextField( "BookThemeName", request.Current.Name, UiText.BookThemeName );
+        }, FormattingText.AvailableBookThemes );
+        _name = TextField( "BookThemeName", request.Current.Name, FormattingText.BookThemeName );
         _name.MaxLength = BookThemes.MaximumNameLength;
         _preview = Register( "BookThemePreview", new TextBox
         {
@@ -37,25 +36,25 @@ internal sealed class BookThemesDialog : StudioDialog
         {
             TextWrapping = TextWrapping.Wrap
         } );
-        _apply = Register( "BookThemeApply", PrimaryButton( UiText.ApplyBookTheme,
-            () => _themes.SelectedItem is BookTheme theme ? new BookThemeChange( BookThemeOperation.Apply, theme ) : null ), UiText.ApplyBookTheme );
-        _save = ActionButton( "BookThemeSave", UiText.SaveBookThemeAs,
+        _apply = Register( "BookThemeApply", PrimaryButton( FormattingText.ApplyBookTheme,
+            () => _themes.SelectedItem is BookTheme theme ? new BookThemeChange( BookThemeOperation.Apply, theme ) : null ), FormattingText.ApplyBookTheme );
+        _save = ActionButton( "BookThemeSave", FormattingText.SaveBookThemeAs,
             () => Close( new BookThemeChange( BookThemeOperation.Save, request.Current with
             {
                 Name = _name.Text!.Trim()
             } ) ) );
-        _delete = ActionButton( "BookThemeDelete", UiText.DeleteBookTheme,
+        _delete = ActionButton( "BookThemeDelete", FormattingText.DeleteBookTheme,
             () => Close( new BookThemeChange( BookThemeOperation.Delete, ( BookTheme ) _themes.SelectedItem! ) ) );
         var fields = new StackPanel
         {
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                Text( UiText.AvailableBookThemes ), _themes, _summary,
-                Text( UiText.BookThemeName ), _name, _save, _delete, _preview
+                Text( FormattingText.AvailableBookThemes ), _themes, _summary,
+                Text( FormattingText.BookThemeName ), _name, _save, _delete, _preview
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.BookThemesExplanation ) ], _apply, fields );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.BookThemesExplanation ) ], _apply, fields );
         _themes.SelectionChanged += ( _, _ ) => Refresh();
         _name.WhenTextChanges( () => _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text ) );
         Refresh();
@@ -67,7 +66,7 @@ internal sealed class BookThemesDialog : StudioDialog
         _apply.IsEnabled = theme is not null;
         _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text );
         _delete.IsEnabled = theme is not null && !BookThemes.IsPreset( theme );
-        _summary.Text = theme is null ? "" : UiText.Format( UiText.BookThemePreviewSummary, theme.Styles.Length );
+        _summary.Text = theme is null ? "" : UiText.Format( FormattingText.BookThemePreviewSummary, theme.Styles.Length );
         _preview.Text = theme is null ? "" : string.Join( "\n\n",
             theme.Styles.Select( style =>
             style + "\n" + string.Join( "\n", style.Properties.OrderBy( property => property.Key, StringComparer.Ordinal )

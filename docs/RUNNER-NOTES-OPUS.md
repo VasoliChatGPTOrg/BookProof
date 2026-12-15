@@ -96,6 +96,17 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 14 package tests
   passed. Core (changed): InspectCode clean, 621 package tests passed. 368 CI tests passed. Filtered GUI checks (font,
   paragraph, style editor, named style, format): 75 passed, 0 failed.
+- **Style library workflows in the module (this commit, #677 step 3).** New, duplicate, modify, rename, delete,
+  replace, merge, import, export, remove unused and book themes left `StudioWindow.StyleManagement.cs` (257 to 91
+  lines) for `src/BookProof.Formatting/Styles/StyleLibraryWorkflows.cs`. `IStyleLibraryHost` and
+  `IStyleLibraryDialogs` state what the module needs from the application; the window implements both as private
+  adapters, so the GUI checks still drive the dialogs through `IStudioDialogs`. Nine package tests drive the
+  workflows without a window (rename, stale answer, no revision, new/duplicate/modify, delete, remove unused,
+  replace, export, import, themes); merge keeps its GUI check only. 55 more entries moved to `FormattingText`
+  (358; `UiText` 3,341).
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 23 package tests
+  passed. 368 CI tests passed, format and clone gates clean. Filtered GUI checks (style, theme, design, color,
+  palette, ligature): 185 passed, 0 failed. Core Serbian catalog checks: 3 passed.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

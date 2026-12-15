@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
 
     private Task OptimizeStylesAsync() => _sourceEdits.RunAsync( async work =>
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var path = State.ActiveSide == BookSide.Revision && context.Book.FindDocument( State.ActivePath ) is not null ? State.ActivePath : null;
         var content = path is not null && ContentEditingUnavailable() is null ? CaptureContentSelection() : null;
         var selected = content is not null && content.Range.Anchor != content.Range.Active;
@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
         using ( _optimizingStyles.Enter() )
         {
             var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );
-            if ( settings is null || !work.IsCurrent || !StyleManagementCurrent( context ) )
+            if ( settings is null || !work.IsCurrent || !StyleWorkflows.IsCurrent( context ) )
                 return;
             if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !CurrentContentSourceSelection( content ) ) )
             {
@@ -106,12 +106,12 @@ public sealed partial class StudioWindow
             {
                 preview = await Session.PreviewStyleOptimizationAsync( request, work.Token );
             }
-            if ( !work.IsCurrent || !StyleManagementCurrent( context ) )
+            if ( !work.IsCurrent || !StyleWorkflows.IsCurrent( context ) )
                 return;
             var choice = await Dialogs.StyleOptimizationPreviewAsync( this, preview );
             if ( choice is null || !work.IsCurrent )
                 return;
-            if ( !StyleManagementCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !CurrentContentSourceSelection( content ) ) )
+            if ( !StyleWorkflows.IsCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !CurrentContentSourceSelection( content ) ) )
             {
                 GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
                 return;
@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
             var files = await Session.ApplyStyleOptimizationAsync( preview, choice.SuggestionId, choice.Name, work.Token );
             if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, context.Session ) )
                 return;
-            await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.OptimizationApplied, files.Length ), captureLocations: false );
+            await StyleWorkflows.CompleteAsync( context, UiText.Format( FormattingText.OptimizationApplied, files.Length ), structureChanged: false );
         }
     } );
 }

@@ -521,7 +521,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( dialog.Candidate is { Tag: null } );
             var slant = dialog.GetVisualDescendants().OfType<ComboBox>().Single( box => box.Items.Any( item => item?.ToString() == "oblique" ) );
-            Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == UiText.Inherit );
+            Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == FormattingText.Inherit );
             slant.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Check( Find<TextBox>( dialog, "Style-" + CssProperties.FontStyle ).Text == "" && dialog.Candidate is { } inherited && !inherited.Properties.ContainsKey( CssProperties.FontStyle ),
@@ -560,7 +560,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<NamedStyle?>( null );
             };
             Execute( studio, "new-style" );
-            Check( offered is { } created && created.Name == UiText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
+            Check( offered is { } created && created.Name == FormattingText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
                 "New style did not start from a unique localized managed copy" );
         } );
 

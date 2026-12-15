@@ -87,6 +87,7 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         } );
         await CharacterStepsAsync();
         await ParagraphFormattingAsync();
+        await StyleLibraryAsync();
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();

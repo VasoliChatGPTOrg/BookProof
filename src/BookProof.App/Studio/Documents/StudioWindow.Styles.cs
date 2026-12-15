@@ -371,9 +371,19 @@ public sealed partial class StudioWindow
             CanApplyNamedStyle,
             () => _selectedStyleId );
         styles.Register( _commandRouter,
-            new( EditNamedStyleAsync, RenameNamedStyleAsync, DeleteNamedStyleAsync, ShowStyleUsageAsync, RemoveUnusedStylesAsync,
-                FindStyleInstancesAsync, ShowStyleInventoryAsync, ReplaceStyleAsync, MergeStylesAsync, ImportStylesAsync,
-                ExportStylesAsync, ManageBookThemesAsync, OptimizeStylesAsync ),
+            new( StyleWorkflows.EditAsync,
+                StyleWorkflows.RenameAsync,
+                StyleWorkflows.DeleteAsync,
+                ShowStyleUsageAsync,
+                StyleWorkflows.RemoveUnusedAsync,
+                FindStyleInstancesAsync,
+                ShowStyleInventoryAsync,
+                StyleWorkflows.ReplaceAsync,
+                StyleWorkflows.MergeAsync,
+                StyleWorkflows.ImportAsync,
+                StyleWorkflows.ExportAsync,
+                StyleWorkflows.ThemesAsync,
+                OptimizeStylesAsync ),
             new( ApplySelectedStyleAsync, UpdateNamedStyleAsync, CreateStyleFromSelectionAsync ) );
         _styleManagementCommands = styles.LibraryCommands;
         _styleSelectionCommands = styles.SelectionCommands;

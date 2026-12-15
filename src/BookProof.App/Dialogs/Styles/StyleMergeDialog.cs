@@ -1,9 +1,7 @@
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-/// <summary>The surviving style and the styles merged into it.</summary>
-internal sealed record StyleMergeChoice( string SurvivorId, ImmutableArray<string> MergedIds );
 
 /// <summary>
 /// Chooses a surviving style and the styles to merge into it. Styles that define the survivor's tag with its properties

@@ -1,9 +1,7 @@
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-/// <summary>The styles approved for removal, and whether the user accepted that uncertain resources may still use them.</summary>
-internal sealed record UnusedStyleRemoval( ImmutableArray<string> Ids, bool AcceptUncertain );
 
 /// <summary>
 /// Lists the unused styles with one check box each. When some resources' references are uncertain the dialog names them

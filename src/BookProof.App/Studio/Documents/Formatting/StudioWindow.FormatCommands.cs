@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
 
     private static ( string Header, string Command )[] MenuItems( ( string Value, string Label )[] choices, string prefix ) => [ .. choices.Select( choice => ( choice.Label, prefix + choice.Value ) ) ];
 
-    private Button TextColorMenu() => WithCommandMenu( IconCommand( "text-color", UiText.TextColor, "text-color" ),
+    private Button TextColorMenu() => WithCommandMenu( IconCommand( "text-color", FormattingText.TextColor, "text-color" ),
         [ .. MenuItems( TextColors, TextColorPrefix ), ( FormattingText.RibbonDefault, "color-default" ), ( UiText.RibbonCustom, "custom-text-color" ), ( FormattingText.RibbonRed, "text-color:#ff0000" ) ] );
 
     private Button HighlightMenu() => WithCommandMenu( IconCommand( "highlight", FormattingText.Highlight, "highlight" ), [ .. MenuItems( Highlights, HighlightPrefix ), ( UiText.RibbonCustom, "custom-highlight" ) ] );

@@ -1,9 +1,7 @@
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-/// <summary>The styles and scope of a confirmed replacement; a null path means the entire book.</summary>
-internal sealed record StyleReplacementChoice( string SourceId, string TargetId, string? Path );
 
 /// <summary>
 /// Chooses the style to replace, its replacement and the scope, and previews every matched element, the elements the

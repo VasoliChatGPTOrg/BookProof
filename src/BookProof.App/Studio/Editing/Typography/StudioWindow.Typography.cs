@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             throw new InvalidDataException( FormattingText.TypographyPreviewDoesNotMatchDraft );
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
-            UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current );
+            UiText.Format( FormattingText.TypographyApplied, preview.Changes.Length ), Current );
         if ( !applied || !OwnsSource( input.Source ) )
             return;
         State.TypographyCorrections = preview.Options;
@@ -163,7 +163,7 @@ public sealed partial class StudioWindow
             }
             await TransformContentAsync( context.Selection,
                 ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
-                UiText.Format( UiText.TypographyApplied, result.Changes.Count ),
+                UiText.Format( FormattingText.TypographyApplied, result.Changes.Count ),
                 Current );
             return;
             bool Current() => work.IsCurrent && CurrentContentDialog( context );

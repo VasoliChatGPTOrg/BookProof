@@ -63,7 +63,7 @@ internal sealed partial class GuiSuite
         Check( Field( CssProperties.Color ).Text == "#8b0000" && ( ( Border ) Picker( CssProperties.Color ).Content! ).Background is ISolidColorBrush { Color: var shown } && shown == Color.Parse( "#8b0000" )
             && dialog.Candidate?.Properties[ CssProperties.Color ] == "#8b0000",
             "A palette color did not reach the field, its swatch and the style" );
-        Choose( CssProperties.Color, UiText.Inherit );
+        Choose( CssProperties.Color, FormattingText.Inherit );
         Check( Field( CssProperties.Color ).Text == "" && dialog.Candidate?.Properties.ContainsKey( CssProperties.Color ) == false && dialog.FindControl<TextBlock>( "StyleInheritance" )!.Text!.Contains( CssProperties.Color, StringComparison.Ordinal ),
             "Inherit did not clear the color and list it as inherited" );
         Choose( CssProperties.BackgroundColor, FormattingText.HighlightNone );
@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
         var heading = Style( initial, BookStyles.HeadingId( 1 ) );
         var quote = Style( initial, BookStyles.QuoteId );
         string[] captions = [ .. roles.Items.Cast<object>().Select( role => role.ToString()! ) ];
-        Check( captions[ 0 ] == Style( initial, BookStyles.BodyId ).ToString() && captions[ 1 ] == heading.ToString() && captions[ ^ 1 ] == UiText.DesignPageLayout && captions.Length == initial.Styles.Length + 1,
+        Check( captions[ 0 ] == Style( initial, BookStyles.BodyId ).ToString() && captions[ 1 ] == heading.ToString() && captions[ ^ 1 ] == FormattingText.DesignPageLayout && captions.Length == initial.Styles.Length + 1,
             "The roles are not body text, the headings, the other styles and the page: " + string.Join( ", ", captions ) );
 
         // A heading and a quotation change independently and keep their values while another role is shown.
@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
         Check( Field( CssProperties.FontSize ).Text == heading.Properties[ CssProperties.FontSize ], "The heading role does not show its own size" );
         Field( CssProperties.FontSize ).Text = "2.4em";
         Select( quote.ToString() );
-        Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == UiText.Format( UiText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
+        Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == UiText.Format( FormattingText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
             "A property the quotation leaves to the body does not show the body's value as its hint" );
         Field( CssProperties.Color ).Text = "#8b0000";
         Select( heading.ToString() );
@@ -170,7 +170,7 @@ internal sealed partial class GuiSuite
         Check( save.IsEnabled && error.Text == "", "Clearing the invalid value did not allow saving" );
 
         // The page role sets the paper and side margins in the body style.
-        Select( UiText.DesignPageLayout );
+        Select( FormattingText.DesignPageLayout );
         Field( CssProperties.BackgroundColor ).Text = "#ffffff";
         Field( CssProperties.MarginLeft ).Text = "2em";
         Dispatcher.UIThread.RunJobs();

@@ -919,4 +919,169 @@ A named style keeps your book consistent.</value>
   <data name="UpdateStyleToMatchSelection" xml:space="preserve">
     <value>Update {0} to Match Selection</value>
   </data>
+  <data name="ApplyBookTheme" xml:space="preserve">
+    <value>Apply to book</value>
+  </data>
+  <data name="AvailableBookThemes" xml:space="preserve">
+    <value>Available book themes</value>
+  </data>
+  <data name="BookColorAccent" xml:space="preserve">
+    <value>Accent</value>
+  </data>
+  <data name="BookColorEdit" xml:space="preserve">
+    <value>Customize book colors</value>
+  </data>
+  <data name="BookColorHeading" xml:space="preserve">
+    <value>Headings</value>
+  </data>
+  <data name="BookColorInvalid" xml:space="preserve">
+    <value>Enter a six-digit hexadecimal color for each role.</value>
+  </data>
+  <data name="BookColorLink" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="BookColorPaper" xml:space="preserve">
+    <value>Page background</value>
+  </data>
+  <data name="BookColorText" xml:space="preserve">
+    <value>Body text</value>
+  </data>
+  <data name="BookColorsApplied" xml:space="preserve">
+    <value>Book colors {0} applied; designs applied later keep them.</value>
+  </data>
+  <data name="BookDesignAfter" xml:space="preserve">
+    <value>Space after</value>
+  </data>
+  <data name="BookDesignBefore" xml:space="preserve">
+    <value>Space before</value>
+  </data>
+  <data name="BookDesignExported" xml:space="preserve">
+    <value>Design {0} exported to {1}.</value>
+  </data>
+  <data name="BookDesignImportCollision" xml:space="preserve">
+    <value>“{0}” is already used, so the design is imported as “{1}”.</value>
+  </data>
+  <data name="BookDesignImportNoPalette" xml:space="preserve">
+    <value>The file carries no palette.</value>
+  </data>
+  <data name="BookDesignImportPalette" xml:space="preserve">
+    <value>Palette: {0}</value>
+  </data>
+  <data name="BookDesignImportSummary" xml:space="preserve">
+    <value>Design “{0}” with {1} styles will be saved as a new definition; the book's applied styles do not change.</value>
+  </data>
+  <data name="BookDesignImported" xml:space="preserve">
+    <value>Design {0} imported.</value>
+  </data>
+  <data name="BookDesignRenamed" xml:space="preserve">
+    <value>Design renamed to {0}.</value>
+  </data>
+  <data name="BookPaletteName" xml:space="preserve">
+    <value>Palette name</value>
+  </data>
+  <data name="BookPaletteNameTaken" xml:space="preserve">
+    <value>A palette with this name already exists.</value>
+  </data>
+  <data name="BookPalettePreview" xml:space="preserve">
+    <value>Book color preview</value>
+  </data>
+  <data name="BookThemeApplied" xml:space="preserve">
+    <value>Book theme applied to the EPUB named styles. Local formatting and imported author CSS were retained. Undo is available.</value>
+  </data>
+  <data name="BookThemeDeleted" xml:space="preserve">
+    <value>The saved book theme was removed. The current text formatting is unchanged; Undo is available.</value>
+  </data>
+  <data name="BookThemeName" xml:space="preserve">
+    <value>Name for a saved style set</value>
+  </data>
+  <data name="BookThemePreviewSummary" xml:space="preserve">
+    <value>Style definitions in this set: {0}. Applying updates these shared definitions throughout the book; local overrides and imported CSS remain.</value>
+  </data>
+  <data name="BookThemeSaved" xml:space="preserve">
+    <value>The current named-style set was saved in this EPUB. Undo is available.</value>
+  </data>
+  <data name="BookThemesExplanation" xml:space="preserve">
+    <value>These themes change EPUB named-style definitions only when you apply one. Save captures the current owned styles; deleting a saved set leaves the applied CSS intact. Application appearance and reading preferences are separate.</value>
+  </data>
+  <data name="BookUsesDesignColors" xml:space="preserve">
+    <value>The book's own palette was removed; colors follow the applied design.</value>
+  </data>
+  <data name="CustomBookPalette" xml:space="preserve">
+    <value>Custom palette</value>
+  </data>
+  <data name="DeleteBookTheme" xml:space="preserve">
+    <value>Delete saved theme</value>
+  </data>
+  <data name="DesignFont" xml:space="preserve">
+    <value>Body font</value>
+  </data>
+  <data name="DesignInheritedValue" xml:space="preserve">
+    <value>Body text: {0}</value>
+  </data>
+  <data name="DesignPageLayout" xml:space="preserve">
+    <value>Page layout</value>
+  </data>
+  <data name="DesignPaper" xml:space="preserve">
+    <value>Paper color</value>
+  </data>
+  <data name="DesignRoles" xml:space="preserve">
+    <value>Parts of the design</value>
+  </data>
+  <data name="DesignRolesHelp" xml:space="preserve">
+    <value>Choose a part of the book and set its own values. A blank field leaves the property to the book; saving stores the design without applying it.</value>
+  </data>
+  <data name="FirstLineIndent" xml:space="preserve">
+    <value>First line indent</value>
+  </data>
+  <data name="GalleryBodySample" xml:space="preserve">
+    <value>Sample paragraph</value>
+  </data>
+  <data name="GalleryChapterSample" xml:space="preserve">
+    <value>Chapter I</value>
+  </data>
+  <data name="GalleryNoteSample" xml:space="preserve">
+    <value>1. Footnote</value>
+  </data>
+  <data name="GalleryQuoteSample" xml:space="preserve">
+    <value>A quotation</value>
+  </data>
+  <data name="GeneratedCSS" xml:space="preserve">
+    <value>Generated CSS</value>
+  </data>
+  <data name="ImportBookDesignAction" xml:space="preserve">
+    <value>Import design</value>
+  </data>
+  <data name="Inherit" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="NamedStyleCopy" xml:space="preserve">
+    <value>Copy of {0}</value>
+  </data>
+  <data name="NewBookTheme" xml:space="preserve">
+    <value>Saved book theme</value>
+  </data>
+  <data name="NewStyle" xml:space="preserve">
+    <value>New style</value>
+  </data>
+  <data name="OriginalBookDesignRestored" xml:space="preserve">
+    <value>The book's original styling was restored; text edits made since then are kept.</value>
+  </data>
+  <data name="PreviewBookDesign" xml:space="preserve">
+    <value>Preview book design</value>
+  </data>
+  <data name="SaveBookPalette" xml:space="preserve">
+    <value>Save and apply</value>
+  </data>
+  <data name="SaveBookThemeAs" xml:space="preserve">
+    <value>Save current styles as new theme</value>
+  </data>
+  <data name="TextColor" xml:space="preserve">
+    <value>Text color</value>
+  </data>
+  <data name="TypographyApplied" xml:space="preserve">
+    <value>Applied corrections to the Revision draft: {0}.</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
 </root>

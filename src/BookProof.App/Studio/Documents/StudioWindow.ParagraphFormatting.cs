@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         ( CssProperties.TextAlign, UiText.Alignment, "StudioParagraphAlignment" ),
         ( CssProperties.MarginLeft, FormattingText.LeftIndent, "StudioParagraphLeftIndent" ),
         ( CssProperties.MarginRight, FormattingText.RightIndent, "StudioParagraphRightIndent" ),
-        ( CssProperties.TextIndent, UiText.FirstLineIndent, "StudioParagraphFirstLineIndent" ),
+        ( CssProperties.TextIndent, FormattingText.FirstLineIndent, "StudioParagraphFirstLineIndent" ),
         ( CssProperties.MarginTop, FormattingText.SpaceBefore, "StudioParagraphSpaceBefore" ),
         ( CssProperties.MarginBottom, FormattingText.SpaceAfter, "StudioParagraphSpaceAfter" )
     ];

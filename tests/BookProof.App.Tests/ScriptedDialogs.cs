@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Dialogs.References;
 using Vipl.BookProof.App.Print;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Reading;
 using Vipl.BookProof.DocumentSurfaces;

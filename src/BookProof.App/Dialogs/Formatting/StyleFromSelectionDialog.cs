@@ -26,7 +26,7 @@ internal sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) :
     }
 
     protected override object? Result() => Candidate is { } properties
-        ? new StyleFromSelectionChoice( string.IsNullOrWhiteSpace( name.Text ) ? UiText.NewStyle : name.Text.Trim(), properties )
+        ? new StyleFromSelectionChoice( string.IsNullOrWhiteSpace( name.Text ) ? FormattingText.NewStyle : name.Text.Trim(), properties )
         : null;
 
     private static string Label( StyleSeedProperty property ) => property switch

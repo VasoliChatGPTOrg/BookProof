@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
         if ( CommandRefused( StyleCommands.FromSelection ) )
             return;
         var context = CaptureParagraphDialog();
-        var seed = Session.PreviewStyleFromSelection( context.Selection, UiText.NewStyle, context.Range, work.Token );
+        var seed = Session.PreviewStyleFromSelection( context.Selection, FormattingText.NewStyle, context.Range, work.Token );
         var choice = await Dialogs.StyleFromSelectionAsync( this, seed, UiText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
         if ( choice is null || !work.IsCurrent )
             return;

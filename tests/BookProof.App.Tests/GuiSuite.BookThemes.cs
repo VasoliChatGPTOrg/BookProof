@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -161,7 +162,7 @@ internal sealed partial class GuiSuite
                 request.Themes.Single( theme => theme.Id == "modern" ) ) );
             Execute( studio, "book-themes" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == BookStyles.BodyId ).Properties[ CssProperties.FontFamily ] == "Arial, sans-serif"
-                && studio.GlobalStatus.Text == UiText.BookThemeApplied,
+                && studio.GlobalStatus.Text == FormattingText.BookThemeApplied,
                 "The approved book theme did not update the named CSS" );
             var currentView = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
             Check( Equals( appearance, studio.ActualThemeVariant )

@@ -1,0 +1,362 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Modules;
+
+namespace Vipl.BookProof.Formatting.Tests;
+
+internal sealed partial class FormattingSuite
+{
+    private const string LibraryChapter = "styles.xhtml";
+    private const string LibraryPath = "exports/house.styles";
+
+    /// <summary>A workspace without a window: it records what the style library reports, refreshes and writes.</summary>
+    private sealed class LibraryHost( EditingSession session ) : IStyleLibraryHost
+    {
+        internal List<string> Reports { get; } = [];
+        internal int Refreshes { get; private set; }
+        internal Func<string?> SavePath { get; set; } = () => null;
+        internal string? PickedPath { get; set; }
+        internal string LibraryText { get; set; } = "";
+        internal ( IReadOnlyList<NamedStyle> Styles, string Path )? Written { get; private set; }
+
+        public EditingSession Session => session;
+
+        public bool Closed => false;
+
+        public string RevisionRequired => "Open a revision first";
+
+        public string SelectedStyleId { get; set; } = BookStyles.BodyId;
+        public ParagraphSelection? StyleSelection { get; set; }
+        public string? ActiveRevisionPath { get; set; }
+
+        public string LiveRevisionSource( Book book, string path ) => book.GetDocumentSource( path );
+
+        // The checks run one workflow at a time, so each gets its own queue.
+        public async Task RunAsync( Func<LatestOperation.Ticket, Task> workflow )
+        {
+            using LatestOperation edits = new();
+            await edits.RunAsync( workflow );
+        }
+
+        public void Report( string status ) => Reports.Add( status );
+
+        public Task RefreshAsync( bool structureChanged )
+        {
+            Refreshes ++;
+            return Task.CompletedTask;
+        }
+
+        public Task<string?> PickLibraryAsync( string title ) => Task.FromResult( PickedPath );
+
+        public Task<string?> SaveLibraryPathAsync() => Task.FromResult( SavePath() );
+
+        public Task<string> ReadLibraryAsync( string path, CancellationToken cancellation ) => Task.FromResult( LibraryText );
+
+        public Task WriteLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, string written )
+        {
+            Written = ( styles, path );
+            Report( written );
+            return Task.CompletedTask;
+        }
+    }
+
+    /// <summary>Answers the style library's questions as a test scripts them; an unscripted question fails the test.</summary>
+    private sealed class LibraryDialogs : IStyleLibraryDialogs
+    {
+        internal Func<NamedStyle, bool, StyleEditorContext, NamedStyle?>? Edit { get; set; }
+        internal Func<NamedStyle, string?>? Rename { get; set; }
+        internal Func<StyleCatalogRequest, string?, StyleReplacementChoice?>? Replace { get; set; }
+        internal Func<IReadOnlyList<NamedStyle>, ImmutableArray<string>?>? Export { get; set; }
+        internal Func<ImmutableArray<StyleImportEntry>, ImmutableArray<StyleImportAction>?>? Import { get; set; }
+        internal Func<UnusedStyles, UnusedStyleRemoval?>? RemoveUnused { get; set; }
+        internal Func<BookThemeRequest, BookThemeChange?>? Themes { get; set; }
+
+        public Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context ) => Task.FromResult( Scripted( Edit )( style, create, context ) );
+
+        public Task<string?> RenameAsync( NamedStyle style ) => Task.FromResult( Scripted( Rename )( style ) );
+
+        public Task<StyleReplacementChoice?> ReplaceAsync( StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview ) =>
+            Task.FromResult( Scripted( Replace )( catalog, activePath ) );
+
+        public Task<StyleMergeChoice?> MergeAsync( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates,
+            Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview ) => throw Unscripted();
+
+        public Task<ImmutableArray<string>?> ExportAsync( IReadOnlyList<NamedStyle> styles ) => Task.FromResult( Scripted( Export )( styles ) );
+
+        public Task<ImmutableArray<StyleImportAction>?> ImportAsync( ImmutableArray<StyleImportEntry> entries ) => Task.FromResult( Scripted( Import )( entries ) );
+
+        public Task<UnusedStyleRemoval?> RemoveUnusedAsync( UnusedStyles unused ) => Task.FromResult( Scripted( RemoveUnused )( unused ) );
+
+        public Task<BookThemeChange?> ThemesAsync( BookThemeRequest request ) => Task.FromResult( Scripted( Themes )( request ) );
+
+        private static T Scripted<T>( T? answer ) where T : class => answer ?? throw Unscripted();
+
+        private static InvalidOperationException Unscripted() => new( "The style library asked a question that the test did not script" );
+    }
+
+    /// <summary>A revision with two paragraphs and one saved user style, and the library that works on it.</summary>
+    private sealed record LibraryCase( EditingSession Session, LibraryHost Host, LibraryDialogs Dialogs, StyleLibraryWorkflows Workflows, NamedStyle Lead )
+    {
+        internal IReadOnlyList<NamedStyle> Catalog => BookStyles.Catalog( Session.Project.After! );
+
+        internal NamedStyle? Find( string id ) => Catalog.FirstOrDefault( style => style.Id == id );
+
+        internal string LastReport => Host.Reports[ ^ 1 ];
+
+        internal Task ApplyAsync( string styleId, int paragraph ) =>
+            Session.ApplyStyleAsync( new( Revision, LibraryChapter, paragraph, Session.Open( Revision, LibraryChapter ).Revision ), styleId );
+    }
+
+    private static async Task<LibraryCase> LibraryAsync()
+    {
+        var book = await ChapterBook( ( LibraryChapter, "<p>Alpha</p><p>Beta</p>" ) );
+        var session = new EditingSession();
+        session.SetBook( Revision, book );
+        var lead = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Lead" );
+        await session.ModifyStyleAsync( lead );
+        var host = new LibraryHost( session );
+        var dialogs = new LibraryDialogs();
+        return new( session, host, dialogs, new( host, dialogs ), lead );
+    }
+
+    private static async Task RefusedAsync( Func<Task> work, string message )
+    {
+        try
+        {
+            await work();
+        }
+        catch ( BookOperationRefusedException refusal )
+        {
+            Check( refusal.Message == message, "The refusal said: " + refusal.Message );
+            return;
+        }
+
+        Check( false, "The operation was not refused" );
+    }
+
+    // #677 (step 3 of the extraction map in docs/design/MODULE-INVENTORY-644.md). The style library's workflows moved from
+    // StudioWindow.StyleManagement to the module, so their rules are checked here without a window. The GUI suite keeps the
+    // end-to-end checks of the same requirements through the real dialogs.
+    private async Task StyleLibraryAsync()
+    {
+        // #246 (f2f1ccfe): a rename needs a confirmed name, keeps the style's identity and selector and is one undoable step.
+        await Test( "The style library renames a style only on a confirmed name, in one step, and reports the name with its selector",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var steps = library.Session.HistoryCount;
+            library.Dialogs.Rename = _ => null;
+            await library.Workflows.RenameAsync( library.Lead.Id );
+            Check( library.Session.HistoryCount == steps && library.Host.Reports.Count == 0 && library.Host.Refreshes == 0, "A cancelled rename changed the book" );
+
+            NamedStyle? asked = null;
+            library.Dialogs.Rename = style =>
+            {
+                asked = style;
+                return " Opening ";
+            };
+            await library.Workflows.RenameAsync( library.Lead.Id );
+            var renamed = library.Find( library.Lead.Id )!;
+            Check( asked?.Id == library.Lead.Id && renamed.Name == "Opening" && renamed.Selector == library.Lead.Selector && library.Session.HistoryCount == steps + 1,
+                "The rename changed the style's identity or more than one history step" );
+            Check( library.Host.Reports.SequenceEqual( [ FormattingText.Format( FormattingText.StyleRenamed, "Opening", library.Lead.Selector ) ] ) && library.Host.Refreshes == 1,
+                "The rename was not reported once: " + string.Join( "; ", library.Host.Reports ) );
+            await RefusedAsync( () => library.Workflows.RenameAsync( "user:missing" ), ErrorText.TheNamedStyleNoLongerExists );
+        } );
+
+        // #217 (df476783): an approval given for a book that changed meanwhile changes nothing and says why; without a
+        // revision the library refuses with the host's reason.
+        await Test( "The style library drops an answer for a book that changed meanwhile and refuses without a revision",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var steps = library.Session.HistoryCount;
+            var buffer = library.Session.Open( Revision, LibraryChapter );
+            library.Dialogs.Rename = _ =>
+            {
+                library.Session.UpdateDraft( buffer, buffer.Draft + "<!-- newer -->" );
+                return "Late";
+            };
+            await library.Workflows.RenameAsync( library.Lead.Id );
+            Check( library.Find( library.Lead.Id )!.Name == "Lead" && library.Session.HistoryCount == steps && library.Host.Refreshes == 0
+                && library.Host.Reports.SequenceEqual( [ FormattingText.BookStyleTargetChanged ] ),
+                "A stale answer changed the book or was not explained" );
+
+            LibraryHost empty = new( new() );
+            await RefusedAsync( () => new StyleLibraryWorkflows( empty, library.Dialogs ).RenameAsync( library.Lead.Id ), empty.RevisionRequired );
+        } );
+
+        // #217 (df476783): New and Duplicate offer a copy with a new identity, Modify offers the style itself and says
+        // how many elements it changes; the saved style becomes the selected one.
+        await Test( "The style library offers a named copy for New and Duplicate and the style with its use count for Modify",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            await library.ApplyAsync( library.Lead.Id, 0 );
+            ( string Command, string Name, bool Create, int? Uses )[] cases =
+            [
+                ( StyleCommands.New, FormattingText.NewStyle, true, null ),
+                ( StyleCommands.Duplicate, FormattingText.Format( FormattingText.NamedStyleCopy, "Lead" ), true, null ),
+                ( StyleCommands.Modify, "Lead", false, 1 )
+            ];
+            foreach ( var ( command, name, create, uses ) in cases )
+            {
+                NamedStyle? saved = null;
+                library.Dialogs.Edit = ( style, offeredAsNew, context ) =>
+                {
+                    var keepsTheLeadId = style.Id == library.Lead.Id;
+                    Check( style.Name == name && offeredAsNew == create && context.Uses == uses && keepsTheLeadId != create,
+                        $"{command} offered {style.Name} with {context.Uses} uses" );
+                    return saved = style;
+                };
+                await library.Workflows.EditAsync( command, library.Lead.Id );
+                Check( saved is not null && library.Find( saved.Id ) is not null && library.Host.SelectedStyleId == saved.Id
+                    && library.LastReport == FormattingText.Format( FormattingText.SavedStyleReusableCSS, name, saved.Selector ),
+                    command + " did not save and select its style" );
+            }
+        } );
+
+        // #217 (df476783): deleting the selected style returns the selection to the body style.
+        await Test( "The style library deletes a style and returns the selection to the body style",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            library.Host.SelectedStyleId = library.Lead.Id;
+            await library.Workflows.DeleteAsync( library.Lead.Id );
+            Check( library.Find( library.Lead.Id ) is null && library.Host.SelectedStyleId == BookStyles.BodyId && library.LastReport == FormattingText.NamedStyleDeleted );
+        } );
+
+        // #251 (5dacd0ec): only approved unreferenced styles are removed, in one undoable step; without unused styles
+        // the library says so and asks nothing.
+        await Test( "The style library removes only the approved unused styles in one step and says when there are none",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var steps = library.Session.HistoryCount;
+            UnusedStyles? offered = null;
+            library.Dialogs.RemoveUnused = unused =>
+            {
+                offered = unused;
+                return null;
+            };
+            await library.Workflows.RemoveUnusedAsync();
+            Check( offered is not null && offered.Styles.Any( style => style.Id == library.Lead.Id ) && library.Find( library.Lead.Id ) is not null
+                && library.Session.HistoryCount == steps,
+                "A cancelled removal changed the book" );
+
+            library.Host.SelectedStyleId = library.Lead.Id;
+            library.Dialogs.RemoveUnused = _ => new( [ library.Lead.Id ], false );
+            await library.Workflows.RemoveUnusedAsync();
+            Check( library.Find( library.Lead.Id ) is null && library.Session.HistoryCount == steps + 1 && library.Host.SelectedStyleId == BookStyles.BodyId
+                && library.LastReport == FormattingText.Format( FormattingText.UnusedStylesRemoved, 1 ),
+                "The approved style was not removed in one step" );
+
+            library.Dialogs.RemoveUnused = null;
+            await library.Workflows.RemoveUnusedAsync();
+            Check( library.LastReport == FormattingText.NoUnusedStyles, "The library did not say that no style is unused" );
+        } );
+
+        // #250 (5cf3e1ff): a confirmed replacement moves the references of the source style to the target and reports
+        // how many; the dialog is offered the active revision document only when the book has it.
+        await Test( "The style library replaces a style's references on confirmation and offers the active document as a scope",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var quote = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Quote" );
+            await library.Session.ModifyStyleAsync( quote );
+            await library.ApplyAsync( library.Lead.Id, 0 );
+            List<string?> scopes = [];
+            library.Dialogs.Replace = ( catalog, activePath ) =>
+            {
+                scopes.Add( activePath );
+                return catalog.SelectedStyleId == BookStyles.BodyId && scopes.Count == 3 ? new( library.Lead.Id, quote.Id, null ) : null;
+            };
+            foreach ( var active in new[] { null, "elsewhere.xhtml", LibraryChapter } )
+            {
+                library.Host.ActiveRevisionPath = active;
+                await library.Workflows.ReplaceAsync();
+            }
+
+            var source = library.Session.Project.After!.GetDocumentSource( LibraryChapter );
+            Check( scopes.SequenceEqual( [ null, null, LibraryChapter ] ), "The offered scopes were " + string.Join( ", ", scopes ) );
+            Check( source.Contains( quote.ClassName, StringComparison.Ordinal ) && !source.Contains( library.Lead.ClassName, StringComparison.Ordinal )
+                && library.LastReport == FormattingText.Format( FormattingText.StyleReplaced, 1, "Lead", "Quote" ),
+                "The reference was not replaced: " + library.LastReport );
+        } );
+
+        // #254 (6b04d412): the checked definitions go to the picked path; cancelling either step, or a book that
+        // changed while the picker was open, writes nothing.
+        await Test( "The style library exports the checked definitions to the picked path and writes nothing on cancel or a changed book",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            library.Dialogs.Export = _ => null;
+            library.Host.SavePath = () => LibraryPath;
+            await library.Workflows.ExportAsync();
+            library.Dialogs.Export = _ => [ library.Lead.Id, BookStyles.BodyId ];
+            library.Host.SavePath = () => null;
+            await library.Workflows.ExportAsync();
+            var buffer = library.Session.Open( Revision, LibraryChapter );
+            library.Host.SavePath = () =>
+            {
+                library.Session.UpdateDraft( buffer, buffer.Draft + "<!-- newer -->" );
+                return LibraryPath;
+            };
+            await library.Workflows.ExportAsync();
+            Check( library.Host.Written is null && library.Host.Reports.SequenceEqual( [ FormattingText.BookStyleTargetChanged ] ), "A cancelled or stale export wrote a library" );
+
+            library.Host.SavePath = () => LibraryPath;
+            await library.Workflows.ExportAsync();
+            string[] expected = [ .. library.Catalog.Select( style => style.Id ).Where( id => id == library.Lead.Id || id == BookStyles.BodyId ) ];
+            Check( library.Host.Written is { Path: LibraryPath } written && written.Styles.Select( style => style.Id ).SequenceEqual( expected )
+                && library.LastReport == FormattingText.Format( FormattingText.StyleLibraryExported, 2, "house.styles" ),
+                "The export did not write the checked definitions" );
+        } );
+
+        // #253 (e334bfd6): the library previews the picked definitions and imports the chosen mapping in one undoable
+        // step; a cancelled picker or choice leaves every definition as it was.
+        await Test( "The style library imports the chosen mapping of a picked library in one step and nothing on cancel",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var steps = library.Session.HistoryCount;
+            var imported = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Imported" );
+            library.Host.LibraryText = StyleLibrary.Serialize( [ imported ] );
+            await library.Workflows.ImportAsync();
+            ImmutableArray<StyleImportEntry> offered = [];
+            library.Dialogs.Import = entries =>
+            {
+                offered = entries;
+                return null;
+            };
+            library.Host.PickedPath = LibraryPath;
+            await library.Workflows.ImportAsync();
+            Check( offered is [ { Style.Id: var id } ] && id == imported.Id && library.Find( imported.Id ) is null && library.Session.HistoryCount == steps,
+                "A cancelled import changed the book" );
+
+            library.Dialogs.Import = _ => [ StyleImportAction.Add ];
+            await library.Workflows.ImportAsync();
+            Check( library.Find( imported.Id ) is { Name: "Imported" } && library.Session.HistoryCount == steps + 1
+                && library.LastReport == FormattingText.Format( FormattingText.StylesImported, 1, "house.styles" ),
+                "The chosen definition was not imported in one step" );
+        } );
+
+        // #217 (df476783): the theme dialog starts from the book's current look under the default name, and a confirmed
+        // change is one transaction that reports what it did.
+        await Test( "The style library offers the book's current look as a new theme and applies the confirmed theme",
+            async () =>
+        {
+            var library = await LibraryAsync();
+            var steps = library.Session.HistoryCount;
+            library.Dialogs.Themes = request =>
+            {
+                Check( request.Current.Name == FormattingText.NewBookTheme && !request.Themes.IsEmpty, "The current look was not offered as a new theme" );
+                return new( BookThemeOperation.Apply, request.Themes[ 0 ] );
+            };
+            await library.Workflows.ThemesAsync();
+            Check( library.Session.HistoryCount == steps + 1 && library.LastReport == FormattingText.BookThemeApplied, "The theme was not applied in one step" );
+        } );
+    }
+}

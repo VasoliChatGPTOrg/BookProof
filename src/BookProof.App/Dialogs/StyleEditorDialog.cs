@@ -5,9 +5,6 @@ using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
-/// <summary>What the editor knows about the book: its fonts, and how many elements use the style being edited.</summary>
-internal sealed record StyleEditorContext( Book? Book = null, int? Uses = null );
-
 /// <summary>Edits one reusable named style; the owner commits the result as a book transaction.</summary>
 internal sealed class StyleEditorDialog : StudioDialog
 {
@@ -89,14 +86,14 @@ internal sealed class StyleEditorDialog : StudioDialog
             FontField( FormattingText.FontFamily ),
             FormattingText.FontSizeWithUnits,
             Stepped( CssProperties.FontSize, "1em", FormattingText.FontSizeWithUnits, FontSizeSteps.Step ) ) );
-        form.Children.Add( Pair( UiText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), UiText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
-        form.Children.Add( Pair( UiText.TextColor, ColorField( CssProperties.Color, "#202020", UiText.TextColor ), FormattingText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", FormattingText.Highlight ) ) );
+        form.Children.Add( Pair( FormattingText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), UiText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
+        form.Children.Add( Pair( FormattingText.TextColor, ColorField( CssProperties.Color, "#202020", FormattingText.TextColor ), FormattingText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", FormattingText.Highlight ) ) );
         form.Children.Add( Pair( UiText.Alignment,
             Options( CssProperties.TextAlign, "left", "center", "right", "justify", "start", "end" ),
             UiText.LineSpacing,
             Stepped( CssProperties.LineHeight, "1.4", UiText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );
         form.Children.Add( Pair( FormattingText.SpaceBefore, Length( CssProperties.MarginTop, "0em", FormattingText.SpaceBefore ), FormattingText.SpaceAfter, Length( CssProperties.MarginBottom, "0.5em", FormattingText.SpaceAfter ) ) );
-        form.Children.Add( Pair( UiText.FirstLineIndent, Length( CssProperties.TextIndent, "1.25em", UiText.FirstLineIndent, double.NegativeInfinity ), FormattingText.Decoration,
+        form.Children.Add( Pair( FormattingText.FirstLineIndent, Length( CssProperties.TextIndent, "1.25em", FormattingText.FirstLineIndent, double.NegativeInfinity ), FormattingText.Decoration,
             Options( CssProperties.TextDecoration, "none", "underline", "line-through", "underline line-through" ) ) );
         _preview = Register( "StyleVisualPreview", new TextBlock
         {
@@ -112,7 +109,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Classes = { StudioClasses.StyleEditorCssPreview },
             TextWrapping = TextWrapping.NoWrap
         } );
-        NameField( _css, UiText.GeneratedCSS );
+        NameField( _css, FormattingText.GeneratedCSS );
         _inheritance = Register( "StyleInheritance", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -136,7 +133,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 } ),
                 new TextBlock
                 {
-                    Text = UiText.GeneratedCSS,
+                    Text = FormattingText.GeneratedCSS,
                     FontWeight = FontWeight.SemiBold
                 },
                 _css,
@@ -315,7 +312,7 @@ internal sealed class StyleEditorDialog : StudioDialog
         }
 
         // A blank field inherits from the book; a highlight can also be removed outright.
-        Offer( UiText.Inherit, "", Text( UiText.Inherit ) );
+        Offer( FormattingText.Inherit, "", Text( FormattingText.Inherit ) );
         if ( property == CssProperties.BackgroundColor )
         {
             Offer( FormattingText.HighlightNone, "transparent", Text( FormattingText.HighlightNone ) );
@@ -376,7 +373,7 @@ internal sealed class StyleEditorDialog : StudioDialog
     private ComboBox Options( string property, params string[] options )
     {
         var field = Value( property, options[ 0 ] );
-        OptionalChoice[] choices = [ new( null, UiText.Inherit ), .. options.Select( option => new OptionalChoice( option, UiText.Inherit ) ) ];
+        OptionalChoice[] choices = [ new( null, FormattingText.Inherit ), .. options.Select( option => new OptionalChoice( option, FormattingText.Inherit ) ) ];
         var selector = new ComboBox
         {
             ItemsSource = choices,

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
@@ -8,7 +10,7 @@ internal sealed class BookPaletteDialog : StudioDialog
 {
     internal BookPaletteDialog( IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
     {
-        Title = UiText.BookColorEdit;
+        Title = FormattingText.BookColorEdit;
         Classes.Add( StudioClasses.PresentationDialog );
         var sample = new StackPanel
         {
@@ -19,23 +21,23 @@ internal sealed class BookPaletteDialog : StudioDialog
             Child = sample,
             Classes = { StudioClasses.PaletteSample }
         };
-        Describe( preview, UiText.BookPalettePreview );
-        var heading = Text( UiText.GalleryChapterSample, StudioClasses.Brand );
-        var body = Text( UiText.GalleryBodySample );
+        Describe( preview, FormattingText.BookPalettePreview );
+        var heading = Text( FormattingText.GalleryChapterSample, StudioClasses.Brand );
+        var body = Text( FormattingText.GalleryBodySample );
         var accent = new Separator();
-        var link = Text( UiText.BookColorLink );
+        var link = Text( FormattingText.BookColorLink );
         link.TextDecorations = TextDecorations.Underline;
         sample.Children.AddRange( [ heading, body, accent, link ] );
-        string[] roles = [ UiText.BookColorPaper, UiText.BookColorText, UiText.BookColorHeading, UiText.BookColorAccent, UiText.BookColorLink ];
+        string[] roles = [ FormattingText.BookColorPaper, FormattingText.BookColorText, FormattingText.BookColorHeading, FormattingText.BookColorAccent, FormattingText.BookColorLink ];
         var fields = new StackPanel
         {
             Classes = { StudioClasses.DialogForm }
         };
         var inputs = roles.Select( ( label, index ) => TextField( "BookColor" + index, initial[ index ], label ) ).ToArray();
-        var name = TextField( "BookPaletteName", UiText.CustomBookPalette, UiText.BookPaletteName );
-        var error = WrappedText( UiText.BookColorInvalid );
-        var apply = Register( "BookPaletteSave", PrimaryButton( UiText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
-        fields.Children.Add( Row( Text( UiText.BookPaletteName ), name ) );
+        var name = TextField( "BookPaletteName", FormattingText.CustomBookPalette, FormattingText.BookPaletteName );
+        var error = WrappedText( FormattingText.BookColorInvalid );
+        var apply = Register( "BookPaletteSave", PrimaryButton( FormattingText.SaveBookPalette, () => new BookDesignPalette( name.Text!.Trim(), [ .. inputs.Select( field => field.Text! ) ] ) ) );
+        fields.Children.Add( Row( Text( FormattingText.BookPaletteName ), name ) );
         name.TextChanged += ( _, _ ) => Refresh();
         for ( var i = 0; i < inputs.Length; i ++ )
         {
@@ -53,7 +55,7 @@ internal sealed class BookPaletteDialog : StudioDialog
             var colorsValid = values.All( text => text is [ '#', _, _, _, _, _, _ ] && Color.TryParse( text, out _ ) );
             var nameTaken = takenNames.Contains( name.Text?.Trim() ?? "", StringComparer.CurrentCultureIgnoreCase );
             apply.IsEnabled = colorsValid && !string.IsNullOrWhiteSpace( name.Text ) && !nameTaken;
-            error.Text = nameTaken ? UiText.BookPaletteNameTaken : UiText.BookColorInvalid;
+            error.Text = nameTaken ? FormattingText.BookPaletteNameTaken : FormattingText.BookColorInvalid;
             error.IsVisible = !apply.IsEnabled;
             if ( !colorsValid )
                 return;

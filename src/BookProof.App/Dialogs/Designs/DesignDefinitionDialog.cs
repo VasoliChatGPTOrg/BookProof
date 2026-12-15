@@ -1,5 +1,6 @@
 
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -14,21 +15,21 @@ internal sealed class DesignDefinitionDialog : StudioDialog
 
     private static readonly ( string Property, Func<string> Label )[] TextFields =
     [
-        ( CssProperties.FontFamily, () => UiText.DesignFont ),
+        ( CssProperties.FontFamily, () => FormattingText.DesignFont ),
         ( CssProperties.FontSize, () => UiText.FontSize ),
-        ( CssProperties.FontWeight, () => UiText.Weight ),
+        ( CssProperties.FontWeight, () => FormattingText.Weight ),
         ( CssProperties.FontStyle, () => UiText.FontStyle ),
-        ( CssProperties.Color, () => UiText.TextColor ),
+        ( CssProperties.Color, () => FormattingText.TextColor ),
         ( CssProperties.TextAlign, () => UiText.Alignment ),
         ( CssProperties.LineHeight, () => UiText.LineSpacing ),
-        ( CssProperties.TextIndent, () => UiText.FirstLineIndent ),
-        ( CssProperties.MarginTop, () => UiText.BookDesignBefore ),
-        ( CssProperties.MarginBottom, () => UiText.BookDesignAfter )
+        ( CssProperties.TextIndent, () => FormattingText.FirstLineIndent ),
+        ( CssProperties.MarginTop, () => FormattingText.BookDesignBefore ),
+        ( CssProperties.MarginBottom, () => FormattingText.BookDesignAfter )
     ];
 
     private static readonly ( string Property, Func<string> Label )[] PageFields =
     [
-        ( CssProperties.BackgroundColor, () => UiText.DesignPaper ), ( CssProperties.MarginLeft, () => UiText.LeftMargin ), ( CssProperties.MarginRight, () => UiText.RightMargin )
+        ( CssProperties.BackgroundColor, () => FormattingText.DesignPaper ), ( CssProperties.MarginLeft, () => UiText.LeftMargin ), ( CssProperties.MarginRight, () => UiText.RightMargin )
     ];
 
     private sealed record Role( string StyleId, string Caption, ( string Property, Func<string> Label )[] Fields )
@@ -53,7 +54,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         Title = create ? UiText.RibbonNewTheme : UiText.RibbonEditTheme;
         Classes.Add( StudioClasses.BookThemesDialog );
         _values = initial.Styles.ToDictionary( style => style.Id, style => style.Properties.ToDictionary( StringComparer.Ordinal ), StringComparer.Ordinal );
-        _name = TextField( "DesignName", initial.Name, UiText.BookThemeName );
+        _name = TextField( "DesignName", initial.Name, FormattingText.BookThemeName );
         _name.IsReadOnly = !create;
         _name.MaxLength = BookThemes.MaximumNameLength;
         _roles = Register( "DesignRoles", new ListBox
@@ -61,7 +62,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             ItemsSource = Roles( initial ),
             SelectedIndex = 0,
             Classes = { StudioClasses.DesignRoles }
-        }, UiText.DesignRoles );
+        }, FormattingText.DesignRoles );
         _form = new UniformGrid
         {
             Columns = RoleFormColumns,
@@ -73,7 +74,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             AcceptsReturn = true,
             FontFamily = Mono,
             Classes = { StudioClasses.DesignRoleCss }
-        }, UiText.GeneratedCSS );
+        }, FormattingText.GeneratedCSS );
         _error = Register( "DesignError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
@@ -92,7 +93,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                Text( UiText.BookThemeName ), _name, WrappedText( UiText.DesignRolesHelp ), editor, _error, _preview, Text( UiText.GeneratedCSS ), _css
+                Text( FormattingText.BookThemeName ), _name, WrappedText( FormattingText.DesignRolesHelp ), editor, _error, _preview, Text( FormattingText.GeneratedCSS ), _css
             }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ], _save, fields );
@@ -111,7 +112,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
             .Select( style => new Role( style.Id, style.ToString(), TextFields ) );
 
         // The page is not a style of its own: its paper and side margins live in the body style.
-        return [ .. styles, new Role( BookStyles.BodyId, UiText.DesignPageLayout, PageFields ) ];
+        return [ .. styles, new Role( BookStyles.BodyId, FormattingText.DesignPageLayout, PageFields ) ];
         int Order( NamedStyleSnapshot style ) => style.Id == BookStyles.BodyId ? 0 : style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? 1 : 2;
     }
 
@@ -157,7 +158,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             ( ( Control ) field.Parent! ).IsVisible = role.Fields.Any( entry => entry.Property == property );
             field.Text = own.GetValueOrDefault( property ) ?? "";
-            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? UiText.Format( UiText.DesignInheritedValue, inherited ) : UiText.Inherit;
+            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? UiText.Format( FormattingText.DesignInheritedValue, inherited ) : FormattingText.Inherit;
         }
 
         _showing = false;
@@ -189,7 +190,7 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         {
             if ( string.IsNullOrWhiteSpace( candidate.Name ) )
             {
-                throw new InvalidDataException( UiText.BookThemeName );
+                throw new InvalidDataException( FormattingText.BookThemeName );
             }
 
             foreach ( var style in candidate.Styles )
@@ -240,8 +241,8 @@ internal sealed class DesignDefinitionDialog : StudioDialog
         var body = theme.Styles.FirstOrDefault( style => style.Id == BookStyles.BodyId ) ?? theme.Styles[ 0 ];
         foreach ( var ( tag, text ) in new[]
         {
-            ( HtmlTags.Heading1, UiText.GalleryChapterSample ), ( HtmlTags.Paragraph, UiText.GalleryBodySample ),
-            ( HtmlTags.Blockquote, UiText.GalleryQuoteSample ), ( HtmlTags.Aside, UiText.GalleryNoteSample )
+            ( HtmlTags.Heading1, FormattingText.GalleryChapterSample ), ( HtmlTags.Paragraph, FormattingText.GalleryBodySample ),
+            ( HtmlTags.Blockquote, FormattingText.GalleryQuoteSample ), ( HtmlTags.Aside, FormattingText.GalleryNoteSample )
         } )
         {
             var style = theme.Styles.FirstOrDefault( style => style.Tag == tag ) ?? body;

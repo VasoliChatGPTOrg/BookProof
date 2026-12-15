@@ -2693,6 +2693,21 @@ namespace. Their four checks moved from the Core suite to the package
 tests. Core keeps `DesignDocument.Formatting` and
 `SelectedBlockIndices`, which other domains read.
 
+Step 3 is in progress. The style library workflows (new, duplicate,
+modify, rename, delete, replace, merge, import, export, remove unused,
+book themes) left `StudioWindow.StyleManagement.cs` for
+`src/BookProof.Formatting/Styles/StyleLibraryWorkflows.cs`. The module
+states what it needs from the application in two contracts next to it:
+`IStyleLibraryHost` (session, selection, edit queue, status, refresh and
+library files) and `IStyleLibraryDialogs`, with the request and choice
+records the dialogs exchange. The window keeps a 91-line adapter. Nine
+package tests drive the workflows without a window. The 55 entries only
+these workflows and the theme, palette and design galleries read moved
+with them, so the module's catalog has 358 entries and the application's
+3,341. Style promotion, optimization, the style gallery and the
+typography, paragraph, font and character workflows follow the same
+contracts.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member
