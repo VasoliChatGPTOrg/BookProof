@@ -1,4 +1,5 @@
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -15,7 +16,7 @@ public sealed partial class StudioWindow
         if ( !work.IsCurrent || !CurrentContentSourceSelection( input ) )
             return;
         _copiedInlineFormatting = formats;
-        GlobalStatus.Text = UiText.InlineFormattingCopied;
+        GlobalStatus.Text = FormattingText.InlineFormattingCopied;
         UpdateContentCommands();
     } );
 
@@ -23,7 +24,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( InlineFormattingCommands.Clear ) )
             return;
-        await TransformContentAsync( SourceInlineFormatting.Clear, UiText.InlineFormattingCleared );
+        await TransformContentAsync( SourceInlineFormatting.Clear, FormattingText.InlineFormattingCleared );
     }
 
     private async Task ApplyCopiedFormattingAsync()
@@ -35,7 +36,7 @@ public sealed partial class StudioWindow
         var version = Session.ChangeVersion;
         await TransformContentAsync( CaptureContentSelection(),
             ( source, anchor, active, ct ) => SourceInlineFormatting.Paint( source, anchor, active, formats, profile, ct ),
-            UiText.CopiedFormattingApplied,
+            FormattingText.CopiedFormattingApplied,
             () => Session.ChangeVersion == version );
     }
 }

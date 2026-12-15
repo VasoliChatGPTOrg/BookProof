@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Documents.Fonts;
 
 internal enum FontSource
@@ -10,9 +12,9 @@ internal sealed record FontChoice( string Family, FontSource Source )
 {
     public override string ToString() => Source switch
     {
-        FontSource.Book => UiText.Format( UiText.BookFontChoice, Family ),
-        FontSource.Generic => UiText.Format( UiText.GenericFontChoice, Family ),
-        FontSource.Missing => UiText.Format( UiText.MissingFontChoice, Family ),
+        FontSource.Book => UiText.Format( FormattingText.BookFontChoice, Family ),
+        FontSource.Generic => UiText.Format( FormattingText.GenericFontChoice, Family ),
+        FontSource.Missing => UiText.Format( FormattingText.MissingFontChoice, Family ),
         _ => Family
     };
 }

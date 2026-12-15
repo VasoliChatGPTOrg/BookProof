@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -59,7 +60,7 @@ internal sealed partial class GuiSuite
 
             ShowPanelByCommand( studio, "styles", studio.StylesPanelList );
             var bodyUses = StyleUsage.Counts( book, BookStyles.Catalog( book ) )[ BookStyles.BodyId ];
-            Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( UiText.StyleParagraphCount, 2 ) && bodyUses >= 1 && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( UiText.StyleParagraphCount, bodyUses ),
+            Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( FormattingText.StyleParagraphCount, 2 ) && bodyUses >= 1 && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( FormattingText.StyleParagraphCount, bodyUses ),
                 $"The Styles panel did not count the paragraphs of each style: prose {StylesPanelCount( studio, "class:prose" )}, body {StylesPanelCount( studio, BookStyles.BodyId )}" );
             var count = studio.StylesPanelList.Children.OfType<StackPanel>().SelectMany( row => row.Children.OfType<TextBlock>() ).First();
             Check( AutomationProperties.GetName( count )?.Length > 0, "The style usage was not named for assistive technology" );
@@ -80,7 +81,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             var applied = studio.Session.Project.After!;
             Check( StyleUsage.Counts( applied, BookStyles.Catalog( applied ) )[ "class:prose" ] == 3, "The panel's command did not apply the style: " + applied.GetDocumentSource( "book.xhtml" ) );
-            Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( UiText.StyleParagraphCount, 3 ) && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( UiText.StyleParagraphCount, bodyUses - 1 ),
+            Check( StylesPanelCount( studio, "class:prose" ) == UiText.Format( FormattingText.StyleParagraphCount, 3 ) && StylesPanelCount( studio, BookStyles.BodyId ) == UiText.Format( FormattingText.StyleParagraphCount, bodyUses - 1 ),
                 "The Styles panel did not follow the book's change" );
         } );
 
@@ -105,7 +106,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.StyleUsage = usage => Task.FromResult<StyleUse?>( usage.Single( entry => entry.Style.Id == "class:prose" ).Uses[ 1 ] );
             Execute( studio, "style-usage" );
-            Check( studio.State.ActivePath == "book.xhtml" && studio.StyleSelection is { Index: 1, Side: BookSide.Revision } && studio.GlobalStatus.Text == UiText.Format( UiText.StyleUseOpened, "book.xhtml", 2 ),
+            Check( studio.State.ActivePath == "book.xhtml" && studio.StyleSelection is { Index: 1, Side: BookSide.Revision } && studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleUseOpened, "book.xhtml", 2 ),
                 $"Style usage did not open the chosen use: {studio.StyleSelection} / {studio.GlobalStatus.Text}" );
 
             studio.DialogAnswers.StyleUsage = usage =>
@@ -114,7 +115,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<StyleUse?>( usage.Single( entry => entry.Style.Id == "class:prose" ).Uses[ 0 ] );
             };
             Execute( studio, "style-usage" );
-            Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged,
+            Check( studio.GlobalStatus.Text == FormattingText.StyleUsageContextChanged,
                 "Style usage opened a use whose source changed after counting: " + studio.GlobalStatus.Text );
         } );
 
@@ -153,7 +154,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "remove-unused-styles" );
             var catalog = BookStyles.Catalog( studio.Session.Project.After! ).Select( style => style.Id ).ToArray();
             Check( !catalog.Contains( spare.Id ) && catalog.Contains( other.Id ) && catalog.Contains( used.Id ) && studio.Session.HistoryCount == undoDepth + 1
-                && studio.GlobalStatus.Text == UiText.Format( UiText.UnusedStylesRemoved, 1 ),
+                && studio.GlobalStatus.Text == UiText.Format( FormattingText.UnusedStylesRemoved, 1 ),
                 "Only the approved style was not removed in one step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == spare.Id ), "Undo did not restore the removed style" );
@@ -260,7 +261,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "rename-style:" + lead.Id );
             var renamed = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id );
             Check( renamed.Name == "Opening paragraph" && renamed.ClassName == lead.ClassName && renamed.Selector == lead.Selector && studio.Session.HistoryCount == undoDepth + 1
-                && SameEntries( Documents(), documents ) && studio.GlobalStatus.Text == UiText.Format( UiText.StyleRenamed, "Opening paragraph", lead.Selector ),
+                && SameEntries( Documents(), documents ) && studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleRenamed, "Opening paragraph", lead.Selector ),
                 "The rename changed the style's identity, a document or more than one history step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Id == lead.Id ).Name == "Lead", "Undo did not restore the old name" );
@@ -297,7 +298,7 @@ internal sealed partial class GuiSuite
             var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             var replaced = XDocument.Parse( source ).Descendants().Where( element => element.Name.LocalName is "p" or "span" ).ToArray();
             Check( Classes( 0 ) == "extra " + lead.ClassName && ( string? ) replaced[ 0 ].Attribute( "style" ) == "color: red" && Classes( 1 ) == "prose" && Classes( 2 ) == lead.ClassName
-                   && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleReplaced, 2, "prose", "Lead" ),
+                   && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleReplaced, 2, "prose", "Lead" ),
                 $"The replacement did not change exactly the matched classes: {source} / {studio.GlobalStatus.Text}" );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == linked, "Undo did not restore the replaced classes" );
@@ -348,7 +349,7 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var counts = StyleUsage.Counts( book, BookStyles.Catalog( book ) );
             Check( counts[ lead.Id ] == 2 && BookStyles.Catalog( book ).All( style => style.Id != copy.Id ) && studio.Session.HistoryCount == undoDepth + 1
-                && studio.GlobalStatus.Text == UiText.Format( UiText.StylesMerged, 1, "Lead", 1 ),
+                && studio.GlobalStatus.Text == UiText.Format( FormattingText.StylesMerged, 1, "Lead", 1 ),
                 "The merge did not move the reference and remove the copy in one step: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( Preserved( studio.Session.Project.After!, baseline ), "Undo did not restore the merged style" );
@@ -439,7 +440,7 @@ internal sealed partial class GuiSuite
             var catalog = BookStyles.Catalog( studio.Session.Project.After! );
             var replaced = catalog.Single( style => style.Id == lead.Id );
             Check( replaced.ClassName == lead.ClassName && replaced.Properties.GetValueOrDefault( CssProperties.FontSize ) == "1.3em" && catalog.Any( style => style.Id == accent.Id )
-                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StylesImported, 2, Path.GetFileName( path ) ),
+                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( FormattingText.StylesImported, 2, Path.GetFileName( path ) ),
                 "The chosen mapping was not imported in one step: " + studio.GlobalStatus.Text );
 
             studio.DialogAnswers.StyleImport = _ => Task.FromResult<ImmutableArray<StyleImportAction>?>( [ StyleImportAction.Copy, StyleImportAction.Skip ] );

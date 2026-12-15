@@ -1,5 +1,6 @@
 using System.Xml;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs.Typography;
 
@@ -18,7 +19,7 @@ internal sealed partial class TypographyDialog
                 _result = null;
                 _apply.IsEnabled = false;
                 _changes.ItemsSource = null;
-                _summary.Text = UiText.TypographyPreviewRequired;
+                _summary.Text = FormattingText.TypographyPreviewRequired;
             };
         }
     }
@@ -40,7 +41,7 @@ internal sealed partial class TypographyDialog
     {
         _apply.IsEnabled = false;
         _error.Text = "";
-        _summary.Text = UiText.PreparingTypographyPreview;
+        _summary.Text = FormattingText.PreparingTypographyPreview;
         try
         {
             var options = ReadOptions();
@@ -48,22 +49,22 @@ internal sealed partial class TypographyDialog
             if ( !operation.IsCurrent )
                 return;
             _result = result;
-            _changes.ItemsSource = result.Changes.Select( change => UiText.Format( UiText.TypographyChangeRow,
+            _changes.ItemsSource = result.Changes.Select( change => UiText.Format( FormattingText.TypographyChangeRow,
                 Visible( change.Before ), Visible( change.After ), Visible( change.Context ) ) ).ToArray();
-            _summary.Text = UiText.Format( UiText.TypographyPreviewCount, result.Changes.Length );
+            _summary.Text = UiText.Format( FormattingText.TypographyPreviewCount, result.Changes.Length );
             _apply.IsEnabled = result.Before != result.After;
         }
         catch ( Exception error ) when ( error is InvalidDataException or XmlException )
         {
             if ( operation.IsCurrent )
             {
-                _error.Text = UiText.Format( UiText.TypographyPreviewFailed, error.Message );
-                _summary.Text = UiText.TypographyPreviewRequired;
+                _error.Text = UiText.Format( FormattingText.TypographyPreviewFailed, error.Message );
+                _summary.Text = FormattingText.TypographyPreviewRequired;
             }
         }
     } );
 
     private static string Visible( string text ) => text
         .Replace( SourceCharacters.NonbreakingSpace.ToString(), UiText.NonbreakingSpaceMarker, StringComparison.Ordinal )
-        .Replace( SourceCharacters.SoftHyphen.ToString(), UiText.SoftHyphenMarker, StringComparison.Ordinal );
+        .Replace( SourceCharacters.SoftHyphen.ToString(), FormattingText.SoftHyphenMarker, StringComparison.Ordinal );
 }

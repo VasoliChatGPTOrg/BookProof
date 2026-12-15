@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs.Formatting;
 
@@ -41,11 +42,11 @@ internal class CssPropertyDialog : StudioDialog
             var enabled = Register( "ParagraphUse_" + key, new CheckBox
             {
                 Content = field.Label
-            }, UiText.Format( UiText.ApplyParagraphProperty, field.Label ) );
+            }, UiText.Format( FormattingText.ApplyParagraphProperty, field.Label ) );
             var value = Register( "ParagraphValue_" + key, new TextBox
             {
                 Text = field.Mixed ? "" : field.Value ?? "",
-                PlaceholderText = field.Mixed ? UiText.MixedFormattingValues : UiText.Inherited
+                PlaceholderText = field.Mixed ? FormattingText.MixedFormattingValues : UiText.Inherited
             }, field.Label );
             var row = new Grid
             {
@@ -108,5 +109,5 @@ internal class CssPropertyDialog : StudioDialog
 }
 
 internal sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
-    UiText.DirectParagraphFormatting, UiText.Format( UiText.DirectParagraphFormattingHelp, request.Paragraphs ),
-    UiText.ApplyToSelectedParagraphs, request.Fields );
+    UiText.DirectParagraphFormatting, UiText.Format( FormattingText.DirectParagraphFormattingHelp, request.Paragraphs ),
+    FormattingText.ApplyToSelectedParagraphs, request.Fields );

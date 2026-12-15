@@ -100,4 +100,824 @@
   <data name="UpdateStyleFromSelection" xml:space="preserve">
     <value>Ажурирај стил према избору</value>
   </data>
+  <data name="ApplyNamedStyleCommand" xml:space="preserve">
+    <value>Примени стил: {0}</value>
+  </data>
+  <data name="ApplyOptimization" xml:space="preserve">
+    <value>Примени оптимизацију</value>
+  </data>
+  <data name="ApplyParagraphProperty" xml:space="preserve">
+    <value>Примени својство: {0}</value>
+  </data>
+  <data name="ApplyToSelectedParagraphs" xml:space="preserve">
+    <value>Примени на изабране пасусе</value>
+  </data>
+  <data name="ApplyTypographyCorrections" xml:space="preserve">
+    <value>Примени прегледане корекције</value>
+  </data>
+  <data name="BindNonbreakingWords" xml:space="preserve">
+    <value>Вежи подешене речи са следећом речју помоћу нерастављивог размака</value>
+  </data>
+  <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
+    <value>Празна поља наслеђују вредности књиге. Постојеће inline декларације и правила !important могу надјачати именовани стил.</value>
+  </data>
+  <data name="BookDesignName" xml:space="preserve">
+    <value>Назив дизајна</value>
+  </data>
+  <data name="BookFontChoice" xml:space="preserve">
+    <value>{0} — у књизи</value>
+  </data>
+  <data name="BookPaletteBurgundy" xml:space="preserve">
+    <value>Бордо</value>
+  </data>
+  <data name="BookPaletteClassicInk" xml:space="preserve">
+    <value>Класично мастило</value>
+  </data>
+  <data name="BookPaletteForest" xml:space="preserve">
+    <value>Шума</value>
+  </data>
+  <data name="BookPaletteMonochrome" xml:space="preserve">
+    <value>Једнобојна</value>
+  </data>
+  <data name="BookPaletteOcean" xml:space="preserve">
+    <value>Океан</value>
+  </data>
+  <data name="BookPaletteOffice" xml:space="preserve">
+    <value>Канцеларијска</value>
+  </data>
+  <data name="BookPaletteSandstone" xml:space="preserve">
+    <value>Пешчар</value>
+  </data>
+  <data name="BookPaletteSlate" xml:space="preserve">
+    <value>Шкриљац</value>
+  </data>
+  <data name="BookStyleTargetChanged" xml:space="preserve">
+    <value>Књига или њене радне измене су промењене док је дијалог за стилове био отворен. Поново отворите дијалог да прегледате тренутне стилове.</value>
+  </data>
+  <data name="BrowseForThemes" xml:space="preserve">
+    <value>Потражи теме…</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>Промени…</value>
+  </data>
+  <data name="CharacterChoice" xml:space="preserve">
+    <value>{0}   {1} ({2})</value>
+  </data>
+  <data name="CharacterFormattingApplied" xml:space="preserve">
+    <value>Фонт је примењен на изабрани текст у ревизији.</value>
+  </data>
+  <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
+    <value>Фонт није могао да се примени: {0}</value>
+  </data>
+  <data name="CharacterInserted" xml:space="preserve">
+    <value>Знак је уметнут</value>
+  </data>
+  <data name="CharacterStyles" xml:space="preserve">
+    <value>Стилови знакова</value>
+  </data>
+  <data name="ChooseColorFor" xml:space="preserve">
+    <value>Изабери боју: {0}</value>
+  </data>
+  <data name="ChooseFontFamily" xml:space="preserve">
+    <value>Изабери породицу фонта</value>
+  </data>
+  <data name="CollapseGallery" xml:space="preserve">
+    <value>Скупи галерију</value>
+  </data>
+  <data name="ColorBlack" xml:space="preserve">
+    <value>Црна</value>
+  </data>
+  <data name="ColorDarkBlue" xml:space="preserve">
+    <value>Тамноплава</value>
+  </data>
+  <data name="ColorDarkGreen" xml:space="preserve">
+    <value>Тамнозелена</value>
+  </data>
+  <data name="ColorDarkRed" xml:space="preserve">
+    <value>Тамноцрвена</value>
+  </data>
+  <data name="ColorGray" xml:space="preserve">
+    <value>Сива</value>
+  </data>
+  <data name="CopiedFormattingApplied" xml:space="preserve">
+    <value>Копирано форматирање текста је примењено на изабрани текст нацрта.</value>
+  </data>
+  <data name="CreateAStyle" xml:space="preserve">
+    <value>Направи стил</value>
+  </data>
+  <data name="CreateBookDesign" xml:space="preserve">
+    <value>Направи дизајн књиге</value>
+  </data>
+  <data name="CreateStyleAction" xml:space="preserve">
+    <value>Направи стил</value>
+  </data>
+  <data name="CreateStyleFromSelection" xml:space="preserve">
+    <value>Направи стил од селекције</value>
+  </data>
+  <data name="DashEm" xml:space="preserve">
+    <value>Дуга црта</value>
+  </data>
+  <data name="DashEn" xml:space="preserve">
+    <value>Средња црта</value>
+  </data>
+  <data name="DashFigure" xml:space="preserve">
+    <value>Цифарска црта</value>
+  </data>
+  <data name="DashHorizontalBar" xml:space="preserve">
+    <value>Водоравна црта</value>
+  </data>
+  <data name="DashHyphen" xml:space="preserve">
+    <value>Цртица</value>
+  </data>
+  <data name="DashHyphenMinus" xml:space="preserve">
+    <value>Цртица-минус</value>
+  </data>
+  <data name="DashMinus" xml:space="preserve">
+    <value>Знак минус</value>
+  </data>
+  <data name="DashNonbreakingHyphen" xml:space="preserve">
+    <value>Непреломна цртица</value>
+  </data>
+  <data name="DashSoftHyphen" xml:space="preserve">
+    <value>Мека цртица</value>
+  </data>
+  <data name="Decoration" xml:space="preserve">
+    <value>Украс</value>
+  </data>
+  <data name="DecreaseValue" xml:space="preserve">
+    <value>Смањи: {0}</value>
+  </data>
+  <data name="DeleteNamedStyleAction" xml:space="preserve">
+    <value>Обриши стил {0}</value>
+  </data>
+  <data name="DirectParagraphFormattingApplied" xml:space="preserve">
+    <value>Директно форматирање примењено је на изабране пасусе.</value>
+  </data>
+  <data name="DirectParagraphFormattingHelp" xml:space="preserve">
+    <value>Изабрани пасуси: {0}. Мењају се само означена својства. Неозначена својства и заједнички именовани стилови задржавају постојеће вредности. За CSS дужине наведите јединице где су потребне.</value>
+  </data>
+  <data name="DirectParagraphTargetChanged" xml:space="preserve">
+    <value>Избор пасуса или његов извор промењен је док је дијалог био отворен. Поново отворите форматирање за тренутни избор.</value>
+  </data>
+  <data name="DuplicateNamedStyleAction" xml:space="preserve">
+    <value>Направи копију стила {0}…</value>
+  </data>
+  <data name="EmDashChoice" xml:space="preserve">
+    <value>Дуга црта (—)</value>
+  </data>
+  <data name="EnDashChoice" xml:space="preserve">
+    <value>Кратка црта (–)</value>
+  </data>
+  <data name="EnglishQuotes" xml:space="preserve">
+    <value>Енглески типографски наводници</value>
+  </data>
+  <data name="ExistingStylesKeepTheirSemanticTagCreateANew" xml:space="preserve">
+    <value>Постојећи стилови задржавају своју семантичку ознаку. За другу ознаку направите нови стил.</value>
+  </data>
+  <data name="FontFamily" xml:space="preserve">
+    <value>Породица фонта</value>
+  </data>
+  <data name="FontSizeWithUnits" xml:space="preserve">
+    <value>Величина (em, pt, px, %)</value>
+  </data>
+  <data name="GalleryHoverHint" xml:space="preserve">
+    <value>Пређите мишем за преглед · Кликните за примену</value>
+  </data>
+  <data name="GenericFontChoice" xml:space="preserve">
+    <value>{0} — општа CSS породица</value>
+  </data>
+  <data name="GuillemetQuotes" xml:space="preserve">
+    <value>Угласти наводници</value>
+  </data>
+  <data name="Heading" xml:space="preserve">
+    <value>Наслов</value>
+  </data>
+  <data name="Highlight" xml:space="preserve">
+    <value>Истакни</value>
+  </data>
+  <data name="HighlightBlue" xml:space="preserve">
+    <value>Плава</value>
+  </data>
+  <data name="HighlightGreen" xml:space="preserve">
+    <value>Зелена</value>
+  </data>
+  <data name="HighlightNone" xml:space="preserve">
+    <value>Без истицања</value>
+  </data>
+  <data name="HighlightPink" xml:space="preserve">
+    <value>Ружичаста</value>
+  </data>
+  <data name="HighlightYellow" xml:space="preserve">
+    <value>Жута</value>
+  </data>
+  <data name="IDClass" xml:space="preserve">
+    <value>{0}
+
+ID: {1}
+Класа: {2}</value>
+  </data>
+  <data name="IncreaseValue" xml:space="preserve">
+    <value>Повећај: {0}</value>
+  </data>
+  <data name="InlineFormattingCleared" xml:space="preserve">
+    <value>Директно форматирање текста је уклоњено у активном нацрту.</value>
+  </data>
+  <data name="InlineFormattingCopied" xml:space="preserve">
+    <value>Форматирање текста је копирано. Изаберите одредишни текст и команду Примени копирано форматирање текста.</value>
+  </data>
+  <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
+    <value>Форматирање текста је ажурирано у заједничком нацрту. Опозови је доступно; примените да потврдите.</value>
+  </data>
+  <data name="InspectedElementSuffix" xml:space="preserve">
+    <value> · елемент {0}</value>
+  </data>
+  <data name="InvalidUnicodeCodePoint" xml:space="preserve">
+    <value>Унесите Unicode кодну тачку коју XHTML може да сачува.</value>
+  </data>
+  <data name="InvisibleCharacter" xml:space="preserve">
+    <value>[невидљив]</value>
+  </data>
+  <data name="JoinOcrLineWraps" xml:space="preserve">
+    <value>Споји вероватне OCR преломе редова</value>
+  </data>
+  <data name="KeepExistingTag" xml:space="preserve">
+    <value>Задржи постојећу ознаку</value>
+  </data>
+  <data name="LeftIndent" xml:space="preserve">
+    <value>Лево увлачење</value>
+  </data>
+  <data name="LineSpacingApplied" xml:space="preserve">
+    <value>Проред изабраних пасуса је промењен · Опозови га враћа</value>
+  </data>
+  <data name="LineSpacingDouble" xml:space="preserve">
+    <value>Двоструки</value>
+  </data>
+  <data name="LineSpacingSingle" xml:space="preserve">
+    <value>Једноструки</value>
+  </data>
+  <data name="LowHighQuotes" xml:space="preserve">
+    <value>Доњи и горњи наводници</value>
+  </data>
+  <data name="ManageStyles" xml:space="preserve">
+    <value>Управљање стиловима</value>
+  </data>
+  <data name="MissingFontChoice" xml:space="preserve">
+    <value>{0} — није инсталиран</value>
+  </data>
+  <data name="MixedFormattingValues" xml:space="preserve">
+    <value>Мешовито</value>
+  </data>
+  <data name="MixedStylePropertyValues" xml:space="preserve">
+    <value>{0} — мешовито: {1}</value>
+  </data>
+  <data name="ModifyNamedStyleAction" xml:space="preserve">
+    <value>Измени стил {0}…</value>
+  </data>
+  <data name="ModifyStyle2" xml:space="preserve">
+    <value>Измени стил</value>
+  </data>
+  <data name="NamedStyleDeleted" xml:space="preserve">
+    <value>Некоришћени именовани стил је обрисан. Можете опозвати измену.</value>
+  </data>
+  <data name="NamedStyleUpdatedFromSelection" xml:space="preserve">
+    <value>Стил {0} ажуриран је према избору. Независно локално форматирање је сачувано. Поништавање је доступно.</value>
+  </data>
+  <data name="NoNamedClassSuffix" xml:space="preserve">
+    <value> · нема именоване класе</value>
+  </data>
+  <data name="NoParagraphSelected" xml:space="preserve">
+    <value>Ниједан пасус није изабран.</value>
+  </data>
+  <data name="NoUnusedStyles" xml:space="preserve">
+    <value>Књига нема некоришћених корисничких стилова.</value>
+  </data>
+  <data name="NonbreakingWords" xml:space="preserve">
+    <value>Речи за везивање, одвојене зарезима</value>
+  </data>
+  <data name="NormalizationCompose" xml:space="preserve">
+    <value>NFC · Састави знакове</value>
+  </data>
+  <data name="NormalizationDecompose" xml:space="preserve">
+    <value>NFD · Растави знакове</value>
+  </data>
+  <data name="NormalizeDiacritics" xml:space="preserve">
+    <value>Нормализуј растављене дијакритике (NFC)</value>
+  </data>
+  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
+    <value>Укључи непреломиве размаке</value>
+  </data>
+  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
+    <value>Сачувај непреломиве размаке</value>
+  </data>
+  <data name="OcrSubstitutionHelp" xml:space="preserve">
+    <value>Опционе дословне замене, по једна у реду: старо =&gt; ново. Правила се извршавају редом и разликују велика и мала слова. Нормализација дијакритика не нагађа недостајуће акценте.</value>
+  </data>
+  <data name="OcrSubstitutions" xml:space="preserve">
+    <value>Дословне OCR замене</value>
+  </data>
+  <data name="OptimizationAfter" xml:space="preserve">
+    <value>После</value>
+  </data>
+  <data name="OptimizationApplied" xml:space="preserve">
+    <value>Оптимизација стилова је примењена на {0} датотека. Доступно је поништавање.</value>
+  </data>
+  <data name="OptimizationBefore" xml:space="preserve">
+    <value>Пре</value>
+  </data>
+  <data name="OptimizationConservative" xml:space="preserve">
+    <value>Конзервативно чишћење</value>
+  </data>
+  <data name="OptimizationConsolidate" xml:space="preserve">
+    <value>Обједини генерисано обликовање</value>
+  </data>
+  <data name="OptimizationEntireEpub" xml:space="preserve">
+    <value>Цео EPUB</value>
+  </data>
+  <data name="OptimizationExplanation" xml:space="preserve">
+    <value>Прегледајте чишћење генерисаних стилова у изабраном опсегу. Ауторски стилови, семантика и текст се чувају. Неизвесни случајеви се прескачу. Режим преуређења предлаже именоване стилове и увек тражи одобрење.</value>
+  </data>
+  <data name="OptimizationMode" xml:space="preserve">
+    <value>Режим оптимизације</value>
+  </data>
+  <data name="OptimizationPreparing" xml:space="preserve">
+    <value>Припрема прегледа оптимизације стилова…</value>
+  </data>
+  <data name="OptimizationPreviewExplanation" xml:space="preserve">
+    <value>Прегледајте тачне предложене измене извора. Откажи чува ревизију без измена. Примена је целовита; Опозови враћа претходну ревизију.</value>
+  </data>
+  <data name="OptimizationRefactor" xml:space="preserve">
+    <value>Предлози преуређења</value>
+  </data>
+  <data name="OptimizationRefactorApproval" xml:space="preserve">
+    <value>Изаберите поновљен образац пасуса и одобрите име новог стила. Преглед приказује заједнички CSS и тачне XHTML измене. Увезени CSS остаје сачуван. Примена прави једну повратну трансакцију.</value>
+  </data>
+  <data name="OptimizationScope" xml:space="preserve">
+    <value>Опсег</value>
+  </data>
+  <data name="OptimizationStyleName" xml:space="preserve">
+    <value>Име одобреног стила</value>
+  </data>
+  <data name="OptimizationSummary" xml:space="preserve">
+    <value>Уклоњених својстава: {0} · Уклоњених span елемената: {1} · Спојених span елемената: {2} · Уклоњених некоришћених правила: {3} · Обједињених образаца: {4} · Прескочено: {5}</value>
+  </data>
+  <data name="PageBreakInserted" xml:space="preserve">
+    <value>Изабрани пасуси сада почињу нову страну у читачима са страницама; Опозови уклања прелом.</value>
+  </data>
+  <data name="ParagraphAlignmentApplied" xml:space="preserve">
+    <value>Изабрани пасуси су поравнати вишекратном CSS класом · Опозови их враћа</value>
+  </data>
+  <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
+    <value>Измена пасуса није могла да се примени: {0}</value>
+  </data>
+  <data name="ParagraphStyleAppliedReusableCSSUndoAvailable" xml:space="preserve">
+    <value>Стил пасуса је примењен · CSS за вишекратну употребу · Опозови је доступно</value>
+  </data>
+  <data name="ParagraphStyles" xml:space="preserve">
+    <value>Стилови пасуса</value>
+  </data>
+  <data name="ParagraphTag" xml:space="preserve">
+    <value>Ознака пасуса</value>
+  </data>
+  <data name="ParagraphTagChanged" xml:space="preserve">
+    <value>Ознака изабраних пасуса је промењена · Опозови је враћа</value>
+  </data>
+  <data name="PreparingTypographyPreview" xml:space="preserve">
+    <value>Припрема прегледа корекција…</value>
+  </data>
+  <data name="PreviewTypographyCorrections" xml:space="preserve">
+    <value>Прегледај корекције</value>
+  </data>
+  <data name="PropertySourceInherited" xml:space="preserve">
+    <value>Наслеђено од {0}: {1}</value>
+  </data>
+  <data name="PropertySourceLocal" xml:space="preserve">
+    <value>Задато на самом елементу (атрибут style): {0}. Има предност над стиловима елемента.</value>
+  </data>
+  <data name="PropertySourceRule" xml:space="preserve">
+    <value>Задаје {0} у {1}, ред {2}: {3}</value>
+  </data>
+  <data name="QuotationChoice" xml:space="preserve">
+    <value>{0} … {1}   {2}</value>
+  </data>
+  <data name="QuotationMarksInserted" xml:space="preserve">
+    <value>Наводници су уметнути.</value>
+  </data>
+  <data name="QuoteConvention" xml:space="preserve">
+    <value>Конвенција наводника</value>
+  </data>
+  <data name="QuoteEnglishDouble" xml:space="preserve">
+    <value>Енглески двоструки</value>
+  </data>
+  <data name="QuoteEnglishSingle" xml:space="preserve">
+    <value>Енглески једноструки</value>
+  </data>
+  <data name="QuoteGuillemets" xml:space="preserve">
+    <value>Угаони наводници</value>
+  </data>
+  <data name="QuoteLowHighCentral" xml:space="preserve">
+    <value>Доњи-горњи (средњоевропски)</value>
+  </data>
+  <data name="QuoteLowHighSerbian" xml:space="preserve">
+    <value>Доњи-горњи (српски, немачки)</value>
+  </data>
+  <data name="QuoteReversedGuillemets" xml:space="preserve">
+    <value>Обрнути угаони наводници</value>
+  </data>
+  <data name="QuoteSingleGuillemets" xml:space="preserve">
+    <value>Једноструки угаони наводници</value>
+  </data>
+  <data name="QuoteStraightDouble" xml:space="preserve">
+    <value>Равни двоструки</value>
+  </data>
+  <data name="QuoteStraightSingle" xml:space="preserve">
+    <value>Равни једноструки</value>
+  </data>
+  <data name="QuotesFromLanguage" xml:space="preserve">
+    <value>Користи конвенцију језика</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
+    <value>Уклони меке цртице</value>
+  </data>
+  <data name="RemoveSoftHyphens" xml:space="preserve">
+    <value>Уклони условне цртице за растављање</value>
+  </data>
+  <data name="RemoveUnusedStylesAction" xml:space="preserve">
+    <value>Уклони</value>
+  </data>
+  <data name="RenameBookDesignAction" xml:space="preserve">
+    <value>Преименуј дизајн</value>
+  </data>
+  <data name="RenameBookDesignHelp" xml:space="preserve">
+    <value>Дизајн задржава идентитет, стилове и стање примене; палета боја књиге се не мења.</value>
+  </data>
+  <data name="RenameBookDesignTitle" xml:space="preserve">
+    <value>Преименуј дизајн „{0}”</value>
+  </data>
+  <data name="RenameNamedStyleAction" xml:space="preserve">
+    <value>Преименуј {0}</value>
+  </data>
+  <data name="RenameStyleAction" xml:space="preserve">
+    <value>Преименуј</value>
+  </data>
+  <data name="RenameStyleHelp" xml:space="preserve">
+    <value>Ново име мења само приказ стила у BookProof-у. Његов селектор {0} и све референце на њега у књизи остају непромењени.</value>
+  </data>
+  <data name="ReplaceStraightQuotes" xml:space="preserve">
+    <value>Замени равне наводнике</value>
+  </data>
+  <data name="RibbonBookDesign" xml:space="preserve">
+    <value>Дизајн књиге</value>
+  </data>
+  <data name="RibbonBookDesigns" xml:space="preserve">
+    <value>Дизајни књиге</value>
+  </data>
+  <data name="RibbonCreateStyleFromSelection" xml:space="preserve">
+    <value>Направи стил из избора</value>
+  </data>
+  <data name="RibbonDefault" xml:space="preserve">
+    <value>Подразумевано</value>
+  </data>
+  <data name="RibbonExportStyleLibrary" xml:space="preserve">
+    <value>Извези библиотеку стилова</value>
+  </data>
+  <data name="RibbonImportStyleLibrary" xml:space="preserve">
+    <value>Увези библиотеку стилова</value>
+  </data>
+  <data name="RibbonMergeSimilarStyles" xml:space="preserve">
+    <value>Споји сличне стилове</value>
+  </data>
+  <data name="RibbonMoreStyles" xml:space="preserve">
+    <value>Сви стилови</value>
+  </data>
+  <data name="RibbonMoreThemes" xml:space="preserve">
+    <value>Сви дизајни књиге</value>
+  </data>
+  <data name="RibbonRed" xml:space="preserve">
+    <value>Црвена</value>
+  </data>
+  <data name="RibbonRemoveUnusedStyles" xml:space="preserve">
+    <value>Уклони некоришћене стилове</value>
+  </data>
+  <data name="RibbonReplaceStyle" xml:space="preserve">
+    <value>Замени стил</value>
+  </data>
+  <data name="RightIndent" xml:space="preserve">
+    <value>Десно увлачење</value>
+  </data>
+  <data name="SaveDesignAsTheme" xml:space="preserve">
+    <value>Сачувај тренутни дизајн као тему…</value>
+  </data>
+  <data name="SaveStyle" xml:space="preserve">
+    <value>Сачувај стил</value>
+  </data>
+  <data name="SavedStyleReusableCSS" xml:space="preserve">
+    <value>Сачуван стил: {0} · {1} · CSS за вишекратну употребу</value>
+  </data>
+  <data name="SelectAParagraphInDesignOrPlaceTheCode" xml:space="preserve">
+    <value>Изаберите пасус у Дизајну или поставите курсор Кода унутар њега.</value>
+  </data>
+  <data name="SelectAParagraphInTheActiveSourceFirst" xml:space="preserve">
+    <value>Прво изаберите пасус у активном извору.</value>
+  </data>
+  <data name="SelectedParagraphSummary" xml:space="preserve">
+    <value>{0} · пасус {1}{2}{3}</value>
+  </data>
+  <data name="SelectedParagraphsSummary" xml:space="preserve">
+    <value>{0} · изабрано пасуса: {1}</value>
+  </data>
+  <data name="SelectedText" xml:space="preserve">
+    <value>Изабрани текст</value>
+  </data>
+  <data name="SoftHyphenMarker" xml:space="preserve">
+    <value>[условна цртица]</value>
+  </data>
+  <data name="SpaceAfter" xml:space="preserve">
+    <value>Размак после</value>
+  </data>
+  <data name="SpaceBefore" xml:space="preserve">
+    <value>Размак пре</value>
+  </data>
+  <data name="StyleCreatedFromSelection" xml:space="preserve">
+    <value>Направљен је стил {0} са селектором {1}; примените га из галерије.</value>
+  </data>
+  <data name="StyleDeclaredAndInherited" xml:space="preserve">
+    <value>Овај стил задаје {0} својстава. Наслеђено из књиге: {1}.</value>
+  </data>
+  <data name="StyleFromSelectionHelp" xml:space="preserve">
+    <value>Нови стил {0} полази од стила {1}. Означите локална својства која треба да дефинише; изабрани пасуси и остали стилови остају непромењени.</value>
+  </data>
+  <data name="StyleFromSelectionName" xml:space="preserve">
+    <value>Варијанта стила {0}</value>
+  </data>
+  <data name="StyleImportAction" xml:space="preserve">
+    <value>Увези</value>
+  </data>
+  <data name="StyleImportAdd" xml:space="preserve">
+    <value>Додај</value>
+  </data>
+  <data name="StyleImportCollision" xml:space="preserve">
+    <value>{0} — судара се са стилом {1}</value>
+  </data>
+  <data name="StyleImportCopy" xml:space="preserve">
+    <value>Додај као копију</value>
+  </data>
+  <data name="StyleImportHelp" xml:space="preserve">
+    <value>Свака дефиниција се проверава пре било какве измене. Дефиниције које се сударају почињу као копије са новом класом, па постојећи стилови остају; Замени задржава постојећу класу и њене референце. Увоз је један корак поништавања.</value>
+  </data>
+  <data name="StyleImportReplace" xml:space="preserve">
+    <value>Замени постојећу дефиницију</value>
+  </data>
+  <data name="StyleImportSkip" xml:space="preserve">
+    <value>Прескочи</value>
+  </data>
+  <data name="StyleInstancesTitle" xml:space="preserve">
+    <value>Примери стила {0}</value>
+  </data>
+  <data name="StyleInventoryClasses" xml:space="preserve">
+    <value>Класе</value>
+  </data>
+  <data name="StyleInventoryEffect" xml:space="preserve">
+    <value>Дејство на првом месту употребе</value>
+  </data>
+  <data name="StyleInventoryEffectAt" xml:space="preserve">
+    <value>Дејство на првом месту употребе: {0}</value>
+  </data>
+  <data name="StyleInventoryEmpty" xml:space="preserve">
+    <value>Књига нема класа.</value>
+  </data>
+  <data name="StyleInventoryGoToUse" xml:space="preserve">
+    <value>Иди на прву употребу</value>
+  </data>
+  <data name="StyleInventoryHelp" xml:space="preserve">
+    <value>Свака класа књиге: правила која је дефинишу и где се налазе, колико се често користи и шта ради на првом месту употребе. Овде се ништа не мења.</value>
+  </data>
+  <data name="StyleInventoryNoRules" xml:space="preserve">
+    <value>Ниједан стилски лист књиге не дефинише ову класу.</value>
+  </data>
+  <data name="StyleInventoryNoUse" xml:space="preserve">
+    <value>Ниједан елемент не носи ову класу, па нема дејства за приказ.</value>
+  </data>
+  <data name="StyleInventoryOpenRule" xml:space="preserve">
+    <value>Отвори правило</value>
+  </data>
+  <data name="StyleInventoryOpened" xml:space="preserve">
+    <value>Отворено: {0}, из пописа класа.</value>
+  </data>
+  <data name="StyleInventoryProperty" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4}</value>
+  </data>
+  <data name="StyleInventoryRow" xml:space="preserve">
+    <value>{0} · .{1} · употреба: {2} · докумената: {3}</value>
+  </data>
+  <data name="StyleInventoryRule" xml:space="preserve">
+    <value>{0} · {1}:{2}</value>
+  </data>
+  <data name="StyleInventoryRuleConditional" xml:space="preserve">
+    <value>{0} · {1}:{2} · унутар {3}</value>
+  </data>
+  <data name="StyleInventoryRules" xml:space="preserve">
+    <value>Правила која наводе класу</value>
+  </data>
+  <data name="StyleInventoryTitle" xml:space="preserve">
+    <value>Класе књиге</value>
+  </data>
+  <data name="StyleLibraryExportAction" xml:space="preserve">
+    <value>Извези</value>
+  </data>
+  <data name="StyleLibraryExportHelp" xml:space="preserve">
+    <value>Означене дефиниције уписују се са селекторима, јединицама и CSS вредностима у верзионисану библиотеку коју друге књиге могу да увезу. Књига се не мења.</value>
+  </data>
+  <data name="StyleLibraryExported" xml:space="preserve">
+    <value>Извезено дефиниција стилова у {1}: {0}.</value>
+  </data>
+  <data name="StyleMergeAction" xml:space="preserve">
+    <value>Споји</value>
+  </data>
+  <data name="StyleMergeHelp" xml:space="preserve">
+    <value>Стилови који дефинишу исту ознаку са истим својствима су унапред означени. Наслови, цитати и друге улоге остају одвојени ако их не означите.</value>
+  </data>
+  <data name="StyleMergeMembers" xml:space="preserve">
+    <value>Стилови који се спајају у њега</value>
+  </data>
+  <data name="StyleMergeSummary" xml:space="preserve">
+    <value>Референци прелази на стил који остаје: {0}; дефиниција напушта каталог: {1}.</value>
+  </data>
+  <data name="StyleMergeSurvivor" xml:space="preserve">
+    <value>Стил који остаје</value>
+  </data>
+  <data name="StyleName" xml:space="preserve">
+    <value>Назив</value>
+  </data>
+  <data name="StyleNotUsedYet" xml:space="preserve">
+    <value>Још се не користи у овој књизи.</value>
+  </data>
+  <data name="StyleOriginAuthor" xml:space="preserve">
+    <value>CSS књиге</value>
+  </data>
+  <data name="StyleOriginGenerated" xml:space="preserve">
+    <value>Непосредно обликовање</value>
+  </data>
+  <data name="StyleOriginNamed" xml:space="preserve">
+    <value>Именовани стил</value>
+  </data>
+  <data name="StyleOriginUndefined" xml:space="preserve">
+    <value>Није дефинисана</value>
+  </data>
+  <data name="StyleParagraphCount" xml:space="preserve">
+    <value>{0} ¶</value>
+  </data>
+  <data name="StylePreview" xml:space="preserve">
+    <value>Преглед стила</value>
+  </data>
+  <data name="StyleRenamed" xml:space="preserve">
+    <value>Стил је преименован у {0}; његов селектор {1} је непромењен.</value>
+  </data>
+  <data name="StyleReplaced" xml:space="preserve">
+    <value>Замењено референци стила {1} стилом {2}: {0}; Опозови их враћа.</value>
+  </data>
+  <data name="StyleReplacementAction" xml:space="preserve">
+    <value>Замени</value>
+  </data>
+  <data name="StyleReplacementDocument" xml:space="preserve">
+    <value>Тренутни документ ({0})</value>
+  </data>
+  <data name="StyleReplacementHelp" xml:space="preserve">
+    <value>На сваком пронађеном елементу мења се само класа изабраног стила. Остале класе, уграђени стилови и локална подешавања остају, а замена је један корак поништавања.</value>
+  </data>
+  <data name="StyleReplacementMatches" xml:space="preserve">
+    <value>Пронађени елементи</value>
+  </data>
+  <data name="StyleReplacementRow" xml:space="preserve">
+    <value>{0} · пасус {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleReplacementSkippedRow" xml:space="preserve">
+    <value>Задржано: {0} · пасус {1} · &lt;{2}&gt; {3} (заменски стил тражи другу ознаку)</value>
+  </data>
+  <data name="StyleReplacementSource" xml:space="preserve">
+    <value>Замени стил</value>
+  </data>
+  <data name="StyleReplacementSummary" xml:space="preserve">
+    <value>Биће замењено референци: {0}; задржано: {1}.</value>
+  </data>
+  <data name="StyleReplacementTarget" xml:space="preserve">
+    <value>Стилом</value>
+  </data>
+  <data name="StyleSeedOverrides" xml:space="preserve">
+    <value>{0} (тренутни стил користи {1})</value>
+  </data>
+  <data name="StyleUpdateHelp" xml:space="preserve">
+    <value>Ажурирање заједничког стила {0} ({1}) из изабраних пасуса: {2}. Користи га {3} елемената у књизи. Преносе се само означена локална својства; мешовита поља захтевају изричит избор вредности. Независна локална својства остају. Отказивање не мења књигу.</value>
+  </data>
+  <data name="StyleUsageContextChanged" xml:space="preserve">
+    <value>Књига се променила док је употреба стилова била отворена; поново отворите употребу стилова.</value>
+  </data>
+  <data name="StyleUsageDescription" xml:space="preserve">
+    <value>Стил {0} користи пасуса: {1}</value>
+  </data>
+  <data name="StyleUsageHelp" xml:space="preserve">
+    <value>Броји сваки елемент примењене књиге који носи класу стила, укључујући употребе унутар реда и елементе са више класа. Пасус без класе стила користи подразумевани стил своје ознаке.</value>
+  </data>
+  <data name="StyleUsageNone" xml:space="preserve">
+    <value>Овај стил се не користи у књизи.</value>
+  </data>
+  <data name="StyleUsageRow" xml:space="preserve">
+    <value>{0} — употреба: {1}</value>
+  </data>
+  <data name="StyleUseOpened" xml:space="preserve">
+    <value>Отворена употреба стила у {0}, пасус {1}.</value>
+  </data>
+  <data name="StyleUseRow" xml:space="preserve">
+    <value>{0} · пасус {1} · &lt;{2}&gt; {3}</value>
+  </data>
+  <data name="StyleUsedByElements" xml:space="preserve">
+    <value>Користи га {0} елемената у овој књизи; чување мења све њих.</value>
+  </data>
+  <data name="StylesImported" xml:space="preserve">
+    <value>Увезено дефиниција стилова из {1}: {0}; Опозови их уклања.</value>
+  </data>
+  <data name="StylesMerged" xml:space="preserve">
+    <value>Спојено стилова у {1}: {0}; премештено референци: {2}, а Опозови их враћа.</value>
+  </data>
+  <data name="TheJudgementOfTasteANamedStyleKeepsYour" xml:space="preserve">
+    <value>Суд укуса
+Именовани стил одржава доследност књиге.</value>
+  </data>
+  <data name="TypographyChangeRow" xml:space="preserve">
+    <value>{0} → {1} · {2}</value>
+  </data>
+  <data name="TypographyCorrectionsHelp" xml:space="preserve">
+    <value>Измене се извршавају тек после прегледа и примене. Изаберите језик за наводнике, везивање речи и OCR правила; текст означен другим језицима остаје сачуван. Текст без језичке ознаке користи изабрани језик. Енглески, српски, немачки и француски имају подразумеване конвенције наводника. Код, референце и ознаке су заштићени.</value>
+  </data>
+  <data name="TypographyLanguage" xml:space="preserve">
+    <value>Језичка ознака</value>
+  </data>
+  <data name="TypographyPreview" xml:space="preserve">
+    <value>Преглед корекција</value>
+  </data>
+  <data name="TypographyPreviewCount" xml:space="preserve">
+    <value>Број предложених корекција: {0}</value>
+  </data>
+  <data name="TypographyPreviewDoesNotMatchDraft" xml:space="preserve">
+    <value>Преглед корекција не одговара тренутном нацрту извора.</value>
+  </data>
+  <data name="TypographyPreviewFailed" xml:space="preserve">
+    <value>Преглед корекција није могућ: {0}</value>
+  </data>
+  <data name="TypographyPreviewRequired" xml:space="preserve">
+    <value>Прегледајте тренутна подешавања пре примене.</value>
+  </data>
+  <data name="TypographyScope" xml:space="preserve">
+    <value>Опсег корекције</value>
+  </data>
+  <data name="UnicodeBullet" xml:space="preserve">
+    <value>Ознака ставке</value>
+  </data>
+  <data name="UnicodeCodePoint" xml:space="preserve">
+    <value>Unicode кодна тачка</value>
+  </data>
+  <data name="UnicodeCopyright" xml:space="preserve">
+    <value>Знак ауторског права</value>
+  </data>
+  <data name="UnicodeEllipsis" xml:space="preserve">
+    <value>Тротачка</value>
+  </data>
+  <data name="UnicodeOmega" xml:space="preserve">
+    <value>Грчко велико омега</value>
+  </data>
+  <data name="UnicodePilcrow" xml:space="preserve">
+    <value>Знак пасуса</value>
+  </data>
+  <data name="UnicodeRightArrow" xml:space="preserve">
+    <value>Стрелица надесно</value>
+  </data>
+  <data name="UnicodeSearch" xml:space="preserve">
+    <value>Претражи симболе</value>
+  </data>
+  <data name="UnicodeSection" xml:space="preserve">
+    <value>Знак одељка</value>
+  </data>
+  <data name="UnicodeTrademark" xml:space="preserve">
+    <value>Знак робне марке</value>
+  </data>
+  <data name="UnusedStyleRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="UnusedStylesHelp" xml:space="preserve">
+    <value>Ове корисничке стилове не користи ниједан XHTML, уграђени SVG ни уграђени стилски лист књиге. Уклањају се само означени стилови, у једном кораку који Опозови враћа.</value>
+  </data>
+  <data name="UnusedStylesRemoved" xml:space="preserve">
+    <value>Уклоњено некоришћених стилова: {0}; Опозови их враћа.</value>
+  </data>
+  <data name="UnusedStylesUncertain" xml:space="preserve">
+    <value>Референце у {0} нису могле да се прочитају и можда и даље користе ове стилове. Задржавају се ако их не означите.</value>
+  </data>
+  <data name="UpdateEveryParagraphUsingThisStyleExportUsesA" xml:space="preserve">
+    <value>Ажурира сваки пасус који користи овај стил. Извоз користи CSS класу за вишекратну употребу.</value>
+  </data>
+  <data name="UpdateNamedStyle" xml:space="preserve">
+    <value>Ажурирај именовани стил</value>
+  </data>
+  <data name="UpdateStyleToMatchSelection" xml:space="preserve">
+    <value>Ажурирај стил {0} према избору</value>
+  </data>
 </root>

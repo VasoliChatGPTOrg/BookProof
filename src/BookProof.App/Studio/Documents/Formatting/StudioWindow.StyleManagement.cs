@@ -1,6 +1,7 @@
 using System.Text;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -32,19 +33,19 @@ public sealed partial class StudioWindow
             return false;
         if ( StyleManagementCurrent( context ) )
             return true;
-        GlobalStatus.Text = UiText.BookStyleTargetChanged;
+        GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
         return false;
     }
 
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
         var name = BookStyles.DisplayName( style );
-        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( UiText.ApplyNamedStyleCommand, name ), UiText.Styles );
-        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( UiText.ModifyNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( UiText.DuplicateNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( UiText.RenameNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( UiText.DeleteNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( UiText.UpdateStyleToMatchSelection, name ), UiText.Styles );
+        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( FormattingText.ApplyNamedStyleCommand, name ), UiText.Styles );
+        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( FormattingText.ModifyNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( FormattingText.DuplicateNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( FormattingText.RenameNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( FormattingText.DeleteNamedStyleAction, name ), UiText.Styles );
+        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( FormattingText.UpdateStyleToMatchSelection, name ), UiText.Styles );
     }
 
     private Task EditNamedStyleAsync( string command, string id ) => _sourceEdits.RunAsync( async work =>
@@ -63,12 +64,12 @@ public sealed partial class StudioWindow
             return;
         if ( !StyleManagementCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
             return;
         }
         await Session.ModifyStyleAsync( selected, work.Token );
         _selectedStyleId = selected.Id;
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
     } );
 
     private Task DeleteNamedStyleAsync( string id ) => _sourceEdits.RunAsync( async work =>
@@ -79,7 +80,7 @@ public sealed partial class StudioWindow
         {
             _selectedStyleId = BookStyles.BodyId;
         }
-        await CompleteStyleManagementAsync( context, UiText.NamedStyleDeleted );
+        await CompleteStyleManagementAsync( context, FormattingText.NamedStyleDeleted );
     } );
 
     /// <summary>Renames a style after the user confirms its new name; its selector and the book's references stay unchanged.</summary>
@@ -92,12 +93,12 @@ public sealed partial class StudioWindow
             return;
         if ( !StyleManagementCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
             return;
         }
 
         await Session.RenameStyleAsync( id, name, work.Token );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleRenamed, name.Trim(), style.Selector ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.StyleRenamed, name.Trim(), style.Selector ) );
     } );
 
     /// <summary>
@@ -114,7 +115,7 @@ public sealed partial class StudioWindow
 
         var preview = Session.PreviewStyleReplacement( choice.SourceId, choice.TargetId, choice.Path );
         await Session.ReplaceStyleAsync( preview, work.Token );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
     } );
 
     /// <summary>
@@ -135,7 +136,7 @@ public sealed partial class StudioWindow
             _selectedStyleId = choice.SurvivorId;
         }
 
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
     } );
 
     /// <summary>
@@ -154,7 +155,7 @@ public sealed partial class StudioWindow
             return;
         if ( !StyleManagementCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
             return;
         }
 
@@ -163,7 +164,7 @@ public sealed partial class StudioWindow
             async () =>
             {
                 await Storage.WriteStyleLibraryAsync( styles, path, ProtectedFileInputs() );
-                GlobalStatus.Text = UiText.Format( UiText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
+                GlobalStatus.Text = UiText.Format( FormattingText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) );
             } );
     }
 
@@ -174,7 +175,7 @@ public sealed partial class StudioWindow
     private Task ImportStylesAsync() => _sourceEdits.RunAsync( async work =>
     {
         var context = CaptureStyleManagement();
-        var path = await PickLiveAsync( UiText.RibbonImportStyleLibrary, [ FilePatterns.StyleLibraryPattern ] );
+        var path = await PickLiveAsync( FormattingText.RibbonImportStyleLibrary, [ FilePatterns.StyleLibraryPattern ] );
         if ( path is null || !work.IsCurrent )
             return;
         var bytes = await Storage.ReadResourceAsync( path, work.Token );
@@ -184,7 +185,7 @@ public sealed partial class StudioWindow
         if ( actions is not { } chosen || !StyleChoiceCurrent( work, context ) )
             return;
         var saved = await Session.ImportStylesAsync( [ .. entries.Zip( chosen ) ], work.Token );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.StylesImported, saved, Path.GetFileName( path ) ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.StylesImported, saved, Path.GetFileName( path ) ) );
     } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
@@ -194,7 +195,7 @@ public sealed partial class StudioWindow
         var unused = BookStyles.FindUnused( context.Book );
         if ( unused.Styles.IsEmpty )
         {
-            GlobalStatus.Text = UiText.NoUnusedStyles;
+            GlobalStatus.Text = FormattingText.NoUnusedStyles;
             return;
         }
 
@@ -203,7 +204,7 @@ public sealed partial class StudioWindow
             return;
         if ( !StyleManagementCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
             return;
         }
 
@@ -213,7 +214,7 @@ public sealed partial class StudioWindow
             _selectedStyleId = BookStyles.BodyId;
         }
 
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.UnusedStylesRemoved, removal.Ids.Length ) );
+        await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.UnusedStylesRemoved, removal.Ids.Length ) );
     } );
 
     private Task ManageBookThemesAsync() => _sourceEdits.RunAsync( async work =>
@@ -226,7 +227,7 @@ public sealed partial class StudioWindow
             return;
         if ( !StyleManagementCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.BookStyleTargetChanged;
+            GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
             return;
         }
         await Session.ChangeBookThemeAsync( change, work.Token );

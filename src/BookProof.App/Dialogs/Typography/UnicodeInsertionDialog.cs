@@ -14,29 +14,29 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
         SizeToContent = SizeToContent.WidthAndHeight;
         var search = new TextBox
         {
-            PlaceholderText = UiText.UnicodeSearch
+            PlaceholderText = FormattingText.UnicodeSearch
         };
         var input = new TextBox
         {
             PlaceholderText = "U+00A7"
         };
         var choices = new ComboBox();
-        var error = Text( UiText.InvalidUnicodeCodePoint );
+        var error = Text( FormattingText.InvalidUnicodeCodePoint );
         error.TextWrapping = TextWrapping.Wrap;
         var insert = PrimaryButton( UiText.Insert, Selected );
         var symbols = new[]
         {
-            Choice( '§', UiText.UnicodeSection ),
-            Choice( '¶', UiText.UnicodePilcrow ),
-            Choice( '©', UiText.UnicodeCopyright ),
-            Choice( '™', UiText.UnicodeTrademark ),
-            Choice( '…', UiText.UnicodeEllipsis ),
-            Choice( 'Ω', UiText.UnicodeOmega ),
-            Choice( '→', UiText.UnicodeRightArrow ),
-            Choice( '•', UiText.UnicodeBullet )
+            Choice( '§', FormattingText.UnicodeSection ),
+            Choice( '¶', FormattingText.UnicodePilcrow ),
+            Choice( '©', FormattingText.UnicodeCopyright ),
+            Choice( '™', FormattingText.UnicodeTrademark ),
+            Choice( '…', FormattingText.UnicodeEllipsis ),
+            Choice( 'Ω', FormattingText.UnicodeOmega ),
+            Choice( '→', FormattingText.UnicodeRightArrow ),
+            Choice( '•', FormattingText.UnicodeBullet )
         };
-        Describe( search, UiText.UnicodeSearch );
-        Describe( input, UiText.UnicodeCodePoint );
+        Describe( search, FormattingText.UnicodeSearch );
+        Describe( input, FormattingText.UnicodeCodePoint );
         Describe( choices, UiText.RibbonSpecialCharacters );
 
         Content = ScrollingForm( [ DialogTitle( Title ) ], insert, new StackPanel
@@ -44,7 +44,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
             Classes = { StudioClasses.DialogForm },
             Children =
             {
-                search, choices, Text( UiText.UnicodeCodePoint ), input, error
+                search, choices, Text( FormattingText.UnicodeCodePoint ), input, error
             }
         } );
         search.TextChanged += ( _, _ ) => Filter();

@@ -2674,10 +2674,15 @@ A file move also updates the paths pinned in `scripts/command_matrix.py`,
 `tests/ci/test_command_matrix.py`, `tests/ci/test_localization.py`,
 `tests/ci/test_module_build.py` and `scripts/clone-allowlist.json`.
 
-Step 1 is delivered: 31 entries moved from `UiText` to
+Step 1 is delivered. `88aee4c3` moved the 31 entries of the module's
+commands from `UiText` to
 `src/BookProof.Formatting/Localization/FormattingText`, with typed
 accessors inside the module and `ILocalizedModule` for keys the host
-receives by name ([localization](localization.md)).
+receives by name ([localization](localization.md)). The following commit
+moved the 272 entries that only the domain's dialogs and window
+workflows read, so the catalog has 303 entries and the application's has
+3,396. The 70 entries the domain shares with other features stay in
+`UiText`.
 
 ## 12. What could not be assessed
 

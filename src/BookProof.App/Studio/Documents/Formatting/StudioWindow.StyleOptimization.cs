@@ -96,13 +96,13 @@ public sealed partial class StudioWindow
                 return;
             if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !CurrentContentSourceSelection( content ) ) )
             {
-                GlobalStatus.Text = UiText.BookStyleTargetChanged;
+                GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
                 return;
             }
             var target = selected && content is not null ? new CharacterTarget( content.Source.Buffer.Path, content.Source.Text, content.Range.Anchor, content.Range.Active ) : null;
             var request = new StyleOptimizationRequest( settings.Scope, settings.Mode, path, target );
             StyleOptimizationPreview preview;
-            using ( Work.Begin( WorkKind.OptimizingStyles, UiText.OptimizationPreparing, _sourceEdits.Cancel ) )
+            using ( Work.Begin( WorkKind.OptimizingStyles, FormattingText.OptimizationPreparing, _sourceEdits.Cancel ) )
             {
                 preview = await Session.PreviewStyleOptimizationAsync( request, work.Token );
             }
@@ -113,14 +113,14 @@ public sealed partial class StudioWindow
                 return;
             if ( !StyleManagementCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !CurrentContentSourceSelection( content ) ) )
             {
-                GlobalStatus.Text = UiText.BookStyleTargetChanged;
+                GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
                 return;
             }
             CaptureWorkspaceReading();
             var files = await Session.ApplyStyleOptimizationAsync( preview, choice.SuggestionId, choice.Name, work.Token );
             if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, context.Session ) )
                 return;
-            await CompleteStyleManagementAsync( context, UiText.Format( UiText.OptimizationApplied, files.Length ), captureLocations: false );
+            await CompleteStyleManagementAsync( context, UiText.Format( FormattingText.OptimizationApplied, files.Length ), captureLocations: false );
         }
     } );
 }

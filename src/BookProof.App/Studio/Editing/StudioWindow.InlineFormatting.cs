@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
         {
             throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
         }
-        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), UiText.InlineFormattingUpdatedDraft );
+        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
     }
 
     private void UpdateScriptFormattingState()
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
             foreach ( var button in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<Button>() )
             {
                 button.Classes.Set( StudioClasses.EditorActive, selected );
-                Describe( button, label, mixed ? UiText.MixedFormattingValues : null );
+                Describe( button, label, mixed ? FormattingText.MixedFormattingValues : null );
             }
         }
     }

@@ -10,10 +10,12 @@ The respective packages generate their accessors and ship both Serbian satellite
 An offline edition includes the first catalog and omits the provider catalog. An edition without
 reference tools omits both.
 
-Formatting owns `FormattingText` (src/BookProof.Formatting/Localization), the text of its commands, their
-refusals and their ribbon captions ([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649),
-[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It is the first feature module that moved
-entries out of `UiText`; the rest of its domain's text follows the dialogs and workflows into the package.
+Formatting owns `FormattingText` (src/BookProof.Formatting/Localization): the text of its commands, their
+refusals and ribbon captions, and of the style, typography and paragraph dialogs and workflows
+([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649),
+[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It holds the 303 entries that only the
+formatting domain reads. The dialogs and window workflows that read them are still compiled in the application
+and move into the package in later steps of #677; text that another feature also reads stays in `UiText`.
 
 ## A module owns its text (#649)
 

@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         }
         if ( preview.Before != input.Source.Text )
         {
-            throw new InvalidDataException( UiText.TypographyPreviewDoesNotMatchDraft );
+            throw new InvalidDataException( FormattingText.TypographyPreviewDoesNotMatchDraft );
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
             UiText.Format( UiText.TypographyApplied, preview.Changes.Length ), Current );
@@ -61,33 +61,33 @@ public sealed partial class StudioWindow
     }
 
     private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash, () => new TextChoiceDialog( FormattingText.RibbonDash,
-        [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
+        [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], UiText.Insert ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
-        new( character, UiText.Format( UiText.CharacterChoice, character == SourceDashes.SoftHyphen ? UiText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
+        new( character, UiText.Format( FormattingText.CharacterChoice, character == SourceDashes.SoftHyphen ? FormattingText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
 
     private Task InsertDashVariantAsync() => InsertCharacterAsync( TypographyCommands.Variants,
         () => new TextChoiceDialog( FormattingText.RibbonDash,
             [
-                DashChoice( SourceDashes.HyphenMinus, UiText.DashHyphenMinus ),
-                DashChoice( SourceDashes.Hyphen, UiText.DashHyphen ),
-                DashChoice( SourceDashes.NonbreakingHyphen, UiText.DashNonbreakingHyphen ),
-                DashChoice( SourceDashes.FigureDash, UiText.DashFigure ),
-                DashChoice( SourceDashes.EnDash, UiText.DashEn ),
-                DashChoice( SourceDashes.EmDash, UiText.DashEm ),
-                DashChoice( SourceDashes.HorizontalBar, UiText.DashHorizontalBar ),
-                DashChoice( SourceDashes.Minus, UiText.DashMinus ),
-                DashChoice( SourceDashes.SoftHyphen, UiText.DashSoftHyphen )
+                DashChoice( SourceDashes.HyphenMinus, FormattingText.DashHyphenMinus ),
+                DashChoice( SourceDashes.Hyphen, FormattingText.DashHyphen ),
+                DashChoice( SourceDashes.NonbreakingHyphen, FormattingText.DashNonbreakingHyphen ),
+                DashChoice( SourceDashes.FigureDash, FormattingText.DashFigure ),
+                DashChoice( SourceDashes.EnDash, FormattingText.DashEn ),
+                DashChoice( SourceDashes.EmDash, FormattingText.DashEm ),
+                DashChoice( SourceDashes.HorizontalBar, FormattingText.DashHorizontalBar ),
+                DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
+                DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen )
         ],
             UiText.Insert ) );
 
     /// <summary>The author picks a pair by its exact characters; the locale in a label describes common use, not a rule.</summary>
     private static ViewChoice<string>[] QuotationChoices()
     {
-        string[] names = [ UiText.QuoteEnglishDouble, UiText.QuoteEnglishSingle, UiText.QuoteLowHighSerbian, UiText.QuoteLowHighCentral, UiText.QuoteGuillemets,
-            UiText.QuoteReversedGuillemets, UiText.QuoteSingleGuillemets, UiText.QuoteStraightDouble, UiText.QuoteStraightSingle ];
+        string[] names = [ FormattingText.QuoteEnglishDouble, FormattingText.QuoteEnglishSingle, FormattingText.QuoteLowHighSerbian, FormattingText.QuoteLowHighCentral, FormattingText.QuoteGuillemets,
+            FormattingText.QuoteReversedGuillemets, FormattingText.QuoteSingleGuillemets, FormattingText.QuoteStraightDouble, FormattingText.QuoteStraightSingle ];
         return [ .. SourceQuotes.Pairs.Select( ( pair, index ) => new ViewChoice<string>( index.ToString( CultureInfo.InvariantCulture ),
-            UiText.Format( UiText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
+            UiText.Format( FormattingText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
     }
 
     private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( TypographyCommands.Quotes,
@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
         var range = ContentTextRange( input );
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
-            UiText.QuotationMarksInserted,
+            FormattingText.QuotationMarksInserted,
             Current );
         return;
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -125,7 +125,7 @@ public sealed partial class StudioWindow
         var range = ContentTextRange( input );
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
-            UiText.CharacterInserted,
+            FormattingText.CharacterInserted,
             Current );
         return;
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
@@ -183,7 +183,7 @@ public sealed partial class StudioWindow
             [
                 .. new[]
                 {
-                    ( TextTransform.Compose, UiText.NormalizationCompose ), ( TextTransform.Decompose, UiText.NormalizationDecompose )
+                    ( TextTransform.Compose, FormattingText.NormalizationCompose ), ( TextTransform.Decompose, FormattingText.NormalizationDecompose )
                 }
                     .Select( option => new ViewChoice<SourceCleanupPreview>(
                         SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
@@ -204,8 +204,8 @@ public sealed partial class StudioWindow
             var ( start, end, scope ) = ReviewTextScope( input );
             return
             [
-                Choice( false, UiText.NormalizeWhitespaceKeepNonbreaking ),
-                Choice( true, UiText.NormalizeWhitespaceIncludeNonbreaking )
+                Choice( false, FormattingText.NormalizeWhitespaceKeepNonbreaking ),
+                Choice( true, FormattingText.NormalizeWhitespaceIncludeNonbreaking )
             ];
 
             ViewChoice<SourceCleanupPreview> Choice( bool includeNonbreaking, string caption ) => new(
@@ -272,8 +272,8 @@ public sealed partial class StudioWindow
             var ( start, end, scope ) = ReviewTextScope( input );
             return
             [
-                Choice( false, UiText.JoinOcrLineWraps ),
-                Choice( true, UiText.RemoveDiscretionaryHyphens )
+                Choice( false, FormattingText.JoinOcrLineWraps ),
+                Choice( true, FormattingText.RemoveDiscretionaryHyphens )
             ];
 
             ViewChoice<SourceCleanupPreview> Choice( bool softHyphens, string caption ) => new(

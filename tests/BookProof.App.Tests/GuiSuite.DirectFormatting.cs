@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Avalonia.Media;
 using Vipl.BookProof.App.Themes;
+using Vipl.BookProof.Formatting.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -45,7 +46,7 @@ internal sealed partial class GuiSuite
                 }.ToImmutableDictionary() );
             };
             Execute( studio, "paragraph-properties" );
-            Check( inspected && studio.GlobalStatus.Text == UiText.DirectParagraphFormattingApplied, "The paragraph command did not apply its approved values" );
+            Check( inspected && studio.GlobalStatus.Text == FormattingText.DirectParagraphFormattingApplied, "The paragraph command did not apply its approved values" );
             Check( studio.Session.Project.After!.Resources[ named ].SequenceEqual( namedBytes ), "The local command changed the shared style" );
             Check( Find<TextBlock>( studio, "StudioParagraphSpaceBefore" ).Text == "12px" && Find<TextBlock>( studio, "StudioParagraphAlignment" ).Text == "justify", "The Inspector did not reflect the local paragraph values" );
             var changed = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
@@ -73,7 +74,7 @@ internal sealed partial class GuiSuite
                 Execute( studio, "paragraph-properties" );
                 Check( ReferenceEquals( revision, studio.Session.Project.After ) && !studio.Session.CanUndo, "A canceled or stale dialog changed committed state" );
                 Check( cancel || buffer.Draft.EndsWith( "<!-- newer -->", StringComparison.Ordinal ), "A stale dialog replaced the newer draft" );
-                Check( cancel || studio.GlobalStatus.Text == UiText.DirectParagraphTargetChanged, "A stale approval did not explain why it was refused" );
+                Check( cancel || studio.GlobalStatus.Text == FormattingText.DirectParagraphTargetChanged, "A stale approval did not explain why it was refused" );
                 studio.CloseTestSession();
             }
         } );
@@ -90,7 +91,7 @@ internal sealed partial class GuiSuite
                     var studio = OpenStudio( "edit" );
                     var dialog = Track( new ParagraphFormattingDialog( new( 2, [
                         new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ),
-                        new( CssProperties.MarginTop, UiText.SpaceBefore, "4px", false )
+                        new( CssProperties.MarginTop, FormattingText.SpaceBefore, "4px", false )
                     ] ) ) );
                     dialog.Width = 730;
                     dialog.Show();

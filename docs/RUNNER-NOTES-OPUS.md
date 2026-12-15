@@ -75,6 +75,14 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   changed): InspectCode clean, package tests passed. 368 CI tests passed. Filtered GUI checks
   that read the moved entries through the host (ribbon tips, style refactoring, style gallery, typography, font
   picking, Serbian catalogs): 21 passed. Core Serbian catalog checks: 3 passed.
+- **88aee4c3** is the catalog commit above.
+- **The domain's remaining own text in the Formatting catalog (this commit, #649 and #677).** 272 further entries
+  that only the 31 formatting files of the application read (style, typography, Unicode and paragraph dialogs,
+  the style and typography window workflows, the font catalog) moved to `FormattingText`; 46 source and test files
+  read them through the module's accessors. The catalog has 303 entries, `UiText` 3,396. Release build of
+  `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 10 package tests passed.
+  368 CI tests passed. Filtered GUI checks (style, typography, font, paragraph, format, Unicode, Serbian, dash,
+  character): 149 passed, 0 failed. Core Serbian catalog checks: 3 passed.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

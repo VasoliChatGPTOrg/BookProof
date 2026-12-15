@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -109,10 +110,10 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Font, UiText.CharacterFormattingCouldNotBeApplied );
+            ShowOperationFailure( error, UiText.Font, FormattingText.CharacterFormattingCouldNotBeApplied );
             return;
         }
-        await ShowContentTransactionAsync( input, result, UiText.CharacterFormattingApplied );
+        await ShowContentTransactionAsync( input, result, FormattingText.CharacterFormattingApplied );
     } );
 
     /// <summary>

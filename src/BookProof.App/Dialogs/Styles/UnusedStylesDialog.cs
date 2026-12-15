@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The styles approved for removal, and whether the user accepted that uncertain resources may still use them.</summary>
@@ -14,17 +16,17 @@ internal sealed class UnusedStylesDialog : StyleCatalogDialog
 
     internal UnusedStylesDialog( UnusedStyles unused )
     {
-        Title = UiText.RibbonRemoveUnusedStyles;
+        Title = FormattingText.RibbonRemoveUnusedStyles;
         Classes.Add( StudioClasses.UnusedStylesDialog );
         var uncertain = !unused.UncertainResources.IsEmpty;
-        var remove = PrimaryButton( UiText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ?? [] ), uncertain ) );
+        var remove = PrimaryButton( FormattingText.RemoveUnusedStylesAction, () => new UnusedStyleRemoval( CheckedStyles( _choices ?? [] ), uncertain ) );
         Register( "UnusedStylesRemove", remove );
         _choices = StyleCheckList( unused.Styles, _ => !uncertain, "UnusedStyle-", remove );
-        List<Control> heading = [ DialogTitle( Title ), WrappedText( UiText.UnusedStylesHelp ) ];
+        List<Control> heading = [ DialogTitle( Title ), WrappedText( FormattingText.UnusedStylesHelp ) ];
         if ( uncertain )
         {
             heading.Add( Register( "UnusedStylesUncertain",
-                WrappedText( UiText.Format( UiText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
+                WrappedText( UiText.Format( FormattingText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
         }
 
         Content = ScrollingForm( heading, remove, StyleCheckFields( _choices ) );

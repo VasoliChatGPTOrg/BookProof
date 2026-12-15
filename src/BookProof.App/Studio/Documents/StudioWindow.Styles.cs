@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -68,8 +69,8 @@ public sealed partial class StudioWindow
             button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
             var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
-            var count = Text( UiText.Format( UiText.StyleParagraphCount, uses ), StudioClasses.Muted );
-            AutomationProperties.SetName( count, UiText.Format( UiText.StyleUsageDescription, name, uses ) );
+            var count = Text( UiText.Format( FormattingText.StyleParagraphCount, uses ), StudioClasses.Muted );
+            AutomationProperties.SetName( count, UiText.Format( FormattingText.StyleUsageDescription, name, uses ) );
             StylesPanelList.Children.Add( Row( button, count ) );
         }
 
@@ -82,7 +83,7 @@ public sealed partial class StudioWindow
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
-        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), UiText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, forQuickAccess );
+        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), FormattingText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, forQuickAccess );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
@@ -273,7 +274,7 @@ public sealed partial class StudioWindow
 
     private void ClearParagraphInspector()
     {
-        _inspector.Selection.Text = UiText.SelectAParagraphInDesignOrPlaceTheCode;
+        _inspector.Selection.Text = FormattingText.SelectAParagraphInDesignOrPlaceTheCode;
         foreach ( var value in _inspector.Formatting.Values )
         {
             value.Text = InspectorPanel.NoValue;
@@ -283,7 +284,7 @@ public sealed partial class StudioWindow
         ShowSelectionCharacters( _fontChoicesBook, null, null );
         ClearParagraphIdentity();
 
-        _inspector.Structure.Text = UiText.NoParagraphSelected;
+        _inspector.Structure.Text = FormattingText.NoParagraphSelected;
         ClearDomStructure();
         _inspector.Css.Text = "";
         _inspector.Cascade.Children.Clear();
@@ -320,13 +321,13 @@ public sealed partial class StudioWindow
     private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
     {
         var paragraphCount = UpdateParagraphFormatting( model, selection, inspected );
-        _inspector.Selection.Text = paragraphCount > 1 ? UiText.Format( UiText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( UiText.SelectedParagraphSummary,
+        _inspector.Selection.Text = paragraphCount > 1 ? UiText.Format( FormattingText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( FormattingText.SelectedParagraphSummary,
             selection.Side,
             selection.Index + 1,
-            named ? "" : UiText.NoNamedClassSuffix,
-            inspected != element ? UiText.Format( UiText.InspectedElementSuffix, inspected.LocalName ) : "" );
+            named ? "" : FormattingText.NoNamedClassSuffix,
+            inspected != element ? UiText.Format( FormattingText.InspectedElementSuffix, inspected.LocalName ) : "" );
         _inspector.Tag.Text = element.LocalName;
-        _inspector.Structure.Text = UiText.Format( UiText.IDClass,
+        _inspector.Structure.Text = UiText.Format( FormattingText.IDClass,
             string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
             inspected.Id ?? InspectorPanel.NoValue,
             inspected.ClassName );
@@ -347,7 +348,7 @@ public sealed partial class StudioWindow
         var selection = StyleSelection;
         if ( State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
         {
-            throw new BookOperationRefusedException( UiText.SelectAParagraphInTheActiveSourceFirst );
+            throw new BookOperationRefusedException( FormattingText.SelectAParagraphInTheActiveSourceFirst );
         }
 
         await Session.ApplyStyleAsync( selection, id );
@@ -357,7 +358,7 @@ public sealed partial class StudioWindow
             Revision = Session.Open( selection.Side, selection.Path ).Revision
         };
         await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.ParagraphStyleAppliedReusableCSSUndoAvailable;
+        GlobalStatus.Text = FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable;
     }
 
     private ImmutableArray<string> _styleManagementCommands = [];
@@ -388,7 +389,7 @@ public sealed partial class StudioWindow
     private Task FindStyleInstancesAsync() => OpenStyleUseAsync( usage =>
     {
         var selected = usage.FirstOrDefault( entry => entry.Style.Id == _selectedStyleId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
-        return Dialogs.StyleUsageAsync( this, UiText.Format( UiText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
+        return Dialogs.StyleUsageAsync( this, UiText.Format( FormattingText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) ), [ selected ], selected.Style.Id );
     } );
 
     /// <summary>
@@ -413,7 +414,7 @@ public sealed partial class StudioWindow
             && session.FindBuffer( BookSide.Revision, choice.Resource ) is not { Error: not null } && Live( choice.Resource ) == Source( choice.Resource );
         if ( !current )
         {
-            GlobalStatus.Text = UiText.StyleUsageContextChanged;
+            GlobalStatus.Text = FormattingText.StyleUsageContextChanged;
             return;
         }
 
@@ -422,7 +423,7 @@ public sealed partial class StudioWindow
             SourceOffset = choice.SourceOffset,
             BlockIndex = choice.BlockIndex
         } );
-        GlobalStatus.Text = UiText.Format( UiText.StyleInventoryOpened, choice.Resource );
+        GlobalStatus.Text = UiText.Format( FormattingText.StyleInventoryOpened, choice.Resource );
         return;
 
         string Live( string path ) => book.FindDocument( path ) is not null ? LiveRevisionSource( book, path ) : session.FindBuffer( BookSide.Revision, path )?.ValidPreview ?? book.GetResourceSource( path );
@@ -447,7 +448,7 @@ public sealed partial class StudioWindow
         if ( _closed || !ReferenceEquals( Session, session ) || !ReferenceEquals( book, session.Project.After ) || book.FindDocument( use.Path ) is null
             || LiveRevisionSource( book, use.Path ) != sources[ use.Path ] )
         {
-            GlobalStatus.Text = UiText.StyleUsageContextChanged;
+            GlobalStatus.Text = FormattingText.StyleUsageContextChanged;
             return;
         }
 
@@ -456,6 +457,6 @@ public sealed partial class StudioWindow
             SourceOffset = use.SourceOffset,
             BlockIndex = use.BlockIndex
         } );
-        GlobalStatus.Text = UiText.Format( UiText.StyleUseOpened, use.Path, use.BlockIndex + 1 );
+        GlobalStatus.Text = UiText.Format( FormattingText.StyleUseOpened, use.Path, use.BlockIndex + 1 );
     }
 }

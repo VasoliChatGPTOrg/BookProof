@@ -67,7 +67,7 @@ internal sealed partial class GuiSuite
             var created = BookStyles.Catalog( studio.Session.Project.After! ).Single( style => style.Name == "Accent" );
             Check( created.Selector.StartsWith( "p.bp-user-", StringComparison.Ordinal ) && created.Properties[ CssProperties.Color ] == "#123456"
                 && created.Properties.GetValueOrDefault( CssProperties.FontFamily ) == offered!.Template.Properties.GetValueOrDefault( CssProperties.FontFamily )
-                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( UiText.StyleCreatedFromSelection, "Accent", created.Selector ),
+                && studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleCreatedFromSelection, "Accent", created.Selector ),
                 "The new style did not hold exactly the checked property in one step: " + studio.GlobalStatus.Text );
             using ( var model = new DesignDocument( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ), studio.Session.Project.After!, "book.xhtml" ) )
             {
@@ -127,7 +127,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "update-style-from-selection" );
             Check( ReferenceEquals( revision, studio.Session.Project.After ), "A stale dialog replaced the book" );
-            Check( buffer.Modified && buffer.Draft.Contains( "Newer draft.", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.DirectParagraphTargetChanged, "The stale approval lost the newer draft or its explanation" );
+            Check( buffer.Modified && buffer.Draft.Contains( "Newer draft.", StringComparison.Ordinal ) && studio.GlobalStatus.Text == FormattingText.DirectParagraphTargetChanged, "The stale approval lost the newer draft or its explanation" );
         } );
 
         Test( "Named style update approval starts with no properties checked and Cancel cannot mutate the book",
@@ -139,7 +139,7 @@ internal sealed partial class GuiSuite
             var dialog = Track( new StyleUpdateDialog( preview ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Title == UiText.Format( UiText.UpdateStyleToMatchSelection, preview.Name ) && dialog.Candidate is null, "The named style approval hid its target or preselected every property" );
+            Check( dialog.Title == UiText.Format( FormattingText.UpdateStyleToMatchSelection, preview.Name ) && dialog.Candidate is null, "The named style approval hid its target or preselected every property" );
             Find<CheckBox>( dialog, "ParagraphUse_font_family" ).IsChecked = true;
             Check( dialog.Candidate is { Count: 1 } chosen && chosen.ContainsKey( CssProperties.FontFamily ), "The approval did not isolate the checked delta" );
             dialog.Close();

@@ -18,8 +18,8 @@ internal sealed partial class GuiSuite
             WaitForUi( () => studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Any() || command.IsCompleted );
             var dialog = studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Single();
             var fields = dialog.GetVisualDescendants().OfType<TextBox>().ToArray();
-            fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeSearch ).Text = UiText.UnicodeOmega;
-            var input = fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeCodePoint );
+            fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeSearch ).Text = FormattingText.UnicodeOmega;
+            var input = fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeCodePoint );
             Dispatcher.UIThread.RunJobs();
             Check( dialog.GetVisualDescendants().OfType<ComboBox>().Single().Items.OfType<ViewChoice<string>>().Single().Value == "Ω" );
             var insert = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) );
@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
             var preview = Find<Button>( dialog, "TypographyPreview" );
             var smart = Find<CheckBox>( dialog, "TypographySmartQuotes" );
             var language = Find<TextBox>( dialog, "TypographyLanguage" );
-            Check( !apply.IsEnabled && language.Text == "sr-Latn" && AutomationProperties.GetName( smart ) == UiText.ReplaceStraightQuotes );
+            Check( !apply.IsEnabled && language.Text == "sr-Latn" && AutomationProperties.GetName( smart ) == FormattingText.ReplaceStraightQuotes );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.Width" )!
                 && dialog.Height == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.Height" )! );
             Check( Find<TextBox>( dialog, "TypographySubstitutions" ).Height == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.RulesHeight" )! );

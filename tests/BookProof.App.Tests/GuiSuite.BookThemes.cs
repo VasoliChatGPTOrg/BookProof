@@ -2,6 +2,7 @@ using System.Xml.Linq;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -204,7 +205,7 @@ internal sealed partial class GuiSuite
                 Execute( studio, "book-themes" );
                 Check( ReferenceEquals( committed, studio.Session.Project.After ) && !studio.Session.CanUndo,
                     "A canceled or stale theme approval changed committed state" );
-                Check( cancel || buffer.Modified && studio.GlobalStatus.Text == UiText.BookStyleTargetChanged,
+                Check( cancel || buffer.Modified && studio.GlobalStatus.Text == FormattingText.BookStyleTargetChanged,
                     "The stale theme approval lost the newer draft or its explanation" );
             }
         } );

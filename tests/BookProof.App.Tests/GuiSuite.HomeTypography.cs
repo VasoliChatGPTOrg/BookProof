@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -55,7 +56,7 @@ internal sealed partial class GuiSuite
             string[] codePoints = [ "U+002D", "U+2010", "U+2011", "U+2012", "U+2013", "U+2014", "U+2015", "U+2212", "U+00AD" ];
             Check( captions.Length == 9 && codePoints.Zip( captions ).All( pair => pair.Second.Contains( pair.First, StringComparison.Ordinal ) ),
                 "The dash choices do not name the nine code points: " + string.Join( " | ", captions ) );
-            Check( captions[ ^ 1 ].Contains( UiText.InvisibleCharacter, StringComparison.Ordinal ), "The soft hyphen is not labelled as invisible" );
+            Check( captions[ ^ 1 ].Contains( FormattingText.InvisibleCharacter, StringComparison.Ordinal ), "The soft hyphen is not labelled as invisible" );
             choices.SelectedIndex = 6;
             InvokeTextDialogButton( dialog, UiText.Insert, command );
             Check( ReplacedInsideElement( code.Text, "Say ― now", "―" ), "The horizontal bar did not replace the selection inside its markup: " + code.Text );

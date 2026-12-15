@@ -87,9 +87,6 @@
   <data name="ApplyLanguageToTarget" xml:space="preserve">
     <value>Apply language to target</value>
   </data>
-  <data name="ApplyNamedStyleCommand" xml:space="preserve">
-    <value>Apply style: {0}</value>
-  </data>
   <data name="ApplyNext" xml:space="preserve">
     <value>Apply &amp; next</value>
   </data>
@@ -140,9 +137,6 @@
   </data>
   <data name="BeforeSavingFragment" xml:space="preserve">
     <value>saving.</value>
-  </data>
-  <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
-    <value>Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.</value>
   </data>
   <data name="Book" xml:space="preserve">
     <value>Book</value>
@@ -564,9 +558,6 @@
   <data name="DarkTheme" xml:space="preserve">
     <value>Dark theme</value>
   </data>
-  <data name="Decoration" xml:space="preserve">
-    <value>Decoration</value>
-  </data>
   <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
     <value>{0} default layout restored · saved slots retained</value>
   </data>
@@ -795,9 +786,6 @@
   <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
     <value>Existing PDF calibration anchors</value>
   </data>
-  <data name="ExistingStylesKeepTheirSemanticTagCreateANew" xml:space="preserve">
-    <value>Existing styles keep their semantic tag. Create a new style to choose a different tag.</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
   </data>
@@ -999,17 +987,11 @@
   <data name="Font" xml:space="preserve">
     <value>Font</value>
   </data>
-  <data name="FontFamily" xml:space="preserve">
-    <value>Font family</value>
-  </data>
   <data name="FontResources" xml:space="preserve">
     <value>Fonts</value>
   </data>
   <data name="FontSize" xml:space="preserve">
     <value>Font size</value>
-  </data>
-  <data name="FontSizeWithUnits" xml:space="preserve">
-    <value>Size (em, pt, px, %)</value>
   </data>
   <data name="FontStyle" xml:space="preserve">
     <value>Font style</value>
@@ -1074,9 +1056,6 @@
   <data name="HidePanelReopenFromView" xml:space="preserve">
     <value>Hide panel (reopen from View)</value>
   </data>
-  <data name="Highlight" xml:space="preserve">
-    <value>Highlight</value>
-  </data>
   <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
     <value>Highlight matching XML tags / CSS brackets</value>
   </data>
@@ -1091,12 +1070,6 @@
   </data>
   <data name="HtmlSourceHeading" xml:space="preserve">
     <value>HTML SOURCE</value>
-  </data>
-  <data name="IDClass" xml:space="preserve">
-    <value>{0}
-
-ID: {1}
-Class: {2}</value>
   </data>
   <data name="IgnoreCase" xml:space="preserve">
     <value>Ignore case</value>
@@ -1158,9 +1131,6 @@ Class: {2}</value>
   <data name="Insert" xml:space="preserve">
     <value>Insert</value>
   </data>
-  <data name="InspectedElementSuffix" xml:space="preserve">
-    <value> · element {0}</value>
-  </data>
   <data name="Inspector" xml:space="preserve">
     <value>Inspector</value>
   </data>
@@ -1202,9 +1172,6 @@ Class: {2}</value>
   </data>
   <data name="Justify" xml:space="preserve">
     <value>Justify</value>
-  </data>
-  <data name="KeepExistingTag" xml:space="preserve">
-    <value>Keep existing tag</value>
   </data>
   <data name="Label24Changes" xml:space="preserve">
     <value>24 changes</value>
@@ -1381,9 +1348,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ModifyStyle" xml:space="preserve">
     <value>Modify style…</value>
   </data>
-  <data name="ModifyStyle2" xml:space="preserve">
-    <value>Modify style</value>
-  </data>
   <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
     <value>Move current document tab left</value>
   </data>
@@ -1483,9 +1447,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
   </data>
-  <data name="NoNamedClassSuffix" xml:space="preserve">
-    <value> · no named class</value>
-  </data>
   <data name="NoPDFIsBoundToTheRenderer" xml:space="preserve">
     <value>No PDF is bound to the renderer.</value>
   </data>
@@ -1494,9 +1455,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="NoPDFLoaded2" xml:space="preserve">
     <value>No PDF loaded</value>
-  </data>
-  <data name="NoParagraphSelected" xml:space="preserve">
-    <value>No paragraph selected.</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
@@ -1746,12 +1704,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="ParagraphPositionUnknown" xml:space="preserve">
     <value>Paragraph unknown</value>
-  </data>
-  <data name="ParagraphStyleAppliedReusableCSSUndoAvailable" xml:space="preserve">
-    <value>Paragraph style applied · reusable CSS · Undo available</value>
-  </data>
-  <data name="ParagraphTag" xml:space="preserve">
-    <value>Paragraph tag</value>
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Paste</value>
@@ -2403,9 +2355,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Save project, then close</value>
   </data>
-  <data name="SaveStyle" xml:space="preserve">
-    <value>Save style</value>
-  </data>
   <data name="SaveTheCurrentProjectBeforeContinuingSaveIncludesAll" xml:space="preserve">
     <value>Save the current project before continuing? Save includes all source drafts. Discard discards all unapplied source drafts across open and inactive files. Cancel keeps the current session.</value>
   </data>
@@ -2417,9 +2366,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> saved</value>
-  </data>
-  <data name="SavedStyleReusableCSS" xml:space="preserve">
-    <value>Saved style: {0} · {1} · reusable CSS</value>
   </data>
   <data name="Saving" xml:space="preserve">
     <value>Saving…</value>
@@ -2459,12 +2405,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectAParagraph" xml:space="preserve">
     <value>Select a paragraph</value>
-  </data>
-  <data name="SelectAParagraphInDesignOrPlaceTheCode" xml:space="preserve">
-    <value>Select a paragraph in Design or place the Code caret inside one.</value>
-  </data>
-  <data name="SelectAParagraphInTheActiveSourceFirst" xml:space="preserve">
-    <value>Select a paragraph in the active source first.</value>
   </data>
   <data name="SelectAParagraphToInspectItsStructure" xml:space="preserve">
     <value>Select a paragraph to inspect its structure.</value>
@@ -2534,9 +2474,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
     <value>Select writable revision XHTML in Code or Split first.</value>
-  </data>
-  <data name="SelectedParagraphSummary" xml:space="preserve">
-    <value>{0} · paragraph {1}{2}{3}</value>
   </data>
   <data name="SelectedSourcesAlignedPDFLinkageUsesPageAnchors" xml:space="preserve">
     <value>Selected sources aligned · PDF linkage uses page anchors</value>
@@ -2828,12 +2765,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
   </data>
-  <data name="SpaceAfter" xml:space="preserve">
-    <value>Space after</value>
-  </data>
-  <data name="SpaceBefore" xml:space="preserve">
-    <value>Space before</value>
-  </data>
   <data name="Split" xml:space="preserve">
     <value>Split</value>
   </data>
@@ -2863,12 +2794,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="Style" xml:space="preserve">
     <value>Style</value>
-  </data>
-  <data name="StyleName" xml:space="preserve">
-    <value>Name</value>
-  </data>
-  <data name="StylePreview" xml:space="preserve">
-    <value>Style preview</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
     <value>Styles</value>
@@ -3065,10 +2990,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
   </data>
-  <data name="TheJudgementOfTasteANamedStyleKeepsYour" xml:space="preserve">
-    <value>The judgement of taste
-A named style keeps your book consistent.</value>
-  </data>
   <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
     <value>The original is read only; it has no editable draft history.</value>
   </data>
@@ -3259,9 +3180,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Unwrap containing source inline element</value>
-  </data>
-  <data name="UpdateEveryParagraphUsingThisStyleExportUsesA" xml:space="preserve">
-    <value>Update every paragraph using this style. Export uses a reusable CSS class.</value>
   </data>
   <data name="UpdatingDesignPreview" xml:space="preserve">
     <value>Updating Design preview…</value>
@@ -3560,21 +3478,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
-  <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
-    <value>Inline formatting updated in the shared draft. Undo is available; apply to commit.</value>
-  </data>
-  <data name="LeftIndent" xml:space="preserve">
-    <value>Left indent</value>
-  </data>
-  <data name="RightIndent" xml:space="preserve">
-    <value>Right indent</value>
-  </data>
-  <data name="MixedFormattingValues" xml:space="preserve">
-    <value>Mixed</value>
-  </data>
-  <data name="SelectedParagraphsSummary" xml:space="preserve">
-    <value>{0} · {1} paragraphs selected</value>
-  </data>
   <data name="ParagraphFormattingValuesHelp" xml:space="preserve">
     <value>Computed author CSS for the selection, before reading font and zoom overrides. Mixed means the selected paragraphs have different values.</value>
   </data>
@@ -3809,15 +3712,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PasteAddedToDraft" xml:space="preserve">
     <value>Clipboard content added to the Revision draft.</value>
   </data>
-  <data name="InlineFormattingCopied" xml:space="preserve">
-    <value>Inline formatting copied. Select target text and choose Apply copied inline formatting.</value>
-  </data>
-  <data name="InlineFormattingCleared" xml:space="preserve">
-    <value>Direct inline formatting cleared in the active draft.</value>
-  </data>
-  <data name="CopiedFormattingApplied" xml:space="preserve">
-    <value>Copied inline formatting applied to the selected draft text.</value>
-  </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
   </data>
@@ -3901,92 +3795,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>The image cannot be decoded.</value>
   </data>
-  <data name="TypographyScope" xml:space="preserve">
-    <value>Correction scope</value>
-  </data>
-  <data name="TypographyLanguage" xml:space="preserve">
-    <value>Language tag</value>
-  </data>
-  <data name="QuotesFromLanguage" xml:space="preserve">
-    <value>Use the language convention</value>
-  </data>
-  <data name="EnglishQuotes" xml:space="preserve">
-    <value>English curly quotes</value>
-  </data>
-  <data name="LowHighQuotes" xml:space="preserve">
-    <value>Low/high quotes</value>
-  </data>
-  <data name="GuillemetQuotes" xml:space="preserve">
-    <value>Guillemets</value>
-  </data>
-  <data name="QuoteConvention" xml:space="preserve">
-    <value>Quote convention</value>
-  </data>
-  <data name="NonbreakingWords" xml:space="preserve">
-    <value>Words to bind, separated by commas</value>
-  </data>
-  <data name="OcrSubstitutions" xml:space="preserve">
-    <value>Literal OCR substitutions</value>
-  </data>
-  <data name="ReplaceStraightQuotes" xml:space="preserve">
-    <value>Replace straight quotes</value>
-  </data>
-  <data name="BindNonbreakingWords" xml:space="preserve">
-    <value>Bind configured words to the next word with a nonbreaking space</value>
-  </data>
-  <data name="NormalizeDiacritics" xml:space="preserve">
-    <value>Normalize decomposed diacritics (NFC)</value>
-  </data>
-  <data name="RemoveSoftHyphens" xml:space="preserve">
-    <value>Remove discretionary soft hyphens</value>
-  </data>
-  <data name="TypographyPreview" xml:space="preserve">
-    <value>Correction preview</value>
-  </data>
-  <data name="ApplyTypographyCorrections" xml:space="preserve">
-    <value>Apply reviewed corrections</value>
-  </data>
-  <data name="PreviewTypographyCorrections" xml:space="preserve">
-    <value>Preview corrections</value>
-  </data>
-  <data name="TypographyCorrectionsHelp" xml:space="preserve">
-    <value>Changes run only after Preview and Apply. Choose a language for quotes, word binding and OCR rules; other tagged languages stay intact. Unlabeled text uses the chosen language. English, Serbian, German and French have default quote conventions. Code, references and markup are protected.</value>
-  </data>
-  <data name="OcrSubstitutionHelp" xml:space="preserve">
-    <value>Optional literal substitutions, one per line: old =&gt; new. Rules run in order and match case exactly. Diacritic normalization never guesses missing accents.</value>
-  </data>
-  <data name="TypographyPreviewRequired" xml:space="preserve">
-    <value>Preview the current settings before applying.</value>
-  </data>
-  <data name="PreparingTypographyPreview" xml:space="preserve">
-    <value>Preparing correction preview…</value>
-  </data>
-  <data name="TypographyChangeRow" xml:space="preserve">
-    <value>{0} → {1} · {2}</value>
-  </data>
-  <data name="TypographyPreviewCount" xml:space="preserve">
-    <value>Proposed corrections: {0}</value>
-  </data>
-  <data name="TypographyPreviewFailed" xml:space="preserve">
-    <value>Unable to preview corrections: {0}</value>
-  </data>
   <data name="NonbreakingSpaceMarker" xml:space="preserve">
     <value>[nonbreaking space]</value>
-  </data>
-  <data name="SoftHyphenMarker" xml:space="preserve">
-    <value>[soft hyphen]</value>
   </data>
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
   </data>
-  <data name="TypographyPreviewDoesNotMatchDraft" xml:space="preserve">
-    <value>The correction preview does not match the current source draft.</value>
-  </data>
   <data name="TypographyApplied" xml:space="preserve">
     <value>Applied corrections to the Revision draft: {0}.</value>
-  </data>
-  <data name="SelectedText" xml:space="preserve">
-    <value>Selected text</value>
   </data>
   <data name="TypographyGroup" xml:space="preserve">
     <value>Typography</value>
@@ -4626,41 +4442,14 @@ Revision: {1}</value>
   <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
     <value>The previewed hunks are already reviewed. No new Undo step was added.</value>
   </data>
-  <data name="BookFontChoice" xml:space="preserve">
-    <value>{0} — in this book</value>
-  </data>
-  <data name="GenericFontChoice" xml:space="preserve">
-    <value>{0} — generic CSS family</value>
-  </data>
-  <data name="MissingFontChoice" xml:space="preserve">
-    <value>{0} — not installed</value>
-  </data>
-  <data name="CharacterFormattingApplied" xml:space="preserve">
-    <value>Applied the font to the selected text in the revision.</value>
-  </data>
-  <data name="CharacterFormattingCouldNotBeApplied" xml:space="preserve">
-    <value>The font could not be applied: {0}</value>
-  </data>
   <data name="InterfaceLanguageApplied" xml:space="preserve">
     <value>Interface language: {0} · the open workspace now uses it · the book language is unchanged</value>
-  </data>
-  <data name="ParagraphAlignmentApplied" xml:space="preserve">
-    <value>Aligned the selected paragraphs with a reusable CSS class · Undo restores them</value>
-  </data>
-  <data name="ParagraphTagChanged" xml:space="preserve">
-    <value>Changed the tag of the selected paragraphs · Undo restores it</value>
   </data>
   <data name="ChangeParagraphTag" xml:space="preserve">
     <value>Change tag</value>
   </data>
-  <data name="ChangeLanguage" xml:space="preserve">
-    <value>Change…</value>
-  </data>
   <data name="SelectedTextFont" xml:space="preserve">
     <value>Text font</value>
-  </data>
-  <data name="ParagraphChangeCouldNotBeApplied" xml:space="preserve">
-    <value>The paragraph change could not be applied: {0}</value>
   </data>
   <data name="CancelRunningWork" xml:space="preserve">
     <value>Cancel the running operations</value>
@@ -4692,41 +4481,11 @@ Revision: {1}</value>
   <data name="DirectParagraphFormatting" xml:space="preserve">
     <value>Paragraph formatting</value>
   </data>
-  <data name="DirectParagraphFormattingHelp" xml:space="preserve">
-    <value>{0} selected paragraphs. Only checked properties change. Unchecked properties and shared named styles keep their existing values. Enter CSS lengths with units where required.</value>
-  </data>
-  <data name="ApplyParagraphProperty" xml:space="preserve">
-    <value>Apply property: {0}</value>
-  </data>
-  <data name="ApplyToSelectedParagraphs" xml:space="preserve">
-    <value>Apply to selected paragraphs</value>
-  </data>
-  <data name="DirectParagraphTargetChanged" xml:space="preserve">
-    <value>The paragraph selection or its source changed while the dialog was open. Open paragraph formatting again for the current selection.</value>
-  </data>
-  <data name="DirectParagraphFormattingApplied" xml:space="preserve">
-    <value>Direct formatting applied to the selected paragraphs.</value>
-  </data>
   <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
     <value>Allow verified generated style classes</value>
   </data>
   <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
     <value>Allow classes from unchanged BookProof-generated named and direct-formatting stylesheets. Their declarations must use the CSS properties allowed by this profile. A class prefix alone does not grant approval.</value>
-  </data>
-  <data name="UpdateStyleToMatchSelection" xml:space="preserve">
-    <value>Update {0} to Match Selection</value>
-  </data>
-  <data name="StyleUpdateHelp" xml:space="preserve">
-    <value>Update the shared style {0} ({1}) from {2} selected paragraphs. It is used by {3} elements across the book. Only checked local properties are promoted; mixed fields require an explicit value. Independent local overrides remain. Cancel leaves the book unchanged.</value>
-  </data>
-  <data name="UpdateNamedStyle" xml:space="preserve">
-    <value>Update named style</value>
-  </data>
-  <data name="MixedStylePropertyValues" xml:space="preserve">
-    <value>{0} — mixed: {1}</value>
-  </data>
-  <data name="NamedStyleUpdatedFromSelection" xml:space="preserve">
-    <value>Updated {0} from the selection. Independent local formatting is retained. Undo is available.</value>
   </data>
   <data name="CommandFailedMessage" xml:space="preserve">
     <value>Could not complete {0}: {1}</value>
@@ -4743,53 +4502,11 @@ Revision: {1}</value>
   <data name="SettingsChoice" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="ColorBlack" xml:space="preserve">
-    <value>Black</value>
-  </data>
-  <data name="ColorDarkRed" xml:space="preserve">
-    <value>Dark red</value>
-  </data>
-  <data name="ColorDarkBlue" xml:space="preserve">
-    <value>Dark blue</value>
-  </data>
-  <data name="ColorDarkGreen" xml:space="preserve">
-    <value>Dark green</value>
-  </data>
-  <data name="ColorGray" xml:space="preserve">
-    <value>Gray</value>
-  </data>
-  <data name="HighlightYellow" xml:space="preserve">
-    <value>Yellow</value>
-  </data>
-  <data name="HighlightGreen" xml:space="preserve">
-    <value>Green</value>
-  </data>
-  <data name="HighlightBlue" xml:space="preserve">
-    <value>Blue</value>
-  </data>
-  <data name="HighlightPink" xml:space="preserve">
-    <value>Pink</value>
-  </data>
-  <data name="HighlightNone" xml:space="preserve">
-    <value>No highlight</value>
-  </data>
-  <data name="LineSpacingSingle" xml:space="preserve">
-    <value>Single</value>
-  </data>
-  <data name="LineSpacingDouble" xml:space="preserve">
-    <value>Double</value>
-  </data>
   <data name="AlignRight" xml:space="preserve">
     <value>Align right</value>
   </data>
-  <data name="Heading" xml:space="preserve">
-    <value>Heading</value>
-  </data>
   <data name="HeadingLevel" xml:space="preserve">
     <value>Heading {0}</value>
-  </data>
-  <data name="LineSpacingApplied" xml:space="preserve">
-    <value>Changed the line spacing of the selected paragraphs · Undo restores it</value>
   </data>
   <data name="SelectTextToCopyOrCut" xml:space="preserve">
     <value>Select text in Code or Design to copy or cut it.</value>
@@ -4803,29 +4520,11 @@ Revision: {1}</value>
   <data name="SelectionCopied" xml:space="preserve">
     <value>Copied the selected text to the clipboard.</value>
   </data>
-  <data name="ManageStyles" xml:space="preserve">
-    <value>Manage styles</value>
-  </data>
   <data name="DuplicateStyle" xml:space="preserve">
     <value>Duplicate</value>
   </data>
-  <data name="ModifyNamedStyleAction" xml:space="preserve">
-    <value>Modify {0}…</value>
-  </data>
-  <data name="DuplicateNamedStyleAction" xml:space="preserve">
-    <value>Duplicate {0}…</value>
-  </data>
-  <data name="DeleteNamedStyleAction" xml:space="preserve">
-    <value>Delete {0}</value>
-  </data>
   <data name="NamedStyleCopy" xml:space="preserve">
     <value>Copy of {0}</value>
-  </data>
-  <data name="BookStyleTargetChanged" xml:space="preserve">
-    <value>The book or its drafts changed while the style dialog was open. Reopen the dialog to review the current styles.</value>
-  </data>
-  <data name="NamedStyleDeleted" xml:space="preserve">
-    <value>The unused named style was deleted. Undo is available.</value>
   </data>
   <data name="NewBookTheme" xml:space="preserve">
     <value>Saved book theme</value>
@@ -4947,56 +4646,8 @@ Revision: {1}</value>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Current XHTML</value>
   </data>
-  <data name="OptimizationEntireEpub" xml:space="preserve">
-    <value>Entire EPUB</value>
-  </data>
-  <data name="OptimizationConservative" xml:space="preserve">
-    <value>Conservative cleanup</value>
-  </data>
-  <data name="OptimizationConsolidate" xml:space="preserve">
-    <value>Consolidate generated formatting</value>
-  </data>
-  <data name="OptimizationRefactor" xml:space="preserve">
-    <value>Refactor suggestions</value>
-  </data>
-  <data name="OptimizationMode" xml:space="preserve">
-    <value>Optimization mode</value>
-  </data>
-  <data name="OptimizationExplanation" xml:space="preserve">
-    <value>Preview generated style cleanup in the chosen scope. Author styles, semantics and text are preserved. Uncertain cases are skipped. Refactor mode proposes named styles and always asks for approval.</value>
-  </data>
-  <data name="OptimizationStyleName" xml:space="preserve">
-    <value>Name for the approved style</value>
-  </data>
   <data name="OptimizationAffectedFiles" xml:space="preserve">
     <value>Affected files</value>
-  </data>
-  <data name="OptimizationBefore" xml:space="preserve">
-    <value>Before</value>
-  </data>
-  <data name="OptimizationAfter" xml:space="preserve">
-    <value>After</value>
-  </data>
-  <data name="OptimizationSummary" xml:space="preserve">
-    <value>Properties removed: {0} · Spans removed: {1} · Spans merged: {2} · Unused rules removed: {3} · Consolidated patterns: {4} · Skipped: {5}</value>
-  </data>
-  <data name="OptimizationRefactorApproval" xml:space="preserve">
-    <value>Select a repeated paragraph pattern and approve its new style name. The preview shows its shared CSS and exact XHTML changes. Imported CSS stays intact. Applying creates one reversible transaction.</value>
-  </data>
-  <data name="OptimizationPreviewExplanation" xml:space="preserve">
-    <value>Review the exact proposed source changes. Cancel keeps the revision unchanged. Apply commits atomically; Undo restores the preceding revision.</value>
-  </data>
-  <data name="OptimizationPreparing" xml:space="preserve">
-    <value>Preparing style optimization preview…</value>
-  </data>
-  <data name="OptimizationApplied" xml:space="preserve">
-    <value>Style optimization applied to {0} files. Undo is available.</value>
-  </data>
-  <data name="OptimizationScope" xml:space="preserve">
-    <value>Scope</value>
-  </data>
-  <data name="ApplyOptimization" xml:space="preserve">
-    <value>Apply optimization</value>
   </data>
   <data name="ChangeAspectFootnote" xml:space="preserve">
     <value>Footnotes</value>
@@ -5099,12 +4750,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Format painter</value>
-  </data>
-  <data name="RibbonDefault" xml:space="preserve">
-    <value>Default</value>
-  </data>
-  <data name="RibbonRed" xml:space="preserve">
-    <value>Red</value>
   </data>
   <data name="RibbonCustom" xml:space="preserve">
     <value>Custom</value>
@@ -5802,24 +5447,6 @@ Revision: {1}</value>
   <data name="RibbonNavigation" xml:space="preserve">
     <value>Navigation</value>
   </data>
-  <data name="RibbonCreateStyleFromSelection" xml:space="preserve">
-    <value>Create style from selection</value>
-  </data>
-  <data name="RibbonMergeSimilarStyles" xml:space="preserve">
-    <value>Merge similar styles</value>
-  </data>
-  <data name="RibbonReplaceStyle" xml:space="preserve">
-    <value>Replace style</value>
-  </data>
-  <data name="RibbonRemoveUnusedStyles" xml:space="preserve">
-    <value>Remove unused styles</value>
-  </data>
-  <data name="RibbonImportStyleLibrary" xml:space="preserve">
-    <value>Import style library</value>
-  </data>
-  <data name="RibbonExportStyleLibrary" xml:space="preserve">
-    <value>Export style library</value>
-  </data>
   <data name="RibbonApplyBookColors" xml:space="preserve">
     <value>Apply book colors</value>
   </data>
@@ -5940,12 +5567,6 @@ Revision: {1}</value>
   <data name="GalleryNoteSample" xml:space="preserve">
     <value>1. Footnote</value>
   </data>
-  <data name="BookPaletteOcean" xml:space="preserve">
-    <value>Ocean</value>
-  </data>
-  <data name="BookPaletteForest" xml:space="preserve">
-    <value>Forest</value>
-  </data>
   <data name="ColorCssValue" xml:space="preserve">
     <value>CSS color (#RRGGBB)</value>
   </data>
@@ -5970,12 +5591,6 @@ Revision: {1}</value>
   <data name="ReadingMargins" xml:space="preserve">
     <value>Reading margins</value>
   </data>
-  <data name="RibbonMoreThemes" xml:space="preserve">
-    <value>More book designs</value>
-  </data>
-  <data name="RibbonMoreStyles" xml:space="preserve">
-    <value>More styles</value>
-  </data>
   <data name="RibbonNextGalleryItems" xml:space="preserve">
     <value>Next gallery items</value>
   </data>
@@ -5990,24 +5605,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonReadingStyle" xml:space="preserve">
     <value>Reading style</value>
-  </data>
-  <data name="BookPaletteOffice" xml:space="preserve">
-    <value>Office</value>
-  </data>
-  <data name="BookPaletteClassicInk" xml:space="preserve">
-    <value>Classic ink</value>
-  </data>
-  <data name="BookPaletteSlate" xml:space="preserve">
-    <value>Slate</value>
-  </data>
-  <data name="BookPaletteBurgundy" xml:space="preserve">
-    <value>Burgundy</value>
-  </data>
-  <data name="BookPaletteMonochrome" xml:space="preserve">
-    <value>Monochrome</value>
-  </data>
-  <data name="BookPaletteSandstone" xml:space="preserve">
-    <value>Sandstone</value>
   </data>
   <data name="BookColorPaper" xml:space="preserve">
     <value>Page background</value>
@@ -6038,9 +5635,6 @@ Revision: {1}</value>
   </data>
   <data name="Ribbon" xml:space="preserve">
     <value>Ribbon</value>
-  </data>
-  <data name="RenameNamedStyleAction" xml:space="preserve">
-    <value>Rename {0}</value>
   </data>
   <data name="BookDesignBefore" xml:space="preserve">
     <value>Space before</value>
@@ -6087,71 +5681,17 @@ Revision: {1}</value>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Marks the text that differs between the compared books. Turning the marks off keeps the comparison, its filters and the selected change; the marks never enter the book.</value>
   </data>
-  <data name="StyleParagraphCount" xml:space="preserve">
-    <value>{0} ¶</value>
-  </data>
-  <data name="StyleUsageDescription" xml:space="preserve">
-    <value>{0} is used by {1} paragraphs</value>
-  </data>
   <data name="RemoveSelectedImageConfirmation" xml:space="preserve">
     <value>Remove the selected image from this document? The image file will remain in the book.</value>
   </data>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Selected image removed</value>
   </data>
-  <data name="StyleUsageRow" xml:space="preserve">
-    <value>{0} — {1} uses</value>
-  </data>
-  <data name="StyleUseRow" xml:space="preserve">
-    <value>{0} · paragraph {1} · &lt;{2}&gt; {3}</value>
-  </data>
   <data name="StyleUsageLocations" xml:space="preserve">
     <value>Uses of the selected style</value>
   </data>
-  <data name="StyleUsageNone" xml:space="preserve">
-    <value>This style is not used in the book.</value>
-  </data>
   <data name="StyleUsageGoTo" xml:space="preserve">
     <value>Go to</value>
-  </data>
-  <data name="StyleUsageHelp" xml:space="preserve">
-    <value>Counts every element of the committed book that carries each style's class, including inline uses and elements with several classes. A paragraph without a style class uses its tag's default style.</value>
-  </data>
-  <data name="StyleUsageContextChanged" xml:space="preserve">
-    <value>The book changed while style usage was open; open Style usage again.</value>
-  </data>
-  <data name="StyleUseOpened" xml:space="preserve">
-    <value>Opened the style use in {0}, paragraph {1}.</value>
-  </data>
-  <data name="UnusedStyleRow" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="RemoveUnusedStylesAction" xml:space="preserve">
-    <value>Remove</value>
-  </data>
-  <data name="UnusedStylesHelp" xml:space="preserve">
-    <value>These user styles are not referenced by any XHTML, inline SVG or embedded stylesheet of the book. Only the checked styles are removed, in one step that Undo reverts.</value>
-  </data>
-  <data name="UnusedStylesUncertain" xml:space="preserve">
-    <value>References in {0} could not be read and may still use these styles. They are kept unless you check them.</value>
-  </data>
-  <data name="NoUnusedStyles" xml:space="preserve">
-    <value>The book has no unused user styles.</value>
-  </data>
-  <data name="UnusedStylesRemoved" xml:space="preserve">
-    <value>Removed {0} unused styles; Undo restores them.</value>
-  </data>
-  <data name="StyleInstancesTitle" xml:space="preserve">
-    <value>Instances of {0}</value>
-  </data>
-  <data name="RenameStyleAction" xml:space="preserve">
-    <value>Rename</value>
-  </data>
-  <data name="RenameStyleHelp" xml:space="preserve">
-    <value>The new name only changes how BookProof shows the style. Its selector {0} and every reference to it in the book stay unchanged.</value>
-  </data>
-  <data name="StyleRenamed" xml:space="preserve">
-    <value>Renamed the style to {0}; its selector {1} is unchanged.</value>
   </data>
   <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
     <value>Delete the selected table, including its rows and caption?</value>
@@ -6165,107 +5705,14 @@ Revision: {1}</value>
   <data name="ValidationHtmlReportExported" xml:space="preserve">
     <value>Validation report exported as HTML</value>
   </data>
-  <data name="StyleFromSelectionHelp" xml:space="preserve">
-    <value>The new style {0} starts from {1}. Check the local properties it should define; the selected paragraphs and the other styles stay unchanged.</value>
-  </data>
-  <data name="CreateStyleAction" xml:space="preserve">
-    <value>Create style</value>
-  </data>
-  <data name="StyleSeedOverrides" xml:space="preserve">
-    <value>{0} (the current style uses {1})</value>
-  </data>
-  <data name="StyleFromSelectionName" xml:space="preserve">
-    <value>{0} variant</value>
-  </data>
-  <data name="StyleCreatedFromSelection" xml:space="preserve">
-    <value>Created the style {0} with selector {1}; apply it from the gallery.</value>
-  </data>
   <data name="ExportValidationTextReport" xml:space="preserve">
     <value>Export text validation report</value>
   </data>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
   </data>
-  <data name="EnDashChoice" xml:space="preserve">
-    <value>En dash (–)</value>
-  </data>
-  <data name="EmDashChoice" xml:space="preserve">
-    <value>Em dash (—)</value>
-  </data>
-  <data name="CharacterInserted" xml:space="preserve">
-    <value>Character inserted</value>
-  </data>
-  <data name="UnicodeSearch" xml:space="preserve">
-    <value>Search symbols</value>
-  </data>
-  <data name="UnicodeCodePoint" xml:space="preserve">
-    <value>Unicode code point</value>
-  </data>
-  <data name="InvalidUnicodeCodePoint" xml:space="preserve">
-    <value>Enter a Unicode code point that XHTML can store.</value>
-  </data>
-  <data name="UnicodeSection" xml:space="preserve">
-    <value>Section sign</value>
-  </data>
-  <data name="UnicodePilcrow" xml:space="preserve">
-    <value>Paragraph mark</value>
-  </data>
-  <data name="UnicodeCopyright" xml:space="preserve">
-    <value>Copyright sign</value>
-  </data>
-  <data name="UnicodeTrademark" xml:space="preserve">
-    <value>Trademark sign</value>
-  </data>
-  <data name="UnicodeEllipsis" xml:space="preserve">
-    <value>Ellipsis</value>
-  </data>
-  <data name="UnicodeOmega" xml:space="preserve">
-    <value>Greek capital omega</value>
-  </data>
-  <data name="UnicodeRightArrow" xml:space="preserve">
-    <value>Right arrow</value>
-  </data>
-  <data name="UnicodeBullet" xml:space="preserve">
-    <value>Bullet</value>
-  </data>
   <data name="TypographyProposedCount" xml:space="preserve">
     <value>{0} proposed changes</value>
-  </data>
-  <data name="NormalizationCompose" xml:space="preserve">
-    <value>NFC · Compose characters</value>
-  </data>
-  <data name="NormalizationDecompose" xml:space="preserve">
-    <value>NFD · Decompose characters</value>
-  </data>
-  <data name="StyleReplacementSource" xml:space="preserve">
-    <value>Replace style</value>
-  </data>
-  <data name="StyleReplacementTarget" xml:space="preserve">
-    <value>With style</value>
-  </data>
-  <data name="StyleReplacementDocument" xml:space="preserve">
-    <value>Current document ({0})</value>
-  </data>
-  <data name="StyleReplacementMatches" xml:space="preserve">
-    <value>Matched elements</value>
-  </data>
-  <data name="StyleReplacementAction" xml:space="preserve">
-    <value>Replace</value>
-  </data>
-  <data name="StyleReplacementRow" xml:space="preserve">
-    <value>{0} · paragraph {1} · &lt;{2}&gt; {3}</value>
-  </data>
-  <data name="StyleReplacementSkippedRow" xml:space="preserve">
-    <value>Kept: {0} · paragraph {1} · &lt;{2}&gt; {3} (the replacement style needs another tag)</value>
-  </data>
-  <data name="StyleReplacementSummary" xml:space="preserve">
-    <value>{0} references will be replaced; {1} are kept.</value>
-  </data>
-  <data name="StyleReplacementHelp" xml:space="preserve">
-    <value>Only the chosen style's class changes on each matched element. Other classes, inline styles and local overrides stay, and the replacement is one Undo step.</value>
-  </data>
-  <data name="StyleReplaced" xml:space="preserve">
-    <value>Replaced {0} references of {1} with {2}; Undo restores them.</value>
   </data>
   <data name="ChooseTextOccurrences" xml:space="preserve">
     <value>Choose replacements to apply</value>
@@ -6276,68 +5723,14 @@ Revision: {1}</value>
   <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
     <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
   </data>
-  <data name="StyleMergeSurvivor" xml:space="preserve">
-    <value>Surviving style</value>
-  </data>
-  <data name="StyleMergeMembers" xml:space="preserve">
-    <value>Styles to merge into it</value>
-  </data>
-  <data name="StyleMergeAction" xml:space="preserve">
-    <value>Merge</value>
-  </data>
-  <data name="StyleMergeSummary" xml:space="preserve">
-    <value>{0} references move to the surviving style; {1} definitions leave the catalog.</value>
-  </data>
-  <data name="StyleMergeHelp" xml:space="preserve">
-    <value>Styles that define the same tag with the same properties start checked. Headings, quotations and other roles stay separate unless you check them.</value>
-  </data>
-  <data name="StylesMerged" xml:space="preserve">
-    <value>Merged {0} styles into {1}; {2} references moved, and Undo restores them.</value>
-  </data>
-  <data name="StyleLibraryExportAction" xml:space="preserve">
-    <value>Export</value>
-  </data>
-  <data name="StyleLibraryExportHelp" xml:space="preserve">
-    <value>Checked definitions are written with their selectors, units and CSS values to a versioned library that other books can import. The book does not change.</value>
-  </data>
-  <data name="StyleLibraryExported" xml:space="preserve">
-    <value>Exported {0} style definitions to {1}.</value>
-  </data>
   <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
     <value>The style library was not written; the destination and the book are unchanged.</value>
   </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Wait for the style library export to finish.</value>
   </data>
-  <data name="StyleImportAction" xml:space="preserve">
-    <value>Import</value>
-  </data>
-  <data name="StyleImportHelp" xml:space="preserve">
-    <value>Each definition is validated before anything changes. Colliding definitions start as copies with a new class, so existing styles stay; Replace keeps the existing class and its references. The import is one Undo step.</value>
-  </data>
-  <data name="StyleImportAdd" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="StyleImportReplace" xml:space="preserve">
-    <value>Replace the existing definition</value>
-  </data>
-  <data name="StyleImportCopy" xml:space="preserve">
-    <value>Add as a copy</value>
-  </data>
-  <data name="StyleImportSkip" xml:space="preserve">
-    <value>Skip</value>
-  </data>
-  <data name="StyleImportCollision" xml:space="preserve">
-    <value>{0} — collides with {1}</value>
-  </data>
-  <data name="StylesImported" xml:space="preserve">
-    <value>Imported {0} style definitions from {1}; Undo removes them.</value>
-  </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
-  </data>
-  <data name="PageBreakInserted" xml:space="preserve">
-    <value>The selected paragraphs now start a new page in paginated readers; Undo removes the break.</value>
   </data>
   <data name="AnchorId" xml:space="preserve">
     <value>Anchor ID</value>
@@ -6465,12 +5858,6 @@ Revision: {1}</value>
   <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
     <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
   </data>
-  <data name="NormalizeWhitespaceKeepNonbreaking" xml:space="preserve">
-    <value>Keep nonbreaking spaces</value>
-  </data>
-  <data name="NormalizeWhitespaceIncludeNonbreaking" xml:space="preserve">
-    <value>Include nonbreaking spaces</value>
-  </data>
   <data name="LanguageInventoryCount" xml:space="preserve">
     <value>{0} · {1} text ranges</value>
   </data>
@@ -6524,12 +5911,6 @@ Revision: {1}</value>
   </data>
   <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
     <value>Review each suggestion in context before editing unfamiliar names or terms.</value>
-  </data>
-  <data name="JoinOcrLineWraps" xml:space="preserve">
-    <value>Join likely OCR line wraps</value>
-  </data>
-  <data name="RemoveDiscretionaryHyphens" xml:space="preserve">
-    <value>Remove discretionary hyphens</value>
   </data>
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Image alignment applied.</value>
@@ -6644,18 +6025,6 @@ Revision: {1}</value>
   </data>
   <data name="ManifestChanged" xml:space="preserve">
     <value>Manifest updated: {0} items changed.</value>
-  </data>
-  <data name="RenameBookDesignTitle" xml:space="preserve">
-    <value>Rename design “{0}”</value>
-  </data>
-  <data name="BookDesignName" xml:space="preserve">
-    <value>Design name</value>
-  </data>
-  <data name="RenameBookDesignAction" xml:space="preserve">
-    <value>Rename design</value>
-  </data>
-  <data name="RenameBookDesignHelp" xml:space="preserve">
-    <value>The design keeps its identity, styles and applied state; the book's color palette is not changed.</value>
   </data>
   <data name="BookDesignRenamed" xml:space="preserve">
     <value>Design renamed to {0}.</value>
@@ -7197,72 +6566,6 @@ Suggestion: {4}</value>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Start comparison</value>
   </data>
-  <data name="CharacterChoice" xml:space="preserve">
-    <value>{0}   {1} ({2})</value>
-  </data>
-  <data name="InvisibleCharacter" xml:space="preserve">
-    <value>[invisible]</value>
-  </data>
-  <data name="DashHyphenMinus" xml:space="preserve">
-    <value>Hyphen-minus</value>
-  </data>
-  <data name="DashHyphen" xml:space="preserve">
-    <value>Hyphen</value>
-  </data>
-  <data name="DashNonbreakingHyphen" xml:space="preserve">
-    <value>Non-breaking hyphen</value>
-  </data>
-  <data name="DashFigure" xml:space="preserve">
-    <value>Figure dash</value>
-  </data>
-  <data name="DashEn" xml:space="preserve">
-    <value>En dash</value>
-  </data>
-  <data name="DashEm" xml:space="preserve">
-    <value>Em dash</value>
-  </data>
-  <data name="DashHorizontalBar" xml:space="preserve">
-    <value>Horizontal bar</value>
-  </data>
-  <data name="DashMinus" xml:space="preserve">
-    <value>Minus sign</value>
-  </data>
-  <data name="DashSoftHyphen" xml:space="preserve">
-    <value>Soft hyphen</value>
-  </data>
-  <data name="QuotationChoice" xml:space="preserve">
-    <value>{0} … {1}   {2}</value>
-  </data>
-  <data name="QuoteEnglishDouble" xml:space="preserve">
-    <value>English double</value>
-  </data>
-  <data name="QuoteEnglishSingle" xml:space="preserve">
-    <value>English single</value>
-  </data>
-  <data name="QuoteLowHighSerbian" xml:space="preserve">
-    <value>Low-high (Serbian, German)</value>
-  </data>
-  <data name="QuoteLowHighCentral" xml:space="preserve">
-    <value>Low-high (Central European)</value>
-  </data>
-  <data name="QuoteGuillemets" xml:space="preserve">
-    <value>Guillemets</value>
-  </data>
-  <data name="QuoteReversedGuillemets" xml:space="preserve">
-    <value>Reversed guillemets</value>
-  </data>
-  <data name="QuoteSingleGuillemets" xml:space="preserve">
-    <value>Single guillemets</value>
-  </data>
-  <data name="QuoteStraightDouble" xml:space="preserve">
-    <value>Straight double</value>
-  </data>
-  <data name="QuoteStraightSingle" xml:space="preserve">
-    <value>Straight single</value>
-  </data>
-  <data name="QuotationMarksInserted" xml:space="preserve">
-    <value>Quotation marks inserted.</value>
-  </data>
   <data name="RibbonPreviousNote" xml:space="preserve">
     <value>Previous note</value>
   </data>
@@ -7332,36 +6635,6 @@ Suggestion: {4}</value>
   <data name="IndexGenerated" xml:space="preserve">
     <value>Index regenerated: {0} entries in {1}.</value>
   </data>
-  <data name="CollapseGallery" xml:space="preserve">
-    <value>Collapse gallery</value>
-  </data>
-  <data name="GalleryHoverHint" xml:space="preserve">
-    <value>Hover to preview · Click to apply</value>
-  </data>
-  <data name="ParagraphStyles" xml:space="preserve">
-    <value>Paragraph styles</value>
-  </data>
-  <data name="CharacterStyles" xml:space="preserve">
-    <value>Character styles</value>
-  </data>
-  <data name="CreateAStyle" xml:space="preserve">
-    <value>Create a style</value>
-  </data>
-  <data name="RibbonBookDesign" xml:space="preserve">
-    <value>Book design</value>
-  </data>
-  <data name="RibbonBookDesigns" xml:space="preserve">
-    <value>Book designs</value>
-  </data>
-  <data name="CreateBookDesign" xml:space="preserve">
-    <value>Create book design</value>
-  </data>
-  <data name="BrowseForThemes" xml:space="preserve">
-    <value>Browse for themes…</value>
-  </data>
-  <data name="SaveDesignAsTheme" xml:space="preserve">
-    <value>Save current design as theme…</value>
-  </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Workspace layouts</value>
   </data>
@@ -7430,9 +6703,6 @@ Suggestion: {4}</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Book contents</value>
-  </data>
-  <data name="CreateStyleFromSelection" xml:space="preserve">
-    <value>Create a style from the selection</value>
   </data>
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Choose an original book or PDF to compare the revision with</value>
@@ -7566,27 +6836,6 @@ Suggestion: {4}</value>
   <data name="ImportBibliographicLibrary" xml:space="preserve">
     <value>Import bibliographic library</value>
   </data>
-  <data name="StyleNotUsedYet" xml:space="preserve">
-    <value>Not used in this book yet.</value>
-  </data>
-  <data name="StyleUsedByElements" xml:space="preserve">
-    <value>Used by {0} elements in this book; saving changes all of them.</value>
-  </data>
-  <data name="ChooseFontFamily" xml:space="preserve">
-    <value>Choose a font family</value>
-  </data>
-  <data name="IncreaseValue" xml:space="preserve">
-    <value>Increase {0}</value>
-  </data>
-  <data name="DecreaseValue" xml:space="preserve">
-    <value>Decrease {0}</value>
-  </data>
-  <data name="ChooseColorFor" xml:space="preserve">
-    <value>Choose a color: {0}</value>
-  </data>
-  <data name="StyleDeclaredAndInherited" xml:space="preserve">
-    <value>{0} properties declared by this style. Inherited from the book: {1}.</value>
-  </data>
   <data name="DesignRoles" xml:space="preserve">
     <value>Parts of the design</value>
   </data>
@@ -7601,15 +6850,6 @@ Suggestion: {4}</value>
   </data>
   <data name="DesignInheritedValue" xml:space="preserve">
     <value>Body text: {0}</value>
-  </data>
-  <data name="PropertySourceInherited" xml:space="preserve">
-    <value>Inherited from {0}: {1}</value>
-  </data>
-  <data name="PropertySourceLocal" xml:space="preserve">
-    <value>Set on this element itself (style attribute): {0}. It overrides the element's styles.</value>
-  </data>
-  <data name="PropertySourceRule" xml:space="preserve">
-    <value>Set by {0} in {1}, line {2}: {3}</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Edit</value>
@@ -10319,66 +9559,6 @@ Suggestion: {4}</value>
   </data>
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Class inventory</value>
-  </data>
-  <data name="StyleInventoryTitle" xml:space="preserve">
-    <value>Classes of the book</value>
-  </data>
-  <data name="StyleInventoryHelp" xml:space="preserve">
-    <value>Every class of the book: the rules that define it and where they stand, how often it is used, and what it does at its first use. Nothing is changed here.</value>
-  </data>
-  <data name="StyleInventoryClasses" xml:space="preserve">
-    <value>Classes</value>
-  </data>
-  <data name="StyleInventoryRules" xml:space="preserve">
-    <value>Rules that name the class</value>
-  </data>
-  <data name="StyleInventoryEffect" xml:space="preserve">
-    <value>Effect at the first use</value>
-  </data>
-  <data name="StyleInventoryRow" xml:space="preserve">
-    <value>{0} · .{1} · uses: {2} · documents: {3}</value>
-  </data>
-  <data name="StyleOriginNamed" xml:space="preserve">
-    <value>Named style</value>
-  </data>
-  <data name="StyleOriginGenerated" xml:space="preserve">
-    <value>Direct formatting</value>
-  </data>
-  <data name="StyleOriginAuthor" xml:space="preserve">
-    <value>Book CSS</value>
-  </data>
-  <data name="StyleOriginUndefined" xml:space="preserve">
-    <value>Not defined</value>
-  </data>
-  <data name="StyleInventoryRule" xml:space="preserve">
-    <value>{0} · {1}:{2}</value>
-  </data>
-  <data name="StyleInventoryRuleConditional" xml:space="preserve">
-    <value>{0} · {1}:{2} · inside {3}</value>
-  </data>
-  <data name="StyleInventoryProperty" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}:{4}</value>
-  </data>
-  <data name="StyleInventoryEffectAt" xml:space="preserve">
-    <value>Effect at the first use: {0}</value>
-  </data>
-  <data name="StyleInventoryNoRules" xml:space="preserve">
-    <value>No stylesheet of the book defines this class.</value>
-  </data>
-  <data name="StyleInventoryNoUse" xml:space="preserve">
-    <value>No element carries this class, so it has no effect to show.</value>
-  </data>
-  <data name="StyleInventoryEmpty" xml:space="preserve">
-    <value>The book has no classes.</value>
-  </data>
-  <data name="StyleInventoryOpenRule" xml:space="preserve">
-    <value>Open rule</value>
-  </data>
-  <data name="StyleInventoryGoToUse" xml:space="preserve">
-    <value>Go to first use</value>
-  </data>
-  <data name="StyleInventoryOpened" xml:space="preserve">
-    <value>Opened {0} from the class inventory.</value>
   </data>
   <data name="PublicationReadinessCommandTitle" xml:space="preserve">
     <value>Publication readiness</value>

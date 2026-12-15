@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -22,7 +23,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
         CheckBox[] boxes = [ .. styles.Select( style => Register( namePrefix + style.Id,
             new CheckBox
         {
-            Content = UiText.Format( UiText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
+            Content = UiText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
             IsChecked = initiallyChecked( style ),
             Tag = style.Id
         } ) ) ];

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>The styles and scope of a confirmed replacement; a null path means the entire book.</summary>
@@ -14,20 +16,20 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
     internal StyleReplacementDialog( StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
     {
         var styles = catalog.Styles;
-        Title = UiText.RibbonReplaceStyle;
+        Title = FormattingText.RibbonReplaceStyle;
         Classes.Add( StudioClasses.StyleReplacementDialog );
         var options = StyleOptions( catalog );
-        var source = ChoiceField( "StyleReplacementSource", options, styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId ) ?? styles[ 0 ], UiText.StyleReplacementSource );
-        var target = ChoiceField( "StyleReplacementTarget", options, styles.FirstOrDefault( style => style.Id != ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value.Id ) ?? styles[ 0 ], UiText.StyleReplacementTarget );
-        DialogOption<string?>[] scopes = [ new( null, UiText.OptimizationEntireEpub ),
+        var source = ChoiceField( "StyleReplacementSource", options, styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId ) ?? styles[ 0 ], FormattingText.StyleReplacementSource );
+        var target = ChoiceField( "StyleReplacementTarget", options, styles.FirstOrDefault( style => style.Id != ( ( DialogOption<NamedStyle> ) source.SelectedItem! ).Value.Id ) ?? styles[ 0 ], FormattingText.StyleReplacementTarget );
+        DialogOption<string?>[] scopes = [ new( null, FormattingText.OptimizationEntireEpub ),
             .. activePath is null ? [] : new[]
 {
-    new DialogOption<string?>( activePath, UiText.Format( UiText.StyleReplacementDocument, activePath ) )
+    new DialogOption<string?>( activePath, UiText.Format( FormattingText.StyleReplacementDocument, activePath ) )
 } ];
-        var scope = ChoiceField( "StyleReplacementScope", scopes, null, UiText.OptimizationScope );
-        var matches = Register( "StyleReplacementMatches", new ListBox(), UiText.StyleReplacementMatches );
+        var scope = ChoiceField( "StyleReplacementScope", scopes, null, FormattingText.OptimizationScope );
+        var matches = Register( "StyleReplacementMatches", new ListBox(), FormattingText.StyleReplacementMatches );
         var status = Register( "StyleReplacementStatus", WrappedText( "" ) );
-        var replace = PrimaryButton( UiText.StyleReplacementAction, () => _choice );
+        var replace = PrimaryButton( FormattingText.StyleReplacementAction, () => _choice );
         Register( "StyleReplacementReplace", replace );
 
         foreach ( var field in new[] { source, target, scope } )
@@ -36,15 +38,15 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
         }
 
         Refresh();
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleReplacementHelp ) ],
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.StyleReplacementHelp ) ],
             replace,
             new StackPanel
             {
                 Classes = { StudioClasses.DialogForm },
                 Children =
                 {
-                    Text( UiText.StyleReplacementSource ), source, Text( UiText.StyleReplacementTarget ), target,
-                    Text( UiText.OptimizationScope ), scope, matches, status
+                    Text( FormattingText.StyleReplacementSource ), source, Text( FormattingText.StyleReplacementTarget ), target,
+                    Text( FormattingText.OptimizationScope ), scope, matches, status
                 }
             } );
         return;
@@ -58,9 +60,9 @@ internal sealed class StyleReplacementDialog : StyleCatalogDialog
             try
             {
                 var result = preview( from.Id, to.Id, path );
-                matches.ItemsSource = result.Matches.Select( match => UiText.Format( match.Replaced ? UiText.StyleReplacementRow : UiText.StyleReplacementSkippedRow,
+                matches.ItemsSource = result.Matches.Select( match => UiText.Format( match.Replaced ? FormattingText.StyleReplacementRow : FormattingText.StyleReplacementSkippedRow,
                     match.Path, match.BlockIndex + 1, match.Tag, match.Excerpt ) ).ToArray();
-                status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( UiText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
+                status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( FormattingText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
                 if ( result.DraftConflicts.IsEmpty && result.Replaced > 0 )
                 {
                     _choice = new( from.Id, to.Id, path );

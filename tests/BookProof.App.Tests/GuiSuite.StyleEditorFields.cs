@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Media;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -18,7 +19,7 @@ internal sealed partial class GuiSuite
 
         // The usage line names the number of elements a saved definition changes.
         var usage = dialog.FindControl<TextBlock>( "StyleUsage" )!;
-        Check( usage.IsVisible && usage.Text == UiText.Format( UiText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
+        Check( usage.IsVisible && usage.Text == UiText.Format( FormattingText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
 
         // The font list is the book's declared, the generic and the installed families; a choice writes valid CSS.
         var fonts = dialog.FindControl<ListBox>( "StyleFontChoices" )!;
@@ -65,7 +66,7 @@ internal sealed partial class GuiSuite
         Choose( CssProperties.Color, UiText.Inherit );
         Check( Field( CssProperties.Color ).Text == "" && dialog.Candidate?.Properties.ContainsKey( CssProperties.Color ) == false && dialog.FindControl<TextBlock>( "StyleInheritance" )!.Text!.Contains( CssProperties.Color, StringComparison.Ordinal ),
             "Inherit did not clear the color and list it as inherited" );
-        Choose( CssProperties.BackgroundColor, UiText.HighlightNone );
+        Choose( CssProperties.BackgroundColor, FormattingText.HighlightNone );
         Check( Field( CssProperties.BackgroundColor ).Text == "transparent" && dialog.Candidate is not null, "Removing the highlight did not write transparent" );
 
         // An invalid value is marked on its own field, blocks saving and clears when corrected; no other field is blamed.
