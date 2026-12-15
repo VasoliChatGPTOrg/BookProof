@@ -463,7 +463,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
   fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
   owns a catalog or a layout yet.
-- **Preparation domain to its own headless package (SHA_B3, #649, owner direction of 2026-12-15).** 56 files
+- **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core
   suite files (3.1k lines, 87 checks) are `tests/BookProof.Preparation.Tests`; 106 messages moved from `ErrorText` to
@@ -489,7 +489,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     an extension block and asks for a block instead of a classic extension, so the preview applies itself.
   - *Not done.* The four preparation dialogs stay in the application: 17 of their labels are print setting labels
     composed by key, which belongs to the Print decision that is still open.
-  - *Checks.* CHECKS_B3
+  - *Checks.* Release build of `BookProof.slnx` and the single-view tests with 0 warnings; matrix, format and
+    clone gates clean (the clone allowlist stays at 341 entries); 368 CI tests; both smaller editions build
+    (`test_zotero_edition.py`); InspectCode clean on Preparation, Automation, Print and Core with their tests
+    (Automation's tests were inspected again on a clean checkout of the commit, after two redundant imports the
+    first pass reported were removed); package tests: Preparation 87, Automation 18, Print 114, Core 449 passed.
+    Full GUI suite in four local shards: 889 of 890 passed; "The status bar reports a running operation…" timed
+    out under the four-shard load and passes when run alone on the same binaries (a known timing-sensitive
+    check, not touched by this move). Single-view checks 16 of 16. The Serbian catalog checks pass 3 of 3 on a
+    clean checkout of the commit. My account's pushes start no workflow, so there is no integrated run for this
+    SHA yet.
 - **Distribution after this step:** App 46.3k and Core 36.1k hold 66.3 % of 124.4k source lines (72.0 % before).
   References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k.
   `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (69.9 % before).
