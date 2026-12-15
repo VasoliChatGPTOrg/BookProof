@@ -161,6 +161,8 @@ internal sealed partial class GuiSuite
         } );
 
         // Issue #251: resources with uncertain references are named, and every style is kept unless the removal is approved.
+        // The dialog's own half of this requirement (uncertain resources named, nothing preselected) is checked without a
+        // window in FormattingSuite.Dialogs.cs, where it moved with the dialog (#677).
         // Issue #501 (TD-54): the approving answer does not inspect the offer, so it is a discard.
         Test( "Remove unused styles names resources with uncertain references and preserves every style unless the removal is approved",
             () =>
@@ -171,11 +173,6 @@ internal sealed partial class GuiSuite
             var book = studio.Session.Project.After!;
             var unused = StyleCatalogMaintenance.FindUnused( book );
             Check( unused is { UncertainResources: [ "book.xhtml" ] } && unused.Styles.Single().Id == spare.Id, "Scripted resources were not reported as uncertain references" );
-            var dialog = new UnusedStylesDialog( unused );
-            Check( !Find<CheckBox>( dialog, "UnusedStyle-" + spare.Id ).IsChecked.GetValueOrDefault() && !Find<Button>( dialog, "UnusedStylesRemove" ).IsEnabled
-                && Find<TextBlock>( dialog, "UnusedStylesUncertain" ).Text!.Contains( "book.xhtml" ),
-                "The dialog did not preserve styles with uncertain references by default" );
-            dialog.Close();
 
             var baseline = Snapshot( book );
             var refused = false;

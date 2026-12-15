@@ -383,7 +383,7 @@ public sealed partial class StudioWindow
                 StyleWorkflows.ExportAsync,
                 StyleWorkflows.ThemesAsync,
                 OptimizeStylesAsync ),
-            new( ApplySelectedStyleAsync, UpdateNamedStyleAsync, CreateStyleFromSelectionAsync ) );
+            new( ApplySelectedStyleAsync, ParagraphWorkflows.UpdateStyleAsync, ParagraphWorkflows.CreateStyleAsync ) );
         _styleManagementCommands = styles.LibraryCommands;
         _styleSelectionCommands = styles.SelectionCommands;
     }

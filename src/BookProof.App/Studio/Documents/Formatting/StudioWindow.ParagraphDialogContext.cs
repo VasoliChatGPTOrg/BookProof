@@ -2,20 +2,27 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private sealed record ParagraphDialogContext( ParagraphSelection Selection, SourceSnapshot Source,
-        long Version, DocumentSelection? Range, string Committed );
+    /// <summary>The paragraphs a Formatting dialog was opened for, with what must stay unchanged for its answer to apply.</summary>
+    private sealed class ParagraphDialogContext( StudioWindow window, ParagraphSelection selection, SourceSnapshot source ) : IParagraphDialogTarget
+    {
+        private readonly long _version = window.Session.ChangeVersion;
+        private readonly string _committed = source.Book.GetDocumentSource( source.Buffer.Path );
+
+        public ParagraphSelection Selection => selection;
+
+        public DocumentSelection? Range { get; } = window.State.ViewFor( selection.Side, selection.Path ).Selection;
+
+        public DesignDocument Model => window.SourceLocationModel( source.Buffer );
+
+        public bool IsCurrent =>
+            window.OwnsSource( source ) && source.DraftUnchanged && window.Session.ChangeVersion == _version && window.StyleSelection == selection &&
+            window.State.ViewFor( selection.Side, selection.Path ).Selection == Range &&
+            source.Book.GetDocumentSource( source.Buffer.Path ) == _committed;
+    }
 
     private ParagraphDialogContext CaptureParagraphDialog()
     {
         var selection = StyleSelection!;
-        var buffer = Session.Open( selection.Side, selection.Path );
-        var source = CaptureSource( buffer );
-        return new( selection, source, Session.ChangeVersion, State.ViewFor( selection.Side, selection.Path ).Selection,
-            source.Book.GetDocumentSource( buffer.Path ) );
+        return new( this, selection, CaptureSource( Session.Open( selection.Side, selection.Path ) ) );
     }
-
-    private bool ParagraphDialogCurrent( ParagraphDialogContext context ) =>
-        OwnsSource( context.Source ) && context.Source.DraftUnchanged && Session.ChangeVersion == context.Version && StyleSelection == context.Selection &&
-        State.ViewFor( context.Selection.Side, context.Selection.Path ).Selection == context.Range &&
-        context.Source.Book.GetDocumentSource( context.Source.Buffer.Path ) == context.Committed;
 }

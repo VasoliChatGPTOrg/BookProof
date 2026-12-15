@@ -337,7 +337,7 @@ public sealed partial class StudioWindow : Window
                 }
             } ),
             Cmd( StyleCommands.Modify, UiText.ModifyStyle, "stylesheet" ),
-            Cmd( DirectParagraphCommand, FormattingText.DirectParagraphFormatting, "settings" ),
+            Cmd( ParagraphPropertyWorkflows.PropertiesCommand, FormattingText.DirectParagraphFormatting, "settings" ),
             Row( InlineFormattingControls(), CharacterColorControls() ),
             ListEditingControls(),
             TableEditingControls(),
