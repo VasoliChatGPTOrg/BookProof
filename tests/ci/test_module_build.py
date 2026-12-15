@@ -323,7 +323,10 @@ class ModuleBuildTests(unittest.TestCase):
         owner = 'BookProof.Module.Findings'
         modules = {m['id']: m for m in plan(registry, files)['modules']}
         # #645: since the package now registers its own services it also consumes the composition contract.
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], modules[owner]['dependencies'])
+        # #649: Findings owns the Problems panel, its text and the validation dialogs, so it consumes the accessor
+        # generator and the shared UI package as well.
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
+                         modules[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj'],
                          [test['project'] for test in modules[owner]['tests']])
         for path in ('src/BookProof.Findings/FindingsRegistry.cs', 'src/BookProof.Findings/FindingsModule.cs',
@@ -331,7 +334,10 @@ class ModuleBuildTests(unittest.TestCase):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'a' * 40)}
                 updated = plan(registry, changed)['modules']
-                self.assertEqual([owner], [m['id'] for m in updated if m['version'] != modules[m['id']]['version']])
+                # #649: the proofing issues panel shows its rows in the findings table, so Proofing states a dependency
+                # on Findings and is rebuilt with it. Core and every other consumer stay reusable, as #602 requires.
+                self.assertEqual([owner, 'BookProof.Module.Proofing'],
+                                 [m['id'] for m in updated if m['version'] != modules[m['id']]['version']])
 
     def test_findings_registration_belongs_to_the_shared_studio_manifest(self):
         # #645: both hosts must get the same typed descriptor even in a build without optional feature imports.
@@ -379,7 +385,10 @@ class ModuleBuildTests(unittest.TestCase):
                          [item.get('StudioModule') for item in manifest.iter('BookProofModuleReference')
                           if item.get('Include') == owner])
         before = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts'],
+        # #649: Navigation owns the Find panel and its text, so it consumes the accessor generator and the shared UI
+        # package as well.
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts',
+                          'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
@@ -421,7 +430,9 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
         # #649 with the owner direction of 2026-12-15 under #644: Proofing owns its dialogs and their text, so it
         # consumes the accessor generator and the shared UI package as well.
-        self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True)
+        # #649: the proofing issues panel moved here and shows its rows in the findings table, which Findings owns.
+        self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True,
+                                   uses=('BookProof.Module.Findings',))
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
@@ -466,7 +477,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_review_decisions_do_not_rebuild_synchronization_or_the_compare_workspace(self):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
-        self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing')
+        # #649: Review owns its dialogs and their text, so it consumes the accessor
+        # generator and the shared UI package as well.
+        self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing', owns_catalog=True, owns_dialogs=True)
 
     def check_session_package(self, module, participant, function, owns_catalog=False, owns_dialogs=False, domain=(), uses=(), dependents=()):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
@@ -558,7 +571,9 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.EpubStructure', 'BookProof.Module.RichContent',
                               'BookProof.Module.Reading', 'BookProof.Module.SourceEditing',
                               # #649: the document views and the PDF display consume the shared UI package as well.
-                              'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence'},
+                              'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
+                              # #649: the review, findings and find panels consume the shared UI package as well.
+                              'BookProof.Module.Review', 'BookProof.Module.Findings', 'BookProof.Module.Navigation'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,

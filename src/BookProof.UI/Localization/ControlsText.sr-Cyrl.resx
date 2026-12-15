@@ -133,4 +133,25 @@
   <data name="ReadOnly" xml:space="preserve">
     <value>Само за читање</value>
   </data>
+  <data name="Footnotes" xml:space="preserve">
+    <value>Фусноте</value>
+  </data>
+  <data name="FourPartDetail" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="ThreePartDetail" xml:space="preserve">
+    <value>{0} · {1} · {2}</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Изостављени неважећи нацрти ({0})</value>
+  </data>
+  <data name="Options2" xml:space="preserve">
+    <value>Опције</value>
+  </data>
+  <data name="Changes" xml:space="preserve">
+    <value>Измене</value>
+  </data>
 </root>

@@ -15,4 +15,40 @@
   <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
     <value>The PDF page image cannot be decoded.</value>
   </data>
+  <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
+    <value>Choose a printed EPUB marker without moving any document. Set / update anchors it to the current physical PDF page.</value>
+  </data>
+  <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
+    <value>Existing PDF calibration anchors</value>
+  </data>
+  <data name="FallbackOffset" xml:space="preserve">
+    <value>Fallback offset</value>
+  </data>
+  <data name="IncludePDFInSyncGroup" xml:space="preserve">
+    <value>Include PDF in sync group</value>
+  </data>
+  <data name="NoPDFLoaded" xml:space="preserve">
+    <value>No PDF loaded.</value>
+  </data>
+  <data name="NoSourcePageSelected" xml:space="preserve">
+    <value>No source page selected</value>
+  </data>
+  <data name="OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF" xml:space="preserve">
+    <value>Optional read-only preview of the current physical PDF page. Expand for a compact reference or use 3-way for the full source column.</value>
+  </data>
+  <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
+    <value>Original EPUB marker for PDF calibration</value>
+  </data>
+  <data name="PDFSource" xml:space="preserve">
+    <value>PDF source</value>
+  </data>
+  <data name="PDFSourcePreview" xml:space="preserve">
+    <value>PDF source preview</value>
+  </data>
+  <data name="PhysicalPDFPage" xml:space="preserve">
+    <value>Physical PDF page</value>
+  </data>
+  <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
+    <value>Select an existing anchor to adjust or remove it. Selection retains all document positions.</value>
+  </data>
 </root>

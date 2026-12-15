@@ -1,0 +1,141 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:review="using:Vipl.BookProof.Review" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Review.Themes.ReviewLayout">
+  <!-- Geometry and colors of the panels and dialogs Review owns (#649). The host adds these styles after its own; a view that
+       hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
+  <Styles.Resources>
+    <Thickness x:Key="Studio.Layout.ChangeCard.BorderThickness">0,0,0,1</Thickness>
+    <Thickness x:Key="Studio.Layout.ChangeCard.Padding">4,8</Thickness>
+    <x:Int32 x:Key="Studio.Layout.ChangeExcerpt.MaxLines">3</x:Int32>
+    <x:Double x:Key="Studio.Layout.ChangeExcerpt.MaxWidth">192</x:Double>
+    <x:String x:Key="Studio.Layout.ChangeOverview.Columns">Auto,*</x:String>
+    <x:Double x:Key="Studio.Layout.ChangeOverview.LabelGap">6</x:Double>
+    <x:String x:Key="Studio.Layout.ChangeOverview.PanelRows">Auto,Auto</x:String>
+    <x:String x:Key="Studio.Layout.ChangeOverview.Rows">*,*</x:String>
+    <x:Double x:Key="Studio.Layout.ChangePreview.Excerpt.MaxWidth">165</x:Double>
+    <x:Double x:Key="Studio.Layout.ChangePreview.Gap">3</x:Double>
+    <x:Double x:Key="Studio.Layout.ChangeRow.Gap">4</x:Double>
+    <x:String x:Key="Studio.Layout.Changes.Rows">Auto,Auto,Auto,Auto,*,Auto</x:String>
+    <x:Double x:Key="Studio.Layout.ComparisonDetails.Height">740</x:Double>
+    <x:Double x:Key="Studio.Layout.ComparisonDetails.MinHeight">480</x:Double>
+    <x:Double x:Key="Studio.Layout.ComparisonDetails.MinWidth">680</x:Double>
+    <x:Double x:Key="Studio.Layout.ComparisonDetails.Width">1000</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewBatch.Height">600</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewBatch.MinHeight">420</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewBatch.MinWidth">560</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewBatch.Width">740</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewProgress.Gap">5</x:Double>
+    <x:Double x:Key="Studio.Layout.ReviewProgress.Height">4</x:Double>
+    <Thickness x:Key="Studio.Layout.ReviewProgress.Inset">8</Thickness>
+    <x:String x:Key="Studio.Layout.SourceComparison.InlineColumns">Auto,Auto,*</x:String>
+    <Thickness x:Key="Studio.Layout.SourceComparison.LineNumberInset">0,0,8,0</Thickness>
+    <x:Double x:Key="Studio.Layout.SourceComparison.LineNumberWidth">44</x:Double>
+    <x:String x:Key="Studio.Layout.SourceComparison.SideBySideColumns">Auto,*,Auto,*</x:String>
+    <x:Double x:Key="Studio.Layout.SourceComparisonDialog.Height">720</x:Double>
+    <x:Double x:Key="Studio.Layout.SourceComparisonDialog.MinHeight">420</x:Double>
+    <x:Double x:Key="Studio.Layout.SourceComparisonDialog.MinWidth">640</x:Double>
+    <x:Double x:Key="Studio.Layout.SourceComparisonDialog.Width">1040</x:Double>
+    <x:Double x:Key="Studio.Layout.ChangeOverview.Height">64</x:Double>
+  </Styles.Resources>
+  <Style Selector="Window.studio-source-comparison-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceComparisonDialog.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-line-number">
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.SourceComparison.LineNumberWidth}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceComparison.LineNumberInset}" />
+    <Setter Property="TextAlignment" Value="Right" />
+  </Style>
+  <Style Selector="Window.studio ProgressBar.studio-review-progress">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ReviewProgress.Height}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-review-progress-panel">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReviewProgress.Inset}" />
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ReviewProgress.Gap}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-change-preview">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangePreview.Gap}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-change-preview-excerpt">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangePreview.Excerpt.MaxWidth}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-change-row">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.ChangeRow.Gap}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-change-card">
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.ChangeCard.Padding}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource Studio.Layout.ChangeCard.BorderThickness}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Border}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-change-excerpt">
+    <Setter Property="MaxWidth" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxWidth}" />
+    <Setter Property="MaxLines" Value="{DynamicResource Studio.Layout.ChangeExcerpt.MaxLines}" />
+  </Style>
+  <Style Selector="Grid.studio-change-overview-tracks">
+    <Setter Property="ColumnSpacing" Value="{DynamicResource Studio.Layout.ChangeOverview.LabelGap}" />
+  </Style>
+  <Style Selector="Grid.studio-change-overview-tracks &gt; TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Window.studio-comparison-details-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ComparisonDetails.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ComparisonDetails.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ComparisonDetails.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ComparisonDetails.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio-review-batch-dialog">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.ReviewBatch.Width}" />
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ReviewBatch.Height}" />
+    <Setter Property="MinWidth" Value="{DynamicResource Studio.Layout.ReviewBatch.MinWidth}" />
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.ReviewBatch.MinHeight}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem">
+    <Setter Property="Margin" Value="4,2" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="ChangeCard" Padding="6,0" BorderThickness="3,0,0,0" BorderBrush="Transparent" CornerRadius="4" Background="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:selected /template/ Border#ChangeCard">
+    <Setter Property="Background" Value="{DynamicResource Studio.Selection}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-changes ListBoxItem:pointerover /template/ Border#ChangeCard">
+    <Setter Property="Background" Value="{DynamicResource Studio.Source}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-removed">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.DeleteBackground}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-removed TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.DeleteText}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-added">
+    <Setter Property="Background" Value="{DynamicResource Studio.Diff.InsertBackground}" />
+  </Style>
+  <Style Selector="Window.studio Border.studio-source-added TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Diff.InsertText}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-line-number">
+    <Setter Property="Foreground" Value="{DynamicResource Studio.Muted}" />
+  </Style>
+  <Style Selector="review|ChangeOverview">
+    <Setter Property="Surface" Value="{DynamicResource Studio.Editor.OverviewSurface}" />
+    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Diff.DeleteText}" />
+    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Diff.InsertText}" />
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Editor.OverviewDensity}" />
+  </Style>
+  <Style Selector="review|ChangeOverview:focus-visible">
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Accent}" />
+  </Style>
+  <Style Selector="review|ChangeOverview:disabled">
+    <Setter Property="OriginalInk" Value="{DynamicResource Studio.Disabled}" />
+    <Setter Property="RevisionInk" Value="{DynamicResource Studio.Disabled}" />
+    <Setter Property="OutlineInk" Value="{DynamicResource Studio.Disabled}" />
+  </Style>
+  <Style Selector="review|ChangeOverview">
+    <Setter Property="Height" Value="{DynamicResource Studio.Layout.ChangeOverview.Height}" />
+  </Style>
+</Styles>

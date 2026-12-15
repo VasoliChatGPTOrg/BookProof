@@ -15,4 +15,40 @@
   <data name="ThePDFPageImageCannotBeDecoded" xml:space="preserve">
     <value>Slika PDF strane ne može da se dekodira.</value>
   </data>
+  <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
+    <value>Izaberite odštampanu EPUB oznaku bez pomeranja dokumenata. Postavi / ažuriraj je vezuje za trenutnu fizičku PDF stranu.</value>
+  </data>
+  <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
+    <value>Postojeća kalibraciona sidra PDF-a</value>
+  </data>
+  <data name="FallbackOffset" xml:space="preserve">
+    <value>Rezervni pomeraj</value>
+  </data>
+  <data name="IncludePDFInSyncGroup" xml:space="preserve">
+    <value>Uključi PDF u grupu sinhronizacije</value>
+  </data>
+  <data name="NoPDFLoaded" xml:space="preserve">
+    <value>Nijedan PDF nije učitan.</value>
+  </data>
+  <data name="NoSourcePageSelected" xml:space="preserve">
+    <value>Nijedna strana izvora nije izabrana</value>
+  </data>
+  <data name="OptionalReadOnlyPreviewOfTheCurrentPhysicalPDF" xml:space="preserve">
+    <value>Opcioni pregled trenutne fizičke PDF strane samo za čitanje. Proširite ga za kompaktnu referencu ili koristite trosmerni prikaz za punu kolonu izvora.</value>
+  </data>
+  <data name="OriginalEPUBMarkerForPDFCalibration" xml:space="preserve">
+    <value>Oznaka originalnog EPUB-a za PDF kalibraciju</value>
+  </data>
+  <data name="PDFSource" xml:space="preserve">
+    <value>PDF izvor</value>
+  </data>
+  <data name="PDFSourcePreview" xml:space="preserve">
+    <value>Pregled PDF izvora</value>
+  </data>
+  <data name="PhysicalPDFPage" xml:space="preserve">
+    <value>Fizička PDF strana</value>
+  </data>
+  <data name="SelectAnExistingAnchorToAdjustOrRemoveIt" xml:space="preserve">
+    <value>Izaberite postojeće sidro da ga podesite ili uklonite. Izbor zadržava sve pozicije u dokumentu.</value>
+  </data>
 </root>

@@ -100,7 +100,7 @@ internal sealed class InspectorPanel
         {
             Classes = { StudioClasses.ToolTabs }
         } );
-        Tabs.Items.Add( Tab( UiText.Text, InspectorTab.Text, TextFields( names, formatting, choices, actions ) ) );
+        Tabs.Items.Add( Tab( ControlsText.Text, InspectorTab.Text, TextFields( names, formatting, choices, actions ) ) );
         Tabs.Items.Add( Tab( UiText.InspectorDom, InspectorTab.Structure, new Grid
         {
             Classes = { StudioClasses.InspectorDetail },

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Review.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -14,8 +16,8 @@ internal sealed partial class GuiSuite
                 .Select( card => card.GetVisualDescendants().OfType<TextBlock>().Single( label => label.Classes.Contains( "studio-change-location" ) ).Text ?? "" )
                 .ToArray();
             Check( details.Length > 0 && details.All( detail => detail.Contains( '¶' ) )
-                && details.Any( detail => detail.StartsWith( "book.xhtml", StringComparison.Ordinal ) && detail.Contains( UiText.Format( UiText.ChangeLineSuffix, 4 ), StringComparison.Ordinal )
-                    && detail.Contains( UiText.Format( UiText.ChangePageSuffix, "2" ), StringComparison.Ordinal ) ),
+                && details.Any( detail => detail.StartsWith( "book.xhtml", StringComparison.Ordinal ) && detail.Contains( UiText.Format( ReviewText.ChangeLineSuffix, 4 ), StringComparison.Ordinal )
+                    && detail.Contains( UiText.Format( ReviewText.ChangePageSuffix, "2" ), StringComparison.Ordinal ) ),
                 "The change entries did not show their paragraph, line and page: " + string.Join( " | ", details ) );
         } );
     }

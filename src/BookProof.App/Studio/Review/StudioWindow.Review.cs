@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Review;
 
 namespace Vipl.BookProof.App;
@@ -93,7 +94,7 @@ public sealed partial class StudioWindow
         _navigation.Changes.ShowCurrency( LiveComparison?.Changes.Count ?? 0,
             Session.Buffers.Any( buffer => buffer is { Side: BookSide.Revision, Modified: true } ),
             LiveComparison is not null && !_analysis.IsComparisonCurrent( Session.Project ),
-            CurrentDraftReview );
+            CurrentDraftReview is { } preview ? ValidationStatusText.DraftSummary( preview ) : null );
         UpdateReviewCommandAvailability();
     }
 
@@ -321,7 +322,7 @@ public sealed partial class StudioWindow
                 Ruleset = id == "validation-epub2" ? EpubRuleset.Epub2 : EpubRuleset.Epub3
             } ),
             _ => RevisionUnavailable() );
-        _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? UiText.OpenARevisionToValidateIt : null );
+        _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? FindingsText.OpenARevisionToValidateIt : null );
         _commandRouter.RegisterContentGroup( RegisterProblemNavigation );
     }
 

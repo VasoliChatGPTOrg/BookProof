@@ -163,7 +163,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => new PdfRegionDialog( current, pages ).ShowDialog<PdfReferenceRegion?>( owner );
 
     public Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current )
-        => new ValidationProfileDialog( current ).ShowDialog<ValidationProfile?>( owner );
+        => DialogViewWindow.ShowAsync<ValidationProfile?>( owner, new ValidationProfileDialog( current ) );
 
     public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current )
         => DialogViewWindow.ShowAsync<MetadataForm?>( owner, new MetadataDialog( current ) );
@@ -177,9 +177,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request )
         => DialogViewWindow.ShowAsync<FileNameChoice?>( owner, new FileNameDialog( request ) );
 
-    public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => new SourceComparisonDialog( files ).ShowDialog( owner );
+    public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => DialogViewWindow.ShowAsync<object?>( owner, new SourceComparisonDialog( files ) );
 
-    public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
+    public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => DialogViewWindow.ShowAsync<InspectionSource?>( owner, new ComparisonDetailsDialog( report ) );
 
     public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => DialogViewWindow.ShowAsync<StructureOverviewChoice?>( owner, new StructureOverviewDialog( request ) );
 
@@ -189,7 +189,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
         await new PrintPreflightDialog( report ).ShowDialog<PrintPreflightChoice?>( owner ) ?? new( PrintPreflightAction.Close );
 
-    public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await new ReviewBatchDialog( request ).ShowDialog<bool?>( owner ) == true;
+    public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await DialogViewWindow.ShowAsync<bool?>( owner, new ReviewBatchDialog( request ) ) == true;
 
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );

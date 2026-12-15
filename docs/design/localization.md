@@ -69,6 +69,16 @@ source menu, the overview and the analysis messages). Nine shared captions moved
 *Revision*, *Draft*, *Read only*, *Editable*, the two accessibility severities, the italic slant and *Paste with
 options*); the host's `UiText.Caption( BookSide )` reads them there.
 
+Review owns `ReviewText` (122 entries: the Changes and correction panels, the change overview, the captions of a
+change, its type and its scope, the comparison dialogs), Findings owns `FindingsText` (86 entries: the Problems
+panel, the findings table, the validation status, the accessibility rules and validation families, the two findings
+dialogs) and Navigation owns `NavigationText` (44 entries: Find, its result summaries and Search everywhere). All
+came from `UiText` with the panels (#649). `PdfEvidenceText` grew by 12 entries (the alignment and inspector
+panels), `ProofingText` by 18 (the dictionaries and issues panels) and `ReadingText` by two (bookmarks). Seven
+captions that several modules show moved to `ControlsText` (*Footnotes*, *Text*, *Changes*, the three and four part
+detail patterns among them). The host's `UiText.Format` still presents a change kind and a validation family; it
+reads the captions from their owners (`ChangeTypeText.Caption`, `FindingCaptions.Caption`).
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

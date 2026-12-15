@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Vipl.BookProof.Modules;
 using QueueEntry = ( string Id, string TitleKey, string Icon );
 

@@ -1,14 +1,20 @@
+using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Navigation.Themes;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>Contributes book locations independently of the palette, comparison and editing commands.</summary>
-public sealed class NavigationModule : IBookProofModule
+public sealed class NavigationModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "navigation" ) );
+
+    public ResourceManager Texts => NavigationText.Resources;
+
+    public Styles CreateStyles() => new NavigationLayout();
 
     public void Register( IServiceCollection services )
     {

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Review.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -62,25 +64,26 @@ internal sealed partial class GuiSuite
                 new( SourceLineKind.Removed, 4, null, "<p>Four</p>" )
             ];
             var files = ImmutableArray.Create( new SourceFileComparison( "a.xhtml", "a.xhtml", lines ), new SourceFileComparison( null, "style.css", [ new( SourceLineKind.Added, null, 1, "p { margin: 0 }" ) ] ) );
-            var dialog = Track( new SourceComparisonDialog( files ) );
+            SourceComparisonDialog view = new( files );
+            var dialog = TrackView( view );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             var rows = dialog.FindControl<ListBox>( "SourceComparisonRows" )!;
-            Check( dialog.Rows.Select( row => ( row.Before?.BeforeLine, row.After?.AfterLine ) ).SequenceEqual( new ( int?, int? )[]
+            Check( view.Rows.Select( row => ( row.Before?.BeforeLine, row.After?.AfterLine ) ).SequenceEqual( new ( int?, int? )[]
             {
                 ( 1, 1 ), ( 2, 2 ), ( null, 3 ), ( 3, 4 ), ( 4, null )
             } ) && rows.SelectedIndex == 1,
                 "Side by side did not align removed and added lines with their own numbers" );
             dialog.FindControl<Button>( "SourceComparisonNextChange" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Check( rows.SelectedIndex == 4 && dialog.FindControl<TextBlock>( "SourceComparisonPosition" )!.Text == UiText.Format( UiText.SourceComparisonChangePosition, 2, 2, 1, 2 ),
+            Check( rows.SelectedIndex == 4 && dialog.FindControl<TextBlock>( "SourceComparisonPosition" )!.Text == UiText.Format( ReviewText.SourceComparisonChangePosition, 2, 2, 1, 2 ),
                 "Next change did not move to the second change" );
             dialog.FindControl<RadioButton>( "SourceComparisonInline" )!.IsChecked = true;
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Rows.Count == lines.Length && dialog.Rows.Select( row => ( row.Before ?? row.After )!.Kind ).SequenceEqual( lines.Select( line => line.Kind ) ),
+            Check( view.Rows.Count == lines.Length && view.Rows.Select( row => ( row.Before ?? row.After )!.Kind ).SequenceEqual( lines.Select( line => line.Kind ) ),
                 "Inline did not list every line once" );
             dialog.FindControl<Button>( "SourceComparisonNextFile" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.CurrentFile == files[ 1 ] && dialog.Rows.Single().After?.AfterLine == 1, "Next file did not show the next changed file" );
+            Check( view.CurrentFile == files[ 1 ] && view.Rows.Single().After?.AfterLine == 1, "Next file did not show the next changed file" );
             dialog.Close();
         } );
     }

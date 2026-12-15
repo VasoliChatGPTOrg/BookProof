@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AcceptPreviewedRevisionChanges" xml:space="preserve">
+    <value>Prihvati ove odluke o Reviziji</value>
+  </data>
+  <data name="AddedLineMarker" xml:space="preserve">
+    <value>+ </value>
+  </data>
+  <data name="AllChangeTypes" xml:space="preserve">
+    <value>Sve vrste</value>
+  </data>
+  <data name="AllChangesFilter" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="ChangeAdded" xml:space="preserve">
+    <value>Dodato</value>
+  </data>
+  <data name="ChangeAspectFootnote" xml:space="preserve">
+    <value>Fusnote</value>
+  </data>
+  <data name="ChangeAspectMissingWords" xml:space="preserve">
+    <value>Moguć izostanak reči</value>
+  </data>
+  <data name="ChangeAspectPageBreak" xml:space="preserve">
+    <value>Prelomi štampanih strana</value>
+  </data>
+  <data name="ChangeAspectParagraph" xml:space="preserve">
+    <value>Struktura pasusa</value>
+  </data>
+  <data name="ChangeAspectPunctuation" xml:space="preserve">
+    <value>Interpunkcija</value>
+  </data>
+  <data name="ChangeAspectSemantic" xml:space="preserve">
+    <value>Semantička struktura</value>
+  </data>
+  <data name="ChangeAspectStyle" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="ChangeAspectText" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="ChangeChanged" xml:space="preserve">
+    <value>Izmenjeno</value>
+  </data>
+  <data name="ChangeEvidenceBlockRole" xml:space="preserve">
+    <value>Upareni tekst ima različite blokovske oznake. Semantička uloga je promenjena; namera autora zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceEmbeddedStyle" xml:space="preserve">
+    <value>Ugrađeni CSS izvor se razlikuje u istoj datoteci. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteAdded" xml:space="preserve">
+    <value>Fusnota iz revizije nema par u beleškama ni u tekućem tekstu originala. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMissing" xml:space="preserve">
+    <value>Fusnota iz originala nema par u beleškama ni u tekućem tekstu revizije. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMoved" xml:space="preserve">
+    <value>Fusnota je premeštena unutar svoje datoteke ili u drugu datoteku; par se nalazi po tekstu i referenci, a izmena teksta u njoj prikazana je ovde. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedIntoText" xml:space="preserve">
+    <value>Fusnota iz originala stoji u tekućem tekstu revizije. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Tekući tekst originala je fusnota u reviziji. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteReferenceMoved" xml:space="preserve">
+    <value>Referenca uparene fusnote stoji u drugačijem tekstu.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteRenumbered" xml:space="preserve">
+    <value>Referenca uparene fusnote ima drugačiji broj ili oznaku.</value>
+  </data>
+  <data name="ChangeEvidenceFootnoteTextChanged" xml:space="preserve">
+    <value>Tekst uparene fusnote se razlikuje.</value>
+  </data>
+  <data name="ChangeEvidenceInlineSemantics" xml:space="preserve">
+    <value>Semantičke oznake, jezik, uloge ili ciljevi veza razlikuju se u uparenom tekstu. Njihovo uparivanje i značaj zahtevaju proveru.</value>
+  </data>
+  <data name="ChangeEvidenceInlineStyle" xml:space="preserve">
+    <value>Podebljanje, kurziv, gornji ili donji indeks razlikuju se u identičnom uparenom tekstu.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakAdded" xml:space="preserve">
+    <value>Revizija ima prelom štampane strane bez para u originalu. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMissing" xml:space="preserve">
+    <value>Prelom štampane strane iz originala nema par u reviziji. Automatsko uparivanje zahteva proveru.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
+    <value>Upareni prelom štampane strane stoji u drugačijem tekstu: prelom je pomeren.</value>
+  </data>
+  <data name="ChangeEvidencePageBreakRelabeled" xml:space="preserve">
+    <value>Upareni prelom štampane strane ima drugačiju oznaku strane.</value>
+  </data>
+  <data name="ChangeEvidenceParagraphMerged" xml:space="preserve">
+    <value>Pasusi su spojeni: upareni tekst prelazi granicu pasusa originala unutar jednog pasusa revizije. Sama granica datoteke nije uključena.</value>
+  </data>
+  <data name="ChangeEvidenceParagraphSplit" xml:space="preserve">
+    <value>Pasus je razdvojen: upareni tekst prelazi granicu pasusa revizije unutar jednog pasusa originala. Sama granica datoteke nije uključena.</value>
+  </data>
+  <data name="ChangeEvidencePunctuation" xml:space="preserve">
+    <value>U ovoj tekstualnoj promeni razlikuje se samo interpunkcija. To ne određuje koja verzija je ispravna.</value>
+  </data>
+  <data name="ChangeEvidenceSemantic" xml:space="preserve">
+    <value>Provera beležaka ili metapodataka pronašla je razliku. Automatsko uparivanje i značaj zahtevaju proveru.</value>
+  </data>
+  <data name="ChangeEvidenceStyleDeclarations" xml:space="preserve">
+    <value>Klase ili izvorne deklaracije inline stila razlikuju se u uparenom tekstu. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceStylesheet" xml:space="preserve">
+    <value>CSS izvorni tekst se razlikuje. Izračunati vizuelni efekat može biti jednak.</value>
+  </data>
+  <data name="ChangeEvidenceText" xml:space="preserve">
+    <value>Tekst se razlikuje. Uzrok i ispravnost zahtevaju proveru.</value>
+  </data>
+  <data name="ChangeEvidenceWords" xml:space="preserve">
+    <value>Reči postoje samo na jednoj strani. Moguć izostanak je automatski predlog; moguće je i namerno dodavanje ili brisanje.</value>
+  </data>
+  <data name="ChangeFileCaption" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeGroupMany" xml:space="preserve">
+    <value>{0} · {1} izmena</value>
+  </data>
+  <data name="ChangeGroupOne" xml:space="preserve">
+    <value>{0} · {1} izmena</value>
+  </data>
+  <data name="ChangeLineSuffix" xml:space="preserve">
+    <value> · red {0}</value>
+  </data>
+  <data name="ChangeObservationDescription" xml:space="preserve">
+    <value>{0} · {1}
+{2}
+{3}</value>
+  </data>
+  <data name="ChangeObservationLocations" xml:space="preserve">
+    <value>Original: {0}
+Revizija: {1}</value>
+  </data>
+  <data name="ChangeOverviewAccessible" xml:space="preserve">
+    <value>Pregled promena. {0}</value>
+  </data>
+  <data name="ChangeOverviewChoose" xml:space="preserve">
+    <value>Izaberite oznaku da pronađete promenu.</value>
+  </data>
+  <data name="ChangeOverviewEmpty" xml:space="preserve">
+    <value>Nema vidljivih promena u pregledu.</value>
+  </data>
+  <data name="ChangeOverviewHelp" xml:space="preserve">
+    <value>Gore: Original. Dole: Revizija. Pune oznake predstavljaju izmenjen tekst, a prazne mesta umetanja ili brisanja. Okviri povezuju izabranu promenu. Dijagonalne oznake su pregledane. Kliknite na traku da izaberete najbližu vidljivu promenu. Strelice biraju promene po redosledu poređenja; Home/End biraju prvu/poslednju promenu; Enter vraća na izabranu promenu. Guste oznake mogu da se preklapaju; tastatura prolazi kroz svaku vidljivu promenu. Nacrti na čekanju nisu uključeni.</value>
+  </data>
+  <data name="ChangeOverviewPosition" xml:space="preserve">
+    <value>{0} / {1} · {2}</value>
+  </data>
+  <data name="ChangeOverviewSelection" xml:space="preserve">
+    <value>Promena {0} od {1}: {2}; {3}.
+Original: {4}
+Revizija: {5}</value>
+  </data>
+  <data name="ChangePageSuffix" xml:space="preserve">
+    <value> · strana {0}</value>
+  </data>
+  <data name="ChangeParagraphDetail" xml:space="preserve">
+    <value>{0} · {1} ¶ {2}</value>
+  </data>
+  <data name="ChangePendingState" xml:space="preserve">
+    <value>Čeka pregled</value>
+  </data>
+  <data name="ChangeRemoved" xml:space="preserve">
+    <value>Uklonjeno</value>
+  </data>
+  <data name="ChangeReviewedState" xml:space="preserve">
+    <value>Pregledano</value>
+  </data>
+  <data name="ChangeSkippedState" xml:space="preserve">
+    <value>Preskočeno</value>
+  </data>
+  <data name="ChangeTypeFilter" xml:space="preserve">
+    <value>Vrsta promene</value>
+  </data>
+  <data name="ChangeTypeObserved" xml:space="preserve">
+    <value>Opažena razlika</value>
+  </data>
+  <data name="ChangeTypeSuggestion" xml:space="preserve">
+    <value>Predlog — potrebna je provera</value>
+  </data>
+  <data name="ChangeTypes" xml:space="preserve">
+    <value>Vrste promena i nalazi</value>
+  </data>
+  <data name="ChangeTypesHelp" xml:space="preserve">
+    <value>Pregled potvrđenih nalaza samo za čitanje. Moguć izostanak reči zahteva proveru. Promene formatiranja teksta i CSS izvora ne određuju vizuelnu grešku. Nalazi o pasusima zanemaruju granice datoteka. Tekst i struktura prate izabrani opseg poređenja; uključeni su i nalazi o stranicama, beleškama i metapodacima. Nacrti na čekanju nisu uključeni.</value>
+  </data>
+  <data name="ChangeTypesSummary" xml:space="preserve">
+    <value>{0} nalaza · opseg teksta: {1}</value>
+  </data>
+  <data name="ChangeUnknownResource" xml:space="preserve">
+    <value>Nepoznat resurs</value>
+  </data>
+  <data name="ComparisonCurrentHelp" xml:space="preserve">
+    <value>Poređenje opisuje trenutne potvrđene izvore.</value>
+  </data>
+  <data name="ComparisonDraftsPendingHelp" xml:space="preserve">
+    <value>Poređenje opisuje potvrđene izvore; nacrti revizije čekaju i nisu upoređeni.</value>
+  </data>
+  <data name="ComparisonDraftsPendingSuffix" xml:space="preserve">
+    <value> · potvrđeno / nacrti čekaju</value>
+  </data>
+  <data name="ComparisonStaleHelp" xml:space="preserve">
+    <value>Potvrđeni izvor je izmenjen. Poređenje će se ažurirati pri osvežavanju.</value>
+  </data>
+  <data name="ComparisonStaleSuffix" xml:space="preserve">
+    <value> · zastarelo</value>
+  </data>
+  <data name="InlineView" xml:space="preserve">
+    <value>U jednoj koloni</value>
+  </data>
+  <data name="Label24Changes" xml:space="preserve">
+    <value>24 izmene</value>
+  </data>
+  <data name="Label8Of24Reviewed" xml:space="preserve">
+    <value>Pregledano 8 od 24</value>
+  </data>
+  <data name="Label8Reviewed" xml:space="preserve">
+    <value>Pregledano 8</value>
+  </data>
+  <data name="MainText" xml:space="preserve">
+    <value>Glavni tekst</value>
+  </data>
+  <data name="MainTextAndFootnotes" xml:space="preserve">
+    <value>Glavni tekst + fusnote</value>
+  </data>
+  <data name="NextChange" xml:space="preserve">
+    <value>Sledeća izmena</value>
+  </data>
+  <data name="NextFile" xml:space="preserve">
+    <value>Sledeća datoteka</value>
+  </data>
+  <data name="NoChangeTextAnchor" xml:space="preserve">
+    <value>Nema tekstualnog sidra</value>
+  </data>
+  <data name="NoComparisonObservations" xml:space="preserve">
+    <value>Nema nalaza ove vrste.</value>
+  </data>
+  <data name="OpenOriginalReference" xml:space="preserve">
+    <value>Otvori referencu u originalu</value>
+  </data>
+  <data name="OpenOriginalSource" xml:space="preserve">
+    <value>Otvori izvor Originala</value>
+  </data>
+  <data name="OpenRevisionReference" xml:space="preserve">
+    <value>Otvori referencu u reviziji</value>
+  </data>
+  <data name="OpenRevisionSource" xml:space="preserve">
+    <value>Otvori izvor Revizije</value>
+  </data>
+  <data name="PendingChangesFilter" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="PreviewItalicStyle" xml:space="preserve">
+    <value>Kurzivni stil</value>
+  </data>
+  <data name="PreviewMissingWord" xml:space="preserve">
+    <value>Reč nedostaje</value>
+  </data>
+  <data name="PreviewOcrCorrection" xml:space="preserve">
+    <value>OCR ispravka</value>
+  </data>
+  <data name="PreviewParagraphBreak" xml:space="preserve">
+    <value>Prelom pasusa</value>
+  </data>
+  <data name="PreviewPunctuation" xml:space="preserve">
+    <value>Interpunkcija</value>
+  </data>
+  <data name="PreviousChange" xml:space="preserve">
+    <value>Prethodna izmena</value>
+  </data>
+  <data name="PreviousFile" xml:space="preserve">
+    <value>Prethodna datoteka</value>
+  </data>
+  <data name="RemovedLineMarker" xml:space="preserve">
+    <value>− </value>
+  </data>
+  <data name="RestoredChangesCount" xml:space="preserve">
+    <value>Vraćeno na originalni tekst: {0}; više se ne razlikuju</value>
+  </data>
+  <data name="RestoredChangesFilter" xml:space="preserve">
+    <value>Vraćene</value>
+  </data>
+  <data name="ReviewBatchCounts" xml:space="preserve">
+    <value>Vidljive promene: {0}; nove odluke: {1}; već pregledane: {2}; datoteke: {3}; izostavljene promene: {4}.</value>
+  </data>
+  <data name="ReviewBatchDrafts" xml:space="preserve">
+    <value>Izostavljeni nacrti izvora na čekanju: {0}. Poništavanje prati zajedničku politiku istorije nacrta i Revizije.</value>
+  </data>
+  <data name="ReviewBatchFile" xml:space="preserve">
+    <value>{0} · vidljive promene: {1} · nove odluke: {2}</value>
+  </data>
+  <data name="ReviewBatchFiles" xml:space="preserve">
+    <value>Datoteke u ovoj grupi</value>
+  </data>
+  <data name="ReviewBatchHelp" xml:space="preserve">
+    <value>Uključene su samo promene u navedenim datotekama koje odgovaraju trenutnim filterima liste. Ovaj opseg je nezavisan od prikazanog dela editora. Prihvatanje zadržava tekst Revizije i beleži odluke bez kopiranja izvornog sadržaja. Cela grupa ima jedan korak poništavanja potvrđene radnje; poništavanje vraća samo njene odluke i čuva kasnije odluke van grupe.</value>
+  </data>
+  <data name="ReviewBatchSelectedChanges" xml:space="preserve">
+    <value>Opseg: samo promene izabrane na listi promena koje trenutni filteri prikazuju.</value>
+  </data>
+  <data name="ReviewBatchSelectedFile" xml:space="preserve">
+    <value>Opseg: vidljive promene vezane za {0}. Revizija se zadržava.</value>
+  </data>
+  <data name="ReviewBatchTitle" xml:space="preserve">
+    <value>Pregled grupnih odluka o Reviziji</value>
+  </data>
+  <data name="ReviewBatchVisibleQueue" xml:space="preserve">
+    <value>Opseg: lista promena koje odgovaraju trenutnim filterima, u navedenim datotekama.</value>
+  </data>
+  <data name="ReviewBatchWholeBook" xml:space="preserve">
+    <value>Pregled cele knjige</value>
+  </data>
+  <data name="ReviewFilter" xml:space="preserve">
+    <value>Filter pregleda</value>
+  </data>
+  <data name="ReviewedChangesFilter" xml:space="preserve">
+    <value>Pregledano</value>
+  </data>
+  <data name="ReviewedCount" xml:space="preserve">
+    <value>Pregledano: {0}</value>
+  </data>
+  <data name="ReviewedProgress" xml:space="preserve">
+    <value>Pregledano {0} od {1}</value>
+  </data>
+  <data name="SearchChanges" xml:space="preserve">
+    <value>Pretraži izmene…</value>
+  </data>
+  <data name="SideBySide" xml:space="preserve">
+    <value>Uporedo</value>
+  </data>
+  <data name="SkippedChangesFilter" xml:space="preserve">
+    <value>Preskočene</value>
+  </data>
+  <data name="SourceComparisonChangePosition" xml:space="preserve">
+    <value>Izmena {0} od {1} · datoteka {2} od {3}</value>
+  </data>
+  <data name="SourceComparisonExplanation" xml:space="preserve">
+    <value>Poredi potvrđeni XHTML i CSS izvorni kod red po red, odvojeno od poređenja teksta. Datoteke se uparuju po putanji, a dokumenti različitih imena prate redosled čitanja. Brojevi redova pripadaju svakoj strani.</value>
+  </data>
+  <data name="SourceComparisonFileEntry" xml:space="preserve">
+    <value>{0} · izmena: {1}</value>
+  </data>
+  <data name="SourceComparisonFileLabel" xml:space="preserve">
+    <value>Promenjena datoteka</value>
+  </data>
+  <data name="SourceComparisonNoChanges" xml:space="preserve">
+    <value>Ova datoteka nema promenjenih redova.</value>
+  </data>
+  <data name="SourceComparisonTitle" xml:space="preserve">
+    <value>Poređenje izvornog koda</value>
+  </data>
+  <data name="SourceFileAdded" xml:space="preserve">
+    <value>{0} (samo u reviziji)</value>
+  </data>
+  <data name="SourceFilePaired" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="SourceFileRemoved" xml:space="preserve">
+    <value>{0} (samo u originalu)</value>
+  </data>
+  <data name="VisibleChangeCount" xml:space="preserve">
+    <value>{0} od {1} izmena{2}</value>
+  </data>
+  <data name="FindChangeLocation" xml:space="preserve">
+    <value>Izmena {0} · {1} · {2}</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>Ispravka</value>
+  </data>
+</root>

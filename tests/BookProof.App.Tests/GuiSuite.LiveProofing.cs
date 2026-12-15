@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
         Pump( studio.CloseDocumentTabAsync( new( BookSide.Revision, "book.xhtml" ) ) );
         Pump( closing );
         Execute( studio, "issue-navigation" );
-        Check( studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
+        Check( studio.GlobalStatus.Text == ProofingText.ProofingQueueRequiresCheck );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
     }

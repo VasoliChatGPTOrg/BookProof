@@ -1,4 +1,5 @@
 using Avalonia.LogicalTree;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -158,9 +159,9 @@ internal sealed partial class GuiSuite
             Check( studio.SearchCommandsFor( "mark-unresolved" ).Single( match => match.Id == "mark-unresolved" ).DisabledReason == UiText.ChangeAlreadyUnresolved, "An undecided change offered Mark unresolved" );
             Execute( studio, "reviewed" );
             var ( original, revision ) = SnapshotBooks( studio );
-            Check( Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( UiText.ReviewedCount, 1 ), "The review was not counted" );
+            Check( Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( ReviewText.ReviewedCount, 1 ), "The review was not counted" );
             Execute( studio, "mark-unresolved" );
-            Check( !studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( UiText.ReviewedCount, 0 )
+            Check( !studio.Session.Project.Reviewed.Contains( first.Fingerprint ) && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( ReviewText.ReviewedCount, 0 )
                 && studio.GlobalStatus.Text == UiText.Format( UiText.ChangeMarkedUnresolved, first.Number ) && BooksPreserved( studio, original, revision ),
                 "Mark unresolved did not clear the review alone: " + studio.GlobalStatus.Text );
             Execute( studio, "skip-change" );
@@ -189,7 +190,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "restore" );
             Execute( studio, "review-filter-restored" );
             Check( Visible().Length == 0 && studio.State.RestoredChanges.SequenceEqual( [ second.Fingerprint ] )
-                && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( UiText.RestoredChangesCount, 1 ),
+                && Find<TextBlock>( studio, "StudioReviewedCount" ).Text == UiText.Format( ReviewText.RestoredChangesCount, 1 ),
                 "Restored did not count the restored difference" );
 
             ReopenProject( studio, "statuses.bookproof" );

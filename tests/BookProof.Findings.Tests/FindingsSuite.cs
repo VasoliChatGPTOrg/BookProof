@@ -411,6 +411,7 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         await Test( "Problem filters stay independent across projects and custom workspaces", WorkspaceFilters );
         // #602 and #464: search applies to localized rows after scope and severity, without changing the saved query.
         await Test( "Problem search trims only the query and preserves the published audit identity", FilteredSearch );
+        await Test( "Validation presentation distinguishes every phase while retaining committed counts scope and pending draft details", ValidationPresentation );
         return Complete();
     }
 

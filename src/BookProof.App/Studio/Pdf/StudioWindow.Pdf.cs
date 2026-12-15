@@ -412,7 +412,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error )
         {
-            ShowOperationFailure( error, UiText.PDFSource );
+            ShowOperationFailure( error, PdfEvidenceText.PDFSource );
         }
     }
 
@@ -509,7 +509,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, UiText.PDFSource, UiText.PDFRenderingFailedMessage );
+            ShowOperationFailure( ex, PdfEvidenceText.PDFSource, UiText.PDFRenderingFailedMessage );
         }
     }
 

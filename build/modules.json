@@ -365,8 +365,12 @@
       "id": "BookProof.Module.Navigation",
       "version": "1.0.0",
       "project": "src/BookProof.Navigation/BookProof.Navigation.csproj",
-      "assets": ["lib/net11.0/BookProof.Navigation.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
+      "assets": [
+        "lib/net11.0/BookProof.Navigation.dll",
+        "lib/net11.0/sr-Latn/BookProof.Navigation.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Navigation.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -385,7 +389,7 @@
         "lib/net11.0/sr-Latn/BookProof.Proofing.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Proofing.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -505,8 +509,12 @@
       "id": "BookProof.Module.Review",
       "version": "1.0.0",
       "project": "src/BookProof.Review/BookProof.Review.csproj",
-      "assets": ["lib/net11.0/BookProof.Review.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Review.dll",
+        "lib/net11.0/sr-Latn/BookProof.Review.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Review.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -577,8 +585,12 @@
       "id": "BookProof.Module.Findings",
       "version": "1.0.0",
       "project": "src/BookProof.Findings/BookProof.Findings.csproj",
-      "assets": ["lib/net11.0/BookProof.Findings.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Findings.dll",
+        "lib/net11.0/sr-Latn/BookProof.Findings.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Findings.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {

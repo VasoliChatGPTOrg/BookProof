@@ -21,7 +21,7 @@ internal static class ToolPanels
 
         RegisterProofing( services );
 
-        services.AddSingleton( new PanelDefinition( "bookmarks", () => UiText.RibbonBookmarks ) );
+        services.AddSingleton( new PanelDefinition( "bookmarks", () => ReadingText.RibbonBookmarks ) );
         services.AddSingleton( new PanelDefinition( "history", () => UiText.History ) );
         services.AddSingleton( new PanelDefinition( "notes", () => UiText.RibbonNotes ) );
         services.AddSingleton( new PanelDefinition( "annotations", () => UiText.RibbonAnnotations ) );

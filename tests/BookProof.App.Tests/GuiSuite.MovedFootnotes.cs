@@ -1,5 +1,6 @@
 using System.Text;
 using Avalonia.Automation;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -28,7 +29,7 @@ internal sealed partial class GuiSuite
             var studio = OpenMovedFootnoteBooks();
             var noteCard = ChangeCards( studio ).SingleOrDefault( card => card.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text?.Contains( "explains" ) == true ) );
             var type = noteCard?.GetVisualDescendants().OfType<TextBlock>().Single( text => text.Classes.Contains( "studio-change-type" ) );
-            Check( type?.Text == UiText.ChangeAspectFootnote && AutomationProperties.GetHelpText( type ) == UiText.ChangeEvidenceFootnoteMovedOutOfText,
+            Check( type?.Text == ReviewText.ChangeAspectFootnote && AutomationProperties.GetHelpText( type ) == ReviewText.ChangeEvidenceFootnoteMovedOutOfText,
                 $"The running-text note was not listed as a moved footnote: {type?.Text}" );
 
             var captured = CaptureChangeTypes( studio );
@@ -38,10 +39,10 @@ internal sealed partial class GuiSuite
                 && captured!.Observations.All( row => !row.Excerpt.Contains( "explains" ) || row.Aspect == ChangeAspect.Footnote ),
                 "The moved note was not one footnote observation reaching the running text, the note and its reference, beside its running-text change" );
 
-            var dialog = Track( new ComparisonDetailsDialog( captured! ) );
+            var dialog = TrackView( new ComparisonDetailsDialog( captured! ) );
             var result = dialog.ShowDialog<InspectionSource?>( studio );
             var filter = Find<ComboBox>( dialog, "ChangeAspectFilter" );
-            filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == UiText.ChangeAspectFootnote );
+            filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectFootnote );
             Dispatcher.UIThread.RunJobs();
             var rows = Find<ListBox>( dialog, "ComparisonObservations" );
             rows.SelectedItem = rows.Items.OfType<ComparisonObservation>().Single( row => row.RevisionReference is not null );

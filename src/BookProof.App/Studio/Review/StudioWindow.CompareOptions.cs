@@ -1,5 +1,6 @@
 using Avalonia.Layout;
 using Vipl.BookProof.Review;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -36,7 +37,7 @@ public sealed partial class StudioWindow
         root.Items.Add( grouping );
         foreach ( var ( label, id ) in new[]
         {
-            ( UiText.SemanticText, "mode-compare" ), ( UiText.SourceDiff, "source-diff" ), ( UiText.ChangeTypes, "change-types" )
+            ( UiText.SemanticText, "mode-compare" ), ( UiText.SourceDiff, "source-diff" ), ( ReviewText.ChangeTypes, "change-types" )
         } )
         {
             var item = new MenuItem
@@ -76,7 +77,7 @@ public sealed partial class StudioWindow
     {
         TextScope.Footnotes => UiText.OptionsNotes,
         TextScope.All => UiText.OptionsAllText,
-        _ => UiText.Options2
+        _ => ControlsText.Options2
     };
 
     private static ( string Label, string Help ) ComparisonToggleText( string command ) => command switch

@@ -225,7 +225,7 @@ internal sealed partial class GuiSuite
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
                 ( "language", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ) ),
                 ( "image", () => new DialogViewWindow( new SourceImageDialog( StudioDialogs.ImageFilesOf( owner.Storage ), new( new( false, "", "", "", "", "" ), null, [], true ) ) ) ),
-                ( "validation profile", () => new ValidationProfileDialog( new() ) ),
+                ( "validation profile", () => new DialogViewWindow( new ValidationProfileDialog( new() ) ) ),
                 ( "clean HTML", () => new DialogViewWindow( new SourceCleanupDialog( shellSource ) ) ),
                 ( "typography", () => new DialogViewWindow( new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ) ),
                 ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) )

@@ -3418,6 +3418,70 @@ The other checks of these classes drive them through the studio window
 and stay in the GUI suite; the view-only ones are owed to the package
 suites together with a shared view-test harness.
 
+### Review, findings, find and scan panels move (#649)
+
+Twenty-six files (about 2.8k lines) that the application compiled in
+`Review`, `Search`, `Dialogs/Comparison`, `Dialogs/Validation`, `Status`,
+`Shell` and `Shell/Panels` belong to the packages that own their domain
+now. The application's `Review`, `Search`, `Dialogs/Comparison` and
+`Dialogs/Validation` folders are gone:
+
+- `BookProof.Review` (10 files, 1.1k lines): the Changes panel, the
+  correction panel, the captions and descriptions of a change and its
+  type, the change overview strip with its data and panel, and the
+  comparison details, review batch and source comparison dialogs.
+- `BookProof.Findings` (7 files, 0.9k lines): the Problems panel, the
+  findings table and its columns, the validation status text, the
+  captions of accessibility rules and validation families, and the
+  accessibility findings and validation profile dialogs.
+- `BookProof.Navigation/Panels` (4 files, 0.3k lines): the Find panel,
+  the result rows and summaries, Search everywhere and the document
+  search bar.
+- `BookProof.PdfEvidence/Panels` (2 files): the PDF alignment and
+  inspector panels.
+- `BookProof.Proofing/Panels` (2 files): the proofing dictionaries and
+  proofing issues panels.
+- `BookProof.Reading/Panels` (1 file): the bookmarks panel.
+
+`ToolPanel` (the named grid every tool panel derives from) and
+`TrimmingRow` went to the UI package, which all of these packages
+reference.
+
+Review, Findings and Navigation received their own localization catalog
+(`ReviewText`, `FindingsText`, `NavigationText`) and layout file
+(`Themes/<Module>Layout.axaml`) in this step; PdfEvidence and Proofing
+received a layout file next to the catalog they already had. The styles
+and metrics of the moved panels left the application's theme files.
+
+Placement decisions (taken by the runner; to confirm with the owner):
+
+- The proofing issues panel shows its rows in the findings table, so
+  Proofing references Findings. Findings is the lower package: it knows
+  nothing about spelling or dictionaries. The dependency is stated in
+  `build/modules.json` and checked by `tests/ci/test_module_build.py`.
+- The label of a change in the Find results is built by Review
+  (`ChangeDescriptions.SearchLabel`); Navigation's `FindResults.Rows`
+  takes the label as a function, so Navigation does not reference
+  Review.
+- `DocumentPlaceSearch` composes providers of several modules into one
+  search and is host composition: it stays in the application's
+  `Startup` folder.
+- The correction panel records the decision of a reviewed change and
+  belongs to Review, not to the shell.
+- `UiText.Format` presented a change kind, a validation family and an
+  accessibility rule implicitly. The owners caption them explicitly now
+  (`ChangeTypeText.Caption`, `FindingCaptions.Caption`), and the host
+  formatter calls those captions.
+- Captions that several modules show (Footnotes, Text, Changes, the
+  three and four part detail patterns) moved to the shared
+  `ControlsText` catalog.
+
+Tests that moved with their classes: the Find summary check to
+`BookProof.Navigation.Tests` and the validation presentation check to
+`BookProof.Findings.Tests`; neither needs a window. The checks that
+construct the moved panels and dialogs stay in the GUI suite until the
+package suites share a view-test harness.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnyText" xml:space="preserve">
+    <value>Any text</value>
+  </data>
+  <data name="BookStructure" xml:space="preserve">
+    <value>Book structure</value>
+  </data>
+  <data name="DotNetRegex" xml:space="preserve">
+    <value>.NET regex</value>
+  </data>
+  <data name="Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Find2" xml:space="preserve">
+    <value>Find…</value>
+  </data>
+  <data name="FindCurrentDocument" xml:space="preserve">
+    <value>Current document</value>
+  </data>
+  <data name="FindMatchBlockSuffix" xml:space="preserve">
+    <value> · block {0}, text {1}</value>
+  </data>
+  <data name="FindMatchLocation" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3} · {4}</value>
+  </data>
+  <data name="FindOptions" xml:space="preserve">
+    <value>Find options</value>
+  </data>
+  <data name="FindOptionsHelp" xml:space="preserve">
+    <value>Literal matching preserves exact Unicode characters. Whole word uses Unicode letters, marks, numbers and underscore as word characters. Regex uses culture-invariant .NET UTF-16 matching with multiline anchors, no implicit single-line dot, and a {0} ms timeout. No accent stripping or normalization is performed. Changes uses its own case-insensitive excerpt filter.</value>
+  </data>
+  <data name="FindRawResultMode" xml:space="preserve">
+    <value>raw source including drafts · opens Code</value>
+  </data>
+  <data name="FindRawSource" xml:space="preserve">
+    <value>Raw source</value>
+  </data>
+  <data name="FindRenderedResultMode" xml:space="preserve">
+    <value>rendered proofreading text from valid sources/drafts · opens active editor (Code range may include markup)</value>
+  </data>
+  <data name="FindRenderedText" xml:space="preserve">
+    <value>Rendered text</value>
+  </data>
+  <data name="FindResults" xml:space="preserve">
+    <value>Find results</value>
+  </data>
+  <data name="FindResultsStatus" xml:space="preserve">
+    <value>{0} · {1}{2} results · {3}</value>
+  </data>
+  <data name="FindRevisionEpub" xml:space="preserve">
+    <value>Revision EPUB</value>
+  </data>
+  <data name="FindSettingsDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · Unicode, no normalization</value>
+  </data>
+  <data name="FindSettingsSuffix" xml:space="preserve">
+    <value> · {0}</value>
+  </data>
+  <data name="FindSkippedSuffix" xml:space="preserve">
+    <value> · {0} skipped resources</value>
+  </data>
+  <data name="FindUnmappedSuffix" xml:space="preserve">
+    <value> · {0} matches cross file/generated boundaries or lack reliable source ranges</value>
+  </data>
+  <data name="FindUnreadableSuffix" xml:space="preserve">
+    <value> · {0} unreadable resources</value>
+  </data>
+  <data name="IgnoreCase" xml:space="preserve">
+    <value>Ignore case</value>
+  </data>
+  <data name="LiteralMatching" xml:space="preserve">
+    <value>Literal</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="NextResult" xml:space="preserve">
+    <value>Next result</value>
+  </data>
+  <data name="PreviewReplace" xml:space="preserve">
+    <value>Preview replace</value>
+  </data>
+  <data name="PreviewReplaceAll" xml:space="preserve">
+    <value>Preview replace all</value>
+  </data>
+  <data name="PreviousResult" xml:space="preserve">
+    <value>Previous result</value>
+  </data>
+  <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
+    <value>Raw source searches tags, attributes and exact source characters. Rendered text searches the visible proofreading projection, excluding hidden text, tags, scripts, page/ref labels; source navigation can include intervening markup.</value>
+  </data>
+  <data name="RegularExpressionDotNet" xml:space="preserve">
+    <value>Regular expression (.NET)</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace…</value>
+  </data>
+  <data name="ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre" xml:space="preserve">
+    <value>Replacement is literal text. Regex capture/context substitutions are unsupported. Rendered replacement preserves inline structure and escapes inserted text; raw source must remain valid XHTML.</value>
+  </data>
+  <data name="ReplacementTools" xml:space="preserve">
+    <value>Replacement tools</value>
+  </data>
+  <data name="RevisionSource" xml:space="preserve">
+    <value>Revision source</value>
+  </data>
+  <data name="SearchActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="SearchAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="SearchFiles" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="SearchRepresentation" xml:space="preserve">
+    <value>Search representation</value>
+  </data>
+  <data name="SearchTarget" xml:space="preserve">
+    <value>Search target</value>
+  </data>
+  <data name="SelectASearchTargetAndEnterText" xml:space="preserve">
+    <value>Select a search target and enter text.</value>
+  </data>
+  <data name="UndoReplacement" xml:space="preserve">
+    <value>Undo replacement</value>
+  </data>
+  <data name="UnicodeNoAccentStrippingOrNormalization" xml:space="preserve">
+    <value>Unicode · no accent stripping or normalization</value>
+  </data>
+  <data name="WholeWord" xml:space="preserve">
+    <value>Whole word</value>
+  </data>
+</root>

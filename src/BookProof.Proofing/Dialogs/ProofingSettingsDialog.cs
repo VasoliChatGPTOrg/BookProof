@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.Proofing;
 
 public sealed class ProofingSettingsDialog : DialogView

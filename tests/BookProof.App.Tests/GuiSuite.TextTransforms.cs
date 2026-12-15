@@ -244,7 +244,7 @@ internal sealed partial class GuiSuite
         Check( studio.State.ActivePath == "book.xhtml" );
         editors[ "book.xhtml" ].Text += "<!-- changed -->";
         Execute( studio, "proof-issue-next" );
-        Check( studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck && studio.State.ActivePath == "book.xhtml" );
+        Check( studio.GlobalStatus.Text == ProofingText.ProofingQueueRequiresCheck && studio.State.ActivePath == "book.xhtml" );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
     }

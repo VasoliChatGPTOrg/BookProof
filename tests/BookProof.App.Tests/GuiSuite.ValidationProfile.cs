@@ -81,17 +81,18 @@ internal sealed partial class GuiSuite
             () =>
         {
             var current = new ValidationProfile();
-            var dialog = Track( new ValidationProfileDialog( current ) );
+            ValidationProfileDialog view = new( current );
+            var dialog = TrackView( view );
             dialog.Show();
-            Check( dialog.Candidate()?.ToJson() == current.ToJson(), "An unchanged dialog changed the profile" );
+            Check( view.Candidate()?.ToJson() == current.ToJson(), "An unchanged dialog changed the profile" );
             var elements = Find<TextBox>( dialog, "ProfileElements" );
             Check( elements.Text!.Split( '\n' ).Length == current.AllowedElements.Count && Find<TabControl>( dialog, "ProfileLists" ).ItemCount == 6 );
             elements.Text += "\nnot allowed";
-            Check( dialog.Candidate() is null && Find<TextBlock>( dialog, "ProfileError" ).IsVisible, "A name with whitespace was accepted" );
+            Check( view.Candidate() is null && Find<TextBlock>( dialog, "ProfileError" ).IsVisible, "A name with whitespace was accepted" );
             elements.Text = elements.Text.Replace( "\nnot allowed", "\nmark", StringComparison.Ordinal );
             Find<CheckBox>( dialog, "ProfileBlockExport" ).IsChecked = false;
             Find<CheckBox>( dialog, "ProfileGeneratedStyles" ).IsChecked = false;
-            var changed = dialog.Candidate();
+            var changed = view.Candidate();
             Check( changed is { BlockExportOnErrors: false, AllowGeneratedStyleClasses: false } && changed.AllowedElements.Contains( "mark" ) && changed.AllowedClasses.SetEquals( current.AllowedClasses ) );
             dialog.Close();
         } );

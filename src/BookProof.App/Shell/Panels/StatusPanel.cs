@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Panels;
@@ -36,7 +37,7 @@ internal sealed class StatusPanel
             Classes = { StudioClasses.Status }
         };
         GlobalStatus = RegisterControl( names, "StudioStatus", ChromeText( preview ? UiText.StaticPreviewStatus : UiText.LocalProcessing, StudioClasses.Muted ) );
-        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( UiText.ValidationPending, StudioClasses.Muted ) );
+        ValidationText = RegisterControl( names, "StudioValidationStatusText", Text( FindingsText.ValidationPending, StudioClasses.Muted ) );
         ValidationText.TextTrimming = TextTrimming.CharacterEllipsis;
         ValidationStatus = RegisterControl( names, "StudioValidationStatus", new Button
         {

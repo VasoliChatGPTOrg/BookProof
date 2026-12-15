@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Findings.Localization;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -18,14 +19,14 @@ internal sealed class ValidationPanel
     {
         Scope = RegisterControl( names, "StudioValidationScope", new TextBlock
         {
-            Text = UiText.NoRevisionValidated,
+            Text = FindingsText.NoRevisionValidated,
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness( ScopeInset ),
             Classes = { StudioClasses.Muted }
         } );
         Summary = RegisterControl( names, "StudioInspectorValidation", new TextBlock
         {
-            Text = UiText.OpenARevisionToValidateIt,
+            Text = FindingsText.OpenARevisionToValidateIt,
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );

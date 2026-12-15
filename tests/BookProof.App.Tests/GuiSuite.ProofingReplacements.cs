@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -14,7 +16,7 @@ internal sealed partial class GuiSuite
         const string draft = second + "<!-- edited after the preview -->";
         studio.Session.UpdateDraft( buffer, draft );
         InvokeTextDialogButton( stale, ControlsText.Apply, pending );
-        Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
+        Check( buffer.Draft == draft && studio.GlobalStatus.Text == ProofingText.ProofingQueueRequiresCheck );
         CheckTwoChapterSources( studio, first, second );
         studio.Session.UpdateDraft( buffer, second );
 
@@ -51,7 +53,7 @@ internal sealed partial class GuiSuite
         Find<TextBox>( studio, "StudioProofingIssueSearch" ).Text = "second.xhtml";
         Check( Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 1 );
         InvokeTextDialogButton( pending, ControlsText.Apply, applying );
-        Check( studio.Session.HistoryCount == history && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
+        Check( studio.Session.HistoryCount == history && studio.GlobalStatus.Text == ProofingText.ProofingQueueRequiresCheck );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
     }

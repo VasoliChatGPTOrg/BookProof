@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Vipl.BookProof.App.Shell.Panels;
+using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -84,14 +85,14 @@ internal sealed partial class GuiSuite
         var detail = Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "";
         var offset = source.IndexOf( 'ﬃ' );
         Check( detail.Contains( "ﬀ and [ﬃ].", StringComparison.Ordinal )
-            && detail.Contains( UiText.Format( UiText.ProofingIssueLine, 2, offset - source.IndexOf( '\n' ) ), StringComparison.Ordinal ),
+            && detail.Contains( UiText.Format( ProofingText.ProofingIssueLine, 2, offset - source.IndexOf( '\n' ) ), StringComparison.Ordinal ),
             "The selected finding did not show its context, line and column: " + detail );
 
-        search.Text = UiText.SuggestionLabel;
+        search.Text = FindingsText.SuggestionLabel;
         Check( list.ItemCount == 2, "The search did not match the displayed severity" );
         search.Text = ProofingText.TypographyGroup;
         Check( list.ItemCount == 2, "The search did not match the displayed category" );
-        search.Text = UiText.Format( UiText.ProofingFindingLocation, "book.xhtml", offset );
+        search.Text = UiText.Format( ProofingText.ProofingFindingLocation, "book.xhtml", offset );
         Check( list.ItemCount == 1, "The search did not match the displayed location" );
         search.Text = "missing";
         Check( list.ItemCount == 0, "A search that matches nothing still listed findings" );
@@ -136,8 +137,8 @@ internal sealed partial class GuiSuite
         var ( studio, _, list ) = OpenProofingIssues( source );
         list.SelectedIndex = 0;
         Execute( studio, "ignore-once" );
-        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal )
-            && Row( 1 ).StartsWith( UiText.RibbonUnresolved, StringComparison.Ordinal ),
+        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( ProofingText.ProofingStatusIgnored, StringComparison.Ordinal )
+            && Row( 1 ).StartsWith( ProofingText.RibbonUnresolved, StringComparison.Ordinal ),
             "The ignored finding was not listed with its status: " + Row( 0 ) );
         list.SelectedIndex = 0;
         Check( studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved && studio.CommandUnavailable( "ignore-once" ) == UiText.ProofingFindingResolved
@@ -150,8 +151,8 @@ internal sealed partial class GuiSuite
         InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         var corrected = source.Replace( "ﬃ", "ffi", StringComparison.Ordinal );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
-        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal )
-            && Row( 1 ).StartsWith( UiText.ProofingStatusAccepted, StringComparison.Ordinal ),
+        Check( list.ItemCount == 2 && Row( 0 ).StartsWith( ProofingText.ProofingStatusIgnored, StringComparison.Ordinal )
+            && Row( 1 ).StartsWith( ProofingText.ProofingStatusAccepted, StringComparison.Ordinal ),
             "The accepted finding was not listed with its status: " + Row( 1 ) );
 
         // Issue #464 (keyboard and exact navigation): Enter on an accepted row reveals its correction without editing.
@@ -184,7 +185,7 @@ internal sealed partial class GuiSuite
 
         // Issue #464: filtering keeps an accepted row selected while it is visible, and discards the selection when hidden.
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
-        search.Text = UiText.ProofingStatusAccepted;
+        search.Text = ProofingText.ProofingStatusAccepted;
         Check( list is { ItemCount: 1, SelectedIndex: 0 } && studio.CommandUnavailable( "proof-issue-reveal" ) is null &&
                studio.CommandUnavailable( "replace-proof-issue" ) == UiText.ProofingFindingResolved,
             "Searching for the selected accepted finding cleared it or allowed a correction" );
@@ -194,10 +195,10 @@ internal sealed partial class GuiSuite
             "The Unresolved filter listed resolved findings or kept their selection actionable" );
         Execute( studio, "proof-filter-all" );
         Check( list is { ItemCount: 2, SelectedIndex: - 1 }, "Clearing the filter reactivated a hidden finding" );
-        search.Text = UiText.ProofingStatusIgnored;
-        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal ) );
-        search.Text = UiText.ProofingStatusAccepted;
-        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( UiText.ProofingStatusAccepted, StringComparison.Ordinal ) );
+        search.Text = ProofingText.ProofingStatusIgnored;
+        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( ProofingText.ProofingStatusIgnored, StringComparison.Ordinal ) );
+        search.Text = ProofingText.ProofingStatusAccepted;
+        Check( list.ItemCount == 1 && Row( 0 ).StartsWith( ProofingText.ProofingStatusAccepted, StringComparison.Ordinal ) );
         Execute( studio, "undo" );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
@@ -220,7 +221,7 @@ internal sealed partial class GuiSuite
         var findings = ReadProofingCandidates( studio );
         Check( findings.Length == 2 && findings.All( finding => finding.Path == "book.xhtml" ), "Proofing did not check the revision alone" );
         Execute( studio, "panel-issues", "proof-issue-next" );
-        Check( Find<TextBlock>( studio, "StudioProofingIssueBasis" ).Text == UiText.Format( UiText.ProofingNoReferenceBasis, ControlsText.RibbonEntireBook ),
+        Check( Find<TextBlock>( studio, "StudioProofingIssueBasis" ).Text == UiText.Format( ProofingText.ProofingNoReferenceBasis, ControlsText.RibbonEntireBook ),
             "The panel did not mark its findings as single-book proofing" );
 
         studio.State.ActiveSide = BookSide.Original;
@@ -253,27 +254,27 @@ internal sealed partial class GuiSuite
         var bytes = Snapshot( book );
         Execute( validation, "validation", "focus-validation" );
         var problems = Find<ListBox>( validation, "StudioProblems" );
-        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, UiText.FindingStatusCurrent ) );
+        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, FindingsText.FindingStatusCurrent ) );
         Check( problems.ItemCount == analysis.Validation.Issues.Length, "The Problems table did not list every validation finding" );
         problems.SelectedIndex = 1;
         var selected = problems.SelectedItem;
         var ( buffer, pending ) = AppendPendingDraft( validation, "<!-- pending findings table draft -->" );
-        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, UiText.FindingStatusStale ) );
+        CheckFindingsTable( validation, problems, false, item => Expected( ( InspectionRow ) item, FindingsText.FindingStatusStale ) );
         Check( ReferenceEquals( problems.SelectedItem, selected ) && buffer.Draft == pending && Preserved( book, bytes ),
             "Marking the validation stale lost the selection or changed the draft or the book" );
         validation.CloseTestSession();
 
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>ﬀ and ﬃ.</p></body></html>";
         var ( proofing, _, findings ) = OpenProofingIssues( source );
-        CheckFindingsTable( proofing, findings, true, item => Proofed( item, UiText.RibbonUnresolved ) );
+        CheckFindingsTable( proofing, findings, true, item => Proofed( item, ProofingText.RibbonUnresolved ) );
         findings.SelectedIndex = 0;
         Execute( proofing, "ignore-once" );
-        CheckFindingsTable( proofing, findings, true, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? UiText.ProofingStatusIgnored : UiText.RibbonUnresolved ) );
+        CheckFindingsTable( proofing, findings, true, item => Proofed( item, findings.Items.IndexOf( item ) == 0 ? ProofingText.ProofingStatusIgnored : ProofingText.RibbonUnresolved ) );
         Check( proofing.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source && !proofing.Session.HasDrafts, "Listing the proofing table changed the book" );
         proofing.CloseTestSession();
         return;
-        string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), UiText.Caption( row.Family ), status ];
-        string[] Proofed( object item, string status ) => [ UiText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
+        string[] Expected( InspectionRow row, string status ) => [ FindingsTable.Caption( row.Level ), FindingCaptions.Caption( row.Family ), status ];
+        string[] Proofed( object item, string status ) => [ FindingsText.SuggestionLabel, ProofingResultsDialog.KindCaption( ( ( ViewChoice<ProofingFindingRow> ) item ).Value.Finding ), status ];
     }
 
     /// <summary>
@@ -286,7 +287,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         studio.UpdateLayout();
         var header = list.GetVisualParent()!.GetVisualChildren().OfType<FindingsColumns>().Single( line => line.Classes.Contains( "studio-findings-header" ) );
-        string[] columns = [ UiText.FindingsColumnSeverity, UiText.FindingsColumnCategory, UiText.FindingsColumnStatus ];
+        string[] columns = [ FindingsText.FindingsColumnSeverity, FindingsText.FindingsColumnCategory, FindingsText.FindingsColumnStatus ];
         Check( header.Cells.OfType<TextBlock>().Select( cell => cell.Text ).SequenceEqual( columns ) && header.IsCompact == compact
             && header.Cells.All( cell => cell.IsVisible != compact ) && ( !compact || header.Bounds.Height == 0 ),
             compact ? "The header of a narrow findings table is still shown" : "The findings table header does not name its columns" );

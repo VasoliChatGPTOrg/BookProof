@@ -58,4 +58,10 @@
   <data name="SourcePagesUnresolved" xml:space="preserve">
     <value>{0} ставки листе страна не води никуда и нису наведене.</value>
   </data>
+  <data name="FilterBookmarks" xml:space="preserve">
+    <value>Филтрирај обележиваче</value>
+  </data>
+  <data name="RibbonBookmarks" xml:space="preserve">
+    <value>Обележивачи</value>
+  </data>
 </root>

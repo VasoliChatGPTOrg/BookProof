@@ -174,9 +174,6 @@
   <data name="LanguageInventoryDeclared" xml:space="preserve">
     <value>Naveden na elementu</value>
   </data>
-  <data name="LanguageInventoryExcluded" xml:space="preserve">
-    <value>Izostavljeni nevažeći nacrti ({0})</value>
-  </data>
   <data name="LanguageInventoryMixed" xml:space="preserve">
     <value>Sadržaj koristi više jezika.</value>
   </data>

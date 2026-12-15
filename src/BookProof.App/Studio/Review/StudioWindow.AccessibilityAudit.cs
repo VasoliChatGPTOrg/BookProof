@@ -1,4 +1,5 @@
 using Vipl.BookProof.Findings.Accessibility;
+using Vipl.BookProof.Findings.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -58,7 +59,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, UiText.RibbonAccessibilityAudit, UiText.CouldNotOpenValidationProblemMessage );
+            ShowOperationFailure( ex, FindingsText.RibbonAccessibilityAudit, UiText.CouldNotOpenValidationProblemMessage );
         }
         return;
 

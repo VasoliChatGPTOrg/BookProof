@@ -1,0 +1,26 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.Navigation.Themes.NavigationLayout">
+  <!-- Geometry of the Find panel Navigation owns (#649). The host adds these styles after its own; a view that
+       hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
+  <Styles.Resources>
+    <x:Double x:Key="Studio.Layout.FindPanel.Field.Width">170</x:Double>
+    <Thickness x:Key="Studio.Layout.FindPanel.Inset">8</Thickness>
+    <x:Double x:Key="Studio.Layout.FindPanel.Options.MinHeight">27</x:Double>
+    <Thickness x:Key="Studio.Layout.FindPanel.Options.Padding">6,3</Thickness>
+    <x:Double x:Key="Studio.Layout.FindPanel.Result.Gap">2</x:Double>
+    <Thickness x:Key="Studio.Layout.FindPanel.Result.Margin">6,3</Thickness>
+  </Styles.Resources>
+  <Style Selector="Window.studio :is(Grid).studio-find-panel">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Inset}" />
+  </Style>
+  <Style Selector="Window.studio TextBox.studio-find-field">
+    <Setter Property="Width" Value="{DynamicResource Studio.Layout.FindPanel.Field.Width}" />
+  </Style>
+  <Style Selector="Window.studio Button.studio-find-options">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.FindPanel.Options.MinHeight}" />
+    <Setter Property="Padding" Value="{DynamicResource Studio.Layout.FindPanel.Options.Padding}" />
+  </Style>
+  <Style Selector="Window.studio StackPanel.studio-find-result">
+    <Setter Property="Spacing" Value="{DynamicResource Studio.Layout.FindPanel.Result.Gap}" />
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.FindPanel.Result.Margin}" />
+  </Style>
+</Styles>

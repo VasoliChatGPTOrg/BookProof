@@ -41,13 +41,33 @@ internal sealed partial class CoreSuite
         // #649: Reading owns the text of its dialogs, so its catalog (ReadingText) joins the set.
         // #649: DocumentSurfaces owns the text of its document views, so its catalog (DocumentSurfacesText) joins the set.
         // #649: PdfEvidence owns the text of its PDF display, so its catalog (PdfEvidenceText) joins the set.
+        // #649: Review owns the text of its dialogs, so its catalog (ReviewText) joins the set.
+        // #649: Findings owns the text of its dialogs, so its catalog (FindingsText) joins the set.
+        // #649: Navigation owns the text of its dialogs, so its catalog (NavigationText) joins the set.
         string[] expected =
         [
-            "AutomationText.sr-Cyrl.resx", "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "DocumentSurfacesText.sr-Cyrl.resx",
-            "EpubStructureText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx",
-            "PdfEvidenceText.sr-Cyrl.resx", "PreparationText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx",
-            "ReadingText.sr-Cyrl.resx", "ReferenceUiText.sr-Cyrl.resx", "RichContentText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx",
-            "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
+            "AutomationText.sr-Cyrl.resx",
+            "ControlsText.sr-Cyrl.resx",
+            "DictionaryUiText.sr-Cyrl.resx",
+            "DocumentSurfacesText.sr-Cyrl.resx",
+            "EpubStructureText.sr-Cyrl.resx",
+            "ErrorText.sr-Cyrl.resx",
+            "FindingsText.sr-Cyrl.resx",
+            "FormattingText.sr-Cyrl.resx",
+            "ModuleText.sr-Cyrl.resx",
+            "NavigationText.sr-Cyrl.resx",
+            "PdfEvidenceText.sr-Cyrl.resx",
+            "PreparationText.sr-Cyrl.resx",
+            "PrintText.sr-Cyrl.resx",
+            "ProofingText.sr-Cyrl.resx",
+            "ReadingText.sr-Cyrl.resx",
+            "ReferenceUiText.sr-Cyrl.resx",
+            "ReviewText.sr-Cyrl.resx",
+            "RichContentText.sr-Cyrl.resx",
+            "SourceEditingText.sr-Cyrl.resx",
+            "StarDictText.sr-Cyrl.resx",
+            "UiText.sr-Cyrl.resx",
+            "ZoteroUiText.sr-Cyrl.resx"
         ];
         Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),
             "The generator did not find exactly the interface, domain and feature catalogs" );

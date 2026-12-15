@@ -2,7 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Media;
 using Avalonia.Platform;
-using Vipl.BookProof.App.Review.Overview;
+using Vipl.BookProof.Review.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -152,7 +152,7 @@ internal sealed partial class GuiSuite
                             using var frame = studio.CaptureRenderedFrame();
                             Check( frame is not null && map.BandsDrawn > 0, "The themed overview did not render its hunks" );
                             Check( map is { OriginalInk: ISolidColorBrush, RevisionInk: ISolidColorBrush, OutlineInk: ISolidColorBrush }, "The overview did not resolve semantic theme brushes" );
-                            Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( UiText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
+                            Check( AutomationProperties.GetName( map )!.StartsWith( UiText.Format( ReviewText.ChangeOverviewAccessible, "" ), StringComparison.Ordinal ), "The overview name did not follow the interface language" );
                             var selected = Find<ListBox>( studio, "StudioChanges" ).SelectedItem;
                             map.IsEnabled = false;
                             OverviewKey( map, Key.End );

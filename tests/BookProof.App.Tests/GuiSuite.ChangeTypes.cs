@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Review.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
@@ -115,18 +116,18 @@ internal sealed partial class GuiSuite
                             new( ChangeAspect.MissingWords, ChangeEvidence.OneSidedWords, " → word", original, revision, true ),
                             new( ChangeAspect.Style, ChangeEvidence.StyleDeclarations, "word", original, revision )
                     ] );
-                    var dialog = Track( new ComparisonDetailsDialog( report )
+                    var dialog = Track( new DialogViewWindow( new ComparisonDetailsDialog( report ) )
                     {
                         Width = 880
                     } );
                     var result = dialog.ShowDialog<InspectionSource?>( studio );
                     var filter = Find<ComboBox>( dialog, "ChangeAspectFilter" );
                     var rows = Find<ListBox>( dialog, "ComparisonObservations" );
-                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == UiText.ChangeAspectMissingWords );
+                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectMissingWords );
                     Dispatcher.UIThread.RunJobs();
                     dialog.UpdateLayout();
                     Check( rows is { ItemCount: 1, SelectedItem: ComparisonObservation { Suggested: true } }, "The native filter hid uncertainty or included another type" );
-                    Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( UiText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
+                    Check( rows.GetVisualDescendants().OfType<TextBlock>().Any( label => label.Text?.Contains( ReviewText.ChangeTypeSuggestion ) == true ), "An automatic omission was presented as fact" );
                     foreach ( var theme in new[] { AppearancePreference.Light, AppearancePreference.Dark } )
                     {
                         StudioAppearance.Show( theme );
@@ -137,7 +138,7 @@ internal sealed partial class GuiSuite
                         Check( dialog.Width == 880, "The themed evidence dialog ignored its explicit size" );
                     }
 
-                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == UiText.ChangeAspectStyle );
+                    filter.SelectedItem = filter.Items.Cast<object>().Single( item => item.ToString() == ReviewText.ChangeAspectStyle );
                     Dispatcher.UIThread.RunJobs();
                     Find<Button>( dialog, "ComparisonObservationRevision" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
                     Pump( result );

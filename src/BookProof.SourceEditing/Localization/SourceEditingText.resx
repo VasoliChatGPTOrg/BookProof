@@ -174,9 +174,6 @@
   <data name="LanguageInventoryDeclared" xml:space="preserve">
     <value>Declared on element</value>
   </data>
-  <data name="LanguageInventoryExcluded" xml:space="preserve">
-    <value>Invalid drafts excluded ({0})</value>
-  </data>
   <data name="LanguageInventoryMixed" xml:space="preserve">
     <value>Content uses multiple languages.</value>
   </data>

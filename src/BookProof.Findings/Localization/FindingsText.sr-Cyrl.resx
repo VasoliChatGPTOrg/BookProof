@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from FindingsText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AccessibilityAuditLimits" xml:space="preserve">
+    <value>Налази наводе шта недостаје и где; ниједан опис се не измишља. Контраст боја се не проверава.</value>
+  </data>
+  <data name="AccessibilityAuditSummary" xml:space="preserve">
+    <value>Провера приступачности: грешака {0}, упозорења {1}.</value>
+  </data>
+  <data name="AccessibilityDuplicateHeading" xml:space="preserve">
+    <value>Поновљен наслов на истом нивоу</value>
+  </data>
+  <data name="AccessibilityEmptyHeading" xml:space="preserve">
+    <value>Празан наслов</value>
+  </data>
+  <data name="AccessibilityFindingLine" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="AccessibilityImageWithoutAlternative" xml:space="preserve">
+    <value>Слика без алтернативног текста</value>
+  </data>
+  <data name="AccessibilityLinkWithoutText" xml:space="preserve">
+    <value>Веза без текста</value>
+  </data>
+  <data name="AccessibilityMissingBookLanguage" xml:space="preserve">
+    <value>Пакет не наводи језик књиге</value>
+  </data>
+  <data name="AccessibilityMissingDocumentLanguage" xml:space="preserve">
+    <value>Документ не наводи језик</value>
+  </data>
+  <data name="AccessibilitySkippedHeadingLevel" xml:space="preserve">
+    <value>Наслов прескаче ниво</value>
+  </data>
+  <data name="AccessibilitySvgWithoutName" xml:space="preserve">
+    <value>SVG без наслова или ознаке</value>
+  </data>
+  <data name="AccessibilityTableWithoutHeaders" xml:space="preserve">
+    <value>Табела без заглавља</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Све категорије</value>
+  </data>
+  <data name="AllSeverities" xml:space="preserve">
+    <value>Све озбиљности</value>
+  </data>
+  <data name="AllowInlineStyleAttributes" xml:space="preserve">
+    <value>Дозволи inline атрибуте style</value>
+  </data>
+  <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
+    <value>Дозволи проверене генерисане класе стилова</value>
+  </data>
+  <data name="AllowedAttributes" xml:space="preserve">
+    <value>Атрибути</value>
+  </data>
+  <data name="AllowedClasses" xml:space="preserve">
+    <value>Класе</value>
+  </data>
+  <data name="AllowedCssProperties" xml:space="preserve">
+    <value>CSS својства</value>
+  </data>
+  <data name="AllowedElements" xml:space="preserve">
+    <value>Елементи</value>
+  </data>
+  <data name="AllowedMetadata" xml:space="preserve">
+    <value>Метаподаци</value>
+  </data>
+  <data name="AllowedMetadataProperties" xml:space="preserve">
+    <value>Својства метаподатака</value>
+  </data>
+  <data name="ApplyValidationProfile" xml:space="preserve">
+    <value>Примени профил</value>
+  </data>
+  <data name="BlockExportOnValidationErrors" xml:space="preserve">
+    <value>Блокирај извоз док валидација пријављује грешке</value>
+  </data>
+  <data name="CommittedRevision" xml:space="preserve">
+    <value>Потврђена ревизија</value>
+  </data>
+  <data name="CommittedRevisionAudit" xml:space="preserve">
+    <value>Потврђена ревизија + семантичка провера оригинала</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Детаљи</value>
+  </data>
+  <data name="DraftAnalysisFailed" xml:space="preserve">
+    <value>Анализа нацрта није успела. {0}</value>
+  </data>
+  <data name="DraftAnalysisSummary" xml:space="preserve">
+    <value>Преглед нацрта · {0} измена · {1} грешака · {2} упозорења</value>
+  </data>
+  <data name="DraftValidationSummary" xml:space="preserve">
+    <value>Преглед нацрта · {0} грешака · {1} упозорења</value>
+  </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>Грешка</value>
+  </data>
+  <data name="ErrorsFilter" xml:space="preserve">
+    <value>Грешке</value>
+  </data>
+  <data name="FilterValidationProblemsByCategory" xml:space="preserve">
+    <value>Филтрирај проблеме валидације по категорији</value>
+  </data>
+  <data name="FilterValidationProblemsBySeverity" xml:space="preserve">
+    <value>Филтрирај проблеме валидације по озбиљности</value>
+  </data>
+  <data name="FindingStatusCurrent" xml:space="preserve">
+    <value>Актуелно</value>
+  </data>
+  <data name="FindingStatusStale" xml:space="preserve">
+    <value>Застарело</value>
+  </data>
+  <data name="FindingsColumnCategory" xml:space="preserve">
+    <value>Категорија</value>
+  </data>
+  <data name="FindingsColumnSeverity" xml:space="preserve">
+    <value>Озбиљност</value>
+  </data>
+  <data name="FindingsColumnStatus" xml:space="preserve">
+    <value>Стање</value>
+  </data>
+  <data name="InternalValidationSuffix" xml:space="preserve">
+    <value> · интерне провере BookProof-а · EPUBCheck није покренут</value>
+  </data>
+  <data name="NoAccessibilityFindings" xml:space="preserve">
+    <value>У XHTML-у књиге нема налаза приступачности.</value>
+  </data>
+  <data name="NoRevisionValidated" xml:space="preserve">
+    <value>Ниједна ревизија није валидирана.</value>
+  </data>
+  <data name="NoRevisionValidatedCounts" xml:space="preserve">
+    <value>Ниједна ревизија није валидирана</value>
+  </data>
+  <data name="OpenARevisionToValidateIt" xml:space="preserve">
+    <value>Отворите ревизију да бисте је валидирали.</value>
+  </data>
+  <data name="OpenSelectedProblemSource" xml:space="preserve">
+    <value>Отвори извор изабраног проблема</value>
+  </data>
+  <data name="OpenSource" xml:space="preserve">
+    <value>Отвори извор</value>
+  </data>
+  <data name="ProfileNameCannotContainWhitespace" xml:space="preserve">
+    <value>„{0}“ у листи {1} садржи белине; упишите један назив по реду.</value>
+  </data>
+  <data name="RevisionNotValidatedYet" xml:space="preserve">
+    <value>Ревизија још није валидирана.</value>
+  </data>
+  <data name="RibbonAccessibilityAudit" xml:space="preserve">
+    <value>Провера приступачности</value>
+  </data>
+  <data name="SearchProblems" xml:space="preserve">
+    <value>Претражи проблеме</value>
+  </data>
+  <data name="SearchProblemsHelp" xml:space="preserve">
+    <value>Филтрирајте табелу по тексту налаза, правилу, озбиљности, категорији, статусу или месту у извору.</value>
+  </data>
+  <data name="SuggestionLabel" xml:space="preserve">
+    <value>Предлог</value>
+  </data>
+  <data name="SuggestionsFilter" xml:space="preserve">
+    <value>Предлози</value>
+  </data>
+  <data name="ValidationActivationHelp" xml:space="preserve">
+    <value>{0}. Активирајте да валидирате потврђени садржај и отворите Валидацију. Нацрти на чекању се задржавају и нису обухваћени овом провером.</value>
+  </data>
+  <data name="ValidationBookWideLocation" xml:space="preserve">
+    <value>{0} · налаз на нивоу књиге</value>
+  </data>
+  <data name="ValidationCommittedDetail" xml:space="preserve">
+    <value>{0} · верзија пројекта {1} · {2} грешака · {3} упозорења</value>
+  </data>
+  <data name="ValidationCounts" xml:space="preserve">
+    <value>{0} грешака · {1} упозорења</value>
+  </data>
+  <data name="ValidationDraftSummary" xml:space="preserve">
+    <value>Нацрти нису валидирани · последња потврђена провера: {0}</value>
+  </data>
+  <data name="ValidationDraftsUnvalidated" xml:space="preserve">
+    <value>Нацрти нису валидирани</value>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>Валидација није успела</value>
+  </data>
+  <data name="ValidationFailedDetail" xml:space="preserve">
+    <value>Валидација није успела · резултати нису доступни · {0}</value>
+  </data>
+  <data name="ValidationFailedSummary" xml:space="preserve">
+    <value>Валидација није успела · резултати нису доступни</value>
+  </data>
+  <data name="ValidationFamilyCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="ValidationFamilyLinksAndIds" xml:space="preserve">
+    <value>Везе и ID-ови</value>
+  </data>
+  <data name="ValidationFamilyMarkup" xml:space="preserve">
+    <value>Означавање</value>
+  </data>
+  <data name="ValidationFamilyNotes" xml:space="preserve">
+    <value>Напомене</value>
+  </data>
+  <data name="ValidationFamilyOriginalAudit" xml:space="preserve">
+    <value>Провера према оригиналу</value>
+  </data>
+  <data name="ValidationFamilyOther" xml:space="preserve">
+    <value>Остало</value>
+  </data>
+  <data name="ValidationFamilyPackage" xml:space="preserve">
+    <value>Пакет</value>
+  </data>
+  <data name="ValidationFamilyPages" xml:space="preserve">
+    <value>Странице</value>
+  </data>
+  <data name="ValidationInvalidDraftsSuffix" xml:space="preserve">
+    <value> · Нацрти нису валидирани ({0} на чекању, {1} неисправних)</value>
+  </data>
+  <data name="ValidationNoRevision" xml:space="preserve">
+    <value>Валидација: нема ревизије</value>
+  </data>
+  <data name="ValidationPending" xml:space="preserve">
+    <value>Валидација на чекању</value>
+  </data>
+  <data name="ValidationPendingDraftsSuffix" xml:space="preserve">
+    <value> · Нацрти нису валидирани ({0} на чекању)</value>
+  </data>
+  <data name="ValidationProblemCounts" xml:space="preserve">
+    <value>{0} грешака · {1} упозорења · {2} предлога</value>
+  </data>
+  <data name="ValidationProblems" xml:space="preserve">
+    <value>Проблеми валидације</value>
+  </data>
+  <data name="ValidationProblemsHelp" xml:space="preserve">
+    <value>Грешке, упозорења и предлози из потврђеног садржаја. Притисните Enter или двапут кликните да отворите проверени извор. Нацрти на чекању се задржавају.</value>
+  </data>
+  <data name="ValidationProfile" xml:space="preserve">
+    <value>Профил валидације</value>
+  </data>
+  <data name="ValidationProfileExplanation" xml:space="preserve">
+    <value>Валидација и извоз проверавају ревизију према овом профилу. Примењена измена се бележи у овом пројекту и чува са њим; један назив по реду.</value>
+  </data>
+  <data name="ValidationRule" xml:space="preserve">
+    <value>Правило: {0}</value>
+  </data>
+  <data name="ValidationStale" xml:space="preserve">
+    <value>Валидација је застарела</value>
+  </data>
+  <data name="ValidationStaleSuffix" xml:space="preserve">
+    <value> · Застарели резултати; покрените Валидацију</value>
+  </data>
+  <data name="ValidationStaleSummary" xml:space="preserve">
+    <value>Застарели резултати · покрените Валидацију</value>
+  </data>
+  <data name="VerifiedGeneratedStylesHelp" xml:space="preserve">
+    <value>Дозвољене су класе из неизмењених BookProof CSS датотека за именоване стилове и директно форматирање. Њихове декларације морају користити CSS својства дозвољена овим профилом. Сам префикс класе не даје одобрење.</value>
+  </data>
+  <data name="WarningLabel" xml:space="preserve">
+    <value>Упозорење</value>
+  </data>
+  <data name="WarningsFilter" xml:space="preserve">
+    <value>Упозорења</value>
+  </data>
+</root>

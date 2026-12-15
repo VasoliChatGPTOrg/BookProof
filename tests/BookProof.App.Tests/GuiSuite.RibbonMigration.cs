@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
 using Vipl.BookProof.Proofing.Localization;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -324,7 +325,7 @@ internal sealed partial class GuiSuite
             var page = SelectRibbonPage( studio, StudioRibbonTab.Compare );
             var strip = ( RibbonStrip ) page.Content!;
             var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-            Check( captions.SequenceEqual( [ UiText.Sources, UiText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, UiText.Changes, UiText.Review, UiText.RibbonBatch ] ) );
+            Check( captions.SequenceEqual( [ UiText.Sources, UiText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, UiText.Review, UiText.RibbonBatch ] ) );
             var search = OpenRibbonGroup( page, UiText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
             Check( studio.Commands[ "focus-find" ].Contains( search ) );
         } );

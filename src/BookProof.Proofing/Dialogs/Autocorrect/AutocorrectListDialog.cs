@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.Proofing;
 
 public sealed record AutocorrectListChoice( List<AutocorrectRule> Rules, bool Import = false );

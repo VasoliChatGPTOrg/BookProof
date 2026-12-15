@@ -10,6 +10,8 @@ using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using TextEditor = AvaloniaEdit.TextEditor;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.Navigation.Localization;
+using Vipl.BookProof.Review.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -295,8 +297,8 @@ internal sealed partial class GuiSuite
             Check( status.Text == UiText.Format( UiText.FindEnterTextStatus, UiText.RevisionEpubTarget, UiText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
             RunFind( owner, "judgement", 1 );
             Check( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
-                && status.Text.Contains( UiText.FindRawResultMode, StringComparison.Ordinal )
-                && status.Text.EndsWith( UiText.Format( UiText.FindSettingsSuffix, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), StringComparison.Ordinal ),
+                && status.Text.Contains( NavigationText.FindRawResultMode, StringComparison.Ordinal )
+                && status.Text.EndsWith( UiText.Format( NavigationText.FindSettingsSuffix, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), StringComparison.Ordinal ),
                 "Find results status was " + status.Text );
             owner.CloseTestSession();
         } );
@@ -304,7 +306,7 @@ internal sealed partial class GuiSuite
         Test( "Formatted domain values dialog choices and region labels come from the UI catalog",
             () =>
         {
-            Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, UiText.ChangeAdded ),
+            Check( UiText.Format( "{0}|{1}|{2}|{3}", BookSide.Original, BookSide.Revision, EditorView.Code, ChangeKind.Added ) == string.Join( "|", ControlsText.Original, ControlsText.Revision, UiText.Code, ReviewText.ChangeAdded ),
                 "Templates received invariant enum names" );
             var owner = OpenStudio( "edit" );
             var dialog = new SourceViewDialog( new( 13, 1, false ) );

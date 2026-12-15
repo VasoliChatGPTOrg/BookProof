@@ -532,6 +532,44 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
     still run in the application's suite; they need the shared view-test harness.
   - *Checks.* CHECKS_B5
 - **Distribution after this step:** DIST_B5
+- **Review, findings, find and scan panels to their modules (SHA_B6, #649, owner direction of 2026-12-15).**
+  Twenty-six files (2.8k lines) left the application: 10 to `BookProof.Review` (panels, change overview, the three
+  comparison dialogs), 7 to `BookProof.Findings` (Problems panel, findings table, validation status text, two
+  dialogs), 4 to `BookProof.Navigation/Panels` (Find, results, Search everywhere, document search), 2 each to
+  `BookProof.PdfEvidence/Panels` and `BookProof.Proofing/Panels`, the bookmarks panel to `BookProof.Reading`, and
+  `ToolPanel` and `TrimmingRow` to the UI package. Review, Findings and Navigation own a catalog (122, 86 and 44
+  entries) and a layout file now; PdfEvidence and Proofing received a layout file. The application's `Review`,
+  `Search`, `Dialogs/Comparison` and `Dialogs/Validation` folders are gone. The inventory section "Review, findings,
+  find and scan panels move" has the detail.
+  - *Decisions taken without the owner (to confirm).* Proofing references Findings, because the proofing issues
+    panel shows its rows in the findings table and Findings is the lower package. The label of a change in the Find
+    results is built by Review and passed to Navigation as a function, so Navigation does not reference Review. The
+    correction panel belongs to Review. `DocumentPlaceSearch` stays in the application (`Startup`) as host
+    composition of several modules' providers. Seven captions shared by several modules moved to `ControlsText`.
+  - *Host seams.* `ChangesPanel.ShowCurrency` takes the draft summary as text instead of reading the host's
+    validation presentation. `UiText.Format` reads the captions of a change kind and a validation family from their
+    owners (`ChangeTypeText.Caption`, `FindingCaptions.Caption`); `UiText.Caption( ChangeKind )` is gone.
+  - *Tests moved with their classes (same assertions).* "Find summaries report target count truncation mode…"
+    (cdcfcca8, #648) from `GuiSuite.ValidationAndFind` to `BookProof.Navigation.Tests`; its expected text is built
+    with `ControlsText.Format`, which formats text and numbers exactly as the host formatter does. "Validation
+    presentation distinguishes every phase…" (a869759f, #602, #470) from `GuiSuite.ValidationState` to
+    `BookProof.Findings.Tests`; it states the neutral interface language because its expected texts are English
+    literals and a package suite does not fix the culture as the GUI suite does.
+  - *Test mechanics changed, assertions kept.* The GUI checks of the three comparison dialogs and the validation
+    profile dialog host the module's `DialogView` in the application's dialog window and read the view's own members
+    (`Rows`, `CurrentFile`, `Candidate`) from the view. Captions of rules, families and change kinds are read from
+    their owners. `tests/ci/test_module_build.py` expects the stated dependencies of Review, Findings, Navigation
+    and Proofing (Proofing uses Findings) and lists the three packages among the consumers of the shared catalog
+    fixtures; `tests/ci/test_localization.py` and the Core Serbian catalog check list the three new catalogs.
+    Two localization checks (#646, #477: queue labels, comparison tool titles) look their keys up in the host and
+    module catalogs, where `UiText.Lookup` resolves them, because *Previous change*, *Next change* and *Change
+    types* moved to `ReviewText`. One expectation changed with the stated dependency: a Findings edit rebuilds
+    Findings and Proofing (#602 required that Core and the other consumers stay reusable; they still do).
+  - *Owed.* The GUI checks that construct the moved panels and dialogs without the studio window (two Problems
+    panel checks, the source comparison and validation profile dialogs, the Find panel half of "Find and problem
+    panels own selection…") still run in the application's suite; they need the shared view-test harness.
+  - *Checks.* CHECKS_B6
+- **Distribution after this step:** DIST_B6
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core
