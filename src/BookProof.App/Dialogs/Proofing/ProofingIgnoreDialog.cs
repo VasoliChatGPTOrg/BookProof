@@ -18,7 +18,7 @@ internal sealed class ProofingIgnoreDialog : StudioDialog
             ItemsSource = rows,
             SelectedIndex = rows.Length == 0 ? - 1 : 0
         }, Title );
-        var reveal = PrimaryButton( UiText.StyleUsageGoTo, () => Choose( ProofingIgnoreAction.Reveal ) );
+        var reveal = PrimaryButton( ControlsText.StyleUsageGoTo, () => Choose( ProofingIgnoreAction.Reveal ) );
         var remove = ActionButton( "RemoveProofingIgnore", UiText.RemoveProofingIgnore, () => Close( Choose( ProofingIgnoreAction.Remove ) ) );
         var all = ActionButton( "RemoveAllProofingIgnores", UiText.RemoveAllProofingIgnores, () => Close( Choose( ProofingIgnoreAction.RemoveAll ) ) );
         all.IsEnabled = rows.Length > 0;

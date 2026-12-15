@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
 
     private Control[] ProofingPanelControls()
     {
-        _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", UiText.StyleUsageGoTo, "edit" ),
+        _proofingIssuesPanel = new( _names, Cmd( "proof-issue-reveal", ControlsText.StyleUsageGoTo, "edit" ),
             () => StartCommand( "proof-issue-reveal" ), ShowSelectedProofingIssue, SetProofingSearch, ProofingIssueContext, ChooseProofingReplacement );
         // A right-clicked finding is selected by the list, so the menu's commands act on that finding.
         _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ) );

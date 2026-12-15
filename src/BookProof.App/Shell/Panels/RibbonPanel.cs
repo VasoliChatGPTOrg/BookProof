@@ -33,7 +33,7 @@ internal sealed class RibbonPanel
         } );
         Mark = RegisterControl( names, "StudioBrandMark", BrandMark.Create() );
         Project = RegisterControl( names, "StudioProjectTitle", ChromeText( title ) );
-        Save = RegisterControl( names, "StudioSaveState", Text( preview ? UiText.Preview : UiText.Saved, StudioClasses.Muted ) );
+        Save = RegisterControl( names, "StudioSaveState", Text( preview ? ControlsText.Preview : UiText.Saved, StudioClasses.Muted ) );
         ComparisonOptions = RegisterControl( names, "StudioComparisonOptions", new MenuItem
         {
             Header = UiText.Options

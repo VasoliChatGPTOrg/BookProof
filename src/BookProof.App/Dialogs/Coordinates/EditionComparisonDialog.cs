@@ -56,7 +56,7 @@ internal sealed class EditionComparisonDialog : ReferenceSchemeDialog
                 ? new EditionComparisonChoice( [ row.Match ], EditionComparisonWorkbench.Format( _workbench.Library, row.Equivalent.Locator ) )
                 : null ) );
         _showAll = ActionButton( "EditionComparisonShowAll", ReferenceUiText.EditionComparisonShowAll, () => Close( Compared is { } comparison ? EditionComparisonWorkbench.Targets( comparison, _workbench.Library ) : null ) );
-        var close = ActionButton( "EditionComparisonClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "EditionComparisonClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
 
         var correspondence = FormFields( WrappedText( ReferenceUiText.EditionComparisonConfirmHelp ),

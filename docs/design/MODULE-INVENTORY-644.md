@@ -2856,6 +2856,45 @@ headless platform, including a dialog view built only from the package;
 the TD-30 architecture check reads the owner file at its new project and
 accepts public members, with every assertion kept.
 
+Step 7a is delivered. Fourteen dialog files left
+`src/BookProof.App/Dialogs` for `src/BookProof.Formatting/Dialogs`, as
+public `DialogView` classes in the module's namespace:
+
+| Folder | Dialogs |
+| --- | --- |
+| `Styles` | rename (style and book design), the shared style-catalog base, export, import, inventory, merge, replacement, usage, unused styles |
+| `Properties` | paragraph properties (`CssPropertyDialog`), style from selection, style update |
+| `Designs` | book design import, book themes |
+
+The application's `StudioDialogs` shows each through `DialogViewWindow`.
+The text only these dialogs and the formatting commands read moved to
+`FormattingText` (407 entries: `Styles`, `DirectParagraphFormatting`,
+`RibbonImportBookDesign` and the three cascade captions). Six words that
+dialogs of other domains also show moved to `ControlsText` (8 entries:
+`CloseDialog`, `Preview`, `Save`, `Inherited`, `StyleUsageGoTo`,
+`StyleUsageLocations`). `UiText` holds 3,327 entries.
+
+`tests/BookProof.Formatting.Tests` gained the dialogs' own checks
+(`FormattingSuite.Dialogs.cs`): they build a view on the headless
+platform, without a window, the application or its themes, and check its
+named controls, its candidate and what it asks its host to close with.
+The application's GUI suite keeps the checks that need the window: themed
+geometry, commands and approvals.
+
+What stays in the application after 7a, and why:
+
+| Dialog | Blocked by |
+| --- | --- |
+| `StyleEditorDialog` | the font catalog and font sources, the inspector panel and `StylePresentation` |
+| `BookPaletteDialog` | `PresentationDialog` |
+| `DesignDefinitionDialog` | `CommandFailurePolicy` and `StylePresentation` |
+| `StyleOptimizationDialog` | `Editing/Optimization` (step 9) |
+
+The moved views still read two layout metrics
+(`ParagraphFormattingDialog.Columns`, `StyleInventory.Columns`) and their
+window geometry from the application's `StudioLayout.axaml`; step 7b
+gives the module its own layout resources.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

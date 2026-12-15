@@ -17,8 +17,8 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         };
         Describe( choose, UiText.Language );
         var locations = new ListBox();
-        Describe( locations, UiText.StyleUsageLocations );
-        var go = PrimaryButton( UiText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
+        Describe( locations, ControlsText.StyleUsageLocations );
+        var go = PrimaryButton( ControlsText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
         var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? UiText.NotSpecified : string.Join( ", ", metadata ) );
         var summary = uses.Select( use => use.Language ).Where( language => !string.IsNullOrWhiteSpace( language ) ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() > 1
             ? UiText.LanguageInventoryMixed : UiText.LanguageInventoryContent;
@@ -39,7 +39,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
             var rows = ( choose.SelectedItem as ViewChoice<ContentLanguageUse[]> )?.Value ?? [];
             locations.ItemsSource = rows.Select( row => new ViewChoice<ContentLanguageUse>( row,
                 UiText.Format( UiText.LanguageInventoryRange, row.Path, row.Offset, row.Length,
-                    row.DeclaredOnElement ? UiText.LanguageInventoryDeclared : UiText.Inherited ) ) ).ToArray();
+                    row.DeclaredOnElement ? UiText.LanguageInventoryDeclared : ControlsText.Inherited ) ) ).ToArray();
             locations.SelectedIndex = rows.Length == 0 ? - 1 : 0;
         };
         locations.SelectionChanged += ( _, _ ) => go.IsEnabled = locations.SelectedIndex >= 0;

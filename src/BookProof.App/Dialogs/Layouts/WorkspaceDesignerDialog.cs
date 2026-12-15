@@ -98,7 +98,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _moveDown = ActionButton( "WorkspaceDesignerMoveDown", UiText.MoveEntryLater, () => Move( 1 ) );
         _remove = ActionButton( "WorkspaceDesignerRemove", UiText.RibbonDelete, () => Edit( () => _selected is { } at ? CustomRibbonEditing.Remove( _workspace, at ) : null ) );
         _undoButton = ActionButton( "WorkspaceDesignerUndo", UiText.Undo, Undo );
-        _save = Register( "WorkspaceDesignerSave", PrimaryButton( UiText.Save, Candidate ) );
+        _save = Register( "WorkspaceDesignerSave", PrimaryButton( ControlsText.Save, Candidate ) );
 
         _structure.SelectionChanged += ( _, _ ) =>
         {

@@ -34,7 +34,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
         ],
             StyleOptimizationMode.Conservative,
             FormattingText.OptimizationMode );
-        var preview = PrimaryButton( UiText.Preview, () => new StyleOptimizationSettings(
+        var preview = PrimaryButton( ControlsText.Preview, () => new StyleOptimizationSettings(
             ( ( DialogOption<StyleOptimizationScope> ) scope.SelectedItem! ).Value,
             ( ( DialogOption<StyleOptimizationMode> ) mode.SelectedItem! ).Value ) );
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.OptimizationExplanation ) ],

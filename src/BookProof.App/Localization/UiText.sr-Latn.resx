@@ -1107,9 +1107,6 @@
   <data name="InheritFromParent" xml:space="preserve">
     <value>Nasledi od roditelja</value>
   </data>
-  <data name="Inherited" xml:space="preserve">
-    <value>Nasleđeno</value>
-  </data>
   <data name="InheritedXHTMLLanguage" xml:space="preserve">
     <value>Nasleđeni XHTML jezik: {0}</value>
   </data>
@@ -1841,9 +1838,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="Presentation" xml:space="preserve">
     <value>Prezentacija</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Pregled</value>
-  </data>
   <data name="PreviewBookDataIsMissing" xml:space="preserve">
     <value>Nedostaju podaci knjige za pregled.</value>
   </data>
@@ -2319,9 +2313,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SansFontFamily" xml:space="preserve">
     <value>Sans</value>
   </data>
-  <data name="Save" xml:space="preserve">
-    <value>Sačuvaj</value>
-  </data>
   <data name="SaveCurrentLayout" xml:space="preserve">
     <value>Sačuvaj trenutni raspored</value>
   </data>
@@ -2778,9 +2769,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
     <value>Stil</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
-    <value>Stilovi</value>
-  </data>
-  <data name="Styles" xml:space="preserve">
     <value>Stilovi</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
@@ -4116,15 +4104,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="CssCascade" xml:space="preserve">
     <value>Kaskada</value>
   </data>
-  <data name="CssPropertyComputed" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
-  <data name="CssPropertySpecified" xml:space="preserve">
-    <value>zadato {0}</value>
-  </data>
-  <data name="CssPropertyInherited" xml:space="preserve">
-    <value>nasleđeno {0} od {1}</value>
-  </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
   </data>
@@ -4450,9 +4429,6 @@ Revizija: {1}</value>
   </data>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Poređenje prikazuje cele knjige preko granica XHTML datoteka. Pređite u Uređivanje za prikaz samo trenutnog HTML resursa.</value>
-  </data>
-  <data name="DirectParagraphFormatting" xml:space="preserve">
-    <value>Formatiranje pasusa</value>
   </data>
   <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
     <value>Dozvoli proverene generisane klase stilova</value>
@@ -5396,9 +5372,6 @@ Revizija: {1}</value>
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Preimenuj dizajn knjige</value>
   </data>
-  <data name="RibbonImportBookDesign" xml:space="preserve">
-    <value>Uvezi dizajn knjige</value>
-  </data>
   <data name="RibbonExportBookDesign" xml:space="preserve">
     <value>Izvezi dizajn knjige</value>
   </data>
@@ -5575,12 +5548,6 @@ Revizija: {1}</value>
   </data>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Izabrana slika je uklonjena</value>
-  </data>
-  <data name="StyleUsageLocations" xml:space="preserve">
-    <value>Upotrebe izabranog stila</value>
-  </data>
-  <data name="StyleUsageGoTo" xml:space="preserve">
-    <value>Idi na</value>
   </data>
   <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
     <value>Obrisati izabranu tabelu, uključujući redove i natpis?</value>
@@ -9382,9 +9349,6 @@ Predlog: {4}</value>
   </data>
   <data name="PrintPreflightSaveReport" xml:space="preserve">
     <value>Sačuvaj izveštaj…</value>
-  </data>
-  <data name="CloseDialog" xml:space="preserve">
-    <value>Zatvori</value>
   </data>
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Popis klasa</value>

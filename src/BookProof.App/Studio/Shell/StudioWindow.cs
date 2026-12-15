@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
+using Vipl.BookProof.Formatting.Localization;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
@@ -262,7 +263,7 @@ public sealed partial class StudioWindow : Window
             tree.Items.Add( PreviewTree( Preview.Title + EpubFormat.Extension,
                 true,
                 PreviewTree( UiText.Text, true, PreviewTree( "Predgovor.xhtml" ), PreviewTree( "Uvod.xhtml" ) ),
-                PreviewTree( UiText.Styles, false, PreviewTree( UiText.BookCss ) ),
+                PreviewTree( FormattingText.Styles, false, PreviewTree( UiText.BookCss ) ),
                 PreviewTree( UiText.Images ),
                 PreviewTree( UiText.Fonts ),
                 PreviewTree( UiText.PackageOpf ) ) );
@@ -336,7 +337,7 @@ public sealed partial class StudioWindow : Window
                 }
             } ),
             Cmd( StyleCommands.Modify, UiText.ModifyStyle, "stylesheet" ),
-            Cmd( DirectParagraphCommand, UiText.DirectParagraphFormatting, "settings" ),
+            Cmd( DirectParagraphCommand, FormattingText.DirectParagraphFormatting, "settings" ),
             Row( InlineFormattingControls(), CharacterColorControls() ),
             ListEditingControls(),
             TableEditingControls(),

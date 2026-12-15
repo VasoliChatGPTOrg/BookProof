@@ -44,7 +44,7 @@ internal sealed class StructureOverviewDialog : StudioDialog
         AddList( body, 2, StructureNodeKind.Manifest, "StructureOverviewManifest", UiText.StructureOverviewManifest );
         _note = Register( "StructureOverviewNote", WrappedText( "" ) );
         _goTo = ActionButton( "StructureOverviewGoTo", UiText.StructureOverviewGoTo, () => Close( new StructureOverviewChoice( _chosen ) ) );
-        var close = ActionButton( "StructureOverviewClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "StructureOverviewClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         var contents = ActionButton( "StructureOverviewEditContents", UiText.EditTableOfContents, () => Close( new StructureOverviewChoice( null, EditContentsCommand ) ) );
         var manifest = ActionButton( "StructureOverviewEditManifest", UiText.StructureOverviewEditManifest, () => Close( new StructureOverviewChoice( null, EditManifestCommand ) ) );

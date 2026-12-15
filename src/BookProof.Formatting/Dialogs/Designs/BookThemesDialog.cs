@@ -1,9 +1,10 @@
+using Avalonia.Media;
+
 using Avalonia.Layout;
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
-internal sealed class BookThemesDialog : StudioDialog
+public sealed class BookThemesDialog : DialogView
 {
     private readonly ComboBox _themes;
     private readonly TextBox _name;
@@ -13,36 +14,36 @@ internal sealed class BookThemesDialog : StudioDialog
     private readonly Button _save;
     private readonly Button _delete;
 
-    internal BookThemesDialog( BookThemeRequest request )
+    public BookThemesDialog( BookThemeRequest request )
     {
         Title = FormattingText.BookThemes;
         Classes.Add( StudioClasses.BookThemesDialog );
-        _themes = Register( "BookThemeChoice", new ComboBox
+        _themes = Forms.Register( "BookThemeChoice", new ComboBox
         {
             ItemsSource = request.Themes,
             SelectedItem = request.Themes.FirstOrDefault(),
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, FormattingText.AvailableBookThemes );
-        _name = TextField( "BookThemeName", request.Current.Name, FormattingText.BookThemeName );
+        _name = Forms.TextField( "BookThemeName", request.Current.Name, FormattingText.BookThemeName );
         _name.MaxLength = BookThemes.MaximumNameLength;
-        _preview = Register( "BookThemePreview", new TextBox
+        _preview = Forms.Register( "BookThemePreview", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
             Classes = { StudioClasses.StyleEditorCssPreview }
-        }, UiText.Preview );
-        _summary = Register( "BookThemeSummary", new TextBlock
+        }, ControlsText.Preview );
+        _summary = Forms.Register( "BookThemeSummary", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap
         } );
-        _apply = Register( "BookThemeApply", PrimaryButton( FormattingText.ApplyBookTheme,
+        _apply = Forms.Register( "BookThemeApply", Forms.PrimaryButton( FormattingText.ApplyBookTheme,
             () => _themes.SelectedItem is BookTheme theme ? new BookThemeChange( BookThemeOperation.Apply, theme ) : null ), FormattingText.ApplyBookTheme );
-        _save = ActionButton( "BookThemeSave", FormattingText.SaveBookThemeAs,
+        _save = Forms.ActionButton( "BookThemeSave", FormattingText.SaveBookThemeAs,
             () => Close( new BookThemeChange( BookThemeOperation.Save, request.Current with
             {
                 Name = _name.Text!.Trim()
             } ) ) );
-        _delete = ActionButton( "BookThemeDelete", FormattingText.DeleteBookTheme,
+        _delete = Forms.ActionButton( "BookThemeDelete", FormattingText.DeleteBookTheme,
             () => Close( new BookThemeChange( BookThemeOperation.Delete, ( BookTheme ) _themes.SelectedItem! ) ) );
         var fields = new StackPanel
         {
@@ -53,7 +54,7 @@ internal sealed class BookThemesDialog : StudioDialog
                 Text( FormattingText.BookThemeName ), _name, _save, _delete, _preview
             }
         };
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.BookThemesExplanation ) ], _apply, fields );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.BookThemesExplanation ) ], _apply, fields );
         _themes.SelectionChanged += ( _, _ ) => Refresh();
         _name.WhenTextChanges( () => _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text ) );
         Refresh();
@@ -65,7 +66,7 @@ internal sealed class BookThemesDialog : StudioDialog
         _apply.IsEnabled = theme is not null;
         _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text );
         _delete.IsEnabled = theme is not null && !BookThemes.IsPreset( theme );
-        _summary.Text = theme is null ? "" : UiText.Format( FormattingText.BookThemePreviewSummary, theme.Styles.Length );
+        _summary.Text = theme is null ? "" : FormattingText.Format( FormattingText.BookThemePreviewSummary, theme.Styles.Length );
         _preview.Text = theme is null ? "" : string.Join( "\n\n",
             theme.Styles.Select( style =>
             style + "\n" + string.Join( "\n", style.Properties.OrderBy( property => property.Key, StringComparer.Ordinal )

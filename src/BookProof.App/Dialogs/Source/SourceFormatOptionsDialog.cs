@@ -29,7 +29,7 @@ internal sealed class SourceFormatOptionsDialog : StudioDialog
             IsChecked = current.Reflow
         };
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.SourceFormattingHelp ) ],
-            PrimaryButton( UiText.Preview,
+            PrimaryButton( ControlsText.Preview,
                 () => new SourceLineFormat( ( int ) ( width.Value ?? current.Width ),
                     ( int ) ( indentation.Value ?? current.Indentation ), tabs.IsChecked == true, reflow.IsChecked == true ).Normalize() ),
             new StackPanel

@@ -12,4 +12,22 @@
   <data name="InvalidLayoutMetric" xml:space="preserve">
     <value>Resurs rasporeda mora biti konačan pozitivan broj: {0}</value>
   </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Nasleđeno</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="StyleUsageGoTo" xml:space="preserve">
+    <value>Idi na</value>
+  </data>
+  <data name="StyleUsageLocations" xml:space="preserve">
+    <value>Upotrebe izabranog stila</value>
+  </data>
 </root>

@@ -1108,9 +1108,6 @@
   <data name="InheritFromParent" xml:space="preserve">
     <value>Наследи од родитеља</value>
   </data>
-  <data name="Inherited" xml:space="preserve">
-    <value>Наслеђено</value>
-  </data>
   <data name="InheritedXHTMLLanguage" xml:space="preserve">
     <value>Наслеђени XHTML језик: {0}</value>
   </data>
@@ -1842,9 +1839,6 @@
   <data name="Presentation" xml:space="preserve">
     <value>Презентација</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
   <data name="PreviewBookDataIsMissing" xml:space="preserve">
     <value>Недостају подаци књиге за преглед.</value>
   </data>
@@ -2320,9 +2314,6 @@
   <data name="SansFontFamily" xml:space="preserve">
     <value>Sans</value>
   </data>
-  <data name="Save" xml:space="preserve">
-    <value>Сачувај</value>
-  </data>
   <data name="SaveCurrentLayout" xml:space="preserve">
     <value>Сачувај тренутни распоред</value>
   </data>
@@ -2779,9 +2770,6 @@
     <value>Стил</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
-    <value>Стилови</value>
-  </data>
-  <data name="Styles" xml:space="preserve">
     <value>Стилови</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
@@ -4117,15 +4105,6 @@
   <data name="CssCascade" xml:space="preserve">
     <value>Каскада</value>
   </data>
-  <data name="CssPropertyComputed" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
-  <data name="CssPropertySpecified" xml:space="preserve">
-    <value>задато {0}</value>
-  </data>
-  <data name="CssPropertyInherited" xml:space="preserve">
-    <value>наслеђено {0} од {1}</value>
-  </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>примењено: {0} {{ {1} }} · {2}:{3}</value>
   </data>
@@ -4451,9 +4430,6 @@
   </data>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Поређење приказује целе књиге преко граница XHTML датотека. Пређите у Уређивање за приказ само тренутног HTML ресурса.</value>
-  </data>
-  <data name="DirectParagraphFormatting" xml:space="preserve">
-    <value>Форматирање пасуса</value>
   </data>
   <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
     <value>Дозволи проверене генерисане класе стилова</value>
@@ -5397,9 +5373,6 @@
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Преименуј дизајн књиге</value>
   </data>
-  <data name="RibbonImportBookDesign" xml:space="preserve">
-    <value>Увези дизајн књиге</value>
-  </data>
   <data name="RibbonExportBookDesign" xml:space="preserve">
     <value>Извези дизајн књиге</value>
   </data>
@@ -5576,12 +5549,6 @@
   </data>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Изабрана слика је уклоњена</value>
-  </data>
-  <data name="StyleUsageLocations" xml:space="preserve">
-    <value>Употребе изабраног стила</value>
-  </data>
-  <data name="StyleUsageGoTo" xml:space="preserve">
-    <value>Иди на</value>
   </data>
   <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
     <value>Обрисати изабрану табелу, укључујући редове и натпис?</value>
@@ -9383,9 +9350,6 @@
   </data>
   <data name="PrintPreflightSaveReport" xml:space="preserve">
     <value>Сачувај извештај…</value>
-  </data>
-  <data name="CloseDialog" xml:space="preserve">
-    <value>Затвори</value>
   </data>
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Попис класа</value>

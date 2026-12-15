@@ -12,4 +12,22 @@
   <data name="InvalidLayoutMetric" xml:space="preserve">
     <value>The layout resource must be a finite positive number: {0}</value>
   </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Inherited</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="StyleUsageGoTo" xml:space="preserve">
+    <value>Go to</value>
+  </data>
+  <data name="StyleUsageLocations" xml:space="preserve">
+    <value>Uses of the selected style</value>
+  </data>
 </root>

@@ -1,17 +1,15 @@
-using Vipl.BookProof.Formatting.Localization;
-
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// Chooses a surviving style and the styles to merge into it. Styles that define the survivor's tag with its properties
 /// start checked; any other style, such as a heading or quotation that only looks alike, is merged only when checked. The
 /// preview counts the moved references and the definitions that leave the catalog.
 /// </summary>
-internal sealed class StyleMergeDialog : StyleCatalogDialog
+public sealed class StyleMergeDialog : StyleCatalogDialog
 {
     private StyleMergeChoice? _choice;
 
-    internal StyleMergeDialog( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
+    public StyleMergeDialog( StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
     {
         var styles = catalog.Styles;
         Title = FormattingText.RibbonMergeSimilarStyles;
@@ -19,19 +17,19 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
         var options = StyleOptions( catalog );
         var initial = styles.FirstOrDefault( style => style.Id == catalog.SelectedStyleId && candidates.Any( group => group.Any( member => member.Id == style.Id ) ) )
             ?? candidates.FirstOrDefault().FirstOrDefault() ?? styles[ 0 ];
-        var survivor = ChoiceField( "StyleMergeSurvivor", options, initial, FormattingText.StyleMergeSurvivor );
+        var survivor = Forms.ChoiceField( "StyleMergeSurvivor", options, initial, FormattingText.StyleMergeSurvivor );
         var merged = new StackPanel
         {
             Classes = { StudioClasses.DialogForm }
         };
-        var status = Register( "StyleMergeStatus", WrappedText( "" ) );
-        var merge = PrimaryButton( FormattingText.StyleMergeAction, () => _choice );
-        Register( "StyleMergeMerge", merge );
+        var status = Forms.Register( "StyleMergeStatus", WrappedText( "" ) );
+        var merge = Forms.PrimaryButton( FormattingText.StyleMergeAction, () => _choice );
+        Forms.Register( "StyleMergeMerge", merge );
         CheckBox[] boxes;
 
         survivor.SelectionChanged += ( _, _ ) => Rebuild();
         Rebuild();
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.StyleMergeHelp ), Text( FormattingText.StyleMergeSurvivor ), survivor ],
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.StyleMergeHelp ), Text( FormattingText.StyleMergeSurvivor ), survivor ],
             merge,
             new StackPanel
             {
@@ -48,7 +46,7 @@ internal sealed class StyleMergeDialog : StyleCatalogDialog
             try
             {
                 var result = preview( keep.Id, ids );
-                status.Text = PreviewStatus( result.DraftConflicts, UiText.Format( FormattingText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
+                status.Text = PreviewStatus( result.DraftConflicts, FormattingText.Format( FormattingText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
                 if ( result.DraftConflicts.IsEmpty && ( result.Replaced > 0 || !result.Removed.IsEmpty ) )
                 {
                     _choice = new( keep.Id, [ .. ids ] );

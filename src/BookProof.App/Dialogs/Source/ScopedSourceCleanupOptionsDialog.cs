@@ -7,6 +7,6 @@ internal sealed class ScopedSourceCleanupOptionsDialog : StudioDialog
         Title = UiText.PreviewCleanHTML;
         Classes.Add( StudioClasses.PresentationDialog );
         var fields = new SourceCleanupOptionsFields();
-        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( UiText.Preview, () => fields.Options ), fields );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( ControlsText.Preview, () => fields.Options ), fields );
     }
 }

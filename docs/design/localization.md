@@ -13,10 +13,11 @@ reference tools omits both.
 Formatting owns `FormattingText` (src/BookProof.Formatting/Localization): the text of its commands, their
 refusals and ribbon captions, and of the style, typography and paragraph dialogs and workflows
 ([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649),
-[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It holds the 401 entries that only the
+[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It holds the 407 entries that only the
 formatting domain reads, including the refusals and the built-in design names that the book design domain and the
-style library operations brought from `ErrorText` when they left Core. The style library workflows read them inside the package; the dialogs and the remaining
-window workflows are still compiled in the application and move into the package in later steps of #677; text that another feature also reads stays in `UiText`.
+style library operations brought from `ErrorText` when they left Core. The style library workflows and the style, paragraph-property and design choice dialogs read them inside the
+package; the style editor, the palette and design definition dialogs and the remaining window workflows are still
+compiled in the application and move in later steps of #677. Text that another feature also reads stays in `UiText`.
 
 ## A module owns its text (#649)
 
@@ -34,8 +35,9 @@ and the module names it by its key. A reason that belongs to the shell, such as 
 passed to the module by the window instead of being looked up there.
 
 The shared UI package owns `ControlsText` (src/BookProof.UI/Localization): the text its dialog builders and layout
-metrics show, *Cancel* and the refusal of an invalid layout metric
-([#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It is not a module contribution, so
+metrics show, *Cancel* and the refusal of an invalid layout metric, and the dialog words that module dialogs and
+the application's dialogs both show (*Close*, *Preview*, *Save*, *Inherited*, *Go to*, *Locations*; eight entries,
+[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It is not a module contribution, so
 `UiText.Lookup` reads it directly, after the application's catalog and before the module catalogs: the validation
 ribbon names `Cancel` by key.
 

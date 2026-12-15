@@ -41,7 +41,7 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
         _assign = ActionButton( "SourceCoordinatesAssign", ReferenceUiText.SourceCoordinatesAssign, () => Report( Scheme is { } scheme ? _workbench.Assign( scheme, _label.Text ?? "" ) : "" ) );
         _show = ActionButton( "SourceCoordinatesShow", ReferenceUiText.SourceCoordinatesShow, () => Close( Chosen?.State.Coordinate.Id ) );
         var define = ActionButton( "SourceCoordinatesDefine", ReferenceUiText.SourceCoordinatesDefine, Define );
-        var close = ActionButton( "SourceCoordinatesClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "SourceCoordinatesClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
 
         var selected = FormFields( new TextBlock

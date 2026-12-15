@@ -175,13 +175,16 @@ internal sealed partial class GuiSuite
                 "Theme library deletion did not participate in Undo" );
         } );
 
+        // Issue #217 (df476783, dedicated book style and theme management): the theme dialog names its controls, takes
+        // its geometry from the layout resources and a canceled or stale approval keeps the book and its drafts.
+        // Issue #677: Formatting owns the dialog's content; the check shows it in the application's dialog window.
         Test( "Book theme dialog uses named themed controls and canceled or stale approvals preserve the current book and drafts",
             () =>
         {
             var studio = DirectWorkspace();
             var committed = studio.Session.Project.After!;
             var request = new BookThemeRequest( BookThemes.Catalog( committed ), BookThemes.Capture( committed, "Theme copy" ) );
-            var dialog = Track( new BookThemesDialog( request ) );
+            var dialog = Track( new DialogViewWindow( new BookThemesDialog( request ) ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Check( dialog.Width == StudioLayout.Number( "BookThemesDialog.Width", dialog )

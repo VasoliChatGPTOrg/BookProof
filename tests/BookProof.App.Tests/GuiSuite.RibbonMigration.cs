@@ -300,13 +300,13 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.Home, "proof", 25,
-                    () => new( UiText.Preview, 2, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
+                    () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
             } );
             var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
             var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
             Check( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-                [ UiText.Clipboard, UiText.Font, UiText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, UiText.TypographyGroup ] ) );
-            var preview = OpenRibbonGroup( home, UiText.Preview );
+                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, UiText.TypographyGroup ] ) );
+            var preview = OpenRibbonGroup( home, ControlsText.Preview );
             var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
             Check( studio.Commands[ "maximize-editor" ].Contains( button ) );
             studio.CloseTestSession();

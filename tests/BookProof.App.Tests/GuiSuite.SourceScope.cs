@@ -84,7 +84,7 @@ internal sealed partial class GuiSuite
 
     private static ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
     {
-        options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Preview ) )
+        options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Preview ) )
             .RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         WaitForUi( () => studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Any() || operation.IsCompleted );
         return studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Single();

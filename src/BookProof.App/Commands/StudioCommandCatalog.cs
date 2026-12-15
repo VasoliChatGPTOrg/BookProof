@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using Vipl.BookProof.Automation;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubStructure;
@@ -244,7 +245,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( PackageCommands.Assets, UiText.EPUB ),
         new( "rename-book-design", UiText.RibbonRenameBookDesign, UiText.Design, Icon: "edit" ),
         new( "export-book-design", UiText.RibbonExportBookDesign, UiText.Design, Icon: "upload" ),
-        new( "import-book-design", UiText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
+        new( "import-book-design", FormattingText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
         new( "table-from-clipboard", UiText.RibbonTableFromClipboard, UiText.Insert, Icon: "table", RefreshOnContentChange: true ),
         .. FeatureEntries( ApparatusCommands.Endnotes, UiText.Insert, true ),
         new( "next-note", UiText.RibbonNextNote, UiText.RibbonReferences, Icon: "next", RefreshOnContentChange: true ),
@@ -278,9 +279,9 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ContentsCommands.Generation, UiText.EPUB, true ),
         new( "element-attributes", UiText.EditAttributesOfTheSelectedElement, UiText.EPUB, Icon: "code" ),
         .. FeatureEntries( EpubFileCommands.Files, UiText.EPUB ),
-        .. FeatureEntries( StyleCommands.Editing, UiText.Styles ),
-        new( "paragraph-properties", UiText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),
-        .. FeatureEntries( StyleCommands.Library, UiText.Styles ),
+        .. FeatureEntries( StyleCommands.Editing, FormattingText.Styles ),
+        new( "paragraph-properties", FormattingText.DirectParagraphFormatting, UiText.Paragraph, Icon: "settings" ),
+        .. FeatureEntries( StyleCommands.Library, FormattingText.Styles ),
         .. FeatureEntries( SourceCompletionCommands.Styles, UiText.EPUB, true ),
         .. PanelEntries( PanelFocusCommands.Navigation, UiText.Panels ),
         new( "book-contents", UiText.ShowBookContents, UiText.Panels, Icon: "tree" ),

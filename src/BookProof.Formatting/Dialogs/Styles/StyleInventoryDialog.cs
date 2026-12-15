@@ -1,18 +1,16 @@
-using Vipl.BookProof.Formatting.Localization;
-
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>The classes of the book, what a class does at its first use, and the class the dialog opens on.</summary>
-internal sealed record StyleInventoryRequest( ImmutableArray<StyleClassEntry> Classes, Func<string, StyleClassEffect?> Effect, string? SelectedClass );
+public sealed record StyleInventoryRequest( ImmutableArray<StyleClassEntry> Classes, Func<string, StyleClassEffect?> Effect, string? SelectedClass );
 
 /// <summary>A place the inventory leads to: a rule in its stylesheet or document, or the first use of a class.</summary>
-internal sealed record StyleInventoryChoice( string Resource, int? SourceOffset, int? BlockIndex = null );
+public sealed record StyleInventoryChoice( string Resource, int? SourceOffset, int? BlockIndex = null );
 
 /// <summary>
 /// Lists every class of the book with its origin and uses (#466). The chosen class shows the rules that define it with
 /// their places and what it does at its first use; a rule or that use can be opened. Nothing is changed here.
 /// </summary>
-internal sealed class StyleInventoryDialog : StudioDialog
+public sealed class StyleInventoryDialog : DialogView
 {
     private readonly StyleInventoryRequest _request;
     private readonly ListBox _classes, _rules, _effect;
@@ -20,21 +18,21 @@ internal sealed class StyleInventoryDialog : StudioDialog
     private readonly Button _openRule, _goToUse;
     private StyleClassEffect? _shownEffect;
 
-    internal StyleInventoryDialog( StyleInventoryRequest request )
+    public StyleInventoryDialog( StyleInventoryRequest request )
     {
         _request = request;
         Title = FormattingText.StyleInventoryTitle;
         Classes.Add( StudioClasses.StyleInventoryDialog );
-        _classes = Register( "StyleInventoryClasses",
+        _classes = Forms.Register( "StyleInventoryClasses",
             new ListBox
             {
                 ItemsSource = request.Classes.Select( entry => new DialogOption<StyleClassEntry>( entry, Row( entry ) ) ).ToArray()
             },
             FormattingText.StyleInventoryClasses );
-        _rules = Register( "StyleInventoryRules", new ListBox(), FormattingText.StyleInventoryRules );
-        _effect = Register( "StyleInventoryEffect", new ListBox(), FormattingText.StyleInventoryEffect );
-        _note = Register( "StyleInventoryNote", WrappedText( "" ) );
-        _openRule = ActionButton( "StyleInventoryOpenRule",
+        _rules = Forms.Register( "StyleInventoryRules", new ListBox(), FormattingText.StyleInventoryRules );
+        _effect = Forms.Register( "StyleInventoryEffect", new ListBox(), FormattingText.StyleInventoryEffect );
+        _note = Forms.Register( "StyleInventoryNote", WrappedText( "" ) );
+        _openRule = Forms.ActionButton( "StyleInventoryOpenRule",
             FormattingText.StyleInventoryOpenRule,
             () =>
         {
@@ -43,7 +41,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
                 Close( new StyleInventoryChoice( rule.Resource, rule.Offset ) );
             }
         } );
-        _goToUse = ActionButton( "StyleInventoryGoToUse",
+        _goToUse = Forms.ActionButton( "StyleInventoryGoToUse",
             FormattingText.StyleInventoryGoToUse,
             () =>
         {
@@ -52,7 +50,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
                 Close( new StyleInventoryChoice( use.Path, use.SourceOffset, use.BlockIndex ) );
             }
         } );
-        var close = ActionButton( "StyleInventoryClose", UiText.CloseDialog, () => Close( null ) );
+        var close = Forms.ActionButton( "StyleInventoryClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
         var details = new Grid
         {
@@ -76,7 +74,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
         ShowClass();
     }
 
-    private static string Row( StyleClassEntry entry ) => UiText.Format( FormattingText.StyleInventoryRow, Origin( entry.Origin ), entry.ClassName, entry.Uses, entry.Documents.Length );
+    private static string Row( StyleClassEntry entry ) => FormattingText.Format( FormattingText.StyleInventoryRow, Origin( entry.Origin ), entry.ClassName, entry.Uses, entry.Documents.Length );
 
     private static string Origin( StyleClassOrigin origin ) => origin switch
     {
@@ -89,17 +87,17 @@ internal sealed class StyleInventoryDialog : StudioDialog
     private static string Rule( StyleClassRule rule )
     {
         var place = rule.Condition is { } condition
-            ? UiText.Format( FormattingText.StyleInventoryRuleConditional, rule.Selector, rule.Resource, rule.Line, condition )
-            : UiText.Format( FormattingText.StyleInventoryRule, rule.Selector, rule.Resource, rule.Line );
+            ? FormattingText.Format( FormattingText.StyleInventoryRuleConditional, rule.Selector, rule.Resource, rule.Line, condition )
+            : FormattingText.Format( FormattingText.StyleInventoryRule, rule.Selector, rule.Resource, rule.Line );
         return place + "\n" + string.Join( " ", rule.Declarations.Select( declaration => declaration.Property + ": " + declaration.Value + ( declaration.Important ? " !important;" : ";" ) ) );
     }
 
     private static string Property( CssPropertyInspection property )
     {
-        var value = UiText.Format( UiText.CssPropertyComputed, property.Property, property.Computed );
-        var source = property.InheritedFrom is { } ancestor ? UiText.Format( UiText.CssPropertyInherited, property.Specified, ancestor ) : UiText.Format( UiText.CssPropertySpecified, property.Specified );
+        var value = FormattingText.Format( FormattingText.CssPropertyComputed, property.Property, property.Computed );
+        var source = property.InheritedFrom is { } ancestor ? FormattingText.Format( FormattingText.CssPropertyInherited, property.Specified, ancestor ) : FormattingText.Format( FormattingText.CssPropertySpecified, property.Specified );
         var winner = property.Declarations.FirstOrDefault( declaration => declaration.Applied );
-        return winner is null ? value + " · " + source : UiText.Format( FormattingText.StyleInventoryProperty, value, source, winner.Selector, winner.Origin, winner.Line );
+        return winner is null ? value + " · " + source : FormattingText.Format( FormattingText.StyleInventoryProperty, value, source, winner.Selector, winner.Origin, winner.Line );
     }
 
     /// <summary>Shows the chosen class: its rules, and its effect at its first use or why there is none.</summary>
@@ -115,7 +113,7 @@ internal sealed class StyleInventoryDialog : StudioDialog
         _note.Text = entry switch
         {
             null => FormattingText.StyleInventoryEmpty,
-            _ when _shownEffect is { Use: var use } => UiText.Format( FormattingText.StyleInventoryEffectAt, UiText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) )
+            _ when _shownEffect is { Use: var use } => FormattingText.Format( FormattingText.StyleInventoryEffectAt, FormattingText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) )
                 + ( entry.Rules.IsEmpty ? " " + FormattingText.StyleInventoryNoRules : "" ),
             { Rules.IsEmpty: true } => FormattingText.StyleInventoryNoRules,
             _ => FormattingText.StyleInventoryNoUse
