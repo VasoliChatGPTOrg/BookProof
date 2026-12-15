@@ -9,8 +9,8 @@ public sealed record NamedStyleSnapshot( string Id, string Name, string? Tag, st
 
     [ JsonIgnore ] public string Css => ToStyle().Css;
 
-    internal static NamedStyleSnapshot Capture( NamedStyle style ) => new( style.Id, style.Name, style.Tag, style.ClassName,
+    public static NamedStyleSnapshot Capture( NamedStyle style ) => new( style.Id, style.Name, style.Tag, style.ClassName,
         style.Properties.ToImmutableSortedDictionary( StringComparer.Ordinal ) );
 
-    internal NamedStyle ToStyle() => new( Id, Name, Tag, ClassName, Properties.ToDictionary( StringComparer.Ordinal ) );
+    public NamedStyle ToStyle() => new( Id, Name, Tag, ClassName, Properties.ToDictionary( StringComparer.Ordinal ) );
 }

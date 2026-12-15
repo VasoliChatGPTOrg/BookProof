@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using TypographyEntry = ( string Id, string TitleKey, string Icon );
 

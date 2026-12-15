@@ -7,7 +7,6 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     private const string CssChapter = "a.xhtml";
-    private const string CssSheet = "styles/book.css";
 
     private async Task CssTransformChecks()
     {
@@ -283,7 +282,7 @@ internal sealed partial class CoreSuite
             } );
     }
 
-    private static string Chapter( string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{CssSheet}'/></head><body>\n{body}\n</body></html>";
+    private static string Chapter( string body ) => CssPage( body );
 
     /// <summary>An enabled rule named after its selector whose operations are read from their one-line text.</summary>
     private static CssTransformRule CssRule( string selector, string operations ) => CssTransformRule.Create( selector, selector, CssStyleOperations.Parse( operations, out _ )!.Value );
@@ -315,25 +314,5 @@ internal sealed partial class CoreSuite
 
         await session.UndoAsync();
         Check( SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
-    }
-
-    /// <summary>A session whose Revision holds two chapters that link one stylesheet with a class rule and an important rule.</summary>
-    private static async Task<EditingSession> CssSession()
-    {
-        return new( new ReviewProject
-        {
-            Before = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ) ),
-            After = await Styled( ( "a.xhtml", "<p class='note'>Alpha</p>" ), ( "b.xhtml", "<p class='note fixed'>Beta</p>" ) )
-        } );
-
-        static Task<Book> Styled( params ( string Path, string Body )[] chapters )
-        {
-            var items = chapters.Select( ( chapter, index ) => $"<item id='c{index}' href='{chapter.Path}' media-type='application/xhtml+xml'/>" );
-            var order = chapters.Select( ( _, index ) => $"<itemref idref='c{index}'/>" );
-            var files = chapters.ToDictionary( chapter => chapter.Path, chapter => Chapter( chapter.Body ) );
-            files[ CssSheet ] = "p.note { text-align: justify; } .fixed { text-align: end !important; }";
-            files[ "package.opf" ] = $"<package xmlns='http://www.idpf.org/2007/opf' version='3.0'><metadata/><manifest><item id='css' href='{CssSheet}' media-type='text/css'/>{string.Concat( items )}</manifest><spine>{string.Concat( order )}</spine></package>";
-            return EpubBook( "css.epub", "package.opf", files );
-        }
     }
 }

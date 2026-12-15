@@ -1,27 +1,11 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class FormattingSuite
 {
-    private static async Task BookStyleRefusedAsync( EditingSession session, Func<Task> operation )
-    {
-        var book = session.Project.After!;
-        var bytes = await HistoryResourcesAsync( book );
-        var undo = session.CanUndo;
-        var refused = false;
-        try
-        {
-            await operation();
-        }
-        catch ( Exception error ) when ( error is BookOperationRefusedException or InvalidDataException )
-        {
-            refused = true;
-        }
-        Check( refused && ReferenceEquals( book, session.Project.After ) && session.CanUndo == undo
-            && await HistoryMatchesAsync( book, bytes ), "A refused style operation changed the book or history" );
-    }
-
     private async Task BookThemeChecks()
     {
+        // Issue #217 (df476783, book theme management): applying a theme changes the properties of the named styles and
+        // keeps the names, tags and selectors the author gave them.
         await Test( "Applying a book theme preserves customized named-style names tags and selectors",
             async () =>
             {
@@ -43,6 +27,8 @@ internal sealed partial class CoreSuite
                     "The themed definition stopped matching the customized selector" );
             } );
 
+        // Issue #217 (df476783): a theme changes the shared definitions once for every document and leaves direct
+        // overrides, author CSS and the original's bytes alone.
         await Test( "Book themes update shared definitions across resources while retaining direct overrides author CSS and original bytes",
             async () =>
             {
@@ -73,6 +59,8 @@ internal sealed partial class CoreSuite
                        && await HistoryMatchesAsync( original, originalBytes ), "Redo or theme application changed Original" );
             } );
 
+        // Issue #217 (df476783): a saved theme is an immutable capture that survives export, history and deletion of
+        // other themes.
         await Test( "Saved book themes capture immutable Unicode style sets and retain their library through export history and deletion",
             async () =>
             {
@@ -149,6 +137,7 @@ internal sealed partial class CoreSuite
                 Check( buffer is { Draft: "<invalid", Modified: true }, "A refused theme lost the invalid source draft" );
             } );
 
+        // Issue #217 (df476783): only an unused user style can be deleted, in one undoable step that never changes text.
         await Test( "Deleting unused user styles is undoable and refuses built-in imported and used styles without changing text",
             async () =>
             {

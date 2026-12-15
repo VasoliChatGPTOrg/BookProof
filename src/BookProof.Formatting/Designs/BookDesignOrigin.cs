@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// The book's styling before its first design: the named-styles stylesheet (or its absence) with the documents that linked it, and the
@@ -44,7 +44,7 @@ public static partial class BookDesignOrigin
     /// <summary>Puts the recorded named-styles and palette stylesheets back and forgets the record.</summary>
     internal static void Restore( Book book )
     {
-        var ( path, managedPath, snapshot ) = Read( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOriginalDesign );
+        var ( path, managedPath, snapshot ) = Read( book ) ?? throw new BookOperationRefusedException( FormattingText.TheBookHasNoOriginalDesign );
         if ( snapshot.Managed is { } managed )
         {
             book.Resources[ managedPath ] = [ .. Convert.FromBase64String( managed ) ];
@@ -86,7 +86,7 @@ public static partial class BookDesignOrigin
             }
             catch ( Exception error ) when ( error is JsonException or FormatException )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DamagedBookDesignOrigin, path ), error );
+                throw new InvalidDataException( ErrorText.Format( FormattingText.DamagedBookDesignOrigin, path ), error );
             }
         }
 

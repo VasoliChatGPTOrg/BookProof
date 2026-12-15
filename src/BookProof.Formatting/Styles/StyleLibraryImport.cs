@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>What importing one library definition does to the book's catalog.</summary>
 public enum StyleImportAction
@@ -77,7 +77,7 @@ internal static class StyleLibraryImport
                     } );
                     break;
                 default:
-                    throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleImportActionNotAllowed, BookStyles.DisplayName( entry.Style ) ) );
+                    throw new BookOperationRefusedException( ErrorText.Format( FormattingText.StyleImportActionNotAllowed, BookStyles.DisplayName( entry.Style ) ) );
             }
 
             names.Add( BookStyles.DisplayName( saved[ ^ 1 ] ) );
@@ -85,7 +85,7 @@ internal static class StyleLibraryImport
 
         if ( saved.Count == 0 )
         {
-            throw new BookOperationRefusedException( ErrorText.NoStylesChosenForImport );
+            throw new BookOperationRefusedException( FormattingText.NoStylesChosenForImport );
         }
 
         BookStyles.SaveMany( book, saved );
@@ -101,7 +101,7 @@ internal static class StyleLibraryImport
             return name;
         for ( var number = 2; number < MaximumCopyNumber; number ++ )
         {
-            var candidate = ErrorText.Format( ErrorText.ImportedStyleCopyName, name, number );
+            var candidate = ErrorText.Format( FormattingText.ImportedStyleCopyName, name, number );
             if ( !names.Contains( candidate ) )
                 return candidate;
         }

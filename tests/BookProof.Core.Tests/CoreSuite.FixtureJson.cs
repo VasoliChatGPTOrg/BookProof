@@ -25,11 +25,6 @@ internal sealed partial class CoreSuite
     [ JsonSerializable( typeof( OptimizationMetadata ) ) ]
     private sealed partial class FixtureJson : JsonSerializerContext;
 
-    /// <summary>Generated metadata with the web defaults, in which a style library writes its styles.</summary>
-    [ JsonSourceGenerationOptions( JsonSerializerDefaults.Web ) ]
-    [ JsonSerializable( typeof( NamedStyle ) ) ]
-    private sealed partial class WebFixtureJson : JsonSerializerContext;
-
     /// <summary>
     /// The reflection serializer as the independent reference of a generated JSON contract (TD-52, #499; TD-75, #621). A
     /// generated context must write exactly what reflection writes with the same options, which a comparison of generated

@@ -4,7 +4,6 @@ using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Input;
 using Vipl.BookProof.App.Shell.Ribbon;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
@@ -277,12 +276,10 @@ public sealed partial class StudioWindow
         return _designGallery;
     }
 
-    private ImmutableArray<BookTheme> DesignCatalog() => Session.Project.After is { } book ? BookThemes.Catalog( book ) : BookThemes.Presets;
-
     private void RefreshDesignGallery()
     {
         var current = Session.Project.After;
-        var themes = DesignCatalog();
+        var themes = DesignWorkflows.Catalog();
         // A committed edit replaces the revision object; the selection survives while the new revision still has that design.
         if ( !ReferenceEquals( _designBook, current ) )
         {
@@ -373,18 +370,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private static readonly ( string Name, string[] Colors )[] BookPalettes =
-    [
-        ( nameof( FormattingText.BookPaletteOffice ), [ "#ffffff", "#242a31", "#234e78", "#147c91", "#255da5" ] ),
-        ( nameof( FormattingText.BookPaletteClassicInk ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
-        ( nameof( FormattingText.BookPaletteSlate ), [ "#f3f5f8", "#263340", "#344e69", "#567b98", "#265c92" ] ),
-        ( nameof( FormattingText.BookPaletteForest ), [ "#f7faf5", "#273a2c", "#285e42", "#5a8050", "#216b57" ] ),
-        ( nameof( FormattingText.BookPaletteBurgundy ), [ "#fffaf8", "#38262b", "#78394d", "#a35f70", "#923951" ] ),
-        ( nameof( FormattingText.BookPaletteMonochrome ), [ "#ffffff", "#242424", "#181818", "#626262", "#424242" ] ),
-        ( nameof( FormattingText.BookPaletteOcean ), [ "#f1f8fa", "#173847", "#205e78", "#3b889c", "#176c91" ] ),
-        ( nameof( FormattingText.BookPaletteSandstone ), [ "#f7edda", "#493d2f", "#765329", "#a17040", "#82531c" ] )
-    ];
-
     private Button BookColorsGallery()
     {
         var list = new StackPanel();
@@ -392,7 +377,7 @@ public sealed partial class StudioWindow
         {
             Content = list
         };
-        foreach ( var ( key, colors ) in BookPalettes )
+        foreach ( var ( key, colors ) in BookColorPresets.All )
         {
             var title = UiText.Lookup( key );
             var swatches = Row( [ .. colors.Select( Control ( color ) => new Border

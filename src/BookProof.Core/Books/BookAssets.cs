@@ -3,15 +3,19 @@ using System.Xml.Linq;
 
 namespace Vipl.BookProof.Core;
 
-/// <summary>One owner for registering generated resources without changing existing manifest identities.</summary>
-internal static class BookAssets
+/// <summary>
+/// One owner for registering generated resources without changing existing manifest identities. A feature that keeps
+/// its own catalog or stylesheet in the book finds a free path, writes the resource and registers it here.
+/// </summary>
+public static class BookAssets
 {
     internal static bool IsRegistered( Book book, string path ) => ManifestPaths( book ).Contains( path, StringComparer.Ordinal );
 
     /// <summary>Resolved local paths reserved by the manifest, including resources missing from the archive.</summary>
     internal static IEnumerable<string> ManifestPaths( Book book ) => Items( book ).Select( item => Target( book, item ) ).OfType<string>();
 
-    internal static string AvailablePath( Book book, string stem, string extension )
+    /// <summary>A path next to the package for <paramref name="stem"/> that no resource has yet.</summary>
+    public static string AvailablePath( Book book, string stem, string extension )
     {
         var package = book.PackagePath!;
         var directory = package.Contains( '/' ) ? package[ .. ( package.LastIndexOf( '/' ) + 1 ) ] : "";
@@ -25,7 +29,8 @@ internal static class BookAssets
         return path;
     }
 
-    internal static void Register( Book book, string path, string mediaType, string idStem )
+    /// <summary>Lists the resource in the manifest once, under an identity derived from <paramref name="idStem"/>.</summary>
+    public static void Register( Book book, string path, string mediaType, string idStem )
     {
         if ( !book.IsEpub || book.PackagePath is not { } packagePath || !book.Resources.ContainsKey( path ) || Book.NormalizePath( path ) != path )
         {
@@ -60,7 +65,7 @@ internal static class BookAssets
     }
 
     /// <summary>The book's JSON resources that start with <paramref name="header"/>, in path order.</summary>
-    internal static IEnumerable<( string Path, ImmutableArray<byte> Bytes )> JsonCatalogs( Book book, string header )
+    public static IEnumerable<( string Path, ImmutableArray<byte> Bytes )> JsonCatalogs( Book book, string header )
     {
         var prefix = Encoding.UTF8.GetBytes( header );
         return book.Resources

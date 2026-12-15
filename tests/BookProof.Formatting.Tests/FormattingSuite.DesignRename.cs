@@ -1,11 +1,13 @@
 using System.Text.Json;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class FormattingSuite
 {
     private async Task DesignRenameChecks()
     {
+        // Issue #259 (f103001d): renaming keeps the design's identity and styles, and a built-in, duplicate or
+        // Unicode-equivalent name is refused.
         await Test( "Renaming a saved book design keeps its identity and styles and refuses built-in, duplicate and Unicode-equivalent names",
             async () =>
             {

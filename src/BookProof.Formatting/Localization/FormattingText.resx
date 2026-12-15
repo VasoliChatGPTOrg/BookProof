@@ -1084,4 +1084,109 @@ A named style keeps your book consistent.</value>
   <data name="Weight" xml:space="preserve">
     <value>Weight</value>
   </data>
+  <data name="AcademicBookTheme" xml:space="preserve">
+    <value>Academic</value>
+  </data>
+  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
+    <value>A palette with this name already exists.</value>
+  </data>
+  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
+    <value>A saved book theme already has this name. Choose another name or delete the earlier saved set explicitly.</value>
+  </data>
+  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
+    <value>A built-in design already uses this name.</value>
+  </data>
+  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
+    <value>Built-in book themes cannot be deleted or overwritten. Save the current styles as a new theme instead.</value>
+  </data>
+  <data name="ChooseBookDesignDestination" xml:space="preserve">
+    <value>Choose a .bpdesign destination for the book design.</value>
+  </data>
+  <data name="ClassicBookTheme" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="DamagedBookDesignOrigin" xml:space="preserve">
+    <value>The original design record {0} is damaged.</value>
+  </data>
+  <data name="DamagedBookPalettes" xml:space="preserve">
+    <value>The palette catalog {0} is damaged.</value>
+  </data>
+  <data name="DamagedBookThemes" xml:space="preserve">
+    <value>The saved book theme catalog is damaged: {0}.</value>
+  </data>
+  <data name="InvalidBookTheme" xml:space="preserve">
+    <value>A book theme needs a valid identity, at least one style and a name of at most {0} characters.</value>
+  </data>
+  <data name="InvalidBookThemeStyles" xml:space="preserve">
+    <value>The book theme contains invalid or repeated named-style definitions.</value>
+  </data>
+  <data name="LiteraryBookTheme" xml:space="preserve">
+    <value>Literary</value>
+  </data>
+  <data name="MinimalBookTheme" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="ModernBookTheme" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="NumberedBookDesignName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="TechnicalBookTheme" xml:space="preserve">
+    <value>Technical</value>
+  </data>
+  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
+    <value>The book changed before its colors were applied; choose the colors again.</value>
+  </data>
+  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
+    <value>The book design file cannot be read.</value>
+  </data>
+  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
+    <value>The book design file must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
+    <value>The design's palette needs a name and five hexadecimal colors.</value>
+  </data>
+  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
+    <value>No design has been applied since the book was opened in BookProof, so there is no original design to restore.</value>
+  </data>
+  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
+    <value>The book already uses its design's colors.</value>
+  </data>
+  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
+    <value>Book design files of version {0} are not supported.</value>
+  </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Choose a replacement style with another class.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Choose a .bpstyles destination for the style library.</value>
+  </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Choose at least one style to merge, other than the surviving style.</value>
+  </data>
+  <data name="ImportedStyleCopyName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>No element in the chosen scope can take the replacement style.</value>
+  </data>
+  <data name="NoStylesChosenForImport" xml:space="preserve">
+    <value>Choose at least one style to import.</value>
+  </data>
+  <data name="StyleImportActionNotAllowed" xml:space="preserve">
+    <value>{0} cannot be imported that way; add a copy or skip it.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Apply or discard the drafts of {0} before replacing the style there.</value>
+  </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>The style library cannot be read: it needs uniquely identified definitions with supported CSS.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>The style library must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>This BookProof reads style library version 1, not version {0}.</value>
+  </data>
 </root>

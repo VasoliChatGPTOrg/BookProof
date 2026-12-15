@@ -126,16 +126,4 @@ internal sealed partial class CoreSuite
                 Check( session.CaptureHistory( buffer ) is { UndoTransactions: 1, RedoTransactions: 0 } && !session.DescribeHistory( buffer, true ).CanStep );
             } );
     }
-
-    private static async Task<Dictionary<string, byte[]>> HistoryResourcesAsync( Book book )
-    {
-        var exported = await Book.LoadBytesAsync( "history.epub", await book.ExportBytesAsync() );
-        return exported.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );
-    }
-
-    private static async Task<bool> HistoryMatchesAsync( Book book, Dictionary<string, byte[]> expected )
-    {
-        var actual = await HistoryResourcesAsync( book );
-        return actual.Count == expected.Count && expected.All( pair => actual.TryGetValue( pair.Key, out var bytes ) && bytes.SequenceEqual( pair.Value ) );
-    }
 }

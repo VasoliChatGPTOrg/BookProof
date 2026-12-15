@@ -221,7 +221,7 @@ public static partial class BookFiles
     }
 
     /// <summary>Removes a file that nothing references, with its manifest item and spine entry.</summary>
-    internal static void Remove( Book book, string path )
+    public static void Remove( Book book, string path )
     {
         var package = Package( book );
         RequireChangeable( book, path );

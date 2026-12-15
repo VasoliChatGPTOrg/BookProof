@@ -2704,9 +2704,65 @@ records the dialogs exchange. The window keeps a 91-line adapter. Nine
 package tests drive the workflows without a window. The 55 entries only
 these workflows and the theme, palette and design galleries read moved
 with them, so the module's catalog has 358 entries and the application's
-3,341. Style promotion, optimization, the style gallery and the
-typography, paragraph, font and character workflows follow the same
-contracts.
+3,341.
+
+The workflows of the book's designs and colors followed:
+`src/BookProof.Formatting/Designs/BookDesignWorkflows.cs` owns apply,
+delete, new, modify, duplicate, rename, export, import, preview and
+restore of a design, and choosing, saving and removing the book's
+palette, with the built-in palettes in `BookColorPresets`. Both workflow
+classes start and end an operation in `BookStyleTargets`, the one owner
+of "is this answer still for the book it was asked for". The window
+keeps the command registration and one adapter,
+`StudioWindow.FormattingHost.cs`, which implements `IStyleLibraryHost`,
+`IBookDesignHost` and the two dialog contracts. Five more package tests
+cover the designs and colors. Style promotion, optimization, the style
+gallery and the typography, paragraph, font and character workflows
+follow the same contracts.
+
+Step 4 is delivered. `EditingSession.EditRevisionAsync( edit,
+staleMessage, ct )` is the public transaction seam: a feature outside
+Core changes the revision only through it, and the session keeps
+staging the drafts, validating, committing one history step and
+refusing a stale edit. A module states its session operations as an
+extension block on `EditingSession`, so call sites read as before.
+
+Step 5 is in progress, one cluster at a time. The book design domain
+left Core for `src/BookProof.Formatting/Designs`: `BookTheme`,
+`BookThemes`, `BookThemeStore`, `BookPalette`, `BookDesignOrigin` and
+`BookDesignFile` (616 lines), with the five session operations as
+`BookDesignSession` and the 24 `ErrorText` entries only this domain
+raises. Its five Core test files (10 tests) moved to the package tests.
+Core keeps what other domains also need and states it as public kernel
+API:
+
+| Kernel API | Why it stays in Core |
+| --- | --- |
+| `BookAssets.AvailablePath`, `Register`, `JsonCatalogs` | any feature that stores a catalog or stylesheet in the book |
+| `BookStyles.SaveMany`, `OwnedCatalog`, `ManagedStylesheetPath`, `LinkEverywhere`, `UnlinkEverywhere` | the named-styles stylesheet, which direct formatting and inspection read |
+| `BookColorStylesheet.Marker`, `Path` | the kernel keeps the color stylesheet linked last; Formatting owns its content |
+| `Book.LocalStylesheetPaths`, `BookFiles.Remove`, `OutputFile.WriteTextAsync`, `NamedStyleSnapshot.Capture`/`ToStyle`, the CSS and JSON constants of `EpubFormat` | shared book, file and markup facts |
+
+The style library operations followed. `StyleUsage`, `StyleReplacement`,
+`StyleMerge`, `StyleLibrary`, `StyleLibraryImport` and `StyleInventory`
+(689 lines) left `src/BookProof.Core/Editing` for
+`src/BookProof.Formatting/Styles`, their seven session operations became
+the `StyleLibrarySession` extension block, and the 11 `ErrorText`
+entries only they raise moved to `FormattingText`. The two inventory
+tests and the usage and library-file tests moved to the package tests.
+For them Core states four more kernel facts:
+
+| Kernel API | Why it stays in Core |
+| --- | --- |
+| `EditingSession.EditRevisionAsync( Action<Book>, staleMessage, ct )` | the synchronous form of the transaction seam, so a module does not wrap each edit in a task |
+| `BookStyles.RemoveDefinitions` | the named-styles stylesheet stays with its kernel owner; a merge removes definitions through it |
+| `DirectFormatting.OwnsClass` | which class names the generated direct-formatting layer owns |
+| `CssRules.Parsed`, `SelectorPlace`, `LineAt`, `DesignDocument.Document`, `GetBlocks` | shared markup and rendering facts the inventory reads |
+
+The shared test fixtures gained the helpers both test packages use
+(`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). The next
+clusters are style promotion and character styles, then the `BookStyles`
+commands and `Editing/Optimization`.
 
 ## 12. What could not be assessed
 

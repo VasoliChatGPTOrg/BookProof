@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 internal static partial class BookThemeStore
 {
@@ -31,7 +31,7 @@ internal static partial class BookThemeStore
             }
             catch ( JsonException error )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DamagedBookThemes, path ), error );
+                throw new InvalidDataException( ErrorText.Format( FormattingText.DamagedBookThemes, path ), error );
             }
         }
         return ( null, [] );
@@ -41,7 +41,7 @@ internal static partial class BookThemeStore
     {
         if ( BookThemes.IsPreset( theme ) )
         {
-            throw new BookOperationRefusedException( ErrorText.BuiltinBookThemesAreReadOnly );
+            throw new BookOperationRefusedException( FormattingText.BuiltinBookThemesAreReadOnly );
         }
         var current = Read( book );
         BookThemes.RequireAvailableName( theme, current.Themes );
@@ -53,7 +53,7 @@ internal static partial class BookThemeStore
         var current = Read( book );
         if ( BookThemes.IsPreset( theme ) || !current.Themes.Any( entry => entry.Id == theme.Id ) )
         {
-            throw new BookOperationRefusedException( ErrorText.BuiltinBookThemesAreReadOnly );
+            throw new BookOperationRefusedException( FormattingText.BuiltinBookThemesAreReadOnly );
         }
         Write( book, current.Path, [ .. current.Themes.Where( entry => entry.Id != theme.Id ) ] );
     }

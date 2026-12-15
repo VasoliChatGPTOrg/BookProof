@@ -1,9 +1,11 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class FormattingSuite
 {
     private async Task DesignOriginChecks()
     {
+        // Issue #258 (5e9aa6df): the styling the book had before its first design is restored even after a project
+        // save, keeping later text edits and the author's own stylesheet.
         await Test( "Restoring the original design returns the pre-design styling after a project save while keeping later text edits and an author stylesheet",
             async () =>
             {

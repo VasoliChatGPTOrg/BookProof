@@ -11,6 +11,7 @@ global using Avalonia.VisualTree;
 global using Avalonia.Controls.Documents;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Findings;
+global using Vipl.BookProof.Formatting;
 global using Vipl.BookProof.References;
 global using Vipl.BookProof.App.Startup;
 global using Vipl.BookProof.App.Localization;

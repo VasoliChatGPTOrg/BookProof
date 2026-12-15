@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>A portable, versioned set of named style definitions that another book can import.</summary>
 public sealed record StyleLibraryDocument( int Version, ImmutableArray<NamedStyle> Styles );
@@ -25,17 +25,17 @@ public static partial class StyleLibrary
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.TheStyleLibraryCannotBeRead, error );
+            throw new InvalidDataException( FormattingText.TheStyleLibraryCannotBeRead, error );
         }
 
         if ( document is null || document.Styles.IsDefault )
         {
-            throw new InvalidDataException( ErrorText.TheStyleLibraryCannotBeRead );
+            throw new InvalidDataException( FormattingText.TheStyleLibraryCannotBeRead );
         }
 
         if ( document.Version != CurrentVersion )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedStyleLibraryVersion, document.Version ) );
+            throw new InvalidDataException( ErrorText.Format( FormattingText.UnsupportedStyleLibraryVersion, document.Version ) );
         }
 
         return document with
@@ -46,14 +46,14 @@ public static partial class StyleLibrary
 
     public static Task WriteAsync( IReadOnlyList<NamedStyle> styles, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( styles ), protectedPaths,
-            ErrorText.ChooseStyleLibraryDestination, ErrorText.TheStyleLibraryMustUseADifferentPath, ct );
+            FormattingText.ChooseStyleLibraryDestination, FormattingText.TheStyleLibraryMustUseADifferentPath, ct );
 
     private static NamedStyle[] Validated( IEnumerable<NamedStyle> styles )
     {
         var validated = styles.Select( BookStyles.Validate ).ToArray();
         if ( validated.Length == 0 || validated.DistinctBy( style => style.Id ).Count() != validated.Length || validated.DistinctBy( style => style.ClassName ).Count() != validated.Length )
         {
-            throw new InvalidDataException( ErrorText.TheStyleLibraryCannotBeRead );
+            throw new InvalidDataException( FormattingText.TheStyleLibraryCannotBeRead );
         }
 
         return validated;

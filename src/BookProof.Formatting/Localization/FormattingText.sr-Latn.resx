@@ -1084,4 +1084,109 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="Weight" xml:space="preserve">
     <value>Debljina</value>
   </data>
+  <data name="AcademicBookTheme" xml:space="preserve">
+    <value>Akademski</value>
+  </data>
+  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
+    <value>Paleta sa ovim nazivom već postoji.</value>
+  </data>
+  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
+    <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
+  </data>
+  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
+    <value>Ugrađeni dizajn već koristi ovaj naziv.</value>
+  </data>
+  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
+    <value>Ugrađene teme knjige se ne mogu obrisati ni prepisati. Sačuvajte trenutne stilove kao novu temu.</value>
+  </data>
+  <data name="ChooseBookDesignDestination" xml:space="preserve">
+    <value>Izaberite .bpdesign odredište za dizajn knjige.</value>
+  </data>
+  <data name="ClassicBookTheme" xml:space="preserve">
+    <value>Klasična</value>
+  </data>
+  <data name="DamagedBookDesignOrigin" xml:space="preserve">
+    <value>Zapis originalnog dizajna {0} je oštećen.</value>
+  </data>
+  <data name="DamagedBookPalettes" xml:space="preserve">
+    <value>Katalog paleta {0} je oštećen.</value>
+  </data>
+  <data name="DamagedBookThemes" xml:space="preserve">
+    <value>Katalog sačuvanih tema knjige je oštećen: {0}.</value>
+  </data>
+  <data name="InvalidBookTheme" xml:space="preserve">
+    <value>Tema knjige mora da ima ispravan identitet, bar jedan stil i naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="InvalidBookThemeStyles" xml:space="preserve">
+    <value>Tema knjige sadrži neispravne ili ponovljene definicije imenovanih stilova.</value>
+  </data>
+  <data name="LiteraryBookTheme" xml:space="preserve">
+    <value>Književni</value>
+  </data>
+  <data name="MinimalBookTheme" xml:space="preserve">
+    <value>Svedeni</value>
+  </data>
+  <data name="ModernBookTheme" xml:space="preserve">
+    <value>Savremena</value>
+  </data>
+  <data name="NumberedBookDesignName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="TechnicalBookTheme" xml:space="preserve">
+    <value>Tehnički</value>
+  </data>
+  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
+    <value>Knjiga se promenila pre primene boja; ponovo izaberite boje.</value>
+  </data>
+  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka dizajna knjige ne može da se pročita.</value>
+  </data>
+  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
+    <value>Datoteka dizajna knjige mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
+  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
+    <value>Paleta dizajna zahteva naziv i pet heksadecimalnih boja.</value>
+  </data>
+  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
+    <value>Od otvaranja knjige u BookProof-u nije primenjen nijedan dizajn, pa nema originalnog dizajna za vraćanje.</value>
+  </data>
+  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
+    <value>Knjiga već koristi boje svog dizajna.</value>
+  </data>
+  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
+    <value>Datoteke dizajna knjige verzije {0} nisu podržane.</value>
+  </data>
+  <data name="ChooseADifferentReplacementStyle" xml:space="preserve">
+    <value>Izaberite zamenski stil sa drugom klasom.</value>
+  </data>
+  <data name="ChooseStyleLibraryDestination" xml:space="preserve">
+    <value>Izaberite .bpstyles odredište za biblioteku stilova.</value>
+  </data>
+  <data name="ChooseStylesToMerge" xml:space="preserve">
+    <value>Izaberite bar jedan stil za spajanje, različit od stila koji ostaje.</value>
+  </data>
+  <data name="ImportedStyleCopyName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="NoStyleReferencesToReplace" xml:space="preserve">
+    <value>Nijedan element u izabranom opsegu ne može da dobije zamenski stil.</value>
+  </data>
+  <data name="NoStylesChosenForImport" xml:space="preserve">
+    <value>Izaberite bar jedan stil za uvoz.</value>
+  </data>
+  <data name="StyleImportActionNotAllowed" xml:space="preserve">
+    <value>Stil {0} ne može tako da se uveze; dodajte kopiju ili ga preskočite.</value>
+  </data>
+  <data name="StyleReplacementBlockedByDrafts" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte datoteka {0} pre zamene stila u njima.</value>
+  </data>
+  <data name="TheStyleLibraryCannotBeRead" xml:space="preserve">
+    <value>Biblioteka stilova ne može da se pročita: potrebne su jedinstveno označene definicije sa podržanim CSS-om.</value>
+  </data>
+  <data name="TheStyleLibraryMustUseADifferentPath" xml:space="preserve">
+    <value>Biblioteka stilova mora da koristi drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
+  <data name="UnsupportedStyleLibraryVersion" xml:space="preserve">
+    <value>Ovaj BookProof čita biblioteku stilova verzije 1, ne verzije {0}.</value>
+  </data>
 </root>

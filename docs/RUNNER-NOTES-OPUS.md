@@ -107,6 +107,50 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 23 package tests
   passed. 368 CI tests passed, format and clone gates clean. Filtered GUI checks (style, theme, design, color,
   palette, ligature): 185 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **Book design and color workflows in the module (this commit, #677 step 3).** `StudioWindow.DesignGallery.cs`
+  (125 to 29 lines) and `StudioWindow.BookColors.cs` (74 to 18) keep only the command registration. The workflows
+  are `src/BookProof.Formatting/Designs/BookDesignWorkflows.cs`, with `IBookDesignHost`, `IBookDesignDialogs` and the
+  built-in palettes (`BookColorPresets`). `BookStyleTargets` is the shared owner of capturing a book, checking that
+  an answer still belongs to it and reporting the result. The window's adapter file is
+  `StudioWindow.FormattingHost.cs` (was `StudioWindow.StyleManagement.cs`). Five package tests cover the designs and
+  colors (#239, #255 to #261).
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 28 package tests
+  passed. 368 CI tests passed, format and clone gates clean. Filtered GUI checks (design, color, palette, theme,
+  style, gallery): 190 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **Transaction seam and the book design domain out of Core (this commit, #677 steps 4 and 5).**
+  `EditingSession.EditRevisionAsync` is the public seam for a module's revision edits. `BookTheme`, `BookThemes`,
+  `BookThemeStore`, `BookPalette`, `BookDesignOrigin` and `BookDesignFile` (616 lines) moved from
+  `src/BookProof.Core/Editing/Styles` to `src/BookProof.Formatting/Designs`, their session operations became the
+  `BookDesignSession` extension block, and 24 `ErrorText` entries moved to `FormattingText` (382; `ErrorText` 874).
+  Core publishes the kernel API the domain needs (`BookAssets`, five `BookStyles` members, `BookColorStylesheet`,
+  `Book.LocalStylesheetPaths`, `BookFiles.Remove`, `OutputFile.WriteTextAsync`, `NamedStyleSnapshot` conversions, four
+  `EpubFormat` constants). Five Core test files with 10 tests moved to the package tests unchanged in their
+  assertions, with their provenance backfilled; the helpers both packages use moved to the shared fixtures.
+  `scripts/move_catalog_keys.py` takes `--source` for entries that leave `ErrorText`.
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 38 package tests
+  passed. Core: InspectCode clean, 611 package tests passed (621 before the 10 moved). 368 CI tests passed, format
+  and clone gates clean. Filtered GUI checks (design, color, palette, theme, style): 183 passed, 0 failed. Core
+  Serbian catalog checks: 3 passed.
+- **Style library operations out of Core (this commit, #677 step 5).** `StyleUsage`, `StyleReplacement`,
+  `StyleMerge`, `StyleLibrary`, `StyleLibraryImport` and `StyleInventory` (689 lines) moved from
+  `src/BookProof.Core/Editing` to `src/BookProof.Formatting/Styles`. Their seven session operations are the
+  `StyleLibrarySession` extension block, and 11 `ErrorText` entries moved to `FormattingText` (393; `ErrorText`
+  863). Core adds the synchronous form of the transaction seam (`EditRevisionAsync( Action<Book>, … )`) and
+  publishes `BookStyles.RemoveDefinitions`, `DirectFormatting.OwnsClass`, three `CssRules` members and
+  `DesignDocument.Document`/`GetBlocks`. Four tests moved to the package tests with unchanged assertions and
+  backfilled provenance: the two inventory tests (#466), style usage (#252, c7d01f66) and the library file round
+  trip (#254, 6b04d412). "Removing unused styles refuses a damaged named stylesheet…" (#251, 5dacd0ec) protects
+  `BookStyles` and stays in Core. The stylesheet fixture (`CssSession`, `CssSheet`, `CssPage`) moved to the shared
+  fixtures because both packages use it.
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 42 package tests
+  passed. Core: InspectCode clean, 607 package tests passed (611 before the 4 moved). 368 CI tests passed, matrix,
+  format and clone gates clean. Filtered GUI checks (style, inventory, usage, import, export, merge, replace,
+  design): 238 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
+  (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
+  sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place
+  these icons now live in `BookProof.Ribbon` and `BookProof.Workspaces.Edit`. The integrated pass must widen the scan
+  to the module sources; module-owned icons (#649) change the same check.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

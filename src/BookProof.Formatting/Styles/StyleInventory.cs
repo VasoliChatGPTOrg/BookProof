@@ -5,7 +5,7 @@ using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>Where a class of the book comes from.</summary>
 public enum StyleClassOrigin
@@ -110,7 +110,7 @@ public static partial class StyleInventory
                     var defined = rules.TryGetValue( name, out var named ) ? named : [];
                     var style = catalog[ name ].FirstOrDefault();
                     var origin = style is not null && BookStyles.IsUserStyle( style ) && defined.Count > 0 ? StyleClassOrigin.Named
-                        : DirectStylesheet.OwnsClass( name ) ? StyleClassOrigin.Generated
+                        : DirectFormatting.OwnsClass( name ) ? StyleClassOrigin.Generated
                         : defined.Count > 0 ? StyleClassOrigin.Author
                         : StyleClassOrigin.Undefined;
                     var used = uses.TryGetValue( name, out var use ) ? use : ( 0, [] );

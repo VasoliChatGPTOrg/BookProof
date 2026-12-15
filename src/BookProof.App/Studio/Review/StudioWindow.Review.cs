@@ -4,7 +4,6 @@ using Avalonia.Input;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
-using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App;
 

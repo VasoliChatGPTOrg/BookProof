@@ -1,7 +1,8 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-// The classes of a book with their definitions, uses and effect (#466).
-internal sealed partial class CoreSuite
+// The classes of a book with their definitions, uses and effect (#466). The checks moved here from the Core suite with
+// the inventory itself when the Formatting module took over the style library domain (#677); their assertions are unchanged.
+internal sealed partial class FormattingSuite
 {
     private async Task StyleInventoryChecks()
     {
@@ -28,7 +29,7 @@ internal sealed partial class CoreSuite
 
                 Check( inventory.Select( entry => entry.ClassName ).SequenceEqual( [ "aside", "broken", "local", "note", "ghost" ] ),
                     "The classes are not listed once, defined before undefined: " + string.Join( ",", inventory.Select( entry => entry.ClassName ) ) );
-                var note = Entry( "note" );
+                var note = ClassEntry( "note" );
                 Check( note is { Origin: StyleClassOrigin.Author, Uses: 3 } && note.Documents.SequenceEqual( [ "a.xhtml", "b.xhtml" ] )
                                                                             && note.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( first, 2, null ), ( first, 4, null ), ( first, 6, "@media print" ), ( second, 1, null ) ] ),
                     "The rules of .note are not listed at their places: " + string.Join( " | ", note.Rules.Select( rule => $"{rule.Resource}:{rule.Line} {rule.Condition} {rule.Selector}" ) ) );
@@ -48,18 +49,18 @@ internal sealed partial class CoreSuite
                 // Issue #599 ("Inventory valid stylesheet drafts"): a stylesheet's draft source replaces its committed text, so
                 // the classes, rules and places are the draft's, and the committed bytes stay as they were.
                 Check( StyleInventory.Read( book, path => path == second ? nested : null ).All( entry => entry.ClassName != "aside" || entry.Rules.Length == 1 )
-                       && Entry( "aside" ).Rules.Length == 2 && inventory.All( entry => entry.ClassName != "deep" ),
+                       && ClassEntry( "aside" ).Rules.Length == 2 && inventory.All( entry => entry.ClassName != "deep" ),
                     "A stylesheet draft did not replace the committed rules of that stylesheet only" );
 
                 // An attribute test that ends in ".note" names no class; a rule that does not parse states nothing but still names its class.
                 Check( note.Rules.All( rule => !rule.Selector.Contains( "href", StringComparison.Ordinal ) ) && StyleInventory.ClassNames( "a[href$='.x'].b:not(.c) > p.d\\.e" ).SequenceEqual( [ "b", "c", "d.e" ] ),
                     "Class names were read from an attribute test, or a selector's classes were not all found" );
-                Check( Entry( "aside" ) is { Origin: StyleClassOrigin.Author, Uses: 1, Rules.Length: 2 } && Entry( "ghost" ) is { Origin: StyleClassOrigin.Undefined, Uses: 1, Rules.Length: 0 }
-                    && Entry( "broken" ) is { Uses: 0 },
+                Check( ClassEntry( "aside" ) is { Origin: StyleClassOrigin.Author, Uses: 1, Rules.Length: 2 } && ClassEntry( "ghost" ) is { Origin: StyleClassOrigin.Undefined, Uses: 1, Rules.Length: 0 }
+                    && ClassEntry( "broken" ) is { Uses: 0 },
                     "A class is not classified by its definition and use" );
 
                 // A style element of a document is a source too, at its line of that document.
-                var local = Entry( "local" );
+                var local = ClassEntry( "local" );
                 Check( local.Rules is [ { Resource: "a.xhtml", Line: 2 } ] && files[ "a.xhtml" ][ local.Rules[ 0 ].Offset .. ].StartsWith( ".local", StringComparison.Ordinal ),
                     "The embedded rule is not found in its document" );
 
@@ -82,7 +83,7 @@ internal sealed partial class CoreSuite
 
                 static string Page( string head, string body ) => $"<html xmlns='http://www.w3.org/1999/xhtml'><head><title>t</title><link rel='stylesheet' href='{first}'/><link rel='stylesheet' href='{second}'/>{head}</head><body>\n{body}\n</body></html>";
 
-                StyleClassEntry Entry( string name ) => inventory.Single( entry => entry.ClassName == name );
+                StyleClassEntry ClassEntry( string name ) => inventory.Single( entry => entry.ClassName == name );
 
                 CssPropertyInspection Property( string name ) => effect.Properties.Single( property => property.Property == name );
             } );

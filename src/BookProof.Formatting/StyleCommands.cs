@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using StyleEntry = ( string Id, string TitleKey, string Icon );
 

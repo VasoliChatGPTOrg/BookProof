@@ -1,6 +1,5 @@
 using Avalonia.Threading;
 using Microsoft.Extensions.Options;
-using Vipl.BookProof.Formatting;
 
 namespace Vipl.BookProof.App.Editing;
 

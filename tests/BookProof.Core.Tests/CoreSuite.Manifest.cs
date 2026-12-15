@@ -2,16 +2,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    /// <summary>The contents fixture book, open as the revision of a new session.</summary>
-    private static async Task<( Book Book, EditingSession Session )> ContentsSession()
-    {
-        var book = await ContentsBook( ContentsNavigation );
-        return ( book, new EditingSession( new ReviewProject
-        {
-            After = book
-        } ) );
-    }
-
     private async Task ManifestChecks()
     {
         await Test( "Manifest edits rename an ID with its spine reference, refuse duplicate IDs and misplaced navigation properties and undo as one step",
