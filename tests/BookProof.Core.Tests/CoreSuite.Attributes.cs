@@ -144,8 +144,9 @@ internal sealed partial class CoreSuite
                     "Relative heading lengths were not computed: " + string.Join( "; ", formatting.Where( pair => pair.Key is "min-height" or "font-size" or "width" or "margin-left" ) ) );
                 var inspection = CssInspection.Inspect( model, heading, "a.xhtml" ).ToDictionary( property => property.Property );
                 Check( inspection[ "min-height" ] is { Specified: "90vh", Computed: "921.6px" }, "CSS inspection did not compute the viewport height" );
-                var paragraph = ParagraphFormatting.Read( model, null, model.Blocks.Count - 1 );
-                Check( paragraph.Values[ CssProperties.MarginLeft ] == new SelectedCssValue( "64px", false ) && paragraph.Values[ CssProperties.TextIndent ] == new SelectedCssValue( "32px", false ),
+                // #677. The selection summary moved to Formatting; Core still computes the values it reads for one paragraph.
+                var paragraph = DesignDocument.Formatting( model.Blocks[ ^ 1 ] );
+                Check( paragraph.GetValueOrDefault( CssProperties.MarginLeft ) == "64px" && paragraph.GetValueOrDefault( CssProperties.TextIndent ) == "32px",
                     "Paragraph values did not compute viewport and font-relative indents" );
                 var projection = TextProjection.Build( book, new CompareOptions() );
                 Check( projection.Text.Contains( "Title", StringComparison.Ordinal ) && projection.Text.Contains( "Body text", StringComparison.Ordinal ), "The projection lost text styled with relative lengths" );

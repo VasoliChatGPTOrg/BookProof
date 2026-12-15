@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core.Editing.Characters;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// Steps a CSS length or a unitless multiplier by an amount that suits its unit and keeps the unit the author chose.

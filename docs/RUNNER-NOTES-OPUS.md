@@ -83,6 +83,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 10 package tests passed.
   368 CI tests passed. Filtered GUI checks (style, typography, font, paragraph, format, Unicode, Serbian, dash,
   character): 149 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **323b19c9** is the commit above.
+- **Owner confirmation (2026-12-15).** After reviewing 323b19c9 the owner noted that it moved resources only: no test
+  moved, and the 31 application files it touches belong to the module's domain but are not in it. "That was only an
+  example, but a module must own its whole domain, not only those resources." This confirms that domain code leaves
+  Core and the application for its module, which revises ADR-5, and authorizes the means: a public transaction seam
+  on the session and a shared UI package for dialogs. The TD-30 owner file keeps its relative path and its role.
+- **Leaf formatting helpers out of Core (this commit, #677 step 2).** `FontSizeSteps`, `CssLengthSteps` and
+  `ParagraphFormatting` with `SelectedCssValue` moved from Core to `src/BookProof.Formatting` (132 lines), and the
+  font ladder check and the three paragraph summary checks moved from the Core suite to the package tests. The Core
+  check of relative units reads `DesignDocument.Formatting` for its paragraph instead of the moved summary.
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 14 package tests
+  passed. Core (changed): InspectCode clean, 621 package tests passed. 368 CI tests passed. Filtered GUI checks (font,
+  paragraph, style editor, named style, format): 75 passed, 0 failed.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

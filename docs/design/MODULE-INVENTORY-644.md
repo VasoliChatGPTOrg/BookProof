@@ -2619,8 +2619,10 @@ remarks answer two open questions:
 - **Question 3, Core split.** A module owns everything of its domain. This
   runner reads that as superseding ADR-5 for the functional modules: domain
   code moves with its module, and Core keeps the shared document, the
-  transaction and the vocabulary other domains read. The reading is this
-  runner's; the owner has not yet confirmed it for Core in so many words.
+  transaction and the vocabulary other domains read. The owner confirmed
+  it on 2026-12-15 after reviewing `323b19c9`, which moved only text: "a
+  module must own its whole domain, not only those resources". The files
+  that read a module's text, and their tests, belong to the module.
 
 Further thin command slices stop. The next step extracts one module end
 to end as the pattern: Formatting (MOD-33 #677) with its domain logic,
@@ -2663,9 +2665,9 @@ that set and the module (335 with themes and the palette), and 101 of 898
 | 1 | `FormattingText`: the module's catalog and the host lookup of module catalogs | no |
 | 2 | Leaf helpers out of Core with their tests: `FontSizeSteps`, `CssLengthSteps`, `ParagraphFormatting` | no |
 | 3 | Headless workflows out of the `StudioWindow` style partials, with dialogs as delegates and public request and choice records | no |
-| 4 | Core seam: a public session transaction API, or `InternalsVisibleTo` | yes (ADR-4, ADR-5) |
+| 4 | Core seam: a public session transaction API | confirmed 2026-12-15 |
 | 5 | Style library domain: `Editing/Styles`, `StyleInventory`, `StylePromotion`, `CharacterStyles` and the session partial methods as a module service | after 4 |
-| 6 | Shared UI package | yes (TD-30 owner file) |
+| 6 | Shared UI package; `Themes/StudioClasses.cs` keeps its relative path and stays the one owner of class names (TD-30) | confirmed in direction 2026-12-15 |
 | 7 | Dialogs | after 6 |
 | 8 | Window partials behind a host contract | after 3 and 7 |
 | 9 | `Editing/Optimization` (highest risk) | after 5 |
@@ -2683,6 +2685,13 @@ moved the 272 entries that only the domain's dialogs and window
 workflows read, so the catalog has 303 entries and the application's has
 3,396. The 70 entries the domain shares with other features stay in
 `UiText`.
+
+Step 2 is delivered. `FontSizeSteps`, `CssLengthSteps` and
+`ParagraphFormatting` with `SelectedCssValue` moved from Core to
+`src/BookProof.Formatting/Characters` and `Paragraphs`, in the module's
+namespace. Their four checks moved from the Core suite to the package
+tests. Core keeps `DesignDocument.Formatting` and
+`SelectedBlockIndices`, which other domains read.
 
 ## 12. What could not be assessed
 

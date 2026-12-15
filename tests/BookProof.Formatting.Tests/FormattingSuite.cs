@@ -85,6 +85,8 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
             Check( FormattingText.SelectTextForInlineFormatting == English( key ) );
             return Task.CompletedTask;
         } );
+        await CharacterStepsAsync();
+        await ParagraphFormattingAsync();
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();
