@@ -1,3 +1,4 @@
+using Vipl.BookProof.Preparation.Localization;
 using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
@@ -52,5 +53,5 @@ internal static class PrintProfileTransforms
     private static CssTransformRule CssRule( PrintTransformRule rule, string name ) =>
         CssStyleOperations.Parse( rule.Replacement, out var unreadable ) is { } operations
             ? CssTransformRule.Create( name, rule.Match, operations )
-            : throw new BookOperationRefusedException( ErrorText.Format( ErrorText.CssRuleOperationNotValid, name, unreadable ) );
+            : throw new BookOperationRefusedException( ErrorText.Format( PreparationText.CssRuleOperationNotValid, name, unreadable ) );
 }

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from PreparationText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AutomationMoveStageRefused" xml:space="preserve">
+    <value>Премештање фазе „{0}“ одбијено је у {1}; проверите њене селекторе и положај.</value>
+  </data>
+  <data name="AutomationPlanHasTooManyStages" xml:space="preserve">
+    <value>План аутоматизације може имати највише {0} фаза.</value>
+  </data>
+  <data name="AutomationStageScopeIsNoDocument" xml:space="preserve">
+    <value>Фаза „{0}“ је ограничена на „{1}“, што није документ садржаја ове књиге.</value>
+  </data>
+  <data name="ChooseAutomationPlanDestination" xml:space="preserve">
+    <value>Изаберите .bpautomation датотеку за план аутоматизације.</value>
+  </data>
+  <data name="ChooseTransformRulesDestination" xml:space="preserve">
+    <value>Изаберите .bprules датотеку за правила.</value>
+  </data>
+  <data name="CssRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Измена стила {0} се ослања на измену {1}, која није прихваћена.</value>
+  </data>
+  <data name="CssRuleNeedsOperation" xml:space="preserve">
+    <value>Правило „{0}” нема операцију над стилом.</value>
+  </data>
+  <data name="CssRuleNeedsSelector" xml:space="preserve">
+    <value>Правило „{0}” нема селектор.</value>
+  </data>
+  <data name="CssRuleOperationNotValid" xml:space="preserve">
+    <value>Правило „{0}” има операцију над „{1}” која не може да се изврши: име својства није исправно, или је вредност празна, незатворена, удаљена или извршна.</value>
+  </data>
+  <data name="CssRuleSelectorNotValid" xml:space="preserve">
+    <value>Селектор правила „{0}” не може да се прочита: {1}</value>
+  </data>
+  <data name="CssRuleSelectsNoElement" xml:space="preserve">
+    <value>Правило „{0}” бира псеудоелемент, који нема атрибут стила за измену.</value>
+  </data>
+  <data name="HeuristicDocumentUnreadable" xml:space="preserve">
+    <value>Документ није исправан XHTML, па га ниједна хеуристика није прочитала и остаје како је написан.</value>
+  </data>
+  <data name="HeuristicEvidenceAmbiguousMarker" xml:space="preserve">
+    <value>Ознака {0} је кратка и може бити и обичан текст.</value>
+  </data>
+  <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
+    <value>Звездице означавају и напомене и украсе.</value>
+  </data>
+  <data name="HeuristicEvidenceBetweenParagraphs" xml:space="preserve">
+    <value>Ознака стоји између два пасуса текста.</value>
+  </data>
+  <data name="HeuristicEvidenceBlankSeparators" xml:space="preserve">
+    <value>Празни пасуси раздвајају {0:P0} суседних пасуса у овом документу.</value>
+  </data>
+  <data name="HeuristicEvidenceBodyTextFollows" xml:space="preserve">
+    <value>Иза блока следи основни текст.</value>
+  </data>
+  <data name="HeuristicEvidenceCapitals" xml:space="preserve">
+    <value>Блок је написан великим словима.</value>
+  </data>
+  <data name="HeuristicEvidenceCompoundPrefix" xml:space="preserve">
+    <value>{0} је префикс који обично задржава цртицу.</value>
+  </data>
+  <data name="HeuristicEvidenceContainerEdge" xml:space="preserve">
+    <value>Празан пасус почиње или завршава свој одељак.</value>
+  </data>
+  <data name="HeuristicEvidenceDefaultHeadingLevel" xml:space="preserve">
+    <value>Ниједан наслов ове врсте још није означен, па је ниво {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceDigitContinuation" xml:space="preserve">
+    <value>Следећи блок почиње цифром ({0}), којом може да почне и списак или нова реченица.</value>
+  </data>
+  <data name="HeuristicEvidenceEmptyParagraph" xml:space="preserve">
+    <value>Пасус не приказује текст ни други садржај.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingKeyword" xml:space="preserve">
+    <value>Блок именује наслов: {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingLevelFromBook" xml:space="preserve">
+    <value>Наслови ове врсте у књизи већ користе ниво {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceHeadingNumber" xml:space="preserve">
+    <value>Блок садржи само број поглавља ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceHyphenatedFormFound" xml:space="preserve">
+    <value>Облик са цртицом {0} јавља се другде у књизи (број појављивања: {1}).</value>
+  </data>
+  <data name="HeuristicEvidenceHyphenatedFormMissing" xml:space="preserve">
+    <value>Облик са цртицом {0} се не јавља другде у књизи.</value>
+  </data>
+  <data name="HeuristicEvidenceIndentedLines" xml:space="preserve">
+    <value>Пасус садржи преломе редова и може бити стих поравнат размацима.</value>
+  </data>
+  <data name="HeuristicEvidenceIsolatedBlock" xml:space="preserve">
+    <value>Блок је одвојен од текста пре њега.</value>
+  </data>
+  <data name="HeuristicEvidenceItalicMarkers" xml:space="preserve">
+    <value>Речи {0} стоје између две текстуалне ознаке курзива.</value>
+  </data>
+  <data name="HeuristicEvidenceJoinedWordFound" xml:space="preserve">
+    <value>Спојена реч {0} јавља се другде у књизи (број појављивања: {1}).</value>
+  </data>
+  <data name="HeuristicEvidenceJoinedWordMissing" xml:space="preserve">
+    <value>Спојена реч {0} се не јавља другде у књизи.</value>
+  </data>
+  <data name="HeuristicEvidenceLineEndHyphen" xml:space="preserve">
+    <value>Ред се завршава цртицом у {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceLongLine" xml:space="preserve">
+    <value>Први блок достиже {0:P0} медијане дужине блокова; фактор спајања је {1:P0}.</value>
+  </data>
+  <data name="HeuristicEvidenceLowercaseContinuation" xml:space="preserve">
+    <value>Следећи блок наставља реченицу ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceMayBePageNumber" xml:space="preserve">
+    <value>Сам арапски број може бити и број стране који је OCR оставио у тексту.</value>
+  </data>
+  <data name="HeuristicEvidenceNotBetweenParagraphs" xml:space="preserve">
+    <value>Ознака не стоји између два пасуса текста.</value>
+  </data>
+  <data name="HeuristicEvidenceNotIsolated" xml:space="preserve">
+    <value>Блок следи текст чија реченица још није завршена.</value>
+  </data>
+  <data name="HeuristicEvidenceOpenSentence" xml:space="preserve">
+    <value>Први блок се завршава без краја реченице ({0}).</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedBlank" xml:space="preserve">
+    <value>Празан пасус стоји поред другог празног пасуса.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedIndent" xml:space="preserve">
+    <value>Документ овако увлачи {1} пасуса за {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceRepeatedItalicMarkers" xml:space="preserve">
+    <value>Књига овако ознаком {0} обележава {1} израза.</value>
+  </data>
+  <data name="HeuristicEvidenceSceneMarker" xml:space="preserve">
+    <value>Пасус садржи само ознаку прелаза сцене {0}.</value>
+  </data>
+  <data name="HeuristicEvidenceShortLine" xml:space="preserve">
+    <value>Први блок достиже само {0:P0} медијане дужине блокова, испод фактора спајања од {1:P0}.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleIndent" xml:space="preserve">
+    <value>Само је овај пасус увучен за {0}, што може бити намерно поравнање.</value>
+  </data>
+  <data name="HeuristicEvidenceSingleItalicMarkers" xml:space="preserve">
+    <value>Само је овај израз обележен ознаком {0}, која може бити дословни знак.</value>
+  </data>
+  <data name="HeuristicEvidenceSkipAcrossDocuments" xml:space="preserve">
+    <value>Наслов под којим стоји налази се у другом документу, који може имати сопствену нумерацију.</value>
+  </data>
+  <data name="HeuristicEvidenceSkippedHeadingLevel" xml:space="preserve">
+    <value>Наслов нивоа {0} стоји под насловом нивоа {1} и прескаче ниво.</value>
+  </data>
+  <data name="HeuristicEvidenceSoftSceneBreak" xml:space="preserve">
+    <value>Један празан пасус између текста може да означава прелаз сцене.</value>
+  </data>
+  <data name="HeuristicEvidenceStyledSpacer" xml:space="preserve">
+    <value>Празан пасус има сопствено обликовање ({0}) и може бити намерни размак.</value>
+  </data>
+  <data name="HeuristicEvidenceTypedIndent" xml:space="preserve">
+    <value>Пасус почиње са {0} знакова размака ширине {1}.</value>
+  </data>
+  <data name="HeuristicEvidenceUnknownLineLength" xml:space="preserve">
+    <value>Премало је блокова за поређење дужине редова.</value>
+  </data>
+  <data name="HeuristicEvidenceWeakEnding" xml:space="preserve">
+    <value>Први блок се завршава двотачком, којом може да се најави и нови блок.</value>
+  </data>
+  <data name="HeuristicItalicize" xml:space="preserve">
+    <value>Постави {0} у курзив без ознака</value>
+  </data>
+  <data name="HeuristicJoinParagraphs" xml:space="preserve">
+    <value>Споји пасусе које је OCR раздвојио: {0}</value>
+  </data>
+  <data name="HeuristicJoinWord" xml:space="preserve">
+    <value>Споји раздвојену реч {0}</value>
+  </data>
+  <data name="HeuristicKeepCompoundHyphen" xml:space="preserve">
+    <value>Задржи цртицу у речи {0} и споји прелом</value>
+  </data>
+  <data name="HeuristicMarkHeading" xml:space="preserve">
+    <value>Означи {0} као наслов нивоа {1}</value>
+  </data>
+  <data name="HeuristicProposalsOverlap" xml:space="preserve">
+    <value>Прихваћени хеуристички предлози се преклапају. Поново покрените хеуристике.</value>
+  </data>
+  <data name="HeuristicRemoveBlankParagraph" xml:space="preserve">
+    <value>Уклони празан пасус</value>
+  </data>
+  <data name="HeuristicRenumberHeading" xml:space="preserve">
+    <value>Учини {0} насловом нивоа {1}</value>
+  </data>
+  <data name="HeuristicReplaceEntityIndent" xml:space="preserve">
+    <value>Замени откуцану увлаку CSS увлаком {0}</value>
+  </data>
+  <data name="HeuristicReplaceSceneBreak" xml:space="preserve">
+    <value>Замени ознаку прелаза сцене {0}</value>
+  </data>
+  <data name="HeuristicSceneReplacementInvalid" xml:space="preserve">
+    <value>Замена за прелаз сцене може имати највише {0} знакова и не сме садржати контролне знакове.</value>
+  </data>
+  <data name="HtmlMoveRefused" xml:space="preserve">
+    <value>Премештање не може да се упише: неки документ га одбија или ништа не би било премештено.</value>
+  </data>
+  <data name="HtmlRuleChangeBreaksLink" xml:space="preserve">
+    <value>Измена {0} би уклонила „{1}“, на шта показује веза у {2}. Најпре измените везу или изоставите ову измену.</value>
+  </data>
+  <data name="HtmlRuleChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Измена {0} мења елемент који измена {1} мења пре ње; прихватите и измену {1}.</value>
+  </data>
+  <data name="HtmlRuleOperationNotValid" xml:space="preserve">
+    <value>Правило „{0}“ нема операцију коју може да изврши. Упишите назив елемента или „rename to НАЗИВ“, „wrap in НАЗИВ“, „unwrap“, „remove“, „set НАЗИВ=ВРЕДНОСТ“ или „unset НАЗИВ“; скрипте, обрађивачи догађаја, уграђени садржај и удаљене референце се одбијају.</value>
+  </data>
+  <data name="HtmlRuleResultNotWellFormed" xml:space="preserve">
+    <value>Прихваћене измене би оставиле {0} неисправно обликованим: {1}</value>
+  </data>
+  <data name="HtmlTransformNavigationCannotBeRead" xml:space="preserve">
+    <value>Навигациони ресурс {0} не може да се прочита. Поправите га пре примене правила за елементе.</value>
+  </data>
+  <data name="HtmlTransformNavigationDocumentReadOnly" xml:space="preserve">
+    <value>Промене елемената не могу да мењају навигациони документ {0}.</value>
+  </data>
+  <data name="PreparationDocumentRefused" xml:space="preserve">
+    <value>Документ {0} не може да се припреми: {1}</value>
+  </data>
+  <data name="TheAutomationPlanFileCannotBeRead" xml:space="preserve">
+    <value>Датотека плана аутоматизације не може да се прочита.</value>
+  </data>
+  <data name="TheAutomationPlanFileMustUseADifferentPath" xml:space="preserve">
+    <value>План аутоматизације мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="TheTransformRulesFileCannotBeRead" xml:space="preserve">
+    <value>Датотека није BookProof датотека правила трансформације.</value>
+  </data>
+  <data name="TheTransformRulesFileIsTooLarge" xml:space="preserve">
+    <value>Датотека правила трансформације је већа од {0} знакова.</value>
+  </data>
+  <data name="TheTransformRulesFileMustUseADifferentPath" xml:space="preserve">
+    <value>Правила морају да се сачувају у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="TransformChangeNeedsEarlierChange" xml:space="preserve">
+    <value>Измена {0} чита текст који уписује измена {1}. Прихватите и измену {1} или изоставите измену {0}.</value>
+  </data>
+  <data name="TransformDocumentPathRepeated" xml:space="preserve">
+    <value>Сваки документ мора имати своју путању.</value>
+  </data>
+  <data name="TransformRuleIdNotValid" xml:space="preserve">
+    <value>Свако правило трансформације мора имати сопствени ID од највише {0} слова, цифара, цртица или доњих црта.</value>
+  </data>
+  <data name="TransformRuleIdUnknown" xml:space="preserve">
+    <value>Ниједно правило нема id {0}</value>
+  </data>
+  <data name="TransformRuleInvalidRegex" xml:space="preserve">
+    <value>Регуларни израз правила „{0}“ није исправан близу знака {1}.</value>
+  </data>
+  <data name="TransformRuleListsNoResources" xml:space="preserve">
+    <value>Правило „{0}“ важи само за наведене ресурсе, али не наводи ниједан.</value>
+  </data>
+  <data name="TransformRuleNameNotValid" xml:space="preserve">
+    <value>Правило трансформације мора имати назив од највише {0} знакова.</value>
+  </data>
+  <data name="TransformRuleNeedsPattern" xml:space="preserve">
+    <value>Правило „{0}“ нема текст који треба пронаћи.</value>
+  </data>
+  <data name="TransformRuleReplacementNotText" xml:space="preserve">
+    <value>Замена правила „{0}“ садржи знак који XHTML текст не може да садржи.</value>
+  </data>
+  <data name="TransformRuleResourceNotContent" xml:space="preserve">
+    <value>Правило „{0}“ наводи {1}, који није међу XHTML документима са садржајем које може да мења.</value>
+  </data>
+  <data name="TransformRuleScopeNotValid" xml:space="preserve">
+    <value>Правило „{0}“ мора да важи или за све документе са садржајем или за наведене различите путање ресурса.</value>
+  </data>
+  <data name="TransformRuleSplitsCharacter" xml:space="preserve">
+    <value>Правило „{0}“ би поделило Unicode знак у {1}. Прилагодите образац тако да поклапа целе знакове.</value>
+  </data>
+  <data name="TransformRuleTextTooLong" xml:space="preserve">
+    <value>Образац и замена правила „{0}“ могу имати највише по {1} знакова.</value>
+  </data>
+  <data name="TransformRuleTimedOut" xml:space="preserve">
+    <value>Правило „{0}“ је предуго радило на {1} и заустављено је. Поједноставите његов регуларни израз.</value>
+  </data>
+  <data name="TransformRuleTooManyMatches" xml:space="preserve">
+    <value>Правило „{0}“ има више од {1} поклапања. Сузите његов образац или опсег.</value>
+  </data>
+  <data name="TransformRuleUnsupportedSubstitution" xml:space="preserve">
+    <value>Замена правила „{0}“ користи „{1}“, што не може да попуни. Користите $1 или ${{naziv}} за групу обрасца, $0 за цело поклапање и $$ за знак долара.</value>
+  </data>
+  <data name="UnsupportedAutomationPlanVersion" xml:space="preserve">
+    <value>Датотека плана аутоматизације има верзију {0}, коју ова апликација не чита.</value>
+  </data>
+  <data name="UnsupportedTransformRuleKind" xml:space="preserve">
+    <value>Ова верзија BookProof-а не подржава правила трансформације врсте „{0}“.</value>
+  </data>
+  <data name="UnsupportedTransformRulesVersion" xml:space="preserve">
+    <value>Датотеке правила трансформације верзије {0} нису подржане.</value>
+  </data>
+  <data name="XPathDocumentNotReadable" xml:space="preserve">
+    <value>„{0}” није исправно обликован XHTML и није претражен. Ред {1}, колона {2}: {3}</value>
+  </data>
+  <data name="XPathExpressionNotNodeSet" xml:space="preserve">
+    <value>XPath израз „{0}” израчунава број, текст или логичку вредност уместо да бира елементе.</value>
+  </data>
+  <data name="XPathExpressionNotValid" xml:space="preserve">
+    <value>„{0}” није исправан XPath 1.0 израз.</value>
+  </data>
+  <data name="XPathExpressionTooLong" xml:space="preserve">
+    <value>XPath израз може имати највише {0} знакова.</value>
+  </data>
+  <data name="XPathFunctionNotSupported" xml:space="preserve">
+    <value>XPath израз „{0}” позива „{1}”, што није XPath 1.0 функција.</value>
+  </data>
+  <data name="XPathMatchLimitReached" xml:space="preserve">
+    <value>XPath израз „{0}” погађа више од {1} елемената у једном документу или {2} у књизи. Сузите га пре него што га излаз употреби.</value>
+  </data>
+  <data name="XPathPrefixNotDefined" xml:space="preserve">
+    <value>XPath израз „{0}” користи префикс „{1}”, који није дефинисан. Дефинисани префикси су {2}.</value>
+  </data>
+  <data name="XPathSelectsNonElements" xml:space="preserve">
+    <value>XPath израз „{0}” бира текст, атрибуте или друге чворове који нису елементи.</value>
+  </data>
+  <data name="XPathVariablesNotSupported" xml:space="preserve">
+    <value>XPath израз „{0}” користи променљиву „{1}”; препознавање структуре нема променљиве.</value>
+  </data>
+</root>

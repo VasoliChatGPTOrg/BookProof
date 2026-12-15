@@ -85,12 +85,13 @@ internal sealed partial class CoreSuite
                     "The blank line size does not report the blank line it waits for, or the print does not ignore it without one" );
 
                 // The heuristic rules take effect only with heuristic processing, and the unwrap factor only with unwrapping too.
+                // That the heuristics read the same profiles alike is checked with their owner since they left Core (#649):
+                // "OCR heuristics are opt-in…" in tests/BookProof.Preparation.Tests/PreparationSuite.OcrHeuristics.cs.
                 var unwrapping = Stating( empty, "unwrap", true );
                 var processing = Stating( Stating( empty, "heuristics", true ), "unwrap", false );
                 Check( Status( unwrapping, "unwrapFactor" ).WaitingFor?.Key == "heuristics" && Status( processing, "unwrapFactor" ).WaitingFor?.Key == "unwrap"
-                    && Status( Stating( processing, "unwrap", true ), "unwrapFactor" ).WaitingFor is null && Status( unwrapping, "dehyphenate" ).WaitingFor?.Key == "heuristics"
-                    && !OcrHeuristicOptions.FromProfile( unwrapping ).AnyEnabled && OcrHeuristicOptions.FromProfile( Stating( processing, "unwrap", true ) ).Unwrap,
-                    "A heuristic setting does not report the toggle that holds it back, or the heuristics read differ" );
+                    && Status( Stating( processing, "unwrap", true ), "unwrapFactor" ).WaitingFor is null && Status( unwrapping, "dehyphenate" ).WaitingFor?.Key == "heuristics",
+                    "A heuristic setting does not report the toggle that holds it back" );
                 return Task.CompletedTask;
 
                 PrintSettingStatus Status( PrintProfile stated, string key ) => SettingStatus( stated, key, author );

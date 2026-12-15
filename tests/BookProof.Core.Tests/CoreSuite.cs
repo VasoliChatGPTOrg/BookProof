@@ -31,7 +31,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await PasteEditing();
         await CharacterFormatting();
         await TextTransforms();
-        await TextNormalizationChecks();
         await TypographyEditing();
         await TransactionalHistory();
         await PendingChangeStates();
@@ -51,7 +50,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await MetadataEditing();
         await TableOfContentsEditing();
         await ReadingContents();
-        await StructureDetectionChecks();
         await ImageDescriptionChecks();
         await NotesOfABook();
         await AttributeEditing();
@@ -83,25 +81,17 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await PrintProfileChecks();
         await PrintPrecedenceChecks();
         await PrintInspectorChecks();
-        await AutomationChecks();
         await PrintPreviewChecks();
         await PrintComparisonChecks();
         await PrintRibbonChecks();
         await PaperCatalogChecks();
-        await TransformRuleChecks();
-        await CssTransformChecks();
         await PublicationReadinessChecks();
         await BookStructureChecks();
-        await HtmlTransformChecks();
-        await HtmlMoveChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
         await CrossReferenceChecks();
         await IndexEntryChecks();
         await TypographyFindingChecks();
-        await OcrHeuristicChecks();
-        await OcrHeuristicReviewChecks();
-        await StructureReviewChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();
@@ -138,8 +128,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         return Complete();
     }
 
-    private static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
-
     // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
     // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
     // request as above.
@@ -153,15 +141,5 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
         book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
         return RevisionSession( book );
-    }
-
-    // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
-    // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);
-    // owner request 2026-12-06 to refactor instead of extending the test clone list.
-    private static EditingSession RevisionSession( Book book )
-    {
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        return session;
     }
 }

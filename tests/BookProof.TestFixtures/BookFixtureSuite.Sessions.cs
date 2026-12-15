@@ -1,0 +1,132 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.IO.Compression;
+using Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.TestFixtures;
+
+/// <summary>
+/// Sources, sessions, archives and refusal readers that the Core suite and the suites of the domains moved out of Core share
+/// (#649): each has one owner here, so a domain's checks move with their domain without copying their fixtures.
+/// </summary>
+public abstract partial class BookFixtureSuite
+{
+    protected const string NoteNamespace = "http://www.idpf.org/2007/ops";
+
+    protected static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
+
+    protected static string NoteSource( string body ) => XhtmlSource( body ).Replace( "<html ", "<html xmlns:epub='" + NoteNamespace + "' ", StringComparison.Ordinal );
+
+    // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
+    // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);
+    // owner request 2026-12-06 to refactor instead of extending the test clone list.
+    protected static EditingSession RevisionSession( Book book )
+    {
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        return session;
+    }
+
+    protected static SourceBuffer ReplaceRevisionDraftText( EditingSession session, string path, string before, string after )
+    {
+        var buffer = session.Open( BookSide.Revision, path );
+        session.UpdateDraft( buffer, buffer.Draft.Replace( before, after, StringComparison.Ordinal ) );
+        return buffer;
+    }
+
+    /// <summary>
+    /// The entries of an archive in their order, each with its name and content. Two exports of an unchanged book hold the same
+    /// entries, while their bytes differ when a clock tick falls between them, because every entry carries the time it was written.
+    /// </summary>
+    private static async Task<( string Name, byte[] Content )[]> ArchiveEntries( byte[] archive )
+    {
+        await using var zip = await ZipArchive.CreateAsync( new MemoryStream( archive ), ZipArchiveMode.Read, false, null );
+        var entries = new List<( string, byte[] )>();
+        foreach ( var entry in zip.Entries )
+        {
+            await using var input = await entry.OpenAsync();
+            using var content = new MemoryStream();
+            await input.CopyToAsync( content );
+            entries.Add( ( entry.FullName, content.ToArray() ) );
+        }
+
+        return [ .. entries ];
+    }
+
+    /// <summary>Whether two archives hold the same entries in the same order with the same contents.</summary>
+    protected static async Task<bool> SameArchiveEntries( byte[] first, byte[] second )
+    {
+        var ( before, after ) = ( await ArchiveEntries( first ), await ArchiveEntries( second ) );
+        return before.Length == after.Length && before.Zip( after ).All( pair => pair.First.Name == pair.Second.Name && pair.First.Content.SequenceEqual( pair.Second.Content ) );
+    }
+
+    /// <summary>Runs work with a regional format while the interface language stays fixed, then restores both.</summary>
+    protected static async Task<T> UnderCulture<T>( CultureInfo culture, Func<Task<T>> work )
+    {
+        var ( format, language ) = ( CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture );
+        CultureInfo.CurrentCulture = culture;
+        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+        try
+        {
+            return await work();
+        }
+        finally
+        {
+            ( CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture ) = ( format, language );
+        }
+    }
+
+    /// <summary>The message a model operation is refused with, or an empty text when it is accepted.</summary>
+    protected static string Refusal( Action action )
+    {
+        try
+        {
+            action();
+            return "";
+        }
+        catch ( InvalidDataException refused )
+        {
+            return refused.Message;
+        }
+    }
+
+    /// <summary>The message an operation is refused with, or an empty text when it completes.</summary>
+    protected static async Task<string> TransformRefusal( Func<Task> operation )
+    {
+        try
+        {
+            await operation();
+            return "";
+        }
+        catch ( BookOperationRefusedException refused )
+        {
+            return refused.Message;
+        }
+    }
+
+    /// <summary>Whether two snapshots of a book's resources hold the same paths with the same bytes.</summary>
+    protected static bool SameResources( IReadOnlyDictionary<string, ImmutableArray<byte>> before, IReadOnlyDictionary<string, ImmutableArray<byte>> after ) =>
+        before.Count == after.Count && before.All( entry => after.TryGetValue( entry.Key, out var bytes ) && bytes.AsSpan().SequenceEqual( entry.Value.AsSpan() ) );
+
+    /// <summary>Whether both books of a session still hold exactly the resource bytes captured earlier.</summary>
+    protected static bool SameBooks( EditingSession session, IReadOnlyDictionary<string, ImmutableArray<byte>> original, IReadOnlyDictionary<string, ImmutableArray<byte>> revision ) =>
+        SameResources( original, session.Project.Before!.Resources.Snapshot() ) && SameResources( revision, session.Project.After!.Resources.Snapshot() );
+
+    /// <summary>Both books of a session as they stand, to compare with what later work leaves.</summary>
+    protected static ( IReadOnlyDictionary<string, ImmutableArray<byte>> Original, IReadOnlyDictionary<string, ImmutableArray<byte>> Revision ) BookSnapshots( EditingSession session ) =>
+        ( session.Project.Before!.Resources.Snapshot(), session.Project.After!.Resources.Snapshot() );
+
+    /// <summary>Whether an evaluation stops because its cancellation was requested.</summary>
+    protected static bool Cancelled( Action evaluation )
+    {
+        try
+        {
+            evaluation();
+            return false;
+        }
+        catch ( OperationCanceledException )
+        {
+            return true;
+        }
+    }
+}

@@ -12,7 +12,7 @@ public static class EpubFormat
     public const string CssExtension = ".css";
     internal const string SvgExtension = ".svg";
     internal const string PackageExtension = ".opf";
-    internal const string NcxExtension = ".ncx";
+    public const string NcxExtension = ".ncx";
     internal const string XmlExtension = ".xml";
     public const string JsonExtension = ".json";
     internal const string ContainerDirectory = "META-INF/";

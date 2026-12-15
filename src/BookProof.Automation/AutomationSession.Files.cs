@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Preparation.Localization;
 
 namespace Vipl.BookProof.Automation;
 
@@ -60,7 +61,7 @@ public sealed partial class AutomationSession
         }
         catch ( DecoderFallbackException error )
         {
-            throw new InvalidDataException( ErrorText.TheAutomationPlanFileCannotBeRead, error );
+            throw new InvalidDataException( PreparationText.TheAutomationPlanFileCannotBeRead, error );
         }
     }
 

@@ -34,10 +34,12 @@ internal sealed partial class CoreSuite
         // captions, so its catalog (SourceEditingText) joins the set.
         // #649 with the owner direction of 2026-12-15 under #644: Automation and Proofing own the text of their dialogs,
         // so their catalogs (AutomationText, ProofingText) join the set.
+        // #649 with the same direction: the preparation domain left Core with the messages only it raises, so its catalog
+        // (PreparationText) joins the set.
         string[] expected =
         [
             "AutomationText.sr-Cyrl.resx", "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx",
-            "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx",
+            "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "PreparationText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx",
             "ReferenceUiText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx",
             "ZoteroUiText.sr-Cyrl.resx"
         ];

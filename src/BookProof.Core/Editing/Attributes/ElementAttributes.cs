@@ -20,7 +20,7 @@ public static class ElementAttributes
 {
     private const string NamespaceDeclaration = "xmlns";
     /// <summary>Attributes whose value lists IDs in the same document.</summary>
-    internal static readonly string[] IdListAttributes = [ "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "headers", "for" ];
+    public static readonly string[] IdListAttributes = [ "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "headers", "for" ];
 
     /// <summary>One lexical replacement in a document source.</summary>
     private sealed record SourceEdit( int Start, int Length, string Text );

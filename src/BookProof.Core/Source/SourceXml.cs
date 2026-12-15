@@ -28,13 +28,13 @@ public sealed record SourceElement( int Start,
 
     public string? Id => Attribute( MarkupAttributes.Id, "" );
 
-    internal int AttributeCount => Attributes.Length;
+    public int AttributeCount => Attributes.Length;
 
-    internal string? Types => Attribute( MarkupAttributes.Type, XmlNamespaces.Epub );
+    public string? Types => Attribute( MarkupAttributes.Type, XmlNamespaces.Epub );
 
-    internal string? Role => Attribute( MarkupAttributes.Role, "" );
+    public string? Role => Attribute( MarkupAttributes.Role, "" );
 
-    internal bool IsPageMarker => InBody && Namespace == XmlNamespaces.Xhtml && PageSemantics.IsMarker( Types, Role );
+    public bool IsPageMarker => InBody && Namespace == XmlNamespaces.Xhtml && PageSemantics.IsMarker( Types, Role );
 
     public bool IsNote => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsNote( Types, Role );
 
@@ -42,7 +42,7 @@ public sealed record SourceElement( int Start,
 
     public bool IsNoteBacklink => InBody && Namespace == XmlNamespaces.Xhtml && NoteSemantics.IsBacklink( Types, Role );
 
-    internal bool IsSemanticReference => IsPageMarker || IsNoteReference || IsNoteBacklink;
+    public bool IsSemanticReference => IsPageMarker || IsNoteReference || IsNoteBacklink;
 
     public string? Attribute( string local, string ns ) => Attributes.FirstOrDefault( attribute => attribute.Local == local && attribute.Namespace == ns )?.Value;
 }

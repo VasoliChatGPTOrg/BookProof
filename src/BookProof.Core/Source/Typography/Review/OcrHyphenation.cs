@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Core;
 /// A word that a line-end hyphen split in one author text: the letters before the hyphen, the lowercase word after the line
 /// end, and the cut between them (the hyphen with the line end and the spaces around it) as text positions.
 /// </summary>
-internal sealed record OcrLineWrap( string Prefix, string Suffix, int Start, int Length, bool CompoundPrefix );
+public sealed record OcrLineWrap( string Prefix, string Suffix, int Start, int Length, bool CompoundPrefix );
 
 /// <summary>Proposes OCR line joins separately from discretionary soft-hyphen removal.</summary>
 public static partial class OcrHyphenation
@@ -46,7 +46,7 @@ public static partial class OcrHyphenation
     /// The words a line-end hyphen split in one author text: two or more letters, a hyphen, a line end, then a lowercase word.
     /// A prefix that usually keeps its hyphen in a compound is marked, not left out.
     /// </summary>
-    internal static IEnumerable<OcrLineWrap> LineWraps( string text )
+    public static IEnumerable<OcrLineWrap> LineWraps( string text )
     {
         foreach ( Match match in LineWrap().Matches( text ) )
         {

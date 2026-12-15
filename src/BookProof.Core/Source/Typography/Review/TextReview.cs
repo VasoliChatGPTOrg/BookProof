@@ -7,10 +7,10 @@ namespace Vipl.BookProof.Core;
 /// places it leaves as written and why. Changes are written into the source of the characters they replace, so markup, attributes,
 /// comments and every byte outside a changed piece of text stay as they are.
 /// </summary>
-internal sealed class TextReview( string source )
+public sealed class TextReview( string source )
 {
     /// <summary>Changes and unchanged places one preview may list before it asks for a smaller range.</summary>
-    internal const int MaximumEntries = 250_000;
+    public const int MaximumEntries = 250_000;
 
     private readonly List<SourceCleanupChange> _changes = [];
     private readonly List<SourceCleanupChange> _unchanged = [];

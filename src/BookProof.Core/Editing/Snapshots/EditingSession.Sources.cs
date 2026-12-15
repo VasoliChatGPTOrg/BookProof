@@ -3,7 +3,7 @@ namespace Vipl.BookProof.Core;
 public sealed partial class EditingSession
 {
     /// <summary>Captures content source and current Revision drafts on their owner thread before a worker reads them.</summary>
-    internal ImmutableDictionary<string, string> CaptureRevisionSources()
+    public ImmutableDictionary<string, string> CaptureRevisionSources()
     {
         var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var sources = book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal );

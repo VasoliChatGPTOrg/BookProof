@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
 
     /// <summary>How a reviewed preparation's accepted changes are written: it keeps no rules of its own.</summary>
     private static RuleEditorOutcome PreparationOutcome<TOptions, TFinding>( EditingSession session, PreparationSelection<TOptions, TFinding> choice, string appliedStatus ) =>
-        new( null, ct => session.ApplyPreparationAsync( choice.Preview, choice.Accepted, ct ), choice.Accepted.Count, appliedStatus );
+        new( null, ct => choice.Preview.ApplyAsync( session, choice.Accepted, ct ), choice.Accepted.Count, appliedStatus );
 
     /// <summary>
     /// The normalization the print profile's output settings name, so the review starts where the print would: its

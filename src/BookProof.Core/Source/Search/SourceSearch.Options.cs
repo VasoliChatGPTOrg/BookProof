@@ -63,7 +63,7 @@ public static partial class SourceSearch
     }
 
     /// <summary>Whether the range neither starts nor ends inside a word; transform rules share this definition of a word.</summary>
-    internal static bool WholeWord( string source, int offset, int length )
+    public static bool WholeWord( string source, int offset, int length )
     {
         var before = offset - 1;
         if ( SourceText.SplitsSurrogate( source, before ) )

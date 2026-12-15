@@ -56,20 +56,4 @@ internal sealed partial class CoreSuite
             .Select( entry => entry.Key + "=" + Convert.ToBase64String( entry.Value.AsSpan() ) );
         return [ ValidationReportExport.ToText( report ), ValidationReportExport.ToHtml( report ), ValidationReportExport.ToJson( report ), .. resources ];
     }
-
-    /// <summary>Runs work with a regional format while the interface language stays fixed, then restores both.</summary>
-    private static async Task<T> UnderCulture<T>( CultureInfo culture, Func<Task<T>> work )
-    {
-        var ( format, language ) = ( CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture );
-        CultureInfo.CurrentCulture = culture;
-        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
-        try
-        {
-            return await work();
-        }
-        finally
-        {
-            ( CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture ) = ( format, language );
-        }
-    }
 }

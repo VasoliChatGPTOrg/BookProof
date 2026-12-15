@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preparation;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Automation.Tests;

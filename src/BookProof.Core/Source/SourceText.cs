@@ -39,7 +39,7 @@ public static class SourceText
         return updated;
     }
 
-    internal static string Splice( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
+    public static string Splice( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
         cancellationToken.ThrowIfCancellationRequested();
         var result = new StringBuilder( source.Length );
@@ -61,7 +61,7 @@ public static class SourceText
             XmlResolver = null
         } );
 
-    internal static int[] LineStarts( string source, CancellationToken ct = default )
+    public static int[] LineStarts( string source, CancellationToken ct = default )
     {
         List<int> lines = [ 0 ];
         for ( var index = 0; index < source.Length; index ++ )
