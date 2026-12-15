@@ -25,6 +25,174 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-15 — Handoff: modularization stopped at the owner's request (#649, #677, epic #643)
+
+The owner asked for a full stop and a complete handoff. Nothing is running. This section says what is done, what
+is in flight, what is left and how it is planned. The per-step evidence is in the next section.
+
+### State of the branches
+
+- **main** holds every verified step up to the review, findings, find and scan panels (`dbc68f57`), the record of
+  its checks (`ae61ade7`) and this handoff.
+- **`claude/wizardly-darwin-2rw82a`** (progress branch) holds main plus one unverified commit: batch 7, the print
+  model out of Core. That commit is the second parent of the branch tip and its parent is the main commit with this
+  handoff:
+
+  ```bash
+  git fetch origin claude/wizardly-darwin-2rw82a
+  git log -1 --format=%H FETCH_HEAD^2
+  ```
+
+  `git merge --ff-only <that commit>` applies it while main has not moved; otherwise cherry-pick it.
+- The PeachPDF submodule pointer is `3b3c0713` and was not changed.
+
+### What is done (owner direction of 2026-12-15: a module owns its whole domain)
+
+| Step | Commit | Moved |
+|---|---|---|
+| Formatting catalog, domain and dialogs | `88aee4c3` … `916f4619` (#677) | style library, promotion, catalog maintenance, book design, paragraph workflows and dialogs from Core and the App to `BookProof.Formatting` |
+| Shared UI package | `c686cea3`, `60645fc7` | dialog base, shared controls, icons and fonts to `BookProof.UI` |
+| Citation engine and dialogs | `a92865fc`, `c2e55990` (#659) | Core/References and the reference and Zotero dialogs to `BookProof.References` and `BookProof.Zotero` |
+| Source completion and folding | `7923b3a8` (#644) | to `BookProof.SourceEditing` |
+| Transform, proofing and typography dialogs | `2e66d56c` | to Automation, Proofing and Formatting |
+| Preparation domain | `519f80c3` | Core/Preparation (7.1k lines) to the headless `BookProof.Preparation` |
+| Publication, rich content, reading and source dialogs | `2d8fa3a9` | to EpubStructure, RichContent, Reading and SourceEditing |
+| Document views, PDF display, source editor | `ef4e3bab` | to DocumentSurfaces, PdfEvidence and SourceEditing |
+| Review, findings, find and scan panels | `dbc68f57` | to Review, Findings, Navigation, PdfEvidence, Proofing and Reading |
+| Print model (batch 7, **not on main**) | progress branch | Core/Print to the headless `BookProof.PrintModel` |
+
+Every module that received interface code owns its localization catalog, its layout file and the tests that moved
+with its classes. Twenty package catalogs exist on main beside the host's `UiText` and Core's `ErrorText`.
+
+### Measured distribution (nonblank `.cs` and `.axaml` lines)
+
+| | main (`dbc68f57`) | with batch 7 |
+|---|---|---|
+| Source total | 124.7k | 124.7k |
+| App | 36.6k (29.4 %) | 36.6k |
+| Core | 36.1k (29.0 %) | 29.3k |
+| App + Core | 72.8k (**58.4 %**) | 65.9k (**52.9 %**) |
+
+The share was 72.0 % before the Preparation move (`519f80c3`). The largest modules are References 10.1k, Preparation
+7.1k, PrintModel 6.9k (batch 7), Formatting 4.8k, Print 4.6k, DocumentSurfaces 3.9k and SourceEditing 2.6k; no
+module dominates. The tests lag: the application's suite holds 38.7k and Core's 13.4k of 82.1k lines (63.5 %).
+
+### Batch 7 in flight: the print model to `BookProof.PrintModel`
+
+The entry "Print model to its own headless package" below and the inventory section "Print model move (#649)"
+describe the step; both are in the batch 7 commit, not on main. The notes entry still has the placeholders
+`SHA_B7`, `CHECKS_B7` and `DIST_B7`.
+
+- *Done and checked before the stop.* Release builds with 0 errors of PrintModel, Preparation, Print, Ribbon,
+  Workspaces.Print, the App, SingleView and the test projects PrintModel.Tests, Print.Tests, Print.Contracts,
+  Core.Tests, Preparation.Tests, Formatting.Tests, References.Tests, Ribbon.Tests, Workspaces.Print.Tests,
+  App.Tests, SingleView.Tests and BookProof.Tests. Package tests: PrintModel 50 passed (all 50 moved checks),
+  Preparation 87, Print 114, Ribbon 70, Workspaces.Print passed. InspectCode at HINT with zero findings: PrintModel
+  source and tests, Preparation source and tests, Print source, Ribbon and Workspaces.Print source and tests, Core
+  source. The clone gate passes (2 blocks in `src`, 341 in `tests`, allowlist unchanged);
+  `tests.ci.test_module_build` passes (53). The Serbian Cyrillic catalogs and the module workflow matrix are
+  regenerated.
+- *Edited after those checks and not compiled or inspected again.* `ErrorText.Lookup( catalog, key, culture )` in
+  Core and `PrintModelText.Lookup` calling it (the clone gate asked for one owner); one redundant `using` removed
+  from `tests/BookProof.Print.Tests/CoreSuite.cs`; two dependency expectations in `tests/ci/test_module_build.py`.
+- *Not run.* Core.Tests and its InspectCode; the Formatting and References module checks; the format check and
+  the full `tests/ci` run after the last edits (the run before them had exactly the two failures that are fixed);
+  the full verification in a clean worktree (solution build, GUI suite, single view, Core Serbian, Zotero edition).
+- *To finish.* Build, run those checks, fill the three placeholders (distribution: App 36.6k and Core 29.3k hold
+  52.9 % of 124.7k), commit with the message of the batch 7 commit, push to main, update the progress branch.
+- *Decision to confirm.* The ribbon renderer names PrintModel because the validation ribbon places the print
+  preflight control with `PrintRibbonPlacement`. The alternative is to move the two placement types to
+  `BookProof.Ribbon.Contracts` and let PrintModel reference the contracts.
+
+### What is left, in the planned order
+
+Priority stays the owner's: redistribute what exists before writing anything new; consider every module for every
+block and prefer the specialized module over a core one; keep any module from becoming dominant; report the
+distribution after every step.
+
+1. **Batch 7**, as above.
+2. **Batch 8, print interface (about 2.4k lines).** `App/Print` (6 files), `App/Shell/Panels/Print` (5 files),
+   `Localization/PrintSettingText`, `Dialogs/Output/PrintPreflightDialog`, `Commands/Print/PrintRibbonCommands` and
+   119 `UiText` keys to a new session module that both hosts always reference (working name
+   `BookProof.PrintSetup`). It cannot be `BookProof.Workspaces.Print`, because a workspace module is optional, nor
+   `BookProof.Print`, which single-view heads do not carry. Seams: `PrintPreviewOptions` comes from
+   `Configuration/StudioOptions.cs`; `PaperFavorites` uses the host's `PreferenceStore`; `ShortcutConvention`
+   belongs in the UI package.
+3. **Shell panels (about 2.5k lines).** `App/Workspace` (docking, 1.0k), `App/Shell/Panels` (inspector, status,
+   navigation and ribbon panels), `App/Status` to `BookProof.Shell`; `App/Shell/Ribbon` (0.5k) to
+   `BookProof.Ribbon`.
+4. **Remaining dialogs (2.4k lines).** `Dialogs/Preparation` (0.4k) to Automation; `Layouts`, `Services`,
+   `Formatting`, `Drafts`, `History`, `Recovery` to their owners or the shell.
+5. **Studio window partials (`App/Studio`, 23.4k lines, about eight steps).** By folder: Editing 4.4k, Documents
+   3.9k, Shell 3.3k, Navigation 2.5k, Ribbon 2.3k, Review 1.7k, Print 1.2k, Structure 1.1k, Files 1.0k, Pdf 1.0k,
+   Automation 0.5k, References 0.3k, Ink 0.2k. Each partial's behavior moves to a session or participant class of
+   the owning module that takes explicit contracts; the window keeps thin wiring. This is the riskiest part and
+   the one where the estimate is least certain. Composition, startup and the window itself stay in the host.
+6. **Core domains (about 20k lines, four or five steps).** `Core/Source` 8.0k (Structure 3.4k, Typography 1.9k,
+   Formatting 0.8k) to SourceEditing, Formatting and EpubStructure where they are not the document model;
+   `Core/Editing` 7.1k (Optimization 1.1k, Contents 1.0k, DirectFormatting 0.6k, Images 0.4k, Metadata 0.3k) to
+   EpubStructure, Formatting and RichContent, with transactions, history, state and snapshots staying in the
+   kernel; `Core/Review` 5.2k (Inspection 1.2k and Accessibility to Findings, Proofing 0.9k to Proofing,
+   Classification and Persistence to Review or the kernel); the 1.4k left in `Core/References`.
+7. **Tests.** A shared view-test harness, so that a package suite can construct a view without the studio window;
+   then the window-free GUI checks (owed lists are in each step's entry) and the Core checks move with their
+   classes. Only checks that need all modules stay in the integrated suites.
+8. **Closing work.** The integrated run after modularization; the 46 InspectCode findings of the App; the
+   timing-sensitive GUI checks; the documents; the owner's confirmation of the decisions listed below.
+
+The expected end state is a host of about 10k lines and a Core kernel of about 12k (Books, Markup, Workspace,
+Rendering, Infrastructure, the document model), that is 18 to 20 % of the source. That is about 20 steps and 40 to
+45k lines; a step took 1.5 to 2.5 hours here, most of it verification, so 35 to 45 hours of runner time.
+
+### How a step is done and verified
+
+1. Map the block: who uses each class, which `UiText` or `ErrorText` keys only it uses, which tests assert it.
+2. Move the files with their namespace, add the module reference, move the keys with
+   `python3 scripts/move_catalog_keys.py [--source <catalog>] <target catalog> <namespace> <keys…>`, regenerate the
+   Cyrillic catalogs with `dotnet run --project tools/BookProof.Catalogs -c Release`, state the dependency in
+   `build/modules.json` and run `python3 scripts/module_matrix.py workflow --write`.
+3. Move the tests with their classes and keep their assertions; record every change of test mechanics in the
+   commit message with the issue it traces to.
+4. Check the changed module and its dependents: Debug build, InspectCode at HINT on source and tests, Release
+   build, package tests. Run `python3 scripts/format_code.py`, `python3 scripts/check_clones.py` and
+   `python3 -m unittest discover -s tests/ci`.
+5. Before pushing, verify the commit in a clean worktree: Release build of `BookProof.slnx`, the single-view tests,
+   the GUI suite in four shards (`BOOKPROOF_TEST_SHARD=index/4`), the Core Serbian check and the Zotero edition.
+   A GUI failure counts as timing only when the same binaries pass the check alone three times.
+6. Push to main, record the commit, the checks and the distribution here, update the progress branch.
+
+A source folder holds at most twelve `.cs` files; style classes go through `StudioClasses`; a module suite may
+reference only the declared dependencies of its module, so an assertion that spans two modules is either split
+with both halves kept or placed in a contract project of `build/modules.json`.
+
+### Decisions taken without the owner (to confirm)
+
+- The language dialogs live in SourceEditing; `SourceContextMenu` stays in the host.
+- Preparation is a headless package of its own, not part of Automation (open question 7 of the inventory).
+- `StylePresentation` and `FontCatalog` live in DocumentSurfaces; Formatting references DocumentSurfaces.
+- The PdfEvidence assembly is built for every platform.
+- Proofing references Findings; the change search label is built by Review and passed to Navigation; the
+  correction panel belongs to Review; `DocumentPlaceSearch` stays in the host as composition.
+- The print model is a package of its own and stays on single-view heads (open question 6); Ribbon references it.
+- The wording of the geometry rule in AGENTS.md (module dialogs state their geometry in their own layout file).
+
+### Known timing-sensitive GUI checks (fail only under the four-shard load, pass alone)
+
+- "Automation discards a pending partial Apply when another view replaces the plan": the worker can finish before
+  the test replaces the plan. A race of the test.
+- "The status bar reports a running operation and its Cancel stops it…": `UI task did not complete`.
+- "Reading columns follow the pane width…": see the entry of 2026-12-14 below.
+
+### Issues
+
+- #649 and #677 keep `runner: opus`; `active` is removed with this stop. #644, #646 and #659 belong to
+  VasoliChatGPT and were not touched. This runner closes no issue.
+- This account's pushes start no workflow. An integrated run has to be dispatched by another account
+  (`run_integration`); the closures listed in `docs/RUNNER-HANDOFF.md` (#585, #595, #596, #598, #626, TD-81, TD-83,
+  TD-85, TD-86) wait for it, and so does the CI evidence of #573, #621, #521 and #595.
+- 114 issues are open: 72 `design`, 12 `technical-debt`, 7 with `runner: opus`. The owner's stop condition for the
+  loop is zero open issues, so the design backlog follows the modularization.
+
 ## 2026-12-14 — Taking over the modularization work (#646)
 
 - **Owner instruction.** This runner continues the command migration that VasoliChatGPT left at f596b700. Verification
