@@ -387,8 +387,12 @@
       "id": "BookProof.Module.SourceEditing",
       "version": "1.0.0",
       "project": "src/BookProof.SourceEditing/BookProof.SourceEditing.csproj",
-      "assets": ["lib/net11.0/BookProof.SourceEditing.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.SourceEditing.dll",
+        "lib/net11.0/sr-Latn/BookProof.SourceEditing.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.SourceEditing.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

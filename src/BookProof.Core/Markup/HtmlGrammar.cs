@@ -131,10 +131,10 @@ public static class HtmlGrammar
     internal const string LocalLinks = HtmlTags.Anchor + "[" + MarkupAttributes.Href + "]";
     internal const string StandaloneAssets = HtmlTags.Link + "[" + MarkupAttributes.Href + "]," + HtmlTags.Image + "[" + MarkupAttributes.Src + "]";
 
-    internal static bool IsExecutableElement( string tag ) => tag is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed;
+    public static bool IsExecutableElement( string tag ) => tag is HtmlTags.Script or HtmlTags.Iframe or HtmlTags.Object or HtmlTags.Embed;
 
     /// <summary>Inline event handlers such as onclick run script, so profiles report them and completion never offers them.</summary>
-    internal static bool IsEventHandlerAttribute( string name ) => name.StartsWith( EventHandlerPrefix, StringComparison.OrdinalIgnoreCase );
+    public static bool IsEventHandlerAttribute( string name ) => name.StartsWith( EventHandlerPrefix, StringComparison.OrdinalIgnoreCase );
 
     public static bool CanCompleteChild( string? parent, string tag ) => parent switch
     {

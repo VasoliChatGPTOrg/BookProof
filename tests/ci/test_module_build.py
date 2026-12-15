@@ -418,7 +418,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
-        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor')
+        # #644 with the owner direction of 2026-12-15 (a module owns its localization): the package owns the captions of
+        # source completion and folding, so it builds its catalog accessors with the generator package.
+        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True)
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.

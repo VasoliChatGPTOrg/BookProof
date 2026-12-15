@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text.RegularExpressions;
-using static Vipl.BookProof.Core.SourceCompletion;
+using static Vipl.BookProof.SourceEditing.SourceCompletion;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>
 /// Completion inside the XML vocabularies of an EPUB other than XHTML: the package document, the NCX, SVG and MathML,
@@ -41,7 +41,7 @@ internal static partial class VocabularyCompletion
             names = names.Concat( Qualified( foreign.Namespace, foreign.Elements.Keys, namespaces ) );
         }
 
-        return Result( tag.NameStart, tag.NameEnd, ErrorText.CompletionElementName, prefix, names, ErrorText.CompletionVocabularyElementHelp );
+        return Result( tag.NameStart, tag.NameEnd, SourceEditingText.CompletionElementName, prefix, names, SourceEditingText.CompletionVocabularyElementHelp );
     }
 
     /// <summary>The attribute names of the tag's element, or the values of the attribute whose quotes hold the caret.</summary>
@@ -55,17 +55,17 @@ internal static partial class VocabularyCompletion
             var names = rules
                 .Select( rule => rule.Name )
                 .Where( name => !existing.Contains( name ) );
-            return Result( word, wordEnd, ErrorText.CompletionAttributeName, source[ word .. caret ], names, ErrorText.CompletionVocabularyAttributeHelp );
+            return Result( word, wordEnd, SourceEditingText.CompletionAttributeName, source[ word .. caret ], names, SourceEditingText.CompletionVocabularyAttributeHelp );
         }
 
         if ( rules.FirstOrDefault( rule => rule.Name == quoted.Attribute ) is not { } attribute )
             return null;
         var ( values, detail ) = attribute.Source switch
         {
-            XmlValueSource.ManifestIds => ( ManifestIds( source ), ErrorText.CompletionIdHelp ),
-            XmlValueSource.Resources => ( catalog.Paths.Where( target => target != path ).Select( target => SourceNavigation.Relative( path, target ) ), ErrorText.CompletionPathHelp ),
-            XmlValueSource.ResourceTargets => ( PathValues( catalog, path, true, [] ), ErrorText.CompletionPathHelp ),
-            _ => ( attribute.Values, ErrorText.CompletionVocabularyValueHelp )
+            XmlValueSource.ManifestIds => ( ManifestIds( source ), SourceEditingText.CompletionIdHelp ),
+            XmlValueSource.Resources => ( catalog.Paths.Where( target => target != path ).Select( target => SourceNavigation.Relative( path, target ) ), SourceEditingText.CompletionPathHelp ),
+            XmlValueSource.ResourceTargets => ( PathValues( catalog, path, true, [] ), SourceEditingText.CompletionPathHelp ),
+            _ => ( attribute.Values, SourceEditingText.CompletionVocabularyValueHelp )
         };
         return SuggestValue( source, caret, quoted, attribute.TokenList, values, detail );
     }
@@ -75,12 +75,12 @@ internal static partial class VocabularyCompletion
         attribute.Contains( ':' ) && LocalName( attribute ) == TypeAttribute && Namespace( attribute, namespaces ) == XmlNamespaces.Epub;
 
     internal static SourceCompletionResult SuggestEpubType( string source, int caret, QuotedValue quoted ) =>
-        SuggestValue( source, caret, quoted, true, NavigationVocabulary.StructuralSemantics, ErrorText.CompletionVocabularyValueHelp );
+        SuggestValue( source, caret, quoted, true, NavigationVocabulary.StructuralSemantics, SourceEditingText.CompletionVocabularyValueHelp );
 
     private static SourceCompletionResult SuggestValue( string source, int caret, QuotedValue quoted, bool tokenList, IEnumerable<string> values, string detail )
     {
         var ( start, end ) = ValueRange( source, caret, quoted, tokenList );
-        return Result( start, end, ErrorText.Format( ErrorText.CompletionAttributeValue, quoted.Attribute ), source[ start .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
+        return Result( start, end, ErrorText.Format( SourceEditingText.CompletionAttributeValue, quoted.Attribute ), source[ start .. caret ], values.Select( XmlSyntax.EscapeAttribute ), detail );
     }
 
     /// <summary>The IDs of the manifest items in the package source as it is being edited.</summary>

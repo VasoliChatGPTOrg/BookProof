@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>
 /// Local completion inside CSS: a stylesheet, a <c>style</c> element or a <c>style</c> attribute. It offers property
@@ -45,15 +45,15 @@ internal static partial class CssCompletion
         if ( position.Quote != '\0' )
             return null;
         if ( position.FunctionStart >= 0 && source.AsSpan( position.FunctionStart ).StartsWith( VariableFunction, StringComparison.OrdinalIgnoreCase ) )
-            return SourceCompletion.Result( word, wordEnd, ErrorText.CompletionCssVariable, prefix, CustomProperties( catalog, source ), ErrorText.CompletionCssVariableHelp );
+            return SourceCompletion.Result( word, wordEnd, SourceEditingText.CompletionCssVariable, prefix, CustomProperties( catalog, source ), SourceEditingText.CompletionCssVariableHelp );
         if ( !position.Declarations )
             return SuggestSelector( catalog, source, word, wordEnd, prefix );
         var colon = source.IndexOf( ':', position.StatementStart, caret - position.StatementStart );
         if ( colon < 0 )
-            return SourceCompletion.Result( word, wordEnd, ErrorText.CompletionCssProperty, prefix, CssVocabulary.Properties.Concat( CustomProperties( catalog, source ) ), ErrorText.CompletionCssPropertyHelp );
+            return SourceCompletion.Result( word, wordEnd, SourceEditingText.CompletionCssProperty, prefix, CssVocabulary.Properties.Concat( CustomProperties( catalog, source ) ), SourceEditingText.CompletionCssPropertyHelp );
         var property = source[ position.StatementStart .. colon ].Trim().ToLowerInvariant();
         return CssVocabulary.Keywords( property ) is { Length: > 0 } keywords
-            ? SourceCompletion.Result( word, wordEnd, ErrorText.Format( ErrorText.CompletionAttributeValue, property ), prefix, keywords.Concat( CssVocabulary.GlobalKeywords ), ErrorText.CompletionCssValueHelp )
+            ? SourceCompletion.Result( word, wordEnd, ErrorText.Format( SourceEditingText.CompletionAttributeValue, property ), prefix, keywords.Concat( CssVocabulary.GlobalKeywords ), SourceEditingText.CompletionCssValueHelp )
             : null;
     }
 
@@ -161,11 +161,11 @@ internal static partial class CssCompletion
         var lead = word > 0 ? source[ word - 1 ] : '\0';
         return lead switch
         {
-            '@' => SourceCompletion.Result( word - 1, wordEnd, ErrorText.CompletionCssAtRule, "@" + prefix, CssVocabulary.AtRules, ErrorText.CompletionCssAtRuleHelp ),
-            '.' => SourceCompletion.Result( word, wordEnd, ErrorText.CompletionCssSelector, prefix, catalog.Classes, ErrorText.CompletionClassHelp ),
-            '#' => SourceCompletion.Result( word, wordEnd, ErrorText.CompletionCssSelector, prefix, catalog.Targets.Select( target => target.Id ), ErrorText.CompletionCssIdHelp ),
+            '@' => SourceCompletion.Result( word - 1, wordEnd, SourceEditingText.CompletionCssAtRule, "@" + prefix, CssVocabulary.AtRules, SourceEditingText.CompletionCssAtRuleHelp ),
+            '.' => SourceCompletion.Result( word, wordEnd, SourceEditingText.CompletionCssSelector, prefix, catalog.Classes, SourceEditingText.CompletionClassHelp ),
+            '#' => SourceCompletion.Result( word, wordEnd, SourceEditingText.CompletionCssSelector, prefix, catalog.Targets.Select( target => target.Id ), SourceEditingText.CompletionCssIdHelp ),
             ':' => null,
-            _ => SourceCompletion.Result( word, wordEnd, ErrorText.CompletionCssSelector, prefix, catalog.Elements, ErrorText.CompletionCssElementHelp )
+            _ => SourceCompletion.Result( word, wordEnd, SourceEditingText.CompletionCssSelector, prefix, catalog.Elements, SourceEditingText.CompletionCssElementHelp )
         };
     }
 
@@ -187,7 +187,7 @@ internal static partial class CssCompletion
         var targets = catalog.Paths
             .Where( target => target != path )
             .Select( target => SourceNavigation.Relative( path, target ) );
-        return SourceCompletion.Result( start, end, ErrorText.CompletionCssResource, source[ start .. caret ], targets, ErrorText.CompletionPathHelp );
+        return SourceCompletion.Result( start, end, SourceEditingText.CompletionCssResource, source[ start .. caret ], targets, SourceEditingText.CompletionPathHelp );
     }
 
     /// <summary>Custom properties declared in the book's stylesheets or in the text being edited.</summary>

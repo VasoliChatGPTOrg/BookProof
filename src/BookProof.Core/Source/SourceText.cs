@@ -7,7 +7,7 @@ public static class SourceText
 {
     private const int CancellationPollMask = 4095;
 
-    internal static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
+    public static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
         && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
 
     internal static int LineEnd( string source, int[] starts, int index )

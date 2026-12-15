@@ -91,7 +91,7 @@ public static partial class SourceFormatting
     /// <summary>Returns the offset after the closing marker, or the closing length minus one when it is missing.</summary>
     private static int MarkerEnd( string source, int start, string opening, string closing ) => source.IndexOf( closing, start + opening.Length, StringComparison.Ordinal ) + closing.Length;
 
-    internal static int TagEnd( string source, int start )
+    public static int TagEnd( string source, int start )
     {
         if ( source.AsSpan( start ).StartsWith( XmlSyntax.CommentStart ) )
             return MarkerEnd( source, start, XmlSyntax.CommentStart, XmlSyntax.CommentEnd );

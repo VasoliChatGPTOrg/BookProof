@@ -1019,60 +1019,12 @@ internal sealed partial class CoreSuite
                 Canceled( () => SourceLanguage.Describe( source, 0, 0, ct: new CancellationToken( true ) ) );
                 return Task.CompletedTask;
             } );
-        // Issue #173 (CODE-02): the source editor folds and matches tags; this protects multiline XML folds and paired
-        // names through quotes, namespaces, comments and CRLF.
-        await Test( "Source layout maps multiline XML folds and exact paired names through quotes namespaces comments and CRLF",
-            () =>
-            {
-                const string text = "<r xmlns:q='urn:q'>\r\n<q:p a='>'>\n<!-- <fake/> -->text<![CDATA[<fake>]]></q:p>\r<x/>\n</r>";
-                var result = SourceLayout.Analyze( text );
-                Check( result.Folds.Count == 2 && result.Pairs.Count == 2 && !result.Truncated );
-                var start = text.IndexOf( "<q:p", StringComparison.Ordinal ) + 1;
-                var close = text.IndexOf( "</q:p>", StringComparison.Ordinal ) + 2;
-                Check( result.MatchAt( start ) == new SourceSpan( close, 3 ) && result.MatchAt( close ) == new SourceSpan( start, 3 ) );
-                Check( result.PairAt( text.IndexOf( "fake", StringComparison.Ordinal ) ) is null );
-                var namespacedFold = result.Folds.Single( fold => fold.Label == "q:p" );
-                Check( text.Substring( namespacedFold.Offset, namespacedFold.Length ) == "\n<!-- <fake/> -->text<![CDATA[<fake>]]>" && result.Folds.All( fold => fold.Offset >= 0 && fold.Offset + fold.Length <= text.Length ) );
-                var rejected = false;
-                try
-                {
-                    SourceLayout.Analyze( "<r>\n<p></r>" );
-                }
-                catch ( XmlException )
-                {
-                    rejected = true;
-                }
-                Check( rejected );
-                return Task.CompletedTask;
-            } );
-        // Issue #173 (CODE-02): the source editor matches brackets; this protects CSS delimiters that ignore escaped
-        // text, comments, strings and URL payloads and never pair mismatched brackets.
-        await Test( "Source layout CSS delimiters exclude escaped text comments strings and URL payloads and avoid mismatched pairs",
-            () =>
-            {
-                const string css = "/* { ignored } */\n.x {\n content:'{} [()]';\n color:rgb(1,2,3);\n &[data='('] { x:y; }\n background:url(images/a{b}[c].png);\n escaped\\{name:1;\n}";
-                var result = SourceLayout.Analyze( css, true );
-                Check( result.Pairs.Count == 5 && result.Folds.Count == 1, "CSS pairs: " + result.Pairs.Count );
-                var start = css.IndexOf( ".x {", StringComparison.Ordinal ) + 3;
-                Check( result.MatchAt( start ) == new SourceSpan( css.LastIndexOf( '}' ), 1 ) );
-                Check( result.PairAt( css.IndexOf( "{b}", StringComparison.Ordinal ) ) is null );
-                Check( result.PairAt( css.IndexOf( "{}", StringComparison.Ordinal ) ) is null );
-                Check( SourceLayout.Analyze( ".x{[)}", true ).Pairs.Count == 0 );
-                Check( SourceLayout.Analyze( ".x{ content:'unclosed {}", true ).Pairs.Count == 0 );
-                Check( SourceLayout.Analyze( ".x{ /* unclosed {}", true ).Pairs.Count == 0 );
-                var url = css.IndexOf( "url(", StringComparison.Ordinal ) + 3;
-                Check( result.MatchAt( url ) == new SourceSpan( css.IndexOf( ");", url, StringComparison.Ordinal ), 1 ) );
-                return Task.CompletedTask;
-            } );
         // Issue #173 (CODE-02): Code and Split keep resource-local folding, guide, indentation and word-wrap preferences;
-        // this protects bounded fold storage, cancellation and the preferences restored from saved and older workspaces.
-        await Test( "Source layout bounds region storage cancels work and restores resource-local editing preferences",
+        // this protects the preferences restored from saved and older workspaces. The bounds of the fold analysis that
+        // this check also covered moved with the analysis to the SourceEditing package (#644, SourceEditingSuite.Layout.cs).
+        await Test( "Workspaces restore resource-local source editing preferences",
             async () =>
             {
-                var large = "<r>" + string.Concat( Enumerable.Repeat( "<p>\ntext\n</p>", SourceLayout.MaximumRegions + 5 ) ) + "</r>";
-                var result = SourceLayout.Analyze( large );
-                Check( result is { Truncated: true, Folds.Count: SourceLayout.MaximumRegions, Pairs.Count: SourceLayout.MaximumRegions } );
-                Canceled( () => SourceLayout.Analyze( large, ct: new CancellationToken( true ) ) );
                 var book = await Sample( "revision.epub" );
                 var state = new WorkspaceState();
                 var view = state.ViewFor( BookSide.Revision, "book.xhtml" );

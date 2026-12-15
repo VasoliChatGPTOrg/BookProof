@@ -352,7 +352,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Distribution after step 8d:** App 50.6k and Core 44.0k hold 76.1 % of 124.2k source lines. References 8.8k
   (7.0 %), Formatting 4.6k (3.7 %), Print 4.6k (3.7 %). Test lines are unchanged in distribution (70.4 % in
   `App.Tests` and `Core.Tests`).
-- **Shared icons and fonts into the UI package; editor checks into the module (this commit, #649, #677).**
+- **Shared icons and fonts into the UI package; editor checks into the module (60645fc7, #649, #677).**
   `src/BookProof.App/Assets/Icons` and `Assets/Fonts` moved to `src/BookProof.UI/Assets` (history kept by `git mv`);
   `StudioControls` reads `avares://BookProof.UI/Assets`. The application and single-view projects embed the serif face
   and the font licence from the new path under the same logical names. `scripts/generate_icons.py`,
@@ -379,6 +379,46 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   in earlier runs. Single-view checks: 16 passed.
 - **Distribution after the shared graphics move:** App 50.4k and Core 44.0k hold 76.0 % of 124.2k source lines.
   `App.Tests` 38.8k and `Core.Tests` 18.6k hold 70.2 % of 81.8k test lines; Formatting.Tests 2.5k.
+- **Source completion and folding to SourceEditing (this commit, #644, owner direction of 2026-12-15).**
+  `SourceCompletion`, `CssCompletion`, `VocabularyCompletion` and `SourceLayout` left `Core/Source` for
+  `src/BookProof.SourceEditing/{Completion,Layout}` (history kept by `git mv`). Only the source editor read them. The
+  package owns the catalog `SourceEditingText` (25 entries from `ErrorText`: the completion captions and the CSS fold
+  label), with the generated accessors, both Serbian satellites in `build/modules.json` and the entries in
+  `tests/ci/test_localization.py` and the Serbian catalog check. Core made public: `XmlSyntax` delimiters,
+  `HtmlGrammar.IsEventHandlerAttribute`/`IsExecutableElement`, `CssRules.Descendants`/`UrlFunction`/`UrlFunctionName`,
+  `NavigationVocabulary.StructuralSemantics`, `SourceText.SplitsSurrogate`, `SourceFormatting.TagEnd`.
+  Tests moved with unchanged assertions to `tests/BookProof.SourceEditing.Tests`:
+  "XHTML completion uses local profile context…" (#150 CODE-03; typing places #407, 37aae05d), "CSS completion offers
+  properties…" (#408, 55acb9b3; provenance comment backfilled), "Completion offers package, NCX, SVG and MathML
+  names…" (#408, 3bc29796; provenance comment backfilled), "Source layout maps multiline XML folds…" and "Source
+  layout CSS delimiters…" (#173 CODE-02).
+  Test split: "Source layout bounds region storage cancels work and restores resource-local editing preferences"
+  (#173). Requirement unchanged. The four analysis lines run in the package as "Source layout bounds region storage
+  and cancels work"; the workspace preference assertions stay in Core as "Workspaces restore resource-local source
+  editing preferences".
+  Assertions moved: the pair-kind and CSS fold label lines of "Core captions shown on the desktop use the domain
+  catalog…" (3f7c027b) run in the package as "Source layout names pair kinds invariantly and labels a CSS fold from
+  the catalog"; the Core check keeps its other assertions.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on source
+  and tests of SourceEditing and Core. Package tests: SourceEditing 19 (13 before), Core 536. 368 CI tests passed;
+  matrix, format and clone gates clean.
+  CI test changed: `test_source_navigation_does_not_rebuild_the_edit_layout` (#646, #667) expects the generator
+  package among the dependencies of SourceEditing (`owns_catalog=True`), as the Formatting test does since #649. Its
+  isolation assertions are unchanged. Clone list: the two listed 45-token blocks of the XHTML completion check follow
+  the check to its new file; the list did not grow.
+  Full GUI suite in four local shards: 888 of 889 passed. "A superseded manual proofing check keeps the previous
+  result…" reported "did not start" under the parallel load and passed alone, as in earlier runs. Single-view checks:
+  16 passed; Core Serbian catalog checks: 3 passed.
+- **Distribution after the source completion move:** App 50.4k and Core 43.1k hold 75.3 % of 124.2k source lines.
+  References 8.8k (7.0 %) is the largest module; SourceEditing 1.2k. `App.Tests` 38.8k and `Core.Tests` 18.3k hold
+  69.9 % of 81.8k test lines.
+- **Next step found.** Link editing (`SourceLinks`, 90 lines) is read only by the application's link workflow and
+  belongs to RichContent (`LinkCommands`). Its checks in `CoreSuite.LinkEditing.cs` and `CoreSuite.CrossReferences.cs`
+  mix `SourceLinks` with Core's `LinkTargets`, and use the Core suite's private `SourceSession`, `NotesSession`,
+  `RevisionSession` and `XhtmlSource` helpers, which need a home in `tests/BookProof.TestFixtures` first.
+  The 18 reference dialogs in the application (`Dialogs/References`, `Dialogs/References/Zotero`,
+  `Dialogs/Coordinates`, 1.75k lines) read only the shared dialog base, 19 `UiText` captions and their own layout
+  classes, so they can become dialog views of References and Zotero.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.

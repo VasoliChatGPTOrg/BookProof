@@ -6,13 +6,13 @@ namespace Vipl.BookProof.Core.Markup;
 public static partial class XmlSyntax
 {
     internal const string StylesheetInstruction = "<?xml-stylesheet";
-    internal const string CommentStart = "<!--";
-    internal const string CommentEnd = "-->";
-    internal const string CDataStart = "<![CDATA[";
-    internal const string CDataEnd = "]]>";
-    internal const string ProcessingInstructionStart = "<?";
+    public const string CommentStart = "<!--";
+    public const string CommentEnd = "-->";
+    public const string CDataStart = "<![CDATA[";
+    public const string CDataEnd = "]]>";
+    public const string ProcessingInstructionStart = "<?";
     internal const string ProcessingInstructionEnd = "?>";
-    internal const string DeclarationStart = "<!";
+    public const string DeclarationStart = "<!";
     internal const string Utf8Declaration = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n";
 
     internal static string NormalizeEncoding( string source ) => XmlEncodingValue().Replace( source, "${1}utf-8" );
