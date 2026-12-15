@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.App.Dialogs.References;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -50,7 +49,7 @@ internal sealed partial class GuiSuite
             var ( unstyled, _, _ ) = OpenBibliographyBook( chooseStyle: false );
             PlaceCodeCaret( unstyled, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
             // A project without a style setting lists its cited records in the bundled default style that Add citation (#388) uses.
-            var ( unstyledPreview, closing ) = OpenTextDialog<BibliographyDialog>( unstyled, "insert-bibliography" );
+            var ( unstyledPreview, closing ) = OpenViewDialog<BibliographyDialog>( unstyled, "insert-bibliography" );
             Check( BibliographyRefusal( unstyled ) is null && DialogText( unstyledPreview, "BibliographyEntries" ).Split( Environment.NewLine ).Length == 2,
                 "The default style did not list the two cited editions: " + DialogText( unstyledPreview, "BibliographyEntries" ) );
             InvokeTextDialogButton( unstyledPreview, ControlsText.Cancel, closing );
@@ -69,7 +68,7 @@ internal sealed partial class GuiSuite
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='c2'>", 0 );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var before = buffer.Draft;
-            var ( preview, cancelling ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( preview, cancelling ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             var entries = DialogText( preview, "BibliographyEntries" ).Split( Environment.NewLine );
             Check( entries.Length == 2 && entries.All( entry => entry.StartsWith( "Kant, I. (", StringComparison.Ordinal ) ) &&
                 Find<TextBox>( preview, "BibliographyHeading" ).Text == ReferenceUiText.BibliographyDefaultHeading &&
@@ -83,7 +82,7 @@ internal sealed partial class GuiSuite
             InvokeTextDialogButton( preview, ControlsText.Cancel, cancelling );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty, "Cancelling changed the draft or the project" );
 
-            var ( stale, moving ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( stale, moving ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             code.CaretOffset = code.Text.IndexOf( "<p id='c1'>", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
             InvokeTextDialogButton( stale, ReferenceUiText.BibliographyInsert, moving );
@@ -91,7 +90,7 @@ internal sealed partial class GuiSuite
 
             code.CaretOffset = code.Text.IndexOf( "<p id='c2'>", StringComparison.Ordinal );
             Dispatcher.UIThread.RunJobs();
-            var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( dialog, inserting ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             Find<TextBox>( dialog, "BibliographyHeading" ).Text = "  Literatura  ";
             InvokeTextDialogButton( dialog, ReferenceUiText.BibliographyInsert, inserting );
             var section = buffer.Draft.IndexOf( "<section id=\"bibliography\"", StringComparison.Ordinal );
@@ -103,7 +102,7 @@ internal sealed partial class GuiSuite
                 "Inserting the bibliography changed a committed book or the citation library" );
 
             var inserted = buffer.Draft;
-            var ( again, repeating ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( again, repeating ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             InvokeTextDialogButton( again, ReferenceUiText.BibliographyInsert, repeating );
             Check( buffer.Draft == inserted && studio.GlobalStatus.Text!.Contains( ReferenceUiText.BibliographyAlreadyInDocument, StringComparison.Ordinal ),
                 "A second bibliography was inserted in the document: " + studio.GlobalStatus.Text );
@@ -113,8 +112,8 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             var otherText = other.Draft;
             var repeated = studio.ExecuteAsync( "insert-bibliography" );
-            WaitForUi( () => repeated.IsCompleted || studio.OwnedWindows.OfType<BibliographyDialog>().Any() );
-            if ( studio.OwnedWindows.OfType<BibliographyDialog>().SingleOrDefault() is { } duplicate )
+            WaitForUi( () => repeated.IsCompleted || ViewWindows<BibliographyDialog>( studio ).Any() );
+            if ( ViewWindows<BibliographyDialog>( studio ).SingleOrDefault() is { } duplicate )
             {
                 InvokeTextDialogButton( duplicate, ControlsText.Cancel, repeated );
             }
@@ -150,7 +149,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "view-design" );
             SelectDesignText( studio, "c2", 0, 0 );
             var view = studio.State.ViewFor( BookSide.Revision, "book.xhtml" );
-            var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+            var ( dialog, inserting ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
             // A viewport reading can arrive while the dialog has focus. It must not replace the retained caret.
             Check( view.Selection?.Active.ElementId == "c2", "The dialog did not retain the Design caret" );
             view.Position = new( BookSide.Revision, "book.xhtml", "c1" );
@@ -184,7 +183,7 @@ internal sealed partial class GuiSuite
         var target = session.Open( BookSide.Revision, "second.xhtml" );
         var before = target.Draft;
 
-        var ( dialog, inserting ) = OpenTextDialog<BibliographyDialog>( studio, "insert-bibliography" );
+        var ( dialog, inserting ) = OpenViewDialog<BibliographyDialog>( studio, "insert-bibliography" );
         var entries = DialogText( dialog, "BibliographyEntries" );
         InvokeTextDialogButton( dialog, ReferenceUiText.BibliographyInsert, inserting );
         Check( entries.Contains( "1790", StringComparison.Ordinal ) && !entries.Contains( "1793", StringComparison.Ordinal ),

@@ -1,5 +1,4 @@
-using Vipl.BookProof.App.Dialogs.References;
-
+using Vipl.BookProof.App.Dialogs;
 namespace Vipl.BookProof.App.References;
 
 internal interface IZoteroDialogs
@@ -16,19 +15,16 @@ internal sealed class ZoteroDialogs( ReferenceProviders providers ) : IZoteroDia
 {
     public async Task<bool?> DesktopAsync( Window owner )
     {
-        using var dialog = new ZoteroConnectionDialog( providers.Desktop.Connected, providers.Desktop.CheckAsync );
-        return await dialog.ShowDialog<bool?>( owner );
+        return await DialogViewWindow.ShowAsync<bool?>( owner, new ZoteroConnectionDialog( UiText.ZoteroConnectionTitle, providers.Desktop.Connected, providers.Desktop.CheckAsync ) );
     }
 
     public async Task<bool> WebAsync( Window owner, CredentialStoreAvailability storage )
     {
-        using var dialog = new ZoteroWebConnectionDialog( storage, providers.Web.KeyRemembered, providers.Web.ConnectAsync );
-        return await dialog.ShowDialog<bool?>( owner ) == true;
+        return await DialogViewWindow.ShowAsync<bool?>( owner, new ZoteroWebConnectionDialog( UiText.ZoteroWebConnectionTitle, storage, providers.Web.KeyRemembered, providers.Web.ConnectAsync ) ) == true;
     }
 
     public async Task<BibliographicItem[]?> BrowseAsync( Window owner, ImmutableArray<ReferenceSourceLibrary> libraries, CitationLibrary project )
     {
-        using var dialog = new ZoteroLibraryDialog( libraries, project.Items.Select( item => item.Key ).ToHashSet() );
-        return await dialog.ShowDialog<BibliographicItem[]?>( owner );
+        return await DialogViewWindow.ShowAsync<BibliographicItem[]?>( owner, new ZoteroLibraryDialog( UiText.RibbonZoteroLibrary, libraries, project.Items.Select( item => item.Key ).ToHashSet() ) );
     }
 }

@@ -463,7 +463,7 @@ internal sealed partial class GuiSuite
         var title = PrintRibbonCommands.Create().Single( command => command.Id == "print-index" ).Title;
         Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, label, UiText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
                && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked == true )
-               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( UiText.TwoPartDetail, title, UiText.CommandStateOn ) ),
+               && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( ControlsText.TwoPartDetail, title, UiText.CommandStateOn ) ),
             "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
         Check( panel.UndoChange() && panel.Profile.Values.IsEmpty && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked != true ),
             "Undo did not take back the printed index" );
@@ -607,7 +607,7 @@ internal sealed partial class GuiSuite
         string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );
         string Title( string id ) => PrintRibbonCommands.Create().Single( command => command.Id == id ).Title;
         string NotApplied( int issue ) => UiText.Format( UiText.PrintSettingStateNotApplied, issue );
-        string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( UiText.TwoPartDetail, text, part ) );
+        string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( ControlsText.TwoPartDetail, text, part ) );
         object? Tip( string id ) => ToolTip.GetTip( studio.Commands[ id ][ 0 ] );
     } );
 
@@ -661,7 +661,7 @@ internal sealed partial class GuiSuite
         PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
         CheckBox Toggle( string key ) => ( CheckBox ) panel.Editor( key )!;
 
-        string Conflict( string key, string other ) => UiText.Format( UiText.TwoPartDetail,
+        string Conflict( string key, string other ) => UiText.Format( ControlsText.TwoPartDetail,
             UiText.Format( UiText.PrintSettingStateChanged, PrintSettingText.Value( Definition( key ), Definition( key ).Default ) ),
             UiText.Format( UiText.PrintSettingStateConflict, PrintSettingText.Label( Definition( other ) ) ) );
     } );
@@ -680,8 +680,8 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         var refused = string.Join( Environment.NewLine, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ), ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 2, "background" ) );
         Check( panel.ProblemsOf( "extraCss" ) == refused
-            && AutomationProperties.GetItemStatus( css ) == UiText.Format( UiText.TwoPartDetail,
-                UiText.Format( UiText.TwoPartDetail, panel.StateOf( "extraCss" ), ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) ),
+            && AutomationProperties.GetItemStatus( css ) == UiText.Format( ControlsText.TwoPartDetail,
+                UiText.Format( ControlsText.TwoPartDetail, panel.StateOf( "extraCss" ), ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) ),
                 ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 2, "background" ) ),
             "The refused print-only CSS is not listed under its field: " + panel.ProblemsOf( "extraCss" ) );
         var other = ( TextBox ) panel.Editor( "otherCss" )!;

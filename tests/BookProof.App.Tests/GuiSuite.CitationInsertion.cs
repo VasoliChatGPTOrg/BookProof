@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -57,12 +56,12 @@ internal sealed partial class GuiSuite
             var ( studio, code, original ) = OpenCitationInsertion();
             var caret = code.CaretOffset;
             var history = studio.Session.HistoryCount;
-            var ( cancel, cancelling ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+            var ( cancel, cancelling ) = OpenViewDialog<CitationInsertDialog>( studio, "add-citation" );
             InvokeTextDialogButton( cancel, ControlsText.Cancel, cancelling );
             Check( code.Text == original && code.CaretOffset == caret && studio.Session.HistoryCount == history && !studio.Session.Dirty
                 && studio.Session.Project.Citations.Occurrences.IsEmpty, "Cancelling the citation dialog changed the source, caret, history or library" );
 
-            var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+            var ( dialog, inserting ) = OpenViewDialog<CitationInsertDialog>( studio, "add-citation" );
             var apply = Find<Button>( dialog, "CitationInsertApply" );
             var preview = Find<TextBlock>( dialog, "CitationInsertPreview" );
             Check( !apply.IsEnabled && preview.Text == ReferenceUiText.CitationPreviewEmpty, "An empty citation could be inserted" );
@@ -202,12 +201,12 @@ internal sealed partial class GuiSuite
         {
             var ( studio, code, original ) = OpenCitationInsertion();
             var caret = code.CaretOffset;
-            var ( style, choosing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+            var ( style, choosing ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
             SelectCitationLocale( style, ReferenceUiText.CitationLocaleSerbianCyrillic );
             InvokeTextDialogButton( style, ReferenceUiText.CitationStyleUse, choosing );
             Check( studio.Session.Project.Citations is { Style: CitationStyleCatalog.DefaultId, StyleLocale: "sr-Cyrl-RS" }, "Citation style did not save the Serbian Cyrillic locale" );
 
-            var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+            var ( dialog, inserting ) = OpenViewDialog<CitationInsertDialog>( studio, "add-citation" );
             Find<ComboBox>( dialog, "CitationInsertRecords" ).SelectedIndex = 1;
             ClickNamed( dialog, "CitationInsertAdd" );
             Find<ComboBox>( dialog, "CitationInsertLocatorType" ).SelectedIndex = 1;
@@ -222,7 +221,7 @@ internal sealed partial class GuiSuite
                 "The inserted citation is not the previewed text: " + shown.Text );
 
             var history = studio.Session.HistoryCount;
-            var ( refresh, closing ) = OpenTextDialog<CitationRefreshDialog>( studio, "refresh-citations" );
+            var ( refresh, closing ) = OpenViewDialog<CitationRefreshDialog>( studio, "refresh-citations" );
             Check( DialogText( refresh, "CitationRefreshSummary" ) == ReferenceUiText.RefreshCitationsUpToDate && !Find<Button>( refresh, "CitationRefreshApply" ).IsEnabled &&
                    RefreshChangeTexts( refresh ).Length == 0,
                 "Refresh citations offered to rewrite the citation just added: " + string.Join( " | ", RefreshChangeTexts( refresh ) ) );
@@ -256,7 +255,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            var ( dialog, inserting ) = OpenTextDialog<CitationInsertDialog>( studio, "add-citation" );
+            var ( dialog, inserting ) = OpenViewDialog<CitationInsertDialog>( studio, "add-citation" );
             foreach ( var record in new[] { 1, 0 } )
             {
                 Find<ComboBox>( dialog, "CitationInsertRecords" ).SelectedIndex = record;

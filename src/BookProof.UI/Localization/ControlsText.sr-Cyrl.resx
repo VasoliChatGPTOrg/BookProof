@@ -31,4 +31,10 @@
   <data name="StyleUsageLocations" xml:space="preserve">
     <value>Употребе изабраног стила</value>
   </data>
+  <data name="RibbonImport" xml:space="preserve">
+    <value>Увези…</value>
+  </data>
+  <data name="TwoPartDetail" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
 </root>

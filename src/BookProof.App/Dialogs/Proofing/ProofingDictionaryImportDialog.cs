@@ -9,12 +9,12 @@ internal sealed class ProofingDictionaryImportDialog : StudioDialog
 {
     internal ProofingDictionaryImportDialog( ProofingDictionaryImport import, IReadOnlyList<ProofingTerm> project, IReadOnlyList<ProofingTerm> personal )
     {
-        Title = UiText.RibbonImport;
+        Title = ControlsText.RibbonImport;
         Classes.Add( StudioClasses.PresentationDialog );
         var destination = ChoiceField( "DictionaryImportDestination", [ new( ProofingDictionaryScope.Project, UiText.RibbonProjectDictionary ),
             new( ProofingDictionaryScope.Personal, UiText.RibbonPersonalDictionary ) ], ProofingDictionaryScope.Project, UiText.ProofingDictionaryScope );
         var duplicate = WrappedText( "" );
-        var apply = PrimaryButton( UiText.RibbonImport, () => Scope() );
+        var apply = PrimaryButton( ControlsText.RibbonImport, () => Scope() );
         destination.SelectionChanged += ( _, _ ) => Update();
         Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.Format( UiText.ProofingDictionaryImportSummary,
             import.Language, import.Encoding, import.InputCount ) ) ],

@@ -43,7 +43,7 @@ internal static class PrintSettingText
     internal static string Status( PrintSettingStatus status )
     {
         var resolved = status.RefusedValue is { } refused ? UiText.Format( UiText.PrintSettingStateRefused, WrittenValue( refused ), Resolved( status ) ) : Resolved( status );
-        return Notes( status ).Aggregate( resolved, ( text, note ) => UiText.Format( UiText.TwoPartDetail, text, note ) );
+        return Notes( status ).Aggregate( resolved, ( text, note ) => UiText.Format( ControlsText.TwoPartDetail, text, note ) );
     }
 
     /// <summary>

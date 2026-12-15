@@ -1,10 +1,11 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Edits project bibliography settings (#392, #393), including the heading, placement, and records to include even when uncited.
 /// It previews the heading and placement and returns the settings only after confirmation.
 /// </summary>
-internal sealed class BibliographySettingsDialog : StudioDialog
+public sealed class BibliographySettingsDialog : DialogView
 {
     private readonly TextBox _heading;
     private readonly ComboBox _level;
@@ -13,26 +14,26 @@ internal sealed class BibliographySettingsDialog : StudioDialog
     private readonly TextBlock _preview = WrappedText( "" );
     private readonly Button _use;
 
-    internal BibliographySettingsDialog( BibliographySettings saved, CitationStyleOption? style, string? styleProblem, ImmutableArray<BibliographicItem> records )
+    public BibliographySettingsDialog( string title, BibliographySettings saved, CitationStyleOption? style, string? styleProblem, ImmutableArray<BibliographicItem> records )
     {
-        Title = UiText.RibbonBibliographySettings;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
-        _heading = TextField( "BibliographySettingsHeading", saved.Heading, ReferenceUiText.BibliographyHeading );
+        _heading = Forms.TextField( "BibliographySettingsHeading", saved.Heading, ReferenceUiText.BibliographyHeading );
         DialogOption<int>[] levels =
         [
             .. Enumerable.Range( BibliographySettings.MinimumHeadingLevel, BibliographySettings.MaximumHeadingLevel )
-                .Select( level => new DialogOption<int>( level, UiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, level ) ) )
+                .Select( level => new DialogOption<int>( level, ReferenceUiText.Format( ReferenceUiText.BibliographyHeadingLevelOption, level ) ) )
         ];
-        _level = ChoiceField( "BibliographySettingsLevel", levels, saved.HeadingLevel, ReferenceUiText.BibliographyHeadingLevel );
+        _level = Forms.ChoiceField( "BibliographySettingsLevel", levels, saved.HeadingLevel, ReferenceUiText.BibliographyHeadingLevel );
         DialogOption<BibliographyPlacement>[] placements =
         [
             new( BibliographyPlacement.Caret, ReferenceUiText.BibliographyPlacementCaret ),
             new( BibliographyPlacement.EndOfBook, ReferenceUiText.BibliographyPlacementEndOfBook ),
             new( BibliographyPlacement.OwnDocument, ReferenceUiText.BibliographyPlacementOwnDocument )
         ];
-        _placement = ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, ReferenceUiText.BibliographyPlacement );
+        _placement = Forms.ChoiceField( "BibliographySettingsPlacement", placements, saved.Placement, ReferenceUiText.BibliographyPlacement );
         var rows = records.Select( item => new ViewChoice<BibliographicKey>( item.Key, CitationRecordText.Describe( item ) ) ).ToArray();
-        _additionalItems = Register( "BibliographySettingsAdditionalItems", new ListBox
+        _additionalItems = Forms.Register( "BibliographySettingsAdditionalItems", new ListBox
         {
             SelectionMode = SelectionMode.Multiple | SelectionMode.Toggle,
             ItemsSource = rows,
@@ -44,8 +45,8 @@ internal sealed class BibliographySettingsDialog : StudioDialog
         {
             _additionalItems.SelectedItems?.Add( row );
         }
-        Register( "BibliographySettingsPreview", _preview );
-        _use = Register( "BibliographySettingsUse", PrimaryButton( ReferenceUiText.BibliographySettingsUse, Settings ) );
+        Forms.Register( "BibliographySettingsPreview", _preview );
+        _use = Forms.Register( "BibliographySettingsUse", Forms.PrimaryButton( ReferenceUiText.BibliographySettingsUse, Settings ) );
 
         var headingLabel = new TextBlock
         {
@@ -54,7 +55,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
         var fields = FormFields( headingLabel,
             _heading,
             Pair( ReferenceUiText.BibliographyHeadingLevel, _level, ReferenceUiText.BibliographyPlacement, _placement ),
-            Register( "BibliographySettingsFormat", WrappedText( CitationStyleText.Bibliography( style, styleProblem ) ) ),
+            Forms.Register( "BibliographySettingsFormat", WrappedText( CitationStyleText.Bibliography( style, styleProblem ) ) ),
             DialogTitle( ReferenceUiText.BibliographySettingsPreview ),
             _preview,
             new TextBlock
@@ -63,7 +64,7 @@ internal sealed class BibliographySettingsDialog : StudioDialog
                 IsVisible = _additionalItems.IsVisible
             },
             _additionalItems );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.BibliographySettingsIntro ) ], _use, fields );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.BibliographySettingsIntro ) ], _use, fields );
 
         _heading.TextChanged += ( _, _ ) => Changed();
         _level.SelectionChanged += ( _, _ ) => Changed();
@@ -101,6 +102,6 @@ internal sealed class BibliographySettingsDialog : StudioDialog
 
         var tag = BibliographySettings.TagFor( Level );
         var placement = ( _placement.SelectedItem as DialogOption<BibliographyPlacement> )?.Label ?? "";
-        _preview.Text = $"<{tag}>{Heading}</{tag}>" + Environment.NewLine + UiText.Format( ReferenceUiText.BibliographySettingsPreviewPlacement, placement );
+        _preview.Text = $"<{tag}>{Heading}</{tag}>" + Environment.NewLine + ReferenceUiText.Format( ReferenceUiText.BibliographySettingsPreviewPlacement, placement );
     }
 }

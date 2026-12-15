@@ -20,7 +20,7 @@ internal sealed class AutocorrectListDialog : StudioDialog
         }, Title );
         var message = WrappedText( error ?? "" );
         var save = PrimaryButton( UiText.Apply, () => _draft is null ? null : new AutocorrectListChoice( _draft ) );
-        var import = ActionButton( "AutocorrectImport", UiText.RibbonImport, () =>
+        var import = ActionButton( "AutocorrectImport", ControlsText.RibbonImport, () =>
         {
             if ( _draft is not null )
             {

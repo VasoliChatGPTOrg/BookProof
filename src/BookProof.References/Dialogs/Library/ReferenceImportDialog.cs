@@ -1,19 +1,20 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
-internal sealed class ReferenceImportDialog : StudioDialog
+public sealed class ReferenceImportDialog : DialogView
 {
-    internal ReferenceImportDialog( string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
+    public ReferenceImportDialog( string title, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
     {
-        Title = UiText.ImportBibliographicLibrary;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
         var localOption = new DialogOption<ReferenceImportScope?>( ReferenceImportScope.Local, ReferenceUiText.ReferenceImportLocal );
         var choose = new DialogOption<ReferenceImportScope?>( null, ReferenceUiText.ReferenceImportChooseDestination );
-        var destination = ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
+        var destination = Forms.ChoiceField<ReferenceImportScope?>( "ReferenceImportDestination", project is null ? [ choose, localOption ] :
             [ choose, new( ReferenceImportScope.Project, ReferenceUiText.ReferenceImportProject ), localOption ], null, ReferenceUiText.ReferenceImportDestination );
         var summary = WrappedText( "" );
         var titles = WrappedText( "" );
-        var import = PrimaryButton( UiText.RibbonImport, () => Scope() );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( filename ) ], import,
+        var import = Forms.PrimaryButton( ControlsText.RibbonImport, () => Scope() );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( filename ) ], import,
             new StackPanel
             {
                 Classes = { StudioClasses.DialogForm },

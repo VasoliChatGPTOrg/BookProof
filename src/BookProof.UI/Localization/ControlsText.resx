@@ -30,4 +30,10 @@
   <data name="StyleUsageLocations" xml:space="preserve">
     <value>Uses of the selected style</value>
   </data>
+  <data name="RibbonImport" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="TwoPartDetail" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
 </root>

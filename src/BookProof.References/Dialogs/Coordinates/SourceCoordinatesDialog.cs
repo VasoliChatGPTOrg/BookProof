@@ -1,6 +1,7 @@
+using Avalonia.Controls;
 using Avalonia.Layout;
 
-namespace Vipl.BookProof.App.Dialogs.Coordinates;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Captures and verifies the coordinates of a reference scheme against the loaded scan (#607). The reader chooses or defines a scheme,
@@ -8,7 +9,7 @@ namespace Vipl.BookProof.App.Dialogs.Coordinates;
 /// the workbench and the list shows at once what it changed, with observed, inferred and verified labels, other readings, the PDF and
 /// printed page, misread evidence and the place in the text. The dialog closes with the coordinate to show, or with nothing.
 /// </summary>
-internal sealed class SourceCoordinatesDialog : StudioDialog
+public sealed class SourceCoordinatesDialog : DialogView
 {
     private readonly SourceCoordinateWorkbench _workbench;
     private readonly ComboBox _schemes;
@@ -20,28 +21,28 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
     /// <summary>Set while the list is refreshed on the same coordinate, whose label field then keeps what the reader typed.</summary>
     private bool _keepingLabel;
 
-    internal SourceCoordinatesDialog( SourceCoordinateWorkbench workbench )
+    public SourceCoordinatesDialog( string title, SourceCoordinateWorkbench workbench )
     {
         _workbench = workbench;
-        Title = UiText.SourceCoordinatesTitle;
+        Title = title;
         Classes.Add( StudioClasses.SourceCoordinatesDialog );
-        _schemes = Register( "SourceCoordinatesScheme", new ComboBox
+        _schemes = Forms.Register( "SourceCoordinatesScheme", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
         }, ReferenceUiText.SourceCoordinatesScheme );
-        _coordinates = WrappedList( "SourceCoordinatesList", ReferenceUiText.SourceCoordinatesList );
-        _label = TextField( "SourceCoordinatesLabel", "", ReferenceUiText.SourceCoordinatesLabel );
-        _name = TextField( "SourceCoordinatesSchemeName", "", ReferenceUiText.SourceCoordinatesSchemeName );
-        _prefix = TextField( "SourceCoordinatesSchemePrefix", "", ReferenceUiText.SourceCoordinatesSchemePrefix );
-        _summary = Register( "SourceCoordinatesSummary", WrappedText( "" ) );
-        _status = Register( "SourceCoordinatesStatus", WrappedText( "" ) );
-        _import = ActionButton( "SourceCoordinatesImport", ReferenceUiText.SourceCoordinatesImport, () => Events.Start( () => Importing = ImportAsync() ) );
-        _verify = ActionButton( "SourceCoordinatesVerify", ReferenceUiText.SourceCoordinatesVerify, () => Act( coordinate => _workbench.Verify( coordinate ) ) );
-        _correct = ActionButton( "SourceCoordinatesCorrect", ReferenceUiText.SourceCoordinatesCorrect, () => Act( coordinate => _workbench.Correct( coordinate, _label.Text ?? "" ) ) );
-        _assign = ActionButton( "SourceCoordinatesAssign", ReferenceUiText.SourceCoordinatesAssign, () => Report( Scheme is { } scheme ? _workbench.Assign( scheme, _label.Text ?? "" ) : "" ) );
-        _show = ActionButton( "SourceCoordinatesShow", ReferenceUiText.SourceCoordinatesShow, () => Close( Chosen?.State.Coordinate.Id ) );
-        var define = ActionButton( "SourceCoordinatesDefine", ReferenceUiText.SourceCoordinatesDefine, Define );
-        var close = ActionButton( "SourceCoordinatesClose", ControlsText.CloseDialog, () => Close( null ) );
+        _coordinates = Forms.WrappedList( "SourceCoordinatesList", ReferenceUiText.SourceCoordinatesList );
+        _label = Forms.TextField( "SourceCoordinatesLabel", "", ReferenceUiText.SourceCoordinatesLabel );
+        _name = Forms.TextField( "SourceCoordinatesSchemeName", "", ReferenceUiText.SourceCoordinatesSchemeName );
+        _prefix = Forms.TextField( "SourceCoordinatesSchemePrefix", "", ReferenceUiText.SourceCoordinatesSchemePrefix );
+        _summary = Forms.Register( "SourceCoordinatesSummary", WrappedText( "" ) );
+        _status = Forms.Register( "SourceCoordinatesStatus", WrappedText( "" ) );
+        _import = Forms.ActionButton( "SourceCoordinatesImport", ReferenceUiText.SourceCoordinatesImport, () => Events.Start( () => Importing = ImportAsync() ) );
+        _verify = Forms.ActionButton( "SourceCoordinatesVerify", ReferenceUiText.SourceCoordinatesVerify, () => Act( coordinate => _workbench.Verify( coordinate ) ) );
+        _correct = Forms.ActionButton( "SourceCoordinatesCorrect", ReferenceUiText.SourceCoordinatesCorrect, () => Act( coordinate => _workbench.Correct( coordinate, _label.Text ?? "" ) ) );
+        _assign = Forms.ActionButton( "SourceCoordinatesAssign", ReferenceUiText.SourceCoordinatesAssign, () => Report( Scheme is { } scheme ? _workbench.Assign( scheme, _label.Text ?? "" ) : "" ) );
+        _show = Forms.ActionButton( "SourceCoordinatesShow", ReferenceUiText.SourceCoordinatesShow, () => Close( Chosen?.State.Coordinate.Id ) );
+        var define = Forms.ActionButton( "SourceCoordinatesDefine", ReferenceUiText.SourceCoordinatesDefine, Define );
+        var close = Forms.ActionButton( "SourceCoordinatesClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
 
         var selected = FormFields( new TextBlock
@@ -52,7 +53,7 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
             ( ReferenceUiText.SourceCoordinatesSelected, selected ) );
         Content = ChoiceForm(
             [
-                DialogTitle( UiText.SourceCoordinatesTitle ),
+                DialogTitle( title ),
                 WrappedText( ReferenceUiText.SourceCoordinatesHelp ),
                 new TextBlock
                 {
@@ -73,7 +74,7 @@ internal sealed class SourceCoordinatesDialog : StudioDialog
     }
 
     /// <summary>The import the Import button started last, which checks and captures wait for.</summary>
-    internal Task Importing { get; private set; } = Task.CompletedTask;
+    public Task Importing { get; private set; } = Task.CompletedTask;
 
     private string? Scheme => ( _schemes.SelectedItem as DialogOption<string> )?.Value;
 

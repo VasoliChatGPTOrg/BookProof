@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -49,18 +48,18 @@ internal sealed partial class GuiSuite
             new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "book.xhtml", id, text, start ), [ new( record.Key ) ] );
     }
 
-    private static void SelectCitationStyle( CitationStyleDialog dialog, string title )
+    private static void SelectCitationStyle( Window dialog, string title )
     {
         var list = Find<ListBox>( dialog, "CitationStyleList" );
         list.SelectedItem = list.Items.Cast<object>().Single( item => item.ToString()!.StartsWith( title, StringComparison.Ordinal ) );
-        WaitForUi( () => dialog.Previewing.IsCompleted );
+        WaitForUi( () => ViewOf<CitationStyleDialog>( dialog ).Previewing.IsCompleted );
     }
 
-    private static void SelectCitationLocale( CitationStyleDialog dialog, string label )
+    private static void SelectCitationLocale( Window dialog, string label )
     {
         var locale = Find<ComboBox>( dialog, "CitationStyleLocale" );
         locale.SelectedItem = locale.Items.Cast<object>().Single( item => item.ToString() == label );
-        WaitForUi( () => dialog.Previewing.IsCompleted );
+        WaitForUi( () => ViewOf<CitationStyleDialog>( dialog ).Previewing.IsCompleted );
     }
 
     private static string DialogText( Window dialog, string name ) => Find<TextBlock>( dialog, name ).Text ?? "";
@@ -97,7 +96,7 @@ internal sealed partial class GuiSuite
         ReplacedSettingsRevision( "Citation style confirmation cannot edit a replacement revision",
             studio =>
             {
-                var ( dialog, command ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+                var ( dialog, command ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
                 SelectCitationStyle( dialog, "IEEE" );
                 return () => InvokeTextDialogButton( dialog, ReferenceUiText.CitationStyleUse, command );
             } );
@@ -105,7 +104,7 @@ internal sealed partial class GuiSuite
         ReplacedSettingsRevision( "Bibliography settings confirmation cannot edit a replacement revision",
             studio =>
             {
-                var ( dialog, command ) = OpenTextDialog<BibliographySettingsDialog>( studio, SettingsCommand );
+                var ( dialog, command ) = OpenViewDialog<BibliographySettingsDialog>( studio, SettingsCommand );
                 Find<TextBox>( dialog, "BibliographySettingsHeading" ).Text = "Izvori";
                 Dispatcher.UIThread.RunJobs();
                 return () => InvokeTextDialogButton( dialog, ReferenceUiText.BibliographySettingsUse, command );
@@ -116,16 +115,16 @@ internal sealed partial class GuiSuite
             () =>
             {
                 var ( studio, _ ) = OpenCitationStyleBook();
-                var ( dialog, command ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+                var ( dialog, command ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
                 var list = Find<ListBox>( dialog, "CitationStyleList" );
                 var count = list.ItemCount;
-                var preview = dialog.Previewing;
+                var preview = ViewOf<CitationStyleDialog>( dialog ).Previewing;
                 Check( count > 1 );
                 Find<TextBox>( dialog, "CitationStyleSearch" ).Text = "ieee";
                 dialog.Close();
                 Pump( command );
                 Dispatcher.UIThread.RunJobs();
-                Check( list.ItemCount == count && ReferenceEquals( preview, dialog.Previewing ) );
+                Check( list.ItemCount == count && ReferenceEquals( preview, ViewOf<CitationStyleDialog>( dialog ).Previewing ) );
                 Check( !studio.Session.Dirty );
                 studio.CloseTestSession();
             } );
@@ -144,7 +143,7 @@ internal sealed partial class GuiSuite
             var ( studio, draft ) = OpenCitationStyleBook();
             var book = Snapshot( studio.Session.Project.After! );
             var ( history, library ) = ( studio.Session.HistoryCount, studio.Session.Project.Citations );
-            var ( dialog, canceled ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+            var ( dialog, canceled ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
             var use = Find<Button>( dialog, "CitationStyleUse" );
             // A project without a setting renders with the bundled default, which the dialog offers as the project style.
             Check( !use.IsEnabled && Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleProjectMarker, "BookProof author-date" ),
@@ -162,7 +161,7 @@ internal sealed partial class GuiSuite
             Check( ReferenceEquals( studio.Session.Project.Citations, library ) && studio.Session.HistoryCount == history && !studio.Session.Dirty,
                 "Previewing and cancelling changed the project" );
 
-            var ( choosing, choose ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+            var ( choosing, choose ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
             SelectCitationStyle( choosing, "IEEE" );
             SelectCitationLocale( choosing, ReferenceUiText.CitationLocaleSerbianLatin );
             InvokeTextDialogButton( choosing, ReferenceUiText.CitationStyleUse, choose );
@@ -198,17 +197,17 @@ internal sealed partial class GuiSuite
                 Check( title == ReferenceUiText.CitationStyleImport && patterns.SequenceEqual( [ "*.csl" ] ), "The import asked for other files" );
                 return Task.FromResult<string?>( picked );
             };
-            var ( dialog, importing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
+            var ( dialog, importing ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
             var import = Find<Button>( dialog, "CitationStyleImport" );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => dialog.Importing.IsCompleted );
+            WaitForUi( () => ViewOf<CitationStyleDialog>( dialog ).Importing.IsCompleted );
             var parent = UiText.Format( ReferenceUiText.CslStyleDependent, "http://www.zotero.org/styles/apa" );
             Check( DialogText( dialog, "CitationStyleProblem" ) == UiText.Format( ReferenceUiText.CitationStyleImportFailed, parent ) && !Find<Button>( dialog, "CitationStyleUse" ).IsEnabled,
                 "The dependent style was not refused with its parent: " + DialogText( dialog, "CitationStyleProblem" ) );
 
             picked = valid;
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => dialog.Importing.IsCompleted && dialog.Previewing.IsCompleted );
+            WaitForUi( () => ViewOf<CitationStyleDialog>( dialog ).Importing.IsCompleted && ViewOf<CitationStyleDialog>( dialog ).Previewing.IsCompleted );
             Check( Find<ListBox>( dialog, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleImported, "BookProof GUI test style" ) &&
                 DialogText( dialog, "CitationStylePreviewCitations" ) == "«Kritik der Urteilskraft»" + Environment.NewLine + "«Kritik der Urteilskraft»" &&
                 DialogText( dialog, "CitationStyleProblem" ) == "",
@@ -217,8 +216,8 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.Citations is { Style: "urn:bookproof:test:gui-style", CustomStyle: ImportedStyleSource }, "The imported style was not saved in the project" );
 
             File.Delete( valid );
-            var ( reopened, closing ) = OpenTextDialog<CitationStyleDialog>( studio, "citation-style" );
-            WaitForUi( () => reopened.Previewing.IsCompleted );
+            var ( reopened, closing ) = OpenViewDialog<CitationStyleDialog>( studio, "citation-style" );
+            WaitForUi( () => ViewOf<CitationStyleDialog>( reopened ).Previewing.IsCompleted );
             Check( Find<ListBox>( reopened, "CitationStyleList" ).SelectedItem?.ToString() == UiText.Format( ReferenceUiText.CitationStyleProjectMarker,
                 UiText.Format( ReferenceUiText.CitationStyleImported, "BookProof GUI test style" ) ) && !Find<Button>( reopened, "CitationStyleUse" ).IsEnabled,
                 "The saved imported style was not offered as the project style without its file" );
@@ -248,12 +247,12 @@ internal sealed partial class GuiSuite
 
     // Issue #392 (record relevant native screenshots), shared with #393: opens a command's dialog in each capture theme, lets
     // prepare fill it, records it in the capture report and cancels it, then closes the session.
-    private void CaptureDialogInEachTheme<T>( StudioWindow studio, string command, string name, Action<T> prepare ) where T : Window
+    private void CaptureDialogInEachTheme<T>( StudioWindow studio, string command, string name, Action<Window> prepare ) where T : DialogView
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Dialog captures need a capture report." );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            var ( dialog, closing ) = OpenTextDialog<T>( studio, command );
+            var ( dialog, closing ) = OpenViewDialog<T>( studio, command );
             prepare( dialog );
             Dispatcher.UIThread.RunJobs();
             dialog.UpdateLayout();

@@ -186,7 +186,7 @@ public sealed partial class StudioWindow
                 }
                     .Select( option => new ViewChoice<SourceCleanupPreview>(
                         SourceTextTransform.Preview( input.Source.Text, start, end, option.Item1, ct: ct ),
-                        UiText.Format( UiText.TwoPartDetail, option.Item2, scope ) ) )
+                        UiText.Format( ControlsText.TwoPartDetail, option.Item2, scope ) ) )
             ];
         } );
 
@@ -209,7 +209,7 @@ public sealed partial class StudioWindow
 
             ViewChoice<SourceCleanupPreview> Choice( bool includeNonbreaking, string caption ) => new(
                 SourceTextTransform.PreviewWhitespace( input.Source.Text, start, end, input.Source.Book, input.Source.Buffer.Path, includeNonbreaking, ct ),
-                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+                UiText.Format( ControlsText.TwoPartDetail, caption, scope ) );
         } );
 
     private Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
@@ -259,7 +259,7 @@ public sealed partial class StudioWindow
                 }
                     .Where( option => command == "transliterate" || option.Id == command )
                     .Select( option => new ViewChoice<SourceCleanupPreview>( SerbianTransliteration.Preview( input.Source.Text, start, end, option.ToCyrillic, includeUnspecified, ct ),
-                        UiText.Format( UiText.TwoPartDetail, option.Caption, scope ) ) )
+                        UiText.Format( ControlsText.TwoPartDetail, option.Caption, scope ) ) )
             ];
         },
         selectOccurrences: true );
@@ -277,7 +277,7 @@ public sealed partial class StudioWindow
 
             ViewChoice<SourceCleanupPreview> Choice( bool softHyphens, string caption ) => new(
                 OcrHyphenation.Preview( input.Source.Text, start, end, softHyphens, ct ),
-                UiText.Format( UiText.TwoPartDetail, caption, scope ) );
+                UiText.Format( ControlsText.TwoPartDetail, caption, scope ) );
         },
         selectOccurrences: true );
 

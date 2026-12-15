@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
         _reachedSourcePage = new( side, page, ReadingPlace()?.Offset );
         var place = UiText.Format( UiText.SourcePagePlace, page.Label, index + 1, set.Pages.Length );
         var same = SourcePages.Find( set.Pages, page.Label ).Length;
-        GlobalStatus.Text = same > 1 ? UiText.Format( UiText.TwoPartDetail, place, UiText.Format( UiText.SourcePageLabelShared, same, page.Label ) ) : place;
+        GlobalStatus.Text = same > 1 ? UiText.Format( ControlsText.TwoPartDetail, place, UiText.Format( UiText.SourcePageLabelShared, same, page.Label ) ) : place;
     }
 
     private void RegisterSourcePages()

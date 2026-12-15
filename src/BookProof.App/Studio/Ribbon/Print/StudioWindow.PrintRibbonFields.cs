@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
                 if ( editor is not ( NumericUpDown or ComboBox ) )
                     continue;
                 AutomationProperties.SetItemStatus( editor, state );
-                ToolTip.SetTip( editor, UiText.Format( UiText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
+                ToolTip.SetTip( editor, UiText.Format( ControlsText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
             }
         }
     }

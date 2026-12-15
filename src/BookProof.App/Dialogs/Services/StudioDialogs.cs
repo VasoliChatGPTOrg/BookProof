@@ -221,9 +221,5 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
 
     /// <summary>Shows a dialog whose content a module owns in the application's dialog window.</summary>
-    private static async Task<T> ShowViewAsync<T>( Window owner, DialogView view )
-    {
-        using DialogViewWindow dialog = new( view );
-        return await dialog.ShowDialog<T>( owner );
-    }
+    private static Task<T> ShowViewAsync<T>( Window owner, DialogView view ) => DialogViewWindow.ShowAsync<T>( owner, view );
 }

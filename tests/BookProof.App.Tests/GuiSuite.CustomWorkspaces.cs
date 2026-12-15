@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
         Check( Kept().SequenceEqual( [ "Proofing desk" ] ) && File.Exists( store )
             && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, "Proofing desk", 1, "future-command" ) && Untouched(),
             "The workspace was not imported with its unresolved command named: " + studio.GlobalStatus.Text );
-        Check( PickerRows().SequenceEqual( [ UiText.Format( UiText.TwoPartDetail, "Proofing desk", UiText.WorkspaceReviewTitle ) ] ), "The picker does not list the kept workspace: " + string.Join( ", ", PickerRows() ) );
+        Check( PickerRows().SequenceEqual( [ UiText.Format( ControlsText.TwoPartDetail, "Proofing desk", UiText.WorkspaceReviewTitle ) ] ), "The picker does not list the kept workspace: " + string.Join( ", ", PickerRows() ) );
 
         // Opening it from another workspace restores its built-in workspace and arrangement; the draft and books stay.
         Execute( studio, "workspace-edit", "layout-reset" );
@@ -253,7 +253,7 @@ internal sealed partial class GuiSuite
                 search.Text = command;
                 Dispatcher.UIThread.RunJobs();
                 var definition = request.Catalog.Single( entry => entry.Id == command );
-                catalog.SelectedItem = catalog.Items.OfType<object>().Single( option => option.ToString() == UiText.Format( UiText.TwoPartDetail, definition.Title, definition.Category ) );
+                catalog.SelectedItem = catalog.Items.OfType<object>().Single( option => option.ToString() == UiText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) );
                 Dispatcher.UIThread.RunJobs();
                 Press( Action( "AddCommand" ) );
             }
@@ -304,6 +304,6 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
         }
 
-        string Row( string title, string size ) => UiText.Format( UiText.TwoPartDetail, title, size );
+        string Row( string title, string size ) => UiText.Format( ControlsText.TwoPartDetail, title, size );
     } );
 }

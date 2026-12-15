@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Coordinates;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -148,7 +147,7 @@ internal sealed partial class GuiSuite
         var confirmedByFixture = session.Project.References;
         var workbench = OfferedComparison( studio );
         Check( workbench.Available.SequenceEqual( [ ReferenceWitnessKind.Revision, ReferenceWitnessKind.Original ] ), "The project's sources were not offered" );
-        var dialog = new EditionComparisonDialog( workbench );
+        var dialog = new DialogViewWindow( new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         Find<ComboBox>( dialog, "EditionComparisonScheme" ).SelectedIndex = 1;
@@ -241,7 +240,7 @@ internal sealed partial class GuiSuite
         void CompareOriginal( bool compared )
         {
             Find<CheckBox>( dialog, "EditionComparisonSourceOriginal" ).IsChecked = compared;
-            Pump( () => dialog.Comparing );
+            Pump( () => ViewOf<EditionComparisonDialog>( dialog ).Comparing );
         }
 
         string[] Rows() => [ .. Find<ListBox>( dialog, "EditionComparisonResults" ).Items.Select( row => row!.ToString()! ) ];
@@ -254,7 +253,7 @@ internal sealed partial class GuiSuite
         void Click( string name )
         {
             Find<Button>( dialog, name ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( () => dialog.Comparing );
+            Pump( () => ViewOf<EditionComparisonDialog>( dialog ).Comparing );
         }
 
         static string Row( string locator, string scheme, string basis, string source, string status ) =>
@@ -288,8 +287,8 @@ internal sealed partial class GuiSuite
             "edition-comparison",
             () =>
         {
-            var dialog = new EditionComparisonDialog( workbench );
-            return ShowSearched( studio, dialog, "EditionComparisonLocator", "A21", "EditionComparisonCompare", () => dialog.Comparing );
+            var dialog = new DialogViewWindow( new EditionComparisonDialog( UiText.EditionComparisonTitle, workbench ) );
+            return ShowSearched( studio, dialog, "EditionComparisonLocator", "A21", "EditionComparisonCompare", () => ViewOf<EditionComparisonDialog>( dialog ).Comparing );
         } );
 
         studio.CloseTestSession();

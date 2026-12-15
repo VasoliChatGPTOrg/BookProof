@@ -3064,9 +3064,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TopMargin" xml:space="preserve">
     <value>Top margin</value>
   </data>
-  <data name="TwoPartDetail" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>
   </data>
@@ -4700,9 +4697,6 @@ Revision: {1}</value>
   <data name="RibbonOptimization" xml:space="preserve">
     <value>Optimization</value>
   </data>
-  <data name="RibbonImport" xml:space="preserve">
-    <value>Import…</value>
-  </data>
   <data name="RibbonExport" xml:space="preserve">
     <value>Export…</value>
   </data>
@@ -6266,32 +6260,8 @@ Suggestion: {4}</value>
   <data name="RibbonCitations" xml:space="preserve">
     <value>Citations</value>
   </data>
-  <data name="RibbonAddCitation" xml:space="preserve">
-    <value>Add citation</value>
-  </data>
-  <data name="RibbonZoteroLibrary" xml:space="preserve">
-    <value>Zotero library</value>
-  </data>
-  <data name="RibbonEditCitation" xml:space="preserve">
-    <value>Edit citation</value>
-  </data>
-  <data name="RibbonLinkExistingCitation" xml:space="preserve">
-    <value>Link existing</value>
-  </data>
-  <data name="RibbonBibliography" xml:space="preserve">
-    <value>Bibliography</value>
-  </data>
-  <data name="RibbonCitationStyle" xml:space="preserve">
-    <value>Citation style</value>
-  </data>
   <data name="RibbonRefreshCitations" xml:space="preserve">
     <value>Refresh</value>
-  </data>
-  <data name="RefreshCitationsTitle" xml:space="preserve">
-    <value>Refresh citations and bibliography</value>
-  </data>
-  <data name="RibbonBibliographySettings" xml:space="preserve">
-    <value>Bibliography settings</value>
   </data>
   <data name="RibbonCaptionsAndIndex" xml:space="preserve">
     <value>Captions &amp; index</value>
@@ -6319,9 +6289,6 @@ Suggestion: {4}</value>
   </data>
   <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
     <value>Disconnect Zotero web API</value>
-  </data>
-  <data name="RibbonUnlinkCitations" xml:space="preserve">
-    <value>Unlink citations</value>
   </data>
   <data name="RibbonIncreaseFontSize" xml:space="preserve">
     <value>Increase font size</value>
@@ -6604,9 +6571,6 @@ Suggestion: {4}</value>
   </data>
   <data name="ReadingSampleNote" xml:space="preserve">
     <value>1 A footnote is set smaller than the body text.</value>
-  </data>
-  <data name="ImportBibliographicLibrary" xml:space="preserve">
-    <value>Import bibliographic library</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Edit</value>
@@ -7006,12 +6970,6 @@ Suggestion: {4}</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="ZoteroConnectionTitle" xml:space="preserve">
-    <value>Zotero connection</value>
-  </data>
-  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
-    <value>Zotero web API connection</value>
   </data>
   <data name="RibbonAnnotations" xml:space="preserve">
     <value>Annotations</value>
@@ -9458,9 +9416,6 @@ Suggestion: {4}</value>
   <data name="StructureOverviewContextChanged" xml:space="preserve">
     <value>The book changed while the structure overview was open; nothing was opened.</value>
   </data>
-  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
-    <value>Used sources</value>
-  </data>
   <data name="InkPenCommandTitle" xml:space="preserve">
     <value>Draw with pen</value>
   </data>
@@ -9896,20 +9851,11 @@ Suggestion: {4}</value>
   <data name="PrintDiagnosticsNotExported" xml:space="preserve">
     <value>The print diagnostics were not saved: {0}</value>
   </data>
-  <data name="SourceCoordinatesTitle" xml:space="preserve">
-    <value>Source coordinates</value>
-  </data>
-  <data name="ReferenceLocatorsTitle" xml:space="preserve">
-    <value>Reference locators</value>
-  </data>
   <data name="CanonicalReferencePosition" xml:space="preserve">
     <value>Ref. {0}</value>
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Canonical references here (independent of source and print pages): {0}</value>
-  </data>
-  <data name="EditionComparisonTitle" xml:space="preserve">
-    <value>Compare editions</value>
   </data>
   <data name="AutomationAddMoveStage" xml:space="preserve">
     <value>Add move stage</value>
@@ -9970,5 +9916,53 @@ Suggestion: {4}</value>
   </data>
   <data name="AutomationChangesReconsidered" xml:space="preserve">
     <value>The plan was run again: {0} changes are written, {1} rejected, {2} no longer proposed.</value>
+  </data>
+  <data name="EditionComparisonTitle" xml:space="preserve">
+    <value>Compare editions</value>
+  </data>
+  <data name="ImportBibliographicLibrary" xml:space="preserve">
+    <value>Import bibliographic library</value>
+  </data>
+  <data name="ReferenceLocatorsTitle" xml:space="preserve">
+    <value>Reference locators</value>
+  </data>
+  <data name="ReferenceUsageCommandTitle" xml:space="preserve">
+    <value>Used sources</value>
+  </data>
+  <data name="RefreshCitationsTitle" xml:space="preserve">
+    <value>Refresh citations and bibliography</value>
+  </data>
+  <data name="RibbonAddCitation" xml:space="preserve">
+    <value>Add citation</value>
+  </data>
+  <data name="RibbonBibliography" xml:space="preserve">
+    <value>Bibliography</value>
+  </data>
+  <data name="RibbonBibliographySettings" xml:space="preserve">
+    <value>Bibliography settings</value>
+  </data>
+  <data name="RibbonCitationStyle" xml:space="preserve">
+    <value>Citation style</value>
+  </data>
+  <data name="RibbonEditCitation" xml:space="preserve">
+    <value>Edit citation</value>
+  </data>
+  <data name="RibbonLinkExistingCitation" xml:space="preserve">
+    <value>Link existing</value>
+  </data>
+  <data name="RibbonUnlinkCitations" xml:space="preserve">
+    <value>Unlink citations</value>
+  </data>
+  <data name="SourceCoordinatesTitle" xml:space="preserve">
+    <value>Source coordinates</value>
+  </data>
+  <data name="RibbonZoteroLibrary" xml:space="preserve">
+    <value>Zotero library</value>
+  </data>
+  <data name="ZoteroConnectionTitle" xml:space="preserve">
+    <value>Zotero connection</value>
+  </data>
+  <data name="ZoteroWebConnectionTitle" xml:space="preserve">
+    <value>Zotero web API connection</value>
   </data>
 </root>

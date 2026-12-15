@@ -1,6 +1,5 @@
 using System.Xml.Linq;
 using AvaloniaEdit.CodeCompletion;
-using Vipl.BookProof.App.Dialogs.References;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -153,8 +152,8 @@ internal sealed partial class GuiSuite
         Check( worker is { IsCancellationRequested: false } && !importing.IsCompleted, "Typing completion cancelled the import's worker phase" );
 
         reading.SetResult();
-        WaitForUi( () => studio.OwnedWindows.OfType<ReferenceImportDialog>().Any() || importing.IsCompleted );
-        var preview = studio.OwnedWindows.OfType<ReferenceImportDialog>().SingleOrDefault()
+        WaitForUi( () => ViewWindows<ReferenceImportDialog>( studio ).Any() || importing.IsCompleted );
+        var preview = ViewWindows<ReferenceImportDialog>( studio ).SingleOrDefault()
             ?? throw new CheckFailedException( "The import ended without its preview after typing completion: " + studio.GlobalStatus.Text );
         InvokeTextDialogButton( preview, ControlsText.Cancel, importing );
         Check( ReferenceEquals( citations, studio.Session.Project.Citations ), "Cancelling the import preview changed the project library" );

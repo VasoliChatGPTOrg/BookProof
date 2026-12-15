@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         "dictionary",
         [ .. StudioCommandCatalog.On( StudioCommandSurface.ProofingDictionaries ).Select( command => ( command.Title, command.Id ) ),
             ( UiText.RibbonManageDictionaries, "manage-dictionaries" ),
-            ( UiText.RibbonImport, "import-dictionary" ),
+            ( ControlsText.RibbonImport, "import-dictionary" ),
             ( UiText.RibbonExport, "export-dictionary" ) ] );
 
     private void RememberEditingArrangement( string command ) =>
@@ -83,7 +83,7 @@ public sealed partial class StudioWindow
             var row = GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
             row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.SavedLayout ] );
             row.IsEnabled = WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;
-            ToolTip.SetTip( row, UiText.Format( UiText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
+            ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
             layouts.Children.Add( row );
         }
 

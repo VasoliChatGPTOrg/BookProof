@@ -57,7 +57,7 @@ internal sealed class ProofingDictionariesDialog : StudioDialog
             var rows = Current()
                 .OrderBy( entry => entry.Language, StringComparer.Ordinal )
                 .ThenBy( entry => entry.Text, StringComparer.CurrentCultureIgnoreCase )
-                .Select( entry => new ViewChoice<ProofingTerm>( entry, UiText.Format( UiText.TwoPartDetail, entry.Language, entry.Text ) ) )
+                .Select( entry => new ViewChoice<ProofingTerm>( entry, UiText.Format( ControlsText.TwoPartDetail, entry.Language, entry.Text ) ) )
                 .ToArray();
             entries.ItemsSource = rows;
             entries.SelectedItem = rows.FirstOrDefault( row => row.Value == keep );

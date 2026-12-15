@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             }
 
             error = null;
-            if ( await PickLiveAsync( UiText.RibbonImport, [ FilePatterns.AutocorrectListPattern ] ) is not { } path || !isCurrent() )
+            if ( await PickLiveAsync( ControlsText.RibbonImport, [ FilePatterns.AutocorrectListPattern ] ) is not { } path || !isCurrent() )
                 continue;
             var bytes = await Storage.ReadResourceAsync( path, token );
             try

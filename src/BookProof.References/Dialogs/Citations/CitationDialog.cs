@@ -1,15 +1,16 @@
+using Avalonia.Controls;
 using Avalonia.Layout;
 
-namespace Vipl.BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.References;
 
 /// <summary>The shared parts of the citation dialogs: the locator term and value fields and the editor of a cluster's cited records.</summary>
-internal abstract class CitationDialog : StudioDialog
+public abstract class CitationDialog : DialogView
 {
     private readonly DialogOption<string?>[] _locators = [ .. CitationRecordText.Locators().Select( locator => new DialogOption<string?>( locator.Type, locator.Label ) ) ];
 
     /// <summary>The locator term choice and its value field, named after the dialog that owns them.</summary>
     protected ( ComboBox Type, TextBox Value ) LocatorFields( string owner ) =>
-        ( ChoiceField( owner + "LocatorType", _locators, null, ReferenceUiText.CitationLocatorType ), TextField( owner + "LocatorValue", "", ReferenceUiText.CitationLocatorValue ) );
+        ( Forms.ChoiceField( owner + "LocatorType", _locators, null, ReferenceUiText.CitationLocatorType ), Forms.TextField( owner + "LocatorValue", "", ReferenceUiText.CitationLocatorValue ) );
 
     protected static string? LocatorOf( ComboBox type ) => ( type.SelectedItem as DialogOption<string?> )?.Value;
 
@@ -27,11 +28,11 @@ internal abstract class CitationDialog : StudioDialog
     protected Control[] ClusterEditor( string owner, List<CitationItem> items, IReadOnlyList<BibliographicItem> records, Action changed )
     {
         var names = records.ToDictionary( record => record.Key, CitationRecordText.Describe );
-        var cited = Register( owner + "Items", new ListBox
+        var cited = Forms.Register( owner + "Items", new ListBox
         {
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         }, ReferenceUiText.CitationEditItems );
-        var library = Register( owner + "Records",
+        var library = Forms.Register( owner + "Records",
             new ComboBox
             {
                 ItemsSource = records.Select( record => new ViewChoice<BibliographicItem>( record, names[ record.Key ] ) ).ToArray(),
@@ -39,11 +40,11 @@ internal abstract class CitationDialog : StudioDialog
             },
             ReferenceUiText.CitationLinkRecords );
         var ( locatorType, locatorValue ) = LocatorFields( owner );
-        var prefix = TextField( owner + "Prefix", "", ReferenceUiText.CitationPrefix );
-        var suffix = TextField( owner + "Suffix", "", ReferenceUiText.CitationSuffix );
+        var prefix = Forms.TextField( owner + "Prefix", "", ReferenceUiText.CitationPrefix );
+        var suffix = Forms.TextField( owner + "Suffix", "", ReferenceUiText.CitationSuffix );
         // The free-text fields show what they hold, since the form names them only for assistive technology.
         ( locatorValue.PlaceholderText, prefix.PlaceholderText, suffix.PlaceholderText ) = ( ReferenceUiText.CitationLocatorValue, ReferenceUiText.CitationPrefix, ReferenceUiText.CitationSuffix );
-        var suppress = Register( owner + "SuppressAuthor", new CheckBox
+        var suppress = Forms.Register( owner + "SuppressAuthor", new CheckBox
         {
             Content = ReferenceUiText.CitationSuppressAuthor
         } );
@@ -142,7 +143,7 @@ internal abstract class CitationDialog : StudioDialog
             changed();
         }
 
-        Button EditorButton( string name, string label ) => Register( owner + name, new Button
+        Button EditorButton( string name, string label ) => Forms.Register( owner + name, new Button
         {
             Content = label
         }, label );
@@ -150,7 +151,7 @@ internal abstract class CitationDialog : StudioDialog
         string Caption( CitationItem item )
         {
             var name = names.GetValueOrDefault( item.Key ) ?? item.Key.Item;
-            return item.LocatorType is null ? name : UiText.Format( UiText.TwoPartDetail, name, item.LocatorValue );
+            return item.LocatorType is null ? name : ReferenceUiText.Format( ControlsText.TwoPartDetail, name, item.LocatorValue );
         }
     }
 

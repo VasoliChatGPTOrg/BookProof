@@ -1,24 +1,25 @@
-namespace Vipl.BookProof.App.Dialogs.References;
+
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Previews which citation associations an unlink removes in the chosen scope and confirms it. The citation text, bibliography and
 /// library records stay; only the links go.
 /// </summary>
-internal sealed class UnlinkCitationsDialog : StudioDialog
+public sealed class UnlinkCitationsDialog : DialogView
 {
     /// <summary>Citation texts listed in the preview before the rest are counted only.</summary>
     private const int PreviewedCitations = 8;
 
-    internal UnlinkCitationsDialog( IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
+    public UnlinkCitationsDialog( string title, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
     {
-        Title = UiText.RibbonUnlinkCitations;
+        Title = title;
         Classes.Add( StudioClasses.PresentationDialog );
         DialogOption<CitationUnlinkScope>[] options = [ .. scopes.Keys.Order().Select( scope => new DialogOption<CitationUnlinkScope>( scope, ScopeLabel( scope ) ) ) ];
-        var scope = ChoiceField( "UnlinkCitationsScope", options, initial, ReferenceUiText.UnlinkCitationsScope );
+        var scope = Forms.ChoiceField( "UnlinkCitationsScope", options, initial, ReferenceUiText.UnlinkCitationsScope );
         var summary = WrappedText( "" );
         var listed = WrappedText( "" );
-        var unlink = Register( "UnlinkCitationsApply", PrimaryButton( ReferenceUiText.UnlinkCitations, () => Selected() ) );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
+        var unlink = Forms.Register( "UnlinkCitationsApply", Forms.PrimaryButton( ReferenceUiText.UnlinkCitations, () => Selected() ) );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( ReferenceUiText.UnlinkCitationsKeepsText ) ], unlink, FormFields( scope, summary, listed ) );
         scope.SelectionChanged += ( _, _ ) => Update();
         Update();
         return;
@@ -29,8 +30,8 @@ internal sealed class UnlinkCitationsDialog : StudioDialog
         {
             var occurrences = scopes[ Selected() ];
             unlink.IsEnabled = !occurrences.IsEmpty;
-            summary.Text = UiText.Format( ReferenceUiText.UnlinkCitationsSummary, occurrences.Length );
-            listed.Text = string.Join( Environment.NewLine, occurrences.Take( PreviewedCitations ).Select( occurrence => UiText.Format( UiText.TwoPartDetail, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) );
+            summary.Text = ReferenceUiText.Format( ReferenceUiText.UnlinkCitationsSummary, occurrences.Length );
+            listed.Text = string.Join( Environment.NewLine, occurrences.Take( PreviewedCitations ).Select( occurrence => ReferenceUiText.Format( ControlsText.TwoPartDetail, occurrence.Anchor.Text, occurrence.Anchor.Path ) ) );
         }
     }
 

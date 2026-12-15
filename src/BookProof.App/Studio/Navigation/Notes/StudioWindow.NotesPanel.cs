@@ -153,8 +153,8 @@ public sealed partial class StudioWindow
         var query = _notesSearch.Text?.Trim() ?? "";
         foreach ( var note in notes.Where( note => NoteShown( note, filter, query ) ) )
         {
-            var heading = note.Label.Length > 0 ? UiText.Format( UiText.TwoPartDetail, note.Label, note.ReferencePath ) : UiText.Format( UiText.TwoPartDetail, UiText.NoteWithoutReference, note.NotePath );
-            var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? UiText.Format( UiText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
+            var heading = note.Label.Length > 0 ? UiText.Format( ControlsText.TwoPartDetail, note.Label, note.ReferencePath ) : UiText.Format( ControlsText.TwoPartDetail, UiText.NoteWithoutReference, note.NotePath );
+            var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? UiText.Format( ControlsText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
             var item = new ListBoxItem
             {
                 Tag = note,
@@ -167,7 +167,7 @@ public sealed partial class StudioWindow
                 }
             };
             item.Classes.Set( StudioClasses.Markers.NoteProblem, note.Problem != NoteProblem.None );
-            AutomationProperties.SetName( item, UiText.Format( UiText.TwoPartDetail, heading, detail ) );
+            AutomationProperties.SetName( item, UiText.Format( ControlsText.TwoPartDetail, heading, detail ) );
             ToolTip.SetTip( item, detail );
             _notesList.Items.Add( item );
             if ( note == keep )
@@ -177,7 +177,7 @@ public sealed partial class StudioWindow
         }
 
         var summary = UiText.Format( UiText.NotesSummary, _notesList.ItemCount, notes.Length, notes.Count( note => note.Problem != NoteProblem.None ) );
-        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.Format( UiText.TwoPartDetail, summary, UiText.NotesDraftsNotListed ) : summary;
+        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.Format( ControlsText.TwoPartDetail, summary, UiText.NotesDraftsNotListed ) : summary;
         UpdateNoteActions();
     }
 

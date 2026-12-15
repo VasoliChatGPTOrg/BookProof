@@ -209,8 +209,8 @@ public sealed partial class StudioWindow
                         Index = index
                     }
                 };
-                AutomationProperties.SetName( item, UiText.Format( UiText.TwoPartDetail, label, entry.Path ) );
-                ToolTip.SetTip( item, UiText.Format( UiText.TwoPartDetail, label, entry.Path ) );
+                AutomationProperties.SetName( item, UiText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
+                ToolTip.SetTip( item, UiText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
                 _contentsList.Items.Add( item );
                 if ( index == current )
                 {

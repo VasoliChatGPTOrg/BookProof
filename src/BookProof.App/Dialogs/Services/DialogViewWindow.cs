@@ -19,7 +19,15 @@ internal sealed class DialogViewWindow : StudioDialog, IDisposable
         Classes.AddRange( view.Classes );
         view.FailureReport = ReportEventFailure;
         view.CloseRequested += Close;
+        Opened += ( _, _ ) => view.ReportOpened();
         Content = view;
+    }
+
+    /// <summary>Shows a dialog whose content a module owns, returns its result and releases the work the view owns.</summary>
+    internal static async Task<T> ShowAsync<T>( Window owner, DialogView view )
+    {
+        using DialogViewWindow dialog = new( view );
+        return await dialog.ShowDialog<T>( owner );
     }
 
     public void Dispose() => _view.Dispose();

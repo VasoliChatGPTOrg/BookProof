@@ -1,4 +1,5 @@
-namespace Vipl.BookProof.App.Dialogs.Coordinates;
+using Avalonia.Controls;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Finds canonical references such as A51, B75, 514a or A51–53 (#608) in one or every scheme of the project, lists found, ambiguous,
@@ -6,7 +7,7 @@ namespace Vipl.BookProof.App.Dialogs.Coordinates;
 /// offers to show the references at the caret in the status bar, and starts an EPUB export that writes one scheme's markers. It closes
 /// with the place to show, the export to run, or with nothing; nothing here changes the book or the project.
 /// </summary>
-internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
+public sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
 {
     private readonly ReferenceLocatorWorkbench _workbench;
     private readonly ComboBox _schemes;
@@ -19,35 +20,35 @@ internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
     /// <summary>Whether the quotation shown for the chosen scheme can be copied.</summary>
     private bool _quotable;
 
-    internal ReferenceLocatorDialog( ReferenceLocatorWorkbench workbench )
+    public ReferenceLocatorDialog( string title, ReferenceLocatorWorkbench workbench )
     {
         _workbench = workbench;
-        Title = UiText.ReferenceLocatorsTitle;
+        Title = title;
         Classes.Add( StudioClasses.ReferenceLocatorsDialog );
         _schemes = SchemeField( "ReferenceLocatorScheme", workbench.Schemes, true, ReferenceUiText.ReferenceLocatorScheme );
-        _locator = TextField( "ReferenceLocatorText", "", ReferenceUiText.ReferenceLocatorText );
-        _results = WrappedList( "ReferenceLocatorResults", ReferenceUiText.ReferenceLocatorResults );
-        _summary = Register( "ReferenceLocatorSummary", WrappedText( workbench.AtSelection() ) );
-        _quotation = Register( "ReferenceLocatorQuotation", WrappedText( "" ) );
-        _status = Register( "ReferenceLocatorStatus", WrappedText( "" ) );
-        var find = ActionButton( "ReferenceLocatorFind", ReferenceUiText.ReferenceLocatorFind, () => Events.Start( () => Searching = SearchAsync() ) );
+        _locator = Forms.TextField( "ReferenceLocatorText", "", ReferenceUiText.ReferenceLocatorText );
+        _results = Forms.WrappedList( "ReferenceLocatorResults", ReferenceUiText.ReferenceLocatorResults );
+        _summary = Forms.Register( "ReferenceLocatorSummary", WrappedText( workbench.AtSelection() ) );
+        _quotation = Forms.Register( "ReferenceLocatorQuotation", WrappedText( "" ) );
+        _status = Forms.Register( "ReferenceLocatorStatus", WrappedText( "" ) );
+        var find = Forms.ActionButton( "ReferenceLocatorFind", ReferenceUiText.ReferenceLocatorFind, () => Events.Start( () => Searching = SearchAsync() ) );
         find.IsDefault = true;
-        _show = ActionButton( "ReferenceLocatorShow",
+        _show = Forms.ActionButton( "ReferenceLocatorShow",
             ReferenceUiText.ReferenceLocatorShow,
             () => Close( Chosen is { Start: { } start } row ? new ReferenceLocatorChoice( start, row.End, row.Lookup.Scheme.Format( row.Lookup.Locator ) ) : null ) );
-        _copy = ActionButton( "ReferenceLocatorCopy", ReferenceUiText.ReferenceLocatorCopy, () => Events.Start( () => Copying = CopyAsync() ) );
-        _pageList = Register( "ReferenceLocatorPageList", new CheckBox
+        _copy = Forms.ActionButton( "ReferenceLocatorCopy", ReferenceUiText.ReferenceLocatorCopy, () => Events.Start( () => Copying = CopyAsync() ) );
+        _pageList = Forms.Register( "ReferenceLocatorPageList", new CheckBox
         {
             Content = ReferenceUiText.ReferenceLocatorPageList
         }, ReferenceUiText.ReferenceLocatorPageList );
-        var statusOption = Register( "ReferenceLocatorStatusOption", new CheckBox
+        var statusOption = Forms.Register( "ReferenceLocatorStatusOption", new CheckBox
         {
             Content = ReferenceUiText.ReferenceLocatorStatusOption,
             IsChecked = workbench.ShowStatus
         }, ReferenceUiText.ReferenceLocatorStatusOption );
         statusOption.IsCheckedChanged += ( _, _ ) => workbench.ShowStatus = statusOption.IsChecked == true;
-        _export = ActionButton( "ReferenceLocatorExport", ReferenceUiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
-        var close = ActionButton( "ReferenceLocatorClose", ControlsText.CloseDialog, () => Close( null ) );
+        _export = Forms.ActionButton( "ReferenceLocatorExport", ReferenceUiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
+        var close = Forms.ActionButton( "ReferenceLocatorClose", ControlsText.CloseDialog, () => Close() );
         close.IsCancel = true;
 
         var quotation = FormFields( _quotation, _copy, statusOption, _pageList, _export );
@@ -55,7 +56,7 @@ internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
             ( ReferenceUiText.ReferenceLocatorQuotation, quotation ) );
         Content = ChoiceForm(
             [
-                DialogTitle( UiText.ReferenceLocatorsTitle ),
+                DialogTitle( title ),
                 WrappedText( ReferenceUiText.ReferenceLocatorsHelp ),
                 Pair( ReferenceUiText.ReferenceLocatorScheme, _schemes, ReferenceUiText.ReferenceLocatorText, _locator ),
                 find,
@@ -71,10 +72,10 @@ internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
     }
 
     /// <summary>The search the Find button started last, which checks and captures wait for.</summary>
-    internal Task Searching { get; private set; } = Task.CompletedTask;
+    public Task Searching { get; private set; } = Task.CompletedTask;
 
     /// <summary>The copy the Copy button started last.</summary>
-    internal Task Copying { get; private set; } = Task.CompletedTask;
+    public Task Copying { get; private set; } = Task.CompletedTask;
 
     private string? Scheme => ChosenScheme( _schemes );
 

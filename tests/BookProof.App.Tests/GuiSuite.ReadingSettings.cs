@@ -96,7 +96,7 @@ internal sealed partial class GuiSuite
 
         NumericUpDown Number( Window window, string label ) => window.GetVisualDescendants().OfType<NumericUpDown>().Single( input => AutomationProperties.GetName( input ) == label );
 
-        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( UiText.TwoPartDetail, label, UiText.FollowBookCss ) );
+        CheckBox Follows( Window window, string label ) => window.GetVisualDescendants().OfType<CheckBox>().Single( box => AutomationProperties.GetName( box ) == UiText.Format( ControlsText.TwoPartDetail, label, UiText.FollowBookCss ) );
         string Shown( NumericUpDown input ) => input.GetVisualDescendants().OfType<TextBox>().Single().Text ?? "";
         Button Primary( Window window ) => window.GetVisualDescendants().OfType<Button>().Single( button => button.IsDefault );
     } );

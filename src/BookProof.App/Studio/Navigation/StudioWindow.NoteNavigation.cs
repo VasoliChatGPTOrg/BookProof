@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
         }
 
         var place = UiText.Format( UiText.NotePlace, before + 1, total );
-        GlobalStatus.Text = NoteTargetExists( book, path, reference ) ? place : UiText.Format( UiText.TwoPartDetail, place, UiText.NoteTargetMissing );
+        GlobalStatus.Text = NoteTargetExists( book, path, reference ) ? place : UiText.Format( ControlsText.TwoPartDetail, place, UiText.NoteTargetMissing );
     }
 
     /// <summary>Whether the reference's link leads to an element of a document in the book.</summary>

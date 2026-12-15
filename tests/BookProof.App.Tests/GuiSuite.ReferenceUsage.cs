@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.References;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -126,7 +125,7 @@ internal sealed partial class GuiSuite
         Check( studio.GlobalStatus.Text == ReferenceUiText.ReferenceUsageContextChanged, "A lost citation was opened: " + studio.GlobalStatus.Text );
 
         // The native dialog opens on the first cited record, lists its places and enables opening only for a found place.
-        var dialog = new ReferenceUsageDialog( usage );
+        var dialog = new DialogViewWindow( new ReferenceUsageDialog( UiText.ReferenceUsageCommandTitle, usage ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var sources = Find<ListBox>( dialog, "ReferenceUsageSources" );

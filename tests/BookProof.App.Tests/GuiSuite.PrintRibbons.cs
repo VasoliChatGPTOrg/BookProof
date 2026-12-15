@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
         Check( gutter.Value == gutterSetting.Default.Number && gutter.Minimum == gutterSetting.Minimum && gutter.Maximum == gutterSetting.Maximum
             && AutomationProperties.GetItemStatus( gutter ) == PrintSettingText.Status( panel.StatusOf( "gutter" ) )
             && ( ( StackPanel ) gutter.Parent! ).Children.OfType<TextBlock>().Any( unit => unit.Text == gutterSetting.Unit )
-            && Equals( ToolTip.GetTip( gutter ), UiText.Format( UiText.TwoPartDetail, PrintSettingText.LabelWithUnit( gutterSetting ), PrintSettingText.Status( panel.StatusOf( "gutter" ) ) ) ),
+            && Equals( ToolTip.GetTip( gutter ), UiText.Format( ControlsText.TwoPartDetail, PrintSettingText.LabelWithUnit( gutterSetting ), PrintSettingText.Status( panel.StatusOf( "gutter" ) ) ) ),
             "The gutter field does not show its resolved value, status and unit" );
 
         // A choice field is as wide as its longest translated choice, measured in the font of the text it shows, so that no

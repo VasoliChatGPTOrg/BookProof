@@ -360,7 +360,10 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertTrue({'BookProof.Module.Workspaces.Accessibility', 'BookProof.Module.Workspaces.Review'} <= layouts)
         # #648 adds the scoped plan participant to the exact consumers from 8d6e2187.
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
+        # #659 and #649 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): References and
+        # Zotero own their dialogs, whose latest-request work is the contract's, so both consume it as well.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
+                          'BookProof.Module.References', 'BookProof.Module.Zotero',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
                           'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})

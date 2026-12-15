@@ -1,16 +1,18 @@
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 
-namespace Vipl.BookProof.App.Dialogs.References;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Chooses the project's citation style and locale from the bundled CSL styles or a local CSL file, with a preview of the book's
 /// citations and bibliography in that style. Previews run off the UI thread, a newer one replaces an older one, and nothing in the
 /// project or the book changes until the dialog is confirmed; confirming returns only the choice.
 /// </summary>
-internal sealed class CitationStyleDialog : StudioDialog, IDisposable
+public sealed class CitationStyleDialog : DialogView
 {
     private readonly CitationStyleOptions _options;
-    private readonly Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> _readStyleFile;
+    private readonly Func<Visual, CancellationToken, Task<ImmutableArray<byte>?>> _readStyleFile;
     private readonly LatestOperation _previews = new();
     private readonly LatestOperation _imports = new();
     private readonly TextBox _search;
@@ -27,35 +29,35 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     private bool _disposed;
 
     /// <summary>The preview that is rendering or last rendered.</summary>
-    internal Task Previewing { get; private set; } = Task.CompletedTask;
+    public Task Previewing { get; private set; } = Task.CompletedTask;
 
     /// <summary>The style file import that is running or last ran.</summary>
-    internal Task Importing { get; private set; } = Task.CompletedTask;
+    public Task Importing { get; private set; } = Task.CompletedTask;
 
-    internal CitationStyleDialog( CitationStyleOptions options, Func<Window, CancellationToken, Task<ImmutableArray<byte>?>> readStyleFile )
+    public CitationStyleDialog( string title, CitationStyleOptions options, Func<Visual, CancellationToken, Task<ImmutableArray<byte>?>> readStyleFile )
     {
         _options = options;
         _readStyleFile = readStyleFile;
 
-        Title = UiText.RibbonCitationStyle;
+        Title = title;
         Classes.Add( StudioClasses.CitationStyleDialog );
-        _search = TextField( "CitationStyleSearch", "", ReferenceUiText.CitationStyleSearch );
+        _search = Forms.TextField( "CitationStyleSearch", "", ReferenceUiText.CitationStyleSearch );
         _search.PlaceholderText = ReferenceUiText.CitationStyleSearch;
-        _list = Register( "CitationStyleList",
+        _list = Forms.Register( "CitationStyleList",
             new ListBox
             {
                 Classes = { StudioClasses.CitationStyleList },
                 ItemTemplate = new FuncDataTemplate<ViewChoice<CitationStyleOption>?>( ( row, _ ) => WrappedText( row?.Caption ?? "" ) )
             },
             ReferenceUiText.CitationStyleList );
-        var import = ActionButton( "CitationStyleImport", ReferenceUiText.CitationStyleImport, () => Importing = ImportAsync() );
-        _locale = ChoiceField( "CitationStyleLocale", LocaleOptions(), options.Locale, ReferenceUiText.CitationStyleLocale );
-        Register( "CitationStyleDetails", _details );
-        Register( "CitationStyleProblem", _problem );
-        Register( "CitationStylePreviewCitations", _citationText );
-        Register( "CitationStylePreviewBibliography", _bibliographyText );
-        Register( "CitationStyleFindings", _findings );
-        _use = Register( "CitationStyleUse", PrimaryButton( ReferenceUiText.CitationStyleUse, Choice ) );
+        var import = Forms.ActionButton( "CitationStyleImport", ReferenceUiText.CitationStyleImport, () => Importing = ImportAsync() );
+        _locale = Forms.ChoiceField( "CitationStyleLocale", LocaleOptions(), options.Locale, ReferenceUiText.CitationStyleLocale );
+        Forms.Register( "CitationStyleDetails", _details );
+        Forms.Register( "CitationStyleProblem", _problem );
+        Forms.Register( "CitationStylePreviewCitations", _citationText );
+        Forms.Register( "CitationStylePreviewBibliography", _bibliographyText );
+        Forms.Register( "CitationStyleFindings", _findings );
+        _use = Forms.Register( "CitationStyleUse", Forms.PrimaryButton( ReferenceUiText.CitationStyleUse, Choice ) );
 
         var choices = FormFields( _search, _list, import, new TextBlock
         {
@@ -80,7 +82,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         };
         columns.Children.Add( choices );
         Place( columns, preview, 0, 1 );
-        Content = PreviewForm( [ DialogTitle( Title ) ], _use, columns );
+        Content = Forms.PreviewForm( [ DialogTitle( Title ) ], _use, columns );
 
         _search.TextChanged += ( _, _ ) => ShowStyles();
         _list.SelectionChanged += ( _, _ ) => Changed();
@@ -90,13 +92,16 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
     }
 
     /// <summary>Closing cancels the preview and the import in progress.</summary>
-    public void Dispose()
+    protected override void Dispose( bool disposing )
     {
-        if ( _disposed )
-            return;
-        _disposed = true;
-        _previews.Dispose();
-        _imports.Dispose();
+        if ( !_disposed )
+        {
+            _disposed = true;
+            _previews.Dispose();
+            _imports.Dispose();
+        }
+
+        base.Dispose( disposing );
     }
 
     private CitationStyleOption? Selected => ( _list.SelectedItem as ViewChoice<CitationStyleOption> )?.Value;
@@ -165,9 +170,9 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void ShowPreview( CslRendering rendering, bool hasBibliography )
     {
-        var heading = _options.Preview.CitationCount > 0 ? UiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _options.Preview.CitationCount )
+        var heading = _options.Preview.CitationCount > 0 ? ReferenceUiText.Format( ReferenceUiText.CitationStylePreviewCitations, rendering.Citations.Length, _options.Preview.CitationCount )
             : rendering.Bibliography.IsEmpty ? ReferenceUiText.CitationStylePreviewEmpty : ReferenceUiText.CitationStylePreviewLibrary;
-        _citationsHeading.Text = _options.Preview.Unresolved > 0 ? heading + Environment.NewLine + UiText.Format( ReferenceUiText.CitationsLeftOut, _options.Preview.Unresolved ) : heading;
+        _citationsHeading.Text = _options.Preview.Unresolved > 0 ? heading + Environment.NewLine + ReferenceUiText.Format( ReferenceUiText.CitationsLeftOut, _options.Preview.Unresolved ) : heading;
         _citationText.Text = string.Join( Environment.NewLine, rendering.Citations.Select( citation => citation.Text ) );
         // An entry the style leaves empty, such as a kind of record its bibliography omits, is named among the findings instead.
         _bibliographyText.Text = hasBibliography
@@ -178,7 +183,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
 
     private void ShowPreviewFailure( string message )
     {
-        _citationsHeading.Text = UiText.Format( ReferenceUiText.CitationStylePreviewFailed, message );
+        _citationsHeading.Text = ReferenceUiText.Format( ReferenceUiText.CitationStylePreviewFailed, message );
         ( _citationText.Text, _bibliographyText.Text, _findings.Text ) = ( "", "", "" );
     }
 
@@ -199,7 +204,7 @@ internal sealed class CitationStyleDialog : StudioDialog, IDisposable
         {
             if ( ticket.IsCurrent )
             {
-                _problem.Text = UiText.Format( ReferenceUiText.CitationStyleImportFailed, error.Message );
+                _problem.Text = ReferenceUiText.Format( ReferenceUiText.CitationStyleImportFailed, error.Message );
             }
             return;
         }

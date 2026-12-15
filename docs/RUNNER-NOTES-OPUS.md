@@ -379,7 +379,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   in earlier runs. Single-view checks: 16 passed.
 - **Distribution after the shared graphics move:** App 50.4k and Core 44.0k hold 76.0 % of 124.2k source lines.
   `App.Tests` 38.8k and `Core.Tests` 18.6k hold 70.2 % of 81.8k test lines; Formatting.Tests 2.5k.
-- **Source completion and folding to SourceEditing (this commit, #644, owner direction of 2026-12-15).**
+- **Source completion and folding to SourceEditing (7923b3a8, #644, owner direction of 2026-12-15).**
   `SourceCompletion`, `CssCompletion`, `VocabularyCompletion` and `SourceLayout` left `Core/Source` for
   `src/BookProof.SourceEditing/{Completion,Layout}` (history kept by `git mv`). Only the source editor read them. The
   package owns the catalog `SourceEditingText` (25 entries from `ErrorText`: the completion captions and the CSS fold
@@ -419,6 +419,42 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   The 18 reference dialogs in the application (`Dialogs/References`, `Dialogs/References/Zotero`,
   `Dialogs/Coordinates`, 1.75k lines) read only the shared dialog base, 19 `UiText` captions and their own layout
   classes, so they can become dialog views of References and Zotero.
+- **Reference and Zotero dialogs to their packages (this commit, #659, #649, owner direction of 2026-12-15).**
+  The 18 dialogs under the application's `Dialogs/References`, `Dialogs/References/Zotero` and `Dialogs/Coordinates`
+  (about 1.75k lines) are dialog views of `BookProof.References` (`Dialogs/Citations`, `Dialogs/Library`,
+  `Dialogs/Coordinates`) and `BookProof.Zotero` (`Dialogs`). Both packages reference the shared UI package and the
+  composition package. The application keeps `ReferenceDialogs` and `ZoteroDialogs`, which show each view in
+  `DialogViewWindow` (`DialogViewWindow.ShowAsync`). `DialogView` gained `Opened`/`ReportOpened` and owns the lifetime
+  of its window (`Closing`, `IsClosed`), which replaced the cancellation source the two Zotero connection dialogs each
+  kept (the clone gate reported the repeated block). 35 layout metrics and 13 styles moved to
+  `BookProof.References/Themes/ReferencesLayout.axaml` (`IStyledModule`). `TwoPartDetail` and `RibbonImport` moved to
+  `ControlsText`.
+  Correction made before the commit: I had first moved the 16 command titles that these dialogs show as their caption
+  to `ReferenceUiText` and `ZoteroUiText`. `tests/packaging/test_zotero_edition.py` then failed in both edition
+  builds, because `ReferenceCommands` names every reference command in the editions without the packages too (#659).
+  The titles are back in `UiText` and each dialog receives its title from the host that opens it.
+  Tests. GUI checks keep their assertions; a check finds a dialog by the view its window shows (`OpenViewDialog`,
+  `ViewWindows`, `ViewOf`) or wraps the view it builds in `DialogViewWindow`. CI tests changed:
+  `test_zotero_edition.py` (#659) checks that no host compiles the dialogs and that they ship in their packages
+  instead of naming the old host paths; `test_findings_uses_the_current_composition_contract` (#645) lists References
+  and Zotero among the consumers of the composition contract; the proofing settings and book search checks of
+  `test_localization.py` (#646, #477) read every catalog the host resolves a named key in (`interface_keys`), since
+  `RibbonImport` and `TwoPartDetail` are shared captions now. Their key sets are unchanged.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on source
+  and tests of References, Zotero and UI (after nine findings in the moved dialogs were fixed). Package tests:
+  References 133, Zotero 37, UI passed. 368 CI tests passed; matrix, format and clone gates clean; the four packaging
+  checks of `test_zotero_edition.py` passed (both smaller editions build).
+  Full GUI suite in four local shards: 888 of 889 passed. "The status bar reports a running operation…" timed out
+  ("UI task did not complete") under the parallel load and passed alone, as in earlier runs. Single-view checks: 16
+  passed; Core Serbian catalog checks: 3 passed. One `<param>` comment was added after that run started (no code
+  change).
+- **Distribution after the reference dialogs move:** App 48.7k and Core 43.1k hold 73.9 % of 124.3k source lines.
+  References 10.1k (8.2 %) is the largest module; Zotero 1.6k. `App.Tests` 38.8k and `Core.Tests` 18.3k hold 69.9 % of
+  81.8k test lines (no test changed project in this step).
+- **Next step prepared.** The transform rule dialogs (`Dialogs/Transforms`, 1.3k lines, 100 captions of their own)
+  fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
+  fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
+  owns a catalog or a layout yet.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
