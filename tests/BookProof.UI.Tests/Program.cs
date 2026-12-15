@@ -147,12 +147,15 @@ Check( "A dialog view passes the failure of its event work to its host", hostRep
 // #649 (build 1396): cleanup must also work through the base reference kept by the host and run before
 // closing callbacks. The host can dispose the view again after the window's close handler.
 DialogView hosted = view;
+
 var releasedAtClose = 0;
+
 using var closing = view.ClosedToken.Register( () => releasedAtClose = view.Released );
 
 hosted.Dispose();
 
 Check( "Disposing a dialog view releases the work it owns", view.Released == 1 );
+
 Check( "Closing callbacks observe the released operation", releasedAtClose == 1 );
 
 hosted.Dispose();

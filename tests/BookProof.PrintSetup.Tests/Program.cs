@@ -16,7 +16,6 @@ PrintSetupModule module = new();
 await SerbianCatalogChecks.Verify( module.Texts );
 
 var failures = 0;
-var english = CultureInfo.GetCultureInfo( "en" );
 
 foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
 {
@@ -31,7 +30,7 @@ foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
         commands.Single( command => command.Id == "print-profile" ).Title == module.Texts.GetString( "PrintCommandProfile", CultureInfo.CurrentUICulture ) );
 }
 
-CultureInfo.CurrentUICulture = english;
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "en" );
 
 AppBuilder.Configure<Application>().UseHeadless( new AvaloniaHeadlessPlatformOptions() ).SetupWithoutStarting();
 
@@ -50,7 +49,9 @@ Check( "Preview layout respects a host override", StudioLayout.Number( "PrintPre
 PrintPreviewOptions options = new();
 
 Check( "The default preview options are valid", options.IsValid );
+
 Check( "Zoom resolution cannot fall below preview resolution", !new PrintPreviewOptions { MaximumZoomDpi = options.PreviewDpi - 1 }.IsValid );
+
 Check( "A preview must have space for at least one page", !new PrintPreviewOptions { CachedPages = 0 }.IsValid );
 
 using var preview = new PrintPreviewPanel( options );
@@ -59,15 +60,19 @@ Check( "The preview starts without a document", preview.Artifacts is null && pre
 
 // #443 and #700: settings are editable without a file picker or a font service, and two windows have separate histories.
 PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
+
 PrintSettingsPanel second = new( new NameScope(), new Favorites() );
 
 var initial = panel.Profile;
+
 var changed = PrintProfiles.Edit( initial, "gutter", PrintSettingValue.Of( 7.5m ) );
 
 panel.Change( changed, "Gutter" );
 
 Check( "The other window has no history", !second.UndoChange() );
+
 Check( "Undo restores the initial profile", panel.UndoChange() && panel.Profile == initial );
+
 Check( "Redo restores the edited profile", panel.RedoChange() && panel.Profile == changed );
 
 // #461 and #596 (99ffc418): a missing PDF blocks output and diagnostic export includes book text only on request.
