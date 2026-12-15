@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
     /// <summary>The ids of the supplied icon geometries, in the order of the icon manifest.</summary>
     private string[] ManifestIconIds()
     {
-        using var manifest = JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.App/Assets/Icons/icons.json" ) ) );
+        using var manifest = JsonDocument.Parse( File.ReadAllText( Path.Combine( _repositoryRoot, "src/BookProof.UI/Assets/Icons/icons.json" ) ) );
         return
         [
             .. manifest.RootElement.GetProperty( "icons" )

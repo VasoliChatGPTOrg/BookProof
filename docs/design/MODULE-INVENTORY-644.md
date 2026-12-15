@@ -2943,16 +2943,34 @@ height of the design sample in the ribbon and in the expanded gallery.
 `NoValue`, the caption of a field with no value, is a constant of the
 shared controls instead of the inspector panel.
 
-The GUI checks of these four dialogs stay in the application's suite.
-The style editor draws a glyph from the icon set and both editors draw
-the bundled serif face; `StudioControls` in the UI package reads both
-from `avares://BookProof/Assets`, which only the application's assembly
-serves. A package test without the application therefore cannot build
-these views. Moving the shared icon set and the bundled fonts into the
-UI package removes the obstacle and is the next step of #649; the
-halves of "The style editor offers the book's and installed fonts…"
-(#377) and "The book design editor edits each role on its own…" (#376)
-that never use the window move to the module's suite with it.
+Shared graphics in the UI package (#649). `StudioControls` in the UI
+package read the icon set and the bundled fonts from
+`avares://BookProof/Assets`, which only the application's assembly
+served, so no dialog view that draws a glyph or the serif face could be
+built without the application. `Assets/Icons` (manifest, themes, SVG
+sources, generated resources) and `Assets/Fonts` (DejaVu faces and their
+licence) now live in `src/BookProof.UI/Assets` and are read from
+`avares://BookProof.UI/Assets`. The application and the single-view
+heads still embed the serif face and the font licence for print and for
+the notices, from the new location; the brand mark and the mockup
+preview stay application assets. The icon generator, the packager, the
+CI icon checks and the GUI checks that read the manifest follow the new
+path.
+
+With that, the halves of two GUI checks that never use the window moved
+to the module's suite (`FormattingSuite.EditorDialogs.cs`): "The style
+editor offers the book's and installed fonts…" (#377) and "The book
+design editor edits each role on its own…" (#376). The application
+keeps the halves that run `modify-style` and `new-book-design` through
+the window. The style editor check adds the Fluent theme to its test
+application, because the font and color pickers open flyouts that need
+a templated window. The checks of the style optimization dialogs stay
+in the application: they receive their preview from the live command.
+
+The icon placement check (#53) reads every source project instead of
+the application alone and knows the forms in which module ribbons and
+dock actions name their icons (#646, #647). It had failed on main since
+the ribbons moved to modules.
 
 **Owner direction of 2026-12-15 (second part).** The first priority is
 the redistribution of the existing code and of its existing tests by

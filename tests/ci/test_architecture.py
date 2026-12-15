@@ -102,7 +102,7 @@ class ArchitectureTests(unittest.TestCase):
         for source in (ROOT / 'src').rglob('*'):
             if source.suffix in ('.cs', '.axaml', '.csproj') and not {'obj', 'bin'} & set(source.parts):
                 self.assertNotIn('icon-style-reference', source.read_text(encoding='utf-8'), source.name)
-        self.assertTrue((ROOT / 'src/BookProof.App/Assets/Icons/BookProof.Icons.axaml').exists())
+        self.assertTrue((ROOT / 'src/BookProof.UI/Assets/Icons/BookProof.Icons.axaml').exists())
 
     def test_localization_accessors_are_generated_from_each_catalog_at_build_time(self):
         self.assertFalse(list((ROOT / 'src').rglob('*Text.g.cs')))

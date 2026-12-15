@@ -40,7 +40,7 @@ display these paths. Load the dictionary through the application's merged
 resource dictionaries:
 
 ```xml
-<ResourceInclude Source="avares://BookProof/Assets/Icons/BookProof.Icons.axaml" />
+<ResourceInclude Source="avares://BookProof.UI/Assets/Icons/BookProof.Icons.axaml" />
 ```
 
 Example artwork, inside an accessible labeled button:

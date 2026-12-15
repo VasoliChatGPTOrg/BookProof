@@ -6,7 +6,7 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-ICONS = ROOT / 'src/BookProof.App/Assets/Icons'
+ICONS = ROOT / 'src/BookProof.UI/Assets/Icons'
 SHEETS = ROOT / 'docs/design/icons'
 REVIEW_SIZES = (16, 20, 24)
 
