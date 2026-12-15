@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         {
             if ( formatting.Count == 0 )
             {
-                control.Text = InspectorPanel.NoValue;
+                control.Text = StudioControls.NoValue;
                 ShowValueSource( control, null, false );
                 continue;
             }
@@ -71,9 +71,9 @@ public sealed partial class StudioWindow
     private static ( string Property, string Label, string Name )[] ParagraphFormattingFields =>
     [
         ( CssProperties.FontFamily, FormattingText.FontFamily, "StudioParagraphFont" ),
-        ( CssProperties.FontSize, UiText.FontSize, "StudioParagraphSize" ),
+        ( CssProperties.FontSize, FormattingText.FontSize, "StudioParagraphSize" ),
         ( CssProperties.LineHeight, UiText.LineHeight, "StudioParagraphSpacing" ),
-        ( CssProperties.TextAlign, UiText.Alignment, "StudioParagraphAlignment" ),
+        ( CssProperties.TextAlign, FormattingText.Alignment, "StudioParagraphAlignment" ),
         ( CssProperties.MarginLeft, FormattingText.LeftIndent, "StudioParagraphLeftIndent" ),
         ( CssProperties.MarginRight, FormattingText.RightIndent, "StudioParagraphRightIndent" ),
         ( CssProperties.TextIndent, FormattingText.FirstLineIndent, "StudioParagraphFirstLineIndent" ),

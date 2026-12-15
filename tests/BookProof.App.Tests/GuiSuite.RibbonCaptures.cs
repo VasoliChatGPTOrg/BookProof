@@ -576,8 +576,8 @@ internal sealed partial class GuiSuite
             OpenGallery( StudioRibbonTab.Design, UiText.RibbonBookThemeGallery, FormattingText.RibbonMoreThemes, "design-expanded" );
             OpenGallery( StudioRibbonTab.Design, UiText.RibbonColors, UiText.RibbonColors, "book-colors" );
             OpenGallery( StudioRibbonTab.View, UiText.Appearance, UiText.ApplicationTheme, "appearance" );
-            DialogFrame( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ), "style-editor" );
-            DialogFrame( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ), "design-editor" );
+            DialogFrame( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ), "style-editor" );
+            DialogFrame( new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ), "design-editor" );
             var reading = Track( new ReadingSettingsDialog( new() ) );
             reading.Show( studio );
             var choices = reading.GetVisualDescendants().OfType<ComboBox>().Single( box => AutomationProperties.GetName( box ) == UiText.RibbonReadingStyle );

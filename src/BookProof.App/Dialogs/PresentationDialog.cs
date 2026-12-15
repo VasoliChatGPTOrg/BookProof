@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -93,10 +94,10 @@ internal sealed class PresentationDialog : StudioDialog
             Number( nameof( DocumentPresentation.Top ), UiText.TopMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ),
             UiText.BottomMargin,
             Number( nameof( DocumentPresentation.Bottom ), UiText.BottomMargin, 0, ( decimal ) ( DocumentPresentation.MaximumHeight * DocumentPresentation.MaximumMarginFraction ) ) ) );
-        form.Children.Add( Pair( UiText.LeftMargin,
-            Number( nameof( DocumentPresentation.Left ), UiText.LeftMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
-            UiText.RightMargin,
-            Number( nameof( DocumentPresentation.Right ), UiText.RightMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ) ) );
+        form.Children.Add( Pair( FormattingText.LeftMargin,
+            Number( nameof( DocumentPresentation.Left ), FormattingText.LeftMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ),
+            FormattingText.RightMargin,
+            Number( nameof( DocumentPresentation.Right ), FormattingText.RightMargin, 0, ( decimal ) ( DocumentPresentation.MaximumWidth * DocumentPresentation.MaximumMarginFraction ) ) ) );
         form.Children.Add( Pair( UiText.ReadingZoomPercent,
             Number( ZoomField, UiText.ReadingZoomPercent, ( decimal ) DocumentViewState.MinimumZoom * DocumentViewState.PercentScale, ( decimal ) DocumentViewState.MaximumZoom * DocumentViewState.PercentScale ),
             UiText.Units,

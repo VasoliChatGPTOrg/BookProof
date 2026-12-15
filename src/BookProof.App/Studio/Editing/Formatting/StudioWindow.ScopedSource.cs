@@ -1,4 +1,5 @@
 using Vipl.BookProof.App.Dialogs.Source;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -9,8 +10,8 @@ public sealed partial class StudioWindow
     private const string SelectionSourceScope = SourceTransformCommands.Selection;
     private string? _sourceScope;
 
-    private static ViewChoice<string>[] SourceScopes => [ new( CurrentSourceScope, UiText.OptimizationCurrentHtml ),
-        new( WholeBookSourceScope, UiText.RibbonWholeBook ), new( SelectionSourceScope, UiText.OptimizationSelection ) ];
+    private static ViewChoice<string>[] SourceScopes => [ new( CurrentSourceScope, FormattingText.OptimizationCurrentHtml ),
+        new( WholeBookSourceScope, UiText.RibbonWholeBook ), new( SelectionSourceScope, FormattingText.OptimizationSelection ) ];
 
     private async Task SelectSourceScopeAsync()
     {

@@ -170,8 +170,8 @@ public sealed partial class StudioWindow
 
     private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
         input.Range.Anchor != input.Range.Active
-            ? ( input.Range.Anchor, input.Range.Active, UiText.OptimizationSelection )
-            : ( 0, input.Source.Text.Length, UiText.OptimizationCurrentHtml );
+            ? ( input.Range.Anchor, input.Range.Active, FormattingText.OptimizationSelection )
+            : ( 0, input.Source.Text.Length, FormattingText.OptimizationCurrentHtml );
 
     private Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
         UiText.RibbonUnicodeNormalization,
@@ -193,7 +193,7 @@ public sealed partial class StudioWindow
     private Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
         UiText.RibbonLigatures,
         ( input, ct ) => [ new( SourceTextTransform.Preview( input.Source.Text, input.Range.Anchor, input.Range.Active, TextTransform.ExpandLigatures, ct: ct ),
-            UiText.OptimizationSelection ) ],
+            FormattingText.OptimizationSelection ) ],
         selectOccurrences: true );
 
     private Task PreviewWhitespaceAsync() => PreviewTextTransformAsync( "cleanup-whitespace",

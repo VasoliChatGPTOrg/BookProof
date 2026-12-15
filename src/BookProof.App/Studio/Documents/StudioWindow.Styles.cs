@@ -276,10 +276,10 @@ public sealed partial class StudioWindow
         _inspector.Selection.Text = FormattingText.SelectAParagraphInDesignOrPlaceTheCode;
         foreach ( var value in _inspector.Formatting.Values )
         {
-            value.Text = InspectorPanel.NoValue;
+            value.Text = StudioControls.NoValue;
             ShowValueSource( value, null, false );
         }
-        _inspector.Tag.Text = InspectorPanel.NoValue;
+        _inspector.Tag.Text = StudioControls.NoValue;
         ShowSelectionCharacters( _fontChoicesBook, null, null );
         ClearParagraphIdentity();
 
@@ -328,7 +328,7 @@ public sealed partial class StudioWindow
         _inspector.Tag.Text = element.LocalName;
         _inspector.Structure.Text = UiText.Format( FormattingText.IDClass,
             string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            inspected.Id ?? InspectorPanel.NoValue,
+            inspected.Id ?? StudioControls.NoValue,
             inspected.ClassName );
         _inspector.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
         ShowDomStructure( selection.Side, selection.Path, model, inspected );

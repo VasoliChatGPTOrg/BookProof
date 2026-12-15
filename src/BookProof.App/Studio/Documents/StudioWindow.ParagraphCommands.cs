@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         IsEnabled = false
     };
 
-    private readonly TextBlock _paragraphLanguageControl = Text( InspectorPanel.NoValue );
+    private readonly TextBlock _paragraphLanguageControl = Text( StudioControls.NoValue );
     private readonly SuppressionScope _showingParagraphTag = new();
 
     private IEnumerable<Control> AlignmentControls => AlignmentCommands.SelectMany( entry => Commands.GetValueOrDefault( entry.Command ) ?? [] );
@@ -97,7 +97,7 @@ public sealed partial class StudioWindow
             _homeBlock.SelectedItem = _paragraphTagChoice.SelectedItem;
             _homeBlock.IsEnabled = editable;
         }
-        _paragraphLanguageControl.Text = EffectiveLanguage( inspected ) ?? InspectorPanel.NoValue;
+        _paragraphLanguageControl.Text = EffectiveLanguage( inspected ) ?? StudioControls.NoValue;
     }
 
     private void ClearParagraphIdentity() => ShowParagraphIdentity( null, null, false );

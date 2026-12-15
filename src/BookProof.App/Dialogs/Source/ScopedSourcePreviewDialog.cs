@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.Source;
 
 internal sealed class ScopedSourcePreviewDialog : StudioDialog
@@ -11,7 +13,7 @@ internal sealed class ScopedSourcePreviewDialog : StudioDialog
             ItemsSource = files.Select( file => UiText.Format( UiText.SourceScopeEditsInFile, file.Path, file.Stages.Sum( stage => stage.Changes.Count ) ) ).ToArray(),
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         };
-        Describe( affected, UiText.OptimizationAffectedFiles );
+        Describe( affected, FormattingText.OptimizationAffectedFiles );
         var apply = PrimaryButton( UiText.Apply, () => true );
         apply.IsEnabled = files.Count > 0;
         var headings = new List<Control> { DialogTitle( title ), WrappedText( scope ) };
@@ -19,7 +21,7 @@ internal sealed class ScopedSourcePreviewDialog : StudioDialog
         {
             headings.Add( WrappedText( report ) );
         }
-        headings.Add( Text( UiText.OptimizationAffectedFiles ) );
+        headings.Add( Text( FormattingText.OptimizationAffectedFiles ) );
         Content = ScrollingForm( headings, apply, affected );
     }
 }

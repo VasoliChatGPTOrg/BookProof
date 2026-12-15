@@ -6,6 +6,9 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // Issue #377 (c7e4e722, "Add font, unit and color helpers to the style definition editor"). Issue #677: the editor is
+    // a dialog view of the Formatting module; the check stays here while the view draws the icon set and the bundled
+    // fonts the application's assembly serves.
     private void StyleEditorFields() => Test( "The style editor offers the book's and installed fonts, steps values in their own unit, picks or inherits colors, marks the invalid field and says how many elements use the style",
         () =>
     {
@@ -13,13 +16,14 @@ internal sealed partial class GuiSuite
         var book = studio.Session.Project.After!;
         var revision = Snapshot( book );
         var body = BookStyles.Catalog( book ).Single( style => style.Id == BookStyles.BodyId );
-        var dialog = Track( new StyleEditorDialog( BookStyles.Copy( body ), false, new( book, 3 ) ) );
+        StyleEditorDialog editor = new( BookStyles.Copy( body ), false, new( book, 3 ) );
+        var dialog = Track( new DialogViewWindow( editor ) );
         dialog.Show( studio );
         Dispatcher.UIThread.RunJobs();
 
         // The usage line names the number of elements a saved definition changes.
         var usage = dialog.FindControl<TextBlock>( "StyleUsage" )!;
-        Check( usage.IsVisible && usage.Text == UiText.Format( FormattingText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
+        Check( usage.IsVisible && usage.Text == FormattingText.Format( FormattingText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
 
         // The font list is the book's declared, the generic and the installed families; a choice writes valid CSS.
         var fonts = dialog.FindControl<ListBox>( "StyleFontChoices" )!;
@@ -30,14 +34,14 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         fonts.SelectedItem = offered.First( choice => choice.Family == "sans-serif" );
         Dispatcher.UIThread.RunJobs();
-        Check( Field( CssProperties.FontFamily ).Text == "sans-serif" && dialog.Candidate?.Properties[ CssProperties.FontFamily ] == "sans-serif", "Choosing a generic family did not write it" );
+        Check( Field( CssProperties.FontFamily ).Text == "sans-serif" && editor.Candidate?.Properties[ CssProperties.FontFamily ] == "sans-serif", "Choosing a generic family did not write it" );
         if ( offered.FirstOrDefault( choice => choice.Source == FontSource.Installed && choice.Family.Contains( ' ' ) ) is { } spaced )
         {
             picker.Flyout.ShowAt( picker );
             Dispatcher.UIThread.RunJobs();
             fonts.SelectedItem = spaced;
             Dispatcher.UIThread.RunJobs();
-            Check( Field( CssProperties.FontFamily ).Text == CharacterStyles.FamilyValue( spaced.Family ) && dialog.Candidate is not null, "An installed family with a space was not written as a quoted, valid value" );
+            Check( Field( CssProperties.FontFamily ).Text == CharacterStyles.FamilyValue( spaced.Family ) && editor.Candidate is not null, "An installed family with a space was not written as a quoted, valid value" );
         }
 
         // Steps keep the author's unit and its natural increment.
@@ -56,18 +60,18 @@ internal sealed partial class GuiSuite
         foreach ( var ( property, from, larger, to ) in steps )
         {
             var stepped = Stepped( property, from, larger );
-            Check( stepped == to && dialog.Candidate is not null, $"{property}: {from} stepped {( larger ? "up" : "down" )} gave {stepped}, not {to}, or an invalid style" );
+            Check( stepped == to && editor.Candidate is not null, $"{property}: {from} stepped {( larger ? "up" : "down" )} gave {stepped}, not {to}, or an invalid style" );
         }
 
         Choose( CssProperties.Color, "#8b0000" );
         Check( Field( CssProperties.Color ).Text == "#8b0000" && ( ( Border ) Picker( CssProperties.Color ).Content! ).Background is ISolidColorBrush { Color: var shown } && shown == Color.Parse( "#8b0000" )
-            && dialog.Candidate?.Properties[ CssProperties.Color ] == "#8b0000",
+            && editor.Candidate?.Properties[ CssProperties.Color ] == "#8b0000",
             "A palette color did not reach the field, its swatch and the style" );
         Choose( CssProperties.Color, FormattingText.Inherit );
-        Check( Field( CssProperties.Color ).Text == "" && dialog.Candidate?.Properties.ContainsKey( CssProperties.Color ) == false && dialog.FindControl<TextBlock>( "StyleInheritance" )!.Text!.Contains( CssProperties.Color, StringComparison.Ordinal ),
+        Check( Field( CssProperties.Color ).Text == "" && editor.Candidate?.Properties.ContainsKey( CssProperties.Color ) == false && dialog.FindControl<TextBlock>( "StyleInheritance" )!.Text!.Contains( CssProperties.Color, StringComparison.Ordinal ),
             "Inherit did not clear the color and list it as inherited" );
         Choose( CssProperties.BackgroundColor, FormattingText.HighlightNone );
-        Check( Field( CssProperties.BackgroundColor ).Text == "transparent" && dialog.Candidate is not null, "Removing the highlight did not write transparent" );
+        Check( Field( CssProperties.BackgroundColor ).Text == "transparent" && editor.Candidate is not null, "Removing the highlight did not write transparent" );
 
         // An invalid value is marked on its own field, blocks saving and clears when corrected; no other field is blamed.
         var size = Field( CssProperties.FontSize );
@@ -83,7 +87,7 @@ internal sealed partial class GuiSuite
         dialog.Close();
 
         // A new style has no uses to report.
-        var fresh = Track( new StyleEditorDialog( BookStyles.CreateUserStyle( body, "Fresh" ), true, new( book ) ) );
+        var fresh = Track( new DialogViewWindow( new StyleEditorDialog( BookStyles.CreateUserStyle( body, "Fresh" ), true, new( book ) ) ) );
         fresh.Show( studio );
         Dispatcher.UIThread.RunJobs();
         Check( !fresh.FindControl<TextBlock>( "StyleUsage" )!.IsVisible, "A new style reports uses" );
@@ -132,7 +136,7 @@ internal sealed partial class GuiSuite
         var studio = OpenDemoDesign();
         var revision = Snapshot( studio.Session.Project.After! );
         var initial = BookThemes.Duplicate( BookThemes.Presets[ 0 ], "Roles" );
-        var dialog = Track( new DesignDefinitionDialog( initial, true ) );
+        var dialog = Track( new DialogViewWindow( new DesignDefinitionDialog( initial, true ) ) );
         var editing = dialog.ShowDialog<BookTheme?>( studio );
         Dispatcher.UIThread.RunJobs();
         var roles = dialog.FindControl<ListBox>( "DesignRoles" )!;
@@ -149,7 +153,7 @@ internal sealed partial class GuiSuite
         Check( Field( CssProperties.FontSize ).Text == heading.Properties[ CssProperties.FontSize ], "The heading role does not show its own size" );
         Field( CssProperties.FontSize ).Text = "2.4em";
         Select( quote.ToString() );
-        Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == UiText.Format( FormattingText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
+        Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == FormattingText.Format( FormattingText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
             "A property the quotation leaves to the body does not show the body's value as its hint" );
         Field( CssProperties.Color ).Text = "#8b0000";
         Select( heading.ToString() );

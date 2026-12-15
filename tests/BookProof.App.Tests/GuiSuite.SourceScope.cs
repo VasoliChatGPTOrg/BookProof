@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Vipl.BookProof.App.Dialogs.Source;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -42,9 +43,9 @@ internal sealed partial class GuiSuite
         var ( chooser, scopes, choosing ) = OpenTextChoices( studio, "source-scope" );
         Check( scopes.ItemCount == 3 && scopes.SelectedItem is ViewChoice<string> { Caption: var shown } && shown == UiText.RibbonWholeBook,
             "The scope chooser does not start at the whole book in use" );
-        scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == UiText.OptimizationSelection );
+        scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == FormattingText.OptimizationSelection );
         InvokeTextDialogButton( chooser, UiText.Apply, choosing );
-        Check( studio.GlobalStatus.Text == UiText.OptimizationSelection, "The chosen scope was not applied: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == FormattingText.OptimizationSelection, "The chosen scope was not applied: " + studio.GlobalStatus.Text );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
         return;

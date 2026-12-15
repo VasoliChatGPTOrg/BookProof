@@ -1,11 +1,10 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>Edits one reusable named style; the owner commits the result as a book transaction.</summary>
-internal sealed class StyleEditorDialog : StudioDialog
+public sealed class StyleEditorDialog : DialogView
 {
     /// <summary>A combo box entry whose absent value keeps the current markup or inherits from the book.</summary>
     private sealed record OptionalChoice( string? Value, string AbsentLabel )
@@ -24,16 +23,17 @@ internal sealed class StyleEditorDialog : StudioDialog
     // The colors offered beside a color field; any other valid CSS color can still be typed.
     private static readonly string[] Palette = [ "#000000", "#444444", "#777777", "#ffffff", "#8b0000", "#b35c00", "#006400", "#00008b", "#5b2a86", "#fff59d" ];
     private const double MinimumLineHeight = 0.5;
+    private const string PaperInkResource = "Studio.Document.LightInk";
     private readonly Button _apply;
 
-    internal NamedStyle? Candidate { get; private set; }
+    public NamedStyle? Candidate { get; private set; }
 
-    internal StyleEditorDialog( NamedStyle style, bool create = false, StyleEditorContext? context = null )
+    public StyleEditorDialog( NamedStyle style, bool create = false, StyleEditorContext? context = null )
     {
         _context = context ?? new();
         Classes.Add( StudioClasses.StyleEditorDialog );
         _original = BookStyles.Copy( style );
-        Title = create ? UiText.CreateStyle : FormattingText.ModifyStyle2;
+        Title = create ? FormattingText.CreateStyle : FormattingText.ModifyStyle2;
         CanResize = true;
         var header = new StackPanel
         {
@@ -53,10 +53,10 @@ internal sealed class StyleEditorDialog : StudioDialog
                     Classes = { StudioClasses.Muted }
                 },
                 // Every use changes with the definition, so the editor says how many there are.
-                Register( "StyleUsage",
+                Forms.Register( "StyleUsage",
                     new TextBlock
                 {
-                    Text = _context.Uses is { } uses ? uses == 0 ? FormattingText.StyleNotUsedYet : UiText.Format( FormattingText.StyleUsedByElements, uses ) : "",
+                    Text = _context.Uses is { } uses ? uses == 0 ? FormattingText.StyleNotUsedYet : FormattingText.Format( FormattingText.StyleUsedByElements, uses ) : "",
                     IsVisible = _context.Uses is not null,
                     Classes = { StudioClasses.Muted }
                 } )
@@ -66,12 +66,12 @@ internal sealed class StyleEditorDialog : StudioDialog
         {
             Classes = { StudioClasses.StyleEditorForm }
         };
-        _name = Register( "StyleName", new TextBox
+        _name = Forms.Register( "StyleName", new TextBox
         {
             Text = BookStyles.DisplayName( style )
         } );
         OptionalChoice[] tags = [ new( null, FormattingText.KeepExistingTag ), .. HtmlGrammar.StyleBlocks.Select( tag => new OptionalChoice( tag, FormattingText.KeepExistingTag ) ) ];
-        _tag = Register( "StyleTag",
+        _tag = Forms.Register( "StyleTag",
             new ComboBox
             {
                 ItemsSource = tags,
@@ -85,22 +85,22 @@ internal sealed class StyleEditorDialog : StudioDialog
             FontField( FormattingText.FontFamily ),
             FormattingText.FontSizeWithUnits,
             Stepped( CssProperties.FontSize, "1em", FormattingText.FontSizeWithUnits, FontSizeSteps.Step ) ) );
-        form.Children.Add( Pair( FormattingText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), UiText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
+        form.Children.Add( Pair( FormattingText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), FormattingText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
         form.Children.Add( Pair( FormattingText.TextColor, ColorField( CssProperties.Color, "#202020", FormattingText.TextColor ), FormattingText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", FormattingText.Highlight ) ) );
-        form.Children.Add( Pair( UiText.Alignment,
+        form.Children.Add( Pair( FormattingText.Alignment,
             Options( CssProperties.TextAlign, "left", "center", "right", "justify", "start", "end" ),
-            UiText.LineSpacing,
-            Stepped( CssProperties.LineHeight, "1.4", UiText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );
+            FormattingText.LineSpacing,
+            Stepped( CssProperties.LineHeight, "1.4", FormattingText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );
         form.Children.Add( Pair( FormattingText.SpaceBefore, Length( CssProperties.MarginTop, "0em", FormattingText.SpaceBefore ), FormattingText.SpaceAfter, Length( CssProperties.MarginBottom, "0.5em", FormattingText.SpaceAfter ) ) );
         form.Children.Add( Pair( FormattingText.FirstLineIndent, Length( CssProperties.TextIndent, "1.25em", FormattingText.FirstLineIndent, double.NegativeInfinity ), FormattingText.Decoration,
             Options( CssProperties.TextDecoration, "none", "underline", "line-through", "underline line-through" ) ) );
-        _preview = Register( "StyleVisualPreview", new TextBlock
+        _preview = Forms.Register( "StyleVisualPreview", new TextBlock
         {
             Text = FormattingText.TheJudgementOfTasteANamedStyleKeepsYour,
             TextWrapping = TextWrapping.Wrap,
             FontFamily = Serif
         } );
-        _css = Register( "StyleCssPreview", new TextBox
+        _css = Forms.Register( "StyleCssPreview", new TextBox
         {
             IsReadOnly = true,
             AcceptsReturn = true,
@@ -109,7 +109,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             TextWrapping = TextWrapping.NoWrap
         } );
         NameField( _css, FormattingText.GeneratedCSS );
-        _inheritance = Register( "StyleInheritance", new TextBlock
+        _inheritance = Forms.Register( "StyleInheritance", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
@@ -124,7 +124,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                     Text = FormattingText.StylePreview,
                     FontWeight = FontWeight.SemiBold
                 },
-                Register( "StylePreviewPaper",
+                Forms.Register( "StylePreviewPaper",
                     new Border
                 {
                     Classes = { StudioClasses.StylePaper, StudioClasses.StyleEditorPaperPreview },
@@ -159,14 +159,14 @@ internal sealed class StyleEditorDialog : StudioDialog
             Content = details,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         }, 0, 2 );
-        _error = Register( "StyleError", new TextBlock
+        _error = Forms.Register( "StyleError", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.FileError }
         } );
-        _apply = Register( "StyleApply", new Button
+        _apply = Forms.Register( "StyleApply", new Button
         {
-            Content = create ? UiText.CreateStyle : FormattingText.SaveStyle,
+            Content = create ? FormattingText.CreateStyle : FormattingText.SaveStyle,
             Classes = { StudioClasses.Primary },
             IsDefault = true
         } );
@@ -177,7 +177,7 @@ internal sealed class StyleEditorDialog : StudioDialog
                 Close( Candidate );
             }
         };
-        Content = PreviewForm( [ header ], _apply, new DockPanel
+        Content = Forms.PreviewForm( [ header ], _apply, new DockPanel
         {
             Classes = { StudioClasses.DialogDetailList },
             Children = { Docked( _error, Dock.Bottom ), content }
@@ -194,7 +194,7 @@ internal sealed class StyleEditorDialog : StudioDialog
 
     private TextBox Value( string property, string placeholder )
     {
-        var field = Register( "Style-" + property, new TextBox
+        var field = Forms.Register( "Style-" + property, new TextBox
         {
             Text = _original.Properties.GetValueOrDefault( property ) ?? "",
             PlaceholderText = placeholder
@@ -221,7 +221,7 @@ internal sealed class StyleEditorDialog : StudioDialog
 
     private Button Helper( string name, string label, Control content )
     {
-        var button = Register( name, new Button
+        var button = Forms.Register( name, new Button
         {
             Content = content,
             Classes = { StudioClasses.StyleEditorHelper }
@@ -235,7 +235,7 @@ internal sealed class StyleEditorDialog : StudioDialog
     {
         var field = Value( CssProperties.FontFamily, "Georgia, serif" );
         var choices = FontCatalog.Choices( _context.Book );
-        var list = Register( "StyleFontChoices", new ListBox
+        var list = Forms.Register( "StyleFontChoices", new ListBox
         {
             ItemsSource = choices,
             Classes = { StudioClasses.StyleEditorFonts }
@@ -273,7 +273,7 @@ internal sealed class StyleEditorDialog : StudioDialog
 
         Button Step( bool larger )
         {
-            var caption = UiText.Format( larger ? FormattingText.IncreaseValue : FormattingText.DecreaseValue, label );
+            var caption = FormattingText.Format( larger ? FormattingText.IncreaseValue : FormattingText.DecreaseValue, label );
             var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? Glyph( "chevron-up" ) : Glyph( "chevron-down" ) );
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;
@@ -317,7 +317,7 @@ internal sealed class StyleEditorDialog : StudioDialog
             Offer( FormattingText.HighlightNone, "transparent", Text( FormattingText.HighlightNone ) );
         }
 
-        var pick = Helper( "Style-" + property + "-picker", UiText.Format( FormattingText.ChooseColorFor, label ), sample );
+        var pick = Helper( "Style-" + property + "-picker", FormattingText.Format( FormattingText.ChooseColorFor, label ), sample );
         pick.Flyout = flyout;
         _swatchUpdates.Add( () => sample.Background = StylePresentation.Brush( field.Text?.Trim() ) );
         return WithHelpers( field, label, pick );
@@ -414,14 +414,14 @@ internal sealed class StyleEditorDialog : StudioDialog
             } );
             _css.Text = Candidate.Css;
             var inherited = _values.Keys.Where( key => !Candidate.Properties.ContainsKey( key ) ).ToArray();
-            _inheritance.Text = UiText.Format( FormattingText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? InspectorPanel.NoValue : string.Join( ", ", inherited ) );
+            _inheritance.Text = FormattingText.Format( FormattingText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? NoValue : string.Join( ", ", inherited ) );
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;
             _preview.FontSize = StylePresentation.Length( p.GetValueOrDefault( CssProperties.FontSize ), StylePresentation.DefaultFontSize );
             _preview.FontWeight = StylePresentation.Weight( p.GetValueOrDefault( CssProperties.FontWeight ) );
             _preview.FontStyle = StylePresentation.Slant( p.GetValueOrDefault( CssProperties.FontStyle ) );
-            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( CssProperties.Color ) ) ?? ( IBrush ) this.FindResource( "Studio.Document.LightInk" )!;
+            _preview.Foreground = StylePresentation.Brush( p.GetValueOrDefault( CssProperties.Color ) ) ?? PaperInk();
             _preview.Background = StylePresentation.Brush( p.GetValueOrDefault( CssProperties.BackgroundColor ) );
             _preview.TextAlignment = StylePresentation.Alignment( p.GetValueOrDefault( CssProperties.TextAlign ) );
             _preview.LineHeight = StylePresentation.LineHeight( p.GetValueOrDefault( CssProperties.LineHeight ), _preview.FontSize );
@@ -435,4 +435,10 @@ internal sealed class StyleEditorDialog : StudioDialog
             _error.Text = ex.Message;
         }
     }
+
+    /// <summary>
+    /// The ink of the light paper sample. A view that no window hosts yet finds nothing of its own; the application's
+    /// value applies then.
+    /// </summary>
+    private IBrush? PaperInk() => this.FindResource( PaperInkResource ) as IBrush ?? Application.Current?.FindResource( PaperInkResource ) as IBrush;
 }

@@ -77,6 +77,9 @@ public static class StudioControls
         ToolTip.SetTip( control, help );
     }
 
+    /// <summary>The caption of a field that has no value to show.</summary>
+    public const string NoValue = "—";
+
     public static FontFamily Serif => new( "avares://BookProof/Assets/Fonts#DejaVu Serif" );
 
     public static FontFamily Mono => new( "avares://BookProof/Assets/Fonts#DejaVu Sans Mono" );

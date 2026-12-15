@@ -678,9 +678,10 @@ internal sealed partial class GuiSuite
                     [ "background-color" ] = "#f4ecd8"
                 }
             };
-            var dialog = new StyleEditorDialog( style );
+            StyleEditorDialog editor = new( style );
+            var dialog = new DialogViewWindow( editor );
             dialog.Show( studio );
-            var expected = dialog.Candidate!.Css;
+            var expected = editor.Candidate!.Css;
             var preview = Find<TextBlock>( dialog, "StyleVisualPreview" );
             var paper = Find<Border>( dialog, "StylePreviewPaper" );
             var error = Find<TextBlock>( dialog, "StyleError" );
@@ -697,17 +698,17 @@ internal sealed partial class GuiSuite
                 dialog.UpdateLayout();
                 color.Text = "#203040";
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Candidate!.Css == expected && SolidColor( preview.Foreground ) == Color.Parse( "#203040" ) && SolidColor( preview.Background ) == Color.Parse( "#f4ecd8" ) );
+                Check( editor.Candidate!.Css == expected && SolidColor( preview.Foreground ) == Color.Parse( "#203040" ) && SolidColor( preview.Background ) == Color.Parse( "#f4ecd8" ) );
                 Check( SolidColor( paper.Background ) == SolidColor( ( IBrush ) studio.FindResource( "Studio.Document.LightPaper" )! ) && SolidColor( paper.BorderBrush ) == SolidColor( ( IBrush ) studio.FindResource( "Studio.Document.LightEdge" )! ) );
                 Check( SolidColor( apply.Background ) == SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.PrimaryBackground" )! ) && SolidColor( apply.Foreground ) == SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.OnPrimary" )! ) );
                 color.Text = "not-a-color";
                 Dispatcher.UIThread.RunJobs();
-                Check( dialog.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && SolidColor( error.Foreground ) == SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
+                Check( editor.Candidate is null && !apply.IsEnabled && !string.IsNullOrWhiteSpace( error.Text ) && SolidColor( error.Foreground ) == SolidColor( ( IBrush ) studio.FindResource( studio.ActualThemeVariant, "Studio.Danger" )! ) );
                 SaveCapture( dialog, "shared-style-palette-" + name + ".png" );
             }
             color.Text = "";
             Dispatcher.UIThread.RunJobs();
-            Check( SolidColor( preview.Foreground ) == SolidColor( ( IBrush ) studio.FindResource( "Studio.Document.LightInk" )! ) && !dialog.Candidate!.Properties.ContainsKey( "color" ) );
+            Check( SolidColor( preview.Foreground ) == SolidColor( ( IBrush ) studio.FindResource( "Studio.Document.LightInk" )! ) && !editor.Candidate!.Properties.ContainsKey( "color" ) );
             Check( buffer.Draft == draft && Preserved( book, bytes ) );
             dialog.Close();
             StudioAppearance.Show( AppearancePreference.Light );

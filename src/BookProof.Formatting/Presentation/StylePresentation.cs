@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.App.Documents;
+namespace Vipl.BookProof.Formatting;
 
-internal static partial class StylePresentation
+public static partial class StylePresentation
 {
-    internal const double DefaultFontSize = 16;
+    public const double DefaultFontSize = 16;
     private const double CssPixelsPerInch = 96;
     private const double PointsPerInch = 72;
     private const double MaximumPixels = 1000;
@@ -18,11 +18,11 @@ internal static partial class StylePresentation
     [ GeneratedRegex( @"^(-?(?:\d+(?:\.\d+)?|\.\d+))(em|rem|pt|px|%)?$" ) ]
     private static partial Regex CssLength();
 
-    internal static FontWeight Weight( string? css ) => css is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
+    public static FontWeight Weight( string? css ) => css is "bold" or "600" or "700" or "800" or "900" ? FontWeight.Bold : FontWeight.Normal;
 
-    internal static FontStyle Slant( string? css ) => css is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
+    public static FontStyle Slant( string? css ) => css is "italic" or "oblique" ? FontStyle.Italic : FontStyle.Normal;
 
-    internal static double Length( string? css, double basis )
+    public static double Length( string? css, double basis )
     {
         if ( css is null )
             return basis;
@@ -41,9 +41,9 @@ internal static partial class StylePresentation
             MaximumPixels );
     }
 
-    internal static double LineHeight( string? css, double fontSize ) => css is null or "normal" ? fontSize * DefaultLineHeight : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, MaximumPixels ) : Math.Max( 1, Length( css, fontSize ) );
+    public static double LineHeight( string? css, double fontSize ) => css is null or "normal" ? fontSize * DefaultLineHeight : double.TryParse( css, NumberStyles.Float, CultureInfo.InvariantCulture, out var multiplier ) ? Math.Clamp( multiplier * fontSize, 1, MaximumPixels ) : Math.Max( 1, Length( css, fontSize ) );
 
-    internal static IBrush? Brush( string? value )
+    public static IBrush? Brush( string? value )
     {
         if ( value is { Length: 9 } && value[ 0 ] == '#' && uint.TryParse( value.AsSpan( 1 ), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgba ) )
             return new SolidColorBrush( Color.FromArgb( ( byte ) rgba, ( byte ) ( rgba >> 24 ), ( byte ) ( rgba >> 16 ), ( byte ) ( rgba >> 8 ) ) );
@@ -51,7 +51,7 @@ internal static partial class StylePresentation
     }
 
     /// <summary>A brush for a computed color, which AngleSharp writes as rgb() or rgba(); a fully transparent color paints nothing.</summary>
-    internal static IBrush? ComputedBrush( string? value ) => value is not null && CssRgb().Match( value ) is { Success: true } rgb ? RgbBrush( rgb ) : Brush( value );
+    public static IBrush? ComputedBrush( string? value ) => value is not null && CssRgb().Match( value ) is { Success: true } rgb ? RgbBrush( rgb ) : Brush( value );
 
     /// <summary>A brush for a computed rgb() or rgba() color; a fully transparent color paints nothing.</summary>
     private static IBrush? RgbBrush( Match rgb )
@@ -61,7 +61,7 @@ internal static partial class StylePresentation
         byte Channel( int group ) => ( byte ) Math.Clamp( int.Parse( rgb.Groups[ group ].Value, CultureInfo.InvariantCulture ), 0, byte.MaxValue );
     }
 
-    internal static TextAlignment Alignment( string? css ) => css switch
+    public static TextAlignment Alignment( string? css ) => css switch
     {
         "center" => TextAlignment.Center,
         "right" or "end" => TextAlignment.Right,
@@ -69,9 +69,9 @@ internal static partial class StylePresentation
         _ => TextAlignment.Left
     };
 
-    internal static FontFamily Font( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null ) => FontCatalog.Resolve( css, bookFaces );
+    public static FontFamily Font( string? css, IReadOnlyDictionary<string, FontFamily>? bookFaces = null ) => FontCatalog.Resolve( css, bookFaces );
 
-    internal static TextDecorationCollection? Decorations( string? css ) => css switch
+    public static TextDecorationCollection? Decorations( string? css ) => css switch
     {
         "underline" => TextDecorations.Underline,
         "line-through" => TextDecorations.Strikethrough,
@@ -80,7 +80,7 @@ internal static partial class StylePresentation
     };
 
     /// <summary>Merges the collections in order, keeping the first decoration at each location.</summary>
-    internal static TextDecorationCollection? MergeDecorations( TextDecorationCollection? first, TextDecorationCollection? second, TextDecorationCollection? third = null )
+    public static TextDecorationCollection? MergeDecorations( TextDecorationCollection? first, TextDecorationCollection? second, TextDecorationCollection? third = null )
     {
         var merged = MergePair( first, second );
         return third is null ? merged : MergePair( merged, third );

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.Proofing;
 
 internal sealed class ProofingSettingsDialog : StudioDialog
@@ -8,7 +10,7 @@ internal sealed class ProofingSettingsDialog : StudioDialog
         Classes.Add( StudioClasses.PresentationDialog );
         var scope = ChoiceField( "ProofingDefaultScope",
             [ new( ProofingScopeKind.Book, UiText.RibbonEntireBook ), new( ProofingScopeKind.Section, UiText.RibbonCurrentSection ),
-                new( ProofingScopeKind.Selection, UiText.OptimizationSelection ) ],
+                new( ProofingScopeKind.Selection, FormattingText.OptimizationSelection ) ],
             current.DefaultScope,
             UiText.ProofingDefaultScope );
         var provider = ChoiceField( "ProofingOcrProvider",

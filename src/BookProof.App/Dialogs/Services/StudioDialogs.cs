@@ -96,7 +96,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => ShowViewAsync<string?>( owner, new RenameStyleDialog( style ) );
 
     public Task<BookDesignPalette?> CustomBookPaletteAsync( Window owner, IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
-        => new BookPaletteDialog( initial, takenNames ).ShowDialog<BookDesignPalette?>( owner );
+        => ShowViewAsync<BookDesignPalette?>( owner, new BookPaletteDialog( initial, takenNames ) );
 
     public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
         => new TextChoiceDialog( UiText.RibbonApplyBookColors, palettes, UiText.ApplyBookColors ).ShowDialog<string?>( owner );
@@ -161,7 +161,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => new PresentationDialog( paper, zoom ).ShowDialog<PresentationChoice?>( owner );
 
     public Task<NamedStyle?> StyleAsync( Window owner, NamedStyle style, bool create, StyleEditorContext? context = null ) =>
-        new StyleEditorDialog( style, create, context ).ShowDialog<NamedStyle?>( owner );
+        ShowViewAsync<NamedStyle?>( owner, new StyleEditorDialog( style, create, context ) );
 
     public Task<ReadingPreferences?> ReadingAsync( Window owner, ReadingPreferences current, DocumentPresentation book ) =>
         new ReadingSettingsDialog( current, book ).ShowDialog<ReadingPreferences?>( owner );
@@ -169,16 +169,16 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<string?> ColorAsync( Window owner ) => new RibbonColorDialog().ShowDialog<string?>( owner );
 
     public Task<BookTheme?> DesignDefinitionAsync( Window owner, BookTheme initial, bool create ) =>
-        new DesignDefinitionDialog( initial, create ).ShowDialog<BookTheme?>( owner );
+        ShowViewAsync<BookTheme?>( owner, new DesignDefinitionDialog( initial, create ) );
 
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
         => ShowViewAsync<BookThemeChange?>( owner, new BookThemesDialog( request ) );
 
     public Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable )
-        => new StyleOptimizationOptionsDialog( currentAvailable, selectionAvailable ).ShowDialog<StyleOptimizationSettings?>( owner );
+        => ShowViewAsync<StyleOptimizationSettings?>( owner, new StyleOptimizationOptionsDialog( currentAvailable, selectionAvailable ) );
 
     public Task<StyleOptimizationChoice?> StyleOptimizationPreviewAsync( Window owner, StyleOptimizationPreview preview )
-        => new StyleOptimizationPreviewDialog( preview ).ShowDialog<StyleOptimizationChoice?>( owner );
+        => ShowViewAsync<StyleOptimizationChoice?>( owner, new StyleOptimizationPreviewDialog( preview ) );
 
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
         => ShowViewAsync<ImmutableDictionary<string, string>?>( owner, new ParagraphFormattingDialog( request ) );

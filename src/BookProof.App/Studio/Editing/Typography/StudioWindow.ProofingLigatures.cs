@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
         var label = scope switch
         {
             ProofingScopeKind.Section => UiText.RibbonCurrentSection,
-            ProofingScopeKind.Selection => UiText.OptimizationSelection,
+            ProofingScopeKind.Selection => FormattingText.OptimizationSelection,
             _ => UiText.RibbonEntireBook
         };
         return new( session, book, session.ChangeVersion, scope, path, selection, sources, label );
