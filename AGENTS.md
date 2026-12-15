@@ -74,7 +74,9 @@
 - Apply Avalonia style classes only through `Themes/StudioClasses.cs` (TD-30, #529): a member there
   needs a theme selector, a marker needs a GUI test or behavior that reads it, and no class literal
   appears elsewhere. `tests/ci/test_architecture.py` enforces this.
-- Put dialog and shared-control geometry in Themes/StudioLayout.axaml. Resource defaults
+- Put shared-control geometry and the geometry of the application's own dialogs in
+  Themes/StudioLayout.axaml. A module states the geometry of the dialogs it owns in its own
+  `Themes` layout file and gives it to the host through `IStyledModule` (#677). Resource defaults
   must yield to explicit user/saved sizes; main-window startup geometry uses typed options.
 - Group files by responsibility. StudioWindow partial declarations keep their common
   namespace; other desktop components use the namespace of their owning module.

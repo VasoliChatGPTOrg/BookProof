@@ -1,5 +1,7 @@
 using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Formatting.Themes;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting;
@@ -12,11 +14,13 @@ public interface IDraftStyleScheduler
     Task<bool> DispatchAsync( Func<bool> apply );
 }
 
-public sealed class FormattingModule : IBookProofModule, ILocalizedModule
+public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "formatting" ) );
 
     public ResourceManager Texts => FormattingText.Resources;
+
+    public Styles CreateStyles() => new FormattingLayout();
 
     public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
 }
