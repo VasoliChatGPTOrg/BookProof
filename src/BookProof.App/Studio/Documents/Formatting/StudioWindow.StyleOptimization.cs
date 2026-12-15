@@ -1,4 +1,5 @@
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -37,7 +38,7 @@ public sealed partial class StudioWindow
         {
             if ( !_closed && ReferenceEquals( StyleOptimizer, optimizer ) )
             {
-                ShowOperationFailure( error, UiText.OptimizeStyles );
+                ShowOperationFailure( error, FormattingText.OptimizeStyles );
             }
         }
     }

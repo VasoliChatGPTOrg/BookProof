@@ -1,4 +1,5 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -10,7 +11,7 @@ internal sealed class StyleOptimizationOptionsDialog : StudioDialog
 {
     internal StyleOptimizationOptionsDialog( bool currentAvailable, bool selectionAvailable )
     {
-        Title = UiText.OptimizeStyles;
+        Title = FormattingText.OptimizeStyles;
         Classes.Add( StudioClasses.StyleOptimizationOptions );
         DialogOption<StyleOptimizationScope>[] scopes =
         [
@@ -63,7 +64,7 @@ internal sealed class StyleOptimizationPreviewDialog : StudioDialog
     internal StyleOptimizationPreviewDialog( StyleOptimizationPreview preview )
     {
         _preview = preview;
-        Title = UiText.OptimizeStyles;
+        Title = FormattingText.OptimizeStyles;
         Classes.Add( StudioClasses.StyleOptimizationPreview );
         var refactor = preview.Request.Mode == StyleOptimizationMode.RefactorSuggestions;
         _suggestions = Register( "OptimizationSuggestions", new ComboBox

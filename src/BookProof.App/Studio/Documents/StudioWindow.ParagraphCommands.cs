@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -34,7 +35,7 @@ public sealed partial class StudioWindow
             ParagraphCommandUnavailable );
     }
 
-    private string? ParagraphCommandUnavailable() => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst;
+    private string? ParagraphCommandUnavailable() => CanApplyNamedStyle() ? null : FormattingText.SelectAWritableRevisionParagraphFirst;
 
     /// <summary>The Inspector's semantic tag choice, which retags the selected paragraphs once its drop-down closes.</summary>
     private ComboBox ParagraphTagChoice()

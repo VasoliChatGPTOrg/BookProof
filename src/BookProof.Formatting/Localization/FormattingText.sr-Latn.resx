@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
+    <value>Primeni kopirano formatiranje teksta</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Podebljano</value>
+  </data>
+  <data name="BookThemes" xml:space="preserve">
+    <value>Teme knjige</value>
+  </data>
+  <data name="ClearInlineFormatting" xml:space="preserve">
+    <value>Ukloni direktno formatiranje teksta</value>
+  </data>
+  <data name="CopyInlineFormatting" xml:space="preserve">
+    <value>Kopiraj formatiranje teksta</value>
+  </data>
+  <data name="CopyInlineFormattingFirst" xml:space="preserve">
+    <value>Prvo kopirajte formatiranje sa kursora u tekstu ili iz izabranog teksta.</value>
+  </data>
+  <data name="CreateNamedStyle" xml:space="preserve">
+    <value>Napravi imenovani stil</value>
+  </data>
+  <data name="DeleteStyle" xml:space="preserve">
+    <value>Obriši stil</value>
+  </data>
+  <data name="InsertNonbreakingSpace" xml:space="preserve">
+    <value>Umetni nerastavljivi razmak</value>
+  </data>
+  <data name="InsertSoftHyphen" xml:space="preserve">
+    <value>Umetni uslovnu crticu za rastavljanje</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Kurziv</value>
+  </data>
+  <data name="ModifyNamedStyle" xml:space="preserve">
+    <value>Izmeni imenovani stil</value>
+  </data>
+  <data name="NonbreakingSpaceInserted" xml:space="preserve">
+    <value>Nerastavljivi razmak je umetnut u nacrt.</value>
+  </data>
+  <data name="OptimizeStyles" xml:space="preserve">
+    <value>Optimizuj stilove</value>
+  </data>
+  <data name="RibbonChangeCase" xml:space="preserve">
+    <value>Promeni veličinu slova</value>
+  </data>
+  <data name="RibbonDash" xml:space="preserve">
+    <value>Crta</value>
+  </data>
+  <data name="RibbonDashVariants" xml:space="preserve">
+    <value>Varijante crte…</value>
+  </data>
+  <data name="RibbonLowercase" xml:space="preserve">
+    <value>mala slova</value>
+  </data>
+  <data name="RibbonQuotePairs" xml:space="preserve">
+    <value>Parovi navodnika…</value>
+  </data>
+  <data name="RibbonSentenceCase" xml:space="preserve">
+    <value>Kao u rečenici</value>
+  </data>
+  <data name="RibbonSpecialCharacter" xml:space="preserve">
+    <value>Poseban znak</value>
+  </data>
+  <data name="RibbonSubscript" xml:space="preserve">
+    <value>Indeks</value>
+  </data>
+  <data name="RibbonSuperscript" xml:space="preserve">
+    <value>Eksponent</value>
+  </data>
+  <data name="RibbonUppercase" xml:space="preserve">
+    <value>VELIKA SLOVA</value>
+  </data>
+  <data name="SelectAWritableRevisionParagraphFirst" xml:space="preserve">
+    <value>Prvo izaberite pasus revizije u koji se može pisati.</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Prvo izaberite tekst za formatiranje.</value>
+  </data>
+  <data name="SoftHyphenInserted" xml:space="preserve">
+    <value>Uslovna crtica za rastavljanje je umetnuta u nacrt.</value>
+  </data>
+  <data name="Strikethrough" xml:space="preserve">
+    <value>Precrtano</value>
+  </data>
+  <data name="TypographyCorrections" xml:space="preserve">
+    <value>Tipografske korekcije</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Podvučeno</value>
+  </data>
+  <data name="UpdateStyleFromSelection" xml:space="preserve">
+    <value>Ažuriraj stil prema izboru</value>
+  </data>
+</root>

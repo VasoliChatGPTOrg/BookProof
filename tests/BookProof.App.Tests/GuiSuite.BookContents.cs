@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -549,7 +550,7 @@ internal sealed partial class GuiSuite
         SelectRibbonPage( studio, StudioRibbonTab.Home );
         var bold = studio.Commands[ "bold" ].OfType<Button>().First( button => button.IsVisible );
         var shortcut = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "bold" ).Shortcut!.ToString();
-        Check( AutomationProperties.GetName( bold ) == UiText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, UiText.Bold, shortcut ),
+        Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, FormattingText.Bold, shortcut ),
             "Bold does not name its shortcut in its tip: " + ToolTip.GetTip( bold ) );
         var grow = studio.Commands[ "font-size-increase" ].OfType<Button>().First();
         Check( ToolTip.GetTip( grow ) as string == UiText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );

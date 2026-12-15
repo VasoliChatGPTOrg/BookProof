@@ -1,4 +1,5 @@
 using Avalonia.Layout;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
 
@@ -16,7 +17,7 @@ internal sealed class BookThemesDialog : StudioDialog
 
     internal BookThemesDialog( BookThemeRequest request )
     {
-        Title = UiText.BookThemes;
+        Title = FormattingText.BookThemes;
         Classes.Add( StudioClasses.BookThemesDialog );
         _themes = Register( "BookThemeChoice", new ComboBox
         {

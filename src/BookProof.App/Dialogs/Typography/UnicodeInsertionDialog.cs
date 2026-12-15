@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Xml;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs.Typography;
 
@@ -8,7 +9,7 @@ internal sealed class UnicodeInsertionDialog : StudioDialog
 {
     internal UnicodeInsertionDialog()
     {
-        Title = UiText.RibbonSpecialCharacter;
+        Title = FormattingText.RibbonSpecialCharacter;
         Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var search = new TextBox

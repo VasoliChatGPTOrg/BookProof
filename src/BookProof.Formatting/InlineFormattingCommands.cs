@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using InlineEntry = ( string Id, string TitleKey, string Icon );
 
@@ -14,8 +15,7 @@ public sealed record InlineFormattingActions( Func<string, InlineFormat, Task> T
 public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
     Func<string?> positionUnavailable,
     Func<bool> hasSelection,
-    Func<bool> hasCopiedFormat,
-    Func<string, string> text )
+    Func<bool> hasCopiedFormat )
 {
     private const string Bold = "bold";
     private const string Italic = "italic";
@@ -28,24 +28,24 @@ public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
     public const string Apply = "apply-formatting";
 
     public static ImmutableArray<InlineEntry> Toggles { get; } = [
-        ( Bold, "Bold", "bold" ),
-        ( Italic, "Italic", "italic" ),
-        ( Underline, "Underline", "underline" ),
-        ( Strikethrough, "Strikethrough", "strikethrough" )
+        ( Bold, nameof( FormattingText.Bold ), "bold" ),
+        ( Italic, nameof( FormattingText.Italic ), "italic" ),
+        ( Underline, nameof( FormattingText.Underline ), "underline" ),
+        ( Strikethrough, nameof( FormattingText.Strikethrough ), "strikethrough" )
     ];
 
     public static ImmutableArray<InlineEntry> Removal { get; } = [
-        ( Clear, "ClearInlineFormatting", "clear-formatting" )
+        ( Clear, nameof( FormattingText.ClearInlineFormatting ), "clear-formatting" )
     ];
 
     public static ImmutableArray<InlineEntry> Painter { get; } = [
-        ( Copy, "CopyInlineFormatting", "copy" ),
-        ( Apply, "ApplyCopiedInlineFormatting", "typography" )
+        ( Copy, nameof( FormattingText.CopyInlineFormatting ), "copy" ),
+        ( Apply, nameof( FormattingText.ApplyCopiedInlineFormatting ), "typography" )
     ];
 
     public static ImmutableArray<InlineEntry> Scripts { get; } = [
-        ( Subscript, "RibbonSubscript", "subscript" ),
-        ( Superscript, "RibbonSuperscript", "superscript" )
+        ( Subscript, nameof( FormattingText.RibbonSubscript ), "subscript" ),
+        ( Superscript, nameof( FormattingText.RibbonSuperscript ), "superscript" )
     ];
 
     /// <summary>The six toggles in the order of the formatting controls and their keyboard handling.</summary>
@@ -74,7 +74,7 @@ public sealed class InlineFormattingCommands( Func<string?> editingUnavailable,
         router.Register( Apply, actions.Apply, ApplyUnavailable );
     }
 
-    public string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : text( "SelectTextForInlineFormatting" ) );
+    public string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : FormattingText.SelectTextForInlineFormatting );
 
-    private string? ApplyUnavailable() => hasCopiedFormat() ? RangeUnavailable() : text( "CopyInlineFormattingFirst" );
+    private string? ApplyUnavailable() => hasCopiedFormat() ? RangeUnavailable() : FormattingText.CopyInlineFormattingFirst;
 }

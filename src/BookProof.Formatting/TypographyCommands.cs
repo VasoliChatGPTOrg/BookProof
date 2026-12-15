@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using TypographyEntry = ( string Id, string TitleKey, string Icon );
 
@@ -17,7 +18,7 @@ public sealed record TypographyActions( Func<string, ImmutableArray<CaseChoice>,
     Func<string, AuthorCharacter, string, Task> Insert );
 
 /// <summary>Text transforms need a range. Explicit author characters need a single caret. The editor supplies the live selection.</summary>
-public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<bool> hasSelection, Func<string, string> text )
+public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<bool> hasSelection )
 {
     public const string Review = "typography";
     private const string ChangeCase = "change-case";
@@ -29,20 +30,20 @@ public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<b
     private const string Hyphen = "insert-soft-hyphen";
 
     public static ImmutableArray<TypographyEntry> Corrections { get; } = [
-        ( Review, "TypographyCorrections", "quote" )
+        ( Review, nameof( FormattingText.TypographyCorrections ), "quote" )
     ];
 
     public static ImmutableArray<TypographyEntry> Tools { get; } = [
-        ( ChangeCase, "RibbonChangeCase", "change-case" ),
-        ( Symbol, "RibbonSpecialCharacter", "symbol" ),
-        ( Dash, "RibbonDash", "dash" ),
-        ( Variants, "RibbonDashVariants", "dash" ),
-        ( Quotes, "RibbonQuotePairs", "quote" )
+        ( ChangeCase, nameof( FormattingText.RibbonChangeCase ), "change-case" ),
+        ( Symbol, nameof( FormattingText.RibbonSpecialCharacter ), "symbol" ),
+        ( Dash, nameof( FormattingText.RibbonDash ), "dash" ),
+        ( Variants, nameof( FormattingText.RibbonDashVariants ), "dash" ),
+        ( Quotes, nameof( FormattingText.RibbonQuotePairs ), "quote" )
     ];
 
     public static ImmutableArray<TypographyEntry> Characters { get; } = [
-        ( Space, "InsertNonbreakingSpace", "typography" ),
-        ( Hyphen, "InsertSoftHyphen", "typography" )
+        ( Space, nameof( FormattingText.InsertNonbreakingSpace ), "typography" ),
+        ( Hyphen, nameof( FormattingText.InsertSoftHyphen ), "typography" )
     ];
 
     public void Register<T>( CommandRegistry<T> router, TypographyActions actions ) where T : ICommandDeclaration
@@ -56,17 +57,17 @@ public sealed class TypographyCommands( Func<string?> editingUnavailable, Func<b
         router.Register( Variants, actions.Variants, editingUnavailable );
         router.Register( Quotes, actions.Quotes, editingUnavailable );
         router.Register( Review, actions.Review, editingUnavailable );
-        router.Register( Space, () => actions.Insert( Space, AuthorCharacter.NonbreakingSpace, text( "NonbreakingSpaceInserted" ) ), CaretUnavailable );
-        router.Register( Hyphen, () => actions.Insert( Hyphen, AuthorCharacter.SoftHyphen, text( "SoftHyphenInserted" ) ), CaretUnavailable );
+        router.Register( Space, () => actions.Insert( Space, AuthorCharacter.NonbreakingSpace, FormattingText.NonbreakingSpaceInserted ), CaretUnavailable );
+        router.Register( Hyphen, () => actions.Insert( Hyphen, AuthorCharacter.SoftHyphen, FormattingText.SoftHyphenInserted ), CaretUnavailable );
     }
 
-    private CaseChoice Sentence() => new( TextTransform.SentenceCase, text( "RibbonSentenceCase" ) );
+    private static CaseChoice Sentence() => new( TextTransform.SentenceCase, FormattingText.RibbonSentenceCase );
 
-    private CaseChoice Lower() => new( TextTransform.Lowercase, text( "RibbonLowercase" ) );
+    private static CaseChoice Lower() => new( TextTransform.Lowercase, FormattingText.RibbonLowercase );
 
-    private CaseChoice Upper() => new( TextTransform.Uppercase, text( "RibbonUppercase" ) );
+    private static CaseChoice Upper() => new( TextTransform.Uppercase, FormattingText.RibbonUppercase );
 
-    private string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : text( "SelectTextForInlineFormatting" ) );
+    private string? RangeUnavailable() => editingUnavailable() ?? ( hasSelection() ? null : FormattingText.SelectTextForInlineFormatting );
 
     private string? CaretUnavailable() => editingUnavailable() ?? ( hasSelection() ? ErrorText.PlaceCaretForAuthorCharacter : null );
 }

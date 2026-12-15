@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -99,7 +100,7 @@ internal sealed partial class GuiSuite
             item.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( inspected && studio.Commands[ "update-style-from-selection" ].Count > 0, "The context command or Styles ribbon placement was missing" );
-            Check( studio.SearchCommandsFor( UiText.UpdateStyleFromSelection ).Any( match => match.Id == "update-style-from-selection" ), "Command search omitted style promotion" );
+            Check( studio.SearchCommandsFor( FormattingText.UpdateStyleFromSelection ).Any( match => match.Id == "update-style-from-selection" ), "Command search omitted style promotion" );
             var after = studio.Session.Project.After!;
             using ( var model = new DesignDocument( after.GetDocumentSource( "book.xhtml" ), after, "book.xhtml" ) )
             {

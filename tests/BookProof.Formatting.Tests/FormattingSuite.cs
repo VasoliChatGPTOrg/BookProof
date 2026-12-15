@@ -1,7 +1,10 @@
+using System.Globalization;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 
@@ -54,8 +57,34 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         return ( session, buffer );
     }
 
+    // #649 and #477. The module reads its own catalog in the current interface language, so a test switches the
+    // language and compares with the entry of that language instead of injecting a lookup.
+    private static void Speak( string language ) => CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+
+    private static string English( string key ) => Entry( key, CultureInfo.InvariantCulture );
+
+    private static string Serbian( string key ) => Entry( key, CultureInfo.GetCultureInfo( "sr-Latn" ) );
+
+    private static string Entry( string key, CultureInfo language ) =>
+        FormattingText.Resources.GetString( key, language ) ?? throw new InvalidDataException( key );
+
     internal async Task<int> RunAsync()
     {
+        // #649, #521 and #677. Formatting owns its interface text: both Serbian scripts translate every entry with
+        // the same placeholders, and the two languages a test switches between really differ.
+        await Test( "Formatting translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( FormattingText.Resources ) );
+        await Test( "Formatting reads its catalog in the current interface language",
+            () =>
+        {
+            const string key = nameof( FormattingText.SelectTextForInlineFormatting );
+            Speak( "sr-Latn" );
+            Check( FormattingText.SelectTextForInlineFormatting == Serbian( key ) && Serbian( key ) != English( key ) );
+            Speak( "sr-Cyrl" );
+            Check( FormattingText.SelectTextForInlineFormatting != Serbian( key ) && FormattingText.SelectTextForInlineFormatting != English( key ) );
+            Speak( "en" );
+            Check( FormattingText.SelectTextForInlineFormatting == English( key ) );
+            return Task.CompletedTask;
+        } );
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();

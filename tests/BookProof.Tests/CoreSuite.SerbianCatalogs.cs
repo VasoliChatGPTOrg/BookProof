@@ -26,9 +26,10 @@ internal sealed partial class CoreSuite
     {
         var catalogs = SerbianCyrillicCatalog.Generate( SourceDirectory );
         // #521, #653 and #659: check the exact set, including the optional dialog and provider catalogs.
+        // #649 and #677: Formatting owns the text of its commands, so its catalog joins the set.
         string[] expected =
         [
-            "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx",
+            "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx",
             "ReferenceUiText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
         ];
         Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using StyleEntry = ( string Id, string TitleKey, string Icon );
 
@@ -22,16 +23,15 @@ public sealed record StyleLibraryActions( Func<string, string, Task> Edit,
 public sealed record StyleSelectionActions( Func<string, Task> Apply, Func<string, Task> Update, Func<Task> Create );
 
 /// <summary>
-/// The style library needs a revision. Exporting it also waits for a file write in progress.
+/// The style library needs a revision. Exporting it also waits for a file write in progress, a reason the shell owns.
 /// Applying a style, updating one from the selection and creating one from it need a writable revision paragraph.
 /// A command without a style ID acts on the style selected in the gallery. Each style also has its own command IDs.
 /// The two groups refresh separately: the library with the session, the selection commands with the caret.
 /// </summary>
 public sealed class StyleCommands( Func<string?> revisionUnavailable,
-    Func<bool> fileWriteInProgress,
+    Func<string?> fileWriteUnavailable,
     Func<bool> canApply,
-    Func<string> selected,
-    Func<string, string> text )
+    Func<string> selected )
 {
     public const string Modify = "modify-style";
     public const string New = "new-style";
@@ -59,16 +59,16 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
     public const string DeletePrefix = Delete + ":";
 
     public static ImmutableArray<StyleEntry> Editing { get; } = [
-        ( Modify, "ModifyNamedStyle", "stylesheet-rule" ),
-        ( Update, "UpdateStyleFromSelection", "stylesheet" )
+        ( Modify, nameof( FormattingText.ModifyNamedStyle ), "stylesheet-rule" ),
+        ( Update, nameof( FormattingText.UpdateStyleFromSelection ), "stylesheet" )
     ];
 
     public static ImmutableArray<StyleEntry> Library { get; } = [
-        ( New, "CreateNamedStyle", "plus" ),
+        ( New, nameof( FormattingText.CreateNamedStyle ), "plus" ),
         ( Duplicate, "DuplicateStyle", "copy" ),
-        ( Delete, "DeleteStyle", "close" ),
-        ( Themes, "BookThemes", "stylesheet" ),
-        ( Optimize, "OptimizeStyles", "stylesheet" )
+        ( Delete, nameof( FormattingText.DeleteStyle ), "close" ),
+        ( Themes, nameof( FormattingText.BookThemes ), "stylesheet" ),
+        ( Optimize, nameof( FormattingText.OptimizeStyles ), "stylesheet" )
     ];
 
     /// <summary>The exact library bindings, for the host to refresh when the session changes.</summary>
@@ -111,8 +111,7 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
         } );
     }
 
-    private string? ExportUnavailable() => revisionUnavailable() ??
-        ( fileWriteInProgress() ? text( "WaitForTheCurrentFileWriteToFinish" ) : null );
+    private string? ExportUnavailable() => revisionUnavailable() ?? fileWriteUnavailable();
 
-    private string? ParagraphUnavailable() => canApply() ? null : text( "SelectAWritableRevisionParagraphFirst" );
+    private string? ParagraphUnavailable() => canApply() ? null : FormattingText.SelectAWritableRevisionParagraphFirst;
 }

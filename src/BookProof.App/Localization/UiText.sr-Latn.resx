@@ -144,9 +144,6 @@
   <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
     <value>Prazna polja nasleđuju vrednosti knjige. Postojeće inline deklaracije i pravila !important mogu nadjačati imenovani stil.</value>
   </data>
-  <data name="Bold" xml:space="preserve">
-    <value>Podebljano</value>
-  </data>
   <data name="Book" xml:space="preserve">
     <value>Knjiga</value>
   </data>
@@ -521,9 +518,6 @@
   </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Problem validacije nije moguće otvoriti: {0}</value>
-  </data>
-  <data name="CreateNamedStyle" xml:space="preserve">
-    <value>Napravi imenovani stil</value>
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Izričito zabeležite ručno poređenje ove potvrđene izmene sa vidljivom stranom skena. Ovo ne prihvata reviziju.</value>
@@ -1206,9 +1200,6 @@ Klasa: {2}</value>
   <data name="InvalidSource" xml:space="preserve">
     <value>Neispravan izvor</value>
   </data>
-  <data name="Italic" xml:space="preserve">
-    <value>Kurziv</value>
-  </data>
   <data name="Justify" xml:space="preserve">
     <value>Obostrano poravnanje</value>
   </data>
@@ -1386,9 +1377,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   </data>
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Nedostaje boja sintakse izvora: {0}</value>
-  </data>
-  <data name="ModifyNamedStyle" xml:space="preserve">
-    <value>Izmeni imenovani stil</value>
   </data>
   <data name="ModifyStyle" xml:space="preserve">
     <value>Izmeni stil…</value>
@@ -2499,9 +2487,6 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SelectAVisibleChangeFirst" xml:space="preserve">
     <value>Prvo izaberite vidljivu izmenu.</value>
   </data>
-  <data name="SelectAWritableRevisionParagraphFirst" xml:space="preserve">
-    <value>Prvo izaberite pasus revizije u koji se može pisati.</value>
-  </data>
   <data name="SelectAWritableRevisionXHTMLResourceFirst" xml:space="preserve">
     <value>Prvo izaberite XHTML resurs revizije u koji se može pisati.</value>
   </data>
@@ -3224,9 +3209,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="UnappliedDraftTabHelp" xml:space="preserve">
     <value>Neprimenjeni nacrt. Primena ažurira knjigu; čuvanje i trajno beleži projekat.</value>
   </data>
-  <data name="Underline" xml:space="preserve">
-    <value>Podvučeno</value>
-  </data>
   <data name="Undid" xml:space="preserve">
     <value>Opozvano</value>
   </data>
@@ -3578,12 +3560,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Umanji PDF</value>
   </data>
-  <data name="Strikethrough" xml:space="preserve">
-    <value>Precrtano</value>
-  </data>
-  <data name="SelectTextForInlineFormatting" xml:space="preserve">
-    <value>Prvo izaberite tekst za formatiranje.</value>
-  </data>
   <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
     <value>Formatiranje teksta je ažurirano u zajedničkom nacrtu. Opozovi je dostupno; primenite da potvrdite.</value>
   </data>
@@ -3833,15 +3809,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="PasteAddedToDraft" xml:space="preserve">
     <value>Sadržaj ostave je dodat u nacrt revizije.</value>
   </data>
-  <data name="ClearInlineFormatting" xml:space="preserve">
-    <value>Ukloni direktno formatiranje teksta</value>
-  </data>
-  <data name="CopyInlineFormatting" xml:space="preserve">
-    <value>Kopiraj formatiranje teksta</value>
-  </data>
-  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
-    <value>Primeni kopirano formatiranje teksta</value>
-  </data>
   <data name="InlineFormattingCopied" xml:space="preserve">
     <value>Formatiranje teksta je kopirano. Izaberite odredišni tekst i komandu Primeni kopirano formatiranje teksta.</value>
   </data>
@@ -3850,9 +3817,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CopiedFormattingApplied" xml:space="preserve">
     <value>Kopirano formatiranje teksta je primenjeno na izabrani tekst nacrta.</value>
-  </data>
-  <data name="CopyInlineFormattingFirst" xml:space="preserve">
-    <value>Prvo kopirajte formatiranje sa kursora u tekstu ili iz izabranog teksta.</value>
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Izaberite XHTML pasus u prikazu dizajna, koda ili podeljenom prikazu.</value>
@@ -3937,9 +3901,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Slika ne može da se dekodira.</value>
   </data>
-  <data name="TypographyCorrections" xml:space="preserve">
-    <value>Tipografske korekcije</value>
-  </data>
   <data name="TypographyScope" xml:space="preserve">
     <value>Opseg korekcije</value>
   </data>
@@ -4023,18 +3984,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="TypographyApplied" xml:space="preserve">
     <value>Broj korekcija primenjenih na nacrt revizije: {0}.</value>
-  </data>
-  <data name="InsertNonbreakingSpace" xml:space="preserve">
-    <value>Umetni nerastavljivi razmak</value>
-  </data>
-  <data name="InsertSoftHyphen" xml:space="preserve">
-    <value>Umetni uslovnu crticu za rastavljanje</value>
-  </data>
-  <data name="NonbreakingSpaceInserted" xml:space="preserve">
-    <value>Nerastavljivi razmak je umetnut u nacrt.</value>
-  </data>
-  <data name="SoftHyphenInserted" xml:space="preserve">
-    <value>Uslovna crtica za rastavljanje je umetnuta u nacrt.</value>
   </data>
   <data name="SelectedText" xml:space="preserve">
     <value>Izabrani tekst</value>
@@ -4767,9 +4716,6 @@ Revizija: {1}</value>
   <data name="UpdateStyleToMatchSelection" xml:space="preserve">
     <value>Ažuriraj stil {0} prema izboru</value>
   </data>
-  <data name="UpdateStyleFromSelection" xml:space="preserve">
-    <value>Ažuriraj stil prema izboru</value>
-  </data>
   <data name="StyleUpdateHelp" xml:space="preserve">
     <value>Ažuriranje zajedničkog stila {0} ({1}) iz izabranih pasusa: {2}. Koristi ga {3} elemenata u knjizi. Prenose se samo označena lokalna svojstva; mešovita polja zahtevaju izričit izbor vrednosti. Nezavisna lokalna svojstva ostaju. Otkazivanje ne menja knjigu.</value>
   </data>
@@ -4860,14 +4806,8 @@ Revizija: {1}</value>
   <data name="ManageStyles" xml:space="preserve">
     <value>Upravljanje stilovima</value>
   </data>
-  <data name="BookThemes" xml:space="preserve">
-    <value>Teme knjige</value>
-  </data>
   <data name="DuplicateStyle" xml:space="preserve">
     <value>Napravi kopiju</value>
-  </data>
-  <data name="DeleteStyle" xml:space="preserve">
-    <value>Obriši stil</value>
   </data>
   <data name="ModifyNamedStyleAction" xml:space="preserve">
     <value>Izmeni stil {0}…</value>
@@ -5000,9 +4940,6 @@ Revizija: {1}</value>
   </data>
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>Upareni prelom štampane strane stoji u drugačijem tekstu: prelom je pomeren.</value>
-  </data>
-  <data name="OptimizeStyles" xml:space="preserve">
-    <value>Optimizuj stilove</value>
   </data>
   <data name="OptimizationSelection" xml:space="preserve">
     <value>Selekcija</value>
@@ -5163,12 +5100,6 @@ Revizija: {1}</value>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Prenos formatiranja</value>
   </data>
-  <data name="RibbonSuperscript" xml:space="preserve">
-    <value>Eksponent</value>
-  </data>
-  <data name="RibbonSubscript" xml:space="preserve">
-    <value>Indeks</value>
-  </data>
   <data name="RibbonDefault" xml:space="preserve">
     <value>Podrazumevano</value>
   </data>
@@ -5205,29 +5136,11 @@ Revizija: {1}</value>
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Aktivni stil</value>
   </data>
-  <data name="RibbonSentenceCase" xml:space="preserve">
-    <value>Kao u rečenici</value>
-  </data>
-  <data name="RibbonLowercase" xml:space="preserve">
-    <value>mala slova</value>
-  </data>
-  <data name="RibbonUppercase" xml:space="preserve">
-    <value>VELIKA SLOVA</value>
-  </data>
-  <data name="RibbonChangeCase" xml:space="preserve">
-    <value>Promeni veličinu slova</value>
-  </data>
   <data name="RibbonQuotes" xml:space="preserve">
     <value>Navodnici</value>
   </data>
-  <data name="RibbonDash" xml:space="preserve">
-    <value>Crta</value>
-  </data>
   <data name="RibbonLigatures" xml:space="preserve">
     <value>Ligature</value>
-  </data>
-  <data name="RibbonSpecialCharacter" xml:space="preserve">
-    <value>Poseban znak</value>
   </data>
   <data name="RibbonStyleGallery" xml:space="preserve">
     <value>Galerija stilova</value>
@@ -7277,12 +7190,6 @@ Predlog: {4}</value>
   </data>
   <data name="RibbonSmallCaps" xml:space="preserve">
     <value>Mala verzalna slova</value>
-  </data>
-  <data name="RibbonQuotePairs" xml:space="preserve">
-    <value>Parovi navodnika…</value>
-  </data>
-  <data name="RibbonDashVariants" xml:space="preserve">
-    <value>Varijante crte…</value>
   </data>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Radnje nad stilom</value>

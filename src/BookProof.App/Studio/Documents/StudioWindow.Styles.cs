@@ -365,7 +365,10 @@ public sealed partial class StudioWindow
 
     private void RegisterStyleCommands()
     {
-        StyleCommands styles = new( RevisionUnavailable, () => FileWriteInProgress, CanApplyNamedStyle, () => _selectedStyleId, UiText.Lookup );
+        StyleCommands styles = new( RevisionUnavailable,
+            () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null,
+            CanApplyNamedStyle,
+            () => _selectedStyleId );
         styles.Register( _commandRouter,
             new( EditNamedStyleAsync, RenameNamedStyleAsync, DeleteNamedStyleAsync, ShowStyleUsageAsync, RemoveUnusedStylesAsync,
                 FindStyleInstancesAsync, ShowStyleInventoryAsync, ReplaceStyleAsync, MergeStylesAsync, ImportStylesAsync,

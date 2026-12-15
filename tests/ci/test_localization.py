@@ -8,7 +8,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # #653 and #659: also check the generated UI accessors of the optional feature packages.
 CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProof.Core/Localization/ErrorText',
             ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText',
-            ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText')
+            ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText',
+            ROOT / 'src/BookProof.Formatting/Localization/FormattingText')
+# #649. The application's catalog and the catalogs of the modules that own their interface text. The host resolves
+# a key that a command table or a ribbon names in the first of them that has it (UiText.Lookup).
+APPLICATION_CATALOG = ROOT / 'src/BookProof.App/Localization/UiText'
+MODULE_CATALOGS = (ROOT / 'src/BookProof.Formatting/Localization/FormattingText',)
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
@@ -28,6 +33,11 @@ BUILD_OUTPUT = {'bin', 'obj', '__pycache__'}
 
 def entries(path):
     return {item.attrib['name']: item.findtext('value') or '' for item in ET.parse(path).getroot().findall('data')}
+
+
+def interface_keys():
+    """#649. Every key the host can resolve by name: its own entries and those of the module catalogs."""
+    return set().union(*(entries(catalog.with_suffix('.resx')) for catalog in (APPLICATION_CATALOG, *MODULE_CATALOGS)))
 
 
 def accessor_references(catalog):
@@ -106,11 +116,13 @@ def workspace_ribbon_keys():
     return keys
 
 
-def module_command_keys(owner):
+def module_command_keys(owner, catalog=None):
     """#646 and #477. Module tables supply titles, with optional icons, and resolve messages through the active host."""
     source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
-    titles = re.findall(r'^\s*\( \w+, "(\w+)"(?:, "[a-z0-9-]+")? \)', source, re.MULTILINE)
-    return set(titles) | set(re.findall(r'\btext\( "(\w+)" \)', source))
+    # #649. A module that owns its catalog names an entry as nameof( Catalog.Key ) in a table and reads it as Catalog.Key.
+    titles = re.findall(r'^\s*\( \w+, (?:"|nameof\( \w+\.)(\w+)(?:"| \))(?:, "[a-z0-9-]+")? \)', source, re.MULTILINE)
+    owned = re.findall(rf'\b{catalog}\.([A-Z]\w+)\b', source) if catalog else []
+    return set(titles) | set(re.findall(r'\btext\( "(\w+)" \)', source)) | set(owned)
 
 
 def reference_source_keys():
@@ -143,11 +155,11 @@ def reference_binding_keys():
 
 
 def typography_command_keys():
-    return module_command_keys('BookProof.Formatting/TypographyCommands.cs')
+    return module_command_keys('BookProof.Formatting/TypographyCommands.cs', 'FormattingText')
 
 
 def inline_formatting_keys():
-    return module_command_keys('BookProof.Formatting/InlineFormattingCommands.cs')
+    return module_command_keys('BookProof.Formatting/InlineFormattingCommands.cs', 'FormattingText')
 
 
 def draft_command_keys():
@@ -262,7 +274,7 @@ def object_command_keys():
 
 
 def style_command_keys():
-    return module_command_keys('BookProof.Formatting/StyleCommands.cs')
+    return module_command_keys('BookProof.Formatting/StyleCommands.cs', 'FormattingText')
 
 
 def list_command_keys():
@@ -366,20 +378,22 @@ class SerbianCatalogTests(unittest.TestCase):
 
     def test_typography_resolves_case_choices_and_insertion_status_in_the_current_language(self):
         # #646 and #477. The module resolves the menu labels at execution time.
+        # #649 and #677. Formatting owns these entries, so they are in its catalog instead of the application's.
         keys = typography_command_keys()
         self.assertEqual({'TypographyCorrections', 'RibbonChangeCase', 'RibbonSpecialCharacter', 'RibbonDash',
                           'RibbonDashVariants', 'RibbonQuotePairs', 'InsertNonbreakingSpace', 'InsertSoftHyphen',
                           'RibbonSentenceCase', 'RibbonLowercase', 'RibbonUppercase', 'NonbreakingSpaceInserted',
                           'SoftHyphenInserted', 'SelectTextForInlineFormatting'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.Formatting/Localization/FormattingText.resx').keys())
 
     def test_inline_formatting_localizes_titles_and_both_refusals(self):
-        # #646 and #477. Formatting resolves the nine titles and its two refusals from the window's catalog.
+        # #646 and #477. Formatting resolves the nine titles and its two refusals.
+        # #649 and #677. They come from the module's own catalog instead of the window's.
         keys = inline_formatting_keys()
         self.assertEqual({'Bold', 'Italic', 'Underline', 'Strikethrough', 'ClearInlineFormatting', 'CopyInlineFormatting',
                           'ApplyCopiedInlineFormatting', 'RibbonSubscript', 'RibbonSuperscript',
                           'SelectTextForInlineFormatting', 'CopyInlineFormattingFirst'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.Formatting/Localization/FormattingText.resx').keys())
 
     def test_draft_commands_localize_titles_and_busy_or_inactive_draft_refusals(self):
         # #646 and #477. Editors share the window's translations for session and history actions.
@@ -576,13 +590,15 @@ class SerbianCatalogTests(unittest.TestCase):
                           'SelectMatchingDocumentObject'}, keys)
         self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
 
-    def test_style_commands_keep_their_titles_and_both_refusals(self):
-        # #646 and #477. Formatting names seven palette titles, the paragraph refusal and the export wait.
+    def test_style_commands_keep_their_titles_and_the_paragraph_refusal(self):
+        # #646 and #477. Formatting names seven palette titles and the paragraph refusal.
+        # #649 and #677. Six titles and the refusal are in the module's catalog. Duplicate is shared with layouts and
+        # book designs and stays in the application's. The export wait is the shell's reason, which the window supplies.
         keys = style_command_keys()
         self.assertEqual({'ModifyNamedStyle', 'UpdateStyleFromSelection', 'CreateNamedStyle', 'DuplicateStyle', 'DeleteStyle',
-                          'BookThemes', 'OptimizeStyles', 'SelectAWritableRevisionParagraphFirst',
-                          'WaitForTheCurrentFileWriteToFinish'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+                          'BookThemes', 'OptimizeStyles', 'SelectAWritableRevisionParagraphFirst'}, keys)
+        self.assertEqual({'DuplicateStyle'}, keys - entries(ROOT / 'src/BookProof.Formatting/Localization/FormattingText.resx').keys())
+        self.assertIn('DuplicateStyle', entries(ROOT / 'src/BookProof.App/Localization/UiText.resx'))
 
     def test_list_commands_name_the_original_paragraph_titles(self):
         # #646 and #477. Include the missing view explanation in both Serbian catalogs.
@@ -703,7 +719,18 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertIn('PrintTabTypesetting', keys)
         self.assertIn('PrintGroupPageSetup', keys)
         self.assertIn('PrintGroupPreflight', keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649. A ribbon may name an entry that the module owning the command keeps; the host resolves both.
+        self.assertEqual(set(), keys - interface_keys())
+
+    def test_a_key_the_host_resolves_by_name_has_one_owner(self):
+        # #649. The host looks a named key up in its own catalog and then in the module catalogs, so an entry in
+        # two of them would make the text depend on the order of the modules.
+        owners = {}
+        for catalog in (APPLICATION_CATALOG, *MODULE_CATALOGS):
+            for key in entries(catalog.with_suffix('.resx')):
+                owners.setdefault(key, []).append(catalog.name)
+        self.assertEqual({}, {key: names for key, names in owners.items() if len(names) > 1})
+        self.assertTrue(set(MODULE_CATALOGS) < set(CATALOGS))
 
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):
         for catalog in CATALOGS:

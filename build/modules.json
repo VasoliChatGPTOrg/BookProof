@@ -473,9 +473,13 @@
       "id": "BookProof.Module.Formatting",
       "version": "1.0.0",
       "project": "src/BookProof.Formatting/BookProof.Formatting.csproj",
-      "assets": ["lib/net11.0/BookProof.Formatting.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "assets": [
+        "lib/net11.0/BookProof.Formatting.dll",
+        "lib/net11.0/sr-Latn/BookProof.Formatting.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Formatting.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators"],
+      "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",

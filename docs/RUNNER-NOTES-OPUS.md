@@ -62,6 +62,19 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   in Core. Direction taken from the owner's remarks: stop adding thin command slices and extract one module end to
   end as the pattern, starting with Formatting (#677): domain logic, dialogs and controls, its own catalog and
   icons. ADR-5 needs the owner's explicit revision before Core domain folders move.
+- **Formatting extraction map.** A read-only audit at 899d4eb4 mapped the domain's dependencies; the map and the
+  nine-step order are in the inventory ("Formatting extraction map (#677)"). Steps 1 to 3 need no decision. Step 4
+  (a public transaction API on `EditingSession` or `InternalsVisibleTo`) changes ADR-4 and ADR-5, and step 6 moves
+  the TD-30 owner file `Themes/StudioClasses.cs`, which AGENTS.md pins to App. Both wait for the owner.
+- **Formatting owns its catalog (this commit, #649 and #677 step 1).** 31 entries moved from `UiText` to
+  `src/BookProof.Formatting/Localization/FormattingText` with `scripts/move_catalog_keys.py`. The module reads typed
+  accessors; `ILocalizedModule` gives the host the catalog for keys it receives by name, and `UiText.Lookup` falls
+  back to the catalogs of the installed modules. The package ships both Serbian satellites and depends on the
+  accessor generator, so `build.yml` gives Formatting its own generated job. Release build of `BookProof.slnx`:
+  0 warnings. Formatting: InspectCode clean on source and tests, 10 package tests passed. Modules (contract
+  changed): InspectCode clean, package tests passed. 368 CI tests passed. Filtered GUI checks
+  that read the moved entries through the host (ribbon tips, style refactoring, style gallery, typography, font
+  picking, Serbian catalogs): 21 passed. Core Serbian catalog checks: 3 passed.
 - **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
   shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
   2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.

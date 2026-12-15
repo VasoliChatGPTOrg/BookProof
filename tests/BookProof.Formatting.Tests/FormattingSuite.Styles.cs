@@ -1,3 +1,4 @@
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -16,10 +17,10 @@ internal sealed partial class FormattingSuite
             var revision = "no revision";
             var writing = false;
             var paragraph = false;
-            var locale = "en";
+            Speak( "en" );
             var selected = "body";
             List<string> calls = [];
-            StyleCommands commands = new( () => revision, () => writing, () => paragraph, () => selected, key => locale + key );
+            StyleCommands commands = new( () => revision, () => writing ? "writing" : null, () => paragraph, () => selected );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             ( string Id, string Call )[] plain =
             [
@@ -74,7 +75,7 @@ internal sealed partial class FormattingSuite
             writing = true;
             Check( router.Unavailable( "export-styles" ) == revision );
             revision = null;
-            Check( router.Unavailable( "export-styles" ) == "enWaitForTheCurrentFileWriteToFinish" );
+            Check( router.Unavailable( "export-styles" ) == "writing" );
             Check( libraryIds.Where( id => id != "export-styles" ).All( id => router.Unavailable( id ) is null ) );
             writing = false;
 
@@ -89,12 +90,12 @@ internal sealed partial class FormattingSuite
             await Runs( plain );
 
             // The selection commands follow only the paragraph rule, in the current locale.
-            locale = "sr";
+            Speak( "sr-Latn" );
             revision = "no revision";
             var before = calls.Count;
             string[] selectionIds = [ "update-style-from-selection", "style-from-selection", "update-style:title", "select-style:title" ];
-            Check( selectionIds.All( id => router.Unavailable( id ) == "srSelectAWritableRevisionParagraphFirst" ) );
-            Check( await router.ExecuteAsync( "select-style:title" ) == "srSelectAWritableRevisionParagraphFirst" && calls.Count == before );
+            Check( selectionIds.All( id => router.Unavailable( id ) == Serbian( nameof( FormattingText.SelectAWritableRevisionParagraphFirst ) ) ) );
+            Check( await router.ExecuteAsync( "select-style:title" ) == Serbian( nameof( FormattingText.SelectAWritableRevisionParagraphFirst ) ) && calls.Count == before );
             paragraph = true;
             Check( selectionIds.All( id => router.Unavailable( id ) is null ) );
             await Runs( ( "select-style:title", "apply>title" ), ( "update-style:title", "update>title" ),

@@ -10,11 +10,35 @@ The respective packages generate their accessors and ship both Serbian satellite
 An offline edition includes the first catalog and omits the provider catalog. An edition without
 reference tools omits both.
 
-The Lexicon, References and Zotero test hosts each check their own interface catalog
+Formatting owns `FormattingText` (src/BookProof.Formatting/Localization), the text of its commands, their
+refusals and their ribbon captions ([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649),
+[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It is the first feature module that moved
+entries out of `UiText`; the rest of its domain's text follows the dialogs and workflows into the package.
+
+## A module owns its text (#649)
+
+A module that has interface text keeps it in its own catalog, generates its accessors with
+`BookProof.Module.Generators` and ships both Serbian satellites in its package. Inside the module, code reads
+`FormattingText.Key`. A command table names a title as `nameof( FormattingText.Key )`, so the compiler rejects a
+missing entry.
+
+The host still receives keys by name: a command table gives a title key, and a ribbon in another module places a
+command under a caption key. A module that implements `ILocalizedModule` gives the host its `ResourceManager`,
+and `UiText.Lookup` reads the application's catalog first and then the catalogs of the installed modules. An
+entry therefore has one owner: `tests/ci/test_localization.py` fails when a key is in the application's catalog
+and a module's, or in two modules'. Text that several features use (for example *Duplicate*) stays in `UiText`,
+and the module names it by its key. A reason that belongs to the shell, such as a file write in progress, is
+passed to the module by the window instead of being looked up there.
+
+`scripts/move_catalog_keys.py <catalog> <namespace> KEY...` moves entries from `UiText` and its Serbian Latin
+satellite into a module catalog and rewrites the typed accessors. Run the catalog tool afterwards to regenerate
+the Cyrillic satellites.
+
+The Lexicon, References, Zotero and Formatting test hosts each check their own interface catalog
 ([#667](https://github.com/VasoliChatGPTOrg/BookProof/issues/667)). They request the Latin and Cyrillic
 resource sets without fallback and verify every English key, nonblank translation, composite format
 and placeholder index. The shared check lives in `tests/BookProof.Catalog.TestFixtures`. Its inputs
-affect those three packages only. Desktop tests still exercise live language changes and the
+affect those four packages only. Desktop tests still exercise live language changes and the
 interface and error catalogs used by the shell.
 
 [#60](https://github.com/VasoliChatGPTOrg/BookProof/issues/60)

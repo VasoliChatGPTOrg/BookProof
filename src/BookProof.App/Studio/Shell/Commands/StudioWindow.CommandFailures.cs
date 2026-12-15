@@ -1,4 +1,5 @@
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -27,7 +28,7 @@ public sealed partial class StudioWindow
     {
         _ when id.StartsWith( FontFamilyCommandPrefix, StringComparison.Ordinal ) => UiText.Font,
         _ when id.StartsWith( FontSizeCommandPrefix, StringComparison.Ordinal ) => UiText.FontSize,
-        _ when id.StartsWith( StyleCommands.UpdatePrefix, StringComparison.Ordinal ) => UiText.UpdateStyleFromSelection,
+        _ when id.StartsWith( StyleCommands.UpdatePrefix, StringComparison.Ordinal ) => FormattingText.UpdateStyleFromSelection,
         _ when id.StartsWith( StyleCommands.SelectPrefix, StringComparison.Ordinal ) => UiText.Styles,
         _ => id
     };

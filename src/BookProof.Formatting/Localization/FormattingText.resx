@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
+    <value>Apply copied inline formatting</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="BookThemes" xml:space="preserve">
+    <value>Book themes</value>
+  </data>
+  <data name="ClearInlineFormatting" xml:space="preserve">
+    <value>Clear direct inline formatting</value>
+  </data>
+  <data name="CopyInlineFormatting" xml:space="preserve">
+    <value>Copy inline formatting</value>
+  </data>
+  <data name="CopyInlineFormattingFirst" xml:space="preserve">
+    <value>Copy inline formatting from a text caret or selection first.</value>
+  </data>
+  <data name="CreateNamedStyle" xml:space="preserve">
+    <value>Create named style</value>
+  </data>
+  <data name="DeleteStyle" xml:space="preserve">
+    <value>Delete style</value>
+  </data>
+  <data name="InsertNonbreakingSpace" xml:space="preserve">
+    <value>Insert nonbreaking space</value>
+  </data>
+  <data name="InsertSoftHyphen" xml:space="preserve">
+    <value>Insert discretionary soft hyphen</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="ModifyNamedStyle" xml:space="preserve">
+    <value>Modify named style</value>
+  </data>
+  <data name="NonbreakingSpaceInserted" xml:space="preserve">
+    <value>Nonbreaking space inserted in the draft.</value>
+  </data>
+  <data name="OptimizeStyles" xml:space="preserve">
+    <value>Optimize Styles</value>
+  </data>
+  <data name="RibbonChangeCase" xml:space="preserve">
+    <value>Change case</value>
+  </data>
+  <data name="RibbonDash" xml:space="preserve">
+    <value>Dash</value>
+  </data>
+  <data name="RibbonDashVariants" xml:space="preserve">
+    <value>Dash variants…</value>
+  </data>
+  <data name="RibbonLowercase" xml:space="preserve">
+    <value>lowercase</value>
+  </data>
+  <data name="RibbonQuotePairs" xml:space="preserve">
+    <value>Quotation mark pairs…</value>
+  </data>
+  <data name="RibbonSentenceCase" xml:space="preserve">
+    <value>Sentence case</value>
+  </data>
+  <data name="RibbonSpecialCharacter" xml:space="preserve">
+    <value>Special character</value>
+  </data>
+  <data name="RibbonSubscript" xml:space="preserve">
+    <value>Subscript</value>
+  </data>
+  <data name="RibbonSuperscript" xml:space="preserve">
+    <value>Superscript</value>
+  </data>
+  <data name="RibbonUppercase" xml:space="preserve">
+    <value>UPPERCASE</value>
+  </data>
+  <data name="SelectAWritableRevisionParagraphFirst" xml:space="preserve">
+    <value>Select a writable revision paragraph first.</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="SoftHyphenInserted" xml:space="preserve">
+    <value>Discretionary soft hyphen inserted in the draft.</value>
+  </data>
+  <data name="Strikethrough" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="TypographyCorrections" xml:space="preserve">
+    <value>Typography corrections</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="UpdateStyleFromSelection" xml:space="preserve">
+    <value>Update style from selection</value>
+  </data>
+</root>

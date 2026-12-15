@@ -144,9 +144,6 @@
   <data name="BlankFieldsInheritFromTheBookExistingInlineDeclarations" xml:space="preserve">
     <value>Blank fields inherit from the book. Existing inline declarations and !important rules can override a named style.</value>
   </data>
-  <data name="Bold" xml:space="preserve">
-    <value>Bold</value>
-  </data>
   <data name="Book" xml:space="preserve">
     <value>Book</value>
   </data>
@@ -521,9 +518,6 @@
   </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Could not open validation problem: {0}</value>
-  </data>
-  <data name="CreateNamedStyle" xml:space="preserve">
-    <value>Create named style</value>
   </data>
   <data name="CreatePdfVerificationHelp" xml:space="preserve">
     <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
@@ -1206,9 +1200,6 @@ Class: {2}</value>
   <data name="InvalidSource" xml:space="preserve">
     <value>Invalid source</value>
   </data>
-  <data name="Italic" xml:space="preserve">
-    <value>Italic</value>
-  </data>
   <data name="Justify" xml:space="preserve">
     <value>Justify</value>
   </data>
@@ -1386,9 +1377,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   </data>
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Missing source syntax color: {0}</value>
-  </data>
-  <data name="ModifyNamedStyle" xml:space="preserve">
-    <value>Modify named style</value>
   </data>
   <data name="ModifyStyle" xml:space="preserve">
     <value>Modify style…</value>
@@ -2499,9 +2487,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SelectAVisibleChangeFirst" xml:space="preserve">
     <value>Select a visible change first.</value>
   </data>
-  <data name="SelectAWritableRevisionParagraphFirst" xml:space="preserve">
-    <value>Select a writable revision paragraph first.</value>
-  </data>
   <data name="SelectAWritableRevisionXHTMLResourceFirst" xml:space="preserve">
     <value>Select a writable revision XHTML resource first.</value>
   </data>
@@ -3224,9 +3209,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="UnappliedDraftTabHelp" xml:space="preserve">
     <value>Unapplied draft. Apply updates the book; Save also persists the project.</value>
   </data>
-  <data name="Underline" xml:space="preserve">
-    <value>Underline</value>
-  </data>
   <data name="Undid" xml:space="preserve">
     <value>Undid</value>
   </data>
@@ -3578,12 +3560,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
-  <data name="Strikethrough" xml:space="preserve">
-    <value>Strikethrough</value>
-  </data>
-  <data name="SelectTextForInlineFormatting" xml:space="preserve">
-    <value>Select text to format first.</value>
-  </data>
   <data name="InlineFormattingUpdatedDraft" xml:space="preserve">
     <value>Inline formatting updated in the shared draft. Undo is available; apply to commit.</value>
   </data>
@@ -3833,15 +3809,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PasteAddedToDraft" xml:space="preserve">
     <value>Clipboard content added to the Revision draft.</value>
   </data>
-  <data name="ClearInlineFormatting" xml:space="preserve">
-    <value>Clear direct inline formatting</value>
-  </data>
-  <data name="CopyInlineFormatting" xml:space="preserve">
-    <value>Copy inline formatting</value>
-  </data>
-  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
-    <value>Apply copied inline formatting</value>
-  </data>
   <data name="InlineFormattingCopied" xml:space="preserve">
     <value>Inline formatting copied. Select target text and choose Apply copied inline formatting.</value>
   </data>
@@ -3850,9 +3817,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CopiedFormattingApplied" xml:space="preserve">
     <value>Copied inline formatting applied to the selected draft text.</value>
-  </data>
-  <data name="CopyInlineFormattingFirst" xml:space="preserve">
-    <value>Copy inline formatting from a text caret or selection first.</value>
   </data>
   <data name="SelectXhtmlForFormatting" xml:space="preserve">
     <value>Select an XHTML paragraph in Design, Code or Split.</value>
@@ -3937,9 +3901,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>The image cannot be decoded.</value>
   </data>
-  <data name="TypographyCorrections" xml:space="preserve">
-    <value>Typography corrections</value>
-  </data>
   <data name="TypographyScope" xml:space="preserve">
     <value>Correction scope</value>
   </data>
@@ -4023,18 +3984,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="TypographyApplied" xml:space="preserve">
     <value>Applied corrections to the Revision draft: {0}.</value>
-  </data>
-  <data name="InsertNonbreakingSpace" xml:space="preserve">
-    <value>Insert nonbreaking space</value>
-  </data>
-  <data name="InsertSoftHyphen" xml:space="preserve">
-    <value>Insert discretionary soft hyphen</value>
-  </data>
-  <data name="NonbreakingSpaceInserted" xml:space="preserve">
-    <value>Nonbreaking space inserted in the draft.</value>
-  </data>
-  <data name="SoftHyphenInserted" xml:space="preserve">
-    <value>Discretionary soft hyphen inserted in the draft.</value>
   </data>
   <data name="SelectedText" xml:space="preserve">
     <value>Selected text</value>
@@ -4767,9 +4716,6 @@ Revision: {1}</value>
   <data name="UpdateStyleToMatchSelection" xml:space="preserve">
     <value>Update {0} to Match Selection</value>
   </data>
-  <data name="UpdateStyleFromSelection" xml:space="preserve">
-    <value>Update style from selection</value>
-  </data>
   <data name="StyleUpdateHelp" xml:space="preserve">
     <value>Update the shared style {0} ({1}) from {2} selected paragraphs. It is used by {3} elements across the book. Only checked local properties are promoted; mixed fields require an explicit value. Independent local overrides remain. Cancel leaves the book unchanged.</value>
   </data>
@@ -4860,14 +4806,8 @@ Revision: {1}</value>
   <data name="ManageStyles" xml:space="preserve">
     <value>Manage styles</value>
   </data>
-  <data name="BookThemes" xml:space="preserve">
-    <value>Book themes</value>
-  </data>
   <data name="DuplicateStyle" xml:space="preserve">
     <value>Duplicate</value>
-  </data>
-  <data name="DeleteStyle" xml:space="preserve">
-    <value>Delete style</value>
   </data>
   <data name="ModifyNamedStyleAction" xml:space="preserve">
     <value>Modify {0}…</value>
@@ -5000,9 +4940,6 @@ Revision: {1}</value>
   </data>
   <data name="ChangeEvidencePageBreakMoved" xml:space="preserve">
     <value>A matched printed page break stands in different text: the break moved.</value>
-  </data>
-  <data name="OptimizeStyles" xml:space="preserve">
-    <value>Optimize Styles</value>
   </data>
   <data name="OptimizationSelection" xml:space="preserve">
     <value>Selection</value>
@@ -5163,12 +5100,6 @@ Revision: {1}</value>
   <data name="RibbonFormatPainter" xml:space="preserve">
     <value>Format painter</value>
   </data>
-  <data name="RibbonSuperscript" xml:space="preserve">
-    <value>Superscript</value>
-  </data>
-  <data name="RibbonSubscript" xml:space="preserve">
-    <value>Subscript</value>
-  </data>
   <data name="RibbonDefault" xml:space="preserve">
     <value>Default</value>
   </data>
@@ -5205,29 +5136,11 @@ Revision: {1}</value>
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Active style</value>
   </data>
-  <data name="RibbonSentenceCase" xml:space="preserve">
-    <value>Sentence case</value>
-  </data>
-  <data name="RibbonLowercase" xml:space="preserve">
-    <value>lowercase</value>
-  </data>
-  <data name="RibbonUppercase" xml:space="preserve">
-    <value>UPPERCASE</value>
-  </data>
-  <data name="RibbonChangeCase" xml:space="preserve">
-    <value>Change case</value>
-  </data>
   <data name="RibbonQuotes" xml:space="preserve">
     <value>Quotes</value>
   </data>
-  <data name="RibbonDash" xml:space="preserve">
-    <value>Dash</value>
-  </data>
   <data name="RibbonLigatures" xml:space="preserve">
     <value>Ligatures</value>
-  </data>
-  <data name="RibbonSpecialCharacter" xml:space="preserve">
-    <value>Special character</value>
   </data>
   <data name="RibbonStyleGallery" xml:space="preserve">
     <value>Style gallery</value>
@@ -7277,12 +7190,6 @@ Suggestion: {4}</value>
   </data>
   <data name="RibbonSmallCaps" xml:space="preserve">
     <value>Small caps</value>
-  </data>
-  <data name="RibbonQuotePairs" xml:space="preserve">
-    <value>Quotation mark pairs…</value>
-  </data>
-  <data name="RibbonDashVariants" xml:space="preserve">
-    <value>Dash variants…</value>
   </data>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Style actions</value>

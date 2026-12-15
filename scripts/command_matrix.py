@@ -667,7 +667,8 @@ def portable_commands(path, table=None):
     ids = dict(CONSTANT.findall(code))
     if table:
         code = code.split(f'> {table} {{ get; }} = [', 1)[1].split('];', 1)[0]
-    entries = re.findall(r'^\s*\( (\w+), "\w+"(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
+    # #649. A module that owns its catalog names the title as nameof( Catalog.Key ) instead of a host key.
+    entries = re.findall(r'^\s*\( (\w+), (?:"\w+"|nameof\( [\w.]+ \))(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
     return [ids[key] for key in entries]
 
 

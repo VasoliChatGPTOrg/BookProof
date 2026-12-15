@@ -2626,6 +2626,59 @@ Further thin command slices stop. The next step extracts one module end
 to end as the pattern: Formatting (MOD-33 #677) with its domain logic,
 dialogs and controls, catalog and icons.
 
+### Formatting extraction map (#677)
+
+A read-only audit at `899d4eb4` mapped what the Formatting domain needs
+before its code can leave Core and App.
+
+**Seams that do not exist yet.**
+
+- `EditingSession` has no public transaction API: every
+  `RevisionTransactionAsync` overload is private, and Core has no
+  `InternalsVisibleTo`. Style-library operations are session partials.
+- No library project references Avalonia. Only App and the heads do, and
+  SingleView compiles the App sources. A module cannot hold a dialog
+  until a shared UI package exists (MOD-06 #649).
+- Dialogs derive from the internal `StudioDialog` and are created behind
+  `IStudioDialogs` in App. The smallest shared UI set is about 1,010
+  lines: `StudioDialog`, `StudioControls`, `StudioClasses`,
+  `StudioLayout` and `EventWork`.
+- `Themes/StudioClasses.cs` is pinned to App by AGENTS.md and
+  `tests/ci/test_architecture.py` (TD-30 #529). Moving it is a
+  specification change that needs the owner's approval.
+
+**Size.** The App side is 35 files and 3,638 lines that use 77
+`StudioWindow` members. 280 of 3,699 `UiText` entries are read only by
+that set and the module (335 with themes and the palette), and 101 of 898
+`ErrorText` entries only by the Core formatting set.
+
+**What stays in Core.** `Markup/*`, the `DirectFormatting` kernel,
+`Source/Typography`, `SourceInlineFormatting` and CSS inspection in
+`Rendering`: other domains read them.
+
+**Order.** Each step is verified and pushed on its own.
+
+| Step | Content | Needs the owner |
+| ---: | --- | --- |
+| 1 | `FormattingText`: the module's catalog and the host lookup of module catalogs | no |
+| 2 | Leaf helpers out of Core with their tests: `FontSizeSteps`, `CssLengthSteps`, `ParagraphFormatting` | no |
+| 3 | Headless workflows out of the `StudioWindow` style partials, with dialogs as delegates and public request and choice records | no |
+| 4 | Core seam: a public session transaction API, or `InternalsVisibleTo` | yes (ADR-4, ADR-5) |
+| 5 | Style library domain: `Editing/Styles`, `StyleInventory`, `StylePromotion`, `CharacterStyles` and the session partial methods as a module service | after 4 |
+| 6 | Shared UI package | yes (TD-30 owner file) |
+| 7 | Dialogs | after 6 |
+| 8 | Window partials behind a host contract | after 3 and 7 |
+| 9 | `Editing/Optimization` (highest risk) | after 5 |
+
+A file move also updates the paths pinned in `scripts/command_matrix.py`,
+`tests/ci/test_command_matrix.py`, `tests/ci/test_localization.py`,
+`tests/ci/test_module_build.py` and `scripts/clone-allowlist.json`.
+
+Step 1 is delivered: 31 entries moved from `UiText` to
+`src/BookProof.Formatting/Localization/FormattingText`, with typed
+accessors inside the module and `ILocalizedModule` for keys the host
+receives by name ([localization](localization.md)).
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

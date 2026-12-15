@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -185,7 +186,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && !buffer.Modified );
             SelectCharacterText( studio, view, "type", "Reč", start + 1, start + 1 );
             Check( studio.CommandUnavailable( command ) is null );
-            Check( studio.CommandUnavailable( "change-case" ) == UiText.SelectTextForInlineFormatting );
+            Check( studio.CommandUnavailable( "change-case" ) == FormattingText.SelectTextForInlineFormatting );
             Execute( studio, command );
             Check( GuiListElement( XDocument.Parse( buffer.Draft ), "type" ).Value.StartsWith( "\"R" + character + "eč\"", StringComparison.Ordinal ),
                 "An explicit author character was inserted away from the active caret: " + studio.GlobalStatus.Text );

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -15,10 +16,10 @@ internal sealed partial class FormattingSuite
         {
             var selected = false;
             string? reason = null;
-            var locale = "en";
+            Speak( "en" );
             string? action = null;
             var pending = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-            TypographyCommands commands = new( () => reason, () => selected, key => locale + key );
+            TypographyCommands commands = new( () => reason, () => selected );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             string[] ids = [ "change-case", "case-sentence", "case-lower", "case-upper", "insert-symbol", "insert-dash", "dash-variants", "quote-pairs", "typography", "insert-nbsp", "insert-soft-hyphen" ];
             TypographyActions actions = new( Preview,
@@ -30,11 +31,11 @@ internal sealed partial class FormattingSuite
                 Insert );
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
             Check( router.ContentChangeCommands.SequenceEqual( ids ) && !router.HasHandler( "case-title" ) );
-            Check( await router.ExecuteAsync( "change-case" ) == "enSelectTextForInlineFormatting" && action is null );
+            Check( await router.ExecuteAsync( "change-case" ) == English( nameof( FormattingText.SelectTextForInlineFormatting ) ) && action is null );
             reason = "invalid";
             Check( ids.All( id => router.Unavailable( id ) == reason ) );
             reason = null;
-            locale = "sr";
+            Speak( "sr-Latn" );
             selected = true;
             Check( await router.ExecuteAsync( "insert-nbsp" ) == ErrorText.PlaceCaretForAuthorCharacter );
             Check( await router.ExecuteAsync( "insert-soft-hyphen" ) == ErrorText.PlaceCaretForAuthorCharacter && action is null );
@@ -59,8 +60,9 @@ internal sealed partial class FormattingSuite
 
             Task Preview( string id, ImmutableArray<CaseChoice> choices )
             {
-                CaseChoice[] expected = [ new( TextTransform.SentenceCase, "srRibbonSentenceCase" ),
-                    new( TextTransform.Lowercase, "srRibbonLowercase" ), new( TextTransform.Uppercase, "srRibbonUppercase" ) ];
+                CaseChoice[] expected = [ new( TextTransform.SentenceCase, Serbian( nameof( FormattingText.RibbonSentenceCase ) ) ),
+                    new( TextTransform.Lowercase, Serbian( nameof( FormattingText.RibbonLowercase ) ) ),
+                    new( TextTransform.Uppercase, Serbian( nameof( FormattingText.RibbonUppercase ) ) ) ];
                 var index = Array.IndexOf( ids, id );
                 Check( index == 0 ? choices.SequenceEqual( expected ) : choices.Length == 1 && choices[ 0 ] == expected[ index - 1 ] );
                 return Record( id );
@@ -71,10 +73,10 @@ internal sealed partial class FormattingSuite
                 action = id;
                 if ( id == "insert-nbsp" )
                 {
-                    Check( character == AuthorCharacter.NonbreakingSpace && status == "srNonbreakingSpaceInserted" );
+                    Check( character == AuthorCharacter.NonbreakingSpace && status == Serbian( nameof( FormattingText.NonbreakingSpaceInserted ) ) );
                     return Task.CompletedTask;
                 }
-                Check( character == AuthorCharacter.SoftHyphen && status == "srSoftHyphenInserted" );
+                Check( character == AuthorCharacter.SoftHyphen && status == Serbian( nameof( FormattingText.SoftHyphenInserted ) ) );
                 return pending.Task;
             }
 

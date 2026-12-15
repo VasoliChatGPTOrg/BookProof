@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed record TypographyDialogRequest( string Source, int Anchor, int Active, string? Language, TypographyOptions Options );
@@ -37,7 +39,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     {
         _request = request;
         Classes.Add( StudioClasses.TypographyDialog );
-        Title = UiText.TypographyCorrections;
+        Title = FormattingText.TypographyCorrections;
         var options = request.Options;
         _scope = ChoiceField( "TypographyScope",
             [
@@ -69,7 +71,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
         Register( "TypographyError", _error );
         Register( "TypographyApply", _apply );
         _apply.Click += ( _, _ ) => Close( _result );
-        Content = ScrollingForm( [ DialogTitle( UiText.TypographyCorrections ), WrappedText( UiText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
+        Content = ScrollingForm( [ DialogTitle( FormattingText.TypographyCorrections ), WrappedText( UiText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
         ObserveOptions();
     }
 

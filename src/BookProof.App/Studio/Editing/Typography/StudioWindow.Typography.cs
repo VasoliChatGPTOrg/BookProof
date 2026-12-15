@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -59,14 +60,14 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash, () => new TextChoiceDialog( UiText.RibbonDash,
+    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash, () => new TextChoiceDialog( FormattingText.RibbonDash,
         [ new( "–", UiText.EnDashChoice ), new( "—", UiText.EmDashChoice ) ], UiText.Insert ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, UiText.Format( UiText.CharacterChoice, character == SourceDashes.SoftHyphen ? UiText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
 
     private Task InsertDashVariantAsync() => InsertCharacterAsync( TypographyCommands.Variants,
-        () => new TextChoiceDialog( UiText.RibbonDash,
+        () => new TextChoiceDialog( FormattingText.RibbonDash,
             [
                 DashChoice( SourceDashes.HyphenMinus, UiText.DashHyphenMinus ),
                 DashChoice( SourceDashes.Hyphen, UiText.DashHyphen ),
@@ -131,7 +132,7 @@ public sealed partial class StudioWindow
     } );
 
     private Task PreviewCaseAsync( string command, ImmutableArray<CaseChoice> choices ) => PreviewTextTransformAsync( command,
-        UiText.RibbonChangeCase,
+        FormattingText.RibbonChangeCase,
         ( input, ct ) =>
         [
             .. choices
@@ -296,7 +297,7 @@ public sealed partial class StudioWindow
         RegisterProofingScans();
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
-        TypographyCommands typography = new( ContentEditingUnavailable, HasInlineSelection, UiText.Lookup );
+        TypographyCommands typography = new( ContentEditingUnavailable, HasInlineSelection );
         typography.Register( _commandRouter, new( PreviewCaseAsync, () => InsertCharacterAsync( TypographyCommands.Symbol, () => new UnicodeInsertionDialog() ),
             InsertDashAsync, InsertDashVariantAsync, WrapInQuotationMarksAsync, EditTypographyAsync, InsertAuthorCharacterAsync ) );
     }

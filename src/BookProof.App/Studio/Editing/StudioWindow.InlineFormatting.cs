@@ -1,6 +1,7 @@
 using Avalonia.Interactivity;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -8,7 +9,7 @@ public sealed partial class StudioWindow
 {
     private Control InlineFormattingControls() => ContentCommandControls( InlineFormattingCommands.ToggleIds.Concat( InlineFormattingCommands.CharacterIds ) );
 
-    private string? InlineFormattingUnavailable() => ContentEditingUnavailable() ?? ( HasInlineSelection() ? null : UiText.SelectTextForInlineFormatting );
+    private string? InlineFormattingUnavailable() => ContentEditingUnavailable() ?? ( HasInlineSelection() ? null : FormattingText.SelectTextForInlineFormatting );
 
     private bool HasInlineSelection()
     {
@@ -47,7 +48,7 @@ public sealed partial class StudioWindow
         }
         foreach ( var ( id, format, label ) in new[]
         {
-            ( InlineFormattingCommands.Superscript, InlineFormat.Superscript, UiText.RibbonSuperscript ), ( InlineFormattingCommands.Subscript, InlineFormat.Subscript, UiText.RibbonSubscript )
+            ( InlineFormattingCommands.Superscript, InlineFormat.Superscript, FormattingText.RibbonSuperscript ), ( InlineFormattingCommands.Subscript, InlineFormat.Subscript, FormattingText.RibbonSubscript )
         } )
         {
             var selected = state.Common.HasFlag( format );
@@ -62,7 +63,7 @@ public sealed partial class StudioWindow
 
     private void RegisterInlineFormattingCommands()
     {
-        InlineFormattingCommands formatting = new( ContentEditingUnavailable, ContentSelectionUnavailable, HasInlineSelection, () => _copiedInlineFormatting is not null, UiText.Lookup );
+        InlineFormattingCommands formatting = new( ContentEditingUnavailable, ContentSelectionUnavailable, HasInlineSelection, () => _copiedInlineFormatting is not null );
         formatting.Register( _commandRouter, new( ToggleInlineFormattingAsync, ClearInlineFormattingAsync, CopyInlineFormattingAsync, ApplyCopiedFormattingAsync ) );
     }
 

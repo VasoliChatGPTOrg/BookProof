@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from FormattingText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyCopiedInlineFormatting" xml:space="preserve">
+    <value>Примени копирано форматирање текста</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Подебљано</value>
+  </data>
+  <data name="BookThemes" xml:space="preserve">
+    <value>Теме књиге</value>
+  </data>
+  <data name="ClearInlineFormatting" xml:space="preserve">
+    <value>Уклони директно форматирање текста</value>
+  </data>
+  <data name="CopyInlineFormatting" xml:space="preserve">
+    <value>Копирај форматирање текста</value>
+  </data>
+  <data name="CopyInlineFormattingFirst" xml:space="preserve">
+    <value>Прво копирајте форматирање са курсора у тексту или из изабраног текста.</value>
+  </data>
+  <data name="CreateNamedStyle" xml:space="preserve">
+    <value>Направи именовани стил</value>
+  </data>
+  <data name="DeleteStyle" xml:space="preserve">
+    <value>Обриши стил</value>
+  </data>
+  <data name="InsertNonbreakingSpace" xml:space="preserve">
+    <value>Уметни нерастављиви размак</value>
+  </data>
+  <data name="InsertSoftHyphen" xml:space="preserve">
+    <value>Уметни условну цртицу за растављање</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Курзив</value>
+  </data>
+  <data name="ModifyNamedStyle" xml:space="preserve">
+    <value>Измени именовани стил</value>
+  </data>
+  <data name="NonbreakingSpaceInserted" xml:space="preserve">
+    <value>Нерастављиви размак је уметнут у нацрт.</value>
+  </data>
+  <data name="OptimizeStyles" xml:space="preserve">
+    <value>Оптимизуј стилове</value>
+  </data>
+  <data name="RibbonChangeCase" xml:space="preserve">
+    <value>Промени величину слова</value>
+  </data>
+  <data name="RibbonDash" xml:space="preserve">
+    <value>Црта</value>
+  </data>
+  <data name="RibbonDashVariants" xml:space="preserve">
+    <value>Варијанте црте…</value>
+  </data>
+  <data name="RibbonLowercase" xml:space="preserve">
+    <value>мала слова</value>
+  </data>
+  <data name="RibbonQuotePairs" xml:space="preserve">
+    <value>Парови наводника…</value>
+  </data>
+  <data name="RibbonSentenceCase" xml:space="preserve">
+    <value>Као у реченици</value>
+  </data>
+  <data name="RibbonSpecialCharacter" xml:space="preserve">
+    <value>Посебан знак</value>
+  </data>
+  <data name="RibbonSubscript" xml:space="preserve">
+    <value>Индекс</value>
+  </data>
+  <data name="RibbonSuperscript" xml:space="preserve">
+    <value>Експонент</value>
+  </data>
+  <data name="RibbonUppercase" xml:space="preserve">
+    <value>ВЕЛИКА СЛОВА</value>
+  </data>
+  <data name="SelectAWritableRevisionParagraphFirst" xml:space="preserve">
+    <value>Прво изаберите пасус ревизије у који се може писати.</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Прво изаберите текст за форматирање.</value>
+  </data>
+  <data name="SoftHyphenInserted" xml:space="preserve">
+    <value>Условна цртица за растављање је уметнута у нацрт.</value>
+  </data>
+  <data name="Strikethrough" xml:space="preserve">
+    <value>Прецртано</value>
+  </data>
+  <data name="TypographyCorrections" xml:space="preserve">
+    <value>Типографске корекције</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Подвучено</value>
+  </data>
+  <data name="UpdateStyleFromSelection" xml:space="preserve">
+    <value>Ажурирај стил према избору</value>
+  </data>
+</root>
