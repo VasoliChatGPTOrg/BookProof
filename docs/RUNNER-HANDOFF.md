@@ -42,3 +42,26 @@ Use standard GitHub-hosted runners. Keep personal runner registrations and organ
 All handover entries through `4e2968c2` have been transferred into their tracked GitHub issues. Full verbatim archive: [#641](https://github.com/VasoliChatGPTOrg/BookProof/issues/641). Original snapshot remains in Git history.
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
+
+## 2026-12-15 — Opus runner pause (print conformance, integrated GUI blocked)
+
+- Delivered on main, with Core and Print module jobs green in
+  [build 1393](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49572080665):
+  - #596 debugLinks (`169d28a4`);
+  - #417 inputProfile (`47788614`, `0d0f5cf3`);
+  - #688:
+    - footnote divider as an artifact via PeachPDF `3b3c0713` (`09a84497`);
+    - PDF/A on imposed sheets (`9f292cd6`);
+    - analyzer fix (`813304f6`).
+- veraPDF 1.28.2 passes PDF/A-2b, PDF/A-2u, PDF/UA-1 and imposed PDF/A booklets of `samples/revision.epub`. The jar
+  comes from the Google mirror of Maven Central (see #688). No veraPDF step exists in CI yet; that belongs to the
+  pipeline owner (#666).
+- Blocked: the integrated GUI job. Dispatched runs
+  [49535857323](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49535857323) and
+  [49598658291](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49598658291) stopped in module jobs of the
+  ongoing migration, which are reported on the owning issues:
+  - Formatting cleanup (#695), now passing;
+  - References CSL XML (#659), now passing;
+  - UI README links (#649).
+- Closures that wait for a green integrated GUI job: #585, #595, #596, #598, #626 and TD-81/83/85/86.
+- Next: re-dispatch `run_integration` once main passes its module jobs, then close or fix from the result.
