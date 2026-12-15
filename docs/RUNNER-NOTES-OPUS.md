@@ -35,8 +35,16 @@ how it is planned. The per-step evidence is in the next section.
 
 - **main** holds everything: every verified step up to the review, findings, find and scan panels (`dbc68f57`)
   and batch 7, the print model out of Core (`56f22480`), which the owner had merged before its full verification.
-- The progress branch `claude/wizardly-darwin-2rw82a` is merged and deleted. No work of this runner exists outside
-  main.
+- The progress branch `claude/wizardly-darwin-2rw82a` is merged: its tip differs from main only by this handoff.
+  No work of this runner exists outside main. The session's credentials may not delete a remote branch (both
+  `git push --delete` and the API were refused), so the owner deletes it; `claude/focused-pascal-dhscce` has no
+  commit that main lacks and can go with it.
+- Four remote branches hold commits that main lacks and were neither merged nor deleted, because they are stale
+  (520 to 800 commits behind) or belong to another agent: `claude/focused-newton-aq9i6x` (one commit, the #543
+  shrinking baseline), `claude/td82-availability-1796912058` (one WIP commit, TD-82), `ci/deterministic-autofix`
+  (seven commits by VasoliChatGPT) and `maintenance/native-subissues-20261209` (four commits by VasoliChatGPT, one
+  of which deletes 1773 files and must not reach main). The dependabot branches back open pull requests and
+  `gh-pages` is the published site.
 - The PeachPDF submodule pointer is `3b3c0713` and was not changed.
 
 ### What is done (owner direction of 2026-12-15: a module owns its whole domain)
