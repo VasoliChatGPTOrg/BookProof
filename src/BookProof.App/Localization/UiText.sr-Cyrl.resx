@@ -3801,12 +3801,6 @@
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Пасуси су спојени.</value>
   </data>
-  <data name="DesignRangeResourceBoundary" xml:space="preserve">
-    <value>Селекција мора остати у једном XHTML ресурсу.</value>
-  </data>
-  <data name="DesignRangeEdited" xml:space="preserve">
-    <value>Изабрани блокови су измењени.</value>
-  </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Уједначена типографија</value>
   </data>

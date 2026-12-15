@@ -17,6 +17,20 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #581. A range belongs to Design only when it spans known, distinct blocks, in either direction.
+        await WithTabs( "Design leaves local caret movement to the paragraph and owns cross-block ranges in both directions",
+            ( _, _ ) =>
+        {
+            var first = First with { BlockIndex = 0 };
+            var last = First with { BlockIndex = 2 };
+            Check( DesignRangeController.AcrossBlocks( new( first, last ) ) );
+            Check( DesignRangeController.AcrossBlocks( new( last, first ) ) );
+            Check( !DesignRangeController.AcrossBlocks( new( first, first with { TextOffset = 2 } ) ) );
+            Check( !DesignRangeController.AcrossBlocks( new( first, First ) ) );
+            Check( !DesignRangeController.AcrossBlocks( null ) );
+            return Task.CompletedTask;
+        } );
+
         // #646 and #619. The editor follows the active document. A delayed answer cannot update a different path on the same side.
         await WithTabs( "Document view choices reject a changed path and preserve the PDF refusal for all editors",
             async ( view, state ) =>

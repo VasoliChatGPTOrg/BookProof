@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Avalonia.Threading;
 
-namespace Vipl.BookProof.App.Workspace;
+namespace Vipl.BookProof.UI.Controls;
 
 /// <summary>
 /// Moves synchronized followers smoothly toward targets that may change while they move. Each frame closes a share of the
@@ -10,13 +10,13 @@ namespace Vipl.BookProof.App.Workspace;
 /// target is read again every frame, so layout that changes under the motion still ends exactly on it. Every motion belongs to
 /// the operation whose token started it: once that token is cancelled the follower stays where it is and no later frame moves it.
 /// </summary>
-internal sealed class SyncScrollAnimator
+public sealed class SyncScrollAnimator
 {
     /// <summary>The remaining distance shrinks by e every this many milliseconds.</summary>
     private const double TimeConstantMilliseconds = 70;
 
     /// <summary>No frame moves a follower more than this share of its viewport height.</summary>
-    internal const double MaximumStepViewportShare = .35;
+    public const double MaximumStepViewportShare = .35;
 
     /// <summary>A target farther than this many viewports is approached from one viewport away.</summary>
     private const double FarJumpViewports = 3;
@@ -40,7 +40,7 @@ internal sealed class SyncScrollAnimator
     private readonly Stopwatch _clock = new();
     private bool _running;
 
-    internal bool IsMoving( object follower ) => _motions.ContainsKey( follower );
+    public bool IsMoving( object follower ) => _motions.ContainsKey( follower );
 
     /// <summary>
     /// Moves a follower toward the target its function reports for <paramref name="operation"/>, or retargets the motion the
@@ -48,7 +48,7 @@ internal sealed class SyncScrollAnimator
     /// starts from there. The task completes when the follower lands on the target or stops for another reason, and is
     /// cancelled when <paramref name="operation"/> is.
     /// </summary>
-    internal Task MoveAsync( object follower, Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport, CancellationToken operation )
+    public Task MoveAsync( object follower, Func<double> current, Action<double> apply, Func<double?> target, Func<double> viewport, CancellationToken operation )
     {
         if ( operation.IsCancellationRequested )
             return Task.FromCanceled( operation );
@@ -76,7 +76,7 @@ internal sealed class SyncScrollAnimator
     }
 
     /// <summary>Stops a follower where it is, for example when the reader takes it over.</summary>
-    internal void Stop( object follower )
+    public void Stop( object follower )
     {
         if ( _motions.TryGetValue( follower, out var motion ) )
         {
@@ -168,7 +168,7 @@ internal sealed class SyncScrollAnimator
     }
 
     /// <summary>Stops every follower where it is, for example when the panes are rebuilt.</summary>
-    internal void StopAll()
+    public void StopAll()
     {
         foreach ( var follower in _motions.Keys.ToArray() )
         {

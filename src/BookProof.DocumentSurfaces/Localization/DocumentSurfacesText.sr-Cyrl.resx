@@ -304,4 +304,10 @@
   <data name="Zoom" xml:space="preserve">
     <value>Увећање</value>
   </data>
+  <data name="DesignRangeEdited" xml:space="preserve">
+    <value>Изабрани блокови су измењени.</value>
+  </data>
+  <data name="DesignRangeResourceBoundary" xml:space="preserve">
+    <value>Селекција мора остати у једном XHTML ресурсу.</value>
+  </data>
 </root>

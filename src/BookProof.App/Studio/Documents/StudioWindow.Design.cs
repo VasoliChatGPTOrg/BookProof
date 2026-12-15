@@ -96,7 +96,7 @@ public sealed partial class StudioWindow
         scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesign(), RoutingStrategies.Tunnel, true );
         AttachTouchZoom( scroll );
         pane.DesignScroll = scroll;
-        AttachDesignRange( scroll, side );
+        DesignRanges.Attach( scroll, side );
         if ( flow.DeferredBlocks.Count > 0 )
         {
             var viewport = new DesignViewport( flow, scroll, Options.Design.OverscanViewports );

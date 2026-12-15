@@ -1,16 +1,16 @@
 using Avalonia.Threading;
 
-namespace Vipl.BookProof.App.Workspace;
+namespace Vipl.BookProof.UI.Controls;
 
 /// <summary>
 /// Scrolls a viewer while a held pointer stays above or below it, one fixed step per tick, and reports every step with the
 /// pointer's position so the drag that holds the pointer can extend its selection into the newly revealed content. It
 /// stops when the drag ends or when the viewer leaves the visual tree.
 /// </summary>
-internal sealed class DragAutoscroll
+public sealed class DragAutoscroll
 {
     /// <summary>How often a pointer held outside the viewer scrolls it.</summary>
-    internal static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds( 40 );
+    public static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds( 40 );
 
     /// <summary>How far each tick scrolls the viewer, in device-independent pixels.</summary>
     private const double StepPixels = 20;
@@ -24,7 +24,7 @@ internal sealed class DragAutoscroll
 
     private Point _pointer;
 
-    internal DragAutoscroll( ScrollViewer viewer, Action<Point> scrolled )
+    public DragAutoscroll( ScrollViewer viewer, Action<Point> scrolled )
     {
         _viewer = viewer;
         _scrolled = scrolled;
@@ -33,16 +33,16 @@ internal sealed class DragAutoscroll
     }
 
     /// <summary>Starts scrolling whenever <paramref name="pointer"/>, relative to the viewer, is outside it.</summary>
-    internal void Start( Point pointer )
+    public void Start( Point pointer )
     {
         _pointer = pointer;
         _timer.Start();
     }
 
     /// <summary>Follows the held pointer, relative to the viewer.</summary>
-    internal void Track( Point pointer ) => _pointer = pointer;
+    public void Track( Point pointer ) => _pointer = pointer;
 
-    internal void Stop() => _timer.Stop();
+    public void Stop() => _timer.Stop();
 
     private void Step()
     {

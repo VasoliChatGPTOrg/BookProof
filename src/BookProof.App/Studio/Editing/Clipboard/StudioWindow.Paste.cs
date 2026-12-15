@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     private Task PasteContentAsync( PasteMode? requested = null ) => RunContentDialogAsync( "paste",
         async ( context, work ) =>
     {
-        var acrossBlocks = AcrossDesignBlocks( context.Selection.Design );
+        var acrossBlocks = DesignRangeController.AcrossBlocks( context.Selection.Design );
         var resumeEditing = acrossBlocks || !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var content = await ClipboardService.ReadAsync( this, work.Token );
         if ( !Current() )

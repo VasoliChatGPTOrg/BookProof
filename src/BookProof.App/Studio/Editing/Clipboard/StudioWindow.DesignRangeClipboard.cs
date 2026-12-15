@@ -40,9 +40,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.SelectionCopied;
             return;
         }
-        if ( CurrentDesignRange == range )
+        if ( DesignRanges.Current == range )
         {
-            await ReplaceDesignRangeAsync( "" );
+            await DesignRanges.ReplaceAsync( "" );
         }
     }
 }

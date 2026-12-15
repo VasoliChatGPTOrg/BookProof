@@ -3800,12 +3800,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Pasusi su spojeni.</value>
   </data>
-  <data name="DesignRangeResourceBoundary" xml:space="preserve">
-    <value>Selekcija mora ostati u jednom XHTML resursu.</value>
-  </data>
-  <data name="DesignRangeEdited" xml:space="preserve">
-    <value>Izabrani blokovi su izmenjeni.</value>
-  </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Ujednačena tipografija</value>
   </data>

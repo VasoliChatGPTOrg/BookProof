@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
 
     /// <summary>Why the selection cannot be copied or cut: nothing is selected, or Cut would change a read-only source or a closed paragraph.</summary>
     private string? ClipboardSelectionUnavailable( bool cut ) =>
-        CurrentDesignRange is not null ? cut ? ContentEditingUnavailable() : null : SelectedTextControl() switch
+        DesignRanges.Current is not null ? cut ? ContentEditingUnavailable() : null : SelectedTextControl() switch
         {
             null => UiText.SelectTextToCopyOrCut,
             _ when cut && ActiveBuffer is { ReadOnly: true } => UiText.SelectAWritableRevisionXHTMLResourceFirst,
@@ -38,7 +38,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( cut ? "cut" : "copy" ) )
             return;
-        if ( CurrentDesignRange is { } range && ActiveBuffer is { } buffer )
+        if ( DesignRanges.Current is { } range && ActiveBuffer is { } buffer )
         {
             await CopyDesignRangeAsync( buffer, range, cut );
             return;

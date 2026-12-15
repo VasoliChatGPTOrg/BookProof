@@ -3800,12 +3800,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Paragraphs joined.</value>
   </data>
-  <data name="DesignRangeResourceBoundary" xml:space="preserve">
-    <value>This selection must stay in one XHTML resource.</value>
-  </data>
-  <data name="DesignRangeEdited" xml:space="preserve">
-    <value>The selected blocks were edited.</value>
-  </data>
   <data name="UniformTypography" xml:space="preserve">
     <value>Uniform typography</value>
   </data>
