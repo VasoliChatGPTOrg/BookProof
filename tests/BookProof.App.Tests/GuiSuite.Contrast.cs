@@ -69,7 +69,7 @@ internal sealed partial class GuiSuite
             Window[] dialogs =
             [
                 new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-                    ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
+                    ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
                 new StyleEditorDialog( BookStyles.Defaults[ 0 ] ),
                 new SourceTagDialog( true ),
                 new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ),

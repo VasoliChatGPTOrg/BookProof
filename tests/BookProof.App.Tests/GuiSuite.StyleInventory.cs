@@ -68,10 +68,11 @@ internal sealed partial class GuiSuite
         Execute( studio, "style-inventory" );
 
         // The native dialog shows the same request: the class list, the rules of the chosen class and its effect.
-        var dialog = new StyleInventoryDialog( offered! with
+        // Issue #677: Formatting owns the dialog's content; the check shows it in the application's dialog window.
+        var dialog = new DialogViewWindow( new StyleInventoryDialog( offered! with
         {
             SelectedClass = "prose"
-        } );
+        } ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var classes = Find<ListBox>( dialog, "StyleInventoryClasses" );

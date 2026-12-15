@@ -11,8 +11,8 @@ internal class FindingNavigationDialog<T> : StudioDialog
             ItemsSource = findings,
             SelectedIndex = findings.Length > 0 ? 0 : - 1
         };
-        Describe( list, UiText.StyleUsageLocations );
-        var navigate = PrimaryButton( UiText.StyleUsageGoTo, () => list.SelectedItem is ViewChoice<T> choice ? choice.Value : null );
+        Describe( list, ControlsText.StyleUsageLocations );
+        var navigate = PrimaryButton( ControlsText.StyleUsageGoTo, () => list.SelectedItem is ViewChoice<T> choice ? choice.Value : null );
         navigate.IsEnabled = list.SelectedIndex >= 0;
         list.SelectionChanged += ( _, _ ) => navigate.IsEnabled = list.SelectedIndex >= 0;
         Content = ScrollingForm( [ DialogTitle( title ), WrappedText( scope ), WrappedText( help ) ], navigate, list );

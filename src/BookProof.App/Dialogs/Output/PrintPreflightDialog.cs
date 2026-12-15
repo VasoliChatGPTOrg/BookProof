@@ -24,7 +24,7 @@ internal sealed class PrintPreflightDialog : StudioDialog
             Content = UiText.PrintPreflightIncludeBookText,
             IsChecked = false
         } );
-        var close = ActionButton( "PrintPreflightClose", UiText.CloseDialog, () => Close( new PrintPreflightChoice( PrintPreflightAction.Close ) ) );
+        var close = ActionButton( "PrintPreflightClose", ControlsText.CloseDialog, () => Close( new PrintPreflightChoice( PrintPreflightAction.Close ) ) );
         close.IsCancel = true;
         var save = ActionButton( "PrintPreflightSave", UiText.PrintPreflightSaveReport, () => Close( new PrintPreflightChoice( PrintPreflightAction.SaveReport ) ) );
         var diagnostics = ActionButton( "PrintPreflightSaveDiagnostics", UiText.PrintPreflightSaveDiagnostics,

@@ -200,6 +200,27 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   gates clean. Full GUI suite in four local shards: 888 of
   891 checks passed. The three failures are the icon check (#53, below) and two checks that pass alone, twice each
   (the load observation below). Core Serbian catalog checks: 3 passed.
+- **Formatting dialogs into the module (this commit, #677 step 7a).** Fourteen dialog files (rename, style catalog
+  base, export, import, inventory, merge, replacement, usage, unused styles; paragraph properties, style from
+  selection, style update; book design import, book themes) moved from `src/BookProof.App/Dialogs` to
+  `src/BookProof.Formatting/Dialogs/{Styles,Properties,Designs}` as public `DialogView` classes. `StudioDialogs`
+  shows them through `DialogViewWindow`. Six catalog entries moved to `FormattingText` (407) and six shared dialog
+  words to `ControlsText` (8); `UiText` 3,327. Formatting now depends on `BookProof.Module.UI`.
+  Tests: `FormattingSuite.Dialogs.cs` adds five package checks that build the views on the headless platform without
+  a window or the application (#246, #218, #219, #251, #252/#248; each states its source). Four GUI checks that
+  construct these dialogs now wrap the view in `DialogViewWindow` and read `Candidate` from the view; their
+  assertions are unchanged and three gained their missing provenance (#217 df476783, #218 74f19d1a, #219 c13e97b4).
+  Still in the application: `StyleEditorDialog`, `BookPaletteDialog`, `DesignDefinitionDialog`,
+  `StyleOptimizationDialog` (blockers in the inventory). The views read two layout metrics and their window geometry
+  from the application's `StudioLayout.axaml` until step 7b.
+  CI test changes: `test_module_build.py` accepts the shared UI package as a dependency of Formatting (the exact
+  list still refuses any other package; the layout and editor independence of #648 is unchanged), and
+  `scripts/command_matrix.py` reads the `Styles` category from the catalog that owns it (the matrix keeps 372 rows).
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings, 16 passed. Formatting:
+  InspectCode clean on source and tests, 54 package tests passed (49 before). UI package: InspectCode clean, 12
+  package tests passed. 368 CI tests passed, matrix, format and clone gates clean. Full GUI suite in four local
+  shards: 888 of 891 passed, with the same three failures as step 6; shards 1 and 3 were then run alone, and only
+  the icon check (#53) failed. Core Serbian catalog checks: 3 passed.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
@@ -210,8 +231,9 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   they may come from the scoped solution or already be on main. Check them in the whole-solution pass.
 - **Unresolved observation (checks under local load).** In four-shard local runs "A superseded manual proofing check
   keeps the previous result…" reported "did not start" twice and "The status bar reports a running operation…" timed
-  out once ("UI task did not complete"). Each passed every time it ran alone. A second InspectCode process shared the
-  machine during the last run. GitHub's runners decide whether either is a real timing defect.
+  out twice ("UI task did not complete"). Each passed every time it ran alone, and each passed when its shard ran
+  alone instead of beside three others. The proofing check asserts the Running state immediately after it starts the
+  scan, so it depends on timing. GitHub's runners decide whether either is a real defect.
 - **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
   (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
   sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place

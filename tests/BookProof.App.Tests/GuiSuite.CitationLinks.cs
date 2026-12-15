@@ -145,7 +145,7 @@ internal sealed partial class GuiSuite
             Find<ComboBox>( dialog, "CitationEditLocatorType" ).SelectedIndex = 1;
             Find<TextBox>( dialog, "CitationEditLocatorValue" ).Text = "5";
             Dispatcher.UIThread.RunJobs();
-            InvokeTextDialogButton( dialog, UiText.Save, editing );
+            InvokeTextDialogButton( dialog, ControlsText.Save, editing );
 
             var edited = studio.Session.Project.Citations.Occurrences.Single();
             Check( edited.Id == linked.Id && edited.Anchor == linked.Anchor

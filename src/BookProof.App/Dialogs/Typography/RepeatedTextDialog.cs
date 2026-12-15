@@ -8,7 +8,7 @@ internal sealed class RepeatedTextDialog : StudioDialog
         Classes.Add( StudioClasses.StyleUsageDialog );
         var remaining = findings.ToList();
         var list = new ListBox();
-        Describe( list, UiText.StyleUsageLocations );
+        Describe( list, ControlsText.StyleUsageLocations );
         var summary = Text( "" );
         var first = ActionButton( "RepeatedFirst", UiText.RepeatedTextGoToFirst, () => Close( Selected()?.First ) );
         var dismiss = ActionButton( "RepeatedDismiss", UiText.RepeatedTextDismiss, () =>

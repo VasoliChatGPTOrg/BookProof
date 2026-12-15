@@ -78,11 +78,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
-        => new StyleUsageDialog( title, usage, selectedStyleId ).ShowDialog<StyleUse?>( owner );
+        => ShowViewAsync<StyleUse?>( owner, new StyleUsageDialog( title, usage, selectedStyleId ) );
 
-    public Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request ) => new StyleInventoryDialog( request ).ShowDialog<StyleInventoryChoice?>( owner );
+    public Task<StyleInventoryChoice?> StyleInventoryAsync( Window owner, StyleInventoryRequest request ) => ShowViewAsync<StyleInventoryChoice?>( owner, new StyleInventoryDialog( request ) );
 
-    public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => new UnusedStylesDialog( unused ).ShowDialog<UnusedStyleRemoval?>( owner );
+    public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => ShowViewAsync<UnusedStyleRemoval?>( owner, new UnusedStylesDialog( unused ) );
 
     public Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form ) => new ManifestDialog( form ).ShowDialog<ImmutableArray<ManifestItem>?>( owner );
 
@@ -93,7 +93,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )
         => new FootnoteNumberingDialog( preview ).ShowDialog<ImmutableHashSet<string>?>( owner );
 
-    public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => new RenameStyleDialog( style ).ShowDialog<string?>( owner );
+    public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => ShowViewAsync<string?>( owner, new RenameStyleDialog( style ) );
 
     public Task<BookDesignPalette?> CustomBookPaletteAsync( Window owner, IReadOnlyList<string> initial, IReadOnlyCollection<string> takenNames )
         => new BookPaletteDialog( initial, takenNames ).ShowDialog<BookDesignPalette?>( owner );
@@ -113,9 +113,9 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );
 
-    public Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import ) => new BookDesignImportDialog( import ).ShowDialog<bool>( owner );
+    public Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import ) => ShowViewAsync<bool>( owner, new BookDesignImportDialog( import ) );
 
-    public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => new RenameBookDesignDialog( design ).ShowDialog<string?>( owner );
+    public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => ShowViewAsync<string?>( owner, new RenameBookDesignDialog( design ) );
 
     public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => new LayoutNameDialog( request ).ShowDialog<string?>( owner );
 
@@ -133,19 +133,19 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested )
         => new AnchorDialog( path, usedIds, suggested ).ShowDialog<string?>( owner );
 
-    public Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles ) => new StyleExportDialog( styles ).ShowDialog<ImmutableArray<string>?>( owner );
+    public Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles ) => ShowViewAsync<ImmutableArray<string>?>( owner, new StyleExportDialog( styles ) );
 
     public Task<ImmutableArray<StyleImportAction>?> StyleImportAsync( Window owner, ImmutableArray<StyleImportEntry> entries )
-        => new StyleImportDialog( entries ).ShowDialog<ImmutableArray<StyleImportAction>?>( owner );
+        => ShowViewAsync<ImmutableArray<StyleImportAction>?>( owner, new StyleImportDialog( entries ) );
 
     public Task<StyleMergeChoice?> StyleMergeAsync( Window owner, StyleCatalogRequest catalog, ImmutableArray<ImmutableArray<NamedStyle>> candidates, Func<string, IReadOnlyCollection<string>, StyleMergePreview> preview )
-        => new StyleMergeDialog( catalog, candidates, preview ).ShowDialog<StyleMergeChoice?>( owner );
+        => ShowViewAsync<StyleMergeChoice?>( owner, new StyleMergeDialog( catalog, candidates, preview ) );
 
     public Task<StyleReplacementChoice?> StyleReplacementAsync( Window owner, StyleCatalogRequest catalog, string? activePath, Func<string, string, string?, StyleReplacementPreview> preview )
-        => new StyleReplacementDialog( catalog, activePath, preview ).ShowDialog<StyleReplacementChoice?>( owner );
+        => ShowViewAsync<StyleReplacementChoice?>( owner, new StyleReplacementDialog( catalog, activePath, preview ) );
 
     public Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName )
-        => new StyleFromSelectionDialog( seed, suggestedName ).ShowDialog<StyleFromSelectionChoice?>( owner );
+        => ShowViewAsync<StyleFromSelectionChoice?>( owner, new StyleFromSelectionDialog( seed, suggestedName ) );
 
     public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => new PendingDraftsDialog( changes, activePath ).ShowDialog<PendingDraftChoice?>( owner );
 
@@ -172,7 +172,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         new DesignDefinitionDialog( initial, create ).ShowDialog<BookTheme?>( owner );
 
     public Task<BookThemeChange?> BookThemesAsync( Window owner, BookThemeRequest request )
-        => new BookThemesDialog( request ).ShowDialog<BookThemeChange?>( owner );
+        => ShowViewAsync<BookThemeChange?>( owner, new BookThemesDialog( request ) );
 
     public Task<StyleOptimizationSettings?> StyleOptimizationOptionsAsync( Window owner, bool currentAvailable, bool selectionAvailable )
         => new StyleOptimizationOptionsDialog( currentAvailable, selectionAvailable ).ShowDialog<StyleOptimizationSettings?>( owner );
@@ -181,10 +181,10 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => new StyleOptimizationPreviewDialog( preview ).ShowDialog<StyleOptimizationChoice?>( owner );
 
     public Task<ImmutableDictionary<string, string>?> ParagraphFormattingAsync( Window owner, ParagraphFormatRequest request )
-        => new ParagraphFormattingDialog( request ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
+        => ShowViewAsync<ImmutableDictionary<string, string>?>( owner, new ParagraphFormattingDialog( request ) );
 
     public Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( Window owner, StyleUpdatePreview preview )
-        => new StyleUpdateDialog( preview ).ShowDialog<ImmutableDictionary<string, string>?>( owner );
+        => ShowViewAsync<ImmutableDictionary<string, string>?>( owner, new StyleUpdateDialog( preview ) );
 
     public Task<PdfReferenceRegion?> PdfRegionAsync( Window owner, PdfReferenceRegion current, int pages )
         => new PdfRegionDialog( current, pages ).ShowDialog<PdfReferenceRegion?>( owner );
@@ -219,4 +219,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
         => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
+
+    /// <summary>Shows a dialog whose content a module owns in the application's dialog window.</summary>
+    private static async Task<T> ShowViewAsync<T>( Window owner, DialogView view )
+    {
+        using DialogViewWindow dialog = new( view );
+        return await dialog.ShowDialog<T>( owner );
+    }
 }

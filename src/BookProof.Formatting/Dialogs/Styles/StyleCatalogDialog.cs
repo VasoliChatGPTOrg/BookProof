@@ -1,10 +1,7 @@
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Formatting.Localization;
-
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>Shared choices and preview wording of the dialogs that move style references.</summary>
-internal abstract class StyleCatalogDialog : StudioDialog
+public abstract class StyleCatalogDialog : DialogView
 {
     protected static DialogOption<NamedStyle>[] StyleOptions( StyleCatalogRequest request ) =>
         [ .. request.Styles.Select( style => new DialogOption<NamedStyle>( style, BookStyles.DisplayName( style ) ) ) ];
@@ -17,10 +14,10 @@ internal abstract class StyleCatalogDialog : StudioDialog
     /// <summary>One check box per style, named by style ID, that enables <paramref name="action"/> while any box is checked.</summary>
     protected CheckBox[] StyleCheckList( IEnumerable<NamedStyle> styles, Func<NamedStyle, bool> initiallyChecked, string namePrefix, Button action )
     {
-        CheckBox[] boxes = [ .. styles.Select( style => Register( namePrefix + style.Id,
+        CheckBox[] boxes = [ .. styles.Select( style => Forms.Register( namePrefix + style.Id,
             new CheckBox
         {
-            Content = UiText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
+            Content = FormattingText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
             IsChecked = initiallyChecked( style ),
             Tag = style.Id
         } ) ) ];

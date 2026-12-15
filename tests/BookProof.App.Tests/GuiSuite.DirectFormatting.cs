@@ -79,6 +79,9 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Issue #218 (74f19d1a, "Direct editing ... must not mutate a shared named style"): the paragraph dialog offers
+        // only checked properties as its candidate, refuses an unsupported CSS value and keeps its language and size.
+        // Issue #677: Formatting owns the dialog's content; the check shows it in the application's dialog window.
         Test( "Native paragraph fields apply only checked properties validate CSS and use localized themed geometry",
             () =>
         {
@@ -89,22 +92,23 @@ internal sealed partial class GuiSuite
                 {
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
                     var studio = OpenStudio( "edit" );
-                    var dialog = Track( new ParagraphFormattingDialog( new( 2, [
+                    var view = new ParagraphFormattingDialog( new( 2, [
                         new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ),
                         new( CssProperties.MarginTop, FormattingText.SpaceBefore, "4px", false )
-                    ] ) ) );
+                    ] ) );
+                    var dialog = Track( new DialogViewWindow( view ) );
                     dialog.Width = 730;
                     dialog.Show();
                     Dispatcher.UIThread.RunJobs();
-                    Check( dialog.Title == UiText.DirectParagraphFormatting && dialog.Width == 730, "The dialog lost its language or explicit size" );
+                    Check( dialog.Title == FormattingText.DirectParagraphFormatting && dialog.Width == 730, "The dialog lost its language or explicit size" );
                     var apply = Find<Button>( dialog, "ParagraphFormattingApply" );
-                    Check( !apply.IsEnabled && dialog.Candidate is null, "The dialog applied every displayed computed value by default" );
+                    Check( !apply.IsEnabled && view.Candidate is null, "The dialog applied every displayed computed value by default" );
                     Find<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;
-                    Check( dialog.Candidate is { Count: 1 } candidate && candidate[ CssProperties.LineHeight ] == "1.5" && apply.IsEnabled, "Unchecked properties entered the candidate" );
+                    Check( view.Candidate is { Count: 1 } candidate && candidate[ CssProperties.LineHeight ] == "1.5" && apply.IsEnabled, "Unchecked properties entered the candidate" );
                     Find<TextBox>( dialog, "ParagraphValue_line_height" ).Text = "invalid";
                     Check( !apply.IsEnabled && !string.IsNullOrEmpty( Find<TextBlock>( dialog, "ParagraphFormattingError" ).Text ), "The dialog accepted an unsupported CSS value" );
                     Find<TextBox>( dialog, "ParagraphValue_line_height" ).Text = "2";
-                    Check( apply.IsEnabled && dialog.Candidate?.Count == 1, "The valid field did not recover after an error" );
+                    Check( apply.IsEnabled && view.Candidate?.Count == 1, "The valid field did not recover after an error" );
                     dialog.Close();
                     studio.CloseTestSession();
                 }
@@ -127,7 +131,7 @@ internal sealed partial class GuiSuite
                 foreach ( var theme in new[] { "theme-light", "theme-dark", "theme-system" } )
                 {
                     Execute( studio, theme );
-                    var dialog = Track( new ParagraphFormattingDialog( new( 2, [ new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ) ] ) ) );
+                    var dialog = Track( new DialogViewWindow( new ParagraphFormattingDialog( new( 2, [ new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ) ] ) ) ) );
                     dialog.Show();
                     Dispatcher.UIThread.RunJobs();
                     Find<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;

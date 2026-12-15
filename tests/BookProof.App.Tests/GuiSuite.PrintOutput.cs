@@ -113,8 +113,8 @@ internal sealed partial class GuiSuite
         dialog.UpdateLayout();
         var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
         Check( list.ItemCount == pages.Lines.Count() && dialog.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text == pages.Summary )
-            && dialog.GetVisualDescendants().OfType<Button>().Select( button => button.Content as string ).Intersect( [ UiText.CloseDialog, UiText.PrintPreflightSaveReport ] ).Count() == 2
-            && UiText.CloseDialog.IndexOf( '{' ) < 0,
+            && dialog.GetVisualDescendants().OfType<Button>().Select( button => button.Content as string ).Intersect( [ ControlsText.CloseDialog, UiText.PrintPreflightSaveReport ] ).Count() == 2
+            && ControlsText.CloseDialog.IndexOf( '{' ) < 0,
             "The preflight dialog does not list the report with its summary and actions" );
         SaveCapture( dialog, "print-preflight-dialog.png" );
         dialog.Close();

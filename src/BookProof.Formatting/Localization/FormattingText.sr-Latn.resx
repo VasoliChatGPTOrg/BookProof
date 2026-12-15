@@ -1213,4 +1213,22 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="StyleUsageCannotBeVerified" xml:space="preserve">
     <value>Korišćenje stila nije moguće proveriti dok skripte ili nečitljiv XML mogu upućivati na njega.</value>
   </data>
+  <data name="CssPropertyComputed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CssPropertyInherited" xml:space="preserve">
+    <value>nasleđeno {0} od {1}</value>
+  </data>
+  <data name="CssPropertySpecified" xml:space="preserve">
+    <value>zadato {0}</value>
+  </data>
+  <data name="DirectParagraphFormatting" xml:space="preserve">
+    <value>Formatiranje pasusa</value>
+  </data>
+  <data name="RibbonImportBookDesign" xml:space="preserve">
+    <value>Uvezi dizajn knjige</value>
+  </data>
+  <data name="Styles" xml:space="preserve">
+    <value>Stilovi</value>
+  </data>
 </root>

@@ -533,7 +533,7 @@ internal sealed partial class GuiSuite
             studio.SelectParagraph( buffer, 1 );
             Dispatcher.UIThread.RunJobs();
             Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.EndsWith( FormattingText.NoNamedClassSuffix, StringComparison.Ordinal ) );
-            Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == UiText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
+            Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == ControlsText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
             studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
             Execute( studio, "modify-style" );
             SelectRibbonPage( studio, StudioRibbonTab.Styles );

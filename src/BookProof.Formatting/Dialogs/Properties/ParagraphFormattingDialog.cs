@@ -1,20 +1,19 @@
 using Avalonia.Controls.Primitives;
-using Vipl.BookProof.Formatting.Localization;
 
-namespace Vipl.BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.Formatting;
 
-internal sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
+public sealed record ParagraphFormatField( string Property, string Label, string? Value, bool Mixed );
 
-internal sealed record ParagraphFormatRequest( int Paragraphs, ImmutableArray<ParagraphFormatField> Fields );
+public sealed record ParagraphFormatRequest( int Paragraphs, ImmutableArray<ParagraphFormatField> Fields );
 
 /// <summary>Only explicitly checked properties become local paragraph overrides.</summary>
-internal class CssPropertyDialog : StudioDialog
+public class CssPropertyDialog : DialogView
 {
     private readonly Dictionary<string, ( CheckBox Enabled, TextBox Value )> _fields = [];
     private readonly TextBlock _error;
     private readonly Button _apply;
 
-    internal ImmutableDictionary<string, string>? Candidate { get; private set; }
+    public ImmutableDictionary<string, string>? Candidate { get; private set; }
 
     /// <param name="title">The window title, repeated as the dialog's heading.</param>
     /// <param name="help">The explanation shown under the heading.</param>
@@ -26,7 +25,7 @@ internal class CssPropertyDialog : StudioDialog
         Classes.Add( StudioClasses.ParagraphFormattingDialog );
         Title = title;
         CanResize = true;
-        _error = Register( "ParagraphFormattingError", WrappedText( "" ) );
+        _error = Forms.Register( "ParagraphFormattingError", WrappedText( "" ) );
         var fields = new StackPanel
         {
             Classes = { StudioClasses.ParagraphPropertyFields }
@@ -39,14 +38,14 @@ internal class CssPropertyDialog : StudioDialog
         foreach ( var field in requestedFields )
         {
             var key = field.Property.Replace( '-', '_' );
-            var enabled = Register( "ParagraphUse_" + key, new CheckBox
+            var enabled = Forms.Register( "ParagraphUse_" + key, new CheckBox
             {
                 Content = field.Label
-            }, UiText.Format( FormattingText.ApplyParagraphProperty, field.Label ) );
-            var value = Register( "ParagraphValue_" + key, new TextBox
+            }, FormattingText.Format( FormattingText.ApplyParagraphProperty, field.Label ) );
+            var value = Forms.Register( "ParagraphValue_" + key, new TextBox
             {
                 Text = field.Mixed ? "" : field.Value ?? "",
-                PlaceholderText = field.Mixed ? FormattingText.MixedFormattingValues : UiText.Inherited
+                PlaceholderText = field.Mixed ? FormattingText.MixedFormattingValues : ControlsText.Inherited
             }, field.Label );
             var row = new Grid
             {
@@ -61,8 +60,8 @@ internal class CssPropertyDialog : StudioDialog
 
         _error.Classes.Add( StudioClasses.FileError );
         fields.Children.Add( _error );
-        _apply = Register( "ParagraphFormattingApply", PrimaryButton( applyLabel, Result ), applyLabel );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ], _apply, fields );
+        _apply = Forms.Register( "ParagraphFormattingApply", Forms.PrimaryButton( applyLabel, Result ), applyLabel );
+        Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( help ) ], _apply, fields );
         foreach ( var ( enabled, value ) in _fields.Values )
         {
             enabled.PropertyChanged += ( _, args ) =>
@@ -108,6 +107,6 @@ internal class CssPropertyDialog : StudioDialog
     }
 }
 
-internal sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
-    UiText.DirectParagraphFormatting, UiText.Format( FormattingText.DirectParagraphFormattingHelp, request.Paragraphs ),
+public sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
+    FormattingText.DirectParagraphFormatting, FormattingText.Format( FormattingText.DirectParagraphFormattingHelp, request.Paragraphs ),
     FormattingText.ApplyToSelectedParagraphs, request.Fields );

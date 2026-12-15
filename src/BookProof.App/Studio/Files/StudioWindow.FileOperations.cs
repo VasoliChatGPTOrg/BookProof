@@ -150,7 +150,7 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( SaveLabel, saveHelp );
         AutomationProperties.SetHelpText( SaveLabel, saveHelp );
         UpdateWriteButtons( "save", FileWrite.Project,
-            UiText.Save, UiText.Saving, UiText.RetryProjectSave,
+            ControlsText.Save, UiText.Saving, UiText.RetryProjectSave,
             compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
         UpdateWriteButtons( "export", FileWrite.Revision, UiText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
     }
@@ -327,7 +327,7 @@ public sealed partial class StudioWindow
                 FileWrite.ProofingDictionary => UiText.ProofingDictionaryExportFailed,
                 _ => UiText.ReportExportFailedMessage
             };
-            ShowOperationFailure( error, kind == FileWrite.Project ? UiText.Save : UiText.ExportEPUB, message );
+            ShowOperationFailure( error, kind == FileWrite.Project ? ControlsText.Save : UiText.ExportEPUB, message );
             throw;
         }
         finally

@@ -1,22 +1,20 @@
-using Vipl.BookProof.Formatting.Localization;
-
-namespace Vipl.BookProof.App.Dialogs.Formatting;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>The new style's name and the local properties the user checked for it.</summary>
-internal sealed record StyleFromSelectionChoice( string Name, ImmutableDictionary<string, string> Properties );
+public sealed record StyleFromSelectionChoice( string Name, ImmutableDictionary<string, string> Properties );
 
 /// <summary>
 /// Previews the new style's selector and offers each local property of the selection; mixed values and values that
 /// override the current style are named, and only checked properties enter the definition.
 /// </summary>
-internal sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) : CssPropertyDialog(
+public sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) : CssPropertyDialog(
     FormattingText.RibbonCreateStyleFromSelection,
-    UiText.Format( FormattingText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
+    FormattingText.Format( FormattingText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
     FormattingText.CreateStyleAction,
     [ .. seed.Properties.Select( property => new ParagraphFormatField( property.Property, Label( property ), property.Mixed ? null : property.Values[ 0 ], property.Mixed ) ) ],
     Row( Text( FormattingText.StyleName ), name ) )
 {
-    internal StyleFromSelectionDialog( StyleSeed seed, string suggestedName ) : this( seed, new TextBox
+    public StyleFromSelectionDialog( StyleSeed seed, string suggestedName ) : this( seed, new TextBox
     {
         Name = "StyleFromSelectionName",
         Text = suggestedName,
@@ -31,8 +29,8 @@ internal sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) :
 
     private static string Label( StyleSeedProperty property ) => property switch
     {
-        { Mixed: true } => UiText.Format( FormattingText.MixedStylePropertyValues, property.Property, string.Join( ", ", property.Values ) ),
-        { Overrides: true } => UiText.Format( FormattingText.StyleSeedOverrides, property.Property, property.Inherited ),
+        { Mixed: true } => FormattingText.Format( FormattingText.MixedStylePropertyValues, property.Property, string.Join( ", ", property.Values ) ),
+        { Overrides: true } => FormattingText.Format( FormattingText.StyleSeedOverrides, property.Property, property.Inherited ),
         _ => property.Property
     };
 }

@@ -22,12 +22,12 @@ public sealed partial class StudioWindow
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
         var name = BookStyles.DisplayName( style );
-        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( FormattingText.ApplyNamedStyleCommand, name ), UiText.Styles );
-        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( FormattingText.ModifyNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( FormattingText.DuplicateNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( FormattingText.RenameNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( FormattingText.DeleteNamedStyleAction, name ), UiText.Styles );
-        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( FormattingText.UpdateStyleToMatchSelection, name ), UiText.Styles );
+        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( FormattingText.ApplyNamedStyleCommand, name ), FormattingText.Styles );
+        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( FormattingText.ModifyNamedStyleAction, name ), FormattingText.Styles );
+        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( FormattingText.DuplicateNamedStyleAction, name ), FormattingText.Styles );
+        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( FormattingText.RenameNamedStyleAction, name ), FormattingText.Styles );
+        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( FormattingText.DeleteNamedStyleAction, name ), FormattingText.Styles );
+        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( FormattingText.UpdateStyleToMatchSelection, name ), FormattingText.Styles );
     }
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
@@ -81,7 +81,7 @@ public sealed partial class StudioWindow
             set => window._candidateDesign = value;
         }
 
-        public Task<string?> PickDesignAsync() => window.PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );
+        public Task<string?> PickDesignAsync() => window.PickLiveAsync( FormattingText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );
 
         public Task<string?> SaveDesignPathAsync( string designName ) => window.SaveLivePathAsync( FilePatterns.BookDesignFileName( designName ), FilePatterns.BookDesignPattern );
 

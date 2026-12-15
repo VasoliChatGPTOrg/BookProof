@@ -33,6 +33,8 @@ SOURCES = (ROOT / 'src',)
 TESTS = (ROOT / 'tests',)
 GENERATED = {'obj', 'bin'}
 PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
+# #649 and #677: a module that owns a category's caption names it from its own catalog in the host's command catalog.
+CATEGORY_CATALOGS = {'Styles': 'FormattingText'}
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
@@ -764,7 +766,7 @@ def feature_entries():
                                             (PROOFING_COMMANDS, 'Steps', 'Review', False)):
         group = f'{owner.stem}.{table}'
         argument = ', true' if refresh else ''
-        marker = f'.. FeatureEntries( {group}, UiText.{category}{argument} ),'
+        marker = f'.. FeatureEntries( {group}, {CATEGORY_CATALOGS.get(category, "UiText")}.{category}{argument} ),'
         yield marker, (group, [(identifier, category) for identifier in portable_commands(owner, table)])
 
 

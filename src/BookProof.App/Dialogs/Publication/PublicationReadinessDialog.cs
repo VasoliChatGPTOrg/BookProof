@@ -88,7 +88,7 @@ internal sealed class PublicationReadinessDialog : StudioDialog
             },
             UiText.PublicationReadinessChecks );
 
-        var close = ActionButton( "PublicationReadinessClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "PublicationReadinessClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         var settle = ActionButton( "PublicationReadinessSettle", UiText.PublicationReadinessSettle, () => Close( Chosen() ) );
         var export = ActionButton( "PublicationReadinessExport", UiText.ExportEPUB, () => Close( FileCommandRules.Export ) );

@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -23,7 +24,7 @@ public sealed partial class StudioWindow
     [
         new( null, null, "bold", "italic", "underline", "clear-formatting" ),
         new( UiText.Paragraph, null, "paragraph-properties", "list", "ordered-list", "indent-list", "outdent-list" ),
-        new( UiText.Styles, null, "update-style-from-selection", "new-style", "modify-style" ),
+        new( FormattingText.Styles, null, "update-style-from-selection", "new-style", "modify-style" ),
         new( null, null, [ "element-language", .. StudioCommandCatalog.On( StudioCommandSurface.DesignText ).Select( command => command.Id ),
             "insert-link", "insert-footnote", "element-attributes" ] ),
         new( UiText.Table, () => ContextUnavailable( StudioRibbonTab.Table ) is null,

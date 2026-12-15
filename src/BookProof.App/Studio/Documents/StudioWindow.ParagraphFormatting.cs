@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
                 continue;
             }
             var value = formatting.Values[ property ];
-            control.Text = value.Mixed ? FormattingText.MixedFormattingValues : value.Value ?? UiText.Inherited;
+            control.Text = value.Mixed ? FormattingText.MixedFormattingValues : value.Value ?? ControlsText.Inherited;
             ShowValueSource( control, cascade.FirstOrDefault( entry => entry.Property == property ), value.Mixed );
         }
         return formatting.Count;

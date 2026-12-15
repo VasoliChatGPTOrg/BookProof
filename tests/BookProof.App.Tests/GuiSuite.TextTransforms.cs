@@ -152,7 +152,7 @@ internal sealed partial class GuiSuite
         studio.State.ProofingIgnoreRules.AddRange( [ new( null, "ﬀ", "en", ProofingScopeKind.Book ), new( null, "ﬃ", "en", ProofingScopeKind.Book ) ] );
         Check( ReadProofingCandidates( studio ).Length == 0 );
         var ( locations, reveal ) = OpenTextDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
-        InvokeTextDialogButton( locations, UiText.StyleUsageGoTo, reveal );
+        InvokeTextDialogButton( locations, ControlsText.StyleUsageGoTo, reveal );
         Check( editor.CaretOffset == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
 
         Remove( UiText.RemoveProofingIgnore, ControlsText.Cancel );
@@ -314,7 +314,7 @@ internal sealed partial class GuiSuite
         var row = preview.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<DocumentLocation>>().Single();
         var offset = second.IndexOf( '-', StringComparison.Ordinal );
         Check( row.Value.Path == "second.xhtml" && row.Value.SourceOffset == offset && row.Caption.Contains( UiText.PossibleOcrLineWrap, StringComparison.Ordinal ) );
-        InvokeTextDialogButton( preview, UiText.StyleUsageGoTo, command );
+        InvokeTextDialogButton( preview, ControlsText.StyleUsageGoTo, command );
         Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == offset );
         Check( code.Text == first && !studio.Session.HasDrafts && studio.Session.HistoryCount == history );
         CheckTwoChapterSources( studio, first, second );
@@ -404,7 +404,7 @@ internal sealed partial class GuiSuite
         var ( dialog, command ) = OpenTextDialog<LanguageInventoryDialog>( studio, "book-languages" );
         var languages = dialog.GetVisualDescendants().OfType<ComboBox>().Single();
         languages.SelectedItem = languages.Items.OfType<ViewChoice<ContentLanguageUse[]>>().Single( group => group.Value[ 0 ].Language == "de" );
-        InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, command );
+        InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, command );
         var active = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( active.CaretOffset == original.IndexOf( "Deutsch", StringComparison.Ordinal ) && active.Text == original && !studio.Session.HasDrafts );
         studio.CloseTestSession();
@@ -435,7 +435,7 @@ internal sealed partial class GuiSuite
         var ( dialog, operation ) = OpenTextDialog<ScriptFindingsDialog>( studio, "cleanup-mixed" );
         var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<SourceTextRange>>().Single();
         Check( finding.Caption.Contains( "passage", StringComparison.Ordinal ) );
-        InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, operation );
+        InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, operation );
         Check( studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].CaretOffset == expected && !studio.Session.HasDrafts );
         studio.CloseTestSession();
     }

@@ -1107,9 +1107,6 @@
   <data name="InheritFromParent" xml:space="preserve">
     <value>Inherit from parent</value>
   </data>
-  <data name="Inherited" xml:space="preserve">
-    <value>Inherited</value>
-  </data>
   <data name="InheritedXHTMLLanguage" xml:space="preserve">
     <value>Inherited XHTML language: {0}</value>
   </data>
@@ -1841,9 +1838,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="Presentation" xml:space="preserve">
     <value>Presentation</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Preview</value>
-  </data>
   <data name="PreviewBookDataIsMissing" xml:space="preserve">
     <value>Preview book data is missing.</value>
   </data>
@@ -2319,9 +2313,6 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SansFontFamily" xml:space="preserve">
     <value>Sans</value>
   </data>
-  <data name="Save" xml:space="preserve">
-    <value>Save</value>
-  </data>
   <data name="SaveCurrentLayout" xml:space="preserve">
     <value>Save current layout</value>
   </data>
@@ -2778,9 +2769,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
     <value>Style</value>
   </data>
   <data name="StyleResources" xml:space="preserve">
-    <value>Styles</value>
-  </data>
-  <data name="Styles" xml:space="preserve">
     <value>Styles</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
@@ -4116,15 +4104,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="CssCascade" xml:space="preserve">
     <value>Cascade</value>
   </data>
-  <data name="CssPropertyComputed" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
-  <data name="CssPropertySpecified" xml:space="preserve">
-    <value>specified {0}</value>
-  </data>
-  <data name="CssPropertyInherited" xml:space="preserve">
-    <value>inherited {0} from {1}</value>
-  </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>applied: {0} {{ {1} }} · {2}:{3}</value>
   </data>
@@ -4450,9 +4429,6 @@ Revision: {1}</value>
   </data>
   <data name="CompareReadsWholeBooks" xml:space="preserve">
     <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
-  </data>
-  <data name="DirectParagraphFormatting" xml:space="preserve">
-    <value>Paragraph formatting</value>
   </data>
   <data name="AllowVerifiedGeneratedStyles" xml:space="preserve">
     <value>Allow verified generated style classes</value>
@@ -5396,9 +5372,6 @@ Revision: {1}</value>
   <data name="RibbonRenameBookDesign" xml:space="preserve">
     <value>Rename book design</value>
   </data>
-  <data name="RibbonImportBookDesign" xml:space="preserve">
-    <value>Import book design</value>
-  </data>
   <data name="RibbonExportBookDesign" xml:space="preserve">
     <value>Export book design</value>
   </data>
@@ -5575,12 +5548,6 @@ Revision: {1}</value>
   </data>
   <data name="SelectedImageRemoved" xml:space="preserve">
     <value>Selected image removed</value>
-  </data>
-  <data name="StyleUsageLocations" xml:space="preserve">
-    <value>Uses of the selected style</value>
-  </data>
-  <data name="StyleUsageGoTo" xml:space="preserve">
-    <value>Go to</value>
   </data>
   <data name="DeleteSelectedTableConfirmation" xml:space="preserve">
     <value>Delete the selected table, including its rows and caption?</value>
@@ -9382,9 +9349,6 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintPreflightSaveReport" xml:space="preserve">
     <value>Save report…</value>
-  </data>
-  <data name="CloseDialog" xml:space="preserve">
-    <value>Close</value>
   </data>
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Class inventory</value>

@@ -43,7 +43,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
             .ToArray();
         var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 
-        var close = ActionButton( "DictionaryLookupClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "DictionaryLookupClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         var add = ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Query.Choose( DictionaryLookupAction.AddDictionary ) ) );
         var remove = ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,

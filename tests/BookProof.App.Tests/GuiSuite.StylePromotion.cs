@@ -130,18 +130,22 @@ internal sealed partial class GuiSuite
             Check( buffer.Modified && buffer.Draft.Contains( "Newer draft.", StringComparison.Ordinal ) && studio.GlobalStatus.Text == FormattingText.DirectParagraphTargetChanged, "The stale approval lost the newer draft or its explanation" );
         } );
 
+        // Issue #219 (c13e97b4, "Display which supported properties are about to be promoted ... Do not indiscriminately
+        // copy every computed CSS property"): the approval starts with nothing checked, and Cancel changes nothing.
+        // Issue #677: Formatting owns the dialog's content; the check shows it in the application's dialog window.
         Test( "Named style update approval starts with no properties checked and Cancel cannot mutate the book",
             () =>
         {
             var studio = PromotionWorkspace();
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var preview = studio.Session.PreviewStyleUpdate( new( buffer.Side, buffer.Path, 0, buffer.Revision ), BookStyles.BodyId );
-            var dialog = Track( new StyleUpdateDialog( preview ) );
+            var view = new StyleUpdateDialog( preview );
+            var dialog = Track( new DialogViewWindow( view ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
-            Check( dialog.Title == UiText.Format( FormattingText.UpdateStyleToMatchSelection, preview.Name ) && dialog.Candidate is null, "The named style approval hid its target or preselected every property" );
+            Check( dialog.Title == UiText.Format( FormattingText.UpdateStyleToMatchSelection, preview.Name ) && view.Candidate is null, "The named style approval hid its target or preselected every property" );
             Find<CheckBox>( dialog, "ParagraphUse_font_family" ).IsChecked = true;
-            Check( dialog.Candidate is { Count: 1 } chosen && chosen.ContainsKey( CssProperties.FontFamily ), "The approval did not isolate the checked delta" );
+            Check( view.Candidate is { Count: 1 } chosen && chosen.ContainsKey( CssProperties.FontFamily ), "The approval did not isolate the checked delta" );
             dialog.Close();
             var original = studio.Session.Project.After;
             studio.DialogAnswers.StyleUpdate = _ => Task.FromResult<ImmutableDictionary<string, string>?>( null );

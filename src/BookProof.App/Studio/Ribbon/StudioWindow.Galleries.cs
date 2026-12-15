@@ -205,7 +205,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private ScrollViewer ExpandedStyles( IReadOnlyList<NamedStyle> styles, Flyout flyout )
     {
-        var panel = GalleryPanel( UiText.Styles, flyout );
+        var panel = GalleryPanel( FormattingText.Styles, flyout );
         foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ) )
         {
             GallerySection( panel,

@@ -27,7 +27,7 @@ internal sealed class ReferenceUsageDialog : StudioDialog
         _note = Register( "ReferenceUsageNote", WrappedText( "" ) );
         _details = Register( "ReferenceUsageDetails", WrappedText( "" ) );
         _goTo = ActionButton( "ReferenceUsageGoTo", ReferenceUiText.ReferenceUsageGoTo, () => Close( Chosen ) );
-        var close = ActionButton( "ReferenceUsageClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "ReferenceUsageClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
         Content = ChoiceForm(
             [

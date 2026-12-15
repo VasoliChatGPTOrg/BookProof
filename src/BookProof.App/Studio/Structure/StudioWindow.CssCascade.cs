@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -23,10 +24,10 @@ public sealed partial class StudioWindow
                 Classes = { StudioClasses.CssProperty },
                 Children =
                 {
-                    Text( UiText.Format( UiText.CssPropertyComputed, property.Property, property.Computed ), StudioClasses.Strong ),
+                    Text( UiText.Format( FormattingText.CssPropertyComputed, property.Property, property.Computed ), StudioClasses.Strong ),
                     Text( property.InheritedFrom is { } ancestor
-                        ? UiText.Format( UiText.CssPropertyInherited, property.Specified, ancestor )
-                        : UiText.Format( UiText.CssPropertySpecified, property.Specified ), StudioClasses.Muted )
+                        ? UiText.Format( FormattingText.CssPropertyInherited, property.Specified, ancestor )
+                        : UiText.Format( FormattingText.CssPropertySpecified, property.Specified ), StudioClasses.Muted )
                 }
             };
             foreach ( var declaration in property.Declarations )

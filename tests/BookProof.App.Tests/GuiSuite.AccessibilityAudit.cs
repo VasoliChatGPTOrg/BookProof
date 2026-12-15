@@ -81,7 +81,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.AccessibilityFindings = null;
             var ( dialog, navigating ) = OpenTextDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
-            InvokeTextDialogButton( dialog, UiText.StyleUsageGoTo, navigating );
+            InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, navigating );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>" && !studio.Session.HasDrafts, "Go to did not select the image element: " + code.SelectedText );
 

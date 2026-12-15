@@ -13,4 +13,22 @@
   <data name="InvalidLayoutMetric" xml:space="preserve">
     <value>Ресурс распореда мора бити коначан позитиван број: {0}</value>
   </data>
+  <data name="CloseDialog" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="Inherited" xml:space="preserve">
+    <value>Наслеђено</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сачувај</value>
+  </data>
+  <data name="StyleUsageGoTo" xml:space="preserve">
+    <value>Иди на</value>
+  </data>
+  <data name="StyleUsageLocations" xml:space="preserve">
+    <value>Употребе изабраног стила</value>
+  </data>
 </root>

@@ -6,7 +6,7 @@ internal sealed class StudioChoices : IStudioChoices
     public Task<ConfirmationChoice> UnsavedProjectAsync( Window owner ) =>
         new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, UiText.UnsavedProject,
             UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
-            ( UiText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
+            ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
 
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location ) =>
         new ConfirmationDialog( "StudioCloseDocumentDialog",

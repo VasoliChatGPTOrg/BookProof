@@ -47,7 +47,7 @@ internal sealed class ReferenceLocatorDialog : ReferenceSchemeDialog
         }, ReferenceUiText.ReferenceLocatorStatusOption );
         statusOption.IsCheckedChanged += ( _, _ ) => workbench.ShowStatus = statusOption.IsChecked == true;
         _export = ActionButton( "ReferenceLocatorExport", ReferenceUiText.ReferenceLocatorExport, () => Close( Scheme is { } scheme ? new ReferenceLocatorChoice( ExportScheme: scheme, PageList: _pageList.IsChecked == true ) : null ) );
-        var close = ActionButton( "ReferenceLocatorClose", UiText.CloseDialog, () => Close( null ) );
+        var close = ActionButton( "ReferenceLocatorClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
 
         var quotation = FormFields( _quotation, _copy, statusOption, _pageList, _export );

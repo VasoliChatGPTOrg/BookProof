@@ -1214,4 +1214,22 @@ ID: {1}
   <data name="StyleUsageCannotBeVerified" xml:space="preserve">
     <value>Коришћење стила није могуће проверити док скрипте или нечитљив XML могу упућивати на њега.</value>
   </data>
+  <data name="CssPropertyComputed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CssPropertyInherited" xml:space="preserve">
+    <value>наслеђено {0} од {1}</value>
+  </data>
+  <data name="CssPropertySpecified" xml:space="preserve">
+    <value>задато {0}</value>
+  </data>
+  <data name="DirectParagraphFormatting" xml:space="preserve">
+    <value>Форматирање пасуса</value>
+  </data>
+  <data name="RibbonImportBookDesign" xml:space="preserve">
+    <value>Увези дизајн књиге</value>
+  </data>
+  <data name="Styles" xml:space="preserve">
+    <value>Стилови</value>
+  </data>
 </root>

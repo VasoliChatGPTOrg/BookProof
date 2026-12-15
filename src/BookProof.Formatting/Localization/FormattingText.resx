@@ -1213,4 +1213,22 @@ A named style keeps your book consistent.</value>
   <data name="StyleUsageCannotBeVerified" xml:space="preserve">
     <value>Style usage cannot be verified while scripts or unreadable XML may reference it.</value>
   </data>
+  <data name="CssPropertyComputed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CssPropertyInherited" xml:space="preserve">
+    <value>inherited {0} from {1}</value>
+  </data>
+  <data name="CssPropertySpecified" xml:space="preserve">
+    <value>specified {0}</value>
+  </data>
+  <data name="DirectParagraphFormatting" xml:space="preserve">
+    <value>Paragraph formatting</value>
+  </data>
+  <data name="RibbonImportBookDesign" xml:space="preserve">
+    <value>Import book design</value>
+  </data>
+  <data name="Styles" xml:space="preserve">
+    <value>Styles</value>
+  </data>
 </root>
