@@ -756,6 +756,42 @@ with both halves kept or placed in a contract project of `build/modules.json`.
 - **Distribution after this step:** App 36.6k and Core 36.1k hold 58.4 % of 124.7k source lines (60.7 % before). The largest
   module is still References (10.1k, 8.1 %); Review, Findings and Navigation hold 1.7k, 1.9k and 0.9k. Tests: the
   application's and Core's suites hold 65.7 % of 82.0k lines.
+- **Print model to its own headless package (SHA_B7, #649, owner direction of 2026-12-15).** 47 files (6.9k nonblank lines)
+  left Core for `BookProof.PrintModel`: profiles and their files, the settings registry, paper and device tables,
+  sheets, running heads, front and back matter, print styles, fonts, preview data and PDF inspection data. Core has
+  no `Print` folder now. Preparation, the engine, Ribbon, the Print workspace and both hosts consume the package. The
+  inventory section "Print model move" has the detail.
+  - *Decisions taken without the owner (to confirm).* The model is a package of its own and stays on single-view
+    heads (runner default for open question 6): the engine carries the PDF fork and is desktop only, and a workspace
+    module is optional, so neither can hold what Preparation, Ribbon and every head read. Core keeps the saved
+    profile as text and the host reads it back through the model.
+  - *Host seams.* `WorkspaceState.Restore` no longer validates the saved print profile; `WorkspaceFiles` calls
+    `PrintProfileFile.RestoreSaved` after it (#444). `PrintModelText.Lookup` labels a title page in the book's
+    language through the one owner of that lookup, the new public `ErrorText.Lookup( catalog, key, culture )`.
+    Two more Core members became public for the model: `OutputFile.WriteBytesAsync` and `CssRules.RootPseudoClass`.
+  - *Tests moved with their classes (same assertions).* `CoreSuite.{PrintProfiles, PrintPrecedence, PrintInspector,
+    PrintPreview, PrintComparison, PrintRibbons, PaperCatalog}` (#415, #416, #442, #444 and the issues each check
+    names) from `BookProof.Core.Tests` to `BookProof.PrintModel.Tests` as `PrintModelSuite.*`. The checks that
+    restore a workspace call `WorkspaceState.Restore` and then `PrintProfileFile.RestoreSaved`, the two steps the
+    host runs, so they still assert that an invalid saved profile is dropped and a valid one is normalized.
+  - *Test mechanics changed, assertions kept.* The print fixtures of `BookFixtureSuite` moved to
+    `PrintFixtureSuite` in `BookProof.PrintModel.TestFixtures`; the engine and contract suites derive from it.
+    `tests/ci/test_print_engine.py` expects the engine to name PrintModel beside Core and Preparation, and
+    `tests/ci/test_module_build.py` expects it among the dependencies of the ribbon renderer (#647: the validation
+    ribbon places the print preflight control) and of the Print layout; neither gained a workspace or feature;
+    `tests/ci/test_localization.py` and the Core Serbian catalog check list the new catalog and read the setting
+    table from its new folder.
+  - *Two cross-package assertions split (no coverage lost).* A module's suite may reference only the declared
+    dependencies of its module, and Formatting and References do not depend on the print model.
+    `FormattingSuite.StyleInventory` (#466, 833969a2) asserted in one condition that a profile states its own
+    `extraCss` and that the inventory of the book is unchanged and lists no `printonly` class. The profile was never
+    applied to the book, so the two halves are independent: the inventory half stays, and that a profile states and
+    reports `extraCss` is asserted by `PrintModelSuite.PrintProfiles` and `PrintInspector`.
+    `ReferenceSuite.Navigation` (#608, 9db97e3e) built the label "ii" with `PrintPageNumbering.Label( 2 )` and
+    asserted that a canonical locator search does not match it; the search half stays with the literal "ii", and the
+    label generation is asserted by the engine's `PrintPageMap` and `PrintRunning` checks.
+  - *Checks.* CHECKS_B7
+- **Distribution after this step:** DIST_B7
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

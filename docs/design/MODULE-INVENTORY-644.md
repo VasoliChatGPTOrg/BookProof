@@ -2582,6 +2582,10 @@ with Findings. The owner decides (open question 1).
 6. **Print and Zotero on single-view heads.** Should they be omitted from the
    browser and mobile compositions instead of compiled as stubs? #643 records
    no platform decision yet.
+   *Runner default, 2026-12-15, not confirmed by the owner:* the print model
+   stays on every head as the headless, platform-neutral
+   `BookProof.PrintModel` package; only the engine (`BookProof.Print`) is
+   absent from single-view heads, as before; see "Print model move (#649)".
 7. **Preparation.** Should OCR heuristics and normalization belong to
    Automation (proposed) while their ribbon tab stays in the Print workspace as
    a contribution?
@@ -3481,6 +3485,60 @@ Tests that moved with their classes: the Find summary check to
 `BookProof.Findings.Tests`; neither needs a window. The checks that
 construct the moved panels and dialogs stay in the GUI suite until the
 package suites share a view-test harness.
+
+### Print model move (#649)
+
+The print model left Core for its own headless package
+`BookProof.PrintModel` (`BookProof.Module.PrintModel`, 47 files, about
+6.9k nonblank lines, namespace `Vipl.BookProof.PrintModel`). Core has no `Print`
+folder any more. The package holds what describes a print without
+producing one:
+
+- profiles, their files, history and library, the 138 settings with
+  their registry, status and precedence, the margins and the author
+  style (package root);
+- `Paper` (formats, device profiles and their embedded tables), `Sheets`
+  (imposition), `Running` (running heads and page numbering), `Matter`
+  (front and back matter), `Styles`, `Fonts`, `Preview` (the data of the
+  preview and its comparison) and `Pdf` (output files and inspection
+  data);
+- the print ribbon tables (`PrintRibbons`), which the ribbon package and
+  the Print workspace read.
+
+It references Core and the catalog generator only. Its consumers state
+the dependency in `build/modules.json`: Preparation (print preparation
+reads the profile), the engine `BookProof.Print`, Ribbon, the Print
+workspace and both hosts. The package is platform neutral, so the
+single-view heads carry it and keep their print settings; they still do
+not carry the engine.
+
+Placement decisions (taken by the runner; to confirm with the owner):
+
+- A separate package, not `BookProof.Print`: the engine carries the PDF
+  fork and is desktop only, while profiles and settings are read by
+  Preparation, Ribbon and the single-view heads. Putting the model into
+  the engine would force the fork on all of them. This is the runner
+  default for open question 6.
+- Not `BookProof.Workspaces.Print`: a workspace module is an optional
+  edition part, and the hosts must not reference it unconditionally.
+- Core keeps the saved print profile of a workspace as text
+  (`WorkspaceState.PrintProfile`). Reading it back through the print
+  model (`PrintProfileFile.RestoreSaved`) is a host step next to the
+  restoration of the saved rule files, because Core cannot reference the
+  model.
+- The 83 messages that only the print model raises moved from Core's
+  `ErrorText` to `PrintModelText`; the package is headless, so the
+  catalog is public and has no module class of its own.
+
+Tests that moved with their classes: the seven Core suites of the print
+model (profiles, precedence, inspector, preview, comparison, ribbons and
+the paper catalog, about 1.9k lines) to `BookProof.PrintModel.Tests`.
+The print fixtures of the shared suite base (`SettingStatus`, the A5
+measures, `PrintPlan`, `PrintProfileStating`) moved to
+`BookProof.PrintModel.TestFixtures`, which the print model, engine and
+contract suites share. Two checks of other packages used one print type
+each for half of an assertion; each keeps its own half and the print
+suites keep the other (see the runner notes).
 
 ## 12. What could not be assessed
 

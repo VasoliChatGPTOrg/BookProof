@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from PrintModelText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ChoosePrintDiagnosticsDestination" xml:space="preserve">
+    <value>Изаберите .zip датотеку за дијагностику штампе.</value>
+  </data>
+  <data name="ChoosePrintPdfDestination" xml:space="preserve">
+    <value>Изаберите .pdf датотеку за штампу.</value>
+  </data>
+  <data name="ChoosePrintProfileDestination" xml:space="preserve">
+    <value>Изаберите .bpprint датотеку за профил штампе.</value>
+  </data>
+  <data name="ChoosePrintReportDestination" xml:space="preserve">
+    <value>Изаберите .txt датотеку за извештај о штампи.</value>
+  </data>
+  <data name="PrintCoverFileMissing" xml:space="preserve">
+    <value>Заменска слика корица „{0}“ не постоји. Штампа користи корице саме књиге.</value>
+  </data>
+  <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
+    <value>Заменска слика корица „{0}“ није наведена апсолутном путањом. Штампа користи корице саме књиге.</value>
+  </data>
+  <data name="PrintCoverFileNotAnImage" xml:space="preserve">
+    <value>Заменска слика корица „{0}“ није PNG, JPEG, GIF ни WebP слика. Штампа користи корице саме књиге.</value>
+  </data>
+  <data name="PrintCoverFileTooLarge" xml:space="preserve">
+    <value>Заменска слика корица „{0}“ је већа од {1} MB. Штампа користи корице саме књиге.</value>
+  </data>
+  <data name="PrintCoverFileUnreadable" xml:space="preserve">
+    <value>Заменска слика корица „{0}“ не може да се прочита. Штампа користи корице саме књиге.</value>
+  </data>
+  <data name="PrintDiagnosticsWithBookText" xml:space="preserve">
+    <value>BookProof дијагностика штампе са текстом књиге.
+Особа која је сачувала ове датотеке изабрала је да укључи текст књиге: налази, извештај и сачуване фазе садрже оно што књига наводи. Делите их само тамо где сме да се дели и књига.
+</value>
+  </data>
+  <data name="PrintDiagnosticsWithoutBookText" xml:space="preserve">
+    <value>BookProof дијагностика штампе без текста књиге.
+Ове датотеке садрже подешавања штампе, провере уписаног PDF-а, његове фонтове, оквире страница и слике, и врсте налаза. Подешавања са слободним текстом, објашњења налаза, путање докумената и текст и вредности атрибута сачуваних фаза изостављени су или замењени својом дужином у заградама.
+</value>
+  </data>
+  <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
+    <value>Фамилија фонта „{0}“ није инсталирана и књига је не садржи. Штампа користи заменски фонт.</value>
+  </data>
+  <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
+    <value>Лиценца фонта „{0}“ не дозвољава уграђивање (OS/2 fsType {1}).</value>
+  </data>
+  <data name="PrintFontLicenseForbidsSubsetting" xml:space="preserve">
+    <value>Лиценца фонта „{0}“ дозвољава уграђивање само целог фонта (OS/2 fsType {1}), а PDF уграђује фонтове само као подскупове.</value>
+  </data>
+  <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
+    <value>Лиценца фонта „{0}“ дозвољава уграђивање само битмапа (OS/2 fsType {1}), а PDF уграђује контуре.</value>
+  </data>
+  <data name="PrintOnlyCssImportRefused" xml:space="preserve">
+    <value>CSS само за штампу, ред {0}: @import се не користи, јер CSS само за штампу не учитава друге стилове.</value>
+  </data>
+  <data name="PrintOnlyCssNotClosed" xml:space="preserve">
+    <value>CSS само за штампу има блок, ниску, коментар или заграду који нису затворени; не користи се ниједан његов део.</value>
+  </data>
+  <data name="PrintOnlyCssResourceRefused" xml:space="preserve">
+    <value>CSS само за штампу, ред {0}: „{1}“ се не користи, јер CSS само за штампу не именује ресурсе.</value>
+  </data>
+  <data name="PrintOnlyCssRuleNotSupported" xml:space="preserve">
+    <value>CSS само за штампу, ред {0}: {1} се не користи. CSS само за штампу прима правила стила, @media, @supports и @page.</value>
+  </data>
+  <data name="PrintOnlyCssScriptRefused" xml:space="preserve">
+    <value>CSS само за штампу, ред {0}: „{1}“ се не користи, јер би могло да покрене скрипт или крије вредност иза излазне секвенце.</value>
+  </data>
+  <data name="PrintOnlyCssTooLong" xml:space="preserve">
+    <value>CSS само за штампу је дужи од {0} знакова; не користи се ниједан његов део.</value>
+  </data>
+  <data name="PrintPageMapAlignmentNotValid" xml:space="preserve">
+    <value>Мапа страна, ред {0}: „{1}“ није поравнање; напишите center, outside или inside.</value>
+  </data>
+  <data name="PrintPageMapLabelNotValid" xml:space="preserve">
+    <value>Мапа страна, ред {0}: „{1}“ није ознака прве стране: напишите none, број до {2} или римски број до {3}, по потреби иза префикса; префикс испред римског броја не завршава се словом.</value>
+  </data>
+  <data name="PrintPageMapRangeNotValid" xml:space="preserve">
+    <value>Мапа страна, ред {0}: „{1}“ није опсег страна: физичке стране се броје од 1 до {2}, а опсег не може да се заврши пре него што почне.</value>
+  </data>
+  <data name="PrintPageMapRangeOverlaps" xml:space="preserve">
+    <value>Мапа страна, ред {0}: стране {1} већ нумерише ранији ред; овај опсег се не примењује.</value>
+  </data>
+  <data name="PrintPageMapStatementNotUnderstood" xml:space="preserve">
+    <value>Мапа страна, ред {0}: „{1}“ није опсег страна, варијанта заглавља или подножја ни поравнање; не примењује се.</value>
+  </data>
+  <data name="PrintPageMapStatementRepeated" xml:space="preserve">
+    <value>Мапа страна, ред {0}: „{1}“ поново наводи оно што наводи ранији ред; не примењује се.</value>
+  </data>
+  <data name="PrintPageMapTooLong" xml:space="preserve">
+    <value>Мапа страна има више од {0} наредби; наредбе после њих се не примењују.</value>
+  </data>
+  <data name="PrintPdfAccessibleNotClaimed" xml:space="preserve">
+    <value>Профил наводи PDF/UA-1, али датотека то не тврди.</value>
+  </data>
+  <data name="PrintPdfBoxSize" xml:space="preserve">
+    <value>{0} × {1} mm</value>
+  </data>
+  <data name="PrintPdfClaimContradicted" xml:space="preserve">
+    <value>Датотека тврди {0}, али јој противречи: {1}</value>
+  </data>
+  <data name="PrintPdfClaimDiffers" xml:space="preserve">
+    <value>Профил наводи {0}, али датотека тврди {1}.</value>
+  </data>
+  <data name="PrintPdfClaimNotValidated" xml:space="preserve">
+    <value>Датотека тврди {0}. Тврдња је машине за штампу, овде проверена само за горе наведене захтеве; ниједан независни валидатор, попут veraPDF-а, није проверио ову датотеку.</value>
+  </data>
+  <data name="PrintPdfFiguresWithoutAlternativeText" xml:space="preserve">
+    <value>Слика у означеној датотеци без алтернативног текста: {0}; сликама у књизи треба alt текст који их описује.</value>
+  </data>
+  <data name="PrintPdfFontNotEmbedded" xml:space="preserve">
+    <value>Фонт {0} није уграђен у датотеку; прегледник или штампач га замењује својим фонтом.</value>
+  </data>
+  <data name="PrintPdfFonts" xml:space="preserve">
+    <value>Фонтова у датотеци: {0}, уграђених {1}, као подскуп {2}: {3}.</value>
+  </data>
+  <data name="PrintPdfHeadingsSkipLevels" xml:space="preserve">
+    <value>Наслова у означеној датотеци који прескачу ниво: {0}.</value>
+  </data>
+  <data name="PrintPdfImageBelowResolution" xml:space="preserve">
+    <value>Слика на страници {0} штампа се са {1} ppi ({2} × {3} px на {4} × {5} mm), испод {6} ppi колико профил наводи: слика у књизи има премало пиксела.</value>
+  </data>
+  <data name="PrintPdfImages" xml:space="preserve">
+    <value>Постављених слика у датотеци: {0}; најнижа резолуција је {1} ppi; слике нацртане мање од својих пиксела преузоркују се на {2}.</value>
+  </data>
+  <data name="PrintPdfImagesKeptAsTheyAre" xml:space="preserve">
+    <value>ништа: остају онакве какве су у књизи</value>
+  </data>
+  <data name="PrintPdfMissingDisplayedTitle" xml:space="preserve">
+    <value>не тражи од прегледника да прикажу њен наслов.</value>
+  </data>
+  <data name="PrintPdfMissingEmbeddedFonts" xml:space="preserve">
+    <value>нису сви фонтови уграђени.</value>
+  </data>
+  <data name="PrintPdfMissingLanguage" xml:space="preserve">
+    <value>не наводи језик.</value>
+  </data>
+  <data name="PrintPdfMissingMarked" xml:space="preserve">
+    <value>не наводи да је њен садржај означен.</value>
+  </data>
+  <data name="PrintPdfMissingOutputIntent" xml:space="preserve">
+    <value>не наводи излазну намеру (output intent).</value>
+  </data>
+  <data name="PrintPdfMissingStructureTree" xml:space="preserve">
+    <value>нема стабло структуре.</value>
+  </data>
+  <data name="PrintPdfMissingXmp" xml:space="preserve">
+    <value>нема XMP метаподатке.</value>
+  </data>
+  <data name="PrintPdfNoBleedBox" xml:space="preserve">
+    <value>Профил наводи преклоп од {0} mm, али датотека нема оквир за преклоп: њене странице се завршавају на формату.</value>
+  </data>
+  <data name="PrintPdfNoBox" xml:space="preserve">
+    <value>нема</value>
+  </data>
+  <data name="PrintPdfNoClaim" xml:space="preserve">
+    <value>никакву усклађеност</value>
+  </data>
+  <data name="PrintPdfNotTagged" xml:space="preserve">
+    <value>Профил тражи означени PDF, али датотека нема стабло структуре.</value>
+  </data>
+  <data name="PrintPdfPageBoxes" xml:space="preserve">
+    <value>Страница у датотеци: {0}; оквир медија {1}, оквир формата {2}, оквир за преклоп {3}.</value>
+  </data>
+  <data name="PrintPdfPageSizeDiffers" xml:space="preserve">
+    <value>Страница {0} датотеке је {1}; профил наводи {2} × {3} mm.</value>
+  </data>
+  <data name="PrintPdfTablesWithoutHeaders" xml:space="preserve">
+    <value>Табела у означеној датотеци без ћелије заглавља: {0}.</value>
+  </data>
+  <data name="PrintPdfTagged" xml:space="preserve">
+    <value>Датотека је означена: {0} елемената структуре ({1}).</value>
+  </data>
+  <data name="PrintProfileEmbeddedCoverNotValid" xml:space="preserve">
+    <value>Уграђена корица захтева исправно име датотеке и подржану слику величине до 1 MiB.</value>
+  </data>
+  <data name="PrintPublicationDateNotValid" xml:space="preserve">
+    <value>Датум издања „{0}“ није датум као што је 2026-05-01. PDF не наводи датум издања.</value>
+  </data>
+  <data name="PrintRatingNotValid" xml:space="preserve">
+    <value>Оцена „{0}“ није број звездица од 0 до {1}. PDF не наводи оцену.</value>
+  </data>
+  <data name="PrintReplacementCoverOmitted" xml:space="preserve">
+    <value>Профил изоставља корице, па се заменска слика корица не штампа.</value>
+  </data>
+  <data name="PrintReplacementCoverSourcePreferred" xml:space="preserve">
+    <value>Књига има сопствену страну с корицама и профил даје предност њој, па се заменска слика корица не штампа. Искључите „Дај предност изворној слици корица“ да би се штампала заменска.</value>
+  </data>
+  <data name="PrintReplacementCoverTitlePageGenerated" xml:space="preserve">
+    <value>Профил уместо корица прави насловну страну, па се заменска слика корица не штампа.</value>
+  </data>
+  <data name="PrintSettingUnknown" xml:space="preserve">
+    <value>Непознато подешавање штампе: {0}</value>
+  </data>
+  <data name="PrintSettingValueNotAccepted" xml:space="preserve">
+    <value>Подешавање штампе „{0}” не прихвата вредност {1}.</value>
+  </data>
+  <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
+    <value>„{0}“ у списку CSS својстава за уклањање није име својства; занемарује се.</value>
+  </data>
+  <data name="PrintTitlePageDescription" xml:space="preserve">
+    <value>Опис</value>
+  </data>
+  <data name="PrintTitlePageIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PrintTitlePageLanguage" xml:space="preserve">
+    <value>Језик</value>
+  </data>
+  <data name="PrintTitlePagePublicationDate" xml:space="preserve">
+    <value>Датум издања</value>
+  </data>
+  <data name="PrintTitlePagePublisher" xml:space="preserve">
+    <value>Издавач</value>
+  </data>
+  <data name="PrintTitlePageSeries" xml:space="preserve">
+    <value>Едиција</value>
+  </data>
+  <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
+    <value>Сопствени формат папира мора имати ивице од {0} mm до {1} mm.</value>
+  </data>
+  <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
+    <value>Дијагностика штампе мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="ThePrintHasNothingToWrite" xml:space="preserve">
+    <value>Штампа нема страна за упис.</value>
+  </data>
+  <data name="ThePrintPdfCannotBeReadBack" xml:space="preserve">
+    <value>Уписани PDF не може да се прочита да би се проверило шта садржи.</value>
+  </data>
+  <data name="ThePrintPdfMustUseADifferentPath" xml:space="preserve">
+    <value>PDF мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="ThePrintProfileFileCannotBeRead" xml:space="preserve">
+    <value>Датотека није BookProof профил штампе.</value>
+  </data>
+  <data name="ThePrintProfileFileIsTooLarge" xml:space="preserve">
+    <value>Датотека профила штампе је већа од {0} знакова.</value>
+  </data>
+  <data name="ThePrintProfileFileMustUseADifferentPath" xml:space="preserve">
+    <value>Профил штампе мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="ThePrintProfileNameIsNotValid" xml:space="preserve">
+    <value>Профил штампе мора имати назив од највише {0} знакова.</value>
+  </data>
+  <data name="ThePrintProfileRulesAreNotValid" xml:space="preserve">
+    <value>Правила трансформације у профилу штампе нису исправна.</value>
+  </data>
+  <data name="ThePrintReportMustUseADifferentPath" xml:space="preserve">
+    <value>Извештај о штампи мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
+  </data>
+  <data name="TooManyPrintProfiles" xml:space="preserve">
+    <value>Може се чувати највише {0} профила штампе.</value>
+  </data>
+  <data name="UnsupportedPrintProfileVersion" xml:space="preserve">
+    <value>Датотеке профила штампе верзије {0} нису подржане.</value>
+  </data>
+</root>

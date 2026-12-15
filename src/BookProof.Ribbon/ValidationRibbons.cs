@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.PrintModel;
 
 namespace Vipl.BookProof.Ribbon;
 

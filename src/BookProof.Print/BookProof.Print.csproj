@@ -11,6 +11,7 @@
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <InternalsVisibleTo Include="BookProof.Print.Tests" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Preparation" ProjectPath="../BookProof.Preparation/BookProof.Preparation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/PrintText.resx" CatalogNamespace="Vipl.BookProof.Print.Localization" CatalogAccess="public" />

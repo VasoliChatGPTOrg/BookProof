@@ -12,7 +12,7 @@
     "Lexicon": ["BookProof.Module.Lexicon"],
     "PDF evidence": ["BookProof.Module.PdfEvidence"],
     "Compare / OCR proofing": ["BookProof.Module.Synchronization", "BookProof.Module.Review"],
-    "Print": ["BookProof.Module.Print"],
+    "Print": ["BookProof.Module.Print", "BookProof.Module.PrintModel"],
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting"],
@@ -85,7 +85,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Workspaces.Print/BookProof.Workspaces.Print.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Print.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
       "tests": [
         {
@@ -314,10 +314,29 @@
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.PrintModel",
+      "version": "1.0.0",
+      "project": "src/BookProof.PrintModel/BookProof.PrintModel.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.PrintModel.dll",
+        "lib/net11.0/sr-Latn/BookProof.PrintModel.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.PrintModel.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
+      "inputs": ["tests/BookProof.PrintModel.TestFixtures", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj",
           "kind": "run",
           "macos": true
         }
@@ -332,7 +351,7 @@
         "lib/net11.0/sr-Latn/BookProof.Preparation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Preparation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Generators"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Generators"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -651,11 +670,13 @@
       ],
       "dependencies": [
         "BookProof.Module.Core",
+        "BookProof.Module.PrintModel",
         "BookProof.Module.Preparation",
         "BookProof.Module.Generators"
       ],
       "inputs": [
         "external/PeachPDF",
+        "tests/BookProof.PrintModel.TestFixtures",
         "tests/BookProof.TestFixtures"
       ],
       "tests": [
@@ -675,9 +696,11 @@
       "dependencies": [
         "BookProof.Module.Core",
         "BookProof.Module.Print",
+        "BookProof.Module.PrintModel",
         "BookProof.Module.References"
       ],
       "inputs": [
+        "tests/BookProof.PrintModel.TestFixtures",
         "tests/BookProof.TestFixtures"
       ]
     }

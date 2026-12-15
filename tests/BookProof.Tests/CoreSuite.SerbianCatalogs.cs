@@ -36,6 +36,8 @@ internal sealed partial class CoreSuite
         // so their catalogs (AutomationText, ProofingText) join the set.
         // #649 with the same direction: the preparation domain left Core with the messages only it raises, so its catalog
         // (PreparationText) joins the set.
+        // #649 with the same direction: the print model left Core with the messages only it raises, so its catalog
+        // (PrintModelText) joins the set.
         // #649: EpubStructure owns the text of its dialogs, so its catalog (EpubStructureText) joins the set.
         // #649: RichContent owns the text of its dialogs, so its catalog (RichContentText) joins the set.
         // #649: Reading owns the text of its dialogs, so its catalog (ReadingText) joins the set.
@@ -58,6 +60,7 @@ internal sealed partial class CoreSuite
             "NavigationText.sr-Cyrl.resx",
             "PdfEvidenceText.sr-Cyrl.resx",
             "PreparationText.sr-Cyrl.resx",
+            "PrintModelText.sr-Cyrl.resx",
             "PrintText.sr-Cyrl.resx",
             "ProofingText.sr-Cyrl.resx",
             "ReadingText.sr-Cyrl.resx",

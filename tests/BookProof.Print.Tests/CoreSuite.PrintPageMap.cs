@@ -2,6 +2,7 @@ using System.Globalization;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -36,25 +37,25 @@ internal sealed partial class CoreSuite
 
                 var faulty = PrintPageMap.Parse( "kraj; 0 = 1; 4-2 = 1; 1 = Appendix; 1 = iiii; 1-3 = 1; 2- = i; odd header = a; odd header = b; align = levo; align = inside; align = center; section x header = y; odd margin = 1" );
                 Check( faulty.Problems.SequenceEqual( [
-                    ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "kraj" ),
-                    ErrorText.Format( ErrorText.PrintPageMapRangeNotValid, 1, "0", PrintPageMap.MaximumNumber ),
-                    ErrorText.Format( ErrorText.PrintPageMapRangeNotValid, 1, "4-2", PrintPageMap.MaximumNumber ),
-                    ErrorText.Format( ErrorText.PrintPageMapLabelNotValid, 1, "Appendix", PrintPageMap.MaximumNumber, PrintPageMap.MaximumRomanNumber ),
-                    ErrorText.Format( ErrorText.PrintPageMapLabelNotValid, 1, "iiii", PrintPageMap.MaximumNumber, PrintPageMap.MaximumRomanNumber ),
-                    ErrorText.Format( ErrorText.PrintPageMapRangeOverlaps, 1, "2-" ),
-                    ErrorText.Format( ErrorText.PrintPageMapStatementRepeated, 1, "odd header = b" ),
-                    ErrorText.Format( ErrorText.PrintPageMapAlignmentNotValid, 1, "levo" ),
-                    ErrorText.Format( ErrorText.PrintPageMapStatementRepeated, 1, "align = center" ),
-                    ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "section x header = y" ),
-                    ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "odd margin = 1" ) ] )
+                    ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 1, "kraj" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapRangeNotValid, 1, "0", PrintPageMap.MaximumNumber ),
+                    ErrorText.Format( PrintModelText.PrintPageMapRangeNotValid, 1, "4-2", PrintPageMap.MaximumNumber ),
+                    ErrorText.Format( PrintModelText.PrintPageMapLabelNotValid, 1, "Appendix", PrintPageMap.MaximumNumber, PrintPageMap.MaximumRomanNumber ),
+                    ErrorText.Format( PrintModelText.PrintPageMapLabelNotValid, 1, "iiii", PrintPageMap.MaximumNumber, PrintPageMap.MaximumRomanNumber ),
+                    ErrorText.Format( PrintModelText.PrintPageMapRangeOverlaps, 1, "2-" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapStatementRepeated, 1, "odd header = b" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapAlignmentNotValid, 1, "levo" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapStatementRepeated, 1, "align = center" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 1, "section x header = y" ),
+                    ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 1, "odd margin = 1" ) ] )
                        && faulty.Numbering.SequenceEqual( [ new( 1, 3, "", PrintLabelStyle.Decimal, 1 ) ] ) && faulty.Variants.Single().Template == "a" && faulty.Alignment == PrintRunningAlignment.Inside,
                     "The statements a map leaves out were not listed, or the valid ones did not apply: " + string.Join( " | ", faulty.Problems ) );
-                Check( PrintPageMap.Parse( string.Join( ";", Enumerable.Repeat( "align = center", PrintPageMap.MaximumStatements + 5 ) ) ).Problems[ ^ 1 ] == ErrorText.Format( ErrorText.PrintPageMapTooLong, PrintPageMap.MaximumStatements )
+                Check( PrintPageMap.Parse( string.Join( ";", Enumerable.Repeat( "align = center", PrintPageMap.MaximumStatements + 5 ) ) ).Problems[ ^ 1 ] == ErrorText.Format( PrintModelText.PrintPageMapTooLong, PrintPageMap.MaximumStatements )
                        && PrintPageMap.Parse( " \n# nichts\n" ) is { Numbers: false, Variants.IsEmpty: true, Problems.IsEmpty: true, Alignment: PrintRunningAlignment.Center },
                     "A map longer than its limit was not cut off with a problem, or an empty map is not empty" );
 
                 var inspected = PrintSettingStatuses.Of( PrintProfileStating( ( "pageMap", "1 = i; kraj" ) ), PrintSettingRegistry.Find( "pageMap" )!, PrintAuthorStyle.Read( [] ) );
-                Check( inspected.Problems.SequenceEqual( [ ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "kraj" ) ] ) && PrintSettingRegistry.Find( "pageMap" ) is { Printed: true, Kind: PrintSettingKind.LongText },
+                Check( inspected.Problems.SequenceEqual( [ ErrorText.Format( PrintModelText.PrintPageMapStatementNotUnderstood, 1, "kraj" ) ] ) && PrintSettingRegistry.Find( "pageMap" ) is { Printed: true, Kind: PrintSettingKind.LongText },
                     "The inspector does not list the statements the page map leaves out under its field, or the map is still marked as not applied" );
                 return Task.CompletedTask;
             } );

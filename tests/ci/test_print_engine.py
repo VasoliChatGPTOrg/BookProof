@@ -76,11 +76,14 @@ class PrintEngineTests(unittest.TestCase):
     # #649 with the same direction (a module owns its whole domain): the structure detection, OCR heuristics, normalization
     # and rule pipelines that the print's output preparation runs left Core for the headless Preparation package, so Print
     # names that package beside Core. The invariant is unchanged: no user interface and nothing else is referenced.
+    # #649 with the same direction: the print model (profiles, settings, paper, sheets, preview data) left Core for the
+    # headless PrintModel package, so the engine names that package too. It is still headless and has no user interface.
     def test_the_print_project_references_only_core_and_the_fork_libraries(self):
         project = ET.parse(PRINT_PROJECT).getroot()
         modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')
                    if item.get('OutputItemType') != 'Analyzer']
         self.assertEqual([('BookProof.Module.Core', '../BookProof.Core/BookProof.Core.csproj'),
+                          ('BookProof.Module.PrintModel', '../BookProof.PrintModel/BookProof.PrintModel.csproj'),
                           ('BookProof.Module.Preparation', '../BookProof.Preparation/BookProof.Preparation.csproj')], modules)
         analyzers = [item for item in project.iter('BookProofModuleReference') if item.get('OutputItemType') == 'Analyzer']
         self.assertEqual(['BookProof.Module.Generators'], [item.get('Include') for item in analyzers])

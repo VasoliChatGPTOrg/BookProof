@@ -515,7 +515,11 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         owner = 'BookProof.Module.Ribbon'
         # #647 extends e00c5fb0 with the portable descriptions. The layout still has no workspace consumers.
-        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts'], before[owner]['dependencies'])
+        # #649 with the owner direction of 2026-12-15 under #644 (a module owns its whole domain): the print ribbon tables
+        # and their placement type left Core for the headless PrintModel package, and the validation ribbon places the
+        # print preflight control, so the renderer names that package. It still depends on no workspace and no feature.
+        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.PrintModel', 'BookProof.Module.Ribbon.Contracts'],
+                         before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
                      'tests/BookProof.Ribbon.Tests/Program.cs'):
             with self.subTest(path=path):
@@ -536,6 +540,9 @@ class ModuleBuildTests(unittest.TestCase):
             dependencies = ['BookProof.Module.Composition', 'BookProof.Module.Core']
             paths = [f'src/BookProof.Workspaces.{name}/{name}WorkspaceModule.cs',
                      f'tests/BookProof.Workspaces.{name}.Tests/Program.cs']
+            if name == 'Print':
+                # #649: the Print layout reads the print ribbon tables, which left Core for the headless PrintModel package.
+                dependencies.append('BookProof.Module.PrintModel')
             if name in RIBBON_WORKSPACES:
                 dependencies.append('BookProof.Module.Ribbon.Contracts')
                 paths.append(f'src/BookProof.Workspaces.{name}/{name}Ribbon.cs')

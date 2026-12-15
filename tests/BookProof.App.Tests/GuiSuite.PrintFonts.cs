@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Print;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -33,7 +34,7 @@ internal sealed partial class GuiSuite
         const string missing = "Nepostojeća familija 592";
         panel.Show( PrintProfiles.Set( panel.Profile, "font", PrintSettingValue.Of( missing ) ) );
         Dispatcher.UIThread.RunJobs();
-        Check( Field().SelectedItem is ViewChoice<string> { Value: missing } && panel.ProblemsOf( "font" ) == ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, missing ),
+        Check( Field().SelectedItem is ViewChoice<string> { Value: missing } && panel.ProblemsOf( "font" ) == ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, missing ),
             "A stated family that is not installed is not shown with the print's warning: " + panel.ProblemsOf( "font" ) );
 
         panel.ResetOf( "font" )!.RaiseEvent( new( Button.ClickEvent ) );

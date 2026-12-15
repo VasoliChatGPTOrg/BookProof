@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Vipl.BookProof.App.Shell.Panels;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -678,16 +679,16 @@ internal sealed partial class GuiSuite
 
         css.Text = "@import 'x.css';\nh1 { background: url(a.png) }";
         Dispatcher.UIThread.RunJobs();
-        var refused = string.Join( Environment.NewLine, ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ), ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 2, "background" ) );
+        var refused = string.Join( Environment.NewLine, ErrorText.Format( PrintModelText.PrintOnlyCssImportRefused, 1 ), ErrorText.Format( PrintModelText.PrintOnlyCssResourceRefused, 2, "background" ) );
         Check( panel.ProblemsOf( "extraCss" ) == refused
             && AutomationProperties.GetItemStatus( css ) == UiText.Format( ControlsText.TwoPartDetail,
-                UiText.Format( ControlsText.TwoPartDetail, panel.StateOf( "extraCss" ), ErrorText.Format( ErrorText.PrintOnlyCssImportRefused, 1 ) ),
-                ErrorText.Format( ErrorText.PrintOnlyCssResourceRefused, 2, "background" ) ),
+                UiText.Format( ControlsText.TwoPartDetail, panel.StateOf( "extraCss" ), ErrorText.Format( PrintModelText.PrintOnlyCssImportRefused, 1 ) ),
+                ErrorText.Format( PrintModelText.PrintOnlyCssResourceRefused, 2, "background" ) ),
             "The refused print-only CSS is not listed under its field: " + panel.ProblemsOf( "extraCss" ) );
         var other = ( TextBox ) panel.Editor( "otherCss" )!;
         other.Text = "margin-left, 1bad";
         Dispatcher.UIThread.RunJobs();
-        Check( panel.ProblemsOf( "otherCss" ) == ErrorText.Format( ErrorText.PrintStylePropertyNameNotValid, "1bad" ) && panel.ProblemsOf( "extraCss" ) == refused,
+        Check( panel.ProblemsOf( "otherCss" ) == ErrorText.Format( PrintModelText.PrintStylePropertyNameNotValid, "1bad" ) && panel.ProblemsOf( "extraCss" ) == refused,
             "A property name that is no property is not listed under its field" );
 
         css.Text = "h1 { color: navy }";

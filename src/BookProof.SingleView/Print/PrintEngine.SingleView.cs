@@ -1,3 +1,5 @@
+using Vipl.BookProof.PrintModel;
+
 namespace Vipl.BookProof.App.Print;
 
 /// <summary>The single-view heads carry no print engine: the print preview says so instead of showing pages.</summary>

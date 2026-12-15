@@ -1,6 +1,7 @@
 using PeachDrawing.PDF;
 using PeachImage;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -59,12 +60,12 @@ internal static class PrintMatterOutput
 
         if ( metadata.PublicationDateNotValid )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( ErrorText.PrintPublicationDateNotValid, metadata.PublicationDate ) );
+            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( PrintModelText.PrintPublicationDateNotValid, metadata.PublicationDate ) );
         }
 
         if ( metadata.RatingNotValid )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( ErrorText.PrintRatingNotValid, metadata.Rating, PrintOutputMetadata.MaximumRating ) );
+            yield return new( PrintFindingKind.OutputMetadataNotValid, ErrorText.Format( PrintModelText.PrintRatingNotValid, metadata.Rating, PrintOutputMetadata.MaximumRating ) );
         }
 
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );

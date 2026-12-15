@@ -1,5 +1,6 @@
 using Vipl.BookProof.Preparation.Localization;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -47,7 +48,7 @@ internal static class PrintProfileTransforms
                 documents, ct: ct ),
             PrintRuleKind.Css when keepsInline => CssTransformPipeline.Preview( new( [ CssRule( rule, name ) ] ), documents, book.Resources, ct ),
             PrintRuleKind.Css => throw new BookOperationRefusedException( PrintText.PrintPreparationCssRuleNeedsInlineStyles ),
-            _ => throw new BookOperationRefusedException( ErrorText.ThePrintProfileRulesAreNotValid )
+            _ => throw new BookOperationRefusedException( PrintModelText.ThePrintProfileRulesAreNotValid )
         };
 
     private static CssTransformRule CssRule( PrintTransformRule rule, string name ) =>

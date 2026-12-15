@@ -9,6 +9,7 @@ using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
+using Vipl.BookProof.PrintModel;
 using BookProofApp = Vipl.BookProof.App.App;
 
 namespace Vipl.BookProof.SingleView.Tests;

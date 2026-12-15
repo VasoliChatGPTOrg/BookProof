@@ -154,7 +154,7 @@ None.
 | `move-tab-right` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | workspaces-v17 |
 | `close-document` | Documents | `DocumentTabCommands.cs` | — | `GuiSuite.DocumentSplit.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`DocumentSurfacesSuite.cs` | ribbon-v8.2 |
 | `tool-docking` | Panels | `PanelLayoutCommands.cs` | `ViewRibbon.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.ShellCommandCoverage.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `report` | EPUB | `ProjectFileCommands.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`CoreSuite.PrintPreview.cs` | ribbon-v7.1, workspaces-v17 |
+| `report` | EPUB | `ProjectFileCommands.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.ValidationAndFind.cs`<br>`PrintModelSuite.PrintPreview.cs` | ribbon-v7.1, workspaces-v17 |
 | `show-blocking-error` | Validation | `ProjectFileCommands.cs` | — | `GuiSuite.FileCommands.cs`<br>`ShellSuite.cs` | workspaces-v17 |
 | `pdf-night-colors` | PDF | `PdfCommands.cs` | — | `GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs`<br>`PdfEvidenceSuite.cs` | workspaces-v17 |
 | `licenses` | Help | `StudioWindow.Actions.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |

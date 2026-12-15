@@ -1,8 +1,8 @@
-using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.PrintModel.TestFixtures;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite : BookFixtureSuite
+internal sealed partial class CoreSuite : PrintFixtureSuite
 {
     internal async Task<int> Run()
     {

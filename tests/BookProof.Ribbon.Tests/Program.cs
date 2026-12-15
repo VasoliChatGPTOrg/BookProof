@@ -1,5 +1,6 @@
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Ribbon.Workspaces;

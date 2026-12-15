@@ -82,7 +82,7 @@ public sealed partial class WorkspaceState
         ProofingExclusions = ProofingExclusion.Restore( saved?.ProofingExclusions ),
         DisabledProofingRules = ProofingRuleSetting.Restore( saved?.DisabledProofingRules ),
         ProjectDictionary = ProofingTerm.Restore( saved?.ProjectDictionary ),
-        PrintProfile = PrintProfileFile.Restore( saved?.PrintProfile ) is { } printProfile ? PrintProfileFile.Serialize( printProfile ) : null,
+        PrintProfile = saved?.PrintProfile,
         TextTransformRules = saved?.TextTransformRules,
         CssTransformRules = saved?.CssTransformRules,
         HtmlTransformRules = saved?.HtmlTransformRules,

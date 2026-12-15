@@ -2,6 +2,7 @@ using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
 using Vipl.BookProof.Print.Localization;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -90,7 +91,7 @@ internal sealed partial class CoreSuite
 
                 var preferred = await Print( withCover, ( "coverFile", image ) );
                 Check( PrintPageTexts( preferred.Layout ).SequenceEqual( source ) && !DrawsCover( preferred )
-                       && Messages( preferred, PrintFindingKind.ReplacementCoverNotUsed ).SequenceEqual( [ ErrorText.PrintReplacementCoverSourcePreferred ] ),
+                       && Messages( preferred, PrintFindingKind.ReplacementCoverNotUsed ).SequenceEqual( [ PrintModelText.PrintReplacementCoverSourcePreferred ] ),
                     "The book's own preferred cover was not printed with the unused replacement reported" );
 
                 var replaced = await Print( withCover, ( "coverFile", image ), ( "preferSourceCover", false ) );
@@ -105,7 +106,7 @@ internal sealed partial class CoreSuite
 
                 foreach ( var ( mode, reason ) in new[]
                 {
-                    ( "omit", ErrorText.PrintReplacementCoverOmitted ), ( "generated-title-page", ErrorText.PrintReplacementCoverTitlePageGenerated )
+                    ( "omit", PrintModelText.PrintReplacementCoverOmitted ), ( "generated-title-page", PrintModelText.PrintReplacementCoverTitlePageGenerated )
                 } )
                 {
                     var coverlessMode = await Print( withCover, ( "coverMode", mode ), ( "coverFile", missing ), ( "preferSourceCover", false ) );
@@ -164,8 +165,8 @@ internal sealed partial class CoreSuite
 
                 var undated = await Print( withCover, ( "metaPublicationDate", "maj 2026." ), ( "metaRating", "6" ) );
                 Check( PrintXmp( undated.Pdf ) is null && !PdfHoldsText( undated.Pdf, "/CreationDate" )
-                       && Messages( undated, PrintFindingKind.OutputMetadataNotValid ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, "maj 2026." ),
-                           ErrorText.Format( ErrorText.PrintRatingNotValid, "6", PrintOutputMetadata.MaximumRating ) ] )
+                       && Messages( undated, PrintFindingKind.OutputMetadataNotValid ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintPublicationDateNotValid, "maj 2026." ),
+                           ErrorText.Format( PrintModelText.PrintRatingNotValid, "6", PrintOutputMetadata.MaximumRating ) ] )
                        && Messages( undated, PrintFindingKind.OutputMetadataNotWritten ).SequenceEqual( [ ErrorText.Format( PrintText.PrintMetadataNeedsPublicationDate,
                            "metaPublisher, metaISBN, metaSeries, metaSeriesIndex, metaTitleSort, metaAuthorSort, dc:rights" ) ] ),
                     "An undated output stated a date, or its unwritten fields and invalid values were not findings" );
@@ -275,8 +276,8 @@ internal sealed partial class CoreSuite
                 Check( Problems( profile, "coverFile" ).Length == 0 && Problems( profile, "metaRating" ).Length == 0 && Problems( profile, "metaPublicationDate" ).Length == 0
                        && Problems( PrintProfileStating( ( "coverFile", missing ) ), "coverFile" ).SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.Missing, missing ) ] )
                        && Problems( PrintProfileStating( ( "coverFile", text ) ), "coverFile" ).SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.NotAnImage, text ) ] )
-                       && Problems( PrintProfileStating( ( "metaPublicationDate", "sutra" ) ), "metaPublicationDate" ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, "sutra" ) ] )
-                       && Problems( PrintProfileStating( ( "metaRating", "10" ) ), "metaRating" ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintRatingNotValid, "10", PrintOutputMetadata.MaximumRating ) ] ),
+                       && Problems( PrintProfileStating( ( "metaPublicationDate", "sutra" ) ), "metaPublicationDate" ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintPublicationDateNotValid, "sutra" ) ] )
+                       && Problems( PrintProfileStating( ( "metaRating", "10" ) ), "metaRating" ).SequenceEqual( [ ErrorText.Format( PrintModelText.PrintRatingNotValid, "10", PrintOutputMetadata.MaximumRating ) ] ),
                     "The inspector does not name the cover file, date or rating the print cannot use" );
                 return Task.CompletedTask;
 

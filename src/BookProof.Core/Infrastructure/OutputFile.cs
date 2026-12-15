@@ -88,7 +88,7 @@ public static class OutputFile
     /// Writes bytes to a destination with the required extension that names none of the protected inputs, checked again
     /// before replacing it. The destination keeps its earlier content unless the whole file was written.
     /// </summary>
-    internal static async Task WriteBytesAsync( string destination, string extension, ReadOnlyMemory<byte> bytes, IEnumerable<string?> protectedPaths,
+    public static async Task WriteBytesAsync( string destination, string extension, ReadOnlyMemory<byte> bytes, IEnumerable<string?> protectedPaths,
         string wrongExtension, string sameAsInput, CancellationToken ct = default )
     {
         var inputs = protectedPaths.ToArray();

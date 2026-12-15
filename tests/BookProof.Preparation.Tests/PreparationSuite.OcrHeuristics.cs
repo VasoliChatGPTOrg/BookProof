@@ -1,3 +1,5 @@
+using Vipl.BookProof.PrintModel;
+
 namespace Vipl.BookProof.Preparation.Tests;
 
 internal sealed partial class PreparationSuite

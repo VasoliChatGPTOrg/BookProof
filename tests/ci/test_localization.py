@@ -14,6 +14,7 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.Automation/Localization/AutomationText',
             ROOT / 'src/BookProof.Proofing/Localization/ProofingText',
             ROOT / 'src/BookProof.Preparation/Localization/PreparationText',
+            ROOT / 'src/BookProof.PrintModel/Localization/PrintModelText',
             ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
             ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
             ROOT / 'src/BookProof.Reading/Localization/ReadingText',
@@ -99,8 +100,8 @@ def packaged_message_keys():
 def print_setting_keys():
     """PrintSettingText composes a setting's label, help, choices and category from the embedded setting table."""
     import json
-    table = json.loads((ROOT / 'src/BookProof.Core/Print/PrintSettings.json').read_text(encoding='utf-8'))
-    source = (ROOT / 'src/BookProof.Core/Print/PrintSettings.cs').read_text(encoding='utf-8')
+    table = json.loads((ROOT / 'src/BookProof.PrintModel/PrintSettings.json').read_text(encoding='utf-8'))
+    source = (ROOT / 'src/BookProof.PrintModel/PrintSettings.cs').read_text(encoding='utf-8')
     categories = re.search(r'enum PrintSettingCategory\s*\{(?P<members>[^}]*)\}', source)['members']
     keys = {'PrintSettingsCategory' + member for member in IDENTIFIER.findall(categories)}
     for row in table:
@@ -133,7 +134,7 @@ def workspace_ribbon_keys():
             keys.update(re.findall(r'\( [^,]+, "(\w+)",', pair))
     # #442 and #647. Print builds group and tab names from the actual placements in
     # 5d4d26fc and the workspace's mapping, including Typography to Typesetting.
-    layouts = (ROOT / 'src/BookProof.Core/Print/PrintRibbons.cs').read_text(encoding='utf-8')
+    layouts = (ROOT / 'src/BookProof.PrintModel/PrintRibbons.cs').read_text(encoding='utf-8')
     ribbon = (ROOT / 'src/BookProof.Workspaces.Print/PrintRibbon.cs').read_text(encoding='utf-8')
     keys.update('PrintGroup' + group for group in re.findall(r'\bSection\( PrintRibbonSection\.(\w+)', layouts))
     keys.update('PrintTab' + tab for tab in re.findall(r'=> StudioRibbonTab\.(\w+)', ribbon))

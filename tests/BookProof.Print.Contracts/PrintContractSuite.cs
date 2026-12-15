@@ -1,11 +1,13 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.PrintModel.TestFixtures;
 using Vipl.BookProof.References;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Print.Contracts;
 
-internal sealed class PrintContractSuite : BookFixtureSuite
+internal sealed class PrintContractSuite : PrintFixtureSuite
 {
     private const string Chapter = "chapter.xhtml", Anchor = "proof", Committed = "Original", Draft = "Drafted";
 

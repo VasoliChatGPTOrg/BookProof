@@ -3,6 +3,7 @@ using PeachBrackets;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Print.Localization;
 using Vipl.BookProof.Print.Pdf;
+using Vipl.BookProof.PrintModel.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -339,7 +340,7 @@ public static class BookPrintService
     {
         foreach ( var family in fonts.StatedFamilies.Where( family => !context.IsFontExists( family ) ) )
         {
-            yield return new( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, family ) );
+            yield return new( PrintFindingKind.FontNotAvailable, ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, family ) );
         }
 
         if ( fonts.SizeScaleNotValid )

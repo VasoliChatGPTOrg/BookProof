@@ -78,9 +78,6 @@ public abstract partial class BookFixtureSuite
     protected static bool SameResources( Book book, Dictionary<string, byte[]> bytes ) =>
         book.Resources.Count == bytes.Count && book.Resources.All( entry => bytes.TryGetValue( entry.Key, out var saved ) && entry.Value.AsSpan().SequenceEqual( saved ) );
 
-    protected static PrintSettingStatus SettingStatus( PrintProfile profile, string key, PrintAuthorStyle author ) =>
-        PrintSettingStatuses.Of( profile, PrintSettingRegistry.Find( key )!, author );
-
     protected static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 
     /// <summary>Whether <paramref name="action"/> throws <typeparamref name="TException"/> or an exception derived from it.</summary>
@@ -96,24 +93,4 @@ public abstract partial class BookFixtureSuite
             return true;
         }
     }
-
-    protected const long PrintA5Width = 148_000, PrintA5Height = 210_000;
-
-    /// <summary>The sides of a plan in print order: sheet number, F or B, the pages from the left (one-based, a dash for a blank) and an R where the side is turned.</summary>
-    protected static string PrintSides( PrintImpositionPlan plan ) => string.Join( " ",
-        plan.Sides.Select( side =>
-        $"{side.Sheet + 1}{( side.Back ? "B" : "F" )}[{string.Join( ",", side.Pages.Select( page => page is { } index ? ( index + 1 ).ToString( CultureInfo.InvariantCulture ) : "-" ) )}]{( side.Rotated ? "R" : "" )}" ) );
-
-    protected static PrintImpositionPlan PrintPlan( int pages, params ( string Key, object Value )[] settings ) =>
-        PrintImpositionPlan.Create( pages, PrintA5Width, PrintA5Height, PrintImpositionSettings.Read( PrintProfileStating( settings ) ) );
-
-    protected static PrintProfile PrintProfileStating( params ( string Key, object Value )[] values ) => values.Aggregate( PrintProfiles.Create( "pasusi", "Pasusi" ),
-        ( profile, entry ) => PrintProfiles.Set( profile,
-            entry.Key,
-            entry.Value switch
-            {
-                bool flag => PrintSettingValue.Of( flag ),
-                string text => PrintSettingValue.Of( text ),
-                _ => PrintSettingValue.Of( Convert.ToDecimal( entry.Value, CultureInfo.InvariantCulture ) )
-            } ) );
 }
