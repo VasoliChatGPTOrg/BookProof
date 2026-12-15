@@ -13,7 +13,7 @@ reference tools omits both.
 Formatting owns `FormattingText` (src/BookProof.Formatting/Localization): the text of its commands, their
 refusals and ribbon captions, and of the style, typography and paragraph dialogs and workflows
 ([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649),
-[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It holds the 393 entries that only the
+[#677](https://github.com/VasoliChatGPTOrg/BookProof/issues/677)). It holds the 397 entries that only the
 formatting domain reads, including the refusals and the built-in design names that the book design domain and the
 style library operations brought from `ErrorText` when they left Core. The style library workflows read them inside the package; the dialogs and the remaining
 window workflows are still compiled in the application and move into the package in later steps of #677; text that another feature also reads stays in `UiText`.

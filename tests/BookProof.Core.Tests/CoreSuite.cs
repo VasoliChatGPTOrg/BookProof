@@ -72,7 +72,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await FontFamilyChecks();
         await CharacterStyleChecks();
         await DirectFormattingChecks();
-        await StylePromotionChecks();
         await StyleOptimizationChecks();
         await SuppressionScopeChecks();
         await CultureIndependenceChecks();

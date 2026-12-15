@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 internal static class StylePromotion
 {
@@ -12,11 +12,11 @@ internal static class StylePromotion
     {
         using var model = new DesignDocument( source, book, paragraph.Path );
         var content = SelectContent( model, source, paragraph, selection, style, ct );
-        var layer = DirectStylesheet.Open( book, ct );
+        var layer = DirectFormattingLayer.Read( book, ct );
         var offered = OfferedProperties( model, content, layer, paragraph.Path );
         if ( offered.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.NoLocalStyleChangesToPromote );
+            throw new InvalidDataException( FormattingText.NoLocalStyleChangesToPromote );
         }
 
         return new( paragraph.Path,
@@ -39,7 +39,7 @@ internal static class StylePromotion
         if ( indices.Length == 0 || indices.Any( index => !model.Blocks[ index ].ClassList.Contains( style.ClassName ) ||
             style.Tag is not null && model.Blocks[ index ].LocalName != style.Tag ) )
         {
-            throw new InvalidDataException( ErrorText.StyleUpdateRequiresMatchingParagraphs );
+            throw new InvalidDataException( FormattingText.StyleUpdateRequiresMatchingParagraphs );
         }
 
         var blockStarts = indices.Select( index => model.CurrentSourceOffset( model.Blocks[ index ] ) ).ToHashSet();
@@ -64,7 +64,7 @@ internal static class StylePromotion
         return new( allRuns, runs, elements, byOffset, [ .. runs.SelectMany( run => run.Ancestors ).Select( element => element.Start ) ], range );
     }
 
-    private static ImmutableArray<StyleUpdateProperty> OfferedProperties( DesignDocument model, SelectedContent content, DirectStylesheet layer, string path )
+    private static ImmutableArray<StyleUpdateProperty> OfferedProperties( DesignDocument model, SelectedContent content, DirectFormattingLayer layer, string path )
     {
         var localProperties = content.Elements
             .Where( element => model.CurrentSourceOffset( element ) is { } offset && content.Starts.Contains( offset ) )
@@ -80,7 +80,7 @@ internal static class StylePromotion
         } ).Distinct( StringComparer.Ordinal ).Order( StringComparer.Ordinal ) ] ) ) ];
     }
 
-    private static ImmutableArray<int> CleanupElements( DesignDocument model, SelectedContent content, DirectStylesheet layer ) =>
+    private static ImmutableArray<int> CleanupElements( DesignDocument model, SelectedContent content, DirectFormattingLayer layer ) =>
     [
         .. content.Elements
             .Select( ( element, ordinal ) => ( Element: element, Ordinal: ordinal, Offset: model.CurrentSourceOffset( element ) ) )
@@ -112,7 +112,7 @@ internal static class StylePromotion
     /// <summary>Checks every changed property on every element the style selects, so the properties arrive materialized.</summary>
     private static void VerifyConsumers( Book book, NamedStyle style, ImmutableArray<string> properties, string stylesheet, CancellationToken ct )
     {
-        var direct = DirectStylesheet.Open( book, ct ).Path;
+        var direct = DirectFormattingLayer.Read( book, ct ).Path;
         foreach ( var document in book.AllDocuments )
         {
             ct.ThrowIfCancellationRequested();
@@ -122,7 +122,7 @@ internal static class StylePromotion
                 var inspection = CssInspection.Inspect( model, element, document.Path );
                 if ( properties.FirstOrDefault( Conflicts ) is { } conflict )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.StyleUpdateCascadeConflict, conflict, document.Path ) );
+                    throw new InvalidDataException( ErrorText.Format( FormattingText.StyleUpdateCascadeConflict, conflict, document.Path ) );
                 }
 
                 continue;

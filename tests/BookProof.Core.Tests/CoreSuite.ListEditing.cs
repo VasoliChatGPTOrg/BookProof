@@ -143,6 +143,4 @@ internal sealed partial class CoreSuite
                 Check( original.Where( item => item.Key != buffer.Path ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
             } );
     }
-
-    private static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );
 }

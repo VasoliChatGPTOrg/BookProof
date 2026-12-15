@@ -397,7 +397,7 @@ public static partial class BookStyles
     public static void RemoveDefinitions( Book book, IReadOnlyCollection<string> ids ) => SaveCatalog( book, ReadManaged( book ).Styles.Where( style => !ids.Contains( style.Id ) ) );
 
     /// <summary>Refuses a name that another style of the catalog already shows, ignoring case.</summary>
-    internal static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
+    public static void RequireUniqueName( IReadOnlyList<NamedStyle> catalog, string id, string name )
     {
         if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.OrdinalIgnoreCase ) ) )
         {

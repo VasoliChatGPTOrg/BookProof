@@ -1,6 +1,11 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class CoreSuite
+// Promoting local formatting to a named style. Issue #219 ("Promote selected local formatting into named styles",
+// introduced with c13e97b4): the user chooses which offered local properties a style takes, the consumers of the style
+// receive them, declarations that stay needed remain local, and a stale or conflicting update is refused whole. The
+// checks moved here from the Core suite (CoreSuite.StylePromotion.cs) with the promotion itself when the Formatting
+// module took over the style domain (#677); their assertions are unchanged.
+internal sealed partial class FormattingSuite
 {
     private static StyleUpdatePreview PromotionPreview( EditingSession session, DocumentSelection? range = null )
         => session.PreviewStyleUpdate( PromotionParagraph( session ), BookStyles.BodyId, range );

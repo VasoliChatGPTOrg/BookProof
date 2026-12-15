@@ -1158,20 +1158,8 @@
   <data name="DirectStylesheetLinkChange" xml:space="preserve">
     <value>Повезивање CSS-а за директно форматирање иза осталих стилова у заглављу књиге.</value>
   </data>
-  <data name="StyleUpdateRequiresMatchingParagraphs" xml:space="preserve">
-    <value>Пре ажурирања изаберите пасусе који сви користе циљни именовани стил.</value>
-  </data>
-  <data name="NoLocalStyleChangesToPromote" xml:space="preserve">
-    <value>Избор нема генерисане локалне измене стила за преношење. Најпре примените локално форматирање.</value>
-  </data>
   <data name="StyleUpdateTargetChanged" xml:space="preserve">
     <value>Изабрани садржај или именовани стил промењен је током припреме ажурирања. Поново прегледајте тренутни избор.</value>
-  </data>
-  <data name="StyleUpdateChooseOfferedProperties" xml:space="preserve">
-    <value>Изаберите само својства понуђена у прегледу локалног форматирања.</value>
-  </data>
-  <data name="StyleUpdateCascadeConflict" xml:space="preserve">
-    <value>Именовани стил не може да одреди {0} у {1} јер важи јаче ауторско правило. Измене нису потврђене.</value>
   </data>
   <data name="StyleUpdateAppearanceUnavailable" xml:space="preserve">
     <value>Подржани CSS модел није могао да утврди једнак изглед при уклањању локалних својстава. Измене нису потврђене.</value>

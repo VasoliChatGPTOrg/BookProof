@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Modules;
@@ -95,6 +94,7 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         await DesignOriginChecks();
         await StyleUsageChecks();
         await StyleInventoryChecks();
+        await StylePromotionChecks();
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();

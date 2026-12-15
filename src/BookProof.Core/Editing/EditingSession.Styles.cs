@@ -37,7 +37,7 @@ public sealed partial class EditingSession
     }
 
     /// <summary>Refuses a paragraph selection in the Original, in an older revision of its document or in an invalid draft.</summary>
-    private void CheckParagraphSelection( ParagraphSelection selection )
+    public void CheckParagraphSelection( ParagraphSelection selection )
     {
         if ( selection.Side != BookSide.Revision )
         {

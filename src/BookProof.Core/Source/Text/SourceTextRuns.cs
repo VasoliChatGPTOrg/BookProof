@@ -1,13 +1,13 @@
 namespace Vipl.BookProof.Core;
 
-internal sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
+public sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
 {
-    internal bool Supported => Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ) &&
+    public bool Supported => Ancestors.Any( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } ) &&
         Ancestors.Where( element => element.InBody ).All( element => element.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.DesignSupportedElements.Contains( element.Local ) );
 }
 
 /// <summary>Exact lexical text spans and legal character boundaries shared by formatting and paste.</summary>
-internal static class SourceTextRuns
+public static class SourceTextRuns
 {
     internal static ( int Start, int End ) Bounds( string source, int anchor, int active )
     {
@@ -21,7 +21,7 @@ internal static class SourceTextRuns
     internal static List<SourceTextRun> Read( string source, int start, int end, CancellationToken ct )
         => Read( source, new SourceSpan( start, end - start ), ct );
 
-    internal static List<SourceTextRun> Scan( string source, CancellationToken ct ) => Read( source, null, ct );
+    public static List<SourceTextRun> Scan( string source, CancellationToken ct ) => Read( source, null, ct );
 
     private static List<SourceTextRun> Read( string source, SourceSpan? selection, CancellationToken ct )
     {
