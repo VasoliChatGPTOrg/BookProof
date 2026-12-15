@@ -2909,6 +2909,30 @@ and typography) and `StyleReplacementDialog` (the page dialog). Their
 names still say "style"; renaming them to the shapes they are is a
 separate change.
 
+Step 8a is delivered. The three workflows that ask which paragraph
+properties to change left the window partials
+(`StudioWindow.DirectParagraphFormatting.cs`,
+`StudioWindow.StylePromotion.cs`) for
+`src/BookProof.Formatting/Paragraphs/ParagraphPropertyWorkflows.cs`:
+direct paragraph formatting, updating a named style from the selection
+and creating a style from it. The window implements
+`IParagraphPropertyHost` (the edit queue, the command refusal, the
+captured paragraphs and the one paragraph transaction) and
+`IParagraphPropertyDialogs` in its Formatting adapter. The
+`paragraph-properties` identity is `ParagraphPropertyWorkflows.PropertiesCommand`.
+The dialog checks that never needed the window left the application's GUI
+suite for the package tests; the application keeps the checks that run a
+command through the window.
+
+**Owner direction of 2026-12-15 (second part).** The first priority is
+the redistribution of the existing code and of its existing tests by
+domain, not new contracts or new tests. Only checks that cannot run
+without the composed application stay in the integrated suites. Each
+block goes to the module it fits best, and a specialized module has
+priority over a more general one. No module may become the new dominant
+owner. After each move the runner reports the lines left in App and Core
+and the largest module.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

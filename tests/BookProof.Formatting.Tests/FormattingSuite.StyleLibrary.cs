@@ -7,16 +7,11 @@ internal sealed partial class FormattingSuite
     private const string LibraryChapter = "styles.xhtml";
     private const string LibraryPath = "exports/house.styles";
 
-    /// <summary>A workspace without a window: it records what the style library reports, refreshes and writes.</summary>
-    private sealed class LibraryHost( EditingSession session ) : IStyleLibraryHost, IBookDesignHost
+    /// <summary>A workspace without a window: it records what a workflow reports and refreshes, and queues one workflow at a time.</summary>
+    private abstract class RecordingHost( EditingSession session ) : IStyleTargetHost
     {
         internal List<string> Reports { get; } = [];
         internal int Refreshes { get; private set; }
-        internal Func<string?> SavePath { get; set; } = () => null;
-        internal string? PickedPath { get; set; }
-        internal string LibraryText { get; set; } = "";
-        internal ( IReadOnlyList<NamedStyle> Styles, string Path )? Written { get; private set; }
-        internal ( BookTheme Design, string Path )? WrittenDesign { get; private set; }
 
         public EditingSession Session => session;
 
@@ -26,9 +21,6 @@ internal sealed partial class FormattingSuite
 
         public string SelectedStyleId { get; set; } = BookStyles.BodyId;
         public ParagraphSelection? StyleSelection { get; set; }
-        public string? ActiveRevisionPath { get; set; }
-
-        public string LiveRevisionSource( Book book, string path ) => book.GetDocumentSource( path );
 
         // The checks run one workflow at a time, so each gets its own queue.
         public async Task RunAsync( Func<LatestOperation.Ticket, Task> workflow )
@@ -44,6 +36,20 @@ internal sealed partial class FormattingSuite
             Refreshes ++;
             return Task.CompletedTask;
         }
+    }
+
+    /// <summary>The recording workspace of the style library and the book designs, which also records what they write.</summary>
+    private sealed class LibraryHost( EditingSession session ) : RecordingHost( session ), IStyleLibraryHost, IBookDesignHost
+    {
+        internal Func<string?> SavePath { get; set; } = () => null;
+        internal string? PickedPath { get; set; }
+        internal string LibraryText { get; set; } = "";
+        internal ( IReadOnlyList<NamedStyle> Styles, string Path )? Written { get; private set; }
+        internal ( BookTheme Design, string Path )? WrittenDesign { get; private set; }
+
+        public string? ActiveRevisionPath { get; set; }
+
+        public string LiveRevisionSource( Book book, string path ) => book.GetDocumentSource( path );
 
         public Task<string?> PickLibraryAsync( string title ) => Task.FromResult( PickedPath );
 

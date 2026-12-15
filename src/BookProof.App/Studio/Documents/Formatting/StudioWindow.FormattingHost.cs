@@ -19,6 +19,9 @@ public sealed partial class StudioWindow
     /// <summary>The workflows of the book's designs and colors, which the Formatting module owns.</summary>
     private BookDesignWorkflows DesignWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
+    /// <summary>The paragraph property, style update and style-from-selection workflows, which the Formatting module owns.</summary>
+    private ParagraphPropertyWorkflows ParagraphWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
+
     private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
     {
         var name = BookStyles.DisplayName( style );
@@ -31,7 +34,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost
+    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost
     {
         public EditingSession Session => window.Session;
 
@@ -75,6 +78,15 @@ public sealed partial class StudioWindow
                 window.GlobalStatus.Text = written;
             } );
 
+        public IReadOnlyList<ParagraphPropertyCaption> ParagraphProperties => [ .. ParagraphFormattingFields.Select( entry => new ParagraphPropertyCaption( entry.Property, entry.Label ) ) ];
+
+        public bool Refused( string command ) => window.CommandRefused( command );
+
+        public IParagraphDialogTarget CaptureParagraphs() => window.CaptureParagraphDialog();
+
+        public Task ChangeSelectedParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status ) =>
+            window.ChangeParagraphsAsync( command, change, status );
+
         public string? CandidateDesign
         {
             get => window._candidateDesign;
@@ -96,7 +108,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Shows the Formatting module's questions as the window's dialogs, which a test may answer instead.</summary>
-    private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs
+    private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs, IParagraphPropertyDialogs
     {
         public Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context ) => window.Dialogs.StyleAsync( window, style, create, context );
 
@@ -115,6 +127,12 @@ public sealed partial class StudioWindow
         public Task<UnusedStyleRemoval?> RemoveUnusedAsync( UnusedStyles unused ) => window.Dialogs.UnusedStylesAsync( window, unused );
 
         public Task<BookThemeChange?> ThemesAsync( BookThemeRequest request ) => window.Dialogs.BookThemesAsync( window, request );
+
+        public Task<ImmutableDictionary<string, string>?> PropertiesAsync( ParagraphFormatRequest request ) => window.Dialogs.ParagraphFormattingAsync( window, request );
+
+        public Task<ImmutableDictionary<string, string>?> StyleUpdateAsync( StyleUpdatePreview preview ) => window.Dialogs.StyleUpdateAsync( window, preview );
+
+        public Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( StyleSeed seed, string suggestedName ) => window.Dialogs.StyleFromSelectionAsync( window, seed, suggestedName );
 
         public Task<BookTheme?> DefineDesignAsync( BookTheme initial, bool create ) => window.Dialogs.DesignDefinitionAsync( window, initial, create );
 

@@ -2,7 +2,6 @@ using System.Xml.Linq;
 using Avalonia.Media;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Formatting.Localization;
-using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -76,46 +75,6 @@ internal sealed partial class GuiSuite
                 Check( cancel || buffer.Draft.EndsWith( "<!-- newer -->", StringComparison.Ordinal ), "A stale dialog replaced the newer draft" );
                 Check( cancel || studio.GlobalStatus.Text == FormattingText.DirectParagraphTargetChanged, "A stale approval did not explain why it was refused" );
                 studio.CloseTestSession();
-            }
-        } );
-
-        // Issue #218 (74f19d1a, "Direct editing ... must not mutate a shared named style"): the paragraph dialog offers
-        // only checked properties as its candidate, refuses an unsupported CSS value and keeps its language and size.
-        // Issue #677: Formatting owns the dialog's content; the check shows it in the application's dialog window.
-        Test( "Native paragraph fields apply only checked properties validate CSS and use localized themed geometry",
-            () =>
-        {
-            var previous = CultureInfo.CurrentUICulture;
-            try
-            {
-                foreach ( var language in new[] { "en", "sr-Latn" } )
-                {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                    var studio = OpenStudio( "edit" );
-                    var view = new ParagraphFormattingDialog( new( 2, [
-                        new( CssProperties.LineHeight, UiText.LineSpacing, "1.5", false ),
-                        new( CssProperties.MarginTop, FormattingText.SpaceBefore, "4px", false )
-                    ] ) );
-                    var dialog = Track( new DialogViewWindow( view ) );
-                    dialog.Width = 730;
-                    dialog.Show();
-                    Dispatcher.UIThread.RunJobs();
-                    Check( dialog.Title == FormattingText.DirectParagraphFormatting && dialog.Width == 730, "The dialog lost its language or explicit size" );
-                    var apply = Find<Button>( dialog, "ParagraphFormattingApply" );
-                    Check( !apply.IsEnabled && view.Candidate is null, "The dialog applied every displayed computed value by default" );
-                    Find<CheckBox>( dialog, "ParagraphUse_line_height" ).IsChecked = true;
-                    Check( view.Candidate is { Count: 1 } candidate && candidate[ CssProperties.LineHeight ] == "1.5" && apply.IsEnabled, "Unchecked properties entered the candidate" );
-                    Find<TextBox>( dialog, "ParagraphValue_line_height" ).Text = "invalid";
-                    Check( !apply.IsEnabled && !string.IsNullOrEmpty( Find<TextBlock>( dialog, "ParagraphFormattingError" ).Text ), "The dialog accepted an unsupported CSS value" );
-                    Find<TextBox>( dialog, "ParagraphValue_line_height" ).Text = "2";
-                    Check( apply.IsEnabled && view.Candidate?.Count == 1, "The valid field did not recover after an error" );
-                    dialog.Close();
-                    studio.CloseTestSession();
-                }
-            }
-            finally
-            {
-                CultureInfo.CurrentUICulture = previous;
             }
         } );
 

@@ -48,7 +48,10 @@ internal sealed partial class FormattingSuite
 
         // Issue #218 (74f19d1a, "Direct editing ... must not mutate a shared named style"): only the checked properties
         // become the candidate of local overrides, an unsupported CSS value is refused with its reason, and the dialog
-        // speaks the interface language (#649: from the module's own catalog).
+        // speaks the interface language (#649: from the module's own catalog). The check moved here from the application's
+        // GUI suite ("Native paragraph fields apply only checked properties validate CSS and use localized themed
+        // geometry", GuiSuite.DirectFormatting.cs) with the dialog (#677): it never needed the window. Its explicit-size
+        // half is the geometry check below.
         await DialogTest( ui,
             "Paragraph properties offer only checked valid values as local overrides in the interface language",
             () =>
@@ -73,11 +76,16 @@ internal sealed partial class FormattingSuite
             Click( apply );
             Check( closed is [ ImmutableDictionary<string, string> { Count: 1 } approved ] && approved[ CssProperties.LineHeight ] == "2", "Apply did not close with the checked property" );
             Speak( "en" );
+            Check( new ParagraphFormattingDialog( new( 1, [ new( CssProperties.LineHeight, "Line spacing", "1.5", false ) ] ) ).Title == English( nameof( FormattingText.DirectParagraphFormatting ) ),
+                "The dialog did not follow the interface language back to English" );
         } );
 
         // Issue #219 (c13e97b4, "Display which supported properties are about to be promoted ... Do not indiscriminately
         // copy every computed CSS property"): the approval names its style, starts with nothing checked and its
-        // candidate holds exactly the checked properties.
+        // candidate holds exactly the checked properties. The check moved here from the application's GUI suite ("Named
+        // style update approval starts with no properties checked and Cancel cannot mutate the book",
+        // GuiSuite.StylePromotion.cs) with the dialog (#677); its Cancel half is the cancelled-question check of
+        // FormattingSuite.ParagraphWorkflows.cs.
         var session = await DirectFixture();
         await session.ApplyParagraphPropertiesAsync( PromotionParagraph( session ), [ 0 ], PromotedFont );
         var preview = PromotionPreview( session );

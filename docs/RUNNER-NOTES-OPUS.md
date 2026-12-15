@@ -237,6 +237,31 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   passed. 368 CI tests passed, matrix, format and clone gates clean. Full GUI suite in four local shards: 889 of
   891 passed; the icon check (#53) failed as on main, and the proofing check failed under the parallel load and
   passed alone. Core Serbian catalog checks: 3 passed.
+- **Paragraph property workflows (this commit, #677 step 8a).** `EditParagraphPropertiesAsync`,
+  `UpdateNamedStyleAsync` and `CreateStyleFromSelectionAsync` left `StudioWindow` for
+  `ParagraphPropertyWorkflows` in the Formatting module, behind `IParagraphPropertyHost` and
+  `IParagraphPropertyDialogs`; the window keeps the capture of the selected paragraphs
+  (`ParagraphDialogContext`) and the paragraph transaction. Bodies are unchanged apart from the host calls.
+  Tests: six package checks hold the workflows without a window (#218 74f19d1a, #219 c13e97b4, #247 ed137d34).
+  Following the owner's instruction that existing checks move with their domain, two GUI checks that never needed
+  the window left `App.Tests`: "Native paragraph fields apply only checked properties validate CSS and use localized
+  themed geometry" (#218) is the package check "Paragraph properties offer only checked valid values…", which gained
+  the English title assertion, with its explicit-size half in the package geometry check; "Named style update
+  approval starts with no properties checked and Cancel cannot mutate the book" (#219) is the package check "A named
+  style update starts with no property checked…" plus the cancelled-question workflow check. The dialog fragment of
+  "Remove unused styles names resources with uncertain references…" (#251) is the package check "Unused styles are
+  preselected only when every reference is certain…"; the rest of that GUI check stays. No assertion was dropped.
+  The command matrix parser does not follow a constant alias, so the registration names
+  `ParagraphPropertyWorkflows.PropertiesCommand` directly; the matrix document is unchanged (372 rows).
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. Formatting: InspectCode
+  clean on source and tests, 61 package tests passed. 368 CI tests passed, matrix, format and clone gates clean.
+  Full GUI suite in four local shards: 885 of 889 passed (two checks left the suite for the package tests). The
+  icon check (#53) failed as on main; "The status bar reports a running operation…", "A superseded manual proofing
+  check…" and "Automation discards a pending partial Apply when another view replaces the plan" failed under the
+  parallel load and each passed alone. Single-view checks: 16 passed. Core Serbian catalog checks: 3 passed.
+- **Distribution at this commit** (nonblank `.cs` and `.axaml` lines): App 51.7k and Core 50.8k hold 82.6 % of
+  124.1k source lines; the largest modules are References 3.5k, Formatting 3.5k and Print 2.9k. `App.Tests` and
+  `Core.Tests` hold 73.9 % of 81.6k test lines.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
