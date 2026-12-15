@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App.Shell.Panels;
 
 internal sealed class ProofingDictionariesPanel
@@ -11,8 +13,8 @@ internal sealed class ProofingDictionariesPanel
 
     internal ProofingDictionariesPanel( INameScope names )
     {
-        _project = Section( "StudioProjectDictionaryTerms", UiText.RibbonProjectDictionary );
-        _personal = Section( "StudioPersonalDictionaryTerms", UiText.RibbonPersonalDictionary );
+        _project = Section( "StudioProjectDictionaryTerms", ProofingText.RibbonProjectDictionary );
+        _personal = Section( "StudioPersonalDictionaryTerms", ProofingText.RibbonPersonalDictionary );
         Content = new StackPanel
         {
             Classes = { StudioClasses.DialogForm },

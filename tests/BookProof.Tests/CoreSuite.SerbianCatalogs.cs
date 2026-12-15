@@ -32,11 +32,14 @@ internal sealed partial class CoreSuite
         // messages only it raises, so its catalog (PrintText) joins the set.
         // #644 with the same direction: source completion and folding moved to the SourceEditing package with their
         // captions, so its catalog (SourceEditingText) joins the set.
+        // #649 with the owner direction of 2026-12-15 under #644: Automation and Proofing own the text of their dialogs,
+        // so their catalogs (AutomationText, ProofingText) join the set.
         string[] expected =
         [
-            "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "FormattingText.sr-Cyrl.resx",
-            "ModuleText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ReferenceUiText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx",
-            "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
+            "AutomationText.sr-Cyrl.resx", "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx",
+            "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx",
+            "ReferenceUiText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx",
+            "ZoteroUiText.sr-Cyrl.resx"
         ];
         Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),
             "The generator did not find exactly the interface, domain and feature catalogs" );

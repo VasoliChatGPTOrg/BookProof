@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Shell.Ribbon;
@@ -46,9 +47,9 @@ internal static class ToolPanels
         services.AddSingleton( new PanelPlacement( "issues", "add-project-word", 70 ) );
         services.AddSingleton( new PanelPlacement( "issues", "add-personal-word", 80 ) );
 
-        services.AddSingleton( new PanelDefinition( "dictionaries", () => UiText.RibbonDictionaries ) );
-        services.AddSingleton( new PanelPlacement( "dictionaries", "manage-dictionaries", 10, () => UiText.RibbonManageDictionaries, "dictionary" ) );
+        services.AddSingleton( new PanelDefinition( "dictionaries", () => ProofingText.RibbonDictionaries ) );
+        services.AddSingleton( new PanelPlacement( "dictionaries", "manage-dictionaries", 10, () => ProofingText.RibbonManageDictionaries, "dictionary" ) );
         services.AddSingleton( new PanelPlacement( "dictionaries", "import-dictionary", 20, () => ControlsText.RibbonImport, "download" ) );
-        services.AddSingleton( new PanelPlacement( "dictionaries", "export-dictionary", 30, () => UiText.RibbonExport, "upload" ) );
+        services.AddSingleton( new PanelPlacement( "dictionaries", "export-dictionary", 30, () => ControlsText.RibbonExport, "upload" ) );
     }
 }

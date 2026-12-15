@@ -50,16 +50,6 @@
     "code": "( xml , L ) . Attribute ( L ) ?. Value == L ) ; var ids = xml . Descendants ( ) . Attributes ( L ) . Select ( attribute => attribute . Value ) . ToArray ( ) ; Check ( ids . Distinct ("
   },
   {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs",
-    "tokens": 50,
-    "code": "CultureInfo . CurrentUICulture = CultureInfo . GetCultureInfo ( L ) ; Check ( UiText . NoDocumentSelected == L && UiText . CurrentHtml == L ) ; Check ( UiText . Format ( UiText . PdfDocumentStatus , L , L , L , UiText . PdfOriginalColors ) == L ) ;"
-  },
-  {
-    "path": "tests/BookProof.App.Tests/GuiSuite.ConfigurationAndStatus.cs",
-    "tokens": 50,
-    "code": "CultureInfo . CurrentUICulture = CultureInfo . GetCultureInfo ( L ) ; Check ( UiText . NoDocumentSelected == L && UiText . CurrentHtml == L ) ; Check ( UiText . Format ( UiText . PdfDocumentStatus , L , L , L , UiText . PdfOriginalColors ) == L ) ;"
-  },
-  {
     "path": "tests/BookProof.App.Tests/GuiSuite.Contrast.cs",
     "tokens": 49,
     "code": ") ; studio . PdfRenderer = new PdfPageCache ( studio . Options . Pdf , ( _ , page ) => PdfPng ( L + page ) ) ; Pump ( studio . LoadLivePdfAsync ( SampleBytes ( L ) , L ) ) ; Execute ( studio , L"

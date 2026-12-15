@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
 
@@ -10,12 +11,12 @@ public sealed partial class StudioWindow
 {
     private readonly TextBlock _layoutName = ChromeText( "" );
 
-    private Button ProofingDictionariesMenu() => RibbonIconMenu( UiText.RibbonDictionaries,
+    private Button ProofingDictionariesMenu() => RibbonIconMenu( ProofingText.RibbonDictionaries,
         "dictionary",
         [ .. StudioCommandCatalog.On( StudioCommandSurface.ProofingDictionaries ).Select( command => ( command.Title, command.Id ) ),
-            ( UiText.RibbonManageDictionaries, "manage-dictionaries" ),
+            ( ProofingText.RibbonManageDictionaries, "manage-dictionaries" ),
             ( ControlsText.RibbonImport, "import-dictionary" ),
-            ( UiText.RibbonExport, "export-dictionary" ) ] );
+            ( ControlsText.RibbonExport, "export-dictionary" ) ] );
 
     private void RememberEditingArrangement( string command ) =>
         State.EditingArrangement = WorkspaceLayoutChoice.ArrangementFor( command );

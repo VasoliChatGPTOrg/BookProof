@@ -65,7 +65,7 @@ public sealed class BookThemesDialog : DialogView
         _apply.IsEnabled = theme is not null;
         _save.IsEnabled = !string.IsNullOrWhiteSpace( _name.Text );
         _delete.IsEnabled = theme is not null && !BookThemes.IsPreset( theme );
-        _summary.Text = theme is null ? "" : FormattingText.Format( FormattingText.BookThemePreviewSummary, theme.Styles.Length );
+        _summary.Text = theme is null ? "" : ControlsText.Format( FormattingText.BookThemePreviewSummary, theme.Styles.Length );
         _preview.Text = theme is null ? "" : string.Join( "\n\n",
             theme.Styles.Select( style =>
             style + "\n" + string.Join( "\n", style.Properties.OrderBy( property => property.Key, StringComparer.Ordinal )

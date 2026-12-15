@@ -1,6 +1,5 @@
 using System.Globalization;
 using Avalonia.Controls.Templates;
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Shell.Panels;
 
@@ -165,7 +164,7 @@ internal sealed class ProofingIssuesPanel
         var context = _context( issue );
         var location = context is null ? issue.Range.Offset.ToString( CultureInfo.CurrentCulture ) : UiText.Format( UiText.ProofingIssueLine, context.Line, context.Column );
         var details = Caption( row.Status ) + Environment.NewLine + UiText.Format( UiText.ProofingIssueDetails,
-            issue.Path, location, issue.Language ?? UiText.NotSpecified, issue.Evidence, chosen ?? UiText.NoProofingReplacement );
+            issue.Path, location, issue.Language ?? ControlsText.NotSpecified, issue.Evidence, chosen ?? UiText.NoProofingReplacement );
         return context is null ? details : UiText.Format( UiText.ProofingIssueContext, context.Before, context.Match, context.After ) + Environment.NewLine + details;
     }
 }

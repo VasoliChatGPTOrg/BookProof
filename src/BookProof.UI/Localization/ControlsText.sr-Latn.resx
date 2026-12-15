@@ -36,4 +36,43 @@
   <data name="TwoPartDetail" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Primeni</value>
+  </data>
+  <data name="NonbreakingSpaceMarker" xml:space="preserve">
+    <value>[nerastavljivi razmak]</value>
+  </data>
+  <data name="ChooseTextOccurrences" xml:space="preserve">
+    <value>Izaberite zamene koje želite da primenite</value>
+  </data>
+  <data name="CleanupChangeRow" xml:space="preserve">
+    <value>Pomeraj u izvoru {0}: {1} · {2} → {3}</value>
+  </data>
+  <data name="CurrentHtml" xml:space="preserve">
+    <value>Trenutni HTML</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>Umetanje</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="NotSpecified" xml:space="preserve">
+    <value>Nije navedeno</value>
+  </data>
+  <data name="RibbonCurrentSection" xml:space="preserve">
+    <value>Tekući odeljak</value>
+  </data>
+  <data name="RibbonEntireBook" xml:space="preserve">
+    <value>Cela knjiga</value>
+  </data>
+  <data name="RibbonExport" xml:space="preserve">
+    <value>Izvezi…</value>
+  </data>
+  <data name="TypographyProposedCount" xml:space="preserve">
+    <value>Predložene izmene ({0})</value>
+  </data>
+  <data name="OptimizationSelection" xml:space="preserve">
+    <value>Selekcija</value>
+  </data>
 </root>

@@ -282,9 +282,6 @@
   <data name="CleanHTMLReviewBeforeChangingTheDraft" xml:space="preserve">
     <value>Clean HTML · review before changing the draft</value>
   </data>
-  <data name="CleanupChangeRow" xml:space="preserve">
-    <value>Source offset {0}: {1} · {2} → {3}</value>
-  </data>
   <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
     <value>{0} cleanup edits placed in the active draft · {1} undoes this edit</value>
   </data>
@@ -524,9 +521,6 @@
   </data>
   <data name="CurrentHTMLFile" xml:space="preserve">
     <value>Current HTML file</value>
-  </data>
-  <data name="CurrentHtml" xml:space="preserve">
-    <value>Current HTML</value>
   </data>
   <data name="CurrentHtmlFileTarget" xml:space="preserve">
     <value>Current HTML file</value>
@@ -1101,9 +1095,6 @@
   <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
     <value>Input opening canceled because the current session changed or a file write started.</value>
   </data>
-  <data name="Insert" xml:space="preserve">
-    <value>Insert</value>
-  </data>
   <data name="Inspector" xml:space="preserve">
     <value>Inspector</value>
   </data>
@@ -1157,9 +1148,6 @@
   </data>
   <data name="Label8Reviewed" xml:space="preserve">
     <value>8 reviewed</value>
-  </data>
-  <data name="Language" xml:space="preserve">
-    <value>Language</value>
   </data>
   <data name="Language2" xml:space="preserve">
     <value>Language…</value>
@@ -3732,14 +3720,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>The image cannot be decoded.</value>
   </data>
-  <data name="NonbreakingSpaceMarker" xml:space="preserve">
-    <value>[nonbreaking space]</value>
-  </data>
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
-  </data>
-  <data name="TypographyGroup" xml:space="preserve">
-    <value>Typography</value>
   </data>
   <data name="FormattingMarks" xml:space="preserve">
     <value>Formatting marks</value>
@@ -4697,9 +4679,6 @@ Revision: {1}</value>
   <data name="RibbonOptimization" xml:space="preserve">
     <value>Optimization</value>
   </data>
-  <data name="RibbonExport" xml:space="preserve">
-    <value>Export…</value>
-  </data>
   <data name="RibbonLibrary" xml:space="preserve">
     <value>Library</value>
   </data>
@@ -4735,9 +4714,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonFromClipboard" xml:space="preserve">
     <value>From clipboard</value>
-  </data>
-  <data name="RibbonSpecialCharacters" xml:space="preserve">
-    <value>Special characters…</value>
   </data>
   <data name="RibbonUnicode" xml:space="preserve">
     <value>Unicode…</value>
@@ -4850,35 +4826,11 @@ Revision: {1}</value>
   <data name="RibbonExportReport" xml:space="preserve">
     <value>Export report</value>
   </data>
-  <data name="RibbonCheck" xml:space="preserve">
-    <value>Check</value>
-  </data>
-  <data name="RibbonEntireBook" xml:space="preserve">
-    <value>Entire book</value>
-  </data>
-  <data name="RibbonCurrentSection" xml:space="preserve">
-    <value>Current section</value>
-  </data>
   <data name="RibbonCheckScope" xml:space="preserve">
     <value>Check scope</value>
   </data>
   <data name="RibbonLiveCheck" xml:space="preserve">
     <value>Live check</value>
-  </data>
-  <data name="RibbonSpelling" xml:space="preserve">
-    <value>Spelling</value>
-  </data>
-  <data name="RibbonGrammar" xml:space="preserve">
-    <value>Grammar</value>
-  </data>
-  <data name="RibbonOcrErrors" xml:space="preserve">
-    <value>OCR errors</value>
-  </data>
-  <data name="RibbonProofingOptions" xml:space="preserve">
-    <value>Proofing options</value>
-  </data>
-  <data name="RibbonProofingRules" xml:space="preserve">
-    <value>Proofing rules</value>
   </data>
   <data name="RibbonChecks" xml:space="preserve">
     <value>Checks</value>
@@ -4895,23 +4847,8 @@ Revision: {1}</value>
   <data name="RibbonBookLanguages" xml:space="preserve">
     <value>Book languages</value>
   </data>
-  <data name="RibbonManageLanguages" xml:space="preserve">
-    <value>Manage languages</value>
-  </data>
-  <data name="RibbonProjectDictionary" xml:space="preserve">
-    <value>Project dictionary</value>
-  </data>
-  <data name="RibbonPersonalDictionary" xml:space="preserve">
-    <value>Personal dictionary</value>
-  </data>
   <data name="RibbonAddWord" xml:space="preserve">
     <value>Add word</value>
-  </data>
-  <data name="RibbonManageDictionaries" xml:space="preserve">
-    <value>Manage dictionaries</value>
-  </data>
-  <data name="RibbonDictionaries" xml:space="preserve">
-    <value>Dictionaries</value>
   </data>
   <data name="RibbonIgnoreOnce" xml:space="preserve">
     <value>Ignore once</value>
@@ -4919,17 +4856,11 @@ Revision: {1}</value>
   <data name="RibbonIgnoreAll" xml:space="preserve">
     <value>Ignore all</value>
   </data>
-  <data name="RibbonManageIgnoreList" xml:space="preserve">
-    <value>Manage ignore list</value>
-  </data>
   <data name="RibbonIgnore" xml:space="preserve">
     <value>Ignore</value>
   </data>
   <data name="RibbonReplacementLists" xml:space="preserve">
     <value>Replacement lists…</value>
-  </data>
-  <data name="RibbonAutocorrectOptions" xml:space="preserve">
-    <value>AutoCorrect options</value>
   </data>
   <data name="RibbonAutocorrect" xml:space="preserve">
     <value>AutoCorrect</value>
@@ -4948,12 +4879,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonWhitespaceCleanup" xml:space="preserve">
     <value>Whitespace cleanup</value>
-  </data>
-  <data name="RibbonMixedAlphabets" xml:space="preserve">
-    <value>Mixed alphabets</value>
-  </data>
-  <data name="RibbonRepeatedText" xml:space="preserve">
-    <value>Repeated text</value>
   </data>
   <data name="RibbonConfusableCharacters" xml:space="preserve">
     <value>Confusable characters</value>
@@ -5095,9 +5020,6 @@ Revision: {1}</value>
   </data>
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Replace proofing suggestion</value>
-  </data>
-  <data name="RibbonReplaceAllMatchingFindings" xml:space="preserve">
-    <value>Replace all matching findings</value>
   </data>
   <data name="RibbonIssues" xml:space="preserve">
     <value>Issues</value>
@@ -5354,15 +5276,6 @@ Revision: {1}</value>
   <data name="RibbonTypographyChecks" xml:space="preserve">
     <value>Typography checks</value>
   </data>
-  <data name="RibbonOcrChecks" xml:space="preserve">
-    <value>OCR checks</value>
-  </data>
-  <data name="RibbonAutocorrectReplacementLists" xml:space="preserve">
-    <value>AutoCorrect replacement lists</value>
-  </data>
-  <data name="RibbonCleanUpLigaturesInScope" xml:space="preserve">
-    <value>Clean up ligatures in scope</value>
-  </data>
   <data name="RibbonNavigateProofingIssues" xml:space="preserve">
     <value>Navigate proofing issues</value>
   </data>
@@ -5444,9 +5357,6 @@ Revision: {1}</value>
   <data name="RibbonPreviousGalleryItems" xml:space="preserve">
     <value>Previous gallery items</value>
   </data>
-  <data name="Apply" xml:space="preserve">
-    <value>Apply</value>
-  </data>
   <data name="Zoom" xml:space="preserve">
     <value>Zoom</value>
   </data>
@@ -5473,9 +5383,6 @@ Revision: {1}</value>
   </data>
   <data name="ProofingSuggestionsEmpty" xml:space="preserve">
     <value>No proofing suggestion selected</value>
-  </data>
-  <data name="NotSpecified" xml:space="preserve">
-    <value>Unspecified</value>
   </data>
   <data name="BlockBoundariesRequireDesign" xml:space="preserve">
     <value>Switch to Design or Split to show block boundaries.</value>
@@ -5521,12 +5428,6 @@ Revision: {1}</value>
   </data>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
-  </data>
-  <data name="TypographyProposedCount" xml:space="preserve">
-    <value>{0} proposed changes</value>
-  </data>
-  <data name="ChooseTextOccurrences" xml:space="preserve">
-    <value>Choose replacements to apply</value>
   </data>
   <data name="ReviewBatchWholeBook" xml:space="preserve">
     <value>Whole-book review</value>
@@ -5692,36 +5593,6 @@ Revision: {1}</value>
   </data>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>The book changed. Reopen the language inventory to navigate.</value>
-  </data>
-  <data name="RepeatedTextGoToFirst" xml:space="preserve">
-    <value>Go to first occurrence</value>
-  </data>
-  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
-    <value>Go to repeated passage</value>
-  </data>
-  <data name="RepeatedTextDismiss" xml:space="preserve">
-    <value>Dismiss finding</value>
-  </data>
-  <data name="RepeatedTextFinding" xml:space="preserve">
-    <value>{0} · First offset {1} · Repeated offset {2}</value>
-  </data>
-  <data name="RepeatedTextCount" xml:space="preserve">
-    <value>Possible repeated passages ({0})</value>
-  </data>
-  <data name="RepeatedTextNone" xml:space="preserve">
-    <value>No remaining duplicate findings</value>
-  </data>
-  <data name="ScriptFinding" xml:space="preserve">
-    <value>{0} · Scripts {1} · Suggestion {2} · Source offset {3}</value>
-  </data>
-  <data name="ScriptNoSuggestion" xml:space="preserve">
-    <value>No confident replacement</value>
-  </data>
-  <data name="NoMixedScriptsFound" xml:space="preserve">
-    <value>No mixed-script words found.</value>
-  </data>
-  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
-    <value>Review each suggestion in context before editing unfamiliar names or terms.</value>
   </data>
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Image alignment applied.</value>
@@ -5915,60 +5786,6 @@ Revision: {1}</value>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Language applied to the selected range.</value>
   </data>
-  <data name="NoOcrFindings" xml:space="preserve">
-    <value>No OCR candidates were found in this scope.</value>
-  </data>
-  <data name="OcrFindingsAreCandidates" xml:space="preserve">
-    <value>Review these possible OCR errors in their source context.</value>
-  </data>
-  <data name="PossibleOcrLineWrap" xml:space="preserve">
-    <value>Possible OCR line break</value>
-  </data>
-  <data name="PossibleOcrLookalike" xml:space="preserve">
-    <value>Possible mixed-script lookalike</value>
-  </data>
-  <data name="PossibleOcrRepetition" xml:space="preserve">
-    <value>Possible duplicated text</value>
-  </data>
-  <data name="OcrEvidenceAt" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
-  <data name="ProofingDefaultScope" xml:space="preserve">
-    <value>Default check scope</value>
-  </data>
-  <data name="ProofingOcrProvider" xml:space="preserve">
-    <value>OCR provider</value>
-  </data>
-  <data name="BuiltInOcrProvider" xml:space="preserve">
-    <value>Built-in OCR diagnostics</value>
-  </data>
-  <data name="ProofingProviderDisabled" xml:space="preserve">
-    <value>Disabled</value>
-  </data>
-  <data name="ProofingSettingsProjectScope" xml:space="preserve">
-    <value>These preferences are saved with the project.</value>
-  </data>
-  <data name="ProofingChecksInRun" xml:space="preserve">
-    <value>Checks included in a proofing run</value>
-  </data>
-  <data name="ProofingProviderAvailability" xml:space="preserve">
-    <value>Spelling and grammar are skipped when their providers are unavailable.</value>
-  </data>
-  <data name="OcrProofingProviderUnavailable" xml:space="preserve">
-    <value>Enable the OCR provider in Proofing options to run OCR checks.</value>
-  </data>
-  <data name="ProofingRunCount" xml:space="preserve">
-    <value>{0} diagnostic candidates.</value>
-  </data>
-  <data name="ProofingRunning" xml:space="preserve">
-    <value>Checking the selected scope</value>
-  </data>
-  <data name="SpellingProofingUnavailable" xml:space="preserve">
-    <value>No spelling dictionary for {0}. Place a .bookproofdict file for that language in {1}.</value>
-  </data>
-  <data name="GrammarProofingUnavailable" xml:space="preserve">
-    <value>Grammar provider is unavailable for {0}.</value>
-  </data>
   <data name="ProofingQueueRequiresCheck" xml:space="preserve">
     <value>Run Check to populate the proofing issues for the current revision.</value>
   </data>
@@ -6014,18 +5831,6 @@ Revision: {1}</value>
   <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
     <value>The ignore rule was saved to this project.</value>
   </data>
-  <data name="RemoveProofingIgnore" xml:space="preserve">
-    <value>Remove selected ignore</value>
-  </data>
-  <data name="RemoveAllProofingIgnores" xml:space="preserve">
-    <value>Remove all ignores</value>
-  </data>
-  <data name="NoProofingIgnoreRules" xml:space="preserve">
-    <value>There are no saved or temporary proofing ignores.</value>
-  </data>
-  <data name="ProofingIgnoreListHelp" xml:space="preserve">
-    <value>Select an ignore to find its source or remove it.</value>
-  </data>
   <data name="ProofingTemporaryIgnore" xml:space="preserve">
     <value>Session · {0} · {1} at {2}</value>
   </data>
@@ -6056,21 +5861,8 @@ Revision: {1}</value>
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>This range follows inherited proofing again.</value>
   </data>
-  <data name="ProofingRulesAllLanguages" xml:space="preserve">
-    <value>All languages</value>
-  </data>
-  <data name="ProofingRulesHelp" xml:space="preserve">
-    <value>Choose which diagnostic rules run for all languages or for a specific language in this project.</value>
-  </data>
-  <data name="ProofingLigatureRule" xml:space="preserve">
-    <value>Presentation ligatures</value>
-  </data>
   <data name="NoProofingReplacement" xml:space="preserve">
     <value>This finding has no automatic replacement.</value>
-  </data>
-  <data name="ProofingReplaceConfirmation" xml:space="preserve">
-    <value>{0} · {1}
-{2} → {3}</value>
   </data>
   <data name="ProofingReplacementsApplied" xml:space="preserve">
     <value>Applied proofing replacements: {0}.</value>
@@ -6092,56 +5884,17 @@ Suggestion: {4}</value>
   <data name="PersonalDictionaryChanged" xml:space="preserve">
     <value>The personal dictionary changed. Reopen it before saving edits.</value>
   </data>
-  <data name="ProofingDictionaryScope" xml:space="preserve">
-    <value>Dictionary scope</value>
-  </data>
-  <data name="ProofingDictionaryTerm" xml:space="preserve">
-    <value>Term</value>
-  </data>
-  <data name="ProofingDictionaryUpdate" xml:space="preserve">
-    <value>Save entry</value>
-  </data>
-  <data name="ProofingDictionaryRemove" xml:space="preserve">
-    <value>Remove entry</value>
-  </data>
-  <data name="ProofingDictionaryNew" xml:space="preserve">
-    <value>New entry</value>
-  </data>
-  <data name="ProofingDictionaryDuplicate" xml:space="preserve">
-    <value>This dictionary already contains that term for the selected language.</value>
-  </data>
-  <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
-    <value>Provider dictionaries are read-only.</value>
-  </data>
   <data name="ProofingDictionaryTermAdded" xml:space="preserve">
     <value>Term added to the dictionary.</value>
   </data>
-  <data name="ProofingDictionaryImportSummary" xml:space="preserve">
-    <value>Language {0} · {1} · {2} entries</value>
-  </data>
-  <data name="ProofingDictionaryImportDuplicates" xml:space="preserve">
-    <value>Duplicates in file: {0}. Existing entries: {1}. New entries: {2}.</value>
-  </data>
   <data name="ProofingDictionaryImported" xml:space="preserve">
     <value>Dictionary entries imported: {0}.</value>
-  </data>
-  <data name="ProofingDictionaryExportEmpty" xml:space="preserve">
-    <value>This dictionary has no entries to export.</value>
-  </data>
-  <data name="ProofingDictionaryExportCount" xml:space="preserve">
-    <value>Entries to export: {0}.</value>
   </data>
   <data name="ProofingDictionaryExported" xml:space="preserve">
     <value>Dictionary exported to {0}.</value>
   </data>
   <data name="ProofingDictionaryExportFailed" xml:space="preserve">
     <value>Dictionary export failed.</value>
-  </data>
-  <data name="ProofingLanguageDictionaryCounts" xml:space="preserve">
-    <value>{0} · Project entries: {1} · Personal entries: {2}</value>
-  </data>
-  <data name="ProofingLanguagesHelp" xml:space="preserve">
-    <value>Select the language tags to include in automatic proofing for this project.</value>
   </data>
   <data name="ProofingDictionaryPanelHeading" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -6173,23 +5926,8 @@ Suggestion: {4}</value>
   <data name="BookmarkListEntry" xml:space="preserve">
     <value>{0} — {1}</value>
   </data>
-  <data name="AutocorrectListHelp" xml:space="preserve">
-    <value>Enter one rule per line with language, source word and replacement separated by tabs.</value>
-  </data>
   <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
     <value>The imported replacement list must be UTF-8.</value>
-  </data>
-  <data name="AutocorrectEnabled" xml:space="preserve">
-    <value>Enable autocorrect for typed words</value>
-  </data>
-  <data name="AutocorrectPreserveCase" xml:space="preserve">
-    <value>Preserve capitalization when matching a word</value>
-  </data>
-  <data name="AutocorrectIncludePunctuation" xml:space="preserve">
-    <value>Also correct before typed punctuation</value>
-  </data>
-  <data name="AutocorrectOptionsHelp" xml:space="preserve">
-    <value>These settings apply to this project and to its explicit replacement list.</value>
   </data>
   <data name="DesignParagraphBreakInserted" xml:space="preserve">
     <value>Paragraph break inserted.</value>
@@ -7247,15 +6985,6 @@ Suggestion: {4}</value>
   <data name="PrintCommandFakeMargins" xml:space="preserve">
     <value>Remove fake margins</value>
   </data>
-  <data name="PrintCommandTextRules" xml:space="preserve">
-    <value>Text transform rules</value>
-  </data>
-  <data name="PrintCommandCssRules" xml:space="preserve">
-    <value>CSS transform rules</value>
-  </data>
-  <data name="PrintCommandHtmlRules" xml:space="preserve">
-    <value>HTML transform rules</value>
-  </data>
   <data name="PrintCommandAddRule" xml:space="preserve">
     <value>Add transform rule</value>
   </data>
@@ -7378,156 +7107,6 @@ Suggestion: {4}</value>
   </data>
   <data name="PrintCommandNeedsPreparation" xml:space="preserve">
     <value>{0} is not available yet: the print does not apply the preparation settings and transform rules yet, so there are no preparation changes to show (issue #{1}). The Text, CSS and HTML rule editors show the changes of their rules before they are applied.</value>
-  </data>
-  <data name="TransformRulesHelp" xml:space="preserve">
-    <value>Rules run in the order listed over the text of the Revision's content documents, never over its markup. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
-  </data>
-  <data name="TransformRuleList" xml:space="preserve">
-    <value>Rules</value>
-  </data>
-  <data name="TransformRuleAdd" xml:space="preserve">
-    <value>Add rule</value>
-  </data>
-  <data name="TransformRuleRemove" xml:space="preserve">
-    <value>Remove rule</value>
-  </data>
-  <data name="TransformRuleMoveUp" xml:space="preserve">
-    <value>Move up</value>
-  </data>
-  <data name="TransformRuleMoveDown" xml:space="preserve">
-    <value>Move down</value>
-  </data>
-  <data name="TransformRuleEnabled" xml:space="preserve">
-    <value>Rule is on</value>
-  </data>
-  <data name="TransformRuleName" xml:space="preserve">
-    <value>Name</value>
-  </data>
-  <data name="TransformRuleKind" xml:space="preserve">
-    <value>Match</value>
-  </data>
-  <data name="TransformRuleLiteral" xml:space="preserve">
-    <value>Literal text</value>
-  </data>
-  <data name="TransformRuleRegex" xml:space="preserve">
-    <value>Regular expression</value>
-  </data>
-  <data name="TransformRulePattern" xml:space="preserve">
-    <value>Find</value>
-  </data>
-  <data name="TransformRuleReplacement" xml:space="preserve">
-    <value>Replace with</value>
-  </data>
-  <data name="TransformRuleMatchCase" xml:space="preserve">
-    <value>Match case</value>
-  </data>
-  <data name="TransformRuleWholeWord" xml:space="preserve">
-    <value>Whole words only</value>
-  </data>
-  <data name="TransformRuleScope" xml:space="preserve">
-    <value>Scope</value>
-  </data>
-  <data name="TransformRuleScopeAll" xml:space="preserve">
-    <value>Every content document</value>
-  </data>
-  <data name="TransformRuleScopeListed" xml:space="preserve">
-    <value>Chosen documents</value>
-  </data>
-  <data name="TransformRuleDocuments" xml:space="preserve">
-    <value>Documents the rule reads</value>
-  </data>
-  <data name="TransformRuleDefaultName" xml:space="preserve">
-    <value>Rule {0}</value>
-  </data>
-  <data name="TransformRuleNone" xml:space="preserve">
-    <value>There are no rules yet. Add a rule to start.</value>
-  </data>
-  <data name="TransformRuleRow" xml:space="preserve">
-    <value>{0}. {1}</value>
-  </data>
-  <data name="TransformRuleRowOff" xml:space="preserve">
-    <value>{0} (off)</value>
-  </data>
-  <data name="TransformRuleRowProblem" xml:space="preserve">
-    <value>{0} (cannot run)</value>
-  </data>
-  <data name="TransformRuleRowFound" xml:space="preserve">
-    <value>{0} · changes: {1}, matches: {2}</value>
-  </data>
-  <data name="TransformDryRun" xml:space="preserve">
-    <value>Dry run</value>
-  </data>
-  <data name="TransformDryRunRequired" xml:space="preserve">
-    <value>Run a dry run to list the changes the rules would make. Nothing changes until you apply them.</value>
-  </data>
-  <data name="TransformDryRunRunning" xml:space="preserve">
-    <value>Running the rules over copies of the Revision…</value>
-  </data>
-  <data name="TransformDryRunStale" xml:space="preserve">
-    <value>The rules changed after the dry run. Run it again to list the changes of these rules.</value>
-  </data>
-  <data name="TransformDryRunSummary" xml:space="preserve">
-    <value>Proposed changes: {0}. Matches: {1}. Documents changed: {2}. Empty matches skipped: {3}.</value>
-  </data>
-  <data name="TransformDryRunRefused" xml:space="preserve">
-    <value>The dry run was refused: {0}</value>
-  </data>
-  <data name="TransformChanges" xml:space="preserve">
-    <value>Proposed changes</value>
-  </data>
-  <data name="TransformChangeAccepted" xml:space="preserve">
-    <value>Accepted · {0}. {1} · {2}: “{3}” → “{4}”</value>
-  </data>
-  <data name="TransformChangeRejected" xml:space="preserve">
-    <value>Rejected · {0}. {1} · {2}: “{3}” → “{4}”</value>
-  </data>
-  <data name="TransformChangeStateAccepted" xml:space="preserve">
-    <value>accepted</value>
-  </data>
-  <data name="TransformChangeStateRejected" xml:space="preserve">
-    <value>rejected</value>
-  </data>
-  <data name="TransformAccept" xml:space="preserve">
-    <value>Accept</value>
-  </data>
-  <data name="TransformReject" xml:space="preserve">
-    <value>Reject</value>
-  </data>
-  <data name="TransformAcceptAll" xml:space="preserve">
-    <value>Accept all</value>
-  </data>
-  <data name="TransformRejectAll" xml:space="preserve">
-    <value>Reject all</value>
-  </data>
-  <data name="TransformAcceptedCount" xml:space="preserve">
-    <value>Accepted: {0} of {1}.</value>
-  </data>
-  <data name="TransformCompareBefore" xml:space="preserve">
-    <value>Source before</value>
-  </data>
-  <data name="TransformCompareAfter" xml:space="preserve">
-    <value>Source with the accepted changes</value>
-  </data>
-  <data name="TransformCompareSource" xml:space="preserve">
-    <value>Source as written</value>
-  </data>
-  <data name="TransformCompareNone" xml:space="preserve">
-    <value>Select a change to compare its source before and after.</value>
-  </data>
-  <data name="TransformCompareChange" xml:space="preserve">
-    <value>Change {0} of rule “{1}” in {2} is {3}.</value>
-  </data>
-  <data name="TransformCompareDerived" xml:space="preserve">
-    <value>Change {0} of rule “{1}” in {2} is {3}. It reads text that changes {4} write, so it is accepted only with them and shown where their original text lies.</value>
-  </data>
-  <data name="TransformLineBreakMarker" xml:space="preserve">
-    <value>↵</value>
-  </data>
-  <data name="TransformTabMarker" xml:space="preserve">
-    <value>⇥</value>
-  </data>
-  <data name="TransformApply" xml:space="preserve">
-    <value>Apply accepted changes</value>
   </data>
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
@@ -9038,71 +8617,8 @@ Suggestion: {4}</value>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>
   </data>
-  <data name="CssRuleSelector" xml:space="preserve">
-    <value>Selector</value>
-  </data>
-  <data name="CssRuleOperations" xml:space="preserve">
-    <value>Style operations</value>
-  </data>
-  <data name="CssRuleOperationsExample" xml:space="preserve">
-    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
-  </data>
-  <data name="CssRulesHelp" xml:space="preserve">
-    <value>Rules run in the order listed. Each rule changes the style attribute of the elements its selector chooses in the Revision’s content documents; no stylesheet is edited and nothing is loaded or run. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
-  </data>
-  <data name="CssRulesDryRunSummary" xml:space="preserve">
-    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes a stylesheet overrides: {3}.</value>
-  </data>
-  <data name="CssChangeAccepted" xml:space="preserve">
-    <value>Accepted · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
-  </data>
-  <data name="CssChangeRejected" xml:space="preserve">
-    <value>Rejected · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
-  </data>
-  <data name="CssValueNone" xml:space="preserve">
-    <value>not declared</value>
-  </data>
-  <data name="CssCompareChange" xml:space="preserve">
-    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}.</value>
-  </data>
-  <data name="CssCompareOverridden" xml:space="preserve">
-    <value>Change {0} of rule “{1}” in {2} is {3}. Effective {4} before: {5}; after: {6}. A stylesheet declaration marked important overrides the new declaration.</value>
-  </data>
-  <data name="CssEffectiveValue" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="CssSourceStyleAttribute" xml:space="preserve">
-    <value>style attribute</value>
-  </data>
   <data name="CssRulesApplied" xml:space="preserve">
     <value>Applied the accepted CSS changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
-  </data>
-  <data name="HtmlRuleSelector" xml:space="preserve">
-    <value>Selector or XPath</value>
-  </data>
-  <data name="HtmlRuleOperation" xml:space="preserve">
-    <value>Operation</value>
-  </data>
-  <data name="HtmlRuleOperationExample" xml:space="preserve">
-    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
-  </data>
-  <data name="HtmlRulesHelp" xml:space="preserve">
-    <value>Rules run in the order listed. Each rule selects elements in the body of the Revision’s content documents, by a CSS selector or by an XPath expression that starts with a slash (element names take the prefix h:), and renames, wraps, unwraps or removes them or changes one attribute. Selectors read the documents as they are before any rule runs. Scripts, event handlers, embedded content and remote references are refused, and a change that would break a link cannot be accepted. A dry run changes nothing; Apply writes the accepted changes as one step that Undo reverses. The Original is never changed.</value>
-  </data>
-  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
-    <value>Proposed changes: {0}. Elements selected: {1}. Documents changed: {2}. Changes that would break a link: {3}.</value>
-  </data>
-  <data name="HtmlChangeAccepted" xml:space="preserve">
-    <value>Accepted · {0}. {1} · {2} · {3}: {4} → {5}</value>
-  </data>
-  <data name="HtmlChangeRejected" xml:space="preserve">
-    <value>Rejected · {0}. {1} · {2} · {3}: {4} → {5}</value>
-  </data>
-  <data name="HtmlChangeBlocked" xml:space="preserve">
-    <value>Cannot be accepted · {0}. {1} · {2} · {3}: a link in {5} points to “{4}”</value>
-  </data>
-  <data name="HtmlTagsRemoved" xml:space="preserve">
-    <value>(removed)</value>
   </data>
   <data name="HtmlRulesApplied" xml:space="preserve">
     <value>Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
@@ -9584,74 +9100,8 @@ Suggestion: {4}</value>
   <data name="PublicationPanelState" xml:space="preserve">
     <value>{0} · {1} · {2} chapters. Shown from the committed revision; {3} drafts pending. {4}</value>
   </data>
-  <data name="MoveElements" xml:space="preserve">
-    <value>Move elements</value>
-  </data>
   <data name="MoveElementsLabel" xml:space="preserve">
     <value>Move</value>
-  </data>
-  <data name="MoveElementsHelp" xml:space="preserve">
-    <value>Move the elements the source selector chooses before, after or into the one element the destination selector chooses in the same document. A CSS selector or an XPath expression starting with / or ( is accepted. The dry run changes nothing; ids move with their elements, so links keep resolving.</value>
-  </data>
-  <data name="MoveSourceSelector" xml:space="preserve">
-    <value>Elements to move</value>
-  </data>
-  <data name="MoveDestinationSelector" xml:space="preserve">
-    <value>Destination</value>
-  </data>
-  <data name="MovePosition" xml:space="preserve">
-    <value>Position</value>
-  </data>
-  <data name="MovePositionBefore" xml:space="preserve">
-    <value>Before the destination</value>
-  </data>
-  <data name="MovePositionAfter" xml:space="preserve">
-    <value>After the destination</value>
-  </data>
-  <data name="MovePositionFirstChild" xml:space="preserve">
-    <value>At the start of the destination</value>
-  </data>
-  <data name="MovePositionLastChild" xml:space="preserve">
-    <value>At the end of the destination</value>
-  </data>
-  <data name="MovePreview" xml:space="preserve">
-    <value>Planned moves</value>
-  </data>
-  <data name="MovePreviewRun" xml:space="preserve">
-    <value>Preview</value>
-  </data>
-  <data name="MoveNotPreviewed" xml:space="preserve">
-    <value>Run Preview to see what would move.</value>
-  </data>
-  <data name="MoveNothingChosen" xml:space="preserve">
-    <value>The elements to move choose nothing in the book.</value>
-  </data>
-  <data name="MoveReady" xml:space="preserve">
-    <value>{0} elements move in {1} documents.</value>
-  </data>
-  <data name="MoveRefused" xml:space="preserve">
-    <value>A document refuses the move; nothing can be written.</value>
-  </data>
-  <data name="MoveFindingRow" xml:space="preserve">
-    <value>{0}: {1} → {2}; ids that move: {3}</value>
-  </data>
-  <data name="MoveFindingRefused" xml:space="preserve">
-    <value>{0}: {1} cannot move: {2}</value>
-  </data>
-  <data name="MoveNoIds" xml:space="preserve">
-    <value>none</value>
-  </data>
-  <data name="MoveRefusalNoDestination" xml:space="preserve">
-    <value>the destination is not in this document</value>
-  </data>
-  <data name="MoveRefusalAmbiguous" xml:space="preserve">
-    <value>the destination chooses more than one element</value>
-  </data>
-  <data name="MoveRefusalCycle" xml:space="preserve">
-    <value>the destination lies inside a moved element</value>
-  </data>
-  <data name="MoveRefusalStructure" xml:space="preserve">
-    <value>the destination does not admit these elements there</value>
   </data>
   <data name="MoveElementsApplied" xml:space="preserve">
     <value>{0} elements moved in {1} documents.</value>
@@ -9686,9 +9136,6 @@ Suggestion: {4}</value>
   <data name="AutomationToggleStage" xml:space="preserve">
     <value>Turn on or off</value>
   </data>
-  <data name="AutomationStageKeepRules" xml:space="preserve">
-    <value>Use in stage</value>
-  </data>
   <data name="AutomationDryRun" xml:space="preserve">
     <value>Dry run plan</value>
   </data>
@@ -9710,15 +9157,6 @@ Suggestion: {4}</value>
   <data name="AutomationComparison" xml:space="preserve">
     <value>Changed lines of the chosen document</value>
   </data>
-  <data name="AutomationKindText" xml:space="preserve">
-    <value>Text</value>
-  </data>
-  <data name="AutomationKindCss" xml:space="preserve">
-    <value>CSS</value>
-  </data>
-  <data name="AutomationKindHtml" xml:space="preserve">
-    <value>HTML</value>
-  </data>
   <data name="AutomationStageRow" xml:space="preserve">
     <value>{0}. {1} · {2} · rules: {3}</value>
   </data>
@@ -9733,15 +9171,6 @@ Suggestion: {4}</value>
   </data>
   <data name="AutomationResultRefused" xml:space="preserve">
     <value>{0}. {1}: refused — {2}</value>
-  </data>
-  <data name="AutomationLineRemoved" xml:space="preserve">
-    <value>− {0}  {1}</value>
-  </data>
-  <data name="AutomationLineAdded" xml:space="preserve">
-    <value>+ {0}  {1}</value>
-  </data>
-  <data name="AutomationLinesNotShown" xml:space="preserve">
-    <value>{0} more changed lines are not shown.</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>The automation plan has no stages yet.</value>
@@ -9806,39 +9235,6 @@ Suggestion: {4}</value>
   <data name="AutomationRemoveStage" xml:space="preserve">
     <value>Remove stage</value>
   </data>
-  <data name="TransformRulesImport" xml:space="preserve">
-    <value>Import rules</value>
-  </data>
-  <data name="TransformRulesExport" xml:space="preserve">
-    <value>Export rules</value>
-  </data>
-  <data name="TransformRulesImported" xml:space="preserve">
-    <value>Imported {0} rules from {1}; run the dry run again.</value>
-  </data>
-  <data name="TransformRulesNotImported" xml:space="preserve">
-    <value>The rules were not imported: {0}</value>
-  </data>
-  <data name="TransformRulesExported" xml:space="preserve">
-    <value>Exported {0} rules to {1}.</value>
-  </data>
-  <data name="TransformRulesNotExported" xml:space="preserve">
-    <value>The rules were not exported: {0}</value>
-  </data>
-  <data name="TransformDryRunSelectedRule" xml:space="preserve">
-    <value>Dry run selected rule</value>
-  </data>
-  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
-    <value>Only “{0}” ran; Apply writes its accepted changes alone.</value>
-  </data>
-  <data name="TransformDryRunNote" xml:space="preserve">
-    <value>{0} {1}</value>
-  </data>
-  <data name="CssRulesInlineStylesRefused" xml:space="preserve">
-    <value>The active validation profile does not permit inline styles, so Apply will be refused; allow them in the validation profile first.</value>
-    </data>
-  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
-    <value>JPEG quality of resampled images</value>
-  </data>
   <data name="PrintPreflightSaveDiagnostics" xml:space="preserve">
     <value>Save diagnostics…</value>
   </data>
@@ -9862,9 +9258,6 @@ Suggestion: {4}</value>
   </data>
   <data name="AutomationKindMove" xml:space="preserve">
     <value>Move</value>
-  </data>
-  <data name="MoveLocations" xml:space="preserve">
-    <value>Lines the move takes from and inserts at</value>
   </data>
   <data name="AutomationStageScope" xml:space="preserve">
     <value>Documents the chosen stage runs on (none chosen: every content document)</value>
@@ -9964,5 +9357,8 @@ Suggestion: {4}</value>
   </data>
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Zotero web API connection</value>
+  </data>
+  <data name="PrintSettingPdfImageQuality" xml:space="preserve">
+    <value>JPEG quality of resampled images</value>
   </data>
 </root>

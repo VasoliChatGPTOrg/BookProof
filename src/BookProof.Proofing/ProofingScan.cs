@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Proofing;
 
 /// <summary>Live checks and recounts apply the same exclusions as a full run, only while the excluded text still matches.</summary>

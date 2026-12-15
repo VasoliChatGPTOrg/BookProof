@@ -15,14 +15,14 @@ internal sealed partial class GuiSuite
             var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Symbols</title></head><body><p>Before after</p></body></html>" );
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "after", 0 );
             var command = studio.ExecuteAsync( "insert-symbol" );
-            WaitForUi( () => studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Any() || command.IsCompleted );
-            var dialog = studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Single();
+            WaitForUi( () => ViewWindows<UnicodeInsertionDialog>( studio ).Any() || command.IsCompleted );
+            var dialog = ViewWindows<UnicodeInsertionDialog>( studio ).Single();
             var fields = dialog.GetVisualDescendants().OfType<TextBox>().ToArray();
             fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeSearch ).Text = FormattingText.UnicodeOmega;
             var input = fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeCodePoint );
             Dispatcher.UIThread.RunJobs();
             Check( dialog.GetVisualDescendants().OfType<ComboBox>().Single().Items.OfType<ViewChoice<string>>().Single().Value == "Ω" );
-            var insert = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) );
+            var insert = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Insert ) );
             input.Text = "U+D800";
             Dispatcher.UIThread.RunJobs();
             Check( !insert.IsEnabled && UnicodeInsertionDialog.CodePoint( "U+110000" ) is null );
@@ -103,7 +103,8 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenStudio( "edit" );
             var source = TypographyBook().GetDocumentSource( "book.xhtml" );
-            var dialog = Track( new TypographyDialog( new( source, 0, 0, "sr-Latn", new() ) ) );
+            TypographyDialog view = new( new( source, 0, 0, "sr-Latn", new() ) );
+            var dialog = Track( new DialogViewWindow( view ) );
             var editing = dialog.ShowDialog<TypographyPreview?>( studio );
             Dispatcher.UIThread.RunJobs();
             var apply = Find<Button>( dialog, "TypographyApply" );
@@ -116,12 +117,12 @@ internal sealed partial class GuiSuite
             Check( Find<TextBox>( dialog, "TypographySubstitutions" ).Height == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.RulesHeight" )! );
             smart.IsChecked = true;
             preview.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( dialog.PreviewTask );
+            Pump( view.PreviewTask );
             Check( apply.IsEnabled && Find<ListBox>( dialog, "TypographyChanges" ).ItemCount == 2 );
             language.Text = "en";
             Check( !apply.IsEnabled && Find<ListBox>( dialog, "TypographyChanges" ).ItemCount == 0 );
             preview.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( dialog.PreviewTask );
+            Pump( view.PreviewTask );
             Check( apply.IsEnabled );
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );

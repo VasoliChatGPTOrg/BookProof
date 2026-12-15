@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -30,17 +32,17 @@ internal sealed partial class GuiSuite
             EnterRuleField( dialog, "HtmlRuleSelector", "p", "", "A complete selector rule was named as one that cannot run" );
 
             RunTransformDryRun( dialog );
-            Check( DryRunLists( dialog, 3, UiText.Format( UiText.HtmlRulesDryRunSummary, 3, 3, 2, 0 ) )
-                && ChangeRows( dialog )[ 1 ] == UiText.Format( UiText.HtmlChangeAccepted, 2, "Citati", "book.xhtml", "p", "<p>", "<blockquote>" ),
+            Check( DryRunLists( dialog, 3, UiText.Format( AutomationText.HtmlRulesDryRunSummary, 3, 3, 2, 0 ) )
+                && ChangeRows( dialog )[ 1 ] == UiText.Format( AutomationText.HtmlChangeAccepted, 2, "Citati", "book.xhtml", "p", "<p>", "<blockquote>" ),
                 "The dry run did not list every element change: " + string.Join( " | ", ChangeRows( dialog ) ) );
             Check( Compares( dialog, "<p id='a'>", "<blockquote id='a'>",
-                UiText.Format( UiText.TransformCompareChange, 1, "Citati", "book.xhtml", UiText.TransformChangeStateAccepted ) ),
+                UiText.Format( AutomationText.TransformCompareChange, 1, "Citati", "book.xhtml", AutomationText.TransformChangeStateAccepted ) ),
                 "The first change was not compared at its start tag: " + Find<TextBlock>( dialog, "TransformCompareNote" ).Text );
             RejectSecondChange( studio, dialog, 2, 3, "<p>", revision, history );
 
             var renamedFirst = first.Replace( "<p id='a'>", "<blockquote id='a'>", StringComparison.Ordinal ).Replace( "крај.</p>", "крај.</blockquote>", StringComparison.Ordinal );
             var renamedSecond = second.Replace( "<p>", "<blockquote>", StringComparison.Ordinal ).Replace( "</p>", "</blockquote>", StringComparison.Ordinal );
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == renamedFirst && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == renamedSecond,
                 "Apply did not write exactly the accepted element changes: " + studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
             Check( studio.HtmlTransformRules.Rules.Length == 1 && studio.Session.HistoryCount == history + 1 && Preserved( studio.Session.Project.Before!, original )
@@ -49,7 +51,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             Check( Preserved( studio.Session.Project.After!, revision ), "One Undo did not restore the documents" );
 
-            ( dialog, command ) = OpenTextDialog<HtmlRulesDialog>( studio, "print-html-rules" );
+            ( dialog, command ) = OpenViewDialog<HtmlRulesDialog>( studio, "print-html-rules" );
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Citati" ] ) && Find<TextBox>( dialog, "HtmlRuleOperation" ).Text == "rename to blockquote", "The editor did not start from the kept rules" );
             Find<TextBox>( dialog, "HtmlRuleSelector" ).Text = "h1";
             InvokeTextDialogButton( dialog, ControlsText.Cancel, command );

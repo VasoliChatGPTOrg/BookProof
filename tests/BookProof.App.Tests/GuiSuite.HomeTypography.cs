@@ -28,7 +28,7 @@ internal sealed partial class GuiSuite
     {
         var ( dialog, choices, operation ) = OpenTextChoices( studio, command );
         choices.SelectedIndex = index;
-        InvokeTextDialogButton( dialog, UiText.Insert, operation );
+        InvokeTextDialogButton( dialog, ControlsText.Insert, operation );
     }
 
     /// <summary>Whether the only paragraph reads <paramref name="text"/> and its one child element holds <paramref name="inner"/>.</summary>
@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
                 "The dash choices do not name the nine code points: " + string.Join( " | ", captions ) );
             Check( captions[ ^ 1 ].Contains( FormattingText.InvisibleCharacter, StringComparison.Ordinal ), "The soft hyphen is not labelled as invisible" );
             choices.SelectedIndex = 6;
-            InvokeTextDialogButton( dialog, UiText.Insert, command );
+            InvokeTextDialogButton( dialog, ControlsText.Insert, command );
             Check( ReplacedInsideElement( code.Text, "Say ― now", "―" ), "The horizontal bar did not replace the selection inside its markup: " + code.Text );
             UndoRestores( studio, () => code.Text == source, "Undo did not restore the source exactly" );
             studio.CloseTestSession();
@@ -72,7 +72,7 @@ internal sealed partial class GuiSuite
             var ( dialog, choices, command ) = OpenTextChoices( studio, "quote-pairs" );
             Check( choices.Items.Count == SourceQuotes.Pairs.Length && SourceQuotes.Pairs.Length == 9, "The picker does not offer the nine pairs" );
             choices.SelectedIndex = 2;
-            InvokeTextDialogButton( dialog, UiText.Insert, command );
+            InvokeTextDialogButton( dialog, ControlsText.Insert, command );
             Check( code.Text.Contains( "<em>„hello“</em>", StringComparison.Ordinal ), "The low-high pair did not wrap the selected text inside its element: " + studio.GlobalStatus.Text + " / " + code.Text );
             UndoRestores( studio, () => code.Text == source, "Undo did not restore the wrapped source exactly" );
 

@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from AutomationText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AutomationKindCss" xml:space="preserve">
+    <value>CSS</value>
+  </data>
+  <data name="AutomationKindHtml" xml:space="preserve">
+    <value>HTML</value>
+  </data>
+  <data name="AutomationKindText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="AutomationLineAdded" xml:space="preserve">
+    <value>+ {0}  {1}</value>
+  </data>
+  <data name="AutomationLineRemoved" xml:space="preserve">
+    <value>− {0}  {1}</value>
+  </data>
+  <data name="AutomationLinesNotShown" xml:space="preserve">
+    <value>Још {0} промењених редова није приказано.</value>
+  </data>
+  <data name="AutomationStageKeepRules" xml:space="preserve">
+    <value>Користи у фази</value>
+  </data>
+  <data name="CssChangeAccepted" xml:space="preserve">
+    <value>Прихваћено · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssChangeRejected" xml:space="preserve">
+    <value>Одбијено · {0}. {1} · {2} · {3} · {4}: {5} → {6}</value>
+  </data>
+  <data name="CssCompareChange" xml:space="preserve">
+    <value>Измена {0} правила „{1}“ у {2} је {3}. Важећа вредност {4} пре: {5}; после: {6}.</value>
+  </data>
+  <data name="CssCompareOverridden" xml:space="preserve">
+    <value>Измена {0} правила „{1}“ у {2} је {3}. Важећа вредност {4} пре: {5}; после: {6}. Декларација из датотеке стилова означена као важна надјачава нову декларацију.</value>
+  </data>
+  <data name="CssEffectiveValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="CssRuleOperations" xml:space="preserve">
+    <value>Операције над стилом</value>
+  </data>
+  <data name="CssRuleOperationsExample" xml:space="preserve">
+    <value>font-weight: bold; remove margin; rename margin-left to margin-inline-start; replace color: red with green</value>
+  </data>
+  <data name="CssRuleSelector" xml:space="preserve">
+    <value>Селектор</value>
+  </data>
+  <data name="CssRulesDryRunSummary" xml:space="preserve">
+    <value>Предложених измена: {0}. Изабраних елемената: {1}. Измењених докумената: {2}. Измена које датотека стилова надјачава: {3}.</value>
+  </data>
+  <data name="CssRulesHelp" xml:space="preserve">
+    <value>Правила се примењују редом којим су наведена. Свако правило мења атрибут style елемената које његов селектор изабере у садржајним документима ревизије; ниједан стил се не мења у датотеци стилова и ништа се не учитава нити извршава. Пробно покретање ништа не мења; „Примени“ уписује прихваћене измене као један корак који „Опозови“ поништава. Оригинал се никада не мења.</value>
+  </data>
+  <data name="CssRulesInlineStylesRefused" xml:space="preserve">
+    <value>Активни валидациони профил не дозвољава inline стилове, па ће команда „Примени“ бити одбијена; прво их дозволите у валидационом профилу.</value>
+  </data>
+  <data name="CssSourceStyleAttribute" xml:space="preserve">
+    <value>атрибут style</value>
+  </data>
+  <data name="CssValueNone" xml:space="preserve">
+    <value>није декларисано</value>
+  </data>
+  <data name="HtmlChangeAccepted" xml:space="preserve">
+    <value>Прихваћено · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlChangeBlocked" xml:space="preserve">
+    <value>Не може да се прихвати · {0}. {1} · {2} · {3}: веза у {5} показује на „{4}“</value>
+  </data>
+  <data name="HtmlChangeRejected" xml:space="preserve">
+    <value>Одбијено · {0}. {1} · {2} · {3}: {4} → {5}</value>
+  </data>
+  <data name="HtmlRuleOperation" xml:space="preserve">
+    <value>Операција</value>
+  </data>
+  <data name="HtmlRuleOperationExample" xml:space="preserve">
+    <value>h2 · wrap in div · unwrap · remove · set class=note · unset class</value>
+  </data>
+  <data name="HtmlRuleSelector" xml:space="preserve">
+    <value>Селектор или XPath</value>
+  </data>
+  <data name="HtmlRulesDryRunSummary" xml:space="preserve">
+    <value>Предложених измена: {0}. Изабраних елемената: {1}. Измењених докумената: {2}. Измена које би прекинуле везу: {3}.</value>
+  </data>
+  <data name="HtmlRulesHelp" xml:space="preserve">
+    <value>Правила се примењују редом којим су наведена. Свако правило бира елементе у телу садржајних докумената ревизије, CSS селектором или XPath изразом који почиње косом цртом (називи елемената носе префикс h:), и преименује их, обмотава, размотава или уклања, или мења један атрибут. Селектори читају документе онакве какви су пре примене иједног правила. Скрипте, обрађивачи догађаја, уграђени садржај и удаљене референце се одбијају, а измена која би прекинула везу не може да се прихвати. Пробно покретање ништа не мења; „Примени“ уписује прихваћене измене као један корак који „Опозови“ поништава. Оригинал се никада не мења.</value>
+  </data>
+  <data name="HtmlTagsRemoved" xml:space="preserve">
+    <value>(уклоњено)</value>
+  </data>
+  <data name="MoveDestinationSelector" xml:space="preserve">
+    <value>Одредиште</value>
+  </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Премести елементе</value>
+  </data>
+  <data name="MoveElementsHelp" xml:space="preserve">
+    <value>Премешта елементе које бира изворни селектор испред, иза или унутар једног елемента који бира одредишни селектор у истом документу. Прихвата се CSS селектор или XPath израз који почиње са / или (. Пробни пролаз ништа не мења; ID-ови се премештају са елементима, па везе и даље воде на њих.</value>
+  </data>
+  <data name="MoveFindingRefused" xml:space="preserve">
+    <value>{0}: {1} не може да се премести: {2}</value>
+  </data>
+  <data name="MoveFindingRow" xml:space="preserve">
+    <value>{0}: {1} → {2}; ID-ови који се премештају: {3}</value>
+  </data>
+  <data name="MoveLocations" xml:space="preserve">
+    <value>Редови из којих премештање узима и у које умеће</value>
+  </data>
+  <data name="MoveNoIds" xml:space="preserve">
+    <value>ниједан</value>
+  </data>
+  <data name="MoveNotPreviewed" xml:space="preserve">
+    <value>Покрените Преглед да видите шта би било премештено.</value>
+  </data>
+  <data name="MoveNothingChosen" xml:space="preserve">
+    <value>Елементи који се премештају не бирају ништа у књизи.</value>
+  </data>
+  <data name="MovePosition" xml:space="preserve">
+    <value>Положај</value>
+  </data>
+  <data name="MovePositionAfter" xml:space="preserve">
+    <value>Иза одредишта</value>
+  </data>
+  <data name="MovePositionBefore" xml:space="preserve">
+    <value>Испред одредишта</value>
+  </data>
+  <data name="MovePositionFirstChild" xml:space="preserve">
+    <value>На почетак одредишта</value>
+  </data>
+  <data name="MovePositionLastChild" xml:space="preserve">
+    <value>На крај одредишта</value>
+  </data>
+  <data name="MovePreview" xml:space="preserve">
+    <value>Планирана премештања</value>
+  </data>
+  <data name="MovePreviewRun" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="MoveReady" xml:space="preserve">
+    <value>Елемената за премештање: {0}, у докумената: {1}.</value>
+  </data>
+  <data name="MoveRefusalAmbiguous" xml:space="preserve">
+    <value>одредиште бира више од једног елемента</value>
+  </data>
+  <data name="MoveRefusalCycle" xml:space="preserve">
+    <value>одредиште је унутар елемента који се премешта</value>
+  </data>
+  <data name="MoveRefusalNoDestination" xml:space="preserve">
+    <value>одредиште није у овом документу</value>
+  </data>
+  <data name="MoveRefusalStructure" xml:space="preserve">
+    <value>одредиште не прихвата ове елементе на том месту</value>
+  </data>
+  <data name="MoveRefused" xml:space="preserve">
+    <value>Неки документ одбија премештање; ништа не може да се упише.</value>
+  </data>
+  <data name="MoveSourceSelector" xml:space="preserve">
+    <value>Елементи који се премештају</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>Правила трансформације CSS-а</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>Правила трансформације HTML-а</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Правила трансформације текста</value>
+  </data>
+  <data name="TransformAccept" xml:space="preserve">
+    <value>Прихвати</value>
+  </data>
+  <data name="TransformAcceptAll" xml:space="preserve">
+    <value>Прихвати све</value>
+  </data>
+  <data name="TransformAcceptedCount" xml:space="preserve">
+    <value>Прихваћено: {0} од {1}.</value>
+  </data>
+  <data name="TransformApply" xml:space="preserve">
+    <value>Примени прихваћене измене</value>
+  </data>
+  <data name="TransformChangeAccepted" xml:space="preserve">
+    <value>Прихваћено · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeRejected" xml:space="preserve">
+    <value>Одбијено · {0}. {1} · {2}: „{3}“ → „{4}“</value>
+  </data>
+  <data name="TransformChangeStateAccepted" xml:space="preserve">
+    <value>прихваћена</value>
+  </data>
+  <data name="TransformChangeStateRejected" xml:space="preserve">
+    <value>одбијена</value>
+  </data>
+  <data name="TransformChanges" xml:space="preserve">
+    <value>Предложене измене</value>
+  </data>
+  <data name="TransformCompareAfter" xml:space="preserve">
+    <value>Извор са прихваћеним изменама</value>
+  </data>
+  <data name="TransformCompareBefore" xml:space="preserve">
+    <value>Извор пре</value>
+  </data>
+  <data name="TransformCompareChange" xml:space="preserve">
+    <value>Измена {0} правила „{1}“ у {2} је {3}.</value>
+  </data>
+  <data name="TransformCompareDerived" xml:space="preserve">
+    <value>Измена {0} правила „{1}“ у {2} је {3}. Она чита текст који уписују измене {4}, па се прихвата само заједно с њима и приказује се на месту њиховог изворног текста.</value>
+  </data>
+  <data name="TransformCompareNone" xml:space="preserve">
+    <value>Изаберите измену да бисте упоредили њен извор пре и после.</value>
+  </data>
+  <data name="TransformCompareSource" xml:space="preserve">
+    <value>Извор како је написан</value>
+  </data>
+  <data name="TransformDryRun" xml:space="preserve">
+    <value>Пробно покрени</value>
+  </data>
+  <data name="TransformDryRunNote" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TransformDryRunRefused" xml:space="preserve">
+    <value>Пробно покретање је одбијено: {0}</value>
+  </data>
+  <data name="TransformDryRunRequired" xml:space="preserve">
+    <value>Пробно покрените правила да бисте видели измене које би направила. Ништа се не мења док их не примените.</value>
+  </data>
+  <data name="TransformDryRunRunning" xml:space="preserve">
+    <value>Правила се примењују на копије ревизије…</value>
+  </data>
+  <data name="TransformDryRunSelectedOnly" xml:space="preserve">
+    <value>Покренуто је само „{0}“; „Примени“ уписује само његове прихваћене промене.</value>
+  </data>
+  <data name="TransformDryRunSelectedRule" xml:space="preserve">
+    <value>Пробно покрени изабрано правило</value>
+  </data>
+  <data name="TransformDryRunStale" xml:space="preserve">
+    <value>Правила су се променила после пробног покретања. Покрените га поново да бисте видели измене ових правила.</value>
+  </data>
+  <data name="TransformDryRunSummary" xml:space="preserve">
+    <value>Предложених измена: {0}. Поклапања: {1}. Измењених докумената: {2}. Прескочених празних поклапања: {3}.</value>
+  </data>
+  <data name="TransformLineBreakMarker" xml:space="preserve">
+    <value>↵</value>
+  </data>
+  <data name="TransformReject" xml:space="preserve">
+    <value>Одбиј</value>
+  </data>
+  <data name="TransformRejectAll" xml:space="preserve">
+    <value>Одбиј све</value>
+  </data>
+  <data name="TransformRuleAdd" xml:space="preserve">
+    <value>Додај правило</value>
+  </data>
+  <data name="TransformRuleDefaultName" xml:space="preserve">
+    <value>Правило {0}</value>
+  </data>
+  <data name="TransformRuleDocuments" xml:space="preserve">
+    <value>Документи које правило чита</value>
+  </data>
+  <data name="TransformRuleEnabled" xml:space="preserve">
+    <value>Правило је укључено</value>
+  </data>
+  <data name="TransformRuleKind" xml:space="preserve">
+    <value>Поклапање</value>
+  </data>
+  <data name="TransformRuleList" xml:space="preserve">
+    <value>Правила</value>
+  </data>
+  <data name="TransformRuleLiteral" xml:space="preserve">
+    <value>Дослован текст</value>
+  </data>
+  <data name="TransformRuleMatchCase" xml:space="preserve">
+    <value>Разликуј мала и велика слова</value>
+  </data>
+  <data name="TransformRuleMoveDown" xml:space="preserve">
+    <value>Помери доле</value>
+  </data>
+  <data name="TransformRuleMoveUp" xml:space="preserve">
+    <value>Помери горе</value>
+  </data>
+  <data name="TransformRuleName" xml:space="preserve">
+    <value>Назив</value>
+  </data>
+  <data name="TransformRuleNone" xml:space="preserve">
+    <value>Још нема правила. Додајте правило да бисте почели.</value>
+  </data>
+  <data name="TransformRulePattern" xml:space="preserve">
+    <value>Пронађи</value>
+  </data>
+  <data name="TransformRuleRegex" xml:space="preserve">
+    <value>Регуларни израз</value>
+  </data>
+  <data name="TransformRuleRemove" xml:space="preserve">
+    <value>Уклони правило</value>
+  </data>
+  <data name="TransformRuleReplacement" xml:space="preserve">
+    <value>Замени са</value>
+  </data>
+  <data name="TransformRuleRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="TransformRuleRowFound" xml:space="preserve">
+    <value>{0} · измена: {1}, поклапања: {2}</value>
+  </data>
+  <data name="TransformRuleRowOff" xml:space="preserve">
+    <value>{0} (искључено)</value>
+  </data>
+  <data name="TransformRuleRowProblem" xml:space="preserve">
+    <value>{0} (не може да се покрене)</value>
+  </data>
+  <data name="TransformRuleScope" xml:space="preserve">
+    <value>Опсег</value>
+  </data>
+  <data name="TransformRuleScopeAll" xml:space="preserve">
+    <value>Сви садржајни документи</value>
+  </data>
+  <data name="TransformRuleScopeListed" xml:space="preserve">
+    <value>Изабрани документи</value>
+  </data>
+  <data name="TransformRuleWholeWord" xml:space="preserve">
+    <value>Само целе речи</value>
+  </data>
+  <data name="TransformRulesExport" xml:space="preserve">
+    <value>Извези правила</value>
+  </data>
+  <data name="TransformRulesExported" xml:space="preserve">
+    <value>Извезено правила: {0} у {1}.</value>
+  </data>
+  <data name="TransformRulesHelp" xml:space="preserve">
+    <value>Правила се примењују редом којим су наведена на текст садржајних докумената ревизије, никада на њихове ознаке. Пробно покретање ништа не мења; „Примени“ уписује прихваћене измене као један корак који „Опозови“ поништава. Оригинал се никада не мења.</value>
+  </data>
+  <data name="TransformRulesImport" xml:space="preserve">
+    <value>Увези правила</value>
+  </data>
+  <data name="TransformRulesImported" xml:space="preserve">
+    <value>Увезено правила: {0} из {1}; поново пробно покрените.</value>
+  </data>
+  <data name="TransformRulesNotExported" xml:space="preserve">
+    <value>Правила нису извезена: {0}</value>
+  </data>
+  <data name="TransformRulesNotImported" xml:space="preserve">
+    <value>Правила нису увезена: {0}</value>
+  </data>
+  <data name="TransformTabMarker" xml:space="preserve">
+    <value>⇥</value>
+  </data>
+</root>

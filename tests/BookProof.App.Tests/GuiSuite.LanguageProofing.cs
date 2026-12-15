@@ -1,4 +1,4 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -12,7 +12,7 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proof</title></head><body><p>They <em>is</em> here.</p><p lang='fr'>They is here.</p><pre>They is here.</pre></body></html>";
             var studio = OpenRevisionSource( source );
             CheckLanguageFinding( studio, source, ProofingDiagnosticKind.Grammar, "en", "is", "are",
-                UiText.Format( UiText.GrammarProofingUnavailable, "fr" ) );
+                UiText.Format( ProofingText.GrammarProofingUnavailable, "fr" ) );
         } );
 
         // Issue #285 (installed spelling dictionaries, a7368d47): spelling follows the range language and reports a language
@@ -27,7 +27,7 @@ internal sealed partial class GuiSuite
             {
                 studio.State.ProjectDictionary.Add( ProofingTerm.Create( "en-GB", "BookProof" ) );
                 CheckLanguageFinding( studio, source, ProofingDiagnosticKind.Spelling, "en-GB", "teh", "the",
-                    UiText.Format( UiText.SpellingProofingUnavailable, "fr", folder ) );
+                    UiText.Format( ProofingText.SpellingProofingUnavailable, "fr", folder ) );
             } );
         } );
         Test( "A misspelling offers its dictionary's suggestions and the proofing panel applies the one chosen, in each occurrence's casing",
@@ -63,16 +63,16 @@ internal sealed partial class GuiSuite
             suggestions.SelectedIndex = 1;
             Check( ( Find<TextBlock>( studio, "StudioProofingIssueDetail" ).Text ?? "" ).EndsWith( "Ten", StringComparison.Ordinal ), "The detail did not name the chosen suggestion" );
             var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
-            InvokeTextDialogButton( confirmation, UiText.Apply, apply );
+            InvokeTextDialogButton( confirmation, ControlsText.Apply, apply );
             ExpectBook( source.Replace( "Teh end", "Ten end", StringComparison.Ordinal ), "Replace did not apply the chosen suggestion" );
             Execute( studio, "undo" );
 
             ReadProofingCandidates( studio, "proof-spelling" );
             Execute( studio, "proof-issue-next" );
             suggestions.SelectedIndex = 2;
-            var ( selection, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
+            var ( selection, applying ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
             Check( Find<ListBox>( selection, "ProofingReplacementChoices" ).ItemCount == 2, "Replace all did not offer both occurrences of the word" );
-            InvokeTextDialogButton( selection, UiText.Apply, applying );
+            InvokeTextDialogButton( selection, ControlsText.Apply, applying );
             ExpectBook( source.Replace( "Teh end and teh", "The end and the", StringComparison.Ordinal ), "Replace all did not apply the chosen suggestion in each occurrence's casing" );
             Execute( studio, "undo" );
             ExpectBook( source, "Undo did not restore the book" );
@@ -112,7 +112,7 @@ internal sealed partial class GuiSuite
         {
             DefaultScope = ProofingScopeKind.Section
         };
-        var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-" + commandName );
+        var ( dialog, command ) = OpenViewDialog<ProofingResultsDialog>( studio, "proof-" + commandName );
         var findings = ReadProofingCandidates( dialog );
         Check( findings.Length == 1,
             string.Join( Environment.NewLine, findings.Select( item => $"{item.Path} [{item.Language}]: {item.MatchText}" ) ) );
@@ -131,7 +131,7 @@ internal sealed partial class GuiSuite
         var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( code.SelectedText == original && code.Text == source );
         var ( confirmation, apply ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
-        InvokeTextDialogButton( confirmation, UiText.Apply, apply );
+        InvokeTextDialogButton( confirmation, ControlsText.Apply, apply );
         var corrected = source.Remove( finding.Range.Offset, finding.Range.Length ).Insert( finding.Range.Offset, replacement );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
         Execute( studio, "undo" );

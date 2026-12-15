@@ -8,6 +8,6 @@ internal sealed class CaptionDialog : StudioDialog
         Classes.Add( StudioClasses.RibbonNotice );
         SizeToContent = SizeToContent.WidthAndHeight;
         var text = TextField( "CaptionText", target.Text, UiText.TableCaption );
-        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( UiText.Apply, () => text.Text ?? "" ), text );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( ControlsText.Apply, () => text.Text ?? "" ), text );
     }
 }

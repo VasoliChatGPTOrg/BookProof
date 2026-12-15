@@ -393,7 +393,9 @@ class ModuleBuildTests(unittest.TestCase):
     def test_automation_session_is_independent_of_its_workspace_and_editor(self):
         # #648 and #667. Both hosts use the same participant. Plan lifecycle edits must not
         # rebuild the layout, Print or the document engine, even when the workspace is omitted.
-        self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation')
+        # #649 with the owner direction of 2026-12-15 under #644: Automation owns its dialogs and their text, so it
+        # consumes the accessor generator and the shared UI package as well.
+        self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True)
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
@@ -409,7 +411,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
-        self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing')
+        # #649 with the owner direction of 2026-12-15 under #644: Proofing owns its dialogs and their text, so it
+        # consumes the accessor generator and the shared UI package as well.
+        self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True)
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
@@ -524,8 +528,11 @@ class ModuleBuildTests(unittest.TestCase):
             # #667. Shared satellite coverage belongs to the test hosts of the packages that own a catalog.
             # #649 and #677 add Formatting to the three, and the shared UI package with its own catalog (ControlsText);
             # no other package is rebuilt.
+            # #649 with the owner direction of 2026-12-15 under #644: Automation and Proofing own their dialogs, so
+            # they consume the shared UI package, whose version covers these fixtures; the list stays exact.
             'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs':
-                references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting', 'BookProof.Module.UI'},
+                references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting', 'BookProof.Module.UI',
+                              'BookProof.Module.Automation', 'BookProof.Module.Proofing'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,

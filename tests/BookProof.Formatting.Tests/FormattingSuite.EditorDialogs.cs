@@ -37,7 +37,7 @@ internal sealed partial class FormattingSuite
 
             // The usage line names the number of elements a saved definition changes.
             var usage = Named<TextBlock>( dialog, "StyleUsage" );
-            Check( usage.IsVisible && usage.Text == FormattingText.Format( FormattingText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
+            Check( usage.IsVisible && usage.Text == ControlsText.Format( FormattingText.StyleUsedByElements, 3 ), "The editor does not say how many elements use the style" );
 
             // The font list is the book's declared, the generic and the installed families; a choice writes valid CSS.
             var fonts = Named<ListBox>( dialog, "StyleFontChoices" );
@@ -153,7 +153,7 @@ internal sealed partial class FormattingSuite
             Check( Field( CssProperties.FontSize ).Text == heading.Properties[ CssProperties.FontSize ], "The heading role does not show its own size" );
             Field( CssProperties.FontSize ).Text = "2.4em";
             Select( quote.ToString() );
-            Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == FormattingText.Format( FormattingText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
+            Check( Field( CssProperties.FontSize ).Text == "" && Field( CssProperties.FontSize ).PlaceholderText == ControlsText.Format( FormattingText.DesignInheritedValue, Style( initial, BookStyles.BodyId ).Properties[ CssProperties.FontSize ] ),
                 "A property the quotation leaves to the body does not show the body's value as its hint" );
             Field( CssProperties.Color ).Text = "#8b0000";
             Select( heading.ToString() );

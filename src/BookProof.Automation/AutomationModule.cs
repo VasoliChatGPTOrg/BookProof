@@ -1,13 +1,18 @@
+using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
+using Vipl.BookProof.Automation.Themes;
 
 namespace Vipl.BookProof.Automation;
 
 /// <summary>The same plan lifecycle applies to every workspace displaying this document.</summary>
-public sealed class AutomationModule : IBookProofModule
+public sealed class AutomationModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "automation" ) );
+
+    public ResourceManager Texts => AutomationText.Resources;
+
+    public Styles CreateStyles() => new AutomationLayout();
 
     public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, AutomationSession>();
 }

@@ -1,4 +1,3 @@
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 

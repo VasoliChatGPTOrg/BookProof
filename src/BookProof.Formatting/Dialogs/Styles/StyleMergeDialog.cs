@@ -46,7 +46,7 @@ public sealed class StyleMergeDialog : StyleCatalogDialog
             try
             {
                 var result = preview( keep.Id, ids );
-                status.Text = PreviewStatus( result.DraftConflicts, FormattingText.Format( FormattingText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
+                status.Text = PreviewStatus( result.DraftConflicts, ControlsText.Format( FormattingText.StyleMergeSummary, result.Replaced, result.Removed.Length ) );
                 if ( result.DraftConflicts.IsEmpty && ( result.Replaced > 0 || !result.Removed.IsEmpty ) )
                 {
                     _choice = new( keep.Id, [ .. ids ] );

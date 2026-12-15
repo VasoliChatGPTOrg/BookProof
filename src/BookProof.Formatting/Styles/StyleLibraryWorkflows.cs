@@ -16,7 +16,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
         var template = BookStyles.Catalog( target.Book ).FirstOrDefault( style => style.Id == id )
             ?? ( command == StyleCommands.New ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists ) );
         var create = command != StyleCommands.Modify;
-        var name = command == StyleCommands.Duplicate ? FormattingText.Format( FormattingText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : FormattingText.NewStyle;
+        var name = command == StyleCommands.Duplicate ? ControlsText.Format( FormattingText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : FormattingText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
         // A new style has no uses yet; an existing one says how many elements its definition changes.
         int? uses = create ? null : StyleUsage.Locate( target.Book, [ template ], path => host.LiveRevisionSource( target.Book, path ) ).Sum( entry => entry.Uses.Length );
@@ -26,7 +26,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
 
         await host.Session.ModifyStyleAsync( selected, work.Token );
         host.SelectedStyleId = selected.Id;
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.SavedStyleReusableCSS, BookStyles.DisplayName( selected ), selected.Selector ) );
     } );
 
     public Task DeleteAsync( string id ) => host.RunAsync( async work =>
@@ -51,7 +51,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             return;
 
         await host.Session.RenameStyleAsync( id, name, work.Token );
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StyleRenamed, name.Trim(), style.Selector ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.StyleRenamed, name.Trim(), style.Selector ) );
     } );
 
     /// <summary>
@@ -68,7 +68,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
 
         var preview = host.Session.PreviewStyleReplacement( choice.SourceId, choice.TargetId, choice.Path );
         await host.Session.ReplaceStyleAsync( preview, work.Token );
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.StyleReplaced, preview.Replaced, BookStyles.DisplayName( preview.Source ), BookStyles.DisplayName( preview.Target ) ) );
     } );
 
     /// <summary>
@@ -89,7 +89,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             host.SelectedStyleId = choice.SurvivorId;
         }
 
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.StylesMerged, choice.MergedIds.Length, BookStyles.DisplayName( preview.Survivor ), preview.Replaced ) );
     } );
 
     /// <summary>
@@ -113,7 +113,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
         }
 
         NamedStyle[] styles = [ .. catalog.Where( style => chosen.Contains( style.Id ) ) ];
-        await host.WriteLibraryAsync( styles, path, FormattingText.Format( FormattingText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) ) );
+        await host.WriteLibraryAsync( styles, path, ControlsText.Format( FormattingText.StyleLibraryExported, styles.Length, Path.GetFileName( path ) ) );
     }
 
     /// <summary>
@@ -133,7 +133,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             return;
 
         var saved = await host.Session.ImportStylesAsync( [ .. entries.Zip( chosen ) ], work.Token );
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.StylesImported, saved, Path.GetFileName( path ) ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.StylesImported, saved, Path.GetFileName( path ) ) );
     } );
 
     /// <summary>Removes the unused styles the user approves; uncertain references keep every style unless approved one by one.</summary>
@@ -157,7 +157,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
             host.SelectedStyleId = BookStyles.BodyId;
         }
 
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.UnusedStylesRemoved, removal.Ids.Length ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.UnusedStylesRemoved, removal.Ids.Length ) );
     } );
 
     public Task ThemesAsync() => host.RunAsync( async work =>

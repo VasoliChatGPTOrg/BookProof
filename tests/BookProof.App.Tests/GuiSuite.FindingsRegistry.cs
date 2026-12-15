@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
 using InputPointer = Avalonia.Input.Pointer;
 
@@ -310,8 +309,8 @@ internal sealed partial class GuiSuite
                 var scan = studio.ExecuteAsync( "proof-typography" );
                 Check( studio.Findings.RunState( session, FindingSource.Proofing ) == FindingsRunState.Running, "The manual proofing check did not start" );
                 var newer = studio.Findings.Begin( FindingSource.Proofing, FindingsInput.Of( session ) );
-                WaitForUi( () => scan.IsCompleted || studio.OwnedWindows.OfType<ProofingResultsDialog>().Any() );
-                var unexpected = studio.OwnedWindows.OfType<ProofingResultsDialog>().SingleOrDefault();
+                WaitForUi( () => scan.IsCompleted || ViewWindows<ProofingResultsDialog>( studio ).Any() );
+                var unexpected = ViewWindows<ProofingResultsDialog>( studio ).SingleOrDefault();
                 if ( unexpected is not null )
                 {
                     InvokeTextDialogButton( unexpected, ControlsText.Cancel, scan );

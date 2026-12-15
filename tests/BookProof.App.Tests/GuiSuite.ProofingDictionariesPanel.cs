@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,8 +8,8 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn'><head><title>Words</title></head><body><p>knjiga</p></body></html>";
         var studio = OpenRevisionWithProofingTerm( source, "sr-Cyrl", "слово" );
         PickProofingTerm( studio, "knjiga" );
-        var ( entry, add ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
-        InvokeTextDialogButton( entry, UiText.Apply, add );
+        var ( entry, add ) = OpenViewDialog<ProofingTermDialog>( studio, "add-personal-word" );
+        InvokeTextDialogButton( entry, ControlsText.Apply, add );
         Execute( studio, "panel-issues", "panel-dictionaries" );
         var dock = studio.ToolDock!;
         Check( dock.IsSelected( "issues" ) && dock.IsSelected( "dictionaries" ) );

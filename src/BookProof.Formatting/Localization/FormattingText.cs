@@ -13,7 +13,4 @@ public static partial class FormattingText
 
     private static string Get( [ CallerMemberName ] string key = "" ) =>
         Resources.GetString( key, CultureInfo.CurrentUICulture ) ?? throw new MissingManifestResourceException( key );
-
-    /// <summary>Fills a catalog template with names and counts in the current culture.</summary>
-    public static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
 }

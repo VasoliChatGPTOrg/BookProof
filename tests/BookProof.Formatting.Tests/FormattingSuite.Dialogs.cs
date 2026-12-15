@@ -32,7 +32,7 @@ internal sealed partial class FormattingSuite
             var closed = Results( view );
             var name = Named<TextBox>( view, "RenameStyleName" );
             var confirm = Named<Button>( view, "RenameStyleConfirm" );
-            Check( view.Title == FormattingText.Format( FormattingText.RenameNamedStyleAction, "Spare" ) && name.Text == "Spare" && !confirm.IsEnabled,
+            Check( view.Title == ControlsText.Format( FormattingText.RenameNamedStyleAction, "Spare" ) && name.Text == "Spare" && !confirm.IsEnabled,
                 "The prompt did not start from the current name or offered an unchanged rename" );
             name.Text = "  Other ";
             Dispatcher.UIThread.RunJobs();
@@ -94,7 +94,7 @@ internal sealed partial class FormattingSuite
             () =>
         {
             StyleUpdateDialog view = new( preview );
-            Check( view.Title == FormattingText.Format( FormattingText.UpdateStyleToMatchSelection, preview.Name ) && view.Candidate is null,
+            Check( view.Title == ControlsText.Format( FormattingText.UpdateStyleToMatchSelection, preview.Name ) && view.Candidate is null,
                 "The approval hid its target or preselected a property" );
             Named<CheckBox>( view, "ParagraphUse_font_family" ).IsChecked = true;
             Check( view.Candidate is { Count: 1 } chosen && chosen.ContainsKey( CssProperties.FontFamily ), "The approval did not isolate the checked delta" );
@@ -144,7 +144,7 @@ internal sealed partial class FormattingSuite
             var go = Named<Button>( view, "StyleUsageGoTo" );
             Check( styles is { ItemCount: 2, SelectedIndex: 1 } && uses is { ItemCount: 2, SelectedIndex: 0 } && go.IsEnabled,
                 "The dialog did not start at the requested style with its uses" );
-            Check( styles.SelectedItem?.ToString() == FormattingText.Format( FormattingText.StyleUsageRow, BookStyles.DisplayName( body ), 2 ), "A style row lost its use count" );
+            Check( styles.SelectedItem?.ToString() == ControlsText.Format( FormattingText.StyleUsageRow, BookStyles.DisplayName( body ), 2 ), "A style row lost its use count" );
             uses.SelectedIndex = 1;
             Click( go );
             Check( closed is [ StyleUse chosen ] && chosen == second, "Go to did not close with the chosen use" );

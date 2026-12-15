@@ -191,7 +191,7 @@ internal sealed partial class FormattingSuite
                     && DirectValue( after, "#two", CssProperties.FontFamily ) == CssFontFamilies.Monospace,
                     "The style did not take exactly the chosen properties" );
                 Check( host.StyleSelection!.Revision == session.Open( BookSide.Revision, "a.xhtml" ).Revision && host.Refreshes == 1
-                    && host.Reports.SequenceEqual( [ FormattingText.Format( FormattingText.NamedStyleUpdatedFromSelection, offered!.Name ) ] ),
+                    && host.Reports.SequenceEqual( [ ControlsText.Format( FormattingText.NamedStyleUpdatedFromSelection, offered!.Name ) ] ),
                     "The workspace was not shown the updated style: " + string.Join( " | ", host.Reports ) );
             } );
 
@@ -213,11 +213,11 @@ internal sealed partial class FormattingSuite
                 var after = session.Project.After!;
                 var created = BookStyles.Catalog( after ).Single( style => style.Name == "Accent" );
                 var body = BookStyles.Catalog( after ).Single( style => style.Id == BookStyles.BodyId );
-                Check( suggested == FormattingText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( body ) ), "The dialog was not offered a name derived from the paragraph's style: " + suggested );
+                Check( suggested == ControlsText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( body ) ), "The dialog was not offered a name derived from the paragraph's style: " + suggested );
                 Check( created.Properties[ CssProperties.Color ] == "#123456" && host.SelectedStyleId == created.Id && session.HistoryCount == history + 1,
                     "The new style was not created in one step and selected" );
                 Check( after.GetDocumentSource( "a.xhtml" ) == paragraph, "Creating the style changed the selected paragraphs" );
-                Check( host.Refreshes == 1 && host.Reports.SequenceEqual( [ FormattingText.Format( FormattingText.StyleCreatedFromSelection, "Accent", created.Selector ) ] ),
+                Check( host.Refreshes == 1 && host.Reports.SequenceEqual( [ ControlsText.Format( FormattingText.StyleCreatedFromSelection, "Accent", created.Selector ) ] ),
                     "The workspace was not shown the new style: " + string.Join( " | ", host.Reports ) );
             } );
     }

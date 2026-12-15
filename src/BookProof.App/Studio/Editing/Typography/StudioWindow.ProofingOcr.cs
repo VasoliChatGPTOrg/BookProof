@@ -1,4 +1,3 @@
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -16,7 +15,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
         var dialog = new OcrFindingsDialog( request.Label, findings );
-        if ( await dialog.ShowDialog<DocumentLocation?>( this ) is not { } target || !Current() )
+        if ( await DialogViewWindow.ShowAsync<DocumentLocation?>( this, dialog ) is not { } target || !Current() )
             return;
         if ( ContentUsesCode )
         {

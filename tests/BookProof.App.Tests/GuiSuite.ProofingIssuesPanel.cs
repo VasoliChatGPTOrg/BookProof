@@ -1,6 +1,6 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.App.Shell.Panels;
+using Vipl.BookProof.Proofing.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
 
         search.Text = UiText.SuggestionLabel;
         Check( list.ItemCount == 2, "The search did not match the displayed severity" );
-        search.Text = UiText.TypographyGroup;
+        search.Text = ProofingText.TypographyGroup;
         Check( list.ItemCount == 2, "The search did not match the displayed category" );
         search.Text = UiText.Format( UiText.ProofingFindingLocation, "book.xhtml", offset );
         Check( list.ItemCount == 1, "The search did not match the displayed location" );
@@ -147,7 +147,7 @@ internal sealed partial class GuiSuite
         var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( list.SelectedIndex == 1 && editor.SelectedText == "ﬃ", "Next did not skip the ignored finding: " + studio.GlobalStatus.Text );
         var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
-        InvokeTextDialogButton( dialog, UiText.Apply, command );
+        InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         var corrected = source.Replace( "ﬃ", "ffi", StringComparison.Ordinal );
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == corrected );
         Check( list.ItemCount == 2 && Row( 0 ).StartsWith( UiText.ProofingStatusIgnored, StringComparison.Ordinal )
@@ -220,7 +220,7 @@ internal sealed partial class GuiSuite
         var findings = ReadProofingCandidates( studio );
         Check( findings.Length == 2 && findings.All( finding => finding.Path == "book.xhtml" ), "Proofing did not check the revision alone" );
         Execute( studio, "panel-issues", "proof-issue-next" );
-        Check( Find<TextBlock>( studio, "StudioProofingIssueBasis" ).Text == UiText.Format( UiText.ProofingNoReferenceBasis, UiText.RibbonEntireBook ),
+        Check( Find<TextBlock>( studio, "StudioProofingIssueBasis" ).Text == UiText.Format( UiText.ProofingNoReferenceBasis, ControlsText.RibbonEntireBook ),
             "The panel did not mark its findings as single-book proofing" );
 
         studio.State.ActiveSide = BookSide.Original;

@@ -1,5 +1,4 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -39,9 +38,9 @@ public sealed partial class StudioWindow
             return;
         var ( queue, finding, chosen ) = replacement;
         var suggestion = chosen.Suggestion!;
-        var message = UiText.Format( UiText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
+        var message = UiText.Format( ProofingText.ProofingReplaceConfirmation, finding.Path, finding.Range.Offset, suggestion.Before, suggestion.After );
         var dialog = new ConfirmationDialog( "StudioReplaceProofingSuggestion", StudioClasses.ConfirmChangesDialog, UiText.RibbonReplaceProofingSuggestion,
-            message, ( UiText.Apply, ConfirmationChoice.Discard ) );
+            message, ( ControlsText.Apply, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
         await ApplyConfirmedProofingReplacementsAsync( work, queue, [ chosen ], finding );
@@ -69,7 +68,7 @@ public sealed partial class StudioWindow
         ProofingDiagnostic? startedFrom, string? title = null )
     {
         var dialog = new ProofingReplacementSelectionDialog( queue.Request.Label, batch.Choices, title );
-        if ( await dialog.ShowDialog<ProofingDiagnostic[]?>( this ) is not { Length: > 0 } selected )
+        if ( await DialogViewWindow.ShowAsync<ProofingDiagnostic[]?>( this, dialog ) is not { Length: > 0 } selected )
             return;
         await ApplyConfirmedProofingReplacementsAsync( work, queue, selected, startedFrom, batch );
     }

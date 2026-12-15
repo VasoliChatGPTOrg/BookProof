@@ -1256,9 +1256,6 @@ ID: {1}
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Тренутни XHTML</value>
   </data>
-  <data name="OptimizationSelection" xml:space="preserve">
-    <value>Селекција</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Уреди дизајн</value>
   </data>
@@ -1270,5 +1267,8 @@ ID: {1}
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Стилски лист</value>
+  </data>
+  <data name="RibbonSpecialCharacters" xml:space="preserve">
+    <value>Посебни знакови…</value>
   </data>
 </root>

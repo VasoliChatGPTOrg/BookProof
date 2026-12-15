@@ -1,5 +1,5 @@
 using System.Xml.Linq;
-using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -85,11 +85,11 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body>"
             + "<p><em id='term'>ﬀ</em> and ﬃ</p></body></html>";
         var studio = OpenFirstProofingCandidate( source, 2 );
-        foreach ( var answer in new[] { ControlsText.Cancel, UiText.Apply } )
+        foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
             var ( dialog, command ) = OpenTextDialog<ConfirmationDialog>( studio, "replace-proof-issue" );
             InvokeTextDialogButton( dialog, answer, command );
-            var expected = answer == UiText.Apply ? source.Replace( 'ﬀ'.ToString(), "ff", StringComparison.Ordinal ) : source;
+            var expected = answer == ControlsText.Apply ? source.Replace( 'ﬀ'.ToString(), "ff", StringComparison.Ordinal ) : source;
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == expected );
         }
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Suggestion is { Before: "ﬃ", After: "ffi" } );
@@ -102,10 +102,10 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Rules</title></head><body><p>ﬀ and exam-\nple.</p></body></html>";
         var studio = OpenRevisionSource( source );
         Check( ReadProofingCandidates( studio ).Length == 2 );
-        foreach ( var answer in new[] { ControlsText.Cancel, UiText.Apply } )
+        foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
-            var ( dialog, command ) = OpenTextDialog<ProofingRulesDialog>( studio, "proof-rules" );
-            var rule = dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, UiText.ProofingLigatureRule ) );
+            var ( dialog, command ) = OpenViewDialog<ProofingRulesDialog>( studio, "proof-rules" );
+            var rule = dialog.GetVisualDescendants().OfType<CheckBox>().Single( box => Equals( box.Content, ProofingText.ProofingLigatureRule ) );
             rule.IsChecked = false;
             InvokeTextDialogButton( dialog, answer, command );
             Check( studio.State.DisabledProofingRules.Count == ( answer == ControlsText.Cancel ? 0 : 1 ) );
@@ -140,7 +140,7 @@ internal sealed partial class GuiSuite
             new SourceSelection( offset, offset + 1 ).Restore( editor, true );
             var ( dialog, command ) = OpenTextDialog<TextChoiceDialog>( studio, "proof-no-language" );
             dialog.GetVisualDescendants().OfType<ComboBox>().Single().SelectedIndex = option;
-            InvokeTextDialogButton( dialog, UiText.Apply, command );
+            InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         }
     }
 
@@ -151,22 +151,22 @@ internal sealed partial class GuiSuite
         var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
         studio.State.ProofingIgnoreRules.AddRange( [ new( null, "ﬀ", "en", ProofingScopeKind.Book ), new( null, "ﬃ", "en", ProofingScopeKind.Book ) ] );
         Check( ReadProofingCandidates( studio ).Length == 0 );
-        var ( locations, reveal ) = OpenTextDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
+        var ( locations, reveal ) = OpenViewDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
         InvokeTextDialogButton( locations, ControlsText.StyleUsageGoTo, reveal );
         Check( editor.CaretOffset == source.IndexOf( 'ﬀ', StringComparison.Ordinal ) );
 
-        Remove( UiText.RemoveProofingIgnore, ControlsText.Cancel );
+        Remove( ProofingText.RemoveProofingIgnore, ControlsText.Cancel );
         Check( studio.State.ProofingIgnoreRules.Count == 2 );
-        Remove( UiText.RemoveProofingIgnore, UiText.RemoveProofingIgnore );
+        Remove( ProofingText.RemoveProofingIgnore, ProofingText.RemoveProofingIgnore );
         Check( ReadProofingCandidates( studio ).Length == 1 );
-        Remove( UiText.RemoveAllProofingIgnores, UiText.RemoveAllProofingIgnores );
+        Remove( ProofingText.RemoveAllProofingIgnores, ProofingText.RemoveAllProofingIgnores );
         Check( ReadProofingCandidates( studio ).Length == 2 );
         CloseUnchangedSource( studio, source );
         return;
 
         void Remove( string command, string confirmation )
         {
-            var ( dialog, task ) = OpenTextDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
+            var ( dialog, task ) = OpenViewDialog<ProofingIgnoreDialog>( studio, "manage-ignore" );
             dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, command ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => studio.OwnedWindows.OfType<ConfirmationDialog>().Any() || task.IsCompleted );
             InvokeTextDialogButton( studio.OwnedWindows.OfType<ConfirmationDialog>().Single(), confirmation, task );
@@ -175,13 +175,13 @@ internal sealed partial class GuiSuite
 
     private static ProofingDiagnostic[] ReadProofingCandidates( StudioWindow studio, string command = "proof-check" )
     {
-        var ( dialog, check ) = OpenTextDialog<ProofingResultsDialog>( studio, command );
+        var ( dialog, check ) = OpenViewDialog<ProofingResultsDialog>( studio, command );
         var candidates = ReadProofingCandidates( dialog );
         InvokeTextDialogButton( dialog, ControlsText.Cancel, check );
         return candidates;
     }
 
-    private static ProofingDiagnostic[] ReadProofingCandidates( ProofingResultsDialog dialog ) =>
+    private static ProofingDiagnostic[] ReadProofingCandidates( Window dialog ) =>
         [ .. dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().Select( row => row.Value ) ];
 
     private void CheckIgnoreMatchingProofingIssues()
@@ -232,7 +232,7 @@ internal sealed partial class GuiSuite
         const string first = chapter + "<p>ﬀ here.</p></body></html>";
         const string second = chapter + "<p>An exam-\nple with ﬃ.</p></body></html>";
         var studio = OpenTwoChapterRevision( first, second );
-        var ( results, checking ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+        var ( results, checking ) = OpenViewDialog<ProofingResultsDialog>( studio, "proof-check" );
         InvokeTextDialogButton( results, ControlsText.Cancel, checking );
         Execute( studio, "proof-filter-typography" );
         Execute( studio, "proof-issue-next" );
@@ -254,11 +254,11 @@ internal sealed partial class GuiSuite
         const string text = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Proofing</title></head><body><p>Oﬃce.</p><p lang='fr'>Bonjour.</p></body></html>";
         var studio = OpenRevisionSource( text );
         var originalVersion = studio.Session.ChangeVersion;
-        var ( dialog, command ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-check" );
+        var ( dialog, command ) = OpenViewDialog<ProofingResultsDialog>( studio, "proof-check" );
         var folder = Path.Combine( Path.GetDirectoryName( studio.Appearance.SettingsPath )!, InstalledSpellingDictionaries.DirectoryName );
-        var missing = UiText.Format( UiText.SpellingProofingUnavailable, "en, fr", folder );
+        var missing = UiText.Format( ProofingText.SpellingProofingUnavailable, "en, fr", folder );
         var summary = dialog.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault( block => block.Text?.Contains( missing, StringComparison.Ordinal ) == true );
-        Check( summary?.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true );
+        Check( summary?.Text?.Contains( UiText.Format( ProofingText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true );
         var candidates = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>();
         Check( candidates.Single().Value.Range.Offset == text.IndexOf( 'ﬃ', StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
@@ -266,8 +266,8 @@ internal sealed partial class GuiSuite
 
         // Issue #604 (commands no test named): Check grammar runs only the grammar provider, so the typography finding is not
         // listed and the missing French grammar is still reported; the book stays unchanged.
-        var ( grammar, grammarCommand ) = OpenTextDialog<ProofingResultsDialog>( studio, "proof-grammar" );
-        Check( grammar.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( UiText.Format( UiText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true )
+        var ( grammar, grammarCommand ) = OpenViewDialog<ProofingResultsDialog>( studio, "proof-grammar" );
+        Check( grammar.GetVisualDescendants().OfType<TextBlock>().Any( block => block.Text?.Contains( UiText.Format( ProofingText.GrammarProofingUnavailable, "fr" ), StringComparison.Ordinal ) == true )
             && grammar.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<ProofingDiagnostic>>().All( finding => finding.Value.Kind == ProofingDiagnosticKind.Grammar ),
             "Check grammar did not run only the grammar provider" );
         InvokeTextDialogButton( grammar, ControlsText.Cancel, grammarCommand );
@@ -280,9 +280,9 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( LinkBook() );
         var before = studio.State.Proofing;
         var baseline = Snapshot( studio.Session.Project.After! );
-        foreach ( var action in new[] { ControlsText.Cancel, UiText.Apply } )
+        foreach ( var action in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
-            var ( dialog, command ) = OpenTextDialog<ProofingSettingsDialog>( studio, "proof-options" );
+            var ( dialog, command ) = OpenViewDialog<ProofingSettingsDialog>( studio, "proof-options" );
             Find<ComboBox>( dialog, "ProofingDefaultScope" ).SelectedIndex = 1;
             Find<ComboBox>( dialog, "ProofingOcrProvider" ).SelectedIndex = 1;
             Find<CheckBox>( dialog, "ProofingGrammarEnabled" ).IsChecked = false;
@@ -296,7 +296,7 @@ internal sealed partial class GuiSuite
         Check( Preserved( studio.Session.Project.After!, baseline ) && studio.Session.HistoryCount == 0 );
         PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Alpha", 1 );
         Execute( studio, "proof-ocr" );
-        Check( studio.GlobalStatus.Text == UiText.OcrProofingProviderUnavailable );
+        Check( studio.GlobalStatus.Text == ProofingText.OcrProofingProviderUnavailable );
         var path = Path.Combine( TempDirectory, "proofing-options.bookproof" );
         Pump( studio.SaveProjectToAsync( path ) );
         Check( Completed( ReviewProject.LoadAsync( path ) ).Workspace.Proofing == studio.State.Proofing );
@@ -310,10 +310,10 @@ internal sealed partial class GuiSuite
         var studio = OpenTwoChapterRevision( first, second );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Keep", 0 );
         var history = studio.Session.HistoryCount;
-        var ( preview, command ) = OpenTextDialog<OcrFindingsDialog>( studio, "proof-ocr" );
+        var ( preview, command ) = OpenViewDialog<OcrFindingsDialog>( studio, "proof-ocr" );
         var row = preview.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<DocumentLocation>>().Single();
         var offset = second.IndexOf( '-', StringComparison.Ordinal );
-        Check( row.Value.Path == "second.xhtml" && row.Value.SourceOffset == offset && row.Caption.Contains( UiText.PossibleOcrLineWrap, StringComparison.Ordinal ) );
+        Check( row.Value.Path == "second.xhtml" && row.Value.SourceOffset == offset && row.Caption.Contains( ProofingText.PossibleOcrLineWrap, StringComparison.Ordinal ) );
         InvokeTextDialogButton( preview, ControlsText.StyleUsageGoTo, command );
         Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].CaretOffset == offset );
         Check( code.Text == first && !studio.Session.HasDrafts && studio.Session.HistoryCount == history );
@@ -334,9 +334,9 @@ internal sealed partial class GuiSuite
             var anchor = code.CaretOffset;
             new SourceSelection( anchor, anchor + selection.Length ).Restore( code, true );
             var ( dialog, command ) = OpenTextDialog<LanguageDetectionDialog>( studio, "detect-language" );
-            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Apply ) );
             Check( apply.IsEnabled == ( selection == passage ) && code.Text == source );
-            InvokeTextDialogButton( dialog, apply.IsEnabled ? UiText.Apply : ControlsText.Cancel, command );
+            InvokeTextDialogButton( dialog, apply.IsEnabled ? ControlsText.Apply : ControlsText.Cancel, command );
         }
         var result = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
         var target = result.Descendants().Single( node => node.Name.LocalName == HtmlTags.Span );
@@ -353,17 +353,17 @@ internal sealed partial class GuiSuite
         var studio = OpenTwoChapterRevision( first, second );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "ﬀ", 0 );
         Execute( studio, "proof-scope-section" );
-        var ( section, preview ) = OpenTextDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
+        var ( section, preview ) = OpenViewDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
         Check( section.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 2 );
         InvokeTextDialogButton( section, ControlsText.Cancel, preview );
         Check( code.Text == first && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == second && !studio.Session.HasDrafts );
 
         Execute( studio, "proof-scope-book" );
-        var ( whole, command ) = OpenTextDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
+        var ( whole, command ) = OpenViewDialog<ScopedLigaturesDialog>( studio, "cleanup-ligatures" );
         var findings = whole.GetVisualDescendants().OfType<ListBox>().Single();
         Check( findings.SelectedItems?.Count == 3 );
         findings.SelectedItems!.Remove( findings.Items.Single( item => item!.ToString()!.Contains( 'ﬀ' ) ) );
-        InvokeTextDialogButton( whole, UiText.Apply, command );
+        InvokeTextDialogButton( whole, ControlsText.Apply, command );
         var updated = studio.Session.Project.After!;
         Check( updated.GetDocumentSource( "book.xhtml" ) == first.Replace( "<em>ﬁ</em>", "<em>fi</em>", StringComparison.Ordinal ) );
         Check( updated.GetDocumentSource( "second.xhtml" ) == second.Replace( "Oﬃce", "Office", StringComparison.Ordinal ) );
@@ -379,8 +379,8 @@ internal sealed partial class GuiSuite
         var before = code.Text;
         new SourceSelection( before.IndexOf( end, StringComparison.Ordinal ) + end.Length, code.CaretOffset ).Restore( code, true );
         var operation = studio.ExecuteAsync( command );
-        WaitForUi( () => studio.OwnedWindows.OfType<TextTransformDialog>().Any() || operation.IsCompleted );
-        var dialog = studio.OwnedWindows.OfType<TextTransformDialog>().Single();
+        WaitForUi( () => ViewWindows<TextTransformDialog>( studio ).Any() || operation.IsCompleted );
+        var dialog = ViewWindows<TextTransformDialog>( studio ).Single();
         Check( code.Text == before );
         if ( skipFirst )
         {
@@ -388,7 +388,7 @@ internal sealed partial class GuiSuite
             Check( list.SelectedItems?.Count == 2 );
             list.SelectedItems!.Remove( list.Items[ 0 ] );
         }
-        InvokeTextDialogButton( dialog, UiText.Apply, operation );
+        InvokeTextDialogButton( dialog, ControlsText.Apply, operation );
         Check( XDocument.Parse( code.Text ).Descendants().First( element => element.Name.LocalName == "p" ).Value == expected );
         Execute( studio, "undo" );
         Check( code.Text == before );
@@ -416,7 +416,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Repeat</title></head><body>" + paragraph + paragraph + paragraph + "</body></html>" );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "adjacent", 0 );
         var source = code.Text;
-        var ( dialog, command ) = OpenTextDialog<RepeatedTextDialog>( studio, "cleanup-repeated" );
+        var ( dialog, command ) = OpenViewDialog<RepeatedTextDialog>( studio, "cleanup-repeated" );
         var list = dialog.GetVisualDescendants().OfType<ListBox>().Single();
         Check( list.ItemCount == 2 );
         dialog.GetVisualDescendants().OfType<Button>().Single( button => button.Name == "RepeatedDismiss" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -432,7 +432,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Scripts</title></head><body><p lang='en'>Before pаssage</p></body></html>" );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Before", 0 );
         var expected = code.Text.IndexOf( "pаssage", StringComparison.Ordinal );
-        var ( dialog, operation ) = OpenTextDialog<ScriptFindingsDialog>( studio, "cleanup-mixed" );
+        var ( dialog, operation ) = OpenViewDialog<ScriptFindingsDialog>( studio, "cleanup-mixed" );
         var finding = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<ViewChoice<SourceTextRange>>().Single();
         Check( finding.Caption.Contains( "passage", StringComparison.Ordinal ) );
         InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, operation );

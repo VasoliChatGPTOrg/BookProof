@@ -275,7 +275,7 @@ internal sealed partial class GuiSuite
         () => CaptureReviewDialog<TransformRulesDialog>( OpenTransformBooks(), "print-add-rule", "transform-rules", DryRunCaptureRules, rejected: 3, selected: 4 ) );
 
     /// <summary>Enters three ordered rules over Serbian Cyrillic and Latin text and runs their dry run, as the rule editor capture shows it.</summary>
-    private static void DryRunCaptureRules( TransformRulesDialog dialog )
+    private static void DryRunCaptureRules( Window dialog )
     {
         EnterTransformRule( dialog, "Crtice", "--", "—" );
         AddTransformRule( dialog, "Razmaci oko crte", @"\s—\s", "\u2009—\u2009", regex: true );
@@ -290,7 +290,7 @@ internal sealed partial class GuiSuite
         () => CaptureReviewDialog<TextNormalizationDialog>( OpenNormalizationBooks(), "print-normalize-text", "text-normalization", PreviewCaptureNormalization, rejected: 1, selected: 2 ) );
 
     /// <summary>Previews Serbian Cyrillic to Latin over the normalization books, as the normalization review capture shows it.</summary>
-    private static void PreviewCaptureNormalization( TextNormalizationDialog dialog )
+    private static void PreviewCaptureNormalization( Window dialog )
     {
         Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
         RunTransformDryRun( dialog );
@@ -313,14 +313,14 @@ internal sealed partial class GuiSuite
     /// Renders a review dialog of the Print workspace in each application theme once <paramref name="preview"/> has run its
     /// preview, with one change rejected when the review decides changes and another selected for the compare, and closes the studio.
     /// </summary>
-    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<TDialog> preview, int? rejected, int selected )
-        where TDialog : Window
+    private void CaptureReviewDialog<TDialog>( StudioWindow studio, string command, string name, Action<Window> preview, int? rejected, int selected )
+        where TDialog : DialogView
     {
         var report = _captureReport ?? throw new InvalidOperationException( "Review dialog captures need a capture report." );
         Execute( studio, "workspace-print" );
         foreach ( var ( theme, _ ) in ShowEachCaptureTheme( studio ) )
         {
-            var ( dialog, operation ) = OpenTextDialog<TDialog>( studio, command );
+            var ( dialog, operation ) = OpenViewDialog<TDialog>( studio, command );
             preview( dialog );
             var changes = Find<ListBox>( dialog, "TransformChanges" );
             if ( rejected is { } decided )

@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Automation.Localization;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -139,7 +140,7 @@ public sealed partial class StudioWindow
 
     private async Task<( string Name, string Text )?> OpenRulesFileAsync()
     {
-        if ( await PickLiveAsync( UiText.TransformRulesImport, [ FilePatterns.TransformRulesPattern ] ) is not { } path || _closed )
+        if ( await PickLiveAsync( AutomationText.TransformRulesImport, [ FilePatterns.TransformRulesPattern ] ) is not { } path || _closed )
             return null;
         var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
         return ( Path.GetFileName( path ), Encoding.UTF8.GetString( bytes.AsSpan() ) );

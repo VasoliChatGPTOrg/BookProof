@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -9,7 +8,7 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head><title>Words</title></head><body><p>pаssage</p></body></html>";
         var studio = OpenRevisionWithProofingTerm( source, "en", "pаssage" );
         Check( ReadProofingCandidates( studio ).Length == 0 );
-        var ( dialog, saving ) = OpenTextDialog<ProofingDictionariesDialog>( studio, "manage-dictionaries" );
+        var ( dialog, saving ) = OpenViewDialog<ProofingDictionariesDialog>( studio, "manage-dictionaries" );
         Find<ListBox>( dialog, "DictionaryEntries" ).SelectedIndex = 0;
         Find<TextBox>( dialog, "DictionaryTerm" ).Text = "accepted";
         Find<Button>( dialog, "DictionaryUpdate" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
@@ -17,13 +16,13 @@ internal sealed partial class GuiSuite
         Find<TextBox>( dialog, "DictionaryLanguage" ).Text = "fr";
         Find<TextBox>( dialog, "DictionaryTerm" ).Text = "cafe\u0301";
         Find<Button>( dialog, "DictionaryUpdate" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        InvokeTextDialogButton( dialog, UiText.Apply, saving );
+        InvokeTextDialogButton( dialog, ControlsText.Apply, saving );
         Check( studio.State.ProjectDictionary.Single().Text == "accepted" );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Evidence == "pаssage" );
         CloseUnchangedSource( studio, source );
 
         var second = OpenRevisionSource( source );
-        var ( reopened, pending ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
+        var ( reopened, pending ) = OpenViewDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
         var list = Find<ListBox>( reopened, "DictionaryEntries" );
         Check( list.Items.Count == 0 );
         Find<ComboBox>( reopened, "DictionaryScope" ).SelectedIndex = 1;
@@ -31,7 +30,7 @@ internal sealed partial class GuiSuite
         list.SelectedIndex = 0;
         Find<Button>( reopened, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         InvokeTextDialogButton( reopened, ControlsText.Cancel, pending );
-        var ( unchanged, cancelling ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
+        var ( unchanged, cancelling ) = OpenViewDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
         Find<ComboBox>( unchanged, "DictionaryScope" ).SelectedIndex = 1;
         Check( Find<ListBox>( unchanged, "DictionaryEntries" ).Items.Count == 1 );
         InvokeTextDialogButton( unchanged, ControlsText.Cancel, cancelling );
@@ -40,14 +39,14 @@ internal sealed partial class GuiSuite
         const string draft = "<html><p>";
         second.Session.UpdateDraft( buffer, draft );
         var version = second.Session.ChangeVersion;
-        var ( stale, editing ) = OpenTextDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
+        var ( stale, editing ) = OpenViewDialog<ProofingDictionariesDialog>( second, "manage-dictionaries" );
         Find<ComboBox>( stale, "DictionaryScope" ).SelectedIndex = 1;
         Find<ListBox>( stale, "DictionaryEntries" ).SelectedIndex = 0;
         Find<Button>( stale, "DictionaryRemove" ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         var settings = Path.Combine( Path.GetDirectoryName( second.Appearance.SettingsPath )!, "proofing-dictionary.json" );
         ImmutableArray<ProofingTerm> external = [ new( "fr", "café" ), new( "fr", "livre" ) ];
         PreferenceFile.WriteJson( settings, external, PreferenceJson.Default.ImmutableArrayProofingTerm );
-        InvokeTextDialogButton( stale, UiText.Apply, editing );
+        InvokeTextDialogButton( stale, ControlsText.Apply, editing );
         Check( second.GlobalStatus.Text?.Contains( UiText.PersonalDictionaryChanged, StringComparison.Ordinal ) == true );
         Check( File.ReadAllText( settings ).Contains( "livre", StringComparison.Ordinal ) && second.State.ProjectDictionary.Count == 0 );
         Check( buffer is { Draft: draft, Error: not null } && second.Session.ChangeVersion == version &&
@@ -62,9 +61,9 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         Check( ReadProofingCandidates( studio ).Length == 1 );
         PickProofingTerm( studio, term );
-        foreach ( var answer in new[] { ControlsText.Cancel, UiText.Apply } )
+        foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
-            var ( dialog, adding ) = OpenTextDialog<ProofingTermDialog>( studio, "add-project-word" );
+            var ( dialog, adding ) = OpenViewDialog<ProofingTermDialog>( studio, "add-project-word" );
             Check( Find<TextBox>( dialog, "ProofingTermLanguage" ).Text == "en" );
             Check( Find<TextBox>( dialog, "ProofingNewTerm" ).Text == term );
             InvokeTextDialogButton( dialog, answer, adding );
@@ -90,15 +89,15 @@ internal sealed partial class GuiSuite
         } )
         {
             PickProofingTerm( studio, word );
-            var ( dialog, command ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
+            var ( dialog, command ) = OpenViewDialog<ProofingTermDialog>( studio, "add-personal-word" );
             Find<TextBox>( dialog, "ProofingTermLanguage" ).Text = language;
-            InvokeTextDialogButton( dialog, UiText.Apply, command );
+            InvokeTextDialogButton( dialog, ControlsText.Apply, command );
         }
         Check( !studio.Session.Dirty && studio.State.ProjectDictionary.Count == 0 && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
         studio.CloseTestSession();
 
         var other = OpenRevisionSource( source );
-        var ( dictionary, showing ) = OpenTextDialog<ProofingDictionariesDialog>( other, "manage-dictionaries" );
+        var ( dictionary, showing ) = OpenViewDialog<ProofingDictionariesDialog>( other, "manage-dictionaries" );
         Find<ComboBox>( dictionary, "DictionaryScope" ).SelectedIndex = 1;
         var terms = Find<ListBox>( dictionary, "DictionaryEntries" ).Items.OfType<ViewChoice<ProofingTerm>>().Select( row => row.Value ).ToArray();
         Check( terms.ToHashSet().SetEquals( [ new( "sr-Latn", "čita" ), new( "sr-Cyrl", "čita" ) ] ) );

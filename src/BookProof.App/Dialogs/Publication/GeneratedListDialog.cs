@@ -15,6 +15,6 @@ internal sealed class GeneratedListDialog : StudioDialog
             ItemsSource = lines
         };
         Describe( preview, title );
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( message ) ], PrimaryButton( UiText.Insert, () => true ), preview );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( message ) ], PrimaryButton( ControlsText.Insert, () => true ), preview );
     }
 }

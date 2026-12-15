@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Vipl.BookProof.Automation.Localization;
 
 namespace Vipl.BookProof.App.Dialogs.Preparation;
 
@@ -35,7 +36,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
         Classes.Add( StudioClasses.TransformRulesDialog );
         _notes.ItemsSource = _noteRows;
         ScrollViewer.SetHorizontalScrollBarVisibility( _notes, ScrollBarVisibility.Disabled );
-        Register( "PreparationNotes", _notes, UiText.PreparationNotes );
+        Forms.Register( "PreparationNotes", _notes, UiText.PreparationNotes );
     }
 
     /// <summary>The options as the dialog's fields state them now.</summary>
@@ -103,7 +104,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     protected override string ChangeCaption( int number )
     {
         var change = Preview.Changes[ number - 1 ];
-        return UiText.Format( Selection!.IsAccepted( number ) ? UiText.TransformChangeAccepted : UiText.TransformChangeRejected,
+        return UiText.Format( Selection!.IsAccepted( number ) ? AutomationText.TransformChangeAccepted : AutomationText.TransformChangeRejected,
             number,
             ChangeKind( change ),
             change.Path,
@@ -116,7 +117,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     protected override string CompareNote( int number, TextTransformComparison comparison )
     {
         var change = Preview.Changes[ number - 1 ];
-        var state = comparison.Accepted ? UiText.TransformChangeStateAccepted : UiText.TransformChangeStateRejected;
+        var state = comparison.Accepted ? AutomationText.TransformChangeStateAccepted : AutomationText.TransformChangeStateRejected;
         return UiText.Format( UiText.PreparationCompareChange, number, ChangeKind( change ), change.Path, state, ChangeDetail( change ) );
     }
 

@@ -12,12 +12,12 @@ public sealed class BookDesignImportDialog : DialogView
         List<Control> lines =
         [
             DialogTitle( Title ),
-            WrappedText( FormattingText.Format( FormattingText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
-            WrappedText( import.Palette is { } palette ? FormattingText.Format( FormattingText.BookDesignImportPalette, palette.Name ) : FormattingText.BookDesignImportNoPalette )
+            WrappedText( ControlsText.Format( FormattingText.BookDesignImportSummary, import.Design.Name, import.Design.Styles.Length ) ),
+            WrappedText( import.Palette is { } palette ? ControlsText.Format( FormattingText.BookDesignImportPalette, palette.Name ) : FormattingText.BookDesignImportNoPalette )
         ];
         if ( import.CollidedName is { } collided )
         {
-            lines.Add( Forms.Register( "BookDesignImportCollision", WrappedText( FormattingText.Format( FormattingText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
+            lines.Add( Forms.Register( "BookDesignImportCollision", WrappedText( ControlsText.Format( FormattingText.BookDesignImportCollision, collided, import.Design.Name ) ) ) );
         }
 
         Content = Forms.ScrollingForm( lines, confirm, new StackPanel() );

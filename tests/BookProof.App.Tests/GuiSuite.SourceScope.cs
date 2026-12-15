@@ -19,14 +19,14 @@ internal sealed partial class GuiSuite
         Execute( studio, "scope-source-selection" );
         var ( selection, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         Check( selection.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 1 );
-        InvokeTextDialogButton( selection, UiText.Apply, formatting );
+        InvokeTextDialogButton( selection, ControlsText.Apply, formatting );
         var formatted = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
         Check( formatted != first && formatted.Contains( "<p id='second' class=''>Beta", StringComparison.Ordinal ) );
         Check( studio.Session.Project.After.GetDocumentSource( "second.xhtml" ) == second );
         Execute( studio, "undo" );
 
         Execute( studio, "scope-source-book" );
-        foreach ( var action in new[] { ControlsText.Cancel, UiText.Apply } )
+        foreach ( var action in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
             var ( options, cleaning ) = OpenTextDialog<ScopedSourceCleanupOptionsDialog>( studio, "clean-html" );
             var preview = OpenSourceTransformPreview( studio, options, cleaning );
@@ -43,9 +43,9 @@ internal sealed partial class GuiSuite
         var ( chooser, scopes, choosing ) = OpenTextChoices( studio, "source-scope" );
         Check( scopes.ItemCount == 3 && scopes.SelectedItem is ViewChoice<string> { Caption: var shown } && shown == UiText.RibbonWholeBook,
             "The scope chooser does not start at the whole book in use" );
-        scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == FormattingText.OptimizationSelection );
-        InvokeTextDialogButton( chooser, UiText.Apply, choosing );
-        Check( studio.GlobalStatus.Text == FormattingText.OptimizationSelection, "The chosen scope was not applied: " + studio.GlobalStatus.Text );
+        scopes.SelectedItem = scopes.Items.OfType<ViewChoice<string>>().Single( choice => choice.Caption == ControlsText.OptimizationSelection );
+        InvokeTextDialogButton( chooser, ControlsText.Apply, choosing );
+        Check( studio.GlobalStatus.Text == ControlsText.OptimizationSelection, "The chosen scope was not applied: " + studio.GlobalStatus.Text );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
         return;
@@ -69,7 +69,7 @@ internal sealed partial class GuiSuite
         Check( buffer is { Draft: source, CanUndo: false } );
 
         var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
-        InvokeTextDialogButton( preview, UiText.Apply, formatting );
+        InvokeTextDialogButton( preview, ControlsText.Apply, formatting );
         var formatted = buffer.Draft;
         var paragraph = XDocument.Parse( formatted ).Descendants( XName.Get( HtmlTags.Paragraph, XmlNamespaces.Xhtml ) ).Single();
         Check( paragraph.Attribute( "id" )?.Value == "one" && paragraph.Value.Contains( '\n' ) );

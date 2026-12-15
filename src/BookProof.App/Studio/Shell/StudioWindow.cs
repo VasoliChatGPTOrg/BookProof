@@ -323,7 +323,7 @@ public sealed partial class StudioWindow : Window
         ParagraphFormattingFields,
         [
             ( UiText.ChangeParagraphTag, ParagraphTagChoice() ),
-            ( UiText.Language, ParagraphLanguageField() )
+            ( ControlsText.Language, ParagraphLanguageField() )
         ],
         [
             Labeled( UiText.SelectedTextFont,

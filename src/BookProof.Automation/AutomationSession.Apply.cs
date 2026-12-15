@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Automation;
 
 /// <summary>The plan and counts that can be reported after the editors refresh.</summary>

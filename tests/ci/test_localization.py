@@ -10,12 +10,16 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText',
             ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText',
             ROOT / 'src/BookProof.Formatting/Localization/FormattingText', ROOT / 'src/BookProof.UI/Localization/ControlsText',
-            ROOT / 'src/BookProof.Print/Localization/PrintText', ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText')
+            ROOT / 'src/BookProof.Print/Localization/PrintText', ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
+            ROOT / 'src/BookProof.Automation/Localization/AutomationText',
+            ROOT / 'src/BookProof.Proofing/Localization/ProofingText')
 # #649. The application's catalog, the catalog of the shared controls and the catalogs of the modules that own their
 # interface text. The host resolves a key that a command table or a ribbon names in the first of them that has it
 # (UiText.Lookup); the validation ribbon names Cancel, which the shared dialog base owns since #677.
 APPLICATION_CATALOG = ROOT / 'src/BookProof.App/Localization/UiText'
-MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / 'src/BookProof.Formatting/Localization/FormattingText')
+MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / 'src/BookProof.Formatting/Localization/FormattingText',
+                   ROOT / 'src/BookProof.Automation/Localization/AutomationText',
+                   ROOT / 'src/BookProof.Proofing/Localization/ProofingText')
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
@@ -621,7 +625,11 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonExcludeSelectionFromProofing', 'RibbonIgnoreOnce', 'RibbonIgnoreAll',
                           'RibbonReplaceProofingSuggestion', 'RibbonReplaceAllMatchingFindings', 'RibbonAcceptListedSuggestions',
                           'NoProofingReplacement'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs and their text): the
+        # replacement selection dialog moved to Proofing with the title it shares with the command, so the title is in
+        # ProofingText. The host resolves a named key in its own catalog and then in the module catalogs
+        # (UiText.Lookup), which is what this check now reads; the set of keys is unchanged.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_proofing_checks_keep_localized_provider_and_scope_messages(self):
         # #646 and #477. Disabled OCR and invalid drafts must retain different localized explanations.
@@ -629,7 +637,10 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonCleanUpLigaturesInScope', 'RibbonOcrChecks', 'RibbonSpelling', 'RibbonGrammar',
                           'RibbonTypographyChecks', 'RibbonCheck', 'OcrProofingProviderUnavailable',
                           'FixTheInvalidSourceDraftBeforeTransformingIt', 'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649 with the owner direction of 2026-12-15 under #644: the run, results and findings dialogs moved to Proofing
+        # with the captions they share with these commands (ProofingText). The check reads every catalog the host
+        # resolves a named key in (UiText.Lookup); the set of keys is unchanged.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_proofing_options_and_dictionaries_keep_localized_titles_and_refusals(self):
         # #646, #477 and #297. Keep the export refusal independent of the project and personal term titles.

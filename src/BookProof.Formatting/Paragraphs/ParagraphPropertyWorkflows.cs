@@ -100,7 +100,7 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
             Revision = host.Session.Open( target.Selection.Side, target.Selection.Path ).Revision
         };
         await host.RefreshAsync( true );
-        host.Report( FormattingText.Format( FormattingText.NamedStyleUpdatedFromSelection, preview.Name ) );
+        host.Report( ControlsText.Format( FormattingText.NamedStyleUpdatedFromSelection, preview.Name ) );
     } );
 
     /// <summary>
@@ -113,13 +113,13 @@ public sealed class ParagraphPropertyWorkflows( IParagraphPropertyHost host, IPa
             return;
         var target = host.CaptureParagraphs();
         var seed = host.Session.PreviewStyleFromSelection( target.Selection, FormattingText.NewStyle, target.Range, work.Token );
-        var choice = await dialogs.StyleFromSelectionAsync( seed, FormattingText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
+        var choice = await dialogs.StyleFromSelectionAsync( seed, ControlsText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
         if ( choice is null || !work.IsCurrent || !StillAsked( target ) )
             return;
         var created = await host.Session.CreateStyleFromSelectionAsync( seed, choice.Name, choice.Properties, work.Token );
         host.SelectedStyleId = created.Id;
         await host.RefreshAsync( true );
-        host.Report( FormattingText.Format( FormattingText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector ) );
+        host.Report( ControlsText.Format( FormattingText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector ) );
     } );
 
     /// <summary>Tells the user when the paragraphs changed while the dialog was open, so the answer is not applied elsewhere.</summary>

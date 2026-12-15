@@ -21,7 +21,7 @@ public sealed class UnusedStylesDialog : StyleCatalogDialog
         if ( uncertain )
         {
             heading.Add( Forms.Register( "UnusedStylesUncertain",
-                WrappedText( FormattingText.Format( FormattingText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
+                WrappedText( ControlsText.Format( FormattingText.UnusedStylesUncertain, string.Join( ", ", unused.UncertainResources ) ) ) ) );
         }
 
         Content = Forms.ScrollingForm( heading, remove, StyleCheckFields( _choices ) );

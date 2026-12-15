@@ -20,7 +20,7 @@ internal sealed class LanguageDetectionDialog : StudioDialog
         var details = result.Tag is { } tag
             ? UiText.Format( UiText.DetectedLanguageCandidate, CultureInfo.GetCultureInfo( tag ).DisplayName, tag, confidence )
             : confidence;
-        var apply = PrimaryButton( UiText.Apply, () => result.Tag );
+        var apply = PrimaryButton( ControlsText.Apply, () => result.Tag );
         apply.IsEnabled = canApply && result.Tag is not null;
         Content = ScrollingForm( [ DialogTitle( Title ) ], apply, WrappedText( details ) );
     }

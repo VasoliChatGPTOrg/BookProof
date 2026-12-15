@@ -1,4 +1,5 @@
 using Avalonia.Controls.Primitives;
+using Vipl.BookProof.Automation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -12,23 +13,23 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevisionSource( AutomationSource );
         var revision = Snapshot( studio.Session.Project.After! );
-        var ( dialog, closing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+        var ( dialog, closing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
         EnterTransformRule( dialog, "First", "Alpha", "Gamma" );
         AddTransformRule( dialog, "Second", "Beta", "Delta" );
         var changes = Find<ListBox>( dialog, "TransformChanges" );
         var status = Find<TextBlock>( dialog, "TransformStatus" );
 
         RunTransformDryRun( dialog );
-        Check( changes.ItemCount == 2 && !status.Text!.Contains( UiText.Format( UiText.TransformDryRunSelectedOnly, "Second" ), StringComparison.Ordinal ),
+        Check( changes.ItemCount == 2 && !status.Text!.Contains( UiText.Format( AutomationText.TransformDryRunSelectedOnly, "Second" ), StringComparison.Ordinal ),
             "The full dry run did not run both rules: " + status.Text );
 
         ClickNamed( dialog, "TransformRuleDryRunSelected" );
-        Pump( () => dialog.PreviewTask );
-        Check( changes.ItemCount == 1 && status.Text!.EndsWith( UiText.Format( UiText.TransformDryRunSelectedOnly, "Second" ), StringComparison.Ordinal )
+        Pump( () => ReviewOf( dialog ).PreviewTask );
+        Check( changes.ItemCount == 1 && status.Text!.EndsWith( UiText.Format( AutomationText.TransformDryRunSelectedOnly, "Second" ), StringComparison.Ordinal )
                && Find<Button>( dialog, "TransformApply" ).IsEnabled,
             "The selected rule did not run alone or the review does not say so: " + status.Text );
 
-        InvokeTextDialogButton( dialog, UiText.TransformApply, closing );
+        InvokeTextDialogButton( dialog, AutomationText.TransformApply, closing );
         Settle( studio );
         var source = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
         Check( source.Contains( "<p>Alpha one</p>", StringComparison.Ordinal ) && source.Contains( "<p>Delta two</p>", StringComparison.Ordinal ) && studio.Session.HistoryCount == 1
@@ -45,23 +46,23 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevisionSource( AutomationSource );
         var revision = Snapshot( studio.Session.Project.After! );
-        var ( text, textClosing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+        var ( text, textClosing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
         Check( Find<ToggleButton>( text, "TransformRuleKindText" ).IsChecked == true && Find<ToggleButton>( text, "TransformRuleKindCss" ).IsChecked == false,
             "The text editor does not show its own tab chosen" );
         EnterTransformRule( text, "First", "Alpha", "Gamma" );
         ClickToggle( text, "TransformRuleKindCss" );
-        WaitForUi( () => studio.OwnedWindows.OfType<CssRulesDialog>().Any(),
+        WaitForUi( () => ViewWindows<CssRulesDialog>( studio ).Any(),
             () => "status " + studio.GlobalStatus.Text + "; windows " + string.Join( ",", studio.OwnedWindows.Select( w => w.GetType().Name ) ) + "; rules " + studio.TransformRules.Rules.Length );
-        var css = studio.OwnedWindows.OfType<CssRulesDialog>().Single();
-        Check( !studio.OwnedWindows.OfType<TransformRulesDialog>().Any() && Find<ToggleButton>( css, "TransformRuleKindCss" ).IsChecked == true
+        var css = ViewWindows<CssRulesDialog>( studio ).Single();
+        Check( !ViewWindows<TransformRulesDialog>( studio ).Any() && Find<ToggleButton>( css, "TransformRuleKindCss" ).IsChecked == true
                && studio.TransformRules.Rules.Single() is { Name: "First", Pattern: "Alpha" } && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "Choosing the CSS tab did not keep the text rules and open the CSS editor without applying anything" );
 
         SaveCapture( css, "rule-kind-tabs.png" );
         ClickToggle( css, "TransformRuleKindText" );
-        WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
-        var again = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
-        Check( RuleRows( again ).SequenceEqual( [ UiText.Format( UiText.TransformRuleRow, 1, "First" ) ] ), "The text tab did not lead back to the rules kept: " + string.Join( " | ", RuleRows( again ) ) );
+        WaitForUi( () => ViewWindows<TransformRulesDialog>( studio ).Any() );
+        var again = ViewWindows<TransformRulesDialog>( studio ).Single();
+        Check( RuleRows( again ).SequenceEqual( [ UiText.Format( AutomationText.TransformRuleRow, 1, "First" ) ] ), "The text tab did not lead back to the rules kept: " + string.Join( " | ", RuleRows( again ) ) );
         again.Close();
         Pump( textClosing );
         Check( Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo, "Switching tabs changed the book or the history" );

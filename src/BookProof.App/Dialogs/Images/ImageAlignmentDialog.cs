@@ -12,6 +12,6 @@ internal sealed class ImageAlignmentDialog : StudioDialog
         SizeToContent = SizeToContent.WidthAndHeight;
         var placement = ChoiceField( "ImageAlignment", [ new( "left", UiText.AlignLeft ), new( "center", UiText.AlignCenter ),
             new( "right", UiText.AlignRight ) ], "center", FormattingText.Alignment );
-        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( UiText.Apply, () => ( placement.SelectedItem as DialogOption<string> )?.Value ), placement );
+        Content = ScrollingForm( [ DialogTitle( Title ) ], PrimaryButton( ControlsText.Apply, () => ( placement.SelectedItem as DialogOption<string> )?.Value ), placement );
     }
 }

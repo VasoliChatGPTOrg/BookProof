@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -22,7 +21,7 @@ public sealed partial class StudioWindow
         if ( !isCurrent() )
             return;
         var rules = State.DisabledProofingRules;
-        var choice = await new ProofingRulesDialog( languages, rules ).ShowDialog<ProofingRuleSetting[]?>( this );
+        var choice = await DialogViewWindow.ShowAsync<ProofingRuleSetting[]?>( this, new ProofingRulesDialog( languages, rules ) );
         if ( choice is null || !isCurrent() || rules.ToHashSet().SetEquals( choice ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingRules = [ .. choice ] );

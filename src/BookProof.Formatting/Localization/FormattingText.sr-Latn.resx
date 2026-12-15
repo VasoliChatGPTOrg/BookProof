@@ -1255,9 +1255,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Trenutni XHTML</value>
   </data>
-  <data name="OptimizationSelection" xml:space="preserve">
-    <value>Selekcija</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Uredi dizajn</value>
   </data>
@@ -1269,5 +1266,8 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stilski list</value>
+  </data>
+  <data name="RibbonSpecialCharacters" xml:space="preserve">
+    <value>Posebni znakovi…</value>
   </data>
 </root>

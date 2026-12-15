@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -41,7 +39,7 @@ public sealed partial class StudioWindow
         if ( ActiveProofing?.CaptureProject() is not { } project )
             return;
         var current = State.Proofing;
-        var answer = await new ProofingSettingsDialog( current ).ShowDialog<ProofingSettings?>( this );
+        var answer = await DialogViewWindow.ShowAsync<ProofingSettings?>( this, new ProofingSettingsDialog( current ) );
         if ( answer is null || answer == current )
             return;
         if ( _closed || !project.IsCurrent() || State.Proofing != current )

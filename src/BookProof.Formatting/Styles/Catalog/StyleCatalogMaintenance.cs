@@ -42,7 +42,7 @@ public static class StyleCatalogMaintenance
         var style = catalog.FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
         if ( BookStyles.IsBookClassStyle( style ) )
         {
-            throw new BookOperationRefusedException( FormattingText.Format( FormattingText.BookClassStylesCannotBeRenamed, style.ClassName ) );
+            throw new BookOperationRefusedException( ControlsText.Format( FormattingText.BookClassStylesCannotBeRenamed, style.ClassName ) );
         }
 
         var trimmed = name.Trim();

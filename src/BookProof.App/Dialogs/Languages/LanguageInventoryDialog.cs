@@ -7,7 +7,7 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         Title = UiText.RibbonBookLanguages;
         Classes.Add( StudioClasses.StyleUsageDialog );
         var languages = uses
-            .GroupBy( use => string.IsNullOrWhiteSpace( use.Language ) ? UiText.NotSpecified : use.Language!, StringComparer.OrdinalIgnoreCase )
+            .GroupBy( use => string.IsNullOrWhiteSpace( use.Language ) ? ControlsText.NotSpecified : use.Language!, StringComparer.OrdinalIgnoreCase )
             .OrderBy( group => group.Key, StringComparer.CurrentCultureIgnoreCase )
             .Select( group => new ViewChoice<ContentLanguageUse[]>( [ .. group ], UiText.Format( UiText.LanguageInventoryCount, group.Key, group.Count() ) ) )
             .ToArray();
@@ -15,11 +15,11 @@ internal sealed class LanguageInventoryDialog : StudioDialog
         {
             ItemsSource = languages
         };
-        Describe( choose, UiText.Language );
+        Describe( choose, ControlsText.Language );
         var locations = new ListBox();
         Describe( locations, ControlsText.StyleUsageLocations );
         var go = PrimaryButton( ControlsText.StyleUsageGoTo, () => ( locations.SelectedItem as ViewChoice<ContentLanguageUse> )?.Value );
-        var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? UiText.NotSpecified : string.Join( ", ", metadata ) );
+        var meta = UiText.Format( UiText.LanguageInventoryPackage, metadata.Count == 0 ? ControlsText.NotSpecified : string.Join( ", ", metadata ) );
         var summary = uses.Select( use => use.Language ).Where( language => !string.IsNullOrWhiteSpace( language ) ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() > 1
             ? UiText.LanguageInventoryMixed : UiText.LanguageInventoryContent;
         var fields = new StackPanel

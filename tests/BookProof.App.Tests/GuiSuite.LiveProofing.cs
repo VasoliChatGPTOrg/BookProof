@@ -1,3 +1,5 @@
+using Vipl.BookProof.Proofing.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -14,7 +16,7 @@ internal sealed partial class GuiSuite
         code.Text = updated;
         var caret = code.CaretOffset;
         Pump( () => studio.LiveProofingTask );
-        Check( code.CaretOffset == caret && message.Text == UiText.Format( UiText.ProofingRunCount, 1 ) );
+        Check( code.CaretOffset == caret && message.Text == UiText.Format( ProofingText.ProofingRunCount, 1 ) );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().MatchText == "ﬃ" );
 
         code.Text = "<html";

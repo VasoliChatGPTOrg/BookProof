@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -24,7 +26,7 @@ internal sealed partial class GuiSuite
             ShowPreparationRibbon( studio );
             Check( studio.CommandUnavailable( "print-normalize-text" ) is null && studio.Commands[ "print-normalize-text" ].All( control => control.IsEnabled ),
                 "Normalize book text is not enabled for the open Revision" );
-            var ( dialog, command ) = OpenTextDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
+            var ( dialog, command ) = OpenViewDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
             Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
                 && Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex == ( int ) TextNormalizationKind.LatinToCyrillic,
                 "The review did not open at the suggested normalization, waiting for a preview" );
@@ -44,14 +46,14 @@ internal sealed partial class GuiSuite
                 "The foreign word was not listed as left as written with its reason" );
             Check( PreviewLeftUnchanged( studio, baseline ), "The preview changed the Revision, a draft or the history" );
             Check( Compares( dialog, "Љубав", "Ljubav",
-                UiText.Format( UiText.PreparationCompareChange, 1, transliteration, "book.xhtml", UiText.TransformChangeStateAccepted, UiText.NormalizationNoWarning ) ),
+                UiText.Format( UiText.PreparationCompareChange, 1, transliteration, "book.xhtml", AutomationText.TransformChangeStateAccepted, UiText.NormalizationNoWarning ) ),
                 "The first change was not compared in its source with its note" );
 
             var changes = Find<ListBox>( dialog, "TransformChanges" );
             changes.SelectedIndex = 1;
             ClickNamed( dialog, "TransformReject" );
             Check( AcceptedChanges( dialog ).SequenceEqual( [ 1, 3, 4, 5, 6 ] ) && CompareMarked( dialog, "TransformCompareAfter" ) == "и"
-                && Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( UiText.TransformAcceptedCount, 5, 6 ),
+                && Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( AutomationText.TransformAcceptedCount, 5, 6 ),
                 "Rejecting one word did not leave it as written in the compare" );
             changes.SelectedIndex = 2;
             Check( CompareMarked( dialog, "TransformCompareBefore" ) == "Шекспир</i>ова" && CompareMarked( dialog, "TransformCompareAfter" ) == "Šekspir</i>ova",
@@ -81,7 +83,7 @@ internal sealed partial class GuiSuite
             Check( ChangeRows( dialog ).SequenceEqual( [ UiText.Format( UiText.NormalizationChangeWarned, NormalizationRow( 1, "book.xhtml", "Đorđe", "Djordje", ascii ) ),
                 UiText.Format( UiText.NormalizationChangeWarned, NormalizationRow( 2, "book.xhtml", "čita", "cita", ascii ) ) ] )
                 && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.PreparationCompareChange, 1, ascii, "book.xhtml",
-                    UiText.TransformChangeStateAccepted, CoreErrorText.AsciiFoldingLossy )
+                    AutomationText.TransformChangeStateAccepted, CoreErrorText.AsciiFoldingLossy )
                 && NoteRows( dialog ).Length == 7 && NoteRows( dialog ).All( row => row.EndsWith( CoreErrorText.AsciiFoldingNoSpelling, StringComparison.Ordinal ) ),
                 "ASCII spelling did not warn on each change or list the Cyrillic words: " + string.Join( " | ", ChangeRows( dialog ) ) );
 
@@ -114,7 +116,7 @@ internal sealed partial class GuiSuite
     private StudioWindow OpenNormalizationBooks() => OpenBooks( NormalizationBook(), NormalizationBook() );
 
     /// <summary>Opens the normalization books and the review over them, with the baseline the review must keep until Apply.</summary>
-    private ( StudioWindow Studio, ReviewBaseline Baseline, TextNormalizationDialog Dialog, Task Command ) OpenNormalizationReview()
+    private ( StudioWindow Studio, ReviewBaseline Baseline, Window Dialog, Task Command ) OpenNormalizationReview()
     {
         var studio = OpenNormalizationBooks();
         var ( baseline, dialog, command ) = OpenReview<TextNormalizationDialog>( studio, "print-normalize-text" );
@@ -132,7 +134,7 @@ internal sealed partial class GuiSuite
 
     /// <summary>The row of an accepted change of a normalization, by default the Serbian transliteration.</summary>
     private static string NormalizationRow( int number, string path, string before, string after, string? kind = null ) =>
-        UiText.Format( UiText.TransformChangeAccepted, number, kind ?? CoreErrorText.SerbianTransliterationChange, path, before, after );
+        UiText.Format( AutomationText.TransformChangeAccepted, number, kind ?? CoreErrorText.SerbianTransliterationChange, path, before, after );
 
     private static string[] NoteRows( Window dialog ) => [ .. Find<ListBox>( dialog, "PreparationNotes" ).Items.OfType<string>() ];
 }

@@ -13,7 +13,7 @@ internal static class DocumentStatusText
             path,
             EditState( side == BookSide.Original || buffer?.ReadOnly == true, buffer?.Modified == true, buffer?.Error is not null ),
             EditorName( editor ),
-            scope == BookViewScope.CurrentHtml ? UiText.CurrentHtml : UiText.EntireEpub );
+            scope == BookViewScope.CurrentHtml ? ControlsText.CurrentHtml : UiText.EntireEpub );
         return buffer?.Error is { } error ? UiText.Format( UiText.DocumentStatusWithError, text, error ) : text;
     }
 

@@ -1,15 +1,14 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
-using Vipl.BookProof.Automation;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
-using Vipl.BookProof.Proofing;
 using Vipl.BookProof.Reading;
 using Vipl.BookProof.Review;
 using Vipl.BookProof.RichContent;
@@ -117,7 +116,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ListCommands.Definitions, UiText.Paragraph ),
         .. FeatureEntries( LinkCommands.Editing, UiText.Edit ),
         .. FeatureEntries( ImageCommands.Editing, UiText.Edit ),
-        new( "insert-caption", UiText.RibbonInsertCaption, UiText.Insert, Icon: "comment" ),
+        new( "insert-caption", UiText.RibbonInsertCaption, ControlsText.Insert, Icon: "comment" ),
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
         .. FeatureEntries( ApparatusCommands.Indexes, UiText.RibbonReferences, true ),
         .. ReferenceCommands.Definitions,
@@ -126,10 +125,10 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ImageCommands.Layout, UiText.Image ),
         .. FeatureEntries( ApparatusCommands.Footnotes, UiText.Edit, true ),
         .. FeatureEntries( MarkerCommands.Pages, UiText.Edit, true ),
-        .. FeatureEntries( MarkerCommands.Breaks, UiText.Insert, true ),
-        .. FeatureEntries( EpubFileCommands.Insert, UiText.Insert, true ),
-        new( "insert-page-break", UiText.RibbonPageBreak, UiText.Insert, Icon: "page-break" ),
-        .. FeatureEntries( MarkerCommands.Targets, UiText.Insert, true ),
+        .. FeatureEntries( MarkerCommands.Breaks, ControlsText.Insert, true ),
+        .. FeatureEntries( EpubFileCommands.Insert, ControlsText.Insert, true ),
+        new( "insert-page-break", UiText.RibbonPageBreak, ControlsText.Insert, Icon: "page-break" ),
+        .. FeatureEntries( MarkerCommands.Targets, ControlsText.Insert, true ),
         new( "paste", UiText.PasteWithOptions, UiText.Edit, Icon: "paste", RefreshOnContentChange: true ),
         .. FeatureEntries( InlineFormattingCommands.Removal, UiText.Edit ),
         new( "font-size-increase", UiText.RibbonIncreaseFontSize, UiText.Font, Icon: "font-size-increase" ),
@@ -139,18 +138,18 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( TypographyCommands.Corrections, UiText.Edit ),
         .. FeatureEntries( ProofingScanCommands.Cleanup, UiText.Review ),
         .. FeatureEntries( InlineFormattingCommands.Scripts, UiText.Font ),
-        .. FeatureEntries( TypographyCommands.Tools, UiText.TypographyGroup ),
+        .. FeatureEntries( TypographyCommands.Tools, ProofingText.TypographyGroup ),
         .. FeatureEntries( TypographyCommands.Characters, UiText.Edit ),
         .. TableEditingCommands.Definitions,
         .. SourceCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Source, EditorShortcut( command.Shortcut ), Icon: command.Icon ) ),
-        .. FeatureEntries( SourceLanguageCommands.Selection, UiText.Language ),
+        .. FeatureEntries( SourceLanguageCommands.Selection, ControlsText.Language ),
         .. FeatureEntries( SourceLanguageCommands.Detection, UiText.Review, true ),
         .. FeatureEntries( ProofingCorrectionCommands.Exclusions, UiText.Review ),
         .. FeatureEntries( ProofingScanCommands.Providers, UiText.Review ),
         .. FeatureEntries( ProofingSettingsCommands.Preferences, UiText.Review ),
         .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Definitions ),
-        .. FeatureEntries( ProofingSettingsCommands.Files, UiText.RibbonDictionaries ),
+        .. FeatureEntries( ProofingSettingsCommands.Files, ProofingText.RibbonDictionaries ),
         .. FeatureEntries( ProofingSettingsCommands.Terms, UiText.Review ),
         .. ProofingScanCommands.Combined.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),
@@ -158,7 +157,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( ProofingCorrectionCommands.Actions, UiText.Review ),
         .. FeatureEntries( ProofingSettingsCommands.Exceptions, UiText.Review ),
         .. FeatureEntries( ProofingCommands.Steps, UiText.Review ),
-        .. FeatureEntries( SourceLanguageCommands.Root, UiText.Language ),
+        .. FeatureEntries( SourceLanguageCommands.Root, ControlsText.Language ),
         .. FeatureEntries( LayoutCommands.Presets, UiText.Workspace ),
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
@@ -246,12 +245,12 @@ internal static class StudioCommandCatalog
         new( "rename-book-design", UiText.RibbonRenameBookDesign, UiText.Design, Icon: "edit" ),
         new( "export-book-design", UiText.RibbonExportBookDesign, UiText.Design, Icon: "upload" ),
         new( "import-book-design", FormattingText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
-        new( "table-from-clipboard", UiText.RibbonTableFromClipboard, UiText.Insert, Icon: "table", RefreshOnContentChange: true ),
-        .. FeatureEntries( ApparatusCommands.Endnotes, UiText.Insert, true ),
+        new( "table-from-clipboard", UiText.RibbonTableFromClipboard, ControlsText.Insert, Icon: "table", RefreshOnContentChange: true ),
+        .. FeatureEntries( ApparatusCommands.Endnotes, ControlsText.Insert, true ),
         new( "next-note", UiText.RibbonNextNote, UiText.RibbonReferences, Icon: "next", RefreshOnContentChange: true ),
         new( "previous-note", UiText.RibbonPreviousNote, UiText.RibbonReferences, Icon: "previous", RefreshOnContentChange: true ),
-        .. FeatureEntries( LinkCommands.References, UiText.Insert ),
-        .. FeatureEntries( ApparatusCommands.Entries, UiText.Insert, true ),
+        .. FeatureEntries( LinkCommands.References, ControlsText.Insert ),
+        .. FeatureEntries( ApparatusCommands.Entries, ControlsText.Insert, true ),
         new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
         new( "use-design-colors", UiText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),

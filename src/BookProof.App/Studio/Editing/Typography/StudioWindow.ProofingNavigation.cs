@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -177,7 +175,7 @@ public sealed partial class StudioWindow
         if ( CommandRefused( ProofingCommands.Show ) || CurrentProofingQueue is not { } queue )
             return;
         var dialog = new ProofingResultsDialog( queue.Request.Label, queue.Settings, VisibleProofingIssues(), queue.Providers, _runtime.SpellingDictionaries.Root );
-        if ( await dialog.ShowDialog<ProofingDiagnostic?>( this ) is { } finding )
+        if ( await DialogViewWindow.ShowAsync<ProofingDiagnostic?>( this, dialog ) is { } finding )
         {
             await RevealProofingIssueAsync( queue, finding );
         }

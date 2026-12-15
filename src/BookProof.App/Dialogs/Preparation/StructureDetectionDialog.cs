@@ -56,14 +56,14 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
         ApplyButton.Content = UiText.StructureApply;
         AutomationProperties.SetName( ApplyButton, UiText.StructureApply );
         _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, UiText.PrintSettingChapterXpath );
-        _chapterMark = ChoiceField( "StructureChapterMark",
+        _chapterMark = Forms.ChoiceField( "StructureChapterMark",
             [ .. Enum.GetValues<ChapterMark>().Select( mark => new DialogOption<ChapterMark>( mark, MarkCaption( mark ) ) ) ],
             start.ChapterMark,
             UiText.PrintSettingChapterMark );
         _chapterMark.SelectionChanged += ( _, _ ) => SettingsChanged();
         _breakXPath = XPathField( "StructureBreakXpath", start.BreakXpath, UiText.PrintSettingBreakXpath );
         _startXPath = XPathField( "StructureStartXpath", start.StartXpath, UiText.PrintSettingStartXpath );
-        _removeFirstImage = Register( "StructureRemoveFirstImage", new CheckBox
+        _removeFirstImage = Forms.Register( "StructureRemoveFirstImage", new CheckBox
         {
             Content = UiText.PrintSettingRemoveFirstImage,
             IsChecked = start.RemoveFirstImage
@@ -71,7 +71,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
         _removeFirstImage.IsCheckedChanged += ( _, _ ) => SettingsChanged();
         string[] levelLabels = [ UiText.PrintSettingTocLevel1, UiText.PrintSettingTocLevel2, UiText.PrintSettingTocLevel3 ];
         _levelXPaths = [ .. request.Options.LevelXPaths.Select( ( expression, index ) => XPathField( "StructureLevelXpath" + ( index + 1 ), expression, levelLabels[ index ] ) ) ];
-        _unreadable = WrappedList( "PreparationNotes", UiText.StructureUnreadable );
+        _unreadable = Forms.WrappedList( "PreparationNotes", UiText.StructureUnreadable );
         ComposeOptionsReview( UiText.StructureReviewTitle,
             UiText.StructureReviewHelp,
             UiText.StructureUnreadable,
@@ -156,7 +156,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
 
     private TextBox XPathField( string name, string expression, string label )
     {
-        var field = TextField( name, expression, label );
+        var field = Forms.TextField( name, expression, label );
         field.FontFamily = Mono;
         field.TextChanged += ( _, _ ) => SettingsChanged();
         return field;

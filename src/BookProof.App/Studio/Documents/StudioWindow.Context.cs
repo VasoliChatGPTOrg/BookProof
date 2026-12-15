@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
         }
         _proofContext.Text = path ?? UiText.NoDocumentSelected;
         UpdateSourcePanel();
-        _proofLanguage.Text = language ?? UiText.NotSpecified;
+        _proofLanguage.Text = language ?? ControlsText.NotSpecified;
         _proofSelection.Text = SelectedTextControl() switch
         {
             TextEditor editor => editor.SelectedText,

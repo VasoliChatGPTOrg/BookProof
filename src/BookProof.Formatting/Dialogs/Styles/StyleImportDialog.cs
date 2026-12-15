@@ -39,8 +39,8 @@ public sealed class StyleImportDialog : DialogView
 
     private static string Describe( StyleImportEntry entry )
     {
-        var name = FormattingText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( entry.Style ), entry.Style.Selector );
+        var name = ControlsText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( entry.Style ), entry.Style.Selector );
         var collision = entry.SameIdentity ?? entry.SameName ?? entry.SameClass;
-        return collision is null ? name : FormattingText.Format( FormattingText.StyleImportCollision, name, BookStyles.DisplayName( collision ) );
+        return collision is null ? name : ControlsText.Format( FormattingText.StyleImportCollision, name, BookStyles.DisplayName( collision ) );
     }
 }

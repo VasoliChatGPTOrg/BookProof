@@ -56,7 +56,7 @@ public sealed class StyleEditorDialog : DialogView
                 Forms.Register( "StyleUsage",
                     new TextBlock
                 {
-                    Text = _context.Uses is { } uses ? uses == 0 ? FormattingText.StyleNotUsedYet : FormattingText.Format( FormattingText.StyleUsedByElements, uses ) : "",
+                    Text = _context.Uses is { } uses ? uses == 0 ? FormattingText.StyleNotUsedYet : ControlsText.Format( FormattingText.StyleUsedByElements, uses ) : "",
                     IsVisible = _context.Uses is not null,
                     Classes = { StudioClasses.Muted }
                 } )
@@ -273,7 +273,7 @@ public sealed class StyleEditorDialog : DialogView
 
         Button Step( bool larger )
         {
-            var caption = FormattingText.Format( larger ? FormattingText.IncreaseValue : FormattingText.DecreaseValue, label );
+            var caption = ControlsText.Format( larger ? FormattingText.IncreaseValue : FormattingText.DecreaseValue, label );
             var button = Helper( $"Style-{property}-{( larger ? "up" : "down" )}", caption, larger ? Glyph( "chevron-up" ) : Glyph( "chevron-down" ) );
             button.Click += ( _, _ ) => field.Text = step( field.Text, larger );
             return button;
@@ -317,7 +317,7 @@ public sealed class StyleEditorDialog : DialogView
             Offer( FormattingText.HighlightNone, "transparent", Text( FormattingText.HighlightNone ) );
         }
 
-        var pick = Helper( "Style-" + property + "-picker", FormattingText.Format( FormattingText.ChooseColorFor, label ), sample );
+        var pick = Helper( "Style-" + property + "-picker", ControlsText.Format( FormattingText.ChooseColorFor, label ), sample );
         pick.Flyout = flyout;
         _swatchUpdates.Add( () => sample.Background = StylePresentation.Brush( field.Text?.Trim() ) );
         return WithHelpers( field, label, pick );
@@ -414,7 +414,7 @@ public sealed class StyleEditorDialog : DialogView
             } );
             _css.Text = Candidate.Css;
             var inherited = _values.Keys.Where( key => !Candidate.Properties.ContainsKey( key ) ).ToArray();
-            _inheritance.Text = FormattingText.Format( FormattingText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? NoValue : string.Join( ", ", inherited ) );
+            _inheritance.Text = ControlsText.Format( FormattingText.StyleDeclaredAndInherited, Candidate.Properties.Count, inherited.Length == 0 ? NoValue : string.Join( ", ", inherited ) );
             _apply.IsEnabled = true;
             _error.Text = "";
             var p = Candidate.Properties;

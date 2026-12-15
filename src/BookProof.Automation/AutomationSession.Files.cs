@@ -1,8 +1,4 @@
-using System.Collections.Immutable;
 using System.Text;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Automation;
 

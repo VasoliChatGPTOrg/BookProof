@@ -1,5 +1,4 @@
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -14,7 +13,7 @@ public sealed partial class StudioWindow
         var previews = await Task.Run( () => scan.PreviewLigatures( work.Token ), work.Token );
         if ( !Current() )
             return;
-        var accepted = await new ScopedLigaturesDialog( request.Label, previews ).ShowDialog<SourceFileTransformation[]?>( this );
+        var accepted = await DialogViewWindow.ShowAsync<SourceFileTransformation[]?>( this, new ScopedLigaturesDialog( request.Label, previews ) );
         if ( accepted is not { Length: > 0 } )
             return;
         if ( !Current() )
@@ -52,9 +51,9 @@ public sealed partial class StudioWindow
             .ToArray();
         var label = scope switch
         {
-            ProofingScopeKind.Section => UiText.RibbonCurrentSection,
-            ProofingScopeKind.Selection => FormattingText.OptimizationSelection,
-            _ => UiText.RibbonEntireBook
+            ProofingScopeKind.Section => ControlsText.RibbonCurrentSection,
+            ProofingScopeKind.Selection => ControlsText.OptimizationSelection,
+            _ => ControlsText.RibbonEntireBook
         };
         return new( session, book, session.ChangeVersion, scope, path, selection, sources, label );
     }

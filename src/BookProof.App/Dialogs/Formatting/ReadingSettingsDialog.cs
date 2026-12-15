@@ -79,7 +79,7 @@ internal sealed class ReadingSettingsDialog : StudioDialog
             Children = { fields, reset, page }
         };
         Content = ScrollingForm( [ DialogTitle( Title ) ],
-            PrimaryButton( UiText.Apply, Choice ),
+            PrimaryButton( ControlsText.Apply, Choice ),
             form );
         return;
 
@@ -208,7 +208,7 @@ internal sealed class RibbonColorDialog : StudioDialog
             Classes = { StudioClasses.PaletteSample },
             Background = Brushes.Black
         };
-        var apply = PrimaryButton( UiText.Apply, () => input.Text );
+        var apply = PrimaryButton( ControlsText.Apply, () => input.Text );
         input.TextChanged += ( _, _ ) =>
         {
             var color = input.Text;

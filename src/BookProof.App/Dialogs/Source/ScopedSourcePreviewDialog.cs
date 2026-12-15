@@ -14,7 +14,7 @@ internal sealed class ScopedSourcePreviewDialog : StudioDialog
             MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
         };
         Describe( affected, FormattingText.OptimizationAffectedFiles );
-        var apply = PrimaryButton( UiText.Apply, () => true );
+        var apply = PrimaryButton( ControlsText.Apply, () => true );
         apply.IsEnabled = files.Count > 0;
         var headings = new List<Control> { DialogTitle( title ), WrappedText( scope ) };
         if ( report is not null )

@@ -88,7 +88,7 @@ internal sealed partial class GuiSuite
             CheckReviewCanceled( studio, dialog, command, baseline );
             Check( studio.PrintSettings.Profile.Values.IsEmpty, "Cancel changed the print profile" );
 
-            var ( unchanged, unchangedCommand ) = OpenTextDialog<StructureDetectionDialog>( studio, "print-detect-chapters" );
+            var ( unchanged, unchangedCommand ) = OpenViewDialog<StructureDetectionDialog>( studio, "print-detect-chapters" );
             RunTransformDryRun( unchanged );
             InvokeTextDialogButton( unchanged, UiText.StructureApply, unchangedCommand );
             Check( studio.GlobalStatus.Text == UiText.StructureSettingsUnchanged && studio.PrintSettings.Profile.Values.IsEmpty && !studio.PrintSettings.Undo.IsEnabled,
@@ -127,7 +127,7 @@ internal sealed partial class GuiSuite
     /// Enters chapters marked by a rule and a page break, scene breaks, a reading start, the first image left out and two contents
     /// levels, and previews them, as the structure review capture shows it.
     /// </summary>
-    private static void EnterFixtureStructure( StructureDetectionDialog dialog )
+    private static void EnterFixtureStructure( Window dialog )
     {
         Find<TextBox>( dialog, "StructureChapterXpath" ).Text = "//h1";
         Find<ComboBox>( dialog, "StructureChapterMark" ).SelectedIndex = ( int ) ChapterMark.Both;

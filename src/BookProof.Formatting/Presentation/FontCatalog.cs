@@ -11,9 +11,9 @@ public sealed record FontChoice( string Family, FontSource Source )
 {
     public override string ToString() => Source switch
     {
-        FontSource.Book => FormattingText.Format( FormattingText.BookFontChoice, Family ),
-        FontSource.Generic => FormattingText.Format( FormattingText.GenericFontChoice, Family ),
-        FontSource.Missing => FormattingText.Format( FormattingText.MissingFontChoice, Family ),
+        FontSource.Book => ControlsText.Format( FormattingText.BookFontChoice, Family ),
+        FontSource.Generic => ControlsText.Format( FormattingText.GenericFontChoice, Family ),
+        FontSource.Missing => ControlsText.Format( FormattingText.MissingFontChoice, Family ),
         _ => Family
     };
 }
