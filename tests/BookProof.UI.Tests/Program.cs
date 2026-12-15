@@ -128,9 +128,20 @@ view.Fail( new InvalidOperationException( "view" ) );
 Check( "A dialog view passes the failure of its event work to its host", hostReports is [ InvalidOperationException { Message: "view" } ] );
 
 // #484 (4303454a): a dialog that owns background work releases it when its window closes; the host disposes the view then.
-view.Dispose();
+// #649 (build 1396): cleanup must also work through the base reference kept by the host and run before
+// closing callbacks. The host can dispose the view again after the window's close handler.
+DialogView hosted = view;
+var releasedAtClose = 0;
+using var closing = view.ClosedToken.Register( () => releasedAtClose = view.Released );
+
+hosted.Dispose();
 
 Check( "Disposing a dialog view releases the work it owns", view.Released == 1 );
+Check( "Closing callbacks observe the released operation", releasedAtClose == 1 );
+
+hosted.Dispose();
+
+Check( "Closing the host again does not release the operation twice", view.Released == 1 );
 
 return failures == 0 ? 0 : 1;
 
@@ -170,7 +181,7 @@ static IEnumerable<string> ClassNames( [ DynamicallyAccessedMembers( Dynamically
     .Select( field => ( string ) field.GetRawConstantValue()! );
 
 /// <summary>A dialog built only from the shared parts: one named field in the scrolling shell, and work to release.</summary>
-internal sealed class ProbeView : DialogView
+internal sealed class ProbeView : OperationDialogView<ProbeOperation>
 {
     public ProbeView()
     {
@@ -182,13 +193,16 @@ internal sealed class ProbeView : DialogView
 
     public DockPanel Shell { get; }
 
-    public int Released { get; private set; }
+    public int Released => Operation.Released;
+
+    public CancellationToken ClosedToken => Closing;
 
     public void Fail( Exception failure ) => Events.Start( () => Task.FromException( failure ) );
+}
 
-    protected override void Dispose( bool disposing )
-    {
-        Released ++;
-        base.Dispose( disposing );
-    }
+internal sealed class ProbeOperation : IDisposable
+{
+    public int Released { get; private set; }
+
+    public void Dispose() => Released ++;
 }

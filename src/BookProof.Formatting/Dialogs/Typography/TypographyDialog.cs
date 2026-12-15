@@ -1,11 +1,10 @@
 using Vipl.BookProof.Modules;
 
-
 namespace Vipl.BookProof.Formatting;
 
 public sealed record TypographyDialogRequest( string Source, int Anchor, int Active, string? Language, TypographyOptions Options );
 
-public sealed partial class TypographyDialog : DialogView
+public sealed partial class TypographyDialog : OperationDialogView<LatestOperation>
 {
     private readonly TypographyDialogRequest _request;
     private readonly ComboBox _scope, _quotes;
@@ -31,7 +30,6 @@ public sealed partial class TypographyDialog : DialogView
         IsEnabled = false,
         Classes = { StudioClasses.Primary }
     };
-    private readonly LatestOperation _work = new();
     private TypographyPreview? _result;
 
     public Task PreviewTask { get; private set; } = Task.CompletedTask;
@@ -100,16 +98,5 @@ public sealed partial class TypographyDialog : DialogView
             Row( preview, _summary ),
             _changes,
             _error );
-    }
-
-    /// <summary>Closing abandons the preview in progress.</summary>
-    protected override void Dispose( bool disposing )
-    {
-        if ( !IsClosed )
-        {
-            _work.Dispose();
-        }
-
-        base.Dispose( disposing );
     }
 }
