@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
         BookPane => UiText.Contents,
         InspectorPane => UiText.Inspector,
         CorrectionPane => UiText.Correction,
-        ValidationPane => UiText.Validation,
+        ValidationPane => ControlsText.Validation,
         FindPane => UiText.FindInEPUB,
         PdfAlignmentPane => UiText.PDFAlignment,
         _ => _runtime.Panels.Title( id ) ?? id

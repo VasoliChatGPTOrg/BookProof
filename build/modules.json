@@ -419,7 +419,7 @@
         "lib/net11.0/sr-Latn/BookProof.SourceEditing.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.SourceEditing.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -463,8 +463,12 @@
       "id": "BookProof.Module.EpubStructure",
       "version": "1.0.0",
       "project": "src/BookProof.EpubStructure/BookProof.EpubStructure.csproj",
-      "assets": ["lib/net11.0/BookProof.EpubStructure.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.EpubStructure.dll",
+        "lib/net11.0/sr-Latn/BookProof.EpubStructure.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.EpubStructure.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -508,8 +512,12 @@
       "id": "BookProof.Module.RichContent",
       "version": "1.0.0",
       "project": "src/BookProof.RichContent/BookProof.RichContent.csproj",
-      "assets": ["lib/net11.0/BookProof.RichContent.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.RichContent.dll",
+        "lib/net11.0/sr-Latn/BookProof.RichContent.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.RichContent.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -542,8 +550,12 @@
       "id": "BookProof.Module.Reading",
       "version": "1.0.0",
       "project": "src/BookProof.Reading/BookProof.Reading.csproj",
-      "assets": ["lib/net11.0/BookProof.Reading.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Reading.dll",
+        "lib/net11.0/sr-Latn/BookProof.Reading.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Reading.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

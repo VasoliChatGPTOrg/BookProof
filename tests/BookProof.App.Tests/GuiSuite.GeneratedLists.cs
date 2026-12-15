@@ -9,7 +9,7 @@ internal sealed partial class GuiSuite
     /// <summary>Runs a generating command, checks its preview and confirms or cancels it.</summary>
     private static string[] PreviewGeneratedList( StudioWindow studio, string command, bool insert )
     {
-        var ( dialog, operation ) = OpenTextDialog<GeneratedListDialog>( studio, command );
+        var ( dialog, operation ) = OpenViewDialog<GeneratedListDialog>( studio, command );
         var lines = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<string>().ToArray();
         InvokeTextDialogButton( dialog, insert ? ControlsText.Insert : ControlsText.Cancel, operation );
         return lines;

@@ -408,7 +408,7 @@ internal sealed partial class GuiSuite
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, other.Draft + "<!-- unrelated -->" );
             var preserved = other.Draft;
-            var dialog = new SourceCleanupDialog( source )
+            var dialog = new DialogViewWindow( new SourceCleanupDialog( source ) )
             {
                 Width = 680
             };

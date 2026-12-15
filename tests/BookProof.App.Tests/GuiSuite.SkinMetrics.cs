@@ -134,13 +134,13 @@ internal sealed partial class GuiSuite
             var target = SourceLanguage.Describe( source, source.IndexOf( "Text", StringComparison.Ordinal ), source.IndexOf( "Text", StringComparison.Ordinal ) );
             ( string Role, Func<Window> Create )[] cases = [
                 ( "SourceLineDialog", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
-                ( "SourceCleanupDialog", () => new SourceCleanupDialog( source ) ),
+                ( "SourceCleanupDialog", () => new DialogViewWindow( new SourceCleanupDialog( source ) ) ),
                 ( "StyleEditorDialog", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) ),
                 ( "PresentationDialog", () => new PresentationDialog( new(), 1 ) ),
                 ( "PdfRegionDialog", () => new PdfRegionDialog( new( new string( 'a', 64 ), 1, .1, .1, .5, .5 ), 3 ) ),
                 ( "SourceViewDialog", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "SourceTagDialog", () => new SourceTagDialog( true ) ),
-                ( "LanguageDialog", () => new LanguageDialog( "chapter.xhtml", target, true ) ),
+                ( "LanguageDialog", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", target, true ) ) ),
                 ( "CommandPaletteWindow", () => new CommandPaletteWindow( _ => [] ) )
             ];
             foreach ( var ( role, create ) in cases )
@@ -173,7 +173,7 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Text</p></body></html>";
             var offset = source.IndexOf( "Text", StringComparison.Ordinal );
 
-            var language = Open( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) );
+            var language = Open( new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) ) );
             Check( Classed<StackPanel>( language, "studio-dialog-fields" ).Margin == Inset( "LanguageDialog.FieldsInset" ) && Classed<StackPanel>( language, "studio-dialog-actions" ).Margin == Inset( "Dialog.ActionsInset" ) );
             var view = Open( new SourceViewDialog( new( 13, 1, false ) ) );
             var viewFields = Classed<StackPanel>( view, "studio-dialog-form" );
@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
             Check( Classed<Grid>( presentation, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "PresentationDialog.Pair.ColumnGap" ) && Classed<TextBlock>( presentation, "studio-dialog-title-large" ).FontSize == StudioLayout.Number( "Dialog.LargeTitle.FontSize" ) );
             var style = Open( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) );
             Check( Classed<Border>( style, "studio-style-editor-paper-preview" ).Padding == Inset( "StyleEditor.PaperPreview.Padding" ) && Classed<Grid>( style, "studio-dialog-pair" ).ColumnSpacing == StudioLayout.Number( "Dialog.Pair.ColumnGap" ) );
-            var cleanup = Open( new SourceCleanupDialog( source ) );
+            var cleanup = Open( new DialogViewWindow( new SourceCleanupDialog( source ) ) );
             Check( Classed<Border>( cleanup, "studio-dialog-preview" ).Padding == Inset( "Dialog.ScrollInset" ) && Classed<Grid>( cleanup, "studio-source-cleanup-preview" ).RowSpacing == StudioLayout.Number( "Dialog.PanelGap" ) );
             const string titleKey = "Studio.Layout.Dialog.Title.FontSize";
             try
@@ -221,12 +221,12 @@ internal sealed partial class GuiSuite
                 ( "view", () => new SourceViewDialog( new( 13, 1, false ) ) ),
                 ( "line", () => new SourceLineDialog( "chapter.xhtml", [ 20, 30 ], new( 1, 1 ) ) ),
                 ( "link", () => new SourceLinkDialog( new( new( false, "" ), [ "chapter.xhtml#a" ], true ) ) ),
-                ( "page marker", () => new PageMarkerDialog( new( false, "12", "page-12" ), true ) ),
+                ( "page marker", () => new DialogViewWindow( new PageMarkerDialog( new( false, "12", "page-12" ), true ) ) ),
                 ( "PDF region", () => new PdfRegionDialog( PdfReferenceRegion.Default( new string( 'a', 64 ), 1 ), 1 ) ),
-                ( "language", () => new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ),
-                ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
+                ( "language", () => new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( shellSource, shellSource.IndexOf( "Text", StringComparison.Ordinal ), shellSource.IndexOf( "Text", StringComparison.Ordinal ) ), true ) ) ),
+                ( "image", () => new DialogViewWindow( new SourceImageDialog( StudioDialogs.ImageFilesOf( owner.Storage ), new( new( false, "", "", "", "", "" ), null, [], true ) ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
-                ( "clean HTML", () => new SourceCleanupDialog( shellSource ) ),
+                ( "clean HTML", () => new DialogViewWindow( new SourceCleanupDialog( shellSource ) ) ),
                 ( "typography", () => new DialogViewWindow( new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ) ),
                 ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) )
             ];

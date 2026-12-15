@@ -1,5 +1,3 @@
-using Vipl.BookProof.RichContent;
-
 namespace Vipl.BookProof.App.Commands;
 
 internal sealed record TableAction( TableCommand Command )

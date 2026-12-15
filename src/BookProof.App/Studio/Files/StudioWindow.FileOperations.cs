@@ -152,7 +152,7 @@ public sealed partial class StudioWindow
         UpdateWriteButtons( "save", FileWrite.Project,
             ControlsText.Save, UiText.Saving, UiText.RetryProjectSave,
             compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
-        UpdateWriteButtons( "export", FileWrite.Revision, UiText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
+        UpdateWriteButtons( "export", FileWrite.Revision, ControlsText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
     }
 
     private void UpdateWriteButtons( string id, FileWrite kind, string ready, string writing, string retry, string instructions )
@@ -214,7 +214,7 @@ public sealed partial class StudioWindow
         await WriteFileAsync( FileWrite.Revision,
             async () =>
             {
-                var book = Session.Project.After ?? throw new BookOperationRefusedException( UiText.OpenARevisionEPUBFirst );
+                var book = Session.Project.After ?? throw new BookOperationRefusedException( ControlsText.OpenARevisionEPUBFirst );
                 var protectedPaths = ProtectedFileInputs();
                 validateDestination( book, protectedPaths );
                 await Session.ApplyDraftsAsync();
@@ -327,7 +327,7 @@ public sealed partial class StudioWindow
                 FileWrite.ProofingDictionary => UiText.ProofingDictionaryExportFailed,
                 _ => UiText.ReportExportFailedMessage
             };
-            ShowOperationFailure( error, kind == FileWrite.Project ? ControlsText.Save : UiText.ExportEPUB, message );
+            ShowOperationFailure( error, kind == FileWrite.Project ? ControlsText.Save : ControlsText.ExportEPUB, message );
             throw;
         }
         finally
@@ -607,7 +607,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, UiText.Validation, UiText.CouldNotOpenValidationProblemMessage );
+            ShowOperationFailure( ex, ControlsText.Validation, UiText.CouldNotOpenValidationProblemMessage );
         }
         finally
         {

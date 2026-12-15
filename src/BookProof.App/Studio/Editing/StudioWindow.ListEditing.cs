@@ -1,5 +1,3 @@
-using Vipl.BookProof.RichContent;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow

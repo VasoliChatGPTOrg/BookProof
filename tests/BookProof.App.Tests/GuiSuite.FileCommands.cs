@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
             var validation = new ValidationCheck();
             var empty = new EditingSession();
             Check( rules.Unavailable( FileCommandRules.Save, null, empty, validation ) == UiText.OpenABookOrSourcePDFBeforeSavingA );
-            Check( rules.Unavailable( FileCommandRules.Export, null, empty, validation ) == UiText.OpenARevisionEPUBFirst );
+            Check( rules.Unavailable( FileCommandRules.Export, null, empty, validation ) == ControlsText.OpenARevisionEPUBFirst );
             Check( rules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == UiText.WaitForTheProjectSaveToFinish );
             var session = new EditingSession( new ReviewProject
             {

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Reading;
-
 namespace Vipl.BookProof.App;
 
 /// <summary>
@@ -30,7 +28,7 @@ public sealed partial class StudioWindow
             UpdateContentCommands,
             Cmd( "bookmark-go", UiText.RibbonGoToBookmark, "next" ),
             Cmd( "bookmark-add", UiText.RibbonAddBookmark, "plus" ),
-            Cmd( "bookmark-rename", UiText.RenameBookmark, "edit" ),
+            Cmd( "bookmark-rename", ReadingText.RenameBookmark, "edit" ),
             Cmd( "bookmark-remove", UiText.RibbonRemoveBookmark, "trash" ) );
         ShowBookmarks();
         return _bookmarksPanel.Content;

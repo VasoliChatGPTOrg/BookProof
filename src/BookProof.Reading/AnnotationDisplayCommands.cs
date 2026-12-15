@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Reading;
 
 /// <summary>The reading palette is finite. An unknown swatch must never become the next annotation's color.</summary>

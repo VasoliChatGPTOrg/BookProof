@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.App.Dialogs.Source;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -17,7 +16,7 @@ internal sealed partial class GuiSuite
         var start = editor.CaretOffset;
         new SourceSelection( start, start + tag.Length ).Restore( editor, true );
         Execute( studio, "scope-source-selection" );
-        var ( selection, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
+        var ( selection, formatting ) = OpenViewDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         Check( selection.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 1 );
         InvokeTextDialogButton( selection, ControlsText.Apply, formatting );
         var formatted = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
@@ -28,7 +27,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "scope-source-book" );
         foreach ( var action in new[] { ControlsText.Cancel, ControlsText.Apply } )
         {
-            var ( options, cleaning ) = OpenTextDialog<ScopedSourceCleanupOptionsDialog>( studio, "clean-html" );
+            var ( options, cleaning ) = OpenViewDialog<ScopedSourceCleanupOptionsDialog>( studio, "clean-html" );
             var preview = OpenSourceTransformPreview( studio, options, cleaning );
             Check( preview.GetVisualDescendants().OfType<ListBox>().Single().Items.Count == 2 );
             InvokeTextDialogButton( preview, action, cleaning );
@@ -61,14 +60,14 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         var editor = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "paragraph", 0 );
         var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
-        var ( options, configuring ) = OpenTextDialog<SourceFormatOptionsDialog>( studio, "source-format-options" );
+        var ( options, configuring ) = OpenViewDialog<SourceFormatOptionsDialog>( studio, "source-format-options" );
         Find<NumericUpDown>( options, "SourceFormatWidth" ).Value = 52;
         Find<NumericUpDown>( options, "SourceFormatIndentation" ).Value = 3;
         var firstPreview = OpenSourceTransformPreview( studio, options, configuring );
         InvokeTextDialogButton( firstPreview, ControlsText.Cancel, configuring );
         Check( buffer is { Draft: source, CanUndo: false } );
 
-        var ( preview, formatting ) = OpenTextDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
+        var ( preview, formatting ) = OpenViewDialog<ScopedSourcePreviewDialog>( studio, "format-source" );
         InvokeTextDialogButton( preview, ControlsText.Apply, formatting );
         var formatted = buffer.Draft;
         var paragraph = XDocument.Parse( formatted ).Descendants( XName.Get( HtmlTags.Paragraph, XmlNamespaces.Xhtml ) ).Single();
@@ -83,11 +82,11 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     }
 
-    private static ScopedSourcePreviewDialog OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
+    private static Window OpenSourceTransformPreview( StudioWindow studio, Window options, Task operation )
     {
         options.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Preview ) )
             .RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-        WaitForUi( () => studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Any() || operation.IsCompleted );
-        return studio.OwnedWindows.OfType<ScopedSourcePreviewDialog>().Single();
+        WaitForUi( () => ViewWindows<ScopedSourcePreviewDialog>( studio ).Any() || operation.IsCompleted );
+        return ViewWindows<ScopedSourcePreviewDialog>( studio ).Single();
     }
 }

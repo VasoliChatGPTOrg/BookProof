@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Reading;
 
 /// <summary>The palette keeps the ink tools between creating a mark and working with an existing one.</summary>

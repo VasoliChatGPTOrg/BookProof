@@ -55,16 +55,17 @@ internal sealed partial class GuiSuite
             () =>
         {
             var target = new AttributeTarget( "book.xhtml", 0, "p", [ new( "id", "first" ), new( "class", "body-text" ) ] );
-            var dialog = Track( new AttributesDialog( new( target, [ "id", "class", "title", "lang" ] ) ) );
+            var view = new AttributesDialog( new( target, [ "id", "class", "title", "lang" ] ) );
+            var dialog = TrackView( view );
             dialog.Show();
-            Check( dialog.Candidate().SequenceEqual( target.Attributes ) && dialog.FindControl<TextBox>( "AttributeValue0" ) is { Text: "first" }
+            Check( view.Candidate().SequenceEqual( target.Attributes ) && dialog.FindControl<TextBox>( "AttributeValue0" ) is { Text: "first" }
                 && dialog.FindControl<ComboBox>( "AttributeNewName" )!.ItemsSource!.Cast<string>().SequenceEqual( new[] { "lang", "title" } ),
                 "The dialog did not show the written attributes and the permitted additions" );
             dialog.FindControl<TextBox>( "AttributeValue0" )!.Text = "second";
             dialog.FindControl<CheckBox>( "AttributeRemove1" )!.IsChecked = true;
             dialog.FindControl<ComboBox>( "AttributeNewName" )!.SelectedItem = "title";
             dialog.FindControl<TextBox>( "AttributeNewValue" )!.Text = "Opening";
-            Check( dialog.Candidate().SequenceEqual( new ElementAttribute[] { new( "id", "second" ), new( "title", "Opening" ) } ), "The dialog did not return the edited, removed and added attributes" );
+            Check( view.Candidate().SequenceEqual( new ElementAttribute[] { new( "id", "second" ), new( "title", "Opening" ) } ), "The dialog did not return the edited, removed and added attributes" );
             dialog.Close();
         } );
     }

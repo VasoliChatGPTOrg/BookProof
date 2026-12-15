@@ -1,9 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Core.Markup;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.RichContent;
 
 public sealed record ListTransform( ListEdit Operation, Func<bool> IsCurrent )

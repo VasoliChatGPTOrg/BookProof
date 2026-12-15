@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnnotationColor" xml:space="preserve">
+    <value>Boja</value>
+  </data>
+  <data name="AnnotationColorBlue" xml:space="preserve">
+    <value>Plava</value>
+  </data>
+  <data name="AnnotationColorGreen" xml:space="preserve">
+    <value>Zelena</value>
+  </data>
+  <data name="AnnotationColorPink" xml:space="preserve">
+    <value>Roze</value>
+  </data>
+  <data name="AnnotationColorYellow" xml:space="preserve">
+    <value>Žuta</value>
+  </data>
+  <data name="AnnotationNoteExcerpt" xml:space="preserve">
+    <value>Anotirani tekst: „{0}“</value>
+  </data>
+  <data name="AnnotationNoteText" xml:space="preserve">
+    <value>Beleška</value>
+  </data>
+  <data name="BookmarkName" xml:space="preserve">
+    <value>Naziv obeleživača</value>
+  </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Idi na izvornu stranu</value>
+  </data>
+  <data name="RenameBookmark" xml:space="preserve">
+    <value>Preimenuj obeleživač</value>
+  </data>
+  <data name="RenameBookmarkHelp" xml:space="preserve">
+    <value>Obeleživač zadržava svoje mesto u {0}. Prazan naziv vraća obeleženi tekst.</value>
+  </data>
+  <data name="RibbonAnnotationNote" xml:space="preserve">
+    <value>Dodaj belešku</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Oznaka strane</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Izvorne strane</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>Knjiga nema listu strana; strane potiču iz njenih oznaka strana.</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Strane potiču iz liste strana knjige.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} stavki liste strana ne vodi nikuda i nisu navedene.</value>
+  </data>
+</root>

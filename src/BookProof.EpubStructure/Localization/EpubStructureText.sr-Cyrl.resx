@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from EpubStructureText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AddContentsEntry" xml:space="preserve">
+    <value>Додај ставку</value>
+  </data>
+  <data name="AddPageListEntry" xml:space="preserve">
+    <value>Додај страну</value>
+  </data>
+  <data name="ApplyFileName" xml:space="preserve">
+    <value>Примени</value>
+  </data>
+  <data name="ApplyManifest" xml:space="preserve">
+    <value>Примени манифест</value>
+  </data>
+  <data name="ApplyMetadata" xml:space="preserve">
+    <value>Примени метаподатке</value>
+  </data>
+  <data name="ApplyPageList" xml:space="preserve">
+    <value>Примени листу страна</value>
+  </data>
+  <data name="ApplyTableOfContents" xml:space="preserve">
+    <value>Примени садржај</value>
+  </data>
+  <data name="BookCoverHelp" xml:space="preserve">
+    <value>Изабрана слика добија EPUB својство насловне стране; њене друге употребе у тексту и њени бајтови остају непромењени.</value>
+  </data>
+  <data name="BookCoverImage" xml:space="preserve">
+    <value>Слика насловне стране</value>
+  </data>
+  <data name="BookHasNoCover" xml:space="preserve">
+    <value>Књига не наводи слику насловне стране.</value>
+  </data>
+  <data name="BookMetadata" xml:space="preserve">
+    <value>Метаподаци књиге</value>
+  </data>
+  <data name="BuildPageListFromMarkers" xml:space="preserve">
+    <value>Направи из ознака страна</value>
+  </data>
+  <data name="ContentsEntryLabel" xml:space="preserve">
+    <value>Назив</value>
+  </data>
+  <data name="ContentsEntryProblem" xml:space="preserve">
+    <value>Ставка {0}: {1}</value>
+  </data>
+  <data name="ContentsEntryTarget" xml:space="preserve">
+    <value>Одредиште</value>
+  </data>
+  <data name="ContentsEntryWithoutLabel" xml:space="preserve">
+    <value>(без назива)</value>
+  </data>
+  <data name="ContentsRowAccessibleName" xml:space="preserve">
+    <value>{0}, ниво {1}, {2}. {3}</value>
+  </data>
+  <data name="ContentsRowBeforePrevious" xml:space="preserve">
+    <value>{0} · пре претходне ставке у редоследу читања</value>
+  </data>
+  <data name="ContentsRowTarget" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="ContentsRowTargetInSpine" xml:space="preserve">
+    <value>{0} · редослед читања {1}</value>
+  </data>
+  <data name="CurrentBookCover" xml:space="preserve">
+    <value>Тренутна насловна: {0}</value>
+  </data>
+  <data name="DocumentTitle" xml:space="preserve">
+    <value>Наслов</value>
+  </data>
+  <data name="EditTableOfContents" xml:space="preserve">
+    <value>Уреди садржај</value>
+  </data>
+  <data name="FileName" xml:space="preserve">
+    <value>Име датотеке</value>
+  </data>
+  <data name="FileNameExplanation" xml:space="preserve">
+    <value>Користите слова, цифре, цртице, доње црте и тачке. Преименована датотека остаје у својој фасцикли и задржава наставак, а све везе ка њој ажурирају се у истом кораку.</value>
+  </data>
+  <data name="ImportCoverImage" xml:space="preserve">
+    <value>Увези датотеку слике…</value>
+  </data>
+  <data name="IndentContentsEntry" xml:space="preserve">
+    <value>Увуци</value>
+  </data>
+  <data name="ManifestHelp" xml:space="preserve">
+    <value>Уредите ID-јеве, media type-ове и својства. Промењен ID се замењује у spine-у и другим референцама пакета; преименујте ресурс да бисте променили његов href.</value>
+  </data>
+  <data name="ManifestId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="ManifestMediaType" xml:space="preserve">
+    <value>Тип медија</value>
+  </data>
+  <data name="ManifestProperties" xml:space="preserve">
+    <value>Својства</value>
+  </data>
+  <data name="ManifestSummary" xml:space="preserve">
+    <value>Ставки: {0}; са проблемима: {1}.</value>
+  </data>
+  <data name="MetadataAuthor" xml:space="preserve">
+    <value>Аутор</value>
+  </data>
+  <data name="MetadataExplanation" xml:space="preserve">
+    <value>Промењене вредности уписују се у пакет као један корак који Опозови поништава. Сви остали елементи метаподатака, атрибути и допуне остају, и ништа се не уклања.</value>
+  </data>
+  <data name="MetadataIdentifier" xml:space="preserve">
+    <value>Идентификатор</value>
+  </data>
+  <data name="MetadataKeptUnchanged" xml:space="preserve">
+    <value>Остаје непромењено: {0}</value>
+  </data>
+  <data name="MetadataLanguage" xml:space="preserve">
+    <value>Језик (BCP 47)</value>
+  </data>
+  <data name="MetadataTitle" xml:space="preserve">
+    <value>Наслов</value>
+  </data>
+  <data name="MoveContentsEntryDown" xml:space="preserve">
+    <value>Помери доле</value>
+  </data>
+  <data name="MoveContentsEntryUp" xml:space="preserve">
+    <value>Помери горе</value>
+  </data>
+  <data name="OtherMetadata" xml:space="preserve">
+    <value>Остали метаподаци</value>
+  </data>
+  <data name="OutdentContentsEntry" xml:space="preserve">
+    <value>Смањи увлачење</value>
+  </data>
+  <data name="PageListHelp" xml:space="preserve">
+    <value>Сваки ред једном именује штампану страну и повезује је са њеном ознаком по редоследу читања. Садржај и редослед spine-а се не мењају.</value>
+  </data>
+  <data name="PageListLabel" xml:space="preserve">
+    <value>Ознака стране</value>
+  </data>
+  <data name="PageListSummary" xml:space="preserve">
+    <value>Страна: {0}; са проблемима: {1}.</value>
+  </data>
+  <data name="PageListTarget" xml:space="preserve">
+    <value>Веза ка ознаци стране</value>
+  </data>
+  <data name="PublicationCheckContents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="PublicationCheckCover" xml:space="preserve">
+    <value>Корице</value>
+  </data>
+  <data name="PublicationCheckCreator" xml:space="preserve">
+    <value>Аутор</value>
+  </data>
+  <data name="PublicationCheckDrafts" xml:space="preserve">
+    <value>Нацрти</value>
+  </data>
+  <data name="PublicationCheckIdentifier" xml:space="preserve">
+    <value>Идентификатор</value>
+  </data>
+  <data name="PublicationCheckRevision" xml:space="preserve">
+    <value>Ревизија</value>
+  </data>
+  <data name="PublicationCheckTitle" xml:space="preserve">
+    <value>Наслов</value>
+  </data>
+  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
+    <value>неисправни нацрти: {0}; исправите их или одбаците</value>
+  </data>
+  <data name="PublicationFindingListed" xml:space="preserve">
+    <value>наведен у навигационом документу</value>
+  </data>
+  <data name="PublicationFindingMissing" xml:space="preserve">
+    <value>недостаје</value>
+  </data>
+  <data name="PublicationFindingNoDrafts" xml:space="preserve">
+    <value>све измене су примењене</value>
+  </data>
+  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
+    <value>измењени нацрти: {0}; извоз их примењује</value>
+  </data>
+  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
+    <value>резултати описују потврђену ревизију, а не измењене нацрте: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
+    <value>грешке које блокирају извоз: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
+    <value>актуелна, без грешака и упозорења</value>
+  </data>
+  <data name="PublicationFindingValidationErrors" xml:space="preserve">
+    <value>грешке: {0}; профил дозвољава извоз</value>
+  </data>
+  <data name="PublicationFindingValidationFailed" xml:space="preserve">
+    <value>није успела: {0}</value>
+  </data>
+  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
+    <value>још није покренута</value>
+  </data>
+  <data name="PublicationFindingValidationStale" xml:space="preserve">
+    <value>застарела; покрените је поново</value>
+  </data>
+  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
+    <value>актуелна, упозорења: {0}</value>
+  </data>
+  <data name="PublicationLevelAttention" xml:space="preserve">
+    <value>Пажња</value>
+  </data>
+  <data name="PublicationLevelBlocking" xml:space="preserve">
+    <value>Блокира извоз</value>
+  </data>
+  <data name="PublicationLevelReady" xml:space="preserve">
+    <value>Спремно</value>
+  </data>
+  <data name="PublicationReadinessAttention" xml:space="preserve">
+    <value>Извоз је могућ. Ставке које траже пажњу: {0}.</value>
+  </data>
+  <data name="PublicationReadinessBlocked" xml:space="preserve">
+    <value>Извоз је блокиран. Блокирајуће ставке: {0}.</value>
+  </data>
+  <data name="PublicationReadinessChecks" xml:space="preserve">
+    <value>Провере публикације</value>
+  </data>
+  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
+    <value>Спремност публикације</value>
+  </data>
+  <data name="PublicationReadinessHelp" xml:space="preserve">
+    <value>Шта ревизија има и шта њеном извозу још треба. Блокирајуће ставке заустављају извоз EPUB-а; остале вреди погледати пре објављивања. Овде се ништа не мења.</value>
+  </data>
+  <data name="PublicationReadinessReady" xml:space="preserve">
+    <value>Публикација је спремна за извоз.</value>
+  </data>
+  <data name="PublicationReadinessRow" xml:space="preserve">
+    <value>{0} · {1}: {2}</value>
+  </data>
+  <data name="PublicationReadinessSettle" xml:space="preserve">
+    <value>Реши изабрано</value>
+  </data>
+  <data name="RemoveContentsEntry" xml:space="preserve">
+    <value>Уклони</value>
+  </data>
+  <data name="RemovePageListEntry" xml:space="preserve">
+    <value>Уклони</value>
+  </data>
+  <data name="RibbonBookCover" xml:space="preserve">
+    <value>Корице књиге</value>
+  </data>
+  <data name="RibbonGenerateToc" xml:space="preserve">
+    <value>Направи садржај</value>
+  </data>
+  <data name="RibbonManifest" xml:space="preserve">
+    <value>Манифест</value>
+  </data>
+  <data name="RibbonPageList" xml:space="preserve">
+    <value>Списак страна</value>
+  </data>
+  <data name="StructureOverviewCommandTitle" xml:space="preserve">
+    <value>Преглед структуре</value>
+  </data>
+  <data name="StructureOverviewContents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="StructureOverviewContentsRow" xml:space="preserve">
+    <value>{0}{1} → {2}</value>
+  </data>
+  <data name="StructureOverviewEditManifest" xml:space="preserve">
+    <value>Уреди манифест</value>
+  </data>
+  <data name="StructureOverviewEmpty" xml:space="preserve">
+    <value>Ревизија нема чворове структуре.</value>
+  </data>
+  <data name="StructureOverviewGoTo" xml:space="preserve">
+    <value>Иди на</value>
+  </data>
+  <data name="StructureOverviewHelp" xml:space="preserve">
+    <value>Садржај, редослед читања и манифест ревизије. Избор чвора бира чворове у другим листама који воде до исте датотеке; неисправна веза је наведена на свом чвору. Овде се ништа не мења.</value>
+  </data>
+  <data name="StructureOverviewLinked" xml:space="preserve">
+    <value>{0} — повезани чворови: садржај {1}, редослед читања {2}, манифест {3}.</value>
+  </data>
+  <data name="StructureOverviewManifest" xml:space="preserve">
+    <value>Манифест</value>
+  </data>
+  <data name="StructureOverviewManifestRow" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="StructureOverviewProblemRow" xml:space="preserve">
+    <value>{0} — проблем: {1}</value>
+  </data>
+  <data name="StructureOverviewSpine" xml:space="preserve">
+    <value>Редослед читања (spine)</value>
+  </data>
+  <data name="StructureOverviewSpineRow" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="StructureOverviewSummary" xml:space="preserve">
+    <value>Ставке садржаја: {0}; ставке редоследа читања: {1}; ставке манифеста: {2}; неисправне везе: {3}.</value>
+  </data>
+  <data name="TableOfContents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="TableOfContentsExplanation" xml:space="preserve">
+    <value>Свака ставка води на документ из редоследа читања или на неки његов наслов. Ставка може да буде највише један ниво дубље од претходне, а ставке које у редоследу читања долазе пре претходне су означене. Преписује се само листа садржаја, као један корак који Опозови поништава.</value>
+  </data>
+  <data name="TocDeepestLevel" xml:space="preserve">
+    <value>Укључи наслове</value>
+  </data>
+  <data name="TocGenerationHelp" xml:space="preserve">
+    <value>Ставке настају из наслова редом којим су у spine-у и отварају се у уређивачу садржаја на преглед. Ознаке постојећих ставки и исправне ручне ставке остају; ништа се не уписује док не примените.</value>
+  </data>
+  <data name="TocHeadingLevels" xml:space="preserve">
+    <value>Наслови од 1 до {0}</value>
+  </data>
+  <data name="UseAsCover" xml:space="preserve">
+    <value>Користи као насловну</value>
+  </data>
+</root>

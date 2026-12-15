@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, UiText.Validation, UiText.CouldNotOpenValidationProblemMessage );
+            ShowOperationFailure( ex, ControlsText.Validation, UiText.CouldNotOpenValidationProblemMessage );
         }
     }
 }

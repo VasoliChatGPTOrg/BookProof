@@ -1,11 +1,13 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
+using System.Globalization;
+using System.Resources;
 
 namespace Vipl.BookProof.RichContent;
 
 public sealed record TableCommand( string Id, TableOperation Operation, string TitleKey )
 {
+    /// <summary>The caption of the action in the current interface language.</summary>
+    public string Title => RichContentText.Resources.GetString( TitleKey, CultureInfo.CurrentUICulture ) ?? throw new MissingManifestResourceException( TitleKey );
+
     public bool OpensDialog => Operation is TableOperation.Insert or TableOperation.Caption;
 
     // Merging needs a rectangle selected in the editor. The dialog describes a single table cell.
@@ -16,18 +18,18 @@ public sealed record TableCommand( string Id, TableOperation Operation, string T
 public sealed class TableCommands( Func<RichContentSession?> current, Func<string?> editingUnavailable, Func<bool> inTable, Func<string, string> text )
 {
     public static ImmutableArray<TableCommand> Actions { get; } = [
-        new( "insert-table", TableOperation.Insert, "InsertOrEditTable" ),
-        new( "table-row-above", TableOperation.RowAbove, "AddTableRowAbove" ),
-        new( "table-row-below", TableOperation.RowBelow, "AddTableRowBelow" ),
-        new( "table-delete-row", TableOperation.DeleteRow, "DeleteTableRow" ),
-        new( "table-column-before", TableOperation.ColumnBefore, "AddTableColumnBefore" ),
-        new( "table-column-after", TableOperation.ColumnAfter, "AddTableColumnAfter" ),
-        new( "table-delete-column", TableOperation.DeleteColumn, "DeleteTableColumn" ),
-        new( "table-header-row", TableOperation.HeaderRow, "ToggleTableHeaderRow" ),
-        new( "table-header-column", TableOperation.HeaderColumn, "ToggleTableHeaderColumn" ),
-        new( "table-caption", TableOperation.Caption, "EditTableCaption" ),
-        new( "table-merge-cells", TableOperation.MergeCells, "RibbonMergeCells" ),
-        new( "table-split-cell", TableOperation.SplitCell, "RibbonSplitCell" )
+        new( "insert-table", TableOperation.Insert, nameof( RichContentText.InsertOrEditTable ) ),
+        new( "table-row-above", TableOperation.RowAbove, nameof( RichContentText.AddTableRowAbove ) ),
+        new( "table-row-below", TableOperation.RowBelow, nameof( RichContentText.AddTableRowBelow ) ),
+        new( "table-delete-row", TableOperation.DeleteRow, nameof( RichContentText.DeleteTableRow ) ),
+        new( "table-column-before", TableOperation.ColumnBefore, nameof( RichContentText.AddTableColumnBefore ) ),
+        new( "table-column-after", TableOperation.ColumnAfter, nameof( RichContentText.AddTableColumnAfter ) ),
+        new( "table-delete-column", TableOperation.DeleteColumn, nameof( RichContentText.DeleteTableColumn ) ),
+        new( "table-header-row", TableOperation.HeaderRow, nameof( RichContentText.ToggleTableHeaderRow ) ),
+        new( "table-header-column", TableOperation.HeaderColumn, nameof( RichContentText.ToggleTableHeaderColumn ) ),
+        new( "table-caption", TableOperation.Caption, nameof( RichContentText.EditTableCaption ) ),
+        new( "table-merge-cells", TableOperation.MergeCells, nameof( RichContentText.RibbonMergeCells ) ),
+        new( "table-split-cell", TableOperation.SplitCell, nameof( RichContentText.RibbonSplitCell ) )
     ];
 
     public static TableOperation InitialOperation( bool existing, TableOperation requested ) =>

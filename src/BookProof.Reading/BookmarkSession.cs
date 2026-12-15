@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Reading;
 
 /// <summary>The resolved range stays usable only while this view owns its exact bookmark and book.</summary>

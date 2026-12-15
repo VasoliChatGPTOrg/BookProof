@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
@@ -13,7 +12,7 @@ public sealed partial class StudioWindow
         IsVisible = false,
         Children =
         {
-            Cmd( "table-row-below", UiText.AddTableRowBelow, "table" ), Cmd( "table-column-after", UiText.AddTableColumnAfter, "table" )
+            Cmd( "table-row-below", RichContentText.AddTableRowBelow, "table" ), Cmd( "table-column-after", RichContentText.AddTableColumnAfter, "table" )
         }
     } );
 
@@ -55,7 +54,7 @@ public sealed partial class StudioWindow
         var target = await DescribeContentAsync( input, work, SourceCaptions.Describe );
         if ( target is null || !work.IsCurrent || !CurrentContentDialog( context ) )
             return;
-        var text = await new CaptionDialog( target ).ShowDialog<string?>( this );
+        var text = await DialogViewWindow.ShowAsync<string?>( this, new CaptionDialog( target ) );
         if ( text is null || text == target.Text )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )
@@ -86,7 +85,7 @@ public sealed partial class StudioWindow
         var unlinked = figures.Count( figure => figure.Id is null );
         string[] lines = [ .. figures.Select( ( figure, index ) => UiText.Format( UiText.FigureListPreviewLine, index + 1, figure.Label, figure.Path ) ) ];
         var message = unlinked == 0 ? UiText.Format( UiText.FigureListPreview, figures.Length ) : UiText.Format( UiText.FigureListPreviewUnlinked, figures.Length, unlinked );
-        if ( !await new GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await DialogViewWindow.ShowAsync<bool>( this, new GeneratedListDialog( UiText.RibbonListOfFigures, message, lines ) ) )
             return;
         if ( !Current() )
         {

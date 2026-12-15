@@ -40,12 +40,6 @@
   <data name="After2" xml:space="preserve">
     <value>После · {0}</value>
   </data>
-  <data name="AlignCenter" xml:space="preserve">
-    <value>Поравнај по средини</value>
-  </data>
-  <data name="AlignLeft" xml:space="preserve">
-    <value>Поравнај лево</value>
-  </data>
   <data name="AllChangesFilter" xml:space="preserve">
     <value>Све</value>
   </data>
@@ -70,9 +64,6 @@
   <data name="ApplicationName" xml:space="preserve">
     <value>BookProof</value>
   </data>
-  <data name="AppliesToThisTargetAndItsDescendantsInThis" xml:space="preserve">
-    <value>Примењује се на овај циљ и његове потомке у овој датотеци. Језик EPUB пакета и остале датотеке остају непромењени.</value>
-  </data>
   <data name="ApplyAllSourceDrafts" xml:space="preserve">
     <value>Примени све нацрте извора</value>
   </data>
@@ -82,20 +73,11 @@
   <data name="ApplyDrafts" xml:space="preserve">
     <value>Примени нацрте</value>
   </data>
-  <data name="ApplyLanguageToTarget" xml:space="preserve">
-    <value>Примени језик на циљ</value>
-  </data>
   <data name="ApplyNext" xml:space="preserve">
     <value>Примени и следеће</value>
   </data>
   <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
     <value>Примените или одбаците нацрте ревизије пре бележења PDF провере.</value>
-  </data>
-  <data name="ApplyToDrafts" xml:space="preserve">
-    <value>Примени на нацрте</value>
-  </data>
-  <data name="ApplyToTarget" xml:space="preserve">
-    <value>Примени на циљ</value>
   </data>
   <data name="ApplyView" xml:space="preserve">
     <value>Примени приказ</value>
@@ -114,9 +96,6 @@
   </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Доступно у приказу Дизајн или Подељено; изворни код је непрекидан.</value>
-  </data>
-  <data name="BCP47LanguageTag" xml:space="preserve">
-    <value>BCP 47 ознака језика</value>
   </data>
   <data name="BalanceSourceColumns" xml:space="preserve">
     <value>Уравнотежи колоне извора</value>
@@ -271,17 +250,11 @@
   <data name="ChooseADocument" xml:space="preserve">
     <value>Изаберите документ</value>
   </data>
-  <data name="ChooseALanguageSetting" xml:space="preserve">
-    <value>Изаберите подешавање језика.</value>
-  </data>
   <data name="ChooseAPrintedEPUBMarkerWithoutMovingAnyDocument" xml:space="preserve">
     <value>Изаберите одштампану EPUB ознаку без померања докумената. Постави / ажурирај је везује за тренутну физичку PDF страну.</value>
   </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Очисти HTML</value>
-  </data>
-  <data name="CleanHTMLReviewBeforeChangingTheDraft" xml:space="preserve">
-    <value>Очисти HTML · прегледајте пре измене нацрта</value>
   </data>
   <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
     <value>{0} измена чишћења је уписано у активни нацрт · {1} поништава ову измену</value>
@@ -478,9 +451,6 @@
   <data name="ContinuousPositionDetail" xml:space="preserve">
     <value>Непрекидни ток уређивача нема број исцртаног листа.</value>
   </data>
-  <data name="ConvertBIToSemanticStrongEm" xml:space="preserve">
-    <value>Претвори b/i у семантичке strong/em</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>Копирај</value>
   </data>
@@ -517,17 +487,8 @@
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Тренутни документ · прво изаберите извор оригиналне или ревидиране књиге. PDF није циљ претраге текста.</value>
   </data>
-  <data name="CurrentHTMLDocumentLanguage" xml:space="preserve">
-    <value>Језик тренутног HTML документа</value>
-  </data>
   <data name="CurrentHTMLFile" xml:space="preserve">
     <value>Тренутна HTML датотека</value>
-  </data>
-  <data name="CurrentHtmlFileTarget" xml:space="preserve">
-    <value>Тренутна HTML датотека</value>
-  </data>
-  <data name="CurrentXhtmlSource" xml:space="preserve">
-    <value>Тренутни XHTML извор</value>
   </data>
   <data name="CustomOptionsSuffix" xml:space="preserve">
     <value> · Прилагођено</value>
@@ -721,15 +682,6 @@
   <data name="EditingEpubLocalProcessing" xml:space="preserve">
     <value>Уређивање EPUB-а · локална обрада</value>
   </data>
-  <data name="ElementIdSuffix" xml:space="preserve">
-    <value> #{0}</value>
-  </data>
-  <data name="ElementLanguage" xml:space="preserve">
-    <value>Језик елемента</value>
-  </data>
-  <data name="ElementTarget" xml:space="preserve">
-    <value>Елемент &lt;{0}&gt;</value>
-  </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Укључите склапање у подешавањима Кода и Подељеног приказа за овај XML/CSS ресурс.</value>
   </data>
@@ -766,9 +718,6 @@
   <data name="Excluded" xml:space="preserve">
     <value>Искључено</value>
   </data>
-  <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
-    <value>Постојећи lang и xml:lang се не слажу; примена ознаке поставља оба на изабрану вредност.</value>
-  </data>
   <data name="ExistingPDFCalibrationAnchors" xml:space="preserve">
     <value>Постојећа калибрациона сидра PDF-а</value>
   </data>
@@ -786,9 +735,6 @@
   </data>
   <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
     <value>Извоз је блокиран: разрешите грешке валидације или изричито промените профил.</value>
-  </data>
-  <data name="ExportEPUB" xml:space="preserve">
-    <value>Извези EPUB</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Назад у уређивач</value>
@@ -1084,15 +1030,6 @@
   <data name="IndentationColumnsTabShiftTabEditTheDraft" xml:space="preserve">
     <value>Колоне увлачења · Tab / Shift+Tab мењају нацрт</value>
   </data>
-  <data name="IndentationSizeInColumns" xml:space="preserve">
-    <value>Величина увлачења у колонама</value>
-  </data>
-  <data name="InheritFromParent" xml:space="preserve">
-    <value>Наследи од родитеља</value>
-  </data>
-  <data name="InheritedXHTMLLanguage" xml:space="preserve">
-    <value>Наслеђени XHTML језик: {0}</value>
-  </data>
   <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
     <value>Отварање улаза је отказано јер се тренутна сесија променила или је почео упис датотеке.</value>
   </data>
@@ -1162,20 +1099,11 @@
   <data name="LanguageElementTarget" xml:space="preserve">
     <value>Елемент &lt;{0}&gt;</value>
   </data>
-  <data name="LanguageSetting" xml:space="preserve">
-    <value>Подешавање језика</value>
-  </data>
-  <data name="LanguageTagMode" xml:space="preserve">
-    <value>Ознака језика</value>
-  </data>
   <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
     <value>Циљ језика се променио; изаберите тренутни циљ и покушајте поново.</value>
   </data>
   <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
     <value>Језик за {0} је ажуриран у активном нацрту · Опозови га враћа</value>
-  </data>
-  <data name="LanguageValidationError" xml:space="preserve">
-    <value>Грешка валидације језика</value>
   </data>
   <data name="LastValidDesignPreview" xml:space="preserve">
     <value>{0} · Преглед приказује последњи исправан XHTML. Исправите грешке у извору да наставите уређивање у Дизајну.</value>
@@ -1385,9 +1313,6 @@
   <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
     <value>{0} {1}. Ниједна датотека није уписана; сви нацрти и даље чекају.</value>
   </data>
-  <data name="NoLanguageDeclared" xml:space="preserve">
-    <value>ништа није декларисано</value>
-  </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>{0} није учитан</value>
   </data>
@@ -1465,9 +1390,6 @@
   </data>
   <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
     <value>Отворите ревизију и покрените Валидацију пре извоза њеног извештаја.</value>
-  </data>
-  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
-    <value>Прво отворите EPUB ревизије.</value>
   </data>
   <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
     <value>Отворите EPUB да користите распоред Уређивање.</value>
@@ -1815,9 +1737,6 @@
   <data name="PreviewChapterBoundary" xml:space="preserve">
     <value>──── {0} · Граница поглавља ────</value>
   </data>
-  <data name="PreviewCleanHTML" xml:space="preserve">
-    <value>Преглед чишћења HTML-а</value>
-  </data>
   <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
     <value>Преглед трансформација чишћења HTML-а</value>
   </data>
@@ -1905,12 +1824,6 @@
   </data>
   <data name="Proofing" xml:space="preserve">
     <value>Коректура</value>
-  </data>
-  <data name="ProposedEditsTextNodesUnchangedNoElementsRemovedOr" xml:space="preserve">
-    <value>{0} предложених измена · текстуални чворови су непромењени · ниједан елемент није уклоњен ни премештен. Атрибути class и ознаке нагласка могу променити CSS подударање, семантику приступачности и изглед. Прегледајте тачан извор испод. Потврђени EPUB остаје непромењен до примене нацрта.</value>
-  </data>
-  <data name="ProposedXhtmlSource" xml:space="preserve">
-    <value>Предложени XHTML извор</value>
   </data>
   <data name="RawSourceSearchesTagsAttributesAndExactSourceCharacters" xml:space="preserve">
     <value>Сирови извор претражује ознаке, атрибуте и тачне знакове извора. Исцртани текст претражује видљиву пројекцију за коректуру, без скривеног текста, ознака, скрипти и ознака страна/референци; навигација кроз извор може обухватити ознаке између.</value>
@@ -2065,17 +1978,8 @@
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Уклони сидро</value>
   </data>
-  <data name="RemoveEmptyClassAttributes" xml:space="preserve">
-    <value>Уклони празне атрибуте class</value>
-  </data>
   <data name="RemovePDFPageAnchor" xml:space="preserve">
     <value>Уклони сидро PDF стране</value>
-  </data>
-  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
-    <value>Уклони поновљене токене класе</value>
-  </data>
-  <data name="RemoveThisTargetSLanguageAttributesAndUseIts" xml:space="preserve">
-    <value>Уклања атрибуте језика овог циља и користи наслеђени језик.</value>
   </data>
   <data name="RenameContainingSourceTag" xml:space="preserve">
     <value>Преименуј ознаку извора која садржи избор</value>
@@ -2425,9 +2329,6 @@
   <data name="SemanticText" xml:space="preserve">
     <value>Семантички текст</value>
   </data>
-  <data name="SerbianCyrillic" xml:space="preserve">
-    <value>Српски (ћирилица)</value>
-  </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Језик интерфејса: Српски (латиница)</value>
   </data>
@@ -2440,17 +2341,8 @@
   <data name="SerbianCyrillicLanguageName" xml:space="preserve">
     <value>Српски (ћирилица)</value>
   </data>
-  <data name="SerbianLatin" xml:space="preserve">
-    <value>Српски (латиница)</value>
-  </data>
   <data name="SerifFontFamily" xml:space="preserve">
     <value>Serif</value>
-  </data>
-  <data name="SetBothLangAndXmlLangOnThisTarget" xml:space="preserve">
-    <value>Поставља и lang и xml:lang на овом циљу. Велика и мала слова ознаке језика се нормализују.</value>
-  </data>
-  <data name="SetBothLanguageAttributesToEmptyExplicitlyMarkingThis" xml:space="preserve">
-    <value>Поставља оба атрибута језика на празну вредност и изричито означава језик овог циља као непознат.</value>
   </data>
   <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
     <value>Постави језик тренутног HTML документа</value>
@@ -2535,9 +2427,6 @@
   </data>
   <data name="Source2" xml:space="preserve">
     <value>{0} · {1} · извор {2}:{3}</value>
-  </data>
-  <data name="Source3" xml:space="preserve">
-    <value>{0}{1} · извор {2}:{3}</value>
   </data>
   <data name="SourceAnalysisFailed" xml:space="preserve">
     <value>Склапање и упаривање у извору нису доступни: {0}</value>
@@ -2721,9 +2610,6 @@
   <data name="SplitViewHelp" xml:space="preserve">
     <value>Приказује повезане Код и Дизајн за тренутни HTML.</value>
   </data>
-  <data name="SrLatnSrCyrlEnGB" xml:space="preserve">
-    <value>sr-Latn, sr-Cyrl, en-GB, …</value>
-  </data>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Отворите EPUB да започнете</value>
   </data>
@@ -2897,9 +2783,6 @@
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>Активно окно је ван видљиве групе синхронизације.</value>
-  </data>
-  <data name="TheActiveProfileDoesNotPermitLanguageAttributesHere" xml:space="preserve">
-    <value>Активни профил овде не дозвољава атрибуте језика. Наследи их може уклонити.</value>
   </data>
   <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
     <value>Активни ресурс нема нацрт за одбацивање.</value>
@@ -3092,12 +2975,6 @@
   <data name="Units" xml:space="preserve">
     <value>Јединице</value>
   </data>
-  <data name="UnknownLanguage" xml:space="preserve">
-    <value>непознато</value>
-  </data>
-  <data name="UnknownLanguageMode" xml:space="preserve">
-    <value>Непознат језик (празни атрибути)</value>
-  </data>
   <data name="Unpin" xml:space="preserve">
     <value>Откачи</value>
   </data>
@@ -3121,9 +2998,6 @@
   </data>
   <data name="UseDesignOrSplitInABookSource" xml:space="preserve">
     <value>Користите Дизајн или Подељено у извору књиге.</value>
-  </data>
-  <data name="UsePreviewAsDraft" xml:space="preserve">
-    <value>Користи преглед као нацрт</value>
   </data>
   <data name="UseSpacesWhenIndenting" xml:space="preserve">
     <value>Користи размаке при увлачењу</value>
@@ -3184,9 +3058,6 @@
   </data>
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Профил валидације је промењен · валидација и извоз га користе · сачувајте пројекат да би остао</value>
-  </data>
-  <data name="Validation" xml:space="preserve">
-    <value>Валидација</value>
   </data>
   <data name="ValidationActivationHelp" xml:space="preserve">
     <value>{0}. Активирајте да валидирате потврђени садржај и отворите Валидацију. Нацрти на чекању се задржавају и нису обухваћени овом провером.</value>
@@ -3449,36 +3320,6 @@
   <data name="LinkUpdatedDraft" xml:space="preserve">
     <value>Веза је ажурирана у активном нацрту. Опозови враћа претходне ознаке.</value>
   </data>
-  <data name="InsertOrEditImage" xml:space="preserve">
-    <value>Уметни или измени слику</value>
-  </data>
-  <data name="ChooseBookImage" xml:space="preserve">
-    <value>Изаберите слику из ове књиге</value>
-  </data>
-  <data name="ImageAlternativeText" xml:space="preserve">
-    <value>Алтернативни текст (празно за украсну слику)</value>
-  </data>
-  <data name="ImageWidthPixels" xml:space="preserve">
-    <value>Ширина у пикселима (празно за аутоматску)</value>
-  </data>
-  <data name="ImageHeightPixels" xml:space="preserve">
-    <value>Висина у пикселима (празно за аутоматску)</value>
-  </data>
-  <data name="ImageDescriptionTitle" xml:space="preserve">
-    <value>Опис (title)</value>
-  </data>
-  <data name="ImportImageFile" xml:space="preserve">
-    <value>Увези датотеку слике</value>
-  </data>
-  <data name="ImageEditingHelp" xml:space="preserve">
-    <value>Изаберите постојећу слику или увезите PNG, JPEG, GIF или WebP датотеку. Поставите алтернативни текст, опционе димензије и опис у атрибуту title. Постојеће регистроване слике користе заједнички нацрт и историју опозива.</value>
-  </data>
-  <data name="ProfileDisallowsImagesHelp" xml:space="preserve">
-    <value>Активни профил валидације не дозвољава елементе слике са атрибутима извора и алтернативног текста.</value>
-  </data>
-  <data name="ImageImportCheckpointHelp" xml:space="preserve">
-    <value>Увоз или регистровање слике ажурира EPUB манифест и примењује исправне нацрте на чекању као засебну тачку опозива. Неисправни нацрти блокирају увоз и остају нетакнути.</value>
-  </data>
   <data name="ImageEditContextChanged" xml:space="preserve">
     <value>Извор, избор, ресурси или профил валидације су се променили. Поново отворите уређивач слика за тренутни садржај.</value>
   </data>
@@ -3491,116 +3332,17 @@
   <data name="EditImageHelp" xml:space="preserve">
     <value>Изаберите ову слику, па користите Уметни или измени слику да промените њен извор и приступачни опис.</value>
   </data>
-  <data name="ApplyImage" xml:space="preserve">
-    <value>Примени слику</value>
-  </data>
-  <data name="InsertOrEditTable" xml:space="preserve">
-    <value>Уметни или уреди табелу</value>
-  </data>
-  <data name="AddTableRowAbove" xml:space="preserve">
-    <value>Додај ред изнад</value>
-  </data>
-  <data name="AddTableRowBelow" xml:space="preserve">
-    <value>Додај ред испод</value>
-  </data>
-  <data name="DeleteTableRow" xml:space="preserve">
-    <value>Обриши ред табеле</value>
-  </data>
-  <data name="AddTableColumnBefore" xml:space="preserve">
-    <value>Додај колону пре</value>
-  </data>
-  <data name="AddTableColumnAfter" xml:space="preserve">
-    <value>Додај колону после</value>
-  </data>
-  <data name="DeleteTableColumn" xml:space="preserve">
-    <value>Обриши колону табеле</value>
-  </data>
-  <data name="ToggleTableHeaderRow" xml:space="preserve">
-    <value>Укључи или искључи ред заглавља</value>
-  </data>
-  <data name="ToggleTableHeaderColumn" xml:space="preserve">
-    <value>Укључи или искључи колону заглавља</value>
-  </data>
-  <data name="EditTableCaption" xml:space="preserve">
-    <value>Уреди наслов табеле</value>
-  </data>
-  <data name="TableFirstRowHeaders" xml:space="preserve">
-    <value>Користи први ред као заглавља колона</value>
-  </data>
-  <data name="TableOperation" xml:space="preserve">
-    <value>Радња над табелом</value>
-  </data>
-  <data name="TableRows" xml:space="preserve">
-    <value>Редови</value>
-  </data>
-  <data name="TableColumns" xml:space="preserve">
-    <value>Колоне</value>
-  </data>
-  <data name="TableCaption" xml:space="preserve">
-    <value>Наслов табеле</value>
-  </data>
-  <data name="TableSelectionContext" xml:space="preserve">
-    <value>Редови: {0}; колоне: {1}; почетак изабране ћелије: ред {2}, колона {3}.</value>
-  </data>
-  <data name="TableInsertionHelp" xml:space="preserve">
-    <value>Поставите курсор у пасус или наслов. Нова семантичка XHTML табела умеће се после њега.</value>
-  </data>
-  <data name="TableEditingHelp" xml:space="preserve">
-    <value>Редови, колоне, заглавља и наслови користе заједничку историју поништавања измена радног нацрта. Садржај спојених ћелија, групе редова и везе ка заглављима остају сачувани у преосталим ћелијама. Брисање реда или колоне уклања њихове ћелије које нису спојене са преосталим редовима или колонама. Неподржане структуре можете уређивати у приказу кода.</value>
-  </data>
   <data name="TableUpdatedDraft" xml:space="preserve">
     <value>Табела је ажурирана у активном радном нацрту. Поништавање враћа претходни садржај и структуру.</value>
   </data>
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>Извор, избор или профил валидације је промењен. Поново отворите уређивач табеле за тренутни садржај.</value>
   </data>
-  <data name="InsertOrEditFootnote" xml:space="preserve">
-    <value>Уметни или измени фусноту</value>
-  </data>
-  <data name="FootnoteReferenceLabel" xml:space="preserve">
-    <value>Ознака референце</value>
-  </data>
-  <data name="FootnoteBodyText" xml:space="preserve">
-    <value>Текст фусноте</value>
-  </data>
-  <data name="FootnoteBacklinkLabel" xml:space="preserve">
-    <value>Ознака повратне везе</value>
-  </data>
-  <data name="ApplyFootnote" xml:space="preserve">
-    <value>Примени фусноту</value>
-  </data>
-  <data name="FootnoteEditingHelp" xml:space="preserve">
-    <value>Креирајте или заједно измените референцу, текст фусноте и узајамне повратне везе. Важећи нацрти се прво примењују као засебан корак опозивања. Постојеће форматирање и ID ознаке се чувају.</value>
-  </data>
-  <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
-    <value>Активни профил валидације не дозвољава елементе или атрибуте потребне за ову фусноту.</value>
-  </data>
-  <data name="FootnoteTargetContext" xml:space="preserve">
-    <value>Референца: {0} · Фуснота: {1} · Долазне референце: {2}</value>
-  </data>
   <data name="FootnoteEditContextChanged" xml:space="preserve">
     <value>Контекст фусноте се променио док је уређивач био отворен. Новије измене су сачуване.</value>
   </data>
   <data name="FootnoteUpdated" xml:space="preserve">
     <value>Референца, текст фусноте и повратне везе су ажурирани.</value>
-  </data>
-  <data name="InsertOrEditPageMarker" xml:space="preserve">
-    <value>Уметни или измени ознаку странице</value>
-  </data>
-  <data name="PrintedPageLabel" xml:space="preserve">
-    <value>Ознака штампане странице</value>
-  </data>
-  <data name="PageMarkerElementId" xml:space="preserve">
-    <value>ID ознаке (XML име)</value>
-  </data>
-  <data name="ApplyPageMarker" xml:space="preserve">
-    <value>Примени ознаку странице</value>
-  </data>
-  <data name="PageMarkerEditingHelp" xml:space="preserve">
-    <value>Уметните празну семантичку ознаку без додавања размака или видљивог текста. Измените ознаку штампане странице и јединствени XML ID. Локалне XML везе ка преименованом ID-ју ажурирају се заједно; важећи нацрти чине засебан корак опозивања.</value>
-  </data>
-  <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
-    <value>Активни профил не дозвољава елементе или атрибуте потребне за ову ознаку странице.</value>
   </data>
   <data name="PageMarkerEditContextChanged" xml:space="preserve">
     <value>Контекст ознаке странице се променио док је уређивач био отворен. Новије измене су сачуване.</value>
@@ -3826,33 +3568,6 @@
   <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
     <value>Пројекат има {0} непотврђених нацрта, од којих {1} има синтаксне грешке. Отворите Непотврђене нацрте за преглед или навигацију. Примена потврђује измене извора; чување записује пројекат.</value>
   </data>
-  <data name="BookMetadata" xml:space="preserve">
-    <value>Метаподаци књиге</value>
-  </data>
-  <data name="MetadataTitle" xml:space="preserve">
-    <value>Наслов</value>
-  </data>
-  <data name="MetadataAuthor" xml:space="preserve">
-    <value>Аутор</value>
-  </data>
-  <data name="MetadataLanguage" xml:space="preserve">
-    <value>Језик (BCP 47)</value>
-  </data>
-  <data name="MetadataIdentifier" xml:space="preserve">
-    <value>Идентификатор</value>
-  </data>
-  <data name="MetadataExplanation" xml:space="preserve">
-    <value>Промењене вредности уписују се у пакет као један корак који Опозови поништава. Сви остали елементи метаподатака, атрибути и допуне остају, и ништа се не уклања.</value>
-  </data>
-  <data name="OtherMetadata" xml:space="preserve">
-    <value>Остали метаподаци</value>
-  </data>
-  <data name="MetadataKeptUnchanged" xml:space="preserve">
-    <value>Остаје непромењено: {0}</value>
-  </data>
-  <data name="ApplyMetadata" xml:space="preserve">
-    <value>Примени метаподатке</value>
-  </data>
   <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
     <value>Отворите EPUB ревизију да бисте уредили метаподатке пакета.</value>
   </data>
@@ -3871,60 +3586,6 @@
   <data name="EditBookMetadata" xml:space="preserve">
     <value>Уреди метаподатке књиге</value>
   </data>
-  <data name="TableOfContents" xml:space="preserve">
-    <value>Садржај</value>
-  </data>
-  <data name="ContentsEntryLabel" xml:space="preserve">
-    <value>Назив</value>
-  </data>
-  <data name="ContentsEntryTarget" xml:space="preserve">
-    <value>Одредиште</value>
-  </data>
-  <data name="ApplyTableOfContents" xml:space="preserve">
-    <value>Примени садржај</value>
-  </data>
-  <data name="TableOfContentsExplanation" xml:space="preserve">
-    <value>Свака ставка води на документ из редоследа читања или на неки његов наслов. Ставка може да буде највише један ниво дубље од претходне, а ставке које у редоследу читања долазе пре претходне су означене. Преписује се само листа садржаја, као један корак који Опозови поништава.</value>
-  </data>
-  <data name="AddContentsEntry" xml:space="preserve">
-    <value>Додај ставку</value>
-  </data>
-  <data name="RemoveContentsEntry" xml:space="preserve">
-    <value>Уклони</value>
-  </data>
-  <data name="MoveContentsEntryUp" xml:space="preserve">
-    <value>Помери горе</value>
-  </data>
-  <data name="MoveContentsEntryDown" xml:space="preserve">
-    <value>Помери доле</value>
-  </data>
-  <data name="OutdentContentsEntry" xml:space="preserve">
-    <value>Смањи увлачење</value>
-  </data>
-  <data name="IndentContentsEntry" xml:space="preserve">
-    <value>Увуци</value>
-  </data>
-  <data name="ContentsEntryProblem" xml:space="preserve">
-    <value>Ставка {0}: {1}</value>
-  </data>
-  <data name="ContentsRowTargetInSpine" xml:space="preserve">
-    <value>{0} · редослед читања {1}</value>
-  </data>
-  <data name="ContentsRowTarget" xml:space="preserve">
-    <value>{0}</value>
-  </data>
-  <data name="ContentsRowBeforePrevious" xml:space="preserve">
-    <value>{0} · пре претходне ставке у редоследу читања</value>
-  </data>
-  <data name="ContentsEntryWithoutLabel" xml:space="preserve">
-    <value>(без назива)</value>
-  </data>
-  <data name="ContentsRowAccessibleName" xml:space="preserve">
-    <value>{0}, ниво {1}, {2}. {3}</value>
-  </data>
-  <data name="EditTableOfContents" xml:space="preserve">
-    <value>Уреди садржај</value>
-  </data>
   <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
     <value>Отворите EPUB ревизију са навигационим документом да бисте уредили садржај.</value>
   </data>
@@ -3939,30 +3600,6 @@
   </data>
   <data name="TableOfContentsChanged" xml:space="preserve">
     <value>Садржај је промењен. Опозови поништава измену, а Сачувај је задржава у пројекту.</value>
-  </data>
-  <data name="ElementAttributesTitle" xml:space="preserve">
-    <value>Атрибути елемента</value>
-  </data>
-  <data name="RemoveAttribute" xml:space="preserve">
-    <value>Уклони</value>
-  </data>
-  <data name="RemoveNamedAttribute" xml:space="preserve">
-    <value>Уклони {0}</value>
-  </data>
-  <data name="AddAttribute" xml:space="preserve">
-    <value>Додај атрибут</value>
-  </data>
-  <data name="NewAttributeValue" xml:space="preserve">
-    <value>Вредност</value>
-  </data>
-  <data name="ApplyAttributes" xml:space="preserve">
-    <value>Примени атрибуте</value>
-  </data>
-  <data name="AttributesOfElement" xml:space="preserve">
-    <value>Атрибути елемента &lt;{0}&gt;</value>
-  </data>
-  <data name="AttributesExplanation" xml:space="preserve">
-    <value>Промените, уклоните или додајте атрибуте које активни профил дозвољава. Промењени ID се ажурира у свакој вези и ID референци која на њега упућује; ID који се још користи не може да се уклони, а ID-јеви остају јединствени. Примена потврђује нацрте на чекању заједно са овом изменом као један корак који Опозови поништава.</value>
   </data>
   <data name="EditAttributesOfTheSelectedElement" xml:space="preserve">
     <value>Уреди атрибуте изабраног елемента</value>
@@ -3981,18 +3618,6 @@
   </data>
   <data name="AttributesChanged" xml:space="preserve">
     <value>Атрибути су промењени, заједно са свим референцама на преименовани ID. Опозови поништава измену.</value>
-  </data>
-  <data name="FileName" xml:space="preserve">
-    <value>Име датотеке</value>
-  </data>
-  <data name="DocumentTitle" xml:space="preserve">
-    <value>Наслов</value>
-  </data>
-  <data name="FileNameExplanation" xml:space="preserve">
-    <value>Користите слова, цифре, цртице, доње црте и тачке. Преименована датотека остаје у својој фасцикли и задржава наставак, а све везе ка њој ажурирају се у истом кораку.</value>
-  </data>
-  <data name="ApplyFileName" xml:space="preserve">
-    <value>Примени</value>
   </data>
   <data name="AddDocument" xml:space="preserve">
     <value>Додај документ</value>
@@ -4407,9 +4032,6 @@
   <data name="SettingsChoice" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="AlignRight" xml:space="preserve">
-    <value>Поравнај десно</value>
-  </data>
   <data name="HeadingLevel" xml:space="preserve">
     <value>Наслов {0}</value>
   </data>
@@ -4653,9 +4275,6 @@
   <data name="RibbonModify" xml:space="preserve">
     <value>Измени</value>
   </data>
-  <data name="RibbonRename" xml:space="preserve">
-    <value>Преименуј</value>
-  </data>
   <data name="RibbonFindInstances" xml:space="preserve">
     <value>Пронађи примене</value>
   </data>
@@ -4725,12 +4344,6 @@
   <data name="RibbonEndnote" xml:space="preserve">
     <value>Завршна напомена</value>
   </data>
-  <data name="RibbonCrossReference" xml:space="preserve">
-    <value>Унакрсна референца</value>
-  </data>
-  <data name="RibbonIndexEntry" xml:space="preserve">
-    <value>Одредница индекса</value>
-  </data>
   <data name="RibbonTocEntry" xml:space="preserve">
     <value>Ставка садржаја</value>
   </data>
@@ -4757,9 +4370,6 @@
   </data>
   <data name="RibbonHyperlink" xml:space="preserve">
     <value>Хипервеза</value>
-  </data>
-  <data name="RibbonAnchor" xml:space="preserve">
-    <value>Сидро</value>
   </data>
   <data name="RibbonLinks" xml:space="preserve">
     <value>Везе</value>
@@ -4788,14 +4398,8 @@
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Уреди садржај</value>
   </data>
-  <data name="RibbonGenerateToc" xml:space="preserve">
-    <value>Направи садржај</value>
-  </data>
   <data name="RibbonSpineOrder" xml:space="preserve">
     <value>Редослед докумената</value>
-  </data>
-  <data name="RibbonPageList" xml:space="preserve">
-    <value>Списак страна</value>
   </data>
   <data name="RibbonBookLanguage" xml:space="preserve">
     <value>Језик књиге</value>
@@ -4805,9 +4409,6 @@
   </data>
   <data name="RibbonResources" xml:space="preserve">
     <value>Ресурси</value>
-  </data>
-  <data name="RibbonManifest" xml:space="preserve">
-    <value>Манифест</value>
   </data>
   <data name="RibbonIdentifiers" xml:space="preserve">
     <value>Идентификатори</value>
@@ -4841,12 +4442,6 @@
   </data>
   <data name="RibbonSelectionLanguage" xml:space="preserve">
     <value>Језик избора</value>
-  </data>
-  <data name="RibbonDetectLanguage" xml:space="preserve">
-    <value>Откривање језика</value>
-  </data>
-  <data name="RibbonBookLanguages" xml:space="preserve">
-    <value>Језици у књизи</value>
   </data>
   <data name="RibbonAddWord" xml:space="preserve">
     <value>Додај реч</value>
@@ -5175,12 +4770,6 @@
   <data name="RibbonRowsColumns" xml:space="preserve">
     <value>Редови и колоне</value>
   </data>
-  <data name="RibbonMergeCells" xml:space="preserve">
-    <value>Споји ћелије</value>
-  </data>
-  <data name="RibbonSplitCell" xml:space="preserve">
-    <value>Подели ћелију</value>
-  </data>
   <data name="RibbonCellProperties" xml:space="preserve">
     <value>Својства ћелије</value>
   </data>
@@ -5253,9 +4842,6 @@
   <data name="RibbonExportBookDesign" xml:space="preserve">
     <value>Извези дизајн књиге</value>
   </data>
-  <data name="RibbonTableFromClipboard" xml:space="preserve">
-    <value>Табела из привремене меморије</value>
-  </data>
   <data name="RibbonInsertCaption" xml:space="preserve">
     <value>Уметни натпис</value>
   </data>
@@ -5264,9 +4850,6 @@
   </data>
   <data name="RibbonUsePdfPageForMarker" xml:space="preserve">
     <value>Користи PDF страну за ознаку</value>
-  </data>
-  <data name="RibbonBookCover" xml:space="preserve">
-    <value>Корице књиге</value>
   </data>
   <data name="RibbonSourceOperationScope" xml:space="preserve">
     <value>Опсег измене извора</value>
@@ -5297,12 +4880,6 @@
   </data>
   <data name="RibbonProofingIssuesPanel" xml:space="preserve">
     <value>Панел језичких налаза</value>
-  </data>
-  <data name="RibbonImageAlignment" xml:space="preserve">
-    <value>Поравнање слике</value>
-  </data>
-  <data name="RibbonRenumberFootnotes" xml:space="preserve">
-    <value>Пренумериши фусноте</value>
   </data>
   <data name="FeatureNotImplemented" xml:space="preserve">
     <value>Функционалност још није имплементирана</value>
@@ -5445,15 +5022,6 @@
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Тематски прелом је уметнут у нацрт; Опозови га уклања заједно са поделом пасуса.</value>
   </data>
-  <data name="AnchorId" xml:space="preserve">
-    <value>ID сидра</value>
-  </data>
-  <data name="InsertAnchorAction" xml:space="preserve">
-    <value>Уметни</value>
-  </data>
-  <data name="AnchorHelp" xml:space="preserve">
-    <value>Сидро постаје циљ везе у {0}. Његов ID мора бити јединствен у овом документу; околни текст и ID-ови остају непромењени.</value>
-  </data>
   <data name="AnchorTargetChanged" xml:space="preserve">
     <value>Извор или курсор су се променили док је сидро именовано; ништа није уметнуто.</value>
   </data>
@@ -5477,15 +5045,6 @@
   </data>
   <data name="SectionBreakInserted" xml:space="preserve">
     <value>Документ {0} је подељен; остатак се наставља у {1}, одмах после њега, а везе ка помереним ID-овима га прате.</value>
-  </data>
-  <data name="TocHeadingLevels" xml:space="preserve">
-    <value>Наслови од 1 до {0}</value>
-  </data>
-  <data name="TocDeepestLevel" xml:space="preserve">
-    <value>Укључи наслове</value>
-  </data>
-  <data name="TocGenerationHelp" xml:space="preserve">
-    <value>Ставке настају из наслова редом којим су у spine-у и отварају се у уређивачу садржаја на преглед. Ознаке постојећих ставки и исправне ручне ставке остају; ништа се не уписује док не примените.</value>
   </data>
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Прескочени наслови без ID-а: {1}</value>
@@ -5571,27 +5130,6 @@
   <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
     <value>Уклонити референцу {0} и њену повратну везу? Тело напомене остаје због осталих референци ({1}).</value>
   </data>
-  <data name="LanguageInventoryCount" xml:space="preserve">
-    <value>{0} · Распони текста ({1})</value>
-  </data>
-  <data name="LanguageInventoryPackage" xml:space="preserve">
-    <value>Метаподаци EPUB пакета · {0}</value>
-  </data>
-  <data name="LanguageInventoryContent" xml:space="preserve">
-    <value>Језици садржаја</value>
-  </data>
-  <data name="LanguageInventoryMixed" xml:space="preserve">
-    <value>Садржај користи више језика.</value>
-  </data>
-  <data name="LanguageInventoryExcluded" xml:space="preserve">
-    <value>Изостављени неважећи нацрти ({0})</value>
-  </data>
-  <data name="LanguageInventoryRange" xml:space="preserve">
-    <value>{0} · Позиција у извору {1} · Дужина {2} · {3}</value>
-  </data>
-  <data name="LanguageInventoryDeclared" xml:space="preserve">
-    <value>Наведен на елементу</value>
-  </data>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
   </data>
@@ -5604,47 +5142,8 @@
   <data name="SelectSourceRangeFirst" xml:space="preserve">
     <value>Прво означите опсег извора за измену.</value>
   </data>
-  <data name="SourceScopeEditsInFile" xml:space="preserve">
-    <value>{0} ({1} измена)</value>
-  </data>
-  <data name="RenumberFootnotesAction" xml:space="preserve">
-    <value>Пренумериши</value>
-  </data>
-  <data name="FootnoteNumberingRow" xml:space="preserve">
-    <value>{0}: {1} → {2} (повратних веза: {3})</value>
-  </data>
-  <data name="FootnoteNumberingSummary" xml:space="preserve">
-    <value>Нумерисаних референци по редоследу читања: {0}; мења се ознака: {1}.</value>
-  </data>
-  <data name="FootnoteNumberingHelp" xml:space="preserve">
-    <value>Бројеви прате редослед читања кроз spine; напомена са више референци задржава један број, који показују и њене повратне везе. Искључите ред да бисте задржали његову ознаку. Симболи без цифара се никад не мењају.</value>
-  </data>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Фусноте су пренумерисане у документима: {0}.</value>
-  </data>
-  <data name="ApplyPageList" xml:space="preserve">
-    <value>Примени листу страна</value>
-  </data>
-  <data name="BuildPageListFromMarkers" xml:space="preserve">
-    <value>Направи из ознака страна</value>
-  </data>
-  <data name="AddPageListEntry" xml:space="preserve">
-    <value>Додај страну</value>
-  </data>
-  <data name="RemovePageListEntry" xml:space="preserve">
-    <value>Уклони</value>
-  </data>
-  <data name="PageListLabel" xml:space="preserve">
-    <value>Ознака стране</value>
-  </data>
-  <data name="PageListTarget" xml:space="preserve">
-    <value>Веза ка ознаци стране</value>
-  </data>
-  <data name="PageListHelp" xml:space="preserve">
-    <value>Сваки ред једном именује штампану страну и повезује је са њеном ознаком по редоследу читања. Садржај и редослед spine-а се не мењају.</value>
-  </data>
-  <data name="PageListSummary" xml:space="preserve">
-    <value>Страна: {0}; са проблемима: {1}.</value>
   </data>
   <data name="PageListCouldNotBeChanged" xml:space="preserve">
     <value>Листа страна није могла да се промени.</value>
@@ -5655,24 +5154,6 @@
   <data name="PageListChanged" xml:space="preserve">
     <value>Листа страна је примењена, страна: {0}.</value>
   </data>
-  <data name="BookCoverImage" xml:space="preserve">
-    <value>Слика насловне стране</value>
-  </data>
-  <data name="UseAsCover" xml:space="preserve">
-    <value>Користи као насловну</value>
-  </data>
-  <data name="ImportCoverImage" xml:space="preserve">
-    <value>Увези датотеку слике…</value>
-  </data>
-  <data name="BookHasNoCover" xml:space="preserve">
-    <value>Књига не наводи слику насловне стране.</value>
-  </data>
-  <data name="CurrentBookCover" xml:space="preserve">
-    <value>Тренутна насловна: {0}</value>
-  </data>
-  <data name="BookCoverHelp" xml:space="preserve">
-    <value>Изабрана слика добија EPUB својство насловне стране; њене друге употребе у тексту и њени бајтови остају непромењени.</value>
-  </data>
   <data name="BookCoverContextChanged" xml:space="preserve">
     <value>Ревизија се променила током избора насловне стране; изаберите је поново.</value>
   </data>
@@ -5681,24 +5162,6 @@
   </data>
   <data name="BookCoverChanged" xml:space="preserve">
     <value>Насловна страна је постављена на {0}.</value>
-  </data>
-  <data name="ApplyManifest" xml:space="preserve">
-    <value>Примени манифест</value>
-  </data>
-  <data name="ManifestHelp" xml:space="preserve">
-    <value>Уредите ID-јеве, media type-ове и својства. Промењен ID се замењује у spine-у и другим референцама пакета; преименујте ресурс да бисте променили његов href.</value>
-  </data>
-  <data name="ManifestId" xml:space="preserve">
-    <value>ID</value>
-  </data>
-  <data name="ManifestMediaType" xml:space="preserve">
-    <value>Тип медија</value>
-  </data>
-  <data name="ManifestProperties" xml:space="preserve">
-    <value>Својства</value>
-  </data>
-  <data name="ManifestSummary" xml:space="preserve">
-    <value>Ставки: {0}; са проблемима: {1}.</value>
   </data>
   <data name="ManifestUnchanged" xml:space="preserve">
     <value>Манифест је непромењен.</value>
@@ -5709,50 +5172,11 @@
   <data name="ManifestChanged" xml:space="preserve">
     <value>Манифест је ажуриран, промењених ставки: {0}.</value>
   </data>
-  <data name="ClipboardTableHeaderRow" xml:space="preserve">
-    <value>Користи први ред као заглавља колона</value>
-  </data>
-  <data name="InsertClipboardTable" xml:space="preserve">
-    <value>Уметни табелу</value>
-  </data>
-  <data name="ClipboardTableSize" xml:space="preserve">
-    <value>Редова: {0} × колона: {1}</value>
-  </data>
-  <data name="ClipboardTableFirstRow" xml:space="preserve">
-    <value>Први ред: {0}</value>
-  </data>
   <data name="EndnoteInserted" xml:space="preserve">
     <value>Енднота је уметнута; њено тело је у {0}.</value>
   </data>
-  <data name="CrossReferenceTargetRow" xml:space="preserve">
-    <value>{0} — {1}</value>
-  </data>
-  <data name="CrossReferenceTarget" xml:space="preserve">
-    <value>Одредиште</value>
-  </data>
-  <data name="InsertCrossReference" xml:space="preserve">
-    <value>Уметни референцу</value>
-  </data>
-  <data name="CrossReferenceHelp" xml:space="preserve">
-    <value>Изабрани текст се повезује са одредиштем релативном интерном референцом; сам текст се не мења.</value>
-  </data>
-  <data name="NoCrossReferenceTargets" xml:space="preserve">
-    <value>Књига нема наслове, слике, табеле ни сидра са јединственим ID-јем.</value>
-  </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Унакрсна референца на {0} је додата у нацрт.</value>
-  </data>
-  <data name="IndexTerm" xml:space="preserve">
-    <value>Термин индекса</value>
-  </data>
-  <data name="AddIndexEntry" xml:space="preserve">
-    <value>Додај у индекс</value>
-  </data>
-  <data name="IndexEntryExisting" xml:space="preserve">
-    <value>Индекс у {0} већ наводи овај термин са локатора: {1}; ова појава постаје следећи.</value>
-  </data>
-  <data name="IndexEntryNew" xml:space="preserve">
-    <value>Нова ставка за овај термин додаје се у индекс у {0}.</value>
   </data>
   <data name="IndexEntryAdded" xml:space="preserve">
     <value>„{0}” је додат у индекс у {1}.</value>
@@ -5760,29 +5184,8 @@
   <data name="ApplyBookColors" xml:space="preserve">
     <value>Примени боје</value>
   </data>
-  <data name="EditFigureCaption" xml:space="preserve">
-    <value>Уреди натпис илустрације</value>
-  </data>
   <data name="CaptionApplied" xml:space="preserve">
     <value>Натпис је примењен.</value>
-  </data>
-  <data name="DetectedLanguageStrongEvidence" xml:space="preserve">
-    <value>Висока поузданост</value>
-  </data>
-  <data name="DetectedLanguageModerateEvidence" xml:space="preserve">
-    <value>Умерена поузданост</value>
-  </data>
-  <data name="DetectedLanguageMixedScripts" xml:space="preserve">
-    <value>Селекција садржи више писама.</value>
-  </data>
-  <data name="DetectedLanguageInsufficient" xml:space="preserve">
-    <value>Означите дужи одломак да бисте препознали језик.</value>
-  </data>
-  <data name="DetectedLanguageAmbiguous" xml:space="preserve">
-    <value>Нема довољно језичких показатеља за предлог.</value>
-  </data>
-  <data name="DetectedLanguageCandidate" xml:space="preserve">
-    <value>{0} ({1}) · {2}</value>
   </data>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Језик је уписан за означени опсег.</value>
@@ -5935,21 +5338,6 @@
   </data>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Уметнут је прелом реда.</value>
-  </data>
-  <data name="SourceFormattingOptions" xml:space="preserve">
-    <value>Опције форматирања извора</value>
-  </data>
-  <data name="SourceFormattingWidth" xml:space="preserve">
-    <value>Жељена ширина реда у колонама</value>
-  </data>
-  <data name="SourceFormattingUseTabs" xml:space="preserve">
-    <value>Увлачи табулаторима</value>
-  </data>
-  <data name="SourceFormattingReflow" xml:space="preserve">
-    <value>Преломи дуге редове извора</value>
-  </data>
-  <data name="SourceFormattingHelp" xml:space="preserve">
-    <value>Прегледајте измене пре примене. Прозни текст у документима са ауторским стиловима и други садржај осетљив на размаке остају сачувани.</value>
   </data>
   <data name="SourceFormattingLongLines" xml:space="preserve">
     <value>Број редова који после форматирања имају више од {1} колона: {0}.</value>
@@ -6398,15 +5786,6 @@
   <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
     <value>Отворите радни простор Поређење да бисте изабрали видљиве референтне изворе.</value>
   </data>
-  <data name="RenameBookmark" xml:space="preserve">
-    <value>Преименуј обележивач</value>
-  </data>
-  <data name="BookmarkName" xml:space="preserve">
-    <value>Назив обележивача</value>
-  </data>
-  <data name="RenameBookmarkHelp" xml:space="preserve">
-    <value>Обележивач задржава своје место у {0}. Празан назив враћа обележени текст.</value>
-  </data>
   <data name="BookmarkRenamed" xml:space="preserve">
     <value>Обележивач је преименован: {0}</value>
   </data>
@@ -6461,29 +5840,11 @@
   <data name="NoLaterContentsPlace" xml:space="preserve">
     <value>Нема каснијег места у историји садржаја.</value>
   </data>
-  <data name="GoToSourcePage" xml:space="preserve">
-    <value>Иди на изворну страну</value>
-  </data>
   <data name="NextSourcePage" xml:space="preserve">
     <value>Следећа изворна страна</value>
   </data>
   <data name="PreviousSourcePage" xml:space="preserve">
     <value>Претходна изворна страна</value>
-  </data>
-  <data name="SourcePages" xml:space="preserve">
-    <value>Изворне стране</value>
-  </data>
-  <data name="SourcePageLabel" xml:space="preserve">
-    <value>Ознака стране</value>
-  </data>
-  <data name="SourcePagesFromPageList" xml:space="preserve">
-    <value>Стране потичу из листе страна књиге.</value>
-  </data>
-  <data name="SourcePagesFromMarkers" xml:space="preserve">
-    <value>Књига нема листу страна; стране потичу из њених ознака страна.</value>
-  </data>
-  <data name="SourcePagesUnresolved" xml:space="preserve">
-    <value>{0} ставки листе страна не води никуда и нису наведене.</value>
   </data>
   <data name="NoSourcePages" xml:space="preserve">
     <value>Ова књига нема листу страна ни ознаке страна.</value>
@@ -6719,9 +6080,6 @@
   <data name="RibbonUnderlineText" xml:space="preserve">
     <value>Подвуци</value>
   </data>
-  <data name="RibbonAnnotationNote" xml:space="preserve">
-    <value>Додај белешку</value>
-  </data>
   <data name="RibbonEditAnnotation" xml:space="preserve">
     <value>Уреди анотацију</value>
   </data>
@@ -6778,27 +6136,6 @@
   </data>
   <data name="AnnotationFilter" xml:space="preserve">
     <value>Претражи анотације</value>
-  </data>
-  <data name="AnnotationNoteText" xml:space="preserve">
-    <value>Белешка</value>
-  </data>
-  <data name="AnnotationNoteExcerpt" xml:space="preserve">
-    <value>Анотирани текст: „{0}“</value>
-  </data>
-  <data name="AnnotationColor" xml:space="preserve">
-    <value>Боја</value>
-  </data>
-  <data name="AnnotationColorYellow" xml:space="preserve">
-    <value>Жута</value>
-  </data>
-  <data name="AnnotationColorGreen" xml:space="preserve">
-    <value>Зелена</value>
-  </data>
-  <data name="AnnotationColorBlue" xml:space="preserve">
-    <value>Плава</value>
-  </data>
-  <data name="AnnotationColorPink" xml:space="preserve">
-    <value>Розе</value>
   </data>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>Прво отварање на macOS-у: покрените BookProof.sh у Терминалу. Ово издање нема Apple Developer ID потпис и није нотаризовано. macOS може да прикаже преузету непотписану апликацију као оштећену. Покретач проверава све датотеке у пакету апликације, па тражи одобрење пре уклањања забране само са ове апликације BookProof.app. Одобрите само преузимање чијем извору верујете. После одобрења можете уобичајено да отварате BookProof.app.</value>
@@ -8789,143 +8126,8 @@
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Попис класа</value>
   </data>
-  <data name="PublicationReadinessCommandTitle" xml:space="preserve">
-    <value>Спремност публикације</value>
-  </data>
-  <data name="PublicationReadinessHelp" xml:space="preserve">
-    <value>Шта ревизија има и шта њеном извозу још треба. Блокирајуће ставке заустављају извоз EPUB-а; остале вреди погледати пре објављивања. Овде се ништа не мења.</value>
-  </data>
-  <data name="PublicationReadinessChecks" xml:space="preserve">
-    <value>Провере публикације</value>
-  </data>
-  <data name="PublicationReadinessRow" xml:space="preserve">
-    <value>{0} · {1}: {2}</value>
-  </data>
-  <data name="PublicationReadinessReady" xml:space="preserve">
-    <value>Публикација је спремна за извоз.</value>
-  </data>
-  <data name="PublicationReadinessAttention" xml:space="preserve">
-    <value>Извоз је могућ. Ставке које траже пажњу: {0}.</value>
-  </data>
-  <data name="PublicationReadinessBlocked" xml:space="preserve">
-    <value>Извоз је блокиран. Блокирајуће ставке: {0}.</value>
-  </data>
-  <data name="PublicationReadinessSettle" xml:space="preserve">
-    <value>Реши изабрано</value>
-  </data>
   <data name="PublicationReadinessShown" xml:space="preserve">
     <value>Спремност публикације: {0}</value>
-  </data>
-  <data name="PublicationLevelReady" xml:space="preserve">
-    <value>Спремно</value>
-  </data>
-  <data name="PublicationLevelAttention" xml:space="preserve">
-    <value>Пажња</value>
-  </data>
-  <data name="PublicationLevelBlocking" xml:space="preserve">
-    <value>Блокира извоз</value>
-  </data>
-  <data name="PublicationCheckRevision" xml:space="preserve">
-    <value>Ревизија</value>
-  </data>
-  <data name="PublicationCheckDrafts" xml:space="preserve">
-    <value>Нацрти</value>
-  </data>
-  <data name="PublicationCheckTitle" xml:space="preserve">
-    <value>Наслов</value>
-  </data>
-  <data name="PublicationCheckIdentifier" xml:space="preserve">
-    <value>Идентификатор</value>
-  </data>
-  <data name="PublicationCheckCreator" xml:space="preserve">
-    <value>Аутор</value>
-  </data>
-  <data name="PublicationCheckCover" xml:space="preserve">
-    <value>Корице</value>
-  </data>
-  <data name="PublicationCheckContents" xml:space="preserve">
-    <value>Садржај</value>
-  </data>
-  <data name="PublicationFindingListed" xml:space="preserve">
-    <value>наведен у навигационом документу</value>
-  </data>
-  <data name="PublicationFindingMissing" xml:space="preserve">
-    <value>недостаје</value>
-  </data>
-  <data name="PublicationFindingNoDrafts" xml:space="preserve">
-    <value>све измене су примењене</value>
-  </data>
-  <data name="PublicationFindingPendingDrafts" xml:space="preserve">
-    <value>измењени нацрти: {0}; извоз их примењује</value>
-  </data>
-  <data name="PublicationFindingInvalidDrafts" xml:space="preserve">
-    <value>неисправни нацрти: {0}; исправите их или одбаците</value>
-  </data>
-  <data name="PublicationFindingValidationCurrent" xml:space="preserve">
-    <value>актуелна, без грешака и упозорења</value>
-  </data>
-  <data name="PublicationFindingValidationWarnings" xml:space="preserve">
-    <value>актуелна, упозорења: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationErrors" xml:space="preserve">
-    <value>грешке: {0}; профил дозвољава извоз</value>
-  </data>
-  <data name="PublicationFindingValidationBlocks" xml:space="preserve">
-    <value>грешке које блокирају извоз: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationFailed" xml:space="preserve">
-    <value>није успела: {0}</value>
-  </data>
-  <data name="PublicationFindingValidationNotRun" xml:space="preserve">
-    <value>још није покренута</value>
-  </data>
-  <data name="PublicationFindingValidationStale" xml:space="preserve">
-    <value>застарела; покрените је поново</value>
-  </data>
-  <data name="PublicationFindingValidationAwaitsDrafts" xml:space="preserve">
-    <value>резултати описују потврђену ревизију, а не измењене нацрте: {0}</value>
-  </data>
-  <data name="StructureOverviewCommandTitle" xml:space="preserve">
-    <value>Преглед структуре</value>
-  </data>
-  <data name="StructureOverviewHelp" xml:space="preserve">
-    <value>Садржај, редослед читања и манифест ревизије. Избор чвора бира чворове у другим листама који воде до исте датотеке; неисправна веза је наведена на свом чвору. Овде се ништа не мења.</value>
-  </data>
-  <data name="StructureOverviewSummary" xml:space="preserve">
-    <value>Ставке садржаја: {0}; ставке редоследа читања: {1}; ставке манифеста: {2}; неисправне везе: {3}.</value>
-  </data>
-  <data name="StructureOverviewContents" xml:space="preserve">
-    <value>Садржај</value>
-  </data>
-  <data name="StructureOverviewSpine" xml:space="preserve">
-    <value>Редослед читања (spine)</value>
-  </data>
-  <data name="StructureOverviewManifest" xml:space="preserve">
-    <value>Манифест</value>
-  </data>
-  <data name="StructureOverviewContentsRow" xml:space="preserve">
-    <value>{0}{1} → {2}</value>
-  </data>
-  <data name="StructureOverviewSpineRow" xml:space="preserve">
-    <value>{0}. {1}</value>
-  </data>
-  <data name="StructureOverviewManifestRow" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="StructureOverviewProblemRow" xml:space="preserve">
-    <value>{0} — проблем: {1}</value>
-  </data>
-  <data name="StructureOverviewLinked" xml:space="preserve">
-    <value>{0} — повезани чворови: садржај {1}, редослед читања {2}, манифест {3}.</value>
-  </data>
-  <data name="StructureOverviewEmpty" xml:space="preserve">
-    <value>Ревизија нема чворове структуре.</value>
-  </data>
-  <data name="StructureOverviewGoTo" xml:space="preserve">
-    <value>Иди на</value>
-  </data>
-  <data name="StructureOverviewEditManifest" xml:space="preserve">
-    <value>Уреди манифест</value>
   </data>
   <data name="StructureOverviewOpened" xml:space="preserve">
     <value>Отворено {0} из прегледа структуре.</value>

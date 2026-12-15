@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
 using MarkerEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.RichContent;

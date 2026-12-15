@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -55,7 +54,7 @@ internal sealed partial class GuiSuite
             var headings = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();
             InvokeTextDialogButton( dialog, ControlsText.Cancel, operation );
 
-            var warning = UiText.Format( UiText.LanguageInventoryExcluded, 1 );
+            var warning = UiText.Format( SourceEditingText.LanguageInventoryExcluded, 1 );
             Check( buffer is { Draft: "<html", Error: not null } );
             Check( headings.Any( text => text?.Contains( warning, StringComparison.Ordinal ) == true ) && !headings.Contains( UiText.NoAccessibilityFindings ) );
             Check( studio.GlobalStatus.Text?.Contains( warning, StringComparison.Ordinal ) == true );

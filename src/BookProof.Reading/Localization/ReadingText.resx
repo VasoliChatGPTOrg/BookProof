@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnnotationColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="AnnotationColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="AnnotationColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="AnnotationColorPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="AnnotationColorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="AnnotationNoteExcerpt" xml:space="preserve">
+    <value>Annotated text: “{0}”</value>
+  </data>
+  <data name="AnnotationNoteText" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="BookmarkName" xml:space="preserve">
+    <value>Bookmark name</value>
+  </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Go to source page</value>
+  </data>
+  <data name="RenameBookmark" xml:space="preserve">
+    <value>Rename bookmark</value>
+  </data>
+  <data name="RenameBookmarkHelp" xml:space="preserve">
+    <value>The bookmark keeps its place in {0}. An empty name returns to the bookmarked text.</value>
+  </data>
+  <data name="RibbonAnnotationNote" xml:space="preserve">
+    <value>Add note</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Page label</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>The book has no page list; pages come from its page markers.</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Pages come from the book's page list.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} page-list entries lead nowhere and are not listed.</value>
+  </data>
+</root>

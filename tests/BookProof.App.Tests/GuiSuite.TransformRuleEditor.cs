@@ -432,7 +432,7 @@ internal sealed partial class GuiSuite
         Pump( originalOnly.LoadBookAsync( BookSide.Original, original ) );
         var kept = Snapshot( originalOnly.Session.Project.Before! );
         Execute( originalOnly, command );
-        Check( originalOnly.CommandUnavailable( unavailable ) == UiText.OpenARevisionEPUBFirst && originalOnly.GlobalStatus.Text == UiText.OpenARevisionEPUBFirst
+        Check( originalOnly.CommandUnavailable( unavailable ) == ControlsText.OpenARevisionEPUBFirst && originalOnly.GlobalStatus.Text == ControlsText.OpenARevisionEPUBFirst
             && !originalOnly.OwnedWindows.Any() && Preserved( originalOnly.Session.Project.Before!, kept ),
             command + " opened without a Revision, or changed the Original" );
         originalOnly.CloseTestSession();

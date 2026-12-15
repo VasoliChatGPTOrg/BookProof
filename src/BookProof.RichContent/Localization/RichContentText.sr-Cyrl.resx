@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from RichContentText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AddIndexEntry" xml:space="preserve">
+    <value>Додај у индекс</value>
+  </data>
+  <data name="AddTableColumnAfter" xml:space="preserve">
+    <value>Додај колону после</value>
+  </data>
+  <data name="AddTableColumnBefore" xml:space="preserve">
+    <value>Додај колону пре</value>
+  </data>
+  <data name="AddTableRowAbove" xml:space="preserve">
+    <value>Додај ред изнад</value>
+  </data>
+  <data name="AddTableRowBelow" xml:space="preserve">
+    <value>Додај ред испод</value>
+  </data>
+  <data name="AnchorHelp" xml:space="preserve">
+    <value>Сидро постаје циљ везе у {0}. Његов ID мора бити јединствен у овом документу; околни текст и ID-ови остају непромењени.</value>
+  </data>
+  <data name="AnchorId" xml:space="preserve">
+    <value>ID сидра</value>
+  </data>
+  <data name="ApplyFootnote" xml:space="preserve">
+    <value>Примени фусноту</value>
+  </data>
+  <data name="ApplyImage" xml:space="preserve">
+    <value>Примени слику</value>
+  </data>
+  <data name="ApplyPageMarker" xml:space="preserve">
+    <value>Примени ознаку странице</value>
+  </data>
+  <data name="ChooseBookImage" xml:space="preserve">
+    <value>Изаберите слику из ове књиге</value>
+  </data>
+  <data name="ClipboardTableFirstRow" xml:space="preserve">
+    <value>Први ред: {0}</value>
+  </data>
+  <data name="ClipboardTableHeaderRow" xml:space="preserve">
+    <value>Користи први ред као заглавља колона</value>
+  </data>
+  <data name="ClipboardTableSize" xml:space="preserve">
+    <value>Редова: {0} × колона: {1}</value>
+  </data>
+  <data name="CrossReferenceHelp" xml:space="preserve">
+    <value>Изабрани текст се повезује са одредиштем релативном интерном референцом; сам текст се не мења.</value>
+  </data>
+  <data name="CrossReferenceTarget" xml:space="preserve">
+    <value>Одредиште</value>
+  </data>
+  <data name="CrossReferenceTargetRow" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="DeleteTableColumn" xml:space="preserve">
+    <value>Обриши колону табеле</value>
+  </data>
+  <data name="DeleteTableRow" xml:space="preserve">
+    <value>Обриши ред табеле</value>
+  </data>
+  <data name="EditFigureCaption" xml:space="preserve">
+    <value>Уреди натпис илустрације</value>
+  </data>
+  <data name="EditTableCaption" xml:space="preserve">
+    <value>Уреди наслов табеле</value>
+  </data>
+  <data name="FootnoteBacklinkLabel" xml:space="preserve">
+    <value>Ознака повратне везе</value>
+  </data>
+  <data name="FootnoteBodyText" xml:space="preserve">
+    <value>Текст фусноте</value>
+  </data>
+  <data name="FootnoteEditingHelp" xml:space="preserve">
+    <value>Креирајте или заједно измените референцу, текст фусноте и узајамне повратне везе. Важећи нацрти се прво примењују као засебан корак опозивања. Постојеће форматирање и ID ознаке се чувају.</value>
+  </data>
+  <data name="FootnoteNumberingHelp" xml:space="preserve">
+    <value>Бројеви прате редослед читања кроз spine; напомена са више референци задржава један број, који показују и њене повратне везе. Искључите ред да бисте задржали његову ознаку. Симболи без цифара се никад не мењају.</value>
+  </data>
+  <data name="FootnoteNumberingRow" xml:space="preserve">
+    <value>{0}: {1} → {2} (повратних веза: {3})</value>
+  </data>
+  <data name="FootnoteNumberingSummary" xml:space="preserve">
+    <value>Нумерисаних референци по редоследу читања: {0}; мења се ознака: {1}.</value>
+  </data>
+  <data name="FootnoteReferenceLabel" xml:space="preserve">
+    <value>Ознака референце</value>
+  </data>
+  <data name="FootnoteTargetContext" xml:space="preserve">
+    <value>Референца: {0} · Фуснота: {1} · Долазне референце: {2}</value>
+  </data>
+  <data name="ImageAlternativeText" xml:space="preserve">
+    <value>Алтернативни текст (празно за украсну слику)</value>
+  </data>
+  <data name="ImageDescriptionTitle" xml:space="preserve">
+    <value>Опис (title)</value>
+  </data>
+  <data name="ImageEditingHelp" xml:space="preserve">
+    <value>Изаберите постојећу слику или увезите PNG, JPEG, GIF или WebP датотеку. Поставите алтернативни текст, опционе димензије и опис у атрибуту title. Постојеће регистроване слике користе заједнички нацрт и историју опозива.</value>
+  </data>
+  <data name="ImageHeightPixels" xml:space="preserve">
+    <value>Висина у пикселима (празно за аутоматску)</value>
+  </data>
+  <data name="ImageImportCheckpointHelp" xml:space="preserve">
+    <value>Увоз или регистровање слике ажурира EPUB манифест и примењује исправне нацрте на чекању као засебну тачку опозива. Неисправни нацрти блокирају увоз и остају нетакнути.</value>
+  </data>
+  <data name="ImageWidthPixels" xml:space="preserve">
+    <value>Ширина у пикселима (празно за аутоматску)</value>
+  </data>
+  <data name="ImportImageFile" xml:space="preserve">
+    <value>Увези датотеку слике</value>
+  </data>
+  <data name="IndexEntryExisting" xml:space="preserve">
+    <value>Индекс у {0} већ наводи овај термин са локатора: {1}; ова појава постаје следећи.</value>
+  </data>
+  <data name="IndexEntryNew" xml:space="preserve">
+    <value>Нова ставка за овај термин додаје се у индекс у {0}.</value>
+  </data>
+  <data name="IndexTerm" xml:space="preserve">
+    <value>Термин индекса</value>
+  </data>
+  <data name="InsertAnchorAction" xml:space="preserve">
+    <value>Уметни</value>
+  </data>
+  <data name="InsertClipboardTable" xml:space="preserve">
+    <value>Уметни табелу</value>
+  </data>
+  <data name="InsertCrossReference" xml:space="preserve">
+    <value>Уметни референцу</value>
+  </data>
+  <data name="InsertOrEditFootnote" xml:space="preserve">
+    <value>Уметни или измени фусноту</value>
+  </data>
+  <data name="InsertOrEditImage" xml:space="preserve">
+    <value>Уметни или измени слику</value>
+  </data>
+  <data name="InsertOrEditPageMarker" xml:space="preserve">
+    <value>Уметни или измени ознаку странице</value>
+  </data>
+  <data name="InsertOrEditTable" xml:space="preserve">
+    <value>Уметни или уреди табелу</value>
+  </data>
+  <data name="NoCrossReferenceTargets" xml:space="preserve">
+    <value>Књига нема наслове, слике, табеле ни сидра са јединственим ID-јем.</value>
+  </data>
+  <data name="PageMarkerEditingHelp" xml:space="preserve">
+    <value>Уметните празну семантичку ознаку без додавања размака или видљивог текста. Измените ознаку штампане странице и јединствени XML ID. Локалне XML везе ка преименованом ID-ју ажурирају се заједно; важећи нацрти чине засебан корак опозивања.</value>
+  </data>
+  <data name="PageMarkerElementId" xml:space="preserve">
+    <value>ID ознаке (XML име)</value>
+  </data>
+  <data name="PrintedPageLabel" xml:space="preserve">
+    <value>Ознака штампане странице</value>
+  </data>
+  <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе или атрибуте потребне за ову фусноту.</value>
+  </data>
+  <data name="ProfileDisallowsImagesHelp" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе слике са атрибутима извора и алтернативног текста.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
+    <value>Активни профил не дозвољава елементе или атрибуте потребне за ову ознаку странице.</value>
+  </data>
+  <data name="RenumberFootnotesAction" xml:space="preserve">
+    <value>Пренумериши</value>
+  </data>
+  <data name="RibbonAnchor" xml:space="preserve">
+    <value>Сидро</value>
+  </data>
+  <data name="RibbonCrossReference" xml:space="preserve">
+    <value>Унакрсна референца</value>
+  </data>
+  <data name="RibbonImageAlignment" xml:space="preserve">
+    <value>Поравнање слике</value>
+  </data>
+  <data name="RibbonIndexEntry" xml:space="preserve">
+    <value>Одредница индекса</value>
+  </data>
+  <data name="RibbonMergeCells" xml:space="preserve">
+    <value>Споји ћелије</value>
+  </data>
+  <data name="RibbonRenumberFootnotes" xml:space="preserve">
+    <value>Пренумериши фусноте</value>
+  </data>
+  <data name="RibbonSplitCell" xml:space="preserve">
+    <value>Подели ћелију</value>
+  </data>
+  <data name="RibbonTableFromClipboard" xml:space="preserve">
+    <value>Табела из привремене меморије</value>
+  </data>
+  <data name="TableCaption" xml:space="preserve">
+    <value>Наслов табеле</value>
+  </data>
+  <data name="TableColumns" xml:space="preserve">
+    <value>Колоне</value>
+  </data>
+  <data name="TableEditingHelp" xml:space="preserve">
+    <value>Редови, колоне, заглавља и наслови користе заједничку историју поништавања измена радног нацрта. Садржај спојених ћелија, групе редова и везе ка заглављима остају сачувани у преосталим ћелијама. Брисање реда или колоне уклања њихове ћелије које нису спојене са преосталим редовима или колонама. Неподржане структуре можете уређивати у приказу кода.</value>
+  </data>
+  <data name="TableFirstRowHeaders" xml:space="preserve">
+    <value>Користи први ред као заглавља колона</value>
+  </data>
+  <data name="TableInsertionHelp" xml:space="preserve">
+    <value>Поставите курсор у пасус или наслов. Нова семантичка XHTML табела умеће се после њега.</value>
+  </data>
+  <data name="TableOperation" xml:space="preserve">
+    <value>Радња над табелом</value>
+  </data>
+  <data name="TableRows" xml:space="preserve">
+    <value>Редови</value>
+  </data>
+  <data name="TableSelectionContext" xml:space="preserve">
+    <value>Редови: {0}; колоне: {1}; почетак изабране ћелије: ред {2}, колона {3}.</value>
+  </data>
+  <data name="ToggleTableHeaderColumn" xml:space="preserve">
+    <value>Укључи или искључи колону заглавља</value>
+  </data>
+  <data name="ToggleTableHeaderRow" xml:space="preserve">
+    <value>Укључи или искључи ред заглавља</value>
+  </data>
+</root>

@@ -1,4 +1,3 @@
-
 using Avalonia.Interactivity;
 using Vipl.BookProof.Shell;
 

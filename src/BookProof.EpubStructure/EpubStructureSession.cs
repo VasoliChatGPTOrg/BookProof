@@ -1,7 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.EpubStructure;
 
 public sealed record EpubFileChange( string Path, string? Previous = null );

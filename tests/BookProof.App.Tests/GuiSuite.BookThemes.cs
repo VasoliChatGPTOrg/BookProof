@@ -184,7 +184,7 @@ internal sealed partial class GuiSuite
             var studio = DirectWorkspace();
             var committed = studio.Session.Project.After!;
             var request = new BookThemeRequest( BookThemes.Catalog( committed ), BookThemes.Capture( committed, "Theme copy" ) );
-            var dialog = Track( new DialogViewWindow( new BookThemesDialog( request ) ) );
+            var dialog = TrackView( new BookThemesDialog( request ) );
             dialog.Show();
             Dispatcher.UIThread.RunJobs();
             Check( dialog.Width == StudioLayout.Number( "BookThemesDialog.Width", dialog )

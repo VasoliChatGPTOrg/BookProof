@@ -31,7 +31,7 @@ internal sealed class ValidationPanel
         } );
         Inspector = new Expander
         {
-            Header = UiText.Validation,
+            Header = ControlsText.Validation,
             IsExpanded = true,
             Content = Summary
         };

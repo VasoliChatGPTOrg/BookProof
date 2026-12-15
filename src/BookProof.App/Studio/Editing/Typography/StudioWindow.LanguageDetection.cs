@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
         if ( !Current() )
             return;
         var canApply = context.Profile.AllowedElements.Contains( HtmlTags.Span ) && SourceLanguage.AllowsAttributes( context.Profile );
-        if ( await new LanguageDetectionDialog( candidate, canApply ).ShowDialog<string?>( this ) is not { } tag )
+        if ( await DialogViewWindow.ShowAsync<string?>( this, new LanguageDetectionDialog( candidate, canApply ) ) is not { } tag )
             return;
         if ( !Current() )
         {

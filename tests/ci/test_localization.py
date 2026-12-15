@@ -13,14 +13,21 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.Print/Localization/PrintText', ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
             ROOT / 'src/BookProof.Automation/Localization/AutomationText',
             ROOT / 'src/BookProof.Proofing/Localization/ProofingText',
-            ROOT / 'src/BookProof.Preparation/Localization/PreparationText')
+            ROOT / 'src/BookProof.Preparation/Localization/PreparationText',
+            ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
+            ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
+            ROOT / 'src/BookProof.Reading/Localization/ReadingText')
 # #649. The application's catalog, the catalog of the shared controls and the catalogs of the modules that own their
 # interface text. The host resolves a key that a command table or a ribbon names in the first of them that has it
 # (UiText.Lookup); the validation ribbon names Cancel, which the shared dialog base owns since #677.
 APPLICATION_CATALOG = ROOT / 'src/BookProof.App/Localization/UiText'
 MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / 'src/BookProof.Formatting/Localization/FormattingText',
                    ROOT / 'src/BookProof.Automation/Localization/AutomationText',
-                   ROOT / 'src/BookProof.Proofing/Localization/ProofingText')
+                   ROOT / 'src/BookProof.Proofing/Localization/ProofingText',
+                   ROOT / 'src/BookProof.EpubStructure/Localization/EpubStructureText',
+                   ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
+                   ROOT / 'src/BookProof.Reading/Localization/ReadingText',
+                   ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText')
 SERBIAN_LATIN = 'sr-Latn'
 SERBIAN_CYRILLIC = 'sr-Cyrl'
 # Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
@@ -293,7 +300,8 @@ def table_command_keys():
     """#646 and #471. The dialog and palette use the title key on the same operation."""
     owner = 'BookProof.RichContent/TableCommands.cs'
     source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
-    titles = re.findall(r'^\s*new\( "[a-z-]+", TableOperation\.\w+, "(\w+)" \)', source, re.MULTILINE)
+    # #649. RichContent owns the captions, so the table names each as nameof( RichContentText.Key ).
+    titles = re.findall(r'^\s*new\( "[a-z-]+", TableOperation\.\w+, nameof\( RichContentText\.(\w+) \) \)', source, re.MULTILINE)
     return set(titles) | module_command_keys(owner)
 
 
@@ -381,7 +389,9 @@ class SerbianCatalogTests(unittest.TestCase):
         # #659 and #477. Citation-specific refusals come from the independent reference package.
         keys = reference_binding_keys()
         self.assertEqual({'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_typography_resolves_case_choices_and_insertion_status_in_the_current_language(self):
         # #646 and #477. The module resolves the menu labels at execution time.
@@ -410,7 +420,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'WaitForTheCurrentFileWriteToFinish', 'OpenARevisionEPUBFirst', 'NoPendingDrafts',
                           'TheActiveResourceHasNoDraftToDiscard', 'NoActiveDraftEditToUndoApplyDiscardDrafts',
                           'NoActiveDraftEditToRedoApplyDiscardDrafts'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_project_file_commands_use_localized_titles_and_shared_busy_messages(self):
         # #646 and #477. Save, export, Apply and report availability must keep their individual, localized refusals.
@@ -424,7 +436,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'OpenARevisionEPUBFirst', 'ThereAreNoModifiedDrafts', 'ValidationExportBlocked', 'ValidationExportRetryRequired',
                           'WaitForTheCurrentFileWriteToFinish', 'WaitForTheEPUBExportToFinish', 'WaitForTheProjectSaveToFinish',
                           'WaitForTheReportExportToFinish', 'WaitForTheStyleLibraryExportToFinish'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_default_panel_focus_and_layout_actions_translate_their_captions_and_status(self):
         # #646 and #477. The shell supplies seven focus captions, seven layout captions and four runtime messages.
@@ -445,7 +459,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'ThreeWayPDFComparison', 'WorkspaceNotIncluded', 'OpenARevisionEPUBForTheEditLayout',
                           'OpenARevisionEPUBFirst', 'OpenOriginalRevisionAndPDFSourcesForThePDF',
                           'OpenABookSourceBeforeUsingOrSavingA'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_comparison_tool_titles_and_guards_are_localizable(self):
         # #646 and #477. Keep distinct refusal messages for reports, analysis, appearance and source comparison.
@@ -527,7 +543,9 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'SetSelectedXHTMLElementLanguage', 'SetCurrentHTMLDocumentLanguage', 'RibbonDetectLanguage',
                           'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'SelectAWritableRevisionXHTMLResourceFirst',
                           'FixTheActiveXHTMLDraftBeforeChangingItsLanguage', 'SelectARevisionParagraphInDesignOrPlaceThe'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_source_completion_localizes_titles_preferences_and_refusals(self):
         # #646 and #407. Both preference announcements are shown without opening a dialog.
@@ -546,7 +564,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'WorkspaceNotIncluded', 'SelectAWritableRevisionXHTMLResourceFirst',
                           'FixTheInvalidSourceDraftBeforeTransformingIt', 'SelectWritableRevisionXHTMLInCodeOrSplitFirst',
                           'FixTheInvalidSourceDraftBeforeChangingStructure'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_source_navigation_translates_all_titles_and_fold_states(self):
         # #646 and #477. Keep the nine source actions and each distinct refusal from e66726d5.
@@ -568,34 +588,44 @@ class SerbianCatalogTests(unittest.TestCase):
         keys = apparatus_command_keys()
         self.assertEqual({'RibbonInsertIndex', 'InsertOrEditFootnote', 'RibbonRemoveFootnote', 'RibbonRenumberFootnotes',
                           'RibbonEndnote', 'RibbonIndexEntry'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_marker_commands_keep_their_titles_and_the_missing_scan_refusal(self):
         # #646 and #477. RichContent names five titles and the reason shown when no PDF scan is loaded.
         keys = marker_command_keys()
         self.assertEqual({'InsertOrEditPageMarker', 'RibbonThematicBreak', 'RibbonAnchor', 'RibbonAutoIncrementPrintedPage',
                           'RibbonUsePdfPageForMarker', 'PageFromPdfRequiresScan'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_contents_commands_keep_their_four_titles(self):
         # #646 and #477. EpubStructure names the titles that the window's catalog already translates.
         keys = contents_command_keys()
         self.assertEqual({'RibbonPageList', 'EditTableOfContents', 'StructureOverviewCommandTitle', 'RibbonGenerateToc'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_package_commands_localize_titles_and_both_refusals(self):
         # #646 and #477. EpubStructure resolves three titles and the two package refusals from the window's catalog.
         keys = package_command_keys()
         self.assertEqual({'RibbonBookCover', 'RibbonManifest', 'EditBookMetadata', 'OpenAnEPUBRevisionToEditItsMetadata',
                           'ApplyOrDiscardThePackageDraftFirst'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_link_and_image_commands_keep_their_titles_and_the_object_refusal(self):
         # #646 and #477. RichContent names four titles and the reason shown when no image is the selected object.
         keys = object_command_keys()
         self.assertEqual({'InsertOrEditLink', 'RibbonCrossReference', 'InsertOrEditImage', 'RibbonImageAlignment',
                           'SelectMatchingDocumentObject'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_style_commands_keep_their_titles_and_the_paragraph_refusal(self):
         # #646 and #477. Formatting names seven palette titles and the paragraph refusal.
@@ -618,7 +648,9 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'InsertOrEditTable', 'AddTableRowAbove', 'AddTableRowBelow', 'DeleteTableRow', 'AddTableColumnBefore',
                           'AddTableColumnAfter', 'DeleteTableColumn', 'ToggleTableHeaderRow', 'ToggleTableHeaderColumn',
                           'EditTableCaption', 'RibbonMergeCells', 'RibbonSplitCell', 'WorkspaceNotIncluded', 'SelectMatchingDocumentObject'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_proofing_correction_titles_and_empty_list_refusal_are_localized(self):
         # #646, #464 and #477. Bulk and individual replacements have different titles and share the application translations.
@@ -661,7 +693,9 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonNavigateProofingIssues', 'RibbonPreviousIssue', 'RibbonNextIssue',
                           'WorkspaceNotIncluded', 'OpenARevisionEPUBFirst', 'ProofingQueueRequiresCheck',
                           'SelectProofingIssueFirst'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_reading_titles_and_reasons_resolve_through_the_host(self):
         # #646 and #477. Preserve the ten command titles and five distinct reasons from 8ee967aa.
@@ -674,7 +708,9 @@ class SerbianCatalogTests(unittest.TestCase):
                           'ReadPreviousScreen', 'ReadNextScreen', 'ReadPreviousChapter', 'ReadNextChapter', 'Justify',
                           'OpenARevisionEPUBFirst', 'ReadAtFirstChapter', 'ReadAtLastChapter', 'ReadOpenDesignFirst',
                           'OpenATextResourceToAddABookmark', 'SelectABookmark', 'SelectTextToAnnotate', 'SelectAnAnnotation'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
+        # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_book_search_resolves_targets_and_skipped_sources_in_the_host(self):
         # #647, #223 and #477 (0a615f82). Nested draft refusals and localized book sides must remain discoverable.

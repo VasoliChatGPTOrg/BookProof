@@ -109,9 +109,9 @@ internal sealed partial class GuiSuite
         [
             () => new ReadingSettingsDialog( new() ),
             () => new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ),
-            () => new TocLevelDialog(),
+            () => new DialogViewWindow( new TocLevelDialog() ),
             () => new LayoutNameDialog( new( [], [] ) ),
-            () => new TextChoiceDialog( FormattingText.Alignment, [ new( "left", UiText.AlignLeft ), new( "right", UiText.AlignRight ) ], ControlsText.Apply )
+            () => new TextChoiceDialog( ControlsText.Alignment, [ new( "left", ControlsText.AlignLeft ), new( "right", ControlsText.AlignRight ) ], ControlsText.Apply )
         ];
         foreach ( var create in dialogs )
         {

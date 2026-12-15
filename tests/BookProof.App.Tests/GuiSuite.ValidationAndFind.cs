@@ -303,7 +303,7 @@ internal sealed partial class GuiSuite
         {
             var ( studio, analysis ) = ShowInspectingStudio();
             ResizeStudio( studio, 1440 );
-            Check( studio.CommandUnavailable( "problem-filter-errors" ) == UiText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable,
+            Check( studio.CommandUnavailable( "problem-filter-errors" ) == ControlsText.OpenARevisionEPUBFirst && studio.CommandUnavailable( "validation-epubcheck" ) == UiText.EpubCheckUnavailable,
                 "The Validation ribbon commands must say why they wait for a revision" );
             var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' class='a'>Two</p>" );
             var bytes = Snapshot( book );
@@ -423,7 +423,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, analysis ) = ShowInspectingStudio();
-            Check( ValidationCategoryCommands.Ids.All( id => studio.CommandUnavailable( id ) == UiText.OpenARevisionEPUBFirst ) );
+            Check( ValidationCategoryCommands.Ids.All( id => studio.CommandUnavailable( id ) == ControlsText.OpenARevisionEPUBFirst ) );
             var book = LoadSecondChapterProblems( studio, "<p id='duplicate'>One</p><p id='duplicate' hidden='hidden'>Two</p>" );
             var bytes = Snapshot( book );
             Execute( studio, "validation" );
@@ -451,7 +451,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, analysis ) = ShowInspectingStudio();
-            Check( studio.CommandUnavailable( "problem-category-css" ) == UiText.OpenARevisionEPUBFirst, "The category filter must wait for a revision" );
+            Check( studio.CommandUnavailable( "problem-category-css" ) == ControlsText.OpenARevisionEPUBFirst, "The category filter must wait for a revision" );
             var book = LoadSecondChapterProblems( studio, "<p id='twice'>One</p><p id='twice' style='color:red'>Two</p><p hidden='hidden'>Hidden</p>" );
             var bytes = Snapshot( book );
             Execute( studio, "workspace-structure", "validation" );

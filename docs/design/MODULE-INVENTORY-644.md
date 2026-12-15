@@ -3272,6 +3272,87 @@ Still in the application: the four preparation dialogs
 print setting labels that the print settings compose by key, so their
 move depends on where those labels live.
 
+### Publication, rich content, reading and source dialogs move (#649)
+
+Thirty-three dialog files (about 1.75k lines) that the application
+compiled in `Dialogs/Publication`, `Images`, `Tables`, `Notes`, `Pages`,
+`Anchors`, `Languages` and `Source` are dialog views of the modules that
+own their domain now; the eight folders are gone:
+
+- `BookProof.EpubStructure/Dialogs` (9 files, 0.7k lines): file names,
+  the manifest, the metadata, the page list, the table of contents with
+  its level dialog, the structure overview, the book cover and the
+  publication readiness list.
+- `BookProof.RichContent/Dialogs` (12 files, 0.5k lines): image
+  insertion and alignment, the table dialog and the clipboard table,
+  captions, footnotes and their numbering, page markers, anchors, cross
+  references, index entries and the generated lists.
+- `BookProof.Reading/Dialogs` (3 files, 0.1k lines): the annotation
+  note, the bookmark name and the source page.
+- `BookProof.SourceEditing/Dialogs` (9 files, 0.5k lines): the element
+  attributes, the source cleanup and format options with the scoped
+  cleanup and its preview, and the three content language dialogs.
+
+Placement of the language dialogs. The functional table gives "language
+dialogs" to Proofing. The proofing language dialog is in Proofing
+already; the language of an element, the language inventory and language
+detection edit the `lang` attribute of the source, and their commands
+are `SourceLanguageCommands` of SourceEditing, so the three dialogs
+follow their commands. This is the runner's reading; the owner has not
+confirmed it.
+
+Host seams. A module view does not reach the application's services, so
+the two dialogs that did receive what they need:
+
+- `SourceImageDialog` takes an `ImageFiles` record (pick a file with the
+  window's storage provider, read it as an `ImageAsset`). The application
+  builds it from its workspace storage (`StudioDialogs.ImageFilesOf`).
+- `PublicationReadinessDialog` takes the command that settles a check as
+  a function and the export command as a value. The mapping from a check
+  to a command of the application is `PublicationCheckCommands`
+  (`Studio/Files`); the module keeps the row and summary text.
+
+`TableCommand.Title` reads RichContent's catalog, and `TableCommands`
+names each title as `nameof( RichContentText.Key )`, so the table dialog
+no longer asks the host for a caption by name.
+
+Text. 258 entries moved from `UiText`: 103 to the new
+`EpubStructureText`, 72 to the new `RichContentText`, 17 to the new
+`ReadingText` and 66 to `SourceEditingText` (91 entries now). Eight
+captions that several modules show moved from `UiText` to `ControlsText`
+and two from `FormattingText`. The four modules implement
+`ILocalizedModule`. *Validation* is one of the shared captions: the
+host's command catalog names that category from `ControlsText`, and
+`scripts/command_matrix.py` reads it there; the generated matrix did not
+change.
+
+Geometry. Eighteen styles and forty metrics moved from the application's
+`StudioLayout.axaml` to `EpubStructureLayout.axaml` (6 styles, 21
+metrics), `RichContentLayout.axaml` (5 and 5) and
+`SourceEditingLayout.axaml` (7 and 14), which the modules give to the
+host (`IStyledModule`). Reading has no geometry of its own. The shared
+field metrics (`Dialog.PanelGap`, `Dialog.FieldsGap`,
+`Dialog.FieldsInset`, `SourceCleanup.ColumnGap`) and the
+`studio-dialog-fields` style stay in the application.
+
+Tests. The GUI checks keep their assertions and open each view in the
+dialog window (`TrackView`). They still run in the application suite:
+most of them drive the window's commands and the Revision, and the ones
+that only build a view wait for a view-test harness the package suites
+can share. `tests/ci/test_localization.py` reads the catalogs the host
+resolves a named key in for fourteen title checks and parses the table
+titles as `nameof( RichContentText.Key )`; `tests/ci/test_module_build.py`
+expects the four modules to own a catalog and dialogs and to consume the
+shared UI package; `CoreSuite.SerbianCatalogs` lists the three new
+catalogs.
+
+Still in the application (34 dialog files, 2.9k lines): the comparison
+dialogs (Review), the validation profile and accessibility findings
+(Findings), the remaining source dialogs (link, tag, line, view, paste),
+the four preparation dialogs, and the shell's own dialogs (layouts,
+workspace designer, history, drafts, recovery, presentation, reading
+settings, confirmation).
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

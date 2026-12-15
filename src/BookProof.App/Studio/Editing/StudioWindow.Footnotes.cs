@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
@@ -77,7 +76,7 @@ public sealed partial class StudioWindow
         }
         string[] lines = [ .. plan.Entries.Select( entry => UiText.Format( UiText.IndexPreviewLine, entry.Term, entry.Locators ) ) ];
         var message = UiText.Format( UiText.IndexPreview, plan.Entries.Count, plan.IndexPath, plan.AddedOccurrences, plan.RemovedLocators );
-        if ( !await new GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ).ShowDialog<bool>( this ) )
+        if ( !await DialogViewWindow.ShowAsync<bool>( this, new GeneratedListDialog( UiText.RibbonInsertIndex, message, lines ) ) )
             return;
         if ( !Current() )
         {

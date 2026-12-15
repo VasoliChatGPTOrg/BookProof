@@ -1,5 +1,3 @@
-using Vipl.BookProof.EpubStructure;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -89,7 +87,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            ShowOperationFailure( error, EpubStructureText.RibbonPageList, UiText.PageListCouldNotBeChanged );
             return;
         }
 
@@ -109,7 +107,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            ShowOperationFailure( error, EpubStructureText.RibbonPageList, UiText.PageListCouldNotBeChanged );
             return;
         }
 

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Source;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
@@ -52,7 +51,7 @@ public sealed partial class StudioWindow
         }
         var files = CaptureRevisionTextSources( input.Source.Book, scope == WholeBookSourceScope ? null : input.Source.Buffer.Path );
         var format = clean ? null : State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path ).SourceFormat;
-        var options = clean ? await new ScopedSourceCleanupOptionsDialog().ShowDialog<SourceCleanupOptions?>( this ) : null;
+        var options = clean ? await DialogViewWindow.ShowAsync<SourceCleanupOptions?>( this, new ScopedSourceCleanupOptionsDialog() ) : null;
         if ( clean && options is null || !Current() )
             return;
         var previews = await Task.Run( () => files.Select( file => Preview( file.Path, file.Text ) ).ToArray(), work.Token );
@@ -61,8 +60,8 @@ public sealed partial class StudioWindow
         var changes = previews.Where( file => file.Before != file.After ).ToArray();
         var report = format is null ? null : UiText.Format( UiText.SourceFormattingLongLines,
             previews.Sum( change => SourceFormatting.CountLongLines( change.After, format ) ), format.Width );
-        var preview = new ScopedSourcePreviewDialog( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
-        if ( !await preview.ShowDialog<bool>( this ) )
+        ScopedSourcePreviewDialog preview = new( title, SourceScopes.Single( option => option.Value == scope ).Caption, changes, report );
+        if ( !await DialogViewWindow.ShowAsync<bool>( this, preview ) )
             return;
         if ( !Current() )
         {

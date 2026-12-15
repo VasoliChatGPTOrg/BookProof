@@ -81,7 +81,7 @@ public sealed class StyleOptimizationPreviewDialog : DialogView
         _files = Forms.Register( "OptimizationFiles", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, FormattingText.OptimizationAffectedFiles );
+        }, ControlsText.OptimizationAffectedFiles );
         _before = SourceField( "OptimizationBefore", FormattingText.OptimizationBefore );
         _after = SourceField( "OptimizationAfter", FormattingText.OptimizationAfter );
         _apply = Forms.Register( "OptimizationApply",
@@ -103,7 +103,7 @@ public sealed class StyleOptimizationPreviewDialog : DialogView
                     _suggestions,
                     _name,
                     _css,
-                    Text( FormattingText.OptimizationAffectedFiles ),
+                    Text( ControlsText.OptimizationAffectedFiles ),
                     _files,
                     Text( FormattingText.OptimizationBefore ),
                     _before,

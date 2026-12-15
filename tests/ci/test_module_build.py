@@ -403,7 +403,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
-        self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations')
+        # #649: Reading owns its dialogs and their text, so it consumes the accessor
+        # generator and the shared UI package as well.
+        self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True)
 
     def test_style_worker_is_independent_of_layout_and_editor(self):
         # #648 (c30f79b4) and #667. Draft cleanup belongs to Formatting even without the Styles workspace.
@@ -421,7 +423,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
-        self.check_session_package('RichContent', 'RichContentSession', 'Rich content')
+        # #649: RichContent owns its dialogs and their text, so it consumes the accessor
+        # generator and the shared UI package as well.
+        self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True)
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
@@ -431,7 +435,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
         # #644 with the owner direction of 2026-12-15 (a module owns its localization): the package owns the captions of
         # source completion and folding, so it builds its catalog accessors with the generator package.
-        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True)
+        # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
+        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True)
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.
@@ -443,7 +448,9 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_epub_files_do_not_rebuild_the_structure_workspace(self):
         # #646 and #667. Changing the spine command policy leaves both Edit and Structure layouts unchanged.
-        self.check_session_package('EpubStructure', 'EpubStructureSession', 'EPUB structure')
+        # #649: EpubStructure owns its dialogs and their text, so it consumes the accessor
+        # generator and the shared UI package as well.
+        self.check_session_package('EpubStructure', 'EpubStructureSession', 'EPUB structure', owns_catalog=True, owns_dialogs=True)
 
     def test_synchronization_does_not_rebuild_the_compare_workspace(self):
         # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.
@@ -536,7 +543,10 @@ class ModuleBuildTests(unittest.TestCase):
             # they consume the shared UI package, whose version covers these fixtures; the list stays exact.
             'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs':
                 references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting', 'BookProof.Module.UI',
-                              'BookProof.Module.Automation', 'BookProof.Module.Proofing'},
+                              'BookProof.Module.Automation', 'BookProof.Module.Proofing',
+                              # #649: these four own their dialogs too and consume the shared UI package.
+                              'BookProof.Module.EpubStructure', 'BookProof.Module.RichContent',
+                              'BookProof.Module.Reading', 'BookProof.Module.SourceEditing'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,

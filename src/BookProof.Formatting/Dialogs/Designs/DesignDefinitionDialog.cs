@@ -19,7 +19,7 @@ public sealed class DesignDefinitionDialog : DialogView
         ( CssProperties.FontWeight, () => FormattingText.Weight ),
         ( CssProperties.FontStyle, () => FormattingText.FontStyle ),
         ( CssProperties.Color, () => FormattingText.TextColor ),
-        ( CssProperties.TextAlign, () => FormattingText.Alignment ),
+        ( CssProperties.TextAlign, () => ControlsText.Alignment ),
         ( CssProperties.LineHeight, () => FormattingText.LineSpacing ),
         ( CssProperties.TextIndent, () => FormattingText.FirstLineIndent ),
         ( CssProperties.MarginTop, () => FormattingText.BookDesignBefore ),

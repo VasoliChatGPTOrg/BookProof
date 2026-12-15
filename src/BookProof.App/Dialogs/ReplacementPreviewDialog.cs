@@ -20,7 +20,7 @@ internal sealed class ReplacementPreviewDialog : StudioDialog
             } );
         }
 
-        var apply = Choice( "StudioConfirmReplacement", UiText.ApplyToDrafts, true );
+        var apply = Choice( "StudioConfirmReplacement", ControlsText.ApplyToDrafts, true );
         apply.IsDefault = true;
         apply.Classes.Add( StudioClasses.Primary );
         var cancel = Choice( "StudioCancelReplacement", ControlsText.Cancel, false );

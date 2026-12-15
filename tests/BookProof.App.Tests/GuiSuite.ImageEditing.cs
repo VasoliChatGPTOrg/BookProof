@@ -107,11 +107,11 @@ internal sealed partial class GuiSuite
                 Check( patterns.Contains( "*.png" ) && patterns.Contains( "*.webp" ) );
                 return Task.FromResult<string?>( path );
             };
-            var dialog = Track( new SourceImageDialog( studio.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) );
+            var dialog = TrackView( new SourceImageDialog( StudioDialogs.ImageFilesOf( studio.Storage ), new( new( false, "", "", "", "", "" ), null, [], true ) ) );
             var editing = dialog.ShowDialog<ImageDialogChoice?>( studio );
             Dispatcher.UIThread.RunJobs();
             var import = dialog.FindControl<Button>( "ImageImport" )!;
-            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyImage ) );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, RichContentText.ApplyImage ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == ErrorText.ImageFormatNotSupported ) );
             Check( !apply.IsEnabled && dialog.IsVisible );
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
             alt.Text = "Read diagram";
             width.Text = "0";
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Check( dialog.IsVisible && AutomationProperties.GetName( alt ) == UiText.ImageAlternativeText );
+            Check( dialog.IsVisible && AutomationProperties.GetName( alt ) == RichContentText.ImageAlternativeText );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.SourceImageDialog.Width" )! );
             width.Text = "12";
             dialog.FindControl<TextBox>( "ImageDescription" )!.Text = "Detailed diagram";
@@ -151,7 +151,7 @@ internal sealed partial class GuiSuite
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
             foreach ( var label in new[] { ControlsText.Cancel, ControlsText.Apply } )
             {
-                var ( dialog, command ) = OpenTextDialog<ImageAlignmentDialog>( studio, "image-align" );
+                var ( dialog, command ) = OpenViewDialog<ImageAlignmentDialog>( studio, "image-align" );
                 InvokeTextDialogButton( dialog, label, command );
                 var book = studio.Session.Project.After!;
                 if ( label == ControlsText.Cancel )

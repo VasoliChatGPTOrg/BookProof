@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
     {
         if ( Session.Project.After is null )
         {
-            _historySummary.Text = UiText.OpenARevisionEPUBFirst;
+            _historySummary.Text = ControlsText.OpenARevisionEPUBFirst;
             _historyUndoTarget.Text = _historyRedoTarget.Text = UiText.HistoryEmpty;
             _historyDrafts.ItemsSource = Array.Empty<string>();
             return;
@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterHistoryCommands() => _commandRouter.Register( "history", ShowHistoryAsync,
-        () => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null );
+        () => Session.Project.After is null ? ControlsText.OpenARevisionEPUBFirst : null );
 
     private async Task ShowHistoryAsync()
     {

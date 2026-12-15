@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -136,7 +135,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var empty = OpenStudio( "edit" );
-            Check( empty.SearchCommandsFor( UiText.RibbonCitationStyle ).Single( match => match.Id == "citation-style" ).DisabledReason == UiText.OpenARevisionEPUBFirst,
+            Check( empty.SearchCommandsFor( UiText.RibbonCitationStyle ).Single( match => match.Id == "citation-style" ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
                 "The citation style was offered without a revision" );
             empty.CloseTestSession();
 
