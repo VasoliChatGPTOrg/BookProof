@@ -202,7 +202,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "print-page-numbering" );
             var map = PrintSettingRegistry.Find( "pageMap" )!;
             studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, map.Key, PrintSettingValue.Of( "1- = i\nodd header = {title}\nalign = outside\nblank footr = {page}" ) ),
-                UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( map ) ),
+                UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( map ) ),
                 map.Key );
         },
         studio =>

@@ -1,25 +1,25 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 
-namespace Vipl.BookProof.App.Shell.Panels;
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>
 /// The editor of a paper setting: the catalog narrowed by a search, favorites listed first, and custom dimensions typed
 /// in the profile's unit. It states a value only when a person picks a format or applies a custom size; searching,
 /// marking a favorite and typing dimensions change nothing in the profile.
 /// </summary>
-internal sealed class PaperPicker
+public sealed class PaperPicker
 {
     /// <summary>The step of the custom dimension fields in the profile's unit.</summary>
     private const decimal CustomSizeIncrement = 1;
 
-    private readonly PaperFavorites _favorites;
+    private readonly IPaperFavorites _favorites;
     private readonly PaperUnit _unit;
     private readonly Action<PrintSettingValue> _state;
     private readonly SuppressionScope _listing = new();
     private string _value;
 
-    internal PaperPicker( string value, PaperUnit unit, PaperFavorites favorites, Action<PrintSettingValue> state )
+    internal PaperPicker( string value, PaperUnit unit, IPaperFavorites favorites, Action<PrintSettingValue> state )
     {
         _value = value;
         _unit = unit;
@@ -27,25 +27,25 @@ internal sealed class PaperPicker
         _state = state;
         Search = new TextBox
         {
-            PlaceholderText = UiText.PaperPickerSearch
+            PlaceholderText = PrintSetupText.PaperPickerSearch
         };
-        Describe( Search, UiText.PaperPickerSearch );
+        Describe( Search, PrintSetupText.PaperPickerSearch );
         Favorite = new ToggleButton
         {
             Content = Glyph( "bookmark" ),
             Classes = { StudioClasses.CommandSurface, StudioClasses.IconCommand }
         };
-        Describe( Favorite, UiText.PaperPickerFavorite );
+        Describe( Favorite, PrintSetupText.PaperPickerFavorite );
         Formats = new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        Describe( Formats, UiText.PaperPickerFormats );
-        CustomWidth = CustomEdge( UiText.PaperPickerCustomWidth );
-        CustomHeight = CustomEdge( UiText.PaperPickerCustomHeight );
+        Describe( Formats, PrintSetupText.PaperPickerFormats );
+        CustomWidth = CustomEdge( PrintSetupText.PaperPickerCustomWidth );
+        CustomHeight = CustomEdge( PrintSetupText.PaperPickerCustomHeight );
         ApplyCustom = new Button
         {
-            Content = UiText.PaperPickerApplyCustom,
+            Content = PrintSetupText.PaperPickerApplyCustom,
             Classes = { StudioClasses.CommandSurface, StudioClasses.Command }
         };
         var searchLine = new Grid
@@ -61,7 +61,7 @@ internal sealed class PaperPicker
             Classes = { StudioClasses.PaperPickerLine },
             Children = { CustomWidth }
         };
-        Place( customLine, Text( UiText.PaperPickerBy, StudioClasses.Muted ), 0, 1 );
+        Place( customLine, Text( PrintSetupText.PaperPickerBy, StudioClasses.Muted ), 0, 1 );
         Place( customLine, CustomHeight, 0, 2 );
         Place( customLine, Text( PaperUnits.Symbol( _unit ), StudioClasses.Muted ), 0, 3 );
         Root = new StackPanel
@@ -77,16 +77,16 @@ internal sealed class PaperPicker
         ApplyCustom.Click += ( _, _ ) => StateCustomSize();
     }
 
-    internal StackPanel Root { get; }
-    internal TextBox Search { get; }
-    internal ToggleButton Favorite { get; }
-    internal ComboBox Formats { get; }
-    internal NumericUpDown CustomWidth { get; }
-    internal NumericUpDown CustomHeight { get; }
-    internal Button ApplyCustom { get; }
+    public StackPanel Root { get; }
+    public TextBox Search { get; }
+    public ToggleButton Favorite { get; }
+    public ComboBox Formats { get; }
+    public NumericUpDown CustomWidth { get; }
+    public NumericUpDown CustomHeight { get; }
+    public Button ApplyCustom { get; }
 
     /// <summary>The identifiers listed now, in order.</summary>
-    internal IReadOnlyList<string> Listed => [ .. Formats.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
+    public IReadOnlyList<string> Listed => [ .. Formats.Items.OfType<ViewChoice<string>>().Select( choice => choice.Value ) ];
 
     private NumericUpDown CustomEdge( string name )
     {
@@ -99,7 +99,7 @@ internal sealed class PaperPicker
             MinWidth = 0,
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        Describe( edge, UiText.Format( UiText.LabelWithUnit, name, PaperUnits.Symbol( _unit ) ) );
+        Describe( edge, ControlsText.Format( PrintSetupText.LabelWithUnit, name, PaperUnits.Symbol( _unit ) ) );
         return edge;
     }
 

@@ -154,4 +154,16 @@
   <data name="Changes" xml:space="preserve">
     <value>Измене</value>
   </data>
+  <data name="MoveElements" xml:space="preserve">
+    <value>Премести елементе</value>
+  </data>
+  <data name="PrintCommandCssRules" xml:space="preserve">
+    <value>Правила трансформације CSS-а</value>
+  </data>
+  <data name="PrintCommandHtmlRules" xml:space="preserve">
+    <value>Правила трансформације HTML-а</value>
+  </data>
+  <data name="PrintCommandTextRules" xml:space="preserve">
+    <value>Правила трансформације текста</value>
+  </data>
 </root>

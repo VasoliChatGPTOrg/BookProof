@@ -4,6 +4,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.UI.Controls;
@@ -15,6 +16,21 @@ using Vipl.BookProof.UI.Themes;
 // #677 and #649: the shared UI package owns the dialog base, the common controls, the typed style classes, the layout
 // metrics and their interface text, so it carries the checks of that contract instead of the application's GUI suite.
 var failures = 0;
+
+// #700, #443 (b32a8604) and 82602f03: the print inspector and draft history must agree on the platform command
+// key. An Alt chord or the other platform's modifier must never consume a history entry.
+foreach ( var mac in new[] { false, true } )
+{
+    ShortcutConvention platform = new( mac );
+    var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;
+    var other = mac ? KeyModifiers.Control : KeyModifiers.Meta;
+    Check( $"Undo with {command}", platform.IsHistoryKey( command, Key.Z, out var redo ) && !redo );
+    Check( $"Redo with {command} and Shift", platform.IsHistoryKey( command | KeyModifiers.Shift, Key.Z, out redo ) && redo );
+    Check( $"Redo with {command} and Y", platform.IsHistoryKey( command, Key.Y, out redo ) && redo );
+    Check( $"Ignore {other} in history", !platform.IsHistoryKey( other, Key.Z, out _ ) );
+    Check( $"Ignore {command} with Alt in history", !platform.IsHistoryKey( command | KeyModifiers.Alt, Key.Y, out _ ) );
+    Check( $"Leave {command} and S to the router", !platform.IsHistoryKey( command, Key.S, out _ ) );
+}
 
 // #495 (0339a6bd): work an event starts is observed; a failure before or after its first await reaches the owner's
 // report instead of the dispatcher. This runs before the platform starts, so the continuation resumes on this thread.
@@ -128,9 +144,20 @@ view.Fail( new InvalidOperationException( "view" ) );
 Check( "A dialog view passes the failure of its event work to its host", hostReports is [ InvalidOperationException { Message: "view" } ] );
 
 // #484 (4303454a): a dialog that owns background work releases it when its window closes; the host disposes the view then.
-view.Dispose();
+// #649 (build 1396): cleanup must also work through the base reference kept by the host and run before
+// closing callbacks. The host can dispose the view again after the window's close handler.
+DialogView hosted = view;
+var releasedAtClose = 0;
+using var closing = view.ClosedToken.Register( () => releasedAtClose = view.Released );
+
+hosted.Dispose();
 
 Check( "Disposing a dialog view releases the work it owns", view.Released == 1 );
+Check( "Closing callbacks observe the released operation", releasedAtClose == 1 );
+
+hosted.Dispose();
+
+Check( "Closing the host again does not release the operation twice", view.Released == 1 );
 
 return failures == 0 ? 0 : 1;
 
@@ -170,7 +197,7 @@ static IEnumerable<string> ClassNames( [ DynamicallyAccessedMembers( Dynamically
     .Select( field => ( string ) field.GetRawConstantValue()! );
 
 /// <summary>A dialog built only from the shared parts: one named field in the scrolling shell, and work to release.</summary>
-internal sealed class ProbeView : DialogView
+internal sealed class ProbeView : OperationDialogView<ProbeOperation>
 {
     public ProbeView()
     {
@@ -182,13 +209,16 @@ internal sealed class ProbeView : DialogView
 
     public DockPanel Shell { get; }
 
-    public int Released { get; private set; }
+    public int Released => Operation.Released;
+
+    public CancellationToken ClosedToken => Closing;
 
     public void Fail( Exception failure ) => Events.Start( () => Task.FromException( failure ) );
+}
 
-    protected override void Dispose( bool disposing )
-    {
-        Released ++;
-        base.Dispose( disposing );
-    }
+internal sealed class ProbeOperation : IDisposable
+{
+    public int Released { get; private set; }
+
+    public void Dispose() => Released ++;
 }

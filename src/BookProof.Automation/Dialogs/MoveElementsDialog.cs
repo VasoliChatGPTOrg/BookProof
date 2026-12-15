@@ -32,7 +32,7 @@ public sealed class MoveElementsDialog : DialogView
     public MoveElementsDialog( MoveElementsRequest request )
     {
         _request = request;
-        Title = AutomationText.MoveElements;
+        Title = ControlsText.MoveElements;
         _source = Forms.TextField( "MoveSource", "", AutomationText.MoveSourceSelector );
         _destination = Forms.TextField( "MoveDestination", "", AutomationText.MoveDestinationSelector );
         DialogOption<HtmlMovePosition>[] positions =
@@ -62,7 +62,7 @@ public sealed class MoveElementsDialog : DialogView
         var preview = Forms.ActionButton( "MovePreviewRun", AutomationText.MovePreviewRun, () => _ = PreviewAsync() );
         Content = Forms.PreviewForm(
             [
-                DialogTitle( AutomationText.MoveElements ),
+                DialogTitle( ControlsText.MoveElements ),
                 WrappedText( AutomationText.MoveElementsHelp ),
                 Labeled( AutomationText.MoveSourceSelector, _source ),
                 Labeled( AutomationText.MoveDestinationSelector, _destination ),
@@ -88,7 +88,7 @@ public sealed class MoveElementsDialog : DialogView
     public async Task PreviewAsync()
     {
         Invalidate();
-        var rule = new HtmlMoveRule( AutomationText.MoveElements, _source.Text ?? "", _destination.Text ?? "", ( ( DialogOption<HtmlMovePosition> ) _position.SelectedItem! ).Value );
+        var rule = new HtmlMoveRule( ControlsText.MoveElements, _source.Text ?? "", _destination.Text ?? "", ( ( DialogOption<HtmlMovePosition> ) _position.SelectedItem! ).Value );
         try
         {
             var preview = await _request.Preview( rule, CancellationToken.None );

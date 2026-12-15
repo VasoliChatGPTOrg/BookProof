@@ -23,14 +23,14 @@ internal sealed partial class GuiSuite
         {
             var definition = PrintSettingRegistry.Find( key )!;
             Check( definition is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( definition ) is null
-                   && ToolTip.GetTip( PrintColumnField( studio, id ) ) is string tip && !tip.Contains( UiText.Format( UiText.PrintSettingStateNotApplied, 588 ), StringComparison.Ordinal ),
+                   && ToolTip.GetTip( PrintColumnField( studio, id ) ) is string tip && !tip.Contains( UiText.Format( PrintSetupText.PrintSettingStateNotApplied, 588 ), StringComparison.Ordinal ),
                 $"The {key} field still says that the print does not apply it" );
         }
 
         SetPrintColumnExample( studio );
         var gap = PrintSettingRegistry.Find( "columnGap" )!;
         Check( PrintProfiles.Value( panel.Profile, "columns" ).Number == 2m && PrintProfiles.Value( panel.Profile, "columnGap" ).Number == 8m
-               && studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( gap ), PrintSettingText.Value( gap, PrintSettingValue.Of( 8m ) ) ),
+               && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, PrintSettingText.Label( gap ), PrintSettingText.Value( gap, PrintSettingValue.Of( 8m ) ) ),
             "The ribbon fields did not store the columns as applied settings: " + studio.GlobalStatus.Text );
 
         Pump( () => studio.PrintPreviewTask );
@@ -73,7 +73,7 @@ internal sealed partial class GuiSuite
         Pump( () => studio.PrintPreviewTask );
         var finding = ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, "hu" );
         Check( PrintProfiles.Value( studio.PrintSettings.Profile, "hyphenation" ).Flag && preview.Artifacts is { Findings: [ var reported ] } && reported == finding
-               && preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewFindings, 1 ), StringComparison.Ordinal ),
+               && preview.ProblemText.Contains( UiText.Format( PrintSetupText.PrintPreviewFindings, 1 ), StringComparison.Ordinal ),
             "The preview does not report the language without hyphenation patterns: " + preview.ProblemText );
 
         Execute( studio, "print-hyphenation" );

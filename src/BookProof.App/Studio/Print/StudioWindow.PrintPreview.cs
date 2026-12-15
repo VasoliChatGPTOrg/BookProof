@@ -266,7 +266,7 @@ public sealed partial class StudioWindow
 
     /// <summary>Why Before and after cannot start comparing: the preview cannot be shown, or there is nothing to compare with. Comparing can always be stopped.</summary>
     private string? PrintCompareUnavailable() => PrintPreviewUnavailable()
-        ?? ( PrintPreview.View.Compare || PrintBeforeAsked() is not null ? null : UiText.Format( UiText.PrintCompareNeedsBasis, UiText.PrintCommandCompare ) );
+        ?? ( PrintPreview.View.Compare || PrintBeforeAsked() is not null ? null : UiText.Format( UiText.PrintCompareNeedsBasis, PrintSetupText.PrintCommandCompare ) );
 
     /// <summary>Shows the view of the preview in the commands that state it.</summary>
     private void ShowPrintPreviewState()
@@ -284,7 +284,7 @@ public sealed partial class StudioWindow
     {
         const string command = "print-compare";
         var reason = CommandUnavailable( command );
-        var tip = reason ?? CommandTip( command, UiText.PrintCommandCompare );
+        var tip = reason ?? CommandTip( command, PrintSetupText.PrintCommandCompare );
         foreach ( var control in Commands.GetValueOrDefault( command ) ?? [] )
         {
             control.IsEnabled = reason is null;

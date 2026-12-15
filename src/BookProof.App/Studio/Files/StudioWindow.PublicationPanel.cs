@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
         if ( _publicationCoverSource is { } shown && shown.Path == path && shown.Bytes.Equals( bytes ) )
             return;
         var previous = _publicationCover!.Source as Bitmap;
-        _publicationCover.Source = path is null || bytes.IsDefault ? null : DesignImages.Decode( bytes );
+        _publicationCover.Source = path is null || bytes.IsDefault ? null : DisplayImage.Decode( bytes );
         _publicationCover.IsVisible = _publicationCover.Source is not null;
         previous?.Dispose();
         _publicationCoverSource = path is null ? null : ( path, bytes );

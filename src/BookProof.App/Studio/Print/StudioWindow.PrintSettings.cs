@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
 
     /// <summary>The project's print profile: the one its workspace state carries, or a new one that states nothing.</summary>
     private PrintProfile ProjectPrintProfile =>
-        PrintProfileFile.Restore( State.PrintProfile ) ?? PrintProfiles.Create( PrintProfiles.NewId(), UiText.PrintProfileDefaultName );
+        PrintProfileFile.Restore( State.PrintProfile ) ?? PrintProfiles.Create( PrintProfiles.NewId(), PrintSetupText.PrintProfileDefaultName );
 
     internal ImmutableArray<PrintProfile> KeptPrintProfiles() => _runtime.PrintProfiles.Read();
 
@@ -212,7 +212,7 @@ public sealed partial class StudioWindow
         var definition = PrintSettingRegistry.Find( key )!;
         try
         {
-            ChangePrintProfile( PrintProfiles.Edit( PrintSettings.Profile, key, value ), UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
+            ChangePrintProfile( PrintProfiles.Edit( PrintSettings.Profile, key, value ), UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( definition ) ), mergeKey );
             GlobalStatus.Text = PrintSettingText.Stored( definition, value );
         }
         catch ( InvalidDataException refused )
@@ -232,7 +232,7 @@ public sealed partial class StudioWindow
     private void ResetPrintPreparation()
     {
         ChangePrintProfile( PreparationCategories.Aggregate( PrintSettings.Profile, PrintProfiles.Reset ),
-            UiText.Format( UiText.PrintSettingsResetField, string.Join( ", ", PreparationCategories.Select( PrintSettingText.Category ) ) ) );
+            UiText.Format( PrintSetupText.PrintSettingsResetField, string.Join( ", ", PreparationCategories.Select( PrintSettingText.Category ) ) ) );
         GlobalStatus.Text = UiText.PrintPreparationReset;
     }
 

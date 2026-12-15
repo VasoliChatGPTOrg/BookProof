@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Avalonia.Media.Imaging;
 
 namespace Vipl.BookProof.DocumentSurfaces;
@@ -21,7 +20,7 @@ public sealed class DesignImages( Book? book, string documentPath ) : IDisposabl
             if ( book.FindResource( path ) is not { Group: ResourceGroup.Images } resource || !book.Resources.TryGetValue( path, out var bytes ) )
                 return Task.FromResult<Bitmap?>( null );
             if ( !resource.IsSvg )
-                return Get( path, 1, () => Decode( bytes ) );
+                return Get( path, 1, () => DisplayImage.Decode( bytes ) );
             if ( bytes.Length > BookSvg.MaximumXmlCharacters * 4 )
                 return Task.FromResult<Bitmap?>( null );
             var hash = source.IndexOf( '#' );
@@ -67,20 +66,6 @@ public sealed class DesignImages( Book? book, string documentPath ) : IDisposabl
         }
         _owned.Add( image );
         return image;
-    }
-
-    /// <summary>Decodes committed image bytes for display, or returns null when they are not a readable image.</summary>
-    public static Bitmap? Decode( ImmutableArray<byte> bytes )
-    {
-        using var input = new MemoryStream( ImmutableCollectionsMarshal.AsArray( bytes )!, writable: false );
-        try
-        {
-            return new Bitmap( input );
-        }
-        catch ( Exception error ) when ( error is ArgumentException or InvalidOperationException or IOException or NotSupportedException )
-        {
-            return null;
-        }
     }
 
     public void Dispose()

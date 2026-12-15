@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.App.Print;
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>
 /// The images of the units of one print PDF (#446, #591): at the preview's own resolution, which the thumbnails and every

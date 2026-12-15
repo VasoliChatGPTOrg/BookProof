@@ -1,0 +1,131 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Interactivity;
+using Vipl.BookProof.Catalog.TestFixtures;
+using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.PrintSetup;
+using Vipl.BookProof.PrintSetup.Localization;
+using Vipl.BookProof.UI.Controls;
+
+// #700 and #521: both hosts can change language without the optional Print workspace or the desktop engine.
+// The registry composes setting, choice and help keys at run time, so a missing entry must fail this package.
+PrintSetupModule module = new();
+
+await SerbianCatalogChecks.Verify( module.Texts );
+
+var failures = 0;
+var english = CultureInfo.GetCultureInfo( "en" );
+
+foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
+{
+    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+    Check( $"Setting labels and help in {language}", PrintSettingRegistry.All.All( HasCaptions ) );
+    Check( $"Category names in {language}", Enum.GetValues<PrintSettingCategory>().All( category => PrintSettingText.Category( category ).Length > 0 ) );
+
+    // #442 (5d4d26fc) and #700: the same bindings get fresh captions even when the layout that places them is absent.
+    var commands = PrintRibbonCommands.Create();
+    Check( $"Ribbon bindings in {language}", commands.Select( command => command.Binding ).SequenceEqual( PrintRibbons.Commands ) );
+    Check( $"Current profile command language in {language}",
+        commands.Single( command => command.Id == "print-profile" ).Title == module.Texts.GetString( "PrintCommandProfile", CultureInfo.CurrentUICulture ) );
+}
+
+CultureInfo.CurrentUICulture = english;
+
+AppBuilder.Configure<Application>().UseHeadless( new AvaloniaHeadlessPlatformOptions() ).SetupWithoutStarting();
+
+Application.Current!.Styles.Add( module.CreateStyles() );
+
+// #700 and #677: a host can replace a saved metric without changing the defaults for other views.
+Border host = new();
+
+var gap = StudioLayout.Number( "PrintPreview.UnitGap" );
+
+host.Resources[ "Studio.Layout.PrintPreview.UnitGap" ] = gap + 1;
+
+Check( "Preview layout respects a host override", StudioLayout.Number( "PrintPreview.UnitGap", host ) == gap + 1 && StudioLayout.Number( "PrintPreview.UnitGap" ) == gap );
+
+// #446 and #591: the host supplies the cache limits and the preview must work before an engine produces a PDF.
+PrintPreviewOptions options = new();
+
+Check( "The default preview options are valid", options.IsValid );
+Check( "Zoom resolution cannot fall below preview resolution", !new PrintPreviewOptions { MaximumZoomDpi = options.PreviewDpi - 1 }.IsValid );
+Check( "A preview must have space for at least one page", !new PrintPreviewOptions { CachedPages = 0 }.IsValid );
+
+using var preview = new PrintPreviewPanel( options );
+
+Check( "The preview starts without a document", preview.Artifacts is null && preview.Message == PrintSetupText.PrintPreviewPreparing );
+
+// #443 and #700: settings are editable without a file picker or a font service, and two windows have separate histories.
+PrintSettingsPanel panel = new( new NameScope(), new Favorites() );
+PrintSettingsPanel second = new( new NameScope(), new Favorites() );
+
+var initial = panel.Profile;
+var changed = PrintProfiles.Edit( initial, "gutter", PrintSettingValue.Of( 7.5m ) );
+
+panel.Change( changed, "Gutter" );
+
+Check( "The other window has no history", !second.UndoChange() );
+Check( "Undo restores the initial profile", panel.UndoChange() && panel.Profile == initial );
+Check( "Redo restores the edited profile", panel.RedoChange() && panel.Profile == changed );
+
+// #461 and #596 (99ffc418): a missing PDF blocks output and diagnostic export includes book text only on request.
+// Exercise the shared view directly, without a native window, a printer or a PDF renderer.
+var sheets = PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );
+
+PrintArtifacts empty = new( [], [], 0, 0, 0, sheets, [], [] );
+
+var report = PrintPreflightReport.Create( empty, initial, PrintPreviewSurface.Pages );
+
+Check( "An empty print blocks output", !report.CanWrite && report.Blocking.Contains( PrintSetupText.PrintPreviewNoPages, StringComparison.Ordinal ) );
+
+foreach ( var include in new[] { false, true } )
+{
+    using var dialog = new PrintPreflightDialog( report );
+    var consent = dialog.FindControl<CheckBox>( "PrintPreflightIncludeBookText" )!;
+    Check( "Book text starts excluded", consent.IsChecked == false );
+    if ( include )
+    {
+        consent.IsChecked = true;
+    }
+
+    object? answer = null;
+    dialog.CloseRequested += result => answer = result;
+    dialog.FindControl<Button>( "PrintPreflightSaveDiagnostics" )!.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+    Check( "Only explicit consent includes book text", answer is PrintPreflightChoice { Action: PrintPreflightAction.SaveDiagnostics } choice && choice.IncludesBookText == include );
+}
+
+return failures == 0 ? 0 : 1;
+
+static bool HasCaptions( PrintSettingDefinition setting ) =>
+    PrintSettingText.Label( setting ).Length > 0 && ( !setting.HasHelp || PrintSettingText.Help( setting ) is { Length: > 0 } )
+    && ( setting.Choices.IsDefaultOrEmpty || setting.Choices.All( choice => PrintSettingText.Choice( setting, choice ).Length > 0 ) );
+
+void Check( string name, bool passed )
+{
+    Console.WriteLine( ( passed ? "PASS " : "FAIL " ) + name );
+    if ( !passed )
+    {
+        failures ++;
+    }
+}
+
+internal sealed class Favorites : IPaperFavorites
+{
+    private readonly HashSet<string> _formats = new( StringComparer.Ordinal );
+
+    public bool Contains( string id ) => _formats.Contains( id );
+
+    public void Set( string id, bool favorite )
+    {
+        if ( favorite )
+        {
+            _formats.Add( id );
+        }
+        else
+        {
+            _formats.Remove( id );
+        }
+    }
+}

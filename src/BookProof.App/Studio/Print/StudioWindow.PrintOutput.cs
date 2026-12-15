@@ -165,11 +165,11 @@ public sealed partial class StudioWindow
             return;
         if ( !report.CanWrite )
         {
-            GlobalStatus.Text = UiText.Format( UiText.PrintPdfNotExported, report.Blocking );
+            GlobalStatus.Text = UiText.Format( PrintSetupText.PrintPdfNotExported, report.Blocking );
             return;
         }
 
-        if ( !await WritePrintOutputAsync( () => Storage.WritePrintPdfAsync( report.Pdf, path, ProtectedFileInputs() ), UiText.PrintPdfNotExported ) )
+        if ( !await WritePrintOutputAsync( () => Storage.WritePrintPdfAsync( report.Pdf, path, ProtectedFileInputs() ), PrintSetupText.PrintPdfNotExported ) )
             return;
         var written = UiText.Format( report.Surface == PrintPreviewSurface.Sheets ? UiText.PrintPdfExportedSheets : UiText.PrintPdfExportedPages, report.OutputPages, Path.GetFileName( path ) );
         GlobalStatus.Text = report.Warnings == 0 ? written : written + " " + UiText.Format( UiText.PrintOutputWarnings, report.Warnings );

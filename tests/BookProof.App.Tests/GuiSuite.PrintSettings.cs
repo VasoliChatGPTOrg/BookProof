@@ -57,14 +57,14 @@ internal sealed partial class GuiSuite
 
         // A typed value is stored with the project, shown as changed and resettable; the books and the draft stay as they were.
         ( ( NumericUpDown ) panel.Editor( "gutter" )! ).Value = 7.5m;
-        Check( Value( "gutter" ).Number == 7.5m && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateChanged, PrintSettingText.Value( PrintSettingRegistry.Find( "gutter" )!, PrintSettingRegistry.Find( "gutter" )!.Default ) )
+        Check( Value( "gutter" ).Number == 7.5m && panel.StateOf( "gutter" ) == UiText.Format( PrintSetupText.PrintSettingStateChanged, PrintSettingText.Value( PrintSettingRegistry.Find( "gutter" )!, PrintSettingRegistry.Find( "gutter" )!.Default ) )
             && panel.ResetOf( "gutter" )!.IsEnabled && Find<Button>( studio, "StudioPrintSettingsResetCategory" ).IsEnabled && Untouched(),
             "The typed gutter was not stored as a changed setting: " + panel.StateOf( "gutter" ) );
 
         // Toggle and choice commands state their setting, show it as checked and say that it is stored rather than applied.
         Execute( studio, "print-hyphenation" );
         Check( Value( "hyphenation" ).Flag && Checked( "print-hyphenation" )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, PrintSettingText.Label( PrintSettingRegistry.Find( "hyphenation" )! ), UiText.PrintSettingOn ),
+            && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, PrintSettingText.Label( PrintSettingRegistry.Find( "hyphenation" )! ), PrintSetupText.PrintSettingOn ),
             "The hyphenation command did not store its toggle: " + studio.GlobalStatus.Text );
         Execute( studio, "print-align-center" );
         Check( Value( "align" ).Text == "center" && Checked( "print-align-center" ) && !Checked( "print-align-justify" ), "The alignment command did not state its choice" );
@@ -185,7 +185,7 @@ internal sealed partial class GuiSuite
         Check( paper.Listed.Count == PaperCatalog.All.Length && ( paper.Formats.SelectedItem as ViewChoice<string> )?.Value == "A5"
             && paper.CustomWidth.Value == 148 && paper.CustomHeight.Value == 210 && !PrintProfiles.States( panel.Profile, "paper" ),
             "The paper picker does not start from the inherited A5: " + string.Join( ", ", paper.Listed.Take( 3 ) ) );
-        Check( panel.StateOf( "paper" ) == UiText.Format( UiText.PrintSettingStateInherited, "A5" ), "The inherited paper is not named: " + panel.StateOf( "paper" ) );
+        Check( panel.StateOf( "paper" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, "A5" ), "The inherited paper is not named: " + panel.StateOf( "paper" ) );
 
         // A search by typed dimensions narrows the list and keeps the chosen format; picking a found one states it.
         paper.Search.Text = "8,5 x 11";
@@ -199,12 +199,12 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         paper.Favorite.IsChecked = true;
         Check( File.Exists( store ) && paper.Listed[ 0 ] == "Letter" && studio.PrintSettings.PaperPickerOf( "paper" ) == paper
-            && ( ( ViewChoice<string> ) paper.Formats.Items[ 0 ]! ).Caption.StartsWith( UiText.Format( UiText.PaperListedFavorite, "" ), StringComparison.Ordinal ),
+            && ( ( ViewChoice<string> ) paper.Formats.Items[ 0 ]! ).Caption.StartsWith( UiText.Format( PrintSetupText.PaperListedFavorite, "" ), StringComparison.Ordinal ),
             "The favorite was not saved and listed first" );
         panel.Reveal( PrintSettingCategory.SheetAndBinding );
         var sheet = panel.PaperPickerOf( "sheetPaper" )!;
         Check( sheet.Listed[ 0 ] == "Letter" && sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "C5" ).Caption
-                == UiText.Format( UiText.PaperListedHistorical, "C5", UiText.Format( UiText.PaperSize, 162m, 229m, "mm" ), "ISO 269" ),
+                == UiText.Format( PrintSetupText.PaperListedHistorical, "C5", UiText.Format( PrintSetupText.PaperSize, 162m, 229m, "mm" ), "ISO 269" ),
             "The sheet picker does not share the favorites or label a historical format" );
         sheet.Formats.SelectedItem = sheet.Formats.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "Letter" );
         sheet.Favorite.IsChecked = false;
@@ -221,7 +221,7 @@ internal sealed partial class GuiSuite
         Check( Value( "paper" ).Text == "Letter", "Typing a dimension stated the paper before it was applied" );
         paper.ApplyCustom.RaiseEvent( new( Button.ClickEvent ) );
         Check( Value( "paper" ).Text == "custom:165100x241300" && PaperCatalog.Resolve( Value( "paper" ).Text ) is { IsCustom: true }
-            && ( paper.Formats.SelectedItem as ViewChoice<string> )?.Caption == UiText.Format( UiText.PaperCustomName, UiText.Format( UiText.PaperSize, 6.5m, 9.5m, "in" ) ) && !paper.Favorite.IsEnabled,
+            && ( paper.Formats.SelectedItem as ViewChoice<string> )?.Caption == UiText.Format( PrintSetupText.PaperCustomName, UiText.Format( PrintSetupText.PaperSize, 6.5m, 9.5m, "in" ) ) && !paper.Favorite.IsEnabled,
             "The custom size was not stored in micrometers: " + Value( "paper" ) );
         paper.CustomWidth.Value = 8.27m;
         paper.CustomHeight.Value = 11.69m;
@@ -313,23 +313,23 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
 
         // The book's CSS is named, and each field it states says so with its rule and shows that value.
-        Check( panel.BookStyle.Text == UiText.Format( UiText.PrintSettingsBookCssStates,
+        Check( panel.BookStyle.Text == UiText.Format( PrintSetupText.PrintSettingsBookCssStates,
             string.Join( ", ", new[]
             {
                 "paper", "orientation", "size", "leading", "indent"
             }.Select( key => PrintSettingText.Label( Definition( key ) ) ) ) ),
             "The inspector does not name what the book's CSS states: " + panel.BookStyle.Text );
-        Check( panel.StateOf( "paper" ) == UiText.Format( UiText.PrintSettingStateFromBookCss, "A4", UiText.PrintSettingSourcePageRule )
-            && panel.PaperPickerOf( "paper" )!.Formats.SelectedItem is ViewChoice<string> { Value: "A4" } && panel.StateOf( "gutter" ) == UiText.Format( UiText.PrintSettingStateInherited, Shown( "gutter", Definition( "gutter" ).Default ) ),
+        Check( panel.StateOf( "paper" ) == UiText.Format( PrintSetupText.PrintSettingStateFromBookCss, "A4", PrintSetupText.PrintSettingSourcePageRule )
+            && panel.PaperPickerOf( "paper" )!.Formats.SelectedItem is ViewChoice<string> { Value: "A4" } && panel.StateOf( "gutter" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, Shown( "gutter", Definition( "gutter" ).Default ) ),
             "The @page paper or the default gutter is not reported: " + panel.StateOf( "paper" ) );
         panel.Reveal( PrintSettingCategory.Fonts );
         var size = ( NumericUpDown ) panel.Editor( "size" )!;
-        Check( panel.StateOf( "size" ) == UiText.Format( UiText.PrintSettingStateFromBookCss, Shown( "size", PrintSettingValue.Of( 12m ) ), UiText.PrintSettingSourceStyleRule )
+        Check( panel.StateOf( "size" ) == UiText.Format( PrintSetupText.PrintSettingStateFromBookCss, Shown( "size", PrintSettingValue.Of( 12m ) ), PrintSetupText.PrintSettingSourceStyleRule )
             && size.Value == 12m && AutomationProperties.GetItemStatus( size ) == panel.StateOf( "size" ) && !PrintProfiles.States( panel.Profile, "size" ),
             "The body's font size is not shown as coming from the book's CSS: " + panel.StateOf( "size" ) );
 
         // The categories are picked within their group, the group that the print ribbon of the same name works on.
-        Check( panel.Group.SelectedItem is ViewChoice<PrintSettingGroup> { Value: PrintSettingGroup.Typography } && AutomationProperties.GetName( panel.Group ) == UiText.PrintSettingsGroupLabel
+        Check( panel.Group.SelectedItem is ViewChoice<PrintSettingGroup> { Value: PrintSettingGroup.Typography } && AutomationProperties.GetName( panel.Group ) == PrintSetupText.PrintSettingsGroupLabel
             && panel.Category.Items.OfType<ViewChoice<PrintSettingCategory>>().Select( choice => choice.Value ).SequenceEqual( PrintSettingGroups.Categories( PrintSettingGroup.Typography ) ),
             "The category picker does not list the categories of the shown group" );
         panel.Group.SelectedItem = panel.Group.Items.OfType<ViewChoice<PrintSettingGroup>>().Single( choice => choice.Value == PrintSettingGroup.Output );
@@ -341,29 +341,29 @@ internal sealed partial class GuiSuite
         size = ( NumericUpDown ) panel.Editor( "size" )!;
         size.Value = 10m;
         size.Value = 9.5m;
-        Check( PrintProfiles.Value( panel.Profile, "size" ).Number == 9.5m && panel.StateOf( "size" ) == UiText.Format( UiText.PrintSettingStateOverridesBookCss, Shown( "size", PrintSettingValue.Of( 12m ) ) )
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, ChangeOf( "size" ) ) && !panel.Redo.IsEnabled,
+        Check( PrintProfiles.Value( panel.Profile, "size" ).Number == 9.5m && panel.StateOf( "size" ) == UiText.Format( PrintSetupText.PrintSettingStateOverridesBookCss, Shown( "size", PrintSettingValue.Of( 12m ) ) )
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, ChangeOf( "size" ) ) && !panel.Redo.IsEnabled,
             "A size typed over the book's CSS is not reported as replacing it: " + panel.StateOf( "size" ) );
         panel.Reveal( PrintSettingCategory.Paragraphs );
         Check( ( ( NumericUpDown ) panel.Editor( "indent" )! ).Value == 16m, "The indent does not show the book's 16px" );
         ( ( NumericUpDown ) panel.Editor( "indent" )! ).Value = 0m;
         Check( PrintProfiles.Value( panel.Profile, "indent" ).Number == 0m
-            && panel.StateOf( "indent" ) == UiText.Format( UiText.PrintSettingStateExplicitEmpty, UiText.Format( UiText.PrintSettingInheritedBookCss, Shown( "indent", PrintSettingValue.Of( 16m ) ) ) ),
+            && panel.StateOf( "indent" ) == UiText.Format( PrintSetupText.PrintSettingStateExplicitEmpty, UiText.Format( PrintSetupText.PrintSettingInheritedBookCss, Shown( "indent", PrintSettingValue.Of( 16m ) ) ) ),
             "An explicit zero indent is not reported as replacing the book's: " + panel.StateOf( "indent" ) );
         Check( PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile, "The edited profile was not kept with the project" );
 
         // The group reset is one step: undo returns both values, redo takes them away again.
         var edited = panel.Profile;
         panel.Reveal( PrintSettingCategory.Fonts );
-        var typography = UiText.Format( UiText.PrintSettingsResetField, PrintSettingText.Group( PrintSettingGroup.Typography ) );
+        var typography = UiText.Format( PrintSetupText.PrintSettingsResetField, PrintSettingText.Group( PrintSettingGroup.Typography ) );
         Check( panel.ResetGroup.IsEnabled && AutomationProperties.GetName( panel.ResetGroup ) == typography, "The group reset is not offered under its group's name" );
         Click( panel.ResetGroup );
         Check( !PrintProfiles.States( panel.Profile, "size" ) && !PrintProfiles.States( panel.Profile, "indent" ) && !panel.ResetGroup.IsEnabled
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, typography ) && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile,
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, typography ) && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile,
             "The group reset did not clear its settings as one step" );
         Click( panel.Undo );
         Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.Redo.IsEnabled
-            && AutomationProperties.GetName( panel.Redo ) == UiText.Format( UiText.PrintSettingsRedoNamed, typography ),
+            && AutomationProperties.GetName( panel.Redo ) == UiText.Format( PrintSetupText.PrintSettingsRedoNamed, typography ),
             "Undo did not return the profile before the group reset" );
         Click( panel.Redo );
         Check( !PrintProfiles.States( panel.Profile, "size" ) && !PrintProfiles.States( panel.Profile, "indent" ), "Redo did not repeat the group reset" );
@@ -392,7 +392,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         var listed = Find<StackPanel>( studio, "StudioPrintSettingsFields" ).Children.OfType<TextBlock>().Select( text => text.Text ).ToArray();
         Check( panel.ShownKeys.SequenceEqual( PrintSettingRegistry.In( PrintSettingGroup.Preparation ).Select( definition => definition.Key ) )
-            && listed.Contains( PrintSettingText.Group( PrintSettingGroup.Preparation ) ) && listed.Contains( UiText.Format( UiText.PrintSettingsRulesSummary, 0 ) ),
+            && listed.Contains( PrintSettingText.Group( PrintSettingGroup.Preparation ) ) && listed.Contains( UiText.Format( PrintSetupText.PrintSettingsRulesSummary, 0 ) ),
             "A search for the Preparation group did not list its settings and its transform rules under the group" );
         panel.Search.Text = "";
         Dispatcher.UIThread.RunJobs();
@@ -409,8 +409,8 @@ internal sealed partial class GuiSuite
             .Replace( "\"format\":", "\"assets\": [], \"format\":", StringComparison.Ordinal ) );
         Check( panel.Profile.Id == "poetry" && panel.FindingsShown.SequenceEqual( [ "settings.laterSetting", "rules[0].scope", "assets" ] )
             && Find<StackPanel>( studio, "StudioPrintSettingsFindings" ).IsVisible
-            && AutomationProperties.GetName( Find<StackPanel>( studio, "StudioPrintSettingsFindings" ) ) == UiText.Format( UiText.PrintSettingsFindingsHeading, 3 )
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsUseProfile, "Poetry" ) ),
+            && AutomationProperties.GetName( Find<StackPanel>( studio, "StudioPrintSettingsFindings" ) ) == UiText.Format( PrintSetupText.PrintSettingsFindingsHeading, 3 )
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsUseProfile, "Poetry" ) ),
             "The newer file's fields are not listed: " + string.Join( ", ", panel.FindingsShown ) + " / " + studio.GlobalStatus.Text );
         Click( panel.Undo );
         Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.FindingsShown.Count == 0, "Undo did not return the profile before the import" );
@@ -420,7 +420,7 @@ internal sealed partial class GuiSuite
         bool Untouched() => untouched();
         PrintSettingDefinition Definition( string key ) => PrintSettingRegistry.Find( key )!;
         string Shown( string key, PrintSettingValue value ) => PrintSettingText.Value( Definition( key ), value );
-        string ChangeOf( string key ) => UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
+        string ChangeOf( string key ) => UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( Definition( key ) ) );
         void Click( Button button ) => button.RaiseEvent( new( Button.ClickEvent ) );
     } );
 
@@ -436,7 +436,7 @@ internal sealed partial class GuiSuite
         {
             var definition = PrintSettingRegistry.Find( key )!;
             Check( definition.NotAppliedIssue is null && panel.Editor( key ) is { } editor && AutomationProperties.GetItemStatus( editor ) == panel.StateOf( key )
-                   && panel.StateOf( key ) == UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( definition, definition.Default ) ),
+                   && panel.StateOf( key ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( definition, definition.Default ) ),
                 $"The contents setting {key} is not shown as applied: {panel.StateOf( key )}" );
         }
 
@@ -456,13 +456,13 @@ internal sealed partial class GuiSuite
         var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-toc-detection" );
         var label = PrintSettingText.Label( PrintSettingRegistry.Find( "printIndex" )! );
         Check( PrintSettingRegistry.Find( "printIndex" ) is { NotAppliedIssue: null } && panel.Editor( "printIndex" ) is CheckBox { IsChecked: false }
-               && panel.StateOf( "printIndex" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ),
+               && panel.StateOf( "printIndex" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff ),
             "The printed index field is not shown as an applied setting: " + panel.StateOf( "printIndex" ) );
 
         Execute( studio, "print-index" );
         Dispatcher.UIThread.RunJobs();
         var title = PrintRibbonCommands.Create().Single( command => command.Id == "print-index" ).Title;
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, label, UiText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
+        Check( studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, label, PrintSetupText.PrintSettingOn ) && panel.Profile.Values[ "printIndex" ].Flag
                && studio.Commands[ "print-index" ].OfType<ToggleButton>().All( button => button.IsChecked == true )
                && Equals( ToolTip.GetTip( studio.Commands[ "print-index" ][ 0 ] ), UiText.Format( ControlsText.TwoPartDetail, title, UiText.CommandStateOn ) ),
             "The print index command did not store an applied setting: " + studio.GlobalStatus.Text );
@@ -471,7 +471,7 @@ internal sealed partial class GuiSuite
 
         var heading = PrintSettingRegistry.Find( "indexTitle" )!;
         Check( panel.ShownKeys.Contains( "indexTitle" ) && heading is { NotAppliedIssue: null, Printed: true } && PrintSettingText.Effect( heading ) is null
-               && PrintSettingText.Label( heading ) == UiText.PrintSettingIndexTitle && PrintSettingText.Help( heading ) == UiText.PrintSettingIndexTitleHelp
+               && PrintSettingText.Label( heading ) == PrintSetupText.PrintSettingIndexTitle && PrintSettingText.Help( heading ) == PrintSetupText.PrintSettingIndexTitleHelp
                && panel.Editor( "indexTitle" ) is TextBox { Text: "Index" },
             "The index heading is not listed as an applied text field with its default, label and help" );
         ( ( TextBox ) panel.Editor( "indexTitle" )! ).Text = "Registar";
@@ -493,7 +493,7 @@ internal sealed partial class GuiSuite
     {
         var ( studio, untouched, panel ) = OpenUnstyledPrintInspector( "print-footnotes" );
         Check( panel.Editor( "footnotePlacement" ) is ComboBox { SelectedItem: ViewChoice<string> { Value: "bottom-of-page" } } placement && placement.IsKeyboardFocusWithin
-               && panel.StateOf( "footnotePlacement" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintChoiceBottomOfPage ),
+               && panel.StateOf( "footnotePlacement" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintChoiceBottomOfPage ),
             "The footnote placement is not revealed with the default at the foot of the page: " + panel.StateOf( "footnotePlacement" ) );
         foreach ( var key in PrintNoteSettings.SettingKeys )
         {
@@ -502,7 +502,7 @@ internal sealed partial class GuiSuite
         }
 
         var numbering = ( ComboBox ) panel.Editor( "footnoteNumbering" )!;
-        Check( numbering.Items.OfType<ViewChoice<string>>().Select( choice => choice.Caption ).SequenceEqual( [ UiText.PrintChoiceSource, UiText.PrintChoicePerChapter, UiText.PrintChoiceContinuous ] ),
+        Check( numbering.Items.OfType<ViewChoice<string>>().Select( choice => choice.Caption ).SequenceEqual( [ PrintSetupText.PrintChoiceSource, PrintSetupText.PrintChoicePerChapter, PrintSetupText.PrintChoiceContinuous ] ),
             "The numbering does not offer the book's labels, per chapter and continuous" );
         numbering.SelectedItem = numbering.Items.OfType<ViewChoice<string>>().Single( choice => choice.Value == "per-chapter" );
         Dispatcher.UIThread.RunJobs();
@@ -538,8 +538,8 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-input-encoding" );
         panel.Reveal( PrintSettingCategory.Heuristics );
         Dispatcher.UIThread.RunJobs();
-        Check( panel.StateOf( "heuristics" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff )
-            && panel.StateOf( "unwrap" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOn ), UiText.Format( UiText.PrintSettingStateWaitsFor, Label( "heuristics" ) ) )
+        Check( panel.StateOf( "heuristics" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff )
+            && panel.StateOf( "unwrap" ) == Joined( UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOn ), UiText.Format( PrintSetupText.PrintSettingStateWaitsFor, Label( "heuristics" ) ) )
             && AutomationProperties.GetItemStatus( panel.Editor( "heuristics" )! ) == panel.StateOf( "heuristics" ),
             "The heuristic fields do not say how the print applies them: " + panel.StateOf( "unwrap" ) );
         // Issue #690 (#453 structure items), changing this check: PrintOutputFakeMargins applies fakeMargins to the print copy,
@@ -547,9 +547,9 @@ internal sealed partial class GuiSuite
         panel.Reveal( PrintSettingCategory.StructureDetection );
         Dispatcher.UIThread.RunJobs();
         var start = PrintSettingRegistry.Find( "startXpath" )!;
-        Check( panel.StateOf( start.Key ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( start, start.Default ) ), NotApplied( 453 ) )
+        Check( panel.StateOf( start.Key ) == Joined( UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( start, start.Default ) ), NotApplied( 453 ) )
             && AutomationProperties.GetItemStatus( panel.Editor( start.Key )! ) == panel.StateOf( start.Key )
-            && panel.StateOf( "fakeMargins" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff ),
+            && panel.StateOf( "fakeMargins" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff ),
             "A structure field does not say whether the print applies it: " + panel.StateOf( "startXpath" ) );
 
         // Issue #443 (cosmetic): the inspector's filter and pin toggles are as wide as its Undo and Redo commands.
@@ -560,8 +560,8 @@ internal sealed partial class GuiSuite
         // The unit changes only the interface, and the gutter and the page offsets reach the print. Issue #416 (V17 oddEven), changing
         // this check of 7a2514ab: PrintMargins now applies the odd/even shift, so its "waits for #416" notice is gone like the gutter's.
         panel.Reveal( PrintSettingCategory.PageSetup );
-        Check( panel.StateOf( "unit" ) == Joined( UiText.Format( UiText.PrintSettingStateInherited, "mm" ), UiText.PrintSettingStateInterfaceOnly )
-            && new[] { "gutter", "oddEven" }.All( key => panel.StateOf( key ) == UiText.Format( UiText.PrintSettingStateInherited,
+        Check( panel.StateOf( "unit" ) == Joined( UiText.Format( PrintSetupText.PrintSettingStateInherited, "mm" ), PrintSetupText.PrintSettingStateInterfaceOnly )
+            && new[] { "gutter", "oddEven" }.All( key => panel.StateOf( key ) == UiText.Format( PrintSetupText.PrintSettingStateInherited,
                 PrintSettingText.Value( PrintSettingRegistry.Find( key )!, PrintSettingRegistry.Find( key )!.Default ) ) ),
             "The unit, the gutter or the page offsets do not say how the print uses them: " + panel.StateOf( "unit" ) );
 
@@ -586,8 +586,8 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         ( ( NumericUpDown ) panel.Editor( copies.Key )! ).Value = 2m;
         Dispatcher.UIThread.RunJobs();
-        Check( panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) )
-            && PrintSettingText.Stored( copies, PrintSettingValue.Of( 2m ) ) == UiText.Format( UiText.PrintSettingStoredNotApplied, Label( copies.Key ), PrintSettingText.Value( copies, PrintSettingValue.Of( 2m ) ), 418 ),
+        Check( panel.Status.Text == UiText.Format( PrintSetupText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( PrintSetupText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) )
+            && PrintSettingText.Stored( copies, PrintSettingValue.Of( 2m ) ) == UiText.Format( PrintSetupText.PrintSettingStoredNotApplied, Label( copies.Key ), PrintSettingText.Value( copies, PrintSettingValue.Of( 2m ) ), 418 ),
             "Stating copies did not say that the print does not apply them yet: " + panel.Status.Text );
         foreach ( var ( command, key ) in new[]
         {
@@ -595,19 +595,19 @@ internal sealed partial class GuiSuite
         } )
         {
             Execute( studio, command );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, Label( key ), UiText.PrintSettingOn )
+            Check( studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingStored, Label( key ), PrintSetupText.PrintSettingOn )
                 && Equals( Tip( command ), Joined( Title( command ), UiText.CommandStateOn ) )
-                && panel.Status.Text!.EndsWith( UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) ), StringComparison.Ordinal ),
+                && panel.Status.Text!.EndsWith( UiText.Format( PrintSetupText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) ), StringComparison.Ordinal ),
                 $"Storing {key} did not say that the print uses it: " + studio.GlobalStatus.Text );
         }
 
-        Check( panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
+        Check( panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( PrintSetupText.PrintSettingsStored, panel.Profile.Name ),
             "Undo did not return the profile before the copies and the three toggles" );
         ClosePrintSession( studio, untouched, "A print setting's effect notice" );
         return;
         string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );
         string Title( string id ) => PrintRibbonCommands.Create().Single( command => command.Id == id ).Title;
-        string NotApplied( int issue ) => UiText.Format( UiText.PrintSettingStateNotApplied, issue );
+        string NotApplied( int issue ) => UiText.Format( PrintSetupText.PrintSettingStateNotApplied, issue );
         string Joined( params string[] parts ) => parts.Aggregate( ( text, part ) => UiText.Format( ControlsText.TwoPartDetail, text, part ) );
         object? Tip( string id ) => ToolTip.GetTip( studio.Commands[ id ][ 0 ] );
     } );
@@ -624,16 +624,16 @@ internal sealed partial class GuiSuite
         Toggle( "noParaSpace" ).IsChecked = true;
         Dispatcher.UIThread.RunJobs();
         var spaced = panel.Profile;
-        Check( PrintProfiles.Value( spaced, "noParaSpace" ).Flag && panel.StateOf( "blankLineSize" )!.Contains( UiText.Format( UiText.PrintSettingStateWaitsFor, PrintSettingText.Label( Definition( "blankLine" ) ) ), StringComparison.Ordinal ),
+        Check( PrintProfiles.Value( spaced, "noParaSpace" ).Flag && panel.StateOf( "blankLineSize" )!.Contains( UiText.Format( PrintSetupText.PrintSettingStateWaitsFor, PrintSettingText.Label( Definition( "blankLine" ) ) ), StringComparison.Ordinal ),
             "No paragraph spacing was not stated, or the blank line size does not say it waits for the blank line" );
         Toggle( "blankLine" ).Focus();
         Toggle( "blankLine" ).IsChecked = true;
         Dispatcher.UIThread.RunJobs();
         Check( PrintProfiles.Value( panel.Profile, "blankLine" ).Flag && !PrintProfiles.States( panel.Profile, "noParaSpace" ) && Toggle( "noParaSpace" ).IsChecked == false
-            && Toggle( "blankLine" ).IsKeyboardFocusWithin && panel.StateOf( "noParaSpace" ) == UiText.Format( UiText.PrintSettingStateInherited, UiText.PrintSettingOff )
-            && panel.StateOf( "blankLineSize" ) == UiText.Format( UiText.PrintSettingStateInherited, PrintSettingText.Value( Definition( "blankLineSize" ), Definition( "blankLineSize" ).Default ) )
+            && Toggle( "blankLine" ).IsKeyboardFocusWithin && panel.StateOf( "noParaSpace" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSetupText.PrintSettingOff )
+            && panel.StateOf( "blankLineSize" ) == UiText.Format( PrintSetupText.PrintSettingStateInherited, PrintSettingText.Value( Definition( "blankLineSize" ), Definition( "blankLineSize" ).Default ) )
             && PrintProfileFile.Parse( studio.State.PrintProfile! ) == panel.Profile
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( UiText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsChangeField, PrintSettingText.Label( Definition( "blankLine" ) ) ) ),
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsChangeField, PrintSettingText.Label( Definition( "blankLine" ) ) ) ),
             "Switching on the blank line did not switch no paragraph spacing off at once, in one step, with the focus kept" );
         panel.Undo.RaiseEvent( new( Button.ClickEvent ) );
         Check( panel.Profile == spaced && Toggle( "noParaSpace" ).IsChecked == true && Toggle( "blankLine" ).IsChecked == false, "One undo did not return both spacing modes" );
@@ -663,8 +663,8 @@ internal sealed partial class GuiSuite
         CheckBox Toggle( string key ) => ( CheckBox ) panel.Editor( key )!;
 
         string Conflict( string key, string other ) => UiText.Format( ControlsText.TwoPartDetail,
-            UiText.Format( UiText.PrintSettingStateChanged, PrintSettingText.Value( Definition( key ), Definition( key ).Default ) ),
-            UiText.Format( UiText.PrintSettingStateConflict, PrintSettingText.Label( Definition( other ) ) ) );
+            UiText.Format( PrintSetupText.PrintSettingStateChanged, PrintSettingText.Value( Definition( key ), Definition( key ).Default ) ),
+            UiText.Format( PrintSetupText.PrintSettingStateConflict, PrintSettingText.Label( Definition( other ) ) ) );
     } );
 
     // Issue #443 (errors at the field; search, focus) and #450 (inspector diagnostics for print-only CSS and filter names):

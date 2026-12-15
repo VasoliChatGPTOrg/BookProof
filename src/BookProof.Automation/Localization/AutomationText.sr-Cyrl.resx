@@ -97,9 +97,6 @@
   <data name="MoveDestinationSelector" xml:space="preserve">
     <value>Одредиште</value>
   </data>
-  <data name="MoveElements" xml:space="preserve">
-    <value>Премести елементе</value>
-  </data>
   <data name="MoveElementsHelp" xml:space="preserve">
     <value>Премешта елементе које бира изворни селектор испред, иза или унутар једног елемента који бира одредишни селектор у истом документу. Прихвата се CSS селектор или XPath израз који почиње са / или (. Пробни пролаз ништа не мења; ID-ови се премештају са елементима, па везе и даље воде на њих.</value>
   </data>
@@ -162,15 +159,6 @@
   </data>
   <data name="MoveSourceSelector" xml:space="preserve">
     <value>Елементи који се премештају</value>
-  </data>
-  <data name="PrintCommandCssRules" xml:space="preserve">
-    <value>Правила трансформације CSS-а</value>
-  </data>
-  <data name="PrintCommandHtmlRules" xml:space="preserve">
-    <value>Правила трансформације HTML-а</value>
-  </data>
-  <data name="PrintCommandTextRules" xml:space="preserve">
-    <value>Правила трансформације текста</value>
   </data>
   <data name="TransformAccept" xml:space="preserve">
     <value>Прихвати</value>

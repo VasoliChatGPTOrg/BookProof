@@ -368,10 +368,11 @@ class ModuleBuildTests(unittest.TestCase):
         # #647 contributes search providers and #648 adds per-view bookmarks through the same contract.
         # #659 and #649 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): References and
         # Zotero own their dialogs, whose latest-request work is the contract's, so both consume it as well.
+        # #700: both hosts discover PrintSetup through the composition contract, including without the Print layout.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.References', 'BookProof.Module.Zotero',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -459,11 +460,37 @@ class ModuleBuildTests(unittest.TestCase):
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
                                    dependents=('BookProof.Module.Formatting',))
 
+    def test_print_setup_is_independent_of_the_print_workspace_and_engine(self):
+        # #700 and #658. Both editions need the inspector, including a single-view host without the Print layout.
+        # A change to its controls must leave the layout, headless model and desktop engine reusable (#667).
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        owner = 'BookProof.Module.PrintSetup'
+        self.assertEqual(['BookProof.Module.Print', 'BookProof.Module.PrintModel', owner], registry['functional_owners']['Print'])
+        manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        self.assertEqual([('Vipl.BookProof.PrintSetup.PrintSetupModule', None)],
+                         [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == owner])
+        files = tracked(ROOT)
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.PrintModel',
+                          'BookProof.Module.PdfEvidence', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
+                         before[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj'],
+                         [test['project'] for test in before[owner]['tests']])
+        for path in ('src/BookProof.PrintSetup/Settings/PrintSettingsPanel.cs', 'src/BookProof.PrintSetup/Preview/PrintPreviewPanel.cs',
+                     'src/BookProof.PrintSetup/Themes/PrintSetupLayout.axaml', 'tests/BookProof.PrintSetup.Tests/Program.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'a' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
+
     def test_scan_commands_do_not_rebuild_compare_or_synchronization(self):
         # #646 and #667. Navigation and scan evidence have no dependency on the Compare ribbon or native rasterizer.
         # #649: PdfEvidence owns the PDF display and its text, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.check_session_package('PdfEvidence', 'PdfEvidenceSession', 'PDF evidence', owns_catalog=True, owns_dialogs=True)
+        # #700: the print preview reuses the bounded PDF image cache. The Compare workspace remains independent.
+        self.check_session_package('PdfEvidence', 'PdfEvidenceSession', 'PDF evidence', owns_catalog=True, owns_dialogs=True,
+                                   dependents=('BookProof.Module.PrintSetup',))
 
     def test_epub_files_do_not_rebuild_the_structure_workspace(self):
         # #646 and #667. Changing the spine command policy leaves both Edit and Structure layouts unchanged.
@@ -579,6 +606,8 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.Reading', 'BookProof.Module.SourceEditing',
                               # #649: the document views and the PDF display consume the shared UI package as well.
                               'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
+                              # #700: the hosted print controls have their own catalog and satellite checks.
+                              'BookProof.Module.PrintSetup',
                               # #649: the review, findings and find panels consume the shared UI package as well.
                               'BookProof.Module.Review', 'BookProof.Module.Findings', 'BookProof.Module.Navigation'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
