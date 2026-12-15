@@ -35,7 +35,7 @@ public enum PrintDiagnosticsDetail
 /// smaller than their pixels, whether the stages of the conversion are kept for the diagnostics and how much those hold.
 /// <see cref="NotApplied"/> names, by key, each setting the profile states in a way this version cannot do, so that the
 /// print reports it instead of claiming it:
-/// <c>debugLinks</c> has no mark in the preview yet. <c>pdfPretty</c> indents the retained prepared markup, so it takes
+/// <c>pdfPretty</c> indents the retained prepared markup, so it takes
 /// effect only with <c>debugStages</c>, as the registry states. <c>debugUncompressed</c> switches compression off like <c>pdfCompress</c> does, and <c>pdf-ua-1</c> tags the file like
 /// <c>pdfTagged</c> does.
 /// </summary>
@@ -49,7 +49,13 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
         [ FormatKey, LinksKey, TaggedKey, CompressKey, ImageDpiKey, ImageQualityKey, PrettyKey, DebugLinksKey, DebugStagesKey, UncompressedKey, VerboseKey ];
 
     /// <summary>The settings among <see cref="SettingKeys"/> that are read only to report that the print does not apply them.</summary>
-    public static ImmutableArray<string> UnappliedKeys { get; } = [ DebugLinksKey ];
+    public static ImmutableArray<string> UnappliedKeys { get; } = [];
+
+    /// <summary>
+    /// The print stylesheet rule of <c>debugLinks</c> (#596): an outline around every link, which is drawn outside its box, so
+    /// the marks leave the layout of the pages as it is and show in the preview, which shows the written PDF, and in the file.
+    /// </summary>
+    public const string LinkMarkStyle = "a[href] { outline: 0.5pt solid #d40000 !important; }";
 
     /// <summary>Whether the file carries a structure tree: stated by <c>pdfTagged</c>, or needed by PDF/UA-1.</summary>
     public bool Tagged { get; init; }
@@ -62,6 +68,12 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
 
     /// <summary>The JPEG quality, from 1 to 100, of an image the resampling writes again as JPEG (<c>pdfImageQuality</c>).</summary>
     public int ImageQuality { get; init; }
+
+    /// <summary>Whether every link is marked with an outline (<c>debugLinks</c>), which <see cref="LinkMarkStyle"/> draws.</summary>
+    public bool MarksLinks { get; init; }
+
+    /// <summary>The print stylesheet the settings add to the profile's: <see cref="LinkMarkStyle"/> when links are marked.</summary>
+    public string Style => MarksLinks ? LinkMarkStyle : "";
 
     /// <summary>Whether the prepared markup, the print stylesheet and the layout are kept for the diagnostics (<c>debugStages</c>).</summary>
     public bool RetainsStages { get; init; }
@@ -94,8 +106,9 @@ public sealed record PrintPdfSettings( PrintPdfFormat Format, bool WritesLinks, 
             _ => PrintPdfFormat.Pdf
         };
         var retainsStages = On( DebugStagesKey );
-        return new( format, On( LinksKey ), On( CompressKey ) && !On( UncompressedKey ), On( DebugLinksKey ) ? [ DebugLinksKey ] : [] )
+        return new( format, On( LinksKey ), On( CompressKey ) && !On( UncompressedKey ), [] )
         {
+            MarksLinks = On( DebugLinksKey ),
             Tagged = On( TaggedKey ) || format == PrintPdfFormat.PdfUa1,
             ImageResolution = ( int ) PrintProfiles.Value( profile, ImageDpiKey ).Number,
             ImageQuality = ( int ) PrintProfiles.Value( profile, ImageQualityKey ).Number,

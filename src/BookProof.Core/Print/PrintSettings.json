@@ -144,7 +144,7 @@
   {"key": "pdfImageDpi", "category": "PdfSettings", "kind": "Number", "default": 300, "minimum": 0, "maximum": 1200, "step": 25},
   {"key": "pdfImageQuality", "category": "PdfSettings", "kind": "Number", "default": 85, "minimum": 10, "maximum": 100, "step": 5},
   {"key": "pdfPretty", "category": "PdfSettings", "kind": "Toggle", "default": false, "appliesWhen": "debugStages"},
-  {"key": "debugLinks", "category": "Diagnostics", "kind": "Toggle", "default": false, "notApplied": 596},
+  {"key": "debugLinks", "category": "Diagnostics", "kind": "Toggle", "default": false},
   {"key": "debugStages", "category": "Diagnostics", "kind": "Toggle", "default": false},
   {"key": "debugUncompressed", "category": "Diagnostics", "kind": "Toggle", "default": false},
   {"key": "verbose", "category": "Diagnostics", "kind": "Choice", "default": "normal", "choices": ["normal", "detailed", "trace"]}

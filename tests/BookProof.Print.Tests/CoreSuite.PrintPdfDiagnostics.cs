@@ -131,6 +131,8 @@ internal sealed partial class CoreSuite
         // keeps the prepared markup, indented with pdfPretty, the print stylesheet and the layout; the diagnostics without the
         // book's text hold none of its words, addresses, paths, free-text settings or finding explanations, with it they do;
         // verbose decides how much they list; debugLinks alone stays reported as not applied.
+        // Issue #596 ("pdfPretty/debugLinks/debugStages/verbose"), changing this check: debugLinks outlines the links now, so its
+        // rule is in the kept print stylesheet, no finding reports it as not applied and the settings list it as applied.
         await Test( "Diagnostics keep the stages debugStages retains, leak no book text unless the user includes it, follow verbose, and name each setting as applied or not",
             async () =>
             {
@@ -141,9 +143,9 @@ internal sealed partial class CoreSuite
                 var output = await PrintOnA6( source, profile );
                 var stages = output.Stages ?? throw new InvalidOperationException( "debugStages kept no stages" );
                 Check( stages.PreparedMarkup.Contains( "\n  ", StringComparison.Ordinal ) && stages.PreparedMarkup.Contains( PrintSecretText, StringComparison.Ordinal )
-                       && stages.PrintStylesheet.Length > 0 && stages.Layout.Length == output.Layout.PageCount
+                       && stages.PrintStylesheet.Contains( PrintPdfSettings.LinkMarkStyle, StringComparison.Ordinal ) && stages.Layout.Length == output.Layout.PageCount
                        && stages.Layout.SelectMany( page => page.Lines ).Any( line => line.Text.Contains( PrintSecretText, StringComparison.Ordinal ) )
-                       && output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.PdfSettingNotApplied && finding.Message == ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, "debugLinks" ) )
+                       && output.Layout.Findings.All( finding => finding.Kind != PrintFindingKind.PdfSettingNotApplied )
                        && output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.UnavailableResource ),
                     "debugStages did not keep the indented markup, the stylesheet and the layout" );
                 Check( ( await PrintOnA6( source, PrintProfileStating() ) ).Stages is null
@@ -157,7 +159,7 @@ internal sealed partial class CoreSuite
                 Check( redacted.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "README.txt", "checks.txt", "findings.txt", "inspection.txt", "settings.txt", "stages/layout.txt", "stages/prepared.xhtml", "stages/print.css", "summary.txt" ] )
                        && !redacted.Values.Any( text => text.Contains( "TAJN", StringComparison.OrdinalIgnoreCase ) || text.Contains( "tajna", StringComparison.OrdinalIgnoreCase ) )
                        && redacted[ "settings.txt" ].Contains( $"metaTitle = [{PrintSecretTitle.Length}]", StringComparison.Ordinal )
-                       && redacted[ "settings.txt" ].Contains( "debugLinks = true (not applied)", StringComparison.Ordinal ) && redacted[ "settings.txt" ].Contains( "pdfImageDpi = 300 (applied)", StringComparison.Ordinal )
+                       && redacted[ "settings.txt" ].Contains( "debugLinks = true (applied)", StringComparison.Ordinal ) && redacted[ "settings.txt" ].Contains( "pdfImageDpi = 300 (applied)", StringComparison.Ordinal )
                        && redacted[ "findings.txt" ].Contains( "UnavailableResource | page", StringComparison.Ordinal )
                        && redacted[ "stages/prepared.xhtml" ].Contains( "<h1", StringComparison.Ordinal ) && redacted[ "stages/prepared.xhtml" ].Contains( $"[{PrintSecretText.Length + 1}]", StringComparison.Ordinal )
                        && redacted[ "stages/layout.txt" ].Contains( "  [", StringComparison.Ordinal ) && redacted[ "inspection.txt" ].Contains( "page 1 media:", StringComparison.Ordinal )

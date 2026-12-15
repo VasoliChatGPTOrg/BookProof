@@ -112,6 +112,7 @@ public static class BookPrintService
                     ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
         }
 
+        var pdfSettings = PrintPdfSettings.Read( profile );
         var options = new HtmlDocumentOptions
         {
             MediaType = MediaType.Print,
@@ -132,7 +133,8 @@ public static class BookPrintService
                 PrintFootnotes.Style,
                 PrintFootnotes.CollectedStyle,
                 PrintContentsPages.Style,
-                PrintIndexPages.Style )
+                PrintIndexPages.Style,
+                pdfSettings.Style )
         };
         page.Apply( options );
 
@@ -141,7 +143,6 @@ public static class BookPrintService
         flow = laidOut.Flow;
         using var document = laidOut.Document;
         var pages = Pages( document, flow.Anchors, cancellationToken );
-        var pdfSettings = PrintPdfSettings.Read( profile );
         findings.AddRange( PrintMatterOutput.MetadataFindings( output, pdfSettings ) );
         var runningSource = new PrintRunningLayer.Source( running, page, output, laidOut.Listed, context, fonts.Css, language )
         {

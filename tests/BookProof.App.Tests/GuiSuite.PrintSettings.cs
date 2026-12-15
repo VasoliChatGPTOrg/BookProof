@@ -567,8 +567,9 @@ internal sealed partial class GuiSuite
         // revealing command beside its name; an applied toggle keeps its plain tooltip. Issue #690 (#453 structure items), changing
         // this check: PrintOutputStructure applies the break XPath to the print copy, so the page-break rules command lost its
         // "not applied (#453)" notice, and PrintOutputFakeMargins did the same for fake margins; the PDF link marks (#596) now carry
-        // the not-applied toggle coverage.
-        Check( Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), UiText.CommandStateOff, NotApplied( 596 ) ) )
+        // the not-applied toggle coverage. Issue #596 (debugLinks), changing this check again: the print outlines the links now, so
+        // no print toggle waits for an issue; the copies field (#418) carries the not-applied coverage of the ribbon and the inspector.
+        Check( Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), UiText.CommandStateOff ) )
             && Equals( Tip( "print-fake-margins" ), Joined( Title( "print-fake-margins" ), UiText.CommandStateOff ) )
             && Equals( Tip( "print-heuristics-enable" ), Joined( Title( "print-heuristics-enable" ), UiText.CommandStateOff ) )
             && Equals( Tip( "print-page-break-rules" ), Title( "print-page-break-rules" ) )
@@ -576,23 +577,30 @@ internal sealed partial class GuiSuite
             && Equals( Tip( "print-hyphenation" ), Joined( Title( "print-hyphenation" ), UiText.CommandStateOff ) ),
             "A print command does not say whether the print applies its setting: " + Tip( "print-mark-links" ) );
 
-        // Running the toggles stores them; the status says which one waits and for which issue, and the inspector names it.
-        Execute( studio, "print-mark-links" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStoredNotApplied, Label( "debugLinks" ), UiText.PrintSettingOn, 596 )
-            && Equals( Tip( "print-mark-links" ), Joined( Title( "print-mark-links" ), UiText.CommandStateOn, NotApplied( 596 ) ) )
-            && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "debugLinks" ) ),
-            "Storing link marks did not say that the print does not apply them yet: " + studio.GlobalStatus.Text + " / " + panel.Status.Text );
-        foreach ( var ( command, key ) in new[] { ( "print-heuristics-enable", "heuristics" ), ( "print-hyphenation", "hyphenation" ) } )
+        // A stated setting the print does not apply is named by the inspector, with the issue a command storing it would give;
+        // running the toggles stores them and the status says that the print uses them.
+        var copies = PrintSettingRegistry.Find( "copies" )!;
+        panel.Reveal( PrintSettingCategory.SheetAndBinding );
+        Dispatcher.UIThread.RunJobs();
+        ( ( NumericUpDown ) panel.Editor( copies.Key )! ).Value = 2m;
+        Dispatcher.UIThread.RunJobs();
+        Check( panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ) + " " + UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) )
+            && PrintSettingText.Stored( copies, PrintSettingValue.Of( 2m ) ) == UiText.Format( UiText.PrintSettingStoredNotApplied, Label( copies.Key ), PrintSettingText.Value( copies, PrintSettingValue.Of( 2m ) ), 418 ),
+            "Stating copies did not say that the print does not apply them yet: " + panel.Status.Text );
+        foreach ( var ( command, key ) in new[]
+        {
+            ( "print-mark-links", "debugLinks" ), ( "print-heuristics-enable", "heuristics" ), ( "print-hyphenation", "hyphenation" )
+        } )
         {
             Execute( studio, command );
             Check( studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingStored, Label( key ), UiText.PrintSettingOn )
                 && Equals( Tip( command ), Joined( Title( command ), UiText.CommandStateOn ) )
-                && panel.Status.Text!.EndsWith( UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( "debugLinks" ) ), StringComparison.Ordinal ),
+                && panel.Status.Text!.EndsWith( UiText.Format( UiText.PrintSettingsStatesNotApplied, 1, Label( copies.Key ) ), StringComparison.Ordinal ),
                 $"Storing {key} did not say that the print uses it: " + studio.GlobalStatus.Text );
         }
 
-        Check( panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
-            "Undo did not return the profile before the three toggles" );
+        Check( panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.UndoChange() && panel.Profile.Values.IsEmpty && panel.Status.Text == UiText.Format( UiText.PrintSettingsStored, panel.Profile.Name ),
+            "Undo did not return the profile before the copies and the three toggles" );
         ClosePrintSession( studio, untouched, "A print setting's effect notice" );
         return;
         string Label( string key ) => PrintSettingText.Label( PrintSettingRegistry.Find( key )! );

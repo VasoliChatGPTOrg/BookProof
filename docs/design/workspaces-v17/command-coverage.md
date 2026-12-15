@@ -378,7 +378,7 @@ settings stay in the inspector. Print offers the shared [Validation ribbon](#val
 | Print Output / Preflight | `print-preflight` | Preflight | Lists what the current print holds and what could not be printed as stated; offers the report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-diagnostics` | Conversion diagnostics | placed again | #461 |
 | Print Output / Preflight | `print-conversion-report` | Conversion report | Saves the preflight of the current print as a text report | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
-| Print Output / Preflight | `print-mark-links` | Mark PDF links | Stores the toggle in the project print profile; shown checked; the print does not apply it yet ([#596](https://github.com/VasoliChatGPTOrg/BookProof/issues/596)), as its inspector field, tooltip and status say | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
+| Print Output / Preflight | `print-mark-links` | Mark PDF links | Stores the toggle in the project print profile; shown checked; the print outlines every link on the pages of the preview and the PDF without moving their text ([#596](https://github.com/VasoliChatGPTOrg/BookProof/issues/596)) | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 | Print Output / Preflight | `print-advanced-pdf` | Advanced PDF settings | Opens the category in the Print inspector | [#461](https://github.com/VasoliChatGPTOrg/BookProof/issues/461) |
 
 New icons for these ribbons are in the icon manifest (group `print`): `print`, `pdf-export`, `print-profile`,
