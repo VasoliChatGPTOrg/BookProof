@@ -1,6 +1,6 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class FormattingSuite
 {
     /// <summary>A session over the contents fixture with a copy of every resource as opened.</summary>
     private static async Task<( EditingSession Session, Dictionary<string, byte[]> Resources )> ContentsSnapshot()
@@ -11,6 +11,8 @@ internal sealed partial class CoreSuite
 
     private async Task BookPaletteChecks()
     {
+        // Issue #255 (329e239b): the book's palette is its own stylesheet, linked last so another design keeps it.
+        // Issue #257 (04eb1726): Use design colors removes it again; each step is undoable.
         await Test( "A book palette is its own linked stylesheet, survives another design, gives way to design colors on request and Undo restores each prior CSS",
             async () =>
             {

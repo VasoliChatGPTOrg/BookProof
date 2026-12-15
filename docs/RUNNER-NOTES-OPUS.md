@@ -117,6 +117,20 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 28 package tests
   passed. 368 CI tests passed, format and clone gates clean. Filtered GUI checks (design, color, palette, theme,
   style, gallery): 190 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **Transaction seam and the book design domain out of Core (this commit, #677 steps 4 and 5).**
+  `EditingSession.EditRevisionAsync` is the public seam for a module's revision edits. `BookTheme`, `BookThemes`,
+  `BookThemeStore`, `BookPalette`, `BookDesignOrigin` and `BookDesignFile` (616 lines) moved from
+  `src/BookProof.Core/Editing/Styles` to `src/BookProof.Formatting/Designs`, their session operations became the
+  `BookDesignSession` extension block, and 24 `ErrorText` entries moved to `FormattingText` (382; `ErrorText` 874).
+  Core publishes the kernel API the domain needs (`BookAssets`, five `BookStyles` members, `BookColorStylesheet`,
+  `Book.LocalStylesheetPaths`, `BookFiles.Remove`, `OutputFile.WriteTextAsync`, `NamedStyleSnapshot` conversions, four
+  `EpubFormat` constants). Five Core test files with 10 tests moved to the package tests unchanged in their
+  assertions, with their provenance backfilled; the helpers both packages use moved to the shared fixtures.
+  `scripts/move_catalog_keys.py` takes `--source` for entries that leave `ErrorText`.
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 38 package tests
+  passed. Core: InspectCode clean, 611 package tests passed (621 before the 10 moved). 368 CI tests passed, format
+  and clone gates clean. Filtered GUI checks (design, color, palette, theme, style): 183 passed, 0 failed. Core
+  Serbian catalog checks: 3 passed.
 - **Unresolved observation (icons).** "Every supplied icon geometry represents a command or a placed control…"
   (#53) fails on main independently of this work: it reports cut, draft, float, format-painter, new-document and
   sparkle as unplaced. The check reads icon placements only from `src/BookProof.App`, and the ribbons that place

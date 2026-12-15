@@ -6,7 +6,6 @@ using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.Proofing;

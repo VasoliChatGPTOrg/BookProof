@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
-
 namespace Vipl.BookProof.Formatting;
 
 public sealed record SelectedCssValue( string? Value, bool Mixed );

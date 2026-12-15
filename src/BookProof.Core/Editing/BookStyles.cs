@@ -237,7 +237,7 @@ public static partial class BookStyles
         return SaveMany( book, [ requested ] );
     }
 
-    internal static string SaveMany( Book book, IEnumerable<NamedStyle> requested )
+    public static string SaveMany( Book book, IEnumerable<NamedStyle> requested )
     {
         var replacements = requested.Select( Validate ).ToArray();
         var ids = replacements.Select( style => style.Id ).ToHashSet( StringComparer.Ordinal );
@@ -253,7 +253,7 @@ public static partial class BookStyles
     }
 
     /// <summary>Removes the links to the stylesheet from every XHTML head except those of <paramref name="keep"/>.</summary>
-    internal static void UnlinkEverywhere( Book book, string path, IReadOnlySet<string>? keep = null )
+    public static void UnlinkEverywhere( Book book, string path, IReadOnlySet<string>? keep = null )
     {
         foreach ( var document in book.AllDocuments )
         {
@@ -273,10 +273,10 @@ public static partial class BookStyles
     }
 
     /// <summary>Links the stylesheet at the end of every XHTML head that does not link it yet, so it follows the stylesheets already there.</summary>
-    internal static void LinkEverywhere( Book book, string path )
+    public static void LinkEverywhere( Book book, string path )
     {
         // The book palette stays the last stylesheet so a design linked later never overrides its colors.
-        var palette = BookPalette.StylesheetPath( book );
+        var palette = BookColorStylesheet.Path( book );
         foreach ( var document in book.AllDocuments )
         {
             if ( document.Dom.Head is not { } head )
@@ -340,7 +340,7 @@ public static partial class BookStyles
     }
 
     /// <summary>Owned named styles and default roles, excluding imported classes and direct formatting.</summary>
-    internal static IReadOnlyList<NamedStyle> OwnedCatalog( Book book )
+    public static IReadOnlyList<NamedStyle> OwnedCatalog( Book book )
     {
         var managed = ReadManaged( book ).Styles.Where( style => !CharacterStyles.Owns( style ) ).ToArray();
         return [ .. Defaults.Select( style => Copy( managed.FirstOrDefault( owned => owned.Id == style.Id ) ?? style ) ),
@@ -439,7 +439,7 @@ public static partial class BookStyles
     }
 
     /// <summary>The stylesheet that holds the named styles, or the path Save will create for it.</summary>
-    internal static string ManagedStylesheetPath( Book book ) => ReadManaged( book ).Path ?? NewPath( book );
+    public static string ManagedStylesheetPath( Book book ) => ReadManaged( book ).Path ?? NewPath( book );
 
     /// <summary>The document and its Design paragraphs at <paramref name="indices"/>, which must all still exist.</summary>
     internal static ( ContentDocument Document, IElement[] Blocks ) SelectedBlocks( Book book, string path, IEnumerable<int> indices )

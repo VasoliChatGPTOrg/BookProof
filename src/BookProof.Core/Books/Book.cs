@@ -103,7 +103,7 @@ public sealed partial class Book
         }
     }
 
-    internal static IEnumerable<string> LocalStylesheetPaths( IDocument document, string documentPath, CancellationToken ct = default )
+    public static IEnumerable<string> LocalStylesheetPaths( IDocument document, string documentPath, CancellationToken ct = default )
     {
         foreach ( var link in document.QuerySelectorAll( HtmlGrammar.StylesheetLinks ) )
         {

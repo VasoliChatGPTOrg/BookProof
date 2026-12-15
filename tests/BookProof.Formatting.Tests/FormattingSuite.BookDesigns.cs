@@ -1,7 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
-using Vipl.BookProof.Formatting.Localization;
-
 namespace Vipl.BookProof.Formatting.Tests;
 
 internal sealed partial class FormattingSuite
@@ -126,7 +122,7 @@ internal sealed partial class FormattingSuite
             };
             await designs.Workflows.EditAsync( BookDesignEdit.Modify );
             designs.Dialogs.Rename = _ => "Press style";
-            await RefusedAsync( designs.Workflows.RenameAsync, ErrorText.BuiltinBookThemesAreReadOnly );
+            await RefusedAsync( designs.Workflows.RenameAsync, FormattingText.BuiltinBookThemesAreReadOnly );
 
             designs.Host.CandidateDesign = saved.Id;
             designs.Dialogs.Rename = _ => " Press style ";
@@ -135,7 +131,7 @@ internal sealed partial class FormattingSuite
                 && designs.LastReport == FormattingText.Format( FormattingText.BookDesignRenamed, "Press style" ),
                 "The saved design was not renamed: " + designs.LastReport );
             designs.Dialogs.Rename = _ => BookThemes.DisplayName( preset );
-            await RefusedAsync( designs.Workflows.RenameAsync, ErrorText.BookThemeNameIsBuiltIn );
+            await RefusedAsync( designs.Workflows.RenameAsync, FormattingText.BookThemeNameIsBuiltIn );
             Check( designs.Find( saved.Id ) is { Name: "Press style" }, "A built-in name was accepted" );
 
             await designs.Workflows.PreviewCurrentAsync();

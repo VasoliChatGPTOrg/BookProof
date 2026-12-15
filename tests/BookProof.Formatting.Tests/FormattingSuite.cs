@@ -1,10 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Catalog.TestFixtures;
-using Vipl.BookProof.Core.Markup;
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 
@@ -12,6 +9,8 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 internal sealed partial class FormattingSuite : BookFixtureSuite
 {
+    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ) );
+
     private const string Chapter = "text.xhtml";
     private const BookSide Revision = BookSide.Revision;
 
@@ -89,6 +88,11 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
         await ParagraphFormattingAsync();
         await StyleLibraryAsync();
         await BookDesignsAsync();
+        await BookThemeChecks();
+        await DesignRenameChecks();
+        await BookDesignFileChecks();
+        await BookPaletteChecks();
+        await DesignOriginChecks();
         await TypographyAsync();
         await InlineFormattingAsync();
         await StyleCommandsAsync();

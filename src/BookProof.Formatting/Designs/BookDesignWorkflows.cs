@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Formatting.Localization;
-
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>

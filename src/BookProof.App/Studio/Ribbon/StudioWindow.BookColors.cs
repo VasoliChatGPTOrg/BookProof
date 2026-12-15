@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -13,6 +14,6 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterPrefix( BookColorsPrefix, id => DesignWorkflows.ApplyColorsAsync( id[ BookColorsPrefix.Length .. ] ), RevisionUnavailable );
         _commandRouter.Register( BookColorsCommand, DesignWorkflows.ChooseColorsAsync, RevisionUnavailable );
         _commandRouter.Register( "use-design-colors", DesignWorkflows.UseDesignColorsAsync,
-            () => RevisionUnavailable() ?? ( BookPalette.StylesheetPath( Session.Project.After! ) is null ? ErrorText.TheBookHasNoOwnPalette : null ) );
+            () => RevisionUnavailable() ?? ( BookPalette.StylesheetPath( Session.Project.After! ) is null ? FormattingText.TheBookHasNoOwnPalette : null ) );
     }
 }

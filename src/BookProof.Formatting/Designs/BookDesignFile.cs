@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>A named color palette carried beside a design: paper, text, heading, accent and link colors.</summary>
 public sealed record BookDesignPalette( string Name, ImmutableArray<string> Colors );
@@ -39,17 +39,17 @@ public static partial class BookDesignFile
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead, error );
+            throw new InvalidDataException( FormattingText.TheBookDesignFileCannotBeRead, error );
         }
 
         if ( document is null || document.Format != FormatName || document.Styles.IsDefault )
         {
-            throw new InvalidDataException( ErrorText.TheBookDesignFileCannotBeRead );
+            throw new InvalidDataException( FormattingText.TheBookDesignFileCannotBeRead );
         }
 
         if ( document.Version != CurrentVersion )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedBookDesignVersion, document.Version ) );
+            throw new InvalidDataException( ErrorText.Format( FormattingText.UnsupportedBookDesignVersion, document.Version ) );
         }
 
         var design = BookThemes.Validate( new BookTheme( BookThemes.NewId(), document.Name, document.Styles ) );
@@ -66,7 +66,7 @@ public static partial class BookDesignFile
             Name = name
         }, saved ); suffix ++ )
         {
-            name = ErrorText.Format( ErrorText.NumberedBookDesignName, design.Name, suffix );
+            name = ErrorText.Format( FormattingText.NumberedBookDesignName, design.Name, suffix );
         }
 
         return new( design with
@@ -77,7 +77,7 @@ public static partial class BookDesignFile
 
     public static Task WriteAsync( BookTheme design, BookDesignPalette? palette, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( design, palette ), protectedPaths,
-            ErrorText.ChooseBookDesignDestination, ErrorText.TheBookDesignFileMustUseADifferentPath, ct );
+            FormattingText.ChooseBookDesignDestination, FormattingText.TheBookDesignFileMustUseADifferentPath, ct );
 
     private static bool IsHexColor( string color ) => color is [ '#', .. var digits ] && digits.Length is 3 or 6 && digits.All( Uri.IsHexDigit );
 
@@ -90,7 +90,7 @@ public static partial class BookDesignFile
         if ( string.IsNullOrWhiteSpace( palette.Name ) || palette.Colors.IsDefault || palette.Colors.Length != PaletteColors
             || SavedEntries.HasNullEntry( palette.Colors ) || !palette.Colors.All( IsHexColor ) )
         {
-            throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
+            throw new InvalidDataException( FormattingText.TheBookDesignPaletteIsInvalid );
         }
 
         return palette with

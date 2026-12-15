@@ -3,53 +3,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private static async Task<EditingSession> DirectFixture( string? body = null, string css = "", ( string Path, string Body )[]? additional = null )
-    {
-        var book = await ChapterBook( [
-            ( "a.xhtml", body ?? "<p id='one' class='bp-body'>Alpha <strong id='meaning'>word</strong> tail.</p><p id='two' class='bp-body'>Other paragraph.</p>" ),
-            ( "b.xhtml", "<p id='three' class='bp-body'>Other file.</p>" ), .. additional ?? [] ] );
-        if ( css.Length > 0 )
-        {
-            await book.ReplaceDocumentSourceAsync( "a.xhtml", book.GetDocumentSource( "a.xhtml" ).Replace( "</head>", "<style>" + css + "</style></head>", StringComparison.Ordinal ) );
-        }
-
-        var setup = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
-        await setup.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ) ) );
-        var ready = await Book.LoadBytesAsync( "direct.epub", await setup.Project.After!.ExportBytesAsync() );
-        return new( new ReviewProject
-        {
-            Before = ready,
-            After = ready
-        } );
-    }
-
-    private static async Task<EditingSession> DirectFontFixture( string? body = null, string css = "" )
-    {
-        var session = await DirectFixture( body, css );
-        await session.ApplyCharacterStyleAsync( DirectTarget( session ), CssProperties.FontFamily, CssFontFamilies.Monospace );
-        return session;
-    }
-
-    private static CharacterTarget DirectTarget( EditingSession session, string path = "a.xhtml", string text = "word" )
-    {
-        var source = session.Project.After!.GetDocumentSource( path );
-        var start = source.IndexOf( text + "<", StringComparison.Ordinal );
-        return new( path, source, start, start + text.Length );
-    }
-
-    private static string DirectSheet( Book book ) => book.StylesheetPaths.Single( path =>
-        Book.Decode( book.Resources[ path ] ).StartsWith( "/* BookProof direct formatting v1\n", StringComparison.Ordinal ) );
-
-    private static string? DirectValue( Book book, string selector, string property, string path = "a.xhtml" )
-    {
-        using var model = new DesignDocument( book.GetDocumentSource( path ), book, path );
-        var target = model.Body!.QuerySelector( selector )!;
-        return DesignDocument.ComputedValue( target, property );
-    }
-
     private static async Task StyleHistoryRoundtripAsync( EditingSession session, Dictionary<string, byte[]> before, string selector, bool onlyEdit = false )
     {
         await session.UndoAsync();

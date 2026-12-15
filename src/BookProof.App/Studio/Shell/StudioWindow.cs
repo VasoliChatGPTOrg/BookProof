@@ -4,7 +4,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
-using Vipl.BookProof.Formatting;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;

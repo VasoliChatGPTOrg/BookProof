@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>
 /// The book's color palette: paper, text, heading, accent and link colors written to their own stylesheet. It is linked after the
@@ -14,7 +14,6 @@ public static partial class BookPalette
 {
     private const string Stem = "Styles/bookproof-palette";
     private const string ManifestIdStem = "bookproof-palette";
-    private const string Marker = "/* BookProof palette: ";
     private const string CatalogFormat = "BookProof palettes v1";
     private const string CatalogStem = "Styles/bookproof-palettes";
 
@@ -31,7 +30,7 @@ public static partial class BookPalette
         if ( StylesheetPath( book ) is not { } path )
             return null;
         var css = Encoding.UTF8.GetString( [ .. book.Resources[ path ] ] );
-        var name = css[ Marker.Length .. css.IndexOf( " */", StringComparison.Ordinal ) ];
+        var name = css[ BookColorStylesheet.Marker.Length .. css.IndexOf( " */", StringComparison.Ordinal ) ];
         var colors = RoleDeclarations().Matches( css ).ToDictionary( match => match.Groups[ 1 ].Value, match => match.Groups[ 2 ].Value, StringComparer.Ordinal );
         return new( name, [ .. Roles.Select( role => colors.GetValueOrDefault( role, "" ) ) ] );
     }
@@ -39,7 +38,7 @@ public static partial class BookPalette
     /// <summary>Writes the palette stylesheet, registers it and links it last in every document.</summary>
     internal static void Apply( Book book, BookDesignPalette palette )
     {
-        var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
+        var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( FormattingText.TheBookDesignPaletteIsInvalid );
         if ( !book.IsEpub || book.PackagePath is null )
         {
             throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
@@ -57,7 +56,7 @@ public static partial class BookPalette
     /// </summary>
     internal static void Remove( Book book )
     {
-        var path = StylesheetPath( book ) ?? throw new BookOperationRefusedException( ErrorText.TheBookHasNoOwnPalette );
+        var path = StylesheetPath( book ) ?? throw new BookOperationRefusedException( FormattingText.TheBookHasNoOwnPalette );
         BookStyles.UnlinkEverywhere( book, path );
         BookFiles.Remove( book, path );
     }
@@ -71,11 +70,11 @@ public static partial class BookPalette
     /// </summary>
     internal static void SaveCustom( Book book, BookDesignPalette palette, IEnumerable<string> reserved )
     {
-        var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( ErrorText.TheBookDesignPaletteIsInvalid );
+        var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( FormattingText.TheBookDesignPaletteIsInvalid );
         var ( path, palettes ) = ReadCatalog( book );
         if ( palettes.Select( entry => entry.Name ).Concat( reserved ).Any( name => Key( name ) == Key( valid.Name ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.BookPaletteNameAlreadyExists );
+            throw new BookOperationRefusedException( FormattingText.BookPaletteNameAlreadyExists );
         }
 
         path ??= BookAssets.AvailablePath( book, CatalogStem, EpubFormat.JsonExtension );
@@ -101,7 +100,7 @@ public static partial class BookPalette
             }
             catch ( Exception error ) when ( error is JsonException or InvalidDataException )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DamagedBookPalettes, path ), error );
+                throw new InvalidDataException( ErrorText.Format( FormattingText.DamagedBookPalettes, path ), error );
             }
         }
 
@@ -109,15 +108,11 @@ public static partial class BookPalette
     }
 
     /// <summary>The palette stylesheet, found by its marker among the book's stylesheets.</summary>
-    public static string? StylesheetPath( Book book ) => book.Resources
-        .Where( pair => pair.Key.EndsWith( EpubFormat.CssExtension, StringComparison.OrdinalIgnoreCase ) && pair.Value.AsSpan().StartsWith( Encoding.UTF8.GetBytes( Marker ) ) )
-        .Select( pair => pair.Key )
-        .Order( StringComparer.Ordinal )
-        .FirstOrDefault();
+    public static string? StylesheetPath( Book book ) => BookColorStylesheet.Path( book );
 
     private static string Css( BookDesignPalette palette )
     {
-        var css = new StringBuilder( Marker ).Append( palette.Name.Replace( "*/", "", StringComparison.Ordinal ) ).Append( " */\n:root {\n" );
+        var css = new StringBuilder( BookColorStylesheet.Marker ).Append( palette.Name.Replace( "*/", "", StringComparison.Ordinal ) ).Append( " */\n:root {\n" );
         foreach ( var ( role, color ) in Roles.Zip( palette.Colors ) )
         {
             css.Append( CultureInfo.InvariantCulture, $"  --bookproof-{role}: {color};\n" );

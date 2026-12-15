@@ -1084,4 +1084,76 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="Weight" xml:space="preserve">
     <value>Debljina</value>
   </data>
+  <data name="AcademicBookTheme" xml:space="preserve">
+    <value>Akademski</value>
+  </data>
+  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
+    <value>Paleta sa ovim nazivom već postoji.</value>
+  </data>
+  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
+    <value>Sačuvana tema knjige već ima ovaj naziv. Izaberite drugi naziv ili izričito obrišite ranije sačuvani skup.</value>
+  </data>
+  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
+    <value>Ugrađeni dizajn već koristi ovaj naziv.</value>
+  </data>
+  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
+    <value>Ugrađene teme knjige se ne mogu obrisati ni prepisati. Sačuvajte trenutne stilove kao novu temu.</value>
+  </data>
+  <data name="ChooseBookDesignDestination" xml:space="preserve">
+    <value>Izaberite .bpdesign odredište za dizajn knjige.</value>
+  </data>
+  <data name="ClassicBookTheme" xml:space="preserve">
+    <value>Klasična</value>
+  </data>
+  <data name="DamagedBookDesignOrigin" xml:space="preserve">
+    <value>Zapis originalnog dizajna {0} je oštećen.</value>
+  </data>
+  <data name="DamagedBookPalettes" xml:space="preserve">
+    <value>Katalog paleta {0} je oštećen.</value>
+  </data>
+  <data name="DamagedBookThemes" xml:space="preserve">
+    <value>Katalog sačuvanih tema knjige je oštećen: {0}.</value>
+  </data>
+  <data name="InvalidBookTheme" xml:space="preserve">
+    <value>Tema knjige mora da ima ispravan identitet, bar jedan stil i naziv od najviše {0} znakova.</value>
+  </data>
+  <data name="InvalidBookThemeStyles" xml:space="preserve">
+    <value>Tema knjige sadrži neispravne ili ponovljene definicije imenovanih stilova.</value>
+  </data>
+  <data name="LiteraryBookTheme" xml:space="preserve">
+    <value>Književni</value>
+  </data>
+  <data name="MinimalBookTheme" xml:space="preserve">
+    <value>Svedeni</value>
+  </data>
+  <data name="ModernBookTheme" xml:space="preserve">
+    <value>Savremena</value>
+  </data>
+  <data name="NumberedBookDesignName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="TechnicalBookTheme" xml:space="preserve">
+    <value>Tehnički</value>
+  </data>
+  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
+    <value>Knjiga se promenila pre primene boja; ponovo izaberite boje.</value>
+  </data>
+  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
+    <value>Datoteka dizajna knjige ne može da se pročita.</value>
+  </data>
+  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
+    <value>Datoteka dizajna knjige mora koristiti drugu putanju od originala, revizije, PDF-a ili projekta.</value>
+  </data>
+  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
+    <value>Paleta dizajna zahteva naziv i pet heksadecimalnih boja.</value>
+  </data>
+  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
+    <value>Od otvaranja knjige u BookProof-u nije primenjen nijedan dizajn, pa nema originalnog dizajna za vraćanje.</value>
+  </data>
+  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
+    <value>Knjiga već koristi boje svog dizajna.</value>
+  </data>
+  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
+    <value>Datoteke dizajna knjige verzije {0} nisu podržane.</value>
+  </data>
 </root>

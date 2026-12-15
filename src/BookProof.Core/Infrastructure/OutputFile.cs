@@ -2,7 +2,8 @@ using System.Text;
 
 namespace Vipl.BookProof.Core;
 
-internal static class OutputFile
+/// <summary>Writes a file a feature exports, without ever replacing one of the inputs the workspace protects.</summary>
+public static class OutputFile
 {
     private const int WriteBufferBytes = 81920;
 
@@ -79,7 +80,7 @@ internal static class OutputFile
     }
 
     /// <summary>Writes UTF-8 text to a destination with the required extension that names none of the protected inputs, checked again before replacing it.</summary>
-    internal static Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
+    public static Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
         string wrongExtension, string sameAsInput, CancellationToken ct = default )
         => WriteBytesAsync( destination, extension, Encoding.UTF8.GetBytes( text ), protectedPaths, wrongExtension, sameAsInput, ct );
 

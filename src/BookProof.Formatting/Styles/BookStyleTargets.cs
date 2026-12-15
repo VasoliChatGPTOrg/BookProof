@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>The book and the selection a style operation started with.</summary>

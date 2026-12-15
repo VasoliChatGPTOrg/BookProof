@@ -122,60 +122,9 @@ public sealed partial class EditingSession
     public Task RemoveUnusedStylesAsync( ImmutableArray<string> ids, bool acceptUncertain, CancellationToken ct = default )
         => StyleTransactionAsync( book => BookStyles.RemoveUnused( book, ids, acceptUncertain ), ct );
 
-    /// <summary>Applies or manages one immutable theme as a revision transaction, retaining valid draft checkpoints.</summary>
-    public Task ChangeBookThemeAsync( BookThemeChange change, CancellationToken ct = default )
-    {
-        var captured = change with
-        {
-            Theme = BookThemes.Validate( change.Theme )
-        };
-        return StyleTransactionAsync( book => BookThemes.Change( book, captured ), ct );
-    }
-
     private Task StyleTransactionAsync( Action<Book> edit, CancellationToken ct ) => RevisionTransactionAsync( ( book, _ ) =>
     {
         edit( book );
         return Task.CompletedTask;
     }, ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
-
-    /// <summary>Commits a book palette as its own stylesheet, linked after the design, in one undoable transaction.</summary>
-    public Task ApplyBookPaletteAsync( BookDesignPalette palette, CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
-    {
-        BookPalette.Apply( book, palette );
-        return Task.CompletedTask;
-    },
-        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
-        ct );
-
-    /// <summary>Removes the book's own palette so the applied design's colors apply again, in one undoable transaction.</summary>
-    public Task UseDesignColorsAsync( CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
-    {
-        BookPalette.Remove( book );
-        return Task.CompletedTask;
-    },
-        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
-        ct );
-
-    /// <summary>Saves a custom palette in the book's catalog and applies it, as one undoable transaction.</summary>
-    public Task SaveCustomPaletteAsync( BookDesignPalette palette, IEnumerable<string> reserved, CancellationToken ct = default )
-    {
-        var names = reserved.ToArray();
-        return RevisionTransactionAsync( ( book, _ ) =>
-        {
-            BookPalette.SaveCustom( book, palette, names );
-            BookPalette.Apply( book, palette );
-            return Task.CompletedTask;
-        },
-            ErrorText.TheBookChangedBeforeThePaletteWasApplied,
-            ct );
-    }
-
-    /// <summary>Restores the styling the book had before its first design, keeping every text edit, in one undoable transaction.</summary>
-    public Task RestoreOriginalDesignAsync( CancellationToken ct = default ) => RevisionTransactionAsync( ( book, _ ) =>
-    {
-        BookDesignOrigin.Restore( book );
-        return Task.CompletedTask;
-    },
-        ErrorText.TheBookChangedBeforeThePaletteWasApplied,
-        ct );
 }

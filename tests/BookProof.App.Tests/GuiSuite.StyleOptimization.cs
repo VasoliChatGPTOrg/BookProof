@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 

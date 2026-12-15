@@ -4,7 +4,6 @@ using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Findings.Navigation;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;

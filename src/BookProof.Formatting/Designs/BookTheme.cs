@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 public sealed record BookTheme( string Id, string Name, ImmutableArray<NamedStyleSnapshot> Styles )
 {

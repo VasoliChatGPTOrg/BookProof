@@ -2,12 +2,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private static ParagraphSelection PromotionParagraph( EditingSession session, int index = 0 )
-    {
-        var buffer = session.Open( BookSide.Revision, "a.xhtml" );
-        return new( buffer.Side, buffer.Path, index, buffer.Revision );
-    }
-
     private static StyleUpdatePreview PromotionPreview( EditingSession session, DocumentSelection? range = null )
         => session.PreviewStyleUpdate( PromotionParagraph( session ), BookStyles.BodyId, range );
 

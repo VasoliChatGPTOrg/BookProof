@@ -1,6 +1,4 @@
-using System.Collections.Immutable;
 using System.Globalization;
-using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.Formatting;
 

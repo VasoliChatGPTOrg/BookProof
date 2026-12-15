@@ -1,5 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;

@@ -1,5 +1,4 @@
 using System.Text;
-using Vipl.BookProof.Formatting;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Shell;
 

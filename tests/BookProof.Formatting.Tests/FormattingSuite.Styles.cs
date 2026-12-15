@@ -1,4 +1,3 @@
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting.Tests;

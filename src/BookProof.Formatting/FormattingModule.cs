@@ -1,7 +1,5 @@
 using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting;

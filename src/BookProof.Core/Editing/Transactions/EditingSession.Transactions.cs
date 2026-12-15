@@ -17,6 +17,15 @@ public sealed partial class EditingSession
         }
     }
 
+    /// <summary>
+    /// Runs a feature's edit of the revision as one undoable transaction. The edit receives a staged copy of the book
+    /// with the valid drafts applied; the session validates the result, commits it with one history step and refuses
+    /// with <paramref name="staleMessage"/> when the book, a draft or a review decision changed meanwhile. A feature
+    /// outside Core changes the revision only through this method.
+    /// </summary>
+    public Task EditRevisionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct = default )
+        => RevisionTransactionAsync( edit, staleMessage, ct );
+
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) =>
         {

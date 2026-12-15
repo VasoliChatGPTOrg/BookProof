@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
-
 namespace Vipl.BookProof.Formatting.Tests;
 
 internal sealed partial class FormattingSuite

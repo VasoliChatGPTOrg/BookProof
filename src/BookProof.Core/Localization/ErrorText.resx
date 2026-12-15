@@ -1181,27 +1181,6 @@ AFTER
   <data name="StyleIsStillUsed" xml:space="preserve">
     <value>This style is still used in the book. Apply another style to those paragraphs before deleting it.</value>
   </data>
-  <data name="ClassicBookTheme" xml:space="preserve">
-    <value>Classic</value>
-  </data>
-  <data name="ModernBookTheme" xml:space="preserve">
-    <value>Modern</value>
-  </data>
-  <data name="InvalidBookTheme" xml:space="preserve">
-    <value>A book theme needs a valid identity, at least one style and a name of at most {0} characters.</value>
-  </data>
-  <data name="InvalidBookThemeStyles" xml:space="preserve">
-    <value>The book theme contains invalid or repeated named-style definitions.</value>
-  </data>
-  <data name="DamagedBookThemes" xml:space="preserve">
-    <value>The saved book theme catalog is damaged: {0}.</value>
-  </data>
-  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
-    <value>Built-in book themes cannot be deleted or overwritten. Save the current styles as a new theme instead.</value>
-  </data>
-  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
-    <value>A saved book theme already has this name. Choose another name or delete the earlier saved set explicitly.</value>
-  </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Skipped: source markup, authored selectors, conditional rules or unsupported CSS prevent a reliable appearance proof.</value>
   </data>
@@ -1261,18 +1240,6 @@ AFTER
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Footnote moved out of the running text</value>
-  </data>
-  <data name="AcademicBookTheme" xml:space="preserve">
-    <value>Academic</value>
-  </data>
-  <data name="MinimalBookTheme" xml:space="preserve">
-    <value>Minimal</value>
-  </data>
-  <data name="LiteraryBookTheme" xml:space="preserve">
-    <value>Literary</value>
-  </data>
-  <data name="TechnicalBookTheme" xml:space="preserve">
-    <value>Technical</value>
   </data>
   <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
     <value>{0} is a class of the book's own stylesheets; rename the class in the source instead.</value>
@@ -1649,27 +1616,6 @@ AFTER
   <data name="ManifestNavigationRepeated" xml:space="preserve">
     <value>Only one item can be the navigation document.</value>
   </data>
-  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
-    <value>A built-in design already uses this name.</value>
-  </data>
-  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
-    <value>The book design file cannot be read.</value>
-  </data>
-  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
-    <value>Book design files of version {0} are not supported.</value>
-  </data>
-  <data name="ChooseBookDesignDestination" xml:space="preserve">
-    <value>Choose a .bpdesign destination for the book design.</value>
-  </data>
-  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
-    <value>The book design file must use a different path from the original, revision, PDF, or project input.</value>
-  </data>
-  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
-    <value>The design's palette needs a name and five hexadecimal colors.</value>
-  </data>
-  <data name="NumberedBookDesignName" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
   <data name="ClipboardHasNoTable" xml:space="preserve">
     <value>The clipboard holds no table or tab-separated text.</value>
   </data>
@@ -1681,24 +1627,6 @@ AFTER
   </data>
   <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
     <value>The active validation profile does not allow the elements an index entry needs.</value>
-  </data>
-  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
-    <value>The book changed before its colors were applied; choose the colors again.</value>
-  </data>
-  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
-    <value>The book already uses its design's colors.</value>
-  </data>
-  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
-    <value>A palette with this name already exists.</value>
-  </data>
-  <data name="DamagedBookPalettes" xml:space="preserve">
-    <value>The palette catalog {0} is damaged.</value>
-  </data>
-  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
-    <value>No design has been applied since the book was opened in BookProof, so there is no original design to restore.</value>
-  </data>
-  <data name="DamagedBookDesignOrigin" xml:space="preserve">
-    <value>The original design record {0} is damaged.</value>
   </data>
   <data name="SelectFigureOrTableForCaption" xml:space="preserve">
     <value>Select a figure or table to edit its caption.</value>

@@ -73,7 +73,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await CharacterStyleChecks();
         await DirectFormattingChecks();
         await StylePromotionChecks();
-        await BookThemeChecks();
         await StyleOptimizationChecks();
         await SuppressionScopeChecks();
         await CultureIndependenceChecks();
@@ -91,8 +90,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await PageListChecks();
         await BookCoverChecks();
         await ManifestChecks();
-        await DesignRenameChecks();
-        await BookDesignFileChecks();
         await CustomWorkspaceChecks();
         await PrintProfileChecks();
         await PrintPrecedenceChecks();
@@ -113,8 +110,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await EndnoteChecks();
         await CrossReferenceChecks();
         await IndexEntryChecks();
-        await BookPaletteChecks();
-        await DesignOriginChecks();
         await TypographyFindingChecks();
         await OcrHeuristicChecks();
         await OcrHeuristicReviewChecks();

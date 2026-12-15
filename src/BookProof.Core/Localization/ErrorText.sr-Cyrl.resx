@@ -1182,27 +1182,6 @@
   <data name="StyleIsStillUsed" xml:space="preserve">
     <value>Овај стил се још користи у књизи. Примените други стил на те пасусе пре брисања.</value>
   </data>
-  <data name="ClassicBookTheme" xml:space="preserve">
-    <value>Класична</value>
-  </data>
-  <data name="ModernBookTheme" xml:space="preserve">
-    <value>Савремена</value>
-  </data>
-  <data name="InvalidBookTheme" xml:space="preserve">
-    <value>Тема књиге мора да има исправан идентитет, бар један стил и назив од највише {0} знакова.</value>
-  </data>
-  <data name="InvalidBookThemeStyles" xml:space="preserve">
-    <value>Тема књиге садржи неисправне или поновљене дефиниције именованих стилова.</value>
-  </data>
-  <data name="DamagedBookThemes" xml:space="preserve">
-    <value>Каталог сачуваних тема књиге је оштећен: {0}.</value>
-  </data>
-  <data name="BuiltinBookThemesAreReadOnly" xml:space="preserve">
-    <value>Уграђене теме књиге се не могу обрисати ни преписати. Сачувајте тренутне стилове као нову тему.</value>
-  </data>
-  <data name="BookThemeNameAlreadyExists" xml:space="preserve">
-    <value>Сачувана тема књиге већ има овај назив. Изаберите други назив или изричито обришите раније сачувани скуп.</value>
-  </data>
   <data name="OptimizationUnsupportedCss" xml:space="preserve">
     <value>Прескочено: изворне ознаке, ауторски селектори, условна правила или неподржан CSS спречавају поуздан доказ очувања изгледа.</value>
   </data>
@@ -1262,18 +1241,6 @@
   </data>
   <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
     <value>Фуснота је премештена из текућег текста</value>
-  </data>
-  <data name="AcademicBookTheme" xml:space="preserve">
-    <value>Академски</value>
-  </data>
-  <data name="MinimalBookTheme" xml:space="preserve">
-    <value>Сведени</value>
-  </data>
-  <data name="LiteraryBookTheme" xml:space="preserve">
-    <value>Књижевни</value>
-  </data>
-  <data name="TechnicalBookTheme" xml:space="preserve">
-    <value>Технички</value>
   </data>
   <data name="BookClassStylesCannotBeRenamed" xml:space="preserve">
     <value>{0} је класа сопствених стилских листова књиге; преименујте класу у извору.</value>
@@ -1650,27 +1617,6 @@
   <data name="ManifestNavigationRepeated" xml:space="preserve">
     <value>Само једна ставка може бити навигациони документ.</value>
   </data>
-  <data name="BookThemeNameIsBuiltIn" xml:space="preserve">
-    <value>Уграђени дизајн већ користи овај назив.</value>
-  </data>
-  <data name="TheBookDesignFileCannotBeRead" xml:space="preserve">
-    <value>Датотека дизајна књиге не може да се прочита.</value>
-  </data>
-  <data name="UnsupportedBookDesignVersion" xml:space="preserve">
-    <value>Датотеке дизајна књиге верзије {0} нису подржане.</value>
-  </data>
-  <data name="ChooseBookDesignDestination" xml:space="preserve">
-    <value>Изаберите .bpdesign одредиште за дизајн књиге.</value>
-  </data>
-  <data name="TheBookDesignFileMustUseADifferentPath" xml:space="preserve">
-    <value>Датотека дизајна књиге мора користити другу путању од оригинала, ревизије, PDF-а или пројекта.</value>
-  </data>
-  <data name="TheBookDesignPaletteIsInvalid" xml:space="preserve">
-    <value>Палета дизајна захтева назив и пет хексадецималних боја.</value>
-  </data>
-  <data name="NumberedBookDesignName" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
   <data name="ClipboardHasNoTable" xml:space="preserve">
     <value>Остава не садржи табелу ни текст раздвојен табулаторима.</value>
   </data>
@@ -1682,24 +1628,6 @@
   </data>
   <data name="ActiveProfileDisallowsIndexEntries" xml:space="preserve">
     <value>Активни профил валидације не дозвољава елементе потребне за ставку индекса.</value>
-  </data>
-  <data name="TheBookChangedBeforeThePaletteWasApplied" xml:space="preserve">
-    <value>Књига се променила пре примене боја; поново изаберите боје.</value>
-  </data>
-  <data name="TheBookHasNoOwnPalette" xml:space="preserve">
-    <value>Књига већ користи боје свог дизајна.</value>
-  </data>
-  <data name="BookPaletteNameAlreadyExists" xml:space="preserve">
-    <value>Палета са овим називом већ постоји.</value>
-  </data>
-  <data name="DamagedBookPalettes" xml:space="preserve">
-    <value>Каталог палета {0} је оштећен.</value>
-  </data>
-  <data name="TheBookHasNoOriginalDesign" xml:space="preserve">
-    <value>Од отварања књиге у BookProof-у није примењен ниједан дизајн, па нема оригиналног дизајна за враћање.</value>
-  </data>
-  <data name="DamagedBookDesignOrigin" xml:space="preserve">
-    <value>Запис оригиналног дизајна {0} је оштећен.</value>
   </data>
   <data name="SelectFigureOrTableForCaption" xml:space="preserve">
     <value>Означите слику са описом или табелу да бисте уредили натпис.</value>

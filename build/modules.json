@@ -479,7 +479,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.Formatting.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
+      "inputs": ["samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",

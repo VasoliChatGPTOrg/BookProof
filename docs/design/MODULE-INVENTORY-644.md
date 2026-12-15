@@ -2720,6 +2720,35 @@ cover the designs and colors. Style promotion, optimization, the style
 gallery and the typography, paragraph, font and character workflows
 follow the same contracts.
 
+Step 4 is delivered. `EditingSession.EditRevisionAsync( edit,
+staleMessage, ct )` is the public transaction seam: a feature outside
+Core changes the revision only through it, and the session keeps
+staging the drafts, validating, committing one history step and
+refusing a stale edit. A module states its session operations as an
+extension block on `EditingSession`, so call sites read as before.
+
+Step 5 is in progress, one cluster at a time. The book design domain
+left Core for `src/BookProof.Formatting/Designs`: `BookTheme`,
+`BookThemes`, `BookThemeStore`, `BookPalette`, `BookDesignOrigin` and
+`BookDesignFile` (616 lines), with the five session operations as
+`BookDesignSession` and the 24 `ErrorText` entries only this domain
+raises. Its five Core test files (10 tests) moved to the package tests.
+Core keeps what other domains also need and states it as public kernel
+API:
+
+| Kernel API | Why it stays in Core |
+| --- | --- |
+| `BookAssets.AvailablePath`, `Register`, `JsonCatalogs` | any feature that stores a catalog or stylesheet in the book |
+| `BookStyles.SaveMany`, `OwnedCatalog`, `ManagedStylesheetPath`, `LinkEverywhere`, `UnlinkEverywhere` | the named-styles stylesheet, which direct formatting and inspection read |
+| `BookColorStylesheet.Marker`, `Path` | the kernel keeps the color stylesheet linked last; Formatting owns its content |
+| `Book.LocalStylesheetPaths`, `BookFiles.Remove`, `OutputFile.WriteTextAsync`, `NamedStyleSnapshot.Capture`/`ToStyle`, the CSS and JSON constants of `EpubFormat` | shared book, file and markup facts |
+
+The shared test fixtures gained the helpers both test packages use
+(`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). The next
+clusters are the style library operations (usage, replacement, merge,
+library file and import, inventory), style promotion and character
+styles, then the `BookStyles` commands and `Editing/Optimization`.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

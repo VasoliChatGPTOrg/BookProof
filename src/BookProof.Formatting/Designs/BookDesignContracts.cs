@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>What the design editor starts from: a capture of the book, a copy of the selected design, or the design itself.</summary>
