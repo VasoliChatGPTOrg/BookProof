@@ -1,5 +1,3 @@
-using Vipl.BookProof.RichContent;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -29,7 +27,7 @@ public sealed partial class StudioWindow
             await ShowContentTransactionAsync( input, result, UiText.ImageImportedWithManifest );
             return;
         }
-        var resource = resources.SingleOrDefault( item => item.Path == choice.Image.Path ) ?? throw new InvalidDataException( UiText.ChooseBookImage );
+        var resource = resources.SingleOrDefault( item => item.Path == choice.Image.Path ) ?? throw new InvalidDataException( RichContentText.ChooseBookImage );
         await TransformContentAsync( input,
             ( source, anchor, active, ct ) => SourceImages.Apply( source, anchor, active, choice.Image, resource, input.Source.Buffer.Path, profile, ct ),
             UiText.ImageUpdatedDraft,
@@ -63,7 +61,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         if ( !await DescribeContentAsync( input, work, SourceImages.CanAlign ) || !CurrentContentDialog( context ) )
             return;
-        var alignment = await new ImageAlignmentDialog().ShowDialog<string?>( this );
+        var alignment = await DialogViewWindow.ShowAsync<string?>( this, new ImageAlignmentDialog() );
         if ( alignment is null )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )

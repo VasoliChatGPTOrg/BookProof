@@ -110,7 +110,7 @@ internal sealed partial class GuiSuite
             Check( reference.Text == "#target" && targets.Items.Count == 1 );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.SourceLinkDialog.Width" )! );
             var buttons = dialog.GetVisualDescendants().OfType<Button>().ToArray();
-            Check( !buttons.Single( button => Equals( button.Content, UiText.ApplyToDrafts ) ).IsEnabled );
+            Check( !buttons.Single( button => Equals( button.Content, ControlsText.ApplyToDrafts ) ).IsEnabled );
             Check( buttons.Single( button => Equals( button.Content, UiText.RemoveLink ) ).IsEnabled );
             dialog.Close();
         } );

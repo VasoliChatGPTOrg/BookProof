@@ -1,5 +1,3 @@
-using Vipl.BookProof.EpubStructure;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -37,7 +35,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.RibbonManifest, UiText.ManifestCouldNotBeChanged );
+            ShowOperationFailure( error, EpubStructureText.RibbonManifest, UiText.ManifestCouldNotBeChanged );
             return;
         }
 
@@ -64,7 +62,7 @@ public sealed partial class StudioWindow
         ImageAsset? asset = null;
         if ( choice.Import )
         {
-            if ( await Storage.PickAsync( StorageProvider, UiText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] ) is not { } file )
+            if ( await Storage.PickAsync( StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] ) is not { } file )
                 return;
             asset = await Storage.ReadImageAsync( file, CancellationToken.None );
         }
@@ -81,7 +79,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.RibbonBookCover, UiText.BookCoverCouldNotBeChanged );
+            ShowOperationFailure( error, EpubStructureText.RibbonBookCover, UiText.BookCoverCouldNotBeChanged );
             return;
         }
 

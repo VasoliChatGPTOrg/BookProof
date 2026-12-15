@@ -3,7 +3,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Review;
-using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 

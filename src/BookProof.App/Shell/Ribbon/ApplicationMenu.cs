@@ -16,7 +16,7 @@ internal static class ApplicationMenu
         services.AddSingleton( new ApplicationMenuSection( "save", 20, () => UiText.MenuSaveAndExport ) );
         services.AddSingleton( new MenuPlacement( "save", "save", 10, () => UiText.SaveProject ) );
         services.AddSingleton( new MenuPlacement( "save", "save-project-as", 20, () => UiText.SaveProjectAs ) );
-        services.AddSingleton( new MenuPlacement( "save", "export", 30, () => UiText.ExportEPUB ) );
+        services.AddSingleton( new MenuPlacement( "save", "export", 30, () => ControlsText.ExportEPUB ) );
 
         services.AddSingleton( new ApplicationMenuSection( "sources", 30, () => UiText.MenuSources ) );
         services.AddSingleton( new MenuPlacement( "sources", "open-original", 10, () => UiText.OpenOriginalBook ) );

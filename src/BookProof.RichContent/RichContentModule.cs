@@ -1,13 +1,18 @@
+using System.Resources;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
+using Vipl.BookProof.RichContent.Themes;
 
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Rich content actions are available in every workspace that can edit an XHTML source.</summary>
-public sealed class RichContentModule : IBookProofModule
+public sealed class RichContentModule : IBookProofModule, ILocalizedModule, IStyledModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "rich-content" ) );
+
+    public ResourceManager Texts => RichContentText.Resources;
+
+    public Styles CreateStyles() => new RichContentLayout();
 
     public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, RichContentSession>();
 }

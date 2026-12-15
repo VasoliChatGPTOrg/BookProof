@@ -28,7 +28,7 @@ internal sealed class SourceLinkDialog : StudioDialog
         };
         var apply = new Button
         {
-            Content = UiText.ApplyToDrafts,
+            Content = ControlsText.ApplyToDrafts,
             IsDefault = true,
             Classes = { StudioClasses.Primary },
             IsEnabled = request.CanSet

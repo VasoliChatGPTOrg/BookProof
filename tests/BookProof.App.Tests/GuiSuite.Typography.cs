@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
             var studio = OpenStudio( "edit" );
             var source = TypographyBook().GetDocumentSource( "book.xhtml" );
             TypographyDialog view = new( new( source, 0, 0, "sr-Latn", new() ) );
-            var dialog = Track( new DialogViewWindow( view ) );
+            var dialog = TrackView( view );
             var editing = dialog.ShowDialog<TypographyPreview?>( studio );
             Dispatcher.UIThread.RunJobs();
             var apply = Find<Button>( dialog, "TypographyApply" );

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ReadingText.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnnotationColor" xml:space="preserve">
+    <value>Боја</value>
+  </data>
+  <data name="AnnotationColorBlue" xml:space="preserve">
+    <value>Плава</value>
+  </data>
+  <data name="AnnotationColorGreen" xml:space="preserve">
+    <value>Зелена</value>
+  </data>
+  <data name="AnnotationColorPink" xml:space="preserve">
+    <value>Розе</value>
+  </data>
+  <data name="AnnotationColorYellow" xml:space="preserve">
+    <value>Жута</value>
+  </data>
+  <data name="AnnotationNoteExcerpt" xml:space="preserve">
+    <value>Анотирани текст: „{0}“</value>
+  </data>
+  <data name="AnnotationNoteText" xml:space="preserve">
+    <value>Белешка</value>
+  </data>
+  <data name="BookmarkName" xml:space="preserve">
+    <value>Назив обележивача</value>
+  </data>
+  <data name="GoToSourcePage" xml:space="preserve">
+    <value>Иди на изворну страну</value>
+  </data>
+  <data name="RenameBookmark" xml:space="preserve">
+    <value>Преименуј обележивач</value>
+  </data>
+  <data name="RenameBookmarkHelp" xml:space="preserve">
+    <value>Обележивач задржава своје место у {0}. Празан назив враћа обележени текст.</value>
+  </data>
+  <data name="RibbonAnnotationNote" xml:space="preserve">
+    <value>Додај белешку</value>
+  </data>
+  <data name="SourcePageLabel" xml:space="preserve">
+    <value>Ознака стране</value>
+  </data>
+  <data name="SourcePages" xml:space="preserve">
+    <value>Изворне стране</value>
+  </data>
+  <data name="SourcePagesFromMarkers" xml:space="preserve">
+    <value>Књига нема листу страна; стране потичу из њених ознака страна.</value>
+  </data>
+  <data name="SourcePagesFromPageList" xml:space="preserve">
+    <value>Стране потичу из листе страна књиге.</value>
+  </data>
+  <data name="SourcePagesUnresolved" xml:space="preserve">
+    <value>{0} ставки листе страна не води никуда и нису наведене.</value>
+  </data>
+</root>

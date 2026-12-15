@@ -136,15 +136,17 @@ internal sealed partial class GuiSuite
         Test( "The file name dialog asks for a name, and for a new document also its title",
             () =>
         {
-            var rename = Track( new FileNameDialog( new( UiText.RenameFile, "second.xhtml" ) ) );
+            var renameView = new FileNameDialog( new( UiText.RenameFile, "second.xhtml" ) );
+            var rename = TrackView( renameView );
             rename.Show();
-            Check( rename.FindControl<TextBox>( "FileName" ) is { Text: "second.xhtml" } && rename.FindControl<TextBox>( "FileDocumentTitle" ) is null && rename.Candidate() == new FileNameChoice( "second.xhtml", null ),
+            Check( rename.FindControl<TextBox>( "FileName" ) is { Text: "second.xhtml" } && rename.FindControl<TextBox>( "FileDocumentTitle" ) is null && renameView.Candidate() == new FileNameChoice( "second.xhtml", null ),
                 "The rename dialog did not offer only the file name" );
             rename.Close();
-            var add = Track( new FileNameDialog( new( UiText.AddDocument, "new-document.xhtml", UiText.NewDocumentTitle ) ) );
+            var addView = new FileNameDialog( new( UiText.AddDocument, "new-document.xhtml", UiText.NewDocumentTitle ) );
+            var add = TrackView( addView );
             add.Show();
             add.FindControl<TextBox>( "FileDocumentTitle" )!.Text = "Appendix";
-            Check( add.Candidate() == new FileNameChoice( "new-document.xhtml", "Appendix" ), "The add dialog did not return the name and title" );
+            Check( addView.Candidate() == new FileNameChoice( "new-document.xhtml", "Appendix" ), "The add dialog did not return the name and title" );
             add.Close();
         } );
     }

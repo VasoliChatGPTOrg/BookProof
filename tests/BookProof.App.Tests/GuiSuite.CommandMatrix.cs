@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenStudio( "edit" );
         SelectRibbonPage( studio, StudioRibbonTab.References );
-        VerifyActions( UiText.OpenARevisionEPUBFirst );
+        VerifyActions( ControlsText.OpenARevisionEPUBFirst );
         Pump( studio.LoadBookAsync( BookSide.Revision, Sample( "revision.epub" ) ) );
         SelectRibbonPage( studio, StudioRibbonTab.References );
         VerifyActions( null );

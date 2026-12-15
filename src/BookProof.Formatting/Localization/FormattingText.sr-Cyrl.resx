@@ -1232,9 +1232,6 @@ ID: {1}
   <data name="Styles" xml:space="preserve">
     <value>Стилови</value>
   </data>
-  <data name="Alignment" xml:space="preserve">
-    <value>Поравнање</value>
-  </data>
   <data name="CreateStyle" xml:space="preserve">
     <value>Направи стил</value>
   </data>
@@ -1249,9 +1246,6 @@ ID: {1}
   </data>
   <data name="LineSpacing" xml:space="preserve">
     <value>Проред</value>
-  </data>
-  <data name="OptimizationAffectedFiles" xml:space="preserve">
-    <value>Обухваћене датотеке</value>
   </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Тренутни XHTML</value>

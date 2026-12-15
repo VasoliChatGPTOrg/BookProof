@@ -36,11 +36,15 @@ internal sealed partial class CoreSuite
         // so their catalogs (AutomationText, ProofingText) join the set.
         // #649 with the same direction: the preparation domain left Core with the messages only it raises, so its catalog
         // (PreparationText) joins the set.
+        // #649: EpubStructure owns the text of its dialogs, so its catalog (EpubStructureText) joins the set.
+        // #649: RichContent owns the text of its dialogs, so its catalog (RichContentText) joins the set.
+        // #649: Reading owns the text of its dialogs, so its catalog (ReadingText) joins the set.
         string[] expected =
         [
-            "AutomationText.sr-Cyrl.resx", "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx",
-            "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "PreparationText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx",
-            "ReferenceUiText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx",
+            "AutomationText.sr-Cyrl.resx", "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "EpubStructureText.sr-Cyrl.resx",
+            "ErrorText.sr-Cyrl.resx", "FormattingText.sr-Cyrl.resx", "ModuleText.sr-Cyrl.resx", "PreparationText.sr-Cyrl.resx",
+            "PrintText.sr-Cyrl.resx", "ProofingText.sr-Cyrl.resx", "ReadingText.sr-Cyrl.resx", "ReferenceUiText.sr-Cyrl.resx",
+            "RichContentText.sr-Cyrl.resx", "SourceEditingText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx",
             "ZoteroUiText.sr-Cyrl.resx"
         ];
         Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),

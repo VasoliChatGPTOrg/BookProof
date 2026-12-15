@@ -82,4 +82,202 @@
   <data name="CssBlockFold" xml:space="preserve">
     <value>CSS блок</value>
   </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Додај атрибут</value>
+  </data>
+  <data name="AppliesToThisTargetAndItsDescendantsInThis" xml:space="preserve">
+    <value>Примењује се на овај циљ и његове потомке у овој датотеци. Језик EPUB пакета и остале датотеке остају непромењени.</value>
+  </data>
+  <data name="ApplyAttributes" xml:space="preserve">
+    <value>Примени атрибуте</value>
+  </data>
+  <data name="ApplyLanguageToTarget" xml:space="preserve">
+    <value>Примени језик на циљ</value>
+  </data>
+  <data name="ApplyToTarget" xml:space="preserve">
+    <value>Примени на циљ</value>
+  </data>
+  <data name="AttributesExplanation" xml:space="preserve">
+    <value>Промените, уклоните или додајте атрибуте које активни профил дозвољава. Промењени ID се ажурира у свакој вези и ID референци која на њега упућује; ID који се још користи не може да се уклони, а ID-јеви остају јединствени. Примена потврђује нацрте на чекању заједно са овом изменом као један корак који Опозови поништава.</value>
+  </data>
+  <data name="AttributesOfElement" xml:space="preserve">
+    <value>Атрибути елемента &lt;{0}&gt;</value>
+  </data>
+  <data name="BCP47LanguageTag" xml:space="preserve">
+    <value>BCP 47 ознака језика</value>
+  </data>
+  <data name="ChooseALanguageSetting" xml:space="preserve">
+    <value>Изаберите подешавање језика.</value>
+  </data>
+  <data name="CleanHTMLReviewBeforeChangingTheDraft" xml:space="preserve">
+    <value>Очисти HTML · прегледајте пре измене нацрта</value>
+  </data>
+  <data name="ConvertBIToSemanticStrongEm" xml:space="preserve">
+    <value>Претвори b/i у семантичке strong/em</value>
+  </data>
+  <data name="CurrentHTMLDocumentLanguage" xml:space="preserve">
+    <value>Језик тренутног HTML документа</value>
+  </data>
+  <data name="CurrentHtmlFileTarget" xml:space="preserve">
+    <value>Тренутна HTML датотека</value>
+  </data>
+  <data name="CurrentXhtmlSource" xml:space="preserve">
+    <value>Тренутни XHTML извор</value>
+  </data>
+  <data name="DetectedLanguageAmbiguous" xml:space="preserve">
+    <value>Нема довољно језичких показатеља за предлог.</value>
+  </data>
+  <data name="DetectedLanguageCandidate" xml:space="preserve">
+    <value>{0} ({1}) · {2}</value>
+  </data>
+  <data name="DetectedLanguageInsufficient" xml:space="preserve">
+    <value>Означите дужи одломак да бисте препознали језик.</value>
+  </data>
+  <data name="DetectedLanguageMixedScripts" xml:space="preserve">
+    <value>Селекција садржи више писама.</value>
+  </data>
+  <data name="DetectedLanguageModerateEvidence" xml:space="preserve">
+    <value>Умерена поузданост</value>
+  </data>
+  <data name="DetectedLanguageStrongEvidence" xml:space="preserve">
+    <value>Висока поузданост</value>
+  </data>
+  <data name="ElementAttributesTitle" xml:space="preserve">
+    <value>Атрибути елемента</value>
+  </data>
+  <data name="ElementIdSuffix" xml:space="preserve">
+    <value> #{0}</value>
+  </data>
+  <data name="ElementLanguage" xml:space="preserve">
+    <value>Језик елемента</value>
+  </data>
+  <data name="ElementTarget" xml:space="preserve">
+    <value>Елемент &lt;{0}&gt;</value>
+  </data>
+  <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
+    <value>Постојећи lang и xml:lang се не слажу; примена ознаке поставља оба на изабрану вредност.</value>
+  </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Величина увлачења у колонама</value>
+  </data>
+  <data name="InheritFromParent" xml:space="preserve">
+    <value>Наследи од родитеља</value>
+  </data>
+  <data name="InheritedXHTMLLanguage" xml:space="preserve">
+    <value>Наслеђени XHTML језик: {0}</value>
+  </data>
+  <data name="LanguageInventoryContent" xml:space="preserve">
+    <value>Језици садржаја</value>
+  </data>
+  <data name="LanguageInventoryCount" xml:space="preserve">
+    <value>{0} · Распони текста ({1})</value>
+  </data>
+  <data name="LanguageInventoryDeclared" xml:space="preserve">
+    <value>Наведен на елементу</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Изостављени неважећи нацрти ({0})</value>
+  </data>
+  <data name="LanguageInventoryMixed" xml:space="preserve">
+    <value>Садржај користи више језика.</value>
+  </data>
+  <data name="LanguageInventoryPackage" xml:space="preserve">
+    <value>Метаподаци EPUB пакета · {0}</value>
+  </data>
+  <data name="LanguageInventoryRange" xml:space="preserve">
+    <value>{0} · Позиција у извору {1} · Дужина {2} · {3}</value>
+  </data>
+  <data name="LanguageSetting" xml:space="preserve">
+    <value>Подешавање језика</value>
+  </data>
+  <data name="LanguageTagMode" xml:space="preserve">
+    <value>Ознака језика</value>
+  </data>
+  <data name="LanguageValidationError" xml:space="preserve">
+    <value>Грешка валидације језика</value>
+  </data>
+  <data name="NewAttributeValue" xml:space="preserve">
+    <value>Вредност</value>
+  </data>
+  <data name="NoLanguageDeclared" xml:space="preserve">
+    <value>ништа није декларисано</value>
+  </data>
+  <data name="PreviewCleanHTML" xml:space="preserve">
+    <value>Преглед чишћења HTML-а</value>
+  </data>
+  <data name="ProposedEditsTextNodesUnchangedNoElementsRemovedOr" xml:space="preserve">
+    <value>{0} предложених измена · текстуални чворови су непромењени · ниједан елемент није уклоњен ни премештен. Атрибути class и ознаке нагласка могу променити CSS подударање, семантику приступачности и изглед. Прегледајте тачан извор испод. Потврђени EPUB остаје непромењен до примене нацрта.</value>
+  </data>
+  <data name="ProposedXhtmlSource" xml:space="preserve">
+    <value>Предложени XHTML извор</value>
+  </data>
+  <data name="RemoveAttribute" xml:space="preserve">
+    <value>Уклони</value>
+  </data>
+  <data name="RemoveEmptyClassAttributes" xml:space="preserve">
+    <value>Уклони празне атрибуте class</value>
+  </data>
+  <data name="RemoveNamedAttribute" xml:space="preserve">
+    <value>Уклони {0}</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Уклони поновљене токене класе</value>
+  </data>
+  <data name="RemoveThisTargetSLanguageAttributesAndUseIts" xml:space="preserve">
+    <value>Уклања атрибуте језика овог циља и користи наслеђени језик.</value>
+  </data>
+  <data name="RibbonBookLanguages" xml:space="preserve">
+    <value>Језици у књизи</value>
+  </data>
+  <data name="RibbonDetectLanguage" xml:space="preserve">
+    <value>Откривање језика</value>
+  </data>
+  <data name="SerbianCyrillic" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
+  </data>
+  <data name="SerbianLatin" xml:space="preserve">
+    <value>Српски (латиница)</value>
+  </data>
+  <data name="SetBothLangAndXmlLangOnThisTarget" xml:space="preserve">
+    <value>Поставља и lang и xml:lang на овом циљу. Велика и мала слова ознаке језика се нормализују.</value>
+  </data>
+  <data name="SetBothLanguageAttributesToEmptyExplicitlyMarkingThis" xml:space="preserve">
+    <value>Поставља оба атрибута језика на празну вредност и изричито означава језик овог циља као непознат.</value>
+  </data>
+  <data name="Source3" xml:space="preserve">
+    <value>{0}{1} · извор {2}:{3}</value>
+  </data>
+  <data name="SourceFormattingHelp" xml:space="preserve">
+    <value>Прегледајте измене пре примене. Прозни текст у документима са ауторским стиловима и други садржај осетљив на размаке остају сачувани.</value>
+  </data>
+  <data name="SourceFormattingOptions" xml:space="preserve">
+    <value>Опције форматирања извора</value>
+  </data>
+  <data name="SourceFormattingReflow" xml:space="preserve">
+    <value>Преломи дуге редове извора</value>
+  </data>
+  <data name="SourceFormattingUseTabs" xml:space="preserve">
+    <value>Увлачи табулаторима</value>
+  </data>
+  <data name="SourceFormattingWidth" xml:space="preserve">
+    <value>Жељена ширина реда у колонама</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} измена)</value>
+  </data>
+  <data name="SrLatnSrCyrlEnGB" xml:space="preserve">
+    <value>sr-Latn, sr-Cyrl, en-GB, …</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitLanguageAttributesHere" xml:space="preserve">
+    <value>Активни профил овде не дозвољава атрибуте језика. Наследи их може уклонити.</value>
+  </data>
+  <data name="UnknownLanguage" xml:space="preserve">
+    <value>непознато</value>
+  </data>
+  <data name="UnknownLanguageMode" xml:space="preserve">
+    <value>Непознат језик (празни атрибути)</value>
+  </data>
+  <data name="UsePreviewAsDraft" xml:space="preserve">
+    <value>Користи преглед као нацрт</value>
+  </data>
 </root>

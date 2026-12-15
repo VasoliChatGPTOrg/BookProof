@@ -42,12 +42,12 @@ internal sealed partial class GuiSuite
         // The dialog narrows by label and prefers the exact label after the reading place.
         var owner = OpenStudio();
         var set = SourcePages.Read( book );
-        var dialog = Track( new SourcePageDialog( new( set, 1 ) ) );
+        var dialog = TrackView( new SourcePageDialog( new( set, 1 ) ) );
         dialog.Show( owner );
         var label = Find<TextBox>( dialog, "SourcePageLabel" );
         var list = Find<ListBox>( dialog, "SourcePageList" );
         var go = Find<Button>( dialog, "SourcePageGo" );
-        Check( list.ItemCount == 3 && Selected() == 1 && go.IsEnabled && Find<TextBlock>( dialog, "SourcePageNote" ).Text!.EndsWith( UiText.Format( UiText.SourcePagesUnresolved, 1 ), StringComparison.Ordinal ),
+        Check( list.ItemCount == 3 && Selected() == 1 && go.IsEnabled && Find<TextBlock>( dialog, "SourcePageNote" ).Text!.EndsWith( UiText.Format( ReadingText.SourcePagesUnresolved, 1 ), StringComparison.Ordinal ),
             "The dialog does not open on the current page with the unresolved entries named" );
         label.Text = "1";
         Check( list.ItemCount == 2 && Selected() == 2, "An exact label does not select the page after the reading place" );

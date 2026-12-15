@@ -21,10 +21,10 @@ internal sealed partial class GuiSuite
         };
 
         // Without a revision the one check is the blocking one, and the dashboard still opens to say so.
-        Check( studio.SearchCommandsFor( UiText.PublicationReadinessCommandTitle ).Any( match => match is { Id: "publication-readiness", DisabledReason: null } ), "The dashboard is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( EpubStructureText.PublicationReadinessCommandTitle ).Any( match => match is { Id: "publication-readiness", DisabledReason: null } ), "The dashboard is not a searchable, available command" );
         Show();
         Check( offered is { CanExport: false, Checks: [ { Finding: PublicationFinding.NotAnEpub } ] } && studio.CommandUnavailable( "export" ) is not null
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PublicationReadinessShown, UiText.Format( UiText.PublicationReadinessBlocked, 1 ) ),
+            && studio.GlobalStatus.Text == UiText.Format( UiText.PublicationReadinessShown, UiText.Format( EpubStructureText.PublicationReadinessBlocked, 1 ) ),
             "The dashboard does not state that there is no EPUB revision: " + studio.GlobalStatus.Text );
 
         // The sample has a title, language and identifier but no author; the dashboard names that and nothing is changed.
@@ -42,16 +42,16 @@ internal sealed partial class GuiSuite
 
         // Settling the missing author runs the existing Metadata command, with its own form and undoable edit.
         var missing = offered[ PublicationCheckKind.Creator ];
-        Check( PublicationReadinessText.Command( missing ) == "metadata" && PublicationReadinessText.Command( offered[ PublicationCheckKind.Cover ] ) == "book-cover"
-            && PublicationReadinessText.Command( offered[ PublicationCheckKind.Contents ] ) == "toc" && PublicationReadinessText.Command( offered[ PublicationCheckKind.Validation ] ) == "validation"
-            && PublicationReadinessText.Command( offered[ PublicationCheckKind.Format ] ) is null,
+        Check( PublicationCheckCommands.For( missing ) == "metadata" && PublicationCheckCommands.For( offered[ PublicationCheckKind.Cover ] ) == "book-cover"
+            && PublicationCheckCommands.For( offered[ PublicationCheckKind.Contents ] ) == "toc" && PublicationCheckCommands.For( offered[ PublicationCheckKind.Validation ] ) == "validation"
+            && PublicationCheckCommands.For( offered[ PublicationCheckKind.Format ] ) is null,
             "A check does not lead to its existing command" );
         studio.DialogAnswers.Metadata = current => Task.FromResult<MetadataForm?>( current with
         {
             Creator = "Ana Autor"
         } );
         var history = studio.Session.HistoryCount;
-        Show( PublicationReadinessText.Command( missing ) );
+        Show( PublicationCheckCommands.For( missing ) );
         Check( studio.GlobalStatus.Text == UiText.MetadataChanged && studio.Session.HistoryCount == history + 1
             && studio.ReadPublicationReadiness()[ PublicationCheckKind.Creator ] is { Level: PublicationCheckLevel.Ready, Value: "Ana Autor" },
             "The dashboard did not settle the author through the Metadata command: " + studio.GlobalStatus.Text );
@@ -63,23 +63,23 @@ internal sealed partial class GuiSuite
         studio.Session.UpdateDraft( buffer, valid.Replace( "</body>", "<p>Drafted for the dashboard.</p></body>", StringComparison.Ordinal ) );
         var pending = studio.ReadPublicationReadiness();
         Check( pending is { CanExport: true } && pending[ PublicationCheckKind.Drafts ] is { Level: PublicationCheckLevel.Attention, Finding: PublicationFinding.PendingDrafts, Count: 1 }
-            && PublicationReadinessText.Command( pending[ PublicationCheckKind.Drafts ] ) == FileCommandRules.Apply && pending[ PublicationCheckKind.Validation ].Finding == PublicationFinding.ValidationAwaitsDrafts
+            && PublicationCheckCommands.For( pending[ PublicationCheckKind.Drafts ] ) == FileCommandRules.Apply && pending[ PublicationCheckKind.Validation ].Finding == PublicationFinding.ValidationAwaitsDrafts
             && studio.CommandUnavailable( "export" ) is null,
             "A pending draft is not attention that leads to Apply" );
         studio.Session.UpdateDraft( buffer, "<invalid" );
         var invalid = studio.ReadPublicationReadiness();
         var broken = invalid[ PublicationCheckKind.Drafts ];
         Check( invalid is { CanExport: false } && broken is { Level: PublicationCheckLevel.Blocking, Finding: PublicationFinding.InvalidDrafts, Count: 1 }
-            && PublicationReadinessText.Command( broken ) == "drafts" && studio.CommandUnavailable( "export" ) is not null,
+            && PublicationCheckCommands.For( broken ) == "drafts" && studio.CommandUnavailable( "export" ) is not null,
             "An invalid draft does not block the dashboard as it blocks the export" );
 
         // The native dialog shows the same checks: the first unsettled row is selected and Export follows the readiness.
-        var dialog = new PublicationReadinessDialog( invalid );
+        var dialog = new DialogViewWindow( new PublicationReadinessDialog( invalid, PublicationCheckCommands.For, PublicationCheckCommands.Export ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var rows = Find<ListBox>( dialog, "PublicationReadinessChecks" );
         Check( rows.ItemCount == invalid.Checks.Length && rows.SelectedItem?.ToString() == PublicationReadinessText.Row( broken ) && !Find<Button>( dialog, "PublicationReadinessExport" ).IsEnabled
-            && Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled && Find<TextBlock>( dialog, "PublicationReadinessSummary" ).Text == UiText.Format( UiText.PublicationReadinessBlocked, invalid.Blocking ),
+            && Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled && Find<TextBlock>( dialog, "PublicationReadinessSummary" ).Text == UiText.Format( EpubStructureText.PublicationReadinessBlocked, invalid.Blocking ),
             "The dialog does not show the blocked publication" );
         rows.SelectedIndex = 0;
         Check( !Find<Button>( dialog, "PublicationReadinessSettle" ).IsEnabled, "The revision row offers a command although nothing settles it" );

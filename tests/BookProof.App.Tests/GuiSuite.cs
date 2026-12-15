@@ -51,6 +51,9 @@ internal sealed partial class GuiSuite : IDisposable
 
     private T Track<T>( T window ) where T : Window => _case?.Track( window ) ?? window;
 
+    /// <summary>Tracks the window that shows a dialog view a module owns, so the check closes it when it ends.</summary>
+    private DialogViewWindow TrackView( DialogView view ) => Track( new DialogViewWindow( view ) );
+
     internal int Run()
     {
         foreach ( var scenario in new[] { "startup", "ui", "thread", "task" } )

@@ -173,7 +173,7 @@ internal sealed partial class GuiSuite
             Clean( studio, "Two-way comparison" );
             Execute( studio, "three-way" );
             Clean( studio, "Three-way comparison" );
-            var editor = Track( new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) );
+            var editor = TrackView( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) );
             editor.Show( studio );
             Clean( editor, "Style editor" );
             editor.Close();

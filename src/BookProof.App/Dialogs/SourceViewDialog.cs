@@ -50,7 +50,7 @@ internal sealed class SourceViewDialog : StudioDialog
                 SelectedItem = DocumentViewState.NormalizeIndentation( current.IndentationSize ),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             } );
-        AutomationProperties.SetName( indent, UiText.IndentationSizeInColumns );
+        AutomationProperties.SetName( indent, SourceEditingText.IndentationSizeInColumns );
         var spaces = Field( "SourceTabsToSpaces", new CheckBox
         {
             Content = UiText.UseSpacesWhenIndenting,
@@ -138,7 +138,7 @@ internal sealed class SourceViewDialog : StudioDialog
                     "SourceFontSize" => UiText.CodeFontSize,
                     "SourceZoom" => UiText.CodeScalePercent,
                     "SourceLayout" => UiText.SplitLayout,
-                    "SourceIndentationSize" => UiText.IndentationSizeInColumns,
+                    "SourceIndentationSize" => SourceEditingText.IndentationSizeInColumns,
                     _ => name
                 } );
             return field;

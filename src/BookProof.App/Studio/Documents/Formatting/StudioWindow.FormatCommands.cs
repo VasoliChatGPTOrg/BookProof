@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
     private StackPanel CharacterColorControls() => Row( TextColorMenu(), HighlightMenu() );
 
     private StackPanel ParagraphLayoutControls() => Row(
-        IconCommand( "align-right", UiText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
+        IconCommand( "align-right", ControlsText.AlignRight, "align-right" ), LineSpacingMenu(), HeadingMenu() );
 
     private Button HeadingMenu() => WithCommandMenu( IconCommand( "heading", FormattingText.Heading, "heading" ),
         [ .. HtmlGrammar.Headings.Select( ( tag, index ) => ( UiText.Format( UiText.HeadingLevel, index + 1 ), ParagraphTagPrefix + tag ) ) ] );

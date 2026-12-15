@@ -293,7 +293,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
 
             var empty = OpenStudio();
-            Check( empty.CommandUnavailable( "workspace-review" ) == UiText.OpenARevisionEPUBFirst && empty.CommandUnavailable( "workspace-compare" ) is not null,
+            Check( empty.CommandUnavailable( "workspace-review" ) == ControlsText.OpenARevisionEPUBFirst && empty.CommandUnavailable( "workspace-compare" ) is not null,
                 "A workspace without a book does not explain why it is unavailable" );
             Execute( empty, "workspace-review" );
             Check( empty.State.ActiveWorkspace != WorkspaceKind.Review, "A workspace opened without its sources" );

@@ -1,5 +1,4 @@
 using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Reading;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;

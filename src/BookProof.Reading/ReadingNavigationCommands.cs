@@ -1,7 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Reading;
 
 public sealed record ReadingActions( Func<Task> ToggleJustification, Func<DocumentLocation, Task> Open, Action<BookSide, bool> ScrollToBoundary,

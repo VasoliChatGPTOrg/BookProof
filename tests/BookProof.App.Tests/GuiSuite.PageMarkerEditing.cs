@@ -52,16 +52,16 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var dialog = Track( new PageMarkerDialog( new( false, "1", "page-one" ), true ) );
+            var dialog = TrackView( new PageMarkerDialog( new( false, "1", "page-one" ), true ) );
             var editing = dialog.ShowDialog<PageMarkerEdit?>( studio );
             Dispatcher.UIThread.RunJobs();
             var label = dialog.FindControl<TextBox>( "PageMarkerLabel" )!;
             var id = dialog.FindControl<TextBox>( "PageMarkerId" )!;
-            Check( AutomationProperties.GetName( label ) == UiText.PrintedPageLabel && AutomationProperties.GetName( id ) == UiText.PageMarkerElementId );
+            Check( AutomationProperties.GetName( label ) == RichContentText.PrintedPageLabel && AutomationProperties.GetName( id ) == RichContentText.PageMarkerElementId );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.PageMarkerDialog.Width" )! );
             label.Text = "xvii";
             id.Text = "page-seventeen";
-            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyPageMarker ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+            dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, RichContentText.ApplyPageMarker ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Label: "xvii", Id: "page-seventeen" } );
         } );

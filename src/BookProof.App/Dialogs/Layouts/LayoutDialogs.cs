@@ -18,7 +18,7 @@ internal sealed class LayoutNameDialog : StudioDialog
         var name = TextField( "LayoutName", request.Renaming ?? "", UiText.LayoutName );
         name.MaxLength = NamedLayouts.MaximumNameLength;
         var note = Register( "LayoutNameNote", WrappedText( "" ) );
-        var confirm = PrimaryButton( renaming ? UiText.RibbonRename : ControlsText.Save, () => name.Text?.Trim() );
+        var confirm = PrimaryButton( renaming ? ControlsText.RibbonRename : ControlsText.Save, () => name.Text?.Trim() );
         Register( "LayoutNameConfirm", confirm );
 
         name.TextChanged += ( _, _ ) => Update();
@@ -67,7 +67,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         var note = Register( "ManagedLayoutNote", WrappedText( "" ) );
 
         var rename = ActionButton( "ManagedLayoutRename",
-            UiText.RibbonRename,
+            ControlsText.RibbonRename,
             () =>
         {
             var renamed = name.Text!.Trim();

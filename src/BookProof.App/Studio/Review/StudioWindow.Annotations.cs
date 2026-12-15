@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using Vipl.BookProof.Reading;
 
 namespace Vipl.BookProof.App;
 

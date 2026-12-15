@@ -331,7 +331,7 @@ public sealed partial class StudioWindow
         foreach ( var ( id, label ) in new[]
         {
             ( "edit-book-design", FormattingText.RibbonEditTheme ), ( "duplicate-book-design", UiText.DuplicateStyle ),
-            ( "rename-book-design", UiText.RibbonRename ), ( "delete-book-design", UiText.RibbonDelete )
+            ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", UiText.RibbonDelete )
         } )
         {
             var item = new MenuItem

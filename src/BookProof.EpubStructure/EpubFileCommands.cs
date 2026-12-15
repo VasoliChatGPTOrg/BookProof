@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.EpubStructure;
 
 public enum EpubFileAction

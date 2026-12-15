@@ -264,7 +264,7 @@ internal sealed partial class GuiSuite
         // must fit between their built-in groups without replacing either validation command.
         Test( "Structure accepts one ordered contribution on EPUB and Validation",
             () => CheckOrderedGroups( "workspace-structure",
-                ( StudioRibbonTab.Epub, [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, UiText.Validation ] ),
+                ( StudioRibbonTab.Epub, [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
                 ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
 
         // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement

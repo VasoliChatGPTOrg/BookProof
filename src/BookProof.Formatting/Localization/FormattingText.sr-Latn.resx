@@ -1231,9 +1231,6 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="Styles" xml:space="preserve">
     <value>Stilovi</value>
   </data>
-  <data name="Alignment" xml:space="preserve">
-    <value>Poravnanje</value>
-  </data>
   <data name="CreateStyle" xml:space="preserve">
     <value>Napravi stil</value>
   </data>
@@ -1248,9 +1245,6 @@ Imenovani stil održava doslednost knjige.</value>
   </data>
   <data name="LineSpacing" xml:space="preserve">
     <value>Prored</value>
-  </data>
-  <data name="OptimizationAffectedFiles" xml:space="preserve">
-    <value>Obuhvaćene datoteke</value>
   </data>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Trenutni XHTML</value>

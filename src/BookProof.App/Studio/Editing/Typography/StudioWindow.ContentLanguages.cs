@@ -14,8 +14,8 @@ public sealed partial class StudioWindow
         var uses = await Task.Run( () => sources.SelectMany( source => ContentLanguages.Read( source.Path, source.Text, work.Token ) ).ToArray(), work.Token );
         if ( !Current() )
             return;
-        var dialog = new LanguageInventoryDialog( uses, metadata, excluded );
-        if ( await dialog.ShowDialog<ContentLanguageUse?>( this ) is not { } use )
+        LanguageInventoryDialog dialog = new( uses, metadata, excluded );
+        if ( await DialogViewWindow.ShowAsync<ContentLanguageUse?>( this, dialog ) is not { } use )
             return;
         if ( !Current() )
         {

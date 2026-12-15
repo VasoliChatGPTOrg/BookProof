@@ -82,16 +82,16 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var dialog = Track( new SourceTableDialog( new( false, 0, 0, 0, 0, "" ), TableOperation.Insert ) );
+            var dialog = TrackView( new SourceTableDialog( new( false, 0, 0, 0, 0, "" ), TableOperation.Insert ) );
             var editing = dialog.ShowDialog<TableEdit?>( studio );
             Dispatcher.UIThread.RunJobs();
             var rows = dialog.FindControl<TextBox>( "TableRows" )!;
             var columns = dialog.FindControl<TextBox>( "TableColumns" )!;
-            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyToDrafts ) );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.ApplyToDrafts ) );
             rows.Text = "0";
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Check( dialog.IsVisible && AutomationProperties.GetName( rows ) == UiText.TableRows );
-            Check( AutomationProperties.GetName( dialog.FindControl<ComboBox>( "TableOperation" )! ) == UiText.TableOperation );
+            Check( dialog.IsVisible && AutomationProperties.GetName( rows ) == RichContentText.TableRows );
+            Check( AutomationProperties.GetName( dialog.FindControl<ComboBox>( "TableOperation" )! ) == RichContentText.TableOperation );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.SourceTableDialog.Width" )! );
             rows.Text = "2";
             columns.Text = "3";
@@ -140,11 +140,11 @@ internal sealed partial class GuiSuite
         } )
         {
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
-            var ( cancelled, pending ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );
+            var ( cancelled, pending ) = OpenViewDialog<CaptionDialog>( studio, "insert-caption" );
             InvokeTextDialogButton( cancelled, ControlsText.Cancel, pending );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == source );
 
-            var ( dialog, command ) = OpenTextDialog<CaptionDialog>( studio, "insert-caption" );
+            var ( dialog, command ) = OpenViewDialog<CaptionDialog>( studio, "insert-caption" );
             var input = Find<TextBox>( dialog, "CaptionText" );
             Check( input.Text == initial );
             input.Text = "Updated title";
@@ -169,9 +169,9 @@ internal sealed partial class GuiSuite
             foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
-                CheckAction( "table-row-above", TableOperation.RowAbove, UiText.AddTableRowAbove );
-                CheckAction( "table-column-before", TableOperation.ColumnBefore, UiText.AddTableColumnBefore );
-                CheckAction( "table-header-row", TableOperation.HeaderRow, UiText.ToggleTableHeaderRow );
+                CheckAction( "table-row-above", TableOperation.RowAbove, RichContentText.AddTableRowAbove );
+                CheckAction( "table-column-before", TableOperation.ColumnBefore, RichContentText.AddTableColumnBefore );
+                CheckAction( "table-header-row", TableOperation.HeaderRow, RichContentText.ToggleTableHeaderRow );
             }
         }
         finally

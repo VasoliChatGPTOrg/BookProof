@@ -81,4 +81,202 @@
   <data name="CssBlockFold" xml:space="preserve">
     <value>CSS block</value>
   </data>
+  <data name="AddAttribute" xml:space="preserve">
+    <value>Add attribute</value>
+  </data>
+  <data name="AppliesToThisTargetAndItsDescendantsInThis" xml:space="preserve">
+    <value>Applies to this target and its descendants in this file. EPUB package language and other files remain unchanged.</value>
+  </data>
+  <data name="ApplyAttributes" xml:space="preserve">
+    <value>Apply attributes</value>
+  </data>
+  <data name="ApplyLanguageToTarget" xml:space="preserve">
+    <value>Apply language to target</value>
+  </data>
+  <data name="ApplyToTarget" xml:space="preserve">
+    <value>Apply to target</value>
+  </data>
+  <data name="AttributesExplanation" xml:space="preserve">
+    <value>Change, remove or add attributes the active profile permits. A changed ID is updated in every link and ID reference to it; an ID still in use cannot be removed, and IDs stay unique. Applying commits pending drafts with this change as one step that Undo reverses.</value>
+  </data>
+  <data name="AttributesOfElement" xml:space="preserve">
+    <value>Attributes of &lt;{0}&gt;</value>
+  </data>
+  <data name="BCP47LanguageTag" xml:space="preserve">
+    <value>BCP 47 language tag</value>
+  </data>
+  <data name="ChooseALanguageSetting" xml:space="preserve">
+    <value>Choose a language setting.</value>
+  </data>
+  <data name="CleanHTMLReviewBeforeChangingTheDraft" xml:space="preserve">
+    <value>Clean HTML · review before changing the draft</value>
+  </data>
+  <data name="ConvertBIToSemanticStrongEm" xml:space="preserve">
+    <value>Convert b/i to semantic strong/em</value>
+  </data>
+  <data name="CurrentHTMLDocumentLanguage" xml:space="preserve">
+    <value>Current HTML document language</value>
+  </data>
+  <data name="CurrentHtmlFileTarget" xml:space="preserve">
+    <value>Current HTML file</value>
+  </data>
+  <data name="CurrentXhtmlSource" xml:space="preserve">
+    <value>Current XHTML source</value>
+  </data>
+  <data name="DetectedLanguageAmbiguous" xml:space="preserve">
+    <value>There is insufficient evidence to suggest a language.</value>
+  </data>
+  <data name="DetectedLanguageCandidate" xml:space="preserve">
+    <value>{0} ({1}) · {2}</value>
+  </data>
+  <data name="DetectedLanguageInsufficient" xml:space="preserve">
+    <value>Select a longer passage to identify a language.</value>
+  </data>
+  <data name="DetectedLanguageMixedScripts" xml:space="preserve">
+    <value>The selection contains more than one writing system.</value>
+  </data>
+  <data name="DetectedLanguageModerateEvidence" xml:space="preserve">
+    <value>Moderate confidence</value>
+  </data>
+  <data name="DetectedLanguageStrongEvidence" xml:space="preserve">
+    <value>High confidence</value>
+  </data>
+  <data name="ElementAttributesTitle" xml:space="preserve">
+    <value>Element attributes</value>
+  </data>
+  <data name="ElementIdSuffix" xml:space="preserve">
+    <value> #{0}</value>
+  </data>
+  <data name="ElementLanguage" xml:space="preserve">
+    <value>Element language</value>
+  </data>
+  <data name="ElementTarget" xml:space="preserve">
+    <value>Element &lt;{0}&gt;</value>
+  </data>
+  <data name="ExistingLangAndXmlLangDisagreeApplyingATag" xml:space="preserve">
+    <value>Existing lang and xml:lang disagree; applying a tag sets both to the chosen value.</value>
+  </data>
+  <data name="IndentationSizeInColumns" xml:space="preserve">
+    <value>Indentation size in columns</value>
+  </data>
+  <data name="InheritFromParent" xml:space="preserve">
+    <value>Inherit from parent</value>
+  </data>
+  <data name="InheritedXHTMLLanguage" xml:space="preserve">
+    <value>Inherited XHTML language: {0}</value>
+  </data>
+  <data name="LanguageInventoryContent" xml:space="preserve">
+    <value>Content languages</value>
+  </data>
+  <data name="LanguageInventoryCount" xml:space="preserve">
+    <value>{0} · {1} text ranges</value>
+  </data>
+  <data name="LanguageInventoryDeclared" xml:space="preserve">
+    <value>Declared on element</value>
+  </data>
+  <data name="LanguageInventoryExcluded" xml:space="preserve">
+    <value>Invalid drafts excluded ({0})</value>
+  </data>
+  <data name="LanguageInventoryMixed" xml:space="preserve">
+    <value>Content uses multiple languages.</value>
+  </data>
+  <data name="LanguageInventoryPackage" xml:space="preserve">
+    <value>EPUB package metadata · {0}</value>
+  </data>
+  <data name="LanguageInventoryRange" xml:space="preserve">
+    <value>{0} · Source offset {1} · Length {2} · {3}</value>
+  </data>
+  <data name="LanguageSetting" xml:space="preserve">
+    <value>Language setting</value>
+  </data>
+  <data name="LanguageTagMode" xml:space="preserve">
+    <value>Language tag</value>
+  </data>
+  <data name="LanguageValidationError" xml:space="preserve">
+    <value>Language validation error</value>
+  </data>
+  <data name="NewAttributeValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="NoLanguageDeclared" xml:space="preserve">
+    <value>none declared</value>
+  </data>
+  <data name="PreviewCleanHTML" xml:space="preserve">
+    <value>Preview Clean HTML</value>
+  </data>
+  <data name="ProposedEditsTextNodesUnchangedNoElementsRemovedOr" xml:space="preserve">
+    <value>{0} proposed edits · text nodes unchanged · no elements removed or reordered. Class attributes and emphasis tags may change CSS matching, accessibility semantics and appearance. Review the exact source below. Committed EPUB stays unchanged until Apply drafts.</value>
+  </data>
+  <data name="ProposedXhtmlSource" xml:space="preserve">
+    <value>Proposed XHTML source</value>
+  </data>
+  <data name="RemoveAttribute" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveEmptyClassAttributes" xml:space="preserve">
+    <value>Remove empty class attributes</value>
+  </data>
+  <data name="RemoveNamedAttribute" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Remove repeated class tokens</value>
+  </data>
+  <data name="RemoveThisTargetSLanguageAttributesAndUseIts" xml:space="preserve">
+    <value>Remove this target's language attributes and use its inherited language.</value>
+  </data>
+  <data name="RibbonBookLanguages" xml:space="preserve">
+    <value>Book languages</value>
+  </data>
+  <data name="RibbonDetectLanguage" xml:space="preserve">
+    <value>Detect language</value>
+  </data>
+  <data name="SerbianCyrillic" xml:space="preserve">
+    <value>Serbian (Cyrillic)</value>
+  </data>
+  <data name="SerbianLatin" xml:space="preserve">
+    <value>Serbian (Latin)</value>
+  </data>
+  <data name="SetBothLangAndXmlLangOnThisTarget" xml:space="preserve">
+    <value>Set both lang and xml:lang on this target. Language tag casing is normalized.</value>
+  </data>
+  <data name="SetBothLanguageAttributesToEmptyExplicitlyMarkingThis" xml:space="preserve">
+    <value>Set both language attributes to empty, explicitly marking this target's language as unknown.</value>
+  </data>
+  <data name="Source3" xml:space="preserve">
+    <value>{0}{1} · source {2}:{3}</value>
+  </data>
+  <data name="SourceFormattingHelp" xml:space="preserve">
+    <value>Review changes before applying. Prose in documents with author styles and other whitespace-sensitive content stays intact.</value>
+  </data>
+  <data name="SourceFormattingOptions" xml:space="preserve">
+    <value>Format Source Options</value>
+  </data>
+  <data name="SourceFormattingReflow" xml:space="preserve">
+    <value>Break long source lines</value>
+  </data>
+  <data name="SourceFormattingUseTabs" xml:space="preserve">
+    <value>Indent with tabs</value>
+  </data>
+  <data name="SourceFormattingWidth" xml:space="preserve">
+    <value>Preferred line width in columns</value>
+  </data>
+  <data name="SourceScopeEditsInFile" xml:space="preserve">
+    <value>{0} ({1} edits)</value>
+  </data>
+  <data name="SrLatnSrCyrlEnGB" xml:space="preserve">
+    <value>sr-Latn, sr-Cyrl, en-GB, …</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitLanguageAttributesHere" xml:space="preserve">
+    <value>The active profile does not permit language attributes here. Inherit can remove them.</value>
+  </data>
+  <data name="UnknownLanguage" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="UnknownLanguageMode" xml:space="preserve">
+    <value>Unknown language (empty attributes)</value>
+  </data>
+  <data name="UsePreviewAsDraft" xml:space="preserve">
+    <value>Use preview as draft</value>
+  </data>
 </root>

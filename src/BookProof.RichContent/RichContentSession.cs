@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Run the Core operation on a private source snapshot. Only the owning view may adopt its result.</summary>

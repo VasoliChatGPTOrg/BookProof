@@ -5,13 +5,10 @@ using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.DocumentSurfaces;
-using Vipl.BookProof.EpubStructure;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PdfEvidence;
-using Vipl.BookProof.Reading;
 using Vipl.BookProof.Review;
-using Vipl.BookProof.RichContent;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
 using Vipl.BookProof.Workspaces.Compare;
@@ -120,7 +117,7 @@ internal static class StudioCommandCatalog
         new( "list-of-figures", UiText.RibbonListOfFigures, UiText.RibbonReferences, Icon: "list" ),
         .. FeatureEntries( ApparatusCommands.Indexes, UiText.RibbonReferences, true ),
         .. ReferenceCommands.Definitions,
-        new( "accessibility-audit", UiText.RibbonAccessibilityAudit, UiText.Validation, Icon: "eye" ),
+        new( "accessibility-audit", UiText.RibbonAccessibilityAudit, ControlsText.Validation, Icon: "eye" ),
         .. FeatureEntries( DraftCommands.Selection, UiText.EPUB, true ),
         .. FeatureEntries( ImageCommands.Layout, UiText.Image ),
         .. FeatureEntries( ApparatusCommands.Footnotes, UiText.Edit, true ),
@@ -163,7 +160,7 @@ internal static class StudioCommandCatalog
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
         .. PanelEntries( PanelLayoutCommands.Docking, UiText.Panels ),
         .. FileEntries( ProjectFileCommands.Reports, UiText.EPUB ),
-        .. FileEntries( ProjectFileCommands.Errors, UiText.Validation ),
+        .. FileEntries( ProjectFileCommands.Errors, ControlsText.Validation ),
         .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),
         .. FeatureEntries( SourceTransformCommands.Formatting, UiText.EPUB ),
@@ -191,7 +188,7 @@ internal static class StudioCommandCatalog
         .. FeatureEntries( AnnotationDisplayCommands.Margins, UiText.RibbonAnnotations ),
         new( "source-page-previous", UiText.PreviousSourcePage, UiText.View, Icon: "previous" ),
         new( "source-page-next", UiText.NextSourcePage, UiText.View, Icon: "next" ),
-        new( "source-page-go", UiText.GoToSourcePage, UiText.View, Icon: "page-anchor" ),
+        new( "source-page-go", ReadingText.GoToSourcePage, UiText.View, Icon: "page-anchor" ),
         new( "contents-back", UiText.ContentsBack, UiText.View, Icon: "previous" ),
         new( "contents-forward", UiText.ContentsForward, UiText.View, Icon: "next" ),
         new( "reading-clean", UiText.RibbonCleanScreen, UiText.RibbonReading, Icon: "fit-width" ),
@@ -245,7 +242,7 @@ internal static class StudioCommandCatalog
         new( "rename-book-design", UiText.RibbonRenameBookDesign, UiText.Design, Icon: "edit" ),
         new( "export-book-design", UiText.RibbonExportBookDesign, UiText.Design, Icon: "upload" ),
         new( "import-book-design", FormattingText.RibbonImportBookDesign, UiText.Design, Icon: "download" ),
-        new( "table-from-clipboard", UiText.RibbonTableFromClipboard, ControlsText.Insert, Icon: "table", RefreshOnContentChange: true ),
+        new( "table-from-clipboard", RichContentText.RibbonTableFromClipboard, ControlsText.Insert, Icon: "table", RefreshOnContentChange: true ),
         .. FeatureEntries( ApparatusCommands.Endnotes, ControlsText.Insert, true ),
         new( "next-note", UiText.RibbonNextNote, UiText.RibbonReferences, Icon: "next", RefreshOnContentChange: true ),
         new( "previous-note", UiText.RibbonPreviousNote, UiText.RibbonReferences, Icon: "previous", RefreshOnContentChange: true ),
@@ -268,9 +265,9 @@ internal static class StudioCommandCatalog
         new( "validation-profile", UiText.EditValidationProfile, UiText.EPUB, Icon: "settings" ),
         .. ProblemNavigationCommands.Definitions.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),
-        .. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),
+        .. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), ControlsText.Validation, Icon: command.Icon ) ),
         .. ValidationCategoryMenu.Definitions(),
-        .. ValidationRunCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),
+        .. ValidationRunCommands.Definitions.Select( command => new CommandDefinition( command.Id, UiText.Lookup( command.TitleKey ), ControlsText.Validation, Icon: command.Icon ) ),
         new( "replace-resource", UiText.ReplaceTheSelectedImageOrFont, UiText.EPUB, Icon: "replace" ),
         .. FeatureEntries( PackageCommands.Description, UiText.EPUB ),
         .. FeatureEntries( ContentsCommands.Editing, UiText.EPUB, true ),

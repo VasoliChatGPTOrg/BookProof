@@ -75,4 +75,34 @@
   <data name="OptimizationSelection" xml:space="preserve">
     <value>Selection</value>
   </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Align center</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Align left</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Align right</value>
+  </data>
+  <data name="ApplyToDrafts" xml:space="preserve">
+    <value>Apply to drafts</value>
+  </data>
+  <data name="ExportEPUB" xml:space="preserve">
+    <value>Export EPUB</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Open a revision EPUB first.</value>
+  </data>
+  <data name="RibbonRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Validation" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="OptimizationAffectedFiles" xml:space="preserve">
+    <value>Affected files</value>
+  </data>
 </root>

@@ -11,7 +11,7 @@ internal static class ValidationStatusText
     {
         var counts = audit.Counts;
         var summary = UiText.Format( UiText.AccessibilityAuditSummary, counts.Errors, counts.Warnings );
-        return audit.ExcludedDrafts == 0 ? summary : $"{summary} {UiText.Format( UiText.LanguageInventoryExcluded, audit.ExcludedDrafts )}";
+        return audit.ExcludedDrafts == 0 ? summary : $"{summary} {UiText.Format( SourceEditingText.LanguageInventoryExcluded, audit.ExcludedDrafts )}";
     }
 
     internal static ValidationPresentation Describe( ValidationState state, FindingCounts committedCounts, DraftReview? preview = null )

@@ -51,6 +51,16 @@ The preparation domain owns `PreparationText` (src/BookProof.Preparation/Localiz
 rules, rule files, heuristics, structure detection and automation plans raise. They moved from `ErrorText` with the
 domain (#649); the package is headless, so the catalog is public and has no module class of its own.
 
+EpubStructure owns `EpubStructureText` (103 entries: file names, manifest, metadata, contents, page list, cover,
+structure overview and publication readiness), RichContent owns `RichContentText` (72 entries: images, tables,
+captions, footnotes, page markers, anchors, cross references, index entries and generated lists, with the twelve
+table action titles) and Reading owns `ReadingText` (17 entries: annotation notes, bookmarks and source pages).
+`SourceEditingText` grew by 66 entries (attributes, source cleanup and formatting, content languages). All came from
+`UiText` with the dialogs (#649). Eight more shared captions moved to `ControlsText` from `UiText` (*Validation*,
+*Export EPUB*, the three alignments, *Rename* among them) and two from `FormattingText` (*Alignment*, the affected
+files of an optimization). A dialog of these modules fills a template with `ControlsText.Format`; its arguments are
+text and numbers, so it does not need the domain presentation of `UiText.Format`.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

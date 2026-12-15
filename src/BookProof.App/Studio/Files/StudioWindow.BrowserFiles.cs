@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
             SuggestedFileName = name,
             DefaultExtension = EpubFormat.Extension.TrimStart( '.' ),
             ShowOverwritePrompt = true,
-            FileTypeChoices = [ new( UiText.ExportEPUB )
+            FileTypeChoices = [ new( ControlsText.ExportEPUB )
             {
                 Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
             } ]

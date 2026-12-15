@@ -237,7 +237,7 @@ internal sealed partial class GuiSuite
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var target = SourceLanguage.Describe( source, offset, offset );
             var owner = OpenStudio( "edit" );
-            var dialog = new LanguageDialog( "chapter.xhtml", target, true );
+            var dialog = new DialogViewWindow( new LanguageDialog( "chapter.xhtml", target, true ) );
             var result = dialog.ShowDialog<LanguageSetting?>( owner );
             Dispatcher.UIThread.RunJobs();
             Find<ComboBox>( dialog, "LanguageMode" ).SelectedIndex = 0;
@@ -248,7 +248,7 @@ internal sealed partial class GuiSuite
             tag.Text = "SR-latn";
             SaveCapture( dialog, "element-language.png" );
             Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Tag, "sr-Latn" ) );
-            var restricted = new LanguageDialog( "chapter.xhtml", target, false );
+            var restricted = new DialogViewWindow( new LanguageDialog( "chapter.xhtml", target, false ) );
             var choice = restricted.ShowDialog<LanguageSetting?>( owner );
             Dispatcher.UIThread.RunJobs();
             Find<ComboBox>( restricted, "LanguageMode" ).SelectedIndex = 2;
@@ -270,11 +270,11 @@ internal sealed partial class GuiSuite
             const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='en'><head/><body><p id='p'>text</p></body></html>";
             var offset = source.IndexOf( "text", StringComparison.Ordinal );
             var owner = OpenStudio( "edit" );
-            var dialog = new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true );
+            var dialog = new DialogViewWindow( new LanguageDialog( "chapter.xhtml", SourceLanguage.Describe( source, offset, offset ), true ) );
             var result = dialog.ShowDialog<LanguageSetting?>( owner );
             Dispatcher.UIThread.RunJobs();
             var modes = Find<ComboBox>( dialog, "LanguageMode" );
-            Check( modes.Items.Select( item => item?.ToString() ).SequenceEqual( [ UiText.LanguageTagMode, UiText.InheritFromParent, UiText.UnknownLanguageMode ] ) );
+            Check( modes.Items.Select( item => item?.ToString() ).SequenceEqual( [ SourceEditingText.LanguageTagMode, SourceEditingText.InheritFromParent, SourceEditingText.UnknownLanguageMode ] ) );
             Check( modes.SelectedItem is ViewChoice<LanguageMode> { Value: LanguageMode.Inherit }, "An inheriting target did not start in the inherit mode" );
             modes.SelectedItem = modes.Items.OfType<ViewChoice<LanguageMode>>().Single( choice => choice.Value == LanguageMode.Unknown );
             Check( AppliedLanguage( dialog, result ) == new LanguageSetting( LanguageMode.Unknown ) );

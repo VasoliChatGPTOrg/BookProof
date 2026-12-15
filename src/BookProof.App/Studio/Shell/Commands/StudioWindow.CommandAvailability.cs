@@ -41,5 +41,5 @@ public sealed partial class StudioWindow
 
     private bool CommandRefused( string id ) => Refused( CommandUnavailable( id ) );
 
-    private string? RevisionUnavailable() => Session.Project.After is null ? UiText.OpenARevisionEPUBFirst : null;
+    private string? RevisionUnavailable() => Session.Project.After is null ? ControlsText.OpenARevisionEPUBFirst : null;
 }

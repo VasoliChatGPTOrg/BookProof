@@ -66,7 +66,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevision( StructureBook() );
         var ( buffer, draft, baseline ) = DraftParagraph( studio, "Drafted before the overview." );
         var version = studio.Session.ChangeVersion;
-        Check( studio.SearchCommandsFor( UiText.StructureOverviewCommandTitle ).Any( match => match is { Id: "structure-overview", DisabledReason: null } ), "The structure overview is not a searchable, available command" );
+        Check( studio.SearchCommandsFor( EpubStructureText.StructureOverviewCommandTitle ).Any( match => match is { Id: "structure-overview", DisabledReason: null } ), "The structure overview is not a searchable, available command" );
 
         StructureOverviewRequest? offered = null;
         Func<BookStructure, StructureOverviewChoice?> answer = _ => null;
@@ -98,10 +98,10 @@ internal sealed partial class GuiSuite
         Check( manifest is { Items.Length: > 0 }, "The overview did not hand the manifest to its editor" );
 
         // The native dialog follows one selection across the lists and states the broken reference of the chosen node.
-        var dialog = new StructureOverviewDialog( offered with
+        var dialog = new DialogViewWindow( new StructureOverviewDialog( offered with
         {
             ActivePath = "second.xhtml"
-        } );
+        } ) );
         dialog.Show( studio );
         dialog.UpdateLayout();
         var contents = Find<ListBox>( dialog, "StructureOverviewContents" );
@@ -111,7 +111,7 @@ internal sealed partial class GuiSuite
         var note = Find<TextBlock>( dialog, "StructureOverviewNote" );
 
         Check( spine.SelectedIndex == 1 && contents.SelectedItem?.ToString() == StructureOverviewDialog.Row( structure.Contents[ 1 ], 1 ) && items.SelectedIndex == ManifestIndex( "second.xhtml" )
-               && go.IsEnabled && note.Text == UiText.Format( UiText.StructureOverviewLinked, "second.xhtml", 3, 0, 1 ),
+               && go.IsEnabled && note.Text == UiText.Format( EpubStructureText.StructureOverviewLinked, "second.xhtml", 3, 0, 1 ),
             "The dialog does not open on the active document with its linked nodes selected: " + note.Text );
         SaveCapture( dialog, "structure-overview-dialog.png" );
         contents.SelectedIndex = 0;

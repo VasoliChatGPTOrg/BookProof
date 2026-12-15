@@ -56,20 +56,20 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenStudio( "edit" );
-            var dialog = Track( new FootnoteDialog( new( false, "book.xhtml", "book.xhtml", "1", "", "↩", 0 ), true ) );
+            var dialog = TrackView( new FootnoteDialog( new( false, "book.xhtml", "book.xhtml", "1", "", "↩", 0 ), true ) );
             var editing = dialog.ShowDialog<FootnoteEdit?>( studio );
             Dispatcher.UIThread.RunJobs();
             var label = dialog.FindControl<TextBox>( "FootnoteLabel" )!;
             var text = dialog.FindControl<TextBox>( "FootnoteText" )!;
             var backlink = dialog.FindControl<TextBox>( "FootnoteBacklink" )!;
-            Check( AutomationProperties.GetName( label ) == UiText.FootnoteReferenceLabel );
-            Check( AutomationProperties.GetName( text ) == UiText.FootnoteBodyText && AutomationProperties.GetName( backlink ) == UiText.FootnoteBacklinkLabel );
+            Check( AutomationProperties.GetName( label ) == RichContentText.FootnoteReferenceLabel );
+            Check( AutomationProperties.GetName( text ) == RichContentText.FootnoteBodyText && AutomationProperties.GetName( backlink ) == RichContentText.FootnoteBacklinkLabel );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.FootnoteDialog.Width" )! );
             Check( text.Height == ( double ) dialog.FindResource( "Studio.Layout.FootnoteDialog.TextHeight" )! && text.AcceptsReturn );
             label.Text = "[1]";
             text.Text = "Č & 😀";
             backlink.Text = "return";
-            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyFootnote ) );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, RichContentText.ApplyFootnote ) );
             apply.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
             Pump( editing );
             Check( editing.GetAwaiter().GetResult() is { Label: "[1]", Text: "Č & 😀", Backlink: "return" } );

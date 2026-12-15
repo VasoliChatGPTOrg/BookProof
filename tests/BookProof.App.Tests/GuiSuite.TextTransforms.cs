@@ -333,7 +333,7 @@ internal sealed partial class GuiSuite
             var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", selection, 0 );
             var anchor = code.CaretOffset;
             new SourceSelection( anchor, anchor + selection.Length ).Restore( code, true );
-            var ( dialog, command ) = OpenTextDialog<LanguageDetectionDialog>( studio, "detect-language" );
+            var ( dialog, command ) = OpenViewDialog<LanguageDetectionDialog>( studio, "detect-language" );
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Apply ) );
             Check( apply.IsEnabled == ( selection == passage ) && code.Text == source );
             InvokeTextDialogButton( dialog, apply.IsEnabled ? ControlsText.Apply : ControlsText.Cancel, command );
@@ -401,7 +401,7 @@ internal sealed partial class GuiSuite
         var studio = OpenRevisionSource( source );
         var code = PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Jedan", 0 );
         var original = code.Text;
-        var ( dialog, command ) = OpenTextDialog<LanguageInventoryDialog>( studio, "book-languages" );
+        var ( dialog, command ) = OpenViewDialog<LanguageInventoryDialog>( studio, "book-languages" );
         var languages = dialog.GetVisualDescendants().OfType<ComboBox>().Single();
         languages.SelectedItem = languages.Items.OfType<ViewChoice<ContentLanguageUse[]>>().Single( group => group.Value[ 0 ].Language == "de" );
         InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, command );

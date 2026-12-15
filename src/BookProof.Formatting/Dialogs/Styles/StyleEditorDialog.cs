@@ -87,7 +87,7 @@ public sealed class StyleEditorDialog : DialogView
             Stepped( CssProperties.FontSize, "1em", FormattingText.FontSizeWithUnits, FontSizeSteps.Step ) ) );
         form.Children.Add( Pair( FormattingText.Weight, Options( CssProperties.FontWeight, "normal", "bold", "400", "500", "600", "700" ), FormattingText.FontStyle, Options( CssProperties.FontStyle, "normal", "italic", "oblique" ) ) );
         form.Children.Add( Pair( FormattingText.TextColor, ColorField( CssProperties.Color, "#202020", FormattingText.TextColor ), FormattingText.Highlight, ColorField( CssProperties.BackgroundColor, "transparent", FormattingText.Highlight ) ) );
-        form.Children.Add( Pair( FormattingText.Alignment,
+        form.Children.Add( Pair( ControlsText.Alignment,
             Options( CssProperties.TextAlign, "left", "center", "right", "justify", "start", "end" ),
             FormattingText.LineSpacing,
             Stepped( CssProperties.LineHeight, "1.4", FormattingText.LineSpacing, ( value, larger ) => CssLengthSteps.Step( value, "1.4", larger, MinimumLineHeight ) ) ) );

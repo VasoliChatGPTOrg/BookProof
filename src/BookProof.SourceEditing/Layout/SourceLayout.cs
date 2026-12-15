@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.SourceEditing;
 
 public sealed record SourceFoldRange( int Offset, int Length, string Label, int HeaderOffset );

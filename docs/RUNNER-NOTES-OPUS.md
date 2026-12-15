@@ -463,6 +463,44 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
   fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
   owns a catalog or a layout yet.
+- **Publication, rich content, reading and source dialogs to their modules (2d8fa3a9, #649, owner direction of
+  2026-12-15).** Thirty-three dialog files (1.75k lines) left the application: 9 to `BookProof.EpubStructure/Dialogs`,
+  12 to `BookProof.RichContent/Dialogs`, 3 to `BookProof.Reading/Dialogs`, 9 to `BookProof.SourceEditing/Dialogs`.
+  EpubStructure, RichContent and Reading own a catalog now (103, 72 and 17 entries); `SourceEditingText` has 91.
+  Three modules own a layout (18 styles, 40 metrics together). The inventory section "Publication, rich content,
+  reading and source dialogs move" has the detail.
+  - *Decision taken without the owner (to confirm).* The three content language dialogs went to SourceEditing with
+    `SourceLanguageCommands`, although the functional table names "language dialogs" under Proofing; the proofing
+    language dialog is in Proofing already.
+  - *Host seams.* `SourceImageDialog` receives an `ImageFiles` record instead of the workspace storage;
+    `PublicationReadinessDialog` receives the settling command as a function, and the mapping to the application's
+    commands is `PublicationCheckCommands` in the host.
+  - *Test changes (traceability).* No GUI assertion changed: the checks wrap each moved view in the dialog window
+    (`TrackView`) and read a moved caption from the catalog that owns it. Fourteen title checks of
+    `tests/ci/test_localization.py` assert the same keys in the catalogs the host resolves a named key in
+    (`interface_keys()`) instead of `UiText` alone, because `UiText.Lookup` resolves them there (#649); the
+    requirement of each check (the title exists and is localized) is unchanged. `table_command_keys` parses
+    `nameof( RichContentText.Key )`. `test_workspace_ribbon_captions…` lists `SourceEditingText` among the module
+    catalogs. `tests/ci/test_module_build.py` expects Reading, RichContent, EpubStructure and SourceEditing to own a
+    catalog and dialogs, and counts them among the consumers of the shared UI package.
+    `CoreSuite.SerbianCatalogs` (#521) lists the three new catalogs. `scripts/command_matrix.py` reads the
+    *Validation* category from `ControlsText`; the generated matrix is byte-identical.
+  - *Owed.* The checks that only build a view without the window belong in the package suites; they need a
+    view-test harness the packages can share.
+  - *Checks.* On a clean worktree of 2d8fa3a9: Release build of the solution with 0 warnings and 0 errors; the
+    single-view test project builds; the full GUI suite in four shards 223 + 223 + 222 + 222 = 890 passed, 0
+    failed; 16 single-view checks and the 3 Core Serbian catalog checks passed; format, clone (allowlist unchanged
+    at 341) and module-matrix gates exit 0. Per module (Debug build, InspectCode of source and tests with zero
+    findings, Release build, package tests): EpubStructure 6 passed, RichContent 9, Reading 18, SourceEditing 19,
+    UI and Formatting 63 passed. The first InspectCode pass reported two redundant default arguments in
+    EpubStructure and two redundant imports in RichContent; they were removed and both modules were inspected
+    again on the pushed tree. The CI Python suite and the Zotero edition check passed on the tree before those
+    four one-line corrections, and its architecture, module-build, module-report and print-engine tests (82)
+    passed after them. This account's push starts no GitHub workflow, so no run link exists for this SHA.
+- **Distribution after this step:** App 44.5k and Core 36.1k hold 64.7 % of 124.5k source lines (66.3 % before).
+  References 10.1k (8.1 %) is the largest module; Preparation 7.1k, Formatting 4.9k, Print 4.6k, Automation 1.8k,
+  SourceEditing 1.8k. `App.Tests` 38.9k and `Core.Tests` 15.2k hold 66.0 % of 81.9k test lines (no test changed
+  project in this step).
 - **Preparation domain to its own headless package (519f80c3, #649, owner direction of 2026-12-15).** 56 files
   (7.1k lines) left Core for `BookProof.Preparation`: rules and their files, pipelines and previews, OCR heuristics,
   normalization, structure detection and the automation plan. Automation, Print and both hosts consume it. Ten Core

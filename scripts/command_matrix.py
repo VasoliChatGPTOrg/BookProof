@@ -37,8 +37,10 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 # #649 with the owner direction of 2026-12-15 under #644: the dialogs of several modules read the Insert and Language
 # captions too, so the catalog of the shared controls owns them, and Proofing owns the captions its dialogs share
 # with two of the host's categories. The host's command catalog names each category from the catalog that owns it.
+# #649 (publication dashboard moved to EpubStructure): its Validation row shows the caption of the Validation category,
+# so the catalog of the shared controls owns that caption as well.
 CATEGORY_CATALOGS = {'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
-                     'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText'}
+                     'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText', 'Validation': 'ControlsText'}
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText)\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
@@ -116,9 +118,9 @@ PROBLEM_PROJECTION = ('.. ProblemNavigationCommands.Definitions.Select( command 
                       'command.Id,\n            UiText.Lookup( command.TitleKey ), UiText.EPUB, ProblemShortcut( command.Id ), Icon: command.Icon ) ),')
 SEVERITY_IDS = 'ProblemFilterCommands.Severities'
 SEVERITY_PROJECTION = ('.. ProblemFilterCommands.Severities.Select( command => new CommandDefinition( '
-                       'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
+                       'command.Id, UiText.Lookup( command.TitleKey ), ControlsText.Validation, Icon: command.Icon ) ),')
 RUN_PROJECTION = ('.. ValidationRunCommands.Definitions.Select( command => new CommandDefinition( '
-                  'command.Id, UiText.Lookup( command.TitleKey ), UiText.Validation, Icon: command.Icon ) ),')
+                  'command.Id, UiText.Lookup( command.TitleKey ), ControlsText.Validation, Icon: command.Icon ) ),')
 FILTER_BINDING = re.compile(
     r'^\s*foreach \( var (\w+) in (Severities|ValidationCategoryCommands\.Commands) \)\s*\{\s*'
     r'router\.Register\( \1\.Id,', re.MULTILINE)
@@ -294,7 +296,7 @@ def file_entries():
                                   ('After', 'File', ', CommandTone.Accent'), ('Reference', 'Compare', ', CommandTone.Danger'),
                                   ('Project', 'File', ''), ('Remove', 'Compare', '')):
         group = f'ProjectFileCommands.{table}'
-        marker = f'.. FileEntries( {group}, UiText.{category}{tone} ),'
+        marker = f'.. FileEntries( {group}, {CATEGORY_CATALOGS.get(category, "UiText")}.{category}{tone} ),'
         yield marker, (group, [(identifier, category) for identifier in portable_commands(PROJECT_FILES, table)])
 
 
@@ -797,7 +799,7 @@ def projected_commands():
     filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
 
     def projection(source, ids):
-        category = re.search(r'UiText\.(\w+),\s*(?:ProblemShortcut\( command\.Id \), )?Icon:', source)[1]
+        category = re.search(r'(?:UiText|ControlsText)\.(\w+),\s*(?:ProblemShortcut\( command\.Id \), )?Icon:', source)[1]
         return [(key, category) for key in ids]
 
     return {

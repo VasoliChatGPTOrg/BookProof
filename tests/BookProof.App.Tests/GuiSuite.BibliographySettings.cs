@@ -181,7 +181,7 @@ internal sealed partial class GuiSuite
             () =>
         {
             var empty = OpenStudio( "edit" );
-            Check( empty.SearchCommandsFor( UiText.RibbonBibliographySettings ).Single( match => match.Id == SettingsCommand ).DisabledReason == UiText.OpenARevisionEPUBFirst,
+            Check( empty.SearchCommandsFor( UiText.RibbonBibliographySettings ).Single( match => match.Id == SettingsCommand ).DisabledReason == ControlsText.OpenARevisionEPUBFirst,
                 "Bibliography settings was offered without a revision" );
             empty.CloseTestSession();
 

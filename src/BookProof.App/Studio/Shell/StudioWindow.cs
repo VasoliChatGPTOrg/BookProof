@@ -341,7 +341,7 @@ public sealed partial class StudioWindow : Window
             Row( InlineFormattingControls(), CharacterColorControls() ),
             ListEditingControls(),
             TableEditingControls(),
-            Row( IconCommand( "align-left", UiText.AlignLeft, "align-left" ), IconCommand( "align-center", UiText.AlignCenter, "align-center" ),
+            Row( IconCommand( "align-left", ControlsText.AlignLeft, "align-left" ), IconCommand( "align-center", ControlsText.AlignCenter, "align-center" ),
                 IconCommand( "justify", UiText.Justify, "justify" ), ParagraphLayoutControls() )
         ],
         Cmd( "replace-resource", UiText.ReplaceResourceCommand, "replace" ),
@@ -356,7 +356,7 @@ public sealed partial class StudioWindow : Window
         tabs.Items.Add( _correction.Tab );
         tabs.Items.Add( new TabItem
         {
-            Header = UiText.Validation,
+            Header = ControlsText.Validation,
             Tag = ValidationPane,
             Content = Named( "StudioValidationScroll",
                 new ScrollViewer

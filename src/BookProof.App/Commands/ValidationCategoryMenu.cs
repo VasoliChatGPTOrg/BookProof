@@ -9,6 +9,6 @@ internal static class ValidationCategoryMenu
 
     internal static IEnumerable<CommandDefinition> Definitions() => ValidationCategoryCommands.Commands.Select( command => new CommandDefinition( command.Id,
         command.Family is { } family ? UiText.Format( UiText.ListOnlyValidationCategory, family ) : UiText.ListProblemsOfEveryCategory,
-        UiText.Validation,
+        ControlsText.Validation,
         Icon: "filter" ) );
 }

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AddIndexEntry" xml:space="preserve">
+    <value>Add to index</value>
+  </data>
+  <data name="AddTableColumnAfter" xml:space="preserve">
+    <value>Add column after</value>
+  </data>
+  <data name="AddTableColumnBefore" xml:space="preserve">
+    <value>Add column before</value>
+  </data>
+  <data name="AddTableRowAbove" xml:space="preserve">
+    <value>Add row above</value>
+  </data>
+  <data name="AddTableRowBelow" xml:space="preserve">
+    <value>Add row below</value>
+  </data>
+  <data name="AnchorHelp" xml:space="preserve">
+    <value>The anchor becomes a link target in {0}. Its ID must be unique in this document; the surrounding text and IDs stay unchanged.</value>
+  </data>
+  <data name="AnchorId" xml:space="preserve">
+    <value>Anchor ID</value>
+  </data>
+  <data name="ApplyFootnote" xml:space="preserve">
+    <value>Apply footnote</value>
+  </data>
+  <data name="ApplyImage" xml:space="preserve">
+    <value>Apply image</value>
+  </data>
+  <data name="ApplyPageMarker" xml:space="preserve">
+    <value>Apply page marker</value>
+  </data>
+  <data name="ChooseBookImage" xml:space="preserve">
+    <value>Choose an image in this book</value>
+  </data>
+  <data name="ClipboardTableFirstRow" xml:space="preserve">
+    <value>First row: {0}</value>
+  </data>
+  <data name="ClipboardTableHeaderRow" xml:space="preserve">
+    <value>Use the first row as column headers</value>
+  </data>
+  <data name="ClipboardTableSize" xml:space="preserve">
+    <value>{0} rows × {1} columns</value>
+  </data>
+  <data name="CrossReferenceHelp" xml:space="preserve">
+    <value>The selected text links to the chosen target with a relative internal reference; the text itself does not change.</value>
+  </data>
+  <data name="CrossReferenceTarget" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="CrossReferenceTargetRow" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="DeleteTableColumn" xml:space="preserve">
+    <value>Delete table column</value>
+  </data>
+  <data name="DeleteTableRow" xml:space="preserve">
+    <value>Delete table row</value>
+  </data>
+  <data name="EditFigureCaption" xml:space="preserve">
+    <value>Edit figure caption</value>
+  </data>
+  <data name="EditTableCaption" xml:space="preserve">
+    <value>Edit table caption</value>
+  </data>
+  <data name="FootnoteBacklinkLabel" xml:space="preserve">
+    <value>Backlink label</value>
+  </data>
+  <data name="FootnoteBodyText" xml:space="preserve">
+    <value>Footnote text</value>
+  </data>
+  <data name="FootnoteEditingHelp" xml:space="preserve">
+    <value>Create or edit the note reference, body and reciprocal backlinks together. Valid pending drafts are applied first as a separate Undo step. Existing inline formatting and IDs are preserved.</value>
+  </data>
+  <data name="FootnoteNumberingHelp" xml:space="preserve">
+    <value>Numbers follow the reading order of the spine; a note referenced several times keeps one number and its backlinks show it. Clear a row to keep its label. Symbols without digits are never changed.</value>
+  </data>
+  <data name="FootnoteNumberingRow" xml:space="preserve">
+    <value>{0}: {1} → {2} ({3} backlinks)</value>
+  </data>
+  <data name="FootnoteNumberingSummary" xml:space="preserve">
+    <value>{0} numbered references in reading order; {1} labels change.</value>
+  </data>
+  <data name="FootnoteReferenceLabel" xml:space="preserve">
+    <value>Reference label</value>
+  </data>
+  <data name="FootnoteTargetContext" xml:space="preserve">
+    <value>Reference: {0} · Note: {1} · Incoming references: {2}</value>
+  </data>
+  <data name="ImageAlternativeText" xml:space="preserve">
+    <value>Alternative text (empty for a decorative image)</value>
+  </data>
+  <data name="ImageDescriptionTitle" xml:space="preserve">
+    <value>Description (title)</value>
+  </data>
+  <data name="ImageEditingHelp" xml:space="preserve">
+    <value>Choose an existing image or import a PNG, JPEG, GIF or WebP file. Set alternative text, optional dimensions and a title description. Existing registered images use the shared draft and Undo history.</value>
+  </data>
+  <data name="ImageHeightPixels" xml:space="preserve">
+    <value>Height in pixels (empty for automatic)</value>
+  </data>
+  <data name="ImageImportCheckpointHelp" xml:space="preserve">
+    <value>Importing or registering an image updates the EPUB manifest and applies valid pending drafts as a separate Undo checkpoint. Invalid drafts block the import and remain intact.</value>
+  </data>
+  <data name="ImageWidthPixels" xml:space="preserve">
+    <value>Width in pixels (empty for automatic)</value>
+  </data>
+  <data name="ImportImageFile" xml:space="preserve">
+    <value>Import image file</value>
+  </data>
+  <data name="IndexEntryExisting" xml:space="preserve">
+    <value>The index in {0} already lists this term with {1} locators; this occurrence becomes the next one.</value>
+  </data>
+  <data name="IndexEntryNew" xml:space="preserve">
+    <value>A new entry for this term is added to the index in {0}.</value>
+  </data>
+  <data name="IndexTerm" xml:space="preserve">
+    <value>Index term</value>
+  </data>
+  <data name="InsertAnchorAction" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="InsertClipboardTable" xml:space="preserve">
+    <value>Insert table</value>
+  </data>
+  <data name="InsertCrossReference" xml:space="preserve">
+    <value>Insert reference</value>
+  </data>
+  <data name="InsertOrEditFootnote" xml:space="preserve">
+    <value>Insert or edit footnote</value>
+  </data>
+  <data name="InsertOrEditImage" xml:space="preserve">
+    <value>Insert or edit image</value>
+  </data>
+  <data name="InsertOrEditPageMarker" xml:space="preserve">
+    <value>Insert or edit page marker</value>
+  </data>
+  <data name="InsertOrEditTable" xml:space="preserve">
+    <value>Insert or edit table</value>
+  </data>
+  <data name="NoCrossReferenceTargets" xml:space="preserve">
+    <value>The book has no headings, figures, tables or anchors with a unique ID.</value>
+  </data>
+  <data name="PageMarkerEditingHelp" xml:space="preserve">
+    <value>Insert an empty semantic marker without adding spaces or visible text. Edit its printed label and unique XML ID. Renamed local XML links are updated together; valid drafts form a separate Undo step.</value>
+  </data>
+  <data name="PageMarkerElementId" xml:space="preserve">
+    <value>Marker ID (XML name)</value>
+  </data>
+  <data name="PrintedPageLabel" xml:space="preserve">
+    <value>Printed page label</value>
+  </data>
+  <data name="ProfileDisallowsFootnoteHelp" xml:space="preserve">
+    <value>The active validation profile does not allow the elements or attributes needed for this footnote.</value>
+  </data>
+  <data name="ProfileDisallowsImagesHelp" xml:space="preserve">
+    <value>The active validation profile does not permit image elements with source and alternative text attributes.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarkerHelp" xml:space="preserve">
+    <value>The active profile does not allow the elements or attributes needed for this page marker.</value>
+  </data>
+  <data name="RenumberFootnotesAction" xml:space="preserve">
+    <value>Renumber</value>
+  </data>
+  <data name="RibbonAnchor" xml:space="preserve">
+    <value>Anchor</value>
+  </data>
+  <data name="RibbonCrossReference" xml:space="preserve">
+    <value>Cross-reference</value>
+  </data>
+  <data name="RibbonImageAlignment" xml:space="preserve">
+    <value>Image alignment</value>
+  </data>
+  <data name="RibbonIndexEntry" xml:space="preserve">
+    <value>Index entry</value>
+  </data>
+  <data name="RibbonMergeCells" xml:space="preserve">
+    <value>Merge cells</value>
+  </data>
+  <data name="RibbonRenumberFootnotes" xml:space="preserve">
+    <value>Renumber footnotes</value>
+  </data>
+  <data name="RibbonSplitCell" xml:space="preserve">
+    <value>Split cell</value>
+  </data>
+  <data name="RibbonTableFromClipboard" xml:space="preserve">
+    <value>Table from clipboard</value>
+  </data>
+  <data name="TableCaption" xml:space="preserve">
+    <value>Caption</value>
+  </data>
+  <data name="TableColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="TableEditingHelp" xml:space="preserve">
+    <value>Rows, columns, headers and captions use shared draft Undo history. Merged-cell content, row groups and header associations are retained where cells remain. Deleting a row or column removes its unshared cells. Unsupported structures remain available in Code.</value>
+  </data>
+  <data name="TableFirstRowHeaders" xml:space="preserve">
+    <value>Use the first row as column headers</value>
+  </data>
+  <data name="TableInsertionHelp" xml:space="preserve">
+    <value>Place the caret in a paragraph or heading. A new semantic XHTML table is inserted after it.</value>
+  </data>
+  <data name="TableOperation" xml:space="preserve">
+    <value>Table operation</value>
+  </data>
+  <data name="TableRows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="TableSelectionContext" xml:space="preserve">
+    <value>Table with {0} rows and {1} columns; selected cell starts at row {2}, column {3}.</value>
+  </data>
+  <data name="ToggleTableHeaderColumn" xml:space="preserve">
+    <value>Toggle table header column</value>
+  </data>
+  <data name="ToggleTableHeaderRow" xml:space="preserve">
+    <value>Toggle table header row</value>
+  </data>
+</root>

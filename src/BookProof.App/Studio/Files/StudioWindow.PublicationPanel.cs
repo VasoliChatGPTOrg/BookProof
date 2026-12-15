@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             MaxHeight = StudioLayout.Number( "Publication.CoverHeight" ),
             HorizontalAlignment = HorizontalAlignment.Left
         } );
-        Describe( _publicationCover, UiText.PublicationCheckCover );
+        Describe( _publicationCover, EpubStructureText.PublicationCheckCover );
         _publicationChecks = RegisterControl( _names,
             "StudioPublicationChecks",
             new ListBox
@@ -54,9 +54,9 @@ public sealed partial class StudioWindow
                     TextWrapping = TextWrapping.Wrap
                 } )
             } );
-        Describe( _publicationChecks, UiText.PublicationReadinessChecks );
-        _publicationSettle = PanelButton( "StudioPublicationSettle", UiText.PublicationReadinessSettle, SettleChosenPublicationCheck );
-        _publicationExport = PanelButton( "StudioPublicationExport", UiText.ExportEPUB, () => Events.Start( () => ExecuteAsync( FileCommandRules.Export ) ) );
+        Describe( _publicationChecks, EpubStructureText.PublicationReadinessChecks );
+        _publicationSettle = PanelButton( "StudioPublicationSettle", EpubStructureText.PublicationReadinessSettle, SettleChosenPublicationCheck );
+        _publicationExport = PanelButton( "StudioPublicationExport", ControlsText.ExportEPUB, () => Events.Start( () => ExecuteAsync( FileCommandRules.Export ) ) );
         _publicationChecks.SelectionChanged += ( _, _ ) => _publicationSettle.IsEnabled = ChosenPublicationCommand() is not null;
         var panel = new StackPanel
         {
@@ -77,11 +77,11 @@ public sealed partial class StudioWindow
             return;
         var readiness = ShownPublicationReadiness = ReadPublicationReadiness();
         var check = readiness.Checks.ToDictionary( entry => entry.Kind );
-        _publicationTitle.Text = check.GetValueOrDefault( PublicationCheckKind.Title )?.Value ?? Session.Project.After?.Name ?? UiText.OpenARevisionEPUBFirst;
+        _publicationTitle.Text = check.GetValueOrDefault( PublicationCheckKind.Title )?.Value ?? Session.Project.After?.Name ?? ControlsText.OpenARevisionEPUBFirst;
         var chapters = Session.Project.After?.Documents.Count ?? 0;
         _publicationState.Text = UiText.Format( UiText.PublicationPanelState,
-            check.GetValueOrDefault( PublicationCheckKind.Creator )?.Value ?? UiText.PublicationFindingMissing,
-            check.GetValueOrDefault( PublicationCheckKind.Language )?.Value ?? UiText.PublicationFindingMissing,
+            check.GetValueOrDefault( PublicationCheckKind.Creator )?.Value ?? EpubStructureText.PublicationFindingMissing,
+            check.GetValueOrDefault( PublicationCheckKind.Language )?.Value ?? EpubStructureText.PublicationFindingMissing,
             chapters,
             Session.Buffers.Count( buffer => buffer.Modified ),
             PublicationReadinessText.Summary( readiness ) );
@@ -111,7 +111,7 @@ public sealed partial class StudioWindow
     }
 
     private string? ChosenPublicationCommand() =>
-        ( _publicationChecks?.SelectedItem as ViewChoice<PublicationCheck> )?.Value is { } check ? PublicationReadinessText.Command( check ) : null;
+        ( _publicationChecks?.SelectedItem as ViewChoice<PublicationCheck> )?.Value is { } check ? PublicationCheckCommands.For( check ) : null;
 
     private void SettleChosenPublicationCheck()
     {

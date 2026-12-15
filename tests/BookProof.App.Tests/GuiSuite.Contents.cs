@@ -131,19 +131,20 @@ internal sealed partial class GuiSuite
         {
             var book = ContentsBook();
             var current = TableOfContents.Read( book );
-            var dialog = Track( new TableOfContentsDialog( new( current, entries => TableOfContents.Rows( book, current, entries ), TableOfContents.Targets( book, current.NavigationPath ) ) ) );
+            var view = new TableOfContentsDialog( new( current, entries => TableOfContents.Rows( book, current, entries ), TableOfContents.Targets( book, current.NavigationPath ) ) );
+            var dialog = TrackView( view );
             dialog.Show();
             var list = dialog.FindControl<ListBox>( "ContentsEntries" )!;
             var label = dialog.FindControl<TextBox>( "ContentsLabel" )!;
             var target = dialog.FindControl<AutoCompleteBox>( "ContentsTarget" )!;
             var problem = dialog.FindControl<TextBlock>( "ContentsProblem" )!;
-            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.ApplyTableOfContents ) );
+            var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, EpubStructureText.ApplyTableOfContents ) );
 
             Check( list is { ItemCount: 2, SelectedIndex: 0 } && label.Text == "Book" && target.Text == "book.xhtml" && apply.IsEnabled, "The dialog did not show the first entry" );
             list.SelectedIndex = 1;
             Dispatcher.UIThread.RunJobs();
             Click( "ContentsIndent" );
-            Check( dialog.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
+            Check( view.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
             Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
@@ -151,14 +152,14 @@ internal sealed partial class GuiSuite
             label.Text = "Start";
             target.Text = "second.xhtml#start";
             Dispatcher.UIThread.RunJobs();
-            Check( apply.IsEnabled && problem.Text == "" && dialog.Candidate().Entries[ 2 ] == new TocEntry( "Start", "second.xhtml#start", 1 ), "Editing the new entry did not resolve its problems" );
+            Check( apply.IsEnabled && problem.Text == "" && view.Candidate().Entries[ 2 ] == new TocEntry( "Start", "second.xhtml#start", 1 ), "Editing the new entry did not resolve its problems" );
 
             Click( "ContentsUp" );
-            Check( dialog.Candidate().Entries.Select( entry => entry.Label ).SequenceEqual( new[] { "Book", "Start", "Second chapter" } ) && list.SelectedIndex == 1, "Move up did not reorder the entries" );
+            Check( view.Candidate().Entries.Select( entry => entry.Label ).SequenceEqual( new[] { "Book", "Start", "Second chapter" } ) && list.SelectedIndex == 1, "Move up did not reorder the entries" );
             list.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Click( "ContentsRemove" );
-            Check( dialog.Candidate().Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[] { ( "Start", 0 ), ( "Second chapter", 0 ) } ),
+            Check( view.Candidate().Entries.Select( entry => ( entry.Label, entry.Depth ) ).SequenceEqual( new[] { ( "Start", 0 ), ( "Second chapter", 0 ) } ),
                 "Removing an entry did not move its nested entries up a level" );
             dialog.Close();
             return;

@@ -1,6 +1,3 @@
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
-
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Mixed selections show indeterminate toggles. Only a range of list items supports nesting.</summary>

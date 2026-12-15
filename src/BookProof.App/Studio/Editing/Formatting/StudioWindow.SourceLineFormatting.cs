@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Source;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -15,7 +14,7 @@ public sealed partial class StudioWindow
         var snapshot = CaptureSource( buffer );
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var current = view.SourceFormat ?? new SourceLineFormat( Indentation: view.SourceIndentationSize, Tabs: !view.SourceTabsToSpaces );
-        if ( await new SourceFormatOptionsDialog( current ).ShowDialog<SourceLineFormat?>( this ) is not { } options || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( await DialogViewWindow.ShowAsync<SourceLineFormat?>( this, new SourceFormatOptionsDialog( current ) ) is not { } options || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
             return;
         view.SourceFormat = options;
         await FormatSourceAsync();
@@ -32,8 +31,8 @@ public sealed partial class StudioWindow
         var review = FormatLinePreview( source, formatted );
         var change = new SourceFileTransformation( buffer.Path, source, formatted.Text, [ review ] );
         var report = UiText.Format( UiText.SourceFormattingLongLines, SourceFormatting.CountLongLines( formatted.Text, options ), options.Width );
-        var dialog = new ScopedSourcePreviewDialog( UiText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
-        if ( !await dialog.ShowDialog<bool>( this ) )
+        ScopedSourcePreviewDialog dialog = new( UiText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
+        if ( !await DialogViewWindow.ShowAsync<bool>( this, dialog ) )
             return;
         if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {

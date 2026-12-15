@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Source;
-using Vipl.BookProof.Reading;
 using Vipl.BookProof.DocumentSurfaces;
 
 namespace Vipl.BookProof.App.Dialogs;
@@ -7,23 +5,24 @@ namespace Vipl.BookProof.App.Dialogs;
 /// <summary>Shows each editor as a themed dialog owned by the requesting window.</summary>
 internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialogs
 {
-    public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => new SourceCleanupDialog( source ).ShowDialog<SourceCleanupPreview?>( owner );
+    public Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source ) => DialogViewWindow.ShowAsync<SourceCleanupPreview?>( owner, new SourceCleanupDialog( source ) );
 
     public Task<string?> SourceTagAsync( Window owner, bool wrap ) => new SourceTagDialog( wrap ).ShowDialog<string?>( owner );
 
     public Task<LinkEdit?> LinkAsync( Window owner, LinkDialogRequest request ) => new SourceLinkDialog( request ).ShowDialog<LinkEdit?>( owner );
 
-    public async Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request )
-    {
-        using var dialog = new SourceImageDialog( storage, request );
-        return await dialog.ShowDialog<ImageDialogChoice?>( owner );
-    }
+    public Task<ImageDialogChoice?> ImageAsync( Window owner, ImageDialogRequest request ) =>
+        DialogViewWindow.ShowAsync<ImageDialogChoice?>( owner, new SourceImageDialog( ImageFilesOf( storage ), request ) );
 
-    public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => new SourceTableDialog( target, initial ).ShowDialog<TableEdit?>( owner );
+    /// <summary>The image dialog's access to files outside the book through <paramref name="storage"/>.</summary>
+    internal static ImageFiles ImageFilesOf( IWorkspaceStorage storage ) =>
+        new( provider => storage.PickAsync( provider, RichContentText.ImportImageFile, [ .. ImageAsset.FilePatterns ] ), storage.ReadImageAsync );
 
-    public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => new FootnoteDialog( target, canSet ).ShowDialog<FootnoteEdit?>( owner );
+    public Task<TableEdit?> TableAsync( Window owner, SourceTableTarget target, TableOperation initial ) => DialogViewWindow.ShowAsync<TableEdit?>( owner, new SourceTableDialog( target, initial ) );
 
-    public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => new PageMarkerDialog( target, canSet ).ShowDialog<PageMarkerEdit?>( owner );
+    public Task<FootnoteEdit?> FootnoteAsync( Window owner, SourceFootnoteTarget target, bool canSet ) => DialogViewWindow.ShowAsync<FootnoteEdit?>( owner, new FootnoteDialog( target, canSet ) );
+
+    public Task<PageMarkerEdit?> PageMarkerAsync( Window owner, SourcePageMarkerTarget target, bool canSet ) => DialogViewWindow.ShowAsync<PageMarkerEdit?>( owner, new PageMarkerDialog( target, canSet ) );
 
     public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => new PasteDialog( content ).ShowDialog<PasteMode?>( owner );
 
@@ -60,14 +59,14 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused ) => ShowViewAsync<UnusedStyleRemoval?>( owner, new UnusedStylesDialog( unused ) );
 
-    public Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form ) => new ManifestDialog( form ).ShowDialog<ImmutableArray<ManifestItem>?>( owner );
+    public Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form ) => DialogViewWindow.ShowAsync<ImmutableArray<ManifestItem>?>( owner, new ManifestDialog( form ) );
 
-    public Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state ) => new BookCoverDialog( state ).ShowDialog<BookCoverChoice?>( owner );
+    public Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state ) => DialogViewWindow.ShowAsync<BookCoverChoice?>( owner, new BookCoverDialog( state ) );
 
-    public Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request ) => new PageListDialog( request ).ShowDialog<ImmutableArray<PageListEntry>?>( owner );
+    public Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request ) => DialogViewWindow.ShowAsync<ImmutableArray<PageListEntry>?>( owner, new PageListDialog( request ) );
 
     public Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview )
-        => new FootnoteNumberingDialog( preview ).ShowDialog<ImmutableHashSet<string>?>( owner );
+        => DialogViewWindow.ShowAsync<ImmutableHashSet<string>?>( owner, new FootnoteNumberingDialog( preview ) );
 
     public Task<string?> RenameStyleAsync( Window owner, NamedStyle style ) => ShowViewAsync<string?>( owner, new RenameStyleDialog( style ) );
 
@@ -77,17 +76,17 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<string?> ChooseBookPaletteAsync( Window owner, IReadOnlyList<ViewChoice<string>> palettes )
         => new TextChoiceDialog( UiText.RibbonApplyBookColors, palettes, UiText.ApplyBookColors ).ShowDialog<string?>( owner );
 
-    public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => new IndexEntryDialog( target ).ShowDialog<string?>( owner );
+    public Task<string?> IndexEntryAsync( Window owner, SourceIndexTarget target ) => DialogViewWindow.ShowAsync<string?>( owner, new IndexEntryDialog( target ) );
 
     public Task<AnnotationNoteChoice?> AnnotationNoteAsync( Window owner, string excerpt, string? note, string color )
-        => new AnnotationNoteDialog( excerpt, note, color ).ShowDialog<AnnotationNoteChoice?>( owner );
+        => DialogViewWindow.ShowAsync<AnnotationNoteChoice?>( owner, new AnnotationNoteDialog( excerpt, note, color ) );
 
     public Task<AccessibilityAuditFinding?> AccessibilityFindingsAsync( Window owner, FindingsSnapshot audit )
         => DialogViewWindow.ShowAsync<AccessibilityAuditFinding?>( owner, new AccessibilityFindingsDialog( audit ) );
 
-    public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
+    public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => DialogViewWindow.ShowAsync<string?>( owner, new CrossReferenceDialog( targets ) );
 
-    public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => new ClipboardTableDialog( table ).ShowDialog<bool?>( owner );
+    public Task<bool?> ClipboardTableAsync( Window owner, ClipboardTable table ) => DialogViewWindow.ShowAsync<bool?>( owner, new ClipboardTableDialog( table ) );
 
     public Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import ) => ShowViewAsync<bool>( owner, new BookDesignImportDialog( import ) );
 
@@ -97,17 +96,17 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request ) => new WorkspaceDesignerDialog( request ).ShowDialog<CustomWorkspace?>( owner );
 
-    public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => new BookmarkNameDialog( bookmark ).ShowDialog<string?>( owner );
+    public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => DialogViewWindow.ShowAsync<string?>( owner, new BookmarkNameDialog( bookmark ) );
 
-    public Task<int?> SourcePageAsync( Window owner, SourcePageRequest request ) => new SourcePageDialog( request ).ShowDialog<int?>( owner );
+    public Task<int?> SourcePageAsync( Window owner, SourcePageRequest request ) => DialogViewWindow.ShowAsync<int?>( owner, new SourcePageDialog( request ) );
 
     public Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle )
         => new ManageLayoutsDialog( request.Layouts, request.Reserved, kindTitle ).ShowDialog<ImmutableArray<NamedWorkspaceLayout>?>( owner );
 
-    public Task<int?> TocLevelAsync( Window owner ) => new TocLevelDialog().ShowDialog<int?>( owner );
+    public Task<int?> TocLevelAsync( Window owner ) => DialogViewWindow.ShowAsync<int?>( owner, new TocLevelDialog() );
 
     public Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested )
-        => new AnchorDialog( path, usedIds, suggested ).ShowDialog<string?>( owner );
+        => DialogViewWindow.ShowAsync<string?>( owner, new AnchorDialog( path, usedIds, suggested ) );
 
     public Task<ImmutableArray<string>?> StyleExportAsync( Window owner, IReadOnlyList<NamedStyle> styles ) => ShowViewAsync<ImmutableArray<string>?>( owner, new StyleExportDialog( styles ) );
 
@@ -126,7 +125,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => new PendingDraftsDialog( changes, activePath ).ShowDialog<PendingDraftChoice?>( owner );
 
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
-        => new LanguageDialog( path, target, canSet ).ShowDialog<LanguageSetting?>( owner );
+        => DialogViewWindow.ShowAsync<LanguageSetting?>( owner, new LanguageDialog( path, target, canSet ) );
 
     public Task<SourceLineChoice?> SourceLineAsync( Window owner, string path, int[] lengths, SourceLineChoice current )
         => new SourceLineDialog( path, lengths, current ).ShowDialog<SourceLineChoice?>( owner );
@@ -169,24 +168,25 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => new ValidationProfileDialog( current ).ShowDialog<ValidationProfile?>( owner );
 
     public Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current )
-        => new MetadataDialog( current ).ShowDialog<MetadataForm?>( owner );
+        => DialogViewWindow.ShowAsync<MetadataForm?>( owner, new MetadataDialog( current ) );
 
     public Task<TocForm?> TableOfContentsAsync( Window owner, TocDialogRequest request )
-        => new TableOfContentsDialog( request ).ShowDialog<TocForm?>( owner );
+        => DialogViewWindow.ShowAsync<TocForm?>( owner, new TableOfContentsDialog( request ) );
 
     public Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request )
-        => new AttributesDialog( request ).ShowDialog<ImmutableArray<ElementAttribute>?>( owner );
+        => DialogViewWindow.ShowAsync<ImmutableArray<ElementAttribute>?>( owner, new AttributesDialog( request ) );
 
     public Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request )
-        => new FileNameDialog( request ).ShowDialog<FileNameChoice?>( owner );
+        => DialogViewWindow.ShowAsync<FileNameChoice?>( owner, new FileNameDialog( request ) );
 
     public Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files ) => new SourceComparisonDialog( files ).ShowDialog( owner );
 
     public Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report ) => new ComparisonDetailsDialog( report ).ShowDialog<InspectionSource?>( owner );
 
-    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => new StructureOverviewDialog( request ).ShowDialog<StructureOverviewChoice?>( owner );
+    public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => DialogViewWindow.ShowAsync<StructureOverviewChoice?>( owner, new StructureOverviewDialog( request ) );
 
-    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) => new PublicationReadinessDialog( readiness ).ShowDialog<string?>( owner );
+    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) =>
+        DialogViewWindow.ShowAsync<string?>( owner, new PublicationReadinessDialog( readiness, PublicationCheckCommands.For, PublicationCheckCommands.Export ) );
 
     public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
         await new PrintPreflightDialog( report ).ShowDialog<PrintPreflightChoice?>( owner ) ?? new( PrintPreflightAction.Close );

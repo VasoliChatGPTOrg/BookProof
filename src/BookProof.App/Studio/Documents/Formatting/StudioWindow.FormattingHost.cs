@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
 
         public bool Closed => window._closed;
 
-        public string RevisionRequired => UiText.OpenARevisionEPUBFirst;
+        public string RevisionRequired => ControlsText.OpenARevisionEPUBFirst;
 
         public string SelectedStyleId
         {

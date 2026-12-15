@@ -1,4 +1,3 @@
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow

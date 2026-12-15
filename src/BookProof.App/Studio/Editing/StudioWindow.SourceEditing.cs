@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
             return;
         if ( _sourceScope is not null )
         {
-            await TransformScopedSourceAsync( "clean-html", UiText.PreviewCleanHTML, true );
+            await TransformScopedSourceAsync( "clean-html", SourceEditingText.PreviewCleanHTML, true );
             return;
         }
         var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );

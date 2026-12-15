@@ -75,4 +75,34 @@
   <data name="OptimizationSelection" xml:space="preserve">
     <value>Selekcija</value>
   </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Poravnaj po sredini</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Poravnaj levo</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Poravnaj desno</value>
+  </data>
+  <data name="ApplyToDrafts" xml:space="preserve">
+    <value>Primeni na nacrte</value>
+  </data>
+  <data name="ExportEPUB" xml:space="preserve">
+    <value>Izvezi EPUB</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Prvo otvorite EPUB revizije.</value>
+  </data>
+  <data name="RibbonRename" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="Validation" xml:space="preserve">
+    <value>Validacija</value>
+  </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Poravnanje</value>
+  </data>
+  <data name="OptimizationAffectedFiles" xml:space="preserve">
+    <value>Obuhvaćene datoteke</value>
+  </data>
 </root>
