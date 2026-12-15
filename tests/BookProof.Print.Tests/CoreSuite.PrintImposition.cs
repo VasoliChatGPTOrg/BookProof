@@ -276,5 +276,26 @@ internal sealed partial class CoreSuite
                 bool Apart( PdfPageSource sides, int first, int second, double across, double down ) =>
                     Math.Abs( Moved( sides, 0, second ).Left - Moved( sides, 0, first ).Left - across ) < 0.5 && Math.Abs( Moved( sides, 0, second ).Top - Moved( sides, 0, first ).Top - down ) < 0.5;
             } );
+        // Issue #688 (transferred #597/#596 acceptance "imposed sheet conformance where supported"; #461 "validate PDF/A
+        // conformance rather than label"): the sheets of a PDF/A print claim the same PDF/A level and keep its title and
+        // language, as veraPDF 1.28.2 confirmed for booklets with and without crop marks; a plain print's sheets claim no
+        // level, and the sheets of a PDF/UA-1 print claim no PDF/UA, because imposition orders the pages for the printer.
+        await Test( "The sheets of a PDF/A print claim its PDF/A level and keep its title and language, and imposed sheets never claim PDF/UA",
+            async () =>
+            {
+                var pages = await PrintOnA6( await PrintContentsBook( null, "<h1>Glava</h1><p>Prvi red.</p>", "<h1>Kraj</h1><p>Poslednji red.</p>" ), PrintProfileStating( ( "pdfFormat", "pdf-a-2u" ) ) );
+                var sheets = PdfPageSource.Open( [ .. ( await PrintImposer.ImposeAsync( pages, PrintProfileStating( ( "imposition", "booklet" ), ( "cropMarks", true ), ( "bleed", 3m ) ) ) ).Pdf ] );
+                var printed = PdfPageSource.Open( [ .. pages.Pdf ] ).GetMetadata();
+                Check( sheets.GetConformance().PdfA == PdfAConformance.PdfA2U && sheets.GetMetadata() is var stated && stated.Title == printed.Title && stated.Language == printed.Language
+                       && stated.Title is { Length: > 0 },
+                    $"The imposed sheets of a PDF/A print do not claim its level or lost its title and language: {sheets.GetConformance().PdfA}" );
+
+                var plain = await PrintFourNamedPages();
+                var plainSheets = PdfPageSource.Open( [ .. ( await PrintImposer.ImposeAsync( plain, PrintProfileStating( ( "imposition", "booklet" ) ) ) ).Pdf ] );
+                var accessible = await PrintOnA6( await PrintContentsBook( null, "<h1>Glava</h1><p>Prvi red.</p>", "<h1>Kraj</h1><p>Poslednji red.</p>" ), PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) );
+                var accessibleSheets = ( await PrintImposer.ImposeAsync( accessible, PrintProfileStating( ( "imposition", "booklet" ) ) ) ).Pdf;
+                Check( plainSheets.GetConformance().PdfA == PdfAConformance.None && !Encoding.Latin1.GetString( accessibleSheets.AsSpan() ).Contains( "pdfuaid", StringComparison.Ordinal ),
+                    "The sheets of a plain print claim a PDF/A level, or the sheets of a PDF/UA print claim PDF/UA" );
+            } );
     }
 }

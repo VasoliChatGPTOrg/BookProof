@@ -184,7 +184,8 @@ public static class BookPrintService
             Fonts = used
         }, pdf )
         {
-            Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null
+            Stages = pdfSettings.RetainsStages ? Stages( flow.Xhtml, options.UserStyleSheet, pages, pdfSettings.IndentsStages ) : null,
+            CreationDate = PrintMatterOutput.CreationDate( output, pdfSettings )
         };
     }
 
