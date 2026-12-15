@@ -84,8 +84,8 @@ public sealed partial class StudioWindow
             }
         } ),
             RoutingStrategies.Tunnel );
-        _secondaryQuickAccess = [ IconCommand( "redo", UiText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
-        return Row( [ trigger, IconCommand( "undo", UiText.Undo, "undo" ), .. _secondaryQuickAccess ] );
+        _secondaryQuickAccess = [ IconCommand( "redo", ShellText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
+        return Row( [ trigger, IconCommand( "undo", ShellText.Undo, "undo" ), .. _secondaryQuickAccess ] );
     }
 
     /// <summary>A menu row: the command's icon and name, and its shortcut at the right edge when it has one.</summary>

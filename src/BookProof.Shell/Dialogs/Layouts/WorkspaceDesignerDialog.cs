@@ -2,21 +2,23 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
 
-namespace Vipl.BookProof.App.Dialogs;
+namespace Vipl.BookProof.Shell.Dialogs;
 
 /// <summary>
 /// How the ribbon draws one of a workspace's own tabs, and how it lets go of a drawing that is no longer shown. The
 /// editor previews with the ribbon's own renderer, so the preview is what the header will show.
 /// </summary>
-internal sealed record WorkspaceRibbonPreview( Func<CustomRibbonTab, Control> Draw, Action<Control> Release );
+public sealed record WorkspaceRibbonPreview( Func<CustomRibbonTab, Control> Draw, Action<Control> Release );
 
 /// <summary>
 /// What the ribbon editor works on: the definition, the commands it may place, the built-in tabs the workspace's kind
 /// of work can show with their titles, the names other kept workspaces already use, and the ribbon's renderer.
 /// </summary>
-internal sealed record WorkspaceDesignRequest( CustomWorkspace Workspace,
-    IReadOnlyList<CommandDefinition> Catalog,
+public sealed record WorkspaceDesignRequest( CustomWorkspace Workspace,
+    IReadOnlyList<ISearchableCommand> Catalog,
     IReadOnlyList<( StudioRibbonTab Tab, string Title )> BuiltIn,
     IReadOnlyList<string> TakenNames,
     WorkspaceRibbonPreview? Preview = null );
@@ -27,7 +29,7 @@ internal sealed record WorkspaceDesignRequest( CustomWorkspace Workspace,
 /// should take. The selected tab is previewed as the ribbon will draw it. Undo steps back through the edits, and
 /// nothing is kept until the dialog is confirmed with a definition that validates.
 /// </summary>
-internal sealed class WorkspaceDesignerDialog : StudioDialog
+public sealed class WorkspaceDesignerDialog : DialogView
 {
     private const string TabIndent = "", GroupIndent = "    ", CommandIndent = "        ";
 
@@ -45,60 +47,60 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     private RibbonEntry? _selected;
     private readonly SuppressionScope _showing = new();
 
-    internal WorkspaceDesignerDialog( WorkspaceDesignRequest request )
+    public WorkspaceDesignerDialog( WorkspaceDesignRequest request )
     {
         _request = request;
         _workspace = request.Workspace;
-        Title = UiText.CustomizeRibbonTitle;
+        Title = ShellText.CustomizeRibbonTitle;
         Classes.Add( StudioClasses.WorkspaceDesignerDialog );
         CanResize = true;
-        _name = TextField( "WorkspaceDesignerName", _workspace.Name, UiText.WorkspaceName );
+        _name = Forms.TextField( "WorkspaceDesignerName", _workspace.Name, ShellText.WorkspaceName );
         _name.MaxLength = CustomWorkspaces.MaximumNameLength;
-        _initial = Register( "WorkspaceDesignerInitial", new ComboBox
+        _initial = Forms.Register( "WorkspaceDesignerInitial", new ComboBox
         {
             HorizontalAlignment = HorizontalAlignment.Stretch
-        }, UiText.WorkspaceOpensWith );
+        }, ShellText.WorkspaceOpensWith );
         var builtIn = new WrapPanel
         {
             Classes = { StudioClasses.WorkspaceDesignerTabs }
         };
         foreach ( var ( tab, title ) in request.BuiltIn )
         {
-            var shown = Register( "WorkspaceDesignerTab_" + tab, new CheckBox
+            var shown = Forms.Register( "WorkspaceDesignerTab_" + tab, new CheckBox
             {
                 Content = title
-            }, UiText.Format( UiText.ShowBuiltInTab, title ) );
+            }, ControlsText.Format( ShellText.ShowBuiltInTab, title ) );
             shown.IsCheckedChanged += ( _, _ ) => Edit( () => ( CustomRibbonEditing.ShowBuiltIn( _workspace, tab, shown.IsChecked == true ), _selected ) );
             _builtIn[ tab ] = shown;
             builtIn.Children.Add( shown );
         }
 
-        _structure = Register( "WorkspaceDesignerStructure", new ListBox(), UiText.WorkspaceOwnTabs );
-        _entryName = TextField( "WorkspaceDesignerEntryName", "", UiText.WorkspaceEntryName );
+        _structure = Forms.Register( "WorkspaceDesignerStructure", new ListBox(), ShellText.WorkspaceOwnTabs );
+        _entryName = Forms.TextField( "WorkspaceDesignerEntryName", "", ShellText.WorkspaceEntryName );
         _entryName.MaxLength = CustomWorkspaces.MaximumNameLength;
-        _size = ChoiceField( "WorkspaceDesignerSize",
-            [ new( RibbonCommandSize.Large, UiText.CommandSizeLarge ), new( RibbonCommandSize.Small, UiText.CommandSizeSmall ), new( RibbonCommandSize.Icon, UiText.CommandSizeIcon ) ],
+        _size = Forms.ChoiceField( "WorkspaceDesignerSize",
+            [ new( RibbonCommandSize.Large, ShellText.CommandSizeLarge ), new( RibbonCommandSize.Small, ShellText.CommandSizeSmall ), new( RibbonCommandSize.Icon, ShellText.CommandSizeIcon ) ],
             RibbonCommandSize.Small,
-            UiText.CommandSize );
-        _search = TextField( "WorkspaceDesignerSearch", "", UiText.SearchCommands );
-        _search.PlaceholderText = UiText.SearchCommands;
-        _catalog = Register( "WorkspaceDesignerCatalog", new ListBox(), UiText.CommandCatalog );
-        _error = Register( "WorkspaceDesignerError", WrappedText( "" ) );
+            ShellText.CommandSize );
+        _search = Forms.TextField( "WorkspaceDesignerSearch", "", ShellText.SearchCommands );
+        _search.PlaceholderText = ShellText.SearchCommands;
+        _catalog = Forms.Register( "WorkspaceDesignerCatalog", new ListBox(), ShellText.CommandCatalog );
+        _error = Forms.Register( "WorkspaceDesignerError", WrappedText( "" ) );
         _error.Classes.Add( StudioClasses.FileError );
 
-        var addTab = ActionButton( "WorkspaceDesignerAddTab", UiText.AddRibbonTab, () => Edit( () => Selecting( CustomRibbonEditing.AddTab( _workspace, UiText.NewRibbonTabName ) ) ) );
-        _addGroup = ActionButton( "WorkspaceDesignerAddGroup", UiText.AddRibbonGroup,
-            () => Edit( () => _selected is { } at ? Selecting( CustomRibbonEditing.AddGroup( _workspace, at, UiText.NewRibbonGroupName ) ) : null ) );
-        _addCommand = ActionButton( "WorkspaceDesignerAddCommand",
-            UiText.PlaceCommand,
+        var addTab = Forms.ActionButton( "WorkspaceDesignerAddTab", ShellText.AddRibbonTab, () => Edit( () => Selecting( CustomRibbonEditing.AddTab( _workspace, ShellText.NewRibbonTabName ) ) ) );
+        _addGroup = Forms.ActionButton( "WorkspaceDesignerAddGroup", ShellText.AddRibbonGroup,
+            () => Edit( () => _selected is { } at ? Selecting( CustomRibbonEditing.AddGroup( _workspace, at, ShellText.NewRibbonGroupName ) ) : null ) );
+        _addCommand = Forms.ActionButton( "WorkspaceDesignerAddCommand",
+            ShellText.PlaceCommand,
             () => Edit( () => _selected is { } at && _catalog.SelectedItem is DialogOption<string> command
                 ? Selecting( CustomRibbonEditing.AddCommand( _workspace, at, command.Value, RibbonCommandSize.Small ) )
                 : null ) );
-        _moveUp = ActionButton( "WorkspaceDesignerMoveUp", UiText.MoveEntryEarlier, () => Move( - 1 ) );
-        _moveDown = ActionButton( "WorkspaceDesignerMoveDown", UiText.MoveEntryLater, () => Move( 1 ) );
-        _remove = ActionButton( "WorkspaceDesignerRemove", UiText.RibbonDelete, () => Edit( () => _selected is { } at ? CustomRibbonEditing.Remove( _workspace, at ) : null ) );
-        _undoButton = ActionButton( "WorkspaceDesignerUndo", UiText.Undo, Undo );
-        _save = Register( "WorkspaceDesignerSave", PrimaryButton( ControlsText.Save, Candidate ) );
+        _moveUp = Forms.ActionButton( "WorkspaceDesignerMoveUp", ShellText.MoveEntryEarlier, () => Move( - 1 ) );
+        _moveDown = Forms.ActionButton( "WorkspaceDesignerMoveDown", ShellText.MoveEntryLater, () => Move( 1 ) );
+        _remove = Forms.ActionButton( "WorkspaceDesignerRemove", ShellText.RibbonDelete, () => Edit( () => _selected is { } at ? CustomRibbonEditing.Remove( _workspace, at ) : null ) );
+        _undoButton = Forms.ActionButton( "WorkspaceDesignerUndo", ShellText.Undo, Undo );
+        _save = Forms.Register( "WorkspaceDesignerSave", Forms.PrimaryButton( ControlsText.Save, Candidate ) );
 
         _structure.SelectionChanged += ( _, _ ) =>
         {
@@ -119,12 +121,12 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _search.TextChanged += ( _, _ ) => ShowCatalog();
         _catalog.SelectionChanged += ( _, _ ) => ShowDesign();
 
-        _preview = Register( "WorkspaceDesignerPreview", new Border
+        _preview = Forms.Register( "WorkspaceDesignerPreview", new Border
         {
             Classes = { StudioClasses.WorkspaceDesignerPreview },
             IsHitTestVisible = false,
             IsVisible = request.Preview is not null
-        }, UiText.WorkspaceRibbonPreview );
+        }, ShellText.WorkspaceRibbonPreview );
         _structure.AddHandler( PointerPressedEvent, ( _, pressed ) => _dragged = EntryAt( pressed ), RoutingStrategies.Tunnel );
         _structure.AddHandler( PointerReleasedEvent,
             ( _, released ) =>
@@ -138,16 +140,15 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             },
             RoutingStrategies.Tunnel );
         _structure.PointerCaptureLost += ( _, _ ) => _dragged = null;
-        Closed += ( _, _ ) => ShowPreview( null );
 
         var own = new DockPanel
         {
             Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( UiText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
+                Docked( Text( ShellText.WorkspaceOwnTabs, StudioClasses.Strong ), Dock.Top ),
                 Docked( Row( _moveUp, _moveDown, _remove, _undoButton ), Dock.Bottom ),
-                Docked( Pair( UiText.WorkspaceEntryName, _entryName, UiText.CommandSize, _size ), Dock.Bottom ),
+                Docked( Pair( ShellText.WorkspaceEntryName, _entryName, ShellText.CommandSize, _size ), Dock.Bottom ),
                 Docked( Row( addTab, _addGroup ), Dock.Bottom ),
                 _structure
             }
@@ -157,7 +158,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Classes = { StudioClasses.WorkspaceDesignerColumn },
             Children =
             {
-                Docked( Text( UiText.CommandCatalog, StudioClasses.Strong ), Dock.Top ),
+                Docked( Text( ShellText.CommandCatalog, StudioClasses.Strong ), Dock.Top ),
                 Docked( _search, Dock.Top ),
                 Docked( Row( _addCommand ), Dock.Bottom ),
                 _catalog
@@ -170,13 +171,13 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             Children = { own }
         };
         Place( columns, commands, 0, 1 );
-        Content = PreviewForm( [ DialogTitle( Title ), Pair( UiText.WorkspaceName, _name, UiText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
+        Content = Forms.PreviewForm( [ DialogTitle( Title ), Pair( ShellText.WorkspaceName, _name, ShellText.WorkspaceOpensWith, _initial ), builtIn, _preview, _error ], _save, columns );
         ShowCatalog();
         ShowDesign();
     }
 
     /// <summary>The definition as it would be kept now, or null while it does not validate or its name is taken.</summary>
-    internal CustomWorkspace? Candidate()
+    public CustomWorkspace? Candidate()
     {
         try
         {
@@ -186,7 +187,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
             }, _ => true ).Workspace;
             if ( _request.TakenNames.Contains( valid.Name, StringComparer.OrdinalIgnoreCase ) )
             {
-                _error.Text = UiText.WorkspaceNameTaken;
+                _error.Text = ShellText.WorkspaceNameTaken;
                 return null;
             }
 
@@ -209,6 +210,15 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
     /// <summary>The entry whose row is under the pointer, wherever the press that started the drag was captured.</summary>
     private RibbonEntry? EntryAt( PointerEventArgs pointer ) =>
         ( ( _structure.InputHitTest( pointer.GetPosition( _structure ) ) as Visual )?.FindAncestorOfType<ListBoxItem>( includeSelf: true )?.DataContext as DialogOption<RibbonEntry> )?.Value;
+
+    protected override void Dispose( bool disposing )
+    {
+        if ( disposing && !IsClosed )
+        {
+            ShowPreview( null );
+        }
+        base.Dispose( disposing );
+    }
 
     /// <summary>Draws the tab with the ribbon's renderer in place of the drawing shown before, which the ribbon lets go of.</summary>
     private void ShowPreview( CustomRibbonTab? tab )
@@ -258,7 +268,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         ShowDesign();
     }
 
-    private string CommandTitle( string id ) => _request.Catalog.FirstOrDefault( definition => definition.Id == id )?.Title ?? UiText.Format( UiText.UnresolvedWorkspaceCommand, id );
+    private string CommandTitle( string id ) => _request.Catalog.FirstOrDefault( definition => definition.Id == id )?.Title ?? ControlsText.Format( ShellText.UnresolvedWorkspaceCommand, id );
 
     private void ShowCatalog()
     {
@@ -266,7 +276,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
         _catalog.ItemsSource = _request.Catalog
             .Where( definition => query.Length == 0 || definition.Title.Contains( query, StringComparison.CurrentCultureIgnoreCase ) || definition.Id.Contains( query, StringComparison.OrdinalIgnoreCase ) )
             .OrderBy( definition => definition.Title, StringComparer.CurrentCultureIgnoreCase )
-            .Select( definition => new DialogOption<string>( definition.Id, UiText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) ) )
+            .Select( definition => new DialogOption<string>( definition.Id, ControlsText.Format( ControlsText.TwoPartDetail, definition.Title, definition.Category ) ) )
             .ToArray();
     }
 
@@ -284,7 +294,7 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
                     var entry = _workspace.Ribbons[ tab ].Groups[ group ];
                     rows.Add( new( new( tab, group ), GroupIndent + entry.Name ) );
                     rows.AddRange( entry.Commands.Select( ( placement, command ) => new DialogOption<RibbonEntry>( new( tab, group, command ),
-                        CommandIndent + UiText.Format( ControlsText.TwoPartDetail, CommandTitle( placement.Command ), SizeTitle( placement.Size ) ) ) ) );
+                        CommandIndent + ControlsText.Format( ControlsText.TwoPartDetail, CommandTitle( placement.Command ), SizeTitle( placement.Size ) ) ) ) );
                 }
             }
 
@@ -335,8 +345,8 @@ internal sealed class WorkspaceDesignerDialog : StudioDialog
 
     private static string SizeTitle( RibbonCommandSize size ) => size switch
     {
-        RibbonCommandSize.Large => UiText.CommandSizeLarge,
-        RibbonCommandSize.Icon => UiText.CommandSizeIcon,
-        _ => UiText.CommandSizeSmall
+        RibbonCommandSize.Large => ShellText.CommandSizeLarge,
+        RibbonCommandSize.Icon => ShellText.CommandSizeIcon,
+        _ => ShellText.CommandSizeSmall
     };
 }

@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App.Dialogs;
 internal sealed class StudioChoices : IStudioChoices
 {
     public Task<ConfirmationChoice> UnsavedProjectAsync( Window owner ) =>
-        new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, UiText.UnsavedProject,
+        new ConfirmationDialog( "StudioUnsavedDialog", StudioClasses.ConfirmChangesDialog, ShellText.UnsavedProject,
             UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
             ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ).ShowDialog<ConfirmationChoice>( owner );
 

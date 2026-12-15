@@ -1,35 +1,38 @@
-namespace Vipl.BookProof.App.Dialogs.History;
+using Vipl.BookProof.Core;
 
-internal enum HistoryDirection
+namespace Vipl.BookProof.Shell.Dialogs;
+
+public enum HistoryDirection
 {
     Undo, Redo
 }
 
 /// <summary>A read-only snapshot of both history levels; a chosen step is revalidated by the owning window.</summary>
-internal sealed class HistoryDialog : StudioDialog
+public sealed class HistoryDialog : DialogView
 {
-    internal HistoryDialog( HistoryOverview overview )
+    public HistoryDialog( HistoryOverview overview )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.HistoryDialog );
-        Title = UiText.History;
-        var drafts = Register( "HistoryDrafts",
+        Title = ShellText.History;
+        var drafts = Forms.Register( "HistoryDrafts",
             new ListBox
             {
                 ItemsSource = HistoryPresentation.DraftRows( overview ),
                 Classes = { StudioClasses.HistoryDrafts }
             },
-            UiText.DraftHistory );
+            ShellText.DraftHistory );
         var undo = StepButton( "HistoryUndo", HistoryDirection.Undo, overview.Undo.CanStep );
         var redo = StepButton( "HistoryRedo", HistoryDirection.Redo, overview.Redo.CanStep );
         Content = ChoiceForm(
             [
-                DialogTitle( UiText.History ),
-                WrappedText( UiText.HistoryPolicyHelp ),
+                DialogTitle( ShellText.History ),
+                WrappedText( ShellText.HistoryPolicyHelp ),
                 WrappedText( HistoryPresentation.Summary( overview ) ),
-                Pair( UiText.Undo, WrappedText( HistoryPresentation.Target( overview.Undo ) ), UiText.Redo, WrappedText( HistoryPresentation.Target( overview.Redo ) ) )
+                Pair( ShellText.Undo, WrappedText( HistoryPresentation.Target( overview.Undo ) ), ShellText.Redo, WrappedText( HistoryPresentation.Target( overview.Redo ) ) )
             ],
             drafts,
-            CancelButton(),
+            Forms.CancelButton(),
             undo,
             redo );
         SizeToContent = SizeToContent.Height;
@@ -37,9 +40,9 @@ internal sealed class HistoryDialog : StudioDialog
 
     private Button StepButton( string name, HistoryDirection direction, bool enabled )
     {
-        var button = Register( name, new Button
+        var button = Forms.Register( name, new Button
         {
-            Content = direction == HistoryDirection.Undo ? UiText.Undo : UiText.Redo,
+            Content = direction == HistoryDirection.Undo ? ShellText.Undo : ShellText.Redo,
             IsEnabled = enabled
         } );
         button.Click += ( _, _ ) => Close( direction );

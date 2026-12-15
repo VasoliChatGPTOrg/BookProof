@@ -9,6 +9,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void SkinMetrics()
     {
         Test( "Interactive controls keep 24 px targets and status actions grow with larger text instead of clipping",
@@ -246,9 +247,9 @@ internal sealed partial class GuiSuite
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
                 ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
                 ( "proofing run", () => new DialogViewWindow( new ProofingRunDialog( "chapter.xhtml", 2 ) ), 1, false ),
-                ( "recovery", () => new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
-                ( "history", () => new HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
-                ( "pending drafts", () => new PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )
+                ( "recovery", () => new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ), 3, true ),
+                ( "history", () => new DialogViewWindow( new HistoryDialog( owner.Session.CaptureHistory( null ) ) ), 3, true ),
+                ( "pending drafts", () => new DialogViewWindow( new PendingDraftsDialog( owner.Session.CaptureChanges(), null ) ), 3, true )
             ];
             foreach ( var ( role, create, count, preview ) in choices )
             {

@@ -1,29 +1,32 @@
-namespace Vipl.BookProof.App.Dialogs.Drafts;
+using Vipl.BookProof.Core;
 
-internal enum PendingDraftAction
+namespace Vipl.BookProof.Shell.Dialogs;
+
+public enum PendingDraftAction
 {
     Open, ApplyAll, ApplySelected
 }
 
-internal sealed record PendingDraftChoice( PendingDraftAction Action, string? Path = null, IReadOnlySet<string>? SelectedPaths = null );
+public sealed record PendingDraftChoice( PendingDraftAction Action, string? Path = null, IReadOnlySet<string>? SelectedPaths = null );
 
-internal sealed class PendingDraftsDialog : StudioDialog
+public sealed class PendingDraftsDialog : DialogView
 {
     private sealed record DraftRow( SourceEditState State )
     {
-        public override string ToString() => UiText.Format( UiText.PendingDraftRow, State.Path,
-            State.SyntaxValid ? UiText.DraftWithoutSyntaxErrors : UiText.DraftWithSyntaxErrors, State.Line, State.Column );
+        public override string ToString() => ControlsText.Format( ShellText.PendingDraftRow, State.Path,
+            State.SyntaxValid ? ShellText.DraftWithoutSyntaxErrors : ShellText.DraftWithSyntaxErrors, State.Line, State.Column );
     }
 
-    internal PendingDraftsDialog( PendingChanges changes, string? activePath, bool selectSubset = false )
+    public PendingDraftsDialog( PendingChanges changes, string? activePath, bool selectSubset = false )
     {
+        CanResize = true;
         Classes.Add( StudioClasses.PendingDraftsDialog );
-        Title = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.PendingDrafts;
+        Title = selectSubset ? ShellText.RibbonApplySelectedDrafts : ShellText.PendingDrafts;
         var rows = changes.Drafts
             .OrderBy( draft => draft.SyntaxValid )
             .ThenBy( draft => draft.Path, StringComparer.Ordinal )
             .Select( draft => new DraftRow( draft ) ).ToArray();
-        var drafts = Register( "PendingDrafts",
+        var drafts = Forms.Register( "PendingDrafts",
             new ListBox
             {
                 ItemsSource = rows,
@@ -31,20 +34,20 @@ internal sealed class PendingDraftsDialog : StudioDialog
                 SelectedItem = rows.FirstOrDefault( row => row.State.Path == activePath ) ?? ( selectSubset ? null : rows.FirstOrDefault() ),
                 Classes = { StudioClasses.PendingDrafts }
             },
-            UiText.PendingDrafts );
-        var detail = Register( "PendingDraftDetail", new TextBlock
+            ShellText.PendingDrafts );
+        var detail = Forms.Register( "PendingDraftDetail", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap
         } );
-        var open = Register( "PendingDraftOpen", new Button
+        var open = Forms.Register( "PendingDraftOpen", new Button
         {
-            Content = UiText.OpenSelectedDraft,
+            Content = ShellText.OpenSelectedDraft,
             IsDefault = !selectSubset,
             IsVisible = !selectSubset
         } );
-        var apply = Register( "PendingDraftApply", new Button
+        var apply = Forms.Register( "PendingDraftApply", new Button
         {
-            Content = selectSubset ? UiText.RibbonApplySelectedDrafts : UiText.ApplyAllSourceDrafts,
+            Content = selectSubset ? ShellText.RibbonApplySelectedDrafts : ShellText.ApplyAllSourceDrafts,
             IsDefault = selectSubset,
             Classes = { StudioClasses.Primary }
         } );
@@ -57,16 +60,16 @@ internal sealed class PendingDraftsDialog : StudioDialog
         Content = ChoiceForm(
             [
                 DialogTitle( Title ),
-                WrappedText( selectSubset ? UiText.SelectDraftsToApply : UiText.DraftAndProjectStateHelp ),
-                WrappedText( UiText.Format( UiText.PendingDraftSummary, rows.Length, changes.InvalidDrafts ) ),
-                WrappedText( changes.RequiresSave ? UiText.ProjectUnsavedHelp : UiText.ProjectSaved )
+                WrappedText( selectSubset ? ShellText.SelectDraftsToApply : ShellText.DraftAndProjectStateHelp ),
+                WrappedText( ControlsText.Format( ShellText.PendingDraftSummary, rows.Length, changes.InvalidDrafts ) ),
+                WrappedText( changes.RequiresSave ? ShellText.ProjectUnsavedHelp : ShellText.ProjectSaved )
             ],
             new DockPanel
             {
                 Classes = { StudioClasses.DialogDetailList },
                 Children = { Docked( detail, Dock.Bottom ), drafts }
             },
-            CancelButton(),
+            Forms.CancelButton(),
             open,
             apply );
         SizeToContent = SizeToContent.Height;
@@ -79,7 +82,7 @@ internal sealed class PendingDraftsDialog : StudioDialog
             var selected = drafts.SelectedItem as DraftRow;
             open.IsEnabled = selected is not null;
             apply.IsEnabled = selectSubset ? Selected().Any() && Selected().All( row => row.State.SyntaxValid ) : rows.Length > 0 && changes.InvalidDrafts == 0;
-            detail.Text = selected is null ? UiText.NoPendingDrafts : selected.State.Error ?? UiText.NoSyntaxErrorsDraftStillRequiresApply;
+            detail.Text = selected is null ? ShellText.NoPendingDrafts : selected.State.Error ?? ShellText.NoSyntaxErrorsDraftStillRequiresApply;
         }
     }
 }

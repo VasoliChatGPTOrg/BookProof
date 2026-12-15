@@ -46,9 +46,6 @@
   <data name="ApplicationName" xml:space="preserve">
     <value>BookProof</value>
   </data>
-  <data name="ApplyAllSourceDrafts" xml:space="preserve">
-    <value>Примени све нацрте извора</value>
-  </data>
   <data name="ApplyCorrectionAndNext" xml:space="preserve">
     <value>Примени исправку и следеће</value>
   </data>
@@ -723,9 +720,6 @@
   </data>
   <data name="HighlightMatchingXMLTagsCSSBrackets" xml:space="preserve">
     <value>Истичи одговарајуће XML ознаке / CSS заграде</value>
-  </data>
-  <data name="History" xml:space="preserve">
-    <value>Историја</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Почетна</value>
@@ -1411,17 +1405,11 @@
   <data name="ProjectSaveHelp" xml:space="preserve">
     <value>Чува преносиви пројекат и примењује исправне нацрте. Извоз је засебна радња.</value>
   </data>
-  <data name="ProjectSaved" xml:space="preserve">
-    <value>Пројекат је сачуван</value>
-  </data>
   <data name="ProjectSavedHelp" xml:space="preserve">
     <value>Пројекат нема измена садржаја на чекању.</value>
   </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Снимак пројекта је сачуван; новије измене остају несачуване</value>
-  </data>
-  <data name="ProjectUnsavedHelp" xml:space="preserve">
-    <value>Пројекат има несачуване измене.</value>
   </data>
   <data name="Proofing" xml:space="preserve">
     <value>Коректура</value>
@@ -1474,27 +1462,6 @@
   <data name="Redid" xml:space="preserve">
     <value>Поновљено</value>
   </data>
-  <data name="RecoverUnsavedWork" xml:space="preserve">
-    <value>Опоравак несачуваног рада</value>
-  </data>
-  <data name="RecoveryVersions" xml:space="preserve">
-    <value>Верзије за опоравак</value>
-  </data>
-  <data name="RestoreSelectedVersion" xml:space="preserve">
-    <value>Врати изабрану верзију</value>
-  </data>
-  <data name="DiscardRecoveryVersions" xml:space="preserve">
-    <value>Одбаци све верзије</value>
-  </data>
-  <data name="DecideLater" xml:space="preserve">
-    <value>Одлучи касније</value>
-  </data>
-  <data name="RecoveryExplanation" xml:space="preserve">
-    <value>BookProof се затворио пре него што је овај рад затворен. Изаберите верзију да је отворите као несачуван рад; враћање не чува пројекат, а Сачувај га уписује само када то изаберете.</value>
-  </data>
-  <data name="RecoveryVersionCaption" xml:space="preserve">
-    <value>{0:g} · {1} · нацрта: {2} · неисправних: {3}</value>
-  </data>
   <data name="RecoveredVersionNotSaved" xml:space="preserve">
     <value>Враћена је верзија од {0:g} · несачувано · Сачувај уписује пројекат када то изаберете</value>
   </data>
@@ -1506,9 +1473,6 @@
   </data>
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Верзију за опоравак није могуће вратити: {0}</value>
-  </data>
-  <data name="Redo" xml:space="preserve">
-    <value>Понови</value>
   </data>
   <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Понови активни нацрт или потврђену трансакцију</value>
@@ -1720,9 +1684,6 @@
   <data name="SansFontFamily" xml:space="preserve">
     <value>Sans</value>
   </data>
-  <data name="SaveCurrentLayout" xml:space="preserve">
-    <value>Сачувај тренутни распоред</value>
-  </data>
   <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
     <value>Сачувај тренутни распоред радног простора у овом пројекту</value>
   </data>
@@ -1749,9 +1710,6 @@
   </data>
   <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
     <value>Претрага по команди, панелу или стилу…</value>
-  </data>
-  <data name="SearchCommands" xml:space="preserve">
-    <value>Претражи команде…</value>
   </data>
   <data name="SearchCommands2" xml:space="preserve">
     <value>Претражи команде</value>
@@ -2363,9 +2321,6 @@
   <data name="Undid" xml:space="preserve">
     <value>Опозвано</value>
   </data>
-  <data name="Undo" xml:space="preserve">
-    <value>Опозови</value>
-  </data>
   <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Опозови активни нацрт или потврђену трансакцију</value>
   </data>
@@ -2392,9 +2347,6 @@
   </data>
   <data name="Unsaved" xml:space="preserve">
     <value>● Несачувано</value>
-  </data>
-  <data name="UnsavedProject" xml:space="preserve">
-    <value>Несачуван пројекат</value>
   </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Уклони inline елемент извора који садржи избор</value>
@@ -2743,74 +2695,8 @@
   <data name="RedoRevisionTransaction" xml:space="preserve">
     <value>Понови потврђену трансакцију ревизије</value>
   </data>
-  <data name="DraftHistory" xml:space="preserve">
-    <value>Отворени извори ревизије</value>
-  </data>
-  <data name="HistoryDraftRow" xml:space="preserve">
-    <value>{0} · {1} · Опозови: {2} · Понови: {3}</value>
-  </data>
-  <data name="HistoryValidDraft" xml:space="preserve">
-    <value>нацрт без синтаксних грешака</value>
-  </data>
-  <data name="HistoryInvalidDraft" xml:space="preserve">
-    <value>нацрт са синтаксним грешкама</value>
-  </data>
-  <data name="HistoryCleanSource" xml:space="preserve">
-    <value>без непотврђеног нацрта</value>
-  </data>
-  <data name="HistoryStepAvailable" xml:space="preserve">
-    <value>доступно</value>
-  </data>
-  <data name="HistoryStepUnavailable" xml:space="preserve">
-    <value>недоступно</value>
-  </data>
-  <data name="HistoryPolicyHelp" xml:space="preserve">
-    <value>Код и Дизајн деле историју нацрта за активни извор. Потврђене трансакције ревизије деле једну ограничену историју команди Опозови и Понови за исправке, замене и структурне измене. Разрешите све непотврђене нацрте пре враћања потврђене историје.</value>
-  </data>
-  <data name="HistoryTransactionSummary" xml:space="preserve">
-    <value>Трансакције ревизије: {0} за поништавање, {1} за понављање · сачувано {2:0.0} MiB · одбачено {3} старијих стања.</value>
-  </data>
-  <data name="HistoryDraftTarget" xml:space="preserve">
-    <value>Нацрт активног извора: {0}</value>
-  </data>
-  <data name="HistoryRevisionTarget" xml:space="preserve">
-    <value>Потврђена трансакција ревизије</value>
-  </data>
-  <data name="HistoryPendingDrafts" xml:space="preserve">
-    <value>Потврђена историја је блокирана неразрешеним нацртима.</value>
-  </data>
-  <data name="HistoryEmpty" xml:space="preserve">
-    <value>Нема доступног корака историје.</value>
-  </data>
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>Историја је промењена док је преглед био отворен. Отворите га поново пре избора корака.</value>
-  </data>
-  <data name="PendingDrafts" xml:space="preserve">
-    <value>Непотврђени нацрти</value>
-  </data>
-  <data name="PendingDraftRow" xml:space="preserve">
-    <value>{0} · {1} · {2}:{3}</value>
-  </data>
-  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
-    <value>без синтаксних грешака</value>
-  </data>
-  <data name="DraftWithSyntaxErrors" xml:space="preserve">
-    <value>синтаксне грешке</value>
-  </data>
-  <data name="OpenSelectedDraft" xml:space="preserve">
-    <value>Отвори изабрани нацрт</value>
-  </data>
-  <data name="DraftAndProjectStateHelp" xml:space="preserve">
-    <value>Ознака нацрта значи да измене извора још нису потврђене. Примена после валидације потврђује све нацрте ревизије, укључујући CSS и неактивне картице. Сачувај чува пројекат; Извези записује копију ревизије. Примена нацрта не чува пројекат.</value>
-  </data>
-  <data name="PendingDraftSummary" xml:space="preserve">
-    <value>Непотврђених нацрта: {0} · са синтаксним грешкама: {1}</value>
-  </data>
-  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
-    <value>Нема откривених синтаксних грешака. Овај нацрт и даље захтева примену и мора бити дозвољен активним профилом валидације.</value>
-  </data>
-  <data name="NoPendingDrafts" xml:space="preserve">
-    <value>Нема непотврђених нацрта. Потврђене измене пројекта и даље могу захтевати чување.</value>
   </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
@@ -3097,9 +2983,6 @@
   <data name="SelectionCopied" xml:space="preserve">
     <value>Изабрани текст је копиран у оставу.</value>
   </data>
-  <data name="DuplicateStyle" xml:space="preserve">
-    <value>Направи копију</value>
-  </data>
   <data name="SearchEverywhere" xml:space="preserve">
     <value>Претражи све</value>
   </data>
@@ -3258,9 +3141,6 @@
   </data>
   <data name="RibbonFindInstances" xml:space="preserve">
     <value>Пронађи примене</value>
-  </data>
-  <data name="RibbonDelete" xml:space="preserve">
-    <value>Обриши</value>
   </data>
   <data name="RibbonDefinitions" xml:space="preserve">
     <value>Дефиниције</value>
@@ -3805,9 +3685,6 @@
   <data name="RibbonSourceOperationScope" xml:space="preserve">
     <value>Опсег измене извора</value>
   </data>
-  <data name="RibbonApplySelectedDrafts" xml:space="preserve">
-    <value>Примени изабране нацрте</value>
-  </data>
   <data name="RibbonTypographyChecks" xml:space="preserve">
     <value>Типографске провере</value>
   </data>
@@ -4053,9 +3930,6 @@
   </data>
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Поравнање слике је примењено.</value>
-  </data>
-  <data name="SelectDraftsToApply" xml:space="preserve">
-    <value>Означите исправне нацрте које желите да примените. Остали ће остати на чекању.</value>
   </data>
   <data name="SelectSourceRangeFirst" xml:space="preserve">
     <value>Прво означите опсег извора за измену.</value>
@@ -4426,36 +4300,6 @@
   <data name="NoteTargetMissing" xml:space="preserve">
     <value>њена напомена није у књизи</value>
   </data>
-  <data name="RenameLayoutTitle" xml:space="preserve">
-    <value>Преименуј распоред „{0}“</value>
-  </data>
-  <data name="LayoutName" xml:space="preserve">
-    <value>Назив распореда</value>
-  </data>
-  <data name="LayoutNameReserved" xml:space="preserve">
-    <value>Ово је назив уграђеног распореда. Изаберите други назив.</value>
-  </data>
-  <data name="LayoutNameReplaces" xml:space="preserve">
-    <value>Сачувани распоред већ има овај назив. Чување га замењује.</value>
-  </data>
-  <data name="LayoutNameTaken" xml:space="preserve">
-    <value>Други сачувани распоред већ има овај назив.</value>
-  </data>
-  <data name="LayoutNameTooLong" xml:space="preserve">
-    <value>Назив је предугачак.</value>
-  </data>
-  <data name="LayoutNameHelp" xml:space="preserve">
-    <value>Распоред памти панеле, величине и приказе извора. Чува се у вашим подешавањима и може се користити у сваком пројекту.</value>
-  </data>
-  <data name="ManageLayoutsTitle" xml:space="preserve">
-    <value>Управљање распоредима</value>
-  </data>
-  <data name="ManageLayoutsHelp" xml:space="preserve">
-    <value>Преименујте, копирајте или обришите сачуване распореде. Уграђени распореди се не могу мењати.</value>
-  </data>
-  <data name="NoSavedLayouts" xml:space="preserve">
-    <value>Још нема сачуваних распореда. Додајте га командом „Сачувај тренутни распоред“.</value>
-  </data>
   <data name="LayoutSavedAs" xml:space="preserve">
     <value>Распоред „{0}“ је сачуван у вашим подешавањима</value>
   </data>
@@ -4774,68 +4618,8 @@
   <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
     <value>Радни простор {0} је отворен. {1} његових команди овде није познато и приказано је онемогућено.</value>
   </data>
-  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
-    <value>Непозната команда: {0}</value>
-  </data>
-  <data name="CustomizeRibbonTitle" xml:space="preserve">
-    <value>Прилагоди радни простор и траку</value>
-  </data>
   <data name="CustomizeRibbonCommand" xml:space="preserve">
     <value>Прилагоди радни простор и траку…</value>
-  </data>
-  <data name="WorkspaceName" xml:space="preserve">
-    <value>Назив радног простора</value>
-  </data>
-  <data name="WorkspaceOpensWith" xml:space="preserve">
-    <value>Отвара се картицом</value>
-  </data>
-  <data name="ShowBuiltInTab" xml:space="preserve">
-    <value>Прикажи картицу {0}</value>
-  </data>
-  <data name="WorkspaceOwnTabs" xml:space="preserve">
-    <value>Сопствене картице, групе и команде</value>
-  </data>
-  <data name="WorkspaceEntryName" xml:space="preserve">
-    <value>Назив картице или групе</value>
-  </data>
-  <data name="CommandSize" xml:space="preserve">
-    <value>Величина команде</value>
-  </data>
-  <data name="CommandSizeLarge" xml:space="preserve">
-    <value>Велика</value>
-  </data>
-  <data name="CommandSizeSmall" xml:space="preserve">
-    <value>Мала</value>
-  </data>
-  <data name="CommandSizeIcon" xml:space="preserve">
-    <value>Само икона</value>
-  </data>
-  <data name="CommandCatalog" xml:space="preserve">
-    <value>Команде</value>
-  </data>
-  <data name="AddRibbonTab" xml:space="preserve">
-    <value>Додај картицу</value>
-  </data>
-  <data name="AddRibbonGroup" xml:space="preserve">
-    <value>Додај групу</value>
-  </data>
-  <data name="PlaceCommand" xml:space="preserve">
-    <value>Постави у изабрану групу</value>
-  </data>
-  <data name="MoveEntryEarlier" xml:space="preserve">
-    <value>Помери раније</value>
-  </data>
-  <data name="MoveEntryLater" xml:space="preserve">
-    <value>Помери касније</value>
-  </data>
-  <data name="NewRibbonTabName" xml:space="preserve">
-    <value>Нова картица</value>
-  </data>
-  <data name="NewRibbonGroupName" xml:space="preserve">
-    <value>Нова група</value>
-  </data>
-  <data name="WorkspaceNameTaken" xml:space="preserve">
-    <value>Други сачувани радни простор већ има овај назив.</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>Мој радни простор</value>
@@ -4929,9 +4713,6 @@
   </data>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>Прво отварање на macOS-у: покрените BookProof.sh у Терминалу. Ово издање нема Apple Developer ID потпис и није нотаризовано. macOS може да прикаже преузету непотписану апликацију као оштећену. Покретач проверава све датотеке у пакету апликације, па тражи одобрење пре уклањања забране само са ове апликације BookProof.app. Одобрите само преузимање чијем извору верујете. После одобрења можете уобичајено да отварате BookProof.app.</value>
-  </data>
-  <data name="WorkspaceRibbonPreview" xml:space="preserve">
-    <value>Преглед траке за изабрану картицу</value>
   </data>
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Прихваћене измене трансформације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>

@@ -111,4 +111,223 @@
   <data name="ZoomOut" xml:space="preserve">
     <value>Zoom out</value>
   </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Add group</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Add tab</value>
+  </data>
+  <data name="ApplyAllSourceDrafts" xml:space="preserve">
+    <value>Apply all source drafts</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Command size</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Icon only</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Customize workspace and ribbon</value>
+  </data>
+  <data name="DecideLater" xml:space="preserve">
+    <value>Decide later</value>
+  </data>
+  <data name="DiscardRecoveryVersions" xml:space="preserve">
+    <value>Discard all versions</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>A draft marker means source edits are not yet applied. Apply commits every pending Revision draft, including CSS and inactive tabs, after validation. Save writes the project; Export writes a Revision copy. Applying a draft does not save the project.</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Open Revision sources</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>syntax errors</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>no syntax errors</value>
+  </data>
+  <data name="DuplicateStyle" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>no pending draft</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Undo: {2} · Redo: {3}</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Active source draft: {0}</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>No available history step.</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>draft with syntax errors</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Committed history is blocked by unresolved drafts.</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Code and Design share draft history for the active source. Committed Revision transactions share one bounded Undo/Redo history for corrections, replacement and structural edits. Resolve all pending drafts before stepping committed history.</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Committed Revision transaction</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>available</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>unavailable</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Revision transactions: {0} Undo, {1} Redo · {2:0.0} MiB retained · {3} older checkpoints trimmed.</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>draft without syntax errors</value>
+  </data>
+  <data name="LayoutName" xml:space="preserve">
+    <value>Layout name</value>
+  </data>
+  <data name="LayoutNameHelp" xml:space="preserve">
+    <value>The layout keeps panels, sizes and source views. It is saved with your preferences and can be used in every project.</value>
+  </data>
+  <data name="LayoutNameReplaces" xml:space="preserve">
+    <value>A saved layout has this name. Saving replaces it.</value>
+  </data>
+  <data name="LayoutNameReserved" xml:space="preserve">
+    <value>This is the name of a built-in layout. Choose another name.</value>
+  </data>
+  <data name="LayoutNameTaken" xml:space="preserve">
+    <value>Another saved layout has this name.</value>
+  </data>
+  <data name="LayoutNameTooLong" xml:space="preserve">
+    <value>The name is too long.</value>
+  </data>
+  <data name="ManageLayoutsHelp" xml:space="preserve">
+    <value>Rename, copy or delete your saved layouts. Built-in layouts cannot be changed.</value>
+  </data>
+  <data name="ManageLayoutsTitle" xml:space="preserve">
+    <value>Manage layouts</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Move earlier</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Move later</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>New tab</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>No pending drafts. Committed project changes may still need Save.</value>
+  </data>
+  <data name="NoSavedLayouts" xml:space="preserve">
+    <value>There are no saved layouts yet. Use Save current layout to add one.</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>No syntax errors detected. This draft still needs Apply and the active validation profile must permit it.</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Open selected draft</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>{0} pending drafts · {1} with syntax errors</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Pending drafts</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Place in selected group</value>
+  </data>
+  <data name="ProjectSaved" xml:space="preserve">
+    <value>Project saved</value>
+  </data>
+  <data name="ProjectUnsavedHelp" xml:space="preserve">
+    <value>The project has unsaved changes.</value>
+  </data>
+  <data name="RecoverUnsavedWork" xml:space="preserve">
+    <value>Recover unsaved work</value>
+  </data>
+  <data name="RecoveryExplanation" xml:space="preserve">
+    <value>BookProof ended without closing this work. Choose a version to open it as unsaved work; restoring does not save the project, and Save still writes it only when you choose to.</value>
+  </data>
+  <data name="RecoveryVersionCaption" xml:space="preserve">
+    <value>{0:g} · {1} · {2} drafts · {3} invalid</value>
+  </data>
+  <data name="RecoveryVersions" xml:space="preserve">
+    <value>Recovery versions</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="RenameLayoutTitle" xml:space="preserve">
+    <value>Rename layout "{0}"</value>
+  </data>
+  <data name="RestoreSelectedVersion" xml:space="preserve">
+    <value>Restore selected version</value>
+  </data>
+  <data name="RibbonApplySelectedDrafts" xml:space="preserve">
+    <value>Apply selected drafts</value>
+  </data>
+  <data name="RibbonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="SaveCurrentLayout" xml:space="preserve">
+    <value>Save current layout</value>
+  </data>
+  <data name="SearchCommands" xml:space="preserve">
+    <value>Search commands…</value>
+  </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Select the valid source drafts to apply. Unselected drafts will stay pending.</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Show the {0} tab</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Unknown command: {0}</value>
+  </data>
+  <data name="UnsavedProject" xml:space="preserve">
+    <value>Unsaved project</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Tab or group name</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Workspace name</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Another kept workspace already has this name.</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Opens with</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Own tabs, groups and commands</value>
+  </data>
+  <data name="WorkspaceRibbonPreview" xml:space="preserve">
+    <value>Ribbon preview of the selected tab</value>
+  </data>
 </root>

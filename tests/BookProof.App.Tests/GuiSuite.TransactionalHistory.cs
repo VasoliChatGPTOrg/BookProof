@@ -4,6 +4,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     /// <summary>The History panel's summary, undo and redo targets and draft rows.</summary>
     private static ( string? Summary, string? Undo, string? Redo, string[] Drafts ) HistoryPanelTexts( StudioWindow studio )
     {
@@ -120,14 +121,14 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             var other = studio.Session.Open( BookSide.Revision, "second.xhtml" );
             studio.Session.UpdateDraft( other, "<html" );
-            var dialog = Track( new HistoryDialog( studio.Session.CaptureHistory( active ) ) );
+            var dialog = Track( new DialogViewWindow( new HistoryDialog( studio.Session.CaptureHistory( active ) ) ) );
             var shown = dialog.ShowDialog<HistoryDirection?>( studio );
             Dispatcher.UIThread.RunJobs();
             var drafts = Find<ListBox>( dialog, "HistoryDrafts" );
             Check( !Find<Button>( dialog, "HistoryUndo" ).IsEnabled && !Find<Button>( dialog, "HistoryRedo" ).IsEnabled );
             Check( drafts.ItemCount == 2 && drafts.Items.OfType<string>().Any( row => row.Contains( other.Path, StringComparison.Ordinal )
-                && row.Contains( UiText.HistoryInvalidDraft, StringComparison.Ordinal ) ) );
-            Check( AutomationProperties.GetName( drafts ) == UiText.DraftHistory );
+                && row.Contains( ShellText.HistoryInvalidDraft, StringComparison.Ordinal ) ) );
+            Check( AutomationProperties.GetName( drafts ) == ShellText.DraftHistory );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.Width" )!
                 && drafts.Height == ( double ) dialog.FindResource( "Studio.Layout.HistoryDialog.ListHeight" )! );
             dialog.Close();
@@ -176,7 +177,7 @@ internal sealed partial class GuiSuite
             ShowPanelByCommand( studio, "history", studio.HistoryPanel );
             var ( summary, undo, redo, drafts ) = HistoryPanelTexts( studio );
             var overview = studio.Session.CaptureHistory( buffer );
-            Check( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( UiText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
+            Check( summary == HistoryPresentation.Summary( overview ) && undo == UiText.Format( ShellText.HistoryDraftTarget, buffer.Path ) && redo == HistoryPresentation.Target( overview.Redo )
                 && drafts.SequenceEqual( HistoryPresentation.DraftRows( overview ) ) && drafts.Any( row => row.Contains( buffer.Path ) ),
                 $"The History panel did not show the active draft history: {summary} / {undo} / {redo} / {string.Join( "; ", drafts )}" );
 
@@ -188,7 +189,7 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "apply-drafts" );
             ( _, undo, _, _ ) = HistoryPanelTexts( studio );
-            Check( undo == UiText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
+            Check( undo == ShellText.HistoryRevisionTarget, "The History panel did not follow the committed transaction: " + undo );
             studio.DialogAnswers.History = shown =>
             {
                 Check( shown.Undo.Scope == HistoryScope.Revision && shown.UndoTransactions == 1, "The History dialog no longer showed the committed transaction" );
@@ -196,7 +197,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "history" );
             ( _, undo, redo, _ ) = HistoryPanelTexts( studio );
-            Check( buffer.Draft == source && redo == UiText.HistoryRevisionTarget && undo != UiText.HistoryRevisionTarget,
+            Check( buffer.Draft == source && redo == ShellText.HistoryRevisionTarget && undo != ShellText.HistoryRevisionTarget,
                 $"The History panel did not follow the dialog's undo: {undo} / {redo}" );
         } );
     }

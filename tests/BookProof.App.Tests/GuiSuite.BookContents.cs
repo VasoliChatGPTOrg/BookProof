@@ -8,6 +8,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void BookContentsPanel() => Test( "The book panel separates reading contents from resources, marks only the active document and navigates without touching drafts",
         () =>
     {
@@ -272,7 +273,7 @@ internal sealed partial class GuiSuite
         // A built-in name is refused and nothing is stored.
         studio.DialogAnswers.LayoutName = _ => Task.FromResult<string?>( UiText.RibbonEditing );
         Execute( studio, "layout-save-as" );
-        Check( Saved().Length == 0 && studio.GlobalStatus.Text == UiText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
+        Check( Saved().Length == 0 && studio.GlobalStatus.Text == ShellText.LayoutNameReserved, "A built-in layout name was accepted: " + studio.GlobalStatus.Text );
 
         Execute( studio, "hide-inspector" );
         LayoutNameRequest? asked = null;
@@ -337,32 +338,32 @@ internal sealed partial class GuiSuite
         } ];
         string[] reserved = [ "Editing" ];
 
-        var save = Track( new LayoutNameDialog( new( layouts, reserved ) ) );
+        var save = Track( new DialogViewWindow( new LayoutNameDialog( new( layouts, reserved ) ) ) );
         save.Show( owner );
         var name = Find<TextBox>( save, "LayoutName" );
         var confirm = Find<Button>( save, "LayoutNameConfirm" );
         var note = Find<TextBlock>( save, "LayoutNameNote" );
         Check( !confirm.IsEnabled, "An empty name can be confirmed" );
         Type( name, "editing" );
-        Check( !confirm.IsEnabled && note.Text == UiText.LayoutNameReserved, "A built-in name can be confirmed" );
+        Check( !confirm.IsEnabled && note.Text == ShellText.LayoutNameReserved, "A built-in name can be confirmed" );
         Type( name, "desk" );
-        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameReplaces, "Saving over an existing layout is not announced" );
+        Check( confirm.IsEnabled && note.Text == ShellText.LayoutNameReplaces, "Saving over an existing layout is not announced" );
         Type( name, "New" );
-        Check( confirm.IsEnabled && note.Text == UiText.LayoutNameHelp && name.MaxLength == NamedLayouts.MaximumNameLength );
+        Check( confirm.IsEnabled && note.Text == ShellText.LayoutNameHelp && name.MaxLength == NamedLayouts.MaximumNameLength );
         save.Close();
 
-        var rename = Track( new LayoutNameDialog( new( layouts, reserved, "Desk" ) ) );
+        var rename = Track( new DialogViewWindow( new LayoutNameDialog( new( layouts, reserved, "Desk" ) ) ) );
         rename.Show( owner );
         var renamed = Find<TextBox>( rename, "LayoutName" );
         var renameConfirm = Find<Button>( rename, "LayoutNameConfirm" );
         Check( renamed.Text == "Desk" && !renameConfirm.IsEnabled, "Renaming to the same name can be confirmed" );
         Type( renamed, "wide" );
-        Check( !renameConfirm.IsEnabled && Find<TextBlock>( rename, "LayoutNameNote" ).Text == UiText.LayoutNameTaken, "Renaming onto another layout can be confirmed" );
+        Check( !renameConfirm.IsEnabled && Find<TextBlock>( rename, "LayoutNameNote" ).Text == ShellText.LayoutNameTaken, "Renaming onto another layout can be confirmed" );
         Type( renamed, "Morning" );
         Check( renameConfirm.IsEnabled );
         rename.Close();
 
-        var manage = Track( new ManageLayoutsDialog( layouts, reserved, kind => kind.ToString() ) );
+        var manage = Track( new DialogViewWindow( new ManageLayoutsDialog( layouts, reserved, kind => kind.ToString() ) ) );
         manage.Show( owner );
         var list = Find<ListBox>( manage, "ManagedLayouts" );
         var field = Find<TextBox>( manage, "ManagedLayoutName" );

@@ -25,12 +25,12 @@ public sealed partial class StudioWindow
             text.TextWrapping = TextWrapping.Wrap;
         }
 
-        AutomationProperties.SetName( _historyDrafts, UiText.DraftHistory );
+        AutomationProperties.SetName( _historyDrafts, ShellText.DraftHistory );
         HistoryPanel.Children.AddRange( [ _historySummary,
-            Row( Text( UiText.Undo ), _historyUndoTarget ),
-            Row( Text( UiText.Redo ), _historyRedoTarget ),
+            Row( Text( ShellText.Undo ), _historyUndoTarget ),
+            Row( Text( ShellText.Redo ), _historyRedoTarget ),
             _historyDrafts,
-            Row( Cmd( "undo", UiText.Undo, "undo" ), Cmd( "redo", UiText.Redo, "redo" ), Cmd( "history", UiText.History, "history" ) ) ] );
+            Row( Cmd( "undo", ShellText.Undo, "undo" ), Cmd( "redo", ShellText.Redo, "redo" ), Cmd( "history", ShellText.History, "history" ) ) ] );
         return HistoryPanel;
     }
 
@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         if ( Session.Project.After is null )
         {
             _historySummary.Text = ControlsText.OpenARevisionEPUBFirst;
-            _historyUndoTarget.Text = _historyRedoTarget.Text = UiText.HistoryEmpty;
+            _historyUndoTarget.Text = _historyRedoTarget.Text = ShellText.HistoryEmpty;
             _historyDrafts.ItemsSource = Array.Empty<string>();
             return;
         }

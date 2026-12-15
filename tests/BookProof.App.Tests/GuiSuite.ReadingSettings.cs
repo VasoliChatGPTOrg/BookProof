@@ -7,6 +7,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void ReadingSettingsPreview() => Test( "Reading settings show the values in use, follow the book per field, preview a whole page and apply locally without touching the book",
         () =>
     {
@@ -110,7 +111,7 @@ internal sealed partial class GuiSuite
             () => new ReadingSettingsDialog( new() ),
             () => new DialogViewWindow( new DesignDefinitionDialog( BookThemes.Presets[ 0 ], false ) ),
             () => new DialogViewWindow( new TocLevelDialog() ),
-            () => new LayoutNameDialog( new( [], [] ) ),
+            () => new DialogViewWindow( new LayoutNameDialog( new( [], [] ) ) ),
             () => new TextChoiceDialog( ControlsText.Alignment, [ new( "left", ControlsText.AlignLeft ), new( "right", ControlsText.AlignRight ) ], ControlsText.Apply )
         ];
         foreach ( var create in dialogs )

@@ -256,7 +256,7 @@ internal static class StudioCommandCatalog
             UiText.Lookup( command.TitleKey ), UiText.Compare, Tone: CommandTone.Success, Icon: command.Icon ) ),
         .. FeatureEntries( ReviewCommands.Corrections, UiText.Compare ),
         .. DraftEntries( DraftCommands.History, UiText.Edit ),
-        new( "history", UiText.History, UiText.Edit, Icon: "history" ),
+        new( "history", ShellText.History, UiText.Edit, Icon: "history" ),
         .. FeatureEntries( DraftCommands.List, UiText.Source ),
         .. DraftEntries( DraftCommands.Commit, UiText.EPUB ),
         .. FeatureEntries( DraftCommands.Reset, UiText.EPUB, true ),

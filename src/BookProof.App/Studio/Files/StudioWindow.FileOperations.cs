@@ -146,7 +146,7 @@ public sealed partial class StudioWindow
         var changes = Session.CaptureChanges();
         var saveHelp = saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
             : changes.Drafts.Length > 0 ? UiText.Format( UiText.ProjectHasPendingDraftsHelp, changes.Drafts.Length, changes.InvalidDrafts )
-            : dirty ? UiText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
+            : dirty ? ShellText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
         ToolTip.SetTip( SaveLabel, saveHelp );
         AutomationProperties.SetHelpText( SaveLabel, saveHelp );
         UpdateWriteButtons( "save", FileWrite.Project,
@@ -287,7 +287,7 @@ public sealed partial class StudioWindow
                     return;
                 await RefreshAfterStructureChangeAsync();
                 SaveLabel.Text = current ? ShellText.Saved : UiText.Unsaved;
-                GlobalStatus.Text = current ? UiText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+                GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
                 Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
             } );
     }

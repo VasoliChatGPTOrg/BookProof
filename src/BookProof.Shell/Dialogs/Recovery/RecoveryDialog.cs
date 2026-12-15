@@ -1,56 +1,59 @@
-namespace Vipl.BookProof.App.Dialogs.Recovery;
+using Vipl.BookProof.Core;
+
+namespace Vipl.BookProof.Shell.Dialogs;
 
 /// <summary>What the user decided about the recovery versions of workspaces that ended without closing.</summary>
-internal enum RecoveryAction
+public enum RecoveryAction
 {
     Later, Restore, Discard
 }
 
 /// <summary>A recovery decision; Restore names the one version the user selected.</summary>
-internal sealed record RecoveryDecision( RecoveryAction Action, RecoveryVersion? Version = null );
+public sealed record RecoveryDecision( RecoveryAction Action, RecoveryVersion? Version = null );
 
 /// <summary>
 /// Lists the recovery versions newest first with their time, book and draft counts. Restore opens the selected
 /// version as unsaved work; Discard removes every listed version; closing the dialog keeps them for the next start.
 /// </summary>
-internal sealed class RecoveryDialog : StudioDialog
+public sealed class RecoveryDialog : DialogView
 {
-    internal RecoveryDialog( IReadOnlyList<RecoveryVersion> versions )
+    public RecoveryDialog( IReadOnlyList<RecoveryVersion> versions )
     {
-        Title = UiText.RecoverUnsavedWork;
+        CanResize = true;
+        Title = ShellText.RecoverUnsavedWork;
         SizeToContent = SizeToContent.Height;
-        var list = Register( "StudioRecoveryVersions",
+        var list = Forms.Register( "StudioRecoveryVersions",
             new ListBox
             {
                 ItemsSource = versions.Select( Caption ).ToArray(),
                 SelectedIndex = 0
             },
-            UiText.RecoveryVersions );
+            ShellText.RecoveryVersions );
         var restore = new Button
         {
-            Content = UiText.RestoreSelectedVersion,
+            Content = ShellText.RestoreSelectedVersion,
             IsDefault = true,
             Classes = { StudioClasses.Primary }
         };
         var discard = new Button
         {
-            Content = UiText.DiscardRecoveryVersions
+            Content = ShellText.DiscardRecoveryVersions
         };
         var later = new Button
         {
-            Content = UiText.DecideLater,
+            Content = ShellText.DecideLater,
             IsCancel = true
         };
         restore.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Restore, versions[ Math.Max( 0, list.SelectedIndex ) ] ) );
         discard.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Discard ) );
         later.Click += ( _, _ ) => Close( new RecoveryDecision( RecoveryAction.Later ) );
-        Content = ChoiceForm( [ DialogTitle( Title ), WrappedText( UiText.RecoveryExplanation ) ], list, later, discard, restore );
+        Content = ChoiceForm( [ DialogTitle( Title ), WrappedText( ShellText.RecoveryExplanation ) ], list, later, discard, restore );
     }
 
     /// <summary>A version's local time, book and draft counts, as the list and screen readers present it.</summary>
-    internal static string Caption( RecoveryVersion version ) => UiText.Format( UiText.RecoveryVersionCaption,
+    public static string Caption( RecoveryVersion version ) => ControlsText.Format( ShellText.RecoveryVersionCaption,
         version.Created.ToLocalTime(),
-        version.ProjectPath is { } project ? Path.GetFileName( project ) : version.RevisionName ?? UiText.UnsavedProject,
+        version.ProjectPath is { } project ? Path.GetFileName( project ) : version.RevisionName ?? ShellText.UnsavedProject,
         version.Drafts,
         version.InvalidDrafts );
 }

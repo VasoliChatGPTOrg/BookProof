@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void CustomWorkspaceWorkflow() => Test( "A workspace is exported and imported as a whole, kept with the preferences, opened from the picker without touching drafts, and a collision, a cancelled choice or a bad file changes nothing it should not",
         () =>
     {
@@ -55,7 +56,7 @@ internal sealed partial class GuiSuite
             "The header does not show the workspace's own tab beside only the built-in tabs it names: " + string.Join( ", ", Tabs().Select( tab => tab.Header ) ) );
         Check( paste.Classes.Contains( "studio-ribbon-large" ) && studio.Commands[ "paste" ].Contains( paste ) && paste.IsEnabled == studio.CommandUnavailable( "paste" ) is null
             && placed.Single( button => button.Classes.Contains( "studio-unresolved-command" ) ) is { IsEnabled: false } missing
-            && ToolTip.GetTip( missing ) as string == UiText.Format( UiText.UnresolvedWorkspaceCommand, "future-command" ),
+            && ToolTip.GetTip( missing ) as string == UiText.Format( ShellText.UnresolvedWorkspaceCommand, "future-command" ),
             "The placed commands are not the ribbon's own controls, or the unknown command is not shown disabled" );
         Check( studio.GetVisualDescendants().OfType<Button>().Single( button => button.Classes.Contains( "studio-layout-picker" ) ).GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == "Proofing desk" ),
             "The picker does not name the open custom workspace" );
@@ -183,10 +184,11 @@ internal sealed partial class GuiSuite
         var previewLive = false;
         studio.DialogAnswers.WorkspaceDesign = request =>
         {
-            var dialog = Track( new WorkspaceDesignerDialog( request with
+            var designer = new WorkspaceDesignerDialog( request with
             {
                 TakenNames = [ "Taken desk" ]
-            } ) );
+            } );
+            var dialog = Track( new DialogViewWindow( designer ) );
             dialog.Show( studio );
             var rows = Find<ListBox>( dialog, "WorkspaceDesignerStructure" );
             var entryName = Find<TextBox>( dialog, "WorkspaceDesignerEntryName" );
@@ -203,7 +205,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Place( "paste" );
             var size = Find<ComboBox>( dialog, "WorkspaceDesignerSize" );
-            size.SelectedItem = size.Items.OfType<object>().Single( option => option.ToString() == UiText.CommandSizeLarge );
+            size.SelectedItem = size.Items.OfType<object>().Single( option => option.ToString() == ShellText.CommandSizeLarge );
             Dispatcher.UIThread.RunJobs();
             Place( "new-style" );
             structure = Rows();
@@ -236,12 +238,12 @@ internal sealed partial class GuiSuite
             var name = Find<TextBox>( dialog, "WorkspaceDesignerName" );
             name.Text = "taken DESK";
             Dispatcher.UIThread.RunJobs();
-            refusedTaken = !Action( "Save" ).IsEnabled && Find<TextBlock>( dialog, "WorkspaceDesignerError" ).Text == UiText.WorkspaceNameTaken;
+            refusedTaken = !Action( "Save" ).IsEnabled && Find<TextBlock>( dialog, "WorkspaceDesignerError" ).Text == ShellText.WorkspaceNameTaken;
             name.Text = "Writing desk";
             Dispatcher.UIThread.RunJobs();
             Check( Action( "Save" ).IsEnabled, "A valid design cannot be saved: " + Find<TextBlock>( dialog, "WorkspaceDesignerError" ).Text );
             SaveCapture( dialog, "workspace-designer.png" );
-            var designed = dialog.Candidate();
+            var designed = designer.Candidate();
             dialog.Close();
             return Task.FromResult( designed );
 
@@ -263,7 +265,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "workspace-customize" );
         var pasteTitle = asked!.Catalog.Single( command => command.Id == "paste" ).Title;
         var styleTitle = asked.Catalog.Single( command => command.Id == "new-style" ).Title;
-        Check( structure.SequenceEqual( [ "Desk", "Clipboard", Row( pasteTitle, UiText.CommandSizeLarge ), Row( styleTitle, UiText.CommandSizeSmall ) ] ),
+        Check( structure.SequenceEqual( [ "Desk", "Clipboard", Row( pasteTitle, ShellText.CommandSizeLarge ), Row( styleTitle, ShellText.CommandSizeSmall ) ] ),
             "The structure does not list the tab, group and placements: " + string.Join( " | ", structure ) );
         Check( reordered.SequenceEqual( [ "Desk", "Clipboard", structure[ 3 ], structure[ 2 ] ] ) && undone.SequenceEqual( structure ), "Move earlier and Undo did not reorder and restore the placements" );
         Check( dragged.SequenceEqual( reordered ) && previewed.SequenceEqual( [ "new-style", "paste" ] ) && previewLive,

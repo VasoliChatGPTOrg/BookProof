@@ -111,4 +111,223 @@
   <data name="ZoomOut" xml:space="preserve">
     <value>Umanji</value>
   </data>
+  <data name="AddRibbonGroup" xml:space="preserve">
+    <value>Dodaj grupu</value>
+  </data>
+  <data name="AddRibbonTab" xml:space="preserve">
+    <value>Dodaj karticu</value>
+  </data>
+  <data name="ApplyAllSourceDrafts" xml:space="preserve">
+    <value>Primeni sve nacrte izvora</value>
+  </data>
+  <data name="CommandCatalog" xml:space="preserve">
+    <value>Komande</value>
+  </data>
+  <data name="CommandSize" xml:space="preserve">
+    <value>Veličina komande</value>
+  </data>
+  <data name="CommandSizeIcon" xml:space="preserve">
+    <value>Samo ikona</value>
+  </data>
+  <data name="CommandSizeLarge" xml:space="preserve">
+    <value>Velika</value>
+  </data>
+  <data name="CommandSizeSmall" xml:space="preserve">
+    <value>Mala</value>
+  </data>
+  <data name="CustomizeRibbonTitle" xml:space="preserve">
+    <value>Prilagodi radni prostor i traku</value>
+  </data>
+  <data name="DecideLater" xml:space="preserve">
+    <value>Odluči kasnije</value>
+  </data>
+  <data name="DiscardRecoveryVersions" xml:space="preserve">
+    <value>Odbaci sve verzije</value>
+  </data>
+  <data name="DraftAndProjectStateHelp" xml:space="preserve">
+    <value>Oznaka nacrta znači da izmene izvora još nisu potvrđene. Primena posle validacije potvrđuje sve nacrte revizije, uključujući CSS i neaktivne kartice. Sačuvaj čuva projekat; Izvezi zapisuje kopiju revizije. Primena nacrta ne čuva projekat.</value>
+  </data>
+  <data name="DraftHistory" xml:space="preserve">
+    <value>Otvoreni izvori revizije</value>
+  </data>
+  <data name="DraftWithSyntaxErrors" xml:space="preserve">
+    <value>sintaksne greške</value>
+  </data>
+  <data name="DraftWithoutSyntaxErrors" xml:space="preserve">
+    <value>bez sintaksnih grešaka</value>
+  </data>
+  <data name="DuplicateStyle" xml:space="preserve">
+    <value>Napravi kopiju</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Istorija</value>
+  </data>
+  <data name="HistoryCleanSource" xml:space="preserve">
+    <value>bez nepotvrđenog nacrta</value>
+  </data>
+  <data name="HistoryDraftRow" xml:space="preserve">
+    <value>{0} · {1} · Opozovi: {2} · Ponovi: {3}</value>
+  </data>
+  <data name="HistoryDraftTarget" xml:space="preserve">
+    <value>Nacrt aktivnog izvora: {0}</value>
+  </data>
+  <data name="HistoryEmpty" xml:space="preserve">
+    <value>Nema dostupnog koraka istorije.</value>
+  </data>
+  <data name="HistoryInvalidDraft" xml:space="preserve">
+    <value>nacrt sa sintaksnim greškama</value>
+  </data>
+  <data name="HistoryPendingDrafts" xml:space="preserve">
+    <value>Potvrđena istorija je blokirana nerazrešenim nacrtima.</value>
+  </data>
+  <data name="HistoryPolicyHelp" xml:space="preserve">
+    <value>Kod i Dizajn dele istoriju nacrta za aktivni izvor. Potvrđene transakcije revizije dele jednu ograničenu istoriju komandi Opozovi i Ponovi za ispravke, zamene i strukturne izmene. Razrešite sve nepotvrđene nacrte pre vraćanja potvrđene istorije.</value>
+  </data>
+  <data name="HistoryRevisionTarget" xml:space="preserve">
+    <value>Potvrđena transakcija revizije</value>
+  </data>
+  <data name="HistoryStepAvailable" xml:space="preserve">
+    <value>dostupno</value>
+  </data>
+  <data name="HistoryStepUnavailable" xml:space="preserve">
+    <value>nedostupno</value>
+  </data>
+  <data name="HistoryTransactionSummary" xml:space="preserve">
+    <value>Transakcije revizije: {0} za poništavanje, {1} za ponavljanje · sačuvano {2:0.0} MiB · odbačeno {3} starijih stanja.</value>
+  </data>
+  <data name="HistoryValidDraft" xml:space="preserve">
+    <value>nacrt bez sintaksnih grešaka</value>
+  </data>
+  <data name="LayoutName" xml:space="preserve">
+    <value>Naziv rasporeda</value>
+  </data>
+  <data name="LayoutNameHelp" xml:space="preserve">
+    <value>Raspored pamti panele, veličine i prikaze izvora. Čuva se u vašim podešavanjima i može se koristiti u svakom projektu.</value>
+  </data>
+  <data name="LayoutNameReplaces" xml:space="preserve">
+    <value>Sačuvani raspored već ima ovaj naziv. Čuvanje ga zamenjuje.</value>
+  </data>
+  <data name="LayoutNameReserved" xml:space="preserve">
+    <value>Ovo je naziv ugrađenog rasporeda. Izaberite drugi naziv.</value>
+  </data>
+  <data name="LayoutNameTaken" xml:space="preserve">
+    <value>Drugi sačuvani raspored već ima ovaj naziv.</value>
+  </data>
+  <data name="LayoutNameTooLong" xml:space="preserve">
+    <value>Naziv je predugačak.</value>
+  </data>
+  <data name="ManageLayoutsHelp" xml:space="preserve">
+    <value>Preimenujte, kopirajte ili obrišite sačuvane rasporede. Ugrađeni rasporedi se ne mogu menjati.</value>
+  </data>
+  <data name="ManageLayoutsTitle" xml:space="preserve">
+    <value>Upravljanje rasporedima</value>
+  </data>
+  <data name="MoveEntryEarlier" xml:space="preserve">
+    <value>Pomeri ranije</value>
+  </data>
+  <data name="MoveEntryLater" xml:space="preserve">
+    <value>Pomeri kasnije</value>
+  </data>
+  <data name="NewRibbonGroupName" xml:space="preserve">
+    <value>Nova grupa</value>
+  </data>
+  <data name="NewRibbonTabName" xml:space="preserve">
+    <value>Nova kartica</value>
+  </data>
+  <data name="NoPendingDrafts" xml:space="preserve">
+    <value>Nema nepotvrđenih nacrta. Potvrđene izmene projekta i dalje mogu zahtevati čuvanje.</value>
+  </data>
+  <data name="NoSavedLayouts" xml:space="preserve">
+    <value>Još nema sačuvanih rasporeda. Dodajte ga komandom „Sačuvaj trenutni raspored“.</value>
+  </data>
+  <data name="NoSyntaxErrorsDraftStillRequiresApply" xml:space="preserve">
+    <value>Nema otkrivenih sintaksnih grešaka. Ovaj nacrt i dalje zahteva primenu i mora biti dozvoljen aktivnim profilom validacije.</value>
+  </data>
+  <data name="OpenSelectedDraft" xml:space="preserve">
+    <value>Otvori izabrani nacrt</value>
+  </data>
+  <data name="PendingDraftRow" xml:space="preserve">
+    <value>{0} · {1} · {2}:{3}</value>
+  </data>
+  <data name="PendingDraftSummary" xml:space="preserve">
+    <value>Nepotvrđenih nacrta: {0} · sa sintaksnim greškama: {1}</value>
+  </data>
+  <data name="PendingDrafts" xml:space="preserve">
+    <value>Nepotvrđeni nacrti</value>
+  </data>
+  <data name="PlaceCommand" xml:space="preserve">
+    <value>Postavi u izabranu grupu</value>
+  </data>
+  <data name="ProjectSaved" xml:space="preserve">
+    <value>Projekat je sačuvan</value>
+  </data>
+  <data name="ProjectUnsavedHelp" xml:space="preserve">
+    <value>Projekat ima nesačuvane izmene.</value>
+  </data>
+  <data name="RecoverUnsavedWork" xml:space="preserve">
+    <value>Oporavak nesačuvanog rada</value>
+  </data>
+  <data name="RecoveryExplanation" xml:space="preserve">
+    <value>BookProof se zatvorio pre nego što je ovaj rad zatvoren. Izaberite verziju da je otvorite kao nesačuvan rad; vraćanje ne čuva projekat, a Sačuvaj ga upisuje samo kada to izaberete.</value>
+  </data>
+  <data name="RecoveryVersionCaption" xml:space="preserve">
+    <value>{0:g} · {1} · nacrta: {2} · neispravnih: {3}</value>
+  </data>
+  <data name="RecoveryVersions" xml:space="preserve">
+    <value>Verzije za oporavak</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Ponovi</value>
+  </data>
+  <data name="RenameLayoutTitle" xml:space="preserve">
+    <value>Preimenuj raspored „{0}“</value>
+  </data>
+  <data name="RestoreSelectedVersion" xml:space="preserve">
+    <value>Vrati izabranu verziju</value>
+  </data>
+  <data name="RibbonApplySelectedDrafts" xml:space="preserve">
+    <value>Primeni izabrane nacrte</value>
+  </data>
+  <data name="RibbonDelete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="SaveCurrentLayout" xml:space="preserve">
+    <value>Sačuvaj trenutni raspored</value>
+  </data>
+  <data name="SearchCommands" xml:space="preserve">
+    <value>Pretraži komande…</value>
+  </data>
+  <data name="SelectDraftsToApply" xml:space="preserve">
+    <value>Označite ispravne nacrte koje želite da primenite. Ostali će ostati na čekanju.</value>
+  </data>
+  <data name="ShowBuiltInTab" xml:space="preserve">
+    <value>Prikaži karticu {0}</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Opozovi</value>
+  </data>
+  <data name="UnresolvedWorkspaceCommand" xml:space="preserve">
+    <value>Nepoznata komanda: {0}</value>
+  </data>
+  <data name="UnsavedProject" xml:space="preserve">
+    <value>Nesačuvan projekat</value>
+  </data>
+  <data name="WorkspaceEntryName" xml:space="preserve">
+    <value>Naziv kartice ili grupe</value>
+  </data>
+  <data name="WorkspaceName" xml:space="preserve">
+    <value>Naziv radnog prostora</value>
+  </data>
+  <data name="WorkspaceNameTaken" xml:space="preserve">
+    <value>Drugi sačuvani radni prostor već ima ovaj naziv.</value>
+  </data>
+  <data name="WorkspaceOpensWith" xml:space="preserve">
+    <value>Otvara se karticom</value>
+  </data>
+  <data name="WorkspaceOwnTabs" xml:space="preserve">
+    <value>Sopstvene kartice, grupe i komande</value>
+  </data>
+  <data name="WorkspaceRibbonPreview" xml:space="preserve">
+    <value>Pregled trake za izabranu karticu</value>
+  </data>
 </root>

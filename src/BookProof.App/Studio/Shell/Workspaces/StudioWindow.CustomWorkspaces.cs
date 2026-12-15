@@ -235,8 +235,8 @@ public sealed partial class StudioWindow
                     StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.UnresolvedCommand
                 }
             };
-            Describe( missing, UiText.Format( UiText.UnresolvedWorkspaceCommand, id ) );
-            ToolTip.SetTip( missing, UiText.Format( UiText.UnresolvedWorkspaceCommand, id ) );
+            Describe( missing, UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
+            ToolTip.SetTip( missing, UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
             ToolTip.SetShowOnDisabled( missing, true );
             return missing;
         }

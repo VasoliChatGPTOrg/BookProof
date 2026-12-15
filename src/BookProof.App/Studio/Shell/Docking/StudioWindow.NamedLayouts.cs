@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
             return;
         if ( NamedLayouts.Check( layouts, BuiltInLayoutNames(), name ) is not ( LayoutNameProblem.None or LayoutNameProblem.Taken ) )
         {
-            GlobalStatus.Text = UiText.LayoutNameReserved;
+            GlobalStatus.Text = ShellText.LayoutNameReserved;
             return;
         }
 

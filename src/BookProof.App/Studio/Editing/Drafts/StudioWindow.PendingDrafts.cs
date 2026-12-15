@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var dialog = new PendingDraftsDialog( Session.CaptureChanges(), input.Source.Buffer.Path, selectSubset: true );
+        var dialog = new DialogViewWindow( new PendingDraftsDialog( Session.CaptureChanges(), input.Source.Buffer.Path, selectSubset: true ) );
         if ( await dialog.ShowDialog<PendingDraftChoice?>( this ) is not { SelectedPaths: { Count: > 0 } selected } )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) || CommandUnavailable( DraftCommands.Selected ) is not null )

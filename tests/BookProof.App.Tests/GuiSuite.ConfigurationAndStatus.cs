@@ -37,13 +37,13 @@ internal sealed partial class GuiSuite
                 SynchronizationContext.SetSynchronizationContext( context );
                 announcer.Announce( AnnouncementTopic.Save, UiText.Unsaved );
                 var expired = context.Take();
-                announcer.Announce( AnnouncementTopic.Save, UiText.ProjectSaved );
+                announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
                 expired();
                 Check( announcer.SpokenCount == 0, "A superseded continuation announced the new message early" );
 
                 var latest = context.Take();
                 latest();
-                Check( announcer.SpokenCount == 1 && announcer.Region.Text == UiText.ProjectSaved );
+                Check( announcer.SpokenCount == 1 && announcer.Region.Text == ShellText.ProjectSaved );
             }
             finally
             {
@@ -95,7 +95,7 @@ internal sealed partial class GuiSuite
             Check( announcer.SpokenCount == selected, "Caret and zoom changes reached the screen reader" );
 
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "announced.bookproof" ) ) );
-            WaitForUi( () => announcer.Region.Text?.Contains( UiText.ProjectSaved, StringComparison.Ordinal ) == true );
+            WaitForUi( () => announcer.Region.Text?.Contains( ShellText.ProjectSaved, StringComparison.Ordinal ) == true );
             SettleAnnouncer();
             var saved = announcer.SpokenCount;
             Execute( studio, "view-split", "view-code" );

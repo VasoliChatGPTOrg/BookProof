@@ -11,6 +11,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private const double MinimumTextContrast = 4.5;
     private const double MinimumLargeTextContrast = 3;
     private const double MinimumGraphicContrast = 3;
@@ -68,11 +69,11 @@ internal sealed partial class GuiSuite
             var floating = studio.ToolDock!.FloatingWindow( "find" )!;
             Window[] dialogs =
             [
-                new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", UiText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
+                new ConfirmationDialog( "StudioUnsavedDialog", "studio-confirm-changes-dialog", ShellText.UnsavedProject, UiText.SaveTheCurrentProjectBeforeContinuingSaveIncludesAll,
                     ( ControlsText.Save, ConfirmationChoice.Save ), ( UiText.Discard, ConfirmationChoice.Discard ) ),
                 new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ),
                 new SourceTagDialog( true ),
-                new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ),
+                new DialogViewWindow( new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ) ),
                 new CommandPaletteWindow( studio.SearchCommandsFor )
             ];
             foreach ( var dialog in dialogs )
@@ -84,7 +85,7 @@ internal sealed partial class GuiSuite
             // This audits steady-state colors; headless rendering does not advance popup fades reliably.
             var tip = new ToolTip
             {
-                Content = UiText.SearchCommands,
+                Content = ShellText.SearchCommands,
                 Transitions = null
             };
             var tipOwner = studio.GetVisualDescendants().OfType<Button>().First( button => button.IsEffectivelyVisible );

@@ -330,8 +330,8 @@ public sealed partial class StudioWindow
         var menu = new ContextMenu();
         foreach ( var ( id, label ) in new[]
         {
-            ( "edit-book-design", FormattingText.RibbonEditTheme ), ( "duplicate-book-design", UiText.DuplicateStyle ),
-            ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", UiText.RibbonDelete )
+            ( "edit-book-design", FormattingText.RibbonEditTheme ), ( "duplicate-book-design", ShellText.DuplicateStyle ),
+            ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", ShellText.RibbonDelete )
         } )
         {
             var item = new MenuItem

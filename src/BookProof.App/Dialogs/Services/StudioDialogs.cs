@@ -71,7 +71,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     private static string MarkCaption( ChapterMark mark ) =>
         PrintSettingText.Choice( PrintSettingRegistry.Find( "chapterMark" )!, StructureReviewOptions.ChapterMarkChoices[ ( int ) mark ] );
 
-    public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
+    public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => DialogViewWindow.ShowAsync<HistoryDirection?>( owner, new HistoryDialog( overview ) );
 
     public Task<StyleUse?> StyleUsageAsync( Window owner, string title, IReadOnlyList<StyleUsageEntry> usage, string? selectedStyleId )
         => ShowViewAsync<StyleUse?>( owner, new StyleUsageDialog( title, usage, selectedStyleId ) );
@@ -113,16 +113,16 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<string?> RenameBookDesignAsync( Window owner, BookTheme design ) => ShowViewAsync<string?>( owner, new RenameBookDesignDialog( design ) );
 
-    public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => new LayoutNameDialog( request ).ShowDialog<string?>( owner );
+    public Task<string?> LayoutNameAsync( Window owner, LayoutNameRequest request ) => DialogViewWindow.ShowAsync<string?>( owner, new LayoutNameDialog( request ) );
 
-    public Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request ) => new WorkspaceDesignerDialog( request ).ShowDialog<CustomWorkspace?>( owner );
+    public Task<CustomWorkspace?> WorkspaceDesignAsync( Window owner, WorkspaceDesignRequest request ) => DialogViewWindow.ShowAsync<CustomWorkspace?>( owner, new WorkspaceDesignerDialog( request ) );
 
     public Task<string?> BookmarkNameAsync( Window owner, BookBookmark bookmark ) => DialogViewWindow.ShowAsync<string?>( owner, new BookmarkNameDialog( bookmark ) );
 
     public Task<int?> SourcePageAsync( Window owner, SourcePageRequest request ) => DialogViewWindow.ShowAsync<int?>( owner, new SourcePageDialog( request ) );
 
     public Task<ImmutableArray<NamedWorkspaceLayout>?> ManageLayoutsAsync( Window owner, LayoutNameRequest request, Func<WorkspaceLayoutKind, string> kindTitle )
-        => new ManageLayoutsDialog( request.Layouts, request.Reserved, kindTitle ).ShowDialog<ImmutableArray<NamedWorkspaceLayout>?>( owner );
+        => DialogViewWindow.ShowAsync<ImmutableArray<NamedWorkspaceLayout>?>( owner, new ManageLayoutsDialog( request.Layouts, request.Reserved, kindTitle ) );
 
     public Task<int?> TocLevelAsync( Window owner ) => DialogViewWindow.ShowAsync<int?>( owner, new TocLevelDialog() );
 
@@ -143,7 +143,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public Task<StyleFromSelectionChoice?> StyleFromSelectionAsync( Window owner, StyleSeed seed, string suggestedName )
         => ShowViewAsync<StyleFromSelectionChoice?>( owner, new StyleFromSelectionDialog( seed, suggestedName ) );
 
-    public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => new PendingDraftsDialog( changes, activePath ).ShowDialog<PendingDraftChoice?>( owner );
+    public Task<PendingDraftChoice?> PendingDraftsAsync( Window owner, PendingChanges changes, string? activePath ) => DialogViewWindow.ShowAsync<PendingDraftChoice?>( owner, new PendingDraftsDialog( changes, activePath ) );
 
     public Task<LanguageSetting?> LanguageAsync( Window owner, string path, SourceLanguageTarget target, bool canSet )
         => DialogViewWindow.ShowAsync<LanguageSetting?>( owner, new LanguageDialog( path, target, canSet ) );
@@ -215,7 +215,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
     public async Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request ) => await DialogViewWindow.ShowAsync<bool?>( owner, new ReviewBatchDialog( request ) ) == true;
 
     public async Task<RecoveryDecision> RecoveryAsync( Window owner, IReadOnlyList<RecoveryVersion> versions )
-        => await new RecoveryDialog( versions ).ShowDialog<RecoveryDecision?>( owner ) ?? new( RecoveryAction.Later );
+        => await DialogViewWindow.ShowAsync<RecoveryDecision?>( owner, new RecoveryDialog( versions ) ) ?? new( RecoveryAction.Later );
 
     /// <summary>Shows a dialog whose content a module owns in the application's dialog window.</summary>
     private static Task<T> ShowViewAsync<T>( Window owner, DialogView view ) => DialogViewWindow.ShowAsync<T>( owner, view );

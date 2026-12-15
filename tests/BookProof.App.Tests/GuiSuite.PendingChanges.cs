@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PendingChangeStates()
     {
         Test( "Applying selected drafts leaves unselected invalid drafts intact through Cancel, Apply and Undo", ApplySelectedPendingDrafts );
@@ -125,13 +126,13 @@ internal sealed partial class GuiSuite
             var css = studio.Session.Open( BookSide.Revision, DraftStylesheet );
             studio.Session.UpdateDraft( first, first.Draft + "<!-- pending -->" );
             studio.Session.UpdateDraft( css, "p {\ncontent: \"unfinished\n}" );
-            var dialog = Track( new PendingDraftsDialog( studio.Session.CaptureChanges(), first.Path ) );
+            var dialog = Track( new DialogViewWindow( new PendingDraftsDialog( studio.Session.CaptureChanges(), first.Path ) ) );
             var shown = dialog.ShowDialog<PendingDraftChoice?>( studio );
             Dispatcher.UIThread.RunJobs();
             var list = Find<ListBox>( dialog, "PendingDrafts" );
             Check( list.ItemCount == 2 && !Find<Button>( dialog, "PendingDraftApply" ).IsEnabled
-                && Find<TextBlock>( dialog, "PendingDraftDetail" ).Text == UiText.NoSyntaxErrorsDraftStillRequiresApply );
-            Check( AutomationProperties.GetName( list ) == UiText.PendingDrafts );
+                && Find<TextBlock>( dialog, "PendingDraftDetail" ).Text == ShellText.NoSyntaxErrorsDraftStillRequiresApply );
+            Check( AutomationProperties.GetName( list ) == ShellText.PendingDrafts );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.PendingDraftsDialog.Width" )!
                 && list.Height == ( double ) dialog.FindResource( "Studio.Layout.PendingDraftsDialog.ListHeight" )! );
             list.SelectedItem = list.Items.Cast<object>().Single( item => item.ToString()!.Contains( css.Path, StringComparison.Ordinal ) );
@@ -156,11 +157,11 @@ internal sealed partial class GuiSuite
         var untouched = other.CaptureEditState();
         var invalid = other.Draft;
         var history = studio.Session.HistoryCount;
-        var ( cancelled, preview ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        var ( cancelled, preview ) = OpenViewDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
         InvokeTextDialogButton( cancelled, ControlsText.Cancel, preview );
         Check( first.Draft == edited && studio.Session.HistoryCount == history && other.CaptureEditState() == untouched );
 
-        var ( dialog, command ) = OpenTextDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
+        var ( dialog, command ) = OpenViewDialog<PendingDraftsDialog>( studio, "apply-selected-drafts" );
         var drafts = Find<ListBox>( dialog, "PendingDrafts" );
         var apply = Find<Button>( dialog, "PendingDraftApply" );
         var invalidRow = drafts.Items.Cast<object>().Single( row => row.ToString()!.Contains( other.Path, StringComparison.Ordinal ) );
@@ -168,7 +169,7 @@ internal sealed partial class GuiSuite
         drafts.SelectedItems!.Add( invalidRow );
         Check( !apply.IsEnabled );
         drafts.SelectedItems!.Remove( invalidRow );
-        InvokeTextDialogButton( dialog, UiText.RibbonApplySelectedDrafts, command );
+        InvokeTextDialogButton( dialog, ShellText.RibbonApplySelectedDrafts, command );
         Check( !first.Modified && studio.Session.HistoryCount == history + 1 );
         CheckSources( edited );
 
