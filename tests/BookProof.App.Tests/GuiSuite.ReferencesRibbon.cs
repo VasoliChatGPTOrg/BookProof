@@ -4,7 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Ribbon;

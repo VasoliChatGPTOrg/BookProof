@@ -85,7 +85,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Workspaces.Print/BookProof.Workspaces.Print.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Print.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
       "tests": [
         {
@@ -314,7 +314,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj",

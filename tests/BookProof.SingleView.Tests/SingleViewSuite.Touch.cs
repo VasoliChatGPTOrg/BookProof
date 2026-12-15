@@ -7,7 +7,7 @@ using Avalonia.Threading;
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
 using Vipl.BookProof.App.Shell;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;

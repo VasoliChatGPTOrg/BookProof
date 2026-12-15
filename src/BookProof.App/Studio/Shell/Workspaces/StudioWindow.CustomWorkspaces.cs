@@ -1,6 +1,6 @@
 using System.Text;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
 

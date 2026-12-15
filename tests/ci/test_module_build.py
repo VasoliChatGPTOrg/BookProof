@@ -549,10 +549,12 @@ class ModuleBuildTests(unittest.TestCase):
         # #649 with the owner direction of 2026-12-15 under #644 (a module owns its whole domain): the print ribbon tables
         # and their placement type left Core for the headless PrintModel package, and the validation ribbon places the
         # print preflight control, so the renderer names that package. It still depends on no workspace and no feature.
-        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.PrintModel', 'BookProof.Module.Ribbon.Contracts'],
+        # #647: the common renderer uses the UI controls and their localized labels.
+        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.PrintModel', 'BookProof.Module.Ribbon.Contracts',
+                          'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
-                     'tests/BookProof.Ribbon.Tests/Program.cs'):
+                     'src/BookProof.Ribbon/Rendering/RibbonStrip.cs', 'tests/BookProof.Ribbon.Tests/Program.cs'):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'b' * 40)}
                 after = plan(registry, changed)['modules']
@@ -612,6 +614,8 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
                               # #700: the hosted print controls have their own catalog and satellite checks.
                               'BookProof.Module.PrintSetup',
+                              # #647: the ribbon renders the shared UI controls.
+                              'BookProof.Module.Ribbon',
                               # #651: the shell's permanent controls consume the UI package too.
                               'BookProof.Module.Shell',
                               # #649: the review, findings and find panels consume the shared UI package as well.

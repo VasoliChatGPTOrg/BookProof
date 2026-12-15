@@ -1,5 +1,5 @@
 using Avalonia.Automation;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 
 namespace Vipl.BookProof.App.Tests;
 

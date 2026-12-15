@@ -183,4 +183,13 @@
   <data name="Typography" xml:space="preserve">
     <value>Tipografija</value>
   </data>
+  <data name="MoreRibbonGroups" xml:space="preserve">
+    <value>Još grupa</value>
+  </data>
+  <data name="RibbonNextGalleryItems" xml:space="preserve">
+    <value>Sledeće stavke galerije</value>
+  </data>
+  <data name="RibbonPreviousGalleryItems" xml:space="preserve">
+    <value>Prethodne stavke galerije</value>
+  </data>
 </root>

@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;

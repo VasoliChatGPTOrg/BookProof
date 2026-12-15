@@ -40,6 +40,7 @@ global using Vipl.BookProof.UI.Diagnostics;
 global using Vipl.BookProof.UI.Dialogs;
 global using Vipl.BookProof.UI.Localization;
 global using Vipl.BookProof.UI.Themes;
+global using static Vipl.BookProof.Ribbon.Rendering.RibbonControls;
 global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using static Vipl.BookProof.UI.Dialogs.DialogForms;
 global using Vipl.BookProof.App.Shell.Panels;

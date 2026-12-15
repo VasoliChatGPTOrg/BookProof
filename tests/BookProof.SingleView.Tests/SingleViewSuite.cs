@@ -4,7 +4,7 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Localization;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
 using Vipl.BookProof.Core;

@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using Avalonia.Automation;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;

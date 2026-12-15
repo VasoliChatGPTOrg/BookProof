@@ -1,15 +1,19 @@
+using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Primitives.PopupPositioning;
+using Vipl.BookProof.UI.Localization;
+using Vipl.BookProof.UI.Themes;
+using static Vipl.BookProof.UI.Controls.StudioControls;
 
-namespace Vipl.BookProof.App.Shell.Ribbon;
+namespace Vipl.BookProof.Ribbon.Rendering;
 
 /// <summary>
 /// The inline strip and its light-dismiss gallery navigate the same catalog. The strip shows whole cards only: its width is
 /// a number of card widths, and paging moves by that many cards. Expansion never invokes an editor.
 /// </summary>
-internal static class RibbonGallery
+public static class RibbonGallery
 {
-    internal static Control Create( Control cards, string title, Func<Flyout, Control> expand, Action cancelPreview, bool quick = false )
+    public static Control Create( Control cards, string title, Func<Flyout, Control> expand, Action cancelPreview, bool quick = false )
     {
         var viewport = new ScrollViewer
         {
@@ -27,9 +31,9 @@ internal static class RibbonGallery
             PlacementGravity = PopupGravity.BottomRight,
             FlyoutPresenterClasses = { StudioClasses.GalleryFlyout }
         };
-        var previous = Arrow( UiText.RibbonPreviousGalleryItems, Glyph( "chevron-up" ) );
+        var previous = Arrow( ControlsText.RibbonPreviousGalleryItems, Glyph( "chevron-up" ) );
         previous.Classes.Add( StudioClasses.GalleryPage );
-        var next = Arrow( UiText.RibbonNextGalleryItems, Glyph( "chevron-down" ) );
+        var next = Arrow( ControlsText.RibbonNextGalleryItems, Glyph( "chevron-down" ) );
         next.Classes.Add( StudioClasses.GalleryPage );
         var more = Arrow( title, Glyph( "gallery-expand" ) );
         more.Tag = menu;

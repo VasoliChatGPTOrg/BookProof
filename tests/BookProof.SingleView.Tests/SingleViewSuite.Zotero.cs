@@ -1,6 +1,6 @@
 #if BOOKPROOF_WITHOUT_REFERENCES
 using Avalonia.Automation;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 #endif
 using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;

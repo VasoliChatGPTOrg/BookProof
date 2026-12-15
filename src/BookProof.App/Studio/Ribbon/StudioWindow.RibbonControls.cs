@@ -1,4 +1,4 @@
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Workspaces.Edit;

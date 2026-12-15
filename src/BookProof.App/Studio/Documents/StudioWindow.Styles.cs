@@ -1,7 +1,7 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
 using Avalonia.Layout;
-using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 

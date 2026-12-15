@@ -1,21 +1,27 @@
+using Avalonia;
 using Avalonia.Automation;
+using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Ribbon;
+using Avalonia.Media;
+using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Localization;
+using Vipl.BookProof.UI.Themes;
+using static Vipl.BookProof.UI.Controls.StudioControls;
 
-namespace Vipl.BookProof.App.Shell.Ribbon;
+namespace Vipl.BookProof.Ribbon.Rendering;
 
 /// <summary>
 /// Measures the real groups and reduces the least important ones first: full, compact, collapsed and finally overflow,
 /// where groups that still do not fit open from one More groups button. Each popup hosts the original controls.
 /// </summary>
-internal sealed class RibbonStrip : Panel
+public sealed class RibbonStrip : Panel
 {
     /// <summary>The groups that the current width moves into More groups, in their ribbon order.</summary>
-    internal IReadOnlyList<RibbonGroup> OverflowGroups { get; private set; } = [];
+    public IReadOnlyList<RibbonGroup> OverflowGroups { get; private set; } = [];
 
     /// <summary>The More groups button once a width has needed it; hidden while every group fits.</summary>
-    internal Button? OverflowButton { get; private set; }
+    public Button? OverflowButton { get; private set; }
 
     protected override Size MeasureOverride( Size availableSize )
     {
@@ -60,13 +66,13 @@ internal sealed class RibbonStrip : Panel
         {
             Content = new StackPanel
             {
-                Children = { Glyph( "chevron-down" ), Text( UiText.MoreRibbonGroups ) }
+                Children = { Glyph( "chevron-down" ), Text( ControlsText.MoreRibbonGroups ) }
             },
             Classes = { StudioClasses.RibbonGroupTrigger },
             Flyout = menu
         };
-        AutomationProperties.SetName( button, UiText.MoreRibbonGroups );
-        ToolTip.SetTip( button, UiText.MoreRibbonGroups );
+        AutomationProperties.SetName( button, ControlsText.MoreRibbonGroups );
+        ToolTip.SetTip( button, ControlsText.MoreRibbonGroups );
         menu.Opening += ( _, _ ) =>
         {
             menu.Items.Clear();
@@ -85,7 +91,7 @@ internal sealed class RibbonStrip : Panel
     }
 
     /// <summary>Measures every group anew with the view's current layout metrics (#573).</summary>
-    internal void RefreshMetrics()
+    public void RefreshMetrics()
     {
         foreach ( var group in Children.OfType<RibbonGroup>() )
         {
@@ -113,7 +119,7 @@ internal sealed class RibbonStrip : Panel
     }
 }
 
-internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
+public sealed class RibbonGroup : Border, IRibbonGroupMetrics
 {
     protected override Type StyleKeyOverride => typeof( Border );
 
@@ -133,10 +139,10 @@ internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
     private bool _metricsChanged;
 
     public int Priority { get; }
-    internal RibbonGroupSize Size { get; private set; }
-    internal string Label { get; }
+    public RibbonGroupSize Size { get; private set; }
+    public string Label { get; }
 
-    internal RibbonGroup( string label, int priority, Control commands )
+    public RibbonGroup( string label, int priority, Control commands )
     {
         Priority = priority;
         Label = label;
@@ -202,7 +208,7 @@ internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
     }
 
     /// <summary>Reads the group rows again and measures the commands anew, after the view replaced its layout metrics.</summary>
-    internal void RefreshMetrics()
+    public void RefreshMetrics()
     {
         _rows = StudioLayout.Metric<string>( "Ribbon.GroupRows", this );
         _full.RowDefinitions = new( _rows );
@@ -213,10 +219,10 @@ internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
     }
 
     /// <summary>Opens the group's commands below another control, as More groups does for a group it holds.</summary>
-    internal void OpenAt( Control target ) => _flyout.ShowAt( target );
+    public void OpenAt( Control target ) => _flyout.ShowAt( target );
 
     /// <summary>Whether the group's commands are open in their popup.</summary>
-    internal bool CommandsOpen => _flyout.IsOpen;
+    public bool CommandsOpen => _flyout.IsOpen;
 
     private const int CollapsedCaptionLines = 2;
 
@@ -259,7 +265,7 @@ internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
         return width;
     }
 
-    internal double FullWidth
+    public double FullWidth
     {
         get
         {
@@ -291,7 +297,7 @@ internal sealed class RibbonGroup : Border, IRibbonGroupMetrics
         return _compactWidth;
     }
 
-    internal void Show( RibbonGroupSize size )
+    public void Show( RibbonGroupSize size )
     {
         if ( size == Size )
             return;

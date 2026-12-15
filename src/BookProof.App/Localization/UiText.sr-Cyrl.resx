@@ -3202,9 +3202,6 @@
   <data name="NoSavedProject" xml:space="preserve">
     <value>Прво сачувајте или отворите пројекат.</value>
   </data>
-  <data name="MoreRibbonGroups" xml:space="preserve">
-    <value>Још група</value>
-  </data>
   <data name="MoreTabs" xml:space="preserve">
     <value>Још картица</value>
   </data>
@@ -3879,12 +3876,6 @@
   </data>
   <data name="ReadingMargins" xml:space="preserve">
     <value>Маргине за читање</value>
-  </data>
-  <data name="RibbonNextGalleryItems" xml:space="preserve">
-    <value>Следеће ставке галерије</value>
-  </data>
-  <data name="RibbonPreviousGalleryItems" xml:space="preserve">
-    <value>Претходне ставке галерије</value>
   </data>
   <data name="Zoom" xml:space="preserve">
     <value>Увећање</value>
