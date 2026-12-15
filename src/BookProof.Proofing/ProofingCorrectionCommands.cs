@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.Modules;
 using ProofingEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.Proofing;

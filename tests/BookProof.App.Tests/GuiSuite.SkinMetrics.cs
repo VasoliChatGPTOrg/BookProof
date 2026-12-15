@@ -2,7 +2,6 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Vipl.BookProof.App.Dialogs.Proofing;
 using Path = Avalonia.Controls.Shapes.Path;
 using TextEditor = AvaloniaEdit.TextEditor;
 
@@ -228,7 +227,7 @@ internal sealed partial class GuiSuite
                 ( "image", () => new SourceImageDialog( owner.Storage, new( new( false, "", "", "", "", "" ), null, [], true ) ) ),
                 ( "validation profile", () => new ValidationProfileDialog( new() ) ),
                 ( "clean HTML", () => new SourceCleanupDialog( shellSource ) ),
-                ( "typography", () => new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ),
+                ( "typography", () => new DialogViewWindow( new TypographyDialog( new( shellSource, 0, 0, "en", new() ) ) ) ),
                 ( "style editor", () => new DialogViewWindow( new StyleEditorDialog( BookStyles.Defaults[ 0 ] ) ) )
             ];
 
@@ -246,7 +245,7 @@ internal sealed partial class GuiSuite
             // Dialogs with their own set of choices use the same shell: every action is in the right-aligned row.
             ( string Role, Func<Window> Create, int Actions, bool Preview )[] choices = [
                 ( "notice", () => new RibbonNoticeDialog( "Notice", "A command notice." ), 1, false ),
-                ( "proofing run", () => new ProofingRunDialog( "chapter.xhtml", 2 ), 1, false ),
+                ( "proofing run", () => new DialogViewWindow( new ProofingRunDialog( "chapter.xhtml", 2 ) ), 1, false ),
                 ( "recovery", () => new RecoveryDialog( [ new( "", DateTimeOffset.Now, null, "revision.epub", 2, 1 ) ] ), 3, true ),
                 ( "history", () => new HistoryDialog( owner.Session.CaptureHistory( null ) ), 3, true ),
                 ( "pending drafts", () => new PendingDraftsDialog( owner.Session.CaptureChanges(), null ), 3, true )

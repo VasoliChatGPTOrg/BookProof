@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -11,31 +13,31 @@ internal sealed partial class GuiSuite
     {
         var studio = OpenRevisionSource( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Move</title></head><body><section id='s1'><h2 id='t'>Title</h2></section><aside id='n'><p id='a'>Alpha</p><p id='b'>Beta</p></aside></body></html>" );
         var revision = Snapshot( studio.Session.Project.After! );
-        var ( dialog, operation ) = OpenTextDialog<MoveElementsDialog>( studio, "print-move-elements" );
+        var ( dialog, operation ) = OpenViewDialog<MoveElementsDialog>( studio, "print-move-elements" );
         Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
         Find<TextBox>( dialog, "MoveDestination" ).Text = "p";
         // Issue #601: deliver the queued field edits before invoking the native preview as a separate action.
         Dispatcher.UIThread.RunJobs();
-        Pump( dialog.PreviewAsync() );
-        var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Apply ) );
+        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+        var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, ControlsText.Apply ) );
         var rows = Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>().ToArray();
-        Check( !apply.IsEnabled && rows.Single().Contains( UiText.MoveRefusalAmbiguous, StringComparison.Ordinal ), "An ambiguous destination was not refused: " + string.Join( " | ", rows ) );
+        Check( !apply.IsEnabled && rows.Single().Contains( AutomationText.MoveRefusalAmbiguous, StringComparison.Ordinal ), "An ambiguous destination was not refused: " + string.Join( " | ", rows ) );
 
         Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s1";
         Dispatcher.UIThread.RunJobs();
         Check( !apply.IsEnabled, "Apply stayed offered for fields the dry run did not read" );
-        Pump( dialog.PreviewAsync() );
+        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
         rows = [ .. Find<ListBox>( dialog, "MoveFindings" ).Items.Cast<string>() ];
-        Check( apply.IsEnabled && rows.Single() == UiText.Format( UiText.MoveFindingRow, "book.xhtml", "p#a, p#b", "section#s1", "a, b" ) && Preserved( studio.Session.Project.After!, revision ),
+        Check( apply.IsEnabled && rows.Single() == UiText.Format( AutomationText.MoveFindingRow, "book.xhtml", "p#a, p#b", "section#s1", "a, b" ) && Preserved( studio.Session.Project.After!, revision ),
             "The dry run did not list the moved elements, their ids and the destination, or it changed the book: " + string.Join( " | ", rows ) );
         // Both locations of the move read together: the line it takes the elements from and the line it inserts them at.
         var locations = Find<SelectableTextBlock>( dialog, "MoveLocations" ).Text ?? "";
-        Check( locations.StartsWith( UiText.Format( UiText.AutomationLineRemoved, 1, "" ), StringComparison.Ordinal )
-               && locations.Contains( "\n" + UiText.Format( UiText.AutomationLineAdded, 1, "" ), StringComparison.Ordinal )
+        Check( locations.StartsWith( UiText.Format( AutomationText.AutomationLineRemoved, 1, "" ), StringComparison.Ordinal )
+               && locations.Contains( "\n" + UiText.Format( AutomationText.AutomationLineAdded, 1, "" ), StringComparison.Ordinal )
                && locations.Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal ),
             "The editor did not show the line the move takes from and the line it inserts at: " + locations );
         SaveCapture( dialog, "move-elements.png" );
-        InvokeTextDialogButton( dialog, UiText.Apply, operation );
+        InvokeTextDialogButton( dialog, ControlsText.Apply, operation );
         Settle( studio );
         var status = studio.GlobalStatus.Text;
         Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<section id='s1'><h2 id='t'>Title</h2><p id='a'>Alpha</p><p id='b'>Beta</p></section>", StringComparison.Ordinal )

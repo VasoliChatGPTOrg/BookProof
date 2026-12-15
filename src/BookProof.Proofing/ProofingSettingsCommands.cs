@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Proofing;
 
 /// <summary>The host supplies the editors. The project view owns their availability and the live check state.</summary>

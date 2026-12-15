@@ -1,5 +1,4 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -9,7 +8,7 @@ public sealed partial class StudioWindow
     private Task ManageProofingDictionariesAsync() => RunDictionaryDialogAsync( "manage-dictionaries",
         async ( project, personal, isCurrent, token ) =>
     {
-        var choice = await new ProofingDictionariesDialog( project, personal ).ShowDialog<ProofingDictionariesEdit?>( this );
+        var choice = await DialogViewWindow.ShowAsync<ProofingDictionariesEdit?>( this, new ProofingDictionariesDialog( project, personal ) );
         if ( choice is null || !isCurrent() )
             return;
         if ( !personal.SequenceEqual( choice.Personal ) )
@@ -40,13 +39,13 @@ public sealed partial class StudioWindow
         var dictionary = personal ? await _runtime.PersonalDictionary.RefreshAsync( work.Token ) : State.ProjectDictionary.ToArray();
         if ( !Current() )
             return;
-        var title = personal ? UiText.RibbonPersonalDictionary : UiText.RibbonProjectDictionary;
+        var title = personal ? ProofingText.RibbonPersonalDictionary : ProofingText.RibbonProjectDictionary;
         var dialog = new ProofingTermDialog( title, selected.Text, selected.Language );
-        if ( await dialog.ShowDialog<ProofingTerm?>( this ) is not { } term || !Current() )
+        if ( await DialogViewWindow.ShowAsync<ProofingTerm?>( this, dialog ) is not { } term || !Current() )
             return;
         if ( dictionary.Any( term.SameAs ) )
         {
-            GlobalStatus.Text = UiText.ProofingDictionaryDuplicate;
+            GlobalStatus.Text = ProofingText.ProofingDictionaryDuplicate;
             return;
         }
         ProofingTerm[] updated = [ .. dictionary, term ];
@@ -80,7 +79,7 @@ public sealed partial class StudioWindow
         var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
         if ( !isCurrent() )
             return;
-        var selected = await new ProofingDictionaryImportDialog( import, project, personal ).ShowDialog<ProofingDictionaryScope?>( this );
+        var selected = await DialogViewWindow.ShowAsync<ProofingDictionaryScope?>( this, new ProofingDictionaryImportDialog( import, project, personal ) );
         if ( selected is not { } scope || !isCurrent() )
             return;
         var before = scope == ProofingDictionaryScope.Project ? project : personal;
@@ -105,7 +104,7 @@ public sealed partial class StudioWindow
         async ( project, personal, isCurrent, token ) =>
     {
         var dialog = new ProofingDictionaryExportDialog( project, personal );
-        if ( await dialog.ShowDialog<ProofingDictionaryExportChoice?>( this ) is not { } choice || !isCurrent() )
+        if ( await DialogViewWindow.ShowAsync<ProofingDictionaryExportChoice?>( this, dialog ) is not { } choice || !isCurrent() )
             return;
         var name = "BookProof-" + choice.Language + ProofingDictionaryFile.FileExtension;
         if ( await SaveLivePathAsync( name, FilePatterns.ProofingDictionaryPattern ) is not { } path || !isCurrent() || FileWriteInProgress )

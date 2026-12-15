@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -19,13 +21,13 @@ internal sealed partial class GuiSuite
             () =>
         {
             var ( studio, dialog, command ) = PreviewDashRule();
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
             var kept = studio.State.TextTransformRules;
             Check( kept is not null && studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "Crtice" ] ), "The editor did not keep the rule with the project" );
 
             studio.State.TextTransformRules = null;
             Check( studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "Crtice" ] ), "A project without rules did not start from the person's rules" );
-            var ( reopened, closing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
+            var ( reopened, closing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-text-rules" );
             Check( Find<ListBox>( reopened, "TransformRuleList" ).ItemCount == 1, "The editor of a project without rules did not list the person's rules" );
             reopened.Close();
             Pump( closing );
@@ -55,11 +57,11 @@ internal sealed partial class GuiSuite
                     id + " is not enabled for the open Revision" );
             }
 
-            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+            var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
             var rules = Find<ListBox>( dialog, "TransformRuleList" );
-            var firstName = UiText.Format( UiText.TransformRuleDefaultName, 1 );
+            var firstName = UiText.Format( AutomationText.TransformRuleDefaultName, 1 );
             Check( rules.ItemCount == 1 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleNeedsPattern, firstName )
-                && !Find<Button>( dialog, "TransformApply" ).IsEnabled && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.TransformDryRunRequired,
+                && !Find<Button>( dialog, "TransformApply" ).IsEnabled && Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.TransformDryRunRequired,
                 "Add rule did not open the editor with one new rule that says what it needs" );
 
             EnterTransformRule( dialog, "Crtice", "--", "—" );
@@ -73,7 +75,7 @@ internal sealed partial class GuiSuite
             Find<CheckBox>( dialog, "TransformRuleEnabled" ).IsChecked = false;
             Find<TextBox>( dialog, "TransformRulePattern" ).Text = "(Dj";
             Find<ComboBox>( dialog, "TransformRuleKind" ).SelectedIndex = 1;
-            Check( RuleRows( dialog )[ 1 ] == UiText.Format( UiText.TransformRuleRowOff, "2. Đorđe" )
+            Check( RuleRows( dialog )[ 1 ] == UiText.Format( AutomationText.TransformRuleRowOff, "2. Đorđe" )
                 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.TransformRuleInvalidRegex, "Đorđe", 3 ),
                 "A rule switched off, or its invalid expression, is not shown" );
 
@@ -110,8 +112,8 @@ internal sealed partial class GuiSuite
             var ( first, second ) = TransformChapters( studio );
             var baseline = TransformBaseline( studio );
             Execute( studio, "workspace-print" );
-            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
-            Check( Find<ListBox>( dialog, "TransformRuleList" ).ItemCount == 0 && RuleProblem( dialog ) == UiText.TransformRuleNone, "The editor did not start without rules" );
+            var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-text-rules" );
+            Check( Find<ListBox>( dialog, "TransformRuleList" ).ItemCount == 0 && RuleProblem( dialog ) == AutomationText.TransformRuleNone, "The editor did not start without rules" );
             AddTransformRule( dialog, "Crtice", "--", "—" );
             AddTransformRule( dialog, "Razmaci", @"\s—\s", "\u2009—\u2009", regex: true );
             AddTransformRule( dialog, "Đorđe", "Djordje", "Đorđe" );
@@ -119,25 +121,25 @@ internal sealed partial class GuiSuite
 
             RunTransformDryRun( dialog );
             var changes = Find<ListBox>( dialog, "TransformChanges" );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunSummary, 10, 10, 2, 0 ) && changes.ItemCount == 10
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.TransformDryRunSummary, 10, 10, 2, 0 ) && changes.ItemCount == 10
                 && AcceptedChanges( dialog ).Count == 10
-                && RuleRows( dialog )[ 0 ] == UiText.Format( UiText.TransformRuleRowFound, "1. Crtice", 4, 4 ),
+                && RuleRows( dialog )[ 0 ] == UiText.Format( AutomationText.TransformRuleRowFound, "1. Crtice", 4, 4 ),
                 "The dry run did not list the ten changes of four rules over two documents: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
             Check( PreviewLeftUnchanged( studio, baseline ), "The dry run changed the Revision, a draft or the history" );
-            Check( ChangeRows( dialog )[ 9 ] == UiText.Format( UiText.TransformChangeAccepted, 10, "Navodnici", "book.xhtml", "„Горски вијенац“", "«Горски вијенац»" ),
+            Check( ChangeRows( dialog )[ 9 ] == UiText.Format( AutomationText.TransformChangeAccepted, 10, "Navodnici", "book.xhtml", "„Горски вијенац“", "«Горски вијенац»" ),
                 "A Cyrillic change was not listed with its text before and after" );
 
             // The first dash reads " -- " in the source and the accepted changes write it with thin spaces; the spacing change
             // reads only the dash an earlier change wrote, so it is shown where that dash lies and named with the change it reads.
-            Check( Compares( dialog, " -- ", "\u2009—\u2009", UiText.Format( UiText.TransformCompareChange, 1, "Crtice", "book.xhtml", UiText.TransformChangeStateAccepted ) ),
+            Check( Compares( dialog, " -- ", "\u2009—\u2009", UiText.Format( AutomationText.TransformCompareChange, 1, "Crtice", "book.xhtml", AutomationText.TransformChangeStateAccepted ) ),
                 "The first change was not compared in its source" );
             changes.SelectedIndex = 4;
-            Check( Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.TransformCompareDerived, 5, "Razmaci", "book.xhtml", UiText.TransformChangeStateAccepted, "1" ),
+            Check( Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( AutomationText.TransformCompareDerived, 5, "Razmaci", "book.xhtml", AutomationText.TransformChangeStateAccepted, "1" ),
                 "A change that reads written text was not named with the change it reads" );
 
             changes.SelectedIndex = 0;
             ClickNamed( dialog, "TransformReject" );
-            Check( AcceptedChanges( dialog ).SequenceEqual( [ 2, 3, 4, 6, 7, 8, 9, 10 ] ) && Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( UiText.TransformAcceptedCount, 8, 10 )
+            Check( AcceptedChanges( dialog ).SequenceEqual( [ 2, 3, 4, 6, 7, 8, 9, 10 ] ) && Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( AutomationText.TransformAcceptedCount, 8, 10 )
                 && changes.SelectedIndex == 0 && CompareMarked( dialog, "TransformCompareAfter" ) == "--",
                 "Rejecting a change did not reject the change that reads it, or still showed it written" );
             changes.SelectedIndex = 4;
@@ -169,7 +171,7 @@ internal sealed partial class GuiSuite
             Pump( book.ReplaceDocumentSourceAsync( "second.xhtml", TransformRuleSource( "<p>" + new string( 'x', TransformPipeline.MaximumMatchesPerRule + 1 ) + "</p>" ) ) );
             var studio = OpenRevision( book );
             var ( revision, history ) = ( Snapshot( studio.Session.Project.After! ), studio.Session.HistoryCount );
-            var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+            var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
             var status = Find<TextBlock>( dialog, "TransformStatus" );
             var apply = Find<Button>( dialog, "TransformApply" );
 
@@ -194,11 +196,11 @@ internal sealed partial class GuiSuite
             Find<TextBox>( dialog, "TransformRulePattern" ).Text = "!";
             Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "?";
             RunTransformDryRun( dialog );
-            Check( status.Text == UiText.Format( UiText.TransformDryRunSummary, 2, 2, 1, 0 ) && apply.IsEnabled && buffer.Draft == draft && buffer.Modified,
+            Check( status.Text == UiText.Format( AutomationText.TransformDryRunSummary, 2, 2, 1, 0 ) && apply.IsEnabled && buffer.Draft == draft && buffer.Modified,
                 "A dry run did not read the valid draft, or changed it: " + status.Text );
 
             Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "¿";
-            Check( status.Text == UiText.TransformDryRunStale && !apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 0,
+            Check( status.Text == AutomationText.TransformDryRunStale && !apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 0,
                 "An edited rule left the dry run's changes to apply" );
             Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = "?";
             Check( apply.IsEnabled && Find<ListBox>( dialog, "TransformChanges" ).ItemCount == 2, "Restoring the rule did not restore its dry run" );
@@ -214,7 +216,7 @@ internal sealed partial class GuiSuite
                 "A refused dry run or Cancel changed the book, the draft or the history" );
             return;
 
-            string Refused( string message ) => UiText.Format( UiText.TransformDryRunRefused, message );
+            string Refused( string message ) => UiText.Format( AutomationText.TransformDryRunRefused, message );
         } );
 
         // Issue #454 (stale revision guard, no implicit canonical edit, unchanged original): a document edited while the editor is
@@ -255,11 +257,11 @@ internal sealed partial class GuiSuite
             studio.Session.ChangeVersion );
 
     /// <summary>Opens a review's dialog through its command, with the baseline the review must keep until Apply.</summary>
-    private static ( ReviewBaseline Baseline, TDialog Dialog, Task Command ) OpenReview<TDialog>( StudioWindow studio, string command )
-        where TDialog : Window
+    private static ( ReviewBaseline Baseline, Window Dialog, Task Command ) OpenReview<TDialog>( StudioWindow studio, string command )
+        where TDialog : DialogView
     {
         var baseline = TransformBaseline( studio );
-        var ( dialog, operation ) = OpenTextDialog<TDialog>( studio, command );
+        var ( dialog, operation ) = OpenViewDialog<TDialog>( studio, command );
         return ( baseline, dialog, operation );
     }
 
@@ -287,7 +289,7 @@ internal sealed partial class GuiSuite
         params ( string Before, string After )[] inSecond )
     {
         var ( first, second ) = TransformChapters( studio );
-        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
         var written = studio.Session.Project.After!;
         Check( written.GetDocumentSource( "book.xhtml" ) == Replaced( first, inFirst ) && written.GetDocumentSource( "second.xhtml" ) == Replaced( second, inSecond ),
             "Apply did not write exactly the accepted changes: " + written.GetDocumentSource( "book.xhtml" ) );
@@ -302,7 +304,7 @@ internal sealed partial class GuiSuite
     /// </summary>
     private static void CheckInlineStylesRefusedThenPermitted( StudioWindow studio, Window dialog, Task command, string appliedStatus, Func<bool> kept, string what )
     {
-        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
         Check( kept() && !studio.Session.Project.Profile.AllowInlineStyles && studio.GlobalStatus.Text != appliedStatus && studio.GlobalStatus.Text!.Length > 0,
             $"A profile that forbids inline styles did not refuse the apply whole and keep {what}: " + studio.GlobalStatus.Text );
         studio.Session.ChangeValidationProfile( studio.Session.Project.Profile with
@@ -328,14 +330,13 @@ internal sealed partial class GuiSuite
 
     /// <summary>Whether the review states that its preview was refused with the given reason and offers no Apply.</summary>
     private static bool PreviewRefusedWith( Window dialog, string reason ) =>
-        Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.TransformDryRunRefused, reason ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled;
+        Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.TransformDryRunRefused, reason ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled;
 
     /// <summary>
     /// Checks that the last preview was refused with <paramref name="reason"/>, then corrects one field and checks that the
     /// corrected options preview the given number of changes.
     /// </summary>
-    private static void CheckRefusalCorrected<TSelection>( TransformReviewDialog<TSelection> dialog, string reason, TextBox field, string corrected, int changes )
-        where TSelection : class, ITransformSelection<TSelection>
+    private static void CheckRefusalCorrected( Window dialog, string reason, TextBox field, string corrected, int changes )
     {
         Check( PreviewRefusedWith( dialog, reason ), "Options that cannot run did not refuse the preview: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
         field.Text = corrected;
@@ -355,8 +356,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Makes a chapter's draft invalid, previews, and checks that the preview is refused with the draft's reason and the draft kept as written.</summary>
-    private static SourceBuffer CheckInvalidDraftRefusesPreview<TSelection>( StudioWindow studio, TransformReviewDialog<TSelection> dialog, string path )
-        where TSelection : class, ITransformSelection<TSelection>
+    private static SourceBuffer CheckInvalidDraftRefusesPreview( StudioWindow studio, Window dialog, string path )
     {
         var buffer = studio.Session.Open( BookSide.Revision, path );
         var broken = buffer.Draft + "<broken>";
@@ -385,18 +385,18 @@ internal sealed partial class GuiSuite
     private static void CheckStaleApplyRefused( StudioWindow studio, Window dialog, Task command, ( string Before, string After ) edit, ReviewBaseline baseline )
     {
         var ( buffer, draft ) = EditTransformDraft( studio, edit.Before, edit.After );
-        InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+        InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
         Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
             && Preserved( studio.Session.Project.After!, baseline.Revision ) && Preserved( studio.Session.Project.Before!, baseline.Original ),
             "Apply over a document changed since the preview was not refused unwritten: " + studio.GlobalStatus.Text );
     }
 
     /// <summary>Opens the text rule editor over the transform books in the Print workspace with one dash rule, dry run.</summary>
-    private ( StudioWindow Studio, TransformRulesDialog Dialog, Task Command ) PreviewDashRule()
+    private ( StudioWindow Studio, Window Dialog, Task Command ) PreviewDashRule()
     {
         var studio = OpenTransformBooks();
         Execute( studio, "workspace-print" );
-        var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
+        var ( dialog, command ) = OpenViewDialog<TransformRulesDialog>( studio, "print-text-rules" );
         AddTransformRule( dialog, "Crtice", "--", "—" );
         RunTransformDryRun( dialog );
         return ( studio, dialog, command );
@@ -426,7 +426,7 @@ internal sealed partial class GuiSuite
         return ( buffer, draft );
     }
 
-    private static void AddTransformRule( TransformRulesDialog dialog, string name, string pattern, string replacement, bool regex = false )
+    private static void AddTransformRule( Window dialog, string name, string pattern, string replacement, bool regex = false )
     {
         ClickNamed( dialog, "TransformRuleAdd" );
         EnterTransformRule( dialog, name, pattern, replacement, regex );
@@ -444,7 +444,7 @@ internal sealed partial class GuiSuite
     private static string TransformRuleSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Pravila</title></head><body>" + body + "</body></html>";
 
     /// <summary>Types a rule into the editor's fields for the selected rule, as a person would.</summary>
-    private static void EnterTransformRule( TransformRulesDialog dialog, string name, string pattern, string replacement, bool regex = false )
+    private static void EnterTransformRule( Window dialog, string name, string pattern, string replacement, bool regex = false )
     {
         Find<TextBox>( dialog, "TransformRuleName" ).Text = name;
         Find<ComboBox>( dialog, "TransformRuleKind" ).SelectedIndex = regex ? 1 : 0;
@@ -452,12 +452,14 @@ internal sealed partial class GuiSuite
         Find<TextBox>( dialog, "TransformRuleReplacement" ).Text = replacement;
     }
 
-    private static void RunTransformDryRun<TSelection>( TransformReviewDialog<TSelection> dialog )
-        where TSelection : class, ITransformSelection<TSelection>
+    private static void RunTransformDryRun( Window dialog )
     {
         ClickNamed( dialog, "TransformDryRun" );
-        Pump( () => dialog.PreviewTask );
+        Pump( () => ReviewOf( dialog ).PreviewTask );
     }
+
+    /// <summary>The review a dialog window shows, whatever its dry run selects (#649: the review is a view of Automation).</summary>
+    private static ITransformReview ReviewOf( Window dialog ) => ( ITransformReview ) dialog.Content!;
 
     /// <summary>Shows the Preparation ribbon of the Print workspace, where the rule commands are.</summary>
     private static void ShowPreparationRibbon( StudioWindow studio )
@@ -472,12 +474,12 @@ internal sealed partial class GuiSuite
         && CompareMarked( dialog, "TransformCompareAfter" ) == after && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == note;
 
     /// <summary>Opens the dialog of a Preparation command, such as a rule editor or a review, from the ribbon, where the command is enabled for the open Revision.</summary>
-    private static ( TDialog Dialog, Task Command ) OpenFromPreparationRibbon<TDialog>( StudioWindow studio, string command )
-        where TDialog : Window
+    private static ( Window Dialog, Task Command ) OpenFromPreparationRibbon<TDialog>( StudioWindow studio, string command )
+        where TDialog : DialogView
     {
         ShowPreparationRibbon( studio );
         Check( studio.CommandUnavailable( command ) is null && studio.Commands[ command ].All( control => control.IsEnabled ), command + " is not enabled for the open Revision" );
-        return OpenTextDialog<TDialog>( studio, command );
+        return OpenViewDialog<TDialog>( studio, command );
     }
 
     /// <summary>
@@ -486,7 +488,7 @@ internal sealed partial class GuiSuite
     /// </summary>
     private static void CheckNewElementRule( Window dialog, string name, string selectorField )
     {
-        var unnamed = UiText.Format( UiText.TransformRuleDefaultName, 1 );
+        var unnamed = UiText.Format( AutomationText.TransformRuleDefaultName, 1 );
         Check( RuleRows( dialog ).Length == 1 && RuleProblem( dialog ) == CoreErrorText.Format( CoreErrorText.CssRuleNeedsSelector, unnamed ) && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
             "The editor did not open with one new rule that says what it needs" );
         Find<TextBox>( dialog, "TransformRuleName" ).Text = name;
@@ -512,7 +514,7 @@ internal sealed partial class GuiSuite
     {
         Find<ListBox>( dialog, "TransformChanges" ).SelectedIndex = 1;
         ClickNamed( dialog, "TransformReject" );
-        Check( Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( UiText.TransformAcceptedCount, accepted, total )
+        Check( Find<TextBlock>( dialog, "TransformAcceptedCount" ).Text == UiText.Format( AutomationText.TransformAcceptedCount, accepted, total )
             && CompareMarked( dialog, "TransformCompareAfter" ) == tagAfter, "Rejecting one change did not leave it out of the tag" );
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history, "A dry run or a decision changed the Revision" );
     }
@@ -528,7 +530,7 @@ internal sealed partial class GuiSuite
     /// <summary>The numbers of the changes whose rows say they are accepted.</summary>
     private static List<int> AcceptedChanges( Window dialog ) =>
         [ .. Find<ListBox>( dialog, "TransformChanges" ).Items.OfType<ViewChoice<int>>()
-            .Where( row => row.Caption.StartsWith( UiText.TransformChangeAccepted[ .. UiText.TransformChangeAccepted.IndexOf( '{' ) ], StringComparison.Ordinal ) )
+            .Where( row => row.Caption.StartsWith( AutomationText.TransformChangeAccepted[ .. AutomationText.TransformChangeAccepted.IndexOf( '{' ) ], StringComparison.Ordinal ) )
             .Select( row => row.Value ) ];
 
     /// <summary>The marked stretch of one side of the compare.</summary>

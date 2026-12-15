@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -33,7 +35,7 @@ internal sealed partial class GuiSuite
 
             PreviewFixtureHeuristics( dialog );
             Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 5, 2, 0 ) && ChangeRows( dialog ).Length == 5
-                && ChangeRows( dialog ).Take( 2 ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.Unwrap, "book.xhtml", "</p>" + UiText.TransformLineBreakMarker + "<p>", " " ),
+                && ChangeRows( dialog ).Take( 2 ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.Unwrap, "book.xhtml", "</p>" + AutomationText.TransformLineBreakMarker + "<p>", " " ),
                     HeuristicRow( 2, HeuristicRule.SceneBreaks, "book.xhtml", "<p>* * *</p>", "<p>⁂</p>" ) ] )
                 && ChangeRows( dialog )[ 3 ] == HeuristicRow( 4, HeuristicRule.Headings, "second.xhtml", "<p>CHAPTER 3</p>", "<h1>CHAPTER 3</h1>" ),
                 "The preview did not list each proposal with its rule and confidence: " + string.Join( " | ", ChangeRows( dialog ) ) );
@@ -46,7 +48,7 @@ internal sealed partial class GuiSuite
             var changes = Find<ListBox>( dialog, "TransformChanges" );
             changes.SelectedIndex = 3;
             var note = Find<TextBlock>( dialog, "TransformCompareNote" ).Text ?? "";
-            Check( note.StartsWith( UiText.Format( UiText.PreparationCompareChange, 4, HeuristicKind( HeuristicRule.Headings ), "second.xhtml", UiText.TransformChangeStateAccepted, "" ), StringComparison.Ordinal )
+            Check( note.StartsWith( UiText.Format( UiText.PreparationCompareChange, 4, HeuristicKind( HeuristicRule.Headings ), "second.xhtml", AutomationText.TransformChangeStateAccepted, "" ), StringComparison.Ordinal )
                 && note.Contains( UiText.Format( UiText.HeuristicEvidenceFor, CoreErrorText.HeuristicEvidenceCapitals ), StringComparison.Ordinal )
                 && CompareMarked( dialog, "TransformCompareBefore" ) == "<p>CHAPTER 3</p>" && CompareMarked( dialog, "TransformCompareAfter" ) == "<h1>CHAPTER 3</h1>",
                 "The heading was not compared in its source with its evidence: " + note );
@@ -141,7 +143,7 @@ internal sealed partial class GuiSuite
                 && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
                 "The typed indents were not previewed as the removal of their spaces: " + string.Join( " | ", ChangeRows( dialog ) ) );
 
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
             var revision = studio.Session.Project.After!;
             var chapter = revision.GetDocumentSource( "book.xhtml" );
             var overrides = revision.Resources.Keys.Single( path => path.Contains( "bookproof-overrides", StringComparison.Ordinal ) );
@@ -211,7 +213,7 @@ internal sealed partial class GuiSuite
             inSecond );
 
     /// <summary>Opens the OCR heuristics review with only the given rule switched on and previews it.</summary>
-    private ( OcrHeuristicsDialog Dialog, Task Command ) PreviewHeuristic( StudioWindow studio, HeuristicRule rule )
+    private ( Window Dialog, Task Command ) PreviewHeuristic( StudioWindow studio, HeuristicRule rule )
     {
         var ( _, dialog, command ) = OpenReview<OcrHeuristicsDialog>( studio, "print-heuristics" );
         Find<CheckBox>( dialog, "Heuristic" + rule ).IsChecked = true;
@@ -234,7 +236,7 @@ internal sealed partial class GuiSuite
     /// Switches on the four rules that find the fixture's OCR damage, unwrap, blank paragraphs, scene breaks and headings, with a
     /// scene marker in place of the thematic break, and previews them.
     /// </summary>
-    private static void PreviewFixtureHeuristics( OcrHeuristicsDialog dialog )
+    private static void PreviewFixtureHeuristics( Window dialog )
     {
         foreach ( var rule in new[]
         {
@@ -252,7 +254,7 @@ internal sealed partial class GuiSuite
     private static string HeuristicKind( HeuristicRule rule ) => UiText.Format( UiText.HeuristicChangeKind, HeuristicRuleCaption( rule ), UiText.HeuristicConfidenceHigh );
 
     private static string HeuristicRow( int number, HeuristicRule rule, string path, string before, string after ) =>
-        UiText.Format( UiText.TransformChangeAccepted, number, HeuristicKind( rule ), path, before, after );
+        UiText.Format( AutomationText.TransformChangeAccepted, number, HeuristicKind( rule ), path, before, after );
 
     private static string HeuristicFound( HeuristicRule rule, int proposals ) => UiText.Format( UiText.HeuristicRuleFound, HeuristicRuleCaption( rule ), proposals );
 

@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -21,7 +20,7 @@ public sealed partial class StudioWindow
         if ( !isCurrent() )
             return;
         var dialog = new ProofingLanguagesDialog( languages, disabled, project, personal );
-        if ( await dialog.ShowDialog<string[]?>( this ) is not { } excluded || !isCurrent() ||
+        if ( await DialogViewWindow.ShowAsync<string[]?>( this, dialog ) is not { } excluded || !isCurrent() ||
             disabled.ToHashSet( StringComparer.OrdinalIgnoreCase ).SetEquals( excluded ) )
             return;
         ChangeProofingSettings( () => State.DisabledProofingLanguages = [ .. excluded ] );

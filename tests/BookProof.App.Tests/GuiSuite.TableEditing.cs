@@ -148,7 +148,7 @@ internal sealed partial class GuiSuite
             var input = Find<TextBox>( dialog, "CaptionText" );
             Check( input.Text == initial );
             input.Text = "Updated title";
-            InvokeTextDialogButton( dialog, UiText.Apply, command );
+            InvokeTextDialogButton( dialog, ControlsText.Apply, command );
             var after = XDocument.Parse( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
             var caption = after.Descendants().Single( element => element.Name.LocalName == name );
             Check( caption.Value == "Updated title" && caption == caption.Parent!.Elements().First() );

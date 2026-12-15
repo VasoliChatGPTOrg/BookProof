@@ -48,7 +48,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         var name = BookThemes.DisplayName( design );
         if ( await host.SaveDesignPathAsync( name ) is not { } path )
             return;
-        await host.WriteDesignAsync( design, path, FormattingText.Format( FormattingText.BookDesignExported, name, Path.GetFileName( path ) ) );
+        await host.WriteDesignAsync( design, path, ControlsText.Format( FormattingText.BookDesignExported, name, Path.GetFileName( path ) ) );
     }
 
     /// <summary>
@@ -64,7 +64,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         var import = BookDesignFile.PreviewImport( target.Book, design, palette );
         if ( !await dialogs.ImportDesignAsync( import ) || !_targets.IsCurrent( target ) )
             return;
-        await SaveAsync( target, import.Design, FormattingText.Format( FormattingText.BookDesignImported, import.Design.Name ) );
+        await SaveAsync( target, import.Design, ControlsText.Format( FormattingText.BookDesignImported, import.Design.Name ) );
     }
 
     /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>
@@ -74,7 +74,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         var design = Current();
         if ( await dialogs.RenameDesignAsync( design ) is not { } name || !_targets.IsCurrent( target ) )
             return;
-        await SaveAsync( target, BookThemes.Rename( design, name ), FormattingText.Format( FormattingText.BookDesignRenamed, name.Trim() ) );
+        await SaveAsync( target, BookThemes.Rename( design, name ), ControlsText.Format( FormattingText.BookDesignRenamed, name.Trim() ) );
     }
 
     /// <summary>
@@ -87,7 +87,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         var selected = Current();
         var create = edit != BookDesignEdit.Modify || BookThemes.IsPreset( selected );
         var initial = edit == BookDesignEdit.New ? BookThemes.Capture( target.Book, FormattingText.NewBookTheme )
-            : create ? BookThemes.Duplicate( selected, FormattingText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
+            : create ? BookThemes.Duplicate( selected, ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
         var result = await dialogs.DefineDesignAsync( initial, create );
         if ( result is null || !_targets.IsCurrent( target ) )
             return;
@@ -114,7 +114,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         if ( await dialogs.CustomPaletteAsync( current, taken ) is not { } customPalette || !_targets.IsCurrent( target ) )
             return;
         await host.Session.SaveCustomPaletteAsync( customPalette, BookColorPresets.Names );
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.BookColorsApplied, customPalette.Name ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.BookColorsApplied, customPalette.Name ) );
     }
 
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>
@@ -144,7 +144,7 @@ public sealed class BookDesignWorkflows( IBookDesignHost host, IBookDesignDialog
         if ( palette is null || !_targets.IsCurrent( target ) )
             return;
         await host.Session.ApplyBookPaletteAsync( palette );
-        await _targets.CompleteAsync( target, FormattingText.Format( FormattingText.BookColorsApplied, palette.Name ) );
+        await _targets.CompleteAsync( target, ControlsText.Format( FormattingText.BookColorsApplied, palette.Name ) );
     }
 
     private async Task ChangeAsync( string id, BookThemeOperation operation )

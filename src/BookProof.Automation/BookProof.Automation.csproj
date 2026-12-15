@@ -4,7 +4,13 @@
     <Description>Document-scoped automation plans, file operations and dry runs for BookProof.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Rider loads its project settings directly from this sidecar. -->
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <AdditionalFiles Include="Localization/AutomationText.resx" CatalogNamespace="Vipl.BookProof.Automation.Localization" CatalogAccess="public" />
   </ItemGroup>
 </Project>

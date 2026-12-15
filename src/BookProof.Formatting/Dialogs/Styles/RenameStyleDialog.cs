@@ -32,12 +32,12 @@ public abstract class RenameDialog : DialogView
 public sealed class RenameStyleDialog : RenameDialog
 {
     public RenameStyleDialog( NamedStyle style )
-        : base( FormattingText.Format( FormattingText.RenameNamedStyleAction, BookStyles.DisplayName( style ) ),
+        : base( ControlsText.Format( FormattingText.RenameNamedStyleAction, BookStyles.DisplayName( style ) ),
             BookStyles.DisplayName( style ),
             BookStyles.MaximumNameLength,
             FormattingText.StyleName,
             FormattingText.RenameStyleAction,
-            FormattingText.Format( FormattingText.RenameStyleHelp, style.Selector ),
+            ControlsText.Format( FormattingText.RenameStyleHelp, style.Selector ),
             new( "RenameStyleName", "RenameStyleConfirm" ) )
     {
         Classes.Add( StudioClasses.RenameStyleDialog );
@@ -48,7 +48,7 @@ public sealed class RenameStyleDialog : RenameDialog
 public sealed class RenameBookDesignDialog : RenameDialog
 {
     public RenameBookDesignDialog( BookTheme design )
-        : base( FormattingText.Format( FormattingText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
+        : base( ControlsText.Format( FormattingText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
             FormattingText.BookDesignName, FormattingText.RenameBookDesignAction, FormattingText.RenameBookDesignHelp, new( "RenameBookDesignName", "RenameBookDesignConfirm" ) )
     {
         Classes.Add( StudioClasses.RenameStyleDialog );

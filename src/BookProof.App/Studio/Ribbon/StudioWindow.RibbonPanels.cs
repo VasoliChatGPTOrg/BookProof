@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
         _proofingIssuesPanel.Findings.ContextMenu = CommandMenu( ProofingIssueMenuCommands.Select( id => id is null ? ( ( string, string )? ) null : ( id, PanelCommandTitle( id ) ) ) );
         return [ Row( Text( UiText.ToolSourceContext ), _proofContext ),
             Row( Text( UiText.ToolSelection ), _proofSelection ),
-            Row( Text( UiText.Language ), _proofLanguage ),
+            Row( Text( ControlsText.Language ), _proofLanguage ),
             _proofingIssuesPanel.Content ];
     }
 

@@ -3141,6 +3141,72 @@ headless dialog fixture; they stay in the application suite for now.
 dialogs and that the provider's dialogs ship in the Zotero package; its
 two edition builds are what caught command titles that had left the host.
 
+### Transform, proofing and typography dialogs move (#649)
+
+Thirty dialog files (about 2.3k lines) that the application compiled in
+`Dialogs/Transforms`, `Dialogs/Proofing` and `Dialogs/Typography` are
+dialog views of the modules that own their domain now:
+
+- `BookProof.Automation/Dialogs` (8 files, 1.3k lines): the text, CSS and
+  HTML rule editors over `OrderedRulesDialog`, the dry-run review base
+  `TransformReviewDialog`, the element move dialog and the rules files.
+- `BookProof.Proofing/Dialogs` (17 files, 0.7k lines): the proofing run,
+  its results, the replacement selection, the dictionaries with their
+  import, export and term dialogs, languages, rules, settings and the
+  ignore list; `Dialogs/Autocorrect` (options and lists); and
+  `Dialogs/Findings` (OCR, mixed scripts, repeated text, ligatures in a
+  scope).
+- `BookProof.Formatting/Dialogs/Typography` (4 files, 0.3k lines): the
+  typography dialog with its preview, the proposed text changes and the
+  Unicode character picker.
+- `BookProof.UI/Dialogs/FindingNavigationDialog.cs`: the list of findings
+  that closes with the chosen place. Proofing and the application's
+  accessibility dialog both derive from it, so it belongs to neither.
+
+The four preparation dialogs (`Dialogs/Preparation`: text normalization,
+OCR heuristics, structure detection and their review base) stay in the
+application until the home of the Preparation domain is decided. They
+derive from Automation's review base and are dialog views already.
+
+The application opens every one of these views in its own dialog window
+(`DialogViewWindow.ShowAsync`). `InsertCharacterAsync` receives the choice
+of a character as a task, because the symbol picker is a module view and
+the dash and quote choices are still application dialogs. A test that
+waits for a dry run reads it through `ITransformReview.PreviewTask`,
+which every review has whatever it selects.
+
+Text. 114 entries moved from `UiText` to the new `AutomationText` and 74
+to the new `ProofingText`; both modules implement `ILocalizedModule`.
+Thirteen captions that dialogs of several modules show moved to
+`ControlsText`, and `RibbonSpecialCharacters` to `FormattingText`. The
+host's command catalog names four of its categories from the catalog
+that owns the caption now (*Insert* and *Language* from `ControlsText`,
+*Dictionaries* and *Typography* from `ProofingText`), and
+`scripts/command_matrix.py` reads them there. `ControlsText.Format` is
+the one formatter of catalog templates for module dialogs; the three
+module catalogs no longer carry a copy.
+
+Geometry. Fifteen styles and twelve `TransformRules` metrics moved from
+the application's `StudioLayout.axaml` and `StudioStyles.axaml` (the four
+change marks) to `BookProof.Automation/Themes/AutomationLayout.axaml`,
+which `AutomationModule` gives to the host (`IStyledModule`). Proofing
+has no geometry of its own: its dialogs use the shared presentation,
+notice and finding-list classes. The typography dialog class
+(`studio-typography-dialog`) stays in the application's layout, because
+Formatting's typography dialog and Proofing's autocorrect list both use
+it, and `TypographyDialog.RulesHeight` is read by dialogs of Formatting,
+Proofing, References and the application. Both need a neutral name and a
+shared owner; that rename is not part of this step.
+
+Tests. The GUI checks keep their assertions and open each dialog window
+by the type of the view it shows. The checks of the rule editors, the
+dry-run review and the proofing dialogs still need the whole window
+(commands, the Revision, the ribbon), so they stay in the application
+suite. `tests/ci/test_localization.py` reads every catalog the host
+resolves a named key in for the proofing command titles, and
+`tests/ci/test_module_build.py` expects Automation and Proofing to
+consume the accessor generator and the shared UI package.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

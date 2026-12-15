@@ -116,7 +116,7 @@ internal sealed partial class FormattingSuite
             designs.Host.CandidateDesign = preset.Id;
             designs.Dialogs.Define = ( initial, create ) =>
             {
-                Check( create && initial.Id != preset.Id && initial.Name == FormattingText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ),
+                Check( create && initial.Id != preset.Id && initial.Name == ControlsText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( preset ) ),
                     "A built-in design was not offered as a named copy" );
                 return null;
             };
@@ -128,7 +128,7 @@ internal sealed partial class FormattingSuite
             designs.Dialogs.Rename = _ => " Press style ";
             await designs.Workflows.RenameAsync();
             Check( designs.Find( saved.Id ) is { Name: "Press style" } && designs.Host.CandidateDesign == saved.Id
-                && designs.LastReport == FormattingText.Format( FormattingText.BookDesignRenamed, "Press style" ),
+                && designs.LastReport == ControlsText.Format( FormattingText.BookDesignRenamed, "Press style" ),
                 "The saved design was not renamed: " + designs.LastReport );
             designs.Dialogs.Rename = _ => BookThemes.DisplayName( preset );
             await RefusedAsync( designs.Workflows.RenameAsync, FormattingText.BookThemeNameIsBuiltIn );
@@ -154,7 +154,7 @@ internal sealed partial class FormattingSuite
             designs.Host.SavePath = () => DesignPath;
             await designs.Workflows.ExportAsync();
             Check( designs.Host.WrittenDesign is { Path: DesignPath } written && written.Design.Id == preset.Id && designs.Session.HistoryCount == steps
-                && designs.LastReport == FormattingText.Format( FormattingText.BookDesignExported, BookThemes.DisplayName( preset ), "house.bpdesign" ),
+                && designs.LastReport == ControlsText.Format( FormattingText.BookDesignExported, BookThemes.DisplayName( preset ), "house.bpdesign" ),
                 "The selected design was not exported or the book changed" );
 
             designs.Host.LibraryText = await DesignFileAsync( preset );
@@ -179,7 +179,7 @@ internal sealed partial class FormattingSuite
             await designs.Workflows.ImportAsync();
             Check( offered is not null && designs.Find( offered.Design.Id ) is { } imported && imported.Name == offered.Design.Name && !BookThemes.IsPreset( imported )
                 && designs.Host.CandidateDesign == imported.Id && designs.Session.HistoryCount == steps + 1
-                && designs.LastReport == FormattingText.Format( FormattingText.BookDesignImported, imported.Name ),
+                && designs.LastReport == ControlsText.Format( FormattingText.BookDesignImported, imported.Name ),
                 "The confirmed import was not saved and selected in one step" );
         } );
 
@@ -205,7 +205,7 @@ internal sealed partial class FormattingSuite
             designs.Dialogs.ChoosePalette = options => options[ 1 ].Key;
             await designs.Workflows.ChooseColorsAsync();
             Check( BookPalette.Read( designs.Book ) is { } palette && palette.Name == offered[ 1 ].Name && palette.Colors.SequenceEqual( BookColorPresets.All[ 1 ].Colors )
-                && designs.Session.HistoryCount == steps + 1 && designs.LastReport == FormattingText.Format( FormattingText.BookColorsApplied, offered[ 1 ].Name ),
+                && designs.Session.HistoryCount == steps + 1 && designs.LastReport == ControlsText.Format( FormattingText.BookColorsApplied, offered[ 1 ].Name ),
                 "The chosen palette was not applied in one step" );
 
             await designs.Workflows.UseDesignColorsAsync();
@@ -231,7 +231,7 @@ internal sealed partial class FormattingSuite
             designs.Dialogs.CustomPalette = ( _, _ ) => house;
             await designs.Workflows.SaveCustomColorsAsync();
             Check( BookPalette.Read( designs.Book ) is { Name: "House" } && designs.Session.HistoryCount == steps + 1
-                && designs.LastReport == FormattingText.Format( FormattingText.BookColorsApplied, "House" ),
+                && designs.LastReport == ControlsText.Format( FormattingText.BookColorsApplied, "House" ),
                 "The custom palette was not saved and applied in one step" );
 
             await designs.Workflows.UseDesignColorsAsync();

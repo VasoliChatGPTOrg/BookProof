@@ -17,7 +17,7 @@ public abstract class StyleCatalogDialog : DialogView
         CheckBox[] boxes = [ .. styles.Select( style => Forms.Register( namePrefix + style.Id,
             new CheckBox
         {
-            Content = FormattingText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
+            Content = ControlsText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
             IsChecked = initiallyChecked( style ),
             Tag = style.Id
         } ) ) ];

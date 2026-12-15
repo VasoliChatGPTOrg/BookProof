@@ -1,5 +1,5 @@
 using System.Text;
-using Vipl.BookProof.App.Dialogs.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -15,14 +15,14 @@ internal sealed partial class GuiSuite
         studio.State.ProjectDictionary.Add( ProofingTerm.Create( "sr-Latn", "knjiga" ) );
         File.WriteAllText( path, """{"version":1,"language":"sr-Latn","terms":["new",42]}""", encoding );
         Execute( studio, "import-dictionary" );
-        Check( studio.State.ProjectDictionary.Count == 1 && !studio.OwnedWindows.OfType<ProofingDictionaryImportDialog>().Any() );
+        Check( studio.State.ProjectDictionary.Count == 1 && !ViewWindows<ProofingDictionaryImportDialog>( studio ).Any() );
         File.WriteAllText( path, valid, encoding );
         foreach ( var answer in new[] { ControlsText.Cancel, ControlsText.RibbonImport } )
         {
-            var ( dialog, importing ) = OpenTextDialog<ProofingDictionaryImportDialog>( studio, "import-dictionary" );
+            var ( dialog, importing ) = OpenViewDialog<ProofingDictionaryImportDialog>( studio, "import-dictionary" );
             var preview = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();
-            Check( preview.Contains( UiText.Format( UiText.ProofingDictionaryImportSummary, "sr-Latn", "UTF-16", 3 ) ) );
-            Check( preview.Contains( UiText.Format( UiText.ProofingDictionaryImportDuplicates, 1, 1, 1 ) ) );
+            Check( preview.Contains( UiText.Format( ProofingText.ProofingDictionaryImportSummary, "sr-Latn", "UTF-16", 3 ) ) );
+            Check( preview.Contains( UiText.Format( ProofingText.ProofingDictionaryImportDuplicates, 1, 1, 1 ) ) );
             InvokeTextDialogButton( dialog, answer, importing );
             Check( studio.State.ProjectDictionary.Count == ( answer == ControlsText.Cancel ? 1 : 2 ) );
         }
@@ -35,8 +35,8 @@ internal sealed partial class GuiSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml' lang='sr-Latn'><head><title>Words</title></head><body><p>Poverljivo</p></body></html>";
         var studio = OpenRevisionSource( source );
         PickProofingTerm( studio, "Poverljivo" );
-        var ( personal, add ) = OpenTextDialog<ProofingTermDialog>( studio, "add-personal-word" );
-        InvokeTextDialogButton( personal, UiText.Apply, add );
+        var ( personal, add ) = OpenViewDialog<ProofingTermDialog>( studio, "add-personal-word" );
+        InvokeTextDialogButton( personal, ControlsText.Apply, add );
         studio.State.ProjectDictionary.AddRange( [ ProofingTerm.Create( "sr-Latn", "čita" ), ProofingTerm.Create( "sr-Cyrl", "књига" ) ] );
         var path = Path.Combine( TempDirectory, "export.bookproofdict" );
         File.WriteAllText( path, "previous contents" );
@@ -53,9 +53,9 @@ internal sealed partial class GuiSuite
 
         void Choose()
         {
-            var ( dialog, command ) = OpenTextDialog<ProofingDictionaryExportDialog>( studio, "export-dictionary" );
+            var ( dialog, command ) = OpenViewDialog<ProofingDictionaryExportDialog>( studio, "export-dictionary" );
             Find<ComboBox>( dialog, "DictionaryExportLanguage" ).SelectedItem = "sr-Latn";
-            InvokeTextDialogButton( dialog, UiText.RibbonExport, command );
+            InvokeTextDialogButton( dialog, ControlsText.RibbonExport, command );
         }
     }
 }

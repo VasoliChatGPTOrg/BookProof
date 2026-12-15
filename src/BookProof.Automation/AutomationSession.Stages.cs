@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Automation;
 
 /// <summary>The changed stage and selection in the resulting plan. After removal the selection may be empty.</summary>

@@ -1,4 +1,3 @@
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -15,7 +14,7 @@ public sealed partial class StudioWindow
         int? end = range is { } selection ? Math.Max( selection.Anchor, selection.Active ) : null;
         var rule = new ProofingIgnoreRule( issue.OcrArtifact, text, issue.Language, request.Kind,
             request.Kind == ProofingScopeKind.Book ? null : issue.Path, start, end, issue.Kind );
-        var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? UiText.NotSpecified, request.Label );
+        var message = UiText.Format( UiText.ProofingIgnoreAllConfirmation, text, issue.Language ?? ControlsText.NotSpecified, request.Label );
         var dialog = new ConfirmationDialog( "StudioIgnoreMatchingProofingIssues", StudioClasses.ConfirmChangesDialog, UiText.RibbonIgnoreAll,
             message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )

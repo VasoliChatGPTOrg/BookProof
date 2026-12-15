@@ -23,16 +23,16 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
     internal TextNormalizationDialog( TextNormalizationRequest request )
         : base( request.Preview )
     {
-        _kind = ChoiceField( "NormalizationKind",
+        _kind = Forms.ChoiceField( "NormalizationKind",
             [ .. Enum.GetValues<TextNormalizationKind>().Select( kind => new DialogOption<TextNormalizationKind>( kind, KindCaption( kind ) ) ) ],
             request.Options.Kind,
             UiText.NormalizationKind );
-        _unspecified = Register( "NormalizationUnspecified", new CheckBox
+        _unspecified = Forms.Register( "NormalizationUnspecified", new CheckBox
         {
             Content = UiText.NormalizationUnspecified,
             IsChecked = request.Options.IncludeUnspecifiedLanguage
         }, UiText.NormalizationUnspecified );
-        Register( "NormalizationKindHelp", _kindHelp );
+        Forms.Register( "NormalizationKindHelp", _kindHelp );
         _kind.SelectionChanged += ( _, _ ) => KindChanged();
         _unspecified.IsCheckedChanged += ( _, _ ) => OptionsChanged();
         Compose( UiText.PrintCommandNormalizeText, UiText.NormalizationHelp, Labeled( UiText.NormalizationKind, _kind ), _kindHelp, _unspecified );

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -30,14 +32,14 @@ internal sealed partial class GuiSuite
             EnterRuleField( dialog, "CssRuleOperations", "text-align: right; text-indent: 0", "", "A complete rule was named as one that cannot run" );
 
             RunTransformDryRun( dialog );
-            Check( DryRunLists( dialog, 6, UiText.Format( UiText.TransformDryRunNote, UiText.Format( UiText.CssRulesDryRunSummary, 6, 3, 2, 0 ), UiText.CssRulesInlineStylesRefused ) )
-                && ChangeRows( dialog )[ 0 ] == UiText.Format( UiText.CssChangeAccepted, 1, "Pasusi", "book.xhtml", "p#a", "text-align", UiText.CssValueNone, "right" ),
+            Check( DryRunLists( dialog, 6, UiText.Format( AutomationText.TransformDryRunNote, UiText.Format( AutomationText.CssRulesDryRunSummary, 6, 3, 2, 0 ), AutomationText.CssRulesInlineStylesRefused ) )
+                && ChangeRows( dialog )[ 0 ] == UiText.Format( AutomationText.CssChangeAccepted, 1, "Pasusi", "book.xhtml", "p#a", "text-align", AutomationText.CssValueNone, "right" ),
                 "The dry run did not list every style change: " + string.Join( " | ", ChangeRows( dialog ) ) );
             Check( Compares( dialog,
                 "",
                 " style=\"text-align: right; text-indent: 0\"",
-                UiText.Format( UiText.CssCompareChange, 1, "Pasusi", "book.xhtml", UiText.TransformChangeStateAccepted, "text-align",
-                    UiText.CssValueNone, UiText.Format( UiText.CssEffectiveValue, "right", UiText.CssSourceStyleAttribute ) ) ),
+                UiText.Format( AutomationText.CssCompareChange, 1, "Pasusi", "book.xhtml", AutomationText.TransformChangeStateAccepted, "text-align",
+                    AutomationText.CssValueNone, UiText.Format( AutomationText.CssEffectiveValue, "right", AutomationText.CssSourceStyleAttribute ) ) ),
                 "The first change was not compared in its tag with the cascade: " + Find<TextBlock>( dialog, "TransformCompareNote" ).Text );
             RejectSecondChange( studio, dialog, 5, 6, " style=\"text-align: right\"", revision, history );
 
@@ -48,15 +50,15 @@ internal sealed partial class GuiSuite
                 () => Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && studio.CssTransformRules.Rules.Length == 1,
                 "the rules" );
             var steps = studio.Session.HistoryCount;
-            ( dialog, command ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
+            ( dialog, command ) = OpenViewDialog<CssRulesDialog>( studio, "print-css-rules" );
             Check( RuleRows( dialog ).SequenceEqual( [ "1. Pasusi" ] ) && Find<TextBox>( dialog, "CssRuleOperations" ).Text == "text-align: right; text-indent: 0",
                 "The editor did not start from the kept rules" );
             RunTransformDryRun( dialog );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.CssRulesDryRunSummary, 6, 3, 2, 0 ),
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.CssRulesDryRunSummary, 6, 3, 2, 0 ),
                 "A profile that permits inline styles still warns that Apply will be refused" );
             Find<ListBox>( dialog, "TransformChanges" ).SelectedIndex = 1;
             ClickNamed( dialog, "TransformReject" );
-            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
             var written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             Check( written == first.Replace( "<p id='a'>", "<p id='a' style=\"text-align: right\">", StringComparison.Ordinal ).Replace( "<p>Djordje", "<p style=\"text-align: right; text-indent: 0\">Djordje", StringComparison.Ordinal ),
                 "Apply did not write exactly the accepted style changes: " + written );
@@ -65,7 +67,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first, "One Undo did not restore the document" );
 
-            ( dialog, command ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
+            ( dialog, command ) = OpenViewDialog<CssRulesDialog>( studio, "print-css-rules" );
             Find<TextBox>( dialog, "CssRuleSelector" ).Text = "h1";
             InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
             Check( studio.CssTransformRules.Rules.Single().Selector == "p" && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first, "Cancel kept an edited rule or changed the book" );

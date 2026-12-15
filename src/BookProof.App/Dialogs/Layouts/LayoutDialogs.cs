@@ -94,7 +94,7 @@ internal sealed class ManageLayoutsDialog : StudioDialog
         ShowLayouts( null );
         Update();
 
-        var done = PrimaryButton( UiText.Apply, () => _layouts );
+        var done = PrimaryButton( ControlsText.Apply, () => _layouts );
         Register( "ManagedLayoutsApply", done );
         Content = ScrollingForm( [ DialogTitle( Title ), note ],
             done,

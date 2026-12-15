@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
         } )
         {
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", marker, 2 );
-            foreach ( var label in new[] { ControlsText.Cancel, UiText.Apply } )
+            foreach ( var label in new[] { ControlsText.Cancel, ControlsText.Apply } )
             {
                 var ( dialog, command ) = OpenTextDialog<ImageAlignmentDialog>( studio, "image-align" );
                 InvokeTextDialogButton( dialog, label, command );

@@ -59,8 +59,9 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash, () => new TextChoiceDialog( FormattingText.RibbonDash,
-        [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], UiText.Insert ) );
+    private Task InsertDashAsync() => InsertCharacterAsync( TypographyCommands.Dash,
+        () => new TextChoiceDialog( FormattingText.RibbonDash,
+            [ new( "–", FormattingText.EnDashChoice ), new( "—", FormattingText.EmDashChoice ) ], ControlsText.Insert ).ShowDialog<string?>( this ) );
 
     private static ViewChoice<string> DashChoice( string character, string name ) =>
         new( character, UiText.Format( FormattingText.CharacterChoice, character == SourceDashes.SoftHyphen ? FormattingText.InvisibleCharacter : character, name, SourceDashes.CodePoint( character ) ) );
@@ -78,7 +79,7 @@ public sealed partial class StudioWindow
                 DashChoice( SourceDashes.Minus, FormattingText.DashMinus ),
                 DashChoice( SourceDashes.SoftHyphen, FormattingText.DashSoftHyphen )
         ],
-            UiText.Insert ) );
+            ControlsText.Insert ).ShowDialog<string?>( this ) );
 
     /// <summary>The author picks a pair by its exact characters; the locale in a label describes common use, not a rule.</summary>
     private static ViewChoice<string>[] QuotationChoices()
@@ -92,7 +93,7 @@ public sealed partial class StudioWindow
     private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( TypographyCommands.Quotes,
         async ( context, work ) =>
     {
-        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), UiText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
+        if ( await new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), ControlsText.Insert ).ShowDialog<string?>( this ) is not { } chosen )
             return;
         if ( !Current() )
         {
@@ -110,10 +111,12 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private Task InsertCharacterAsync( string command, Func<StudioDialog> createDialog ) => RunContentDialogAsync( command,
+    private Task<string?> ChooseSymbolAsync() => DialogViewWindow.ShowAsync<string?>( this, new UnicodeInsertionDialog() );
+
+    private Task InsertCharacterAsync( string command, Func<Task<string?>> chooseCharacter ) => RunContentDialogAsync( command,
         async ( context, work ) =>
     {
-        if ( await createDialog().ShowDialog<string?>( this ) is not { } character )
+        if ( await chooseCharacter() is not { } character )
             return;
         if ( !Current() )
         {
@@ -152,7 +155,7 @@ public sealed partial class StudioWindow
             var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
             if ( !Current() )
                 return;
-            var result = await new TextTransformDialog( title, choices, selectOccurrences ).ShowDialog<SourceCleanupPreview?>( this );
+            var result = await DialogViewWindow.ShowAsync<SourceCleanupPreview?>( this, new TextTransformDialog( title, choices, selectOccurrences ) );
             if ( result is null )
                 return;
             if ( !Current() )
@@ -170,7 +173,7 @@ public sealed partial class StudioWindow
 
     private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
         input.Range.Anchor != input.Range.Active
-            ? ( input.Range.Anchor, input.Range.Active, FormattingText.OptimizationSelection )
+            ? ( input.Range.Anchor, input.Range.Active, ControlsText.OptimizationSelection )
             : ( 0, input.Source.Text.Length, FormattingText.OptimizationCurrentHtml );
 
     private Task PreviewNormalizationAsync() => PreviewTextTransformAsync( "cleanup-unicode",
@@ -193,7 +196,7 @@ public sealed partial class StudioWindow
     private Task PreviewLigaturesAsync() => PreviewTextTransformAsync( "expand-ligatures",
         UiText.RibbonLigatures,
         ( input, ct ) => [ new( SourceTextTransform.Preview( input.Source.Text, input.Range.Anchor, input.Range.Active, TextTransform.ExpandLigatures, ct: ct ),
-            FormattingText.OptimizationSelection ) ],
+            ControlsText.OptimizationSelection ) ],
         selectOccurrences: true );
 
     private Task PreviewWhitespaceAsync() => PreviewTextTransformAsync( "cleanup-whitespace",
@@ -213,7 +216,7 @@ public sealed partial class StudioWindow
         } );
 
     private Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
-        Func<ImmutableArray<T>, string, StudioDialog> createDialog ) => RunContentDialogAsync( command,
+        Func<ImmutableArray<T>, string, DialogView> createDialog ) => RunContentDialogAsync( command,
             async ( context, work ) =>
     {
         var input = context.Selection;
@@ -221,7 +224,7 @@ public sealed partial class StudioWindow
         var findings = await Task.Run( () => inspect( input.Source.Text, start, end, work.Token ), work.Token );
         if ( !Current() )
             return;
-        if ( await createDialog( findings, scope ).ShowDialog<SourceTextRange?>( this ) is { } target && Current() )
+        if ( await DialogViewWindow.ShowAsync<SourceTextRange?>( this, createDialog( findings, scope ) ) is { } target && Current() )
         {
             await OpenExplorerLocationAsync( new DocumentLocation( input.Source.Buffer.Side, input.Source.Buffer.Path )
             {
@@ -297,7 +300,8 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "expand-ligatures", PreviewLigaturesAsync, InlineFormattingUnavailable );
         _commandRouter.Register( "cleanup-unicode", PreviewNormalizationAsync, ContentEditingUnavailable );
         TypographyCommands typography = new( ContentEditingUnavailable, HasInlineSelection );
-        typography.Register( _commandRouter, new( PreviewCaseAsync, () => InsertCharacterAsync( TypographyCommands.Symbol, () => new UnicodeInsertionDialog() ),
-            InsertDashAsync, InsertDashVariantAsync, WrapInQuotationMarksAsync, EditTypographyAsync, InsertAuthorCharacterAsync ) );
+        typography.Register( _commandRouter,
+            new( PreviewCaseAsync, () => InsertCharacterAsync( TypographyCommands.Symbol, ChooseSymbolAsync ),
+                InsertDashAsync, InsertDashVariantAsync, WrapInQuotationMarksAsync, EditTypographyAsync, InsertAuthorCharacterAsync ) );
     }
 }

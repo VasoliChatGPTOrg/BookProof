@@ -74,7 +74,7 @@ public sealed class StyleInventoryDialog : DialogView
         ShowClass();
     }
 
-    private static string Row( StyleClassEntry entry ) => FormattingText.Format( FormattingText.StyleInventoryRow, Origin( entry.Origin ), entry.ClassName, entry.Uses, entry.Documents.Length );
+    private static string Row( StyleClassEntry entry ) => ControlsText.Format( FormattingText.StyleInventoryRow, Origin( entry.Origin ), entry.ClassName, entry.Uses, entry.Documents.Length );
 
     private static string Origin( StyleClassOrigin origin ) => origin switch
     {
@@ -87,17 +87,17 @@ public sealed class StyleInventoryDialog : DialogView
     private static string Rule( StyleClassRule rule )
     {
         var place = rule.Condition is { } condition
-            ? FormattingText.Format( FormattingText.StyleInventoryRuleConditional, rule.Selector, rule.Resource, rule.Line, condition )
-            : FormattingText.Format( FormattingText.StyleInventoryRule, rule.Selector, rule.Resource, rule.Line );
+            ? ControlsText.Format( FormattingText.StyleInventoryRuleConditional, rule.Selector, rule.Resource, rule.Line, condition )
+            : ControlsText.Format( FormattingText.StyleInventoryRule, rule.Selector, rule.Resource, rule.Line );
         return place + "\n" + string.Join( " ", rule.Declarations.Select( declaration => declaration.Property + ": " + declaration.Value + ( declaration.Important ? " !important;" : ";" ) ) );
     }
 
     private static string Property( CssPropertyInspection property )
     {
-        var value = FormattingText.Format( FormattingText.CssPropertyComputed, property.Property, property.Computed );
-        var source = property.InheritedFrom is { } ancestor ? FormattingText.Format( FormattingText.CssPropertyInherited, property.Specified, ancestor ) : FormattingText.Format( FormattingText.CssPropertySpecified, property.Specified );
+        var value = ControlsText.Format( FormattingText.CssPropertyComputed, property.Property, property.Computed );
+        var source = property.InheritedFrom is { } ancestor ? ControlsText.Format( FormattingText.CssPropertyInherited, property.Specified, ancestor ) : ControlsText.Format( FormattingText.CssPropertySpecified, property.Specified );
         var winner = property.Declarations.FirstOrDefault( declaration => declaration.Applied );
-        return winner is null ? value + " · " + source : FormattingText.Format( FormattingText.StyleInventoryProperty, value, source, winner.Selector, winner.Origin, winner.Line );
+        return winner is null ? value + " · " + source : ControlsText.Format( FormattingText.StyleInventoryProperty, value, source, winner.Selector, winner.Origin, winner.Line );
     }
 
     /// <summary>Shows the chosen class: its rules, and its effect at its first use or why there is none.</summary>
@@ -113,7 +113,7 @@ public sealed class StyleInventoryDialog : DialogView
         _note.Text = entry switch
         {
             null => FormattingText.StyleInventoryEmpty,
-            _ when _shownEffect is { Use: var use } => FormattingText.Format( FormattingText.StyleInventoryEffectAt, FormattingText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) )
+            _ when _shownEffect is { Use: var use } => ControlsText.Format( FormattingText.StyleInventoryEffectAt, ControlsText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) )
                 + ( entry.Rules.IsEmpty ? " " + FormattingText.StyleInventoryNoRules : "" ),
             { Rules.IsEmpty: true } => FormattingText.StyleInventoryNoRules,
             _ => FormattingText.StyleInventoryNoUse

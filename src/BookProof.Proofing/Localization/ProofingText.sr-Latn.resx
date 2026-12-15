@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AutocorrectEnabled" xml:space="preserve">
+    <value>Uključi automatske zamene pri kucanju</value>
+  </data>
+  <data name="AutocorrectIncludePunctuation" xml:space="preserve">
+    <value>Ispravi i pre ukucanih znakova interpunkcije</value>
+  </data>
+  <data name="AutocorrectListHelp" xml:space="preserve">
+    <value>Unesite po jedno pravilo u svakom redu. Jezik, izvornu reč i zamenu razdvojte tabulatorom.</value>
+  </data>
+  <data name="AutocorrectOptionsHelp" xml:space="preserve">
+    <value>Ova podešavanja važe za ovaj projekat i njegovu listu zamena.</value>
+  </data>
+  <data name="AutocorrectPreserveCase" xml:space="preserve">
+    <value>Sačuvaj velika i mala slova pri zameni</value>
+  </data>
+  <data name="BuiltInOcrProvider" xml:space="preserve">
+    <value>Ugrađena OCR dijagnostika</value>
+  </data>
+  <data name="GrammarProofingUnavailable" xml:space="preserve">
+    <value>Gramatička provera je nedostupna za {0}.</value>
+  </data>
+  <data name="MixedScriptSuggestionsHelp" xml:space="preserve">
+    <value>Proverite kontekst svakog predloga pre izmene nepoznatih imena ili izraza.</value>
+  </data>
+  <data name="NoMixedScriptsFound" xml:space="preserve">
+    <value>Nema reči sa mešovitim pismima.</value>
+  </data>
+  <data name="NoOcrFindings" xml:space="preserve">
+    <value>U ovom opsegu nema mogućih OCR grešaka.</value>
+  </data>
+  <data name="NoProofingIgnoreRules" xml:space="preserve">
+    <value>Nema sačuvanih ili privremenih zanemarivanja.</value>
+  </data>
+  <data name="OcrEvidenceAt" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="OcrFindingsAreCandidates" xml:space="preserve">
+    <value>Proverite ove moguće OCR greške u izvornom kontekstu.</value>
+  </data>
+  <data name="OcrProofingProviderUnavailable" xml:space="preserve">
+    <value>Uključite mehanizam za OCR u podešavanjima lekture da biste pokrenuli OCR proveru.</value>
+  </data>
+  <data name="PossibleOcrLineWrap" xml:space="preserve">
+    <value>Mogući OCR prelom reda</value>
+  </data>
+  <data name="PossibleOcrLookalike" xml:space="preserve">
+    <value>Mogući sličan znak iz drugog pisma</value>
+  </data>
+  <data name="PossibleOcrRepetition" xml:space="preserve">
+    <value>Moguće ponavljanje teksta</value>
+  </data>
+  <data name="ProofingChecksInRun" xml:space="preserve">
+    <value>Provere uključene u pokretanje lekture</value>
+  </data>
+  <data name="ProofingDefaultScope" xml:space="preserve">
+    <value>Podrazumevani opseg provere</value>
+  </data>
+  <data name="ProofingDictionaryDuplicate" xml:space="preserve">
+    <value>Ovaj rečnik već sadrži taj termin za označeni jezik.</value>
+  </data>
+  <data name="ProofingDictionaryExportCount" xml:space="preserve">
+    <value>Broj unosa za izvoz: {0}.</value>
+  </data>
+  <data name="ProofingDictionaryExportEmpty" xml:space="preserve">
+    <value>Ovaj rečnik nema unose za izvoz.</value>
+  </data>
+  <data name="ProofingDictionaryImportDuplicates" xml:space="preserve">
+    <value>Duplikati u datoteci: {0}. Postojeći unosi: {1}. Novi unosi: {2}.</value>
+  </data>
+  <data name="ProofingDictionaryImportSummary" xml:space="preserve">
+    <value>Jezik {0} · {1} · broj unosa {2}</value>
+  </data>
+  <data name="ProofingDictionaryNew" xml:space="preserve">
+    <value>Novi unos</value>
+  </data>
+  <data name="ProofingDictionaryRemove" xml:space="preserve">
+    <value>Ukloni unos</value>
+  </data>
+  <data name="ProofingDictionaryScope" xml:space="preserve">
+    <value>Opseg rečnika</value>
+  </data>
+  <data name="ProofingDictionaryTerm" xml:space="preserve">
+    <value>Termin</value>
+  </data>
+  <data name="ProofingDictionaryUpdate" xml:space="preserve">
+    <value>Sačuvaj unos</value>
+  </data>
+  <data name="ProofingIgnoreListHelp" xml:space="preserve">
+    <value>Označite zanemarivanje da biste pronašli ili uklonili njegov izvor.</value>
+  </data>
+  <data name="ProofingLanguageDictionaryCounts" xml:space="preserve">
+    <value>{0} · Unosi u projektu: {1} · Lični unosi: {2}</value>
+  </data>
+  <data name="ProofingLanguagesHelp" xml:space="preserve">
+    <value>Izaberite oznake jezika koje će biti uključene u automatsku proveru ovog projekta.</value>
+  </data>
+  <data name="ProofingLigatureRule" xml:space="preserve">
+    <value>Tipografske ligature</value>
+  </data>
+  <data name="ProofingOcrProvider" xml:space="preserve">
+    <value>Mehanizam za OCR proveru</value>
+  </data>
+  <data name="ProofingProviderAvailability" xml:space="preserve">
+    <value>Pravopis i gramatika se preskaču kada odgovarajući mehanizmi nisu dostupni.</value>
+  </data>
+  <data name="ProofingProviderDictionariesReadOnly" xml:space="preserve">
+    <value>Rečnici mehanizama za proveru dostupni su samo za čitanje.</value>
+  </data>
+  <data name="ProofingProviderDisabled" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="ProofingReplaceConfirmation" xml:space="preserve">
+    <value>{0} · {1}
+{2} → {3}</value>
+  </data>
+  <data name="ProofingRulesAllLanguages" xml:space="preserve">
+    <value>Svi jezici</value>
+  </data>
+  <data name="ProofingRulesHelp" xml:space="preserve">
+    <value>Izaberite dijagnostička pravila za sve jezike ili za određeni jezik u ovom projektu.</value>
+  </data>
+  <data name="ProofingRunCount" xml:space="preserve">
+    <value>Broj mogućih grešaka: {0}.</value>
+  </data>
+  <data name="ProofingRunning" xml:space="preserve">
+    <value>Provera izabranog opsega</value>
+  </data>
+  <data name="ProofingSettingsProjectScope" xml:space="preserve">
+    <value>Ova podešavanja se čuvaju uz projekat.</value>
+  </data>
+  <data name="RemoveAllProofingIgnores" xml:space="preserve">
+    <value>Ukloni sva zanemarivanja</value>
+  </data>
+  <data name="RemoveProofingIgnore" xml:space="preserve">
+    <value>Ukloni izabrano zanemarivanje</value>
+  </data>
+  <data name="RepeatedTextCount" xml:space="preserve">
+    <value>Mogući ponovljeni odlomci ({0})</value>
+  </data>
+  <data name="RepeatedTextDismiss" xml:space="preserve">
+    <value>Odbaci nalaz</value>
+  </data>
+  <data name="RepeatedTextFinding" xml:space="preserve">
+    <value>{0} · Prva pozicija {1} · Ponovljena pozicija {2}</value>
+  </data>
+  <data name="RepeatedTextGoToFirst" xml:space="preserve">
+    <value>Idi na prvo pojavljivanje</value>
+  </data>
+  <data name="RepeatedTextGoToRepeat" xml:space="preserve">
+    <value>Idi na ponovljeni odlomak</value>
+  </data>
+  <data name="RepeatedTextNone" xml:space="preserve">
+    <value>Nema preostalih nalaza duplikata</value>
+  </data>
+  <data name="RibbonAutocorrectOptions" xml:space="preserve">
+    <value>Opcije automatskih ispravki</value>
+  </data>
+  <data name="RibbonAutocorrectReplacementLists" xml:space="preserve">
+    <value>Liste automatskih ispravki</value>
+  </data>
+  <data name="RibbonCheck" xml:space="preserve">
+    <value>Proveri</value>
+  </data>
+  <data name="RibbonCleanUpLigaturesInScope" xml:space="preserve">
+    <value>Razreši ligature u opsegu</value>
+  </data>
+  <data name="RibbonGrammar" xml:space="preserve">
+    <value>Gramatika</value>
+  </data>
+  <data name="RibbonManageDictionaries" xml:space="preserve">
+    <value>Upravljaj rečnicima</value>
+  </data>
+  <data name="RibbonManageIgnoreList" xml:space="preserve">
+    <value>Upravljaj zanemarenim stavkama</value>
+  </data>
+  <data name="RibbonManageLanguages" xml:space="preserve">
+    <value>Upravljaj jezicima</value>
+  </data>
+  <data name="RibbonMixedAlphabets" xml:space="preserve">
+    <value>Mešovita pisma</value>
+  </data>
+  <data name="RibbonOcrChecks" xml:space="preserve">
+    <value>OCR provere</value>
+  </data>
+  <data name="RibbonOcrErrors" xml:space="preserve">
+    <value>OCR greške</value>
+  </data>
+  <data name="RibbonPersonalDictionary" xml:space="preserve">
+    <value>Lični rečnik</value>
+  </data>
+  <data name="RibbonProjectDictionary" xml:space="preserve">
+    <value>Rečnik projekta</value>
+  </data>
+  <data name="RibbonProofingOptions" xml:space="preserve">
+    <value>Opcije provere</value>
+  </data>
+  <data name="RibbonProofingRules" xml:space="preserve">
+    <value>Pravila provere</value>
+  </data>
+  <data name="RibbonRepeatedText" xml:space="preserve">
+    <value>Ponovljeni tekst</value>
+  </data>
+  <data name="RibbonReplaceAllMatchingFindings" xml:space="preserve">
+    <value>Zameni sve odgovarajuće nalaze</value>
+  </data>
+  <data name="RibbonSpelling" xml:space="preserve">
+    <value>Pravopis</value>
+  </data>
+  <data name="ScriptFinding" xml:space="preserve">
+    <value>{0} · Pisma {1} · Predlog {2} · Pozicija u izvoru {3}</value>
+  </data>
+  <data name="ScriptNoSuggestion" xml:space="preserve">
+    <value>Nema pouzdane zamene</value>
+  </data>
+  <data name="SpellingProofingUnavailable" xml:space="preserve">
+    <value>Rečnik za pravopis nije dostupan za {0}. Stavite .bookproofdict datoteku za taj jezik u {1}.</value>
+  </data>
+  <data name="RibbonDictionaries" xml:space="preserve">
+    <value>Rečnici</value>
+  </data>
+  <data name="TypographyGroup" xml:space="preserve">
+    <value>Tipografija</value>
+  </data>
+</root>

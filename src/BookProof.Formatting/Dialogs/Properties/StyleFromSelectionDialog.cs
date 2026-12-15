@@ -9,7 +9,7 @@ public sealed record StyleFromSelectionChoice( string Name, ImmutableDictionary<
 /// </summary>
 public sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) : CssPropertyDialog(
     FormattingText.RibbonCreateStyleFromSelection,
-    FormattingText.Format( FormattingText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
+    ControlsText.Format( FormattingText.StyleFromSelectionHelp, seed.Selector, BookStyles.DisplayName( seed.Template ) ),
     FormattingText.CreateStyleAction,
     [ .. seed.Properties.Select( property => new ParagraphFormatField( property.Property, Label( property ), property.Mixed ? null : property.Values[ 0 ], property.Mixed ) ) ],
     Row( Text( FormattingText.StyleName ), name ) )
@@ -29,8 +29,8 @@ public sealed class StyleFromSelectionDialog( StyleSeed seed, TextBox name ) : C
 
     private static string Label( StyleSeedProperty property ) => property switch
     {
-        { Mixed: true } => FormattingText.Format( FormattingText.MixedStylePropertyValues, property.Property, string.Join( ", ", property.Values ) ),
-        { Overrides: true } => FormattingText.Format( FormattingText.StyleSeedOverrides, property.Property, property.Inherited ),
+        { Mixed: true } => ControlsText.Format( FormattingText.MixedStylePropertyValues, property.Property, string.Join( ", ", property.Values ) ),
+        { Overrides: true } => ControlsText.Format( FormattingText.StyleSeedOverrides, property.Property, property.Inherited ),
         _ => property.Property
     };
 }

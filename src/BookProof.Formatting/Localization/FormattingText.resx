@@ -1255,9 +1255,6 @@ A named style keeps your book consistent.</value>
   <data name="OptimizationCurrentHtml" xml:space="preserve">
     <value>Current XHTML</value>
   </data>
-  <data name="OptimizationSelection" xml:space="preserve">
-    <value>Selection</value>
-  </data>
   <data name="RibbonEditTheme" xml:space="preserve">
     <value>Edit theme</value>
   </data>
@@ -1269,5 +1266,8 @@ A named style keeps your book consistent.</value>
   </data>
   <data name="Stylesheet" xml:space="preserve">
     <value>Stylesheet</value>
+  </data>
+  <data name="RibbonSpecialCharacters" xml:space="preserve">
+    <value>Special characters…</value>
   </data>
 </root>

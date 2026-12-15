@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -11,21 +10,21 @@ internal sealed partial class GuiSuite
         const string second = chapter + "<p>Then ﬀ and ﬀ.</p></body></html>";
         var studio = OpenTwoChapterRevision( first, second );
         SelectFirst();
-        var ( stale, pending ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
+        var ( stale, pending ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
         var buffer = studio.Session.Open( BookSide.Revision, "second.xhtml" );
         const string draft = second + "<!-- edited after the preview -->";
         studio.Session.UpdateDraft( buffer, draft );
-        InvokeTextDialogButton( stale, UiText.Apply, pending );
+        InvokeTextDialogButton( stale, ControlsText.Apply, pending );
         Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
         CheckTwoChapterSources( studio, first, second );
         studio.Session.UpdateDraft( buffer, second );
 
         SelectFirst();
-        var ( confirmed, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
+        var ( confirmed, applying ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-all-proof" );
         var list = Find<ListBox>( confirmed, "ProofingReplacementChoices" );
         Check( list.SelectedItems?.Count == 3 );
         list.SelectedItems!.Remove( list.Items[ 2 ] );
-        InvokeTextDialogButton( confirmed, UiText.Apply, applying );
+        InvokeTextDialogButton( confirmed, ControlsText.Apply, applying );
         CheckTwoChapterSources( studio, first.Replace( "ﬀ", "ff", StringComparison.Ordinal ), second.Replace( "Then ﬀ", "Then ff", StringComparison.Ordinal ) );
         Check( ReadProofingCandidates( studio, "issue-navigation" ).Single().Path == "second.xhtml" );
         Execute( studio, "undo" );
@@ -48,11 +47,11 @@ internal sealed partial class GuiSuite
         Check( ReadProofingCandidates( studio ).Length == 2 );
         Execute( studio, "panel-issues" );
         var history = studio.Session.HistoryCount;
-        var ( pending, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
+        var ( pending, applying ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
         Check( Find<ListBox>( pending, "ProofingReplacementChoices" ).ItemCount == 2 );
         Find<TextBox>( studio, "StudioProofingIssueSearch" ).Text = "second.xhtml";
         Check( Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 1 );
-        InvokeTextDialogButton( pending, UiText.Apply, applying );
+        InvokeTextDialogButton( pending, ControlsText.Apply, applying );
         Check( studio.Session.HistoryCount == history && studio.GlobalStatus.Text == UiText.ProofingQueueRequiresCheck );
         CheckTwoChapterSources( studio, first, second );
         studio.CloseTestSession();
@@ -72,11 +71,11 @@ internal sealed partial class GuiSuite
         Check( Find<ListBox>( studio, "StudioProofingIssues" ).ItemCount == 2 && studio.CommandUnavailable( "replace-listed-proof" ) is null,
             "The filtered findings could not be accepted together" );
 
-        var ( dialog, applying ) = OpenTextDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
+        var ( dialog, applying ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
         var list = Find<ListBox>( dialog, "ProofingReplacementChoices" );
         Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list is { ItemCount: 2, SelectedItems.Count: 2 },
             "The dialog did not list exactly the filtered suggestions" );
-        InvokeTextDialogButton( dialog, UiText.Apply, applying );
+        InvokeTextDialogButton( dialog, ControlsText.Apply, applying );
         CheckTwoChapterSources( studio, first, second.Replace( "ﬀ", "ff", StringComparison.Ordinal ) );
         Execute( studio, "undo" );
         CheckTwoChapterSources( studio, first, second );

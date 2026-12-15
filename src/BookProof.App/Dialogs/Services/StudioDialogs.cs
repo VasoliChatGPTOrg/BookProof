@@ -27,53 +27,29 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<PasteMode?> PasteAsync( Window owner, SanitizedClipboard content ) => new PasteDialog( content ).ShowDialog<PasteMode?>( owner );
 
-    public async Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request )
-    {
-        using var dialog = new TypographyDialog( request );
-        return await dialog.ShowDialog<TypographyPreview?>( owner );
-    }
+    public Task<TypographyPreview?> TypographyAsync( Window owner, TypographyDialogRequest request ) =>
+        DialogViewWindow.ShowAsync<TypographyPreview?>( owner, new TypographyDialog( request ) );
 
-    public async Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request )
-    {
-        using var dialog = new TransformRulesDialog( request );
-        return await dialog.ShowDialog<TransformRulesChoice?>( owner );
-    }
+    public Task<TransformRulesChoice?> TransformRulesAsync( Window owner, TransformRulesRequest request ) =>
+        DialogViewWindow.ShowAsync<TransformRulesChoice?>( owner, new TransformRulesDialog( request ) );
 
-    public async Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request )
-    {
-        using var dialog = new CssRulesDialog( request );
-        return await dialog.ShowDialog<CssRulesChoice?>( owner );
-    }
+    public Task<CssRulesChoice?> CssRulesAsync( Window owner, CssRulesRequest request ) =>
+        DialogViewWindow.ShowAsync<CssRulesChoice?>( owner, new CssRulesDialog( request ) );
 
-    public async Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request )
-    {
-        using var dialog = new HtmlRulesDialog( request );
-        return await dialog.ShowDialog<HtmlRulesChoice?>( owner );
-    }
+    public Task<HtmlRulesChoice?> HtmlRulesAsync( Window owner, HtmlRulesRequest request ) =>
+        DialogViewWindow.ShowAsync<HtmlRulesChoice?>( owner, new HtmlRulesDialog( request ) );
 
-    public async Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request )
-    {
-        var dialog = new MoveElementsDialog( request );
-        return await dialog.ShowDialog<HtmlMovePreview?>( owner );
-    }
+    public Task<HtmlMovePreview?> MoveElementsAsync( Window owner, MoveElementsRequest request ) =>
+        DialogViewWindow.ShowAsync<HtmlMovePreview?>( owner, new MoveElementsDialog( request ) );
 
-    public async Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request )
-    {
-        using var dialog = new TextNormalizationDialog( request );
-        return await dialog.ShowDialog<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner );
-    }
+    public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request ) =>
+        DialogViewWindow.ShowAsync<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner, new TextNormalizationDialog( request ) );
 
-    public async Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request )
-    {
-        using var dialog = new OcrHeuristicsDialog( request );
-        return await dialog.ShowDialog<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner );
-    }
+    public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request ) =>
+        DialogViewWindow.ShowAsync<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner, new OcrHeuristicsDialog( request ) );
 
-    public async Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request )
-    {
-        using var dialog = new StructureDetectionDialog( request );
-        return await dialog.ShowDialog<StructureReviewOptions?>( owner );
-    }
+    public Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request ) =>
+        DialogViewWindow.ShowAsync<StructureReviewOptions?>( owner, new StructureDetectionDialog( request ) );
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 
@@ -107,7 +83,7 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         => new AnnotationNoteDialog( excerpt, note, color ).ShowDialog<AnnotationNoteChoice?>( owner );
 
     public Task<AccessibilityAuditFinding?> AccessibilityFindingsAsync( Window owner, FindingsSnapshot audit )
-        => new AccessibilityFindingsDialog( audit ).ShowDialog<AccessibilityAuditFinding?>( owner );
+        => DialogViewWindow.ShowAsync<AccessibilityAuditFinding?>( owner, new AccessibilityFindingsDialog( audit ) );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets ) => new CrossReferenceDialog( targets ).ShowDialog<string?>( owner );
 

@@ -34,8 +34,12 @@ TESTS = (ROOT / 'tests',)
 GENERATED = {'obj', 'bin'}
 PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 # #649 and #677: a module that owns a category's caption names it from its own catalog in the host's command catalog.
-CATEGORY_CATALOGS = {'Styles': 'FormattingText'}
-DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), UiText\.(\w+)')
+# #649 with the owner direction of 2026-12-15 under #644: the dialogs of several modules read the Insert and Language
+# captions too, so the catalog of the shared controls owns them, and Proofing owns the captions its dialogs share
+# with two of the host's categories. The host's command catalog names each category from the catalog that owns it.
+CATEGORY_CATALOGS = {'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
+                     'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText'}
+DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText)\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')

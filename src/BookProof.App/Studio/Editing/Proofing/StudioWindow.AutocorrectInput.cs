@@ -2,7 +2,6 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using Vipl.BookProof.App.Dialogs.Proofing;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -14,7 +13,7 @@ public sealed partial class StudioWindow
     {
         var before = State.Autocorrect;
         var dialog = new AutocorrectOptionsDialog( before );
-        if ( await dialog.ShowDialog<AutocorrectOptions?>( this ) is { } choice && isCurrent() && choice != before )
+        if ( await DialogViewWindow.ShowAsync<AutocorrectOptions?>( this, dialog ) is { } choice && isCurrent() && choice != before )
         {
             ChangeProofingSettings( () => State.Autocorrect = choice );
         }

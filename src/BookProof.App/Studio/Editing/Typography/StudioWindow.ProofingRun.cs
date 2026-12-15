@@ -1,5 +1,3 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -50,7 +48,7 @@ public sealed partial class StudioWindow
 
         // Progress posts each count back to the UI thread that creates it, so the worker never touches the dialog.
         IProgress<int> reporter = new Progress<int>( progress.Report );
-        var showing = progress.ShowDialog( this );
+        var showing = DialogViewWindow.ShowAsync<object?>( this, progress );
         var scan = request.Scan;
         try
         {

@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
     private string? _sourceScope;
 
     private static ViewChoice<string>[] SourceScopes => [ new( CurrentSourceScope, FormattingText.OptimizationCurrentHtml ),
-        new( WholeBookSourceScope, UiText.RibbonWholeBook ), new( SelectionSourceScope, FormattingText.OptimizationSelection ) ];
+        new( WholeBookSourceScope, UiText.RibbonWholeBook ), new( SelectionSourceScope, ControlsText.OptimizationSelection ) ];
 
     private async Task SelectSourceScopeAsync()
     {
@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
         var options = SourceScopes;
         var current = _sourceScope ?? CurrentSourceScope;
         var dialog = new TextChoiceDialog( UiText.RibbonSourceOperationScope,
-            [ options.Single( option => option.Value == current ), .. options.Where( option => option.Value != current ) ], UiText.Apply );
+            [ options.Single( option => option.Value == current ), .. options.Where( option => option.Value != current ) ], ControlsText.Apply );
         if ( await dialog.ShowDialog<string?>( this ) is { } choice && !CommandRefused( "source-scope" ) )
         {
             SetSourceScope( choice );

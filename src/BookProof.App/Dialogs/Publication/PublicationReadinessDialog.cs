@@ -43,7 +43,7 @@ internal static class PublicationReadinessText
         PublicationCheckKind.Format => UiText.PublicationCheckRevision,
         PublicationCheckKind.Drafts => UiText.PublicationCheckDrafts,
         PublicationCheckKind.Title => UiText.PublicationCheckTitle,
-        PublicationCheckKind.Language => UiText.Language,
+        PublicationCheckKind.Language => ControlsText.Language,
         PublicationCheckKind.Identifier => UiText.PublicationCheckIdentifier,
         PublicationCheckKind.Creator => UiText.PublicationCheckCreator,
         PublicationCheckKind.Cover => UiText.PublicationCheckCover,

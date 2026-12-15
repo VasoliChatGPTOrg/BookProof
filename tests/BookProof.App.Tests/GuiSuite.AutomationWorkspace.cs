@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Automation.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -205,7 +206,7 @@ internal sealed partial class GuiSuite
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
-        string[] names = [ UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, UiText.AutomationKindText, 2 ) ];
+        string[] names = [ UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The stage editors did not keep two stages, or they changed the book" );
@@ -217,7 +218,7 @@ internal sealed partial class GuiSuite
         Check( Rows( results ).SequenceEqual( [ UiText.Format( UiText.AutomationResultRan, 1, names[ 0 ], 1, 1 ), UiText.Format( UiText.AutomationResultRan, 2, names[ 1 ], 1, 1 ) ] )
             && Rows( Find<ListBox>( studio, "StudioAutomationFiles" ) ).SequenceEqual( [ "book.xhtml" ] )
             && Find<SelectableTextBlock>( studio, "StudioAutomationComparison" ).Text
-            == UiText.Format( UiText.AutomationLineRemoved, 2, "<p>Alpha one</p>" ) + "\n" + UiText.Format( UiText.AutomationLineAdded, 2, "<p>Delta one</p>" )
+            == UiText.Format( AutomationText.AutomationLineRemoved, 2, "<p>Alpha one</p>" ) + "\n" + UiText.Format( AutomationText.AutomationLineAdded, 2, "<p>Delta one</p>" )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The dry run did not report both stages and the exact changed lines, or it changed the book: " + string.Join( " | ", Rows( results ) ) );
         SaveCapture( studio, "automation-panel.png" );
@@ -237,7 +238,7 @@ internal sealed partial class GuiSuite
         ClickNamed( studio, "StudioAutomationUp" );
         ClickNamed( studio, "StudioAutomationToggle" );
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.Enabled ) ).SequenceEqual( [ ( names[ 1 ], false ), ( names[ 0 ], true ) ] )
-            && Rows( stages )[ 0 ] == UiText.Format( UiText.AutomationStageRowOff, 1, names[ 1 ], UiText.AutomationKindText, 1 )
+            && Rows( stages )[ 0 ] == UiText.Format( UiText.AutomationStageRowOff, 1, names[ 1 ], AutomationText.AutomationKindText, 1 )
             && studio.CommandUnavailable( "automation-apply" ) == UiText.AutomationDryRunFirst,
             "Moving or turning off a stage did not change the plan or left Apply offered: " + string.Join( " | ", Rows( stages ) ) );
 
@@ -283,12 +284,12 @@ internal sealed partial class GuiSuite
         Execute( studio, "workspace-automation", "panel-automation" );
         Settle( studio );
         ClickNamed( studio, "StudioAutomationAddMove" );
-        WaitForUi( () => studio.OwnedWindows.OfType<MoveElementsDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<MoveElementsDialog>().Single();
+        WaitForUi( () => ViewWindows<MoveElementsDialog>( studio ).Any() );
+        var dialog = ViewWindows<MoveElementsDialog>( studio ).Single();
         Find<TextBox>( dialog, "MoveSource" ).Text = "aside p";
         Find<TextBox>( dialog, "MoveDestination" ).Text = "section#s";
-        Pump( dialog.PreviewAsync() );
-        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.AutomationStageKeepRules ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
+        Pump( ViewOf<MoveElementsDialog>( dialog ).PreviewAsync() );
+        dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, AutomationText.AutomationStageKeepRules ) ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         WaitForUi( () => studio.AutomationPlan.Stages.Length == 1 );
         Check( studio.AutomationPlan.Stages.Single() is { Kind: AutomationStageKind.Move, MoveRule: { Source: "aside p", Destination: "section#s" } }
                && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
@@ -331,7 +332,7 @@ internal sealed partial class GuiSuite
             Check( studio.AutomationPlan.Stages is [ { Name: "Other stage" } ] );
 
             keep.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => !studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
+            WaitForUi( () => !ViewWindows<TransformRulesDialog>( studio ).Any() );
             Settle( studio );
             Check( studio.State.AutomationPlan == saved && studio.Session.ChangeVersion == version && !studio.Session.Dirty,
                 "A delayed stage editor wrote into the replacement plan" );
@@ -356,12 +357,12 @@ internal sealed partial class GuiSuite
     private static Button PrepareAutomationTextStage( StudioWindow studio, string pattern, string replacement )
     {
         ClickNamed( studio, "StudioAutomationAddText" );
-        WaitForUi( () => studio.OwnedWindows.OfType<TransformRulesDialog>().Any() );
-        var dialog = studio.OwnedWindows.OfType<TransformRulesDialog>().Single();
+        WaitForUi( () => ViewWindows<TransformRulesDialog>( studio ).Any() );
+        var dialog = ViewWindows<TransformRulesDialog>( studio ).Single();
         EnterTransformRule( dialog, pattern, pattern, replacement );
         RunTransformDryRun( dialog );
         var keep = Find<Button>( dialog, "TransformApply" );
-        Check( Equals( keep.Content, UiText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
+        Check( Equals( keep.Content, AutomationText.AutomationStageKeepRules ) && keep.IsEnabled, "The stage editor does not offer to keep its rules after a dry run" );
         return keep;
     }
 

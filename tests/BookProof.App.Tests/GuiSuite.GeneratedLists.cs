@@ -11,7 +11,7 @@ internal sealed partial class GuiSuite
     {
         var ( dialog, operation ) = OpenTextDialog<GeneratedListDialog>( studio, command );
         var lines = dialog.GetVisualDescendants().OfType<ListBox>().Single().Items.OfType<string>().ToArray();
-        InvokeTextDialogButton( dialog, insert ? UiText.Insert : ControlsText.Cancel, operation );
+        InvokeTextDialogButton( dialog, insert ? ControlsText.Insert : ControlsText.Cancel, operation );
         return lines;
     }
 

@@ -41,7 +41,7 @@ public class CssPropertyDialog : DialogView
             var enabled = Forms.Register( "ParagraphUse_" + key, new CheckBox
             {
                 Content = field.Label
-            }, FormattingText.Format( FormattingText.ApplyParagraphProperty, field.Label ) );
+            }, ControlsText.Format( FormattingText.ApplyParagraphProperty, field.Label ) );
             var value = Forms.Register( "ParagraphValue_" + key, new TextBox
             {
                 Text = field.Mixed ? "" : field.Value ?? "",
@@ -108,5 +108,5 @@ public class CssPropertyDialog : DialogView
 }
 
 public sealed class ParagraphFormattingDialog( ParagraphFormatRequest request ) : CssPropertyDialog(
-    FormattingText.DirectParagraphFormatting, FormattingText.Format( FormattingText.DirectParagraphFormattingHelp, request.Paragraphs ),
+    FormattingText.DirectParagraphFormatting, ControlsText.Format( FormattingText.DirectParagraphFormattingHelp, request.Paragraphs ),
     FormattingText.ApplyToSelectedParagraphs, request.Fields );

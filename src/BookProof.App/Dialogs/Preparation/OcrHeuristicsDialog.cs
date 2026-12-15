@@ -31,7 +31,7 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
         _start = request.Options;
         foreach ( var rule in Enum.GetValues<HeuristicRule>() )
         {
-            var box = Register( "Heuristic" + rule, new CheckBox
+            var box = Forms.Register( "Heuristic" + rule, new CheckBox
             {
                 Content = RuleCaption( rule ),
                 IsChecked = _start.Enables( rule )
@@ -40,7 +40,7 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
             _rules.Add( rule, box );
         }
 
-        _unwrapFactor = Register( "HeuristicUnwrapFactor", new NumericUpDown
+        _unwrapFactor = Forms.Register( "HeuristicUnwrapFactor", new NumericUpDown
         {
             Minimum = 0,
             Maximum = 1,
@@ -48,8 +48,8 @@ internal sealed class OcrHeuristicsDialog : PreparationReviewDialog<OcrHeuristic
             FormatString = "0.00",
             Value = ( decimal ) _start.UnwrapFactor
         }, UiText.PrintSettingUnwrapFactor );
-        _sceneReplacement = TextField( "HeuristicSceneReplacement", _start.SceneReplacement, UiText.PrintSettingSceneReplacement );
-        Register( "HeuristicFindings", _findings );
+        _sceneReplacement = Forms.TextField( "HeuristicSceneReplacement", _start.SceneReplacement, UiText.PrintSettingSceneReplacement );
+        Forms.Register( "HeuristicFindings", _findings );
         _unwrapFactor.ValueChanged += ( _, _ ) => OptionsChanged();
         _sceneReplacement.TextChanged += ( _, _ ) => OptionsChanged();
         Compose( UiText.PrintCommandHeuristics,

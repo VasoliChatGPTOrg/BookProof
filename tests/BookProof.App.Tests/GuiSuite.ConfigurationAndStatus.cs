@@ -250,15 +250,19 @@ internal sealed partial class GuiSuite
             }
         } );
 
+        // Provenance: the originating issue is unresolved; 8f214cf4 is the earliest commit found for these assertions.
+        // The interface text is Serbian under a Serbian culture and neutral English under one without a catalog, and
+        // every template of the application's catalog parses as a composite format. #649 with the owner direction of
+        // 2026-12-15 under #644: the Current HTML caption is read from the catalog of the shared controls, which owns
+        // it now; the translated and the fallback text it must show are unchanged.
         Test( "UI resources translate Serbian, fall back to neutral English and keep every format template valid",
             () =>
         {
             var previous = CultureInfo.CurrentUICulture;
             try
             {
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
-                Check( UiText.NoDocumentSelected == "Nijedan dokument nije izabran" && UiText.CurrentHtml == "Trenutni HTML" );
-                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == "PDF · scan.pdf · Samo za čitanje · PDF strana 7 od 286 · Originalne boje skena" );
+                CheckInterfaceText( "sr-Latn-RS", "Nijedan dokument nije izabran", "Trenutni HTML",
+                    "PDF · scan.pdf · Samo za čitanje · PDF strana 7 od 286 · Originalne boje skena" );
                 foreach ( var culture in new[] { CultureInfo.CurrentUICulture, CultureInfo.GetCultureInfo( "de-DE" ) } )
                 {
                     var resources = UiText.Resources.GetResourceSet( culture, true, true )!;
@@ -271,13 +275,20 @@ internal sealed partial class GuiSuite
                     }
                 }
 
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "de-DE" );
-                Check( UiText.NoDocumentSelected == "No document selected" && UiText.CurrentHtml == "Current HTML" );
-                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == "PDF · scan.pdf · Read-only · PDF page 7 of 286 · Original scan colors" );
+                CheckInterfaceText( "de-DE", "No document selected", "Current HTML", "PDF · scan.pdf · Read-only · PDF page 7 of 286 · Original scan colors" );
             }
             finally
             {
                 CultureInfo.CurrentUICulture = previous;
+            }
+
+            return;
+
+            void CheckInterfaceText( string culture, string noDocument, string currentHtml, string pdfStatus )
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
+                Check( UiText.NoDocumentSelected == noDocument && ControlsText.CurrentHtml == currentHtml );
+                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == pdfStatus );
             }
         } );
 

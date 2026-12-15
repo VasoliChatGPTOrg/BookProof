@@ -36,6 +36,17 @@ title from the host: the titles of the reference and Zotero commands stay in `Ui
 commands in the editions without the packages as well. `ControlsText` holds the captions several features share, such
 as `TwoPartDetail` and `RibbonImport`.
 
+Automation owns `AutomationText` (src/BookProof.Automation/Localization, 114 entries): the text of the transform
+rule editors, the dry-run review and the element move dialog. Proofing owns `ProofingText`
+(src/BookProof.Proofing/Localization, 74 entries): the text of its run, results, dictionary, language, rule and
+finding dialogs, and the captions those dialogs share with its commands and with two categories of the host's
+command catalog (*Dictionaries*, *Typography*). Both came from `UiText` with the dialogs
+([#649](https://github.com/VasoliChatGPTOrg/BookProof/issues/649)), and both modules give the host their catalog
+through `ILocalizedModule`. Thirteen captions that dialogs of several modules show moved to `ControlsText`
+(*Apply*, *Insert*, *Language*, *Export*, *Current HTML* and the rows of a proposed change among them).
+`ControlsText.Format` fills a template in the current culture for every module; a module catalog has no formatter of
+its own.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

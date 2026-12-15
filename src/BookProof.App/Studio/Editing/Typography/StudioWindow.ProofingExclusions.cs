@@ -1,4 +1,3 @@
-using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -12,7 +11,7 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var dialog = new TextChoiceDialog( UiText.RibbonExcludeSelectionFromProofing,
-            [ new( ExcludeProofing, UiText.ProofingExcludeRange ), new( RestoreProofing, UiText.ProofingRestoreRange ) ], UiText.Apply );
+            [ new( ExcludeProofing, UiText.ProofingExcludeRange ), new( RestoreProofing, UiText.ProofingRestoreRange ) ], ControlsText.Apply );
         if ( await dialog.ShowDialog<string?>( this ) is not { } choice )
             return;
         if ( !work.IsCurrent || !CurrentContentDialog( context ) )

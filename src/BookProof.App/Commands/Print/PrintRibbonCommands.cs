@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 namespace Vipl.BookProof.App.Commands;
 
 /// <summary>
@@ -103,10 +105,10 @@ internal static class PrintRibbonCommands
         new( "print-page-break-rules", UiText.PrintCommandPageBreakRules, "page-break", UiText.PrintLabelPageBreakRules ),
         new( "print-first-image", UiText.PrintCommandFirstImage, "image" ),
         new( "print-fake-margins", UiText.PrintCommandFakeMargins, "outdent" ),
-        new( "print-text-rules", UiText.PrintCommandTextRules, "search", UiText.PrintLabelTextRules ),
-        new( "print-css-rules", UiText.PrintCommandCssRules, "stylesheet-rule", UiText.PrintLabelCssRules ),
-        new( "print-html-rules", UiText.PrintCommandHtmlRules, "code", UiText.PrintLabelHtmlRules ),
-        new( "print-move-elements", UiText.MoveElements, "indent", UiText.MoveElementsLabel ),
+        new( "print-text-rules", AutomationText.PrintCommandTextRules, "search", UiText.PrintLabelTextRules ),
+        new( "print-css-rules", AutomationText.PrintCommandCssRules, "stylesheet-rule", UiText.PrintLabelCssRules ),
+        new( "print-html-rules", AutomationText.PrintCommandHtmlRules, "code", UiText.PrintLabelHtmlRules ),
+        new( "print-move-elements", AutomationText.MoveElements, "indent", UiText.MoveElementsLabel ),
         new( "print-add-rule", UiText.PrintCommandAddRule, "plus", UiText.PrintLabelAddRule ),
         new( "print-all-rules", UiText.PrintCommandAllRules, "list" ),
         new( "print-compare-changes", UiText.PrintCommandCompareChanges, "compare", UiText.PrintLabelCompareChanges ),

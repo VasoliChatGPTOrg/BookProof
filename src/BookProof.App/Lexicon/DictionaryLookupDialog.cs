@@ -23,7 +23,7 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         Title = DictionaryUiText.DictionaryLookupCommandTitle;
         Classes.Add( StudioClasses.DictionaryLookupDialog );
         _word = TextField( "DictionaryLookupWord", request.Word, DictionaryUiText.DictionaryLookupWord );
-        _language = TextField( "DictionaryLookupLanguage", request.Language ?? "", UiText.Language );
+        _language = TextField( "DictionaryLookupLanguage", request.Language ?? "", ControlsText.Language );
         var find = ActionButton( "DictionaryLookupFind", DictionaryUiText.DictionaryLookupFind, LookUp );
         find.IsDefault = true;
         var query = new Grid

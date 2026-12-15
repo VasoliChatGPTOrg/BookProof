@@ -157,7 +157,7 @@ public sealed class DesignDefinitionDialog : DialogView
         {
             ( ( Control ) field.Parent! ).IsVisible = role.Fields.Any( entry => entry.Property == property );
             field.Text = own.GetValueOrDefault( property ) ?? "";
-            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? FormattingText.Format( FormattingText.DesignInheritedValue, inherited ) : FormattingText.Inherit;
+            field.PlaceholderText = role.StyleId != BookStyles.BodyId && body.GetValueOrDefault( property ) is { } inherited ? ControlsText.Format( FormattingText.DesignInheritedValue, inherited ) : FormattingText.Inherit;
         }
 
         _showing = false;

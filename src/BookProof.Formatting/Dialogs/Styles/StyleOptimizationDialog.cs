@@ -16,7 +16,7 @@ public sealed class StyleOptimizationOptionsDialog : DialogView
         [
             .. selectionAvailable ? new[]
             {
-                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, FormattingText.OptimizationSelection )
+                new DialogOption<StyleOptimizationScope>( StyleOptimizationScope.Selection, ControlsText.OptimizationSelection )
             } : [],
             .. currentAvailable ? new[]
             {
@@ -89,7 +89,7 @@ public sealed class StyleOptimizationPreviewDialog : DialogView
                 () => refactor ? new StyleOptimizationChoice( ( _suggestions.SelectedItem as StyleRefactorSuggestion )?.Style.Id, _name.Text?.Trim() ) : new() ),
             FormattingText.ApplyOptimization );
         var summary = preview.Summary;
-        var counts = FormattingText.Format( FormattingText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
+        var counts = ControlsText.Format( FormattingText.OptimizationSummary, summary.Properties, summary.RemovedSpans, summary.MergedSpans,
             summary.Rules, summary.Consolidated, summary.Skipped );
         var notices = string.Join( "\n", preview.Notices.Select( notice => notice.Path.Length == 0 ? notice.Message : notice.Path + ": " + notice.Message ) );
         Content = Forms.ScrollingForm( [ DialogTitle( Title ), WrappedText( counts ),

@@ -327,8 +327,12 @@
       "id": "BookProof.Module.Automation",
       "version": "1.0.0",
       "project": "src/BookProof.Automation/BookProof.Automation.csproj",
-      "assets": ["lib/net11.0/BookProof.Automation.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Automation.dll",
+        "lib/net11.0/sr-Latn/BookProof.Automation.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Automation.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -357,8 +361,12 @@
       "id": "BookProof.Module.Proofing",
       "version": "1.0.0",
       "project": "src/BookProof.Proofing/BookProof.Proofing.csproj",
-      "assets": ["lib/net11.0/BookProof.Proofing.dll"],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
+      "assets": [
+        "lib/net11.0/BookProof.Proofing.dll",
+        "lib/net11.0/sr-Latn/BookProof.Proofing.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Proofing.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

@@ -13,4 +13,10 @@ public static partial class ControlsText
 
     private static string Get( [ CallerMemberName ] string key = "" ) =>
         Resources.GetString( key, CultureInfo.CurrentUICulture ) ?? throw new MissingManifestResourceException( key );
+
+    /// <summary>
+    /// Fills a catalog template with names and counts in the current culture. The dialogs of every module format their
+    /// own templates here, so the rule has one owner.
+    /// </summary>
+    public static string Format( string template, params object?[] arguments ) => string.Format( CultureInfo.CurrentCulture, template, arguments );
 }

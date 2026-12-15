@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
@@ -270,7 +271,7 @@ internal sealed partial class GuiSuite
         // on Proofing and View while keeping the dictionaries and panels in their original order.
         Test( "Review accepts one ordered contribution on Proofing and View",
             () => CheckOrderedGroups( "workspace-review",
-                ( StudioRibbonTab.Proofing, [ UiText.Proofing, UiText.RibbonNotes, UiText.RibbonChecks, UiText.Language, UiText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
+                ( StudioRibbonTab.Proofing, [ UiText.Proofing, UiText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
                 ( StudioRibbonTab.View, [ UiText.Document, UiText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
 
         void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
@@ -305,7 +306,7 @@ internal sealed partial class GuiSuite
             var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
             var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
             Check( groups.Select( AutomationProperties.GetName ).SequenceEqual(
-                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, UiText.TypographyGroup ] ) );
+                [ UiText.Clipboard, UiText.Font, ControlsText.Preview, UiText.Paragraph, UiText.Structure, UiText.RibbonActiveStyle, ProofingText.TypographyGroup ] ) );
             var preview = OpenRibbonGroup( home, ControlsText.Preview );
             var button = preview.GetVisualDescendants().OfType<Button>().Single( control => Equals( control.Tag, "maximize-editor" ) );
             Check( studio.Commands[ "maximize-editor" ].Contains( button ) );

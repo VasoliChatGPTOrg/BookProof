@@ -1,3 +1,5 @@
+using Vipl.BookProof.Automation.Localization;
+
 
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -19,35 +21,35 @@ internal sealed partial class GuiSuite
         studio.Files.SavePath = ( name, pattern ) => Task.FromResult<string?>( name == FilePatterns.TransformRulesFileName && pattern == "*.bprules" ? path : null );
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bprules" ) ? path : null );
 
-        var ( text, closing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-add-rule" );
+        var ( text, closing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-add-rule" );
         EnterTransformRule( text, "First", "Alpha", "Gamma" );
         AddTransformRule( text, "Second", "Beta", "Delta" );
         Find<CheckBox>( text, "TransformRuleEnabled" ).IsChecked = false;
         ClickNamed( text, "TransformRuleExport" );
-        Pump( () => text.FileTask );
+        Pump( () => ViewOf<TransformRulesDialog>( text ).FileTask );
         var exported = TransformRuleFile.Parse( File.ReadAllText( path ) ).Rules;
         Check( exported.Select( rule => ( rule.Name, rule.Pattern, rule.Enabled ) ).SequenceEqual( [ ( "First", "Alpha", true ), ( "Second", "Beta", false ) ] )
-            && Find<TextBlock>( text, "TransformRuleFileStatus" ).Text == UiText.Format( UiText.TransformRulesExported, 2, "rules.bprules" ),
+            && Find<TextBlock>( text, "TransformRuleFileStatus" ).Text == UiText.Format( AutomationText.TransformRulesExported, 2, "rules.bprules" ),
             "The export did not write both rules in order with their state" );
         SaveCapture( text, "rule-files.png" );
         InvokeTextDialogButton( text, ControlsText.Cancel, closing );
 
-        var ( css, cssClosing ) = OpenTextDialog<CssRulesDialog>( studio, "print-css-rules" );
+        var ( css, cssClosing ) = OpenViewDialog<CssRulesDialog>( studio, "print-css-rules" );
         var cssRules = RuleRows( css );
         ClickNamed( css, "TransformRuleImport" );
-        Pump( () => css.FileTask );
+        Pump( () => ViewOf<CssRulesDialog>( css ).FileTask );
         Check( Find<TextBlock>( css, "TransformRuleFileStatus" ).Text
-               == UiText.Format( UiText.TransformRulesNotImported, CoreErrorText.Format( CoreErrorText.UnsupportedTransformRuleKind, "text" ) )
+               == UiText.Format( AutomationText.TransformRulesNotImported, CoreErrorText.Format( CoreErrorText.UnsupportedTransformRuleKind, "text" ) )
                && RuleRows( css ).SequenceEqual( cssRules ),
             "The CSS editor took a text rules file or did not say why it refused it: " + Find<TextBlock>( css, "TransformRuleFileStatus" ).Text );
         InvokeTextDialogButton( css, ControlsText.Cancel, cssClosing );
 
-        var ( again, againClosing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
+        var ( again, againClosing ) = OpenViewDialog<TransformRulesDialog>( studio, "print-text-rules" );
         RunTransformDryRun( again );
         ClickNamed( again, "TransformRuleImport" );
-        Pump( () => again.FileTask );
-        Check( RuleRows( again ).SequenceEqual( [ UiText.Format( UiText.TransformRuleRow, 1, "First" ), UiText.Format( UiText.TransformRuleRowOff, UiText.Format( UiText.TransformRuleRow, 2, "Second" ) ) ] )
-               && Find<TextBlock>( again, "TransformRuleFileStatus" ).Text == UiText.Format( UiText.TransformRulesImported, 2, "rules.bprules" )
+        Pump( () => ViewOf<TransformRulesDialog>( again ).FileTask );
+        Check( RuleRows( again ).SequenceEqual( [ UiText.Format( AutomationText.TransformRuleRow, 1, "First" ), UiText.Format( AutomationText.TransformRuleRowOff, UiText.Format( AutomationText.TransformRuleRow, 2, "Second" ) ) ] )
+               && Find<TextBlock>( again, "TransformRuleFileStatus" ).Text == UiText.Format( AutomationText.TransformRulesImported, 2, "rules.bprules" )
                && !Find<Button>( again, "TransformApply" ).IsEnabled,
             "The import did not restore both rules, or the earlier dry run still offers Apply: " + string.Join( " | ", RuleRows( again ) ) );
         InvokeTextDialogButton( again, ControlsText.Cancel, againClosing );

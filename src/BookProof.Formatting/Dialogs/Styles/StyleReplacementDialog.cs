@@ -19,7 +19,7 @@ public sealed class StyleReplacementDialog : StyleCatalogDialog
         DialogOption<string?>[] scopes = [ new( null, FormattingText.OptimizationEntireEpub ),
             .. activePath is null ? [] : new[]
 {
-    new DialogOption<string?>( activePath, FormattingText.Format( FormattingText.StyleReplacementDocument, activePath ) )
+    new DialogOption<string?>( activePath, ControlsText.Format( FormattingText.StyleReplacementDocument, activePath ) )
 } ];
         var scope = Forms.ChoiceField( "StyleReplacementScope", scopes, null, FormattingText.OptimizationScope );
         var matches = Forms.Register( "StyleReplacementMatches", new ListBox(), FormattingText.StyleReplacementMatches );
@@ -55,9 +55,9 @@ public sealed class StyleReplacementDialog : StyleCatalogDialog
             try
             {
                 var result = preview( from.Id, to.Id, path );
-                matches.ItemsSource = result.Matches.Select( match => FormattingText.Format( match.Replaced ? FormattingText.StyleReplacementRow : FormattingText.StyleReplacementSkippedRow,
+                matches.ItemsSource = result.Matches.Select( match => ControlsText.Format( match.Replaced ? FormattingText.StyleReplacementRow : FormattingText.StyleReplacementSkippedRow,
                     match.Path, match.BlockIndex + 1, match.Tag, match.Excerpt ) ).ToArray();
-                status.Text = PreviewStatus( result.DraftConflicts, FormattingText.Format( FormattingText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
+                status.Text = PreviewStatus( result.DraftConflicts, ControlsText.Format( FormattingText.StyleReplacementSummary, result.Replaced, result.Matches.Length - result.Replaced ) );
                 if ( result.DraftConflicts.IsEmpty && result.Replaced > 0 )
                 {
                     _choice = new( from.Id, to.Id, path );

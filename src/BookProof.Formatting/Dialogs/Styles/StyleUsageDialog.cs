@@ -10,7 +10,7 @@ public sealed class StyleUsageDialog : DialogView
         var styles = Forms.Register( "StyleUsageStyles",
             new ListBox
             {
-                ItemsSource = usage.Select( entry => new DialogOption<StyleUsageEntry>( entry, FormattingText.Format( FormattingText.StyleUsageRow, BookStyles.DisplayName( entry.Style ), entry.Uses.Length ) ) ).ToArray()
+                ItemsSource = usage.Select( entry => new DialogOption<StyleUsageEntry>( entry, ControlsText.Format( FormattingText.StyleUsageRow, BookStyles.DisplayName( entry.Style ), entry.Uses.Length ) ) ).ToArray()
             },
             FormattingText.Styles );
         var uses = Forms.Register( "StyleUsageUses", new ListBox(), ControlsText.StyleUsageLocations );
@@ -20,7 +20,7 @@ public sealed class StyleUsageDialog : DialogView
         styles.SelectionChanged += ( _, _ ) =>
         {
             var entry = ( styles.SelectedItem as DialogOption<StyleUsageEntry> )?.Value;
-            uses.ItemsSource = entry?.Uses.Select( use => new DialogOption<StyleUse>( use, FormattingText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) ) ).ToArray() ?? [];
+            uses.ItemsSource = entry?.Uses.Select( use => new DialogOption<StyleUse>( use, ControlsText.Format( FormattingText.StyleUseRow, use.Path, use.BlockIndex + 1, use.Tag, use.Excerpt ) ) ).ToArray() ?? [];
             uses.SelectedIndex = entry is { Uses.Length: > 0 } ? 0 : - 1;
             empty.IsVisible = entry is { Uses.Length: 0 };
         };

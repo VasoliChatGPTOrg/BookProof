@@ -419,7 +419,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   The 18 reference dialogs in the application (`Dialogs/References`, `Dialogs/References/Zotero`,
   `Dialogs/Coordinates`, 1.75k lines) read only the shared dialog base, 19 `UiText` captions and their own layout
   classes, so they can become dialog views of References and Zotero.
-- **Reference and Zotero dialogs to their packages (this commit, #659, #649, owner direction of 2026-12-15).**
+- **Reference and Zotero dialogs to their packages (c2e55990, #659, #649, owner direction of 2026-12-15).**
   The 18 dialogs under the application's `Dialogs/References`, `Dialogs/References/Zotero` and `Dialogs/Coordinates`
   (about 1.75k lines) are dialog views of `BookProof.References` (`Dialogs/Citations`, `Dialogs/Library`,
   `Dialogs/Coordinates`) and `BookProof.Zotero` (`Dialogs`). Both packages reference the shared UI package and the
@@ -448,6 +448,14 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   ("UI task did not complete") under the parallel load and passed alone, as in earlier runs. Single-view checks: 16
   passed; Core Serbian catalog checks: 3 passed. One `<param>` comment was added after that run started (no code
   change).
+- **Correction to the checks of c2e55990.** My local build helper built only the Print project when called without
+  an argument, so the Release build of the whole solution and the full GUI run recorded above used the application
+  and GUI test binaries from before the last fixes of that commit (dialog titles from the host, the view's `Closing`
+  token, the InspectCode fixes). The single-view test build, the package checks and the two edition builds did
+  compile the final sources. Checked afterwards on the pushed commit: Release build of `BookProof.slnx` with 0
+  warnings and 0 errors; the 97 GUI checks of the reference, citation, bibliography, coordinate and Zotero dialogs
+  passed on those binaries. The full GUI suite runs on the final binaries with the next step. The helper now builds
+  the solution by default.
 - **Distribution after the reference dialogs move:** App 48.7k and Core 43.1k hold 73.9 % of 124.3k source lines.
   References 10.1k (8.2 %) is the largest module; Zotero 1.6k. `App.Tests` 38.8k and `Core.Tests` 18.3k hold 69.9 % of
   81.8k test lines (no test changed project in this step).
@@ -455,6 +463,41 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   fit Automation; the proofing and finding dialogs (`Dialogs/Proofing` and most of `Dialogs/Typography`, about 1.0k)
   fit Proofing, and `TypographyDialog` with `UnicodeInsertionDialog` fits Formatting. Neither Automation nor Proofing
   owns a catalog or a layout yet.
+- **Transform, proofing and typography dialogs to their modules (SHA_B2, #649, owner direction of 2026-12-15).**
+  Thirty dialog files (2.3k lines) left the application: 8 to `BookProof.Automation/Dialogs`, 17 to
+  `BookProof.Proofing/Dialogs`, 4 to `BookProof.Formatting/Dialogs/Typography`, and the finding list base to the
+  shared UI package. Automation and Proofing own a catalog now (`AutomationText` 114 entries, `ProofingText` 74) and
+  Automation a layout (15 styles, 12 metrics). The inventory section "Transform, proofing and typography dialogs
+  move" has the detail. The preparation dialogs stay in the application until the Preparation domain has a home.
+  - *Test changes (traceability).* `test_proofing_correction_titles_and_empty_list_refusal_are_localized` and
+    `test_proofing_checks_keep_localized_provider_and_scope_messages` (#646, #464, #477) read every catalog the host
+    resolves a named key in, because seven of their titles are in `ProofingText` now; the key sets are unchanged.
+    `test_reference_edits_rebuild_only_the_owner_and_its_consumers` (#667) expects Automation and Proofing among the
+    consumers of the shared catalog fixtures, which reach them through the UI package. `CoreSuite.SerbianCatalogs`
+    (#521) and `check_session_package` (#646) list the two new catalogs and dependencies. The GUI check "UI
+    resources translate Serbian…" keeps its assertions through one local helper (its two blocks were a listed
+    clone that changed with the catalog name); its originating issue is unresolved and marked so in the test.
+    `scripts/test-clone-allowlist.json` shrank from 343 to 341 entries.
+  - *Tooling.* `scripts/command_matrix.py` reads the category captions *Insert*, *Language*, *Dictionaries* and
+    *Typography* from the catalogs that own them; the generated matrix is unchanged (372 commands).
+  - *Found by the gates and fixed before the push:* `PrintSettingPdfImageQuality` had been swept into
+    `AutomationText` although only the print settings read it (by a composed key), so it is back in `UiText`; six
+    InspectCode findings in the moved dialogs; 31 imports made redundant by the new global usings; three source
+    clones (a `Format` copy per module catalog, now `ControlsText.Format`; the dictionary scope field of the import
+    and export dialogs, now `ProofingDictionaryScopes`).
+  - *Checks.* Release build of `BookProof.slnx` and of the single-view tests: 0 warnings. Gates: matrix, format,
+    clones clean; 368 CI tests passed; `test_zotero_edition.py` 4 passed. InspectCode clean on source and tests of
+    Automation, Proofing, Formatting and UI. Package tests: Automation 18, Proofing 10, Formatting 63, UI passed.
+    Full GUI suite in four local shards on the binaries of this commit: 889 of 889 passed (223, 222, 222, 222); this
+    is also the full run owed since c2e55990. Single-view checks: 16 passed; Core Serbian catalog checks: 3 passed.
+- **Repair of 60645fc7 in the same commit (#649).** The icon README moved to the UI package with links that still
+  pointed at application paths, so the source InspectCode step of `BookProof.Module.UI` failed in integrated run
+  49598658291 (four `MarkdownUnresolvedFileReference` findings, reported on #649 by VasoliClaude). The links name
+  the glyph factory in `BookProof.UI/Controls/StudioControls.cs` and the application's `StudioStyles.axaml` now. My
+  local scoped InspectCode does not report Markdown links, so GitHub's module job is the check for this.
+- **Distribution after this step:** App 46.3k and Core 43.1k hold 72.0 % of 124.3k source lines (73.9 % before).
+  References 10.1k (8.2 %) is the largest module; Formatting 4.9k, Print 4.6k, Automation 1.8k, Zotero 1.6k, UI 1.3k,
+  SourceEditing 1.2k, Proofing 1.2k. `App.Tests` 38.8k and `Core.Tests` 18.3k hold 69.9 % of 81.8k test lines.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.

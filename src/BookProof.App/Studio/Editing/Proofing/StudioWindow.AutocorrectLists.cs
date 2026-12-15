@@ -1,5 +1,4 @@
 using System.Text;
-using Vipl.BookProof.App.Dialogs.Proofing;
 
 namespace Vipl.BookProof.App;
 
@@ -14,7 +13,7 @@ public sealed partial class StudioWindow
         while ( isCurrent() )
         {
             var dialog = new AutocorrectListDialog( draft, error );
-            if ( await dialog.ShowDialog<AutocorrectListChoice?>( this ) is not { } choice || !isCurrent() )
+            if ( await DialogViewWindow.ShowAsync<AutocorrectListChoice?>( this, dialog ) is not { } choice || !isCurrent() )
                 return;
             draft = choice.Rules;
             if ( !choice.Import )

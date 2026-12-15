@@ -1,5 +1,5 @@
-using Vipl.BookProof.App.Dialogs.Proofing;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
                     UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
             .ToArray();
         var dialog = new ProofingIgnoreDialog( [ .. entries.Select( entry => entry.Caption ) ] );
-        if ( await dialog.ShowDialog<ProofingIgnoreChoice?>( this ) is not { } choice || !isCurrent() )
+        if ( await DialogViewWindow.ShowAsync<ProofingIgnoreChoice?>( this, dialog ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
         if ( choice.Action == ProofingIgnoreAction.Reveal )
@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
         if ( choice.Action != ProofingIgnoreAction.RemoveAll && selected is null )
             return;
         var all = choice.Action == ProofingIgnoreAction.RemoveAll;
-        var title = all ? UiText.RemoveAllProofingIgnores : UiText.RemoveProofingIgnore;
+        var title = all ? ProofingText.RemoveAllProofingIgnores : ProofingText.RemoveProofingIgnore;
         var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
             all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
             ( title, ConfirmationChoice.Discard ) );
@@ -97,10 +97,10 @@ public sealed partial class StudioWindow
     {
         var scope = rule.Scope switch
         {
-            ProofingScopeKind.Selection => FormattingText.OptimizationSelection,
-            ProofingScopeKind.Section => UiText.RibbonCurrentSection,
-            _ => UiText.RibbonEntireBook
+            ProofingScopeKind.Selection => ControlsText.OptimizationSelection,
+            ProofingScopeKind.Section => ControlsText.RibbonCurrentSection,
+            _ => ControlsText.RibbonEntireBook
         };
-        return UiText.Format( UiText.ProofingSavedIgnore, rule.Text, rule.Language ?? UiText.NotSpecified, scope, rule.Path ?? UiText.RibbonEntireBook );
+        return UiText.Format( UiText.ProofingSavedIgnore, rule.Text, rule.Language ?? ControlsText.NotSpecified, scope, rule.Path ?? ControlsText.RibbonEntireBook );
     }
 }

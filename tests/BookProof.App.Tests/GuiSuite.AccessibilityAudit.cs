@@ -51,7 +51,7 @@ internal sealed partial class GuiSuite
             var studio = OpenRevisionSource( AuditedSource );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html" );
-            var ( dialog, operation ) = OpenTextDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
+            var ( dialog, operation ) = OpenViewDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
             var headings = dialog.GetVisualDescendants().OfType<TextBlock>().Select( block => block.Text ).ToArray();
             InvokeTextDialogButton( dialog, ControlsText.Cancel, operation );
 
@@ -80,7 +80,7 @@ internal sealed partial class GuiSuite
                 "The audit did not report the image alone or changed the book: " + string.Join( ", ", offered?.Select( finding => finding.Audit.Rule ) ?? [] ) );
 
             studio.DialogAnswers.AccessibilityFindings = null;
-            var ( dialog, navigating ) = OpenTextDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
+            var ( dialog, navigating ) = OpenViewDialog<AccessibilityFindingsDialog>( studio, "accessibility-audit" );
             InvokeTextDialogButton( dialog, ControlsText.StyleUsageGoTo, navigating );
             var code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.SelectedText == "<img src='a.png'/>" && !studio.Session.HasDrafts, "Go to did not select the image element: " + code.SelectedText );

@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Proofing;
 
 /// <summary>Opening the list, revealing a selection and changing a filter have different prerequisites.</summary>

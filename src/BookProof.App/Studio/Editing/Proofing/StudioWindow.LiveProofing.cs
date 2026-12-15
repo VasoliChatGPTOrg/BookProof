@@ -1,4 +1,4 @@
-using Vipl.BookProof.Proofing;
+using Vipl.BookProof.Proofing.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -76,6 +76,6 @@ public sealed partial class StudioWindow
     {
         _correction.ProofingStatus.IsVisible = State.Proofing.Live;
         _correction.ProofingStatus.Text = ActiveBuffer?.Error is not null ? UiText.LiveProofingInvalidDraft
-            : CurrentProofingQueue is not null ? UiText.Format( UiText.ProofingRunCount, visible ) : UiText.LiveProofingWaiting;
+            : CurrentProofingQueue is not null ? UiText.Format( ProofingText.ProofingRunCount, visible ) : UiText.LiveProofingWaiting;
     }
 }

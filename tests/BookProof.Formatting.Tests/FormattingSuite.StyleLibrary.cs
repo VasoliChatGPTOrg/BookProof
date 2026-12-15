@@ -179,7 +179,7 @@ internal sealed partial class FormattingSuite
             var renamed = library.Find( library.Lead.Id )!;
             Check( asked?.Id == library.Lead.Id && renamed.Name == "Opening" && renamed.Selector == library.Lead.Selector && library.Session.HistoryCount == steps + 1,
                 "The rename changed the style's identity or more than one history step" );
-            Check( library.Host.Reports.SequenceEqual( [ FormattingText.Format( FormattingText.StyleRenamed, "Opening", library.Lead.Selector ) ] ) && library.Host.Refreshes == 1,
+            Check( library.Host.Reports.SequenceEqual( [ ControlsText.Format( FormattingText.StyleRenamed, "Opening", library.Lead.Selector ) ] ) && library.Host.Refreshes == 1,
                 "The rename was not reported once: " + string.Join( "; ", library.Host.Reports ) );
             await RefusedAsync( () => library.Workflows.RenameAsync( "user:missing" ), ErrorText.TheNamedStyleNoLongerExists );
         } );
@@ -216,7 +216,7 @@ internal sealed partial class FormattingSuite
             ( string Command, string Name, bool Create, int? Uses )[] cases =
             [
                 ( StyleCommands.New, FormattingText.NewStyle, true, null ),
-                ( StyleCommands.Duplicate, FormattingText.Format( FormattingText.NamedStyleCopy, "Lead" ), true, null ),
+                ( StyleCommands.Duplicate, ControlsText.Format( FormattingText.NamedStyleCopy, "Lead" ), true, null ),
                 ( StyleCommands.Modify, "Lead", false, 1 )
             ];
             foreach ( var ( command, name, create, uses ) in cases )
@@ -231,7 +231,7 @@ internal sealed partial class FormattingSuite
                 };
                 await library.Workflows.EditAsync( command, library.Lead.Id );
                 Check( saved is not null && library.Find( saved.Id ) is not null && library.Host.SelectedStyleId == saved.Id
-                    && library.LastReport == FormattingText.Format( FormattingText.SavedStyleReusableCSS, name, saved.Selector ),
+                    && library.LastReport == ControlsText.Format( FormattingText.SavedStyleReusableCSS, name, saved.Selector ),
                     command + " did not save and select its style" );
             }
         } );
@@ -268,7 +268,7 @@ internal sealed partial class FormattingSuite
             library.Dialogs.RemoveUnused = _ => new( [ library.Lead.Id ], false );
             await library.Workflows.RemoveUnusedAsync();
             Check( library.Find( library.Lead.Id ) is null && library.Session.HistoryCount == steps + 1 && library.Host.SelectedStyleId == BookStyles.BodyId
-                && library.LastReport == FormattingText.Format( FormattingText.UnusedStylesRemoved, 1 ),
+                && library.LastReport == ControlsText.Format( FormattingText.UnusedStylesRemoved, 1 ),
                 "The approved style was not removed in one step" );
 
             library.Dialogs.RemoveUnused = null;
@@ -300,7 +300,7 @@ internal sealed partial class FormattingSuite
             var source = library.Session.Project.After!.GetDocumentSource( LibraryChapter );
             Check( scopes.SequenceEqual( [ null, null, LibraryChapter ] ), "The offered scopes were " + string.Join( ", ", scopes ) );
             Check( source.Contains( quote.ClassName, StringComparison.Ordinal ) && !source.Contains( library.Lead.ClassName, StringComparison.Ordinal )
-                && library.LastReport == FormattingText.Format( FormattingText.StyleReplaced, 1, "Lead", "Quote" ),
+                && library.LastReport == ControlsText.Format( FormattingText.StyleReplaced, 1, "Lead", "Quote" ),
                 "The reference was not replaced: " + library.LastReport );
         } );
 
@@ -329,7 +329,7 @@ internal sealed partial class FormattingSuite
             await library.Workflows.ExportAsync();
             string[] expected = [ .. library.Catalog.Select( style => style.Id ).Where( id => id == library.Lead.Id || id == BookStyles.BodyId ) ];
             Check( library.Host.Written is { Path: LibraryPath } written && written.Styles.Select( style => style.Id ).SequenceEqual( expected )
-                && library.LastReport == FormattingText.Format( FormattingText.StyleLibraryExported, 2, "house.styles" ),
+                && library.LastReport == ControlsText.Format( FormattingText.StyleLibraryExported, 2, "house.styles" ),
                 "The export did not write the checked definitions" );
         } );
 
@@ -357,7 +357,7 @@ internal sealed partial class FormattingSuite
             library.Dialogs.Import = _ => [ StyleImportAction.Add ];
             await library.Workflows.ImportAsync();
             Check( library.Find( imported.Id ) is { Name: "Imported" } && library.Session.HistoryCount == steps + 1
-                && library.LastReport == FormattingText.Format( FormattingText.StylesImported, 1, "house.styles" ),
+                && library.LastReport == ControlsText.Format( FormattingText.StylesImported, 1, "house.styles" ),
                 "The chosen definition was not imported in one step" );
         } );
 

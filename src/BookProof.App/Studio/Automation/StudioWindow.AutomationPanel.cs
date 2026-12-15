@@ -1,6 +1,6 @@
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Vipl.BookProof.Automation;
+using Vipl.BookProof.Automation.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -62,8 +62,8 @@ public sealed partial class StudioWindow
             PanelButton( "StudioAutomationAddHtml", UiText.AutomationAddHtmlStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Html ) ),
             PanelButton( "StudioAutomationAddMove", UiText.AutomationAddMoveStage, () => _ = EditAutomationStageAsync( null, AutomationStageKind.Move ) ),
             PanelButton( "StudioAutomationEdit", UiText.AutomationEditStage, () => _ = EditChosenAutomationStageAsync() ),
-            PanelButton( "StudioAutomationUp", UiText.TransformRuleMoveUp, () => MoveChosenAutomationStage( - 1 ) ),
-            PanelButton( "StudioAutomationDown", UiText.TransformRuleMoveDown, () => MoveChosenAutomationStage( 1 ) ),
+            PanelButton( "StudioAutomationUp", AutomationText.TransformRuleMoveUp, () => MoveChosenAutomationStage( - 1 ) ),
+            PanelButton( "StudioAutomationDown", AutomationText.TransformRuleMoveDown, () => MoveChosenAutomationStage( 1 ) ),
             PanelButton( "StudioAutomationToggle", UiText.AutomationToggleStage, ToggleChosenAutomationStage ),
             PanelButton( "StudioAutomationRemove", UiText.AutomationRemoveStage, RemoveChosenAutomationStage )
         ];
@@ -202,10 +202,10 @@ public sealed partial class StudioWindow
 
     private static string AutomationKindTitle( AutomationStageKind kind ) => kind switch
     {
-        AutomationStageKind.Css => UiText.AutomationKindCss,
-        AutomationStageKind.Html => UiText.AutomationKindHtml,
+        AutomationStageKind.Css => AutomationText.AutomationKindCss,
+        AutomationStageKind.Html => AutomationText.AutomationKindHtml,
         AutomationStageKind.Move => UiText.AutomationKindMove,
-        _ => UiText.AutomationKindText
+        _ => AutomationText.AutomationKindText
     };
 
     /// <summary>The changed lines of the chosen document as the whole plan leaves it, with their line numbers before and after.</summary>

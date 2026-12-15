@@ -1,6 +1,3 @@
-using System.Collections.Immutable;
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.Automation;
 
 /// <summary>Plan files travel independently of a book. Running or applying a plan requires the current revision.</summary>

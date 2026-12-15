@@ -69,7 +69,7 @@ internal sealed class SourceCleanupDialog : StudioDialog
         {
             proposed = SourceCleanup.Preview( source, options.Options );
             after.Text = proposed.After;
-            changes.ItemsSource = proposed.Changes.Select( c => UiText.Format( UiText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
+            changes.ItemsSource = proposed.Changes.Select( c => UiText.Format( ControlsText.CleanupChangeRow, c.Start, c.Description, c.Before, c.After ) ).ToArray();
             summary.Text = UiText.Format( UiText.ProposedEditsTextNodesUnchangedNoElementsRemovedOr, proposed.Changes.Count );
             apply.IsEnabled = proposed.Changes.Count > 0;
         }
