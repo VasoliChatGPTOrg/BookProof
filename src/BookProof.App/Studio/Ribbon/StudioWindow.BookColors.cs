@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -20,9 +21,9 @@ public sealed partial class StudioWindow
     /// <summary>Removes the book's own palette so its colors follow the applied design again; Undo restores the palette.</summary>
     private async Task UseDesignColorsAsync()
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         await Session.UseDesignColorsAsync();
-        await CompleteStyleManagementAsync( context, UiText.BookUsesDesignColors );
+        await StyleWorkflows.CompleteAsync( context, FormattingText.BookUsesDesignColors );
     }
 
     private static IEnumerable<string> PresetPaletteNames => BookPalettes.Select( palette => UiText.Lookup( palette.Name ) );
@@ -33,13 +34,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task SaveCustomBookColorsAsync()
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var current = BookPalette.Read( context.Book )?.Colors ?? [ .. BookPalettes[ 0 ].Colors ];
         string[] taken = [ .. PresetPaletteNames, .. BookPalette.CustomPalettes( context.Book ).Select( palette => palette.Name ) ];
-        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } customPalette || !StyleManagementCurrent( context ) )
+        if ( await Dialogs.CustomBookPaletteAsync( this, current, taken ) is not { } customPalette || !StyleWorkflows.IsCurrent( context ) )
             return;
         await Session.SaveCustomPaletteAsync( customPalette, PresetPaletteNames );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, customPalette.Name ) );
+        await StyleWorkflows.CompleteAsync( context, UiText.Format( FormattingText.BookColorsApplied, customPalette.Name ) );
     }
 
     /// <summary>Asks for one of the book palettes and commits it; cancelling leaves the book as it is.</summary>
@@ -61,13 +62,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ApplyBookColorsAsync( string key )
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var palette = key.StartsWith( CustomPalettePrefix, StringComparison.Ordinal )
             ? BookPalette.CustomPalettes( context.Book ).FirstOrDefault( entry => entry.Name == key[ CustomPalettePrefix.Length .. ] )
             : BookPalettes.Where( entry => entry.Name == key ).Select( entry => new BookDesignPalette( UiText.Lookup( entry.Name ), [ .. entry.Colors ] ) ).FirstOrDefault();
-        if ( palette is null || !StyleManagementCurrent( context ) )
+        if ( palette is null || !StyleWorkflows.IsCurrent( context ) )
             return;
         await Session.ApplyBookPaletteAsync( palette );
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookColorsApplied, palette.Name ) );
+        await StyleWorkflows.CompleteAsync( context, UiText.Format( FormattingText.BookColorsApplied, palette.Name ) );
     }
 }

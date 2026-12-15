@@ -398,7 +398,8 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_style_worker_is_independent_of_layout_and_editor(self):
         # #648 (c30f79b4) and #667. Draft cleanup belongs to Formatting even without the Styles workspace.
-        self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles')
+        # #649 and #677. Formatting owns its catalog, so it also consumes the accessor generator at build time.
+        self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True)
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
@@ -436,7 +437,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
         self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing')
 
-    def check_session_package(self, module, participant, function):
+    def check_session_package(self, module, participant, function, owns_catalog=False):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         owner = f'BookProof.Module.{module}'
@@ -449,7 +450,8 @@ class ModuleBuildTests(unittest.TestCase):
                          [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
                           if item.get('Include') == owner])
         before = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core'], before[owner]['dependencies'])
+        generators = ['BookProof.Module.Generators'] if owns_catalog else []
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', *generators], before[owner]['dependencies'])
         self.assertEqual([f'tests/BookProof.{module}.Tests/BookProof.{module}.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
         for path in (f'src/BookProof.{module}/{participant}.cs', f'src/BookProof.{module}/{module}Module.cs',
@@ -510,8 +512,10 @@ class ModuleBuildTests(unittest.TestCase):
         provider = {'BookProof.Module.Zotero'}
         references = provider | {'BookProof.Module.References'}
         cases = {
-            # #667. Shared satellite coverage belongs to these three test hosts only.
-            'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs': references | {'BookProof.Module.Lexicon'},
+            # #667. Shared satellite coverage belongs to the test hosts of the packages that own a catalog.
+            # #649 and #677 add Formatting to the three; no other package is rebuilt.
+            'tests/BookProof.Catalog.TestFixtures/SerbianCatalogChecks.cs':
+                references | {'BookProof.Module.Lexicon', 'BookProof.Module.Formatting'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,

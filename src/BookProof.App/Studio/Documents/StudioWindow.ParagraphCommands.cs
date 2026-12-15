@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using Avalonia.Automation;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -27,14 +28,14 @@ public sealed partial class StudioWindow
         _commandRouter.Register( DirectParagraphCommand, EditParagraphPropertiesAsync, ParagraphCommandUnavailable );
         _commandRouter.Register( [ .. AlignmentCommands.Select( entry => entry.Command ) ],
             command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.AlignParagraphsAsync( selection, indices, AlignmentCommands.Single( entry => entry.Command == command ).Alignment ),
-                UiText.ParagraphAlignmentApplied ),
+                FormattingText.ParagraphAlignmentApplied ),
             _ => ParagraphCommandUnavailable() );
         _commandRouter.RegisterPrefix( ParagraphTagPrefix,
-            command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.RetagParagraphsAsync( selection, indices, command[ ParagraphTagPrefix.Length .. ] ), UiText.ParagraphTagChanged ),
+            command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.RetagParagraphsAsync( selection, indices, command[ ParagraphTagPrefix.Length .. ] ), FormattingText.ParagraphTagChanged ),
             ParagraphCommandUnavailable );
     }
 
-    private string? ParagraphCommandUnavailable() => CanApplyNamedStyle() ? null : UiText.SelectAWritableRevisionParagraphFirst;
+    private string? ParagraphCommandUnavailable() => CanApplyNamedStyle() ? null : FormattingText.SelectAWritableRevisionParagraphFirst;
 
     /// <summary>The Inspector's semantic tag choice, which retags the selected paragraphs once its drop-down closes.</summary>
     private ComboBox ParagraphTagChoice()
@@ -55,7 +56,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>The Inspector's language of the inspected element, with the command that changes it.</summary>
-    private StackPanel ParagraphLanguageField() => Row( Named( "StudioParagraphLanguage", _paragraphLanguageControl ), Cmd( "element-language", UiText.ChangeLanguage, "typography" ) );
+    private StackPanel ParagraphLanguageField() => Row( Named( "StudioParagraphLanguage", _paragraphLanguageControl ), Cmd( "element-language", FormattingText.ChangeLanguage, "typography" ) );
 
     /// <summary>
     /// Applies a paragraph change to the paragraphs the selection covers, or the inspected one, as one undoable transaction, and
@@ -74,7 +75,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Paragraph, UiText.ParagraphChangeCouldNotBeApplied );
+            ShowOperationFailure( error, UiText.Paragraph, FormattingText.ParagraphChangeCouldNotBeApplied );
             return;
         }
 

@@ -1588,6 +1588,125 @@ Returning null or empty text hides both the field and its separator.
 The Full edition keeps the existing review and language IDs. Removing a
 provider removes its controls without reserving space in the status bar.
 
+### Zotero connection dialogs (#659, #384, #385, #603)
+
+The provider pairs desktop status with recovery advice. Its web prompt
+validates input, offers protected storage only when available and
+reports the result of the current submission. Editing clears a previous
+refusal without contacting the API. A second submission cannot start
+during a check. A late response cannot accept a closed dialog. The
+adapter owns the masked field, the window and the cancellation token.
+The prompt retains no key in its fields.
+
+Against `81a5919d`, the two host dialogs shrink from 1,161 syntax tokens
+and 179 code lines to 952 and 146. Including the changed provider files
+gives 1,309 to 1,481 tokens and 198 to 229 code lines. Both measurements
+keep the 95th percentile at 17 tokens per line, with no lines over the
+limit. The application scope report counts nonblank lines, including
+comments, and records 36 fewer lines outside packages.
+
+### Optional Zotero bindings (#659, #646, #385, #603)
+
+The installed provider binds all five actions through the References
+registration delegate. Only browsing the library needs an open revision.
+The provider checks for a readable source first. Connection management
+continues to work without a book. Each query reads the current state.
+Native dialogs and source selection remain with the desktop adapter.
+
+The catalog retains its five stable identities when an edition omits
+the provider. The command matrix requires both feature imports, the
+startup hooks, the exact delegate and the individual registered keys.
+
+Against `4960908d`, the desktop adapter goes from 626 syntax tokens and
+86 code lines to 579 and 81. Its 95th percentile drops from 22 to 20
+tokens per line. Including the provider gives 855 to 962 tokens and
+115 to 124 lines, with the 95th percentile unchanged at 22. Neither
+file has lines over the limit. The five bindings bring the count of
+catalog commands handled entirely by packages to 296 of 372.
+
+### Reading navigation and annotation display (#646, #441, #438)
+
+Reading owns seven navigation and preference commands plus seven display
+commands. It chooses spine targets, reports boundaries and checks that a
+delayed open still belongs to the active book before scrolling. Native
+scrolling and reading preferences stay in the adapter. The display
+session shares margin changes between direct fields and the palette.
+Selecting a value already in effect, including a width at its limit,
+preserves the project version. Only the four swatches understood by
+persistence register handlers. Exact registrations replace the old
+dynamic margin loop and unrestricted color prefix (#632).
+
+Column reflow (#434) can put different paragraphs at the same height.
+The native panel retains the restored block and fraction until the
+reader scrolls, so the next scale change follows that block. After a
+scroll, zoom and resize both use the first visible item in reading
+order even if a later column starts higher on the page.
+
+Against `74a74bc4` the affected desktop files go from 16,052 syntax
+tokens and 1,704 code lines to 15,754 and 1,686. Including Reading gives
+16,856 to 17,881 tokens and 1,789 to 1,911 lines. Both measurements
+keep the 95th percentile at 27 tokens per line and 15 lines above the
+limit.
+
+### Style library and selection commands (#646, #471, #632)
+
+Formatting registers the fifteen style library handlers and the two
+selection handlers at window startup, together with the six per-style
+command namespaces. The module states the three conditions: a revision
+for the library, no file write in progress for export, and a writable
+revision paragraph for applying a style, updating it from the selection
+or creating one from it. It keeps the two refresh groups apart, so the
+library follows the session and the selection commands follow the caret.
+The gallery selection stays in the editor, which supplies it when a
+command without a style ID runs. The editor keeps the dialogs, the
+per-style palette entries and the edits.
+
+### Links and images (#646, #471, #632)
+
+RichContent registers the link, the cross-reference and the three image
+handlers in the shared editing group. Image alignment reports the editing
+state before the missing image context, and removal before the missing
+image object, as the host did. Remove image has no palette entry and is
+reached only from the Image ribbon, so its exact binding is what keeps
+that button working. The editor keeps the dialogs and the edits.
+
+### Package metadata, cover and manifest (#646, #471, #632)
+
+EpubStructure registers the three package commands in the session refresh
+group and now owns their rule: an editable EPUB revision first, then no
+pending draft of the package document. The module reads the session and
+resolves both refusals in the current language. The host handlers and the
+structure overview ask the module for the same answer, so the rule has
+one owner. The editor keeps the three dialogs and the transactions.
+
+### Contents, page list and structure overview (#646, #471, #632)
+
+EpubStructure registers the table of contents editor, its generation, the
+page list and the structure overview once at window startup. The first
+three depend on the navigation document. The overview depends on the
+package rule that also guards metadata. The host still computes both
+reasons, because the handlers recheck them and metadata registers with
+the session group; those three metadata commands remain in the host.
+
+### Page markers, breaks and anchors (#646, #471, #632)
+
+RichContent registers the five handlers for page markers, the thematic
+break and the anchor once at window startup. All five need an editable
+content position. The marker taken from the scan also needs a loaded PDF;
+the module orders that refusal after the editing state and resolves its
+text in the current language. The editor keeps the marker dialog, the
+label proposals and the edits.
+
+### Notes and index commands (#646, #471, #632)
+
+RichContent registers the six footnote, endnote and index handlers once at
+window startup. The module states which condition each command depends on:
+renumbering needs a writable revision, the four writing commands need an
+editable content position, and removal needs the caret in a footnote
+before it reports the editing state. The editor keeps the dialogs, the
+footnote catalog and the edits. The six catalog entries stay at their
+original palette positions with the same refresh policy.
+
 ### Inline formatting and the format painter (#646, #471, #632)
 
 Formatting registers the six inline toggles, Clear formatting and the two
@@ -2468,6 +2587,126 @@ with Findings. The owner decides (open question 1).
    a contribution?
 8. **CI history.** Should baseline runs 855, 856 and 858 be kept, or their
    numbers recorded in #644, before the cleanup workflow deletes them?
+
+### Owner review of module ownership (2026-12-15)
+
+The owner inspected seven or eight workspace and feature modules and found
+that none owns its localization, its graphics or the appearance of its
+ribbon, and that the packages are far from owning their domain. Measured
+at `47788614` in nonblank C# lines:
+
+| Where | Lines | Share |
+| --- | ---: | ---: |
+| `BookProof.Core` | 52,466 | 44 % |
+| `BookProof.App` | 50,386 | 42 % |
+| References, Print, Zotero, Lexicon | 8,843 | 7 % |
+| All other packages together | about 8,500 | 7 % |
+
+Formatting has 340 lines, while its domain has about 4,000 lines in Core
+(`Editing/Styles`, `DirectFormatting`, `StylePromotion`, `StyleInventory`,
+`Characters`, `Optimization`) and about as many in App (`Studio/Documents`,
+`Dialogs/Styles`, `Dialogs/Formatting`, `Dialogs/Typography`). EpubStructure
+has 182 lines. Only App, Core, Modules, Lexicon, References and Zotero
+have a catalog, and every icon is in `BookProof.App/Assets/Icons`.
+
+The packages therefore own command identities, availability and ribbon
+layout (MOD-03, MOD-04), which is less than ADR-1 states. The owner's
+remarks answer two open questions:
+
+- **Question 4, localization.** A module owns its catalog. The catalog is
+  split per module with stable keys and the generated Serbian Cyrillic
+  (MOD-06 #649).
+- **Question 3, Core split.** A module owns everything of its domain. This
+  runner reads that as superseding ADR-5 for the functional modules: domain
+  code moves with its module, and Core keeps the shared document, the
+  transaction and the vocabulary other domains read. The owner confirmed
+  it on 2026-12-15 after reviewing `323b19c9`, which moved only text: "a
+  module must own its whole domain, not only those resources". The files
+  that read a module's text, and their tests, belong to the module.
+
+Further thin command slices stop. The next step extracts one module end
+to end as the pattern: Formatting (MOD-33 #677) with its domain logic,
+dialogs and controls, catalog and icons.
+
+### Formatting extraction map (#677)
+
+A read-only audit at `899d4eb4` mapped what the Formatting domain needs
+before its code can leave Core and App.
+
+**Seams that do not exist yet.**
+
+- `EditingSession` has no public transaction API: every
+  `RevisionTransactionAsync` overload is private, and Core has no
+  `InternalsVisibleTo`. Style-library operations are session partials.
+- No library project references Avalonia. Only App and the heads do, and
+  SingleView compiles the App sources. A module cannot hold a dialog
+  until a shared UI package exists (MOD-06 #649).
+- Dialogs derive from the internal `StudioDialog` and are created behind
+  `IStudioDialogs` in App. The smallest shared UI set is about 1,010
+  lines: `StudioDialog`, `StudioControls`, `StudioClasses`,
+  `StudioLayout` and `EventWork`.
+- `Themes/StudioClasses.cs` is pinned to App by AGENTS.md and
+  `tests/ci/test_architecture.py` (TD-30 #529). Moving it is a
+  specification change that needs the owner's approval.
+
+**Size.** The App side is 35 files and 3,638 lines that use 77
+`StudioWindow` members. 280 of 3,699 `UiText` entries are read only by
+that set and the module (335 with themes and the palette), and 101 of 898
+`ErrorText` entries only by the Core formatting set.
+
+**What stays in Core.** `Markup/*`, the `DirectFormatting` kernel,
+`Source/Typography`, `SourceInlineFormatting` and CSS inspection in
+`Rendering`: other domains read them.
+
+**Order.** Each step is verified and pushed on its own.
+
+| Step | Content | Needs the owner |
+| ---: | --- | --- |
+| 1 | `FormattingText`: the module's catalog and the host lookup of module catalogs | no |
+| 2 | Leaf helpers out of Core with their tests: `FontSizeSteps`, `CssLengthSteps`, `ParagraphFormatting` | no |
+| 3 | Headless workflows out of the `StudioWindow` style partials, with dialogs as delegates and public request and choice records | no |
+| 4 | Core seam: a public session transaction API | confirmed 2026-12-15 |
+| 5 | Style library domain: `Editing/Styles`, `StyleInventory`, `StylePromotion`, `CharacterStyles` and the session partial methods as a module service | after 4 |
+| 6 | Shared UI package; `Themes/StudioClasses.cs` keeps its relative path and stays the one owner of class names (TD-30) | confirmed in direction 2026-12-15 |
+| 7 | Dialogs | after 6 |
+| 8 | Window partials behind a host contract | after 3 and 7 |
+| 9 | `Editing/Optimization` (highest risk) | after 5 |
+
+A file move also updates the paths pinned in `scripts/command_matrix.py`,
+`tests/ci/test_command_matrix.py`, `tests/ci/test_localization.py`,
+`tests/ci/test_module_build.py` and `scripts/clone-allowlist.json`.
+
+Step 1 is delivered. `88aee4c3` moved the 31 entries of the module's
+commands from `UiText` to
+`src/BookProof.Formatting/Localization/FormattingText`, with typed
+accessors inside the module and `ILocalizedModule` for keys the host
+receives by name ([localization](localization.md)). The following commit
+moved the 272 entries that only the domain's dialogs and window
+workflows read, so the catalog has 303 entries and the application's has
+3,396. The 70 entries the domain shares with other features stay in
+`UiText`.
+
+Step 2 is delivered. `FontSizeSteps`, `CssLengthSteps` and
+`ParagraphFormatting` with `SelectedCssValue` moved from Core to
+`src/BookProof.Formatting/Characters` and `Paragraphs`, in the module's
+namespace. Their four checks moved from the Core suite to the package
+tests. Core keeps `DesignDocument.Formatting` and
+`SelectedBlockIndices`, which other domains read.
+
+Step 3 is in progress. The style library workflows (new, duplicate,
+modify, rename, delete, replace, merge, import, export, remove unused,
+book themes) left `StudioWindow.StyleManagement.cs` for
+`src/BookProof.Formatting/Styles/StyleLibraryWorkflows.cs`. The module
+states what it needs from the application in two contracts next to it:
+`IStyleLibraryHost` (session, selection, edit queue, status, refresh and
+library files) and `IStyleLibraryDialogs`, with the request and choice
+records the dialogs exchange. The window keeps a 91-line adapter. Nine
+package tests drive the workflows without a window. The 55 entries only
+these workflows and the theme, palette and design galleries read moved
+with them, so the module's catalog has 358 entries and the application's
+3,341. Style promotion, optimization, the style gallery and the
+typography, paragraph, font and character workflows follow the same
+contracts.
 
 ## 12. What could not be assessed
 

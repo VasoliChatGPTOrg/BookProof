@@ -17,7 +17,70 @@ internal sealed class EpubStructureSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #646, #471 and #632. Contents and the page list follow the navigation document. The structure overview (#463)
+        // follows the package rule instead, so a book without a navigation document can still show its structure.
+        await Test( "Contents commands follow the navigation document and the overview follows the package",
+            async () =>
+        {
+            var navigation = "no navigation document";
+            string? package = null;
+            string? action = null;
+            ContentsCommands commands = new( () => navigation, () => package );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            string[] contents = [ "toc", "generate-toc", "page-list" ];
+            commands.Register( router, new( Record( contents[ 0 ] ), Record( contents[ 1 ] ), Record( contents[ 2 ] ), Record( ContentsCommands.Overview ) ) );
+            Check( contents.All( id => router.Unavailable( id ) == navigation ) );
+            Check( await router.ExecuteAsync( "toc" ) == navigation && action is null );
+            Check( await router.ExecuteAsync( "structure-overview" ) is null && action == "structure-overview" );
+            package = "package draft";
+            navigation = null;
+            Check( router.Unavailable( "structure-overview" ) == package );
+            foreach ( var id in contents )
+            {
+                Check( await router.ExecuteAsync( id ) is null && action == id );
+            }
+            return;
+
+            Func<Task> Record( string id ) => () =>
+            {
+                action = id;
+                return Task.CompletedTask;
+            };
+        } );
+
         // #39 (fe7d0cf7) and #646. Editing the spine is one Core transaction per action, independent of the tree control.
+        // #646, #471 and #632. EpubStructure owns the package rule that the host applied to metadata, the cover and the
+        // manifest: an editable EPUB revision first, then no pending draft of its package document.
+        await Test( "Package commands need an EPUB revision and refuse while its package document has a draft",
+            async () =>
+        {
+            EditingSession session = new();
+            var executed = 0;
+            PackageCommands commands = new( () => session, key => "sr" + key );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            string[] ids = [ "metadata", "book-cover", "edit-manifest" ];
+            commands.Register( router, new( Count, Count, Count ) );
+            Check( ids.All( id => router.Unavailable( id ) == "srOpenAnEPUBRevisionToEditItsMetadata" ) );
+            var book = await TwoChapters();
+            session.SetBook( BookSide.Revision, book );
+            foreach ( var id in ids )
+            {
+                Check( await router.ExecuteAsync( id ) is null );
+            }
+            Check( executed == ids.Length );
+            var package = session.Open( BookSide.Revision, book.PackagePath! );
+            session.UpdateDraft( package, package.Draft + "\n" );
+            Check( ids.All( id => router.Unavailable( id ) == "srApplyOrDiscardThePackageDraftFirst" ) );
+            Check( await router.ExecuteAsync( "metadata" ) == commands.Unavailable() && executed == ids.Length );
+            return;
+
+            Task Count()
+            {
+                executed ++;
+                return Task.CompletedTask;
+            }
+        } );
+
         await WithRevision( "Add follows the selected spine item and moving, renaming and removing each undo separately",
             async ( view, session ) =>
         {

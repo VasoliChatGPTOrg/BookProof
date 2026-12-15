@@ -4,6 +4,8 @@ using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Input;
 using Vipl.BookProof.App.Shell.Ribbon;
+using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -150,7 +152,7 @@ public sealed partial class StudioWindow
             Content = Glyph( "chevron-up" ),
             Classes = { StudioClasses.Command, StudioClasses.IconCommand }
         };
-        Describe( collapse, UiText.CollapseGallery );
+        Describe( collapse, FormattingText.CollapseGallery );
         collapse.Click += ( _, _ ) => flyout.Hide();
         return new StackPanel
         {
@@ -163,7 +165,7 @@ public sealed partial class StudioWindow
                     Classes = { StudioClasses.GalleryHeader },
                     Children =
                     {
-                        Text( title, StudioClasses.Strong ), At( Text( UiText.GalleryHoverHint, StudioClasses.Muted ), 0, 1 ), At( collapse, 0, 2 )
+                        Text( title, StudioClasses.Strong ), At( Text( FormattingText.GalleryHoverHint, StudioClasses.Muted ), 0, 1 ), At( collapse, 0, 2 )
                     }
                 }
             }
@@ -208,17 +210,17 @@ public sealed partial class StudioWindow
         foreach ( var group in styles.GroupBy( style => style.Tag is null || HtmlGrammar.StyleBlocks.Contains( style.Tag ) ) )
         {
             GallerySection( panel,
-                group.Key ? UiText.ParagraphStyles : UiText.CharacterStyles,
+                group.Key ? FormattingText.ParagraphStyles : FormattingText.CharacterStyles,
                 group.Key ? GalleryColumns : CharacterStyleColumns,
                 group.Select( style => ExpandedStyleCard( style, flyout ) ) );
         }
 
         return GalleryWithActions( panel,
             flyout,
-            ( NewStyleCommand, UiText.CreateAStyle, "plus" ),
-            ( "style-from-selection", UiText.CreateStyleFromSelection, "new-document" ),
-            ( "update-style-from-selection", UiText.UpdateStyleFromSelection, "refresh" ),
-            ( ModifyStyleCommand, UiText.ManageStyles, "layers" ),
+            ( StyleCommands.New, FormattingText.CreateAStyle, "plus" ),
+            ( "style-from-selection", FormattingText.CreateStyleFromSelection, "new-document" ),
+            ( "update-style-from-selection", FormattingText.UpdateStyleFromSelection, "refresh" ),
+            ( StyleCommands.Modify, FormattingText.ManageStyles, "layers" ),
             ( "clear-formatting", UiText.RibbonClearFormatting, "clear-formatting" ) );
     }
 
@@ -292,16 +294,16 @@ public sealed partial class StudioWindow
         var cards = Row( [ .. themes.Select( Control ( theme ) => DesignCard( theme ) ) ] );
         cards.Classes.Add( StudioClasses.DesignGallery );
         _designGallery.Content = RibbonGallery.Create( cards,
-            UiText.RibbonMoreThemes,
+            FormattingText.RibbonMoreThemes,
             flyout =>
         {
-            var panel = GalleryPanel( UiText.RibbonBookDesign, flyout );
-            GallerySection( panel, UiText.RibbonBookDesigns, GalleryColumns, themes.Select( theme => DesignCard( theme, flyout ) ) );
+            var panel = GalleryPanel( FormattingText.RibbonBookDesign, flyout );
+            GallerySection( panel, FormattingText.RibbonBookDesigns, GalleryColumns, themes.Select( theme => DesignCard( theme, flyout ) ) );
             return GalleryWithActions( panel,
                 flyout,
-                ( "new-book-design", UiText.CreateBookDesign, "plus" ),
-                ( "import-book-design", UiText.BrowseForThemes, "folder" ),
-                ( "export-book-design", UiText.SaveDesignAsTheme, "save" ) );
+                ( "new-book-design", FormattingText.CreateBookDesign, "plus" ),
+                ( "import-book-design", FormattingText.BrowseForThemes, "folder" ),
+                ( "export-book-design", FormattingText.SaveDesignAsTheme, "save" ) );
         },
             ClearGalleryPreview );
     }
@@ -373,14 +375,14 @@ public sealed partial class StudioWindow
 
     private static readonly ( string Name, string[] Colors )[] BookPalettes =
     [
-        ( nameof( UiText.BookPaletteOffice ), [ "#ffffff", "#242a31", "#234e78", "#147c91", "#255da5" ] ),
-        ( nameof( UiText.BookPaletteClassicInk ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
-        ( nameof( UiText.BookPaletteSlate ), [ "#f3f5f8", "#263340", "#344e69", "#567b98", "#265c92" ] ),
-        ( nameof( UiText.BookPaletteForest ), [ "#f7faf5", "#273a2c", "#285e42", "#5a8050", "#216b57" ] ),
-        ( nameof( UiText.BookPaletteBurgundy ), [ "#fffaf8", "#38262b", "#78394d", "#a35f70", "#923951" ] ),
-        ( nameof( UiText.BookPaletteMonochrome ), [ "#ffffff", "#242424", "#181818", "#626262", "#424242" ] ),
-        ( nameof( UiText.BookPaletteOcean ), [ "#f1f8fa", "#173847", "#205e78", "#3b889c", "#176c91" ] ),
-        ( nameof( UiText.BookPaletteSandstone ), [ "#f7edda", "#493d2f", "#765329", "#a17040", "#82531c" ] )
+        ( nameof( FormattingText.BookPaletteOffice ), [ "#ffffff", "#242a31", "#234e78", "#147c91", "#255da5" ] ),
+        ( nameof( FormattingText.BookPaletteClassicInk ), [ "#faf5e8", "#3c3028", "#654535", "#9a613e", "#81542f" ] ),
+        ( nameof( FormattingText.BookPaletteSlate ), [ "#f3f5f8", "#263340", "#344e69", "#567b98", "#265c92" ] ),
+        ( nameof( FormattingText.BookPaletteForest ), [ "#f7faf5", "#273a2c", "#285e42", "#5a8050", "#216b57" ] ),
+        ( nameof( FormattingText.BookPaletteBurgundy ), [ "#fffaf8", "#38262b", "#78394d", "#a35f70", "#923951" ] ),
+        ( nameof( FormattingText.BookPaletteMonochrome ), [ "#ffffff", "#242424", "#181818", "#626262", "#424242" ] ),
+        ( nameof( FormattingText.BookPaletteOcean ), [ "#f1f8fa", "#173847", "#205e78", "#3b889c", "#176c91" ] ),
+        ( nameof( FormattingText.BookPaletteSandstone ), [ "#f7edda", "#493d2f", "#765329", "#a17040", "#82531c" ] )
     ];
 
     private Button BookColorsGallery()

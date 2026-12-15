@@ -1,5 +1,7 @@
+using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting;
@@ -12,9 +14,11 @@ public interface IDraftStyleScheduler
     Task<bool> DispatchAsync( Func<bool> apply );
 }
 
-public sealed class FormattingModule : IBookProofModule
+public sealed class FormattingModule : IBookProofModule, ILocalizedModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "formatting" ) );
+
+    public ResourceManager Texts => FormattingText.Resources;
 
     public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
 }

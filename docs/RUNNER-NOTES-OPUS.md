@@ -25,6 +25,95 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-14 — Taking over the modularization work (#646)
+
+- **Owner instruction.** This runner continues the command migration that VasoliChatGPT left at f596b700. Verification
+  follows the pipeline: a changed module is checked with its dependents, and the integrated GUI suite runs once the
+  module migration is finished.
+- **Local module check.** For each changed module: scoped InspectCode (2026.3.0.2, HINT, zero findings) on its source
+  and test projects, Release build and the package tests. The host still has to compile, so every slice also passes
+  the Release build of `BookProof.slnx`, the format and clone checks, the command matrix check and `tests/ci`.
+  CodeQL and Qodana are not available locally; the module jobs on GitHub cover them.
+- **Baseline.** `BookProof.slnx` at f596b700 builds in Release with zero warnings.
+- **1a6fb912 — inline formatting and the format painter in Formatting.** Nine exact handlers. Formatting: InspectCode
+  clean on source and tests, 7 package tests passed. 353 CI tests passed. Formatting has no dependent module.
+- **f73ed37d — footnote, endnote and index commands in RichContent.** Six exact handlers. RichContent: InspectCode
+  clean on source and tests, 7 package tests passed. 355 CI tests passed. RichContent has no dependent module.
+- **766dac23 — page marker, thematic break and anchor commands in RichContent.** Five exact handlers. RichContent:
+  InspectCode clean on source and tests, 8 package tests passed. 357 CI tests passed. 1e6a605b regenerates the
+  command matrix that 766dac23 left stale by one test file name; a piped check had hidden its exit code.
+- **885d0266 — contents, page list and structure overview commands in EpubStructure.** Four exact handlers.
+  EpubStructure: InspectCode clean on source and tests, 5 package tests passed. 359 CI tests passed. The three
+  metadata commands stay in the host: they register with the session group and share the package rule.
+- **cabb29ff — package metadata, cover and manifest commands and their rule in EpubStructure.** Three exact handlers
+  in the session refresh group. The module owns the package rule that the host and the structure overview now ask
+  for. EpubStructure: InspectCode clean, 6 package tests passed. 361 CI tests passed.
+- **Links and images in RichContent (this commit).** Five exact handlers in the editing group; Remove image has no
+  palette entry. RichContent: InspectCode clean, 9 package tests passed. 363 CI tests passed.
+- **Style library and selection commands in Formatting (this commit).** Fifteen library and two selection handlers
+  with six per-style namespaces; the module keeps the two refresh groups apart. Formatting: InspectCode clean on
+  source and tests, 8 package tests passed. 367 CI tests passed. Release build of `BookProof.slnx`: 0 warnings.
+- **Owner feedback on the module split (2026-12-15).** The owner inspected seven or eight modules and found that none
+  owns its localization, graphics or ribbon appearance, and that the modules are far from owning their domain.
+  Measured at 47788614: Core 52,466 and App 50,386 nonblank C# lines (86 % together); References, Print, Zotero and
+  Lexicon 8,843; all other module packages about 8,500 together. Formatting has 340 lines while its domain has about
+  4,000 lines in Core and as many in App. The command slices of #646 move registrations, not domains. MOD-06 (#649)
+  and the functional extractions MOD-11…MOD-19 and MOD-33…MOD-40 are open and not started, and ADR-5 keeps domains
+  in Core. Direction taken from the owner's remarks: stop adding thin command slices and extract one module end to
+  end as the pattern, starting with Formatting (#677): domain logic, dialogs and controls, its own catalog and
+  icons. ADR-5 needs the owner's explicit revision before Core domain folders move.
+- **Formatting extraction map.** A read-only audit at 899d4eb4 mapped the domain's dependencies; the map and the
+  nine-step order are in the inventory ("Formatting extraction map (#677)"). Steps 1 to 3 need no decision. Step 4
+  (a public transaction API on `EditingSession` or `InternalsVisibleTo`) changes ADR-4 and ADR-5, and step 6 moves
+  the TD-30 owner file `Themes/StudioClasses.cs`, which AGENTS.md pins to App. Both wait for the owner.
+- **Formatting owns its catalog (this commit, #649 and #677 step 1).** 31 entries moved from `UiText` to
+  `src/BookProof.Formatting/Localization/FormattingText` with `scripts/move_catalog_keys.py`. The module reads typed
+  accessors; `ILocalizedModule` gives the host the catalog for keys it receives by name, and `UiText.Lookup` falls
+  back to the catalogs of the installed modules. The package ships both Serbian satellites and depends on the
+  accessor generator, so `build.yml` gives Formatting its own generated job. Release build of `BookProof.slnx`:
+  0 warnings. Formatting: InspectCode clean on source and tests, 10 package tests passed. Modules (contract
+  changed): InspectCode clean, package tests passed. 368 CI tests passed. Filtered GUI checks
+  that read the moved entries through the host (ribbon tips, style refactoring, style gallery, typography, font
+  picking, Serbian catalogs): 21 passed. Core Serbian catalog checks: 3 passed.
+- **88aee4c3** is the catalog commit above.
+- **The domain's remaining own text in the Formatting catalog (this commit, #649 and #677).** 272 further entries
+  that only the 31 formatting files of the application read (style, typography, Unicode and paragraph dialogs,
+  the style and typography window workflows, the font catalog) moved to `FormattingText`; 46 source and test files
+  read them through the module's accessors. The catalog has 303 entries, `UiText` 3,396. Release build of
+  `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 10 package tests passed.
+  368 CI tests passed. Filtered GUI checks (style, typography, font, paragraph, format, Unicode, Serbian, dash,
+  character): 149 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **323b19c9** is the commit above.
+- **Owner confirmation (2026-12-15).** After reviewing 323b19c9 the owner noted that it moved resources only: no test
+  moved, and the 31 application files it touches belong to the module's domain but are not in it. "That was only an
+  example, but a module must own its whole domain, not only those resources." This confirms that domain code leaves
+  Core and the application for its module, which revises ADR-5, and authorizes the means: a public transaction seam
+  on the session and a shared UI package for dialogs. The TD-30 owner file keeps its relative path and its role.
+- **Leaf formatting helpers out of Core (this commit, #677 step 2).** `FontSizeSteps`, `CssLengthSteps` and
+  `ParagraphFormatting` with `SelectedCssValue` moved from Core to `src/BookProof.Formatting` (132 lines), and the
+  font ladder check and the three paragraph summary checks moved from the Core suite to the package tests. The Core
+  check of relative units reads `DesignDocument.Formatting` for its paragraph instead of the moved summary.
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 14 package tests
+  passed. Core (changed): InspectCode clean, 621 package tests passed. 368 CI tests passed. Filtered GUI checks (font,
+  paragraph, style editor, named style, format): 75 passed, 0 failed.
+- **Style library workflows in the module (this commit, #677 step 3).** New, duplicate, modify, rename, delete,
+  replace, merge, import, export, remove unused and book themes left `StudioWindow.StyleManagement.cs` (257 to 91
+  lines) for `src/BookProof.Formatting/Styles/StyleLibraryWorkflows.cs`. `IStyleLibraryHost` and
+  `IStyleLibraryDialogs` state what the module needs from the application; the window implements both as private
+  adapters, so the GUI checks still drive the dialogs through `IStudioDialogs`. Nine package tests drive the
+  workflows without a window (rename, stale answer, no revision, new/duplicate/modify, delete, remove unused,
+  replace, export, import, themes); merge keeps its GUI check only. 55 more entries moved to `FormattingText`
+  (358; `UiText` 3,341).
+  Release build of `BookProof.slnx`: 0 warnings. Formatting: InspectCode clean on source and tests, 23 package tests
+  passed. 368 CI tests passed, format and clone gates clean. Filtered GUI checks (style, theme, design, color,
+  palette, ligature): 185 passed, 0 failed. Core Serbian catalog checks: 3 passed.
+- **Unresolved observation.** A partial parallel GUI run at 1a6fb912 (about 180 of 866 checks) had one failure in
+  shard 3 of 4: "Reading columns follow the pane width…" lost the reader's place after zoom (offset 1335, block at
+  2055). Neither slice touches Reading. It was not rerun alone, so it may be a load effect of four local shards.
+  Check it in the integrated pass.
+- **Next.** The Formatting extraction (#677) with its own resources (#649). The remaining thin command slices
+  (fonts, colors, paragraphs, application menu, reading ribbons, ink) follow inside their domain extractions.
+
 ## 2026-12-14 — Resync after the weekly usage stop
 
 - **Stop.** The runner and its five helper agents stopped on 2026-12-10 at the weekly usage limit. Main moved by 498

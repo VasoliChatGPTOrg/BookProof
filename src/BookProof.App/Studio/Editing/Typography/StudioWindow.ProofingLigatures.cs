@@ -1,3 +1,4 @@
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Proofing;
 
 namespace Vipl.BookProof.App;
@@ -23,7 +24,7 @@ public sealed partial class StudioWindow
         }
         await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );
         await RefreshAfterDraftEditAsync();
-        GlobalStatus.Text = UiText.Format( UiText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
+        GlobalStatus.Text = UiText.Format( FormattingText.TypographyApplied, accepted.Sum( file => file.Stages.Sum( preview => preview.Changes.Count ) ) );
         return;
 
         bool Current() => work.IsCurrent && CurrentProofingScope( request );

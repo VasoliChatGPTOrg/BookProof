@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>Session-scoped draft style optimization for BookProof.</Description>
+    <Description>Formatting, typography and styles for BookProof: commands, draft style optimization and their interface text.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Rider loads its project settings directly from this sidecar. -->
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
+    <AdditionalFiles Include="Localization/FormattingText.resx" CatalogNamespace="Vipl.BookProof.Formatting.Localization" CatalogAccess="public" />
   </ItemGroup>
 </Project>

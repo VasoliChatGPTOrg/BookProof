@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -514,13 +515,13 @@ internal sealed partial class GuiSuite
             var preview = Find<TextBlock>( dialog, "StyleVisualPreview" );
             Check( preview is { FontWeight: FontWeight.Bold, FontStyle: FontStyle.Italic }, "Editor preview ignored numeric weight or oblique slant" );
             var tag = Find<ComboBox>( dialog, "StyleTag" );
-            Check( tag.SelectedItem?.ToString() == HtmlTags.Paragraph && tag.Items[ 0 ]?.ToString() == UiText.KeepExistingTag );
+            Check( tag.SelectedItem?.ToString() == HtmlTags.Paragraph && tag.Items[ 0 ]?.ToString() == FormattingText.KeepExistingTag );
             Check( tag.Items.Skip( 1 ).Select( item => item?.ToString() ).SequenceEqual( HtmlGrammar.StyleBlocks ), "Tag choices diverged from the validated style blocks" );
             tag.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Check( dialog.Candidate is { Tag: null } );
             var slant = dialog.GetVisualDescendants().OfType<ComboBox>().Single( box => box.Items.Any( item => item?.ToString() == "oblique" ) );
-            Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == UiText.Inherit );
+            Check( slant.SelectedItem?.ToString() == "oblique" && slant.Items[ 0 ]?.ToString() == FormattingText.Inherit );
             slant.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
             Check( Find<TextBox>( dialog, "Style-" + CssProperties.FontStyle ).Text == "" && dialog.Candidate is { } inherited && !inherited.Properties.ContainsKey( CssProperties.FontStyle ),
@@ -531,7 +532,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.SelectParagraph( buffer, 1 );
             Dispatcher.UIThread.RunJobs();
-            Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.EndsWith( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
+            Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.EndsWith( FormattingText.NoNamedClassSuffix, StringComparison.Ordinal ) );
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == UiText.Inherited && Find<TextBlock>( studio, "StudioParagraphSpacing" ).Text == "1.5" );
             studio.DialogAnswers.Style = _ => Task.FromResult<NamedStyle?>( heavy );
             Execute( studio, "modify-style" );
@@ -550,7 +551,7 @@ internal sealed partial class GuiSuite
             Check( cards[ 0 ].Bounds.Width == StudioLayout.Number( "StyleGallery.Card.Width", studio ) && viewport.Bounds.Width == StudioLayout.Number( "StyleGallery.Viewport.Width", studio ),
                 "Style gallery geometry did not come from the theme" );
             Execute( studio, "select-style:" + BookStyles.BodyId );
-            Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( UiText.NoNamedClassSuffix, StringComparison.Ordinal ) );
+            Check( !Find<TextBlock>( studio, "StudioParagraphSelection" ).Text!.Contains( FormattingText.NoNamedClassSuffix, StringComparison.Ordinal ) );
             Check( Find<TextBlock>( studio, "StudioParagraphFont" ).Text == heavy.Properties[ CssProperties.FontFamily ] );
             NamedStyle? offered = null;
             studio.DialogAnswers.Style = style =>
@@ -559,7 +560,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<NamedStyle?>( null );
             };
             Execute( studio, "new-style" );
-            Check( offered is { } created && created.Name == UiText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
+            Check( offered is { } created && created.Name == FormattingText.NewStyle && created.Tag == HtmlTags.Paragraph && BookStyles.Catalog( studio.Session.Project.After! ).All( existing => existing.Id != created.Id && existing.ClassName != created.ClassName ),
                 "New style did not start from a unique localized managed copy" );
         } );
 

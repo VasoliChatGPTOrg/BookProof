@@ -23,8 +23,16 @@ public sealed class AutomationPreview : ITransformPreview
     private readonly IReadOnlyDictionary<string, ImmutableArray<byte>> _resources;
     private readonly string? _manifestNcxPath;
 
-    internal AutomationPreview( EditingSession? owner, AutomationPlan plan, ImmutableArray<AutomationStageResult> stages, ImmutableArray<SourceFileTransformation> files,
-        IReadOnlyList<TransformSource> sources, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, string? manifestNcxPath )
+    internal AutomationPreview( EditingSession? owner,
+        AutomationPlan plan,
+        ImmutableArray<AutomationStageResult> stages,
+        ImmutableArray<SourceFileTransformation> files,
+        IReadOnlyList<TransformSource> sources,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> resources,
+        string? manifestNcxPath,
+        ImmutableArray<AutomationChange> changes,
+        ImmutableHashSet<AutomationChange> rejected,
+        ImmutableHashSet<AutomationChange> leftOut )
     {
         Owner = owner;
         Plan = plan;
@@ -33,7 +41,54 @@ public sealed class AutomationPreview : ITransformPreview
         _sources = sources;
         _resources = resources;
         _manifestNcxPath = manifestNcxPath;
+        Changes = changes;
+        Rejected = rejected;
+        LeftOut = leftOut;
     }
+
+    /// <summary>Every change the stages proposed in this run, in stage order; text and element stages list theirs (#598).</summary>
+    public ImmutableArray<AutomationChange> Changes { get; }
+
+    /// <summary>The changes the reviewer rejected; the run wrote none of them.</summary>
+    public ImmutableHashSet<AutomationChange> Rejected { get; }
+
+    /// <summary>The proposed changes the run did not write: the rejected ones and those that build on a rejected one.</summary>
+    public ImmutableHashSet<AutomationChange> LeftOut { get; }
+
+    /// <summary>
+    /// The changes the run before this one wrote that this run no longer proposes, because an earlier rejection left different
+    /// text for their stage; empty for a first run.
+    /// </summary>
+    public ImmutableArray<AutomationChange> NoLongerProposed { get; private init; } = [];
+
+    /// <summary>The changes this run proposes that the run before it did not; empty for a first run.</summary>
+    public ImmutableHashSet<AutomationChange> New { get; private init; } = [];
+
+    /// <summary>Whether the run wrote a change it proposed.</summary>
+    public bool Writes( AutomationChange change ) => Changes.Contains( change ) && !LeftOut.Contains( change );
+
+    /// <summary>
+    /// The plan run again with the given changes rejected (#598): each stage after a rejection reads the text the accepted
+    /// changes leave, a change keeps its choice when it is proposed again, and what this run wrote but the new one no longer
+    /// proposes, or what the new one newly proposes, is listed.
+    /// </summary>
+    /// <exception cref="OperationCanceledException">The run was canceled.</exception>
+    public AutomationPreview Reconsider( IEnumerable<AutomationChange> rejected, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( rejected );
+        var choice = rejected.ToImmutableHashSet();
+        var next = AutomationPipeline.Run( Plan, _sources, _resources, Owner, null, ct, _manifestNcxPath, choice );
+        var before = Changes.ToHashSet();
+        return next.WithHistory( [ .. Changes.Where( change => Writes( change ) && !next.Changes.Contains( change ) ) ],
+            [ .. next.Changes.Where( change => !before.Contains( change ) ) ] );
+    }
+
+    private AutomationPreview WithHistory( ImmutableArray<AutomationChange> noLongerProposed, ImmutableHashSet<AutomationChange> added ) =>
+        new( Owner, Plan, Stages, Files, _sources, _resources, _manifestNcxPath, Changes, Rejected, LeftOut )
+        {
+            NoLongerProposed = noLongerProposed,
+            New = added
+        };
 
     private EditingSession? Owner { get; }
 
@@ -69,7 +124,7 @@ public sealed class AutomationPreview : ITransformPreview
         {
             Enabled = stage.Enabled && chosen.Contains( index + 1 )
         } ) ] );
-        return AutomationPipeline.Run( plan, _sources, _resources, Owner, null, ct, _manifestNcxPath ).AcceptAll( ct );
+        return AutomationPipeline.Run( plan, _sources, _resources, Owner, null, ct, _manifestNcxPath, Rejected ).AcceptAll( ct );
     }
 }
 
@@ -93,9 +148,19 @@ public static class AutomationPipeline
     /// <param name="progress">Told each stage before it runs.</param>
     /// <param name="ct">Cancels between stages and inside each stage's own pipeline.</param>
     /// <param name="manifestNcxPath">The NCX path declared by the EPUB package, if any.</param>
-    internal static AutomationPreview Run( AutomationPlan plan, IReadOnlyList<TransformSource> documents, IReadOnlyDictionary<string, ImmutableArray<byte>> resources, EditingSession? owner,
-        IProgress<AutomationProgress>? progress, CancellationToken ct, string? manifestNcxPath = null )
+    /// <param name="rejected">The changes the reviewer rejected (#598); none of them, nor what builds on them, is written.</param>
+    internal static AutomationPreview Run( AutomationPlan plan,
+        IReadOnlyList<TransformSource> documents,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> resources,
+        EditingSession? owner,
+        IProgress<AutomationProgress>? progress,
+        CancellationToken ct,
+        string? manifestNcxPath = null,
+        ImmutableHashSet<AutomationChange>? rejected = null )
     {
+        rejected ??= [];
+        var proposed = ImmutableArray.CreateBuilder<AutomationChange>();
+        var leftOut = ImmutableHashSet.CreateBuilder<AutomationChange>();
         ArgumentNullException.ThrowIfNull( plan );
         var current = documents.ToDictionary( document => document.Path, document => document.Source, StringComparer.Ordinal );
         var written = new Dictionary<string, List<SourceCleanupPreview>>( StringComparer.Ordinal );
@@ -114,7 +179,9 @@ public static class AutomationPipeline
             progress?.Report( new( index + 1, plan.Stages.Length, stage.Name ) );
             try
             {
-                var ( changes, files ) = RunStage( stage, documents, current, resources, manifestNcxPath, ct );
+                var ( changes, files, listed ) = RunStage( stage, index + 1, documents, current, resources, manifestNcxPath, rejected, ct );
+                proposed.AddRange( listed.Proposed );
+                leftOut.UnionWith( listed.LeftOut );
                 foreach ( var file in files )
                 {
                     current[ file.Path ] = file.After;
@@ -138,11 +205,18 @@ public static class AutomationPipeline
         var changed = documents
             .Where( document => current[ document.Path ] != document.Source )
             .Select( document => new SourceFileTransformation( document.Path, document.Source, current[ document.Path ], [ .. written[ document.Path ] ] ) );
-        return new( owner, plan, results.MoveToImmutable(), [ .. changed ], documents, resources, manifestNcxPath );
+        return new( owner, plan, results.MoveToImmutable(), [ .. changed ], documents, resources, manifestNcxPath, proposed.ToImmutable(), rejected,
+            leftOut.ToImmutable() );
     }
 
-    private static ( int Changes, ImmutableArray<SourceFileTransformation> Files ) RunStage( AutomationStage stage, IReadOnlyList<TransformSource> documents, Dictionary<string, string> current,
-        IReadOnlyDictionary<string, ImmutableArray<byte>> resources, string? manifestNcxPath, CancellationToken ct )
+    private static ( int Changes, ImmutableArray<SourceFileTransformation> Files, AutomationStageChanges Listed ) RunStage( AutomationStage stage,
+        int number,
+        IReadOnlyList<TransformSource> documents,
+        Dictionary<string, string> current,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> resources,
+        string? manifestNcxPath,
+        IReadOnlySet<AutomationChange> rejected,
+        CancellationToken ct )
     {
         if ( stage.Scope.FirstOrDefault( path => !current.ContainsKey( path ) ) is { } unknown )
         {
@@ -157,7 +231,12 @@ public static class AutomationPipeline
         {
             case AutomationStageKind.Css:
                 var styles = CssTransformPipeline.Run( stage.CssRules!, sources, resources, null, ct );
-                return ( styles.Findings.Length, styles.AcceptAll( ct ) );
+                var ( css, cssAccepted ) = AutomationChanges.Select( number,
+                    [ .. styles.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, $"{finding.Element} {finding.Property}: {finding.Before}",
+                        $"{finding.ResultProperty}: {finding.After}", finding.DependsOn ) ) ],
+                    styles.Findings.Select( finding => finding.Number ),
+                    rejected );
+                return ( styles.Findings.Length, css.LeftOut.IsEmpty ? styles.AcceptAll( ct ) : styles.Accept( cssAccepted, ct ), css );
             case AutomationStageKind.Html:
                 if ( !stage.Scope.IsEmpty && sources.FirstOrDefault( source => source.IsNavigationDocument ) is { } navigation )
                 {
@@ -170,7 +249,11 @@ public static class AutomationPipeline
                     .Select( AsItStands ),
                     .. HtmlTransformPipeline.NavigationSources( resources, manifestNcxPath ) ];
                 var elements = HtmlTransformPipeline.Run( stage.HtmlRules!, sources, references, null, ct );
-                return ( elements.Findings.Length, elements.AcceptAll( ct ) );
+                var ( html, htmlAccepted ) = AutomationChanges.Select( number,
+                    [ .. elements.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, finding.Before, finding.After, finding.DependsOn ) ) ],
+                    elements.Acceptable,
+                    rejected );
+                return ( elements.Findings.Length, html.LeftOut.IsEmpty ? elements.AcceptAll( ct ) : elements.Accept( htmlAccepted, ct ), html );
             case AutomationStageKind.Move:
                 // A move that a document refuses stops the plan there, naming the stage and the document (#601, #598).
                 var moves = HtmlMovePipeline.Run( stage.MoveRule!, sources, null, ct );
@@ -179,10 +262,15 @@ public static class AutomationPipeline
                     throw new BookOperationRefusedException( ErrorText.Format( ErrorText.AutomationMoveStageRefused, stage.Name, refused.Path ) );
                 }
 
-                return ( moves.Findings.Sum( finding => finding.Moved.Length ), moves.Changes );
+                // A move stage is chosen as a whole; its moves are not listed one by one.
+                return ( moves.Findings.Sum( finding => finding.Moved.Length ), moves.Changes, AutomationStageChanges.None );
             case AutomationStageKind.Text:
                 var text = TransformPipeline.Run( stage.TextRules!, sources, null, ct );
-                return ( text.Findings.Length, text.AcceptAll( ct ) );
+                var ( texts, textAccepted ) = AutomationChanges.Select( number,
+                    [ .. text.Findings.Select( finding => ( finding.Number, finding.RuleId, finding.Path, finding.Before, finding.After, finding.DependsOn ) ) ],
+                    text.Findings.Select( finding => finding.Number ),
+                    rejected );
+                return ( text.Findings.Length, texts.LeftOut.IsEmpty ? text.AcceptAll( ct ) : text.Accept( textAccepted, ct ), texts );
             default:
                 throw new UnreachableException();
         }

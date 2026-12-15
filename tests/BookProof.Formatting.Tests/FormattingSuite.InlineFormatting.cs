@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -16,10 +17,10 @@ internal sealed partial class FormattingSuite
             var copied = false;
             string? editing = null;
             string? position = null;
-            var locale = "en";
+            Speak( "en" );
             ( string Id, InlineFormat Format )? toggled = null;
             string? action = null;
-            InlineFormattingCommands commands = new( () => editing, () => position, () => selected, () => copied, key => locale + key );
+            InlineFormattingCommands commands = new( () => editing, () => position, () => selected, () => copied );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             ( string Id, InlineFormat Format )[] toggles =
             [
@@ -46,17 +47,17 @@ internal sealed partial class FormattingSuite
             Check( InlineFormattingCommands.Shortcut( "underline" ) == ConsoleKey.U && InlineFormattingCommands.Shortcut( "strikethrough" ) is null );
 
             // A caret refuses the toggles and clearing. Copying follows only the content position.
-            Check( await router.ExecuteAsync( "bold" ) == "enSelectTextForInlineFormatting" && toggled is null );
-            Check( router.Unavailable( "clear-formatting" ) == "enSelectTextForInlineFormatting" );
+            Check( await router.ExecuteAsync( "bold" ) == English( nameof( FormattingText.SelectTextForInlineFormatting ) ) && toggled is null );
+            Check( router.Unavailable( "clear-formatting" ) == English( nameof( FormattingText.SelectTextForInlineFormatting ) ) );
             Check( await router.ExecuteAsync( "copy-formatting" ) is null && action == "copy" );
             position = "no position";
             Check( router.Unavailable( "copy-formatting" ) == position );
 
             // The painter asks for a captured format before it reports the missing range.
-            locale = "sr";
-            Check( router.Unavailable( "apply-formatting" ) == "srCopyInlineFormattingFirst" );
+            Speak( "sr-Latn" );
+            Check( router.Unavailable( "apply-formatting" ) == Serbian( nameof( FormattingText.CopyInlineFormattingFirst ) ) );
             copied = true;
-            Check( router.Unavailable( "apply-formatting" ) == "srSelectTextForInlineFormatting" );
+            Check( router.Unavailable( "apply-formatting" ) == Serbian( nameof( FormattingText.SelectTextForInlineFormatting ) ) );
             editing = "read-only";
             Check( toggles.All( toggle => router.Unavailable( toggle.Id ) == editing ) && router.Unavailable( "apply-formatting" ) == editing );
             editing = null;

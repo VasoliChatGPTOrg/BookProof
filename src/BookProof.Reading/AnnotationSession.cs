@@ -13,6 +13,20 @@ public sealed class AnnotationSession : ISessionParticipant<EditingSession>
     private EditingSession? _session;
     private Func<bool>? _pending;
 
+    /// <summary>The palette and direct ribbon fields share one project edit. Replaying the current setting is a no-op.</summary>
+    public bool ChangeDisplay( Func<AnnotationDisplay, AnnotationDisplay> change )
+    {
+        if ( _session is not { } session )
+            return false;
+        var display = session.Workspace.AnnotationDisplay;
+        var next = change( display );
+        if ( next == display )
+            return false;
+        session.Workspace.AnnotationDisplay = next;
+        session.Touch();
+        return true;
+    }
+
     void ISessionParticipant<EditingSession>.Activate( EditingSession session ) => _session = session;
 
     void ISessionParticipant<EditingSession>.OnChanged()

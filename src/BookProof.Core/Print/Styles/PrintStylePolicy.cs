@@ -49,7 +49,10 @@ public sealed record PrintStyleText( string Text, int Removed, int Expanded, int
     /// </summary>
     public int NotFiltered { get; init; }
 
-    public bool Changed => Removed + Expanded + Rescaled + Raised > 0;
+    /// <summary>Issue #417 (input device profile): how many declarations had their pixel lengths read as the source device's pixels.</summary>
+    public int Reinterpreted { get; init; }
+
+    public bool Changed => Removed + Expanded + Rescaled + Raised + Reinterpreted > 0;
 }
 
 /// <summary>
@@ -80,6 +83,8 @@ public sealed record PrintStyleReview( int Raised, int NotRaised, int NotFiltere
 /// <c>margin</c> the engine applies and the margin filter takes it out.</item>
 /// <item>Issue #587 (element/class-specific minimum line height): a stated minimum line height raises every line height of
 /// the book's rules and kept style attributes that is below it, as <see cref="PrintLineHeightFloor"/> describes.</item>
+/// <item>Issue #417 (input device profile): a stated source device writes the pixel lengths of the book's rules and kept style
+/// attributes as CSS pixels of the same physical length, as <see cref="PrintSourcePixels"/> describes.</item>
 /// </list>
 /// </summary>
 public sealed partial class PrintStylePolicy
@@ -103,7 +108,7 @@ public sealed partial class PrintStylePolicy
     ];
 
     /// <summary>The settings read here, by key.</summary>
-    public static ImmutableArray<string> SettingKeys { get; } = [ KeepInlineKey, .. FilterKeys.Select( entry => entry.Key ), OtherPropertiesKey, ExpandKey ];
+    public static ImmutableArray<string> SettingKeys { get; } = [ KeepInlineKey, .. FilterKeys.Select( entry => entry.Key ), OtherPropertiesKey, ExpandKey, PrintSourcePixels.SettingKey ];
 
     /// <summary>
     /// Issue #587: the settings whose effect on the book's own styles <see cref="Review"/> counts: the minimum line height,
@@ -139,7 +144,8 @@ public sealed partial class PrintStylePolicy
         new( KeepsInlineStyles, Filters, string.Join( ",", OtherProperties.Concat( UnusableProperties ) ), ExpandsShorthands )
         {
             FontScale = scale,
-            LineHeightFloor = floor
+            LineHeightFloor = floor,
+            SourcePixels = SourcePixels
         };
 
     /// <summary>A print that keeps style attributes and changes no style.</summary>
@@ -167,8 +173,12 @@ public sealed partial class PrintStylePolicy
     /// <summary>Issue #587: the minimum the book's own line heights are raised to; null where they stay as the book states them.</summary>
     public PrintLineHeightFloor? LineHeightFloor { get; private init; }
 
+    /// <summary>Issue #417: how the book's pixel lengths are read; null where they stay CSS pixels.</summary>
+    public PrintSourcePixels? SourcePixels { get; private init; }
+
     /// <summary>Whether the policy changes any declaration it keeps; without that a stylesheet is used as the book holds it.</summary>
-    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null || LineHeightFloor is not null;
+    public bool ChangesDeclarations => Filters != PrintStyleFilters.None || !OtherProperties.IsEmpty || ExpandsShorthands || FontScale is not null || LineHeightFloor is not null
+        || SourcePixels is not null;
 
     [ GeneratedRegex( "^(?:--[A-Za-z0-9_-]+|-?[A-Za-z_][A-Za-z0-9_-]*)$" ) ]
     private static partial Regex PropertyName();
@@ -180,7 +190,8 @@ public sealed partial class PrintStylePolicy
         var filters = FilterKeys.Where( entry => PrintProfiles.Value( profile, entry.Key ).Flag ).Aggregate( PrintStyleFilters.None, ( all, entry ) => all | entry.Filter );
         return new( PrintProfiles.Value( profile, KeepInlineKey ).Flag, filters, PrintProfiles.Value( profile, OtherPropertiesKey ).Text, PrintProfiles.Value( profile, ExpandKey ).Flag )
         {
-            LineHeightFloor = PrintLineHeightFloor.Read( profile )
+            LineHeightFloor = PrintLineHeightFloor.Read( profile ),
+            SourcePixels = PrintSourcePixels.Read( profile )
         };
     }
 
@@ -250,12 +261,13 @@ public sealed partial class PrintStylePolicy
             }
 
             var name = Normalized( CssSource.PropertyName( declaration.Property ) );
-            var ( value, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
+            var ( stated, important ) = Core.InlineStyle.SplitImportance( text[ declaration.ValueStart .. declaration.ValueEnd ] );
+            var value = Reinterpreted( name, stated, counts );
             if ( Rewritten( name, value, counts ) is ( true, var replacement ) )
             {
-                if ( replacement is not null )
+                if ( ( replacement ?? ( value == stated ? null : value ) ) is { } written )
                 {
-                    ReplaceValue( result, text, declaration, replacement + Importance( important ) );
+                    ReplaceValue( result, text, declaration, written + Importance( important ) );
                 }
 
                 continue;
@@ -271,11 +283,14 @@ public sealed partial class PrintStylePolicy
                 counts.NotFiltered ++;
             }
 
-            if ( !ExpandsShorthands || !CssShorthands.IsKnown( name ) )
-                continue;
-            if ( CssShorthands.Expand( name, value ) is not { } longhands )
+            if ( !ExpandsShorthands || !CssShorthands.IsKnown( name ) || CssShorthands.Expand( name, value ) is not { } longhands )
             {
-                counts.NotExpanded ++;
+                counts.NotExpanded += ExpandsShorthands && CssShorthands.IsKnown( name ) ? 1 : 0;
+                if ( value != stated )
+                {
+                    ReplaceValue( result, text, declaration, value + Importance( important ) );
+                }
+
                 continue;
             }
 
@@ -292,8 +307,22 @@ public sealed partial class PrintStylePolicy
             Rescaled = counts.Rescaled,
             Raised = counts.Raised,
             NotRaised = counts.NotRaised,
-            NotFiltered = counts.NotFiltered
+            NotFiltered = counts.NotFiltered,
+            Reinterpreted = counts.Reinterpreted
         };
+    }
+
+    /// <summary>
+    /// Issue #417: a declared value with its pixel lengths read as the source device's pixels, or the value as stated where
+    /// no device is stated or the size follows the base size (#447), whose proportion to the body text decides it.
+    /// </summary>
+    private string Reinterpreted( string name, string value, FilterCounts counts )
+    {
+        if ( SourcePixels is null || ( FontScale is not null && name is CssProperties.FontSize or CssProperties.Font ) )
+            return value;
+        var reinterpreted = SourcePixels.Reinterpret( value );
+        counts.Reinterpreted += reinterpreted == value ? 0 : 1;
+        return reinterpreted;
     }
 
     /// <summary>
@@ -355,6 +384,7 @@ public sealed partial class PrintStylePolicy
         public int Raised { get; set; }
         public int NotRaised { get; set; }
         public int NotFiltered { get; set; }
+        public int Reinterpreted { get; set; }
     }
 
     private static string Importance( bool important ) => important ? " " + Core.InlineStyle.ImportantMark : "";

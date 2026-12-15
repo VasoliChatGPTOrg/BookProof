@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
@@ -163,8 +164,8 @@ internal sealed partial class GuiSuite
                 Check( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,
                     "The workspace or its draft did not survive the language change" );
                 Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
-                var serbianOcean = UiText.Resources.GetString( nameof( UiText.BookPaletteOcean ), serbian );
-                var englishOcean = UiText.Resources.GetString( nameof( UiText.BookPaletteOcean ), CultureInfo.InvariantCulture );
+                var serbianOcean = UiText.Resources.GetString( nameof( FormattingText.BookPaletteOcean ), serbian );
+                var englishOcean = UiText.Resources.GetString( nameof( FormattingText.BookPaletteOcean ), CultureInfo.InvariantCulture );
                 Check( serbianOcean != englishOcean && OceanPalette( translated ) == serbianOcean,
                     $"The preset palette caption did not follow the language handoff: {OceanPalette( translated )}" );
 
@@ -188,7 +189,7 @@ internal sealed partial class GuiSuite
             } );
             return;
             string Home( StudioWindow window ) => ( string ) window.Ribbon.Items.OfType<TabItem>().Single( item => item.Tag is StudioRibbonTab.Home ).Header!;
-            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( UiText.BookPaletteOcean ) ).Caption;
+            string OceanPalette( StudioWindow window ) => OfferedPalettes( window ).Single( choice => choice.Value == nameof( FormattingText.BookPaletteOcean ) ).Caption;
         } );
 
         // Issue #521 (Serbian Cyrillic is a separately selectable locale; persist the selected language and switch all open UI

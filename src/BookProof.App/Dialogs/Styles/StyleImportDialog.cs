@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>
@@ -8,13 +10,13 @@ internal sealed class StyleImportDialog : StudioDialog
 {
     internal StyleImportDialog( ImmutableArray<StyleImportEntry> entries )
     {
-        Title = UiText.RibbonImportStyleLibrary;
+        Title = FormattingText.RibbonImportStyleLibrary;
         Classes.Add( StudioClasses.StyleMergeDialog );
         var choices = entries.Select( ( entry, index ) => ChoiceField( "StyleImport-" + index,
             [ .. entry.Actions.Select( action => new DialogOption<StyleImportAction>( action, ActionName( action ) ) ) ],
             entry.DefaultAction,
             BookStyles.DisplayName( entry.Style ) ) ).ToArray();
-        var import = PrimaryButton( UiText.StyleImportAction, () => choices.Select( choice => ( ( DialogOption<StyleImportAction> ) choice.SelectedItem! ).Value ).ToImmutableArray() );
+        var import = PrimaryButton( FormattingText.StyleImportAction, () => choices.Select( choice => ( ( DialogOption<StyleImportAction> ) choice.SelectedItem! ).Value ).ToImmutableArray() );
         Register( "StyleImportConfirm", import );
         var rows = new StackPanel
         {
@@ -26,21 +28,21 @@ internal sealed class StyleImportDialog : StudioDialog
             rows.Children.Add( choice );
         }
 
-        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( UiText.StyleImportHelp ) ], import, rows );
+        Content = ScrollingForm( [ DialogTitle( Title ), WrappedText( FormattingText.StyleImportHelp ) ], import, rows );
     }
 
     private static string ActionName( StyleImportAction action ) => action switch
     {
-        StyleImportAction.Add => UiText.StyleImportAdd,
-        StyleImportAction.Replace => UiText.StyleImportReplace,
-        StyleImportAction.Copy => UiText.StyleImportCopy,
-        _ => UiText.StyleImportSkip
+        StyleImportAction.Add => FormattingText.StyleImportAdd,
+        StyleImportAction.Replace => FormattingText.StyleImportReplace,
+        StyleImportAction.Copy => FormattingText.StyleImportCopy,
+        _ => FormattingText.StyleImportSkip
     };
 
     private static string Describe( StyleImportEntry entry )
     {
-        var name = UiText.Format( UiText.UnusedStyleRow, BookStyles.DisplayName( entry.Style ), entry.Style.Selector );
+        var name = UiText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( entry.Style ), entry.Style.Selector );
         var collision = entry.SameIdentity ?? entry.SameName ?? entry.SameClass;
-        return collision is null ? name : UiText.Format( UiText.StyleImportCollision, name, BookStyles.DisplayName( collision ) );
+        return collision is null ? name : UiText.Format( FormattingText.StyleImportCollision, name, BookStyles.DisplayName( collision ) );
     }
 }

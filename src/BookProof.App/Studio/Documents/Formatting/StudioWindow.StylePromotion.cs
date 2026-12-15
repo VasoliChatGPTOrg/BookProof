@@ -1,14 +1,13 @@
+using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string UpdateStyleCommand = "update-style-from-selection";
-    private const string UpdateStylePrefix = "update-style:";
-    private const string StyleFromSelectionCommand = "style-from-selection";
-
     private Task UpdateNamedStyleAsync( string id ) => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( UpdateStyleCommand ) )
+        if ( CommandRefused( StyleCommands.Update ) )
             return;
         var context = CaptureParagraphDialog();
         var preview = Session.PreviewStyleUpdate( context.Selection, id, context.Range, work.Token );
@@ -17,7 +16,7 @@ public sealed partial class StudioWindow
             return;
         if ( !ParagraphDialogCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.DirectParagraphTargetChanged;
+            GlobalStatus.Text = FormattingText.DirectParagraphTargetChanged;
             return;
         }
 
@@ -27,7 +26,7 @@ public sealed partial class StudioWindow
             Revision = Session.Open( context.Selection.Side, context.Selection.Path ).Revision
         };
         await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.NamedStyleUpdatedFromSelection, preview.Name );
+        GlobalStatus.Text = UiText.Format( FormattingText.NamedStyleUpdatedFromSelection, preview.Name );
     } );
 
     /// <summary>
@@ -36,22 +35,22 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task CreateStyleFromSelectionAsync() => _sourceEdits.RunAsync( async work =>
     {
-        if ( CommandRefused( StyleFromSelectionCommand ) )
+        if ( CommandRefused( StyleCommands.FromSelection ) )
             return;
         var context = CaptureParagraphDialog();
-        var seed = Session.PreviewStyleFromSelection( context.Selection, UiText.NewStyle, context.Range, work.Token );
-        var choice = await Dialogs.StyleFromSelectionAsync( this, seed, UiText.Format( UiText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
+        var seed = Session.PreviewStyleFromSelection( context.Selection, FormattingText.NewStyle, context.Range, work.Token );
+        var choice = await Dialogs.StyleFromSelectionAsync( this, seed, UiText.Format( FormattingText.StyleFromSelectionName, BookStyles.DisplayName( seed.Template ) ) );
         if ( choice is null || !work.IsCurrent )
             return;
         if ( !ParagraphDialogCurrent( context ) )
         {
-            GlobalStatus.Text = UiText.DirectParagraphTargetChanged;
+            GlobalStatus.Text = FormattingText.DirectParagraphTargetChanged;
             return;
         }
 
         var created = await Session.CreateStyleFromSelectionAsync( seed, choice.Name, choice.Properties, work.Token );
         _selectedStyleId = created.Id;
         await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector );
+        GlobalStatus.Text = UiText.Format( FormattingText.StyleCreatedFromSelection, BookStyles.DisplayName( created ), created.Selector );
     } );
 }

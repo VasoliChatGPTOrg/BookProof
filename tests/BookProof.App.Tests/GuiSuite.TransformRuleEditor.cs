@@ -11,6 +11,29 @@ internal sealed partial class GuiSuite
 
     private void TransformRuleEditorChecks()
     {
+        // Issue #585, owner decision of 2026-12-10 (rule sets persist in the user data settings): rules kept in the editor are written
+        // to the person's rules library as well as the project, and a project without rules of its own starts from them in the editor;
+        // the project's own rules still win.
+        Test( "Rules kept in the text rule editor are stored in the user data settings and start the editor of a project without rules",
+            () =>
+        {
+            var ( studio, dialog, command ) = PreviewDashRule();
+            InvokeTextDialogButton( dialog, UiText.TransformApply, command );
+            var kept = studio.State.TextTransformRules;
+            Check( kept is not null && studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "Crtice" ] ), "The editor did not keep the rule with the project" );
+
+            studio.State.TextTransformRules = null;
+            Check( studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "Crtice" ] ), "A project without rules did not start from the person's rules" );
+            var ( reopened, closing ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
+            Check( Find<ListBox>( reopened, "TransformRuleList" ).ItemCount == 1, "The editor of a project without rules did not list the person's rules" );
+            reopened.Close();
+            Pump( closing );
+
+            studio.State.TextTransformRules = TransformRuleFile.Serialize( new( [ TextTransformRule.Create( "Projekat", TextMatchKind.Literal, "a", "b" ) ] ) );
+            Check( studio.TransformRules.Rules.Select( rule => rule.Name ).SequenceEqual( [ "Projekat" ] ), "The person's rules replaced the project's own rules" );
+            studio.CloseTestSession();
+        } );
+
         // Issue #454 (ordered unlimited enable/reorder/add/remove rules, literal/regex matches, scope, validation; no implicit
         // canonical edit): the Preparation ribbon's Text rules and Add rule open the editor, which adds, edits, reorders,
         // switches off and removes rules and names a rule that cannot run, while CSS and HTML rules still wait (#455, #456);
@@ -365,6 +388,17 @@ internal sealed partial class GuiSuite
         Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
             && Preserved( studio.Session.Project.After!, baseline.Revision ) && Preserved( studio.Session.Project.Before!, baseline.Original ),
             "Apply over a document changed since the preview was not refused unwritten: " + studio.GlobalStatus.Text );
+    }
+
+    /// <summary>Opens the text rule editor over the transform books in the Print workspace with one dash rule, dry run.</summary>
+    private ( StudioWindow Studio, TransformRulesDialog Dialog, Task Command ) PreviewDashRule()
+    {
+        var studio = OpenTransformBooks();
+        Execute( studio, "workspace-print" );
+        var ( dialog, command ) = OpenTextDialog<TransformRulesDialog>( studio, "print-text-rules" );
+        AddTransformRule( dialog, "Crtice", "--", "—" );
+        RunTransformDryRun( dialog );
+        return ( studio, dialog, command );
     }
 
     /// <summary>Checks that a review command does not open without a Revision, so the read-only Original is never its target.</summary>

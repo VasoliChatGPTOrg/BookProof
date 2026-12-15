@@ -10,6 +10,105 @@ internal sealed partial class CoreSuite
 
     private async Task PrintPreparationChecks()
     {
+        // Issue #690 (transferred #453 acceptance: chapter markers None/Rule/Break/Both/Recto/Verso, break rules and image removal
+        // applied to the output only): the output copy gives each detected chapter start the class of its break and rule and each
+        // break element a page break, which the print stylesheet styles, leaves the first image out, and keeps the book unchanged.
+        await Test( "Print structure detection marks chapter starts and break elements in the output copy and leaves the first image out",
+            async () =>
+            {
+                var ( book, before, prepared, chapter ) = await PreparedChapterCopy( "<p><img src='cover.png' alt=''/></p>\n<h1 class='title'>One</h1>\n<p>Text.</p>\n<hr class='scene'/>\n<h1>Two</h1>\n<p>More.</p>",
+                    ( "chapterXpath", "//h1" ), ( "chapterMark", "both" ), ( "breakXpath", "//hr[@class='scene']" ), ( "removeFirstImage", true ) );
+                Check( chapter.Contains( $"<h1 class='title {PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}'>One</h1>", StringComparison.Ordinal )
+                    && chapter.Contains( $"<h1 class=\"{PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}\">Two</h1>", StringComparison.Ordinal )
+                    && chapter.Contains( $"<hr class='scene {PrintOutputStructure.PageBreakClass}'/>", StringComparison.Ordinal ) && !chapter.Contains( "<img", StringComparison.Ordinal )
+                    && prepared.Refusals.IsEmpty && PrintLeftBook( book, before ),
+                    "The output copy did not carry the structure marks or changed the book: " + chapter );
+
+                var recto = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating( ( "chapterXpath", "//h1" ), ( "chapterMark", "recto" ) ) );
+                var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating( ( "chapterXpath", "//p/text()" ), ( "chapterMark", "both" ) ) );
+                Check( recto.Book.TryGetResource( "OEBPS/glava.xhtml", out var rectoBytes )
+                    && Book.Decode( rectoBytes ).Contains( $"<h1 class=\"{PrintOutputStructure.RectoBreakClass}\">Two</h1>", StringComparison.Ordinal )
+                    && refused.Refusals.Length == 1 && PrintOutputStructure.Css.Contains( "break-before: recto", StringComparison.Ordinal ),
+                    "A recto mark or a refused expression was not handled: " + string.Join( " ", refused.Refusals ) );
+            } );
+        // Issue #690 (transferred #453 acceptance "no fabricated alt text"; setting altFromMetadata "Populate missing alt from
+        // image metadata"): the output copy gives an image without alternate text the description its own file states, keeps
+        // a stated alt, and leaves the book and a profile without the setting unchanged.
+        await Test( "Print fills missing alternate text in the output copy from the image file's own description only when the profile asks",
+            async () =>
+            {
+                var image = Png( ( "tEXt", [ .. "Description"u8, 0, .. "Most na Drini"u8 ] ) );
+                var book = await PrintBodyBook( "", "", "<p><img src='slika.png'/></p>\n<p><img src='slika.png' alt=''/></p>\n<p><img src='slika.png' alt='Stari most'/></p>", "sr",
+                    font: ( "slika.png", "image/png", image ) );
+                var before = ResourceBytes( book );
+                var described = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating( ( PrintOutputAlternateText.SettingKey, true ) ) );
+                var plain = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() );
+                Check( described.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter
+                    && chapter.Contains( "<p><img src='slika.png' alt=\"Most na Drini\"/></p>\n<p><img src='slika.png' alt=\"Most na Drini\"/></p>", StringComparison.Ordinal )
+                    && chapter.Contains( "alt='Stari most'", StringComparison.Ordinal ) && described.Applied == 2
+                    && plain.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept ) && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ) && PrintLeftBook( book, before ),
+                    "The output copy did not take the image's own description, replaced a stated alt or changed the book: " + Book.Decode( bytes ) );
+            } );
+        // Issue #690 (transferred #453 fakeMargins "Remove repeated fake margins", acceptance "fake margins ... explicit"): when
+        // most paragraphs take the same left and right margin from the stylesheet, the output copy marks them so the print sets
+        // those margins to zero; a margin few paragraphs share (the quotation's) stays, and so does a book with few paragraphs.
+        await Test( "Print removes the margin most paragraphs share from the output copy and keeps a margin only some paragraphs take",
+            async () =>
+            {
+                const string css = "p { margin: 0 3em } p.quote { margin-left: 5em }";
+                var body = string.Concat( Enumerable.Range( 1, 6 ).Select( index => $"<p>Line {index}.</p>\n" ) ) + "<p class='quote'>Quoted.</p>";
+                var book = await PrintBodyBook( css, "", body, "sr" );
+                var before = ResourceBytes( book );
+                var profile = PrintProfileStating( ( PrintOutputFakeMargins.SettingKey, true ) );
+                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
+                const string both = $"<p class=\"{PrintOutputFakeMargins.LeftClass} {PrintOutputFakeMargins.RightClass}\">Line 1.</p>";
+                Check( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter && chapter.Contains( both, StringComparison.Ordinal )
+                    && chapter.Contains( $"<p class='quote {PrintOutputFakeMargins.RightClass}'>Quoted.</p>", StringComparison.Ordinal ) && prepared.Applied == 7
+                    && PrintOutputFakeMargins.Css.Contains( "margin-left: 0 !important", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
+                    "The output copy did not remove the repeated margins only, or changed the book: " + Book.Decode( bytes ) );
+
+                var brief = await PrintBodyBook( css, "", "<p>One.</p><p>Two.</p>", "sr" );
+                Check( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( brief ), profile ) is { Applied: 0 }
+                    && await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() ) is { Applied: 0 },
+                    "A short text or a profile without the setting lost its margins" );
+            } );
+        // Issue #690 (transferred #451 acceptance: "encoding at import with valid declared/auto and override handling, never
+        // reinterpret existing Unicode silently ... malformed encodings, unchanged EPUB"): an override reads a misdeclared or
+        // undeclared legacy document in the chosen encoding for the print, keeps a Unicode document with a refusal, refuses bytes
+        // the chosen encoding cannot hold, and the book and the declared/automatic default stay unchanged.
+        await Test( "Print reads legacy documents in the profile's input encoding and never reinterprets a Unicode document",
+            async () =>
+            {
+                Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
+                var unicode = await PrintBodyBook( "", "", "<p>Čačak, Šabac i Žabljak.</p>", "sr" );
+                var text = Book.Decode( unicode.Resources[ "OEBPS/glava.xhtml" ] );
+                var misdeclared = await Legacy( text.Replace( "encoding='utf-8'", "encoding='windows-1252'", StringComparison.Ordinal ) );
+                var undeclared = await Legacy( text.Replace( "<?xml version='1.0' encoding='utf-8'?>", "", StringComparison.Ordinal ) );
+                var before = ResourceBytes( misdeclared );
+                var central = PrintProfileStating( ( PrintInputEncoding.SettingKey, "windows-1250" ) );
+                var fixedCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), central );
+                var readCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( undeclared ), central );
+                Check( new[] { fixedCopy, readCopy }.All( copy => copy is { Applied: 1, Refusals.IsEmpty: true } && copy.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes )
+                        && Book.Decode( bytes ).Contains( "<p>Čačak, Šabac i Žabljak.</p>", StringComparison.Ordinal ) ) && PrintLeftBook( misdeclared, before ),
+                    "A legacy document was not read in the chosen encoding, or the book changed" );
+
+                var kept = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( unicode ), central );
+                var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating( ( PrintInputEncoding.SettingKey, "utf-8" ) ) );
+                var declared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating() );
+                Check( kept.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingKeptUnicode, "OEBPS/glava.xhtml", "windows-1250" ) ] )
+                    && kept.Book.TryGetResource( "OEBPS/glava.xhtml", out var unchanged ) && unchanged.SequenceEqual( unicode.Resources[ "OEBPS/glava.xhtml" ] )
+                    && refused.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingNotDecodable, "OEBPS/glava.xhtml", "utf-8" ) ] )
+                    && declared is { Applied: 0 } && declared.Book.TryGetResource( "OEBPS/glava.xhtml", out var asDeclared ) && asDeclared.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
+                    "A Unicode document was reinterpreted, undecodable bytes were not refused, or the default changed the copy: " + string.Join( " ", kept.Refusals.Concat( refused.Refusals ) ) );
+                return;
+
+                async Task<Book> Legacy( string chapter )
+                {
+                    var book = await PrintBodyBook( "", "", "<p>Čačak, Šabac i Žabljak.</p>", "sr" );
+                    book.Resources[ "OEBPS/glava.xhtml" ] = [ .. Encoding.GetEncoding( 1250 ).GetBytes( chapter ) ];
+                    return book;
+                }
+            } );
         // Issue #690 (transferred #451/#452 acceptance: "output-only by default", "structure/output application ... output-copy
         // pipeline; keep originals untouched"; #452 "use evidence and context rather than unconditional guess"): the print applies
         // the profile's punctuation style, Serbian transliteration and heuristics to the output copy only, applies unattended only
@@ -17,15 +116,11 @@ internal sealed partial class CoreSuite
         await Test( "Print applies the profile's normalizations and confident heuristics to the output copy only and reports what it left for review",
             async () =>
             {
-                var book = await PrintBodyBook( "", "", PreparedChapter, "sr" );
-                var before = ResourceBytes( book );
-                var profile = PrintProfileStating( ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ),
-                    ( "sceneReplacement", "⁂" ) );
-                var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
-                Check( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) && Book.Decode( bytes ) is var chapter
-                    && chapter.Contains( "<p>\"Noć je bila tamna...\"</p>", StringComparison.Ordinal ) && chapter.Contains( "<p>⁂</p>", StringComparison.Ordinal )
+                var ( book, before, prepared, chapter ) = await PreparedChapterCopy( PreparedChapter,
+                    ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ), ( "sceneReplacement", "⁂" ) );
+                Check( chapter.Contains( "<p>\"Noć je bila tamna...\"</p>", StringComparison.Ordinal ) && chapter.Contains( "<p>⁂</p>", StringComparison.Ordinal )
                     && chapter.Contains( "<p>~</p>", StringComparison.Ordinal ) && prepared is { LeftForReview: > 0, Applied: >= 3, Refusals.IsEmpty: true },
-                    "The output copy was not normalized, or a weak heuristic proposal was applied unattended: " + Book.Decode( bytes ) );
+                    "The output copy was not normalized, or a weak heuristic proposal was applied unattended: " + chapter );
                 Check( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating() ) is { Applied: 0, LeftForReview: 0 } untouched
                     && untouched.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept ) && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
                     "A profile without preparation steps changed the output copy" );
@@ -40,7 +135,7 @@ internal sealed partial class CoreSuite
                     && Book.Decode( css ).Contains( "text-indent: 1em", StringComparison.Ordinal ) && copy.Refusals.IsEmpty && PrintLeftBook( indented, indentedBefore ),
                     "The output copy did not give typed indents a direct formatting class, or changed the book: " + Book.Decode( indentedBytes ) );
 
-                var output = await PrintOnA6( book, profile );
+                var output = await PrintOnA6( book, PrintProfileStating( ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ), ( "sceneReplacement", "⁂" ) ) );
                 Check( output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.PreparationLeftForReview
                         && finding.Message == ErrorText.Format( ErrorText.PrintPreparationLeftForReview, prepared.LeftForReview ) )
                     && string.Join( " ", PdfPageTexts( output ) ).Contains( "Noć je bila tamna", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
@@ -173,5 +268,17 @@ internal sealed partial class CoreSuite
                        PdfPageTexts( printed ).Any( page => page.Contains( "The story goes on.", StringComparison.Ordinal ) ) && PrintLeftBook( book, original ),
                     "The PDF or its warning was lost, or the renderer changed the book" );
             } );
+    }
+
+    // Shared by the #690 output-copy checks: a Serbian book with the given body, its bytes before printing, the prepared copy
+    // under a profile stating the given settings, and the prepared chapter text.
+    private static async Task<( Book Book, Dictionary<string, byte[]> Before, PrintPreparationResult Prepared, string Chapter )> PreparedChapterCopy( string body,
+        params ( string Key, object Value )[] settings )
+    {
+        var book = await PrintBodyBook( "", "", body, "sr" );
+        var before = ResourceBytes( book );
+        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), PrintProfileStating( settings ) );
+        var chapter = prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) ? Book.Decode( bytes ) : "";
+        return ( book, before, prepared, chapter );
     }
 }

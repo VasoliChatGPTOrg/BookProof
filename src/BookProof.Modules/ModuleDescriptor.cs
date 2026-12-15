@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Vipl.BookProof.Modules;
@@ -17,6 +18,16 @@ public interface IBookProofModule
     ModuleDescriptor Descriptor { get; }
 
     void Register( IServiceCollection services );
+}
+
+/// <summary>
+/// A module that owns interface text exposes its catalog. The host resolves an entry that a command table or a
+/// placement in another module names by key, so the text stays with the feature that owns it. Entry names are
+/// unique across the catalogs of one composition.
+/// </summary>
+public interface ILocalizedModule
+{
+    ResourceManager Texts { get; }
 }
 
 /// <summary>An optional DI-owned service that starts after composition and is disposed with its workspace.</summary>

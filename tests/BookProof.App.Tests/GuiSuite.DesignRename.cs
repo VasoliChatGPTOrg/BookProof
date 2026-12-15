@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -25,7 +27,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "new-book-design" );
             var saved = BookThemes.Catalog( studio.Session.Project.After! ).Single( theme => theme.Name == "House style" );
 
-            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignRenamed, "Press style" ),
+            Check( Renamed( "Press style" ) == "Press style" && studio.GlobalStatus.Text == UiText.Format( FormattingText.BookDesignRenamed, "Press style" ),
                 "The saved design was not renamed: " + studio.GlobalStatus.Text );
             Check( Renamed( "Classic" ) == "Press style", "A built-in name was accepted" );
             return;
@@ -70,7 +72,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.ImportBookDesign = _ => Task.FromResult( true );
             Execute( studio, "import-book-design" );
             Check( BookThemes.Catalog( studio.Session.Project.After! ).Any( theme => theme.Name == previewed!.Design.Name && !BookThemes.IsPreset( theme ) )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.BookDesignImported, previewed!.Design.Name ),
+                && studio.GlobalStatus.Text == UiText.Format( FormattingText.BookDesignImported, previewed!.Design.Name ),
                 "The confirmed import was not saved: " + studio.GlobalStatus.Text );
         } );
 
@@ -83,10 +85,10 @@ internal sealed partial class GuiSuite
 
             Execute( studio, "book-colors:" + offered[ 1 ].Value );
             Check( BookPalette.Read( studio.Session.Project.After! ) is { } palette && palette.Name == offered[ 1 ].Caption
-                && studio.GlobalStatus.Text == UiText.Format( UiText.BookColorsApplied, offered[ 1 ].Caption ),
+                && studio.GlobalStatus.Text == UiText.Format( FormattingText.BookColorsApplied, offered[ 1 ].Caption ),
                 "The palette was not applied: " + studio.GlobalStatus.Text );
             Execute( studio, "use-design-colors" );
-            Check( BookPalette.Read( studio.Session.Project.After! ) is null && studio.GlobalStatus.Text == UiText.BookUsesDesignColors, "Design colors did not replace the palette" );
+            Check( BookPalette.Read( studio.Session.Project.After! ) is null && studio.GlobalStatus.Text == FormattingText.BookUsesDesignColors, "Design colors did not replace the palette" );
             Execute( studio, "undo" );
             Check( BookPalette.Read( studio.Session.Project.After! ) is not null, "Undo did not restore the palette" );
             UndoRestoresPackage( studio, package, original, 1 );
@@ -123,7 +125,7 @@ internal sealed partial class GuiSuite
         Check( BookDesignOrigin.IsAvailable( studio.Session.Project.After! ), "Applying a design did not record the original styling" );
         Execute( studio, "restore-book-design" );
         Check( !BookDesignOrigin.IsAvailable( studio.Session.Project.After! ) && studio.Session.Project.After!.Resources[ package ].SequenceEqual( original )
-            && studio.GlobalStatus.Text == UiText.OriginalBookDesignRestored,
+            && studio.GlobalStatus.Text == FormattingText.OriginalBookDesignRestored,
             "The original styling was not restored: " + studio.GlobalStatus.Text );
         Execute( studio, "undo" );
         Check( BookDesignOrigin.IsAvailable( studio.Session.Project.After! ), "Undo did not bring the design back" );

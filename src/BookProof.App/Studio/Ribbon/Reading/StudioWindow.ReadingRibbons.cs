@@ -1,3 +1,4 @@
+using Vipl.BookProof.Reading;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -9,8 +10,6 @@ namespace Vipl.BookProof.App;
 /// </summary>
 public sealed partial class StudioWindow
 {
-    private const string AnnotationColorPrefix = "annotation-color:";
-
     /// <summary>Set while the reading fields show the values in use, so that what they are given is not taken as an edit.</summary>
     private readonly SuppressionScope _showingReadingFields = new();
 
@@ -208,7 +207,7 @@ public sealed partial class StudioWindow
     /// <summary>A color swatch that makes the next highlight, underline or note in that color.</summary>
     private Button AnnotationSwatch( string color )
     {
-        var button = Cmd( AnnotationColorPrefix + color, AnnotationNoteDialog.AnnotationColorLabel( color ), checkable: true );
+        var button = Cmd( AnnotationDisplayCommands.Swatch( color ), AnnotationNoteDialog.AnnotationColorLabel( color ), checkable: true );
         button.Content = new Border
         {
             Background = AnnotationBrush( color ),
@@ -220,42 +219,29 @@ public sealed partial class StudioWindow
 
     private void RegisterReadingRibbonCommands()
     {
-        _commandRouter.RegisterPrefix( AnnotationColorPrefix, id => ChangeAnnotationDisplayAsync( display => display with
-        {
-            Color = id[ AnnotationColorPrefix.Length .. ]
-        } ) );
-        _commandRouter.Register( "reading-justify", () => ChooseReadingAsync( _runtime.Reading.Current with
-        {
-            Alignment = _runtime.Reading.Current.Alignment == TextAlignment.Justify ? null : TextAlignment.Justify
-        } ) );
-        _commandRouter.Register( "read-first", () => ReadAtChapterAsync( 0, true ), ReadingUnavailable );
-        _commandRouter.Register( "read-last", () => ReadAtChapterAsync( int.MaxValue, false ), ReadingUnavailable );
-        _commandRouter.Register( "read-previous-chapter", () => ReadAdjacentChapterAsync( - 1 ), ReadingUnavailable );
-        _commandRouter.Register( "read-next-chapter", () => ReadAdjacentChapterAsync( 1 ), ReadingUnavailable );
-        _commandRouter.Register( "read-previous-screen", () => ReadScreen( - 1 ), ReadingUnavailable );
-        _commandRouter.Register( "read-next-screen", () => ReadScreen( 1 ), ReadingUnavailable );
+        ReadingNavigationCommands navigation = new( () => _closed ? null : Session, UiText.Lookup );
+        navigation.Register( _commandRouter, new( ToggleJustificationAsync, location => OpenExplorerLocationAsync( location ),
+            ScrollToBoundary, ReadScreen, message => GlobalStatus.Text = message ) );
     }
 
-    private string? ReadingUnavailable() => Session.BookFor( State.ActiveSide )?.Documents.Count is > 0 ? null : UiText.OpenARevisionEPUBFirst;
+    private Task ToggleJustificationAsync() => ChooseReadingAsync( _runtime.Reading.Current with
+    {
+        Alignment = _runtime.Reading.Current.Alignment == TextAlignment.Justify ? null : TextAlignment.Justify
+    } );
 
     /// <summary>The checked state of the reading and annotation toggles: justified text and the color the next mark is made in.</summary>
     private void ShowReadingToggles()
     {
-        ShowCommandToggle( "reading-justify", _runtime.Reading.Current.Alignment == TextAlignment.Justify );
-        ShowCommandToggle( "annotations-show", State.AnnotationDisplay.Shown );
+        ShowCommandToggle( ReadingNavigationCommands.Justify, _runtime.Reading.Current.Alignment == TextAlignment.Justify );
+        ShowCommandToggle( AnnotationDisplayCommands.Show, State.AnnotationDisplay.Shown );
         foreach ( var color in ReadingAnnotations.Colors )
         {
-            ShowCommandToggle( AnnotationColorPrefix + color, State.AnnotationDisplay.Color == color );
+            ShowCommandToggle( AnnotationDisplayCommands.Swatch( color ), State.AnnotationDisplay.Color == color );
         }
     }
 
-    /// <summary>Opens a spine document of the reading side, at its beginning or its end.</summary>
-    private async Task ReadAtChapterAsync( int index, bool atStart )
+    private void ScrollToBoundary( BookSide side, bool atStart )
     {
-        var side = State.ActiveSide;
-        var documents = Session.BookFor( side )!.Documents;
-        var document = documents[ Math.Clamp( index, 0, documents.Count - 1 ) ];
-        await OpenExplorerLocationAsync( new DocumentLocation( side, document.Path ) );
         if ( Views[ side ].DesignScroll is { } scroll )
         {
             if ( atStart )
@@ -269,29 +255,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Opens the spine document before or after the one being read; at either end of the book it says so.</summary>
-    private Task ReadAdjacentChapterAsync( int direction )
+    private bool ReadScreen( BookSide side, int direction )
     {
-        var side = State.ActiveSide;
-        var documents = Session.BookFor( side )!.Documents;
-        var reading = State.ReadingResources.GetValueOrDefault( side ) ?? State.ActivePath;
-        var index = documents.Select( document => document.Path ).ToList().IndexOf( reading ?? "" ) + direction;
-        if ( index >= 0 && index < documents.Count )
-            return OpenExplorerLocationAsync( new DocumentLocation( side, documents[ index ].Path ) );
-
-        GlobalStatus.Text = direction < 0 ? UiText.ReadAtFirstChapter : UiText.ReadAtLastChapter;
-        return Task.CompletedTask;
-    }
-
-    /// <summary>Scrolls the reading view by one screen; the reading position follows as for any scroll.</summary>
-    private void ReadScreen( int direction )
-    {
-        if ( Views[ State.ActiveSide ].DesignScroll is not { } scroll )
-        {
-            GlobalStatus.Text = UiText.ReadOpenDesignFirst;
-            return;
-        }
-
+        if ( Views[ side ].DesignScroll is not { } scroll )
+            return false;
         if ( direction < 0 )
         {
             scroll.PageUp();
@@ -300,5 +267,6 @@ public sealed partial class StudioWindow
         {
             scroll.PageDown();
         }
+        return true;
     }
 }

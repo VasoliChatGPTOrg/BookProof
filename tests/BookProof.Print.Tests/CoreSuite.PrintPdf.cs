@@ -21,6 +21,8 @@ internal sealed partial class CoreSuite
         // pdfPretty/debugLinks/debugStages/verbose"), changing this check of cc62d49a, which named pdfFormat pdf-ua-1,
         // pdfTagged, pdfImageDpi, pdfPretty, debugStages and verbose as not applied: those are applied now and read as what
         // the print does (pdf-ua-1 tags the file, pdfPretty waits for debugStages); debugLinks alone is still named.
+        // Issue #596 ("pdfPretty/debugLinks/debugStages/verbose"), changing this check of 7d6c0ad2 once more: debugLinks marks
+        // every link with an outline now, so it is read as MarksLinks, named as applied and no longer as not applied.
         await Test( "The PDF settings of a print profile are read as the format, links, compression, tagging, images and stages this version applies, and each setting it cannot apply is named",
             () =>
             {
@@ -45,9 +47,14 @@ internal sealed partial class CoreSuite
                     ( "debugLinks", true ),
                     ( "debugStages", true ),
                     ( "verbose", "trace" ) ) );
-                Check( stated is { Format: PrintPdfFormat.Pdf, Tagged: true, ImageResolution: 150, ImageQuality: 60, RetainsStages: true, IndentsStages: true, Detail: PrintDiagnosticsDetail.Trace }
-                       && stated.NotApplied.SequenceEqual( [ "debugLinks" ] )
-                       && PrintPdfSettings.StatedAndApplied( PrintProfileStating( ( "debugLinks", true ), ( "pdfImageDpi", 150m ), ( "verbose", "trace" ) ) ).SequenceEqual( [ "pdfImageDpi", "verbose" ] ),
+                Check( stated is
+                {
+                    Format: PrintPdfFormat.Pdf, Tagged: true, ImageResolution: 150, ImageQuality: 60, RetainsStages: true, IndentsStages: true, Detail: PrintDiagnosticsDetail.Trace,
+                    MarksLinks: true, NotApplied.IsEmpty: true, Style: PrintPdfSettings.LinkMarkStyle
+                }
+                       && PrintPdfSettings.Read( PrintProfileStating() ) is { MarksLinks: false, Style: "" }
+                       && PrintPdfSettings.StatedAndApplied( PrintProfileStating( ( "debugLinks", true ), ( "pdfImageDpi", 150m ), ( "verbose", "trace" ) ) )
+                           .SequenceEqual( [ "pdfImageDpi", "debugLinks", "verbose" ] ),
                     "The settings this version applies were not read, or the one it cannot apply was not named: " + string.Join( ", ", stated.NotApplied ) );
                 return Task.CompletedTask;
             } );
@@ -74,6 +81,27 @@ internal sealed partial class CoreSuite
                 var text = Opened( linked ).GetText( 0 ).Text;
                 Check( text.Contains( "Prva glava", StringComparison.Ordinal ) && text.Contains( "drugu glavu", StringComparison.Ordinal ), "The first page of the PDF does not hold its text as text: " + text );
                 Check( PrintLeftBook( book, before ), "Writing links changed the book" );
+            } );
+
+        // Issue #596 ("pdfPretty/debugLinks/debugStages/verbose"; "Test structure/text/vector fidelity"; Calibre's "mark links"
+        // debugging option): marking links draws an outline around each link in the pages the preview shows and the PDF holds,
+        // and leaves the text, its place on the pages and the links themselves as they were.
+        await Test( "Marking links outlines every link on the written pages and leaves their text, layout and link targets unchanged",
+            async () =>
+            {
+                // The outline colour #d40000 of PrintPdfSettings.LinkMarkStyle as the PDF writes it: the engine fills the outline's region.
+                const string linkMarkFill = "0.831 0 0 rg";
+                var before = ResourceBytes( book );
+                var plain = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) );
+                var marked = await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ), ( "debugLinks", true ) ) );
+                Check( !marked.Pdf.SequenceEqual( plain.Pdf ) && Outlines( marked ) > Outlines( plain ) && Links( marked ) == Links( plain )
+                       && PrintPagesText( marked.Layout ) == PrintPagesText( plain.Layout ) && marked.Layout.Findings.IsEmpty
+                       && marked.Layout.Pages.SequenceEqual( plain.Layout.Pages, ( left, right ) => left.TextRuns.Select( run => run.Bounds ).SequenceEqual( right.TextRuns.Select( run => run.Bounds ) ) )
+                       && PrintLeftBook( book, before ),
+                    $"Marked links were not outlined in the PDF alone: {Outlines( marked )} and {Outlines( plain )} red outlines" );
+                return;
+
+                static int Outlines( PrintOutput output ) => Encoding.Latin1.GetString( output.Pdf.AsSpan() ).Split( linkMarkFill ).Length - 1;
             } );
 
         // Issue #461 ("PDF variants", "compression"; "validate PDF/A conformance rather than label"; "report matches actual

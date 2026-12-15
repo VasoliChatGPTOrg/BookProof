@@ -85,6 +85,9 @@ READING_STARTUP = ROOT / 'src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCom
 BOOKMARK_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Bookmarks.cs'
 ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
+DISPLAY_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationDisplayCommands.cs')
+READING_NAVIGATION = BOOKMARK_COMMANDS.with_name('ReadingNavigationCommands.cs')
+READING_CONTROLS = READING_STARTUP.parent / 'Reading/StudioWindow.ReadingRibbons.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
 CORRECTION_COMMANDS = PROOFING_COMMANDS.with_name('ProofingCorrectionCommands.cs')
@@ -131,10 +134,26 @@ WORKSPACE_BINDING = re.compile(
 WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
 REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
+ZOTERO_STATE = ROOT / 'src/BookProof.Zotero/Presentation/ZoteroCommandState.cs'
+ZOTERO_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.ZoteroConnection.cs'
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
 INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
+STYLE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('StyleCommands.cs')
+STYLE_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.Styles.cs'
+APPARATUS_COMMANDS = ROOT / 'src/BookProof.RichContent/ApparatusCommands.cs'
+APPARATUS_PANEL = EDITING_PANEL.with_name('StudioWindow.Footnotes.cs')
+MARKER_COMMANDS = APPARATUS_COMMANDS.with_name('MarkerCommands.cs')
+MARKER_PANEL = EDITING_PANEL.parent / 'Pages/StudioWindow.PageMarkers.cs'
+LINK_COMMANDS = APPARATUS_COMMANDS.with_name('LinkCommands.cs')
+LINK_PANEL = EDITING_PANEL.with_name('StudioWindow.LinkEditing.cs')
+IMAGE_COMMANDS = APPARATUS_COMMANDS.with_name('ImageCommands.cs')
+IMAGE_PANEL = EDITING_PANEL.with_name('StudioWindow.ImageEditing.cs')
+CONTENTS_COMMANDS = ROOT / 'src/BookProof.EpubStructure/ContentsCommands.cs'
+CONTENTS_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Contents.cs'
+PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
+PACKAGE_PANEL = CONTENTS_PANEL.with_name('StudioWindow.Metadata.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -153,7 +172,6 @@ TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
 THEMES = ROOT / 'src/BookProof.App/Shell/StudioThemes.cs'
-ANNOTATIONS = ROOT / 'src/BookProof.Core/Workspace/ReadingAnnotations.cs'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
 REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
                       r'(\[[^\[\]]*\]|[\w.]+|"[a-z0-9-]+")\s*,', re.MULTILINE)
@@ -202,26 +220,46 @@ def module_catalog(sources, manifest=COMPOSITION):
     return '\n'.join(definitions), handlers, surfaces
 
 
+def installed_references(sources, manifest):
+    """The optional provider is reachable only through the offline reference contribution."""
+    return ('Vipl.BookProof.App.References.ReferencesModule' in studio_modules(manifest)
+            and re.search(r'^\s*RegisterReferenceCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE))
+
+
+def reference_handlers(sources, owner, group):
+    """Match exact delegate registrations inside the selected action group only."""
+    code = without_comments(sources[owner])
+    constants = dict(CONSTANT.findall(code))
+    body = code.partition(f'public void {group}( RegisterReferenceCommand register,')[2].partition('\n    }')[0]
+    return {owner.stem + '.' + key for key in re.findall(r'^\s*register\( (\w+),', body, re.MULTILINE)
+            if key in constants}
+
+
 def bound_reference_commands(sources, manifest=COMPOSITION):
     """An optional assembly gets the exact router method, never a prefix or a UI callback."""
-    startup = without_comments(sources[EDITING_STARTUP])
-    if 'Vipl.BookProof.App.References.ReferencesModule' not in studio_modules(manifest):
-        return set()
-    if not re.search(r'^\s*RegisterReferenceCommands\(\);', startup, re.MULTILINE):
+    if not installed_references(sources, manifest):
         return set()
     panel = without_comments(sources[REFERENCE_PANEL])
     if not re.search(r'^\s*ReferenceCommandBindings references = new\(', panel, re.MULTILINE):
         return set()
-    code = without_comments(sources[REFERENCE_BINDINGS])
-    constants = dict(CONSTANT.findall(code))
     result = set()
     for group in ('RegisterLibrary', 'RegisterTools'):
-        if not re.search(rf'^\s*references\.{group}\( _commandRouter\.Register,', panel, re.MULTILINE):
-            continue
-        body = code.partition(f'public void {group}( RegisterReferenceCommand register,')[2].partition('\n    }')[0]
-        result.update(REFERENCE_BINDINGS.stem + '.' + key for key in re.findall(r'^\s*register\( (\w+),', body, re.MULTILINE)
-                      if key in constants)
+        if re.search(rf'^\s*references\.{group}\( _commandRouter\.Register,', panel, re.MULTILINE):
+            result.update(reference_handlers(sources, REFERENCE_BINDINGS, group))
     return result
+
+
+def bound_zotero_commands(sources, manifest=COMPOSITION):
+    """A provider's place in the ribbon is independent of the optional provider installation."""
+    if not installed_references(sources, manifest) or 'Vipl.BookProof.App.References.ZoteroModule' not in studio_modules(manifest):
+        return set()
+    panel = without_comments(sources[REFERENCE_PANEL])
+    if not re.search(r'^\s*RegisterZoteroCommands\(\);', panel, re.MULTILINE):
+        return set()
+    hook = r'partial void RegisterZoteroCommands\(\)\s*=>\s*ZoteroState\.Register\( _commandRouter\.Register,'
+    if not re.search(hook, without_comments(sources[ZOTERO_PANEL])):
+        return set()
+    return reference_handlers(sources, ZOTERO_STATE, 'Register')
 
 
 def bound_draft_commands(sources):
@@ -334,6 +372,17 @@ def bound_reading_commands(sources):
             continue
         adapter = without_comments(sources[panel])
         if re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+            yield owner, exact_module_bindings(owner, sources)
+
+
+def bound_reading_controls(sources):
+    """Only count registrations reachable through the actual Reading adapters."""
+    if not re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
+        return
+    startup = without_comments(sources[BOOKMARK_PANEL])
+    for owner, panel, call in ((DISPLAY_COMMANDS, ANNOTATION_PANEL, 'RegisterAnnotationCommands();'),
+                               (READING_NAVIGATION, READING_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );')):
+        if re.search(r'^\s*' + re.escape(call), startup, re.MULTILINE) and shared_router(sources, owner, panel):
             yield owner, exact_module_bindings(owner, sources)
 
 
@@ -495,6 +544,51 @@ def bound_inline_formatting(sources):
     return exact_module_bindings(INLINE_COMMANDS, sources) if editing_adapter(sources, INLINE_COMMANDS, INLINE_PANEL) else set()
 
 
+def startup_adapter(sources, owner, panel, method):
+    """Follow an adapter that the window calls once at startup, outside the content refresh group."""
+    if not re.search(rf'^\s*{method}\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return exact_module_bindings(owner, sources) if shared_router(sources, owner, panel) else set()
+
+
+def bound_apparatus_commands(sources):
+    """The note and index adapter runs once at window startup, outside the content refresh group."""
+    return startup_adapter(sources, APPARATUS_COMMANDS, APPARATUS_PANEL, 'RegisterFootnoteCommands')
+
+
+def bound_marker_commands(sources):
+    """Page markers, breaks and anchors register once at window startup, like notes."""
+    return startup_adapter(sources, MARKER_COMMANDS, MARKER_PANEL, 'RegisterPageMarkerCommands')
+
+
+def bound_contents_commands(sources):
+    """The navigation document commands and the structure overview register once at window startup."""
+    return startup_adapter(sources, CONTENTS_COMMANDS, CONTENTS_PANEL, 'RegisterContentsCommands')
+
+
+def bound_style_commands(sources):
+    """The style library and the selection commands register at window startup as two groups the module refreshes separately."""
+    return startup_adapter(sources, STYLE_COMMANDS, STYLE_PANEL, 'RegisterStyleCommands')
+
+
+def bound_package_commands(sources):
+    """Metadata, the cover and the manifest refresh with the session group, like drafts."""
+    startup = without_comments(sources[EDITING_STARTUP])
+    if not re.search(r'^\s*_sessionCommands = _commandRouter\.RegisterGroup\( RegisterSessionCommands \);', startup, re.MULTILINE):
+        return set()
+    group = without_comments(sources[FILE_PANEL]).partition('private void RegisterSessionCommands()')[2].partition('\n    }')[0]
+    if not re.search(r'^\s*RegisterMetadataCommands\(\);', group, re.MULTILINE):
+        return set()
+    return exact_module_bindings(PACKAGE_COMMANDS, sources) if shared_router(sources, PACKAGE_COMMANDS, PACKAGE_PANEL) else set()
+
+
+def bound_object_commands(sources):
+    """Links and images each have their own adapter in the shared editing group."""
+    for owner, panel in ((LINK_COMMANDS, LINK_PANEL), (IMAGE_COMMANDS, IMAGE_PANEL)):
+        if editing_adapter(sources, owner, panel):
+            yield owner, exact_module_bindings(owner, sources)
+
+
 def bound_proofing_corrections(sources):
     """Edits use the same router as the list, with separate exact command declarations."""
     if not editing_adapter(sources, CORRECTION_COMMANDS, CORRECTION_PANEL,
@@ -573,7 +667,8 @@ def portable_commands(path, table=None):
     ids = dict(CONSTANT.findall(code))
     if table:
         code = code.split(f'> {table} {{ get; }} = [', 1)[1].split('];', 1)[0]
-    entries = re.findall(r'^\s*\( (\w+), "\w+"(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
+    # #649. A module that owns its catalog names the title as nameof( Catalog.Key ) instead of a host key.
+    entries = re.findall(r'^\s*\( (\w+), (?:"\w+"|nameof\( [\w.]+ \))(?:, "[a-z0-9-]+")? \)', code, re.MULTILINE)
     return [ids[key] for key in entries]
 
 
@@ -612,6 +707,27 @@ def feature_entries():
                                             (SOURCE_LANGUAGE, 'Root', 'Language', False),
                                             (SOURCE_COMPLETION, 'Typing', 'Source', False),
                                             (SOURCE_COMPLETION, 'Styles', 'EPUB', True),
+                                            (APPARATUS_COMMANDS, 'Indexes', 'RibbonReferences', True),
+                                            (APPARATUS_COMMANDS, 'Footnotes', 'Edit', True),
+                                            (APPARATUS_COMMANDS, 'Removal', 'Footnote', True),
+                                            (APPARATUS_COMMANDS, 'Numbering', 'Footnote', False),
+                                            (APPARATUS_COMMANDS, 'Endnotes', 'Insert', True),
+                                            (APPARATUS_COMMANDS, 'Entries', 'Insert', True),
+                                            (MARKER_COMMANDS, 'Pages', 'Edit', True),
+                                            (MARKER_COMMANDS, 'Breaks', 'Insert', True),
+                                            (MARKER_COMMANDS, 'Targets', 'Insert', True),
+                                            (CONTENTS_COMMANDS, 'Pages', 'EPUB', True),
+                                            (CONTENTS_COMMANDS, 'Editing', 'EPUB', True),
+                                            (CONTENTS_COMMANDS, 'Structure', 'EPUB', False),
+                                            (CONTENTS_COMMANDS, 'Generation', 'EPUB', True),
+                                            (PACKAGE_COMMANDS, 'Assets', 'EPUB', False),
+                                            (PACKAGE_COMMANDS, 'Description', 'EPUB', False),
+                                            (LINK_COMMANDS, 'Editing', 'Edit', False),
+                                            (LINK_COMMANDS, 'References', 'Insert', False),
+                                            (IMAGE_COMMANDS, 'Editing', 'Edit', False),
+                                            (IMAGE_COMMANDS, 'Layout', 'Image', False),
+                                            (STYLE_COMMANDS, 'Editing', 'Styles', False),
+                                            (STYLE_COMMANDS, 'Library', 'Styles', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
@@ -632,6 +748,9 @@ def feature_entries():
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
+                                            (DISPLAY_COMMANDS, 'Visibility', 'RibbonAnnotations', False),
+                                            (DISPLAY_COMMANDS, 'Margins', 'RibbonAnnotations', False),
+                                            (READING_NAVIGATION, 'Definitions', 'RibbonReading', False),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
                                             (CORRECTION_COMMANDS, 'Exclusions', 'Review', False),
                                             (CORRECTION_COMMANDS, 'Actions', 'Review', False),
@@ -722,9 +841,6 @@ TUPLE_TABLE = re.compile(
 REGISTER_LOOP = re.compile(
     r'^\s*foreach \( var \( ([\w ,]+) \) in (\w+) \)\s*\{\s*_commandRouter\.Register\( (\w+),', re.MULTILINE)
 SELECT_IDS = re.compile(r'([\w.]+)\.Select\( (\w+) => \2\.(Id|Command) \)')
-MARGIN_LOOP = re.compile(
-    r'^\s*foreach \( var (\w+) in Enum\.GetValues<AnnotationMargin>\(\) \)\s*\{\s*'
-    r'_commandRouter\.Register\( "annotation-margin-" \+ \1\.ToString\(\)\.ToLowerInvariant\(\),', re.MULTILINE)
 
 
 class CommandTable(NamedTuple):
@@ -798,9 +914,6 @@ def registration_keys(source, shared=None):
                 spreads.add(key[3:])
     keys.update(spreads.intersection((CATEGORY_IDS,)))
     keys.update(table_keys(source, spreads, shared or {}))
-    if MARGIN_LOOP.search(source):
-        choices = ANNOTATIONS.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
-        keys.update(f'"annotation-margin-{item.strip().lower()}"' for item in choices.split(',') if item.strip().isidentifier())
     # A single declaration may contain several constants. Resolve additional names in their own file only.
     for declaration in re.findall(r'^\s*private const string ([^;]+);', source, re.MULTILINE):
         for name, literal in re.findall(r',\s*(\w+) = ("[a-z0-9-]+")', declaration):
@@ -881,8 +994,22 @@ def rows():
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if commands := bound_problem_navigation(sources):
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
+    for owner, commands in bound_reading_controls(sources):
+        registrations.setdefault(owner, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
         registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_apparatus_commands(sources):
+        registrations.setdefault(APPARATUS_COMMANDS, set()).update(commands)
+    if commands := bound_marker_commands(sources):
+        registrations.setdefault(MARKER_COMMANDS, set()).update(commands)
+    if commands := bound_contents_commands(sources):
+        registrations.setdefault(CONTENTS_COMMANDS, set()).update(commands)
+    if commands := bound_package_commands(sources):
+        registrations.setdefault(PACKAGE_COMMANDS, set()).update(commands)
+    for owner, commands in bound_object_commands(sources):
+        registrations.setdefault(owner, set()).update(commands)
+    if commands := bound_style_commands(sources):
+        registrations.setdefault(STYLE_COMMANDS, set()).update(commands)
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):
@@ -936,6 +1063,8 @@ def rows():
         registrations.setdefault(WORKSPACES, set()).add(WORKSPACE_IDS)
     if commands := bound_reference_commands(sources):
         registrations.setdefault(REFERENCE_BINDINGS, set()).update(commands)
+    if commands := bound_zotero_commands(sources):
+        registrations.setdefault(ZOTERO_STATE, set()).update(commands)
     if commands := bound_draft_commands(sources):
         registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
     if commands := bound_project_files(sources):

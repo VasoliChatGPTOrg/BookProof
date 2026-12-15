@@ -50,9 +50,20 @@ internal sealed partial class GuiSuite
             $"Zooming lost the reader's place: offset {scroll.Offset.Y}, block at {probe.Placed( kept ).Top}" );
         probe.CheckLayout();
 
+        // #434, #646. Retain the same paragraph across consecutive reflows even when adjacent columns share its Y.
+        Find<NumericUpDown>( studio, "ReadingScaleField" ).Value = 110;
+        probe.Settle();
+        Check( probe.AtTop( probe.Blocks()[ ( ( DocumentLocation ) anchor.Tag! ).BlockIndex!.Value ] ) );
+
+        // #434. A real scroll replaces the restored paragraph before the next layout change.
+        probe.Scroll.Offset = probe.Scroll.Offset.WithY( probe.Placed( probe.Blocks()[ 0 ] ).Top );
+        probe.Settle();
+        Check( probe.AtTop( probe.Blocks()[ 0 ] ) );
+
         // One column restores the ordinary flow; the book never changed.
         Find<ComboBox>( studio, "ReadingColumnsField" ).SelectedIndex = 1;
         probe.Settle();
+        Check( probe.AtTop( probe.Blocks()[ 0 ] ) );
         Check( probe.Columns().Length == 1 && Preserved( studio.Session.Project.After!, revision ), "One column did not restore the flow, or the book changed" );
         CloseFollowingBook( studio );
     } );

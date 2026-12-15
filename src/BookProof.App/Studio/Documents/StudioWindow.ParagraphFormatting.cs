@@ -1,4 +1,6 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App;
 
@@ -21,7 +23,7 @@ public sealed partial class StudioWindow
                 continue;
             }
             var value = formatting.Values[ property ];
-            control.Text = value.Mixed ? UiText.MixedFormattingValues : value.Value ?? UiText.Inherited;
+            control.Text = value.Mixed ? FormattingText.MixedFormattingValues : value.Value ?? UiText.Inherited;
             ShowValueSource( control, cascade.FirstOrDefault( entry => entry.Property == property ), value.Mixed );
         }
         return formatting.Count;
@@ -43,9 +45,9 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( control,
             property switch
             {
-                { InheritedFrom: { } ancestor } => UiText.Format( UiText.PropertySourceInherited, ancestor, property.Specified ),
-                _ when local => UiText.Format( UiText.PropertySourceLocal, applied!.Value ),
-                _ when applied is not null => UiText.Format( UiText.PropertySourceRule, applied.Selector, applied.Origin, applied.Line, applied.Value ),
+                { InheritedFrom: { } ancestor } => UiText.Format( FormattingText.PropertySourceInherited, ancestor, property.Specified ),
+                _ when local => UiText.Format( FormattingText.PropertySourceLocal, applied!.Value ),
+                _ when applied is not null => UiText.Format( FormattingText.PropertySourceRule, applied.Selector, applied.Origin, applied.Line, applied.Value ),
                 _ => UiText.ParagraphFormattingValuesHelp
             } );
     }
@@ -69,14 +71,14 @@ public sealed partial class StudioWindow
 
     private static ( string Property, string Label, string Name )[] ParagraphFormattingFields =>
     [
-        ( CssProperties.FontFamily, UiText.FontFamily, "StudioParagraphFont" ),
+        ( CssProperties.FontFamily, FormattingText.FontFamily, "StudioParagraphFont" ),
         ( CssProperties.FontSize, UiText.FontSize, "StudioParagraphSize" ),
         ( CssProperties.LineHeight, UiText.LineHeight, "StudioParagraphSpacing" ),
         ( CssProperties.TextAlign, UiText.Alignment, "StudioParagraphAlignment" ),
-        ( CssProperties.MarginLeft, UiText.LeftIndent, "StudioParagraphLeftIndent" ),
-        ( CssProperties.MarginRight, UiText.RightIndent, "StudioParagraphRightIndent" ),
-        ( CssProperties.TextIndent, UiText.FirstLineIndent, "StudioParagraphFirstLineIndent" ),
-        ( CssProperties.MarginTop, UiText.SpaceBefore, "StudioParagraphSpaceBefore" ),
-        ( CssProperties.MarginBottom, UiText.SpaceAfter, "StudioParagraphSpaceAfter" )
+        ( CssProperties.MarginLeft, FormattingText.LeftIndent, "StudioParagraphLeftIndent" ),
+        ( CssProperties.MarginRight, FormattingText.RightIndent, "StudioParagraphRightIndent" ),
+        ( CssProperties.TextIndent, FormattingText.FirstLineIndent, "StudioParagraphFirstLineIndent" ),
+        ( CssProperties.MarginTop, FormattingText.SpaceBefore, "StudioParagraphSpaceBefore" ),
+        ( CssProperties.MarginBottom, FormattingText.SpaceAfter, "StudioParagraphSpaceAfter" )
     ];
 }

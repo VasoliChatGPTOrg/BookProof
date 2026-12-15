@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Editing;
@@ -86,12 +88,12 @@ internal static class SourceContextMenu
     private static ( string Title, string Id )[] TransformCommands =>
     [
         ( UiText.PasteWithOptions, "paste" ),
-        ( UiText.ClearInlineFormatting, "clear-formatting" ),
-        ( UiText.CopyInlineFormatting, "copy-formatting" ),
-        ( UiText.ApplyCopiedInlineFormatting, "apply-formatting" ),
-        ( UiText.TypographyCorrections, "typography" ),
-        ( UiText.InsertNonbreakingSpace, "insert-nbsp" ),
-        ( UiText.InsertSoftHyphen, "insert-soft-hyphen" ),
+        ( FormattingText.ClearInlineFormatting, "clear-formatting" ),
+        ( FormattingText.CopyInlineFormatting, "copy-formatting" ),
+        ( FormattingText.ApplyCopiedInlineFormatting, "apply-formatting" ),
+        ( FormattingText.TypographyCorrections, "typography" ),
+        ( FormattingText.InsertNonbreakingSpace, "insert-nbsp" ),
+        ( FormattingText.InsertSoftHyphen, "insert-soft-hyphen" ),
         ( UiText.SourceCompleteXhtmlMenu, "source-complete" ),
         ( UiText.SourceFormatAttributesMenu, "format-source" ),
         ( UiText.SourceCleanHtmlMenu, "clean-html" ),

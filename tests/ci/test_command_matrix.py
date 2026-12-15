@@ -7,6 +7,7 @@ number of commands that no test names from growing; they do not pin the generate
 from pathlib import Path
 import importlib.util
 import re
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,6 +70,13 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.DocumentSurfaces/DocumentViewCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentTabCommands', '('),
                              ('BookProof.RichContent/ListCommands', '('),
+                             ('BookProof.RichContent/ApparatusCommands', '('),
+                             ('BookProof.RichContent/MarkerCommands', '('),
+                             ('BookProof.RichContent/LinkCommands', '('),
+                             ('BookProof.RichContent/ImageCommands', '('),
+                             ('BookProof.EpubStructure/ContentsCommands', '('),
+                             ('BookProof.EpubStructure/PackageCommands', '('),
+                             ('BookProof.Formatting/StyleCommands', '('),
                              ('BookProof.Proofing/ProofingCorrectionCommands', '('),
                              ('BookProof.Proofing/ProofingScanCommands', '('),
                              ('BookProof.Proofing/ProofingSettingsCommands', '('),
@@ -76,6 +84,8 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Automation/AutomationCommands', '('),
                              ('BookProof.Workspaces.Compare/ReferenceSourceCommands', '('),
                              ('BookProof.Reading/BookmarkCommands', '('),
+                             ('BookProof.Reading/AnnotationDisplayCommands', '('),
+                             ('BookProof.Reading/ReadingNavigationCommands', '('),
                              ('BookProof.Reading/AnnotationCommands', '('),
                              ('BookProof.Findings/Navigation/ProblemNavigationCommands', '('),
                              ('BookProof.Findings/Navigation/ValidationRunCommands', '('),
@@ -109,6 +119,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Compare', 'reference-original', 'reference-pdf', 2, 'BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs'),
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
+                ('RibbonAnnotations', 'annotations-show', 'annotation-margin-narrower', 7, 'BookProof.Reading/AnnotationDisplayCommands.cs'),
+                ('RibbonReading', 'read-first', 'reading-justify', 7, 'BookProof.Reading/ReadingNavigationCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'proof-no-language', 'proof-no-language', 1, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
                 ('Review', 'ignore-once', 'replace-listed-proof', 5, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
@@ -122,6 +134,22 @@ class CommandMatrixTests(unittest.TestCase):
                 ('Review', 'manage-ignore', 'manage-ignore', 1, 'BookProof.Proofing/ProofingSettingsCommands.cs'),
                 ('Review', 'proof-issue-previous', 'proof-issue-next', 2, 'BookProof.Proofing/ProofingCommands.cs'),
                 ('Paragraph', 'list', 'outdent-list', 4, 'BookProof.RichContent/ListCommands.cs'),
+                ('EPUB', 'page-list', 'page-list', 1, 'BookProof.EpubStructure/ContentsCommands.cs'),
+                ('EPUB', 'toc', 'generate-toc', 3, 'BookProof.EpubStructure/ContentsCommands.cs'),
+                ('EPUB', 'book-cover', 'edit-manifest', 2, 'BookProof.EpubStructure/PackageCommands.cs'),
+                ('EPUB', 'metadata', 'metadata', 1, 'BookProof.EpubStructure/PackageCommands.cs'),
+                ('Edit', 'insert-link', 'insert-link', 1, 'BookProof.RichContent/LinkCommands.cs'),
+                ('Edit', 'insert-image', 'insert-image', 1, 'BookProof.RichContent/ImageCommands.cs'),
+                ('Image', 'image-align', 'image-align', 1, 'BookProof.RichContent/ImageCommands.cs'),
+                ('Insert', 'insert-cross-reference', 'insert-cross-reference', 1, 'BookProof.RichContent/LinkCommands.cs'),
+                ('Edit', 'insert-page', 'insert-page', 1, 'BookProof.RichContent/MarkerCommands.cs'),
+                ('Insert', 'insert-thematic-break', 'insert-thematic-break', 1, 'BookProof.RichContent/MarkerCommands.cs'),
+                ('Insert', 'insert-anchor', 'page-from-pdf', 3, 'BookProof.RichContent/MarkerCommands.cs'),
+                ('RibbonReferences', 'insert-index', 'insert-index', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Edit', 'insert-footnote', 'insert-footnote', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Footnote', 'footnote-remove', 'footnote-renumber', 2, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Insert', 'insert-endnote', 'insert-endnote', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
+                ('Insert', 'insert-index-entry', 'insert-index-entry', 1, 'BookProof.RichContent/ApparatusCommands.cs'),
                 ('Table', 'insert-table', 'table-split-cell', 12, 'BookProof.RichContent/TableCommands.cs'),
                 ('EPUB', 'format-source', 'clean-html', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
                 ('EPUB', 'source-wrap', 'source-rename', 3, 'BookProof.SourceEditing/SourceTransformCommands.cs'),
@@ -155,6 +183,8 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'source-complete', 'source-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
                 ('Source', 'source-auto-complete', 'source-auto-complete', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
                 ('EPUB', 'stylesheet', 'stylesheet', 1, 'BookProof.SourceEditing/SourceCompletionCommands.cs'),
+                ('Styles', 'modify-style', 'update-style-from-selection', 2, 'BookProof.Formatting/StyleCommands.cs'),
+                ('Styles', 'new-style', 'optimize-styles', 5, 'BookProof.Formatting/StyleCommands.cs'),
                 ('Source', 'source-toggle-fold', 'source-replace', 9, 'BookProof.SourceEditing/SourceCommands.cs'),
                 ('Source', 'source-word-wrap', 'source-word-wrap', 1, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
                 ('View', 'source-view-preferences', 'reset-document-view', 3, 'BookProof.DocumentSurfaces/DocumentViewCommands.cs'),
@@ -625,8 +655,6 @@ class CommandMatrixTests(unittest.TestCase):
         studio = ROOT / 'src/BookProof.App/Studio'
         for command, owner, argument in (
                 ('paste-plain', 'Editing/Clipboard/StudioWindow.Paste.cs', '"paste-plain"'),
-                ('style-inventory', 'Documents/StudioWindow.Styles.cs', 'StyleInventoryCommand'),
-                ('merge-styles', 'Documents/StudioWindow.Styles.cs', '"merge-styles"'),
                 ('apply-book-design', 'Ribbon/StudioWindow.DesignGallery.cs', '"apply-book-design"')):
             with self.subTest(command=command):
                 handler = (studio / owner).read_text(encoding='utf-8')
@@ -634,6 +662,18 @@ class CommandMatrixTests(unittest.TestCase):
                 self.assertIn(argument, command_matrix.registration_keys(handler))
                 if not argument.startswith('"'):
                     self.assertEqual(command, dict(command_matrix.CONSTANT.findall(handler))[argument])
+
+        # #646 moved the style library to Formatting. The same two ribbon actions (8cf24e30, #647) now need an exact
+        # registration of the module's constant, reached through the window's startup adapter.
+        owner = command_matrix.STYLE_COMMANDS
+        paths = (owner, command_matrix.STYLE_PANEL, command_matrix.EDITING_STARTUP)
+        bound = command_matrix.bound_style_commands({path: path.read_text(encoding='utf-8') for path in paths})
+        constants = dict(command_matrix.CONSTANT.findall(owner.read_text(encoding='utf-8')))
+        for command, constant in (('style-inventory', 'Inventory'), ('merge-styles', 'Merge')):
+            with self.subTest(command=command):
+                self.assertIn(f'"{command}"', ribbon)
+                self.assertIn('StyleCommands.' + constant, bound)
+                self.assertEqual(command, constants[constant])
 
     def test_automation_commands_use_the_session_module_and_only_actual_router_bindings(self):
         # #646 and #471 (9a429d0c). The original palette slot and the two separate ribbon groups
@@ -766,6 +806,37 @@ class CommandMatrixTests(unittest.TestCase):
             if row['id'] == 'stylesheet':
                 self.assertNotIn(command_matrix.relative(picker), row['placements'])
 
+    def test_provider_commands_require_both_modules_and_the_exact_reference_delegate(self):
+        # #659, #646, #632. Omitting Zotero leaves the five identities but no connected provider handler.
+        owner, provider = command_matrix.ZOTERO_STATE, command_matrix.ZOTERO_PANEL
+        panel, startup = command_matrix.REFERENCE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {p: p.read_text(encoding='utf-8') for p in (owner, provider, panel, startup)}
+        names = ('Library', 'Desktop', 'ConnectWeb', 'RefreshWeb', 'DisconnectWeb')
+        expected = {owner.stem + '.' + key for key in names}
+        bound = command_matrix.bound_zotero_commands
+        self.assertEqual(expected, bound(sources))
+        self.assertEqual(set(), bound(sources, ROOT / 'src/BookProof.App/References/ZoteroFeature.targets'))
+        with tempfile.TemporaryDirectory() as directory:
+            offline = Path(directory) / 'References.targets'
+            feature = ROOT / 'src/BookProof.App/References/ReferencesFeature.targets'
+            offline.write_text(feature.read_text(encoding='utf-8').replace('<Import Project="ZoteroFeature.targets" />', ''), encoding='utf-8')
+            self.assertIn('Vipl.BookProof.App.References.ReferencesModule', command_matrix.studio_modules(offline))
+            self.assertEqual(set(), bound(sources, offline))
+        for path, old, new in ((startup, 'RegisterReferenceCommands();', ''),
+                               (panel, 'RegisterZoteroCommands();', '// RegisterZoteroCommands();'),
+                               (provider, '_commandRouter.Register,', '_commandRouter.RegisterPrefix,')):
+            with self.subTest(disconnected=old):
+                self.assertIn(old, sources[path])
+                self.assertEqual(set(), bound({**sources, path: sources[path].replace(old, new)}))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'register( ' + name + ','
+                changed = sources[owner].replace(call, 'registerPrefix( ' + name + ',')
+                self.assertEqual(expected - {owner.stem + '.' + name}, bound({**sources, owner: changed}))
+        handled = [row['id'] for row in self.rows if row['handlers'] == [command_matrix.relative(owner)]]
+        self.assertEqual(['citation-library', 'zotero-connect', 'zotero-web-connect',
+                          'zotero-web-refresh', 'zotero-web-disconnect'], handled)
+
     def test_offline_reference_bindings_require_the_optional_module_and_exact_router(self):
         # #659, #646 and #632. A disabled feature retains declaration metadata but supplies no executable bindings.
         owner, panel, start = command_matrix.REFERENCE_BINDINGS, command_matrix.REFERENCE_PANEL, command_matrix.EDITING_STARTUP
@@ -876,6 +947,121 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterFileCommands();'), (panel, 'files.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_project_files({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_notes_and_index_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The six handlers are direct RichContent registrations made once at window startup.
+        owner, panel, start = command_matrix.APPARATUS_COMMANDS, command_matrix.APPARATUS_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Renumber', 'Footnote', 'Endnote', 'IndexEntry', 'Index', 'Remove')
+        expected = {'ApparatusCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_apparatus_commands(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'ApparatusCommands.' + name},
+                                 command_matrix.bound_apparatus_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterFootnoteCommands();'), (panel, 'apparatus.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_apparatus_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_markers_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The five page marker, break and anchor handlers are direct RichContent registrations.
+        owner, panel, start = command_matrix.MARKER_COMMANDS, command_matrix.MARKER_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Page', 'NextPage', 'ScanPage', 'ThematicBreak', 'Anchor')
+        expected = {'MarkerCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_marker_commands(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'MarkerCommands.' + name},
+                                 command_matrix.bound_marker_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterPageMarkerCommands();'), (panel, 'markers.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_marker_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_contents_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The four contents and overview handlers are direct EpubStructure registrations.
+        owner, panel, start = command_matrix.CONTENTS_COMMANDS, command_matrix.CONTENTS_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Edit', 'Generate', 'PageList', 'Overview')
+        expected = {'ContentsCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_contents_commands(sources))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'ContentsCommands.' + name},
+                                 command_matrix.bound_contents_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterContentsCommands();'), (panel, 'contents.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_contents_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_style_commands_require_exact_bindings_and_the_startup_adapter(self):
+        # #646, #471 and #632. The fifteen library and two selection handlers are direct Formatting registrations.
+        # The per-style namespaces are dynamic prefixes and never count as a fixed command.
+        owner, panel, start = command_matrix.STYLE_COMMANDS, command_matrix.STYLE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Modify', 'New', 'Duplicate', 'Delete', 'Usage', 'RemoveUnused', 'FindInstances', 'Inventory', 'Replace',
+                 'Merge', 'Import', 'Export', 'Rename', 'Themes', 'Optimize', 'Update', 'FromSelection')
+        expected = {'StyleCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_style_commands(sources))
+        self.assertEqual(6, sources[owner].count('router.RegisterPrefix( '))
+        for name in names:
+            with self.subTest(command=name):
+                call = 'router.Register( ' + name + ','
+                broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'StyleCommands.' + name},
+                                 command_matrix.bound_style_commands({**sources, owner: broken}))
+        for path, call in ((start, 'RegisterStyleCommands();'), (panel, 'styles.Register( _commandRouter,')):
+            with self.subTest(adapter=call):
+                self.assertFalse(command_matrix.bound_style_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_package_commands_require_exact_handlers_in_the_session_refresh_group(self):
+        # #646, #471 and #632. Metadata, the cover and the manifest are direct EpubStructure registrations that
+        # refresh with the session, as the host registrations did.
+        owner, panel = command_matrix.PACKAGE_COMMANDS, command_matrix.PACKAGE_PANEL
+        start, files = command_matrix.EDITING_STARTUP, command_matrix.FILE_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, files)}
+        names = ('Metadata', 'Cover', 'Manifest')
+        expected = {'PackageCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_package_commands(sources))
+        for name in names:
+            with self.subTest(handler=name):
+                call = 'router.Register( ' + name + ','
+                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                self.assertEqual(expected - {'PackageCommands.' + name},
+                                 command_matrix.bound_package_commands({**sources, owner: changed}))
+        for path, call in ((start, '_sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );'),
+                           (files, 'RegisterMetadataCommands();'), (panel, 'package.Register( _commandRouter,')):
+            with self.subTest(call=call):
+                edited = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(set(), command_matrix.bound_package_commands(edited))
+
+    def test_links_and_images_require_exact_bindings_and_the_content_subscription(self):
+        # #646, #471 and #632. Two link and three image handlers are direct RichContent registrations in the editing
+        # group. Remove image has no palette entry; only its exact registration makes the ribbon button work.
+        start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
+        cases = ((command_matrix.LINK_COMMANDS, command_matrix.LINK_PANEL, ('Link', 'CrossReference'), 'links.Register( _commandRouter,'),
+                 (command_matrix.IMAGE_COMMANDS, command_matrix.IMAGE_PANEL, ('Edit', 'Align', 'Remove'), 'images.Register( _commandRouter,'))
+        paths = {start, editing, *(path for case in cases for path in case[:2])}
+        sources = {path: path.read_text(encoding='utf-8') for path in paths}
+        for owner, panel, names, adapter in cases:
+            expected = {owner.stem + '.' + name for name in names}
+            self.assertEqual(expected, dict(command_matrix.bound_object_commands(sources))[owner])
+            for name in names:
+                with self.subTest(handler=name):
+                    call = 'router.Register( ' + name + ','
+                    changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+                    self.assertEqual(expected - {owner.stem + '.' + name},
+                                     dict(command_matrix.bound_object_commands({**sources, owner: changed}))[owner])
+            for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                               (editing, 'Register' + owner.stem + '();'), (panel, adapter)):
+                with self.subTest(call=call):
+                    changed = sources[path].replace(call, '// ' + call)
+                    self.assertNotIn(owner, dict(command_matrix.bound_object_commands({**sources, path: changed})))
 
     def test_panel_layout_does_not_inherit_focus_registrations(self):
         # #646 and #471. The panel startup, live adapter and all seven handlers must reach the window router.
@@ -1135,16 +1321,42 @@ class CommandMatrixTests(unittest.TestCase):
                 edited = source.replace('choice.Command', replacement)
                 self.assertNotIn('"theme-graphite"', command_matrix.registration_keys(edited, shared))
 
-    def test_annotation_margins_require_the_complete_enum_and_exact_loop_variable(self):
-        # #646 and #632: an arbitrary prefix must not masquerade as a finite list of registered commands.
-        path = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Annotations.cs'
-        source = path.read_text(encoding='utf-8')
-        ids = {f'"annotation-margin-{side}"' for side in ('left', 'right', 'none', 'both')}
-        self.assertTrue(ids.issubset(command_matrix.registration_keys(source)))
-        for wrong in (source.replace('AnnotationMargin>()', 'AnnotationMargin>().Take( 1 )'),
-                      source.replace('margin.ToString()', 'other.ToString()'),
-                      source.replace('_commandRouter.Register(', '// _commandRouter.Register(')):
-            self.assertTrue(ids.isdisjoint(command_matrix.registration_keys(wrong)))
+    def test_annotation_margins_cover_the_complete_enum_and_need_every_exact_command(self):
+        # #646 and #632 (f2f414a9). Exact registrations replace the enum loop. A subset, another key or a prefix must fail.
+        path = ROOT / 'src/BookProof.Core/Workspace/ReadingAnnotations.cs'
+        members = path.read_text(encoding='utf-8').split('public enum AnnotationMargin', 1)[1].split('{', 1)[1].split('}', 1)[0]
+        sides = {item.strip().lower() for item in members.split(',') if item.strip()}
+        self.assertEqual({'none', 'left', 'right', 'both'}, sides)
+        owner = command_matrix.DISPLAY_COMMANDS
+        self.assertEqual({'annotation-margin-' + side for side in sides} | {'annotation-margin-wider', 'annotation-margin-narrower'},
+                         set(command_matrix.portable_commands(owner, 'Margins')))
+
+    def test_reading_display_and_navigation_use_the_correct_groups_and_exact_router(self):
+        # #646, #441 and #632. Follow both independent registration paths through the bookmark adapter.
+        start, group = command_matrix.READING_STARTUP, command_matrix.BOOKMARK_PANEL
+        notes, ribbon = command_matrix.ANNOTATION_PANEL, command_matrix.READING_CONTROLS
+        display, navigation = command_matrix.DISPLAY_COMMANDS, command_matrix.READING_NAVIGATION
+        sources = {path: path.read_text(encoding='utf-8') for path in (start, group, notes, ribbon, display, navigation)}
+        expected = dict(command_matrix.bound_reading_controls(sources))
+        for owner, names in ((display, ('Show', 'None', 'Left', 'Right', 'Both', 'Wider', 'Narrower')),
+                             (navigation, ('First', 'Last', 'Previous', 'Next', 'ScreenBack', 'ScreenForward', 'Justify'))):
+            self.assertEqual({owner.stem + '.' + name for name in names}, expected[owner])
+            for name in names:
+                call = 'router.Register( ' + name + ','
+                for wrong in ('// ' + call, 'router.Register( Other,', 'router.RegisterPrefix( ' + name + ','):
+                    with self.subTest(owner=owner, command=name, invalid=wrong):
+                        changed = {**sources, owner: sources[owner].replace(call, wrong)}
+                        remaining = expected[owner] - {owner.stem + '.' + name}
+                        self.assertEqual({**expected, owner: remaining}, dict(command_matrix.bound_reading_controls(changed)))
+        for path, call, remaining in (
+                (start, 'RegisterBookmarkCommands();', {}),
+                (group, 'RegisterAnnotationCommands();', {navigation: expected[navigation]}),
+                (group, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );', {display: expected[display]}),
+                (notes, 'display.Register( _commandRouter,', {navigation: expected[navigation]}),
+                (ribbon, 'navigation.Register( _commandRouter,', {display: expected[display]})):
+            with self.subTest(call=call):
+                changed = {**sources, path: sources[path].replace(call, '// ' + call)}
+                self.assertEqual(remaining, dict(command_matrix.bound_reading_controls(changed)))
 
     def test_every_row_has_a_category(self):
         self.assertEqual([], [row['id'] for row in self.rows if not row['category']])

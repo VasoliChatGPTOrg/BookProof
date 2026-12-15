@@ -93,6 +93,7 @@ public sealed partial class StudioWindow
             TextWrapping = TextWrapping.NoWrap
         } );
         Describe( _automationComparison, UiText.AutomationComparison );
+        var ( changesHeading, changes, noLongerProposed ) = AutomationChangeControls();
         var panel = new StackPanel
         {
             Children =
@@ -107,6 +108,9 @@ public sealed partial class StudioWindow
                 _automationState,
                 Heading( UiText.AutomationResultsHeading ),
                 _automationResults,
+                changesHeading,
+                changes,
+                noLongerProposed,
                 Heading( UiText.AutomationChangedDocuments ),
                 _automationFiles,
                 new ScrollViewer
@@ -165,10 +169,10 @@ public sealed partial class StudioWindow
                 _automationResults.Selection.Select( row.Value - 1 );
             }
 
-            _automationFiles.ItemsSource = preview?.Files.Select( ( file, index ) => new ViewChoice<int>( index, file.Path ) ).ToArray() ?? [];
-            _automationFiles.SelectedIndex = preview?.Files.IsEmpty == false ? 0 : - 1;
+            ShowAutomationFiles( preview );
         }
 
+        ShowAutomationChanges( preview );
         ShowAutomationComparison();
         UpdateAutomationCommands();
     }

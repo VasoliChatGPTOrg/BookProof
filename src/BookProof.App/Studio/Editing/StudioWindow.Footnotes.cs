@@ -1,16 +1,17 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditFootnoteAsync() => EditNoteAsync( "insert-footnote", false );
+    private Task EditFootnoteAsync() => EditNoteAsync( ApparatusCommands.Footnote, false );
 
     /// <summary>
     /// Inserts an endnote: a reference at the caret and a body with its backlink in the document that holds the book's endnotes, or the
     /// last spine document. Cancelling or a changed context leaves every draft as it was.
     /// </summary>
-    private Task InsertEndnoteAsync() => EditNoteAsync( "insert-endnote", true );
+    private Task InsertEndnoteAsync() => EditNoteAsync( ApparatusCommands.Endnote, true );
 
     /// <summary>Creates or edits a footnote, or creates an endnote, after the note dialog confirms the label, text and backlink.</summary>
     private Task EditNoteAsync( string command, bool endnote ) => RunContentDialogAsync( command,
@@ -60,7 +61,7 @@ public sealed partial class StudioWindow
     /// Cancelling leaves the source and selection unchanged.
     /// </summary>
     /// <summary>Regenerates the index from the marked terms after a preview of its entries, additions and dropped locators.</summary>
-    private Task RegenerateIndexAsync() => RunContentDialogAsync( "insert-index",
+    private Task RegenerateIndexAsync() => RunContentDialogAsync( ApparatusCommands.Index,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -89,7 +90,7 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentContentDialog( context );
     } );
 
-    private Task AddIndexEntryAsync() => RunContentDialogAsync( "insert-index-entry",
+    private Task AddIndexEntryAsync() => RunContentDialogAsync( ApparatusCommands.IndexEntry,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -112,7 +113,7 @@ public sealed partial class StudioWindow
     } );
 
     /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
-    private Task RemoveFootnoteAsync() => RemoveContentAsync( "footnote-remove",
+    private Task RemoveFootnoteAsync() => RemoveContentAsync( ApparatusCommands.Remove,
         "StudioRemoveFootnoteDialog",
         UiText.RibbonRemoveFootnote,
         UiText.RibbonRemoveFootnote,
@@ -160,11 +161,7 @@ public sealed partial class StudioWindow
 
     private void RegisterFootnoteCommands()
     {
-        _commandRouter.Register( "footnote-renumber", RenumberFootnotesAsync, RevisionUnavailable );
-        _commandRouter.Register( "insert-footnote", EditFootnoteAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "insert-endnote", InsertEndnoteAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "insert-index-entry", AddIndexEntryAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "insert-index", RegenerateIndexAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "footnote-remove", RemoveFootnoteAsync, () => ContextUnavailable( StudioRibbonTab.Footnote ) ?? ContentEditingUnavailable() );
+        ApparatusCommands apparatus = new( RevisionUnavailable, ContentEditingUnavailable, () => ContextUnavailable( StudioRibbonTab.Footnote ) );
+        apparatus.Register( _commandRouter, new( EditFootnoteAsync, InsertEndnoteAsync, RemoveFootnoteAsync, RenumberFootnotesAsync, AddIndexEntryAsync, RegenerateIndexAsync ) );
     }
 }

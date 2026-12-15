@@ -1,9 +1,8 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Dialogs;
-
-/// <summary>The book's styles a style dialog chooses from, and the style selected in the window.</summary>
-internal sealed record StyleCatalogRequest( IReadOnlyList<NamedStyle> Styles, string? SelectedStyleId );
 
 /// <summary>Shared choices and preview wording of the dialogs that move style references.</summary>
 internal abstract class StyleCatalogDialog : StudioDialog
@@ -22,7 +21,7 @@ internal abstract class StyleCatalogDialog : StudioDialog
         CheckBox[] boxes = [ .. styles.Select( style => Register( namePrefix + style.Id,
             new CheckBox
         {
-            Content = UiText.Format( UiText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
+            Content = UiText.Format( FormattingText.UnusedStyleRow, BookStyles.DisplayName( style ), style.Selector ),
             IsChecked = initiallyChecked( style ),
             Tag = style.Id
         } ) ) ];

@@ -1,8 +1,10 @@
+using Vipl.BookProof.RichContent;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditImageAsync() => RunContentDialogAsync( "insert-image",
+    private Task EditImageAsync() => RunContentDialogAsync( ImageCommands.Edit,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -52,10 +54,10 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task RemoveImageAsync() => RemoveContentAsync( "image-remove", "StudioRemoveImageDialog", UiText.RibbonRemoveImage,
+    private Task RemoveImageAsync() => RemoveContentAsync( ImageCommands.Remove, "StudioRemoveImageDialog", UiText.RibbonRemoveImage,
         UiText.RemoveSelectedImageConfirmation, UiText.ImageEditContextChanged, UiText.SelectedImageRemoved, Session.RemoveImageAsync );
 
-    private Task AlignImageAsync() => RunContentDialogAsync( "image-align",
+    private Task AlignImageAsync() => RunContentDialogAsync( ImageCommands.Align,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -75,8 +77,7 @@ public sealed partial class StudioWindow
 
     private void RegisterImageCommands()
     {
-        _commandRouter.Register( "insert-image", EditImageAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "image-align", AlignImageAsync, () => ContentEditingUnavailable() ?? ContextUnavailable( StudioRibbonTab.Image ) );
-        _commandRouter.Register( "image-remove", RemoveImageAsync, () => ContentEditingUnavailable() ?? ( RibbonElement()?.LocalName == HtmlTags.Image ? null : UiText.SelectMatchingDocumentObject ) );
+        ImageCommands images = new( ContentEditingUnavailable, () => ContextUnavailable( StudioRibbonTab.Image ), () => RibbonElement()?.LocalName == HtmlTags.Image, UiText.Lookup );
+        images.Register( _commandRouter, new( EditImageAsync, AlignImageAsync, RemoveImageAsync ) );
     }
 }

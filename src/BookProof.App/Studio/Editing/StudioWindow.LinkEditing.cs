@@ -1,10 +1,11 @@
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.RichContent;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditLinkAsync() => RunContentDialogAsync( "insert-link",
+    private Task EditLinkAsync() => RunContentDialogAsync( LinkCommands.Link,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -31,7 +32,7 @@ public sealed partial class StudioWindow
     /// Links the selected text to a chosen heading, figure, table or anchor of the book with a relative internal reference. The visible
     /// text stays as it is; cancelling or a changed selection leaves the source unchanged.
     /// </summary>
-    private Task InsertCrossReferenceAsync() => RunContentDialogAsync( "insert-cross-reference",
+    private Task InsertCrossReferenceAsync() => RunContentDialogAsync( LinkCommands.CrossReference,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -67,7 +68,7 @@ public sealed partial class StudioWindow
 
     private void RegisterLinkCommands()
     {
-        _commandRouter.Register( "insert-link", EditLinkAsync, ContentEditingUnavailable );
-        _commandRouter.Register( "insert-cross-reference", InsertCrossReferenceAsync, ContentEditingUnavailable );
+        LinkCommands links = new( ContentEditingUnavailable );
+        links.Register( _commandRouter, EditLinkAsync, InsertCrossReferenceAsync );
     }
 }

@@ -165,6 +165,8 @@ public sealed partial class StudioWindow
     {
         if ( Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
             return null;
+        if ( flow.ReadColumn() is { } column )
+            return column;
         var target = Views[ side ].DesignBlocks
             .Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
             .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, flow )?.Y ?? 0 ) )

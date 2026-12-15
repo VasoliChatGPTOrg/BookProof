@@ -13,27 +13,70 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// The project's text transform rules (#585). The editor starts from them and keeps them when the user confirms a review
-    /// for the current revision, even if a changed draft prevents applying it. They are saved with the project as a rules file.
+    /// for the current revision, even if a changed draft prevents applying it. They are saved with the project as a rules file
+    /// and, as the owner decided on 2026-12-10, in the user data settings, from which a project without text rules starts.
     /// </summary>
     internal TransformRuleSet TransformRules
     {
-        get => State.TextTransformRules is { } text ? TransformRuleFile.Parse( text ) : TransformRuleSet.Empty;
-        private set => State.TextTransformRules = KeepRulesFile( State.TextTransformRules, value.Rules.IsEmpty ? null : TransformRuleFile.Serialize( value ) );
+        get => State.TextTransformRules is { } text ? TransformRuleFile.Parse( text ) : UserRules( library => library.Text, TransformRuleFile.Parse, TransformRuleSet.Empty );
+        private set
+        {
+            State.TextTransformRules = KeepRulesFile( State.TextTransformRules, value.Rules.IsEmpty ? null : TransformRuleFile.Serialize( value ) );
+            KeepUserRules( library => library with
+            {
+                Text = State.TextTransformRules
+            } );
+        }
     }
 
     /// <summary>The project's CSS transform rules, kept and saved like the text rules.</summary>
     internal CssTransformRuleSet CssTransformRules
     {
-        get => State.CssTransformRules is { } text ? CssTransformRuleFile.Parse( text ) : CssTransformRuleSet.Empty;
-        private set => State.CssTransformRules = KeepRulesFile( State.CssTransformRules, value.Rules.IsEmpty ? null : CssTransformRuleFile.Serialize( value ) );
+        get => State.CssTransformRules is { } text ? CssTransformRuleFile.Parse( text ) : UserRules( library => library.Css, CssTransformRuleFile.Parse, CssTransformRuleSet.Empty );
+        private set
+        {
+            State.CssTransformRules = KeepRulesFile( State.CssTransformRules, value.Rules.IsEmpty ? null : CssTransformRuleFile.Serialize( value ) );
+            KeepUserRules( library => library with
+            {
+                Css = State.CssTransformRules
+            } );
+        }
     }
 
     /// <summary>The project's HTML transform rules, kept and saved like the text rules.</summary>
     internal HtmlTransformRuleSet HtmlTransformRules
     {
-        get => State.HtmlTransformRules is { } text ? HtmlTransformRuleFile.Parse( text ) : HtmlTransformRuleSet.Empty;
-        private set => State.HtmlTransformRules = KeepRulesFile( State.HtmlTransformRules, value.Rules.IsEmpty ? null : HtmlTransformRuleFile.Serialize( value ) );
+        get => State.HtmlTransformRules is { } text ? HtmlTransformRuleFile.Parse( text ) : UserRules( library => library.Html, HtmlTransformRuleFile.Parse, HtmlTransformRuleSet.Empty );
+        private set
+        {
+            State.HtmlTransformRules = KeepRulesFile( State.HtmlTransformRules, value.Rules.IsEmpty ? null : HtmlTransformRuleFile.Serialize( value ) );
+            KeepUserRules( library => library with
+            {
+                Html = State.HtmlTransformRules
+            } );
+        }
     }
+
+    /// <summary>
+    /// The person's kept rules of one kind (#585), or none. A damaged rules file in the user data settings reads as no rules
+    /// rather than failing the editor; the project's own rules are read as before.
+    /// </summary>
+    private TRules UserRules<TRules>( Func<UserRuleLibrary, string?> kind, Func<string, TRules> parse, TRules empty )
+    {
+        if ( kind( _runtime.RuleLibrary.Read() ) is not { } text )
+            return empty;
+        try
+        {
+            return parse( text );
+        }
+        catch ( Exception error ) when ( error is InvalidDataException or BookOperationRefusedException or FormatException )
+        {
+            return empty;
+        }
+    }
+
+    /// <summary>Keeps the project's rules of one kind as the person's rules of that kind; a failed write leaves the previous file.</summary>
+    private void KeepUserRules( Func<UserRuleLibrary, UserRuleLibrary> change ) => _runtime.RuleLibrary.Keep( change );
 
     /// <summary>The file text to keep with the project; the project becomes unsaved only when the text changes.</summary>
     private string? KeepRulesFile( string? kept, string? next )

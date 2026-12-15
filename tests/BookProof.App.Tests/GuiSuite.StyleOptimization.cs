@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Vipl.BookProof.Formatting;
+using Vipl.BookProof.Formatting.Localization;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
@@ -195,13 +196,13 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "optimize-styles" );
             Check( ReferenceEquals( committed, studio.Session.Project.After ) && buffer.Modified
-                && buffer.Draft.Contains( "<!-- newer draft -->", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.BookStyleTargetChanged,
+                && buffer.Draft.Contains( "<!-- newer draft -->", StringComparison.Ordinal ) && studio.GlobalStatus.Text == FormattingText.BookStyleTargetChanged,
                 "A stale optimization approval overwrote a newer source draft" );
             var options = Track( new StyleOptimizationOptionsDialog( currentAvailable: true, selectionAvailable: false ) );
             options.Show();
             Dispatcher.UIThread.RunJobs();
             Check( Find<ComboBox>( options, "OptimizationScope" ).Items.OfType<object>().Select( option => option.ToString() )
-                    .SequenceEqual( [ UiText.OptimizationCurrentHtml, UiText.OptimizationEntireEpub ] )
+                    .SequenceEqual( [ UiText.OptimizationCurrentHtml, FormattingText.OptimizationEntireEpub ] )
                 && Find<ComboBox>( options, "OptimizationMode" ).Items.Count == 3,
                 "The scope chooser offered an unavailable selection or lost an optimization mode" );
             options.Close();
@@ -256,7 +257,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<StyleOptimizationChoice?>( new( approved, "Pasus Ћ" ) );
             };
             SelectRibbonPage( studio, StudioRibbonTab.Styles );
-            Check( studio.Commands[ "optimize-styles" ].Any() && studio.SearchCommandsFor( UiText.OptimizeStyles ).Any( command => command.Id == "optimize-styles" ),
+            Check( studio.Commands[ "optimize-styles" ].Any() && studio.SearchCommandsFor( FormattingText.OptimizeStyles ).Any( command => command.Id == "optimize-styles" ),
                 "Optimize Styles was missing from the ribbon or command search" );
             Execute( studio, "optimize-styles" );
             Check( BookStyles.Catalog( studio.Session.Project.After! ).Any( style => style.Id == approved && style.Name == "Pasus Ћ" ),

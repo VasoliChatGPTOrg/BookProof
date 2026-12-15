@@ -11,6 +11,8 @@ internal static class ScriptedServices
         services.AddSingleton( new StudioAppearance( Path.Combine( directory, "appearance.json" ) ) );
         services.AddSingleton( new InterfaceLanguageSetting( Path.Combine( directory, "interface-language.json" ) ) );
         services.AddSingleton( new RecoveryLocation( Path.Combine( directory, "recovery" ) ) );
+        // #585: each window keeps its own rules library, so rules one test keeps never become another test's starting rules.
+        services.AddSingleton( new RuleLibraryStore( Path.Combine( directory, "rules", Guid.NewGuid().ToString( "N" ) + ".json" ) ) );
         services.AddSingleton<IWorkspaceStorage, ScriptedStorage>();
         services.AddSingleton<IStudioChoices, ScriptedChoices>();
         services.AddSingleton<ScriptedDialogs>();

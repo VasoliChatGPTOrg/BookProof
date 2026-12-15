@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -39,7 +41,7 @@ internal sealed partial class GuiSuite
         Check( effect is { Use: { Path: "book.xhtml", BlockIndex: 0, Excerpt: "Alpha paragraph." } }
             && effect.Properties.Single( property => property.Property == "font-style" ) is { Computed: "italic", Declarations: [ { Selector: ".prose", Applied: true } ] },
             "The effect of the class is not the cascade of its first use" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.StyleInventoryOpened, "book.xhtml" ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && buffer.Modified,
+        Check( studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleInventoryOpened, "book.xhtml" ) && studio.State.ActivePath == "book.xhtml" && buffer.Draft == draft && buffer.Modified,
             "Opening the rule lost the draft or did not open its document: " + studio.GlobalStatus.Text );
 
         // The first use opens as Find instances opens a use: in place, with the draft kept.
@@ -60,7 +62,7 @@ internal sealed partial class GuiSuite
             return Task.FromResult<StyleInventoryChoice?>( new( use.Path, use.SourceOffset, use.BlockIndex ) );
         };
         Execute( studio, "style-inventory" );
-        Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged, "A place in a changed source was opened: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == FormattingText.StyleUsageContextChanged, "A place in a changed source was opened: " + studio.GlobalStatus.Text );
         studio.Session.UpdateDraft( buffer, draft );
         studio.DialogAnswers.StyleInventory = _ => Task.FromResult<StyleInventoryChoice?>( null );
         Execute( studio, "style-inventory" );
@@ -77,13 +79,13 @@ internal sealed partial class GuiSuite
         var shown = Find<ListBox>( dialog, "StyleInventoryEffect" );
         var open = Find<Button>( dialog, "StyleInventoryOpenRule" );
         var go = Find<Button>( dialog, "StyleInventoryGoToUse" );
-        Check( classes.ItemCount == offered.Classes.Length && classes.SelectedItem?.ToString() == UiText.Format( UiText.StyleInventoryRow, UiText.StyleOriginAuthor, "prose", 3, 1 )
+        Check( classes.ItemCount == offered.Classes.Length && classes.SelectedItem?.ToString() == UiText.Format( FormattingText.StyleInventoryRow, FormattingText.StyleOriginAuthor, "prose", 3, 1 )
             && rules.ItemCount == 1 && rules.Items[ 0 ]!.ToString()!.Contains( "font-style: italic;", StringComparison.Ordinal ) && shown.Items.Any( item => item!.ToString()!.Contains( "font-style: italic", StringComparison.Ordinal ) )
             && open.IsEnabled && go.IsEnabled,
             "The dialog does not show the chosen class with its rule and effect" );
         SaveCapture( dialog, "style-inventory-dialog.png" );
         classes.SelectedIndex = offered.Classes.ToList().FindIndex( entry => entry.ClassName == "ghost" );
-        Check( rules.ItemCount == 0 && !open.IsEnabled && go.IsEnabled && Find<TextBlock>( dialog, "StyleInventoryNote" ).Text!.Contains( UiText.StyleInventoryNoRules, StringComparison.Ordinal ),
+        Check( rules.ItemCount == 0 && !open.IsEnabled && go.IsEnabled && Find<TextBlock>( dialog, "StyleInventoryNote" ).Text!.Contains( FormattingText.StyleInventoryNoRules, StringComparison.Ordinal ),
             "An undefined class does not say that no stylesheet defines it" );
         Check( studio.Session.HistoryCount == undoDepth, "The class inventory changed the history" );
         CloseKeepingDraft( studio, dialog, buffer, draft, baseline, "The class inventory changed the book or the draft" );
@@ -125,7 +127,7 @@ internal sealed partial class GuiSuite
         Check( fresh is { Origin: StyleClassOrigin.Author, Uses: 0 } && fresh.Rules.Select( rule => ( rule.Resource, rule.Line, rule.Condition ) ).SequenceEqual( [ ( secondStylesheet, 1, null ), ( DraftStylesheet, 3, "@media screen" ) ] )
             && offered.Classes.All( entry => entry.ClassName != "old" ) && firstDraft[ fresh.Rules[ 1 ].Offset .. ].StartsWith( ".fresh { color: red", StringComparison.Ordinal ),
             "The inventory does not read the drafts of both stylesheets with the nested rule at its place: " + string.Join( " | ", fresh.Rules.Select( rule => $"{rule.Resource}:{rule.Line} {rule.Condition}" ) ) );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.StyleInventoryOpened, secondStylesheet ) && studio.State.ActivePath == secondStylesheet, "A rule of a stylesheet draft was not opened: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == UiText.Format( FormattingText.StyleInventoryOpened, secondStylesheet ) && studio.State.ActivePath == secondStylesheet, "A rule of a stylesheet draft was not opened: " + studio.GlobalStatus.Text );
 
         // A stylesheet whose draft changed while the dialog was open is not navigated.
         choose = request =>
@@ -135,7 +137,7 @@ internal sealed partial class GuiSuite
             return new( rule.Resource, rule.Offset );
         };
         Execute( studio, "style-inventory" );
-        Check( studio.GlobalStatus.Text == UiText.StyleUsageContextChanged && studio.State.ActivePath == secondStylesheet, "A place in a changed stylesheet draft was opened: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == FormattingText.StyleUsageContextChanged && studio.State.ActivePath == secondStylesheet, "A place in a changed stylesheet draft was opened: " + studio.GlobalStatus.Text );
         studio.Session.UpdateDraft( first, firstDraft );
 
         // A document whose draft is invalid is read as it last was valid, and no place in it is opened.
@@ -144,7 +146,7 @@ internal sealed partial class GuiSuite
         studio.Session.UpdateDraft( chapter, valid.Replace( "</body>", "<p class='fresh'>unclosed</body>", StringComparison.Ordinal ) );
         choose = _ => new( "second.xhtml", 0 );
         Execute( studio, "style-inventory" );
-        Check( chapter.Error is not null && offered.Classes.Single( entry => entry.ClassName == "fresh" ).Uses == 0 && studio.GlobalStatus.Text == UiText.StyleUsageContextChanged,
+        Check( chapter.Error is not null && offered.Classes.Single( entry => entry.ClassName == "fresh" ).Uses == 0 && studio.GlobalStatus.Text == FormattingText.StyleUsageContextChanged,
             "A place in a document with an invalid draft was opened, or the invalid draft was read: " + studio.GlobalStatus.Text );
         studio.Session.UpdateDraft( chapter, valid );
 

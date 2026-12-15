@@ -1,15 +1,21 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Markup;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Formatting.Tests;
+
+internal sealed partial class FormattingSuite
 {
-    private async Task ParagraphFormattingChecks()
+    // #677 (step 2 of the extraction map in docs/design/MODULE-INVENTORY-644.md). The selection summary that the paragraph
+    // dialogs show moved from Core to Formatting, and these checks moved with it from CoreSuite.ParagraphFormatting.
+    private async Task ParagraphFormattingAsync()
     {
         // Issue #15 (EDIT-04): paragraph settings show the actual values of the selection; this protects linked CSS
         // inheritance and paragraph overrides without values taken from inline children.
         await Test( "Paragraph values read linked CSS inheritance and paragraph overrides without using inline-child values",
             async () =>
             {
-                var book = await Sample( "revision.epub" );
+                // The book only carries the linked stylesheet; the document under test is the source below.
+                var book = await ChapterBook( ( "book.xhtml", "<p>Carrier</p>" ) );
                 book.Resources[ "layout.css" ] = [ .. "body { text-align: right; line-height: 1.75; } p { margin-left: 12px; margin-right: 20px; text-indent: 8px; margin-top: 4px; margin-bottom: 9px; } span { line-height: 3; }"u8 ];
                 const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Layout</title><link rel='stylesheet' href='layout.css'/></head><body><p id='a'>First <span>inline</span> paragraph</p></body></html>";
                 using var model = new DesignDocument( source, book, "book.xhtml" );

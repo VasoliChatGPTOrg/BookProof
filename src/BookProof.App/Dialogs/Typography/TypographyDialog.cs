@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs.Typography;
 
 internal sealed record TypographyDialogRequest( string Source, int Anchor, int Active, string? Language, TypographyOptions Options );
@@ -23,7 +25,7 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     };
     private readonly Button _apply = new()
     {
-        Content = UiText.ApplyTypographyCorrections,
+        Content = FormattingText.ApplyTypographyCorrections,
         IsDefault = true,
         IsEnabled = false,
         Classes = { StudioClasses.Primary }
@@ -37,39 +39,39 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     {
         _request = request;
         Classes.Add( StudioClasses.TypographyDialog );
-        Title = UiText.TypographyCorrections;
+        Title = FormattingText.TypographyCorrections;
         var options = request.Options;
         _scope = ChoiceField( "TypographyScope",
             [
-                new( TypographyScope.Selection, UiText.SelectedText ),
+                new( TypographyScope.Selection, FormattingText.SelectedText ),
                 new( TypographyScope.CurrentHtml, UiText.CurrentHtml )
             ],
             request.Anchor == request.Active ? TypographyScope.CurrentHtml : options.Scope,
-            UiText.TypographyScope );
+            FormattingText.TypographyScope );
         _quotes = ChoiceField( "TypographyQuotes",
             [
-                new( QuoteConvention.LanguageDefault, UiText.QuotesFromLanguage ),
-                new( QuoteConvention.English, UiText.EnglishQuotes ),
-                new( QuoteConvention.LowHigh, UiText.LowHighQuotes ),
-                new( QuoteConvention.Guillemets, UiText.GuillemetQuotes )
+                new( QuoteConvention.LanguageDefault, FormattingText.QuotesFromLanguage ),
+                new( QuoteConvention.English, FormattingText.EnglishQuotes ),
+                new( QuoteConvention.LowHigh, FormattingText.LowHighQuotes ),
+                new( QuoteConvention.Guillemets, FormattingText.GuillemetQuotes )
             ],
             options.Quotes,
-            UiText.QuoteConvention );
-        _language = TextField( "TypographyLanguage", options.Language.Length > 0 ? options.Language : request.Language ?? "", UiText.TypographyLanguage );
-        _words = TextField( "TypographyWords", string.Join( ", ", options.NonbreakingWords ), UiText.NonbreakingWords );
+            FormattingText.QuoteConvention );
+        _language = TextField( "TypographyLanguage", options.Language.Length > 0 ? options.Language : request.Language ?? "", FormattingText.TypographyLanguage );
+        _words = TextField( "TypographyWords", string.Join( ", ", options.NonbreakingWords ), FormattingText.NonbreakingWords );
         var substitutionLines = options.Substitutions.Select( rule => rule.From + " " + SourceTypography.SubstitutionSeparator + " " + rule.To );
-        _substitutions = TextField( "TypographySubstitutions", string.Join( Environment.NewLine, substitutionLines ), UiText.OcrSubstitutions );
+        _substitutions = TextField( "TypographySubstitutions", string.Join( Environment.NewLine, substitutionLines ), FormattingText.OcrSubstitutions );
         _substitutions.AcceptsReturn = true;
         _substitutions.Classes.Add( StudioClasses.TypographyRules );
-        _smart = Toggle( "TypographySmartQuotes", UiText.ReplaceStraightQuotes, options.SmartQuotes );
-        _bind = Toggle( "TypographyBindWords", UiText.BindNonbreakingWords, options.BindWords );
-        _normalize = Toggle( "TypographyNormalize", UiText.NormalizeDiacritics, options.NormalizeDiacritics );
-        _remove = Toggle( "TypographyRemoveSoftHyphens", UiText.RemoveSoftHyphens, options.RemoveSoftHyphens );
-        Register( "TypographyChanges", _changes, UiText.TypographyPreview );
+        _smart = Toggle( "TypographySmartQuotes", FormattingText.ReplaceStraightQuotes, options.SmartQuotes );
+        _bind = Toggle( "TypographyBindWords", FormattingText.BindNonbreakingWords, options.BindWords );
+        _normalize = Toggle( "TypographyNormalize", FormattingText.NormalizeDiacritics, options.NormalizeDiacritics );
+        _remove = Toggle( "TypographyRemoveSoftHyphens", FormattingText.RemoveSoftHyphens, options.RemoveSoftHyphens );
+        Register( "TypographyChanges", _changes, FormattingText.TypographyPreview );
         Register( "TypographyError", _error );
         Register( "TypographyApply", _apply );
         _apply.Click += ( _, _ ) => Close( _result );
-        Content = ScrollingForm( [ DialogTitle( UiText.TypographyCorrections ), WrappedText( UiText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
+        Content = ScrollingForm( [ DialogTitle( FormattingText.TypographyCorrections ), WrappedText( FormattingText.TypographyCorrectionsHelp ) ], _apply, BuildFields() );
         ObserveOptions();
     }
 
@@ -83,16 +85,16 @@ internal sealed partial class TypographyDialog : StudioDialog, IDisposable
     {
         var preview = Register( "TypographyPreview", new Button
         {
-            Content = UiText.PreviewTypographyCorrections
+            Content = FormattingText.PreviewTypographyCorrections
         } );
         preview.Click += ( _, _ ) => Events.Start( () => PreviewTask = PreviewAsync() );
-        return FormFields( Pair( UiText.TypographyScope, _scope, UiText.TypographyLanguage, _language ),
+        return FormFields( Pair( FormattingText.TypographyScope, _scope, FormattingText.TypographyLanguage, _language ),
             Row( _smart, _quotes ),
             _bind,
-            WrappedText( UiText.NonbreakingWords ),
+            WrappedText( FormattingText.NonbreakingWords ),
             _words,
             Row( _normalize, _remove ),
-            WrappedText( UiText.OcrSubstitutionHelp ),
+            WrappedText( FormattingText.OcrSubstitutionHelp ),
             _substitutions,
             Row( preview, _summary ),
             _changes,

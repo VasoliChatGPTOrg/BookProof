@@ -7,14 +7,9 @@ public sealed partial class StudioWindow
 {
     private ZoteroCommandState ZoteroState => field ??= new( _runtime.ReferenceProviders, OperatingSystem.IsBrowser() );
 
-    partial void RegisterZoteroCommands()
-    {
-        _commandRouter.Register( "citation-library", BrowseZoteroLibraryAsync, () => ZoteroState.LibraryUnavailable() ?? RevisionUnavailable() );
-        _commandRouter.Register( "zotero-connect", ConnectZoteroAsync, ZoteroState.DesktopUnavailable );
-        _commandRouter.Register( "zotero-web-connect", ConnectZoteroWebAsync, ZoteroState.WebConnectUnavailable );
-        _commandRouter.Register( "zotero-web-refresh", RefreshZoteroWebAsync, ZoteroState.WebRefreshUnavailable );
-        _commandRouter.Register( "zotero-web-disconnect", DisconnectZoteroWebAsync, ZoteroState.WebDisconnectUnavailable );
-    }
+    partial void RegisterZoteroCommands() =>
+        ZoteroState.Register( _commandRouter.Register, RevisionUnavailable,
+            new( BrowseZoteroLibraryAsync, ConnectZoteroAsync, ConnectZoteroWebAsync, RefreshZoteroWebAsync, DisconnectZoteroWebAsync ) );
 
     /// <summary>
     /// Shows the state of Zotero Desktop and saves the reader's choice to connect or disconnect. Nothing in the project
@@ -42,11 +37,11 @@ public sealed partial class StudioWindow
     partial void ShowZoteroWebState()
     {
         var state = ZoteroState.WebDescription;
-        foreach ( var control in Commands.GetValueOrDefault( "zotero-web-connect" ) ?? [] )
+        foreach ( var control in Commands.GetValueOrDefault( ZoteroCommandState.ConnectWeb ) ?? [] )
         {
             AutomationProperties.SetHelpText( control, state );
             ToolTip.SetShowOnDisabled( control, true );
-            ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( "zotero-web-connect", UiText.ZoteroWebConnectionTitle ), state ) );
+            ToolTip.SetTip( control, UiText.Format( UiText.TwoPartDetail, CommandTip( ZoteroCommandState.ConnectWeb, UiText.ZoteroWebConnectionTitle ), state ) );
         }
     }
 

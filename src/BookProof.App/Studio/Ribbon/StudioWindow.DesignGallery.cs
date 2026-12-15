@@ -1,5 +1,6 @@
 using System.Text;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -33,7 +34,7 @@ public sealed partial class StudioWindow
             async () =>
         {
             var design = CurrentBookDesign();
-            var dialog = new RibbonNoticeDialog( UiText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) );
+            var dialog = new RibbonNoticeDialog( FormattingText.PreviewBookDesign, BookThemes.DisplayName( design ), DesignDefinitionDialog.PageSample( design, false ) );
             await dialog.ShowDialog( this );
         },
             RevisionUnavailable );
@@ -41,22 +42,22 @@ public sealed partial class StudioWindow
 
     private async Task ChangeDesignAsync( string id, BookThemeOperation operation )
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var definition = DesignCatalog().FirstOrDefault( theme => theme.Id == id );
         if ( definition is null )
             return;
         await Session.ChangeBookThemeAsync( new( operation, definition ) );
         _candidateDesign = operation == BookThemeOperation.Delete ? null : id;
-        await CompleteStyleManagementAsync( context, operation == BookThemeOperation.Delete ? UiText.BookThemeDeleted : UiText.BookThemeApplied );
+        await StyleWorkflows.CompleteAsync( context, operation == BookThemeOperation.Delete ? FormattingText.BookThemeDeleted : FormattingText.BookThemeApplied );
     }
 
     /// <summary>Restores the stylesheets the book had before its first design; text edits made since then stay, and Undo brings the design back.</summary>
     private async Task RestoreOriginalDesignAsync()
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         await Session.RestoreOriginalDesignAsync();
         _candidateDesign = null;
-        await CompleteStyleManagementAsync( context, UiText.OriginalBookDesignRestored );
+        await StyleWorkflows.CompleteAsync( context, FormattingText.OriginalBookDesignRestored );
     }
 
     /// <summary>
@@ -72,7 +73,7 @@ public sealed partial class StudioWindow
             async () =>
             {
                 await Storage.WriteBookDesignAsync( design, null, path, ProtectedFileInputs() );
-                GlobalStatus.Text = UiText.Format( UiText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
+                GlobalStatus.Text = UiText.Format( FormattingText.BookDesignExported, BookThemes.DisplayName( design ), Path.GetFileName( path ) );
             } );
     }
 
@@ -82,43 +83,43 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task ImportBookDesignAsync()
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         if ( await PickLiveAsync( UiText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] ) is not { } path )
             return;
         var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
         var ( design, palette ) = BookDesignFile.Parse( Encoding.UTF8.GetString( bytes.AsSpan() ) );
         var import = BookDesignFile.PreviewImport( context.Book, design, palette );
-        if ( !await Dialogs.ImportBookDesignAsync( this, import ) || !StyleManagementCurrent( context ) )
+        if ( !await Dialogs.ImportBookDesignAsync( this, import ) || !StyleWorkflows.IsCurrent( context ) )
             return;
         await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, import.Design ) );
         _candidateDesign = import.Design.Id;
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignImported, import.Design.Name ) );
+        await StyleWorkflows.CompleteAsync( context, UiText.Format( FormattingText.BookDesignImported, import.Design.Name ) );
     }
 
     /// <summary>Renames the selected saved design in one undoable step; its identity, styles, applied state and the book's palette stay.</summary>
     private async Task RenameBookDesignAsync()
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var design = CurrentBookDesign();
-        if ( await Dialogs.RenameBookDesignAsync( this, design ) is not { } name || !StyleManagementCurrent( context ) )
+        if ( await Dialogs.RenameBookDesignAsync( this, design ) is not { } name || !StyleWorkflows.IsCurrent( context ) )
             return;
         await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, BookThemes.Rename( design, name ) ) );
         _candidateDesign = design.Id;
-        await CompleteStyleManagementAsync( context, UiText.Format( UiText.BookDesignRenamed, name.Trim() ) );
+        await StyleWorkflows.CompleteAsync( context, UiText.Format( FormattingText.BookDesignRenamed, name.Trim() ) );
     }
 
     private async Task EditDesignDefinitionAsync( string command )
     {
-        var context = CaptureStyleManagement();
+        var context = StyleWorkflows.Capture();
         var selected = CurrentBookDesign();
         var create = command == "new-book-design" || command == "duplicate-book-design" || BookThemes.IsPreset( selected );
-        var initial = command == "new-book-design" ? BookThemes.Capture( context.Book, UiText.NewBookTheme )
-            : create ? BookThemes.Duplicate( selected, UiText.Format( UiText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
+        var initial = command == "new-book-design" ? BookThemes.Capture( context.Book, FormattingText.NewBookTheme )
+            : create ? BookThemes.Duplicate( selected, UiText.Format( FormattingText.NamedStyleCopy, BookThemes.DisplayName( selected ) ) ) : selected;
         var result = await Dialogs.DesignDefinitionAsync( this, initial, create );
-        if ( result is null || !StyleManagementCurrent( context ) )
+        if ( result is null || !StyleWorkflows.IsCurrent( context ) )
             return;
         await Session.ChangeBookThemeAsync( new( BookThemeOperation.Save, result ) );
         _candidateDesign = result.Id;
-        await CompleteStyleManagementAsync( context, UiText.BookThemeSaved );
+        await StyleWorkflows.CompleteAsync( context, FormattingText.BookThemeSaved );
     }
 }

@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
@@ -52,14 +54,14 @@ internal sealed partial class GuiSuite
             } )
             {
                 selection.Restore( editor, true );
-                CheckParagraphValues( studio, UiText.MixedFormattingValues, UiText.MixedFormattingValues );
-                Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text == UiText.Format( UiText.SelectedParagraphsSummary, BookSide.Revision, 2 ) );
+                CheckParagraphValues( studio, FormattingText.MixedFormattingValues, FormattingText.MixedFormattingValues );
+                Check( Find<TextBlock>( studio, "StudioParagraphSelection" ).Text == UiText.Format( FormattingText.SelectedParagraphsSummary, BookSide.Revision, 2 ) );
             }
             new SourceSelection( first, last ).Restore( editor, true );
             CheckParagraphValues( studio, "12px", "1.75" );
             new SourceSelection( editor.Text.IndexOf( "<body>", StringComparison.Ordinal ) + "<body>".Length,
                 editor.Text.IndexOf( "</body>", StringComparison.Ordinal ) ).Restore( editor, true );
-            CheckParagraphValues( studio, UiText.MixedFormattingValues, UiText.MixedFormattingValues );
+            CheckParagraphValues( studio, FormattingText.MixedFormattingValues, FormattingText.MixedFormattingValues );
             Check( Preserved( book, baseline ) && !studio.Session.HasDrafts );
         } );
 

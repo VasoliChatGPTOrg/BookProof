@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -17,8 +18,8 @@ internal sealed partial class GuiSuite
             WaitForUi( () => studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Any() || command.IsCompleted );
             var dialog = studio.OwnedWindows.OfType<UnicodeInsertionDialog>().Single();
             var fields = dialog.GetVisualDescendants().OfType<TextBox>().ToArray();
-            fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeSearch ).Text = UiText.UnicodeOmega;
-            var input = fields.Single( box => AutomationProperties.GetName( box ) == UiText.UnicodeCodePoint );
+            fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeSearch ).Text = FormattingText.UnicodeOmega;
+            var input = fields.Single( box => AutomationProperties.GetName( box ) == FormattingText.UnicodeCodePoint );
             Dispatcher.UIThread.RunJobs();
             Check( dialog.GetVisualDescendants().OfType<ComboBox>().Single().Items.OfType<ViewChoice<string>>().Single().Value == "Ω" );
             var insert = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, UiText.Insert ) );
@@ -109,7 +110,7 @@ internal sealed partial class GuiSuite
             var preview = Find<Button>( dialog, "TypographyPreview" );
             var smart = Find<CheckBox>( dialog, "TypographySmartQuotes" );
             var language = Find<TextBox>( dialog, "TypographyLanguage" );
-            Check( !apply.IsEnabled && language.Text == "sr-Latn" && AutomationProperties.GetName( smart ) == UiText.ReplaceStraightQuotes );
+            Check( !apply.IsEnabled && language.Text == "sr-Latn" && AutomationProperties.GetName( smart ) == FormattingText.ReplaceStraightQuotes );
             Check( dialog.Width == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.Width" )!
                 && dialog.Height == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.Height" )! );
             Check( Find<TextBox>( dialog, "TypographySubstitutions" ).Height == ( double ) dialog.FindResource( "Studio.Layout.TypographyDialog.RulesHeight" )! );
@@ -185,7 +186,7 @@ internal sealed partial class GuiSuite
             Check( buffer.Draft == source && !buffer.Modified );
             SelectCharacterText( studio, view, "type", "Reč", start + 1, start + 1 );
             Check( studio.CommandUnavailable( command ) is null );
-            Check( studio.CommandUnavailable( "change-case" ) == UiText.SelectTextForInlineFormatting );
+            Check( studio.CommandUnavailable( "change-case" ) == FormattingText.SelectTextForInlineFormatting );
             Execute( studio, command );
             Check( GuiListElement( XDocument.Parse( buffer.Draft ), "type" ).Value.StartsWith( "\"R" + character + "eč\"", StringComparison.Ordinal ),
                 "An explicit author character was inserted away from the active caret: " + studio.GlobalStatus.Text );

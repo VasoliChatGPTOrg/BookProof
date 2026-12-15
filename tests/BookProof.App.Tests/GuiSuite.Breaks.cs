@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -66,7 +67,7 @@ internal sealed partial class GuiSuite
                     "The page break was not a CSS break on the selected paragraph: " + book.GetDocumentSource( "book.xhtml" ) );
             }
 
-            Check( studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == UiText.PageBreakInserted, "The page break was not one step: " + studio.GlobalStatus.Text );
+            Check( studio.Session.HistoryCount == undoDepth + 1 && studio.GlobalStatus.Text == FormattingText.PageBreakInserted, "The page break was not one step: " + studio.GlobalStatus.Text );
             UndoRestoresBook( studio, before, "Undo did not remove the page break" );
         } );
 

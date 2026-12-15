@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Names one control pair for a rename prompt: the name field and its confirming button.</summary>
@@ -32,12 +34,12 @@ internal abstract class RenameDialog : StudioDialog
 internal sealed class RenameStyleDialog : RenameDialog
 {
     internal RenameStyleDialog( NamedStyle style )
-        : base( UiText.Format( UiText.RenameNamedStyleAction, BookStyles.DisplayName( style ) ),
+        : base( UiText.Format( FormattingText.RenameNamedStyleAction, BookStyles.DisplayName( style ) ),
             BookStyles.DisplayName( style ),
             BookStyles.MaximumNameLength,
-            UiText.StyleName,
-            UiText.RenameStyleAction,
-            UiText.Format( UiText.RenameStyleHelp, style.Selector ),
+            FormattingText.StyleName,
+            FormattingText.RenameStyleAction,
+            UiText.Format( FormattingText.RenameStyleHelp, style.Selector ),
             new( "RenameStyleName", "RenameStyleConfirm" ) )
     {
         Classes.Add( StudioClasses.RenameStyleDialog );
@@ -48,8 +50,8 @@ internal sealed class RenameStyleDialog : RenameDialog
 internal sealed class RenameBookDesignDialog : RenameDialog
 {
     internal RenameBookDesignDialog( BookTheme design )
-        : base( UiText.Format( UiText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
-            UiText.BookDesignName, UiText.RenameBookDesignAction, UiText.RenameBookDesignHelp, new( "RenameBookDesignName", "RenameBookDesignConfirm" ) )
+        : base( UiText.Format( FormattingText.RenameBookDesignTitle, design.Name ), design.Name, BookThemes.MaximumNameLength,
+            FormattingText.BookDesignName, FormattingText.RenameBookDesignAction, FormattingText.RenameBookDesignHelp, new( "RenameBookDesignName", "RenameBookDesignConfirm" ) )
     {
         Classes.Add( StudioClasses.RenameStyleDialog );
     }

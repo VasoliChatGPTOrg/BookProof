@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Media;
+using Vipl.BookProof.Formatting.Localization;
 using Pointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;
@@ -58,7 +59,7 @@ internal sealed partial class GuiSuite
 
         // The expanded gallery shows larger specimens and previews the same way; closing it restores the pane.
         var inlineHeight = cards[ 0 ].GetVisualDescendants().OfType<Viewbox>().First().Bounds.Height;
-        var expand = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout && AutomationProperties.GetName( button ) == UiText.RibbonMoreThemes );
+        var expand = studio.Ribbon.GetVisualDescendants().OfType<Button>().Single( button => button.Tag is Flyout && AutomationProperties.GetName( button ) == FormattingText.RibbonMoreThemes );
         var gallery = ( Flyout ) expand.Tag!;
         expand.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
         Dispatcher.UIThread.RunJobs();
