@@ -3,21 +3,19 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.Formatting.Tests;
 
 // Issue #677 (a module owns its whole domain) and #649: Formatting owns the content of its style, paragraph-property
-// and design dialogs as dialog views, so their contracts are checked here, without a window, the application or its
-// themes. The application's GUI suite keeps the checks that need the window: themed geometry, commands and approvals.
+// and design dialogs as dialog views, and the layout resources that state their geometry. Their contracts are checked
+// here with the module's own styles and without the application. The application's GUI suite keeps the checks that
+// need its window: the shared theme, commands and approvals.
 internal sealed partial class FormattingSuite
 {
-    /// <summary>The layout metrics the views read; the application's layout resources state them until the module owns its own.</summary>
-    private static readonly ( string Key, string Columns )[] DialogColumns =
-    [
-        ( "Studio.Layout.ParagraphFormattingDialog.Columns", "180,*" )
-    ];
-
     private async Task DialogChecks()
     {
         // The assembly's shared session lives as long as the process and runs every check on its own UI thread.
@@ -145,17 +143,54 @@ internal sealed partial class FormattingSuite
             styles.SelectedIndex = 0;
             Check( uses.ItemCount == 0 && !go.IsEnabled, "A style without uses offered a place to open" );
         } );
+        // Commit 7230f37a ("Centralize markup policies, error resources and theme geometry"; no issue is recorded):
+        // dialog geometry comes from named layout resources and yields to an explicit size. Issues #677 and #649: the
+        // module states the geometry of its own dialogs, so a window that carries a view's classes takes its size
+        // from the styles the module contributes, without the application's layout file.
+        await DialogTest( ui,
+            "A window that hosts a module dialog takes its geometry from the module's own layout resources",
+            () =>
+        {
+            var spare = BookStyles.CreateUserStyle( BookStyles.Defaults[ 0 ], "Spare" );
+            ( string Role, DialogView View )[] cases =
+            [
+                ( "ParagraphFormattingDialog", new ParagraphFormattingDialog( new( 1, [ new( CssProperties.LineHeight, "Line spacing", "1.5", false ) ] ) ) ),
+                ( "UnusedStylesDialog", new UnusedStylesDialog( new( [ spare ], [] ) ) )
+            ];
+            foreach ( var ( role, view ) in cases )
+            {
+                Window host = new()
+                {
+                    Content = view
+                };
+                host.Classes.AddRange( view.Classes );
+                host.Show();
+                Dispatcher.UIThread.RunJobs();
+                Check( host.Width == StudioLayout.Number( role + ".Width" ) && host.Height == StudioLayout.Number( role + ".Height" ), role + " did not take its size from the module's layout" );
+                host.Close();
+            }
+
+            ParagraphFormattingDialog sized = new( new( 1, [ new( CssProperties.LineHeight, "Line spacing", "1.5", false ) ] ) );
+            Window explicitSize = new()
+            {
+                Width = 900,
+                Content = sized
+            };
+            explicitSize.Classes.AddRange( sized.Classes );
+            explicitSize.Show();
+            Dispatcher.UIThread.RunJobs();
+            var fields = sized.GetVisualDescendants().OfType<StackPanel>().Single( panel => panel.Classes.Contains( StudioClasses.ParagraphPropertyFields ) );
+            Check( explicitSize.Width == 900, "The module's layout replaced an explicit width" );
+            Check( fields.Spacing == StudioLayout.Number( "ParagraphFormattingDialog.FieldGap" ), "The property rows ignored the module's field gap" );
+            explicitSize.Close();
+        } );
     }
 
-    /// <summary>Runs a check on the headless UI thread with the layout metrics the views read.</summary>
+    /// <summary>Runs a check on the headless UI thread of an application that holds only the styles the module contributes.</summary>
     private Task DialogTest( HeadlessUnitTestSession ui, string name, Action body ) => Test( name,
         () => ui.Dispatch( () =>
         {
-            foreach ( var ( key, columns ) in DialogColumns )
-            {
-                Application.Current!.Resources[ key ] = columns;
-            }
-
+            Application.Current!.Styles.Add( new FormattingModule().CreateStyles() );
             body();
         }, CancellationToken.None ) );
 

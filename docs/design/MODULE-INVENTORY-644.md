@@ -2890,10 +2890,24 @@ What stays in the application after 7a, and why:
 | `DesignDefinitionDialog` | `CommandFailurePolicy` and `StylePresentation` |
 | `StyleOptimizationDialog` | `Editing/Optimization` (step 9) |
 
-The moved views still read two layout metrics
-(`ParagraphFormattingDialog.Columns`, `StyleInventory.Columns`) and their
-window geometry from the application's `StudioLayout.axaml`; step 7b
-gives the module its own layout resources.
+Step 7b is delivered. Formatting states the geometry of its dialogs in
+`src/BookProof.Formatting/Themes/FormattingLayout.axaml`: twenty layout
+metrics and eight styles left the application's `StudioLayout.axaml`
+(paragraph properties, style inventory, style merge, unused styles, book
+themes). A module that owns styles implements `IStyledModule` (shared UI
+package) and returns a new `Styles`; the application adds the styles of
+its installed modules after its own in `App.Initialize`, in both heads.
+A view that hosts the workspace can still replace a metric in its own
+resources, as the touch layouts do (#573). The module's tests load only
+the module's styles and check that a window carrying a view's classes
+takes its size from them and keeps an explicit size.
+
+Three geometry classes stay in the application's layout because dialogs
+of other domains use them as shared shapes: `RenameStyleDialog` (every
+short prompt), `StyleUsageDialog` (list dialogs of languages, proofing
+and typography) and `StyleReplacementDialog` (the page dialog). Their
+names still say "style"; renaming them to the shapes they are is a
+separate change.
 
 ## 12. What could not be assessed
 

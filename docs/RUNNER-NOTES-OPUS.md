@@ -221,6 +221,22 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   package tests passed. 368 CI tests passed, matrix, format and clone gates clean. Full GUI suite in four local
   shards: 888 of 891 passed, with the same three failures as step 6; shards 1 and 3 were then run alone, and only
   the icon check (#53) failed. Core Serbian catalog checks: 3 passed.
+- **Module-owned layout resources (this commit, #677 step 7b, #649).** `Themes/FormattingLayout.axaml` in the
+  Formatting project holds the 20 metrics and 8 styles of its dialogs; they left the application's
+  `StudioLayout.axaml`. `IStyledModule` (shared UI package) lets a module give its `Styles` to the host, and
+  `App.Initialize` adds them after the application's own styles in both heads. The styles class is compiled with
+  `x:Class`, so no head loads it by URI through reflection. AGENTS.md now says that a module states the geometry of
+  its own dialogs in its own `Themes` layout file; the owner should confirm that wording.
+  `RenameStyleDialog`, `StyleUsageDialog` and `StyleReplacementDialog` geometry stays in the application: dialogs of
+  other domains use those classes as shared shapes.
+  Tests: the Formatting dialog checks now load the module's own styles instead of an injected metric, and one new
+  check (7230f37a, #677, #649) shows that a window carrying a view's classes takes its size from the module's layout
+  and keeps an explicit width.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings, 16 passed. Formatting:
+  InspectCode clean on source and tests, 55 package tests passed. UI package: InspectCode clean, 12 package tests
+  passed. 368 CI tests passed, matrix, format and clone gates clean. Full GUI suite in four local shards: 889 of
+  891 passed; the icon check (#53) failed as on main, and the proofing check failed under the parallel load and
+  passed alone. Core Serbian catalog checks: 3 passed.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.
