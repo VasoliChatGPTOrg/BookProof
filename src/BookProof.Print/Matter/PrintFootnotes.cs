@@ -2,6 +2,7 @@ using System.Globalization;
 using AngleSharp.Dom;
 using PeachBrackets;
 using PeachDrawing.PDF;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -115,7 +116,7 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
     internal static PrintFinding? Finding( PrintPlacedFootnote note, string printed, IReadOnlyList<string> pages, ( int Call, int Note )? linkedPages )
     {
         if ( !printed.Contains( note.Letters, StringComparison.Ordinal ) )
-            return new( PrintFindingKind.FootnoteNotPrinted, ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, note.Excerpt, note.Path ), note.Path );
+            return new( PrintFindingKind.FootnoteNotPrinted, ErrorText.Format( PrintText.PrintFootnoteNotPrinted, note.Excerpt, note.Path ), note.Path );
 
         if ( linkedPages is not { } linked || linked.Call == linked.Note || note.Letters.Length == 0 )
             return null;
@@ -133,7 +134,7 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
         }
 
         return printedPage == linked.Note
-            ? new( PrintFindingKind.FootnoteOnDifferentPage, ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, note.Excerpt, note.Path, linked.Note + 1, linked.Call + 1 ), note.Path, linked.Note )
+            ? new( PrintFindingKind.FootnoteOnDifferentPage, ErrorText.Format( PrintText.PrintFootnoteOnDifferentPage, note.Excerpt, note.Path, linked.Note + 1, linked.Call + 1 ), note.Path, linked.Note )
             : null;
     }
 
@@ -223,8 +224,8 @@ internal sealed class PrintFootnotes( IDocument flow, PrintNoteSettings settings
             var label = Normalized( reference.TextContent );
             var path = reference.Closest( "[" + documentPathAttribute + "]" )?.GetAttribute( documentPathAttribute ) ?? "";
             return carriers == 0
-                ? new( PrintFindingKind.NoteReferenceUnresolved, ErrorText.Format( ErrorText.PrintNoteReferenceUnresolved, label, path ), path )
-                : new( PrintFindingKind.NoteTargetDuplicated, ErrorText.Format( ErrorText.PrintNoteTargetDuplicated, label, path, carriers ), path );
+                ? new( PrintFindingKind.NoteReferenceUnresolved, ErrorText.Format( PrintText.PrintNoteReferenceUnresolved, label, path ), path )
+                : new( PrintFindingKind.NoteTargetDuplicated, ErrorText.Format( PrintText.PrintNoteTargetDuplicated, label, path, carriers ), path );
         }
     }
 

@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// Where a print sets the footnotes of the book (<c>footnotePlacement</c>, #460, #594). A footnote is a note the book marks

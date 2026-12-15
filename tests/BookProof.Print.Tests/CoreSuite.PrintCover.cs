@@ -1,6 +1,7 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -158,14 +159,14 @@ internal sealed partial class CoreSuite
                 Check( archivalXmp.Descendants().All( element => element.Name.Namespace != PrintXmpCalibre ) && Value( archivalXmp, PrintXmpBasic + "Rating" ) == "4.5"
                        && Items( archivalXmp, PrintXmpDublinCore + "rights" ).Length == 1
                        && Messages( archival, PrintFindingKind.OutputMetadataNotWritten ).SequenceEqual(
-                           [ ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex, metaTitleSort, metaAuthorSort" ) ] ),
+                           [ ErrorText.Format( PrintText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex, metaTitleSort, metaAuthorSort" ) ] ),
                     "PDF/A did not leave out exactly Calibre's fields with a finding: " + archivalXmp );
 
                 var undated = await Print( withCover, ( "metaPublicationDate", "maj 2026." ), ( "metaRating", "6" ) );
                 Check( PrintXmp( undated.Pdf ) is null && !PdfHoldsText( undated.Pdf, "/CreationDate" )
                        && Messages( undated, PrintFindingKind.OutputMetadataNotValid ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintPublicationDateNotValid, "maj 2026." ),
                            ErrorText.Format( ErrorText.PrintRatingNotValid, "6", PrintOutputMetadata.MaximumRating ) ] )
-                       && Messages( undated, PrintFindingKind.OutputMetadataNotWritten ).SequenceEqual( [ ErrorText.Format( ErrorText.PrintMetadataNeedsPublicationDate,
+                       && Messages( undated, PrintFindingKind.OutputMetadataNotWritten ).SequenceEqual( [ ErrorText.Format( PrintText.PrintMetadataNeedsPublicationDate,
                            "metaPublisher, metaISBN, metaSeries, metaSeriesIndex, metaTitleSort, metaAuthorSort, dc:rights" ) ] ),
                     "An undated output stated a date, or its unwritten fields and invalid values were not findings" );
 

@@ -1,4 +1,6 @@
-namespace Vipl.BookProof.Core;
+using Vipl.BookProof.Print.Localization;
+
+namespace Vipl.BookProof.Print;
 
 /// <summary>A place an entry of the printed index names the page of: the content document and the ID of the marked index term there.</summary>
 public sealed record PrintIndexLocator( string Path, string Id );
@@ -69,8 +71,8 @@ public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexE
 
         var reading = SourceIndex.Read( catalog, ct );
         var problems = ImmutableArray.CreateBuilder<PrintIndexProblem>();
-        problems.AddRange( reading.Unresolved.Select( locator => Problem( PrintIndexProblemKind.Unresolved, ErrorText.PrintIndexLocatorUnresolved, locator ) ) );
-        problems.AddRange( reading.Repeated.Select( locator => Problem( PrintIndexProblemKind.Duplicated, ErrorText.PrintIndexLocatorRepeated, locator ) ) );
+        problems.AddRange( reading.Unresolved.Select( locator => Problem( PrintIndexProblemKind.Unresolved, PrintText.PrintIndexLocatorUnresolved, locator ) ) );
+        problems.AddRange( reading.Repeated.Select( locator => Problem( PrintIndexProblemKind.Duplicated, PrintText.PrintIndexLocatorRepeated, locator ) ) );
 
         var bookLanguage = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value;
         var collation = new PrintIndexCollation( reading.Language ?? bookLanguage );
@@ -80,11 +82,11 @@ public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexE
         var entries = joined.Select( ( entry, position ) => new PrintIndexEntry( entry.Term, letters[ position ], Locators( entry.Targets ) ) ).ToImmutableArray();
         if ( entries.IsEmpty )
         {
-            problems.Add( new( PrintIndexProblemKind.NotPlaced, ErrorText.PrintIndexHasNoTerms ) );
+            problems.Add( new( PrintIndexProblemKind.NotPlaced, PrintText.PrintIndexHasNoTerms ) );
         }
         else if ( !reading.HasSection )
         {
-            problems.Add( new( PrintIndexProblemKind.NotPlaced, ErrorText.PrintIndexSectionMissing ) );
+            problems.Add( new( PrintIndexProblemKind.NotPlaced, PrintText.PrintIndexSectionMissing ) );
         }
 
         return new( reading.HasSection ? reading.IndexPath : null, entries, problems.ToImmutable() )
@@ -118,7 +120,7 @@ public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexE
 
         problems.AddRange( joined
             .Where( entry => entry.Count > 1 )
-            .Select( entry => new PrintIndexProblem( PrintIndexProblemKind.Duplicated, ErrorText.Format( ErrorText.PrintIndexEntryDuplicated, entry.Term, entry.Count ) ) ) );
+            .Select( entry => new PrintIndexProblem( PrintIndexProblemKind.Duplicated, ErrorText.Format( PrintText.PrintIndexEntryDuplicated, entry.Term, entry.Count ) ) ) );
         return joined.Select( entry => ( entry.Term, entry.Targets ) );
     }
 

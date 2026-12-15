@@ -3,6 +3,7 @@ using PeachImage;
 using PeachImage.Formats.Jpeg;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -95,7 +96,7 @@ internal sealed partial class CoreSuite
                 var unstated = await PrintOnA6( await PrintBodyBook( "", "", "<h1>Naslov</h1><p>Pasus.</p>", null ), PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) );
                 var unclaimed = PrintPdfInspection.Read( unstated.Pdf.AsSpan() );
                 Check( unclaimed is { Claims.PdfUa: null, Structure.HasStructureTree: true }
-                       && unstated.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.PdfAccessibilityNotClaimed, ErrorText.PrintAccessibilityNeedsLanguage ) ] )
+                       && unstated.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.PdfAccessibilityNotClaimed, PrintText.PrintAccessibilityNeedsLanguage ) ] )
                        && PrintPdfPreflight.Read( unclaimed, PrintPdfSettings.Read( PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ) ) ), new( 105_000, 148_000, 0 ) )
                            .Any( check => check is { Severity: PrintPdfCheckSeverity.Warning } && check.Message == ErrorText.PrintPdfAccessibleNotClaimed ),
                     "A book without a language claimed PDF/UA-1, or was not reported: " + string.Join( "; ", unstated.Layout.Findings.Select( finding => finding.Message ) ) );

@@ -211,4 +211,7 @@ public sealed record PrintOutput( PrintLayout Layout, ImmutableArray<byte> Pdf )
 {
     /// <summary>The stages of the conversion where <c>debugStages</c> keeps them for the diagnostics (#596); null otherwise.</summary>
     public PrintStages? Stages { get; init; }
+
+    /// <summary>The creation date the PDF states, null where it states none; imposed sheets of the PDF state it too (#688).</summary>
+    public DateTimeOffset? CreationDate { get; init; }
 }

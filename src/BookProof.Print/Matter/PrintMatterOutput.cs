@@ -1,5 +1,6 @@
 using PeachDrawing.PDF;
 using PeachImage;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -53,7 +54,7 @@ internal static class PrintMatterOutput
     {
         if ( metadata.LanguageNotValid )
         {
-            yield return new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid );
+            yield return new( PrintFindingKind.OutputLanguageNotValid, PrintText.PrintOutputLanguageNotValid );
         }
 
         if ( metadata.PublicationDateNotValid )
@@ -69,12 +70,12 @@ internal static class PrintMatterOutput
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
         if ( !pdf.NotWrittenUndated.IsEmpty )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( PrintText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
         }
 
         if ( !pdf.NotWrittenInPdfA.IsEmpty )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, string.Join( ", ", pdf.NotWrittenInPdfA ) ) );
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( PrintText.PrintMetadataNotInPdfA, string.Join( ", ", pdf.NotWrittenInPdfA ) ) );
         }
     }
 
@@ -82,12 +83,17 @@ internal static class PrintMatterOutput
     internal static void Describe( PdfComposerOptions options, PrintOutputMetadata metadata, PrintPdfSettings settings )
     {
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
-
-        // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
-        options.CreationDate = pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUa1 ? PrintPdfMetadata.UndatedCreation : null );
+        options.CreationDate = CreationDate( pdf, settings );
         if ( pdf.Xmp is { } xmp )
         {
             options.CustomXmpProperties.Add( xmp );
         }
     }
+
+    /// <summary>The creation date the PDF of an output states, which its imposed sheets state too (#688); null where it states none.</summary>
+    internal static DateTimeOffset? CreationDate( PrintOutputMetadata metadata, PrintPdfSettings settings ) => CreationDate( PrintPdfMetadata.Map( metadata, settings.IsPdfA ), settings );
+
+    // PDF/UA must state a creation date too (#596); an undated output takes the same fixed date as PDF/A.
+    private static DateTimeOffset? CreationDate( PrintPdfMetadata pdf, PrintPdfSettings settings ) =>
+        pdf.CreationDate ?? ( settings.Format == PrintPdfFormat.PdfUa1 ? PrintPdfMetadata.UndatedCreation : null );
 }

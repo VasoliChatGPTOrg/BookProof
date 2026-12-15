@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -102,7 +103,7 @@ internal sealed class PrintStyles( PrintStylePolicy policy, PrintExtraCss printO
 
         foreach ( var ( origin, count ) in _notExpanded )
         {
-            yield return new( PrintFindingKind.ShorthandNotExpanded, ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, count, origin ), origin );
+            yield return new( PrintFindingKind.ShorthandNotExpanded, ErrorText.Format( PrintText.PrintShorthandsNotExpanded, count, origin ), origin );
         }
     }
 

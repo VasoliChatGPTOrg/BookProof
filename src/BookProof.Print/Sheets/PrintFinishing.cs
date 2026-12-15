@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// The printer of the finishing simulation (#597): how far it puts the back of a sheet from where it was asked to, in

@@ -20,7 +20,7 @@ public sealed class BookSnapshot
 
     internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
-    internal IReadOnlyDictionary<string, ImmutableArray<byte>> Resources => _resources;
+    public IReadOnlyDictionary<string, ImmutableArray<byte>> Resources => _resources;
 
     /// <summary>The book's name, normally its file name.</summary>
     public string Name { get; }
@@ -41,7 +41,7 @@ public sealed class BookSnapshot
     public bool TryGetResource( string path, out ImmutableArray<byte> bytes ) => _resources.TryGetValue( path, out bytes );
 
     /// <summary>The resource's text, or null if its bytes or declared encoding cannot be read.</summary>
-    internal string? DecodedResource( string path )
+    public string? DecodedResource( string path )
     {
         try
         {
@@ -92,7 +92,7 @@ public sealed class BookSnapshot
     /// <summary>
     /// A copy for export with the named XHTML documents encoded as UTF-8. Its class reference index remains the captured index.
     /// </summary>
-    internal BookSnapshot WithDocuments( IReadOnlyDictionary<string, string> sources ) => sources.Count == 0 ? this : new( this,
+    public BookSnapshot WithDocuments( IReadOnlyDictionary<string, string> sources ) => sources.Count == 0 ? this : new( this,
         _resources.SetItems( sources
         .Select( entry => KeyValuePair.Create( entry.Key, ImmutableArray.Create( Encoding.UTF8.GetBytes( XmlSyntax.NormalizeEncoding( entry.Value ) ) ) ) ) ) );
 

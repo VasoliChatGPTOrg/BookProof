@@ -294,6 +294,35 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Distribution after the citation engine move:** App 51.7k and Core 45.6k hold 78.4 % of 124.1k source lines
   (82.6 % before). References is the largest module with 8.8k (7.1 %), then Formatting 3.5k and Print 2.9k.
   `App.Tests` 39.0k and `Core.Tests` 18.6k hold 70.6 % of 81.6k test lines (73.9 % before).
+- **Engine-only print code to Print (this commit, #658).** The single-view heads compile the application without
+  `BookProof.Print`, so only the print code that nothing but the engine reads can move without a platform decision.
+  16 files (about 1.6k lines) left Core: printed contents and index, note settings, PDF metadata, finishing and
+  sheet marks, break and column styles, and the output-copy preparation (`PrintPreparation` and the five files it
+  runs), which only `BookPrintService` calls. Core members they read became public. The engine owns `PrintText`
+  with the 49 messages only it raises (the Cyrillic catalogs were regenerated).
+  Tests: "Every print setting is marked as applied exactly when an engine mapping applies it…" (#443, #588, #593,
+  #595, #690) moved from `CoreSuite.PrintInspector.cs` to `Print.Tests`, because it compares the registry with the
+  engine mappings; its assertions are unchanged. Two pinned sets gained one member each, both for the catalog:
+  the Serbian catalog check (#521) lists `PrintText.sr-Cyrl.resx`, and
+  `test_the_print_project_references_only_core_and_the_fork_libraries` (#522, #663, #667) accepts the catalog
+  generator as an analyzer-only reference and still requires Core to be the only library module.
+  Release build of `BookProof.slnx`: 0 warnings; single-view tests build with 0 warnings. InspectCode clean on
+  source and tests of Print and Core. Package tests: Print 112, Core 541, Core/Print contract 2, Serbian catalogs 3.
+  368 CI tests passed; matrix, format and clone gates clean; the matrix document is unchanged.
+  Full GUI suite in four local shards: 887 of 889 passed. The icon check (#53) failed as on main; "The status bar
+  reports a running operation…" timed out under the parallel load and passed alone. Single-view checks: 16 passed.
+- **Open decisions for the owner (they hold the two largest specialized blocks).**
+  1. Print on single-view heads (question 6 of the inventory). About 5.6k lines of the print settings, profile,
+     preview and PDF inspection model stay in Core because the print panels are compiled for the browser and mobile
+     heads, which have no engine. Either a platform-neutral print package beside the engine package, or Print is
+     omitted from those heads and the model moves into `BookProof.Print` with the panels.
+  2. Home of Preparation (question 7). `Core/Preparation` (about 6.9k lines: OCR heuristics, text, CSS and HTML
+     transforms, structure detection, the automation pipeline) is read by the Automation module, by the print
+     engine (output-copy preparation) and by the workspace state. Either it moves into Automation and Print depends
+     on Automation, or it becomes a Preparation package that both read.
+- **Distribution after the print engine move:** App 51.7k and Core 44.0k hold 77.1 % of 124.2k source lines.
+  References 8.8k (7.1 %), Print 4.5k (3.7 %), Formatting 3.5k (2.8 %). `App.Tests` 39.0k and `Core.Tests` 18.6k
+  hold 70.5 % of 81.6k test lines.
 - **Repair of 323b19c9 (separate commit).** "Choosing the interface language…" read the Ocean palette caption from
   `UiText.Resources`; 323b19c9 moved that caption to `FormattingText` and I ran only filtered GUI checks then, so
   the full suite caught it now. The check reads the owner's catalog; its assertion (#486, 0669ab42) is unchanged.

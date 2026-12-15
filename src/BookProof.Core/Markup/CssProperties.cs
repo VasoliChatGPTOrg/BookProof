@@ -201,7 +201,7 @@ public static class CssFontFamilies
 public static class CssVocabulary
 {
     /// <summary>The keywords the print settings declare: the automatic value of a size or break, and a break to avoid.</summary>
-    internal const string Auto = "auto", Avoid = "avoid";
+    public const string Auto = "auto", Avoid = "avoid";
 
     private const string None = "none", Normal = "normal", Always = "always", Left = "left", Right = "right", Center = "center";
     private static readonly ImmutableArray<string> BreakKeywords = [ Auto, Avoid, Always, "page", Left, Right, "column" ];

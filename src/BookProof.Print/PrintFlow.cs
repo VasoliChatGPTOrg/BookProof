@@ -4,6 +4,7 @@ using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using AngleSharp.Xhtml;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -194,7 +195,7 @@ internal sealed class PrintFlow
             cancellationToken.ThrowIfCancellationRequested();
             if ( !book.TryGetResource( path, out var bytes ) )
             {
-                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( ErrorText.ThePrintLayoutMissesADocument, path ), path ) );
+                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( PrintText.ThePrintLayoutMissesADocument, path ), path ) );
                 continue;
             }
 
@@ -205,7 +206,7 @@ internal sealed class PrintFlow
             }
             catch ( Exception error ) when ( error is DecoderFallbackException or InvalidDataException )
             {
-                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( ErrorText.ThePrintLayoutCannotReadADocument, path ), path ) );
+                findings.Add( new( PrintFindingKind.MissingDocument, ErrorText.Format( PrintText.ThePrintLayoutCannotReadADocument, path ), path ) );
                 continue;
             }
 
@@ -293,7 +294,7 @@ internal sealed class PrintFlow
 
         findings.AddRange( additions.Contents.Problems.Select( problem => new PrintFinding( PrintFindingKind.ContentsSettingNotValid, problem ) ) );
         findings.AddRange( targets.Where( target => target.ElementId is null )
-            .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
+            .Select( target => new PrintFinding( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, target.Label ) ) ) );
         AddGeneratedPages( flow, titlePage, additions, targets, ids );
 
         head.AddPrintOnly( styles.PrintOnlyCss );
@@ -464,7 +465,7 @@ internal sealed class PrintFlow
             .ToArray();
         if ( dropped.Length > 0 )
         {
-            findings.Add( new( PrintFindingKind.DocumentAttributesNotCarried, ErrorText.Format( ErrorText.ThePrintLayoutDoesNotCarryRootAttributes, document.Path, string.Join( ", ", dropped ) ),
+            findings.Add( new( PrintFindingKind.DocumentAttributesNotCarried, ErrorText.Format( PrintText.ThePrintLayoutDoesNotCarryRootAttributes, document.Path, string.Join( ", ", dropped ) ),
                 document.Path ) );
         }
         return section;

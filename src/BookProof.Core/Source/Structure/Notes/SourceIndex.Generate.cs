@@ -14,10 +14,10 @@ public sealed record IndexPlanEntry( string Term, int Locators );
 public static partial class SourceIndex
 {
     /// <summary>An entry of the index as regeneration reads it: its term, the links of its occurrences, the markup of a hand-written entry kept as it is, and the language its term is written in.</summary>
-    internal sealed record PlannedEntry( string Term, List<string> Targets, string? Verbatim, string? Language );
+    public sealed record PlannedEntry( string Term, List<string> Targets, string? Verbatim, string? Language );
 
     /// <summary>A locator of the book's index that regeneration drops: the term of its entry and the link it states.</summary>
-    internal sealed record DroppedLocator( string Term, string Href );
+    public sealed record DroppedLocator( string Term, string Href );
 
     /// <summary>
     /// The book's index as its marked occurrences and its index document state it (#595 reads it for print): the entries in
@@ -26,7 +26,7 @@ public static partial class SourceIndex
     /// <see cref="Occurrences"/> holds the link of every marked occurrence in reading order, <see cref="Language"/> the
     /// language of the index section, if it has one and states or inherits one.
     /// </summary>
-    internal sealed record IndexReading( string IndexPath, bool HasSection, List<PlannedEntry> Entries, int Added, List<DroppedLocator> Unresolved, List<DroppedLocator> Repeated )
+    public sealed record IndexReading( string IndexPath, bool HasSection, List<PlannedEntry> Entries, int Added, List<DroppedLocator> Unresolved, List<DroppedLocator> Repeated )
     {
         public ImmutableArray<string> Occurrences { get; init; } = [];
 
@@ -91,7 +91,7 @@ public static partial class SourceIndex
     }
 
     /// <summary>Reads the book's index and its marked occurrences without changing anything.</summary>
-    internal static IndexReading Read( FootnoteCatalog catalog, CancellationToken ct )
+    public static IndexReading Read( FootnoteCatalog catalog, CancellationToken ct )
     {
         // Every marked occurrence in the book, by the link an index locator would use for it, with its text and language.
         var indexPath = IndexDocument( catalog, ct );
@@ -189,7 +189,7 @@ public static partial class SourceIndex
     }
 
     /// <summary>The collation of the book's declared language; an unknown tag sorts invariantly.</summary>
-    internal static CultureInfo Culture( string? language )
+    public static CultureInfo Culture( string? language )
     {
         try
         {

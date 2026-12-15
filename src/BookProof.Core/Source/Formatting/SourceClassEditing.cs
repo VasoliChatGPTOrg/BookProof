@@ -3,9 +3,9 @@ using System.Security;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Changes one class attribute without serializing its element or surrounding document.</summary>
-internal static class SourceClassEditing
+public static class SourceClassEditing
 {
-    internal static SourceCleanupChange? Replace( string source, SourceElement element, IEnumerable<string> tokens, string reason )
+    public static SourceCleanupChange? Replace( string source, SourceElement element, IEnumerable<string> tokens, string reason )
     {
         var value = string.Join( ' ', tokens );
         var written = element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Class, Namespace.Length: 0 } );

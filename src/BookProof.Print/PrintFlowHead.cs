@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -38,7 +39,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
         _firstDocumentLinks ??= links.ToImmutable();
         if ( !_firstDocumentLinks.SetEquals( links ) )
         {
-            findings.Add( new( PrintFindingKind.StylesheetsApplyToWholeFlow, ErrorText.Format( ErrorText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook, document.Path ),
+            findings.Add( new( PrintFindingKind.StylesheetsApplyToWholeFlow, ErrorText.Format( PrintText.ThePrintLayoutAppliesEveryStylesheetToTheWholeBook, document.Path ),
                 document.Path ) );
         }
     }
@@ -73,7 +74,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
 
         if ( PrintFlow.ResolvePath( documentPath, href ) is not { } path )
         {
-            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( ErrorText.ThePrintLayoutCannotLoadAResource, href ), documentPath ) );
+            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, href ), documentPath ) );
             return;
         }
 
@@ -92,7 +93,7 @@ internal sealed class PrintFlowHead( IDocument flow, BookSnapshot book, PrintSty
         }
         catch ( DecoderFallbackException )
         {
-            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( ErrorText.ThePrintLayoutCannotLoadAResource, path ), documentPath ) );
+            findings.Add( new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, path ), documentPath ) );
         }
     }
 }

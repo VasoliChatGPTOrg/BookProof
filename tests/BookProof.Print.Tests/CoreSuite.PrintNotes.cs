@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -94,6 +96,49 @@ internal sealed partial class CoreSuite
         // verification"): the PDF's text layer holds every line of the long note once wherever the note may break across
         // pages. At the foot of the page the engine sets a note whole and leaves out one taller than the foot of a page;
         // the layout model records no text there, so the PDF's text shows the loss, which is reported, never silent.
+        // Issue #688 (transferred #596 acceptance "verify tagged output/PDF-UA claims"; #461 "Do not claim ... PDF/UA without
+        // tags"): veraPDF reported the footnote divider as the one untagged content of a PDF/UA-1 print (ISO 14289-1 7.1).
+        // PeachPDF 3b3c0713 paints it as an artifact; every page of a PDF/UA-1 print with footnotes now paints nothing
+        // outside marked content, so no content is left neither tagged nor an artifact.
+        await Test( "A PDF/UA-1 print with footnotes paints every page's content inside marked content, the footnote divider as an artifact",
+            async () =>
+            {
+                var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", "pdf-ua-1" ), ( "pdfCompress", false ) ) );
+                var pdf = Encoding.Latin1.GetString( output.Pdf.AsSpan() );
+                var pages = PageContents( pdf ).ToArray();
+                Check( pages.Length >= output.Layout.PageCount && pages.Any( content => content.Contains( "/Artifact BMC", StringComparison.Ordinal ) )
+                       && pages.All( content => UnmarkedPainting( content ) == 0 ),
+                    "A page of the PDF/UA-1 print paints content outside marked content: " + string.Join( ", ", pages.Select( UnmarkedPainting ) ) );
+                return;
+
+                static IEnumerable<string> PageContents( string file ) => Regex.Matches( file, "stream\\r?\\n(.*?)endstream", RegexOptions.Singleline )
+                    .Select( match => match.Groups[ 1 ].Value )
+                    .Where( content => content.Contains( "BDC", StringComparison.Ordinal ) );
+
+                static int UnmarkedPainting( string content )
+                {
+                    var depth = 0;
+                    var unmarked = 0;
+                    foreach ( var line in content.Split( '\n', StringSplitOptions.TrimEntries ) )
+                    {
+                        if ( line.EndsWith( "BDC", StringComparison.Ordinal ) || line.EndsWith( "BMC", StringComparison.Ordinal ) )
+                        {
+                            depth ++;
+                        }
+                        else if ( line == "EMC" )
+                        {
+                            depth --;
+                        }
+                        else if ( depth == 0 && Regex.IsMatch( line, "(?:^|\\s)(?:f\\*?|S|B\\*?|Tj|TJ|Do|sh)$" ) )
+                        {
+                            unmarked ++;
+                        }
+                    }
+
+                    return unmarked;
+                }
+            } );
+
         await Test( "A footnote longer than a page is printed whole across pages wherever it can break, and at the foot of the page its loss is reported while the text around it stays complete",
             async () =>
             {
@@ -117,7 +162,7 @@ internal sealed partial class CoreSuite
                        && PrintFlowText( foot.Layout ).EndsWith( "Druga Kraj.", StringComparison.Ordinal ) && foot.Layout.PageCount >= 2,
                     "A long footnote at the foot of the page broke the text of its chapter: " + PrintFlowText( foot.Layout ) );
                 Check( foot.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.FootnoteNotPrinted ).ToArray() is [ { DocumentPath: "OEBPS/prva.xhtml" } missing ]
-                       && missing.Message == ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
+                       && missing.Message == ErrorText.Format( PrintText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
                     "The footnote the foot of the page cannot hold was not reported: " + string.Join( "; ", foot.Layout.Findings.Select( finding => finding.Message ) ) );
                 return;
 
@@ -198,7 +243,7 @@ internal sealed partial class CoreSuite
                 string[] displaced = [ "firstcall", PrintFootnotes.LettersAndDigits( "\U00010428 \U00020000, 1" ) ];
                 var finding = PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, ( 0, 1 ) );
                 Check( finding is { Kind: PrintFindingKind.FootnoteOnDifferentPage, PageIndex: 1, DocumentPath: path }
-                       && finding.Message == ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
+                       && finding.Message == ErrorText.Format( PrintText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
                     "The warning did not identify the note's physical PDF page, the call page and the source document" );
                 Check( PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, null ) is null,
                     "A note whose first call could not be located was reported as displaced" );
@@ -281,8 +326,8 @@ internal sealed partial class CoreSuite
                     var layout = ( await Print( book, ( "footnotePlacement", placement ), ( "footnoteNumbering", "per-chapter" ) ) ).Layout;
                     var notes = layout.Findings.Where( finding => finding.Kind is PrintFindingKind.NoteReferenceUnresolved or PrintFindingKind.NoteTargetDuplicated ).ToArray();
                     Check( notes is [ { Kind: PrintFindingKind.NoteReferenceUnresolved, DocumentPath: "OEBPS/druga.xhtml" } unresolved, { Kind: PrintFindingKind.NoteTargetDuplicated } duplicated ]
-                           && unresolved.Message == ErrorText.Format( ErrorText.PrintNoteReferenceUnresolved, "[4]", "OEBPS/druga.xhtml" )
-                           && duplicated.Message == ErrorText.Format( ErrorText.PrintNoteTargetDuplicated, "*", "OEBPS/druga.xhtml", 2 ),
+                           && unresolved.Message == ErrorText.Format( PrintText.PrintNoteReferenceUnresolved, "[4]", "OEBPS/druga.xhtml" )
+                           && duplicated.Message == ErrorText.Format( PrintText.PrintNoteTargetDuplicated, "*", "OEBPS/druga.xhtml", 2 ),
                         $"Placed {placement}, the note problems were not reported once each: " + string.Join( "; ", notes.Select( finding => finding.Message ) ) );
                     Check( PrintPageTexts( layout )[ 2 ] == "Napomene Krajnja napomena.", $"Placed {placement}, the endnote did not stay where the book has it" );
                 }

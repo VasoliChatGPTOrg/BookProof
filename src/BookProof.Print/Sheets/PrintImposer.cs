@@ -42,12 +42,7 @@ public static class PrintImposer
 
         var source = PdfPageSource.Open( [ .. output.Pdf ] );
         var context = new PdfRenderContext();
-        using var composer = new PdfComposer( context, new PdfComposerOptions
-        {
-            Creator = Creator,
-            // The same print and profile give the same sheets: no random document ID, no clock time.
-            Deterministic = true
-        } );
+        using var composer = new PdfComposer( context, SheetOptions( source, output.CreationDate ) );
         var ( sheetWidth, sheetHeight ) = ( Points( settings.SheetWidthMicrometers ), Points( settings.SheetHeightMicrometers ) );
         var marks = settings.CropMarks ? PrintSheetMarks.Of( plan, page.Width, page.Height ) : [];
         foreach ( var side in plan.Sides )
@@ -91,6 +86,30 @@ public static class PrintImposer
         using var written = new MemoryStream();
         await composer.SaveAsync( written, cancellationToken );
         return new( plan, [ .. written.ToArray() ] );
+    }
+
+    /// <summary>
+    /// Issue #688 (transferred #597/#596 acceptance "imposed sheet conformance where supported"): the sheets keep the document
+    /// information and the PDF/A level the printed pages claim, so a PDF/A print stays PDF/A once imposed. They claim no
+    /// PDF/UA: imposition orders the pages for the printer, not for reading, so the sheets have no reading order to tag.
+    /// </summary>
+    private static PdfComposerOptions SheetOptions( PdfPageSource source, DateTimeOffset? creationDate )
+    {
+        var metadata = source.GetMetadata();
+        var conformance = source.GetConformance().PdfA;
+        return new()
+        {
+            Title = metadata.Title,
+            Author = metadata.Author,
+            Subject = metadata.Subject,
+            Keywords = metadata.Keywords,
+            Language = metadata.Language,
+            Creator = Creator,
+            Conformance = conformance,
+            CreationDate = creationDate ?? ( conformance == PdfAConformance.None ? null : PrintPdfMetadata.UndatedCreation ),
+            // The same print and profile give the same sheets: no random document ID, no clock time.
+            Deterministic = true
+        };
     }
 
     /// <summary>The crop marks as solid lines and the fold marks as dashed ones.</summary>

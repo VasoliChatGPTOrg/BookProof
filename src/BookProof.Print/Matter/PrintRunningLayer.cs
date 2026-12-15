@@ -1,6 +1,7 @@
 using PeachBrackets;
 using PeachDrawing.Core;
 using PeachDrawing.PDF;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -46,7 +47,7 @@ internal sealed class PrintRunningLayer : IDisposable
     {
         var settings = source.Settings;
         findings.AddRange( PrintRunningMatter.UnknownTokens( string.Concat( settings.Templates ) )
-            .Select( token => new PrintFinding( PrintFindingKind.RunningTokenUnknown, ErrorText.Format( ErrorText.PrintRunningTokenUnknown, token ) ) ) );
+            .Select( token => new PrintFinding( PrintFindingKind.RunningTokenUnknown, ErrorText.Format( PrintText.PrintRunningTokenUnknown, token ) ) ) );
         findings.AddRange( settings.PageMap.Problems.Select( problem => new PrintFinding( PrintFindingKind.PageMapNotValid, problem ) ) );
 
         var headerFits = !States( true ) || PrintRunningOverlay.Fits( source.Page, settings.HeaderOffsetPoints, true );
@@ -70,7 +71,7 @@ internal sealed class PrintRunningLayer : IDisposable
         var sheetsMatch = layer is null || layer.Pages.Count == carrying.Length;
         if ( !headerFits || !footerFits || !sheetsMatch || ( layer is not null && Overflows( layer, carrying, source.Page ) ) )
         {
-            findings.Add( new( PrintFindingKind.RunningTextDoesNotFit, ErrorText.PrintRunningTextDoesNotFit ) );
+            findings.Add( new( PrintFindingKind.RunningTextDoesNotFit, PrintText.PrintRunningTextDoesNotFit ) );
         }
 
         // A layer whose sheets are not the pages it was made for cannot be told which page each belongs to; nothing of it is painted.

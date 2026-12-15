@@ -1,6 +1,7 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -194,8 +195,8 @@ internal sealed partial class CoreSuite
                 var limited = await Print( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) );
                 Check( limited.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
                     ( PrintFindingKind.FontNotAvailable, ErrorText.Format( ErrorText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
-                    ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( ErrorText.PrintFontSizeScaleNotValid, 8 ) ),
-                    ( PrintFindingKind.FontEmbeddingNotAdjustable, ErrorText.PrintFontEmbeddingNotAdjustable ) ] )
+                    ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( PrintText.PrintFontSizeScaleNotValid, 8 ) ),
+                    ( PrintFindingKind.FontEmbeddingNotAdjustable, PrintText.PrintFontEmbeddingNotAdjustable ) ] )
                        && PrintPagesText( limited.Layout ) == PrintPagesText( letters ),
                     "A family that is not installed, an unreadable scale and embedding switched off were not findings that leave the print as it is: "
                     + string.Join( " | ", limited.Layout.Findings.Select( finding => finding.Kind + ": " + finding.Message ) ) );

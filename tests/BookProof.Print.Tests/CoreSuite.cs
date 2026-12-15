@@ -26,6 +26,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await PrintPageMapChecks();
         await PrintSheetChecks();
         await PrintImpositionChecks();
+        await PrintSettingMappingChecks();
 
         return Complete();
     }

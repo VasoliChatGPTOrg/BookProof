@@ -1,5 +1,6 @@
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -70,7 +71,7 @@ internal sealed partial class GuiSuite
 
         Execute( studio, "print-hyphenation" );
         Pump( () => studio.PrintPreviewTask );
-        var finding = ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "hu" );
+        var finding = ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, "hu" );
         Check( PrintProfiles.Value( studio.PrintSettings.Profile, "hyphenation" ).Flag && preview.Artifacts is { Findings: [ var reported ] } && reported == finding
                && preview.ProblemText.Contains( UiText.Format( UiText.PrintPreviewFindings, 1 ), StringComparison.Ordinal ),
             "The preview does not report the language without hyphenation patterns: " + preview.ProblemText );

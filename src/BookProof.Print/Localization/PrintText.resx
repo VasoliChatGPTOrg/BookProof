@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
+    <value>No font has a glyph for “{0}” (U+{1}); the page shows an empty box in its place.</value>
+  </data>
+  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
+    <value>The profile states PDF/UA-1, which needs the language of the text, and neither the book nor the profile states one; the file is tagged but does not claim PDF/UA-1.</value>
+  </data>
+  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
+    <value>{0} The print does not use this font file of the book and sets its text in a fallback font.</value>
+  </data>
+  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
+    <value>The font file “{0}” of the book states no embedding rights BookProof can read. The print uses it without confirming that its license permits embedding.</value>
+  </data>
+  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
+    <value>The contents entry "{0}" leads to no place in the printed book; it has no page.</value>
+  </data>
+  <data name="PrintContentsFilterNotValid" xml:space="preserve">
+    <value>The contents filter "{0}" is not a regular expression that can be used; no entry was left out.</value>
+  </data>
+  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed contents did not settle: the pages some entries name may differ from the pages they lead to.</value>
+  </data>
+  <data name="PrintEncodingKeptUnicode" xml:space="preserve">
+    <value>{0} is already Unicode text; the input encoding {1} is not applied to it.</value>
+  </data>
+  <data name="PrintEncodingNotDecodable" xml:space="preserve">
+    <value>{0} cannot be read as {1}; it prints as it declares itself.</value>
+  </data>
+  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
+    <value>The profile switches font embedding or subsetting off. The PDF still embeds subsets of the fonts it uses.</value>
+  </data>
+  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
+    <value>The font size scale must list {0} sizes in points, smallest first. The default scale is used.</value>
+  </data>
+  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
+    <value>The footnote "{0}" of {1} is taller than the foot of a page, which the print cannot split, so it is missing from the print. Place the footnotes behind the chapter, behind the book or at their source.</value>
+  </data>
+  <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
+    <value>The footnote "{0}" in {1} printed on PDF page {2}. Its first reference is on PDF page {3}.</value>
+  </data>
+  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
+    <value>Hyphenation is on, but some text has no declared language. Those words are hyphenated only where the text contains soft hyphens.</value>
+  </data>
+  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
+    <value>Automatic hyphenation found no breakpoints in the sampled words for language {0}.</value>
+  </data>
+  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
+    <value>The index lists the term "{0}" in {1} entries; the printed index joins their pages under one entry.</value>
+  </data>
+  <data name="PrintIndexHasNoTerms" xml:space="preserve">
+    <value>The printed index is switched on, but the book marks no index term; no index is printed.</value>
+  </data>
+  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
+    <value>The index entry "{0}" names a place that is not in the printed book; it has no page there.</value>
+  </data>
+  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
+    <value>The index entry "{0}" points again to {1}, which an earlier locator already names; the printed index names that page once.</value>
+  </data>
+  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
+    <value>The index entry "{0}" points to {1}, where the book marks no index term; the printed index leaves that page out.</value>
+  </data>
+  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
+    <value>The page labels of the printed index did not settle: the pages some entries name may differ from the pages of their terms.</value>
+  </data>
+  <data name="PrintIndexSectionMissing" xml:space="preserve">
+    <value>The book has no index section; the printed index stands in a document of its own behind the last one, under the index heading of the profile.</value>
+  </data>
+  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
+    <value>{0} The print sets text in this installed font, and the engine cannot leave a font it draws with out of the PDF. Choose another font before distributing the PDF.</value>
+  </data>
+  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
+    <value>A PDF states XMP metadata only with a publication date, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
+    <value>PDF/A allows only the metadata schemas it declares, so these output fields are not written to the PDF: {0}.</value>
+  </data>
+  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to no note of the printed book; its link leads nowhere.</value>
+  </data>
+  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
+    <value>The note reference "{0}" in {1} leads to an ID that {2} elements of its document carry; the print links it to the first of them.</value>
+  </data>
+  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
+    <value>The output language of the profile is not a language tag such as “sr-Latn”. The book’s language is used.</value>
+  </data>
+  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
+    <value>The profile switches on both "no paragraph spacing" and "blank line between paragraphs". They exclude each other, so neither applies.</value>
+  </data>
+  <data name="PrintPdfSettingNotApplied" xml:space="preserve">
+    <value>The print does not apply the setting "{0}" as the profile states it: this version cannot do it.</value>
+  </data>
+  <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
+    <value>CSS rules in the print profile require keeping inline styles.</value>
+  </data>
+  <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
+    <value>The heuristics could not read {0}; it prints as written.</value>
+  </data>
+  <data name="PrintPreparationIndentsKept" xml:space="preserve">
+    <value>The typed indents stay as written in the print because their CSS indent could not be set: {0}</value>
+  </data>
+  <data name="PrintPreparationLeftForReview" xml:space="preserve">
+    <value>{0} heuristic proposals are not strong enough to apply to the print unattended; review them with Heuristic processing.</value>
+  </data>
+  <data name="PrintPreparationRegexNeedsTextRule" xml:space="preserve">
+    <value>Only text rules in the print profile support regular expressions.</value>
+  </data>
+  <data name="PrintPreparationRuleName" xml:space="preserve">
+    <value>Print rule {0}</value>
+  </data>
+  <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
+    <value>Print rule {0} was not applied. {1}</value>
+  </data>
+  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
+    <value>The header or footer does not fit: the margin has no room for it at its offset, or its text is wider than the text area.</value>
+  </data>
+  <data name="PrintRunningTokenUnknown" xml:space="preserve">
+    <value>The header or footer names "{0}", which is no token; it is printed as written.</value>
+  </data>
+  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
+    <value>{0} shorthand declarations in {1} were kept as written, because their value cannot be split with certainty.</value>
+  </data>
+  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
+    <value>{0} does not link the same stylesheets as the first document; in the print layout every stylesheet applies to the whole book.</value>
+  </data>
+  <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
+    <value>The print layout cannot draw the image {0}.</value>
+  </data>
+  <data name="ThePrintLayoutCannotLoadAResource" xml:space="preserve">
+    <value>The print layout cannot load {0}; what refers to it is printed without it.</value>
+  </data>
+  <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
+    <value>{0} cannot be decoded with the encoding it declares; it is not printed.</value>
+  </data>
+  <data name="ThePrintLayoutClipsText" xml:space="preserve">
+    <value>The text “{0}” is cut off by the box that holds it.</value>
+  </data>
+  <data name="ThePrintLayoutDoesNotCarryRootAttributes" xml:space="preserve">
+    <value>The print layout does not apply the attributes {1} of the root or body element of {0}.</value>
+  </data>
+  <data name="ThePrintLayoutMissesADocument" xml:space="preserve">
+    <value>The reading order lists {0}, which the book does not contain; it is not printed.</value>
+  </data>
+  <data name="ThePrintMarginPresetIsUnknown" xml:space="preserve">
+    <value>The margin preset “{0}” is not known; the pages use the “{1}” margins.</value>
+  </data>
+  <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
+    <value>The odd/even shift moves the text {0:0.#} pt past the trim; that margin prints as zero.</value>
+  </data>
+</root>

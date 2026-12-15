@@ -1,5 +1,6 @@
 using System.Globalization;
 using PeachBrackets;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -40,7 +41,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
         if ( margins is { Left: >= 0, Right: >= 0 } )
             return margins;
 
-        findings.Add( new( PrintFindingKind.TextAreaOutsideTrim, ErrorText.Format( ErrorText.ThePrintPageShiftPassesTheTrim, Points( - Math.Min( margins.Left, margins.Right ) ) ) ) );
+        findings.Add( new( PrintFindingKind.TextAreaOutsideTrim, ErrorText.Format( PrintText.ThePrintPageShiftPassesTheTrim, Points( - Math.Min( margins.Left, margins.Right ) ) ) ) );
         return margins with
         {
             Left = Math.Max( margins.Left, 0 ),
@@ -52,7 +53,7 @@ internal sealed record PrintPageStyle( double WidthPoints, double HeightPoints, 
     private static PrintMarginPreset DefaultPreset( PrintProfile profile, ImmutableArray<PrintFinding>.Builder findings )
     {
         var stated = PrintProfiles.Value( profile, PrintMargins.SettingKey ).Text;
-        findings.Add( new( PrintFindingKind.UnknownMarginPreset, ErrorText.Format( ErrorText.ThePrintMarginPresetIsUnknown, stated, PrintMargins.Default.Id ) ) );
+        findings.Add( new( PrintFindingKind.UnknownMarginPreset, ErrorText.Format( PrintText.ThePrintMarginPresetIsUnknown, stated, PrintMargins.Default.Id ) ) );
         return PrintMargins.Default;
     }
 

@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
+using Vipl.BookProof.Print.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// One entry of the contents of a print output: its label, its level from 1 and the place it leads to.
@@ -129,7 +130,7 @@ public sealed record PrintContents( ImmutableArray<PrintContentsEntry> Entries, 
         }
         catch ( Exception refused ) when ( refused is ArgumentException or RegexMatchTimeoutException )
         {
-            problems.Add( ErrorText.Format( ErrorText.PrintContentsFilterNotValid, filter ) );
+            problems.Add( ErrorText.Format( PrintText.PrintContentsFilterNotValid, filter ) );
             return entries;
         }
     }

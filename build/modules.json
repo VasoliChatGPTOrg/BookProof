@@ -581,11 +581,14 @@
       "project": "src/BookProof.Print/BookProof.Print.csproj",
       "assets": [
         "lib/net11.0/BookProof.Print.dll",
+        "lib/net11.0/sr-Latn/BookProof.Print.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Print.resources.dll",
         "lib/net11.0/PeachBrackets.dll",
         "lib/net11.0/PeachDrawing.PDF.dll"
       ],
       "dependencies": [
-        "BookProof.Module.Core"
+        "BookProof.Module.Core",
+        "BookProof.Module.Generators"
       ],
       "inputs": [
         "external/PeachPDF",

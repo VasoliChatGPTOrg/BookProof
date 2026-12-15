@@ -1,6 +1,6 @@
 using AngleSharp.Html.Parser;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -157,7 +157,7 @@ internal sealed partial class CoreSuite
                 // path is now read and refused as such, where #457 reported every named file as not used.
                 var limited = await Print( withCover, ( "coverFile", "korice.png" ), ( "metaLanguage", "nije jezik!" ) );
                 Check( limited.Layout.Findings.Where( finding => finding.Kind is PrintFindingKind.OutputLanguageNotValid or PrintFindingKind.ReplacementCoverNotReadable ).Select( finding => finding.Message )
-                        .SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.NotAbsolute, "korice.png" ), ErrorText.PrintOutputLanguageNotValid ] )
+                        .SequenceEqual( [ PrintReplacementCover.Message( PrintCoverFileProblem.NotAbsolute, "korice.png" ), PrintText.PrintOutputLanguageNotValid ] )
                        && PageTexts( limited.Layout ).SequenceEqual( source ),
                     "A relative replacement cover and an unreadable output language were not findings that leave the print as it is" );
 

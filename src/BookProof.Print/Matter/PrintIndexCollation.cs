@@ -1,8 +1,7 @@
 using System.Globalization;
-using System.Text;
 using LetterOptions = System.Globalization.CompareOptions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// The order of the terms of a printed index (#595), per script and language. Terms are grouped by the script of their

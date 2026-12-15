@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// The text columns of a print profile as CSS for the print engine (#588). The engine lays a multi-column container out

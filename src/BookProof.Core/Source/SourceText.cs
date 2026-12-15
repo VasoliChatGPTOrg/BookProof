@@ -54,7 +54,7 @@ public static class SourceText
         return result.ToString();
     }
 
-    internal static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
+    public static XmlReader ReadXml( string source ) => XmlReader.Create( new StringReader( source ),
         new XmlReaderSettings
         {
             DtdProcessing = DtdProcessing.Ignore,

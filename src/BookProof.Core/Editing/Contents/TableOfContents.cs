@@ -113,7 +113,7 @@ public static partial class TableOfContents
     }
 
     /// <summary>The entries of the toc list in the source of a navigation document, or none when it has no such list.</summary>
-    internal static ImmutableArray<TocEntry> ReadEntries( string source )
+    public static ImmutableArray<TocEntry> ReadEntries( string source )
     {
         if ( NavigationLists.Find( source, TocType ).List is null )
             return [];

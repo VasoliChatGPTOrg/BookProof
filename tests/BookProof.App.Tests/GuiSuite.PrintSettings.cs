@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.App.Shell.Panels;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Print;
 
 namespace Vipl.BookProof.App.Tests;
 
