@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.Automation.Localization;
 using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
@@ -28,29 +29,29 @@ internal sealed partial class GuiSuite
             var ( dialog, command ) = OpenFromPreparationRibbon<StructureDetectionDialog>( studio, "print-detect-chapters" );
             Check( Find<TextBox>( dialog, "StructureChapterXpath" ).Text == "//h1 | //h2" && SelectedMark( dialog ) == ChapterMark.None
                 && Find<TextBox>( dialog, "StructureLevelXpath3" ).Text == "//h3" && Find<CheckBox>( dialog, "StructureRemoveFirstImage" ).IsChecked == false
-                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.StructurePreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
+                && Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.StructurePreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
                 && !dialog.GetVisualDescendants().Contains( Find<Button>( dialog, "TransformAccept" ) ) && StructureFieldsNamed( dialog ),
                 "The review did not open at the profile's settings with named fields and no decisions" );
 
             EnterFixtureStructure( dialog );
             var rows = ChangeRows( dialog );
-            Check( rows.Length == 8 && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.StructureSummary, 2, 1, "2 / 1 / 0", 0 )
-                && rows[ 0 ] == StructureRow( studio, 1, ChapterRole( UiText.Format( UiText.StructureRuleAbove, UiText.StructureBreakPage ) ), "book.xhtml", "<h1", "h1", "c1", "Prvo poglavlje" )
-                && rows[ 2 ] == StructureRow( studio, 3, UiText.Format( UiText.StructureRoleRemovedImage, "naslovna.png" ), "book.xhtml", "<img", "img", "/html/body[1]/img[1]", "" )
-                && rows[ 3 ] == StructureRow( studio, 4, UiText.StructureRoleStart, "book.xhtml", "<p class", "p", "/html/body[1]/p[1]", "Почетак читања" )
-                && rows[ 4 ] == StructureRow( studio, 5, UiText.Format( UiText.StructureRolePageBreak, UiText.StructureBreakPage ), "book.xhtml", "<hr", "hr", "/html/body[1]/hr[1]", "" )
-                && rows[ 7 ] == StructureRow( studio, 8, UiText.Format( UiText.StructureRoleLevel, 1 ), "second.xhtml", "<h1", "h1", "/html/body[1]/h1[1]", "Друго поглавље" ),
+            Check( rows.Length == 8 && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.StructureSummary, 2, 1, "2 / 1 / 0", 0 )
+                && rows[ 0 ] == StructureRow( studio, 1, ChapterRole( UiText.Format( AutomationText.StructureRuleAbove, AutomationText.StructureBreakPage ) ), "book.xhtml", "<h1", "h1", "c1", "Prvo poglavlje" )
+                && rows[ 2 ] == StructureRow( studio, 3, UiText.Format( AutomationText.StructureRoleRemovedImage, "naslovna.png" ), "book.xhtml", "<img", "img", "/html/body[1]/img[1]", "" )
+                && rows[ 3 ] == StructureRow( studio, 4, AutomationText.StructureRoleStart, "book.xhtml", "<p class", "p", "/html/body[1]/p[1]", "Почетак читања" )
+                && rows[ 4 ] == StructureRow( studio, 5, UiText.Format( AutomationText.StructureRolePageBreak, AutomationText.StructureBreakPage ), "book.xhtml", "<hr", "hr", "/html/body[1]/hr[1]", "" )
+                && rows[ 7 ] == StructureRow( studio, 8, UiText.Format( AutomationText.StructureRoleLevel, 1 ), "second.xhtml", "<h1", "h1", "/html/body[1]/h1[1]", "Друго поглавље" ),
                 "The preview did not list each match in reading order with its anchor: " + string.Join( " | ", rows ) );
             Check( PreviewLeftUnchanged( studio, baseline ) && studio.PrintSettings.Profile == profile, "The preview changed the Revision, a draft, the history or the profile" );
 
             Find<ListBox>( dialog, "TransformChanges" ).SelectedIndex = 4;
             var ( line, column ) = StructureSourcePosition( studio, "book.xhtml", "<hr" );
             Check( CompareMarked( dialog, "TransformCompareBefore" ).StartsWith( "<hr", StringComparison.Ordinal ) && CompareMarked( dialog, "TransformCompareBefore" ).EndsWith( '>' )
-                && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.StructureMatchNote, 5, UiText.Format( UiText.StructureRolePageBreak, UiText.StructureBreakPage ),
+                && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( AutomationText.StructureMatchNote, 5, UiText.Format( AutomationText.StructureRolePageBreak, AutomationText.StructureBreakPage ),
                     "book.xhtml", line, column, "hr", "/html/body[1]/hr[1]" ),
                 "The selected match was not shown at its start tag in the source: " + Find<TextBlock>( dialog, "TransformCompareNote" ).Text );
 
-            InvokeTextDialogButton( dialog, UiText.StructureApply, command );
+            InvokeTextDialogButton( dialog, AutomationText.StructureApply, command );
             var panel = studio.PrintSettings;
             var stored = panel.Profile;
             Check( StructureStored( stored ) == "chapterXpath=//h1; chapterMark=both; breakXpath=//hr; startXpath=//p[@class='start']; removeFirstImage=true; tocLevel3="
@@ -83,14 +84,14 @@ internal sealed partial class GuiSuite
                 "//h3",
                 5 );
             Find<ComboBox>( dialog, "StructureChapterMark" ).SelectedIndex = ( int ) ChapterMark.Recto;
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.StructurePreviewStale && !Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 0,
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.StructurePreviewStale && !Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 0,
                 "A changed chapter separator left the earlier preview to store" );
             CheckReviewCanceled( studio, dialog, command, baseline );
             Check( studio.PrintSettings.Profile.Values.IsEmpty, "Cancel changed the print profile" );
 
             var ( unchanged, unchangedCommand ) = OpenViewDialog<StructureDetectionDialog>( studio, "print-detect-chapters" );
             RunTransformDryRun( unchanged );
-            InvokeTextDialogButton( unchanged, UiText.StructureApply, unchangedCommand );
+            InvokeTextDialogButton( unchanged, AutomationText.StructureApply, unchangedCommand );
             Check( studio.GlobalStatus.Text == UiText.StructureSettingsUnchanged && studio.PrintSettings.Profile.Values.IsEmpty && !studio.PrintSettings.Undo.IsEnabled,
                 "A review that changed no setting stored a step: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
@@ -146,13 +147,13 @@ internal sealed partial class GuiSuite
         .Where( control => control is TextBox or ComboBox or CheckBox or ListBox && control.TemplatedParent is null )
         .All( control => !string.IsNullOrWhiteSpace( AutomationProperties.GetName( control ) ) );
 
-    private static string ChapterRole( string output ) => UiText.Format( UiText.StructureRoleChapter, output );
+    private static string ChapterRole( string output ) => UiText.Format( AutomationText.StructureRoleChapter, output );
 
     /// <summary>A match row as the review lists it, located at the first occurrence of <paramref name="tag"/> in the Revision's document.</summary>
     private static string StructureRow( StudioWindow studio, int number, string role, string path, string tag, string element, string fragment, string excerpt )
     {
         var ( line, column ) = StructureSourcePosition( studio, path, tag );
-        return UiText.Format( UiText.StructureMatchRow, number, role, path, line, column, element, fragment, excerpt );
+        return UiText.Format( AutomationText.StructureMatchRow, number, role, path, line, column, element, fragment, excerpt );
     }
 
     /// <summary>The line and column, from 1, of the first occurrence of <paramref name="tag"/> in the Revision's document.</summary>

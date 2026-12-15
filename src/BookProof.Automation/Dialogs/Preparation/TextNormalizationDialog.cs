@@ -1,8 +1,8 @@
-namespace Vipl.BookProof.App.Dialogs.Preparation;
+namespace Vipl.BookProof.Automation;
 
 /// <summary>What the text normalization review starts from: the normalization the print profile suggests and the preview.</summary>
 /// <param name="Preview">Runs a normalization over copies of the Revision and changes nothing; it is refused with the reason when it cannot run.</param>
-internal sealed record TextNormalizationRequest( TextNormalizationOptions Options,
+public sealed record TextNormalizationRequest( TextNormalizationOptions Options,
     Func<TextNormalizationOptions, CancellationToken, Task<PreparationPreview<TextNormalizationOptions, TextNormalizationFinding>>> Preview );
 
 /// <summary>
@@ -10,7 +10,7 @@ internal sealed record TextNormalizationRequest( TextNormalizationOptions Option
 /// punctuation, or opt-in lossy ASCII spelling. Each change shows its text before and after with its warning, the places
 /// left as written are listed with their reasons, and only the accepted changes are applied.
 /// </summary>
-internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNormalizationOptions, TextNormalizationFinding>
+public sealed class TextNormalizationDialog : PreparationReviewDialog<TextNormalizationOptions, TextNormalizationFinding>
 {
     private readonly ComboBox _kind;
     private readonly CheckBox _unspecified;
@@ -20,22 +20,22 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
         Classes = { StudioClasses.Muted }
     };
 
-    internal TextNormalizationDialog( TextNormalizationRequest request )
+    public TextNormalizationDialog( TextNormalizationRequest request, string title )
         : base( request.Preview )
     {
         _kind = Forms.ChoiceField( "NormalizationKind",
             [ .. Enum.GetValues<TextNormalizationKind>().Select( kind => new DialogOption<TextNormalizationKind>( kind, KindCaption( kind ) ) ) ],
             request.Options.Kind,
-            UiText.NormalizationKind );
+            AutomationText.NormalizationKind );
         _unspecified = Forms.Register( "NormalizationUnspecified", new CheckBox
         {
-            Content = UiText.NormalizationUnspecified,
+            Content = AutomationText.NormalizationUnspecified,
             IsChecked = request.Options.IncludeUnspecifiedLanguage
-        }, UiText.NormalizationUnspecified );
+        }, AutomationText.NormalizationUnspecified );
         Forms.Register( "NormalizationKindHelp", _kindHelp );
         _kind.SelectionChanged += ( _, _ ) => KindChanged();
         _unspecified.IsCheckedChanged += ( _, _ ) => OptionsChanged();
-        Compose( PrintSetupText.PrintCommandNormalizeText, UiText.NormalizationHelp, Labeled( UiText.NormalizationKind, _kind ), _kindHelp, _unspecified );
+        Compose( title, AutomationText.NormalizationHelp, Labeled( AutomationText.NormalizationKind, _kind ), _kindHelp, _unspecified );
         KindChanged();
     }
 
@@ -48,12 +48,12 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
 
     protected override string ChangeKind( PreparationChange<TextNormalizationFinding> change ) => change.Finding.Description;
 
-    protected override string ChangeDetail( PreparationChange<TextNormalizationFinding> change ) => change.Finding.Warning ?? UiText.NormalizationNoWarning;
+    protected override string ChangeDetail( PreparationChange<TextNormalizationFinding> change ) => change.Finding.Warning ?? AutomationText.NormalizationNoWarning;
 
     protected override string ChangeCaption( int number )
     {
         var caption = base.ChangeCaption( number );
-        return Selection!.Preview.Changes[ number - 1 ].Finding.Warning is null ? caption : UiText.Format( UiText.NormalizationChangeWarned, caption );
+        return Selection!.Preview.Changes[ number - 1 ].Finding.Warning is null ? caption : ControlsText.Format( AutomationText.NormalizationChangeWarned, caption );
     }
 
     private void KindChanged()
@@ -65,18 +65,18 @@ internal sealed class TextNormalizationDialog : PreparationReviewDialog<TextNorm
 
     private static string KindCaption( TextNormalizationKind kind ) => kind switch
     {
-        TextNormalizationKind.LatinToCyrillic => UiText.NormalizationLatinToCyrillic,
-        TextNormalizationKind.CyrillicToLatin => UiText.NormalizationCyrillicToLatin,
-        TextNormalizationKind.SmartPunctuation => UiText.NormalizationSmartPunctuation,
-        TextNormalizationKind.PlainPunctuation => UiText.NormalizationPlainPunctuation,
-        _ => UiText.NormalizationAsciiFolding
+        TextNormalizationKind.LatinToCyrillic => AutomationText.NormalizationLatinToCyrillic,
+        TextNormalizationKind.CyrillicToLatin => AutomationText.NormalizationCyrillicToLatin,
+        TextNormalizationKind.SmartPunctuation => AutomationText.NormalizationSmartPunctuation,
+        TextNormalizationKind.PlainPunctuation => AutomationText.NormalizationPlainPunctuation,
+        _ => AutomationText.NormalizationAsciiFolding
     };
 
     private static string KindHelp( TextNormalizationKind kind ) => kind switch
     {
-        TextNormalizationKind.LatinToCyrillic or TextNormalizationKind.CyrillicToLatin => UiText.NormalizationScriptHelp,
-        TextNormalizationKind.SmartPunctuation => UiText.NormalizationSmartHelp,
-        TextNormalizationKind.PlainPunctuation => UiText.NormalizationPlainHelp,
-        _ => UiText.NormalizationAsciiHelp
+        TextNormalizationKind.LatinToCyrillic or TextNormalizationKind.CyrillicToLatin => AutomationText.NormalizationScriptHelp,
+        TextNormalizationKind.SmartPunctuation => AutomationText.NormalizationSmartHelp,
+        TextNormalizationKind.PlainPunctuation => AutomationText.NormalizationPlainHelp,
+        _ => AutomationText.NormalizationAsciiHelp
     };
 }

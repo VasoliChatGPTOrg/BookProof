@@ -27,14 +27,14 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "print-normalize-text" ) is null && studio.Commands[ "print-normalize-text" ].All( control => control.IsEnabled ),
                 "Normalize book text is not enabled for the open Revision" );
             var ( dialog, command ) = OpenViewDialog<TextNormalizationDialog>( studio, "print-normalize-text" );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled
                 && Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex == ( int ) TextNormalizationKind.LatinToCyrillic,
                 "The review did not open at the suggested normalization, waiting for a preview" );
 
             Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
             RunTransformDryRun( dialog );
             var transliteration = CoreErrorText.SerbianTransliterationChange;
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 6, 2, 1 )
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.PreparationSummary, 6, 2, 1 )
                 && ChangeRows( dialog ).SequenceEqual( [ NormalizationRow( 1, "book.xhtml", "Љубав", "Ljubav" ),
                     NormalizationRow( 2, "book.xhtml", "и", "i" ),
                     NormalizationRow( 3, "book.xhtml", "Шекспир</i>ова", "Šekspir</i>ova" ),
@@ -42,11 +42,11 @@ internal sealed partial class GuiSuite
                     NormalizationRow( 5, "second.xhtml", "Ђорђе", "Đorđe" ),
                     NormalizationRow( 6, "second.xhtml", "чита", "čita" ) ] ),
                 "The preview did not list each Cyrillic word of both chapters: " + string.Join( " | ", ChangeRows( dialog ) ) );
-            Check( NoteRows( dialog ).SequenceEqual( [ UiText.Format( UiText.PreparationNoteRow, "book.xhtml", "мысль", CoreErrorText.TransliterationOutsideAlphabet ) ] ),
+            Check( NoteRows( dialog ).SequenceEqual( [ UiText.Format( AutomationText.PreparationNoteRow, "book.xhtml", "мысль", CoreErrorText.TransliterationOutsideAlphabet ) ] ),
                 "The foreign word was not listed as left as written with its reason" );
             Check( PreviewLeftUnchanged( studio, baseline ), "The preview changed the Revision, a draft or the history" );
             Check( Compares( dialog, "Љубав", "Ljubav",
-                UiText.Format( UiText.PreparationCompareChange, 1, transliteration, "book.xhtml", AutomationText.TransformChangeStateAccepted, UiText.NormalizationNoWarning ) ),
+                UiText.Format( AutomationText.PreparationCompareChange, 1, transliteration, "book.xhtml", AutomationText.TransformChangeStateAccepted, AutomationText.NormalizationNoWarning ) ),
                 "The first change was not compared in its source with its note" );
 
             var changes = Find<ListBox>( dialog, "TransformChanges" );
@@ -74,15 +74,15 @@ internal sealed partial class GuiSuite
             var ( studio, baseline, dialog, command ) = OpenNormalizationReview();
             var kind = Find<ComboBox>( dialog, "NormalizationKind" );
             var unspecified = Find<CheckBox>( dialog, "NormalizationUnspecified" );
-            Check( unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == UiText.NormalizationScriptHelp, "The script option or its help is not offered" );
+            Check( unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == AutomationText.NormalizationScriptHelp, "The script option or its help is not offered" );
 
             kind.SelectedIndex = ( int ) TextNormalizationKind.AsciiFolding;
-            Check( !unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == UiText.NormalizationAsciiHelp, "ASCII spelling kept the script option" );
+            Check( !unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == AutomationText.NormalizationAsciiHelp, "ASCII spelling kept the script option" );
             RunTransformDryRun( dialog );
             var ascii = CoreErrorText.AsciiFoldingChange;
-            Check( ChangeRows( dialog ).SequenceEqual( [ UiText.Format( UiText.NormalizationChangeWarned, NormalizationRow( 1, "book.xhtml", "Đorđe", "Djordje", ascii ) ),
-                UiText.Format( UiText.NormalizationChangeWarned, NormalizationRow( 2, "book.xhtml", "čita", "cita", ascii ) ) ] )
-                && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( UiText.PreparationCompareChange, 1, ascii, "book.xhtml",
+            Check( ChangeRows( dialog ).SequenceEqual( [ UiText.Format( AutomationText.NormalizationChangeWarned, NormalizationRow( 1, "book.xhtml", "Đorđe", "Djordje", ascii ) ),
+                UiText.Format( AutomationText.NormalizationChangeWarned, NormalizationRow( 2, "book.xhtml", "čita", "cita", ascii ) ) ] )
+                && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( AutomationText.PreparationCompareChange, 1, ascii, "book.xhtml",
                     AutomationText.TransformChangeStateAccepted, CoreErrorText.AsciiFoldingLossy )
                 && NoteRows( dialog ).Length == 7 && NoteRows( dialog ).All( row => row.EndsWith( CoreErrorText.AsciiFoldingNoSpelling, StringComparison.Ordinal ) ),
                 "ASCII spelling did not warn on each change or list the Cyrillic words: " + string.Join( " | ", ChangeRows( dialog ) ) );

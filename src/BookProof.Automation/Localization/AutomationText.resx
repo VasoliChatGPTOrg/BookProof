@@ -336,4 +336,166 @@
   <data name="TransformTabMarker" xml:space="preserve">
     <value>⇥</value>
   </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Evidence: {1}</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>high confidence</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>low confidence</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>medium confidence</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Proposes repairs of OCR text in every content document of the Revision. Each rule is off until you switch it on, and it proposes a change only where the evidence supports one. Notes, links and meaningful empty markers are kept. A preview reads copies of the Revision and its valid drafts. Review each proposal with its evidence, then apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>ASCII spelling (lossy)</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Spells letters with marks in ASCII, such as đ as dj and ß as ss. Every change loses information and carries a warning; a word without an ASCII spelling, such as a Cyrillic word, is left as written.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Serbian Cyrillic to Latin</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Normalizes the author text of every content document of the Revision, never its markup, attributes, comments, code or addresses. A preview reads copies of the Revision and its valid drafts; review each change and apply the accepted ones as one step that Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Normalization</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Serbian Latin to Cyrillic</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>It follows the documented rules without a doubt.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Writes every quotation mark, ellipsis and dash in ASCII, for systems that accept nothing else.</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Converts whole words of text whose language is Serbian. Text in another language, foreign words, Roman numerals, code and addresses stay as written; an ambiguous lj, nj or dž or a possible Roman numeral is converted with a warning.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Writes quotation marks, apostrophes, dashes and ellipses as the language of each text writes them: „…“ in Serbian, “…” in English. Text without a language follows the book's language; a mark without a partner is left as written.</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Smart punctuation</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Also convert text that declares no language</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Change {0} ({1}) in {2} is {3}. {4}</value>
+  </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: “{1}” · {2}</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Left as written</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Preview the changes to list them. Nothing changes until you apply the accepted ones.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Reading copies of the Revision…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>The options changed after the preview. Preview again to list the changes of these options.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Proposed changes: {0}. Documents changed: {1}. Places left as written: {2}.</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Store settings</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>no break</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>page break before</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>starts on a right-hand page</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>starts on a left-hand page</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Match {0}: {1} in {2}, line {3}, column {4}, element &lt;{5}&gt;, anchor #{6}. The source is shown as written; the book is not changed.</value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Preview the settings to see what they match. A preview changes nothing.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>The settings changed after the preview. Preview again to see what these settings match.</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Previews where the print output finds chapter starts, page breaks, the reading start, the first image and the contents entries in every spine document of the Revision. A preview reads copies of the Revision and its valid drafts and lists each match with its document, line, column and element. Nothing in the book changes: Store settings keeps these settings in the print profile as one step that the inspector’s Undo reverses. The Original is never changed.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Structure detection</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Chapter start ({0})</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Contents level {0}</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Break rule ({0})</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>First image, left out of the print: {0}</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Reading starts here</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>rule above, {0}</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Chapter starts: {0}. Page breaks: {1}. Contents entries by level: {2}. Documents not read: {3}.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Documents not read</value>
+  </data>
 </root>

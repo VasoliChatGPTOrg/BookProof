@@ -365,7 +365,7 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>Whether a preparation review marks its kept preview stale after an option changed and offers neither its changes nor Apply.</summary>
-    private static bool PreparationPreviewStale( Window dialog ) => Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewStale
+    private static bool PreparationPreviewStale( Window dialog ) => Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.PreparationPreviewStale
         && !Find<Button>( dialog, "TransformApply" ).IsEnabled && ChangeRows( dialog ).Length == 0;
 
     /// <summary>Cancels a review and checks that both books, the drafts, the dirty state and the history are as they were before it opened.</summary>

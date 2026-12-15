@@ -30,16 +30,16 @@ internal sealed partial class GuiSuite
             var baseline = TransformBaseline( studio );
             var ( dialog, command ) = OpenFromPreparationRibbon<OcrHeuristicsDialog>( studio, "print-heuristics" );
             Check( Enum.GetValues<HeuristicRule>().All( rule => Find<CheckBox>( dialog, "Heuristic" + rule ).IsChecked == false ) && !Find<NumericUpDown>( dialog, "HeuristicUnwrapFactor" ).IsEnabled
-                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
+                && Find<TextBlock>( dialog, "TransformStatus" ).Text == AutomationText.PreparationPreviewRequired && !Find<Button>( dialog, "TransformApply" ).IsEnabled,
                 "The review did not open with every rule off while heuristic processing is off" );
 
             PreviewFixtureHeuristics( dialog );
-            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 5, 2, 0 ) && ChangeRows( dialog ).Length == 5
+            Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.PreparationSummary, 5, 2, 0 ) && ChangeRows( dialog ).Length == 5
                 && ChangeRows( dialog ).Take( 2 ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.Unwrap, "book.xhtml", "</p>" + AutomationText.TransformLineBreakMarker + "<p>", " " ),
                     HeuristicRow( 2, HeuristicRule.SceneBreaks, "book.xhtml", "<p>* * *</p>", "<p>⁂</p>" ) ] )
                 && ChangeRows( dialog )[ 3 ] == HeuristicRow( 4, HeuristicRule.Headings, "second.xhtml", "<p>CHAPTER 3</p>", "<h1>CHAPTER 3</h1>" ),
                 "The preview did not list each proposal with its rule and confidence: " + string.Join( " | ", ChangeRows( dialog ) ) );
-            Check( Find<TextBlock>( dialog, "HeuristicFindings" ).Text == string.Join( UiText.HeuristicFindingSeparator,
+            Check( Find<TextBlock>( dialog, "HeuristicFindings" ).Text == string.Join( AutomationText.HeuristicFindingSeparator,
                 HeuristicFound( HeuristicRule.SceneBreaks, 1 ), HeuristicFound( HeuristicRule.BlankParagraphs, 1 ), HeuristicFound( HeuristicRule.Headings, 1 ),
                 HeuristicFound( HeuristicRule.Unwrap, 2 ) ),
                 "The findings per rule were not stated: " + Find<TextBlock>( dialog, "HeuristicFindings" ).Text );
@@ -48,8 +48,8 @@ internal sealed partial class GuiSuite
             var changes = Find<ListBox>( dialog, "TransformChanges" );
             changes.SelectedIndex = 3;
             var note = Find<TextBlock>( dialog, "TransformCompareNote" ).Text ?? "";
-            Check( note.StartsWith( UiText.Format( UiText.PreparationCompareChange, 4, HeuristicKind( HeuristicRule.Headings ), "second.xhtml", AutomationText.TransformChangeStateAccepted, "" ), StringComparison.Ordinal )
-                && note.Contains( UiText.Format( UiText.HeuristicEvidenceFor, PreparationText.HeuristicEvidenceCapitals ), StringComparison.Ordinal )
+            Check( note.StartsWith( UiText.Format( AutomationText.PreparationCompareChange, 4, HeuristicKind( HeuristicRule.Headings ), "second.xhtml", AutomationText.TransformChangeStateAccepted, "" ), StringComparison.Ordinal )
+                && note.Contains( UiText.Format( AutomationText.HeuristicEvidenceFor, PreparationText.HeuristicEvidenceCapitals ), StringComparison.Ordinal )
                 && CompareMarked( dialog, "TransformCompareBefore" ) == "<p>CHAPTER 3</p>" && CompareMarked( dialog, "TransformCompareAfter" ) == "<h1>CHAPTER 3</h1>",
                 "The heading was not compared in its source with its evidence: " + note );
             changes.SelectedIndex = 2;
@@ -140,7 +140,7 @@ internal sealed partial class GuiSuite
             Check( ChangeRows( dialog ).SequenceEqual( [ HeuristicRow( 1, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p>" ),
                 HeuristicRow( 2, HeuristicRule.EntityIndent, "book.xhtml", "<p>&#160;&#160;&#160;&#160;", "<p>" ) ] )
                 && Find<TextBlock>( dialog, "HeuristicFindings" ).Text == HeuristicFound( HeuristicRule.EntityIndent, 2 )
-                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( UiText.PreparationSummary, 2, 1, 0 ),
+                && Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.PreparationSummary, 2, 1, 0 ),
                 "The typed indents were not previewed as the removal of their spaces: " + string.Join( " | ", ChangeRows( dialog ) ) );
 
             InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
@@ -251,12 +251,12 @@ internal sealed partial class GuiSuite
     }
 
     /// <summary>A rule with the high confidence every proposal of the fixture has, as a change row names it.</summary>
-    private static string HeuristicKind( HeuristicRule rule ) => UiText.Format( UiText.HeuristicChangeKind, HeuristicRuleCaption( rule ), UiText.HeuristicConfidenceHigh );
+    private static string HeuristicKind( HeuristicRule rule ) => UiText.Format( AutomationText.HeuristicChangeKind, HeuristicRuleCaption( rule ), AutomationText.HeuristicConfidenceHigh );
 
     private static string HeuristicRow( int number, HeuristicRule rule, string path, string before, string after ) =>
         UiText.Format( AutomationText.TransformChangeAccepted, number, HeuristicKind( rule ), path, before, after );
 
-    private static string HeuristicFound( HeuristicRule rule, int proposals ) => UiText.Format( UiText.HeuristicRuleFound, HeuristicRuleCaption( rule ), proposals );
+    private static string HeuristicFound( HeuristicRule rule, int proposals ) => UiText.Format( AutomationText.HeuristicRuleFound, HeuristicRuleCaption( rule ), proposals );
 
     private static string HeuristicRuleCaption( HeuristicRule rule ) => rule switch
     {

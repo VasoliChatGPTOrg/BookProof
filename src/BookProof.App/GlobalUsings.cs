@@ -32,7 +32,6 @@ global using Vipl.BookProof.App.Dialogs.Clipboard;
 global using Vipl.BookProof.App.Dialogs.History;
 global using Vipl.BookProof.App.Dialogs.Drafts;
 global using Vipl.BookProof.App.Dialogs.Recovery;
-global using Vipl.BookProof.App.Dialogs.Preparation;
 global using Vipl.BookProof.App.Print;
 global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.UI.Controls;

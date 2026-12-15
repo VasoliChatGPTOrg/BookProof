@@ -1,16 +1,25 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.App.Dialogs.Preparation;
+namespace Vipl.BookProof.Automation;
+
+/// <summary>Labels for the same structure options as the print profile, supplied by its host.</summary>
+public sealed record StructureDetectionLabels( string ChapterXpath,
+    string ChapterMark,
+    string BreakXpath,
+    string StartXpath,
+    string RemoveFirstImage,
+    IReadOnlyList<string> Levels,
+    Func<ChapterMark, string> MarkCaption );
 
 /// <summary>What the structure detection review starts from: the print profile's structure settings, and the preview.</summary>
 /// <param name="Preview">Previews the settings over copies of the Revision and changes nothing; it is refused with the reason when it cannot run.</param>
-internal sealed record StructureDetectionRequest( StructureReviewOptions Options, Func<StructureReviewOptions, CancellationToken, Task<StructureReviewPreview>> Preview );
+public sealed record StructureDetectionRequest( StructureReviewOptions Options, Func<StructureReviewOptions, CancellationToken, Task<StructureReviewPreview>> Preview );
 
 /// <summary>
 /// The matches of one structure preview. Structure detection stores settings for the print output instead of changing the
 /// book, so every match the settings select is kept and none is decided on its own.
 /// </summary>
-internal sealed class StructureDetectionSelection( StructureReviewPreview preview ) : ITransformSelection<StructureDetectionSelection>
+public sealed class StructureDetectionSelection( StructureReviewPreview preview ) : ITransformSelection<StructureDetectionSelection>
 {
     public StructureReviewPreview Preview => preview;
 
@@ -34,7 +43,7 @@ internal sealed class StructureDetectionSelection( StructureReviewPreview previe
 /// source anchor (document, line and column, element and fragment) and shows it in its source; it changes nothing. Apply
 /// returns the previewed settings, which the owner stores in the print profile; the book is never changed.
 /// </summary>
-internal sealed class StructureDetectionDialog : TransformReviewDialog<StructureDetectionSelection>
+public sealed class StructureDetectionDialog : TransformReviewDialog<StructureDetectionSelection>
 {
     /// <summary>The characters of source shown on each side of a match's start tag.</summary>
     private const int SourceContextCharacters = 160;
@@ -46,43 +55,42 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     private readonly TextBox[] _levelXPaths;
     private readonly ListBox _unreadable;
 
-    internal StructureDetectionDialog( StructureDetectionRequest request )
+    public StructureDetectionDialog( StructureDetectionRequest request, StructureDetectionLabels labels )
     {
         _preview = request.Preview;
         var start = request.Options.Detection;
         Classes.Add( StudioClasses.TransformRulesDialog );
 
         // Nothing is applied to the book: the button stores the previewed settings in the print profile.
-        ApplyButton.Content = UiText.StructureApply;
-        AutomationProperties.SetName( ApplyButton, UiText.StructureApply );
-        _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, PrintSetupText.PrintSettingChapterXpath );
+        ApplyButton.Content = AutomationText.StructureApply;
+        AutomationProperties.SetName( ApplyButton, AutomationText.StructureApply );
+        _chapterXPath = XPathField( "StructureChapterXpath", start.ChapterXpath, labels.ChapterXpath );
         _chapterMark = Forms.ChoiceField( "StructureChapterMark",
-            [ .. Enum.GetValues<ChapterMark>().Select( mark => new DialogOption<ChapterMark>( mark, MarkCaption( mark ) ) ) ],
+            [ .. Enum.GetValues<ChapterMark>().Select( mark => new DialogOption<ChapterMark>( mark, labels.MarkCaption( mark ) ) ) ],
             start.ChapterMark,
-            PrintSetupText.PrintSettingChapterMark );
+            labels.ChapterMark );
         _chapterMark.SelectionChanged += ( _, _ ) => SettingsChanged();
-        _breakXPath = XPathField( "StructureBreakXpath", start.BreakXpath, PrintSetupText.PrintSettingBreakXpath );
-        _startXPath = XPathField( "StructureStartXpath", start.StartXpath, PrintSetupText.PrintSettingStartXpath );
+        _breakXPath = XPathField( "StructureBreakXpath", start.BreakXpath, labels.BreakXpath );
+        _startXPath = XPathField( "StructureStartXpath", start.StartXpath, labels.StartXpath );
         _removeFirstImage = Forms.Register( "StructureRemoveFirstImage", new CheckBox
         {
-            Content = PrintSetupText.PrintSettingRemoveFirstImage,
+            Content = labels.RemoveFirstImage,
             IsChecked = start.RemoveFirstImage
-        }, PrintSetupText.PrintSettingRemoveFirstImage );
+        }, labels.RemoveFirstImage );
         _removeFirstImage.IsCheckedChanged += ( _, _ ) => SettingsChanged();
-        string[] levelLabels = [ PrintSetupText.PrintSettingTocLevel1, PrintSetupText.PrintSettingTocLevel2, PrintSetupText.PrintSettingTocLevel3 ];
-        _levelXPaths = [ .. request.Options.LevelXPaths.Select( ( expression, index ) => XPathField( "StructureLevelXpath" + ( index + 1 ), expression, levelLabels[ index ] ) ) ];
-        _unreadable = Forms.WrappedList( "PreparationNotes", UiText.StructureUnreadable );
-        ComposeOptionsReview( UiText.StructureReviewTitle,
-            UiText.StructureReviewHelp,
-            UiText.StructureUnreadable,
+        _levelXPaths = [ .. request.Options.LevelXPaths.Select( ( expression, index ) => XPathField( "StructureLevelXpath" + ( index + 1 ), expression, labels.Levels[ index ] ) ) ];
+        _unreadable = Forms.WrappedList( "PreparationNotes", AutomationText.StructureUnreadable );
+        ComposeOptionsReview( AutomationText.StructureReviewTitle,
+            AutomationText.StructureReviewHelp,
+            AutomationText.StructureUnreadable,
             _unreadable,
             [
-                Labeled( PrintSetupText.PrintSettingChapterXpath, _chapterXPath ),
-                Labeled( PrintSetupText.PrintSettingChapterMark, _chapterMark ),
-                Labeled( PrintSetupText.PrintSettingBreakXpath, _breakXPath ),
-                Labeled( PrintSetupText.PrintSettingStartXpath, _startXPath ),
+                Labeled( labels.ChapterXpath, _chapterXPath ),
+                Labeled( labels.ChapterMark, _chapterMark ),
+                Labeled( labels.BreakXpath, _breakXPath ),
+                Labeled( labels.StartXpath, _startXPath ),
                 _removeFirstImage,
-                .. _levelXPaths.Select( ( field, index ) => Labeled( levelLabels[ index ], field ) )
+                .. _levelXPaths.Select( ( field, index ) => Labeled( labels.Levels[ index ], field ) )
             ] );
     }
 
@@ -100,19 +108,19 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
 
     protected override bool PreviewCurrent => Preview.Options == Options;
 
-    protected override string Summary => UiText.Format( UiText.StructureSummary,
+    protected override string Summary => ControlsText.Format( AutomationText.StructureSummary,
         Preview.Count( StructureReviewRole.Chapter ),
         Preview.Count( StructureReviewRole.PageBreak ),
-        string.Join( UiText.StructureLevelCountSeparator, Preview.LevelCounts ),
+        string.Join( AutomationText.StructureLevelCountSeparator, Preview.LevelCounts ),
         Preview.Unreadable.Length );
 
-    protected override string PreviewLabel => UiText.PreparationPreview;
+    protected override string PreviewLabel => AutomationText.PreparationPreview;
 
-    protected override string PreviewRequired => UiText.StructurePreviewRequired;
+    protected override string PreviewRequired => AutomationText.StructurePreviewRequired;
 
-    protected override string PreviewRunning => UiText.PreparationPreviewRunning;
+    protected override string PreviewRunning => AutomationText.PreparationPreviewRunning;
 
-    protected override string PreviewStale => UiText.StructurePreviewStale;
+    protected override string PreviewStale => AutomationText.StructurePreviewStale;
 
     protected override async Task<StructureDetectionSelection> PreviewAsync( CancellationToken ct ) => new( await _preview( Options, ct ) );
 
@@ -120,7 +128,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     protected override void PreviewEnded()
     {
         _unreadable.ItemsSource = Selection is not null && PreviewCurrent
-            ? Preview.Unreadable.Select( problem => UiText.Format( UiText.PreparationDocumentNoteRow, problem.Path, problem.Message ) ).ToArray()
+            ? Preview.Unreadable.Select( problem => ControlsText.Format( AutomationText.PreparationDocumentNoteRow, problem.Path, problem.Message ) ).ToArray()
             : [];
     }
 
@@ -129,7 +137,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     {
         var entry = Preview.Entries[ number - 1 ];
         var match = entry.Match;
-        return UiText.Format( UiText.StructureMatchRow, number, RoleCaption( entry ), match.Anchor.Path, match.Line, match.Column, match.Element, match.Anchor.Fragment, match.Excerpt );
+        return ControlsText.Format( AutomationText.StructureMatchRow, number, RoleCaption( entry ), match.Anchor.Path, match.Line, match.Column, match.Element, match.Anchor.Fragment, match.Excerpt );
     }
 
     protected override TextTransformComparison Comparison( int number )
@@ -142,7 +150,7 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     {
         var entry = Preview.Entries[ number - 1 ];
         var match = entry.Match;
-        return UiText.Format( UiText.StructureMatchNote, number, RoleCaption( entry ), match.Anchor.Path, match.Line, match.Column, match.Element, match.Anchor.Fragment );
+        return ControlsText.Format( AutomationText.StructureMatchNote, number, RoleCaption( entry ), match.Anchor.Path, match.Line, match.Column, match.Element, match.Anchor.Fragment );
     }
 
     protected override object Choice() => Preview.Options;
@@ -167,11 +175,11 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     /// <summary>What a match stands for in the output: a chapter start with its mark, a page break, the reading start, the image left out or a contents level.</summary>
     private string RoleCaption( StructureReviewEntry entry ) => entry.Role switch
     {
-        StructureReviewRole.Chapter => UiText.Format( UiText.StructureRoleChapter, OutputCaption( entry.Mark! ) ),
-        StructureReviewRole.PageBreak => UiText.Format( UiText.StructureRolePageBreak, OutputCaption( entry.Mark! ) ),
-        StructureReviewRole.Start => UiText.StructureRoleStart,
-        StructureReviewRole.RemovedImage => UiText.Format( UiText.StructureRoleRemovedImage, Preview.Output.RemovedImage!.Source ),
-        _ => UiText.Format( UiText.StructureRoleLevel, entry.Level )
+        StructureReviewRole.Chapter => ControlsText.Format( AutomationText.StructureRoleChapter, OutputCaption( entry.Mark! ) ),
+        StructureReviewRole.PageBreak => ControlsText.Format( AutomationText.StructureRolePageBreak, OutputCaption( entry.Mark! ) ),
+        StructureReviewRole.Start => AutomationText.StructureRoleStart,
+        StructureReviewRole.RemovedImage => ControlsText.Format( AutomationText.StructureRoleRemovedImage, Preview.Output.RemovedImage!.Source ),
+        _ => ControlsText.Format( AutomationText.StructureRoleLevel, entry.Level )
     };
 
     /// <summary>What the output places before a marked element: a rule above it, then the page it starts, if any.</summary>
@@ -179,15 +187,12 @@ internal sealed class StructureDetectionDialog : TransformReviewDialog<Structure
     {
         var page = mark.Break switch
         {
-            OutputBreak.Page => UiText.StructureBreakPage,
-            OutputBreak.Recto => UiText.StructureBreakRecto,
-            OutputBreak.Verso => UiText.StructureBreakVerso,
-            _ => UiText.StructureBreakNone
+            OutputBreak.Page => AutomationText.StructureBreakPage,
+            OutputBreak.Recto => AutomationText.StructureBreakRecto,
+            OutputBreak.Verso => AutomationText.StructureBreakVerso,
+            _ => AutomationText.StructureBreakNone
         };
-        return mark.Rule ? UiText.Format( UiText.StructureRuleAbove, page ) : page;
+        return mark.Rule ? ControlsText.Format( AutomationText.StructureRuleAbove, page ) : page;
     }
 
-    /// <summary>A chapter separator as the print setting names its choice.</summary>
-    private static string MarkCaption( ChapterMark mark ) =>
-        PrintSettingText.Choice( PrintSettingRegistry.Find( "chapterMark" )!, StructureReviewOptions.ChapterMarkChoices[ ( int ) mark ] );
-}
+    /// <summary>A chapter separator as the print setting names its choice.</summary>}

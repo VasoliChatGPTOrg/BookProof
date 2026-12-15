@@ -1,9 +1,8 @@
 using System.Collections.ObjectModel;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
-using Vipl.BookProof.Automation.Localization;
 
-namespace Vipl.BookProof.App.Dialogs.Preparation;
+namespace Vipl.BookProof.Automation;
 
 /// <summary>
 /// Reviews one preparation of the Revision whose changes are independent, such as text normalization (#451) or OCR
@@ -11,7 +10,7 @@ namespace Vipl.BookProof.App.Dialogs.Preparation;
 /// the proposed changes on the right. A preview reads copies of the Revision, Cancel keeps nothing, and Apply returns the
 /// accepted changes of a preview made with the options shown, which the owner writes as one undoable step.
 /// </summary>
-internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformReviewDialog<PreparationSelection<TOptions, TFinding>>
+public abstract class PreparationReviewDialog<TOptions, TFinding> : TransformReviewDialog<PreparationSelection<TOptions, TFinding>>
     where TOptions : notnull
 {
     /// <summary>The characters of source shown on each side of a compared change.</summary>
@@ -36,7 +35,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
         Classes.Add( StudioClasses.TransformRulesDialog );
         _notes.ItemsSource = _noteRows;
         ScrollViewer.SetHorizontalScrollBarVisibility( _notes, ScrollBarVisibility.Disabled );
-        Forms.Register( "PreparationNotes", _notes, UiText.PreparationNotes );
+        Forms.Register( "PreparationNotes", _notes, AutomationText.PreparationNotes );
     }
 
     /// <summary>The options as the dialog's fields state them now.</summary>
@@ -55,15 +54,15 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
 
     protected override bool PreviewCurrent => EqualityComparer<TOptions>.Default.Equals( Preview.Options, Options );
 
-    protected override string Summary => UiText.Format( UiText.PreparationSummary, Preview.Changes.Length, Preview.ChangedDocuments, Preview.Notes.Length );
+    protected override string Summary => ControlsText.Format( AutomationText.PreparationSummary, Preview.Changes.Length, Preview.ChangedDocuments, Preview.Notes.Length );
 
-    protected override string PreviewLabel => UiText.PreparationPreview;
+    protected override string PreviewLabel => AutomationText.PreparationPreview;
 
-    protected override string PreviewRequired => UiText.PreparationPreviewRequired;
+    protected override string PreviewRequired => AutomationText.PreparationPreviewRequired;
 
-    protected override string PreviewRunning => UiText.PreparationPreviewRunning;
+    protected override string PreviewRunning => AutomationText.PreparationPreviewRunning;
 
-    protected override string PreviewStale => UiText.PreparationPreviewStale;
+    protected override string PreviewStale => AutomationText.PreparationPreviewStale;
 
     protected override async Task<PreparationSelection<TOptions, TFinding>> PreviewAsync( CancellationToken ct ) =>
         PreparationSelection.All( await _preview( Options, ct ) );
@@ -74,7 +73,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     /// Lays the dialog out once the kind's own fields exist: its options above the places left as written on the left, and
     /// the review on the right.
     /// </summary>
-    protected void Compose( string title, string help, params Control[] fields ) => ComposeOptionsReview( title, help, UiText.PreparationNotes, _notes, fields );
+    protected void Compose( string title, string help, params Control[] fields ) => ComposeOptionsReview( title, help, AutomationText.PreparationNotes, _notes, fields );
 
     /// <summary>Marks the kept preview stale, or current again, once an option changed; its places left as written follow it.</summary>
     protected void OptionsChanged()
@@ -96,15 +95,15 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
         {
             // A note about a whole document, such as one that cannot be read, has no text of its own to quote.
             _noteRows.Add( note.Text.Length == 0
-                ? UiText.Format( UiText.PreparationDocumentNoteRow, note.Path, note.Reason )
-                : UiText.Format( UiText.PreparationNoteRow, note.Path, Visible( note.Text ), note.Reason ) );
+                ? ControlsText.Format( AutomationText.PreparationDocumentNoteRow, note.Path, note.Reason )
+                : ControlsText.Format( AutomationText.PreparationNoteRow, note.Path, Visible( note.Text ), note.Reason ) );
         }
     }
 
     protected override string ChangeCaption( int number )
     {
         var change = Preview.Changes[ number - 1 ];
-        return UiText.Format( Selection!.IsAccepted( number ) ? AutomationText.TransformChangeAccepted : AutomationText.TransformChangeRejected,
+        return ControlsText.Format( Selection!.IsAccepted( number ) ? AutomationText.TransformChangeAccepted : AutomationText.TransformChangeRejected,
             number,
             ChangeKind( change ),
             change.Path,
@@ -118,7 +117,7 @@ internal abstract class PreparationReviewDialog<TOptions, TFinding> : TransformR
     {
         var change = Preview.Changes[ number - 1 ];
         var state = comparison.Accepted ? AutomationText.TransformChangeStateAccepted : AutomationText.TransformChangeStateRejected;
-        return UiText.Format( UiText.PreparationCompareChange, number, ChangeKind( change ), change.Path, state, ChangeDetail( change ) );
+        return ControlsText.Format( AutomationText.PreparationCompareChange, number, ChangeKind( change ), change.Path, state, ChangeDetail( change ) );
     }
 
     protected override object Choice() => Selection!;

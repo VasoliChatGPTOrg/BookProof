@@ -40,13 +40,36 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
         DialogViewWindow.ShowAsync<HtmlMovePreview?>( owner, new MoveElementsDialog( request ) );
 
     public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( Window owner, TextNormalizationRequest request ) =>
-        DialogViewWindow.ShowAsync<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner, new TextNormalizationDialog( request ) );
+        DialogViewWindow.ShowAsync<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?>( owner, new TextNormalizationDialog( request, PrintSetupText.PrintCommandNormalizeText ) );
 
     public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( Window owner, OcrHeuristicsRequest request ) =>
-        DialogViewWindow.ShowAsync<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner, new OcrHeuristicsDialog( request ) );
+        DialogViewWindow.ShowAsync<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?>( owner, new OcrHeuristicsDialog( request,
+            new( PrintSetupText.PrintCommandHeuristics, PrintSetupText.PrintSettingUnwrapFactor, PrintSetupText.PrintSettingSceneReplacement, RuleCaption ) ) );
+
+    private static string RuleCaption( HeuristicRule rule ) => rule switch
+    {
+        HeuristicRule.Unwrap => PrintSetupText.PrintSettingUnwrap,
+        HeuristicRule.Dehyphenate => PrintSetupText.PrintSettingDehyphenate,
+        HeuristicRule.BlankParagraphs => PrintSetupText.PrintSettingBlankParas,
+        HeuristicRule.SceneBreaks => PrintSetupText.PrintSettingSceneBreaks,
+        HeuristicRule.EntityIndent => PrintSetupText.PrintSettingEntityIndent,
+        HeuristicRule.RenumberHeadings => PrintSetupText.PrintSettingRenumberHeadings,
+        HeuristicRule.Italicize => PrintSetupText.PrintSettingItalicize,
+        _ => PrintSetupText.PrintSettingDetectHeadings
+    };
 
     public Task<StructureReviewOptions?> StructureDetectionAsync( Window owner, StructureDetectionRequest request ) =>
-        DialogViewWindow.ShowAsync<StructureReviewOptions?>( owner, new StructureDetectionDialog( request ) );
+        DialogViewWindow.ShowAsync<StructureReviewOptions?>( owner, new StructureDetectionDialog( request,
+            new( PrintSetupText.PrintSettingChapterXpath,
+                PrintSetupText.PrintSettingChapterMark,
+                PrintSetupText.PrintSettingBreakXpath,
+                PrintSetupText.PrintSettingStartXpath,
+                PrintSetupText.PrintSettingRemoveFirstImage,
+                [ PrintSetupText.PrintSettingTocLevel1, PrintSetupText.PrintSettingTocLevel2, PrintSetupText.PrintSettingTocLevel3 ],
+                MarkCaption ) ) );
+
+    private static string MarkCaption( ChapterMark mark ) =>
+        PrintSettingText.Choice( PrintSettingRegistry.Find( "chapterMark" )!, StructureReviewOptions.ChapterMarkChoices[ ( int ) mark ] );
 
     public Task<HistoryDirection?> HistoryAsync( Window owner, HistoryOverview overview ) => new HistoryDialog( overview ).ShowDialog<HistoryDirection?>( owner );
 

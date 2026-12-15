@@ -337,4 +337,166 @@
   <data name="TransformTabMarker" xml:space="preserve">
     <value>⇥</value>
   </data>
+  <data name="HeuristicChangeDetail" xml:space="preserve">
+    <value>{0}. Докази: {1}</value>
+  </data>
+  <data name="HeuristicChangeKind" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HeuristicConfidenceHigh" xml:space="preserve">
+    <value>висока поузданост</value>
+  </data>
+  <data name="HeuristicConfidenceLow" xml:space="preserve">
+    <value>ниска поузданост</value>
+  </data>
+  <data name="HeuristicConfidenceMedium" xml:space="preserve">
+    <value>средња поузданост</value>
+  </data>
+  <data name="HeuristicEvidenceAgainst" xml:space="preserve">
+    <value>− {0}</value>
+  </data>
+  <data name="HeuristicEvidenceFor" xml:space="preserve">
+    <value>+ {0}</value>
+  </data>
+  <data name="HeuristicEvidenceSeparator" xml:space="preserve">
+    <value> </value>
+  </data>
+  <data name="HeuristicFindingSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="HeuristicRuleFound" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="HeuristicsHelp" xml:space="preserve">
+    <value>Предлаже поправке OCR текста у сваком садржајном документу Ревизије. Свако правило је искључено док га не укључите и предлаже измену само тамо где је докази подржавају. Напомене, везе и смислени празни маркери остају. Преглед чита копије Ревизије и њених исправних нацрта. Прегледајте сваки предлог са доказима, па примените прихваћене као један корак који „Опозови“ поништава. Оригинал се никад не мења.</value>
+  </data>
+  <data name="NormalizationAsciiFolding" xml:space="preserve">
+    <value>Запис у ASCII знацима (са губитком)</value>
+  </data>
+  <data name="NormalizationAsciiHelp" xml:space="preserve">
+    <value>Пише слова са дијакритичким знацима ASCII знацима, на пример đ као dj и ß као ss. Свака измена губи податке и носи упозорење; реч која нема ASCII запис, као ћирилична реч, остаје како је написана.</value>
+  </data>
+  <data name="NormalizationChangeWarned" xml:space="preserve">
+    <value>{0} ⚠</value>
+  </data>
+  <data name="NormalizationCyrillicToLatin" xml:space="preserve">
+    <value>Српска ћирилица у латиницу</value>
+  </data>
+  <data name="NormalizationHelp" xml:space="preserve">
+    <value>Нормализује ауторски текст свих садржајних докумената ревизије, никада њихове ознаке, атрибуте, коментаре, ко̂д или адресе. Преглед чита копије ревизије и њених исправних нацрта; прегледајте сваку измену и примените прихваћене као један корак који „Опозови“ поништава. Оригинал се никада не мења.</value>
+  </data>
+  <data name="NormalizationKind" xml:space="preserve">
+    <value>Нормализација</value>
+  </data>
+  <data name="NormalizationLatinToCyrillic" xml:space="preserve">
+    <value>Српска латиница у ћирилицу</value>
+  </data>
+  <data name="NormalizationNoWarning" xml:space="preserve">
+    <value>Измена несумњиво прати документована правила.</value>
+  </data>
+  <data name="NormalizationPlainHelp" xml:space="preserve">
+    <value>Пише све наводнике, три тачке и црте ASCII знацима, за системе који не прихватају ништа друго.</value>
+  </data>
+  <data name="NormalizationPlainPunctuation" xml:space="preserve">
+    <value>Обична интерпункција</value>
+  </data>
+  <data name="NormalizationScriptHelp" xml:space="preserve">
+    <value>Пресловљава целе речи текста чији је језик српски. Текст на другом језику, стране речи, римски бројеви, ко̂д и адресе остају како су написани; двосмислено љ, њ или џ и могући римски број пресловљавају се уз упозорење.</value>
+  </data>
+  <data name="NormalizationSmartHelp" xml:space="preserve">
+    <value>Пише наводнике, апострофе, црте и три тачке онако како их пише језик сваког текста: „…“ на српском, “…” на енглеском. Текст без језика прати језик књиге; знак без пара остаје како је написан.</value>
+  </data>
+  <data name="NormalizationSmartPunctuation" xml:space="preserve">
+    <value>Типографска интерпункција</value>
+  </data>
+  <data name="NormalizationUnspecified" xml:space="preserve">
+    <value>Преслови и текст који не наводи језик</value>
+  </data>
+  <data name="PreparationCompareChange" xml:space="preserve">
+    <value>Измена {0} ({1}) у {2} је {3}. {4}</value>
+  </data>
+  <data name="PreparationDocumentNoteRow" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PreparationNoteRow" xml:space="preserve">
+    <value>{0}: „{1}“ · {2}</value>
+  </data>
+  <data name="PreparationNotes" xml:space="preserve">
+    <value>Остављено како је написано</value>
+  </data>
+  <data name="PreparationPreview" xml:space="preserve">
+    <value>Прегледај</value>
+  </data>
+  <data name="PreparationPreviewRequired" xml:space="preserve">
+    <value>Прегледајте измене да бисте их видели. Ништа се не мења док не примените прихваћене.</value>
+  </data>
+  <data name="PreparationPreviewRunning" xml:space="preserve">
+    <value>Читају се копије ревизије…</value>
+  </data>
+  <data name="PreparationPreviewStale" xml:space="preserve">
+    <value>Опције су се промениле после прегледа. Прегледајте поново да бисте видели измене са овим опцијама.</value>
+  </data>
+  <data name="PreparationSummary" xml:space="preserve">
+    <value>Предложених измена: {0}. Измењених докумената: {1}. Места остављених како су написана: {2}.</value>
+  </data>
+  <data name="StructureApply" xml:space="preserve">
+    <value>Сачувај подешавања</value>
+  </data>
+  <data name="StructureBreakNone" xml:space="preserve">
+    <value>без прелома</value>
+  </data>
+  <data name="StructureBreakPage" xml:space="preserve">
+    <value>прелом стране испред</value>
+  </data>
+  <data name="StructureBreakRecto" xml:space="preserve">
+    <value>почиње на десној страни</value>
+  </data>
+  <data name="StructureBreakVerso" xml:space="preserve">
+    <value>почиње на левој страни</value>
+  </data>
+  <data name="StructureLevelCountSeparator" xml:space="preserve">
+    <value> / </value>
+  </data>
+  <data name="StructureMatchNote" xml:space="preserve">
+    <value>Поклапање {0}: {1} у {2}, ред {3}, колона {4}, елемент &lt;{5}&gt;, сидро #{6}. Извор је приказан како је написан; књига се не мења.</value>
+  </data>
+  <data name="StructureMatchRow" xml:space="preserve">
+    <value>{0}. {1} · {2} {3}:{4} · &lt;{5}&gt; #{6} · {7}</value>
+  </data>
+  <data name="StructurePreviewRequired" xml:space="preserve">
+    <value>Прегледајте подешавања да бисте видели шта проналазе. Преглед ништа не мења.</value>
+  </data>
+  <data name="StructurePreviewStale" xml:space="preserve">
+    <value>Подешавања су се променила после прегледа. Прегледајте поново да бисте видели шта ова подешавања проналазе.</value>
+  </data>
+  <data name="StructureReviewHelp" xml:space="preserve">
+    <value>Прегледа где излаз за штампу налази почетке поглавља, преломе стране, почетак читања, прву слику и ставке садржаја у сваком документу редоследа читања ревизије. Преглед чита копије ревизије и њених исправних нацрта и наводи свако поклапање са документом, редом, колоном и елементом. Ништа се у књизи не мења: „Сачувај подешавања“ уписује ова подешавања у профил штампе као један корак који „Опозови“ у инспектору поништава. Оригинал се никад не мења.</value>
+  </data>
+  <data name="StructureReviewTitle" xml:space="preserve">
+    <value>Препознавање структуре</value>
+  </data>
+  <data name="StructureRoleChapter" xml:space="preserve">
+    <value>Почетак поглавља ({0})</value>
+  </data>
+  <data name="StructureRoleLevel" xml:space="preserve">
+    <value>Ниво садржаја {0}</value>
+  </data>
+  <data name="StructureRolePageBreak" xml:space="preserve">
+    <value>Правило прелома ({0})</value>
+  </data>
+  <data name="StructureRoleRemovedImage" xml:space="preserve">
+    <value>Прва слика, изостављена из штампе: {0}</value>
+  </data>
+  <data name="StructureRoleStart" xml:space="preserve">
+    <value>Овде почиње читање</value>
+  </data>
+  <data name="StructureRuleAbove" xml:space="preserve">
+    <value>линија изнад, {0}</value>
+  </data>
+  <data name="StructureSummary" xml:space="preserve">
+    <value>Почеци поглавља: {0}. Преломи стране: {1}. Ставке садржаја по нивоима: {2}. Непрочитани документи: {3}.</value>
+  </data>
+  <data name="StructureUnreadable" xml:space="preserve">
+    <value>Непрочитани документи</value>
+  </data>
 </root>
