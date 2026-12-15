@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// The line and page breaking settings of a print profile as CSS for the print engine (#449): hyphenation, breaking long

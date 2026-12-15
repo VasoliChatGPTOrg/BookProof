@@ -29,7 +29,7 @@ public sealed partial class DesignDocument : IDisposable
     }
 
     /// <summary>Builds a proof model from immutable resource inputs without changing a live book.</summary>
-    internal static DesignDocument WithResources( string source, string path, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
+    public static DesignDocument WithResources( string source, string path, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
         => new( source, path, resources );
 
     private DesignDocument( string source, string? path, IReadOnlyDictionary<string, ImmutableArray<byte>>? resources )

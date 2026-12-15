@@ -71,10 +71,17 @@ class PrintEngineTests(unittest.TestCase):
 
     # #522, #663 and #667: Print depends on the Core module and the pinned fork. Only its package build declares the
     # NuGet dependencies needed by the fork assemblies it embeds. Neither build references the user interface.
+    # #658 with the owner direction of 2026-12-15 under #644 (a module owns its localization): Print owns the catalog of
+    # its messages, so it also takes the catalog generator, as an analyzer only and never as a library.
     def test_the_print_project_references_only_core_and_the_fork_libraries(self):
         project = ET.parse(PRINT_PROJECT).getroot()
-        modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')]
+        modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')
+                   if item.get('OutputItemType') != 'Analyzer']
         self.assertEqual([('BookProof.Module.Core', '../BookProof.Core/BookProof.Core.csproj')], modules)
+        analyzers = [item for item in project.iter('BookProofModuleReference') if item.get('OutputItemType') == 'Analyzer']
+        self.assertEqual(['BookProof.Module.Generators'], [item.get('Include') for item in analyzers])
+        self.assertEqual(('analyzers', 'all', 'false'), tuple(analyzers[0].get(name) for name in
+                                                              ('IncludeAssets', 'PrivateAssets', 'ReferenceOutputAssembly')))
         references = [item.get('Include') for item in project.iter('ProjectReference') if 'Include' in item.attrib]
         self.assertTrue(references)
         for item in project.iter('ProjectReference'):

@@ -28,10 +28,12 @@ internal sealed partial class CoreSuite
         // #521, #653 and #659: check the exact set, including the optional dialog and provider catalogs.
         // #649 and #677: Formatting owns the text of its commands, so its catalog joins the set, and so does the catalog
         // of the shared UI package (ControlsText), which owns the text of the dialog base.
+        // #658 with the owner direction of 2026-12-15 under #644 (a module owns its localization): the print engine owns the
+        // messages only it raises, so its catalog (PrintText) joins the set.
         string[] expected =
         [
             "ControlsText.sr-Cyrl.resx", "DictionaryUiText.sr-Cyrl.resx", "ErrorText.sr-Cyrl.resx", "FormattingText.sr-Cyrl.resx",
-            "ModuleText.sr-Cyrl.resx", "ReferenceUiText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
+            "ModuleText.sr-Cyrl.resx", "PrintText.sr-Cyrl.resx", "ReferenceUiText.sr-Cyrl.resx", "StarDictText.sr-Cyrl.resx", "UiText.sr-Cyrl.resx", "ZoteroUiText.sr-Cyrl.resx"
         ];
         Check( catalogs.Select( catalog => Path.GetFileName( catalog.CyrillicPath ) ).Order( StringComparer.Ordinal ).SequenceEqual( expected ),
             "The generator did not find exactly the interface, domain and feature catalogs" );

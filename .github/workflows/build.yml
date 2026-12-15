@@ -211,7 +211,7 @@ jobs:
 
   build-bookproof-module-print:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-core]
+    needs: [prepare, build-bookproof-module-core, build-bookproof-module-generators]
     strategy:
       fail-fast: false
       matrix:

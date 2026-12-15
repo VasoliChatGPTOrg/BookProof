@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>A printer's mark on a side of a sheet, from one end to the other in micrometres before the side is turned: a crop mark where the sheet is cut, or a fold mark where it is folded.</summary>
 public readonly record struct PrintSheetMark( bool Fold, long X1, long Y1, long X2, long Y2 );

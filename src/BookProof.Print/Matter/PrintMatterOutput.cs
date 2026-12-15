@@ -1,5 +1,6 @@
 using PeachDrawing.PDF;
 using PeachImage;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -53,7 +54,7 @@ internal static class PrintMatterOutput
     {
         if ( metadata.LanguageNotValid )
         {
-            yield return new( PrintFindingKind.OutputLanguageNotValid, ErrorText.PrintOutputLanguageNotValid );
+            yield return new( PrintFindingKind.OutputLanguageNotValid, PrintText.PrintOutputLanguageNotValid );
         }
 
         if ( metadata.PublicationDateNotValid )
@@ -69,12 +70,12 @@ internal static class PrintMatterOutput
         var pdf = PrintPdfMetadata.Map( metadata, settings.IsPdfA );
         if ( !pdf.NotWrittenUndated.IsEmpty )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( PrintText.PrintMetadataNeedsPublicationDate, string.Join( ", ", pdf.NotWrittenUndated ) ) );
         }
 
         if ( !pdf.NotWrittenInPdfA.IsEmpty )
         {
-            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, string.Join( ", ", pdf.NotWrittenInPdfA ) ) );
+            yield return new( PrintFindingKind.OutputMetadataNotWritten, ErrorText.Format( PrintText.PrintMetadataNotInPdfA, string.Join( ", ", pdf.NotWrittenInPdfA ) ) );
         }
     }
 

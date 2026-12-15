@@ -1,6 +1,6 @@
-using System.Text;
+using Vipl.BookProof.Print.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// Applies the profile's input encoding to the output copy (#690, transferred from #451: "encoding at import with valid
@@ -36,7 +36,7 @@ public static class PrintInputEncoding
             {
                 if ( stated.CodePage != encoding.CodePage )
                 {
-                    refusals.Add( ErrorText.Format( ErrorText.PrintEncodingKeptUnicode, path, chosen ) );
+                    refusals.Add( ErrorText.Format( PrintText.PrintEncodingKeptUnicode, path, chosen ) );
                 }
 
                 continue;
@@ -48,7 +48,7 @@ public static class PrintInputEncoding
             }
             catch ( DecoderFallbackException )
             {
-                refusals.Add( ErrorText.Format( ErrorText.PrintEncodingNotDecodable, path, chosen ) );
+                refusals.Add( ErrorText.Format( PrintText.PrintEncodingNotDecodable, path, chosen ) );
             }
         }
 

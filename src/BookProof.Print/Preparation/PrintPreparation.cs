@@ -1,6 +1,6 @@
-using System.Text;
+using Vipl.BookProof.Print.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// What preparing the output copy did: the copy to print, how many edits it holds, how many heuristic proposals were left
@@ -77,7 +77,7 @@ public static class PrintPreparation
 
         var linkPaths = new[] { book.NavigationPath, book.NcxPath }.OfType<string>().Where( path => !book.ReadingOrder.Contains( path ) );
         var linkSources = Documents( ReadSources( book, linkPaths, unreadable, ct ) );
-        refusals.AddRange( unreadable.Select( path => ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, path ) ) );
+        refusals.AddRange( unreadable.Select( path => ErrorText.Format( PrintText.PrintPreparationDocumentUnreadable, path ) ) );
         var normalized = new Dictionary<string, string>( sources, StringComparer.Ordinal );
         var heuristics = ApplyHeuristics( Input( sources ), sources, options, refusals, ct );
         if ( !heuristics.Applied.Any( proposal => proposal.Action == HeuristicAction.ReplaceEntityIndent ) )
@@ -92,7 +92,7 @@ public static class PrintPreparation
         catch ( Exception refused ) when ( refused is BookOperationRefusedException or InvalidDataException or DecoderFallbackException )
         {
             // The indents cannot be formatted, so they stay typed: the heuristics run again without them on the normalized text.
-            refusals.Add( ErrorText.Format( ErrorText.PrintPreparationIndentsKept, refused.Message ) );
+            refusals.Add( ErrorText.Format( PrintText.PrintPreparationIndentsKept, refused.Message ) );
             var withoutIndents = ApplyHeuristics( Input( normalized ), normalized, options with
             {
                 EntityIndent = false
@@ -196,7 +196,7 @@ public static class PrintPreparation
             return ( [], 0 );
         }
 
-        refusals.AddRange( result.UnreadableDocuments.Select( path => ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, path ) ) );
+        refusals.AddRange( result.UnreadableDocuments.Select( path => ErrorText.Format( PrintText.PrintPreparationDocumentUnreadable, path ) ) );
         var strong = result.Proposals
             .Where( proposal => proposal.Confidence >= AutomaticConfidence )
             .ToArray();

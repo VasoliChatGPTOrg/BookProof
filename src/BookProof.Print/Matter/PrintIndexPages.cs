@@ -2,6 +2,7 @@ using System.Globalization;
 using AngleSharp.Dom;
 using PeachBrackets;
 using PeachBrackets.Text;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Print;
 
@@ -129,7 +130,7 @@ internal static class PrintIndexPages
         var ids = entry.Locators.Select( locator => anchors.Find( locator.Path, locator.Id ) ).ToArray();
         if ( ids.Any( id => id is null ) )
         {
-            findings.Add( new( PrintFindingKind.IndexEntryUnresolved, ErrorText.Format( ErrorText.PrintIndexLocatorLeadsNowhere, entry.Term ) ) );
+            findings.Add( new( PrintFindingKind.IndexEntryUnresolved, ErrorText.Format( PrintText.PrintIndexLocatorLeadsNowhere, entry.Term ) ) );
         }
 
         return new PrintIndexTarget( entry.Term, entry.Letter, [ .. ids.OfType<string>() ] );

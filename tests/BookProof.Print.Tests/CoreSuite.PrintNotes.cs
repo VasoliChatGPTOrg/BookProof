@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -161,7 +162,7 @@ internal sealed partial class CoreSuite
                        && PrintFlowText( foot.Layout ).EndsWith( "Druga Kraj.", StringComparison.Ordinal ) && foot.Layout.PageCount >= 2,
                     "A long footnote at the foot of the page broke the text of its chapter: " + PrintFlowText( foot.Layout ) );
                 Check( foot.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.FootnoteNotPrinted ).ToArray() is [ { DocumentPath: "OEBPS/prva.xhtml" } missing ]
-                       && missing.Message == ErrorText.Format( ErrorText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
+                       && missing.Message == ErrorText.Format( PrintText.PrintFootnoteNotPrinted, string.Concat( expected )[ .. 60 ] + "…", "OEBPS/prva.xhtml" ),
                     "The footnote the foot of the page cannot hold was not reported: " + string.Join( "; ", foot.Layout.Findings.Select( finding => finding.Message ) ) );
                 return;
 
@@ -242,7 +243,7 @@ internal sealed partial class CoreSuite
                 string[] displaced = [ "firstcall", PrintFootnotes.LettersAndDigits( "\U00010428 \U00020000, 1" ) ];
                 var finding = PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, ( 0, 1 ) );
                 Check( finding is { Kind: PrintFindingKind.FootnoteOnDifferentPage, PageIndex: 1, DocumentPath: path }
-                       && finding.Message == ErrorText.Format( ErrorText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
+                       && finding.Message == ErrorText.Format( PrintText.PrintFootnoteOnDifferentPage, excerpt, path, 2, 1 ),
                     "The warning did not identify the note's physical PDF page, the call page and the source document" );
                 Check( PrintFootnotes.Finding( note, string.Concat( displaced ), displaced, null ) is null,
                     "A note whose first call could not be located was reported as displaced" );
@@ -325,8 +326,8 @@ internal sealed partial class CoreSuite
                     var layout = ( await Print( book, ( "footnotePlacement", placement ), ( "footnoteNumbering", "per-chapter" ) ) ).Layout;
                     var notes = layout.Findings.Where( finding => finding.Kind is PrintFindingKind.NoteReferenceUnresolved or PrintFindingKind.NoteTargetDuplicated ).ToArray();
                     Check( notes is [ { Kind: PrintFindingKind.NoteReferenceUnresolved, DocumentPath: "OEBPS/druga.xhtml" } unresolved, { Kind: PrintFindingKind.NoteTargetDuplicated } duplicated ]
-                           && unresolved.Message == ErrorText.Format( ErrorText.PrintNoteReferenceUnresolved, "[4]", "OEBPS/druga.xhtml" )
-                           && duplicated.Message == ErrorText.Format( ErrorText.PrintNoteTargetDuplicated, "*", "OEBPS/druga.xhtml", 2 ),
+                           && unresolved.Message == ErrorText.Format( PrintText.PrintNoteReferenceUnresolved, "[4]", "OEBPS/druga.xhtml" )
+                           && duplicated.Message == ErrorText.Format( PrintText.PrintNoteTargetDuplicated, "*", "OEBPS/druga.xhtml", 2 ),
                         $"Placed {placement}, the note problems were not reported once each: " + string.Join( "; ", notes.Select( finding => finding.Message ) ) );
                     Check( PrintPageTexts( layout )[ 2 ] == "Napomene Krajnja napomena.", $"Placed {placement}, the endnote did not stay where the book has it" );
                 }

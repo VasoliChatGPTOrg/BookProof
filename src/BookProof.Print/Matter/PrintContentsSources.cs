@@ -3,7 +3,7 @@ using System.Xml;
 using System.Xml.Linq;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// The sources of the contents of a print output that the book states itself, read from an immutable snapshot without

@@ -1,6 +1,7 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -197,7 +198,7 @@ internal sealed partial class CoreSuite
 
                 var uncertain = ( await BookPrintService.RenderAsync( BookSnapshot.Capture( await PrintStyleBook( "p { margin: var(--gap) 0 }", "", "" ) ), PrintStyleProfile( ( "expandCss", true ) ) ) ).Layout;
                 Check( uncertain.Findings is [ { Kind: PrintFindingKind.ShorthandNotExpanded, DocumentPath: PrintStyleSheet } finding ]
-                       && finding.Message == ErrorText.Format( ErrorText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
+                       && finding.Message == ErrorText.Format( PrintText.PrintShorthandsNotExpanded, 1, PrintStyleSheet ),
                     "A shorthand that could not be expanded was not reported once with its stylesheet: " + string.Join( " | ", uncertain.Findings.Select( item => item.Kind + ": " + item.Message ) ) );
             } );
 

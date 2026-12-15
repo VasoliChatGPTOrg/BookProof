@@ -1,5 +1,6 @@
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -95,9 +96,9 @@ internal sealed partial class CoreSuite
                 var kept = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( unicode ), central );
                 var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating( ( PrintInputEncoding.SettingKey, "utf-8" ) ) );
                 var declared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared ), PrintProfileStating() );
-                Check( kept.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingKeptUnicode, "OEBPS/glava.xhtml", "windows-1250" ) ] )
+                Check( kept.Refusals.SequenceEqual( [ ErrorText.Format( PrintText.PrintEncodingKeptUnicode, "OEBPS/glava.xhtml", "windows-1250" ) ] )
                     && kept.Book.TryGetResource( "OEBPS/glava.xhtml", out var unchanged ) && unchanged.SequenceEqual( unicode.Resources[ "OEBPS/glava.xhtml" ] )
-                    && refused.Refusals.SequenceEqual( [ ErrorText.Format( ErrorText.PrintEncodingNotDecodable, "OEBPS/glava.xhtml", "utf-8" ) ] )
+                    && refused.Refusals.SequenceEqual( [ ErrorText.Format( PrintText.PrintEncodingNotDecodable, "OEBPS/glava.xhtml", "utf-8" ) ] )
                     && declared is { Applied: 0 } && declared.Book.TryGetResource( "OEBPS/glava.xhtml", out var asDeclared ) && asDeclared.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
                     "A Unicode document was reinterpreted, undecodable bytes were not refused, or the default changed the copy: " + string.Join( " ", kept.Refusals.Concat( refused.Refusals ) ) );
                 return;
@@ -137,7 +138,7 @@ internal sealed partial class CoreSuite
 
                 var output = await PrintOnA6( book, PrintProfileStating( ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ), ( "sceneReplacement", "⁂" ) ) );
                 Check( output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.PreparationLeftForReview
-                        && finding.Message == ErrorText.Format( ErrorText.PrintPreparationLeftForReview, prepared.LeftForReview ) )
+                        && finding.Message == ErrorText.Format( PrintText.PrintPreparationLeftForReview, prepared.LeftForReview ) )
                     && string.Join( " ", PdfPageTexts( output ) ).Contains( "Noć je bila tamna", StringComparison.Ordinal ) && PrintLeftBook( book, before ),
                     "The print did not use the prepared copy, did not report what it left for review, or changed the book" );
             } );
@@ -190,13 +191,13 @@ internal sealed partial class CoreSuite
                         new( PrintRuleKind.Text, true, "Before", "After" )
                 ] );
                 var output = await PrintOnA6( book, profile );
-                var firstName = ErrorText.Format( ErrorText.PrintPreparationRuleName, 1 );
+                var firstName = ErrorText.Format( PrintText.PrintPreparationRuleName, 1 );
                 string[] expected =
                 [
-                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, firstName ) ),
-                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 2, ErrorText.PrintPreparationCssRuleNeedsInlineStyles ),
-                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 3, ErrorText.PrintPreparationRegexNeedsTextRule ),
-                    ErrorText.Format( ErrorText.PrintPreparationRuleNotApplied, 4, ErrorText.PrintPreparationRegexNeedsTextRule )
+                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 1, ErrorText.Format( ErrorText.HtmlRuleOperationNotValid, firstName ) ),
+                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 2, PrintText.PrintPreparationCssRuleNeedsInlineStyles ),
+                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 3, PrintText.PrintPreparationRegexNeedsTextRule ),
+                    ErrorText.Format( PrintText.PrintPreparationRuleNotApplied, 4, PrintText.PrintPreparationRegexNeedsTextRule )
                 ];
                 var refusals = output.Layout.Findings.Where( finding => finding.Kind == PrintFindingKind.PreparationNotApplied );
                 Check( refusals.Select( finding => finding.Message ).SequenceEqual( expected ), "The unsafe or incompatible rule was silently skipped" );
@@ -259,7 +260,7 @@ internal sealed partial class CoreSuite
                 var profile = PrintProfileStating( ( "heuristics", true ), ( "unwrap", true ), ( "sceneBreaks", true ),
                     ( "sceneReplacement", "⁂" ), ( "tocPlacement", "beginning" ) );
                 var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book ), profile );
-                var warning = ErrorText.Format( ErrorText.PrintPreparationDocumentUnreadable, navigation );
+                var warning = ErrorText.Format( PrintText.PrintPreparationDocumentUnreadable, navigation );
                 Check( prepared.Refusals.Contains( warning ) && prepared.Book.TryGetResource( book.Documents[ 0 ].Path, out var bytes ) &&
                        Book.Decode( bytes ).Contains( anchored, StringComparison.Ordinal ) && Book.Decode( bytes ).Contains( "<p>⁂</p>", StringComparison.Ordinal ),
                     "Unreadable navigation stopped independent preparation or let a heuristic join an anchored paragraph" );

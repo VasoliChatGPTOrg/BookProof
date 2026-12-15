@@ -1,6 +1,7 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -125,7 +126,7 @@ internal sealed partial class CoreSuite
                 foreach ( var ( stated, level ) in formats )
                 {
                     var output = await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) );
-                    string[] findings = level == PdfAConformance.None ? [] : [ ErrorText.Format( ErrorText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex" ) ];
+                    string[] findings = level == PdfAConformance.None ? [] : [ ErrorText.Format( PrintText.PrintMetadataNotInPdfA, "metaSeries, metaSeriesIndex" ) ];
                     Check( Opened( output ).GetConformance().PdfA == level && output.Layout.Findings.Select( finding => finding.Message ).SequenceEqual( findings ) && Links( output ) == Links( compressed )
                            && output.Pdf.SequenceEqual( ( await PrintOnA6( book, PrintProfileStating( ( "pdfFormat", stated ) ) ) ).Pdf ),
                         $"The format {stated} was not written as {level}, or not the same twice: {Opened( output ).GetConformance().PdfA}" );

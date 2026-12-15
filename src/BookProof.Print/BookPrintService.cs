@@ -1,6 +1,7 @@
 using System.Globalization;
 using PeachBrackets;
 using PeachDrawing.PDF;
+using Vipl.BookProof.Print.Localization;
 using Vipl.BookProof.Print.Pdf;
 
 namespace Vipl.BookProof.Print;
@@ -42,7 +43,7 @@ public static class BookPrintService
         var prepared = await PrintPreparation.PrepareAsync( book, profile, cancellationToken );
         if ( prepared.LeftForReview > 0 )
         {
-            findings.Add( new( PrintFindingKind.PreparationLeftForReview, ErrorText.Format( ErrorText.PrintPreparationLeftForReview, prepared.LeftForReview ) ) );
+            findings.Add( new( PrintFindingKind.PreparationLeftForReview, ErrorText.Format( PrintText.PrintPreparationLeftForReview, prepared.LeftForReview ) ) );
         }
 
         findings.AddRange( prepared.Refusals.Select( reason => new PrintFinding( PrintFindingKind.PreparationNotApplied, reason ) ) );
@@ -94,7 +95,7 @@ public static class BookPrintService
         var columns = PrintColumnStyle.Read( profile, author, PrintFlow.BookDocuments );
         if ( paragraphs.SpacingModesConflict )
         {
-            findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, ErrorText.PrintParagraphSpacingModesConflict ) );
+            findings.Add( new( PrintFindingKind.ParagraphSpacingModesConflict, PrintText.PrintParagraphSpacingModesConflict ) );
         }
 
         // The text is laid out and hyphenated in the book's own language; a language override names the output and its generated title page only.
@@ -104,12 +105,12 @@ public static class BookPrintService
             var ( untaggedDocument, withoutBreakpoints ) = PrintHyphenationLanguages.Inspect( flow.Xhtml, cancellationToken );
             if ( untaggedDocument is not null )
             {
-                findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, ErrorText.PrintHyphenationNeedsTheBookLanguage, untaggedDocument ) );
+                findings.Add( new( PrintFindingKind.HyphenationLanguageUnknown, PrintText.PrintHyphenationNeedsTheBookLanguage, untaggedDocument ) );
             }
 
             findings.AddRange( withoutBreakpoints
                 .Select( missing => new PrintFinding( PrintFindingKind.HyphenationPatternsMissing,
-                    ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
+                    ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, missing.Language ), missing.DocumentPath ) ) );
         }
 
         var pdfSettings = PrintPdfSettings.Read( profile );
@@ -166,10 +167,10 @@ public static class BookPrintService
         } ).ToImmutableArray();
         var pdf = await WritePdfAsync( document, context, new( output, pdfSettings, contents.PdfOutline ? listed : [], layer, running.NumbersDifferFromPages ), cancellationToken );
         findings.AddRange( PrintFootnotes.PlacementFindings( flow.Footnotes, document, pdf ) );
-        findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( ErrorText.PrintPdfSettingNotApplied, key ) ) ) );
+        findings.AddRange( pdfSettings.NotApplied.Select( key => new PrintFinding( PrintFindingKind.PdfSettingNotApplied, ErrorText.Format( PrintText.PrintPdfSettingNotApplied, key ) ) ) );
         if ( pdfSettings.Format == PrintPdfFormat.PdfUa1 && !ClaimsAccessibility( output, pdfSettings ) )
         {
-            findings.Add( new( PrintFindingKind.PdfAccessibilityNotClaimed, ErrorText.PrintAccessibilityNeedsLanguage ) );
+            findings.Add( new( PrintFindingKind.PdfAccessibilityNotClaimed, PrintText.PrintAccessibilityNeedsLanguage ) );
         }
 
         findings.AddRange( EngineFindings( document, context, pages ) );
@@ -219,11 +220,11 @@ public static class BookPrintService
         {
             if ( rights is not { } stated )
             {
-                yield return new( PrintFindingKind.FontEmbeddingRightsUnknown, ErrorText.Format( ErrorText.PrintBookFontRightsUnknown, path ) );
+                yield return new( PrintFindingKind.FontEmbeddingRightsUnknown, ErrorText.Format( PrintText.PrintBookFontRightsUnknown, path ) );
             }
             else if ( !stated.PermitsPdfSubsetEmbedding )
             {
-                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( ErrorText.PrintBookFontNotEmbedded, PrintFontCatalog.RightsMessage( path, stated ) ) );
+                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( PrintText.PrintBookFontNotEmbedded, PrintFontCatalog.RightsMessage( path, stated ) ) );
             }
         }
 
@@ -231,7 +232,7 @@ public static class BookPrintService
         {
             if ( font.Rights is { PermitsPdfSubsetEmbedding: false } rights )
             {
-                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( ErrorText.PrintInstalledFontAgainstLicense, PrintFontCatalog.RightsMessage( font.Face, rights ) ) );
+                yield return new( PrintFindingKind.FontLicenseForbidsEmbedding, ErrorText.Format( PrintText.PrintInstalledFontAgainstLicense, PrintFontCatalog.RightsMessage( font.Face, rights ) ) );
             }
         }
     }
@@ -298,12 +299,12 @@ public static class BookPrintService
 
         if ( !labels.Contents.SequenceEqual( printed.Contents ) )
         {
-            findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, ErrorText.PrintContentsPageLabelsUnsettled ) );
+            findings.Add( new( PrintFindingKind.ContentsPageLabelsUnsettled, PrintText.PrintContentsPageLabelsUnsettled ) );
         }
 
         if ( !labels.Index.SequenceEqual( printed.Index ) )
         {
-            findings.Add( new( PrintFindingKind.IndexPageLabelsUnsettled, ErrorText.PrintIndexPageLabelsUnsettled ) );
+            findings.Add( new( PrintFindingKind.IndexPageLabelsUnsettled, PrintText.PrintIndexPageLabelsUnsettled ) );
         }
 
         return laidOut;
@@ -343,12 +344,12 @@ public static class BookPrintService
 
         if ( fonts.SizeScaleNotValid )
         {
-            yield return new( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( ErrorText.PrintFontSizeScaleNotValid, PrintFontScale.Keywords.Length ) );
+            yield return new( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( PrintText.PrintFontSizeScaleNotValid, PrintFontScale.Keywords.Length ) );
         }
 
         if ( fonts.EmbeddingNotAdjustable )
         {
-            yield return new( PrintFindingKind.FontEmbeddingNotAdjustable, ErrorText.PrintFontEmbeddingNotAdjustable );
+            yield return new( PrintFindingKind.FontEmbeddingNotAdjustable, PrintText.PrintFontEmbeddingNotAdjustable );
         }
     }
 
@@ -468,21 +469,21 @@ public static class BookPrintService
             var character = char.ConvertFromUtf32( codePoint );
             var where = pages.SelectMany( page => page.TextRuns.Select( run => ( page.Index, run ) ) ).FirstOrDefault( line => line.run.Text.Contains( character, StringComparison.Ordinal ) );
             yield return new( PrintFindingKind.MissingGlyph,
-                ErrorText.Format( ErrorText.NoFontHasAGlyphForACharacter, character, codePoint.ToString( "X4", CultureInfo.InvariantCulture ) ),
+                ErrorText.Format( PrintText.NoFontHasAGlyphForACharacter, character, codePoint.ToString( "X4", CultureInfo.InvariantCulture ) ),
                 where.run?.Source?.Path,
                 where.run is null ? null : where.Index );
         }
         foreach ( var address in context.UnavailableResources )
         {
-            yield return new( PrintFindingKind.UnavailableResource, ErrorText.Format( ErrorText.ThePrintLayoutCannotLoadAResource, address ) );
+            yield return new( PrintFindingKind.UnavailableResource, ErrorText.Format( PrintText.ThePrintLayoutCannotLoadAResource, address ) );
         }
         foreach ( var failure in document.ImageLoadFailures )
         {
-            yield return new( PrintFindingKind.ImageNotDrawn, ErrorText.Format( ErrorText.ThePrintLayoutCannotDrawAnImage, BookRenderContext.Describe( failure.Url ) ) );
+            yield return new( PrintFindingKind.ImageNotDrawn, ErrorText.Format( PrintText.ThePrintLayoutCannotDrawAnImage, BookRenderContext.Describe( failure.Url ) ) );
         }
         foreach ( var clipped in document.ClippedText )
         {
-            yield return new( PrintFindingKind.ClippedText, ErrorText.Format( ErrorText.ThePrintLayoutClipsText, clipped.Text ) );
+            yield return new( PrintFindingKind.ClippedText, ErrorText.Format( PrintText.ThePrintLayoutClipsText, clipped.Text ) );
         }
     }
 }

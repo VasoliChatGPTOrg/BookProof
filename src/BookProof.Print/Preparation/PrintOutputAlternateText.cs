@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// Gives images without alternate text in the output copy the description their own file states (#690, transferred from

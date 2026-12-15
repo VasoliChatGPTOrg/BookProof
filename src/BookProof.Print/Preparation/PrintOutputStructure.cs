@@ -1,6 +1,4 @@
-using System.Text;
-
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// Applies the structure detection of a print profile to the output copy (#690, transferred from #453): each detected chapter

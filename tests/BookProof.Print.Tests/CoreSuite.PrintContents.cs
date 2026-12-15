@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -58,7 +59,7 @@ internal sealed partial class CoreSuite
                     + ListedEntries( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) );
 
                 var unusable = Read( book, ( "tocFilter", "(Uvod" ) );
-                Check( unusable.Entries.Length == 5 && unusable.Problems.SequenceEqual( [ ErrorText.Format( ErrorText.PrintContentsFilterNotValid, "(Uvod" ) ] ), "An unusable filter was not reported, or left entries out" );
+                Check( unusable.Entries.Length == 5 && unusable.Problems.SequenceEqual( [ ErrorText.Format( PrintText.PrintContentsFilterNotValid, "(Uvod" ) ] ), "An unusable filter was not reported, or left entries out" );
 
                 var refused = Read( book, ( "tocMode", "force-xpath-rules" ), ( "tocLevel1", "//h1[" ), ( "tocLevel2", "//h2" ), ( "tocLevel3", "" ) );
                 Check( ListedEntries( refused ) == "1 Prvi deo > prva.xhtml#deo" && refused.Problems.Length == 1, "A refused level expression was not reported, or stopped the other levels: " + ListedEntries( refused ) );
@@ -130,8 +131,8 @@ internal sealed partial class CoreSuite
                     && !Outline( output ).Contains( "Izgubljena", StringComparison.Ordinal ) && Outline( output ).Split( " | " ).Length == 40,
                     "Entries that lead nowhere were not listed without a page and left out of the outline: " + printed );
                 Check( layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [
-                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Izgubljena" ) ),
-                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( ErrorText.PrintContentsEntryLeadsNowhere, "Bez dokumenta" ) ) ] ),
+                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, "Izgubljena" ) ),
+                    ( PrintFindingKind.ContentsEntryLeadsNowhere, ErrorText.Format( PrintText.PrintContentsEntryLeadsNowhere, "Bez dokumenta" ) ) ] ),
                     "The entries that lead nowhere were not the findings of the layout: " + string.Join( "; ", layout.Findings.Select( finding => finding.Message ) ) );
             } );
 

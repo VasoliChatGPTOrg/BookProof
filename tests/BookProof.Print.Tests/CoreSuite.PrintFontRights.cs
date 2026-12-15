@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -147,7 +148,7 @@ internal sealed partial class CoreSuite
                         continue;
                     }
 
-                    var expected = ErrorText.Format( ErrorText.PrintBookFontNotEmbedded, ErrorText.Format( reason, PrintTestFontPath, $"0x{fsType:X4}" ) );
+                    var expected = ErrorText.Format( PrintText.PrintBookFontNotEmbedded, ErrorText.Format( reason, PrintTestFontPath, $"0x{fsType:X4}" ) );
                     Check( !UsesTestFont( output ) && licensed.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.FontLicenseForbidsEmbedding, expected ) ] )
                            && text.Contains( "Друго поглавље", StringComparison.Ordinal ) && !output.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.UnavailableResource ),
                         $"A font whose license forbids the PDF's embedding (fsType 0x{fsType:X4}) was embedded or not reported: " + Faces( output ) + " / "
@@ -156,7 +157,7 @@ internal sealed partial class CoreSuite
 
                 var unknown = await PrintOnA6( await PrintFontBook( css, PrintMixedScripts, WithoutOs2( sourceSans ) ), PrintProfileStating() );
                 Check( unknown.Layout.Findings.Any( finding => finding.Kind == PrintFindingKind.FontEmbeddingRightsUnknown
-                                                               && finding.Message == ErrorText.Format( ErrorText.PrintBookFontRightsUnknown, PrintTestFontPath ) ),
+                                                               && finding.Message == ErrorText.Format( PrintText.PrintBookFontRightsUnknown, PrintTestFontPath ) ),
                     "A book font without readable rights was not reported: " + string.Join( " | ", unknown.Layout.Findings.Select( finding => finding.Message ) ) );
             } );
 

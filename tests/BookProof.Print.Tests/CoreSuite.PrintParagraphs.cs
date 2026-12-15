@@ -1,6 +1,6 @@
 using System.Globalization;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -151,7 +151,7 @@ internal sealed partial class CoreSuite
 
                 var both = await Print( styled, Stating( exact, ( "blankLine", true ), ( "noParaSpace", true ) ) );
                 var neither = await Print( styled, Stating( exact ) );
-                Check( both.Layout.Findings is [ { Kind: PrintFindingKind.ParagraphSpacingModesConflict } conflict ] && conflict.Message == ErrorText.PrintParagraphSpacingModesConflict
+                Check( both.Layout.Findings is [ { Kind: PrintFindingKind.ParagraphSpacingModesConflict } conflict ] && conflict.Message == PrintText.PrintParagraphSpacingModesConflict
                     && PrintPagesText( both.Layout ) == PrintPagesText( neither.Layout ) && neither.Layout.Findings.IsEmpty,
                     "Both spacing modes together were not a finding that leaves the paragraphs as stated" );
 

@@ -46,7 +46,7 @@ public interface ITransformFinding
 }
 
 /// <summary>A dry run of transform rules of any kind whose accepted changes the session that made it can write.</summary>
-internal interface ITransformPreview
+public interface ITransformPreview
 {
     /// <summary>The session whose revision the preview read, or null for a preview of loose sources.</summary>
     EditingSession? Owner { get; }

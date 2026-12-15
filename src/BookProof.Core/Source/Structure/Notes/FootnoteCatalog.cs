@@ -10,7 +10,7 @@ public sealed class FootnoteCatalog
     internal ImmutableArray<string> ReadingOrder { get; }
 
     /// <summary>The spine documents whose sources were captured, in spine order.</summary>
-    internal ImmutableArray<string> Spine { get; }
+    public ImmutableArray<string> Spine { get; }
 
     private FootnoteCatalog( Book book, ImmutableDictionary<string, string> sources )
     {
@@ -41,7 +41,7 @@ public sealed class FootnoteCatalog
     public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst ), session.CaptureRevisionSources() );
 
     /// <summary>The printed documents of an immutable snapshot, read on any thread without touching the book (#595).</summary>
-    internal static FootnoteCatalog Capture( BookSnapshot book ) => new( book );
+    public static FootnoteCatalog Capture( BookSnapshot book ) => new( book );
 
-    internal static FootnoteCatalog Capture( Book book ) => new( book, book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal ) );
+    public static FootnoteCatalog Capture( Book book ) => new( book, book.AllDocuments.ToImmutableDictionary( document => document.Path, document => document.Serialize(), StringComparer.Ordinal ) );
 }

@@ -1,6 +1,7 @@
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -97,12 +98,12 @@ internal sealed partial class CoreSuite
 
                 var crowded = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 30m ) ) );
                 Check( crowded.Layout.Pages.All( page => page.Running is { Header: "", Footer.Length: > 0 } ) && !RunningPdfPages( crowded )[ 0 ].Contains( title, StringComparison.Ordinal )
-                    && crowded.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.RunningTextDoesNotFit, ErrorText.PrintRunningTextDoesNotFit ) ] ),
+                    && crowded.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.RunningTextDoesNotFit, PrintText.PrintRunningTextDoesNotFit ) ] ),
                     "A header without room in the margin was printed, or not reported" );
 
                 var wide = await PrintOnA6( book, PrintProfileStating( ( "header", "custom" ), ( "headerText", string.Concat( Enumerable.Repeat( "Предугачко zaglavlje ", 8 ) ) + "{glava}" ), ( "pageMap", "kraj" ) ) );
                 Check( wide.Layout.Findings.Select( finding => finding.Kind ).SequenceEqual( [ PrintFindingKind.RunningTokenUnknown, PrintFindingKind.PageMapNotValid, PrintFindingKind.RunningTextDoesNotFit ] )
-                       && wide.Layout.Findings[ 0 ].Message == ErrorText.Format( ErrorText.PrintRunningTokenUnknown, "{glava}" )
+                       && wide.Layout.Findings[ 0 ].Message == ErrorText.Format( PrintText.PrintRunningTokenUnknown, "{glava}" )
                        && wide.Layout.Findings[ 1 ].Message == ErrorText.Format( ErrorText.PrintPageMapStatementNotUnderstood, 1, "kraj" )
                        && PrintPagesText( wide.Layout ) == PrintPagesText( near.Layout ),
                     "A header wider than the text area, an unknown token and an unreadable page-map statement were not reported: "

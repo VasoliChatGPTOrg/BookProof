@@ -58,7 +58,7 @@ public static class CssInspection
     /// A lookup of the stylesheet declaration that wins for one property of one element of the document, leaving the
     /// element's own style attribute and inherited values out; the stylesheets are read once for the whole lookup.
     /// </summary>
-    internal static Func<IElement, string, CssDeclaration?> StylesheetCascade( DesignDocument model, string documentPath )
+    public static Func<IElement, string, CssDeclaration?> StylesheetCascade( DesignDocument model, string documentPath )
     {
         var rules = Rules( model, documentPath );
         return ( element, property ) => Winners( Candidates( rules, element, documentPath, model )

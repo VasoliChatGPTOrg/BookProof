@@ -17,7 +17,7 @@ namespace Vipl.BookProof.Core;
 /// paragraph that already declares an inline <c>text-indent</c> is left alone, because the spaces then add to an indent the
 /// author stated.
 /// </remarks>
-internal static class EntityIndentHeuristic
+public static class EntityIndentHeuristic
 {
     /// <summary>Two non-breaking spaces; one alone usually glues words or follows a dash instead of indenting.</summary>
     private const double MinimumIndent = 0.5;
@@ -149,7 +149,7 @@ internal static class EntityIndentHeuristic
     /// <param name="accepted">Every accepted proposal of the run, in any order; only entity indents are formatted.</param>
     /// <param name="profile">The validation profile that governs the formatting.</param>
     /// <param name="ct">Cancels formatting of the accepted edits.</param>
-    internal static async Task FormatAsync( Book book, IReadOnlyCollection<HeuristicProposal> accepted, ValidationProfile profile, CancellationToken ct )
+    public static async Task FormatAsync( Book book, IReadOnlyCollection<HeuristicProposal> accepted, ValidationProfile profile, CancellationToken ct )
     {
         foreach ( var document in accepted.GroupBy( proposal => proposal.Path, StringComparer.Ordinal ) )
         {

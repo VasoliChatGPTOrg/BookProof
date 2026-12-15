@@ -2965,6 +2965,40 @@ suites use (`Html`, `HtmlChapter`, `RangeOf`, `SourceRejected`,
 (#667) now also consumes the References package, because its bibliography
 check generates the bibliography before printing it.
 
+### Print engine code move (#658)
+
+The single-view heads (browser, Android, iOS) compile the application's
+sources without `BookProof.Print`, because the engine needs the PeachPDF
+fork. The print settings, profile and preview model in `Core/Print` is read
+by the print panels the application compiles for every head, so it cannot
+move into the engine package as it is.
+
+This step moves the 16 files (about 1.6k lines) that only the engine and
+its tests read:
+
+- `Matter`: printed contents and their sources, the printed index and its
+  collation, note settings and PDF metadata.
+- `Sheets`: finishing and sheet marks.
+- `Styles`: break and column styles.
+- `Preparation`: the output-copy preparation (`PrintPreparation`,
+  `PrintProfileTransforms`, `PrintInputEncoding`, `PrintOutputStructure`,
+  `PrintOutputAlternateText`, `PrintOutputFakeMargins`), which only
+  `BookPrintService` calls.
+
+The engine owns the catalog `PrintText` with the 49 messages only it
+raises. The check that compares the registry's marks with the engine
+mappings moved from `Core.Tests` to `Print.Tests`, because it needs both
+packages.
+
+**Open decision (question 6 of section 11).** About 5.6k lines of
+`Core/Print` remain: profiles, the settings registry and resolver, paper
+and device catalogs, author style, style policy, running matter, the page
+map, imposition plans, the preview plan and PDF inspection. Their home
+depends on the platform decision. If the Print workspace stays on the
+single-view heads, they need a platform-neutral print package beside the
+engine package. If Print is omitted there, they move into `BookProof.Print`
+with the print panels.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

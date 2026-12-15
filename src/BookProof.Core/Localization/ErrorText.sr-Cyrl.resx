@@ -1923,33 +1923,6 @@
   <data name="ThePaperSizeIsOutsideTheLimits" xml:space="preserve">
     <value>Сопствени формат папира мора имати ивице од {0} mm до {1} mm.</value>
   </data>
-  <data name="ThePrintMarginPresetIsUnknown" xml:space="preserve">
-    <value>Предложак маргина „{0}” није познат; странице користе маргине „{1}”.</value>
-  </data>
-  <data name="ThePrintLayoutMissesADocument" xml:space="preserve">
-    <value>Редослед читања наводи {0}, који не постоји у књизи; не штампа се.</value>
-  </data>
-  <data name="ThePrintLayoutCannotReadADocument" xml:space="preserve">
-    <value>{0} не може да се декодира кодним распоредом који наводи; не штампа се.</value>
-  </data>
-  <data name="ThePrintLayoutDoesNotCarryRootAttributes" xml:space="preserve">
-    <value>Прелом за штампу не примењује атрибуте {1} коренског елемента или елемента body у {0}.</value>
-  </data>
-  <data name="ThePrintLayoutAppliesEveryStylesheetToTheWholeBook" xml:space="preserve">
-    <value>{0} не повезује исте стилове као први документ; у прелому за штампу сваки стил важи за целу књигу.</value>
-  </data>
-  <data name="ThePrintLayoutCannotLoadAResource" xml:space="preserve">
-    <value>Прелом за штампу не може да учита {0}; оно што упућује на њега штампа се без њега.</value>
-  </data>
-  <data name="ThePrintLayoutCannotDrawAnImage" xml:space="preserve">
-    <value>Прелом за штампу не може да исцрта слику {0}.</value>
-  </data>
-  <data name="ThePrintLayoutClipsText" xml:space="preserve">
-    <value>Текст „{0}” одсеца оквир у којем се налази.</value>
-  </data>
-  <data name="NoFontHasAGlyphForACharacter" xml:space="preserve">
-    <value>Ниједан фонт нема глиф за „{0}” (У+{1}); на страници се уместо њега види празан правоугаоник.</value>
-  </data>
   <data name="CssRuleNeedsSelector" xml:space="preserve">
     <value>Правило „{0}” нема селектор.</value>
   </data>
@@ -2001,26 +1974,8 @@
   <data name="PrintStylePropertyNameNotValid" xml:space="preserve">
     <value>„{0}“ у списку CSS својстава за уклањање није име својства; занемарује се.</value>
   </data>
-  <data name="PrintShorthandsNotExpanded" xml:space="preserve">
-    <value>Скраћених декларација задржаних како су написане у {1}: {0}, јер се њихова вредност не може поуздано разложити.</value>
-  </data>
-  <data name="PrintParagraphSpacingModesConflict" xml:space="preserve">
-    <value>Профил укључује и „без размака између пасуса“ и „празан ред између пасуса“. Они се међусобно искључују, па се не примењује ниједан.</value>
-  </data>
-  <data name="PrintHyphenationNeedsTheBookLanguage" xml:space="preserve">
-    <value>Хифенација је укључена, али део текста нема наведен језик. Те речи се деле само тамо где текст садржи меке цртице.</value>
-  </data>
-  <data name="PrintHyphenationPatternsMissing" xml:space="preserve">
-    <value>Аутоматска хифенација није пронашла места за дељење у узорку речи за језик {0}.</value>
-  </data>
   <data name="PrintFontFamilyNotAvailable" xml:space="preserve">
     <value>Фамилија фонта „{0}“ није инсталирана и књига је не садржи. Штампа користи заменски фонт.</value>
-  </data>
-  <data name="PrintFontSizeScaleNotValid" xml:space="preserve">
-    <value>Скала величина фонта мора да наведе {0} величина у тачкама, од најмање. Користи се подразумевана скала.</value>
-  </data>
-  <data name="PrintFontEmbeddingNotAdjustable" xml:space="preserve">
-    <value>Профил искључује уграђивање или подскупове фонтова. PDF и даље уграђује подскупове фонтова које користи.</value>
   </data>
   <data name="PrintFontLicenseForbidsEmbedding" xml:space="preserve">
     <value>Лиценца фонта „{0}“ не дозвољава уграђивање (OS/2 fsType {1}).</value>
@@ -2030,18 +1985,6 @@
   </data>
   <data name="PrintFontLicensePermitsBitmapsOnly" xml:space="preserve">
     <value>Лиценца фонта „{0}“ дозвољава уграђивање само битмапа (OS/2 fsType {1}), а PDF уграђује контуре.</value>
-  </data>
-  <data name="PrintBookFontRightsUnknown" xml:space="preserve">
-    <value>Датотека фонта „{0}“ из књиге не наводи права уграђивања која BookProof може да прочита. Штампа је користи без потврде да лиценца дозвољава уграђивање.</value>
-  </data>
-  <data name="PrintBookFontNotEmbedded" xml:space="preserve">
-    <value>{0} Штампа не користи ову датотеку фонта из књиге и њен текст слаже заменским фонтом.</value>
-  </data>
-  <data name="PrintInstalledFontAgainstLicense" xml:space="preserve">
-    <value>{0} Штампа слаже текст овим инсталираним фонтом, а машина не може да изостави из PDF-а фонт којим црта. Изаберите други фонт пре него што PDF поделите.</value>
-  </data>
-  <data name="PrintOutputLanguageNotValid" xml:space="preserve">
-    <value>Излазни језик у профилу није језичка ознака као што је „sr-Latn“. Користи се језик књиге.</value>
   </data>
   <data name="PrintCoverFileNotAbsolute" xml:space="preserve">
     <value>Заменска слика корица „{0}“ није наведена апсолутном путањом. Штампа користи корице саме књиге.</value>
@@ -2073,12 +2016,6 @@
   <data name="PrintRatingNotValid" xml:space="preserve">
     <value>Оцена „{0}“ није број звездица од 0 до {1}. PDF не наводи оцену.</value>
   </data>
-  <data name="PrintMetadataNeedsPublicationDate" xml:space="preserve">
-    <value>PDF наводи XMP метаподатке само уз датум издања, па се ова излазна поља не уписују у PDF: {0}.</value>
-  </data>
-  <data name="PrintMetadataNotInPdfA" xml:space="preserve">
-    <value>PDF/A дозвољава само шеме метаподатака које декларише, па се ова излазна поља не уписују у PDF: {0}.</value>
-  </data>
   <data name="PrintTitlePagePublisher" xml:space="preserve">
     <value>Издавач</value>
   </data>
@@ -2096,57 +2033,6 @@
   </data>
   <data name="PrintTitlePageDescription" xml:space="preserve">
     <value>Опис</value>
-  </data>
-  <data name="PrintContentsFilterNotValid" xml:space="preserve">
-    <value>Филтер садржаја „{0}“ није употребљив регуларни израз; ниједна ставка није изостављена.</value>
-  </data>
-  <data name="PrintContentsEntryLeadsNowhere" xml:space="preserve">
-    <value>Ставка садржаја „{0}“ не води ни до једног места у одштампаној књизи; нема страну.</value>
-  </data>
-  <data name="PrintContentsPageLabelsUnsettled" xml:space="preserve">
-    <value>Ознаке страна у одштампаном садржају се нису усталиле: стране које неке ставке наводе могу се разликовати од страна до којих воде.</value>
-  </data>
-  <data name="PrintIndexLocatorUnresolved" xml:space="preserve">
-    <value>Одредница индекса „{0}“ упућује на {1}, где књига не означава ниједан појам индекса; штампани индекс изоставља ту страну.</value>
-  </data>
-  <data name="PrintIndexLocatorRepeated" xml:space="preserve">
-    <value>Одредница индекса „{0}“ поново упућује на {1}, које већ наводи један ранији локатор; штампани индекс ту страну наводи једном.</value>
-  </data>
-  <data name="PrintIndexEntryDuplicated" xml:space="preserve">
-    <value>Индекс наводи појам „{0}“ више пута (број одредница: {1}); штампани индекс спаја њихове стране у једну одредницу.</value>
-  </data>
-  <data name="PrintIndexHasNoTerms" xml:space="preserve">
-    <value>Штампани индекс је укључен, али књига не означава ниједан појам индекса; индекс се не штампа.</value>
-  </data>
-  <data name="PrintIndexSectionMissing" xml:space="preserve">
-    <value>Књига нема одељак индекса; штампани индекс стоји у посебном документу иза последњег, под насловом индекса из профила.</value>
-  </data>
-  <data name="PrintIndexLocatorLeadsNowhere" xml:space="preserve">
-    <value>Одредница индекса „{0}“ наводи место које није у одштампаној књизи; тамо нема страну.</value>
-  </data>
-  <data name="PrintIndexPageLabelsUnsettled" xml:space="preserve">
-    <value>Ознаке страна у штампаном индексу се нису усталиле: стране које неке одреднице наводе могу се разликовати од страна њихових појмова.</value>
-  </data>
-  <data name="PrintNoteReferenceUnresolved" xml:space="preserve">
-    <value>Позив напомене „{0}“ у {1} не води ни до једне напомене штампане књиге; његова веза не води никуда.</value>
-  </data>
-  <data name="PrintNoteTargetDuplicated" xml:space="preserve">
-    <value>Позив напомене „{0}“ у {1} води до ознаке коју носи више елемената његовог документа (број: {2}); штампа га повезује с првим од њих.</value>
-  </data>
-  <data name="PrintFootnoteNotPrinted" xml:space="preserve">
-    <value>Фуснота „{0}“ из {1} виша је од подножја стране, а штампа не може да је подели, па је нема у штампи. Поставите фусноте иза поглавља, иза књиге или на њихово место у тексту.</value>
-  </data>
-  <data name="PrintFootnoteOnDifferentPage" xml:space="preserve">
-    <value>Фуснота „{0}“ из {1} одштампана је на страни {2} PDF-а. Њен први позив је на страни {3} PDF-а.</value>
-  </data>
-  <data name="PrintPdfSettingNotApplied" xml:space="preserve">
-    <value>Штампа не примењује подешавање „{0}“ онако како га профил наводи: ова верзија то не уме.</value>
-  </data>
-  <data name="PrintRunningTokenUnknown" xml:space="preserve">
-    <value>Заглавље или подножје наводи „{0}“, што није позната ознака; штампа се како је написано.</value>
-  </data>
-  <data name="PrintRunningTextDoesNotFit" xml:space="preserve">
-    <value>Заглавље или подножје не стаје: маргина нема места за њега на задатом одстојању или је текст шири од површине текста.</value>
   </data>
   <data name="PrintPageMapTooLong" xml:space="preserve">
     <value>Мапа страна има више од {0} наредби; наредбе после њих се не примењују.</value>
@@ -2341,9 +2227,6 @@
   <data name="ThePrintDiagnosticsMustUseADifferentPath" xml:space="preserve">
     <value>Дијагностика штампе мора да се сачува у датотеку различиту од отворене књиге или извора.</value>
   </data>
-  <data name="PrintAccessibilityNeedsLanguage" xml:space="preserve">
-    <value>Профил наводи PDF/UA-1, за који је потребан језик текста, а ни књига ни профил га не наводе; датотека је означена, али не тврди PDF/UA-1.</value>
-  </data>
   <data name="PrintPdfSettingsApplied" xml:space="preserve">
     <value>Штампа примењује PDF и дијагностичка подешавања која профил наводи: {0}.</value>
   </data>
@@ -2418,35 +2301,5 @@
   </data>
   <data name="HeuristicEvidenceAsteriskMarkers" xml:space="preserve">
     <value>Звездице означавају и напомене и украсе.</value>
-  </data>
-  <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
-    <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
-  </data>
-  <data name="PrintPreparationRuleName" xml:space="preserve">
-    <value>Правило штампе {0}</value>
-  </data>
-  <data name="PrintPreparationRuleNotApplied" xml:space="preserve">
-    <value>Правило штампе {0} није примењено. {1}</value>
-  </data>
-  <data name="PrintPreparationRegexNeedsTextRule" xml:space="preserve">
-    <value>Само правила за текст у профилу штампе подржавају регуларне изразе.</value>
-  </data>
-  <data name="PrintPreparationCssRuleNeedsInlineStyles" xml:space="preserve">
-    <value>Правила стилова у профилу штампе захтевају задржавање стилова унутар елемената.</value>
-  </data>
-  <data name="PrintPreparationLeftForReview" xml:space="preserve">
-    <value>{0} хеуристичких предлога није довољно поуздано да би се без прегледа применило на штампу; прегледајте их кроз Хеуристичку обраду.</value>
-  </data>
-  <data name="PrintPreparationDocumentUnreadable" xml:space="preserve">
-    <value>Хеуристике нису могле да прочитају {0}; штампа се како је написан.</value>
-  </data>
-  <data name="PrintEncodingKeptUnicode" xml:space="preserve">
-    <value>{0} је већ Unicode текст; улазно кодирање {1} се на њега не примењује.</value>
-  </data>
-  <data name="PrintEncodingNotDecodable" xml:space="preserve">
-    <value>{0} не може да се прочита као {1}; штампа се онако како се сам декларише.</value>
-  </data>
-  <data name="PrintPreparationIndentsKept" xml:space="preserve">
-    <value>Откуцане увлаке остају у штампи како су написане јер њихова CSS увлака није могла да се постави: {0}</value>
   </data>
 </root>

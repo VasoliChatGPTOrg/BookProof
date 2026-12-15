@@ -1,6 +1,7 @@
 using PeachDrawing.Text.Unicode;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -93,7 +94,7 @@ internal sealed partial class CoreSuite
 
                 var nameless = await MeasuredBook( " p { padding: 0 45pt }", $"<p>{latin} {latin}</p>", null );
                 var unknown = ( await Print( nameless, ( "hyphenation", true ) ) ).Layout;
-                Check( unknown.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown } finding ] && finding.Message == ErrorText.PrintHyphenationNeedsTheBookLanguage && LineEndHyphens( unknown ) == 0
+                Check( unknown.Findings is [ { Kind: PrintFindingKind.HyphenationLanguageUnknown } finding ] && finding.Message == PrintText.PrintHyphenationNeedsTheBookLanguage && LineEndHyphens( unknown ) == 0
                        && ( await Print( nameless ) ).Layout.Findings.IsEmpty,
                     "A book without a language was hyphenated or the missing language was not reported once" );
 
@@ -299,7 +300,7 @@ internal sealed partial class CoreSuite
                 var book = await MeasuredBook( "", $"<p>{hungarian}</p><p>{hungarian}</p>", "hu" );
                 var mixed = await MeasuredBook( "", $"<p>{latin}</p><p lang='hu' xml:lang='hu'>{hungarian}</p><p xml:lang='hu'>{hungarian}</p><p lang='de'>Igen.</p>" );
                 var before = ResourceBytes( mixed );
-                var expected = ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "hu" );
+                var expected = ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, "hu" );
                 // Issue #588: the print flow must retain the nearer of the chapter's language declarations.
                 var bodyLanguage = await MeasuredBook( "", $"<p>{hungarian}</p>",
                     rootAttributes: " lang='en'", bodyAttributes: " xml:lang='hu'" );
@@ -332,7 +333,7 @@ internal sealed partial class CoreSuite
                 var noBreaks = await MeasuredBook( "", $"<p>{repeated}.</p>", "en" );
                 var noBreaksPrint = await Print( noBreaks, ( "hyphenation", true ) );
                 Check( noBreaksPrint.Layout.Findings is [ { Kind: PrintFindingKind.HyphenationPatternsMissing, DocumentPath: PrintStyleChapter } sample ]
-                    && sample.Message == ErrorText.Format( ErrorText.PrintHyphenationPatternsMissing, "en" ),
+                    && sample.Message == ErrorText.Format( PrintText.PrintHyphenationPatternsMissing, "en" ),
                     "The diagnostic did not describe the sample of unbreakable English text" );
                 var variants = Enumerable.Range( 0, 80 ).Select( mask => string.Concat( repeated.Select( ( letter, index ) =>
                     ( mask & ( 1 << index ) ) == 0 ? letter : char.ToUpperInvariant( letter ) ) ) );

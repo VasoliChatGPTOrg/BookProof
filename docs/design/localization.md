@@ -19,6 +19,11 @@ style library operations brought from `ErrorText` when they left Core. The style
 package; the style editor, the palette and design definition dialogs and the remaining window workflows are still
 compiled in the application and move in later steps of #677. Text that another feature also reads stays in `UiText`.
 
+The print engine owns `PrintText` (src/BookProof.Print/Localization): the 49 messages that only the engine and its
+output preparation raise, such as the index, contents, note, font-embedding and output-encoding findings
+([#658](https://github.com/VasoliChatGPTOrg/BookProof/issues/658)). They came from `ErrorText` with the code that
+raises them. Messages that the print settings model in Core also reads stay in `ErrorText`.
+
 ## A module owns its text (#649)
 
 A module that has interface text keeps it in its own catalog, generates its accessors with

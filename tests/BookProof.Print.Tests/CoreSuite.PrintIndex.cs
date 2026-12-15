@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using PeachDrawing.PDF;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Print;
+using Vipl.BookProof.Print.Localization;
 
 namespace Vipl.BookProof.Tests;
 
@@ -47,9 +48,9 @@ internal sealed partial class CoreSuite
                 CheckPrintLinks( pdf, 2, [ .. layout.Index.SelectMany( line => line.Occurrences.DistinctBy( occurrence => occurrence.PageLabel ) ) ], "The pages of the printed index do not link to their occurrences" );
                 Check( Regex.IsMatch( pdf.GetText( 2 ).Text, @"Kant, 1, 2\n" ), "The PDF text does not name Kant's pages: " + pdf.GetText( 2 ).Text );
                 Check( FindingKinds( layout ) == "IndexEntryUnresolved IndexEntryDuplicated IndexEntryDuplicated"
-                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( ErrorText.PrintIndexLocatorUnresolved, "Kant", "druga.xhtml#nema" ) )
-                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( ErrorText.PrintIndexLocatorRepeated, "kant", "prva.xhtml#i1" ) )
-                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( ErrorText.PrintIndexEntryDuplicated, "Kant", 2 ) )
+                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( PrintText.PrintIndexLocatorUnresolved, "Kant", "druga.xhtml#nema" ) )
+                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( PrintText.PrintIndexLocatorRepeated, "kant", "prva.xhtml#i1" ) )
+                       && layout.Findings.Any( finding => finding.Message == ErrorText.Format( PrintText.PrintIndexEntryDuplicated, "Kant", 2 ) )
                        && layout.Contents.All( line => line.Label is not ( "1" or "2" or "3" ) ),
                     "The unresolved locator, the repeated locator or the duplicated entry was not reported: " + FindingKinds( layout ) );
 
@@ -125,7 +126,7 @@ internal sealed partial class CoreSuite
                 var sectionlessOutput = await PrintOnA6( sectionlessBook, PrintProfileStating( ( "printIndex", true ), ( "debugStages", true ) ) );
                 var sectionless = sectionlessOutput.Layout;
                 Check( PrintPageTexts( sectionless ) is [ "Glava A Zeta.", "Index Z Zeta, 1" ] && sectionless.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } finding ]
-                       && finding.Message == ErrorText.PrintIndexSectionMissing && PrintIndex.Read( BookSnapshot.Capture( sectionlessBook ), PrintProfileStating( ( "printIndex", true ) ) ).Title == "Index",
+                       && finding.Message == PrintText.PrintIndexSectionMissing && PrintIndex.Read( BookSnapshot.Capture( sectionlessBook ), PrintProfileStating( ( "printIndex", true ) ) ).Title == "Index",
                     "A book without an index section did not get the printed index under its heading behind its last document: " + string.Join( " | ", PrintPageTexts( sectionless ) ) );
                 Check( Regex.IsMatch( sectionlessOutput.Stages!.PreparedMarkup, "<section epub:type=\"index\" role=\"doc-index\"><h1>Index</h1>" ),
                     "The index without a section of its own is not a doc-index section under its heading" );
@@ -139,7 +140,7 @@ internal sealed partial class CoreSuite
                        && PrintSettingsAreKnown( PrintIndex.SettingKeys ) && PrintSettingRegistry.Find( "indexTitle" ) is { Kind: PrintSettingKind.Text, NotAppliedIssue: null, HasHelp: true },
                     "An empty or stated index heading is not printed as the profile states it: " + string.Join( " | ", PrintPageTexts( untitled.Layout ) ) + " / " + string.Join( " | ", PrintPageTexts( titled ) ) );
                 var unmarked = ( await PrintOnA6( await PrintContentsBook( null, "<p>Bez pojmova.</p>" ), PrintProfileStating( ( "printIndex", true ) ) ) ).Layout;
-                Check( PrintPageTexts( unmarked ) is [ "Bez pojmova." ] && unmarked.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } empty ] && empty.Message == ErrorText.PrintIndexHasNoTerms,
+                Check( PrintPageTexts( unmarked ) is [ "Bez pojmova." ] && unmarked.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } empty ] && empty.Message == PrintText.PrintIndexHasNoTerms,
                     "A book without index terms was not reported, or printed an index" );
             } );
         return;

@@ -114,7 +114,7 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
     }
 
     /// <summary>The length of pages in a row or a column with the gutter between them.</summary>
-    internal static long BlockLength( int pages, long pageLength, long gutter ) => pages * pageLength + Math.Max( pages - 1, 0 ) * gutter;
+    public static long BlockLength( int pages, long pageLength, long gutter ) => pages * pageLength + Math.Max( pages - 1, 0 ) * gutter;
 
     /// <summary>Where the page in a position of a side stands on the sheet, at its own size, moved towards the fold by the creep of the side.</summary>
     /// <param name="side">The side of the sheet.</param>

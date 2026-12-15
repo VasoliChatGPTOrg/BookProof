@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Print;
 
 /// <summary>
 /// Removes repeated fake margins from the output copy (#690, transferred from #453 <c>fakeMargins</c>, "Remove repeated fake
