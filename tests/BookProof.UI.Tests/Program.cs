@@ -4,6 +4,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.UI.Controls;
@@ -15,6 +16,21 @@ using Vipl.BookProof.UI.Themes;
 // #677 and #649: the shared UI package owns the dialog base, the common controls, the typed style classes, the layout
 // metrics and their interface text, so it carries the checks of that contract instead of the application's GUI suite.
 var failures = 0;
+
+// #700, #443 (b32a8604) and 82602f03: the print inspector and draft history must agree on the platform command
+// key. An Alt chord or the other platform's modifier must never consume a history entry.
+foreach ( var mac in new[] { false, true } )
+{
+    ShortcutConvention platform = new( mac );
+    var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;
+    var other = mac ? KeyModifiers.Control : KeyModifiers.Meta;
+    Check( $"Undo with {command}", platform.IsHistoryKey( command, Key.Z, out var redo ) && !redo );
+    Check( $"Redo with {command} and Shift", platform.IsHistoryKey( command | KeyModifiers.Shift, Key.Z, out redo ) && redo );
+    Check( $"Redo with {command} and Y", platform.IsHistoryKey( command, Key.Y, out redo ) && redo );
+    Check( $"Ignore {other} in history", !platform.IsHistoryKey( other, Key.Z, out _ ) );
+    Check( $"Ignore {command} with Alt in history", !platform.IsHistoryKey( command | KeyModifiers.Alt, Key.Y, out _ ) );
+    Check( $"Leave {command} and S to the router", !platform.IsHistoryKey( command, Key.S, out _ ) );
+}
 
 // #495 (0339a6bd): work an event starts is observed; a failure before or after its first await reaches the owner's
 // report instead of the dispatcher. This runs before the platform starts, so the continuation resumes on this thread.
