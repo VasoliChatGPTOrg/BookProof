@@ -1,5 +1,8 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.References.Tests;
 
+// #659. Use the same EPUB note targets as the navigation panel without linking its controls.
 internal sealed partial class ReferenceSuite
 {
     /// <summary>The note reference a citation in a note style receives at its place, as Insert footnote writes one.</summary>

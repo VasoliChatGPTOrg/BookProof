@@ -1,8 +1,7 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
-using Vipl.BookProof.Core.Markup;
 
-namespace Vipl.BookProof.Navigation;
+namespace Vipl.BookProof.EpubNavigation;
 
 public enum NoteKind
 {

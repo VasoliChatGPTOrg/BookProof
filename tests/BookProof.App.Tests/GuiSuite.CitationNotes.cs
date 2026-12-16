@@ -1,7 +1,9 @@
+using Vipl.BookProof.EpubNavigation;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App.Tests;
 
+// #659 and #684. Inspect inserted citations through the shared EPUB note reader.
 internal sealed partial class GuiSuite
 {
     private const string ChicagoNotesStyleId = "http://www.zotero.org/styles/chicago-notes-bibliography";

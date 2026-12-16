@@ -59,7 +59,6 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
         } );
 
         await ReadingContents();
-        await NotesOfABook();
 
         var services = new ServiceCollection();
         services.AddSingleton<SearchText>( Caption );

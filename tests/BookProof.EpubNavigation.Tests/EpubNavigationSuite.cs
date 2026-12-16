@@ -8,6 +8,7 @@ internal sealed partial class EpubNavigationSuite : BookFixtureSuite
     {
         await PageListChecks();
         await TableOfContentsEditing();
+        await NotesOfABook();
         await FileOperations();
         await StyleUsageChecks();
         await RelocationChecks();

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>EPUB table of contents, source pages, page lists, NCX and marker export.</Description>
+    <Description>EPUB table of contents, source pages, page lists, notes, NCX and marker export.</Description>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="$(MSBuildProjectFile).DotSettings" />
