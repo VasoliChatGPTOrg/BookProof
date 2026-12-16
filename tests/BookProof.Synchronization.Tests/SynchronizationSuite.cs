@@ -185,7 +185,8 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
 
         public void Report( string message, bool manual ) => Last = ( message, manual );
 
-        public string? Failure( Exception exception ) => exception.Message;
+        // #656. The fake host reports every failure using the non-null exception message.
+        public string Failure( Exception exception ) => exception.Message;
 
         public Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct ) => throw new InvalidOperationException();
     }
