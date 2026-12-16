@@ -9,7 +9,7 @@ public static class OutputFile
 {
     private const int WriteBufferBytes = 81920;
 
-    internal static void ProtectInputs( string path, IEnumerable<string?> inputs, string message )
+    public static void ProtectInputs( string path, IEnumerable<string?> inputs, string message )
     {
         var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
             ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;

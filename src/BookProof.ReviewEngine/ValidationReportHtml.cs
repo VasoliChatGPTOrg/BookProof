@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
 internal static class ValidationReportHtml
 {

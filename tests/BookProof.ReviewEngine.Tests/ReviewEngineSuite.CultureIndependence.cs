@@ -1,8 +1,10 @@
 using System.Globalization;
+using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.ReviewEngine.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.CultureIndependenceChecks cases and assertions with their owner.
+internal sealed partial class ReviewEngineSuite
 {
     /// <summary>Regional formats that differ from the invariant culture in digits, separators, casing and comparison.</summary>
     private static readonly string[] RegionalFormats = [ "de-DE", "tr-TR", "sr-Latn-RS", "ar-SA" ];
