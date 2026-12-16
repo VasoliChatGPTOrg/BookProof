@@ -442,14 +442,14 @@ public sealed class PrintPreviewPanel : Border, IDisposable
             }
 
             var dpi = PrintPreviewScale.RasterDpi( pixelsPerPoint, renderScaling, _options.PreviewDpi, _options.MaximumZoomDpi, unit.Width, unit.Height );
-            if ( dpi != half.Dpi )
-            {
-                half.Dpi = dpi;
-                LoadHalf( half );
-            }
+            if ( dpi == half.Dpi )
+                continue;
+            half.Dpi = dpi;
+            LoadHalf( half );
         }
 
         ShowStatus();
+        return;
 
         static double Measured( TextBlock caption )
         {

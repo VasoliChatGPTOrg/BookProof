@@ -64,13 +64,11 @@ public sealed partial class PrintWorkspace
         {
             if ( await CurrentPrintAsync() is not { } current || host.Closed )
                 return null;
-            if ( surface != PrintPreview.View.Surface )
-            {
-                host.Report( PrintSetupText.PrintOutputSourceChanged );
-                return null;
-            }
+            if ( surface == PrintPreview.View.Surface )
+                return PrintPreflightReport.Create( current.Print, current.Profile, surface );
 
-            return PrintPreflightReport.Create( current.Print, current.Profile, surface );
+            host.Report( PrintSetupText.PrintOutputSourceChanged );
+            return null;
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {

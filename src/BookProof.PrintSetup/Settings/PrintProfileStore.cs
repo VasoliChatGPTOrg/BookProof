@@ -42,7 +42,7 @@ public sealed class PrintProfileStore( string settingsPath )
         {
             try
             {
-                PreferenceFile.WriteJson( settingsPath, profiles.Select( PrintProfileFile.Serialize ).ToArray(), PrintPreferenceJson.Default.StringArray );
+                PreferenceFile.WriteJson( settingsPath, [ .. profiles.Select( PrintProfileFile.Serialize ) ], PrintPreferenceJson.Default.StringArray );
                 return true;
             }
             catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )

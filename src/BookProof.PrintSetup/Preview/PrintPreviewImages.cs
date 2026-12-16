@@ -11,23 +11,22 @@ internal sealed class PrintPreviewImages( PrintPreviewOptions options ) : IDispo
     private readonly PdfPageCache _ordinary = new( options.Cache );
     private PdfPageCache? _sharp;
     private int _sharpDpi;
-    private ImmutableArray<byte> _pdf;
     private bool _disposed;
 
     /// <summary>The resolution of the ordinary images and thumbnails.</summary>
     private int PreviewDpi => options.PreviewDpi;
 
     /// <summary>The PDF the images are rendered from.</summary>
-    internal ImmutableArray<byte> Bound => _pdf;
+    internal ImmutableArray<byte> Bound { get; private set; }
 
     /// <summary>Renders from another PDF from now on; returns whether it was another one.</summary>
     internal bool Bind( ImmutableArray<byte> pdf )
     {
         ObjectDisposedException.ThrowIf( _disposed, this );
-        if ( pdf == _pdf )
+        if ( pdf == Bound )
             return false;
 
-        _pdf = pdf;
+        Bound = pdf;
         RetireSharp();
         if ( !pdf.IsDefaultOrEmpty )
         {
@@ -44,14 +43,13 @@ internal sealed class PrintPreviewImages( PrintPreviewOptions options ) : IDispo
         if ( dpi <= PreviewDpi )
             return _ordinary.GetAsync( unit );
 
-        if ( _sharp is null || _sharpDpi != dpi )
-        {
-            RetireSharp();
-            _sharp = new( options.CacheAt( dpi ) );
-            _sharp.Bind( _pdf );
-            _sharpDpi = dpi;
-        }
+        if ( _sharp is not null && _sharpDpi == dpi )
+            return _sharp.GetAsync( unit );
 
+        RetireSharp();
+        _sharp = new( options.CacheAt( dpi ) );
+        _sharp.Bind( Bound );
+        _sharpDpi = dpi;
         return _sharp.GetAsync( unit );
     }
 

@@ -16,9 +16,8 @@ public sealed partial class PrintWorkspace
                 case PrintRibbonAction.Profile or PrintRibbonAction.Rules or PrintRibbonAction.Review:
                     continue;
                 case PrintRibbonAction.Preview:
-                    var preview = command.Binding.Preview!.Value;
-                    router.Register( command.Id, () => RunPrintPreviewCommand( preview ),
-                        preview == PrintPreviewCommand.Compare ? PrintCompareUnavailable : PrintPreviewUnavailable );
+                    router.Register( command.Id, () => RunPrintPreviewCommand( command.Binding.Preview!.Value ),
+                        command.Binding.Preview == PrintPreviewCommand.Compare ? PrintCompareUnavailable : PrintPreviewUnavailable );
                     break;
                 case PrintRibbonAction.Output:
                     router.Register( command.Id, () => RunPrintOutputCommandAsync( command.Binding.Output!.Value ), PrintPreviewUnavailable );
