@@ -462,4 +462,73 @@
   <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
     <value>Wait for the file write before opening another project.</value>
   </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Close project</value>
+  </data>
+  <data name="DocumentViewPreferences" xml:space="preserve">
+    <value>Document view preferences…</value>
+  </data>
+  <data name="EnglishLanguageName" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="InterfaceLanguageTitle" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="MenuApplication" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="MenuSaveAndExport" xml:space="preserve">
+    <value>Save &amp; export</value>
+  </data>
+  <data name="MenuSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="OpenEpub" xml:space="preserve">
+    <value>Open EPUB</value>
+  </data>
+  <data name="OpenOriginalBook" xml:space="preserve">
+    <value>Open original book</value>
+  </data>
+  <data name="OpenOriginalPDF" xml:space="preserve">
+    <value>Open original PDF</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ProjectProperties" xml:space="preserve">
+    <value>Project properties</value>
+  </data>
+  <data name="RevertProject" xml:space="preserve">
+    <value>Revert to saved project</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Save project</value>
+  </data>
+  <data name="SaveProjectAs" xml:space="preserve">
+    <value>Save project as…</value>
+  </data>
+  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
+  </data>
+  <data name="SerbianLanguageName" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsChoice" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
 </root>

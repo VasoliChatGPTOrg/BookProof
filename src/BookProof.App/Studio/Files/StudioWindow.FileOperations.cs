@@ -514,7 +514,7 @@ public sealed partial class StudioWindow
     /// <summary>Asks for the book of one source and opens it; cancelling the choice changes nothing.</summary>
     private Task ChooseBookSourceAsync( BookSide side )
     {
-        var title = side == BookSide.Revision ? UiText.OpenEpub : UiText.OpenOriginalBook;
+        var title = side == BookSide.Revision ? ShellText.OpenEpub : ShellText.OpenOriginalBook;
         var patterns = side == BookSide.Original ? FilePatterns.OriginalBook : [ FilePatterns.Epub ];
         return OperatingSystem.IsBrowser()
             ? OpenBrowserBookAsync( side, title, patterns )
@@ -532,5 +532,5 @@ public sealed partial class StudioWindow
         ? OpenBrowserPdfAsync()
         : PickAndOpenAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], OpenPdfFromPathAsync );
 
-    private Task ChooseProjectAsync() => PickAndOpenAsync( UiText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
+    private Task ChooseProjectAsync() => PickAndOpenAsync( ShellText.OpenProject, [ FilePatterns.Project ], path => LoadProjectLiveAsync( path, confirmReplacement: true ) );
 }

@@ -104,7 +104,7 @@ internal sealed partial class GuiSuite
 
         studio.Files.Pick = Cancel;
         Execute( studio, "mode-compare" );
-        Check( asked.SequenceEqual( [ UiText.OpenOriginalBook ] ), "Start comparison did not ask for the original: " + string.Join( ", ", asked ) );
+        Check( asked.SequenceEqual( [ ShellText.OpenOriginalBook ] ), "Start comparison did not ask for the original: " + string.Join( ", ", asked ) );
         Check( studio.State.Mode == WorkMode.Edit && !compare.IsVisible && studio.GlobalStatus.Text == UiText.ComparisonNeedsAnOriginal, "A cancelled choice left the editing workspace: " + studio.GlobalStatus.Text );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && Preserved( studio.Session.Project.After!, revision ), "Cancelling the source choice touched the draft or the book" );
 
@@ -332,7 +332,7 @@ internal sealed partial class GuiSuite
         var save = studio.Commands[ "save" ].OfType<Button>().Single( button => button.Classes.Contains( "studio-application-command" ) );
         var commands = ( StackPanel ) save.Parent!;
         var captions = commands.Children.OfType<TextBlock>().Select( caption => caption.Text ).ToArray();
-        string[] sections = [ UiText.Project, UiText.MenuSaveAndExport, UiText.MenuSources, UiText.MenuApplication, UiText.Workspace ];
+        string[] sections = [ ShellText.Project, ShellText.MenuSaveAndExport, ShellText.MenuSources, ShellText.MenuApplication, UiText.Workspace ];
         Check( captions.SequenceEqual( sections.Select( section => section.ToUpper( CultureInfo.CurrentUICulture ) ) ), "Menu sections: " + string.Join( ", ", captions ) );
         var offered = commands.Children.OfType<Button>().Select( row => ( string ) row.Tag! ).ToArray();
         string[] expected = [ "new-project", "open-project", "open-revision", "close-project", "save", "save-project-as", "export", "open-original", "open-pdf", "project-properties", "revert-project", "settings", "mode-compare" ];

@@ -2,15 +2,9 @@ using System.Collections.Immutable;
 
 namespace Vipl.BookProof.Ribbon;
 
-/// <summary>A heading in the application menu. Its invariant identity is independent of the display language.</summary>
-public sealed record ApplicationMenuSection( string Id, int Order, Func<string> Caption );
-
-/// <summary>One placement of an existing command in a named section or inside Settings.</summary>
-public sealed record MenuPlacement( string Section, string Command, int Order, Func<string> Label );
-
 public sealed class ApplicationMenuLayout
 {
-    public const string Settings = "settings";
+    public const string Settings = ApplicationMenuSection.Settings;
     private readonly ILookup<string, MenuPlacement> _placements;
 
     public ImmutableArray<ApplicationMenuSection> Sections { get; }

@@ -120,9 +120,6 @@
   <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
     <value>Code and Design scrolling linked for this source</value>
   </data>
-  <data name="CodeAndSplitPreferences" xml:space="preserve">
-    <value>Code and Split preferences…</value>
-  </data>
   <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
     <value>Code and Split view preferences updated</value>
   </data>
@@ -234,9 +231,6 @@
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>In Design, removed Original text is struck through and inserted Revision text is underlined. Color is an additional cue. Changes also names Added, Removed or Changed text.</value>
   </data>
-  <data name="InterfaceLanguageTitle" xml:space="preserve">
-    <value>Interface language</value>
-  </data>
   <data name="DesignView" xml:space="preserve">
     <value>Design view · XHTML preview</value>
   </data>
@@ -266,9 +260,6 @@
   </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="DocumentViewPreferences" xml:space="preserve">
-    <value>Document view preferences…</value>
   </data>
   <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
     <value>Document view preferences updated · EPUB content unchanged</value>
@@ -302,9 +293,6 @@
   </data>
   <data name="EnglishInterfaceLanguage" xml:space="preserve">
     <value>Interface language: English</value>
-  </data>
-  <data name="EnglishLanguageName" xml:space="preserve">
-    <value>English</value>
   </data>
   <data name="EntireEPUBView" xml:space="preserve">
     <value>Entire EPUB view</value>
@@ -576,23 +564,11 @@
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Open local source reference</value>
   </data>
-  <data name="OpenOriginalBook" xml:space="preserve">
-    <value>Open original book</value>
-  </data>
-  <data name="OpenOriginalPDF" xml:space="preserve">
-    <value>Open original PDF</value>
-  </data>
   <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
     <value>Open original, revision and PDF sources for the PDF 3-way layout.</value>
   </data>
   <data name="OpenPDF" xml:space="preserve">
     <value>Open PDF</value>
-  </data>
-  <data name="OpenProject" xml:space="preserve">
-    <value>Open project</value>
-  </data>
-  <data name="OpenEpub" xml:space="preserve">
-    <value>Open EPUB</value>
   </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Open stylesheet</value>
@@ -668,9 +644,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
-  </data>
-  <data name="Project" xml:space="preserve">
-    <value>Project</value>
   </data>
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Project changed while the confirmation was open. Repeat the operation.</value>
@@ -816,9 +789,6 @@
   <data name="SaveFailed" xml:space="preserve">
     <value>Save failed</value>
   </data>
-  <data name="SaveProject" xml:space="preserve">
-    <value>Save project</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Save project, then close</value>
   </data>
@@ -897,14 +867,8 @@
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Interface language: Srpski (latinica)</value>
   </data>
-  <data name="SerbianLanguageName" xml:space="preserve">
-    <value>Srpski (latinica)</value>
-  </data>
   <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
     <value>Interface language: Српски (ћирилица)</value>
-  </data>
-  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
-    <value>Српски (ћирилица)</value>
   </data>
   <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
     <value>Set current HTML document language</value>
@@ -917,9 +881,6 @@
   </data>
   <data name="SetUpdateAnchor" xml:space="preserve">
     <value>Set / update anchor</value>
-  </data>
-  <data name="Settings" xml:space="preserve">
-    <value>Settings</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Show and load at least two selected sources to synchronize.</value>
@@ -1093,9 +1054,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Synchronization failed: {0}</value>
   </data>
-  <data name="System" xml:space="preserve">
-    <value>System</value>
-  </data>
   <data name="SystemInterfaceLanguage" xml:space="preserve">
     <value>Interface language: System</value>
   </data>
@@ -1134,9 +1092,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>The Serbian interface catalog is missing from this build.</value>
-  </data>
-  <data name="Theme" xml:space="preserve">
-    <value>Theme</value>
   </data>
   <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
     <value>There are no modified drafts.</value>
@@ -1593,9 +1548,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>the interface action</value>
   </data>
-  <data name="SettingsChoice" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
   <data name="HeadingLevel" xml:space="preserve">
     <value>Heading {0}</value>
   </data>
@@ -1673,21 +1625,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
     <value>No recent items</value>
-  </data>
-  <data name="NewProject" xml:space="preserve">
-    <value>New project</value>
-  </data>
-  <data name="CloseProject" xml:space="preserve">
-    <value>Close project</value>
-  </data>
-  <data name="SaveProjectAs" xml:space="preserve">
-    <value>Save project as…</value>
-  </data>
-  <data name="RevertProject" xml:space="preserve">
-    <value>Revert to saved project</value>
-  </data>
-  <data name="ProjectProperties" xml:space="preserve">
-    <value>Project properties</value>
   </data>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Save or open a project first.</value>
@@ -2660,15 +2597,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Line height</value>
-  </data>
-  <data name="MenuSaveAndExport" xml:space="preserve">
-    <value>Save &amp; export</value>
-  </data>
-  <data name="MenuSources" xml:space="preserve">
-    <value>Sources</value>
-  </data>
-  <data name="MenuApplication" xml:space="preserve">
-    <value>Application</value>
   </data>
   <data name="BookProofProject" xml:space="preserve">
     <value>BookProof project</value>

@@ -240,7 +240,7 @@ public sealed partial class StudioWindow
         Children =
         {
             Heading( UiText.EpubEditor ),
-            Row( Cmd( "open-revision", UiText.OpenEpub, "open", true ), OutlineCommand( "open-project", UiText.OpenProject, "folder" ) )
+            Row( Cmd( "open-revision", ShellText.OpenEpub, "open", true ), OutlineCommand( "open-project", ShellText.OpenProject, "folder" ) )
         }
     };
 

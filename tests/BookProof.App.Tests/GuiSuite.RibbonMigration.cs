@@ -377,7 +377,7 @@ internal sealed partial class GuiSuite
         {
             var studio = OpenComposedStudio( services =>
             {
-                services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => UiText.MenuApplication ) );
+                services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => ShellText.MenuApplication ) );
                 services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => DocumentSurfacesText.MaximizeEditor ) );
                 services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => UiText.Graphite ) );
             } );

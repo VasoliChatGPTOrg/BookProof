@@ -40,6 +40,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var panels = services.GetServices<PanelDefinition>().Select( panel => panel.Id ).Order( StringComparer.Ordinal );
         Check( panels.SequenceEqual( [ "annotations", "bookmarks", "history" ] ) );
         Check( !services.GetServices<PanelPlacement>().Any() );
+        // #647 and #671. The shared settings survive without Code and Compare. Absent owners contribute no actions.
+        var menu = services.GetServices<MenuPlacement>().Select( entry => entry.Command ).ToArray();
+        Check( menu.Contains( "document-view-preferences" ) && !menu.Contains( "source-view-preferences" ) );
+        Check( !services.GetServices<MenuPlacementFactory>().Select( create => create( key => key ) ).Any( entry => entry.Command == "mode-compare" ) );
         var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
         Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
         var saved = new WorkspaceState

@@ -120,9 +120,6 @@
   <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
     <value>Pomeranje Koda i Dizajna je povezano za ovaj izvor</value>
   </data>
-  <data name="CodeAndSplitPreferences" xml:space="preserve">
-    <value>Podešavanja Koda i Podeljenog prikaza…</value>
-  </data>
   <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
     <value>Podešavanja prikaza Kod i Podeljeno su ažurirana</value>
   </data>
@@ -234,9 +231,6 @@
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>U Dizajnu je uklonjeni tekst Originala precrtan, a umetnuti tekst Revizije podvučen. Boja je dodatni znak. Izmene takođe navode Dodat, Uklonjen ili Izmenjen tekst.</value>
   </data>
-  <data name="InterfaceLanguageTitle" xml:space="preserve">
-    <value>Jezik interfejsa</value>
-  </data>
   <data name="DesignView" xml:space="preserve">
     <value>Prikaz Dizajn · XHTML pregled</value>
   </data>
@@ -266,9 +260,6 @@
   </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="DocumentViewPreferences" xml:space="preserve">
-    <value>Podešavanja prikaza dokumenta…</value>
   </data>
   <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
     <value>Podešavanja prikaza dokumenta su ažurirana · EPUB sadržaj je nepromenjen</value>
@@ -302,9 +293,6 @@
   </data>
   <data name="EnglishInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: English</value>
-  </data>
-  <data name="EnglishLanguageName" xml:space="preserve">
-    <value>English</value>
   </data>
   <data name="EntireEPUBView" xml:space="preserve">
     <value>Prikaz celog EPUB-a</value>
@@ -576,23 +564,11 @@
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Otvori lokalnu referencu izvora</value>
   </data>
-  <data name="OpenOriginalBook" xml:space="preserve">
-    <value>Otvori originalnu knjigu</value>
-  </data>
-  <data name="OpenOriginalPDF" xml:space="preserve">
-    <value>Otvori originalni PDF</value>
-  </data>
   <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
     <value>Za raspored PDF trosmerno otvorite original, reviziju i PDF izvor.</value>
   </data>
   <data name="OpenPDF" xml:space="preserve">
     <value>Otvori PDF</value>
-  </data>
-  <data name="OpenProject" xml:space="preserve">
-    <value>Otvori projekat</value>
-  </data>
-  <data name="OpenEpub" xml:space="preserve">
-    <value>Otvori EPUB</value>
   </data>
   <data name="OpenStylesheet" xml:space="preserve">
     <value>Otvori stilski list</value>
@@ -668,9 +644,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Prethodna kartica dokumenta</value>
-  </data>
-  <data name="Project" xml:space="preserve">
-    <value>Projekat</value>
   </data>
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Projekat se promenio dok je potvrda bila otvorena. Ponovite operaciju.</value>
@@ -816,9 +789,6 @@
   <data name="SaveFailed" xml:space="preserve">
     <value>Čuvanje nije uspelo</value>
   </data>
-  <data name="SaveProject" xml:space="preserve">
-    <value>Sačuvaj projekat</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Sačuvaj projekat, pa zatvori</value>
   </data>
@@ -897,14 +867,8 @@
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Srpski (latinica)</value>
   </data>
-  <data name="SerbianLanguageName" xml:space="preserve">
-    <value>Srpski (latinica)</value>
-  </data>
   <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Srpski (ćirilica)</value>
-  </data>
-  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
-    <value>Српски (ћирилица)</value>
   </data>
   <data name="SetCurrentHTMLDocumentLanguage" xml:space="preserve">
     <value>Postavi jezik trenutnog HTML dokumenta</value>
@@ -917,9 +881,6 @@
   </data>
   <data name="SetUpdateAnchor" xml:space="preserve">
     <value>Postavi / ažuriraj sidro</value>
-  </data>
-  <data name="Settings" xml:space="preserve">
-    <value>Podešavanja</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Prikažite i učitajte najmanje dva izabrana izvora za sinhronizaciju.</value>
@@ -1093,9 +1054,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Sinhronizacija nije uspela: {0}</value>
   </data>
-  <data name="System" xml:space="preserve">
-    <value>Sistem</value>
-  </data>
   <data name="SystemInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Sistem</value>
   </data>
@@ -1134,9 +1092,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>Srpski katalog interfejsa nedostaje u ovoj verziji.</value>
-  </data>
-  <data name="Theme" xml:space="preserve">
-    <value>Tema</value>
   </data>
   <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
     <value>Nema izmenjenih nacrta.</value>
@@ -1593,9 +1548,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>radnja u interfejsu</value>
   </data>
-  <data name="SettingsChoice" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
   <data name="HeadingLevel" xml:space="preserve">
     <value>Naslov {0}</value>
   </data>
@@ -1673,21 +1625,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="NoRecentFiles" xml:space="preserve">
     <value>Nema nedavnih stavki</value>
-  </data>
-  <data name="NewProject" xml:space="preserve">
-    <value>Novi projekat</value>
-  </data>
-  <data name="CloseProject" xml:space="preserve">
-    <value>Zatvori projekat</value>
-  </data>
-  <data name="SaveProjectAs" xml:space="preserve">
-    <value>Sačuvaj projekat kao…</value>
-  </data>
-  <data name="RevertProject" xml:space="preserve">
-    <value>Vrati sačuvani projekat</value>
-  </data>
-  <data name="ProjectProperties" xml:space="preserve">
-    <value>Svojstva projekta</value>
   </data>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Prvo sačuvajte ili otvorite projekat.</value>
@@ -2660,15 +2597,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Visina reda</value>
-  </data>
-  <data name="MenuSaveAndExport" xml:space="preserve">
-    <value>Čuvanje i izvoz</value>
-  </data>
-  <data name="MenuSources" xml:space="preserve">
-    <value>Izvori</value>
-  </data>
-  <data name="MenuApplication" xml:space="preserve">
-    <value>Aplikacija</value>
   </data>
   <data name="BookProofProject" xml:space="preserve">
     <value>BookProof projekat</value>

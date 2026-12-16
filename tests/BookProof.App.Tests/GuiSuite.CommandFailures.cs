@@ -44,7 +44,7 @@ internal sealed partial class GuiSuite
                         studio.Files.Pick = ( _, _ ) => Task.FromException<string?>( error );
                         Execute( studio, "open-revision" );
                         var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == "open-revision" ).Title;
-                        Check( title == UiText.OpenEpub, "The command catalog retained another interface language" );
+                        Check( title == ShellText.OpenEpub, "The command catalog retained another interface language" );
                         Check( studio.GlobalStatus.Text == UiText.Format( UiText.CommandFailedMessage, title, error.Message ), "An expected failure lost localized command context" );
                     }
 
@@ -190,7 +190,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "open-revision" );
             Check( studio.GlobalStatus.Text == "Fixture status before cancellation" && studio.Session.ChangeVersion == version && studio.Session.Project.After is null,
                 "Cancellation changed the status or loaded book" );
-            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( UiText.OpenEpub ).Any( match => match is { Id: "open-revision", DisabledReason: null } ), "Cancellation reported a crash or left the command disabled" );
+            Check( reports.Items.Count == 0 && studio.SearchCommandsFor( ShellText.OpenEpub ).Any( match => match is { Id: "open-revision", DisabledReason: null } ), "Cancellation reported a crash or left the command disabled" );
         } );
     }
 

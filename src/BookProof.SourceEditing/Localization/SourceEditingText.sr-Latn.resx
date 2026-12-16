@@ -541,4 +541,7 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="RibbonSourceEditor" xml:space="preserve">
     <value>Uređivač izvora</value>
   </data>
+  <data name="CodeAndSplitPreferences" xml:space="preserve">
+    <value>Podešavanja Koda i Podeljenog prikaza…</value>
+  </data>
 </root>

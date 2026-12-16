@@ -25,9 +25,9 @@ public sealed class ReadingSettingsDialog : DialogView
             value.Scheme,
             ReadingScheme.Book,
             ( ReadingScheme.Book, DocumentSurfacesText.FollowBookCss ),
-            ( ReadingScheme.Light, DocumentSurfacesText.Light ),
+            ( ReadingScheme.Light, ControlsText.Light ),
             ( ReadingScheme.Sepia, DocumentSurfacesText.ReadingSepia ),
-            ( ReadingScheme.Dark, DocumentSurfacesText.Dark ) );
+            ( ReadingScheme.Dark, ControlsText.Dark ) );
         var font = Field( DocumentSurfacesText.Font,
             value.Font,
             ReadingFont.Book,

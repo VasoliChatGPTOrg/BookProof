@@ -17,6 +17,7 @@ public sealed class SourceEditingModule : IBookProofModule, ILocalizedModule, IS
 
     public void Register( IServiceCollection services )
     {
+        services.AddSingleton( new MenuPlacement( ApplicationMenuSection.Settings, "source-view-preferences", 90, () => SourceEditingText.CodeAndSplitPreferences ) );
         services.AddSingleton( new PanelDefinition( "source", () => SourceEditingText.RibbonSourceEditor ) );
         services.AddSingleton( new PanelPlacement( "source", "view-code", 10, () => SourceEditingText.RibbonEditHtml, "code" ) );
         services.AddSingleton( new PanelPlacement( "source", "drafts", 20, () => SourceEditingText.RibbonDrafts, "draft" ) );

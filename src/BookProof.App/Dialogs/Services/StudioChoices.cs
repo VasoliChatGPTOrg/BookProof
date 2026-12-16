@@ -20,7 +20,7 @@ internal sealed class StudioChoices : IStudioChoices
     public Task<ConfirmationChoice> ReplacePdfAsync( Window owner ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioReplacePdfDialog", StudioClasses.ReplacePdfDialog, UiText.ReplaceSourcePDF,
             UiText.SaveTheCurrentProjectBeforeReplacingThePDFReplace,
-            ( UiText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ) );
+            ( ShellText.SaveProject, ConfirmationChoice.Save ), ( UiText.ReplacePdfWithoutSaving, ConfirmationChoice.Replace ) ) );
 
     public Task<ConfirmationChoice> RemoveSourceAsync( Window owner, string source, string consequence ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioRemoveSourceDialog", StudioClasses.ConfirmChangesDialog, UiText.Format( UiText.RemoveSourceTitle, source ), consequence,

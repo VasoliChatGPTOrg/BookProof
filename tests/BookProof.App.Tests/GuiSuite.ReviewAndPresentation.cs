@@ -298,7 +298,7 @@ internal sealed partial class GuiSuite
             var picked = false;
             studio.Files.Pick = ( title, patterns ) =>
             {
-                picked = title == UiText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
+                picked = title == ShellText.OpenEpub && patterns.SequenceEqual( new[] { "*.epub" } );
                 return Task.FromResult<string?>( Path.Combine( _repositoryRoot, "samples", "revision.epub" ) );
             };
             open.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

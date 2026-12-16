@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
 
     private void RecoveryWriteFailed( Exception error )
     {
-        var failure = OperationFailure( error, UiText.Project, UiText.RecoveryCopyCouldNotBeWritten );
+        var failure = OperationFailure( error, ShellText.Project, UiText.RecoveryCopyCouldNotBeWritten );
         if ( !_closed && failure is not null )
         {
             GlobalStatus.Text = failure;
@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error )
         {
-            ShowOperationFailure( error, UiText.Project, UiText.RecoveryCouldNotBeRestored );
+            ShowOperationFailure( error, ShellText.Project, UiText.RecoveryCouldNotBeRestored );
         }
     }
 

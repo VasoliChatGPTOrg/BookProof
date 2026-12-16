@@ -247,8 +247,8 @@ public sealed class ReadingFields( IReadingFieldHost host )
 
     private static string ReadingCaption( ReadingScheme scheme ) => scheme switch
     {
-        ReadingScheme.Light => DocumentSurfacesText.Light,
-        ReadingScheme.Dark => DocumentSurfacesText.Dark,
+        ReadingScheme.Light => ControlsText.Light,
+        ReadingScheme.Dark => ControlsText.Dark,
         ReadingScheme.Sepia => DocumentSurfacesText.ReadingSepia,
         _ => DocumentSurfacesText.FollowBookCss
     };

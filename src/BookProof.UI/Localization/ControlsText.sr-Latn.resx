@@ -228,4 +228,10 @@
   <data name="MoreTabs" xml:space="preserve">
     <value>Još kartica</value>
   </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Tamna</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Svetla</value>
+  </data>
 </root>

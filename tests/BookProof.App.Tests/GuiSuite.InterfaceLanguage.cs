@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
                     "The open workspace did not switch to Serbian: " + Home( translated ) );
                 Check( ReferenceEquals( translated.Session, session ) && ReferenceEquals( translated.State, state ) && buffer.Draft == draft && buffer.Modified,
                     "The workspace or its draft did not survive the language change" );
-                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+                Check( translated.GlobalStatus.Text?.Contains( ShellText.SerbianLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
                 // #486 (0669ab42): a preset palette caption follows the language handoff. #649 and #677 (323b19c9) moved the
                 // caption to the Formatting catalog, so the expected text is read from the catalog that owns it.
                 var serbianOcean = FormattingText.Resources.GetString( nameof( FormattingText.BookPaletteOcean ), serbian );
@@ -212,7 +212,7 @@ internal sealed partial class GuiSuite
                     && home == UiText.Resources.GetString( nameof( UiText.Home ), cyrillic ) && home.Any( letter => letter is >= '\u0400' and <= '\u04FF' ),
                     "The open workspace did not switch to Serbian Cyrillic: " + home );
                 Check( ReferenceEquals( translated.Session, session ) && buffer.Draft == draft && buffer.Modified, "The workspace or its draft did not survive the change to Cyrillic" );
-                Check( translated.GlobalStatus.Text?.Contains( UiText.SerbianCyrillicLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
+                Check( translated.GlobalStatus.Text?.Contains( ShellText.SerbianCyrillicLanguageName, StringComparison.Ordinal ) == true, translated.GlobalStatus.Text ?? "" );
                 Check( new InterfaceLanguageSetting( setting.SettingsPath ).Saved == InterfaceLanguage.SerbianCyrillic, "The Cyrillic choice was not saved for the next start" );
                 translated.CloseTestSession();
             } );

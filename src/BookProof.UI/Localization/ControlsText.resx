@@ -228,4 +228,10 @@
   <data name="MoreTabs" xml:space="preserve">
     <value>More tabs</value>
   </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
 </root>

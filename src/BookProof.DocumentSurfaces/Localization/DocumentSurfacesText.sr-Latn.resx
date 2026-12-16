@@ -153,9 +153,6 @@
   <data name="ColorCssValue" xml:space="preserve">
     <value>CSS boja (#RRGGBB)</value>
   </data>
-  <data name="Dark" xml:space="preserve">
-    <value>Tamna</value>
-  </data>
   <data name="DocumentViewPreferences2" xml:space="preserve">
     <value>Podešavanja prikaza dokumenta</value>
   </data>
@@ -179,9 +176,6 @@
   </data>
   <data name="Justify" xml:space="preserve">
     <value>Obostrano poravnanje</value>
-  </data>
-  <data name="Light" xml:space="preserve">
-    <value>Svetla</value>
   </data>
   <data name="MonospaceFontFamily" xml:space="preserve">
     <value>Monospace</value>

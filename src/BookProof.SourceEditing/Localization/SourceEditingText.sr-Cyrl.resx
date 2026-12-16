@@ -542,4 +542,7 @@
   <data name="RibbonSourceEditor" xml:space="preserve">
     <value>Уређивач извора</value>
   </data>
+  <data name="CodeAndSplitPreferences" xml:space="preserve">
+    <value>Подешавања Кода и Подељеног приказа…</value>
+  </data>
 </root>

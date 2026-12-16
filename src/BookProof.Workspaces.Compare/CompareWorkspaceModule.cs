@@ -12,6 +12,7 @@ public sealed class CompareWorkspaceModule : IBookProofModule
 
     public void Register( IServiceCollection services )
     {
+        services.AddSingleton<MenuPlacementFactory>( text => new MenuPlacement( "workspace", "mode-compare", 10, () => text( "RibbonStartComparison" ) ) );
         services.AddSingleton<WorkspaceRibbonFactory>( CompareRibbon.Create );
         services.AddSingleton( WorkspaceCatalog.LegacyLayout( WorkMode.Compare ) );
     }

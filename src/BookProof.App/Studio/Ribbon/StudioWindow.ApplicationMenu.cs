@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
             }
         } ),
             RoutingStrategies.Tunnel );
-        _secondaryQuickAccess = [ IconCommand( "redo", ShellText.Redo, "redo" ), IconCommand( "save", UiText.SaveProject, "save" ) ];
+        _secondaryQuickAccess = [ IconCommand( "redo", ShellText.Redo, "redo" ), IconCommand( "save", ShellText.SaveProject, "save" ) ];
         return Row( [ trigger, IconCommand( "undo", ShellText.Undo, "undo" ), .. _secondaryQuickAccess ] );
     }
 
@@ -226,13 +226,13 @@ public sealed partial class StudioWindow
         var project = Session.Project;
         var fields = new[]
         {
-            ( UiText.Project, _liveProjectPath ),
+            ( ShellText.Project, _liveProjectPath ),
             ( ControlsText.Original, project.Before?.Name ),
             ( ControlsText.Revision, project.After?.Name ),
             ( UiText.PDF, project.PdfName )
         };
-        return new DialogViewWindow( new RibbonNoticeDialog( UiText.ProjectProperties,
+        return new DialogViewWindow( new RibbonNoticeDialog( ShellText.ProjectProperties,
             string.Join( Environment.NewLine,
-                fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( UiText.SettingsChoice, field.Item1, field.Item2 ) ) ) ) ).ShowDialog( this );
+                fields.Where( field => field.Item2 is not null ).Select( field => UiText.Format( ShellText.SettingsChoice, field.Item1, field.Item2 ) ) ) ) ).ShowDialog( this );
     }
 }

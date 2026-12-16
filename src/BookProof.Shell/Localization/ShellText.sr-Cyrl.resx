@@ -463,4 +463,73 @@
   <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
     <value>Сачекајте упис датотеке пре отварања другог пројекта.</value>
   </data>
+  <data name="CloseProject" xml:space="preserve">
+    <value>Затвори пројекат</value>
+  </data>
+  <data name="DocumentViewPreferences" xml:space="preserve">
+    <value>Подешавања приказа документа…</value>
+  </data>
+  <data name="EnglishLanguageName" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="InterfaceLanguageTitle" xml:space="preserve">
+    <value>Језик интерфејса</value>
+  </data>
+  <data name="MenuApplication" xml:space="preserve">
+    <value>Апликација</value>
+  </data>
+  <data name="MenuSaveAndExport" xml:space="preserve">
+    <value>Чување и извоз</value>
+  </data>
+  <data name="MenuSources" xml:space="preserve">
+    <value>Извори</value>
+  </data>
+  <data name="NewProject" xml:space="preserve">
+    <value>Нови пројекат</value>
+  </data>
+  <data name="OpenEpub" xml:space="preserve">
+    <value>Отвори EPUB</value>
+  </data>
+  <data name="OpenOriginalBook" xml:space="preserve">
+    <value>Отвори оригиналну књигу</value>
+  </data>
+  <data name="OpenOriginalPDF" xml:space="preserve">
+    <value>Отвори оригинални PDF</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Отвори пројекат</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Пројекат</value>
+  </data>
+  <data name="ProjectProperties" xml:space="preserve">
+    <value>Својства пројекта</value>
+  </data>
+  <data name="RevertProject" xml:space="preserve">
+    <value>Врати сачувани пројекат</value>
+  </data>
+  <data name="SaveProject" xml:space="preserve">
+    <value>Сачувај пројекат</value>
+  </data>
+  <data name="SaveProjectAs" xml:space="preserve">
+    <value>Сачувај пројекат као…</value>
+  </data>
+  <data name="SerbianCyrillicLanguageName" xml:space="preserve">
+    <value>Српски (ћирилица)</value>
+  </data>
+  <data name="SerbianLanguageName" xml:space="preserve">
+    <value>Srpski (latinica)</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Подешавања</value>
+  </data>
+  <data name="SettingsChoice" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Систем</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
 </root>

@@ -541,4 +541,7 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RibbonSourceEditor" xml:space="preserve">
     <value>Source editor</value>
   </data>
+  <data name="CodeAndSplitPreferences" xml:space="preserve">
+    <value>Code and Split preferences…</value>
+  </data>
 </root>

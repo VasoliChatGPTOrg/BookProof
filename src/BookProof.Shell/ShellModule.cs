@@ -23,6 +23,7 @@ public sealed class ShellModule : IBookProofModule, ILocalizedModule, IStyledMod
     public void Register( IServiceCollection services )
     {
         services.AddSingleton( new PanelDefinition( "history", () => ShellText.History ) );
+        ShellMenu.Register( services );
         services.AddScoped<ISessionParticipant<EditingSession>, ShellSession>();
         services.AddSingleton( provider => new InterfaceLanguageSetting( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "interface-language.json" ) ) );
         services.AddSingleton( provider => new RecentWorkspaceFiles( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "recent-files.json" ) ) );

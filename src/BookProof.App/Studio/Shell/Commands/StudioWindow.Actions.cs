@@ -198,7 +198,7 @@ public sealed partial class StudioWindow
             }
             catch ( Exception ex )
             {
-                ShowOperationFailure( ex, UiText.Project );
+                ShowOperationFailure( ex, ShellText.Project );
             }
             finally
             {
