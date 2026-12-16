@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SynchronizationSession? SyncSession => _sessionScope?.Find<SynchronizationSession>();
+    private SynchronizationSession? SyncSession => SessionParticipants?.Find<SynchronizationSession>();
 
     private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 

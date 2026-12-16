@@ -129,7 +129,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private PdfEvidenceSession? ScanSession => _sessionScope?.Find<PdfEvidenceSession>();
+    private PdfEvidenceSession? ScanSession => SessionParticipants?.Find<PdfEvidenceSession>();
 
     private void RegisterPdfCommands()
     {

@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private DraftReviewMonitor? DraftMonitor => _sessionScope?.Find<DraftReviewMonitor>();
+    private DraftReviewMonitor? DraftMonitor => SessionParticipants?.Find<DraftReviewMonitor>();
 
     internal Task DraftReviewTask => DraftMonitor?.Pending ?? Task.CompletedTask;
 

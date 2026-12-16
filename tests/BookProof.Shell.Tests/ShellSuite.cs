@@ -102,6 +102,34 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #648 and #634. A save keeps the edit version. Each window decides independently which deliveries still matter.
+        await Test( "A saved session drops queued edits and a retired window receives no further changes", () =>
+        {
+            var session = new EditingSession();
+            var queued = new Queue<Action>();
+            var seen = new List<SessionChangeKind>();
+            var live = true;
+            using var first = new SessionObservation( session, Open, queued.Enqueue, _ => live, change => seen.Add( change.Kind ) );
+            using var second = new SessionObservation( session, Open, queued.Enqueue, _ => true, _ => throw new InvalidOperationException() );
+            Check( !ReferenceEquals( first.Participants.Find<ShellSession>(), second.Participants.Find<ShellSession>() ) );
+            session.Touch();
+            session.MarkSaved();
+            second.Dispose();
+            Check( second.Participants.Find<ShellSession>() is null );
+            while ( queued.TryDequeue( out var deliver ) )
+            {
+                deliver();
+            }
+            Check( seen.SequenceEqual( [ SessionChangeKind.Saved ] ) );
+            session.Touch();
+            live = false;
+            queued.Dequeue()();
+            Check( queued.Count == 0 && seen.Count == 1 );
+            return Task.CompletedTask;
+
+            SessionScope<EditingSession> Open( EditingSession current ) => new( factory, current );
+        } );
+
         // #651: a pending import belongs to this workspace. A close during either await leaves the kept list alone.
         await Test( "Closing during portable workspace import cannot overwrite the kept definition",
             async () =>

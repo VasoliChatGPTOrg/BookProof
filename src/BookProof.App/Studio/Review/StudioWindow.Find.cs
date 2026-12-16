@@ -11,9 +11,9 @@ public sealed partial class StudioWindow
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
 
-    private FindSession? ActiveFind => _sessionScope?.Find<FindSession>();
+    private FindSession? ActiveFind => SessionParticipants?.Find<FindSession>();
 
-    private ReplacementSession? Replacements => _sessionScope?.Find<ReplacementSession>();
+    private ReplacementSession? Replacements => SessionParticipants?.Find<ReplacementSession>();
 
     internal Task FindTask => FindController.Pending;
 

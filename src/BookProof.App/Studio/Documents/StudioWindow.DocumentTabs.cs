@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
 
     internal Task DocumentTabActionTask => TabActions.DocumentTabActionTask;
 
-    private DocumentSurfacesSession? TabSession => _sessionScope?.Find<DocumentSurfacesSession>();
+    private DocumentSurfacesSession? TabSession => SessionParticipants?.Find<DocumentSurfacesSession>();
 
     private bool HasActiveBookTab => !PdfFocused && TabSession?.Active is not null;
 

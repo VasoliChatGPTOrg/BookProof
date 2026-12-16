@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private AutomationPanel PlanPanel => field ??= new( new AutomationPanelHost( this ), _names, Events );
 
-    private AutomationSession? Automation => _sessionScope?.Find<AutomationSession>();
+    private AutomationSession? Automation => SessionParticipants?.Find<AutomationSession>();
 
     internal AutomationPlan AutomationPlan => PlanPanel.AutomationPlan;
 

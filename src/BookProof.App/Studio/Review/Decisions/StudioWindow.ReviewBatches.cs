@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private ImmutableArray<string> _decisionCommands = [];
 
-    private ReviewSession? Decisions => _sessionScope?.Find<ReviewSession>();
+    private ReviewSession? Decisions => SessionParticipants?.Find<ReviewSession>();
 
     private void RegisterDecisionCommands()
     {

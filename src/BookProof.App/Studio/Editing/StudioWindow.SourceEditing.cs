@@ -84,16 +84,16 @@ public sealed partial class StudioWindow
 
     private void RegisterSourceCommands()
     {
-        SourceLanguageCommands languages = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
+        SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
         languages.Register( _commandRouter, OpenLanguageMenu, document => LanguageTask = EditLanguageAsync( document ), DetectLanguageAsync );
-        SourceTransformCommands transforms = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
+        SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, SourceDraftActions.CleanSourceAsync,
             SelectSourceScopeAsync, SetSourceScope, SourceDraftActions.EditSourceStructureAsync ) );
-        SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
+        SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
         commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
-        SourceCompletionCommands completion = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
+        SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }
 
@@ -115,7 +115,7 @@ public sealed partial class StudioWindow
     private sealed class SourceCommandHost( StudioWindow window ) : ISourceCommandHost
     {
         public EditingSession Session => window.Session;
-        public SourceEditingSession? SourceSession => window._sessionScope?.Find<SourceEditingSession>();
+        public SourceEditingSession? SourceSession => window.SessionParticipants?.Find<SourceEditingSession>();
         public SourceSelectionState Selections => window.Selections;
         public EventWork Events => window.Events;
         public ParagraphSelection? StyleSelection

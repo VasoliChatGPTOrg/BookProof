@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
     private sealed class ReadingToolsHost( StudioWindow window ) : IReadingToolsHost
     {
         public EditingSession Session => window.Session;
-        public SessionScope<EditingSession>? Scope => window._sessionScope;
+        public SessionScope<EditingSession>? Scope => window.SessionParticipants;
         public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
         public bool Closed => window._closed;
         public bool UsesCode => window.Selections.UsesCode;

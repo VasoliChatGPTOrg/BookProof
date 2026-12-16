@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
 
     internal Task BackgroundStyleTask { get; private set; } = Task.CompletedTask;
 
-    private DraftStyleOptimizer? StyleOptimizer => _sessionScope?.Find<DraftStyleOptimizer>();
+    private DraftStyleOptimizer? StyleOptimizer => SessionParticipants?.Find<DraftStyleOptimizer>();
 
     private void ObserveDraftStyles()
     {

@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 
     private WorkspaceDescriptor ActiveWorkspace => CustomTabs.Descriptor ?? Workspaces.Current( State );
 
-    private ShellSession? WorkspaceSession => _sessionScope?.Find<ShellSession>();
+    private ShellSession? WorkspaceSession => SessionParticipants?.Find<ShellSession>();
 
     private string? WorkspaceUnavailable( WorkspaceKind kind ) => Workspaces.Contains( kind ) && WorkspaceSession is { } view
         ? view.Unavailable( kind, UiText.Lookup ) : ShellText.WorkspaceNotIncluded;

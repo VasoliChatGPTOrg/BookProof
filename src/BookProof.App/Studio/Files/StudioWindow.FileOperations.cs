@@ -17,8 +17,10 @@ public sealed partial class StudioWindow
         await replace( request );
     } );
 
-    private IDisposable? _fileSessionChanges;
-    private SessionScope<EditingSession>? _sessionScope;
+    private SessionObservation? _observation;
+
+    private SessionScope<EditingSession>? SessionParticipants => _observation?.Participants;
+
     private readonly InputGate _inputGate = new();
 
     private static readonly FileCommandRules FileRules = new();
@@ -34,8 +36,8 @@ public sealed partial class StudioWindow
     private void ObserveFileSession()
     {
         StopObservingFileSession();
-        _sessionScope = _runtime.OpenSession( Session );
-        _fileSessionChanges = Session.ObserveChanges( DispatchSessionChange, OnFileSessionChanged );
+        _observation = new( Session, _runtime.OpenSession, DispatchSessionChange,
+            session => !_closed && ReferenceEquals( Session, session ), _ => RefreshSession() );
         ObserveDraftStyles();
         _fileWrites.ClearFailures();
         _analysis.Clear();
@@ -50,10 +52,9 @@ public sealed partial class StudioWindow
 
     private void StopObservingFileSession()
     {
-        _fileSessionChanges?.Dispose();
-        _fileSessionChanges = null;
-        _sessionScope?.Dispose();
-        _sessionScope = null;
+        var previous = _observation;
+        _observation = null;
+        previous?.Dispose();
     }
 
     private static void DispatchSessionChange( Action deliver )
@@ -68,17 +69,8 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void OnFileSessionChanged( EditingSession session, SessionChangedEventArgs change )
+    private void RefreshSession()
     {
-        if ( _closed || !ReferenceEquals( Session, session ) || _sessionScope is not { } scope )
-            return;
-        // A queued edit can arrive after a newer edit or a save at the same version.
-        if ( !IsCurrent() )
-            return;
-        scope.OnChanged();
-        // A participant may have replaced the view or published a newer change inline.
-        if ( !ReferenceEquals( scope, _sessionScope ) || !IsCurrent() )
-            return;
         CancelSynchronization();
         UpdateSelectedChangeDetails();
         UpdateComparisonFreshness();
@@ -92,9 +84,6 @@ public sealed partial class StudioWindow
         {
             QueueFind( true );
         }
-        return;
-
-        bool IsCurrent() => change.Version == session.ChangeVersion && change.Dirty == session.Dirty;
     }
 
     private string? FileCommandUnavailable( string id ) => FileRules.Unavailable( id, _fileWrites.Active, Session, _analysis.Validation );

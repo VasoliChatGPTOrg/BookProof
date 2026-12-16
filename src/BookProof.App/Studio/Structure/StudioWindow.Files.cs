@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private const string NewDocumentName = "new-document.xhtml";
 
-    private EpubStructureSession? StructureSession => _sessionScope?.Find<EpubStructureSession>();
+    private EpubStructureSession? StructureSession => SessionParticipants?.Find<EpubStructureSession>();
 
     private void RegisterFileStructureCommands()
     {

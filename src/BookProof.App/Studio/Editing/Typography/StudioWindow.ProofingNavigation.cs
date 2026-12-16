@@ -4,7 +4,7 @@ public sealed partial class StudioWindow
 {
     private ProofingCommands? _proofingCommands;
 
-    private ProofingSession? ActiveProofing => _sessionScope?.Find<ProofingSession>();
+    private ProofingSession? ActiveProofing => SessionParticipants?.Find<ProofingSession>();
 
     private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
         () => CurrentProofingQueue is not null, HasListedProofingIssue, UiText.Lookup );
