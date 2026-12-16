@@ -356,7 +356,7 @@ class ModuleBuildTests(unittest.TestCase):
         modules = {item['id']: item for item in registry['modules']}
         permitted = {'BookProof.Module.' + name for name in (
             'Core', 'Composition', 'UI', 'Ribbon.Contracts', 'Ribbon', 'DocumentNavigation',
-            'EpubNavigation', 'DocumentSurfaces', 'Shell', 'Reading', 'Workspaces.Reading')}
+            'EpubNavigation', 'DocumentSurfaces', 'Preferences', 'Shell', 'Reading', 'Workspaces.Reading')}
         self.assertEqual(permitted, set(declared))
         for name, item in declared.items():
             with self.subTest(module=name):
