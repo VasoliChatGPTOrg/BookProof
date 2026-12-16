@@ -38,6 +38,28 @@ and register docking commands. Ribbon renders standard controls from the
 catalog supplied at startup. The Reading contract fixes the allowed panels to
 history, bookmarks and annotations and checks the three available tabs.
 
+## Command and session ownership after extraction (#646, #648, #651, #655)
+
+The host binds installed commands to one router. The declaration, validation
+and action live with the owning package. App still contributes native window
+actions and the remaining literal rows in `StudioCommandCatalog`. Use the
+[command matrix](workspaces-v17/command-matrix.md) for the current mapping.
+The original counts later in this inventory describe the migration baseline.
+
+| Interaction | Package responsibility | Adapter responsibility |
+| --- | --- | --- |
+| Open, save, replace or close a project | Shell checks the active session, pending writes and the revision after confirmation | File pickers, storage access and window handover |
+| Navigate a book | Navigation owns contents history and note traversal. Reading follows page markers and clean view | Open the target and report the current reading position |
+| Split, float or annotate a pane | DocumentSurfaces owns pane transitions and ink mode. EditorSurfaces supplies linked editor selections | Place native windows and relay the active document |
+| Change type or check spelling | Formatting owns font actions. Proofing publishes only current results | Present the selection and refresh command availability on publication |
+
+The session replacement test follows the original 22 background operations.
+Six fields remain in StudioWindow. Seven operations receive explicit reset
+calls in their packages. The session scope disposes the Find and draft review
+participants. Seven operations belong to longer-lived owners, including
+recovery, print output and account access. Completion has its own operation,
+independent of the source-changing command slot.
+
 ## Optional publishing dashboard (#662, #683)
 
 Full includes the dashboard by default. Setting `BookProofIncludePublishing=false`

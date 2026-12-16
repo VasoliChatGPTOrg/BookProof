@@ -161,10 +161,36 @@ The corrections were Findings `456a06fc`, Automation `8811da80`, PrintSetup
 [Build 1714](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753)
 at `8fb25dd4` verified the [Composition package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153309766780)
 with command execution modes and the [EPUB structure package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153314753183)
-with the explorer menu. It predates the Zotero correction and the most recent
-editor adapters. Check the next run for Automation `82ae201f`, DocumentSurfaces
-`cca7f604`, Navigation and Findings `383f2daa`, Ribbon `fc94bffc`,
-SourceEditing `b9409b4e`, Shell `d745f8bb` and PrintSetup `6ae88a46`.
+with the explorer menu. It verified 34/49 packages, with 20 builds and
+14 cache hits. Nine failed and six did not run. The jobs spanned 1,948
+seconds and used 250.60 runner minutes.
+
+[Build 1733](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355)
+requested integration at `7853a44d`. The module gate verified 36/49 packages
+and covered all the packages of nine functional areas. It reused 33 and built
+[Ribbon](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330782229),
+[Review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330956102)
+and [Zotero](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355/job/153330998062).
+Eight failed and five could not run. The jobs spanned 952 seconds and used
+85.15 runner minutes. These incomplete runs had different cache hits and
+dependency graphs. Neither gives a full build duration.
+
+| Failed package | Correction on main |
+| --- | --- |
+| Navigation | `7d142e69` separates the local currency check |
+| PrintSetup | `f91fd2be` binds preview commands to the selected actions and simplifies cache and preflight guards |
+| Shell | `df321deb` applies the project lifecycle cleanup |
+| Findings | `5e88107f` checks the unchanged invalid draft in one pattern |
+| Automation | `a5494566` applies the preparation review fixture cleanup |
+| DocumentSurfaces | `a9c15b61` applies the surface fixture cleanup |
+| SourceEditing | `9d719abb` supplies the XHTML document required by the language selection test |
+| Zotero.Desktop | `6b755d2e` handles Keychain update and insertion statuses explicitly |
+
+[Build 1748](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49774084680)
+at `efe26e77` includes the first seven corrections and the shared View tab.
+The next integration dispatch must include the Keychain change and the
+fixture changes through `32996207`. The duplicate inventory now retains
+325 test regions and two production regions. No new duplicates were accepted.
 
 With `5db0d5ad` the Reading contract resolves the controls on all three
 pages with the reader's actual installed catalogs. DocumentNavigation

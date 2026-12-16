@@ -96,12 +96,17 @@ on `f148f26e` verified 34 of 49 packages and failed nine.
 [Build 1714](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753)
 on `8fb25dd4` passed Composition and EpubStructure. See the checkpoint for
 the corrections, including the two automatic commits `b9409b4e` and `6ae88a46`.
-Check the new command owners, the standalone Reading contract and project
-handover against a descendant of `5a7076bf`. GitHub coalesces subsequent
-pushes. Check the tested SHA for all later work, particularly the headless
-packages and the integrated adapters. Keep the module-only mode during extraction,
-then resume the integration work and tests tracked by #675. No ticket closes
-without its complete scope and passing GitHub evidence.
+[Build 1733](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49769987355)
+requested integration at `7853a44d`. It verified 36/49 packages. The
+[checkpoint](design/LOOP-STATUS.md) maps all eight failures to corrections.
+[Build 1748](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49774084680)
+at `efe26e77` predates the Keychain fix in `6b755d2e` and the isolated fixture
+changes through `32996207`. Continue stabilizing the package graph, then check
+the Reading contract and Studio integration through a manual dispatch with
+`run_integration=true`. A pending push can replace a pending dispatch. Inspect
+the event SHA and the actual jobs. A verified package set alone cannot establish
+functional completion. Keep #675 open until the combined checks and platform
+evidence are available.
 
 ## 2026-12-15 — Opus runner pause (print conformance, integrated GUI blocked)
 
