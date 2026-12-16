@@ -4186,44 +4186,14 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Izaberite zamensku sliku korica</value>
   </data>
-  <data name="PrintSettingRevealed" xml:space="preserve">
-    <value>{0} je u inspektoru podešavanja štampe.</value>
-  </data>
-  <data name="PrintSettingRefused" xml:space="preserve">
-    <value>{0} nije izmenjeno: {1}</value>
-  </data>
-  <data name="PrintProfileNewName" xml:space="preserve">
-    <value>Profil štampe</value>
-  </data>
-  <data name="PrintProfileKept" xml:space="preserve">
-    <value>Profil štampe „{0}” je sačuvan među vašim šablonima.</value>
-  </data>
-  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
-    <value>Profil štampe nije mogao da se sačuva.</value>
-  </data>
-  <data name="PrintProfileStarted" xml:space="preserve">
-    <value>Novi profil štampe „{0}”: sva podešavanja se nasleđuju.</value>
-  </data>
   <data name="PrintProfileExported" xml:space="preserve">
     <value>Profil štampe „{0}” je izvezen u {1}.</value>
-  </data>
-  <data name="PrintPreparationReset" xml:space="preserve">
-    <value>Normalizacija teksta, heuristike i prepoznavanje strukture se ponovo nasleđuju.</value>
-  </data>
-  <data name="NumberedName" xml:space="preserve">
-    <value>{0} {1}</value>
-  </data>
-  <data name="PrintProfileDuplicated" xml:space="preserve">
-    <value>Profil štampe „{0}” je kopija prethodnog.</value>
   </data>
   <data name="PrintProfileImport" xml:space="preserve">
     <value>Uvezi datoteku profila…</value>
   </data>
   <data name="PrintProfileImported" xml:space="preserve">
     <value>Profil štampe „{0}” je uvezen iz {1}.</value>
-  </data>
-  <data name="PrintProfileApplied" xml:space="preserve">
-    <value>Projekat koristi sačuvani profil štampe „{0}”.</value>
   </data>
   <data name="PrintProfileEmbedCover" xml:space="preserve">
     <value>Ugradi koricu iz datoteke…</value>
@@ -4236,9 +4206,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} nije moguće uvesti: {1}</value>
-  </data>
-  <data name="PrintSettingsUseProfile" xml:space="preserve">
-    <value>Upotreba profila „{0}”</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Prihvati sve prikazane predloge</value>

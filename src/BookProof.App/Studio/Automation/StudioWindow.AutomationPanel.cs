@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         ImmutableArray<string> documents = [ .. session.Project.After!.AllDocuments.Select( document => document.Path ) ];
-        var name = stage?.Name ?? UiText.Format( UiText.NumberedName, AutomationPanel.AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
+        var name = stage?.Name ?? UiText.Format( ControlsText.NumberedName, AutomationPanel.AutomationKindTitle( kind ), AutomationPlan.Stages.Length + 1 );
         return kind switch
         {
             AutomationStageKind.Css => await Dialogs.CssRulesAsync( this, new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, RuleFiles,

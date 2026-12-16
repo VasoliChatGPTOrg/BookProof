@@ -4186,44 +4186,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Choose a replacement cover image</value>
   </data>
-  <data name="PrintSettingRevealed" xml:space="preserve">
-    <value>{0} is in the print settings inspector.</value>
-  </data>
-  <data name="PrintSettingRefused" xml:space="preserve">
-    <value>{0} was not changed: {1}</value>
-  </data>
-  <data name="PrintProfileNewName" xml:space="preserve">
-    <value>Print profile</value>
-  </data>
-  <data name="PrintProfileKept" xml:space="preserve">
-    <value>Print profile "{0}" is kept with your presets.</value>
-  </data>
-  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
-    <value>The print profile could not be stored.</value>
-  </data>
-  <data name="PrintProfileStarted" xml:space="preserve">
-    <value>New print profile "{0}": every setting inherits.</value>
-  </data>
   <data name="PrintProfileExported" xml:space="preserve">
     <value>Print profile "{0}" exported to {1}.</value>
-  </data>
-  <data name="PrintPreparationReset" xml:space="preserve">
-    <value>Text normalization, heuristics and structure detection inherit again.</value>
-  </data>
-  <data name="NumberedName" xml:space="preserve">
-    <value>{0} {1}</value>
-  </data>
-  <data name="PrintProfileDuplicated" xml:space="preserve">
-    <value>Print profile "{0}" is a copy of the previous one.</value>
   </data>
   <data name="PrintProfileImport" xml:space="preserve">
     <value>Import profile file…</value>
   </data>
   <data name="PrintProfileImported" xml:space="preserve">
     <value>Print profile "{0}" imported from {1}.</value>
-  </data>
-  <data name="PrintProfileApplied" xml:space="preserve">
-    <value>The project uses the kept print profile "{0}".</value>
   </data>
   <data name="PrintProfileEmbedCover" xml:space="preserve">
     <value>Embed cover from file…</value>
@@ -4236,9 +4206,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} could not be imported: {1}</value>
-  </data>
-  <data name="PrintSettingsUseProfile" xml:space="preserve">
-    <value>Use profile “{0}”</value>
   </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>

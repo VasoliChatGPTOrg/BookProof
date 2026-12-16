@@ -1,28 +1,24 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.PrintSetup;
 
-public sealed partial class StudioWindow
+/// <summary>Binds the visible ribbon fields to the same effective values and undo history as the inspector.</summary>
+public sealed class PrintRibbonFields( Func<PrintProfileEditor> current, Action<string, Control> track )
 {
     /// <summary>Set while the print ribbon fields show the profile, so that what they are given is not taken as an edit.</summary>
     private readonly SuppressionScope _showingPrintFields = new();
-
-    /// <summary>The drop-down button's column of a choice field's template, beside the chosen text.</summary>
-    private const double PrintChoiceButtonWidth = 32;
 
     /// <summary>
     /// A compact field of a print ribbon: the command's glyph, an editor for its number or choice setting, and the setting's
     /// unit. It shows the value the settings inspector resolves, and an edit states that value in the same profile, as a
     /// step of the inspector's undo history.
     /// </summary>
-    private Control PrintField( string id )
+    public Control Create( PrintRibbonCommand command )
     {
-        var command = _printCommands[ id ];
         var definition = command.Binding.Setting!;
         Control editor = definition.Kind == PrintSettingKind.Number ? PrintNumberField( definition ) : PrintChoiceField( definition );
-        editor.Tag = id;
-        Track( id, editor );
-        Titled( editor );
+        editor.Tag = command.Id;
+        track( command.Id, editor );
         AutomationProperties.SetHelpText( editor, PrintSettingText.Help( definition ) );
         var field = Row( Glyph( command.Icon ), editor );
         if ( definition.Unit.Length > 0 )
@@ -59,7 +55,7 @@ public sealed partial class StudioWindow
             ItemsSource = definition.Choices.Select( option => new ViewChoice<string>( option, PrintSettingText.Choice( definition, option ) ) ).ToArray(),
             Classes = { StudioClasses.PrintFieldChoice }
         };
-        choice.AttachedToVisualTree += ( _, _ ) => FitPrintChoice( choice );
+        choice.AttachedToVisualTree += ( _, _ ) => FitChoice( choice );
         choice.SelectionChanged += ( _, _ ) =>
         {
             if ( choice.SelectedItem is ViewChoice<string> chosen )
@@ -70,46 +66,25 @@ public sealed partial class StudioWindow
         return choice;
     }
 
-    /// <summary>
-    /// Makes a choice field as wide as its longest choice in the font the ribbon gives it, in the interface language, so
-    /// that no choice is cut off and choosing another one does not move the ribbon's groups.
-    /// </summary>
-    private static void FitPrintChoice( ComboBox choice )
-    {
-        var probe = new TextBlock
-        {
-            FontSize = choice.FontSize,
-            FontFamily = choice.FontFamily,
-            FontWeight = choice.FontWeight
-        };
-        var widest = choice.Items.Select( option => option?.ToString() ?? "" ).Max( caption =>
-        {
-            probe.Text = caption;
-            probe.Measure( Size.Infinity );
-            return probe.DesiredSize.Width;
-        } );
-        choice.MinWidth = Math.Ceiling( widest + choice.Padding.Left + choice.Padding.Right + choice.BorderThickness.Left + choice.BorderThickness.Right + PrintChoiceButtonWidth );
-    }
-
     /// <summary>States what a ribbon field reports; the value the field already shows states nothing, as in the inspector.</summary>
     private void EditPrintSetting( PrintSettingDefinition definition, PrintSettingValue value )
     {
-        if ( _showingPrintFields.Suppressed || PrintSettings.StatusOf( definition.Key ).Effective.Value == value )
+        if ( _showingPrintFields.Suppressed || current().StatusOf( definition.Key ).Effective.Value == value )
             return;
-        StatePrintSetting( definition.Key, value, definition.Key );
+        current().Edit( definition.Key, value, definition.Key );
     }
 
     /// <summary>Shows each print ribbon field's resolved value, and where it comes from in its tooltip and item status.</summary>
-    private void ShowPrintRibbonFields()
+    public void Refresh( IEnumerable<PrintRibbonCommand> commands, IReadOnlyDictionary<string, List<Control>> controls )
     {
         using var showing = _showingPrintFields.Enter();
-        foreach ( var command in _printCommands.Values.Where( command => command.Binding.Action == PrintRibbonAction.Edit ) )
+        foreach ( var command in commands.Where( item => item.Binding.Action == PrintRibbonAction.Edit ) )
         {
             var definition = command.Binding.Setting!;
-            var status = PrintSettings.StatusOf( definition.Key );
+            var status = current().StatusOf( definition.Key );
             var shown = status.Effective.Value;
             var state = PrintSettingText.Status( status );
-            foreach ( var editor in Commands.GetValueOrDefault( command.Id ) ?? [] )
+            foreach ( var editor in controls.GetValueOrDefault( command.Id ) ?? [] )
             {
                 switch ( editor )
                 {
@@ -124,7 +99,7 @@ public sealed partial class StudioWindow
                 if ( editor is not ( NumericUpDown or ComboBox ) )
                     continue;
                 AutomationProperties.SetItemStatus( editor, state );
-                ToolTip.SetTip( editor, UiText.Format( ControlsText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
+                ToolTip.SetTip( editor, ControlsText.Format( ControlsText.TwoPartDetail, PrintSettingText.LabelWithUnit( definition ), state ) );
             }
         }
     }

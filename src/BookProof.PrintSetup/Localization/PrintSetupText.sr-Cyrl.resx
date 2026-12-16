@@ -1621,4 +1621,34 @@
   <data name="PrintTabTypesetting" xml:space="preserve">
     <value>Типографија</value>
   </data>
+  <data name="PrintPreparationReset" xml:space="preserve">
+    <value>Нормализација текста, хеуристике и препознавање структуре се поново наслеђују.</value>
+  </data>
+  <data name="PrintProfileApplied" xml:space="preserve">
+    <value>Пројекат користи сачувани профил штампе „{0}”.</value>
+  </data>
+  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
+    <value>Профил штампе није могао да се сачува.</value>
+  </data>
+  <data name="PrintProfileDuplicated" xml:space="preserve">
+    <value>Профил штампе „{0}” је копија претходног.</value>
+  </data>
+  <data name="PrintProfileKept" xml:space="preserve">
+    <value>Профил штампе „{0}” је сачуван међу вашим шаблонима.</value>
+  </data>
+  <data name="PrintProfileNewName" xml:space="preserve">
+    <value>Профил штампе</value>
+  </data>
+  <data name="PrintProfileStarted" xml:space="preserve">
+    <value>Нови профил штампе „{0}”: сва подешавања се наслеђују.</value>
+  </data>
+  <data name="PrintSettingRefused" xml:space="preserve">
+    <value>{0} није измењено: {1}</value>
+  </data>
+  <data name="PrintSettingRevealed" xml:space="preserve">
+    <value>{0} је у инспектору подешавања штампе.</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Употреба профила „{0}”</value>
+  </data>
 </root>

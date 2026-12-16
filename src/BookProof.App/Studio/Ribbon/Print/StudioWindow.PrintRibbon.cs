@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
     {
         PrintRibbonSize.Large => PrintLarge( placement.Command ),
         PrintRibbonSize.Small => PrintSmall( placement.Command ),
-        PrintRibbonSize.Field => PrintField( placement.Command ),
+        PrintRibbonSize.Field => ProfileFields.Create( _printCommands[ placement.Command ] ),
         _ => PrintIcon( placement.Command )
     };
 }

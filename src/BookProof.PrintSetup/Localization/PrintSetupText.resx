@@ -1620,4 +1620,34 @@
   <data name="PrintTabTypesetting" xml:space="preserve">
     <value>Typography</value>
   </data>
+  <data name="PrintPreparationReset" xml:space="preserve">
+    <value>Text normalization, heuristics and structure detection inherit again.</value>
+  </data>
+  <data name="PrintProfileApplied" xml:space="preserve">
+    <value>The project uses the kept print profile "{0}".</value>
+  </data>
+  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
+    <value>The print profile could not be stored.</value>
+  </data>
+  <data name="PrintProfileDuplicated" xml:space="preserve">
+    <value>Print profile "{0}" is a copy of the previous one.</value>
+  </data>
+  <data name="PrintProfileKept" xml:space="preserve">
+    <value>Print profile "{0}" is kept with your presets.</value>
+  </data>
+  <data name="PrintProfileNewName" xml:space="preserve">
+    <value>Print profile</value>
+  </data>
+  <data name="PrintProfileStarted" xml:space="preserve">
+    <value>New print profile "{0}": every setting inherits.</value>
+  </data>
+  <data name="PrintSettingRefused" xml:space="preserve">
+    <value>{0} was not changed: {1}</value>
+  </data>
+  <data name="PrintSettingRevealed" xml:space="preserve">
+    <value>{0} is in the print settings inspector.</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Use profile “{0}”</value>
+  </data>
 </root>

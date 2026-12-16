@@ -176,7 +176,7 @@ public sealed partial class StudioWindow
         } );
         Describe( choice, label );
         ToolTip.SetTip( choice, label );
-        choice.AttachedToVisualTree += ( _, _ ) => FitPrintChoice( choice );
+        choice.AttachedToVisualTree += ( _, _ ) => FitChoice( choice );
         choice.SelectionChanged += ( _, _ ) =>
         {
             if ( !_showingReadingFields.Suppressed && choice.SelectedItem is ViewChoice<T> chosen )

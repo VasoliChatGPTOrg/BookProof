@@ -204,4 +204,7 @@
   <data name="RightMargin" xml:space="preserve">
     <value>Desna margina</value>
   </data>
+  <data name="NumberedName" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
 </root>

@@ -16,6 +16,28 @@ public sealed record ViewChoice<T>( T Value, string Caption )
 
 public static class StudioControls
 {
+    /// <summary>
+    /// Makes a choice field as wide as its longest choice in its current font, in the interface language, so
+    /// that no choice is cut off and choosing another one does not move nearby controls.
+    /// </summary>
+    public static void FitChoice( ComboBox choice )
+    {
+        const double choiceButtonWidth = 32;
+        var probe = new TextBlock
+        {
+            FontSize = choice.FontSize,
+            FontFamily = choice.FontFamily,
+            FontWeight = choice.FontWeight
+        };
+        var widest = choice.Items.Select( option => option?.ToString() ?? "" ).Max( caption =>
+        {
+            probe.Text = caption;
+            probe.Measure( Size.Infinity );
+            return probe.DesiredSize.Width;
+        } );
+        choice.MinWidth = Math.Ceiling( widest + choice.Padding.Left + choice.Padding.Right + choice.BorderThickness.Left + choice.BorderThickness.Right + choiceButtonWidth );
+    }
+
     public static T RegisterControl<T>( INameScope names, string name, T control ) where T : Control
     {
         control.Name = name;

@@ -75,6 +75,31 @@ Check( "Undo restores the initial profile", panel.UndoChange() && panel.Profile 
 
 Check( "Redo restores the edited profile", panel.RedoChange() && panel.Profile == changed );
 
+// #700 and TD-78. Updating the print ribbon must not record a change. Typing twice in one field makes one undo step.
+PrintProfileEditor editor = new( second, _ => { }, () => { }, () => { } );
+
+Dictionary<string, List<Control>> fields = new( StringComparer.Ordinal );
+
+PrintRibbonFields ribbon = new( () => editor, ( id, control ) => fields.Add( id, [ control ] ) );
+
+var gutter = PrintRibbonCommands.Create().Single( command => command.Id == "print-gutter" );
+
+ribbon.Create( gutter );
+ribbon.Refresh( [ gutter ], fields );
+
+var number = ( NumericUpDown ) fields[ gutter.Id ].Single();
+
+var original = second.Profile;
+
+Check( "Showing an inherited gutter leaves the inspector history empty", number.Value == second.StatusOf( "gutter" ).Effective.Value.Number && !second.UndoChange() );
+
+number.Value = 7;
+number.Value = 8;
+
+Check( "The inspector receives the last typed gutter", second.StatusOf( "gutter" ).Effective.Value.Number == 8 );
+
+Check( "One undo reverts both edits", second.UndoChange() && second.Profile == original && !second.UndoChange() );
+
 // #461 and #596 (99ffc418): a missing PDF blocks output and diagnostic export includes book text only on request.
 // Exercise the shared view directly, without a native window, a printer or a PDF renderer.
 var sheets = PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );

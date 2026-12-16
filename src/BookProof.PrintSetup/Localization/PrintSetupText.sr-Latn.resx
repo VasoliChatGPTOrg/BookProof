@@ -1620,4 +1620,34 @@
   <data name="PrintTabTypesetting" xml:space="preserve">
     <value>Tipografija</value>
   </data>
+  <data name="PrintPreparationReset" xml:space="preserve">
+    <value>Normalizacija teksta, heuristike i prepoznavanje strukture se ponovo nasleđuju.</value>
+  </data>
+  <data name="PrintProfileApplied" xml:space="preserve">
+    <value>Projekat koristi sačuvani profil štampe „{0}”.</value>
+  </data>
+  <data name="PrintProfileCouldNotBeStored" xml:space="preserve">
+    <value>Profil štampe nije mogao da se sačuva.</value>
+  </data>
+  <data name="PrintProfileDuplicated" xml:space="preserve">
+    <value>Profil štampe „{0}” je kopija prethodnog.</value>
+  </data>
+  <data name="PrintProfileKept" xml:space="preserve">
+    <value>Profil štampe „{0}” je sačuvan među vašim šablonima.</value>
+  </data>
+  <data name="PrintProfileNewName" xml:space="preserve">
+    <value>Profil štampe</value>
+  </data>
+  <data name="PrintProfileStarted" xml:space="preserve">
+    <value>Novi profil štampe „{0}”: sva podešavanja se nasleđuju.</value>
+  </data>
+  <data name="PrintSettingRefused" xml:space="preserve">
+    <value>{0} nije izmenjeno: {1}</value>
+  </data>
+  <data name="PrintSettingRevealed" xml:space="preserve">
+    <value>{0} je u inspektoru podešavanja štampe.</value>
+  </data>
+  <data name="PrintSettingsUseProfile" xml:space="preserve">
+    <value>Upotreba profila „{0}”</value>
+  </data>
 </root>

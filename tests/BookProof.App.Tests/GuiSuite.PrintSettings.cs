@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "print-gutter" );
         Dispatcher.UIThread.RunJobs();
         Check( Equals( ( tabs.SelectedItem as TabItem )?.Tag, InspectorTab.Print ) && panel.ShownCategory == PrintSettingCategory.PageSetup && panel.Editor( "gutter" ) is NumericUpDown
-            && studio.State.PrintProfile is null && studio.GlobalStatus.Text == UiText.Format( UiText.PrintSettingRevealed, PrintSettingText.Label( PrintSettingRegistry.Find( "gutter" )! ) ),
+            && studio.State.PrintProfile is null && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintSettingRevealed, PrintSettingText.Label( PrintSettingRegistry.Find( "gutter" )! ) ),
             "The gutter command did not reveal its setting: " + studio.GlobalStatus.Text );
 
         // A typed value is stored with the project, shown as changed and resettable; the books and the draft stay as they were.
@@ -111,10 +111,10 @@ internal sealed partial class GuiSuite
         Check( panel.Profile.Id != before.Id && panel.Profile == before with
         {
             Id = panel.Profile.Id,
-            Name = UiText.PrintProfileNewName
+            Name = PrintSetupText.PrintProfileNewName
         }, "The duplicate does not carry the same values under a new name" );
         Execute( studio, "print-profile-new" );
-        Check( panel.Profile.Values.Count == 0 && panel.Profile.Name == UiText.Format( UiText.NumberedName, UiText.PrintProfileNewName, 2 ) && Value( "size" ) == PrintSettingRegistry.Find( "size" )!.Default,
+        Check( panel.Profile.Values.Count == 0 && panel.Profile.Name == UiText.Format( ControlsText.NumberedName, PrintSetupText.PrintProfileNewName, 2 ) && Value( "size" ) == PrintSettingRegistry.Find( "size" )!.Default,
             "A new profile did not start from the defaults: " + panel.Profile.Name );
 
         // The profile command offers the kept preset and a file import. A preset or an imported file replaces the project's
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
         Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, UiText.PrintProfileImport, UiText.PrintProfileEmbedCover ] ),
             "The profile command offers " + string.Join( ", ", choices.Select( choice => choice.Label ) ) );
         choices[ 0 ].Run();
-        Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileApplied, before.Name ),
+        Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintProfileApplied, before.Name ),
             "The kept preset did not become the project's profile" );
         var newer = PrintProfileFile.Serialize( PrintProfiles.Set( PrintProfiles.Create( "poetry", "Poetry" ), "gutter", PrintSettingValue.Of( 9m ) ) ).Replace( "\"settings\": {", "\"settings\": {\"laterSetting\": \"kept\",", StringComparison.Ordinal );
         ImportPrintProfileFile( studio, Path.GetFileName( file ), newer );
@@ -141,7 +141,7 @@ internal sealed partial class GuiSuite
         var importing = studio.ImportPrintProfileAsync();
         Check( !importing.IsCompleted, "The import did not wait for the selected profile file" );
         var editedProfile = PrintProfiles.Set( panel.Profile, "gutter", PrintSettingValue.Of( 6m ) );
-        studio.ChangePrintProfile( editedProfile, UiText.Format( UiText.PrintSettingsUseProfile, editedProfile.Name ) );
+        studio.ChangePrintProfile( editedProfile, UiText.Format( PrintSetupText.PrintSettingsUseProfile, editedProfile.Name ) );
         read.SetResult( [ .. Encoding.UTF8.GetBytes( newer ) ] );
         Pump( importing );
         studio.Files.ReadResource = null;
@@ -410,7 +410,7 @@ internal sealed partial class GuiSuite
         Check( panel.Profile.Id == "poetry" && panel.FindingsShown.SequenceEqual( [ "settings.laterSetting", "rules[0].scope", "assets" ] )
             && Find<StackPanel>( studio, "StudioPrintSettingsFindings" ).IsVisible
             && AutomationProperties.GetName( Find<StackPanel>( studio, "StudioPrintSettingsFindings" ) ) == UiText.Format( PrintSetupText.PrintSettingsFindingsHeading, 3 )
-            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( UiText.PrintSettingsUseProfile, "Poetry" ) ),
+            && AutomationProperties.GetName( panel.Undo ) == UiText.Format( PrintSetupText.PrintSettingsUndoNamed, UiText.Format( PrintSetupText.PrintSettingsUseProfile, "Poetry" ) ),
             "The newer file's fields are not listed: " + string.Join( ", ", panel.FindingsShown ) + " / " + studio.GlobalStatus.Text );
         Click( panel.Undo );
         Check( panel.Profile == edited && PrintProfileFile.Parse( studio.State.PrintProfile! ) == edited && panel.FindingsShown.Count == 0, "Undo did not return the profile before the import" );

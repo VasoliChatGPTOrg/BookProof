@@ -206,7 +206,7 @@ internal sealed partial class GuiSuite
         Settle( studio );
         AddAutomationTextStage( studio, "Alpha", "Gamma" );
         AddAutomationTextStage( studio, "Gamma", "Delta" );
-        string[] names = [ UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( UiText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
+        string[] names = [ UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 1 ), UiText.Format( ControlsText.NumberedName, AutomationText.AutomationKindText, 2 ) ];
         Check( studio.AutomationPlan.Stages.Select( stage => ( stage.Name, stage.TextRules!.Rules.Single().Pattern ) ).SequenceEqual( [ ( names[ 0 ], "Alpha" ), ( names[ 1 ], "Gamma" ) ] )
             && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.CanUndo,
             "The stage editors did not keep two stages, or they changed the book" );
