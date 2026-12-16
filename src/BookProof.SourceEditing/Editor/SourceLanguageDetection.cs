@@ -1,5 +1,5 @@
-using Vipl.BookProof.BlockEditing;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Typography;
 
 namespace Vipl.BookProof.SourceEditing;

@@ -1,5 +1,5 @@
-using Vipl.BookProof.BlockEditing;
 using Avalonia.Automation;
+using Vipl.BookProof.BlockEditing;
 
 namespace Vipl.BookProof.SourceEditing;
 

@@ -488,13 +488,14 @@ class ModuleBuildTests(unittest.TestCase):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         modules = {m['id']: m for m in plan(registry, files)['modules']}
-        for name, source, dependents in [
+        for name, sources, dependents in [
             # #654 and #678: paste and table import now share the headless clipboard sanitizer.
             # #671: the reader displays a selection without bringing in any block-edit implementation.
             # #679 and #659: preparation, notes and citations share the structural XHTML operations.
-            ('BlockEditing', 'SourceLists', {'Automation', 'Formatting', 'Notes', 'Preparation', 'Print',
+            # #650 and #678. A linked ID edit or wrapper change must leave the document kernel reusable.
+            ('BlockEditing', ('SourceLists', 'ElementAttributes', 'ElementEdits', 'SourceTags'), {'Automation', 'Formatting', 'Notes', 'Preparation', 'Print',
                                              'References', 'RichContent', 'SourceEditing', 'Zotero', 'Zotero.Desktop'}),
-            ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
+            ('Notes', ('SourceIndex',), {'Print', 'RichContent'}),
         ]:
             with self.subTest(name=name):
                 owner = f'BookProof.Module.{name}'
@@ -504,11 +505,12 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertEqual(dependencies, modules[owner]['dependencies'])
                 self.assertEqual([f'tests/BookProof.{name}.Tests/BookProof.{name}.Tests.csproj'],
                                  [test['project'] for test in modules[owner]['tests']])
-                path = f'src/BookProof.{name}/{source}.cs'
-                changed = {**files, path: (files[path][0], 'd' * 40)}
-                after = plan(registry, changed)['modules']
-                self.assertEqual({f'BookProof.Module.{module}' for module in dependents | {name}},
-                                 {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
+                for source in sources:
+                    path = f'src/BookProof.{name}/{source}.cs'
+                    changed = {**files, path: (files[path][0], 'd' * 40)}
+                    after = plan(registry, changed)['modules']
+                    self.assertEqual({f'BookProof.Module.{module}' for module in dependents | {name}},
+                                     {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
