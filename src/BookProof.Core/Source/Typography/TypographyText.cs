@@ -80,7 +80,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
         }
     }
 
-    internal static IReadOnlyList<TypographyText> ReadSelection( string source, int anchor, int active, CancellationToken ct )
+    public static IReadOnlyList<TypographyText> ReadSelection( string source, int anchor, int active, CancellationToken ct )
     {
         CheckSelection( source, anchor, active, ct );
         var ( start, end ) = SourceTextRuns.Bounds( source, anchor, active );
@@ -138,7 +138,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
             !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local is not ( HtmlTags.Anchor or HtmlTags.WordBreak ) );
 
     /// <summary>A finding for Text[offset..offset+length) that offers the first replacement and keeps the others as its alternatives.</summary>
-    internal ProofingDiagnostic Diagnostic( string path, string source, int offset, int length, string match, string evidence,
+    public ProofingDiagnostic Diagnostic( string path, string source, int offset, int length, string match, string evidence,
         IReadOnlyList<string> replacements, ProofingDiagnosticKind kind )
     {
         var ranges = Ranges( offset, length );

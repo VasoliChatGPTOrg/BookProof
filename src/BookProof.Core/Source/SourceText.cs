@@ -21,7 +21,7 @@ public static class SourceText
         return end;
     }
 
-    internal static ( int Line, int Column ) CoordinatesAt( int[] starts, int offset )
+    public static ( int Line, int Column ) CoordinatesAt( int[] starts, int offset )
     {
         var index = Array.BinarySearch( starts, offset );
         if ( index < 0 )

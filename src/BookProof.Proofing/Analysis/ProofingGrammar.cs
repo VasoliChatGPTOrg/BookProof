@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Proofing;
 
 internal static partial class ProofingGrammar
 {

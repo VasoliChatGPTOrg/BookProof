@@ -104,6 +104,9 @@ public static class ScriptDiagnostics
         return new( result );
     }
 
+    public static bool UsesMultipleScripts( string word ) =>
+        word.Where( char.IsLetter ).Select( Of ).Distinct().Skip( 1 ).Any();
+
     internal static Script Of( char value ) => value switch
     {
         >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '\u00c0' and <= '\u024f' or >= '\u1e00' and <= '\u1eff' => Script.Latin,

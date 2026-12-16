@@ -1,15 +1,41 @@
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Proofing.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.TypographyFindingChecks cases and assertions with their owner.
+internal sealed partial class ProofingSuite
 {
     private const string TypographySource = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>\"T\"</title></head><body>"
         + "<p lang='sr-Latn'>Rekao je \"zdravo\" , zar ne...</p><p lang='en'>It's \"fine\" - really  done.</p>"
         + "<p lang='fr'>Bonjour: oui !</p><pre>\"raw\"  ...</pre><!-- \"note\" --><p class=\"a\">x</p></body></html>";
 
+    private static Task RefuseOverlappingProofingReplacements()
+    {
+        var source = XhtmlSource( "<p>First ﬀ.</p>" );
+        var diagnostics = ProofingRun.Inspect( "book.xhtml", source, 0, source.Length, "en", new() );
+        var sources = new Dictionary<string, string>
+        {
+            [ "book.xhtml" ] = source
+        };
+        try
+        {
+            ProofingRun.PrepareReplacements( sources, [ diagnostics.Single(), diagnostics.Single() ] );
+            throw new CheckFailedException( "Overlapping proofing suggestions were accepted" );
+        }
+        catch ( BookOperationRefusedException )
+        {
+            Check( sources[ "book.xhtml" ] == source );
+        }
+        return Task.CompletedTask;
+    }
+
     private async Task TypographyFindingChecks()
     {
+        // Issue #315 (replace-all-proof): matching proofing findings are replaced together, and overlapping suggestions are
+        // refused before any edit is applied.
+        await Test( "Batch proofing replacement refuses overlapping suggestions before applying edits", RefuseOverlappingProofingReplacements );
         await Test( "Typography proofing follows the text language, skips markup and code, keeps exact ranges and proposes changes without applying them",
             () =>
             {

@@ -54,7 +54,7 @@ public sealed partial class SourceBuffer
             afterPreview );
     }
 
-    internal static SourceSpan ChangedRange( string before, string after )
+    public static SourceSpan ChangedRange( string before, string after )
     {
         var start = 0;
         while ( start < before.Length && start < after.Length && before[ start ] == after[ start ] )

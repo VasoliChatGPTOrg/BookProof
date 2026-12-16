@@ -60,7 +60,7 @@ public static class LanguageTag
         return IsPrivateUseSingleton( parts[ 0 ] ) ? PrivateUseTag( parts ) : new SubtagReader( parts ).LanguageTag();
     }
 
-    internal static string? NormalizeOrNull( string? value )
+    public static string? NormalizeOrNull( string? value )
     {
         if ( string.IsNullOrWhiteSpace( value ) )
             return null;

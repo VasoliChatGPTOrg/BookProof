@@ -21,6 +21,8 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await TypographyFindingChecks();
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

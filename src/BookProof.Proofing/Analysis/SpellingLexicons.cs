@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Proofing;
 
 public sealed partial class SpellingLexicons
 {
@@ -42,7 +42,7 @@ public sealed partial class SpellingLexicons
             ct.ThrowIfCancellationRequested();
             var word = match.Value.Normalize( NormalizationForm.FormC );
             if ( !word.Any( char.IsLetter ) || word.Any( character => char.IsDigit( character ) || character == '_' ) ||
-                word.Where( char.IsLetter ).Select( ScriptDiagnostics.Of ).Distinct().Skip( 1 ).Any() || lexicon.Terms.Contains( word ) )
+                ScriptDiagnostics.UsesMultipleScripts( word ) || lexicon.Terms.Contains( word ) )
                 continue;
 
             if ( !suggestions.TryGetValue( word, out var proposed ) )

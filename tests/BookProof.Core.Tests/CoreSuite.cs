@@ -74,7 +74,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await BookStructureChecks();
         await EndnoteChecks();
         await IndexEntryChecks();
-        await TypographyFindingChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();

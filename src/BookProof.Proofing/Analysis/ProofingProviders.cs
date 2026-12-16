@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Proofing;
 
 /// <summary>Installed lexicons and language coverage for one proofing scan.</summary>
 public sealed class ProofingProviders( SpellingLexicons? lexicons )

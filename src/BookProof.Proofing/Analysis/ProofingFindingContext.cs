@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Proofing;
 
 /// <summary>
 /// The reader's text around a proofing finding and the finding's line and column in its source. Markup is left out of the

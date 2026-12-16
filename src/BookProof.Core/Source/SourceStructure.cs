@@ -162,7 +162,7 @@ public static class SourceStructure
         return [ .. SourceXml.Read( source, ct ) ];
     }
 
-    internal static SourceElement? FindBodyElement( string source, int anchor, int active, Func<SourceElement, bool> matches, CancellationToken ct ) =>
+    public static SourceElement? FindBodyElement( string source, int anchor, int active, Func<SourceElement, bool> matches, CancellationToken ct ) =>
         SourceXml.At( ReadRange( source, anchor, active, ct ).Where( element => element is { InBody: true, Namespace: XmlNamespaces.Xhtml } && matches( element ) ), anchor, active );
 
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
