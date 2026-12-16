@@ -4,7 +4,9 @@ namespace Vipl.BookProof.SourceEditing;
 public sealed class SourceDraftCommands( ISourceCommandHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private SourceSelectionState Selections => host.Selections;
 
     public async Task FormatSourceAsync()

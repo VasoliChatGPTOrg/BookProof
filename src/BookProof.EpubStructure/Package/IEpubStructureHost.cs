@@ -10,12 +10,19 @@ public interface IEpubStructureHost<TOwner>
     string? Status { get; set; }
     string ContentsTitle { get; }
     string BookTitle { get; }
+
     Task<string?> PickResourceAsync( string title, string[] patterns );
+
     Task<ImmutableArray<byte>> ReadResourceAsync( string file );
+
     bool IsExpected( Exception failure );
+
     void Report( Exception failure, string operation, string context );
+
     void FollowUp( string command );
+
     Task OpenAsync( DocumentLocation location );
+
     Task RefreshAsync();
 
     /// <summary>Prepares an imported or existing cover. Apply it only after rechecking the captured session and version.</summary>

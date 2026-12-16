@@ -6,7 +6,9 @@ namespace Vipl.BookProof.SourceEditing;
 public sealed class SourceLanguageEditor( ISourceCommandHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private SourceSelectionState Selections => host.Selections;
 
     private sealed record LanguageContext( EditingSession Session,

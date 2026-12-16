@@ -11,7 +11,9 @@ namespace Vipl.BookProof.SourceEditing;
 public sealed class SourceCompletionPresenter( ISourceCommandHost host, LatestOperation requests )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private SourceSelectionState Selections => host.Selections;
 
     public CompletionWindow? ActiveSourceCompletion { get; private set; }

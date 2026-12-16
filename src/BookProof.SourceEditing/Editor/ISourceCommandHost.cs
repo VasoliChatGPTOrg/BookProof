@@ -19,20 +19,36 @@ public interface ISourceCommandHost
     string UndoShortcut { get; }
 
     bool CommandRefused( string id );
+
     string? CommandUnavailable( string id );
+
     string ValidationProfileKey();
+
     Task ExecuteAsync( string id );
+
     void ActivateRenderedSubview( BookSide side, string path, EditorView renderer );
+
     void ShowStatus( string message );
+
     void CancelSynchronization();
+
     void UpdateDocumentStatus();
+
     void UpdateStyleInspector();
+
     NativeEditor? RevisionEditor( string path );
+
     bool IsCurrent( SourceBuffer buffer, NativeEditor editor );
+
     Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css );
+
     Task TransformScopedSourceAsync( string command, string title, bool clean );
+
     Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map );
+
     Task<SourceCleanupPreview?> CleanupAsync( string source );
+
     Task<string?> SourceTagAsync( bool wrap );
+
     Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet );
 }

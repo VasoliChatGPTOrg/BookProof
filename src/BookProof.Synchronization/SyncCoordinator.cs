@@ -18,12 +18,19 @@ public interface ISyncHost
     SyncPanes Visible { get; }
     int PageCount { get; }
     int Interval { get; }
+
     bool Reading( BookSide side );
+
     string? Unavailable();
+
     ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading );
+
     string Describe( SyncStatus status );
+
     void Report( string message, bool manual );
+
     string? Failure( Exception exception );
+
     Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct );
 }
 
