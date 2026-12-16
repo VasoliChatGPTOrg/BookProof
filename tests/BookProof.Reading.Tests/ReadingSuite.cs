@@ -33,6 +33,7 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await ReadingToolsWithoutEditor( factory );
 
         // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
         await Test( "Reading is optional and does not require a layout or renderer",

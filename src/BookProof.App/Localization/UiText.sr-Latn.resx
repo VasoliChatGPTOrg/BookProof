@@ -3844,12 +3844,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Jedna kolona</value>
   </data>
-  <data name="CleanReadingShown" xml:space="preserve">
-    <value>Čist ekran: pomerite pokazivač do gornje ivice za traku; Escape vraća radni prostor.</value>
-  </data>
-  <data name="CleanReadingHidden" xml:space="preserve">
-    <value>Radni prostor je ponovo prikazan.</value>
-  </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>
   </data>

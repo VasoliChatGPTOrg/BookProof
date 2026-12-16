@@ -150,4 +150,10 @@
   <data name="RibbonShowAnnotations" xml:space="preserve">
     <value>Prikaži anotacije</value>
   </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>Radni prostor je ponovo prikazan.</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Čist ekran: pomerite pokazivač do gornje ivice za traku; Escape vraća radni prostor.</value>
+  </data>
 </root>

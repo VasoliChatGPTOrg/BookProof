@@ -150,4 +150,10 @@
   <data name="RibbonShowAnnotations" xml:space="preserve">
     <value>Show annotations</value>
   </data>
+  <data name="CleanReadingHidden" xml:space="preserve">
+    <value>The workspace is shown again.</value>
+  </data>
+  <data name="CleanReadingShown" xml:space="preserve">
+    <value>Clean screen: move the pointer to the top edge for the ribbon; Escape restores the workspace.</value>
+  </data>
 </root>

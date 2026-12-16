@@ -3844,12 +3844,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>One column</value>
   </data>
-  <data name="CleanReadingShown" xml:space="preserve">
-    <value>Clean screen: move the pointer to the top edge for the ribbon; Escape restores the workspace.</value>
-  </data>
-  <data name="CleanReadingHidden" xml:space="preserve">
-    <value>The workspace is shown again.</value>
-  </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Select an open book document to float.</value>
   </data>

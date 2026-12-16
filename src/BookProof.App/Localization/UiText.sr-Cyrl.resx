@@ -3845,12 +3845,6 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Једна колона</value>
   </data>
-  <data name="CleanReadingShown" xml:space="preserve">
-    <value>Чист екран: померите показивач до горње ивице за траку; Escape враћа радни простор.</value>
-  </data>
-  <data name="CleanReadingHidden" xml:space="preserve">
-    <value>Радни простор је поново приказан.</value>
-  </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Изаберите отворен документ књиге који ће добити свој прозор.</value>
   </data>
