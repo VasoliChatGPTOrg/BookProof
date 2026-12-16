@@ -150,7 +150,7 @@ DialogView hosted = view;
 
 var releasedAtClose = 0;
 
-using var closing = view.ClosedToken.Register( () => releasedAtClose = view.Released );
+await using var closing = view.ClosedToken.Register( () => releasedAtClose = view.Released );
 
 hosted.Dispose();
 
