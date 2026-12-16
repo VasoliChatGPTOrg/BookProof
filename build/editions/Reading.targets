@@ -2,6 +2,8 @@
   <!-- The base reader uses the document search engine without the comparison or replacement panels. -->
   <PropertyGroup>
     <BookProofEdition>Reading</BookProofEdition>
+    <BookProofProduct>BookProof.Reading</BookProofProduct>
+    <BookProofStartWorkspace>Reading</BookProofStartWorkspace>
   </PropertyGroup>
   <ItemGroup>
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Core/BookProof.Core.csproj" />

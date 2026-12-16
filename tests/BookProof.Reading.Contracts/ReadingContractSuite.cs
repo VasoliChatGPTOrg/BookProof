@@ -24,7 +24,18 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
     private static async Task ReadAsync()
     {
         await using var services = ModuleComposition.Build( new ServiceCollection(), ReadingStudioModules.Modules );
-        var layout = services.GetServices<WorkspaceDescriptor>().Single();
+        var manifest = ReadingStudioModules.Manifest;
+        Check( manifest.StartWorkspace == WorkspaceKind.Reading && !string.IsNullOrEmpty( manifest.Version ) );
+        Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
+        Check( manifest.Packages.Length == 11 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 11 );
+        var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
+        Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
+        var saved = new WorkspaceState
+        {
+            Workspace = WorkspaceKind.Print
+        };
+        var layout = registry.Current( saved );
+        Check( saved.Workspace == WorkspaceKind.Print );
         Check( layout.Kind == WorkspaceKind.Reading && layout.First == StudioRibbonTab.Reading );
         Check( layout.Arrangement == EditingArrangement.Reading && layout.Offers( StudioRibbonTab.Annotations ) );
 

@@ -204,6 +204,21 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             }
         } );
 
+        // #671: a declared start layout must exist. The default Full checks above still require Edit and Compare.
+        await Test( "An edition cannot start in an omitted workspace",
+            () =>
+        {
+            try
+            {
+                _ = new WorkspaceRegistry( [ EditLayout, CompareLayout ], kind => kind.ToString(), WorkspaceKind.Reading );
+            }
+            catch ( InvalidOperationException error ) when ( error.Message == nameof( WorkspaceKind.Reading ) )
+            {
+                return Task.CompletedTask;
+            }
+            throw new CheckFailedException( nameof( WorkspaceKind.Reading ) );
+        } );
+
         // #646, #647 and #471. The picker filters installed workspaces while the router retains all twelve stable IDs.
         await Test( "A minimal edition retains the stored workspace and responds only to exact commands",
             async () =>

@@ -45,6 +45,7 @@
 
   <PropertyGroup>
     <BookProofEdition>Full</BookProofEdition>
+    <BookProofProduct>BookProof</BookProofProduct>
   </PropertyGroup>
   <Import Project="../../../build/editions/GenerateStudioModules.targets" />
 </Project>

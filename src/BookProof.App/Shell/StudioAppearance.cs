@@ -14,7 +14,7 @@ internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePrefer
     // A high-contrast variant can stand for System or an explicit choice, so the shown preference is kept with it.
     private static AppearancePreference _shownWithHighContrast;
 
-    internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "appearance.json" );
+    internal static string DefaultSettingsPath { get; } = FullStudioModules.Manifest.SettingsPath( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
 
     internal static AppearancePreference Current
     {

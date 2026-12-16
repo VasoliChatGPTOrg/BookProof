@@ -24,8 +24,17 @@ public sealed class WorkspaceRegistry
 
     private readonly Dictionary<WorkspaceKind, WorkspaceDescriptor> _layouts = [];
 
+    private readonly WorkspaceKind? _start;
+
     public WorkspaceRegistry( IEnumerable<WorkspaceDescriptor> contributions, Func<WorkspaceKind, string> invalid )
+        : this( contributions, invalid, null )
     {
+    }
+
+    /// <summary>A dedicated edition names its starting layout. Full retains both legacy work modes.</summary>
+    public WorkspaceRegistry( IEnumerable<WorkspaceDescriptor> contributions, Func<WorkspaceKind, string> invalid, WorkspaceKind? start )
+    {
+        _start = start;
         foreach ( var workspace in contributions )
         {
             if ( !Enum.IsDefined( workspace.Kind ) || !Enum.IsDefined( workspace.Arrangement ) || WorkspaceCatalog.ModeFor( workspace.Kind ) != workspace.Mode ||
@@ -35,6 +44,14 @@ public sealed class WorkspaceRegistry
             {
                 throw new InvalidOperationException( invalid( workspace.Kind ) );
             }
+        }
+        if ( start is { } first )
+        {
+            if ( !Contains( first ) )
+            {
+                throw new InvalidOperationException( invalid( first ) );
+            }
+            return;
         }
         foreach ( var required in new[] { WorkspaceKind.Edit, WorkspaceKind.Compare } )
         {
@@ -60,7 +77,7 @@ public sealed class WorkspaceRegistry
     public WorkspaceDescriptor For( WorkspaceKind kind ) => _layouts[ kind ];
 
     /// <summary>Opening a saved project in a smaller edition preserves the stored workspace for the full edition.</summary>
-    public WorkspaceDescriptor Current( WorkspaceState state ) => _layouts.GetValueOrDefault( state.ActiveWorkspace ) ?? For( WorkspaceCatalog.Legacy( state.Mode ) );
+    public WorkspaceDescriptor Current( WorkspaceState state ) => _layouts.GetValueOrDefault( state.ActiveWorkspace ) ?? For( _start ?? WorkspaceCatalog.Legacy( state.Mode ) );
 
     public static void Register<T>( CommandRegistry<T> router, Func<WorkspaceKind, Task> open, Func<WorkspaceKind, string?> unavailable ) where T : ICommandDeclaration
     {

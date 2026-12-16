@@ -4,7 +4,9 @@ namespace Vipl.BookProof.App;
 
 internal sealed class StudioWorkspaces( IEnumerable<WorkspaceDescriptor> contributions )
 {
-    private readonly WorkspaceRegistry _registry = new( contributions, kind => UiText.Format( UiText.WorkspaceRegistrationInvalid, kind ) );
+    private readonly WorkspaceRegistry _registry = new( contributions,
+        kind => UiText.Format( UiText.WorkspaceRegistrationInvalid, kind ),
+        FullStudioModules.Manifest.StartWorkspace );
 
     /// <summary>All editions keep the same command identities. Only the picker filters by installed layout.</summary>
     internal static IEnumerable<CommandDefinition> Definitions => WorkspaceRegistry.Definitions.Select( entry =>
