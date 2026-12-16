@@ -8,7 +8,7 @@ namespace Vipl.BookProof.App.Lexicon;
 /// look-up reads only those dictionaries and changes neither the book nor a draft; adding or removing a dictionary
 /// closes the dialog with that request, and the window reopens it on the same word.
 /// </summary>
-internal sealed class DictionaryLookupDialog : StudioDialog
+internal sealed class DictionaryLookupView : DialogView
 {
     private readonly LexicalDictionaries _sources;
     private readonly TextBox _word, _language;
@@ -17,14 +17,14 @@ internal sealed class DictionaryLookupDialog : StudioDialog
 
     private DictionaryLookupQuery Query => new( _word.Text, _language.Text );
 
-    internal DictionaryLookupDialog( DictionaryLookupRequest request )
+    internal DictionaryLookupView( DictionaryLookupRequest request )
     {
         _sources = request.Dictionaries;
         Title = DictionaryUiText.DictionaryLookupCommandTitle;
         Classes.Add( StudioClasses.DictionaryLookupDialog );
-        _word = TextField( "DictionaryLookupWord", request.Word, DictionaryUiText.DictionaryLookupWord );
-        _language = TextField( "DictionaryLookupLanguage", request.Language ?? "", ControlsText.Language );
-        var find = ActionButton( "DictionaryLookupFind", DictionaryUiText.DictionaryLookupFind, LookUp );
+        _word = Forms.TextField( "DictionaryLookupWord", request.Word, DictionaryUiText.DictionaryLookupWord );
+        _language = Forms.TextField( "DictionaryLookupLanguage", request.Language ?? "", ControlsText.Language );
+        var find = Forms.ActionButton( "DictionaryLookupFind", DictionaryUiText.DictionaryLookupFind, LookUp );
         find.IsDefault = true;
         var query = new Grid
         {
@@ -34,23 +34,23 @@ internal sealed class DictionaryLookupDialog : StudioDialog
         Place( query, _word, 0 );
         Place( query, _language, 0, 1 );
         Place( query, find, 0, 2 );
-        _status = Register( "DictionaryLookupStatus", WrappedText( "" ) );
+        _status = Forms.Register( "DictionaryLookupStatus", WrappedText( "" ) );
 
-        _results = WrappedList( "DictionaryLookupResults", DictionaryUiText.DictionaryLookupResults );
-        _dictionaries = WrappedList( "DictionaryLookupDictionaries", DictionaryUiText.DictionaryLookupDictionaries );
+        _results = Forms.WrappedList( "DictionaryLookupResults", DictionaryUiText.DictionaryLookupResults );
+        _dictionaries = Forms.WrappedList( "DictionaryLookupDictionaries", DictionaryUiText.DictionaryLookupDictionaries );
         _dictionaries.ItemsSource = DictionaryLookupText.Sources( _sources )
             .Select( item => new DialogOption<string>( item.Path, item.Caption ) )
             .ToArray();
         var body = HeadedPanes( "DictionaryLookup.Columns", StudioClasses.DictionaryLookup, ( DictionaryUiText.DictionaryLookupResults, _results ), ( DictionaryUiText.DictionaryLookupDictionaries, _dictionaries ) );
 
-        var close = ActionButton( "DictionaryLookupClose", ControlsText.CloseDialog, () => Close( null ) );
+        var close = Forms.ActionButton( "DictionaryLookupClose", ControlsText.CloseDialog, () => Close( null ) );
         close.IsCancel = true;
-        var add = ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Query.Choose( DictionaryLookupAction.AddDictionary ) ) );
-        var remove = ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,
+        var add = Forms.ActionButton( "DictionaryLookupAdd", DictionaryUiText.DictionaryLookupAdd, () => Close( Query.Choose( DictionaryLookupAction.AddDictionary ) ) );
+        var remove = Forms.ActionButton( "DictionaryLookupRemove", DictionaryUiText.DictionaryLookupRemove,
             () => Close( Query.Choose( DictionaryLookupAction.RemoveDictionary, ( _dictionaries.SelectedItem as DialogOption<string> )?.Value ) ) );
         remove.IsEnabled = false;
         // The online page is opened only by this button; typing or looking a word up sends nothing.
-        var online = ActionButton( "DictionaryLookupOnline", DictionaryUiText.DictionaryLookupOnline, () => Close( Query.Choose( DictionaryLookupAction.OpenOnline ) ) );
+        var online = Forms.ActionButton( "DictionaryLookupOnline", DictionaryUiText.DictionaryLookupOnline, () => Close( Query.Choose( DictionaryLookupAction.OpenOnline ) ) );
         ToolTip.SetTip( online, DictionaryUiText.DictionaryLookupOnlineHelp );
         _word.WhenTextChanges( OfferOnline );
         _language.WhenTextChanges( OfferOnline );

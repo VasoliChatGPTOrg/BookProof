@@ -321,7 +321,7 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
 
     internal Func<DictionaryLookupRequest, Task<DictionaryLookupChoice?>>? DictionaryLookup { get; set; }
 
-    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( Window owner, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _dictionaryLookup.DictionaryLookupAsync( owner, request );
+    public Task<DictionaryLookupChoice?> DictionaryLookupAsync( IContentCommandHost host, DictionaryLookupRequest request ) => DictionaryLookup?.Invoke( request ) ?? _dictionaryLookup.DictionaryLookupAsync( host, request );
 
     internal Func<ReferenceUsage, Task<ReferenceLocation?>>? ReferenceUsage { get; set; }
 

@@ -5,8 +5,7 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>Looks up the word at the caret or the first selected word in the imported dictionaries of its language (#440).</summary>
-internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, IDictionaryLookupDialogs dialogs, IWorkspaceStorage storage,
-    IExternalLinks externalLinks ) : IStudioContentCommand
+internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, IDictionaryLookupDialogs dialogs ) : IStudioContentCommand
 {
     internal const string CommandId = "dictionary-lookup";
 
@@ -21,9 +20,9 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
         var work = invocation.Work;
         DictionaryLookupHost host = new(
             () => work.IsCurrent && invocation.SourceIsCurrent(),
-            request => dialogs.DictionaryLookupAsync( invocation.Owner, request ),
-            () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ .. Library.FilePatterns ] ),
-            address => externalLinks.OpenAsync( invocation.Owner, address ),
+            request => dialogs.DictionaryLookupAsync( invocation.Host, request ),
+            () => invocation.Host.PickAsync( DictionaryUiText.DictionaryLookupImportTitle, [ .. Library.FilePatterns ] ),
+            invocation.Host.OpenAsync,
             invocation.PublishStatus );
         return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, TypographyText.LanguageAt, work.Token );
     }

@@ -2,8 +2,14 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.App;
 
-public sealed partial class StudioWindow
+public sealed partial class StudioWindow : IContentCommandHost
 {
+    Task<T> IContentCommandHost.ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( this, view );
+
+    Task<string?> IContentCommandHost.PickAsync( string title, string[] patterns ) => _runtime.Storage.PickAsync( StorageProvider, title, patterns );
+
+    Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
+
     partial void ShowZoteroWebState();
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
@@ -101,7 +107,6 @@ public sealed partial class StudioWindow
                 input.Range.Active,
                 work,
                 () => Selections.OwnsSource( input.Source ) && input.Source.DraftUnchanged,
-                () => StorageProvider,
                 status => GlobalStatus.Text = status ) );
         } ),
             id => ContentSelectionUnavailable() ??
