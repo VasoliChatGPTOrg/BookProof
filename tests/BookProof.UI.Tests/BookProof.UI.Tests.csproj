@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../../src/BookProof.UI/BookProof.UI.csproj" />
-    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
   </ItemGroup>
 </Project>

@@ -243,7 +243,7 @@
         "BookProof.Module.Generators",
         "BookProof.Module.UI"
       ],
-      "inputs": ["tests/BookProof.Catalog.TestFixtures"],
+      "inputs": ["tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",
@@ -307,7 +307,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.UI.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Generators"],
-      "inputs": ["tests/BookProof.Catalog.TestFixtures"],
+      "inputs": ["tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.UI.Tests/BookProof.UI.Tests.csproj",

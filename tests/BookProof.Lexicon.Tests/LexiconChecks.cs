@@ -2,12 +2,14 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Routing;
+using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.Lexicon.Tests;
 
@@ -651,6 +653,21 @@ internal static partial class LexiconChecks
                 CultureInfo.CurrentUICulture = previous;
             }
         } );
+
+        // #653 and #667: the view must work with only its module layout, without the application resource dictionary.
+        await Test( "The standalone dictionary view uses the installed language and disables removal without a selection",
+            () =>
+        {
+            var module = new DictionaryModule();
+            ViewTestHost.Start( module.CreateStyles );
+            using var view = new DictionaryLookupView( new( "river", "en", new( [], [] ) ) );
+            Check( view.Title == DictionaryUiText.DictionaryLookupCommandTitle );
+            Check( view.Names.Find( "DictionaryLookupWord" ) is TextBox { Text: "river" } );
+            Check( view.Names.Find( "DictionaryLookupLanguage" ) is TextBox { Text: "en" } );
+            Check( view.Names.Find( "DictionaryLookupRemove" ) is Button { IsEnabled: false } );
+            return Task.CompletedTask;
+        } );
+
         return failed == 0 ? 0 : 1;
 
         async Task Test( string name, Func<Task> body )

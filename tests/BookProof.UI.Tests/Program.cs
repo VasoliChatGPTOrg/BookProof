@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Catalog.TestFixtures;
@@ -12,6 +11,7 @@ using Vipl.BookProof.UI.Diagnostics;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
+using Vipl.BookProof.View.TestFixtures;
 
 // #677 and #649: the shared UI package owns the dialog base, the common controls, the typed style classes, the layout
 // metrics and their interface text, so it carries the checks of that contract instead of the application's GUI suite.
@@ -75,7 +75,8 @@ await SerbianCatalogChecks.Verify( ControlsText.Resources );
 
 Console.WriteLine( "PASS The shared controls translate every interface template in both Serbian scripts" );
 
-AppBuilder.Configure<Application>().UseHeadless( new AvaloniaHeadlessPlatformOptions() ).SetupWithoutStarting();
+// #667: the package uses the same isolated host as each feature view.
+ViewTestHost.Start();
 
 // 7230f37a: geometry comes from the Studio.Layout resources; a missing or negative metric is refused with its full
 // resource name in the interface language instead of a silent default, and a host's own value precedes the application's.

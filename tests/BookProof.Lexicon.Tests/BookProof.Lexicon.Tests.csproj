@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Lexicon" ProjectPath="../../src/BookProof.Lexicon/BookProof.Lexicon.csproj" />
   </ItemGroup>
 </Project>
