@@ -86,6 +86,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await Recovery();
         await ProjectSaving();
         await ProjectOpening();
+        await ProjectClosing();
 
         // #573 and #651: both single-view orientations use the smaller dimension for touch at the 600 dp boundary.
         await Test( "Workspace form factors use the touch breakpoint and preserve wide desktop layouts",

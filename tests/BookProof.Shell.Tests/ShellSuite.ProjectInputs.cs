@@ -8,6 +8,56 @@ namespace Vipl.BookProof.Shell.Tests;
 
 internal sealed partial class ShellSuite
 {
+    private async Task ProjectClosing()
+    {
+        // #648 and #651. The second native close is posted, so it can arrive after a new session is installed.
+        await Test( "Repeated close requests share a prompt and its answer cannot close the next project", async () =>
+        {
+            InputHost host = new();
+            ProjectInputs<string> reader = new( host, new() );
+            host.Session.SetBook( BookSide.Revision, await BookAsync() );
+            var canceled = 0;
+            var first = reader.RequestCloseAsync( Cancel, false );
+            Check( !first.IsCompleted && canceled == 1 );
+            await reader.RequestCloseAsync( Cancel, false );
+            Check( canceled == 2 && host.Prompts == 1 );
+            host.Answer.SetResult( ConfirmationChoice.Discard );
+            await first;
+            var pending = host.Closures.Single();
+            Check( pending() );
+            host.Session = new();
+            Check( !pending() );
+            return;
+
+            void Cancel() => canceled ++;
+        } );
+
+        // #651. Releasing the write gate retries the native close exactly once and honors later edits.
+        await Test( "A close deferred for a file write still checks for unsaved work on retry", async () =>
+        {
+            InputHost host = new();
+            FileWriteState writes = new();
+            ProjectInputs<string> reader = new( host, writes );
+            TaskCompletionSource ready = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            var write = writes.Begin( FileWrite.Project, () => ready.Task );
+            var canceled = 0;
+            await reader.RequestCloseAsync( () => canceled ++, false );
+            await reader.RequestCloseAsync( () => canceled ++, false );
+            Check( canceled == 2 && host.Closures.Count == 0 && host.Prompts == 0 );
+            writes.End();
+            ready.SetResult();
+            await write;
+            reader.ResumeClose();
+            reader.ResumeClose();
+            var pending = host.Closures.Single();
+            Check( pending() );
+            host.Session.SetBook( BookSide.Revision, await BookAsync() );
+            host.Answer.SetResult( ConfirmationChoice.Cancel );
+            await reader.RequestCloseAsync( () => canceled ++, false );
+            Check( canceled == 3 && host.Prompts == 1 && host.Closures.Count == 1 );
+        } );
+    }
+
     private async Task ProjectOpening()
     {
         // #648 and #651. Discard belongs to one open request, even if two pickers share the same session.
@@ -75,7 +125,16 @@ internal sealed partial class ShellSuite
         public void Status( string message ) => Check( !string.IsNullOrEmpty( message ) );
 
         public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
-        public Task<ConfirmationChoice> UnsavedProjectAsync() => Answer.Task;
+        internal List<Func<bool>> Closures { get; } = [];
+        internal int Prompts { get; private set; }
+
+        public void ScheduleClose( Func<bool> stillCurrent ) => Closures.Add( stillCurrent );
+
+        public Task<ConfirmationChoice> UnsavedProjectAsync()
+        {
+            Prompts ++;
+            return Answer.Task;
+        }
         public Task<ConfirmationChoice> ConfirmPdfAsync() => throw new NotSupportedException();
         public Task SaveAsync() => throw new NotSupportedException();
         public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish ) => throw new NotSupportedException();

@@ -32,12 +32,63 @@ public interface IProjectInputHost<TScan> where TScan : class
     void Remember( RecentFileKind kind, string path );
 
     void Status( string message );
+
+    void ScheduleClose( Func<bool> stillCurrent );
 }
 
 /// <summary>Coordinates project, book and scan replacement. Only the latest request can replace its original session.</summary>
 public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWriteState writes ) where TScan : class
 {
     private EditingSession Session => host.Session;
+
+    private EditingSession? _closeAfterWrite;
+    private readonly SuppressionScope _confirmingClose = new();
+
+    /// <summary>Cancel the native close before waiting. A second request joins the same prompt or file write.</summary>
+    public async Task RequestCloseAsync( Action cancel, bool alreadyApproved )
+    {
+        var session = Session;
+        if ( writes.InProgress )
+        {
+            cancel();
+            _closeAfterWrite = session;
+            host.Status( ShellText.FinishingTheFileWriteBeforeClosing );
+            return;
+        }
+        if ( alreadyApproved || session is { Dirty: false, HasDrafts: false } )
+            return;
+        cancel();
+        if ( _confirmingClose.Suppressed )
+            return;
+        using var confirmation = _confirmingClose.Enter();
+        if ( await ConfirmReplacementAsync() )
+        {
+            ScheduleClose( session );
+        }
+    }
+
+    public void ResumeClose()
+    {
+        if ( _closeAfterWrite is not { } session )
+            return;
+        _closeAfterWrite = null;
+        if ( !_confirmingClose.Suppressed )
+        {
+            ScheduleClose( session );
+        }
+    }
+
+    private void ScheduleClose( EditingSession session )
+    {
+        // The platform posts another normal close. New edits must be checked again when that event arrives.
+        if ( Current() )
+        {
+            host.ScheduleClose( Current );
+        }
+        return;
+
+        bool Current() => !host.Closed && ReferenceEquals( session, Session );
+    }
 
     public bool ReplacementSessionCurrent( EditingSession session )
     {

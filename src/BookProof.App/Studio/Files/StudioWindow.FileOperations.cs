@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
 
     private static readonly FileCommandRules FileRules = new();
     private readonly FileWriteState _fileWrites = new();
-    private bool _closed, _closeAfterWrite;
+    private bool _closed;
 
     private bool FileWriteInProgress => _fileWrites.InProgress;
 
@@ -139,10 +139,7 @@ public sealed partial class StudioWindow
             editor.TextArea.Focus();
         }
 
-        if ( !_closeAfterWrite || _closed )
-            return;
-        _closeAfterWrite = false;
-        Dispatcher.UIThread.Post( Close );
+        ProjectReader.ResumeClose();
     }
 
     internal Task ExportRevisionToAsync( string path )
@@ -217,6 +214,14 @@ public sealed partial class StudioWindow
     {
         public EditingSession Session => window.Session;
         public bool Closed => window._closed;
+
+        public void ScheduleClose( Func<bool> stillCurrent ) => Dispatcher.UIThread.Post( () =>
+        {
+            if ( stillCurrent() )
+            {
+                window.Close();
+            }
+        } );
 
         public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
             window._files.ReadProjectAsync( path, ct );

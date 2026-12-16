@@ -837,4 +837,7 @@
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Saved layouts updated: {0}</value>
   </data>
+  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
+    <value>Finishing the file write before closing…</value>
+  </data>
 </root>

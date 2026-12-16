@@ -837,4 +837,7 @@
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Sačuvani rasporedi ažurirani: {0}</value>
   </data>
+  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
+    <value>Završavanje upisa datoteke pre zatvaranja…</value>
+  </data>
 </root>

@@ -231,9 +231,6 @@
   <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
     <value>Finding the paired source tag or bracket…</value>
   </data>
-  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
-    <value>Finishing the file write before closing…</value>
-  </data>
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>First visible change</value>
   </data>

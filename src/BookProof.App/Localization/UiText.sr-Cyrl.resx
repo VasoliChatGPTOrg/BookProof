@@ -232,9 +232,6 @@
   <data name="FindingThePairedSourceTagOrBracket" xml:space="preserve">
     <value>Тражење упарене ознаке или заграде у извору…</value>
   </data>
-  <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
-    <value>Завршавање уписа датотеке пре затварања…</value>
-  </data>
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>Прва видљива измена</value>
   </data>

@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Ribbon;
@@ -19,7 +18,6 @@ public sealed partial class StudioWindow
     internal Task CommandTask => _commandRouter.LastExecution;
 
     private bool _liveClosingApproved;
-    private readonly SuppressionScope _confirmingClose = new();
     internal Task StartupTask = Task.CompletedTask;
 
     internal void CloseTestSession()
@@ -104,34 +102,13 @@ public sealed partial class StudioWindow
     {
         Closing += ( _, e ) => Events.Start( async () =>
         {
-            if ( FileWriteInProgress )
-            {
-                e.Cancel = true;
-                _closeAfterWrite = true;
-                GlobalStatus.Text = UiText.FinishingTheFileWriteBeforeClosing;
-                return;
-            }
-            if ( _liveClosingApproved || Session is { Dirty: false, HasDrafts: false } )
-                return;
-            e.Cancel = true;
-            if ( _confirmingClose.Suppressed )
-                return;
-            var confirming = _confirmingClose.Enter();
             try
             {
-                if ( await ProjectReader.ConfirmReplacementAsync() )
-                {
-                    _liveClosingApproved = true;
-                    Dispatcher.UIThread.Post( Close );
-                }
+                await ProjectReader.RequestCloseAsync( () => e.Cancel = true, _liveClosingApproved );
             }
             catch ( Exception ex )
             {
                 ShowOperationFailure( ex, ShellText.Project );
-            }
-            finally
-            {
-                confirming.Dispose();
             }
         } );
         Closed += ( _, _ ) =>
