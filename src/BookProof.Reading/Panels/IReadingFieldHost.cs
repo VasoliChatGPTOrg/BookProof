@@ -10,11 +10,18 @@ public interface IReadingFieldHost
     INameScope Names { get; }
 
     void RegisterRefresh( Action refresh );
+
     ScrollViewer? Scroll( BookSide side );
+
     Task ChooseReadingAsync( ReadingPreferences reading );
+
     Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change );
+
     void ShowCommandToggle( string id, bool active );
+
     IBrush AnnotationBrush( string color );
+
     Button ChoiceTrigger( string label, Flyout flyout, Func<string> current );
+
     Button Cmd( string id, string label, string? icon = null, bool checkable = false );
 }

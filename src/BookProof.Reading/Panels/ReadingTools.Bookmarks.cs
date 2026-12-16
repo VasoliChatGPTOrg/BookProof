@@ -7,7 +7,9 @@ namespace Vipl.BookProof.Reading;
 public sealed partial class ReadingTools( IReadingToolsHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private SourceBuffer? ActiveBuffer => host.ActiveBuffer;
 
     private BookmarksPanel? _bookmarksPanel;

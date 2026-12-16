@@ -14,16 +14,28 @@ public interface IReadingToolsHost
     INameScope Names { get; }
 
     ReadingSelection Peek();
+
     bool HasEditor( SourceBuffer buffer );
+
     Button Command( string id, string caption, string icon );
+
     void StartCommand( string id );
+
     void UpdateContentCommands();
+
     void ShowStatus( string message );
+
     Task<string?> RenameAsync( BookBookmark bookmark );
+
     Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation );
+
     Task<bool> RevealSourceRangeAsync( DocumentLocation location, int length, Func<bool> current );
+
     Task RefreshAnnotationsAsync();
+
     void RedrawAnnotations();
+
     void UpdateAnnotationToggles();
+
     Control InkTools();
 }

@@ -3,8 +3,11 @@ using Vipl.BookProof.EpubNavigation;
 namespace Vipl.BookProof.Reading;
 
 /// <summary>Follow the printed page list or markers in the active EPUB, including valid draft previews.</summary>
-public sealed class SourcePageCommands( Func<EditingSession?> current, Func<int?> readingOffset, Func<SourcePageRequest, Task<int?>> choose,
-    Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
+public sealed class SourcePageCommands( Func<EditingSession?> current,
+    Func<int?> readingOffset,
+    Func<SourcePageRequest, Task<int?>> choose,
+    Func<DocumentLocation, Func<bool>, Task> open,
+    Action<string> report )
 {
     private const string Previous = "source-page-previous";
     private const string Next = "source-page-next";
