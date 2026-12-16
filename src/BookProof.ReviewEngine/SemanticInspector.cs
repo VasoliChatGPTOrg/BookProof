@@ -1,15 +1,12 @@
-using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using static Vipl.BookProof.Core.InspectionRow;
 
 namespace Vipl.BookProof.ReviewEngine;
 
-public static partial class SemanticInspector
+public static class SemanticInspector
 {
     private static readonly InspectionMessage WholeBook = new( nameof( ErrorText.InspectionWholeBookLocation ) );
     private static readonly InspectionMessage PackageMetadata = new( nameof( ErrorText.InspectionPackageMetadataLocation ) );
-
-    private const int MaximumInspectionExcerpt = 180;
 
     public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
         => Audit( before, after, cancellationToken ).Rows;
@@ -174,13 +171,4 @@ public static partial class SemanticInspector
         new( nameof( ErrorText.InspectionSideBySideContext ), before, after );
 
     private static string Context( TextProjection p, int position ) => p.ContextAt( position );
-
-    [ GeneratedRegex( @"\s+" ) ]
-    private static partial Regex ExcerptWhitespace();
-
-    private static string Clip( string value )
-    {
-        var text = ExcerptWhitespace().Replace( value, " " ).Trim();
-        return text.Length > MaximumInspectionExcerpt ? text[ .. MaximumInspectionExcerpt ] + "…" : text;
-    }
 }

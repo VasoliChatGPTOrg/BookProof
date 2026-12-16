@@ -9,6 +9,17 @@ namespace Vipl.BookProof.Core;
 
 public static partial class Inspector
 {
+    private const int MaximumInspectionExcerpt = 180;
+
+    [ GeneratedRegex( @"\s+" ) ]
+    private static partial Regex ExcerptWhitespace();
+
+    private static string Clip( string value )
+    {
+        var text = ExcerptWhitespace().Replace( value, " " ).Trim();
+        return text.Length > MaximumInspectionExcerpt ? text[ .. MaximumInspectionExcerpt ] + "…" : text;
+    }
+
     // The rule name holds no pattern metacharacter, so it matches literally.
     [ GeneratedRegex( CssRules.ImportRule + @"\b", RegexOptions.IgnoreCase ) ]
     private static partial Regex CssImport();
