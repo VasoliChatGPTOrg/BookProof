@@ -256,8 +256,6 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
 
         public string? Unavailable() => Reason;
 
-        public ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading ) => throw new InvalidOperationException();
-
         public string Describe( SyncStatus status ) => status.ToString();
 
         public void Report( string message, bool manual ) => Last = ( message, manual );

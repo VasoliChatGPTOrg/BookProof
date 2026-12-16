@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Synchronization;
@@ -23,8 +24,6 @@ public interface ISyncHost
     bool Reading( BookSide side );
 
     string? Unavailable();
-
-    ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading );
 
     string Describe( SyncStatus status );
 
@@ -95,14 +94,9 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             var leader = host.Active;
             var side = state.ActiveSide;
             var group = state.EffectiveSyncGroup & host.Visible;
-            var path = leader == SyncPanes.Pdf ? null : state.ResourceFor( side, session.BookFor( side )! );
+            var resource = leader == SyncPanes.Pdf ? null : state.ResourceFor( side, session.BookFor( side )! );
             var reading = leader != SyncPanes.Pdf && host.Reading( side );
-            if ( reading && state.ReadingResources.TryGetValue( side, out var readingPath ) )
-            {
-                path = readingPath;
-            }
-
-            var ( location, fraction ) = host.Position( side, path, reading );
+            var ( path, location, fraction ) = DocumentPosition.Resolve( state, side, resource, reading );
             if ( leader != SyncPanes.Pdf && location is null )
             {
                 host.Report( host.Describe( SyncStatus.NoLocation ), manual );

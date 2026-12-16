@@ -31,7 +31,7 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
             await edit.EditNoteAsync( false,
                 ( target, _ ) =>
             {
-                Check( !target.Existing && target.ReferencePath == Chapter );
+                Check( target is { Existing: false, ReferencePath: Chapter } );
                 current = false;
                 return Task.FromResult<FootnoteEdit?>( new( "1", "Note" ) );
             } );

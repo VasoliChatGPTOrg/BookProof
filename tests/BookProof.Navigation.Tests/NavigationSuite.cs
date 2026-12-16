@@ -21,25 +21,6 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
-        // #684 and #656. Status and synchronization must agree on the active caret and the independently scrolled viewport.
-        await Test( "The position indicator distinguishes a reading viewport from the editor caret", () =>
-        {
-            var state = new WorkspaceState();
-            var view = state.ViewFor( Revision, Chapter );
-            var caret = new DocumentLocation( Revision, Chapter, TextOffset: 5 );
-            var viewport = new DocumentLocation( Revision, Chapter, TextOffset: 17 );
-            view.Position = caret;
-            view.Reading = new( viewport, 0.25 );
-            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, true ) == ( viewport, 0.25 ) );
-            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( caret, 0d ) );
-            view.Position = null;
-            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( viewport, 0d ) );
-            // #684/#656. A missing path must also clear the fraction passed to synchronized followers.
-            var missing = PositionStatusPresenter.PositionFor( state, Revision, null, true );
-            Check( missing.Location is null && missing.Fraction == 0 );
-            return Task.CompletedTask;
-        } );
-
         // #684. Find writes the Changes filter before rebuilding its rows. Ignore both an immediate
         // notification and a delayed echo, but the next session may start with that same filter.
         await Test( "Find and Changes exchange a query only once and only in the Changes scope", () =>

@@ -181,9 +181,6 @@ public sealed partial class StudioWindow
 
         public string? Unavailable() => window.SyncUnavailable();
 
-        public ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading ) =>
-            PositionStatusPresenter.PositionFor( window.State, side, path, reading );
-
         public string Describe( SyncStatus status ) => status switch
         {
             SyncStatus.NoLocation => UiText.NoSemanticLocationInTheActiveDocumentSelectText,
