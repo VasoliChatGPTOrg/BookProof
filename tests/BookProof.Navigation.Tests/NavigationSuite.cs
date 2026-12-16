@@ -32,14 +32,17 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
             using DesignDocument model = new( reading.Open( Revision, Chapter ).Draft );
             List<DocumentLocation> opened = [];
             List<string> status = [];
-            NoteNavigator notes = new( () => reading, _ => model, ( location, current ) =>
+            NoteNavigator notes = new( () => reading,
+                _ => model,
+                ( location, current ) =>
             {
                 Check( current() );
                 opened.Add( location );
                 reading.SetBook( Revision, replacement );
                 Check( !current() );
                 return Task.CompletedTask;
-            }, status.Add );
+            },
+                status.Add );
             await notes.MoveAsync( true );
             Check( opened is [ { Path: "second.xhtml", ElementId: "r" } ] && status.Count == 0 );
         } );
