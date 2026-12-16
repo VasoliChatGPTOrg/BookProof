@@ -1,9 +1,9 @@
 namespace Vipl.BookProof.Proofing;
 
-public sealed record ProofingSelection( int Anchor, int Active, Func<bool> IsCurrent );
+public sealed record ProofingRange( int Anchor, int Active, Func<bool> IsCurrent );
 
 public sealed record ProofingScope( EditingSession Session, Book Book, long Version, ProofingScopeKind Kind, string? Path,
-    ProofingSelection? Selection, ScopedProofingSource[] Sources, string Label )
+    ProofingRange? Selection, ScopedProofingSource[] Sources, string Label )
 {
     public FindingsInput Input => new( Session, Book, Version );
 

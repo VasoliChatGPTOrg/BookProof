@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             ProofingScopeKind.Selection => ControlsText.OptimizationSelection,
             _ => ControlsText.RibbonEntireBook
         };
-        var selected = selection is null ? null : new ProofingSelection( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
+        var selected = selection is null ? null : new ProofingRange( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
         return new( session, book, session.ChangeVersion, scope, path, selected, sources, label );
     }
 
