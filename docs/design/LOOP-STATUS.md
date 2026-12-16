@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [524da813](https://github.com/VasoliChatGPTOrg/BookProof/commit/524da813),
+Through [e61c1fea](https://github.com/VasoliChatGPTOrg/BookProof/commit/e61c1fea),
 all 21 functional areas have registered owners across 46 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 524da813 |
+| Tracked sources | At the handoff | At e61c1fea |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 29.2% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,520 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 27.0% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,418 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 127,356, including App 19,677 and Core 17,549.
+The latest source count is 127,548, including App 17,225 and Core 17,155.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -58,6 +58,11 @@ and source list in Lexicon (#653). Shell provides preferences and routes
 the active catalog's commands (#646). Navigation owns Search Everywhere (#684).
 Formatting owns galleries and paragraph inspection (#677). DocumentSurfaces
 owns the role, order, buffers, source header and mode commands of a book pane.
+Zoom dispatch uses the active book or PDF through document capabilities (#652).
+Shell owns project inputs and recent files. UI supplies the palette, shared
+metrics and theme selection. Six packages contribute dialog geometry (#649).
+Lexicon, Navigation and SourceEditing run dialog checks in a headless module
+host. Studio retains the corresponding cross-module interactions (#667).
 
 [Core passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830/job/153134985621)
 in build 1514 at `87c46da6`. EpubNavigation and Proofing needed compiler
