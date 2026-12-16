@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [b57543d4](https://github.com/VasoliChatGPTOrg/BookProof/commit/b57543d4),
+Through [ffc7d0e5](https://github.com/VasoliChatGPTOrg/BookProof/commit/ffc7d0e5),
 all 21 functional areas have registered owners across 43 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At b57543d4 |
+| Tracked sources | At the handoff | At ffc7d0e5 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 38.1% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 18,660 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 35.7% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 15,910 |
 | StudioWindow files under App/Studio | 172 | 163 |
 
-The latest source count is 126,066, including App 25,664 and Core 22,339.
+The latest source count is 126,723, including App 22,914 and Core 22,339.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -26,10 +26,14 @@ PrintSetup owns the shared settings, preview and output selection (#700).
 Review owns comparison evidence, source pairing, the report, correction labels
 and their tests. Synchronization owns shared navigation maps and scheduling.
 DocumentSurfaces owns navigation to a change, scan follow and linked Code and
-Design selections (#656). The window still coordinates document lifetime,
+Design selections (#656). DocumentSurfaces and SourceEditing own editor tabs,
+Design surface lifetime, language commands and draft completion (#654).
+Reading owns positions, clean view and its read-only actions (#655).
+PdfEvidence owns presentation, alignment, calibration, scan text and marker
+selection (#657). The window still coordinates document lifetime,
 parts of editing and ribbon, review and print.
 
-[Core passed at de300f45](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49688747669/job/153057007418).
+[Core passed at bf7a253d](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49694571290/job/153077007023).
 Later moves need their own evidence. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 
