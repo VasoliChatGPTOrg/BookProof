@@ -154,7 +154,9 @@ def module_command_keys(owner, catalog=None):
     # #649. A module that owns its catalog names an entry as nameof( Catalog.Key ) in a table and reads it as Catalog.Key.
     titles = re.findall(r'^\s*\( \w+, (?:"|nameof\( \w+\.)(\w+)(?:"| \))(?:, "[a-z0-9-]+")? \)', source, re.MULTILINE)
     owned = re.findall(rf'\b{catalog}\.([A-Z]\w+)\b', source) if catalog else []
-    return set(titles) | set(re.findall(r'\btext\( "(\w+)" \)', source)) | set(owned)
+    # #651. File command rules use the same runtime lookup with a compile-time checked catalog key.
+    lookups = re.findall(r'\btext\( (?:"|nameof\( \w+Text\.)(\w+)(?:"| \)) \)', source)
+    return set(titles) | set(lookups) | set(owned)
 
 
 def reference_source_keys():
@@ -346,7 +348,7 @@ def proofing_settings_keys():
 def reading_command_keys():
     """#646, #437 and #438. Each reading tool supplies its reason to the common view check."""
     keys = module_command_keys('BookProof.Reading/ReadingAvailability.cs')
-    for group in ('Bookmark', 'Annotation', 'AnnotationDisplay', 'ReadingNavigation'):
+    for group in ('Bookmark', 'Annotation', 'AnnotationDisplay', 'ReadingNavigation', 'SourcePage'):
         owner = f'BookProof.Reading/{group}Commands.cs'
         keys.update(module_command_keys(owner))
         source = (ROOT / 'src' / owner).read_text(encoding='utf-8')
@@ -367,24 +369,54 @@ def book_search_keys():
             for key in re.findall(r'\btext\( "(\w+)"(?:,| \))', path.read_text(encoding='utf-8'))}
 
 
-# Catalog keys that code composes at run time instead of naming their accessor, each with the rule that composes them.
+# #646 and #649. A table names a runtime key, and each edition resolves it in the installed UI catalogs.
+# Keep the same discovery rules when a title moves from App into an owning module.
+COMMAND_TABLES = {
+    'BookProof.DocumentSurfaces/DocumentPaneCommands.cs': {
+        'SplitRight', 'SplitDown', 'CloseSecondView', 'FloatDocument', 'RedockDocument'},
+    'BookProof.DocumentSurfaces/InkCommands.cs': {
+        'InkPenCommandTitle', 'InkPencilCommandTitle', 'InkMarkerCommandTitle', 'InkEraserCommandTitle'},
+    'BookProof.Formatting/FontCommands.cs': {
+        'RibbonIncreaseFontSize', 'RibbonDecreaseFontSize', 'RibbonSmallCaps'},
+    'BookProof.Navigation/BookNavigationCommands.cs': {
+        'ContentsBack', 'ContentsForward', 'RibbonNextNote', 'RibbonPreviousNote', 'ShowBookContents', 'RibbonShowNotes'},
+    'BookProof.Shell/ProjectLifecycleCommands.cs': {
+        'NewProject', 'CloseProject', 'SaveProjectAs', 'RevertProject', 'ProjectProperties'},
+}
+
+
+def command_table_keys():
+    return set().union(*(module_command_keys(owner) for owner in COMMAND_TABLES))
+
+
+INTERFACE_RULES = (
+    workspace_ribbon_keys, command_table_keys, reference_source_keys, automation_keys, severity_keys,
+    validation_run_keys, book_search_keys, reading_command_keys, proofing_correction_keys, proofing_scan_keys,
+    proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys, workspace_command_keys,
+    source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys,
+    document_view_keys, document_tab_keys, pdf_command_keys, epub_file_command_keys, synchronization_keys,
+    review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys,
+    panel_command_keys, typography_command_keys, inline_formatting_keys, apparatus_command_keys, marker_command_keys,
+    contents_command_keys, package_command_keys, object_command_keys, style_command_keys, reference_binding_keys,
+    draft_command_keys, project_file_keys,
+)
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
-    # #700, #442 and #647: the setup module resolves print settings directly and the shared host resolves tab keys.
-    'PrintSetupText': (print_setting_keys, workspace_ribbon_keys),
-    # #683 and #600. The command table and the workspace resolve Publishing captions through installed catalogs.
-    'PublishingText': (project_file_keys, workspace_ribbon_keys),
-    'UiText': (launcher_placeholder_keys, packaged_message_keys, workspace_ribbon_keys,
-               reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
-               reading_command_keys, proofing_correction_keys, proofing_scan_keys,
-               proofing_scan_keys, proofing_command_keys, proofing_settings_keys, table_command_keys, list_command_keys,
-               workspace_command_keys, source_completion_keys, source_language_keys, source_transform_keys, source_command_keys, flow_command_keys, document_view_keys, document_tab_keys,
-               document_tab_keys, pdf_command_keys, epub_file_command_keys,
-               synchronization_keys, review_decision_keys, comparison_setting_keys, change_queue_keys, comparison_tool_keys, layout_command_keys, panel_command_keys, typography_command_keys, inline_formatting_keys, apparatus_command_keys, marker_command_keys, contents_command_keys, package_command_keys, object_command_keys, style_command_keys, reference_binding_keys, draft_command_keys, project_file_keys),
+    'PrintSetupText': (print_setting_keys,),
+    'UiText': (launcher_placeholder_keys, packaged_message_keys),
 }
 
 
 class SerbianCatalogTests(unittest.TestCase):
+    def test_extracted_command_tables_keep_their_original_titles(self):
+        # #646, #651, #654 and #655. A moved table must keep every localized title reachable in Full.
+        available = interface_keys()
+        for owner, expected in COMMAND_TABLES.items():
+            with self.subTest(owner=owner):
+                keys = module_command_keys(owner)
+                self.assertEqual(expected, keys)
+                self.assertEqual(set(), keys - available)
+
     def test_pdf_commands_include_scan_and_confirmation_guards(self):
         # #646, #477 and #318. Include the late file-write refusal in addition to the 16 palette titles.
         keys = pdf_command_keys()
@@ -475,7 +507,7 @@ class SerbianCatalogTests(unittest.TestCase):
                           'BalanceSourceColumns', 'ResizeSourceColumnsWithKeyboard', 'RefreshBookOutline', 'AutomaticPanelLayout',
                           'CollapseOrExpandRibbon', 'WorkspaceNotIncluded', 'BookOutlineRefreshedFromCurrentDrafts',
                           'ShowAtLeastTwoSourceColumnsFirst', 'AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_shell_layout_titles_and_availability_are_localizable(self):
         # #646 and #477. Loading Edit and entering Edit have intentionally different refusals.
@@ -508,7 +540,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'ToggleIgnoringWhitespaceInComparison', 'ToggleIgnoringSoftHyphensInComparison',
                           'ToggleIncludingHiddenTextInComparison', 'CompareMainText', 'CompareFootnotesAndEndnotes',
                           'CompareMainTextAndFootnotes', 'RibbonTextGranularity', 'OpenAnOriginalAndRevisionToCompareContent'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_review_decisions_include_batch_and_correction_reasons(self):
         # #646, #477 and #324. Both review scopes and correction refusals are part of the localization gate.
@@ -517,7 +549,7 @@ class SerbianCatalogTests(unittest.TestCase):
                           'RestoreOriginalTextForSelectedChange', 'ApplyCorrectionAndNext', 'SelectAVisibleChangeFirst',
                           'NoChangesMatchTheCurrentFilters', 'ReviewBatchChanged', 'ReviewBatchSelectFile',
                           'ReviewBatchSelectChanges', 'ReviewBatchPendingCorrection'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_sync_menu_options_and_refusals_are_localized(self):
         # #646 and #477. Short captions differ from command titles and must not be lost when moving the catalog.
@@ -526,7 +558,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue({'SyncLockedMenu', 'SyncManualMenu', 'SyncAllLabel', 'SyncBooksLabel',
                          'SyncPdfOriginalLabel', 'SyncPdfRevisionLabel', 'TheActivePaneIsOutsideTheVisibleSynchronizationGroup',
                          'ShowAndLoadAtLeastTwoSelectedSourcesTo', 'OpenADocumentInEachSelectedBookSourceBefore'} <= keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_epub_file_commands_include_revision_and_selection_guards(self):
         # #646, #477 and #39. Preserve titles across the Insert and EPUB groups and both refusal reasons.
@@ -534,7 +566,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'RibbonSectionBreak', 'AddADocumentAfterTheSelection', 'RenameTheSelectedFile',
                           'FindReferencesToTheSelectedFile', 'RemoveTheSelectedFile', 'MoveTheSelectedDocumentEarlier',
                           'MoveTheSelectedDocumentLater', 'OpenAnEPUBRevisionToChangeItsFiles', 'SelectARevisionFileInBook'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_document_layout_and_guides_localize_commands_refusals_and_both_states(self):
         # #646, TD-84 and #477. Guide changes announce the new state, while PDF focus and Code have distinct refusals.
@@ -546,7 +578,7 @@ class SerbianCatalogTests(unittest.TestCase):
                           'UseDesignOrSplitInABookSource', 'PagesAreAvailableInDesignOrSplitViewCode',
                           'OcrDifferencesRequireCompare', 'OcrDifferencesRequireDesign',
                           'FormattingMarksShown', 'FormattingMarksHidden', 'WhitespaceShown', 'WhitespaceHidden'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_view_preferences_localize_the_pdf_refusal_and_all_three_statuses(self):
         # #646, #477 and TD-84. The PDF focus refusal stays distinct from Select a textual resource.
@@ -556,7 +588,7 @@ class SerbianCatalogTests(unittest.TestCase):
                           'SelectAnHTMLXHTMLBookDocumentFirst', 'SelectABookSourceFirst', 'SelectATextualBookResourceFirst',
                           'SelectAnHTMLXHTMLBookSourceFirst', 'WorkspaceNotIncluded', 'CodeAndSplitViewPreferencesUpdated',
                           'DocumentPaperAndZoomReset', 'DocumentViewPreferencesUpdatedEPUBContentUnchanged'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_document_tab_titles_and_pin_boundary_explain_unavailable_actions(self):
         # #646, #477 and #604. Keep the six commands and explain why a tab cannot move.
@@ -564,7 +596,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'PreviousDocumentTab', 'NextDocumentTab', 'MoveCurrentDocumentTabLeft', 'MoveCurrentDocumentTabRight',
                           'CloseCurrentDocumentTab', 'PinTab', 'WorkspaceNotIncluded', 'OpenAnotherDocumentToSwitchTabs',
                           'SelectAnOpenBookDocumentToReorder', 'SelectAnOpenBookDocumentToClose', 'MoveOnlyBetweenUnpinnedTabs'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_source_language_localizes_titles_targets_and_draft_errors(self):
         # #646 and #176. Require a specific reason for each unavailable language target.
@@ -582,7 +614,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'CompleteXHTMLNamesClassesIDsLinksAndResources', 'CompleteWhileTypingCommand', 'OpenStylesheetSource',
                           'WorkspaceNotIncluded', 'ThisRevisionHasNoStylesheetResource', 'SelectWritableRevisionXHTMLInCodeOrSplitFirst',
                           'CompletionOnRequestOnly', 'CompletionOfferedWhileTyping'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_source_editing_localizes_each_transform_and_draft_refusal(self):
         # #646 and #477. Invalid drafts and inaccessible Code editors require different messages.
@@ -661,12 +693,12 @@ class SerbianCatalogTests(unittest.TestCase):
     def test_style_commands_keep_their_titles_and_the_paragraph_refusal(self):
         # #646 and #477. Formatting names seven palette titles and the paragraph refusal.
         # #649 and #677. Six titles and the refusal are in the module's catalog. Duplicate is shared with layouts and
-        # book designs and stays in the application's. The export wait is the shell's reason, which the window supplies.
+        # book designs in Shell (#651). The window supplies the shell's export wait message.
         keys = style_command_keys()
         self.assertEqual({'ModifyNamedStyle', 'UpdateStyleFromSelection', 'CreateNamedStyle', 'DuplicateStyle', 'DeleteStyle',
                           'BookThemes', 'OptimizeStyles', 'SelectAWritableRevisionParagraphFirst'}, keys)
         self.assertEqual({'DuplicateStyle'}, keys - entries(ROOT / 'src/BookProof.Formatting/Localization/FormattingText.resx').keys())
-        self.assertIn('DuplicateStyle', entries(ROOT / 'src/BookProof.App/Localization/UiText.resx'))
+        self.assertIn('DuplicateStyle', entries(ROOT / 'src/BookProof.Shell/Localization/ShellText.resx'))
 
     def test_list_commands_name_the_original_paragraph_titles(self):
         # #646 and #477. Include the missing view explanation in both Serbian catalogs.
@@ -729,7 +761,7 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual(set(), keys - interface_keys())
 
     def test_reading_titles_and_reasons_resolve_through_the_host(self):
-        # #646 and #477. Preserve the ten command titles and five distinct reasons from 8ee967aa.
+        # #646, #477 and #655. Preserve the original reasons from 8ee967aa along with clean view and page navigation.
         keys = reading_command_keys()
         self.assertEqual({'RibbonAddBookmark', 'RibbonRemoveBookmark', 'RibbonGoToBookmark', 'RenameBookmark',
                           'RibbonHighlightText', 'RibbonUnderlineText', 'RibbonAnnotationNote', 'RibbonEditAnnotation',
@@ -738,6 +770,7 @@ class SerbianCatalogTests(unittest.TestCase):
                           'AnnotationMarginBoth', 'AnnotationMarginWider', 'AnnotationMarginNarrower', 'ReadFirst', 'ReadLast',
                           'ReadPreviousScreen', 'ReadNextScreen', 'ReadPreviousChapter', 'ReadNextChapter', 'Justify',
                           'OpenARevisionEPUBFirst', 'ReadAtFirstChapter', 'ReadAtLastChapter', 'ReadOpenDesignFirst',
+                          'RibbonCleanScreen', 'PreviousSourcePage', 'NextSourcePage', 'GoToSourcePage',
                           'OpenATextResourceToAddABookmark', 'SelectABookmark', 'SelectTextToAnnotate', 'SelectAnAnnotation'}, keys)
         # #649: the module that owns these commands' dialogs keeps some of their captions, so the keys are looked up
         # where the host resolves a named key (UiText.Lookup): its own catalog and the module catalogs.
@@ -759,14 +792,14 @@ class SerbianCatalogTests(unittest.TestCase):
         # #646, #470 and #477 (914ca121). Include the distinct long EPUBCheck title and the idle cancel reason.
         keys = validation_run_keys()
         self.assertEqual({'RunEpubCheck', 'CancelRunningValidation', 'EpubCheckUnavailable', 'NoValidationRunning'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_problem_severity_commands_use_existing_palette_titles(self):
         # #646, #470 and #477 (e271000b). Keep the long command titles separate from short menu captions.
         keys = severity_keys()
         self.assertEqual({'ListProblemsOfEverySeverity', 'ListOnlyValidationErrors',
                           'ListOnlyValidationWarnings', 'ListOnlyValidationSuggestions'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_plan_commands_resolve_captions_and_refusals_from_the_host(self):
         # #646, #598 and #477. Include absent views, missing previews and empty selections.
@@ -774,13 +807,13 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertEqual({'AutomationImport', 'AutomationExport', 'AutomationDryRun', 'AutomationApply',
                           'AutomationPlanEmpty', 'AutomationDryRunRunning', 'AutomationNoStageChosen',
                           'AutomationDryRunFirst', 'WorkspaceNotIncluded'}, keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_compare_command_messages_resolve_in_the_application_catalog(self):
         # #646, #433 and #477. Check all three uses of the lookup, including the protected last reference.
         keys = reference_source_keys()
         self.assertTrue({'ShowPdfReference', 'KeepOneReferenceVisible', 'OriginalReferenceHiddenStatus'} <= keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_workspace_ribbon_captions_exist_in_the_application_catalog(self):
         # #647 and #600. A missing key must fail even when the package builds without a desktop host.
@@ -858,8 +891,12 @@ class SerbianCatalogTests(unittest.TestCase):
                     self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
 
     def test_every_entry_is_named_by_code_or_composed_by_a_declared_dynamic_key_rule(self):
+        # #649. Compute runtime lookups once. Only catalogs reached by EditionText or UiText may claim these keys.
+        interface = set().union(*(rule() for rule in INTERFACE_RULES))
         for catalog in CATALOGS:
             composed = set().union(*(rule() for rule in DYNAMIC_KEY_RULES.get(catalog.name, ())))
+            if catalog == APPLICATION_CATALOG or catalog in MODULE_CATALOGS:
+                composed.update(interface)
             read = accessor_references(catalog) | composed
             unreachable = sorted(key for key in entries(catalog.with_suffix('.resx')) if key not in read)
             self.assertEqual([], unreachable, f'{catalog.name} entries that nothing reads')
