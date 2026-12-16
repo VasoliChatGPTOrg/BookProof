@@ -634,10 +634,16 @@ internal sealed partial class GuiSuite
             studio.Files.WriteReport = ( _, _, _ ) => throw new IOException( "Simulated report disk failure" );
             studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( path );
             Execute( studio, "report" );
-            Check( studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated report disk failure" ) && studio.Commands[ "report" ].All( control => control.Classes.Contains( "studio-file-error" ) ) );
+            // #681. Findings owns the retry hint and error state of every report command surface.
+            Check( studio.DocumentHost.IsEnabled && studio.GlobalStatus.Text!.Contains( "Simulated report disk failure" ) );
+            var controls = studio.Commands[ ValidationReportCommands.Report ];
+            Check( controls.Count > 0 && controls.All( control => control.Classes.Contains( StudioClasses.FileError ) ) );
+            Check( controls.All( control => AutomationProperties.GetHelpText( control )?.Contains( "Simulated report disk failure" ) == true ) );
             studio.Files.WriteReport = null;
             Execute( studio, "report" );
-            Check( File.Exists( path ) && studio.Commands[ "report" ].All( control => !control.Classes.Contains( "studio-file-error" ) ) && buffer.Modified );
+            Check( File.Exists( path ) && buffer.Modified );
+            Check( controls.All( control => !control.Classes.Contains( StudioClasses.FileError ) ) );
+            Check( controls.All( control => AutomationProperties.GetHelpText( control ) == FindingsText.ReportExportHelp ) );
             foreach ( var ( extension, command ) in new[] { ( ".html", "report-html" ), ( ".txt", "report-text" ) } )
             {
                 var destination = Path.ChangeExtension( path, extension );

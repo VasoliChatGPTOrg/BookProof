@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
         UpdateCommandAvailability( _styleManagementCommands );
         UpdateContentCommands();
         UpdateCommandAvailability( _sessionCommands );
-        UpdateReportCommand();
+        ValidationReportCommands.Refresh( Commands, ReportUnavailable(), _fileWrites.FailureFor( FileWrite.Report ) );
         WriteStatus.Refresh( Session, _liveProjectPath is not null, SaveLabel, Announcer );
     }
 
@@ -365,22 +365,6 @@ public sealed partial class StudioWindow
                 await Storage.WriteReportAsync( report, path, inputs );
                 GlobalStatus.Text = ValidationReports.Confirmation( path, report );
             } );
-    }
-
-    private void UpdateReportCommand()
-    {
-        var reason = ReportUnavailable();
-        var failure = _fileWrites.FailureFor( FileWrite.Report );
-        var help = ValidationReportCommands.Help( reason, failure );
-        foreach ( var ( id, title ) in ValidationReportCommands.Formats() )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = reason is null;
-                control.Classes.Set( StudioClasses.FileError, failure is not null );
-                Describe( control, title, help );
-            }
-        }
     }
 
     private async Task PickAndOpenAsync( string title, string[] patterns, Func<string, Task> open )

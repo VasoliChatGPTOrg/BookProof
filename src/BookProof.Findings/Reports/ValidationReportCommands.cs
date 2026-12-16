@@ -23,6 +23,20 @@ public sealed class ValidationReportCommands( Func<string?> unavailable )
     public static string Help( string? reason, string? failure ) => reason ?? ( failure is null
         ? FindingsText.ReportExportHelp : ControlsText.Format( FindingsText.ReportExportRetryHelp, failure ) );
 
+    public static void Refresh( IReadOnlyDictionary<string, List<Control>> commands, string? reason, string? failure )
+    {
+        var help = Help( reason, failure );
+        foreach ( var ( id, title ) in Formats() )
+        {
+            foreach ( var control in commands.GetValueOrDefault( id ) ?? [] )
+            {
+                control.IsEnabled = reason is null;
+                control.Classes.Set( StudioClasses.FileError, failure is not null );
+                Describe( control, title, help );
+            }
+        }
+    }
+
     public void Register<T>( CommandRegistry<T> router, Func<string, Task> export ) where T : ICommandDeclaration
     {
         router.Register( Report, () => export( Report ), unavailable );
