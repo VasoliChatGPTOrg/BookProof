@@ -3,7 +3,6 @@ using Avalonia.Interactivity;
 using Vipl.BookProof.Navigation;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.ReviewEngine;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
 
@@ -11,9 +10,6 @@ public sealed partial class StudioWindow
 {
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
-    private readonly SuppressionScope _syncingChangeSearch = new();
-
-    private string? _findAppliedChangeQuery;
 
     private FindSession? ActiveFind => _sessionScope?.Find<FindSession>();
 
@@ -25,7 +21,7 @@ public sealed partial class StudioWindow
 
     private void AttachFindActions()
     {
-        _findPanel.Attach( () => QueueFind( true ), StartCommand );
+        FindController.Attach( _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {
@@ -33,21 +29,6 @@ public sealed partial class StudioWindow
                 return;
             EnsureFindPaneSpace();
             QueueFind( true );
-        };
-        _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
-        {
-            if ( _findPanel.Scope == FindScope.Changes )
-            {
-                _navigation.Changes.Filter.AfterDropDownCloses( () => QueueFind( true ) );
-            }
-        };
-        _navigation.Changes.Query.TextChanged += ( _, _ ) =>
-        {
-            var text = _navigation.Changes.Query.Text ?? "";
-            if ( _findPanel.Scope != FindScope.Changes || _syncingChangeSearch.Suppressed || text == _findAppliedChangeQuery )
-                return;
-            _findAppliedChangeQuery = text;
-            _findPanel.Query = text;
         };
         AddHandler( KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
@@ -63,7 +44,6 @@ public sealed partial class StudioWindow
 
     private void ResetFindForSession()
     {
-        _findAppliedChangeQuery = null;
         FindController.Reset();
         if ( Replacements is { } replacements )
         {
@@ -87,7 +67,13 @@ public sealed partial class StudioWindow
         public int DelayMilliseconds => window.Options.Timing.FindMilliseconds;
         public IDisposable ReportSearch( Action cancel ) => window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
         public string? Failure( Exception exception ) => window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
-        public void FilterChanges( string query ) => window.ApplyFindChangeQuery( query );
+
+        public void FilterChanges( string query )
+        {
+            window._navigation.Changes.Query.Text = query;
+            window.FilterLiveChanges();
+        }
+
         public IEnumerable<TextChange> Changes => window._navigation.Changes.Results.Items.OfType<TextChange>();
         public object? ChangeFilter => window._navigation.Changes.Filter.SelectedItem;
         public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, window.Session.Project.Options.Scope );
@@ -95,17 +81,6 @@ public sealed partial class StudioWindow
         public void SelectChange( TextChange change ) => window._navigation.Changes.Results.SelectedItem = change;
         public void Report( string message ) => window.GlobalStatus.Text = message;
         public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books ) => window.NavigateSourceMatchAsync( hit, books );
-    }
-
-    /// <summary>Find in Changes drives the Changes panel filter without echoing that edit back into Find.</summary>
-    private void ApplyFindChangeQuery( string query )
-    {
-        _findAppliedChangeQuery = query;
-        using ( _syncingChangeSearch.Enter() )
-        {
-            _navigation.Changes.Query.Text = query;
-            FilterLiveChanges();
-        }
     }
 
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )

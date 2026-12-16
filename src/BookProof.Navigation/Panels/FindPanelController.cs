@@ -37,6 +37,7 @@ public interface IFindPanelHost
 /// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
 public sealed class FindPanelController( IFindPanelHost host, DocumentSearch search, FindPanel panel )
 {
+    private readonly ChangeQueryLink _changeQuery = new();
     private readonly SuppressionScope _navigatingFind = new();
 
     private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
@@ -53,8 +54,29 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
 
     public Task Pending => ActiveFind?.Pending ?? Task.CompletedTask;
 
+    public void Attach( ComboBox changeFilter, TextBox changeQuery, Action<string> execute )
+    {
+        panel.Attach( () => Queue( true ), execute );
+        changeFilter.SelectionChanged += ( _, _ ) =>
+        {
+            if ( panel.Scope == FindScope.Changes )
+            {
+                changeFilter.AfterDropDownCloses( () => Queue( true ) );
+            }
+        };
+        changeQuery.TextChanged += ( _, _ ) =>
+        {
+            var text = changeQuery.Text ?? "";
+            if ( _changeQuery.Accept( panel.Scope, text ) )
+            {
+                panel.Query = text;
+            }
+        };
+    }
+
     public void Reset()
     {
+        _changeQuery.Reset();
         _findContext = null;
         panel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
     }
@@ -81,7 +103,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
             {
                 if ( request.Scope == FindScope.Changes )
                 {
-                    host.FilterChanges( "" );
+                    _changeQuery.Apply( "", host.FilterChanges );
                 }
 
                 panel.ShowResults( [], EmptyFindStatus() );
@@ -97,7 +119,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
                 panel.ShowResults( [], host.Analysis.Comparison is null ? NavigationText.FindChangesNeedComparison : NavigationText.SearchResultsChangedRunFindAgain );
                 return null;
             }
-            host.FilterChanges( request.Query );
+            _changeQuery.Apply( request.Query, host.FilterChanges );
             return snapshot;
         }
         catch ( OperationCanceledException )

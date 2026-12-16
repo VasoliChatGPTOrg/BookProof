@@ -40,6 +40,26 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        // #684. Find writes the Changes filter before rebuilding its rows. Ignore both an immediate
+        // notification and a delayed echo, but the next session may start with that same filter.
+        await Test( "Find and Changes exchange a query only once and only in the Changes scope", () =>
+        {
+            ChangeQueryLink link = new();
+            var applied = false;
+            link.Apply( "draft", query =>
+            {
+                applied = query == "draft";
+                Check( !link.Accept( FindScope.Changes, "intermediate" ) );
+            } );
+            Check( applied && !link.Accept( FindScope.Changes, "draft" ) );
+            Check( !link.Accept( FindScope.CurrentDocument, "revision" ) );
+            Check( link.Accept( FindScope.Changes, "revision" ) );
+            Check( !link.Accept( FindScope.Changes, "revision" ) );
+            link.Reset();
+            Check( link.Accept( FindScope.Changes, "revision" ) );
+            return Task.CompletedTask;
+        } );
+
         // #684: the palette shortcut requires two isolated taps inside one interval and consumes both.
         await Test( "Double Shift ignores interrupted or expired taps and does not count either tap twice",
             () =>
