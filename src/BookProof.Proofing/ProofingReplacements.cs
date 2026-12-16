@@ -6,13 +6,20 @@ public interface IProofingReplacementHost
     ProofingQueue? Queue { get; }
     ProofingDiagnostic? Active { get; }
     bool Ready { get; }
+
     bool Refused( string command );
+
     string? Replacement( ProofingDiagnostic finding );
+
     ImmutableArray<ProofingDiagnostic> Visible();
+
     Task<T> ShowAsync<T>( DialogView dialog );
+
     void Report( string text );
+
     void Publish( FindingsRun run, ProofingScope scope, ProofingQueue previous, ProofingDiagnostic[] findings,
         IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> resolved );
+
     Task RefreshAsync();
 }
 

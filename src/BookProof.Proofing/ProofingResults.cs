@@ -59,10 +59,13 @@ public sealed class ProofingResults( FindingsRegistry registry, Action? publishe
         var state = request.Session.Workspace;
         state.ProofingIgnoreRules.Add( rule );
         request.Session.Touch();
-        Resolve( queue, queue.Open.Where( finding => state.ProofingIgnoreRules.Any( item => item.Matches( finding ) ) ), FindingResolution.Ignored, request with
-        {
-            Version = request.Session.ChangeVersion
-        } );
+        Resolve( queue,
+            queue.Open.Where( finding => state.ProofingIgnoreRules.Any( item => item.Matches( finding ) ) ),
+            FindingResolution.Ignored,
+            request with
+            {
+                Version = request.Session.ChangeVersion
+            } );
     }
 
     /// <summary>
