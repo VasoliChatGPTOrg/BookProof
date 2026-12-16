@@ -20,7 +20,7 @@ public static class ValidationRunCommands
         return router.RegisterGroup( () =>
         {
             router.Register( EpubCheck, epubCheck ?? MissingBackend, () => epubCheck is null ? text( "EpubCheckUnavailable" ) : null );
-            router.Register( CancelValidation, cancel, () => running() ? null : text( "NoValidationRunning" ) );
+            router.Register( CancelValidation, cancel, CommandExecutionMode.Cancellation, () => running() ? null : text( "NoValidationRunning" ) );
         } );
 
         Task MissingBackend() => Task.FromException( new InvalidOperationException( text( "EpubCheckUnavailable" ) ) );

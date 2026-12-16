@@ -75,10 +75,14 @@ internal sealed partial class FindingsSuite
         var finished = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
         var calls = 0;
         ValidationRunCommands.Register( absent, () => false, () => calls --, key => key );
-        ValidationRunCommands.Register( available, () => false, () => calls --, key => key, RunAsync );
+        // #470 and #646. Cancellation is routed while the backend still owns the pending command.
+        var cancelled = 0;
+        ValidationRunCommands.Register( available, () => !finished.Task.IsCompleted, () => cancelled ++, key => key, RunAsync );
         var checking = available.ExecuteAsync( ValidationRunCommands.EpubCheck );
         Check( calls == 1 && !checking.IsCompleted && available.CurrentId == ValidationRunCommands.EpubCheck );
         Check( await absent.ExecuteAsync( ValidationRunCommands.EpubCheck ) == "EpubCheckUnavailable" );
+        Check( await available.ExecuteAsync( ValidationRunCommands.CancelValidation ) is null && cancelled == 1 );
+        Check( available.CurrentId == ValidationRunCommands.EpubCheck && ReferenceEquals( available.LastExecution, checking ) );
         finished.SetResult();
         Check( await checking is null && calls == 1 && !available.IsExecuting );
         return;

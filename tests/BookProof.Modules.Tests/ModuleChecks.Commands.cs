@@ -222,6 +222,37 @@ internal static partial class ModuleChecks
                 Check( commands.Unavailable( "tool:read" ) == blocked );
             } );
 
+        // #646 and #470. The palette delegates to a chosen command. Only Cancel may interrupt its active task.
+        test( "A command picker delegates without masking the active command or its cancellation",
+            () =>
+            {
+                TaskCompletionSource operation = new( TaskCreationOptions.RunContinuationsAsynchronously );
+                CommandRegistry<Declaration> commands = new( () => null, () => [] );
+                var prompts = 0;
+                var cancellations = 0;
+                commands.Register( "pick", Pick, CommandExecutionMode.Picker );
+                commands.Register( "validate", () => operation.Task );
+                commands.Register( "cancel", () => cancellations ++, CommandExecutionMode.Cancellation );
+                commands.Register( "disabled", () => cancellations ++, CommandExecutionMode.Cancellation, () => "disabled" );
+                var picker = commands.ExecuteAsync( "pick" );
+                var pending = commands.LastExecution;
+                Check( !picker.IsCompleted && !pending.IsCompleted && commands.CurrentId == "validate" );
+                commands.ExecuteAsync( "pick" ).GetAwaiter().GetResult();
+                Check( commands.ExecuteAsync( "disabled" ).GetAwaiter().GetResult() == "disabled" );
+                commands.ExecuteAsync( "cancel" ).GetAwaiter().GetResult();
+                Check( prompts == 1 && cancellations == 1 && commands is { IsExecuting: true, CurrentId: "validate" } );
+                Check( ReferenceEquals( commands.LastExecution, pending ) );
+                operation.SetResult();
+                Check( picker.GetAwaiter().GetResult() is null && !commands.IsExecuting );
+                return;
+
+                Task Pick()
+                {
+                    prompts ++;
+                    return commands.ExecuteAsync( "validate" );
+                }
+            } );
+
         // #646: async failure must release the workspace and preserve the task observed by the host.
         test( "A failing asynchronous command releases the workspace for the next command",
             () =>

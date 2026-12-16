@@ -2,8 +2,9 @@ using System.Globalization;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using Vipl.BookProof.Findings.Navigation;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -152,33 +153,18 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
             return;
         }
-        switch ( id )
+        if ( id is ProjectFileCommands.Save or ProjectFileCommands.Export && FileCommandUnavailable( id ) is { } unavailable )
         {
-            case "command-search" or "search-everywhere":
-                await ShowCommandSearchAsync( id == "command-search" ? SearchCategory.Actions : SearchCategory.All );
-                return;
-            case "save" or "export" when FileCommandUnavailable( id ) is { } unavailable:
-                if ( BlockingFileIssue() is not null )
-                {
-                    await ShowFileBlockAsync( unavailable );
-                }
-                else
-                {
-                    GlobalStatus.Text = unavailable;
-                }
-
-                return;
-            // Validation holds the command router while it runs, so its Cancel is handled here instead of waiting behind it.
-            case ValidationRunCommands.CancelValidation when CommandExecuting:
-                if ( !CommandRefused( id ) )
-                {
-                    CancelValidation();
-                }
-
-                return;
-        }
-        if ( CommandExecuting )
+            if ( BlockingFileIssue() is not null )
+            {
+                await ShowFileBlockAsync( unavailable );
+            }
+            else
+            {
+                GlobalStatus.Text = unavailable;
+            }
             return;
+        }
         if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
         {
             GlobalStatus.Text = reason;
@@ -216,8 +202,8 @@ public sealed partial class StudioWindow
         RegisterSynchronizationCommands();
         _commandRouter.Register( "licenses", ShowLicensesAsync );
         RegisterReferenceCommands();
-        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
-        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
+        _commandRouter.Register( "command-search", () => ShowCommandSearchAsync(), CommandExecutionMode.Picker );
+        _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ), CommandExecutionMode.Picker );
         _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
     }
 

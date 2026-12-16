@@ -16,10 +16,16 @@ public interface ICommandDeclaration
     bool RefreshOnContentChange => false;
 }
 
+/// <summary>Only a cancellation may run alongside an active command. A picker delegates to the chosen command.</summary>
+public enum CommandExecutionMode
+{
+    Exclusive, Picker, Cancellation
+}
+
 /// <summary>Routes a workspace's commands on the host thread. IDs are fixed at startup and localized reasons are read live.</summary>
 public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaration
 {
-    private sealed record Binding( Func<string, Task> Execute, Func<string, string?>? Unavailable );
+    private sealed record Binding( Func<string, Task> Execute, Func<string, string?>? Unavailable, CommandExecutionMode Mode = CommandExecutionMode.Exclusive );
 
     private readonly Func<string?> _unavailable;
     private readonly Func<IReadOnlyList<TDefinition>> _definitions;
@@ -101,13 +107,26 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
     public void Register( string id, Func<Task> action, Func<string?>? availability = null ) =>
         Register( [ id ], _ => action(), ForEveryId( availability ) );
 
+    public void Register( string id, Action action, CommandExecutionMode mode, Func<string?>? availability = null ) =>
+        Register( id, () =>
+        {
+            action();
+            return Task.CompletedTask;
+        }, mode, availability );
+
+    public void Register( string id, Func<Task> action, CommandExecutionMode mode, Func<string?>? availability = null ) =>
+        Bind( [ id ], new( _ => action(), ForEveryId( availability ), mode ) );
+
     public void Register( string[] ids, Action<string> action, Func<string, string?>? availability = null ) => Register( ids, id =>
     {
         action( id );
         return Task.CompletedTask;
     }, availability );
 
-    public void Register( string[] ids, Func<string, Task> action, Func<string, string?>? availability = null )
+    public void Register( string[] ids, Func<string, Task> action, Func<string, string?>? availability = null ) =>
+        Bind( ids, new( action, availability ) );
+
+    private void Bind( string[] ids, Binding binding )
     {
         var seen = new HashSet<string>( StringComparer.Ordinal );
         foreach ( var id in ids )
@@ -119,7 +138,6 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
             }
         }
 
-        var binding = new Binding( action, availability );
         foreach ( var id in ids )
         {
             _handlers.Add( id, binding );
@@ -193,20 +211,28 @@ public class CommandRegistry<TDefinition> where TDefinition : ICommandDeclaratio
 
     public Task<string?> ExecuteAsync( string id )
     {
-        if ( IsExecuting )
+        var binding = Resolve( id );
+        if ( IsExecuting && binding?.Mode != CommandExecutionMode.Cancellation )
             return Task.FromResult<string?>( null );
-        var task = RunAsync( id );
+        // Never replace the operation that a cancel button interrupts or that a picker starts.
+        if ( IsExecuting || binding?.Mode == CommandExecutionMode.Picker )
+            return RunAsync( id, binding, false );
+        var task = RunAsync( id, binding, true );
         LastExecution = task;
         return task;
     }
 
-    private async Task<string?> RunAsync( string id )
+    private async Task<string?> RunAsync( string id, Binding? binding, bool exclusive )
     {
-        var binding = Resolve( id );
         if ( Unavailable( id, binding ) is { } reason )
             return reason;
         if ( binding is null )
             return null;
+        if ( !exclusive )
+        {
+            await binding.Execute( id );
+            return null;
+        }
         IsExecuting = true;
         CurrentId = id;
         try
