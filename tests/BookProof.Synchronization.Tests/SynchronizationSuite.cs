@@ -207,7 +207,9 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
     private sealed class FollowerView( bool replaceOnMove = false ) : ISyncFollowers
     {
         public EditingSession Session { get; set; } = new();
+
         public string Aligned => "Aligned";
+
         internal TaskCompletionSource Book { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         internal TaskCompletionSource Scan { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         internal List<( int Page, bool Smooth )> Moves { get; } = [];
