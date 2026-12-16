@@ -1165,12 +1165,6 @@
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Тема апликације</value>
   </data>
-  <data name="ApplicationMenu" xml:space="preserve">
-    <value>Мени апликације</value>
-  </data>
-  <data name="NoSavedProject" xml:space="preserve">
-    <value>Прво сачувајте или отворите пројекат.</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Налепи као обичан текст</value>
   </data>

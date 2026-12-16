@@ -678,6 +678,39 @@ internal sealed partial class ShellSuite : BookFixtureSuite
                 operations.Add( "apply" );
             }
         } );
+        // #646 and #651. The project menu must not save a replacement session or revert a new path after a picker.
+        await Test( "Project menu choices belong to the current session and saved path", async () =>
+        {
+            EditingSession active = new();
+            var path = "first";
+            var destination = new TaskCompletionSource<string?>( TaskCreationOptions.RunContinuationsAsynchronously );
+            var confirmation = new TaskCompletionSource<bool>( TaskCreationOptions.RunContinuationsAsynchronously );
+            CommandRouter router = new( () => null, () => [] );
+            ProjectLifecycleCommands commands = new( () => active, () => path, session => ReferenceEquals( session, active ), () => confirmation.Task );
+            List<string> writes = [];
+            List<string> reads = [];
+            commands.Register( router, new( _ => Done(), _ => destination.Task, name =>
+            {
+                writes.Add( name );
+                return Task.CompletedTask;
+            },
+                name =>
+            {
+                reads.Add( name );
+                return Task.CompletedTask;
+            }, () => null, _ => Done(), "PDF" ) );
+            Check( ProjectLifecycleCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
+            var save = router.ExecuteAsync( "save-project-as" );
+            active = new();
+            destination.SetResult( "second" );
+            Check( await save is null && writes.Count == 0 );
+            var revert = router.ExecuteAsync( "revert-project" );
+            path = "third";
+            confirmation.SetResult( true );
+            Check( await revert is null && reads.Count == 0 );
+            Check( await router.ExecuteAsync( "revert-project" ) is null && reads is [ "third" ] );
+        } );
+
         // #317, #648 and #651. A newer draft can replace a pending one without changing the count in the prompt.
         await Test( "Removing the revision requires fresh confirmation after a draft changes", async () =>
         {

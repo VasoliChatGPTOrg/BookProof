@@ -867,4 +867,10 @@
   <data name="EditingEpubLocalProcessing" xml:space="preserve">
     <value>Uređivanje EPUB-a · lokalna obrada</value>
   </data>
+  <data name="ApplicationMenu" xml:space="preserve">
+    <value>Meni aplikacije</value>
+  </data>
+  <data name="NoSavedProject" xml:space="preserve">
+    <value>Prvo sačuvajte ili otvorite projekat.</value>
+  </data>
 </root>

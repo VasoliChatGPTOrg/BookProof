@@ -867,4 +867,10 @@
   <data name="EditingEpubLocalProcessing" xml:space="preserve">
     <value>Editing EPUB · local processing</value>
   </data>
+  <data name="ApplicationMenu" xml:space="preserve">
+    <value>Application menu</value>
+  </data>
+  <data name="NoSavedProject" xml:space="preserve">
+    <value>Save or open a project first.</value>
+  </data>
 </root>

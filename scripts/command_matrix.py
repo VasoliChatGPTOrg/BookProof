@@ -176,6 +176,8 @@ DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 REPORT_COMMANDS = ROOT / 'src/BookProof.Findings/Reports/ValidationReportCommands.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
+PROJECT_MENU = PROJECT_FILES.with_name('ProjectLifecycleCommands.cs')
+APPLICATION_MENU = READING_STARTUP.with_name('StudioWindow.ApplicationMenu.cs')
 FILE_PANEL = ROOT / 'src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'
 PANEL_FOCUS = LAYOUT_COMMANDS.with_name('PanelFocusCommands.cs')
 PANEL_LAYOUT = LAYOUT_COMMANDS.with_name('PanelLayoutCommands.cs')
@@ -714,6 +716,7 @@ def feature_entries():
     """Resolve each group at its palette position, preserving its content refresh policy."""
     for owner, table, category, refresh in ((LIST_COMMANDS, 'Definitions', 'Paragraph', False),
                                             (REPORT_COMMANDS, 'Definitions', 'EPUB', False),
+                                            (PROJECT_MENU, 'Definitions', 'File', False),
                                             (PDF_COMMANDS, 'Appearance', 'PDF', False),
                                             (PDF_COMMANDS, 'Verification', 'Compare', False),
                                             (PDF_COMMANDS, 'Reference', 'PDF', False),
@@ -1042,6 +1045,10 @@ def rows():
     if ('RegisterBookNavigation();' in without_comments(sources[EDITING_STARTUP])
             and shared_router(sources, BOOK_NAVIGATION, BOOK_EXPLORER)):
         registrations.setdefault(BOOK_NAVIGATION, set()).update(exact_module_bindings(BOOK_NAVIGATION, sources))
+    if ('_sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );' in without_comments(sources[EDITING_STARTUP])
+            and 'RegisterProjectCommands();' in without_comments(sources[FILE_PANEL])
+            and shared_router(sources, PROJECT_MENU, APPLICATION_MENU)):
+        registrations.setdefault(PROJECT_MENU, set()).update(exact_module_bindings(PROJECT_MENU, sources))
     for owner, commands in bound_reading_controls(sources):
         registrations.setdefault(owner, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):

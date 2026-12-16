@@ -1164,12 +1164,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Application theme</value>
   </data>
-  <data name="ApplicationMenu" xml:space="preserve">
-    <value>Application menu</value>
-  </data>
-  <data name="NoSavedProject" xml:space="preserve">
-    <value>Save or open a project first.</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Paste as plain text</value>
   </data>

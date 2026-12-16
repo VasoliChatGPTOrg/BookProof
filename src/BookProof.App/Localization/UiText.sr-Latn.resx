@@ -1164,12 +1164,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ApplicationTheme" xml:space="preserve">
     <value>Tema aplikacije</value>
   </data>
-  <data name="ApplicationMenu" xml:space="preserve">
-    <value>Meni aplikacije</value>
-  </data>
-  <data name="NoSavedProject" xml:space="preserve">
-    <value>Prvo sačuvajte ili otvorite projekat.</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Nalepi kao običan tekst</value>
   </data>
