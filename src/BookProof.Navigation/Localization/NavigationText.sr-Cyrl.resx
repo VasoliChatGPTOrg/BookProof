@@ -351,4 +351,91 @@
   <data name="SearchEverywhereSearching" xml:space="preserve">
     <value>Претрага је у току…</value>
   </data>
+  <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
+    <value>Више од једне ознаке оригиналног EPUB-а одговара овој физичкој страни; јединствена локација у извору се не наводи.</value>
+  </data>
+  <data name="BookSourcePositionDetail" xml:space="preserve">
+    <value>{0} извор: {1}. {2}</value>
+  </data>
+  <data name="CanonicalReferencePosition" xml:space="preserve">
+    <value>Реф. {0}</value>
+  </data>
+  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
+    <value>Канонске референце овде (независно од изворних и штампаних страница): {0}</value>
+  </data>
+  <data name="EPUBPResolving" xml:space="preserve">
+    <value>{0} · EPUB стр. се разрешава</value>
+  </data>
+  <data name="EPUBPositionUnavailableInvalidCode" xml:space="preserve">
+    <value>EPUB позиција није доступна · неисправан Код</value>
+  </data>
+  <data name="EPUBPositionUnknown" xml:space="preserve">
+    <value>EPUB позиција је непозната</value>
+  </data>
+  <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
+    <value>Позиција описује последњи исправан преглед Дизајна; његов нацрт у Коду није исправан.</value>
+  </data>
+  <data name="ManualPhysicalPageDetail" xml:space="preserve">
+    <value>Изабрана физичка PDF страна: {0} од {1}; у ручном режиму може остати независна.</value>
+  </data>
+  <data name="MissingOriginalPrintedPage" xml:space="preserve">
+    <value>Ниједна ознака оригиналног EPUB-а не одговара овој физичкој страни.</value>
+  </data>
+  <data name="MissingPrintedPageAtPosition" xml:space="preserve">
+    <value>На овој локацији нема ознаке одштампане EPUB стране.</value>
+  </data>
+  <data name="NoBookPosition" xml:space="preserve">
+    <value>Нема позиције у књизи.</value>
+  </data>
+  <data name="OpenAPDFReference" xml:space="preserve">
+    <value>Отворите PDF референцу.</value>
+  </data>
+  <data name="OriginalPrintedPageDetail" xml:space="preserve">
+    <value>Одштампана ознака оригиналног EPUB-а: {0}; извор: {1}; ознака: {2}</value>
+  </data>
+  <data name="OriginalSourcePositionDetail" xml:space="preserve">
+    <value>Оригинални извор: {0}; подржани пасус/блок: {1}.</value>
+  </data>
+  <data name="ParagraphNumber" xml:space="preserve">
+    <value>¶{0}</value>
+  </data>
+  <data name="ParagraphPositionUnknown" xml:space="preserve">
+    <value>Непознат пасус</value>
+  </data>
+  <data name="PdfPositionAmbiguous" xml:space="preserve">
+    <value>EPUB стр. вишезначна</value>
+  </data>
+  <data name="PdfPositionNotLoaded" xml:space="preserve">
+    <value>PDF није учитан</value>
+  </data>
+  <data name="PdfPositionUnmapped" xml:space="preserve">
+    <value>EPUB стр. није мапирана</value>
+  </data>
+  <data name="PhysicalPdfIndex" xml:space="preserve">
+    <value>PDF страна {0}/{1}</value>
+  </data>
+  <data name="PhysicalPdfIndexDetail" xml:space="preserve">
+    <value>Физички PDF индекс: {0} од {1}. {2}</value>
+  </data>
+  <data name="PositionLookupFailed" xml:space="preserve">
+    <value>Тражење позиције није успело: {0}</value>
+  </data>
+  <data name="PositionUnavailable" xml:space="preserve">
+    <value>Позиција није доступна</value>
+  </data>
+  <data name="PrintedLabelUnknown" xml:space="preserve">
+    <value>непознато</value>
+  </data>
+  <data name="PrintedPageAtPosition" xml:space="preserve">
+    <value>Одштампана EPUB ознака: {0}; ознака: {1}.</value>
+  </data>
+  <data name="ReadingPosition" xml:space="preserve">
+    <value>Читање: {0}</value>
+  </data>
+  <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
+    <value>Изаберите текст или пређите на подржани пасус.</value>
+  </data>
+  <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
+    <value>Нацрт извора није исправан. Позиције одштампаних страна се не погађају из његовог последњег исправног прегледа.</value>
+  </data>
 </root>

@@ -16,9 +16,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Нацрт активног извора није исправан; исправите га пре поравнавања из Кода.</value>
   </data>
-  <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
-    <value>Више од једне ознаке оригиналног EPUB-а одговара овој физичкој страни; јединствена локација у извору се не наводи.</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Изглед</value>
   </data>
@@ -78,9 +75,6 @@
   </data>
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>Лиценце и напомене за BookProof</value>
-  </data>
-  <data name="BookSourcePositionDetail" xml:space="preserve">
-    <value>{0} извор: {1}. {2}</value>
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Приложене књиге нису дале очекиване уредничке разлике.</value>
@@ -292,15 +286,6 @@
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
-  <data name="EPUBPResolving" xml:space="preserve">
-    <value>{0} · EPUB стр. се разрешава</value>
-  </data>
-  <data name="EPUBPositionUnavailableInvalidCode" xml:space="preserve">
-    <value>EPUB позиција није доступна · неисправан Код</value>
-  </data>
-  <data name="EPUBPositionUnknown" xml:space="preserve">
-    <value>EPUB позиција је непозната</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>Уређивање</value>
   </data>
@@ -448,9 +433,6 @@
   <data name="InterfaceLanguageAppliesAtNextStart" xml:space="preserve">
     <value>Језик интерфејса: {0} · примењује се при следећем покретању BookProof-а · језик књиге је непромењен</value>
   </data>
-  <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
-    <value>Позиција описује последњи исправан преглед Дизајна; његов нацрт у Коду није исправан.</value>
-  </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Неисправна конфигурација Студија. Димензије прозора, одлагања операција и ограничења PDF исцртавања и кеша морају бити исправне позитивне вредности; одлагања уноса могу бити нула.</value>
   </data>
@@ -505,9 +487,6 @@
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Закључана синхронизација: прати навигацију</value>
   </data>
-  <data name="ManualPhysicalPageDetail" xml:space="preserve">
-    <value>Изабрана физичка PDF страна: {0} од {1}; у ручном режиму може остати независна.</value>
-  </data>
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Ручна синхронизација: задржи независне позиције</value>
   </data>
@@ -516,12 +495,6 @@
   </data>
   <data name="MissingBundledResource" xml:space="preserve">
     <value>Недостаје приложени ресурс: {0}</value>
-  </data>
-  <data name="MissingOriginalPrintedPage" xml:space="preserve">
-    <value>Ниједна ознака оригиналног EPUB-а не одговара овој физичкој страни.</value>
-  </data>
-  <data name="MissingPrintedPageAtPosition" xml:space="preserve">
-    <value>На овој локацији нема ознаке одштампане EPUB стране.</value>
   </data>
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Недостаје боја синтаксе извора: {0}</value>
@@ -556,9 +529,6 @@
   <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
     <value>Нема блокирајуће грешке извора ни валидације.</value>
   </data>
-  <data name="NoBookPosition" xml:space="preserve">
-    <value>Нема позиције у књизи.</value>
-  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>Ниједна измена не одговара тренутним филтерима.</value>
   </data>
@@ -591,9 +561,6 @@
   </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Отворите документ у сваком изабраном извору књиге пре синхронизације.</value>
-  </data>
-  <data name="OpenAPDFReference" xml:space="preserve">
-    <value>Отворите PDF референцу.</value>
   </data>
   <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
     <value>Отворите ревизију и покрените Валидацију пре извоза њеног извештаја.</value>
@@ -643,12 +610,6 @@
   <data name="OriginalPDF" xml:space="preserve">
     <value>Оригинални PDF</value>
   </data>
-  <data name="OriginalPrintedPageDetail" xml:space="preserve">
-    <value>Одштампана ознака оригиналног EPUB-а: {0}; извор: {1}; ознака: {2}</value>
-  </data>
-  <data name="OriginalSourcePositionDetail" xml:space="preserve">
-    <value>Оригинални извор: {0}; подржани пасус/блок: {1}.</value>
-  </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
   </data>
@@ -685,41 +646,14 @@
   <data name="Panels" xml:space="preserve">
     <value>Панели</value>
   </data>
-  <data name="ParagraphNumber" xml:space="preserve">
-    <value>¶{0}</value>
-  </data>
-  <data name="ParagraphPositionUnknown" xml:space="preserve">
-    <value>Непознат пасус</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Само за читање · PDF страна {1} од {2} · {3}</value>
-  </data>
-  <data name="PdfPositionAmbiguous" xml:space="preserve">
-    <value>EPUB стр. вишезначна</value>
-  </data>
-  <data name="PdfPositionNotLoaded" xml:space="preserve">
-    <value>PDF није учитан</value>
-  </data>
-  <data name="PdfPositionUnmapped" xml:space="preserve">
-    <value>EPUB стр. није мапирана</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF тросмерно</value>
   </data>
-  <data name="PhysicalPdfIndex" xml:space="preserve">
-    <value>PDF страна {0}/{1}</value>
-  </data>
-  <data name="PhysicalPdfIndexDetail" xml:space="preserve">
-    <value>Физички PDF индекс: {0} од {1}. {2}</value>
-  </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Поставите курсор на упарени CSS граничник.</value>
-  </data>
-  <data name="PositionLookupFailed" xml:space="preserve">
-    <value>Тражење позиције није успело: {0}</value>
-  </data>
-  <data name="PositionUnavailable" xml:space="preserve">
-    <value>Позиција није доступна</value>
   </data>
   <data name="Presentation" xml:space="preserve">
     <value>Презентација</value>
@@ -738,12 +672,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Претходна картица документа</value>
-  </data>
-  <data name="PrintedLabelUnknown" xml:space="preserve">
-    <value>непознато</value>
-  </data>
-  <data name="PrintedPageAtPosition" xml:space="preserve">
-    <value>Одштампана EPUB ознака: {0}; ознака: {1}.</value>
   </data>
   <data name="Project" xml:space="preserve">
     <value>Пројекат</value>
@@ -771,9 +699,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · метаподаци ресурса само за читање</value>
-  </data>
-  <data name="ReadingPosition" xml:space="preserve">
-    <value>Читање: {0}</value>
   </data>
   <data name="Redid" xml:space="preserve">
     <value>Поновљено</value>
@@ -963,9 +888,6 @@
   </data>
   <data name="SelectAnUnambiguousOriginalPageMarkerFirst" xml:space="preserve">
     <value>Прво изаберите једнозначну оригиналну ознаку стране.</value>
-  </data>
-  <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
-    <value>Изаберите текст или пређите на подржани пасус.</value>
   </data>
   <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
     <value>Прво изаберите XHTML ревизије у који се може писати у Коду или Подељеном приказу.</value>
@@ -1210,9 +1132,6 @@
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
-  </data>
-  <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
-    <value>Нацрт извора није исправан. Позиције одштампаних страна се не погађају из његовог последњег исправног прегледа.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>Циљни извор има неисправан нацрт. Исправите га пре преласка на фрагмент.</value>
@@ -3219,12 +3138,6 @@
   </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Извезено фаза: {0} у {1}.</value>
-  </data>
-  <data name="CanonicalReferencePosition" xml:space="preserve">
-    <value>Реф. {0}</value>
-  </data>
-  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
-    <value>Канонске референце овде (независно од изворних и штампаних страница): {0}</value>
   </data>
   <data name="ReferencesNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује алатке за референце.</value>

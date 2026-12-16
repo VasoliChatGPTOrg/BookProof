@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
         () =>
         {
             RetireNavigationMap();
-            QueuePositionStatus();
+            PositionIndicator.Queue();
         },
         ( exception, message ) => ShowOperationFailure( exception, PdfEvidenceText.PDFSource, message ) );
 

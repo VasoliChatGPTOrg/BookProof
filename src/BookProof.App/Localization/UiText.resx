@@ -15,9 +15,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
-  <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
-    <value>More than one original EPUB marker resolves to this physical page; no unique source location is claimed.</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
@@ -77,9 +74,6 @@
   </data>
   <data name="BookProofLicensesAndNotices" xml:space="preserve">
     <value>BookProof licenses and notices</value>
-  </data>
-  <data name="BookSourcePositionDetail" xml:space="preserve">
-    <value>{0} source: {1}. {2}</value>
   </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
@@ -291,15 +285,6 @@
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
-  <data name="EPUBPResolving" xml:space="preserve">
-    <value>{0} · EPUB p. resolving</value>
-  </data>
-  <data name="EPUBPositionUnavailableInvalidCode" xml:space="preserve">
-    <value>EPUB position unavailable · invalid Code</value>
-  </data>
-  <data name="EPUBPositionUnknown" xml:space="preserve">
-    <value>EPUB position unknown</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
   </data>
@@ -447,9 +432,6 @@
   <data name="InterfaceLanguageAppliesAtNextStart" xml:space="preserve">
     <value>Interface language: {0} · applies when BookProof starts again · the book language is unchanged</value>
   </data>
-  <data name="InvalidCodeDesignPositionDetail" xml:space="preserve">
-    <value>Position describes the last-valid Design preview; its Code draft is invalid.</value>
-  </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
   </data>
@@ -504,9 +486,6 @@
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
   </data>
-  <data name="ManualPhysicalPageDetail" xml:space="preserve">
-    <value>Selected physical PDF page: {0} of {1}; it can remain independent in Manual mode.</value>
-  </data>
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Manual synchronization: keep independent positions</value>
   </data>
@@ -515,12 +494,6 @@
   </data>
   <data name="MissingBundledResource" xml:space="preserve">
     <value>Missing bundled resource: {0}</value>
-  </data>
-  <data name="MissingOriginalPrintedPage" xml:space="preserve">
-    <value>No original EPUB marker resolves to this physical page.</value>
-  </data>
-  <data name="MissingPrintedPageAtPosition" xml:space="preserve">
-    <value>No printed EPUB page marker at this location.</value>
   </data>
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Missing source syntax color: {0}</value>
@@ -555,9 +528,6 @@
   <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
     <value>No blocking source or validation error is available.</value>
   </data>
-  <data name="NoBookPosition" xml:space="preserve">
-    <value>No book position.</value>
-  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
@@ -590,9 +560,6 @@
   </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Open a document in each selected book source before synchronizing.</value>
-  </data>
-  <data name="OpenAPDFReference" xml:space="preserve">
-    <value>Open a PDF reference.</value>
   </data>
   <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
     <value>Open a revision and run Validation before exporting its report.</value>
@@ -642,12 +609,6 @@
   <data name="OriginalPDF" xml:space="preserve">
     <value>Original PDF</value>
   </data>
-  <data name="OriginalPrintedPageDetail" xml:space="preserve">
-    <value>Printed original EPUB label: {0}; source: {1}; marker: {2}</value>
-  </data>
-  <data name="OriginalSourcePositionDetail" xml:space="preserve">
-    <value>Original source: {0}; supported paragraph/block: {1}.</value>
-  </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
   </data>
@@ -684,41 +645,14 @@
   <data name="Panels" xml:space="preserve">
     <value>Panels</value>
   </data>
-  <data name="ParagraphNumber" xml:space="preserve">
-    <value>¶{0}</value>
-  </data>
-  <data name="ParagraphPositionUnknown" xml:space="preserve">
-    <value>Paragraph unknown</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
-  </data>
-  <data name="PdfPositionAmbiguous" xml:space="preserve">
-    <value>EPUB p. ambiguous</value>
-  </data>
-  <data name="PdfPositionNotLoaded" xml:space="preserve">
-    <value>PDF not loaded</value>
-  </data>
-  <data name="PdfPositionUnmapped" xml:space="preserve">
-    <value>EPUB p. unmapped</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF 3-way</value>
   </data>
-  <data name="PhysicalPdfIndex" xml:space="preserve">
-    <value>PDF page {0}/{1}</value>
-  </data>
-  <data name="PhysicalPdfIndexDetail" xml:space="preserve">
-    <value>Physical PDF index: {0} of {1}. {2}</value>
-  </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Place the caret on a paired CSS delimiter.</value>
-  </data>
-  <data name="PositionLookupFailed" xml:space="preserve">
-    <value>Position lookup failed: {0}</value>
-  </data>
-  <data name="PositionUnavailable" xml:space="preserve">
-    <value>Position unavailable</value>
   </data>
   <data name="Presentation" xml:space="preserve">
     <value>Presentation</value>
@@ -737,12 +671,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
-  </data>
-  <data name="PrintedLabelUnknown" xml:space="preserve">
-    <value>unknown</value>
-  </data>
-  <data name="PrintedPageAtPosition" xml:space="preserve">
-    <value>Printed EPUB label: {0}; marker: {1}.</value>
   </data>
   <data name="Project" xml:space="preserve">
     <value>Project</value>
@@ -770,9 +698,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
-  </data>
-  <data name="ReadingPosition" xml:space="preserve">
-    <value>Reading {0}</value>
   </data>
   <data name="Redid" xml:space="preserve">
     <value>Redid</value>
@@ -962,9 +887,6 @@
   </data>
   <data name="SelectAnUnambiguousOriginalPageMarkerFirst" xml:space="preserve">
     <value>Select an unambiguous original page marker first.</value>
-  </data>
-  <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
-    <value>Select text or navigate to a supported paragraph.</value>
   </data>
   <data name="SelectWritableRevisionXHTMLInCodeOrSplitFirst" xml:space="preserve">
     <value>Select writable revision XHTML in Code or Split first.</value>
@@ -1209,9 +1131,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>The selected change no longer has a unique original anchor. Select a current change.</value>
-  </data>
-  <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
-    <value>The source draft is invalid. Printed-page positions are not guessed from its last-valid preview.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>
@@ -3218,12 +3137,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Exported {0} stages to {1}.</value>
-  </data>
-  <data name="CanonicalReferencePosition" xml:space="preserve">
-    <value>Ref. {0}</value>
-  </data>
-  <data name="CanonicalReferencePositionDetail" xml:space="preserve">
-    <value>Canonical references here (independent of source and print pages): {0}</value>
   </data>
   <data name="ReferencesNotIncluded" xml:space="preserve">
     <value>This edition does not include reference tools.</value>

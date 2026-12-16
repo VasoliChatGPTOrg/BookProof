@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         UpdateZoomStatus();
         AlignmentMenu.Refresh();
         UpdateSourceColumnCommands();
-        QueuePositionStatus();
+        PositionIndicator.Queue();
     }
 
     private void UpdateSourcePositionStatus( string? path, SourceBuffer? buffer )

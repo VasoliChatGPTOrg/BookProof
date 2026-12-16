@@ -21,6 +21,23 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #684 and #656. Status and synchronization must agree on the active caret and the independently scrolled viewport.
+        await Test( "The position indicator distinguishes a reading viewport from the editor caret", () =>
+        {
+            var state = new WorkspaceState();
+            var view = state.ViewFor( Revision, Chapter );
+            var caret = new DocumentLocation( Revision, Chapter, TextOffset: 5 );
+            var viewport = new DocumentLocation( Revision, Chapter, TextOffset: 17 );
+            view.Position = caret;
+            view.Reading = new( viewport, 0.25 );
+            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, true ) == ( viewport, 0.25 ) );
+            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( caret, 0d ) );
+            view.Position = null;
+            Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( viewport, 0d ) );
+            Check( PositionStatusPresenter.PositionFor( state, Revision, null, true ).Location is null );
+            return Task.CompletedTask;
+        } );
+
         // #684: the palette shortcut requires two isolated taps inside one interval and consumes both.
         await Test( "Double Shift ignores interrupted or expired taps and does not count either tap twice",
             () =>

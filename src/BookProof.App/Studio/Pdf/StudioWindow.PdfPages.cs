@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
         public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
         public Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages ) => window.Dialogs.PdfRegionAsync( window, current, pages );
         public void UpdateLayout() => window.UpdateLayout();
-        public void QueuePositionStatus() => window.QueuePositionStatus();
+        public void QueuePositionStatus() => window.PositionIndicator.Queue();
         public void UpdateSelectedChangeDetails() => window.UpdateSelectedChangeDetails();
         public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
         public void UpdateZoomStatus() => window.UpdateZoomStatus();

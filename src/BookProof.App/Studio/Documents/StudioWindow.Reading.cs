@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         public void ReadingChanged( BookSide side )
         {
             window.NavigationChanged( side, true );
-            window.QueuePositionStatus();
+            window.PositionIndicator.Queue();
         }
 
         public void CapturePanels()

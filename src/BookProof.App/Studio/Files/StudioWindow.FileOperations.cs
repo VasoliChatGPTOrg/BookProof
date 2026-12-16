@@ -86,7 +86,7 @@ public sealed partial class StudioWindow
         UpdateValidationStatus();
         UpdateFileCommands();
         _recovery?.Schedule();
-        QueuePositionStatus();
+        PositionIndicator.Queue();
         QueueLiveProofing();
         QueuePrintPreview();
         if ( ToolPaneSelected( "find" ) )
@@ -248,7 +248,7 @@ public sealed partial class StudioWindow
             window.CancelSynchronization();
             if ( !window.PositionStatusTask.IsCompleted )
             {
-                window.DeferPositionStatus();
+                window.PositionIndicator.Defer();
             }
 
             return window._inputGate.Lock( window.DocumentHost, window.LeftHost, window.InspectorHost );
@@ -261,7 +261,7 @@ public sealed partial class StudioWindow
                 window.ResumeAfterFileWrite();
             }
 
-            window.ResumePositionStatus();
+            window.PositionIndicator.Resume();
         }
     }
 

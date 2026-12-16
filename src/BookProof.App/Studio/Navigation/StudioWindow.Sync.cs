@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
     {
         CancelSynchronization();
         _syncScroll.StopAll();
-        CancelPositionStatus();
+        PositionIndicator.Cancel();
         RetireNavigationMap();
         ResetUniformMatches();
         _syncReading.Clear();
@@ -192,7 +192,7 @@ public sealed partial class StudioWindow
         public string? Unavailable() => window.SyncUnavailable();
 
         public ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading ) =>
-            window.NavigationPosition( side, path, reading );
+            PositionStatusPresenter.PositionFor( window.State, side, path, reading );
 
         public string Describe( SyncStatus status ) => status switch
         {

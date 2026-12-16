@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         if ( workbench.ShowStatus != ReferenceStatusVisible )
         {
             ReferenceStatusVisible = workbench.ShowStatus;
-            QueuePositionStatus();
+            PositionIndicator.Queue();
         }
 
         var message = await request.ApplyAsync( choice, RevealReferenceRangeAsync, ChooseReferenceExportPathAsync, ExportReferencesToAsync );

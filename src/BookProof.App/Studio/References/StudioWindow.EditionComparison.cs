@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
             return;
 
         UpdateDocumentStatus();
-        QueuePositionStatus();
+        PositionIndicator.Queue();
         GlobalStatus.Text = status;
     }
 

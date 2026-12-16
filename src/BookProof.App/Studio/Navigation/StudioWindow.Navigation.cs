@@ -102,6 +102,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = found ? UiText.Format( UiText.LocationSelected, location.Side, location.Path, location.ElementId is not null ? " #" + location.ElementId : "" ) :
                     UiText.ThisElementHasNoVisibleDesignBlockUseCode;
         NavigationChanged( location.Side, false, true );
-        QueuePositionStatus();
+        PositionIndicator.Queue();
     }
 }

@@ -111,7 +111,7 @@ public sealed partial class StudioWindow
 
     private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
     {
-        CancelPositionStatus();
+        PositionIndicator.Cancel();
         CancelSynchronization();
         var session = Session;
         var previousComparison = LiveComparison;
@@ -133,7 +133,7 @@ public sealed partial class StudioWindow
             }
             RestoreRefreshedReading( restoring );
         }
-        QueuePositionStatus();
+        PositionIndicator.Queue();
         await FollowLivePdfAsync();
     }
 
