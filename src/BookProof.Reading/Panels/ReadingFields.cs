@@ -69,6 +69,7 @@ public sealed class ReadingFields( IReadingFieldHost host )
             {
                 MarginWidth = value
             } ) ),
+        RibbonFieldKind.ComparisonOptions or RibbonFieldKind.ChangePosition => throw new ArgumentOutOfRangeException( nameof( kind ), kind, null ),
         _ => throw new ArgumentOutOfRangeException( nameof( kind ) )
     };
 
@@ -271,16 +272,15 @@ public sealed class ReadingFields( IReadingFieldHost host )
 
     public void ScrollToBoundary( BookSide side, bool atStart )
     {
-        if ( host.Scroll( side ) is { } scroll )
+        if ( host.Scroll( side ) is not { } scroll )
+            return;
+        if ( atStart )
         {
-            if ( atStart )
-            {
-                scroll.ScrollToHome();
-            }
-            else
-            {
-                scroll.ScrollToEnd();
-            }
+            scroll.ScrollToHome();
+        }
+        else
+        {
+            scroll.ScrollToEnd();
         }
     }
 

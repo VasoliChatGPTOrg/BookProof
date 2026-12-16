@@ -127,14 +127,14 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         if ( SelectedBookmark is not { } bookmark || ActiveBookmarks?.Locate( bookmark ) is not { } target )
             return;
         var range = target.Place;
-        if ( range.State == BookmarkState.Missing )
+        switch ( range.State )
         {
-            host.ShowStatus( ControlsText.Format( ReadingText.BookmarkTargetMissing, bookmark.Label, bookmark.Path ) );
-            return;
-        }
-        if ( range.State == BookmarkState.Moved )
-        {
-            RefreshBookmarks( bookmark.Id );
+            case BookmarkState.Missing:
+                host.ShowStatus( ControlsText.Format( ReadingText.BookmarkTargetMissing, bookmark.Label, bookmark.Path ) );
+                return;
+            case BookmarkState.Moved:
+                RefreshBookmarks( bookmark.Id );
+                break;
         }
 
         var location = new DocumentLocation( bookmark.Side, bookmark.Path )
