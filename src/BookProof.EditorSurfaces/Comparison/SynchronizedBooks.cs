@@ -1,6 +1,6 @@
 using Vipl.BookProof.DocumentNavigation;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Window operations needed while a follower changes chapter or scrolls to an existing editor.</summary>
 public interface ISynchronizedBookHost

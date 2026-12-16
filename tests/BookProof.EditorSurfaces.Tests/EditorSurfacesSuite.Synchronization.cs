@@ -1,9 +1,9 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 
-namespace Vipl.BookProof.DocumentSurfaces.Tests;
+namespace Vipl.BookProof.EditorSurfaces.Tests;
 
-internal sealed partial class DocumentSurfacesSuite
+internal sealed partial class EditorSurfacesSuite
 {
     // #656 and TD-67. Semantic caret moves select a position, scroll-only follow leaves that selection and the live draft intact.
     private Task SynchronizedPositions() => Test( "Following a scroll preserves the peer caret, buffer and active side",

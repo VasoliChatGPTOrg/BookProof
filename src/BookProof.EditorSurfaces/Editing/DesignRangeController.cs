@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>The open document and the operations that commit or display an edit in the host.</summary>
 public interface IDesignRangeHost

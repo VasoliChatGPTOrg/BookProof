@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 public sealed partial class DocumentPanes
 {

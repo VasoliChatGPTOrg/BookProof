@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Reads current presentation state and lets a companion view save its position without a PDF dependency.</summary>
 public interface IReadingPositionHost

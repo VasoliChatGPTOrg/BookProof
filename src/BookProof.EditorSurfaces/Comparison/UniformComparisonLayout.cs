@@ -1,6 +1,6 @@
 using Avalonia.Threading;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Matches complete blocks off the UI thread and keeps the two panes aligned across width changes.</summary>
 public sealed class UniformComparisonLayout( DocumentViews views,

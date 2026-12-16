@@ -2,7 +2,7 @@ using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 public sealed partial class LinkedEditors
 {

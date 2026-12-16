@@ -5,7 +5,7 @@ using Avalonia.VisualTree;
 using Path = Avalonia.Controls.Shapes.Path;
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Owns rendered panes independently of document drafts.</summary>
 public sealed class DocumentViews

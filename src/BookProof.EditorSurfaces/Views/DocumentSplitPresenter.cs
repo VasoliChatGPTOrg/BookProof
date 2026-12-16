@@ -3,7 +3,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Threading;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>
 /// A second view of one open document, to the right of its first view or below it (#578), on the view ownership of #583. Both

@@ -72,6 +72,7 @@ global using Vipl.BookProof.Reading;
 global using Vipl.BookProof.Reading.Localization;
 global using Vipl.BookProof.SourceEditing.Localization;
 global using Vipl.BookProof.DocumentSurfaces;
+global using Vipl.BookProof.EditorSurfaces;
 global using Vipl.BookProof.DocumentSurfaces.Localization;
 global using Vipl.BookProof.PdfEvidence;
 global using Vipl.BookProof.PdfEvidence.Localization;

@@ -2,7 +2,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Captures and restores reading anchors for both book panes, including independent Code and Design viewports.</summary>
 public sealed class ReadingPositions( IReadingPositionHost host )

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>Document tab navigation and ordering for BookProof.</Description>
+    <Description>Book rendering, document tabs and reading preferences without a source editor.</Description>
   </PropertyGroup>
   <ItemGroup>
     <!-- Rider loads its project settings directly from this sidecar. -->
@@ -13,7 +13,6 @@
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <AdditionalFiles Include="Localization/DocumentSurfacesText.resx" CatalogNamespace="Vipl.BookProof.DocumentSurfaces.Localization" CatalogAccess="public" />
-    <PackageReference Include="Avalonia.AvaloniaEdit" Version="$(AvaloniaEditVersion)" />
     <PackageReference Include="Svg.Skia" Version="$(SvgSkiaVersion)" />
     <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
   </ItemGroup>

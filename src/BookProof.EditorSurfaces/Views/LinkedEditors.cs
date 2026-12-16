@@ -1,6 +1,6 @@
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Shares the editor surface and its layout lifetime without requiring the optional source editing commands.</summary>
 public interface ILinkedEditorHost

@@ -6,7 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Builds the Design viewport and owns its deferred blocks, editing controls and selection lifetime.</summary>
 public sealed class DesignSurface( IDesignSurfaceHost host )

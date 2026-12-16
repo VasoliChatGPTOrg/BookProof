@@ -1,6 +1,6 @@
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>The live session, controls and view lifetime supplied by a document host.</summary>
 public interface IDocumentSplitHost

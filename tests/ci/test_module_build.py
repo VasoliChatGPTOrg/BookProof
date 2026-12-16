@@ -403,7 +403,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.References', 'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.Lexicon', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.Lexicon', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -473,7 +473,7 @@ class ModuleBuildTests(unittest.TestCase):
         # check protects is unchanged, and the exact dependency list still refuses any other package.
         # #649: the style dialogs preview with the presentation rules the document views own.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.SourceEditing', 'BookProof.Module.EpubNavigation'))
+                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.SourceEditing', 'BookProof.Module.EpubNavigation'))
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
@@ -553,13 +553,30 @@ class ModuleBuildTests(unittest.TestCase):
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
                                    uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography', 'BookProof.Module.BlockEditing'), dependents=('BookProof.Module.Formatting',))
 
+    def test_linked_editor_changes_do_not_rebuild_the_reader(self):
+        # #654 and #671. A split view needs AvaloniaEdit. Neither the EPUB renderer nor Reading ships that adapter.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        modules = {item['id']: item for item in plan(registry, files)['modules']}
+        owner = 'BookProof.Module.EditorSurfaces'
+        reader = next(item for item in registry['contracts'] if item['id'] == 'reading-edition')
+        self.assertNotIn(owner, reader['dependencies'])
+        editor = "PackageReference[@Include='Avalonia.AvaloniaEdit']"
+        self.assertIsNotNone(ET.parse(ROOT / modules[owner]['project']).find('.//' + editor))
+        for module in reader['dependencies']:
+            self.assertIsNone(ET.parse(ROOT / modules[module]['project']).find('.//' + editor), module)
+        path = 'src/BookProof.EditorSurfaces/Views/LinkedEditors.cs'
+        changed = {**files, path: (files[path][0], 'd' * 40)}
+        self.assertEqual({owner, 'BookProof.Module.Formatting'},
+                         {item['id'] for item in plan(registry, changed)['modules'] if item['version'] != modules[item['id']]['version']})
+
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.
         # #649: DocumentSurfaces owns the document views and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        # #655. Formatting and Reading both consume presentation types owned by the surface.
+        # #655 and #671. Only the interactive adapter needs Code. The source-command package and layouts stay reusable.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
+                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.EditorSurfaces', 'BookProof.Module.Formatting', 'BookProof.Module.Reading'))
 
     def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
         # #683, #600 and #667. The dashboard and the workspace layout change independently.
@@ -641,6 +658,8 @@ class ModuleBuildTests(unittest.TestCase):
         owner = f'BookProof.Module.{module}'
         # #646 and #667. Exercise the entire Compare boundary on both isolation tests.
         expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review', 'BookProof.Module.ReviewEngine'] if function == 'Compare / OCR proofing' else [owner, *domain]
+        if function == 'Book document surfaces':
+            expected.append('BookProof.Module.EditorSurfaces')
         self.assertIn(owner, expected)
         self.assertEqual(expected, registry['functional_owners'][function])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
@@ -743,7 +762,7 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.EpubStructure', 'BookProof.Module.RichContent',
                               'BookProof.Module.Reading', 'BookProof.Module.SourceEditing',
                               # #649: the document views and the PDF display consume the shared UI package as well.
-                              'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
+                              'BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.PdfEvidence',
                               # #700: the hosted print controls have their own catalog and satellite checks.
                               'BookProof.Module.PrintSetup',
                               # #683: Publishing consumes the common UI controls.

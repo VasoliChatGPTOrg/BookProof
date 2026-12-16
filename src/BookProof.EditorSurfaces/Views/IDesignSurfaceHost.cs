@@ -1,6 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Live services supplied by the current document host. Reopening a book can replace the session.</summary>
 public interface IDesignSurfaceHost

@@ -1,6 +1,6 @@
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.EditorSurfaces;
 
 public sealed partial class LinkedEditors
 {

@@ -77,7 +77,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( files.Contains( "BookProof.Reading.dll" ) && files.Contains( "BookProof.Workspaces.Reading.dll" ) );
         foreach ( var excluded in new[]
             {
-                "BookProof.App", "BookProof.SourceEditing", "BookProof.BlockEditing", "BookProof.Review", "BookProof.ReviewEngine",
+                "BookProof.App", "BookProof.EditorSurfaces", "BookProof.SourceEditing", "BookProof.BlockEditing", "BookProof.Review", "BookProof.ReviewEngine",
                 "BookProof.Print", "BookProof.PrintModel", "BookProof.PrintSetup", "BookProof.PdfEvidence",
                 "BookProof.Zotero", "BookProof.Zotero.Desktop", "AvaloniaEdit"
             } )
