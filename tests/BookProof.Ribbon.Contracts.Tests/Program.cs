@@ -1,6 +1,6 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Tests;
+using Vipl.BookProof.Ribbon.Contracts.Tests;
 
 // #647 and #471. A separately packaged contribution keeps command identity and presentation
 // while each host supplies its own captions, including after a language switch.

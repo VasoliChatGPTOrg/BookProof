@@ -2,11 +2,10 @@ using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.TestFixtures;
 using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Ribbon.Contracts.Tests;
 
 internal sealed partial class CustomWorkspaceSuite : BookFixtureSuite
 {
