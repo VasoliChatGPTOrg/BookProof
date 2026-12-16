@@ -36,7 +36,10 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
             async () =>
         {
             var book = await ChapterBook( ( "one.xhtml", "<p>One passage</p>" ) );
-            EditingSession session = new( new ReviewProject { After = book } );
+            EditingSession session = new( new ReviewProject
+            {
+                After = book
+            } );
             PdfTextLayer? layer = null;
             using NavigationMapCache maps = new( () => session, () => layer, () => false );
             var first = await maps.GetAsync( CancellationToken.None );
@@ -160,10 +163,15 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
     private sealed class WaitingView : ISyncHost
     {
         public EditingSession Session { get; } = new();
+
         public SyncPanes Active => SyncPanes.Revision;
+
         public SyncPanes Visible => SyncPanes.Books;
+
         public int PageCount => 0;
+
         public int Interval => Timeout.Infinite;
+
         public string? Reason { get; set; }
         public ( string? Message, bool Manual ) Last { get; private set; }
 
