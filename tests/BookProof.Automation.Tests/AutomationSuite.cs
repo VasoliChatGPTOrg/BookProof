@@ -10,7 +10,7 @@ internal sealed partial class AutomationSuite : BookFixtureSuite
 {
     private static AutomationPlan Plan( string replacement )
     {
-        TransformRuleSet rules = new( [ TextTransformRule.Create( "Change taste", TextMatchKind.Literal, "taste", replacement ) ] );
+        var rules = ReviewRules( replacement );
         return new( [ AutomationStage.Of( "Rewrite", rules ) ] );
     }
 
@@ -21,6 +21,7 @@ internal sealed partial class AutomationSuite : BookFixtureSuite
         var factory = provider.GetRequiredService<IServiceScopeFactory>();
         await CommandChecks( factory );
         await StageChecks( factory );
+        await PreparationReviewChecks();
         await FileChecks( factory );
 
         // #648 and #598. An edition without this participant can still open and save the portable plan.

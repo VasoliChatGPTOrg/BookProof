@@ -43,13 +43,13 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     private EditingSession Session => host.Session;
     private WorkspaceState State => Session.Workspace;
 
-    public Task EditTextAsync() => OpenRuleEditorAsync( EditTransformRulesAsync( TextRulesCommand, false ) );
+    public Task EditTextAsync() => OpenRuleEditorAsync( TextRulesCommand, AutomationStageKind.Text );
 
-    public Task AddTextRuleAsync() => OpenRuleEditorAsync( EditTransformRulesAsync( AddTextRuleCommand, true ) );
+    public Task AddTextRuleAsync() => OpenRuleEditorAsync( AddTextRuleCommand, AutomationStageKind.Text );
 
-    public Task EditCssAsync() => OpenRuleEditorAsync( EditCssRulesAsync() );
+    public Task EditCssAsync() => OpenRuleEditorAsync( CssRulesCommand, AutomationStageKind.Css );
 
-    public Task EditHtmlAsync() => OpenRuleEditorAsync( EditHtmlRulesAsync() );
+    public Task EditHtmlAsync() => OpenRuleEditorAsync( HtmlRulesCommand, AutomationStageKind.Html );
 
     /// <summary>
     /// The project's text transform rules (#585). The editor starts from them and keeps them when the user confirms a review
@@ -126,15 +126,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
         return next;
     }
 
-    /// <summary>The kind a rule editor's tab strip chose (#585); its editor opens once the editor that chose it has closed.</summary>
-    private AutomationStageKind? _nextRuleEditor;
-
-    /// <summary>
-    /// The tab strip of the rule editor of a kind: choosing another kind keeps the rules shown as the project's rules of the
-    /// shown kind, as a confirmed editor keeps them, and opens the chosen kind's editor next. Nothing is applied.
-    /// </summary>
-    private RuleKindTabs RuleTabs( AutomationStageKind shown ) => new( shown,
-        ( chosen, rulesFile ) =>
+    private void KeepTabRules( AutomationStageKind shown, string rulesFile )
     {
         switch ( shown )
         {
@@ -148,79 +140,89 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
                 TransformRules = TransformRuleFile.Parse( rulesFile );
                 break;
         }
-
-        _nextRuleEditor = chosen;
-    } );
-
-    /// <summary>
-    /// Runs a rule editor, then the editor each tab strip chose in turn, within the one command: nothing between them is applied,
-    /// and the command ends with the last editor closed.
-    /// </summary>
-    private async Task OpenRuleEditorAsync( Task editing )
-    {
-        await editing;
-        while ( _nextRuleEditor is { } kind && !host.Closed )
-        {
-            _nextRuleEditor = null;
-            await ( kind switch
-            {
-                AutomationStageKind.Css => EditCssRulesAsync(),
-                AutomationStageKind.Html => EditHtmlRulesAsync(),
-                _ => EditTransformRulesAsync( TextRulesCommand, false )
-            } );
-        }
     }
+
+    /// <summary>The tab choice belongs to one dialog. Only its original session can keep rules or open another tab.</summary>
+    private Task OpenRuleEditorAsync( string command, AutomationStageKind first ) => EditRulesAsync( command,
+        async ( session, documents, current ) =>
+    {
+        var shown = first;
+        var addRule = command == AddTextRuleCommand;
+        while ( true )
+        {
+            ( AutomationStageKind Next, string Rules )? pending = null;
+            RuleKindTabs tabs = new( shown, ( next, rules ) => pending = ( next, rules ) );
+            var outcome = shown switch
+            {
+                AutomationStageKind.Css => await EditCssRulesAsync( session, documents, tabs ),
+                AutomationStageKind.Html => await EditHtmlRulesAsync( session, documents, tabs ),
+                _ => await EditTransformRulesAsync( session, documents, tabs, addRule )
+            };
+            if ( pending is not { } selection )
+                return outcome;
+            if ( !current() )
+                return null;
+
+            KeepTabRules( shown, selection.Rules );
+            shown = selection.Next;
+            addRule = false;
+            if ( host.CommandRefused( shown switch
+            {
+                AutomationStageKind.Css => CssRulesCommand,
+                AutomationStageKind.Html => HtmlRulesCommand,
+                _ => TextRulesCommand
+            } ) )
+                return null;
+        }
+    } );
 
     /// <summary>
     /// Opens the transform rule editor (#454) over the Revision. Its dry runs read copies of the Revision with its valid drafts
     /// and change nothing; the accepted changes it returns are written as one undoable step only if every document they
     /// change still reads as it did in the dry run, so a draft or document changed meanwhile refuses them unwritten.
     /// </summary>
-    private Task EditTransformRulesAsync( string command, bool addRule ) => EditRulesAsync( command,
-        async ( session, documents ) =>
+    private async Task<RuleEditorOutcome?> EditTransformRulesAsync( EditingSession session, ImmutableArray<string> documents, RuleKindTabs tabs, bool addRule )
     {
-        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync, Files: files, Tabs: RuleTabs( AutomationStageKind.Text ) );
+        var request = new TransformRulesRequest( TransformRules, addRule, documents, session.PreviewTextTransformsAsync, Files: files, Tabs: tabs );
         if ( await host.TransformRulesAsync( request ) is not { } choice )
             return null;
         return new( () => TransformRules = choice.Rules,
             ct => session.ApplyTextTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
             choice.Changes.Accepted.Count,
             AutomationText.TransformRulesApplied );
-    } );
+    }
 
     /// <summary>
     /// Opens the CSS rule editor (#455) over the Revision under the same guards as the text rule editor: a dry run changes
     /// nothing, and the accepted style changes are written as one undoable step only while their documents still read as they did.
     /// </summary>
-    private Task EditCssRulesAsync() => EditRulesAsync( CssRulesCommand,
-        async ( session, documents ) =>
+    private async Task<RuleEditorOutcome?> EditCssRulesAsync( EditingSession session, ImmutableArray<string> documents, RuleKindTabs tabs )
     {
         var request = new CssRulesRequest( CssTransformRules, documents, session.PreviewCssTransformsAsync, Files: files,
-            InlineStylesRefused: !session.Project.Profile.AllowInlineStyles, Tabs: RuleTabs( AutomationStageKind.Css ) );
+            InlineStylesRefused: !session.Project.Profile.AllowInlineStyles, Tabs: tabs );
         if ( await host.CssRulesAsync( request ) is not { } choice )
             return null;
         return new( () => CssTransformRules = choice.Rules,
             ct => session.ApplyCssTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
             choice.Changes.Accepted.Count,
             AutomationText.CssRulesApplied );
-    } );
+    }
 
     /// <summary>
     /// Opens the HTML rule editor (#456) over the Revision under the same guards as the other rule editors: a dry run
     /// changes nothing, and the accepted structural changes are written as one undoable step only while their documents
     /// still read as they did.
     /// </summary>
-    private Task EditHtmlRulesAsync() => EditRulesAsync( HtmlRulesCommand,
-        async ( session, documents ) =>
+    private async Task<RuleEditorOutcome?> EditHtmlRulesAsync( EditingSession session, ImmutableArray<string> documents, RuleKindTabs tabs )
     {
-        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync, Files: files, Tabs: RuleTabs( AutomationStageKind.Html ) );
+        var request = new HtmlRulesRequest( HtmlTransformRules, documents, session.PreviewHtmlTransformsAsync, Files: files, Tabs: tabs );
         if ( await host.HtmlRulesAsync( request ) is not { } choice )
             return null;
         return new( () => HtmlTransformRules = choice.Rules,
             ct => session.ApplyHtmlTransformsAsync( choice.Changes.Preview, choice.Changes.Accepted, ct ),
             choice.Changes.Accepted.Count,
             AutomationText.HtmlRulesApplied );
-    } );
+    }
 
     /// <summary>
     /// Opens the move editor (#601) over the Revision under the same guards as the rule editors: its dry runs change nothing,
@@ -228,7 +230,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// still reads as it did.
     /// </summary>
     public Task MoveElementsAsync() => EditRulesAsync( MoveElementsCommand,
-        async ( session, _ ) =>
+        async ( session, _, _ ) =>
     {
         if ( await host.MoveElementsAsync( new( session.PreviewHtmlMoveAsync ) ) is not { } plan )
             return null;
@@ -252,19 +254,26 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// Runs a rule editor over the Revision and writes what it returns. The rules are kept even if a changed draft
     /// prevents applying; a session or Revision replaced while the editor was open refuses the changes unwritten.
     /// </summary>
-    private Task EditRulesAsync( string command, Func<EditingSession, ImmutableArray<string>, Task<RuleEditorOutcome?>> edit ) => host.RunAsync( async work =>
+    private Task EditRulesAsync( string command, Func<EditingSession, ImmutableArray<string>, Func<bool>, Task<RuleEditorOutcome?>> edit ) => host.RunAsync( async work =>
     {
         if ( host.CommandRefused( command ) )
             return;
         var session = Session;
         var book = session.Project.After!;
-        if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ] ) is not { } outcome )
-            return;
-        if ( !work.IsCurrent || host.Closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) )
+
+        bool Current()
         {
-            host.Report( ErrorText.SourceTransformationChanged );
-            return;
+            if ( work.IsCurrent && !host.Closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, session.Project.After ) )
+                return true;
+            if ( work.IsCurrent && !host.Closed )
+            {
+                host.Report( ErrorText.SourceTransformationChanged );
+            }
+            return false;
         }
+
+        if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ], Current ) is not { } outcome || !Current() )
+            return;
 
         outcome.KeepRules?.Invoke();
         try
@@ -294,7 +303,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// written as one undoable step only while every document they change still reads as it did in the preview.
     /// </summary>
     public Task NormalizeTextAsync() => EditRulesAsync( NormalizeTextCommand,
-        async ( session, _ ) =>
+        async ( session, _, _ ) =>
     {
         var options = new TextNormalizationOptions( SuggestedNormalization( host.Profile ),
             TextNormalization.IsSerbian( TextNormalization.BookLanguage( session.Project.After!.Metadata ) ) );
@@ -308,7 +317,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     /// accepted proposals are written as one undoable step only while every document they change still reads as previewed.
     /// </summary>
     public Task ReviewHeuristicsAsync() => EditRulesAsync( HeuristicsCommand,
-        async ( session, _ ) =>
+        async ( session, _, _ ) =>
     {
         var request = new OcrHeuristicsRequest( OcrHeuristicOptions.FromProfile( host.Profile ), session.PreviewOcrHeuristicsAsync );
         return await host.OcrHeuristicsAsync( request ) is { } choice
