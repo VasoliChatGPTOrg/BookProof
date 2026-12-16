@@ -14,6 +14,8 @@ internal sealed partial class EpubStructureSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await ResourceReplacements();
+
         await MetadataEditing();
 
         await ManifestChecks();

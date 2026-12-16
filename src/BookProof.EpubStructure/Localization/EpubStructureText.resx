@@ -294,4 +294,39 @@
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Skipped headings without an ID: {1}</value>
   </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} committed bytes
+
+{6}</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Original resources are read-only.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Replace {0}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Replace keeps this path, its references and its manifest entry; Undo restores the previous bytes.</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Could not replace the resource: {0}</value>
+  </data>
+  <data name="ResourceMetadataInInspector" xml:space="preserve">
+    <value>{0} · {1} · resource metadata in Inspector</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>Replaced {0} with {1:N0} bytes; its path, references and manifest entry are unchanged. Undo restores the previous bytes.</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Select a revision image or font in Book to replace it.</value>
+  </data>
 </root>

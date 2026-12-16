@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
 
             Inspect( BookSide.Revision, "images/cover.png" );
             Check( inspection.IsVisible && Previewed( 2, 3 ) && previewStatus.Text == UiText.Format( DocumentSurfacesText.ImagePixelSize, 2, 3 ) && replace.IsEnabled
-                && details.Text!.Contains( "image/png", StringComparison.Ordinal ) && details.Text.Contains( UiText.ReplacementKeepsThePathReferencesAndManifestEntry, StringComparison.Ordinal ),
+                && details.Text!.Contains( "image/png", StringComparison.Ordinal ) && details.Text.Contains( EpubStructureText.ReplacementKeepsThePathReferencesAndManifestEntry, StringComparison.Ordinal ),
                 "The inspector did not preview a replaceable revision image: " + previewStatus.Text );
             Inspect( BookSide.Revision, "fonts/body.ttf" );
             Check( preview is { IsVisible: true, Source: Bitmap }
@@ -60,8 +60,8 @@ internal sealed partial class GuiSuite
             var committed = studio.Session.Project.After!;
             var version = studio.Session.ChangeVersion;
             Execute( studio, "replace-resource" );
-            Check( !replace.IsEnabled && offered is null && details.Text!.Contains( UiText.OriginalResourcesAreReadOnly, StringComparison.Ordinal ) && studio.Session.ChangeVersion == version
-                && studio.SearchCommandsFor( UiText.ReplaceTheSelectedImageOrFont ).Single( match => match.Id == "replace-resource" ).DisabledReason == UiText.OriginalResourcesAreReadOnly,
+            Check( !replace.IsEnabled && offered is null && details.Text!.Contains( EpubStructureText.OriginalResourcesAreReadOnly, StringComparison.Ordinal ) && studio.Session.ChangeVersion == version
+                && studio.SearchCommandsFor( UiText.ReplaceTheSelectedImageOrFont ).Single( match => match.Id == "replace-resource" ).DisabledReason == EpubStructureText.OriginalResourcesAreReadOnly,
                 "An Original resource was offered for replacement" );
 
             Inspect( BookSide.Revision, "images/cover.png" );
@@ -69,15 +69,27 @@ internal sealed partial class GuiSuite
             File.WriteAllBytes( picked = Path.Combine( TempDirectory, "broken.png" ), corrupt );
             Execute( studio, "replace-resource" );
             Check( offered?.SequenceEqual( new[] { "*.png" } ) == true && ReferenceEquals( studio.Session.Project.After, committed ) && studio.Session.ChangeVersion == version
-                && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceCouldNotBeReplaced, UiText.TheImageCannotBeDecoded ),
+                && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.ResourceCouldNotBeReplaced, UiText.TheImageCannotBeDecoded ),
                 "An unreadable image was not refused: " + studio.GlobalStatus.Text );
 
             File.WriteAllBytes( picked = Path.Combine( TempDirectory, "replacement.png" ), replacementImage );
+            // #679. A change during the asynchronous read invalidates the editor's original target.
+            studio.Files.ReadResource = ( _, _ ) =>
+            {
+                studio.Session.Touch();
+                return Task.FromResult<ImmutableArray<byte>>( [ .. replacementImage ] );
+            };
+            Execute( studio, "replace-resource" );
+            Check( studio.Session.ChangeVersion == version + 1 );
+            Check( ReferenceEquals( studio.Session.Project.After, committed ) );
+            Check( committed.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( image ) );
+            studio.Files.ReadResource = null;
+
             Execute( studio, "replace-resource" );
             SettlePreview();
             var replaced = studio.Session.Project.After!;
             Check( replaced.Resources[ "images/cover.png" ].AsSpan().SequenceEqual( replacementImage ) && replaced.Resources[ replaced.PackagePath! ].AsSpan().SequenceEqual( committed.Resources[ committed.PackagePath! ].AsSpan() )
-                && studio.Session.Dirty && Previewed( 1, 1 ) && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceReplaced, "images/cover.png", replacementImage.Length ),
+                && studio.Session.Dirty && Previewed( 1, 1 ) && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.ResourceReplaced, "images/cover.png", replacementImage.Length ),
                 "The image was not replaced at its path with the manifest kept: " + studio.GlobalStatus.Text );
 
             Inspect( BookSide.Revision, "fonts/body.ttf" );
@@ -86,7 +98,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "replace-resource" );
             var refusal = ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
             Check( offered?.SequenceEqual( new[] { "*.ttf" } ) == true && studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( regular )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.ResourceCouldNotBeReplaced, refusal ),
+                && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.ResourceCouldNotBeReplaced, refusal ),
                 "A WOFF2 file was not refused for a TrueType resource: " + studio.GlobalStatus.Text );
 
             File.WriteAllBytes( picked = Path.Combine( TempDirectory, "bold.ttf" ), bold );

@@ -295,4 +295,39 @@
   <data name="TocHeadingsSkipped" xml:space="preserve">
     <value>{0} Прескочени наслови без ID-а: {1}</value>
   </data>
+  <data name="CommittedResourceDetails" xml:space="preserve">
+    <value>{0} · {1}
+
+{2}
+
+{3}
+{4}
+{5:N0} потврђених бајтова
+
+{6}</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Могу да се замене само PNG, JPEG, GIF и WebP слике и TrueType, OpenType, WOFF и WOFF2 фонтови.</value>
+  </data>
+  <data name="OriginalResourcesAreReadOnly" xml:space="preserve">
+    <value>Ресурси оригинала су само за читање.</value>
+  </data>
+  <data name="ReplaceResourceTitle" xml:space="preserve">
+    <value>Замени {0}</value>
+  </data>
+  <data name="ReplacementKeepsThePathReferencesAndManifestEntry" xml:space="preserve">
+    <value>Замена задржава ову путању, њене референце и ставку манифеста; Опозови враћа претходне бајтове.</value>
+  </data>
+  <data name="ResourceCouldNotBeReplaced" xml:space="preserve">
+    <value>Ресурс није могао да се замени: {0}</value>
+  </data>
+  <data name="ResourceMetadataInInspector" xml:space="preserve">
+    <value>{0} · {1} · метаподаци ресурса у Инспектору</value>
+  </data>
+  <data name="ResourceReplaced" xml:space="preserve">
+    <value>{0} је замењен са {1:N0} бајтова; путања, референце и ставка манифеста нису промењене. Опозови враћа претходне бајтове.</value>
+  </data>
+  <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
+    <value>Изаберите слику или фонт ревизије у панелу Књига да бисте га заменили.</value>
+  </data>
 </root>

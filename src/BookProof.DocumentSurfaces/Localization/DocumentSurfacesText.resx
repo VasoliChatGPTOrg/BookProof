@@ -354,4 +354,10 @@
   <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
     <value>Select an open book document to split.</value>
   </data>
+  <data name="LoadingResourcePreview" xml:space="preserve">
+    <value>Loading preview…</value>
+  </data>
+  <data name="PreviewOfResource" xml:space="preserve">
+    <value>Preview of {0}</value>
+  </data>
 </root>

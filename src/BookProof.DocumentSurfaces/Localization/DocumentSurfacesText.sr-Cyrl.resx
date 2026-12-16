@@ -355,4 +355,10 @@
   <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
     <value>Изаберите отворен документ књиге који ћете поделити.</value>
   </data>
+  <data name="LoadingResourcePreview" xml:space="preserve">
+    <value>Учитава се преглед…</value>
+  </data>
+  <data name="PreviewOfResource" xml:space="preserve">
+    <value>Преглед ресурса {0}</value>
+  </data>
 </root>

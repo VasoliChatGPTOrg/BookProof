@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>
 /// The rules for replacing a binary image or font at its own path. Its references, manifest entry and media type stay
@@ -28,8 +28,21 @@ public static class ResourceReplacement
         return [ .. RecognizedExtensions.Where( extension => EpubFormat.MediaTypeFor( extension ) == media ).Select( extension => "*" + extension ) ];
     }
 
+    extension( EditingSession session )
+    {
+        /// <summary>Replace the binary contents in place, preserving the manifest and all links in one undoable change.</summary>
+        public Task ReplaceResourceAsync( string path, ImmutableArray<byte> bytes, CancellationToken ct = default )
+            => session.EditRevisionAsync( book =>
+            {
+                Validate( book.GetResource( path ), book.Resources[ path ].AsSpan(), bytes.AsSpan() );
+                book.Resources[ path ] = bytes;
+            },
+                ErrorText.Format( ErrorText.TheRevisionChangedBeforeWasReplaced, path ),
+                ct );
+    }
+
     /// <summary>Refuses a replacement that is too large, unchanged, unrecognized or of a different format than the resource.</summary>
-    internal static void Validate( BookResource resource, ReadOnlySpan<byte> current, ReadOnlySpan<byte> replacement )
+    private static void Validate( BookResource resource, ReadOnlySpan<byte> current, ReadOnlySpan<byte> replacement )
     {
         var required = RequiredMediaType( resource ) ?? throw new InvalidDataException( NotReplaceable( resource ) );
         if ( replacement.Length > Book.MaximumResourceBytes )

@@ -9,6 +9,9 @@ public interface IEpubStructureHost
     bool Closed { get; }
     string? Status { get; set; }
     string ContentsTitle { get; }
+    string BookTitle { get; }
+    Task<string?> PickResourceAsync( string title, string[] patterns );
+    Task<ImmutableArray<byte>> ReadResourceAsync( string file );
     bool IsExpected( Exception error );
     void Report( Exception error, string operation, string context );
     void FollowUp( string command );

@@ -1,8 +1,10 @@
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.EpubStructure.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.ResourceReplacements cases and assertions with their owner.
+internal sealed partial class EpubStructureSuite
 {
     private async Task ResourceReplacements()
     {
@@ -20,7 +22,7 @@ internal sealed partial class CoreSuite
                        && BinaryFormat.Extension( "<svg/>"u8 ) is null && BinaryFormat.ImageExtension( trueType ) is null && BinaryFormat.FontExtension( png ) is null,
                     "Image and font signatures were not recognized" );
 
-                var book = await Sample( "revision.epub" );
+                var book = await LoadSourceSample( "revision.epub" );
                 book.Resources[ "images/cover.png" ] = [ .. png ];
                 book.Resources[ "fonts/body.ttf" ] = [ .. trueType ];
                 book.Resources[ "images/logo.svg" ] = [ .. "<svg xmlns='http://www.w3.org/2000/svg'/>"u8 ];
