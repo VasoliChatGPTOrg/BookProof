@@ -17,6 +17,18 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656. Repeated paragraphs are ambiguous, so only unique reciprocal matches may align the two Design views.
+        await Test( "Uniform comparison aligns unique blocks and skips repeated paragraphs",
+            async () =>
+        {
+            const string chapter = "<p>Unique opening</p><p>Repeated</p><p>Repeated</p><p>Unique ending</p>";
+            var ( _, _, comparison ) = await ComparedChapters( chapter, chapter );
+            var pairs = ReadingBlockMatches.Find( comparison );
+            Check( pairs.Count == 2 );
+            Check( pairs.All( pair => pair.Original.Start == pair.Revision.Start ) );
+            Check( pairs[ 0 ].Original.Start < pairs[ 1 ].Original.Start );
+        } );
+
         // #581. A range belongs to Design only when it spans known, distinct blocks, in either direction.
         await WithTabs( "Design leaves local caret movement to the paragraph and owns cross-block ranges in both directions",
             ( _, _ ) =>

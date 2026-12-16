@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Pairs unique complete blocks with exact, reciprocal semantic boundaries.</summary>
 public static class ReadingBlockMatches

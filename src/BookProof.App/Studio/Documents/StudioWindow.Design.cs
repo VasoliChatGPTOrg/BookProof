@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         var pane = Views[ side ];
         var reading = _runtime.Reading.Current;
         var uniform = ActiveUniformComparison;
-        var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformPaper( uniform );
+        var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformComparisonLayout.Paper( uniform );
         var renderer = NewDesignRenderer( side, presentation, uniform );
         var flow = new DocumentFlowPanel
         {
