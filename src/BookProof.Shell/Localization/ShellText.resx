@@ -864,4 +864,7 @@
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Wait for the file write before replacing a book.</value>
   </data>
+  <data name="EditingEpubLocalProcessing" xml:space="preserve">
+    <value>Editing EPUB · local processing</value>
+  </data>
 </root>

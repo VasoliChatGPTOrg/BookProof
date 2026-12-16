@@ -581,4 +581,10 @@ Revizija: {5}</value>
   <data name="UniformTypographyMark" xml:space="preserve">
     <value>A=A</value>
   </data>
+  <data name="ChangesLocalProcessing" xml:space="preserve">
+    <value>{0} izmena · lokalna obrada</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>Izabrana izmena više nema jedinstveno originalno sidro. Izaberite trenutnu izmenu.</value>
+  </data>
 </root>

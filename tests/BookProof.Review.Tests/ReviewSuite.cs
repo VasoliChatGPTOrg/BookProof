@@ -25,6 +25,24 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656. A refresh can lose an anchor in the same original. Opening another original is a new comparison.
+        await WithQueue( "Review restores a change or reports the lost original anchor only in the same book",
+            async ( _, session, queue ) =>
+        {
+            var current = queue.Comparison!;
+            ComparisonSelection initial = new( null, null, null );
+            Check( initial.Restore( session.Project, current ) == ( queue.Focus, false ) );
+            ComparisonSelection previous = new( current, queue.Focus, session.Project.Before );
+            Check( previous.Restore( session.Project, current ) == ( queue.Focus, false ) );
+            var resolved = current with
+            {
+                Changes = []
+            };
+            Check( previous.Restore( session.Project, resolved ) is ( null, true ) );
+            session.SetBook( BookSide.Original, await QueueBook( "replacement", "replacement" ) );
+            Check( previous.Restore( session.Project, resolved ) is ( null, false ) );
+        } );
+
         // #656. The evidence panel must distinguish a draft and stale PDF verification from a current decision.
         await WithQueue( "Committed evidence identifies excluded drafts and stale verification",
             ( _, _, queue ) =>

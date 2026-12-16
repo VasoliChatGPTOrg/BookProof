@@ -61,9 +61,6 @@
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Кретање кроз измене није успело: {0}</value>
   </data>
-  <data name="ChangesLocalProcessing" xml:space="preserve">
-    <value>{0} измена · локална обрада</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · изабран је проверени извор</value>
   </data>
@@ -192,9 +189,6 @@
   </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Може се уређивати · заједнички нацрт</value>
-  </data>
-  <data name="EditingEpubLocalProcessing" xml:space="preserve">
-    <value>Уређивање EPUB-а · локална обрада</value>
   </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Укључите склапање у подешавањима Кода и Подељеног приказа за овај XML/CSS ресурс.</value>
@@ -769,9 +763,6 @@
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Знак BookProof-а мора користити свој канонски viewBox од 24 јединице.</value>
-  </data>
-  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
-    <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>Циљни извор има неисправан нацрт. Исправите га пре преласка на фрагмент.</value>

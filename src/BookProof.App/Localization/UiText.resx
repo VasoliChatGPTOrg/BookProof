@@ -60,9 +60,6 @@
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
   </data>
-  <data name="ChangesLocalProcessing" xml:space="preserve">
-    <value>{0} changes · local processing</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · checked source selected</value>
   </data>
@@ -191,9 +188,6 @@
   </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
-  </data>
-  <data name="EditingEpubLocalProcessing" xml:space="preserve">
-    <value>Editing EPUB · local processing</value>
   </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Enable folding in Code and Split preferences for this XML/CSS resource.</value>
@@ -768,9 +762,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>The BookProof mark must use its canonical 24-unit view box.</value>
-  </data>
-  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
-    <value>The selected change no longer has a unique original anchor. Select a current change.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>The target source has an invalid draft. Fix it before navigating to a fragment.</value>

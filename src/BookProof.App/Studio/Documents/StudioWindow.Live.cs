@@ -74,9 +74,7 @@ public sealed partial class StudioWindow
         PositionIndicator.Cancel();
         CancelSynchronization();
         var session = Session;
-        var previousComparison = LiveComparison;
-        var previousChange = _liveChange;
-        var previousOriginal = _analysis.ComparedOriginal;
+        ComparisonSelection previous = new( LiveComparison, _liveChange, _analysis.ComparedOriginal );
         if ( !await Findings.PrepareValidationAsync( _analysis, session, false, work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
             return;
         _analysis.ReconcileReviewDecisions( session );
@@ -89,7 +87,7 @@ public sealed partial class StudioWindow
         {
             using ( _rendering.Enter() )
             {
-                RebuildWorkspace( previousComparison, previousChange, previousOriginal );
+                RebuildWorkspace( previous );
             }
             RestoreRefreshedReading( restoring );
         }
@@ -98,7 +96,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Rebuilds panes, changes, explorer, tabs, status and commands for the prepared comparison.</summary>
-    private void RebuildWorkspace( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal )
+    private void RebuildWorkspace( ComparisonSelection previous )
     {
         UpdateWorkModeControls();
         CleanupLiveViews();
@@ -114,7 +112,7 @@ public sealed partial class StudioWindow
         var before = Session.Project.Before;
         ProjectLabel.Text = after?.Title ?? before?.Title ?? UiText.StartOpenBook;
         _liveBaselinePages = _analysis.OriginalPages;
-        var selectionLost = RetainSelectedChange( previousComparison, previousChange, previousOriginal, before );
+        ( _liveChange, var selectionLost ) = previous.Restore( Session.Project, LiveComparison );
         FilterLiveChanges( !selectionLost );
         UpdateCompareScopeControls();
         RenderValidationState();
@@ -127,7 +125,9 @@ public sealed partial class StudioWindow
         UpdateLiveCorrection();
         UpdateEditorContext();
         UpdateStyleCatalog();
-        GlobalStatus.Text = RefreshStatus( selectionLost, after );
+        GlobalStatus.Text = State.Mode == WorkMode.Edit && !selectionLost
+            ? after is null ? ShellText.LocalProcessing : ShellText.EditingEpubLocalProcessing
+            : ComparisonSelection.Status( selectionLost, LiveComparison );
         UpdateLivePdfControls();
         UpdateFileCommands();
         Panes.AttachLiveBooks( before, after );
@@ -135,19 +135,6 @@ public sealed partial class StudioWindow
 
     /// <summary>Forgets the PDF pane controls of a layout without the scan column.</summary>
     private void ReleaseLivePdfControls() => PdfPages.Detach();
-
-    /// <summary>Keeps the selected change in the new comparison; true when an unchanged comparison lost its unique original.</summary>
-    private bool RetainSelectedChange( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal, Book? before )
-    {
-        _liveChange = LiveComparison is null ? null
-            : previousComparison is not null ? ComparisonEngine.RetainSelection( previousComparison, previousChange, LiveComparison )
-            : LiveComparison.Changes is [ var first, .. ] ? first : null;
-        return previousChange is not null && _liveChange is null && previousComparison?.Options == Session.Project.Options && ReferenceEquals( previousOriginal, before );
-    }
-
-    private string RefreshStatus( bool selectionLost, Book? after ) => selectionLost ? UiText.TheSelectedChangeNoLongerHasAUniqueOriginal
-        : State.Mode == WorkMode.Edit ? after is null ? ShellText.LocalProcessing : UiText.EditingEpubLocalProcessing
-        : UiText.Format( UiText.ChangesLocalProcessing, LiveComparison?.Changes.Count ?? 0 );
 
     /// <summary>Restores reading positions, ends the <paramref name="restoring"/> scope the rebuild began, then restores linked selections.</summary>
     private void RestoreRefreshedReading( IDisposable restoring )

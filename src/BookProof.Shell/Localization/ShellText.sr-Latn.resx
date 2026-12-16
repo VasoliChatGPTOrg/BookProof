@@ -864,4 +864,7 @@
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Sačekajte upis datoteke pre zamene knjige.</value>
   </data>
+  <data name="EditingEpubLocalProcessing" xml:space="preserve">
+    <value>Uređivanje EPUB-a · lokalna obrada</value>
+  </data>
 </root>

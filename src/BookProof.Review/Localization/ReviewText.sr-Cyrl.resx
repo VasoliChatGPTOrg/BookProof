@@ -582,4 +582,10 @@
   <data name="UniformTypographyMark" xml:space="preserve">
     <value>A=A</value>
   </data>
+  <data name="ChangesLocalProcessing" xml:space="preserve">
+    <value>{0} измена · локална обрада</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
+  </data>
 </root>

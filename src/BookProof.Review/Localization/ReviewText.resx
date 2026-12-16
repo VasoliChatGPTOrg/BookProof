@@ -581,4 +581,10 @@ Revision: {5}</value>
   <data name="UniformTypographyMark" xml:space="preserve">
     <value>A=A</value>
   </data>
+  <data name="ChangesLocalProcessing" xml:space="preserve">
+    <value>{0} changes · local processing</value>
+  </data>
+  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
+    <value>The selected change no longer has a unique original anchor. Select a current change.</value>
+  </data>
 </root>

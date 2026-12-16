@@ -60,9 +60,6 @@
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Kretanje kroz izmene nije uspelo: {0}</value>
   </data>
-  <data name="ChangesLocalProcessing" xml:space="preserve">
-    <value>{0} izmena · lokalna obrada</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · izabran je provereni izvor</value>
   </data>
@@ -191,9 +188,6 @@
   </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Može se uređivati · zajednički nacrt</value>
-  </data>
-  <data name="EditingEpubLocalProcessing" xml:space="preserve">
-    <value>Uređivanje EPUB-a · lokalna obrada</value>
   </data>
   <data name="EnableFoldingInCodeAndSplitPreferencesForThis" xml:space="preserve">
     <value>Uključite sklapanje u podešavanjima Koda i Podeljenog prikaza za ovaj XML/CSS resurs.</value>
@@ -768,9 +762,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Znak BookProof-a mora koristiti svoj kanonski viewBox od 24 jedinice.</value>
-  </data>
-  <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
-    <value>Izabrana izmena više nema jedinstveno originalno sidro. Izaberite trenutnu izmenu.</value>
   </data>
   <data name="TheTargetSourceHasAnInvalidDraftFixIt" xml:space="preserve">
     <value>Ciljni izvor ima neispravan nacrt. Ispravite ga pre prelaska na fragment.</value>
