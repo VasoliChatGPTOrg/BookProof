@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
@@ -19,6 +20,32 @@ internal sealed partial class PdfEvidenceSuite
     {
         // The assembly's shared session lives as long as the process and runs every check on its own UI thread.
         var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( PdfEvidenceSuite ).Assembly );
+
+        // #657 and #523. An old native read may complete despite cancellation, including when reopening the same bytes.
+        await Test( "Replacing a scan ignores a late text layer and publishes only the new navigation input",
+            async () =>
+        {
+            ImmutableArray<byte> scan = [ 1, 2, 3 ];
+            var first = new TaskCompletionSource<PdfTextLayer>( TaskCreationOptions.RunContinuationsAsynchronously );
+            var second = new TaskCompletionSource<PdfTextLayer>( TaskCreationOptions.RunContinuationsAsynchronously );
+            var requests = 0;
+            var changes = 0;
+            using var layer = new ScanTextLayer( bytes => bytes == scan,
+                () => changes ++,
+                ( exception, message ) => throw new InvalidOperationException( message, exception ),
+                ( _, _ ) => ++ requests == 1 ? first.Task : second.Task );
+            layer.ReadPdfText( scan );
+            var stale = layer.Pending;
+            layer.ReadPdfText( scan );
+            PdfTextLayer expected = new( [ "current" ] );
+            second.SetResult( expected );
+            await layer.Pending.WaitAsync( UiWaitTimeout );
+            first.SetResult( new( [ "stale" ] ) );
+            await stale.WaitAsync( UiWaitTimeout );
+            Check( changes == 1 && ReferenceEquals( layer.Text, expected ) );
+            layer.ForgetPdfText();
+            Check( layer.Text is null && layer.Pending.IsCompletedSuccessfully );
+        } );
 
         // Introduced by 0b12b648 "Extract the PDF zoom policy from the window" (no issue cited): the fit to the width or
         // to the whole page stays inside its inset and minimum extent, and a manual step stays within the view bounds.
