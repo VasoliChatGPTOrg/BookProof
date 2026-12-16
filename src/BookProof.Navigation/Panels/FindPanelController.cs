@@ -13,15 +13,24 @@ public interface IFindPanelHost
     bool Writing { get; }
     bool PanelSelected { get; }
     int DelayMilliseconds { get; }
+
     IDisposable ReportSearch( Action cancel );
+
     string? Failure( Exception exception );
+
     void FilterChanges( string query );
+
     IEnumerable<TextChange> Changes { get; }
     object? ChangeFilter { get; }
+
     ( string Title, string Detail ) Describe( TextChange change );
+
     Task FocusChangesAsync();
+
     void SelectChange( TextChange change );
+
     void Report( string message );
+
     Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books );
 }
 
@@ -29,11 +38,17 @@ public interface IFindPanelHost
 public sealed class FindPanelController( IFindPanelHost host, DocumentSearch search, FindPanel panel )
 {
     private readonly SuppressionScope _navigatingFind = new();
+
     private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
+
     private SearchContext? _findContext;
+
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private FindSession? ActiveFind => host.ActiveFind;
+
     private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, panel.Scope, panel.Rendered, panel.Settings );
 
     public Task Pending => ActiveFind?.Pending ?? Task.CompletedTask;

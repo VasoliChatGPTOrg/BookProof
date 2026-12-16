@@ -19,7 +19,9 @@ public sealed record ContentsTarget( DocumentLocation Location, string Label, in
 public sealed class BookContentsPanel( IBookNavigationHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private const string BreadcrumbSeparator = " › ";
 
     private readonly TextBox _contentsFilter = new()

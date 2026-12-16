@@ -14,12 +14,19 @@ public interface IPositionStatusHost
     int PageCount { get; }
     int DelayMilliseconds { get; }
     string NoPdf { get; }
+
     bool UsesCode( BookSide side );
+
     bool Reading( BookSide side );
+
     Task<NavigationMap> MapAsync( CancellationToken ct );
+
     Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct );
+
     ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading );
+
     void Show( string text, string detail );
+
     string? Failure( Exception exception, string context );
 }
 
@@ -27,13 +34,16 @@ public interface IPositionStatusHost
 public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDisposable
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => host.State;
+
     private bool PdfFocused => host.PdfFocused;
 
     public void Dispose() => _positionWork.Dispose();
 
     private readonly LatestOperation _positionWork = new();
     private bool _positionAfterFileWrite;
+
     public Task Pending { get; private set; } = Task.CompletedTask;
 
     public void Cancel() => _positionWork.Cancel();
@@ -212,7 +222,10 @@ public sealed class PositionStatusPresenter( IPositionStatusHost host ) : IDispo
             text = JoinPosition( text, PdfIndex() );
         }
 
-        var detail = ControlsText.Format( NavigationText.BookSourcePositionDetail, side == BookSide.Original ? ControlsText.Original : ControlsText.Revision, location.Path, marker is null
+        var detail = ControlsText.Format( NavigationText.BookSourcePositionDetail,
+            side == BookSide.Original ? ControlsText.Original : ControlsText.Revision,
+            location.Path,
+            marker is null
             ? NavigationText.MissingPrintedPageAtPosition : ControlsText.Format( NavigationText.PrintedPageAtPosition, marker.Label, marker.Key ) );
         var ( sheet, sheetDetail ) = host.RenderedSheet( normalized, reading );
         if ( sheet is not null )

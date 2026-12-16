@@ -12,6 +12,7 @@ public sealed record ExplorerHeading( DocumentLocation Location, string Label, i
 public sealed class ResourceExplorer( Func<EditingSession> current )
 {
     private EditingSession Session => current();
+
     private WorkspaceState State => Session.Workspace;
 
     private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>

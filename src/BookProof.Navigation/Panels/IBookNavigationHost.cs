@@ -9,8 +9,12 @@ public interface IBookNavigationHost
     EventWork Events { get; }
     bool IsClosed { get; }
     bool IsRendering { get; }
+
     T Named<T>( string name, T control ) where T : Control;
+
     Task OpenAsync( object target );
+
     void Report( Exception failure, string title );
+
     void HistoryChanged();
 }

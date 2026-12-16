@@ -7,6 +7,7 @@ namespace Vipl.BookProof.Navigation;
 public sealed class NotesPanel( IBookNavigationHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     /// <summary>Which notes the panel lists.</summary>
