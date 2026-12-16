@@ -80,6 +80,7 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
         {
             report( message );
         }
+        return;
 
         bool StillCurrent() => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( side ), book );
     }
