@@ -6,10 +6,14 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Review.Tests;
 
-internal sealed class ReviewSuite : BookFixtureSuite
+internal sealed partial class ReviewSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        await FootnoteComparison();
+
+        await ChangeClassification();
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

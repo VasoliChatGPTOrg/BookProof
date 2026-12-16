@@ -9,7 +9,7 @@ internal enum SourceOwnerPartKind
 
 /// <summary>
 /// A declared owner of text, <paramref name="Level"/> declaring ancestors up. Only the value equality that compares owner sets
-/// in <see cref="MatchedStructure"/> reads <paramref name="Level"/> and <paramref name="Kind"/>: the same value on another
+/// in the review classifier reads <paramref name="Level"/> and <paramref name="Kind"/>: the same value on another
 /// wrapper, or as another kind of owner, stays a different owner.
 /// </summary>
 internal readonly record struct SourceOwnerPart( int Level, SourceOwnerPartKind Kind, string Value );

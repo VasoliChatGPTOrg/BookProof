@@ -49,14 +49,12 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await LargeBookChecks();
         await ChangeLocations();
         await SourceComparisons();
-        await ChangeClassification();
         await DiffGranularityChecks();
         await ReviewReportChecks();
         await PageListChecks();
         await CustomWorkspaceChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
-        await FootnoteComparison();
         await StyleUsageChecks();
         await ReviewActions();
         await ReviewBatches();

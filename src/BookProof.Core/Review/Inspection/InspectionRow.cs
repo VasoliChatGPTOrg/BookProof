@@ -22,7 +22,8 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
     [ JsonIgnore ]
     public ValidationRuleFamily Family => ValidationRuleFamilies.Of( Category, Rule );
 
-    internal InspectionRule? Rule { get; private init; }
+    [ JsonIgnore ]
+    public InspectionRule? Rule { get; private init; }
     internal string? LocalizedName { get; init; }
     internal string? LocalizedValue { get; init; }
     internal string? LocalizedDetail { get; init; }
@@ -60,7 +61,7 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
     public override string ToString() => $"{Severity,- 7}  {Name}   {Value}";
 }
 
-internal enum InspectionRule
+public enum InspectionRule
 {
     BrokenFootnoteReference,
     BrokenInternalLink,

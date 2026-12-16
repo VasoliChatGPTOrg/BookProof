@@ -37,7 +37,7 @@ public sealed partial class TextProjection
         return null;
     }
 
-    internal InspectionSource? SourceAt( int position, BookSide side )
+    public InspectionSource? SourceAt( int position, BookSide side )
     {
         if ( SegmentAt( position ) is not { } segment || segment.Node.ParentElement is not { } element )
             return null;

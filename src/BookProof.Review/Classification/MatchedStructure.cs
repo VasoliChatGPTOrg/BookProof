@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Review;
 
 /// <summary>Uses exact token matches, and never interprets a change of resource alone as a paragraph boundary.</summary>
 internal sealed class MatchedStructure( Comparison comparison, CancellationToken ct )
@@ -50,17 +50,17 @@ internal sealed class MatchedStructure( Comparison comparison, CancellationToken
 
     private void CompareMatchedOwners( TextToken left, TextToken right, ReadingBlock before, ReadingBlock after )
     {
-        if ( !comparison.Before.FormattingAt( left ).SetEquals( comparison.After.FormattingAt( right ) ) )
+        if ( !comparison.Before.SameFormatting( left, comparison.After, right ) )
         {
             Add( ChangeAspect.Style, ChangeEvidence.InlineFormatting, left, right, before, after );
         }
 
-        if ( !comparison.Before.DeclaredStylesAt( left ).SetEquals( comparison.After.DeclaredStylesAt( right ) ) )
+        if ( !comparison.Before.SameDeclaredStyles( left, comparison.After, right ) )
         {
             Add( ChangeAspect.Style, ChangeEvidence.StyleDeclarations, left, right, before, after );
         }
 
-        if ( !comparison.Before.SemanticsAt( left ).SetEquals( comparison.After.SemanticsAt( right ) ) )
+        if ( !comparison.Before.SameSemantics( left, comparison.After, right ) )
         {
             Add( ChangeAspect.Semantic, ChangeEvidence.InlineSemantics, left, right, before, after );
         }

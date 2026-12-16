@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Review;
 
 /// <summary>
 /// Describes each footnote pair as footnote changes: one moved note, with any text change inside it shown on the paired note, a

@@ -1,6 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Review.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.ChangeClassification cases and assertions with their owner.
+internal sealed partial class ReviewSuite
 {
     /// <summary>The observations between two one-chapter books whose texts match, after checking that no editable text hunk appeared.</summary>
     private static async Task<ImmutableArray<ComparisonObservation>> MatchedTextObservations( string before, string after, string unchangedMessage )
@@ -130,8 +134,8 @@ internal sealed partial class CoreSuite
         await Test( "Semantic audit observations retain immutable source snapshots and are explicitly review suggestions",
             async () =>
             {
-                var before = await Sample( "original.html" );
-                var after = await Sample( "revision.epub" );
+                var before = await LoadSourceSample( "original.html" );
+                var after = await LoadSourceSample( "revision.epub" );
                 var original = before.OriginalContent;
                 var comparison = ComparisonEngine.Compare( before, after, new() );
                 var rows = ComparisonClassifier.Classify( comparison ).Observations;

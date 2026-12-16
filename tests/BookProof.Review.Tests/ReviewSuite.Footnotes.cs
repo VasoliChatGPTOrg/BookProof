@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Review.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.FootnoteComparison cases and assertions with their owner.
+internal sealed partial class ReviewSuite
 {
     private const string FirstNote = "The first note explains the power of judgement in detail and at length.";
     private const string SecondNote = "The second note concerns taste, beauty and the sublime in nature.";

@@ -13,7 +13,7 @@ public sealed record InspectionSource( BookSide Side, string Path, [ property: J
 }
 
 /// <summary>Maps inspected DOM elements to serialized source without relying on unique IDs.</summary>
-internal sealed class InspectionSourceIndex( Book book, BookSide side, CancellationToken cancellationToken = default )
+public sealed class InspectionSourceIndex( Book book, BookSide side, CancellationToken cancellationToken = default )
 {
     private readonly Dictionary<string, ( InspectionSource Resource, Dictionary<IElement, InspectionSource> Elements )> _documents = [];
 

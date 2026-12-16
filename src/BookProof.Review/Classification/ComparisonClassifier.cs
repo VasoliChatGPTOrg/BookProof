@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Review;
 
 /// <summary>Describes observable differences separately from the editable text-hunk queue.</summary>
 public static class ComparisonClassifier

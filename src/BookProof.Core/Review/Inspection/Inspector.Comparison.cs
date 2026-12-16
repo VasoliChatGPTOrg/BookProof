@@ -15,10 +15,10 @@ public static partial class Inspector
         => Audit( before, after, cancellationToken ).Rows;
 
     /// <summary>The semantic findings between two books, with the footnote pairs and the running-text projections they rest on.</summary>
-    internal sealed record SemanticAudit( List<InspectionRow> Rows, IReadOnlyList<FootnotePair> Footnotes, TextProjection Before, TextProjection After,
+    public sealed record SemanticAudit( List<InspectionRow> Rows, IReadOnlyList<FootnotePair> Footnotes, TextProjection Before, TextProjection After,
         InspectionSourceIndex BeforeSource, InspectionSourceIndex AfterSource );
 
-    internal static SemanticAudit Audit( Book before, Book after, CancellationToken cancellationToken = default )
+    public static SemanticAudit Audit( Book before, Book after, CancellationToken cancellationToken = default )
         => new SemanticComparison( before, after, cancellationToken ).Run();
 
     /// <summary>Compares page markers, footnotes and package metadata between the original and the revision.</summary>
