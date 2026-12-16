@@ -15,7 +15,7 @@ public sealed class PanelLayoutCommands( Func<ShellSession?> current, Func<bool>
     private const string Hide = "hide-inspector";
     private const string Balance = "balance-source-columns";
     private const string Divider = "focus-source-divider";
-    private const string Refresh = "refresh-outline";
+    internal const string Refresh = "refresh-outline";
     private const string Automatic = "auto-panels";
     private const string Collapse = "collapse-ribbon";
 

@@ -73,18 +73,20 @@ public sealed partial class StudioWindow
                 return;
             if ( e.Source is Control origin && ( origin is ComboBox || origin.GetVisualAncestors().OfType<ComboBox>().Any() ) )
                 return;
+            if ( _commandRouter.Shortcut( e ) is not { } command )
+                return;
             e.Handled = true;
-            ChangeShortcutTask = ExecuteAsync( e.Key == Key.Down ? "next" : "previous" );
+            ChangeShortcutTask = ExecuteAsync( command );
             await ChangeShortcutTask;
         } ),
             RoutingStrategies.Tunnel,
             true );
         KeyDown += ( _, e ) => Events.Start( async () =>
         {
-            if ( e.Key == Key.F5 && _navigation.Tree.IsKeyboardFocusWithin )
+            if ( _navigation.Tree.IsKeyboardFocusWithin && _commandRouter.ExplorerShortcut( e ) is { } refresh )
             {
                 e.Handled = true;
-                await ExecuteAsync( "refresh-outline" );
+                await ExecuteAsync( refresh );
                 return;
             }
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )

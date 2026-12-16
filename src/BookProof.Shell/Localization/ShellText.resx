@@ -846,4 +846,7 @@
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Wait for the document change to finish.</value>
   </data>
+  <data name="RefreshOutline" xml:space="preserve">
+    <value>Refresh outline</value>
+  </data>
 </root>

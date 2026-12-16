@@ -205,6 +205,12 @@ internal sealed partial class EpubStructureSuite : BookFixtureSuite
                 return Task.CompletedTask;
             },
                 () => blocked );
+            // #679. The explorer has its own short captions and order, with no text-only section break.
+            var menu = EpubFileCommands.ExplorerMenu().ToArray();
+            Check( menu.Select( entry => entry.Id ).SequenceEqual( [
+                "file-add-document", "file-rename", "file-remove", "file-references", "file-move-up", "file-move-down"
+            ] ) );
+            Check( menu.All( entry => router.HasHandler( entry.Id ) && !string.IsNullOrWhiteSpace( entry.Title ) ) );
             foreach ( var entry in EpubFileCommands.Files.Concat( EpubFileCommands.Insert ) )
             {
                 Check( router.HasHandler( entry.Id ) && !router.HasHandler( entry.Id + "-other" ) );

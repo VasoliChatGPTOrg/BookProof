@@ -330,4 +330,22 @@
   <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
     <value>Изаберите слику или фонт ревизије у панелу Књига да бисте га заменили.</value>
   </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Додај документ</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Пронађи референце</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Помери раније у редоследу читања</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Помери касније у редоследу читања</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Уклони датотеку</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Преименуј датотеку</value>
+  </data>
 </root>

@@ -329,4 +329,22 @@
   <data name="SelectARevisionImageOrFontInBookToReplaceIt" xml:space="preserve">
     <value>Select a revision image or font in Book to replace it.</value>
   </data>
+  <data name="AddDocument" xml:space="preserve">
+    <value>Add document</value>
+  </data>
+  <data name="FindReferences" xml:space="preserve">
+    <value>Find references</value>
+  </data>
+  <data name="MoveEarlierInSpine" xml:space="preserve">
+    <value>Move earlier in reading order</value>
+  </data>
+  <data name="MoveLaterInSpine" xml:space="preserve">
+    <value>Move later in reading order</value>
+  </data>
+  <data name="RemoveFile" xml:space="preserve">
+    <value>Remove file</value>
+  </data>
+  <data name="RenameFile" xml:space="preserve">
+    <value>Rename file</value>
+  </data>
 </root>

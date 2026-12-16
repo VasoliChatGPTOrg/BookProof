@@ -112,6 +112,7 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // #367 and #679. The file menu exposes references for the selected resource without editing the book.
         Test( "Find references lists where the Revision names the file selected in Book and changes nothing",
             () =>
         {
@@ -120,7 +121,7 @@ internal sealed partial class GuiSuite
                 "The command's state does not follow the selection in Book" );
             tree.SelectedItem = TreeNodes( tree ).Single( node => node.Tag is DocumentLocation { Side: BookSide.Revision, SourceOffset: null, ElementId: null, Path: "second.xhtml" } );
             Dispatcher.UIThread.RunJobs();
-            var item = RequestedMenu( tree ).Items.OfType<MenuItem>().Single( entry => entry.Header as string == UiText.FindReferences );
+            var item = RequestedMenu( tree ).Items.OfType<MenuItem>().Single( entry => entry.Header as string == EpubStructureText.FindReferences );
             Check( item.IsEnabled, "The resource menu does not offer Find references for a selected file" );
 
             Execute( studio, "file-references" );
@@ -133,16 +134,17 @@ internal sealed partial class GuiSuite
             studio.CloseTestSession();
         } );
 
+        // #39 (fe7d0cf7) and #679. Rename retains the file name, while Add also requests a document title.
         Test( "The file name dialog asks for a name, and for a new document also its title",
             () =>
         {
-            var renameView = new FileNameDialog( new( UiText.RenameFile, "second.xhtml" ) );
+            var renameView = new FileNameDialog( new( EpubStructureText.RenameFile, "second.xhtml" ) );
             var rename = TrackView( renameView );
             rename.Show();
             Check( rename.FindControl<TextBox>( "FileName" ) is { Text: "second.xhtml" } && rename.FindControl<TextBox>( "FileDocumentTitle" ) is null && renameView.Candidate() == new FileNameChoice( "second.xhtml", null ),
                 "The rename dialog did not offer only the file name" );
             rename.Close();
-            var addView = new FileNameDialog( new( UiText.AddDocument, "new-document.xhtml", UiText.NewDocumentTitle ) );
+            var addView = new FileNameDialog( new( EpubStructureText.AddDocument, "new-document.xhtml", UiText.NewDocumentTitle ) );
             var add = TrackView( addView );
             add.Show();
             add.FindControl<TextBox>( "FileDocumentTitle" )!.Text = "Appendix";

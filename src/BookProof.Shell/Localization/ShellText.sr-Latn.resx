@@ -846,4 +846,7 @@
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Sačekajte da se izmena dokumenta završi.</value>
   </data>
+  <data name="RefreshOutline" xml:space="preserve">
+    <value>Osveži strukturu</value>
+  </data>
 </root>

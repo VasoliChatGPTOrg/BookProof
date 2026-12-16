@@ -18,6 +18,44 @@ public static class ContextMenuCommands
         | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Shift ) ? KeyModifiers.Shift : KeyModifiers.None )
         | ( shortcut.Modifiers.HasFlag( ShortcutKeys.Alt ) ? KeyModifiers.Alt : KeyModifiers.None ) );
 
+    /// <summary>Keep the outline refresh available in editions without EPUB editing.</summary>
+    public static ContextMenu Explorer( IEnumerable<CommandDefinition> definitions, IEnumerable<( string Id, string Title )> actions,
+        Action<string, Control> track )
+    {
+        var catalog = definitions.ToDictionary( definition => definition.Id, StringComparer.Ordinal );
+        ContextMenu menu = new();
+        if ( catalog.TryGetValue( PanelLayoutCommands.Refresh, out var refresh ) )
+        {
+            Add( refresh, ShellText.RefreshOutline );
+        }
+
+        var separate = menu.Items.Count > 0;
+        foreach ( var ( id, title ) in actions )
+        {
+            if ( !catalog.TryGetValue( id, out var definition ) )
+                continue;
+            if ( separate )
+            {
+                menu.Items.Add( new Separator() );
+                separate = false;
+            }
+            Add( definition, title );
+        }
+
+        return menu;
+
+        void Add( CommandDefinition definition, string title )
+        {
+            MenuItem item = new()
+            {
+                Header = title,
+                InputGesture = definition.Shortcut is { Scope: ShortcutScope.Explorer } shortcut ? MenuGesture( shortcut ) : null
+            };
+            track( definition.Id, item );
+            menu.Items.Add( item );
+        }
+    }
+
     /// <summary>Attach the installed groups once and return the availability refresh for each opening.</summary>
     public static Action Attach( ContextMenu menu, IEnumerable<ContextCommandGroup> placements, IEnumerable<CommandDefinition> definitions,
         Func<string, string?> unavailable, Action<string> dispatch )

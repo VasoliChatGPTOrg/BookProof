@@ -36,6 +36,21 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        // #646 and #652. F5 belongs to the explorer alone. An absent file module leaves no empty group.
+        await Test( "Explorer shortcuts and file actions follow the installed catalog", () =>
+        {
+            CommandDefinition[] definitions = [ new( "refresh-outline", "Refresh", "Book", new( Key.F5, Scope: ShortcutScope.Explorer ) ) ];
+            CommandRouter router = new( () => null, () => definitions );
+            KeyEventArgs refresh = new() { Key = Key.F5 };
+            Check( router.Shortcut( refresh ) is null && router.Shortcut( refresh, true ) is null );
+            Check( router.ExplorerShortcut( refresh ) == "refresh-outline" );
+            Check( router.ExplorerShortcut( new() { Key = Key.F5, KeyModifiers = KeyModifiers.Alt } ) is null );
+            List<string> tracked = [];
+            var menu = ContextMenuCommands.Explorer( definitions, [ ( "file-rename", "Rename" ) ], ( id, _ ) => tracked.Add( id ) );
+            Check( tracked is [ "refresh-outline" ] && menu.Items.Single() is MenuItem { InputGesture.Key: Key.F5 } );
+            return Task.CompletedTask;
+        } );
+
         // #646 and #681. A refused write reveals its finding only after the document and file gates reopen.
         await Test( "Workspace dispatch waits for file writes and reveals a blocked export without running it", async () =>
         {

@@ -466,9 +466,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Верзију за опоравак није могуће вратити: {0}</value>
   </data>
-  <data name="RefreshOutline" xml:space="preserve">
-    <value>Освежи структуру</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Уклони сидро</value>
   </data>
@@ -1006,23 +1003,8 @@
   <data name="AttributesChanged" xml:space="preserve">
     <value>Атрибути су промењени, заједно са свим референцама на преименовани ID. Опозови поништава измену.</value>
   </data>
-  <data name="AddDocument" xml:space="preserve">
-    <value>Додај документ</value>
-  </data>
   <data name="NewDocumentTitle" xml:space="preserve">
     <value>Нови документ</value>
-  </data>
-  <data name="RenameFile" xml:space="preserve">
-    <value>Преименуј датотеку</value>
-  </data>
-  <data name="RemoveFile" xml:space="preserve">
-    <value>Уклони датотеку</value>
-  </data>
-  <data name="MoveEarlierInSpine" xml:space="preserve">
-    <value>Помери раније у редоследу читања</value>
-  </data>
-  <data name="MoveLaterInSpine" xml:space="preserve">
-    <value>Помери касније у редоследу читања</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Додај документ после изабраног</value>
@@ -2208,9 +2190,6 @@
   </data>
   <data name="SourcePagesChanged" xml:space="preserve">
     <value>Изворне стране су се промениле; изаберите страну поново.</value>
-  </data>
-  <data name="FindReferences" xml:space="preserve">
-    <value>Пронађи референце</value>
   </data>
   <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
     <value>Пронађи референце на изабрану датотеку</value>

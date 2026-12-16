@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Platform;
 using Vipl.BookProof.Formatting.Localization;
@@ -234,33 +233,7 @@ public sealed partial class StudioWindow : Window
         } );
         AttachChangeMenu();
         var tree = _navigation.Tree;
-        var refresh = new MenuItem
-        {
-            Header = UiText.RefreshOutline,
-            InputGesture = new KeyGesture( Key.F5 )
-        };
-        Track( "refresh-outline", refresh );
-        tree.ContextMenu = new ContextMenu
-        {
-            Items = { refresh, new Separator() }
-        };
-        foreach ( var ( id, header ) in new[]
-        {
-            ( "file-add-document", UiText.AddDocument ),
-            ( "file-rename", UiText.RenameFile ),
-            ( "file-remove", UiText.RemoveFile ),
-            ( "file-references", UiText.FindReferences ),
-            ( "file-move-up", UiText.MoveEarlierInSpine ),
-            ( "file-move-down", UiText.MoveLaterInSpine )
-        } )
-        {
-            var item = new MenuItem
-            {
-                Header = header
-            };
-            Track( id, item );
-            tree.ContextMenu.Items.Add( item );
-        }
+        tree.ContextMenu = ContextMenuCommands.Explorer( StudioCommandCatalog.Definitions, EpubFileCommands.ExplorerMenu(), Track );
         if ( Mockup )
         {
             tree.Items.Add( PreviewTree( Preview.Title + EpubFormat.Extension,

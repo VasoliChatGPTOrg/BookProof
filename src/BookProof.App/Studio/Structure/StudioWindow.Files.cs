@@ -84,7 +84,7 @@ public sealed partial class StudioWindow
 
     private async Task<( string Name, string? Title )?> ChooseRevisionFileNameAsync( string? original )
     {
-        FileNameRequest request = original is null ? new( UiText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) : new( UiText.RenameFile, original );
+        FileNameRequest request = original is null ? new( EpubStructureText.AddDocument, NewDocumentName, UiText.NewDocumentTitle ) : new( EpubStructureText.RenameFile, original );
         var choice = await Dialogs.FileNameAsync( this, request );
         return choice is null || _closed ? null : ( choice.Name, choice.DocumentTitle );
     }

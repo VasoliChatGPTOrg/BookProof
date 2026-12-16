@@ -121,8 +121,11 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
                     return "command-search";
             }
         }
-        var scope = source ? ShortcutScope.Source : ShortcutScope.Workspace;
-        return Definitions.FirstOrDefault( definition =>
-            definition.Shortcut is { } shortcut && shortcut.Scope == scope && shortcut.Matches( key ) )?.Id;
+        return Match( key, source ? ShortcutScope.Source : ShortcutScope.Workspace );
     }
+
+    public string? ExplorerShortcut( KeyEventArgs key ) => Match( key, ShortcutScope.Explorer );
+
+    private string? Match( KeyEventArgs key, ShortcutScope scope ) =>
+        Definitions.FirstOrDefault( definition => definition.Shortcut is { } shortcut && shortcut.Scope == scope && shortcut.Matches( key ) )?.Id;
 }

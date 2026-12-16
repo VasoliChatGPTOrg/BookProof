@@ -465,9 +465,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>The recovery version could not be restored: {0}</value>
   </data>
-  <data name="RefreshOutline" xml:space="preserve">
-    <value>Refresh outline</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Remove anchor</value>
   </data>
@@ -1005,23 +1002,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="AttributesChanged" xml:space="preserve">
     <value>Attributes changed, with every reference to a renamed ID. Undo reverses the change.</value>
   </data>
-  <data name="AddDocument" xml:space="preserve">
-    <value>Add document</value>
-  </data>
   <data name="NewDocumentTitle" xml:space="preserve">
     <value>New document</value>
-  </data>
-  <data name="RenameFile" xml:space="preserve">
-    <value>Rename file</value>
-  </data>
-  <data name="RemoveFile" xml:space="preserve">
-    <value>Remove file</value>
-  </data>
-  <data name="MoveEarlierInSpine" xml:space="preserve">
-    <value>Move earlier in reading order</value>
-  </data>
-  <data name="MoveLaterInSpine" xml:space="preserve">
-    <value>Move later in reading order</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Add a document after the selected one</value>
@@ -2207,9 +2189,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SourcePagesChanged" xml:space="preserve">
     <value>The source pages changed; choose the page again.</value>
-  </data>
-  <data name="FindReferences" xml:space="preserve">
-    <value>Find references</value>
   </data>
   <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
     <value>Find references to the selected file</value>

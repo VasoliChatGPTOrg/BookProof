@@ -465,9 +465,6 @@
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Verziju za oporavak nije moguće vratiti: {0}</value>
   </data>
-  <data name="RefreshOutline" xml:space="preserve">
-    <value>Osveži strukturu</value>
-  </data>
   <data name="RemoveAnchor" xml:space="preserve">
     <value>Ukloni sidro</value>
   </data>
@@ -1005,23 +1002,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="AttributesChanged" xml:space="preserve">
     <value>Atributi su promenjeni, zajedno sa svim referencama na preimenovani ID. Opozovi poništava izmenu.</value>
   </data>
-  <data name="AddDocument" xml:space="preserve">
-    <value>Dodaj dokument</value>
-  </data>
   <data name="NewDocumentTitle" xml:space="preserve">
     <value>Novi dokument</value>
-  </data>
-  <data name="RenameFile" xml:space="preserve">
-    <value>Preimenuj datoteku</value>
-  </data>
-  <data name="RemoveFile" xml:space="preserve">
-    <value>Ukloni datoteku</value>
-  </data>
-  <data name="MoveEarlierInSpine" xml:space="preserve">
-    <value>Pomeri ranije u redosledu čitanja</value>
-  </data>
-  <data name="MoveLaterInSpine" xml:space="preserve">
-    <value>Pomeri kasnije u redosledu čitanja</value>
   </data>
   <data name="AddADocumentAfterTheSelection" xml:space="preserve">
     <value>Dodaj dokument posle izabranog</value>
@@ -2207,9 +2189,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SourcePagesChanged" xml:space="preserve">
     <value>Izvorne strane su se promenile; izaberite stranu ponovo.</value>
-  </data>
-  <data name="FindReferences" xml:space="preserve">
-    <value>Pronađi reference</value>
   </data>
   <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
     <value>Pronađi reference na izabranu datoteku</value>
