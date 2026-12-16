@@ -50,13 +50,13 @@ public sealed partial class ReviewProject
         var saved = JsonSerializer.SerializeToElement( section, ProjectJson.Default.ProjectModuleSection );
         _additionalSettings ??= new Dictionary<string, JsonElement>( StringComparer.Ordinal );
         _additionalSettings[ ModuleKey( moduleId ) ] = saved;
-        if ( attachments is not null )
+        if ( attachments is null )
+            return true;
+        foreach ( var ( name, content ) in attachments )
         {
-            foreach ( var ( name, content ) in attachments )
-            {
-                _additionalEntries[ ModuleAttachment( moduleId, name ) ] = content;
-            }
+            _additionalEntries[ ModuleAttachment( moduleId, name ) ] = content;
         }
+
         return true;
     }
 
