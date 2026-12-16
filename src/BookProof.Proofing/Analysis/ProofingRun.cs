@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Core.Markup;
 
 namespace Vipl.BookProof.Proofing;
 
