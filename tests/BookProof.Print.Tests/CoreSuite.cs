@@ -8,6 +8,7 @@ internal sealed partial class CoreSuite : PrintFixtureSuite
     {
         await PrintLayoutChecks();
         await PrintStyleChecks();
+        await ImageDescriptionChecks();
         await PrintPreparationChecks();
         await PrintParagraphChecks();
         await PrintLineHeightChecks();

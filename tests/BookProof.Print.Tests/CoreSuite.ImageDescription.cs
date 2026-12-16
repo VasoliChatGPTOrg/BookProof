@@ -1,3 +1,5 @@
+using Vipl.BookProof.Print;
+
 namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
