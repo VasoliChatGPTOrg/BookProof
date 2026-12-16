@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         public SyncPanes ActiveSyncPane => window.ActiveSyncPane;
 
         public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
-        public void MarkUnsaved() => window.SaveLabel.Text = UiText.Unsaved;
+        public void MarkUnsaved() => window.SaveLabel.Text = ShellText.Unsaved;
         public void SelectSyncGroup( SyncPanes panes ) => window.SelectSyncGroup( panes );
         public void CancelSynchronization() => window.CancelSynchronization();
         public void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help ) => window.UpdateCommandAvailability( ids, help );

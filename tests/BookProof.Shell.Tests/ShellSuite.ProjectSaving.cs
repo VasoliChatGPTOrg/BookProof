@@ -1,4 +1,7 @@
+using Avalonia.Controls;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.Shell.Status;
 
 namespace Vipl.BookProof.Shell.Tests;
 
@@ -6,6 +9,26 @@ internal sealed partial class ShellSuite
 {
     private async Task ProjectSaving()
     {
+        // #651, #649. A failed export is independent of project status. A retry clears only
+        // the save failure and reports the active operation before the next storage callback.
+        await Test( "Project status distinguishes save and export failures and the pending retry",
+            async () =>
+        {
+            EditingSession session = new();
+            FileWriteState writes = new();
+            FileWriteStatus status = new( writes, new Dictionary<string, List<Control>>( StringComparer.Ordinal ), _ => null );
+            writes.RecordFailure( FileWrite.Revision, "export" );
+            Check( status.ProjectStatus( session, true ) == ( ShellText.Saved, ShellText.ProjectSavedHelp, false ) );
+            writes.RecordFailure( FileWrite.Project, "save" );
+            Check( status.ProjectStatus( session, true ) == ( ShellText.SaveFailed, "save", true ) );
+            await writes.Begin( FileWrite.Project, () => Task.CompletedTask );
+            Check( status.ProjectStatus( session, true ) == ( ShellText.Saving, ShellText.ProjectSavedHelp, false ) );
+            writes.End();
+            Check( writes.FailureFor( FileWrite.Revision ) == "export" );
+            session.SetBook( BookSide.Revision, await BookAsync() );
+            Check( status.ProjectStatus( session, false ).Label == ShellText.Unsaved );
+        } );
+
         // #651: two Save commands share a single pending write and must not clear a later draft.
         await Test( "Repeated saves wait for the same snapshot and leave subsequent edits unsaved",
             async () =>

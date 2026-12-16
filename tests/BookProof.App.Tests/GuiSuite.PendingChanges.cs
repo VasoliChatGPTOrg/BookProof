@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #651. Keep the project status checks against the same localized keys now owned by Shell.
     // #649: host the same dialog in the shared view adapter and retain the original interaction and layout checks.
     private void PendingChangeStates()
     {
@@ -29,7 +30,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( !buffer.Modified && !PendingTab( studio, buffer.Path ).Classes.Contains( "studio-draft" )
                 && studio.Views[ BookSide.Revision ].Header!.Role.Text == ControlsText.Editable );
-            Check( studio.Session.Dirty && studio.SaveLabel.Text == UiText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
+            Check( studio.Session.Dirty && studio.SaveLabel.Text == ShellText.Unsaved && studio.Session.CaptureChanges().Drafts.IsEmpty );
             Pump( studio.SaveProjectToAsync( Path.Combine( TempDirectory, "source-states.bookproof" ) ) );
             Check( !studio.Session.CaptureChanges().RequiresSave && studio.SaveLabel.Text == ShellText.Saved
                 && studio.Session.Project.After!.GetDocumentSource( buffer.Path ) == draft );
@@ -58,7 +59,7 @@ internal sealed partial class GuiSuite
             var editor = studio.Views[ BookSide.Revision ].Editors[ css.Path ];
             Check( editor.CaretOffset == css.Diagnostic!.Offset + css.Diagnostic.Length && css is { Modified: true, Error: not null } );
             Check( studio.Views[ BookSide.Revision ].Header!.Role.Text == DocumentSurfacesText.InvalidDraft && Preserved( book, baseline ) );
-            var help = UiText.Format( UiText.ProjectHasPendingDraftsHelp, 3, 1 );
+            var help = UiText.Format( ShellText.ProjectHasPendingDraftsHelp, 3, 1 );
             Check( Equals( ToolTip.GetTip( studio.SaveLabel ), help ) && AutomationProperties.GetHelpText( studio.SaveLabel ) == help );
         } );
 
@@ -83,7 +84,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<PendingDraftChoice?>( new( PendingDraftAction.ApplyAll ) );
             };
             Execute( studio, "drafts" );
-            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == UiText.Unsaved );
+            Check( studio.Session is { HasDrafts: false, Dirty: true } && studio.SaveLabel.Text == ShellText.Unsaved );
             Check( studio.Session.Project.After!.GetResourceSource( first.Path ) == sourceDraft
                 && studio.Session.Project.After.GetResourceSource( css.Path ) == styleDraft && Preserved( original, originalBytes ) );
             Execute( studio, "undo" );

@@ -153,12 +153,6 @@
   <data name="Comparison" xml:space="preserve">
     <value>Comparison</value>
   </data>
-  <data name="CompatibilityCopy" xml:space="preserve">
-    <value>Compatibility copy</value>
-  </data>
-  <data name="CompatibilitySaveHelp" xml:space="preserve">
-    <value>Save a compatibility copy with a different filename. Original project settings are protected from overwrite.</value>
-  </data>
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Complete XHTML names classes IDs links and resources</value>
   </data>
@@ -297,9 +291,6 @@
   <data name="EntireEpub" xml:space="preserve">
     <value>Entire EPUB</value>
   </data>
-  <data name="EpubExportHelp" xml:space="preserve">
-    <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
   </data>
@@ -309,14 +300,8 @@
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Export validation JSON report</value>
   </data>
-  <data name="ExportingEPUB" xml:space="preserve">
-    <value>Exporting…</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
-  </data>
-  <data name="FileWriteRetryHelp" xml:space="preserve">
-    <value>Last attempt failed: {0} Retry when ready.</value>
   </data>
   <data name="FindNotIncluded" xml:space="preserve">
     <value>This edition does not include Find.</value>
@@ -645,15 +630,6 @@
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Project changed while the confirmation was open. Repeat the operation.</value>
   </data>
-  <data name="ProjectSaveCommandName" xml:space="preserve">
-    <value>{0} project</value>
-  </data>
-  <data name="ProjectSaveHelp" xml:space="preserve">
-    <value>Save the portable project, applying valid drafts. Export is a separate action.</value>
-  </data>
-  <data name="ProjectSavedHelp" xml:space="preserve">
-    <value>The project has no pending content changes.</value>
-  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Project snapshot saved; newer changes remain unsaved</value>
   </data>
@@ -753,12 +729,6 @@
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Restore original text for selected change</value>
   </data>
-  <data name="RetryEpubExport" xml:space="preserve">
-    <value>Retry export</value>
-  </data>
-  <data name="RetryProjectSave" xml:space="preserve">
-    <value>Retry save</value>
-  </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Review the selected book-wide validation problem. No files were written.</value>
   </data>
@@ -774,9 +744,6 @@
   <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
     <value>Save current workspace layout in this project</value>
   </data>
-  <data name="SaveFailed" xml:space="preserve">
-    <value>Save failed</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Save project, then close</value>
   </data>
@@ -788,9 +755,6 @@
   </data>
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> saved</value>
-  </data>
-  <data name="Saving" xml:space="preserve">
-    <value>Saving…</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
@@ -1158,9 +1122,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Unhandled non-Exception object: {0}</value>
   </data>
-  <data name="Unsaved" xml:space="preserve">
-    <value>● Unsaved</value>
-  </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Unwrap containing source inline element</value>
   </data>
@@ -1340,9 +1301,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
-  </data>
-  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
-    <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
   </data>
   <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
     <value>Open an EPUB revision to edit its package metadata.</value>

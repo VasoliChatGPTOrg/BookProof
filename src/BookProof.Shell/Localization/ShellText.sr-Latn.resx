@@ -576,4 +576,46 @@
   <data name="UndoRevisionTransaction" xml:space="preserve">
     <value>Poništi potvrđenu transakciju revizije</value>
   </data>
+  <data name="CompatibilityCopy" xml:space="preserve">
+    <value>Kompatibilna kopija</value>
+  </data>
+  <data name="CompatibilitySaveHelp" xml:space="preserve">
+    <value>Sačuvajte kompatibilnu kopiju pod drugim imenom datoteke. Originalna podešavanja projekta su zaštićena od prepisivanja.</value>
+  </data>
+  <data name="EpubExportHelp" xml:space="preserve">
+    <value>Primenite ispravne nacrte, validirajte i izvezite zasebnu pregledanu kopiju EPUB-a. Ovo ne čuva projekat.</value>
+  </data>
+  <data name="ExportingEPUB" xml:space="preserve">
+    <value>Izvoz je u toku…</value>
+  </data>
+  <data name="FileWriteRetryHelp" xml:space="preserve">
+    <value>Poslednji pokušaj nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>Projekat ima {0} nepotvrđenih nacrta, od kojih {1} ima sintaksne greške. Otvorite Nepotvrđene nacrte za pregled ili navigaciju. Primena potvrđuje izmene izvora; čuvanje zapisuje projekat.</value>
+  </data>
+  <data name="ProjectSaveCommandName" xml:space="preserve">
+    <value>Projekat: {0}</value>
+  </data>
+  <data name="ProjectSaveHelp" xml:space="preserve">
+    <value>Čuva prenosivi projekat i primenjuje ispravne nacrte. Izvoz je zasebna radnja.</value>
+  </data>
+  <data name="ProjectSavedHelp" xml:space="preserve">
+    <value>Projekat nema izmena sadržaja na čekanju.</value>
+  </data>
+  <data name="RetryEpubExport" xml:space="preserve">
+    <value>Ponovi izvoz</value>
+  </data>
+  <data name="RetryProjectSave" xml:space="preserve">
+    <value>Ponovi čuvanje</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Čuvanje nije uspelo</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>Čuvanje…</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>● Nesačuvano</value>
+  </data>
 </root>

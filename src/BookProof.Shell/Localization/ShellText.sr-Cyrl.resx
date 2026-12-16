@@ -577,4 +577,46 @@
   <data name="UndoRevisionTransaction" xml:space="preserve">
     <value>Поништи потврђену трансакцију ревизије</value>
   </data>
+  <data name="CompatibilityCopy" xml:space="preserve">
+    <value>Компатибилна копија</value>
+  </data>
+  <data name="CompatibilitySaveHelp" xml:space="preserve">
+    <value>Сачувајте компатибилну копију под другим именом датотеке. Оригинална подешавања пројекта су заштићена од преписивања.</value>
+  </data>
+  <data name="EpubExportHelp" xml:space="preserve">
+    <value>Примените исправне нацрте, валидирајте и извезите засебну прегледану копију EPUB-а. Ово не чува пројекат.</value>
+  </data>
+  <data name="ExportingEPUB" xml:space="preserve">
+    <value>Извоз је у току…</value>
+  </data>
+  <data name="FileWriteRetryHelp" xml:space="preserve">
+    <value>Последњи покушај није успео: {0} Покушајте поново када будете спремни.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>Пројекат има {0} непотврђених нацрта, од којих {1} има синтаксне грешке. Отворите Непотврђене нацрте за преглед или навигацију. Примена потврђује измене извора; чување записује пројекат.</value>
+  </data>
+  <data name="ProjectSaveCommandName" xml:space="preserve">
+    <value>Пројекат: {0}</value>
+  </data>
+  <data name="ProjectSaveHelp" xml:space="preserve">
+    <value>Чува преносиви пројекат и примењује исправне нацрте. Извоз је засебна радња.</value>
+  </data>
+  <data name="ProjectSavedHelp" xml:space="preserve">
+    <value>Пројекат нема измена садржаја на чекању.</value>
+  </data>
+  <data name="RetryEpubExport" xml:space="preserve">
+    <value>Понови извоз</value>
+  </data>
+  <data name="RetryProjectSave" xml:space="preserve">
+    <value>Понови чување</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Чување није успело</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>Чување…</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>● Несачувано</value>
+  </data>
 </root>

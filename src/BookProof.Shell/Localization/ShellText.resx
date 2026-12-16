@@ -576,4 +576,46 @@
   <data name="UndoRevisionTransaction" xml:space="preserve">
     <value>Undo committed Revision transaction</value>
   </data>
+  <data name="CompatibilityCopy" xml:space="preserve">
+    <value>Compatibility copy</value>
+  </data>
+  <data name="CompatibilitySaveHelp" xml:space="preserve">
+    <value>Save a compatibility copy with a different filename. Original project settings are protected from overwrite.</value>
+  </data>
+  <data name="EpubExportHelp" xml:space="preserve">
+    <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
+  </data>
+  <data name="ExportingEPUB" xml:space="preserve">
+    <value>Exporting…</value>
+  </data>
+  <data name="FileWriteRetryHelp" xml:space="preserve">
+    <value>Last attempt failed: {0} Retry when ready.</value>
+  </data>
+  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
+    <value>The project has {0} pending drafts, including {1} with syntax errors. Open Pending drafts to inspect or navigate them. Apply confirms source changes; Save writes the project.</value>
+  </data>
+  <data name="ProjectSaveCommandName" xml:space="preserve">
+    <value>{0} project</value>
+  </data>
+  <data name="ProjectSaveHelp" xml:space="preserve">
+    <value>Save the portable project, applying valid drafts. Export is a separate action.</value>
+  </data>
+  <data name="ProjectSavedHelp" xml:space="preserve">
+    <value>The project has no pending content changes.</value>
+  </data>
+  <data name="RetryEpubExport" xml:space="preserve">
+    <value>Retry export</value>
+  </data>
+  <data name="RetryProjectSave" xml:space="preserve">
+    <value>Retry save</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Save failed</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="Unsaved" xml:space="preserve">
+    <value>● Unsaved</value>
+  </data>
 </root>

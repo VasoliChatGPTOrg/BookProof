@@ -146,7 +146,7 @@ public sealed partial class StudioWindow
     /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>
     private Task ShowChangedMappingAsync()
     {
-        SaveLabel.Text = UiText.Unsaved;
+        SaveLabel.Text = ShellText.Unsaved;
         return FollowLivePdfAsync();
     }
 

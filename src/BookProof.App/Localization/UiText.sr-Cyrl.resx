@@ -154,12 +154,6 @@
   <data name="Comparison" xml:space="preserve">
     <value>Поређење</value>
   </data>
-  <data name="CompatibilityCopy" xml:space="preserve">
-    <value>Компатибилна копија</value>
-  </data>
-  <data name="CompatibilitySaveHelp" xml:space="preserve">
-    <value>Сачувајте компатибилну копију под другим именом датотеке. Оригинална подешавања пројекта су заштићена од преписивања.</value>
-  </data>
   <data name="CompleteXHTMLNamesClassesIDsLinksAndResources" xml:space="preserve">
     <value>Довршава XHTML називе, класе, ID-ове, везе и ресурсе</value>
   </data>
@@ -298,9 +292,6 @@
   <data name="EntireEpub" xml:space="preserve">
     <value>Цео EPUB</value>
   </data>
-  <data name="EpubExportHelp" xml:space="preserve">
-    <value>Примените исправне нацрте, валидирајте и извезите засебну прегледану копију EPUB-а. Ово не чува пројекат.</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Прошири траку</value>
   </data>
@@ -310,14 +301,8 @@
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Извези JSON извештај валидације</value>
   </data>
-  <data name="ExportingEPUB" xml:space="preserve">
-    <value>Извоз је у току…</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>Датотека</value>
-  </data>
-  <data name="FileWriteRetryHelp" xml:space="preserve">
-    <value>Последњи покушај није успео: {0} Покушајте поново када будете спремни.</value>
   </data>
   <data name="FindNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује претрагу.</value>
@@ -646,15 +631,6 @@
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Пројекат се променио док је потврда била отворена. Поновите операцију.</value>
   </data>
-  <data name="ProjectSaveCommandName" xml:space="preserve">
-    <value>Пројекат: {0}</value>
-  </data>
-  <data name="ProjectSaveHelp" xml:space="preserve">
-    <value>Чува преносиви пројекат и примењује исправне нацрте. Извоз је засебна радња.</value>
-  </data>
-  <data name="ProjectSavedHelp" xml:space="preserve">
-    <value>Пројекат нема измена садржаја на чекању.</value>
-  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Снимак пројекта је сачуван; новије измене остају несачуване</value>
   </data>
@@ -754,12 +730,6 @@
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Врати оригинални текст за изабрану измену</value>
   </data>
-  <data name="RetryEpubExport" xml:space="preserve">
-    <value>Понови извоз</value>
-  </data>
-  <data name="RetryProjectSave" xml:space="preserve">
-    <value>Понови чување</value>
-  </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
   </data>
@@ -775,9 +745,6 @@
   <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
     <value>Сачувај тренутни распоред радног простора у овом пројекту</value>
   </data>
-  <data name="SaveFailed" xml:space="preserve">
-    <value>Чување није успело</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Сачувај пројекат, па затвори</value>
   </data>
@@ -789,9 +756,6 @@
   </data>
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> сачувано</value>
-  </data>
-  <data name="Saving" xml:space="preserve">
-    <value>Чување…</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Претрага није успела: {0}</value>
@@ -1159,9 +1123,6 @@
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Необрађен објекат који није Exception: {0}</value>
   </data>
-  <data name="Unsaved" xml:space="preserve">
-    <value>● Несачувано</value>
-  </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Уклони inline елемент извора који садржи избор</value>
   </data>
@@ -1341,9 +1302,6 @@
   </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Нацрти су промењени док је списак био отворен. Отворите га поново пре избора радње.</value>
-  </data>
-  <data name="ProjectHasPendingDraftsHelp" xml:space="preserve">
-    <value>Пројекат има {0} непотврђених нацрта, од којих {1} има синтаксне грешке. Отворите Непотврђене нацрте за преглед или навигацију. Примена потврђује измене извора; чување записује пројекат.</value>
   </data>
   <data name="OpenAnEPUBRevisionToEditItsMetadata" xml:space="preserve">
     <value>Отворите EPUB ревизију да бисте уредили метаподатке пакета.</value>

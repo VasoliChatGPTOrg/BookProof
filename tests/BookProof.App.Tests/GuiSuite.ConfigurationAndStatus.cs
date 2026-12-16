@@ -14,6 +14,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #651. Keep the project status checks against the same localized keys now owned by Shell.
     private sealed class StartupDisposalFailure( Exception failure ) : IModuleStartup
     {
         public void Start()
@@ -36,7 +37,7 @@ internal sealed partial class GuiSuite
             try
             {
                 SynchronizationContext.SetSynchronizationContext( context );
-                announcer.Announce( AnnouncementTopic.Save, UiText.Unsaved );
+                announcer.Announce( AnnouncementTopic.Save, ShellText.Unsaved );
                 var expired = context.Take();
                 announcer.Announce( AnnouncementTopic.Save, ShellText.ProjectSaved );
                 expired();

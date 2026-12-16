@@ -1,5 +1,4 @@
 using System.Reflection;
-using Avalonia.Automation;
 using Avalonia.Threading;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
@@ -132,53 +131,10 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
         UpdateCommandAvailability( _sessionCommands );
         UpdateReportCommand();
-        var saveFailure = _fileWrites.FailureFor( FileWrite.Project );
-        var dirty = Session.Dirty || Session.HasDrafts;
-        var compatibilityCopy = Session.Project.RequiresCompatibilityCopy;
-        SaveLabel.Text = _fileWrites.Active == FileWrite.Project ? UiText.Saving : saveFailure is not null ? UiText.SaveFailed
-            : dirty ? UiText.Unsaved : compatibilityCopy && _liveProjectPath is null ? UiText.CompatibilityCopy : ShellText.Saved;
-        SaveLabel.Classes.Set( StudioClasses.FileError, saveFailure is not null );
-        if ( saveFailure is not null )
-        {
-            Announcer.Announce( AnnouncementTopic.Save, UiText.SaveFailed );
-        }
-
-        var changes = Session.CaptureChanges();
-        var saveHelp = saveFailure ?? ( compatibilityCopy ? string.Join( " ", Session.Project.LoadWarnings )
-            : changes.Drafts.Length > 0 ? UiText.Format( UiText.ProjectHasPendingDraftsHelp, changes.Drafts.Length, changes.InvalidDrafts )
-            : dirty ? ShellText.ProjectUnsavedHelp : UiText.ProjectSavedHelp );
-        ToolTip.SetTip( SaveLabel, saveHelp );
-        AutomationProperties.SetHelpText( SaveLabel, saveHelp );
-        UpdateWriteButtons( "save", FileWrite.Project,
-            ControlsText.Save, UiText.Saving, UiText.RetryProjectSave,
-            compatibilityCopy ? UiText.CompatibilitySaveHelp : UiText.ProjectSaveHelp );
-        UpdateWriteButtons( "export", FileWrite.Revision, ControlsText.ExportEPUB, UiText.ExportingEPUB, UiText.RetryEpubExport, UiText.EpubExportHelp );
+        WriteStatus.Refresh( Session, _liveProjectPath is not null, SaveLabel, Announcer );
     }
 
-    private void UpdateWriteButtons( string id, FileWrite kind, string ready, string writing, string retry, string instructions )
-    {
-        var reason = FileCommandUnavailable( id );
-        var error = _fileWrites.FailureFor( kind );
-        var busy = _fileWrites.Active == kind;
-        var label = busy ? writing : error is not null ? retry : ready;
-        var help = reason ?? ( error is not null ? UiText.Format( UiText.FileWriteRetryHelp, error ) : instructions );
-        var name = kind == FileWrite.Project ? UiText.Format( UiText.ProjectSaveCommandName, label ) : label;
-        foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-        {
-            control.IsEnabled = reason is null;
-            control.Classes.Set( StudioClasses.FileError, error is not null && !busy );
-            Describe( control, name, help );
-            var caption = ( control as Button )?.Content switch
-            {
-                TextBlock text => text,
-                StackPanel row => row.Children.OfType<TextBlock>().LastOrDefault(),
-                // A menu row keeps its icon and name beside the shortcut.
-                Grid row => row.Children.OfType<StackPanel>().FirstOrDefault()?.Children.OfType<TextBlock>().LastOrDefault(),
-                _ => null
-            };
-            caption?.Text = label;
-        }
-    }
+    private FileWriteStatus WriteStatus => field ??= new( _fileWrites, Commands, FileCommandUnavailable );
 
     private string?[] ProtectedFileInputs() => [
         Session.Project.Before?.SourcePath, Session.Project.After?.SourcePath, _scan.SourcePath,
@@ -234,7 +190,7 @@ public sealed partial class StudioWindow
 
         public void ReportSave( bool current )
         {
-            window.SaveLabel.Text = current ? ShellText.Saved : UiText.Unsaved;
+            window.SaveLabel.Text = current ? ShellText.Saved : ShellText.Unsaved;
             window.GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
             window.Announcer.Announce( AnnouncementTopic.Save, window.GlobalStatus.Text );
         }
