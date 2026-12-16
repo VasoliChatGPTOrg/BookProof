@@ -295,4 +295,10 @@
   <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
     <value>Physical PDF page for calibration</value>
   </data>
+  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
+    <value>PDF exceeds the {0} MiB limit.</value>
+  </data>
+  <data name="PDFHasNoReadablePages" xml:space="preserve">
+    <value>PDF has no readable pages.</value>
+  </data>
 </root>

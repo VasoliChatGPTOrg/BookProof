@@ -296,4 +296,10 @@
   <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
     <value>Физичка PDF страна за калибрацију</value>
   </data>
+  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
+    <value>PDF премашује ограничење од {0} MiB.</value>
+  </data>
+  <data name="PDFHasNoReadablePages" xml:space="preserve">
+    <value>PDF нема читљивих страна.</value>
+  </data>
 </root>

@@ -738,12 +738,6 @@
   <data name="PDFAlignmentPanel" xml:space="preserve">
     <value>PDF alignment panel</value>
   </data>
-  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
-    <value>PDF exceeds the {0} MiB limit.</value>
-  </data>
-  <data name="PDFHasNoReadablePages" xml:space="preserve">
-    <value>PDF has no readable pages.</value>
-  </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF replaced · calibration reset for the new scan</value>
   </data>

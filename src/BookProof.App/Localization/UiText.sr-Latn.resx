@@ -738,12 +738,6 @@
   <data name="PDFAlignmentPanel" xml:space="preserve">
     <value>Panel PDF poravnanja</value>
   </data>
-  <data name="PDFExceedsTheMiBLimit" xml:space="preserve">
-    <value>PDF premašuje ograničenje od {0} MiB.</value>
-  </data>
-  <data name="PDFHasNoReadablePages" xml:space="preserve">
-    <value>PDF nema čitljivih strana.</value>
-  </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF je zamenjen · kalibracija je vraćena za novi sken</value>
   </data>

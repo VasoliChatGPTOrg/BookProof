@@ -516,7 +516,7 @@ public sealed partial class StudioWindow
     }
 
     internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => OpenPdfAsync( token => _files.ReadPdfAsync( path, token ), Path.GetFileName( path ), path, request ) );
+        => ReplaceInputAsync( request => OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
 
     private async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )>> read, string name, string? path,
         LatestOperation.Ticket request )

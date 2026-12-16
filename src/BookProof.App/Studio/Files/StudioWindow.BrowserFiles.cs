@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
             await OpenPdfAsync( async token =>
             {
                 await using var stream = await file.OpenReadAsync();
-                return await _files.ReadPdfAsync( stream, token );
+                return await _files.Scans.ReadAsync( stream, token );
             }, file.Name, null, request );
         } );
 

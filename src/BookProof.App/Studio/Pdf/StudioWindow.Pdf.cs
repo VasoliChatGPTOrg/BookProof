@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
             throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingTheSource );
         }
 
-        var ( count, identity ) = prepared ?? await _files.PreparePdfAsync( bytes, CancellationToken.None );
+        var ( count, identity ) = prepared ?? await _files.Scans.PrepareAsync( bytes, CancellationToken.None );
         var pageSizes = await Task.Run( () => PdfPages.PdfPageSizes( bytes ) );
         if ( _pdfRetired )
             return;

@@ -9,6 +9,7 @@ internal sealed partial class PdfEvidenceSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        await InputChecks();
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
