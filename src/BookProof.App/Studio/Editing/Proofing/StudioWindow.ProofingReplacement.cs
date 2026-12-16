@@ -114,7 +114,7 @@ public sealed partial class StudioWindow
         var replacedSources = updated.Sources.Where( source => byPath.ContainsKey( source.Path ) ).ToArray();
         var providers = new ProofingProviders( queue.Providers?.Lexicons );
         // The recount is a registry run of its own; when it is cancelled or outdated it publishes nothing.
-        var run = Findings.Begin( FindingSource.Proofing, ProofingInput( updated ) );
+        var run = Findings.Begin( FindingSource.Proofing, updated.Input );
         try
         {
             var recounted = await Task.Run( () => replacedSources
@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
                 .Concat( remaining )
                 .ToLookup( finding => finding.Path, StringComparer.Ordinal ),
                 ct );
-            if ( !CurrentProofingQueueRequest( updated ) )
+            if ( _closed || !updated.IsCurrent( Session ) )
                 return;
 
             // The accepted findings, and those resolved before, stay listed at their ranges in the corrected text.

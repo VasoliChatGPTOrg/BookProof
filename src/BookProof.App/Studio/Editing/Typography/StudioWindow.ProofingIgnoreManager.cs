@@ -13,8 +13,8 @@ public sealed partial class StudioWindow
         var entries = State.ProofingIgnoreRules
             .Select( rule => new IgnoreEntry( RuleCaption( rule ), Rule: rule ) )
             .Concat(
-                ReferenceEquals( session, _ignoredOccurrenceSession ) ? _ignoredOccurrences.Select( item => new IgnoreEntry(
-                    UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) : [] )
+                ProofingChecks.Ignored( session ).Select( item => new IgnoreEntry(
+                    UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) )
             .ToArray();
         var dialog = new ProofingIgnoreDialog( [ .. entries.Select( entry => entry.Caption ) ] );
         if ( await DialogViewWindow.ShowAsync<ProofingIgnoreChoice?>( this, dialog ) is not { } choice || !isCurrent() )
@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
             }
             if ( entry.Occurrence is { } occurrence )
             {
-                _ignoredOccurrences.Remove( occurrence );
+                ProofingChecks.Restore( occurrence );
             }
         }
         if ( savedChanged )
@@ -89,7 +89,7 @@ public sealed partial class StudioWindow
                     .FirstOrDefault( finding => entry.Rule!.Matches( finding ) );
             }
             var source = sources.FirstOrDefault().Text;
-            return source is not null && ProofingContext( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
+            return source is not null && ProofingResults.Context( source, occurrence.Finding.Range ) == occurrence.Context ? occurrence.Finding : null;
         }
     }
 

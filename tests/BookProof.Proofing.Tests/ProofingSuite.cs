@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Findings;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 
@@ -22,6 +23,37 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         await TypographyFindingChecks();
+
+        // #680 and #681. Ignore once follows the local context. A superseded scan cannot discard the ignore or publish an older queue.
+        await Test( "Only a current proofing scan may replace the queue and its temporary ignores",
+            async () =>
+            {
+                var session = await Open();
+                var registry = new FindingsRegistry();
+                var results = new ProofingResults( registry );
+                ProofingDiagnostic issue = new( Chapter, new( 2, 1 ), "x" );
+                ProofingScope scope = new( session, session.Project.After!, session.ChangeVersion, ProofingScopeKind.Section, Chapter, null,
+                    [ new( Chapter, "abx", 0, 3, [] ) ], "Section" );
+                var changed = scope with
+                {
+                    Sources = [ new( Chapter, "cdx", 0, 3, [] ) ]
+                };
+                FindingsRun Begin() => registry.Begin( FindingSource.Proofing, scope.Input );
+
+                Check( results.Publish( Begin(), scope, new(), [ issue ] ) );
+                var queue = results.Current( session )!;
+                Check( results.IgnoreOnce( queue, issue ) );
+                Check( results.Current( session )!.Open.IsEmpty );
+                var late = Begin();
+                var latest = Begin();
+                Check( !results.Publish( late, changed, new(), [ issue ] ) );
+                Check( results.Publish( latest, scope, new(), [ issue ] ) );
+                Check( !results.Current( session )!.Findings.Any() && results.Ignored( session ).Single().Finding == issue );
+                Check( results.Publish( Begin(), changed, new(), [ issue ] ) );
+                Check( results.Current( session )!.Open.Single() == issue && !results.Ignored( session ).Any() );
+                results.Clear( session );
+                Check( results.Current( session ) is null );
+            } );
 
         // #650 and #677: source corrections and dictionary selection must use the same inherited language.
         await Test( "Proofing uses the language of the selected text and escapes XHTML corrections",

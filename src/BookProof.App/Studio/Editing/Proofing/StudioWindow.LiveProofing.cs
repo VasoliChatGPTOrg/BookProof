@@ -11,7 +11,7 @@ public sealed partial class StudioWindow
 
     private void ClearLiveResults()
     {
-        if ( _proofingQueue?.Live == true )
+        if ( ProofingChecks.Live )
         {
             ClearProofingQueue();
         }
@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
     private void StopLiveProofing()
     {
         _liveProofing.Cancel();
-        if ( _proofingQueue?.Live != true )
+        if ( !ProofingChecks.Live )
             return;
         ClearProofingQueue();
     }

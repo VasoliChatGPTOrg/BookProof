@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
             return;
         var request = CaptureProofingScope();
         var settings = ProofingScanCommands.Settings( command, State.Proofing );
-        var run = Findings.Begin( FindingSource.Proofing, ProofingInput( request ) );
+        var run = Findings.Begin( FindingSource.Proofing, request.Input );
         try
         {
             var result = await ScanProofingAsync( request, settings, work.Token );

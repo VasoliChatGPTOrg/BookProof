@@ -1,0 +1,54 @@
+namespace Vipl.BookProof.Proofing;
+
+public sealed record ProofingSelection( int Anchor, int Active, Func<bool> IsCurrent );
+
+public sealed record ProofingScope( EditingSession Session, Book Book, long Version, ProofingScopeKind Kind, string? Path,
+    ProofingSelection? Selection, ScopedProofingSource[] Sources, string Label )
+{
+    public FindingsInput Input => new( Session, Book, Version );
+
+    public bool IsCurrent( EditingSession session ) =>
+        ReferenceEquals( Session, session ) && ReferenceEquals( Book, session.Project.After ) && Version == session.ChangeVersion;
+
+    public ProofingScan Scan => new( Sources, Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value );
+}
+
+/// <summary>
+/// The parameters of the current proofing check and the registry result it published. The findings and their
+/// resolutions belong to <see cref="Results"/>: an accepted finding (its range is the replacement's range in the corrected
+/// text) or an ignored one stays listed with its status until the next check. The queue is current only while the
+/// registry still publishes that result.
+/// </summary>
+public sealed record ProofingQueue( ProofingScope Request, ProofingSettings Settings, FindingsSnapshot Results, bool Live, ProofingProviders? Providers )
+{
+    public IEnumerable<ProofingFinding> Findings => Results.Findings.OfType<ProofingFinding>();
+
+    /// <summary>The findings still to correct, in the order the check reported them.</summary>
+    public ImmutableArray<ProofingDiagnostic> Open => [ .. Findings.Where( finding => finding.Resolution == FindingResolution.Open ).Select( finding => finding.Diagnostic ) ];
+
+    /// <summary>The findings accepted or ignored since the check, with their resolutions.</summary>
+    public IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> Resolved =>
+        Findings.Where( finding => finding.Resolution != FindingResolution.Open ).Select( finding => ( finding.Diagnostic, finding.Resolution ) );
+
+    /// <summary>The registry finding of a listed diagnostic, preferring the open one when an equal finding was resolved too.</summary>
+    public ProofingFinding? Find( ProofingDiagnostic diagnostic ) =>
+        Findings.Where( finding => finding.Diagnostic == diagnostic ).OrderBy( finding => finding.Resolution ).FirstOrDefault();
+
+    /// <summary>
+    /// The findings the table lists: the registry result's open findings and those accepted or ignored since the check, in
+    /// source order, narrowed by the kind and text filters. The Unresolved filter leaves out the accepted and ignored ones.
+    /// </summary>
+    public ImmutableArray<ProofingFindingRow> Listed( ProofingFilters settings, Func<ProofingDiagnostic, bool> knownTerm )
+    {
+        var search = settings.Search?.Trim() ?? "";
+        var sourceOrder = Request.Sources
+            .Select( ( source, index ) => ( source.Path, index ) )
+            .ToDictionary( item => item.Path, item => item.index, StringComparer.Ordinal );
+        return [ .. Findings
+            .Where( finding => settings.Includes( Request.Session.Workspace, finding.Diagnostic, finding.Resolution == FindingResolution.Open ) )
+            .Select( finding => new ProofingFindingRow( finding.Diagnostic, finding.Resolution ) )
+            .Where( row => ProofingIssuesPanel.Matches( row, search ) && !knownTerm( row.Finding ) )
+            .OrderBy( row => sourceOrder.GetValueOrDefault( row.Finding.Path ) )
+            .ThenBy( row => row.Finding.Range.Offset ) ];
+    }
+}

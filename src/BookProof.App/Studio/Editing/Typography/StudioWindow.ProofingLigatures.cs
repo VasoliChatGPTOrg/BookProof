@@ -29,12 +29,6 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
 
-    private sealed record ProofingScope( EditingSession Session, Book Book, long Version, ProofingScopeKind Kind, string? Path,
-        ContentSelection? Selection, ScopedProofingSource[] Sources, string Label )
-    {
-        internal ProofingScan Scan => new( Sources, Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value );
-    }
-
     private ProofingScope CaptureProofingScope()
     {
         var session = Session;
@@ -55,12 +49,12 @@ public sealed partial class StudioWindow
             ProofingScopeKind.Selection => ControlsText.OptimizationSelection,
             _ => ControlsText.RibbonEntireBook
         };
-        return new( session, book, session.ChangeVersion, scope, path, selection, sources, label );
+        var selected = selection is null ? null : new ProofingSelection( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
+        return new( session, book, session.ChangeVersion, scope, path, selected, sources, label );
     }
 
     private bool CurrentProofingScope( ProofingScope request ) =>
-        !_closed && ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, request.Session.Project.After ) &&
-        request.Version == request.Session.ChangeVersion && request.Kind == CurrentProofingScopeKind &&
+        !_closed && request.IsCurrent( Session ) && request.Kind == CurrentProofingScopeKind &&
         ( request.Kind == ProofingScopeKind.Book || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
-        ( request.Selection is null || ContentEdits.IsCurrent( request.Selection ) );
+        request.Selection?.IsCurrent() != false;
 }

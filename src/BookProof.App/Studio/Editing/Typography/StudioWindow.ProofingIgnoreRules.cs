@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
             _activeProofingIssue is not { MatchText: { } text } issue )
             return;
         var request = queue.Request;
-        var range = request.Selection?.Range;
+        var range = request.Selection;
         int? start = range is { } selected ? Math.Min( selected.Anchor, selected.Active ) : null;
         int? end = range is { } selection ? Math.Max( selection.Anchor, selection.Active ) : null;
         var rule = new ProofingIgnoreRule( issue.OcrArtifact, text, issue.Language, request.Kind,
@@ -25,19 +25,9 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = ProofingText.ProofingQueueRequiresCheck;
             return;
         }
-        State.ProofingIgnoreRules.Add( rule );
-        request.Session.Touch();
-        var open = queue.Open;
-        var remaining = FilterByIgnoreRules( open );
-        ResolveProofingFindings( queue, open.Where( finding => !remaining.Contains( finding ) ), FindingResolution.Ignored, request with
-        {
-            Version = request.Session.ChangeVersion
-        } );
+        ProofingChecks.IgnoreMatching( queue, rule );
         _activeProofingIssue = null;
         GlobalStatus.Text = UiText.ProofingIgnoreRuleSaved;
         UpdateContentCommands();
     }
-
-    private ImmutableArray<ProofingDiagnostic> FilterByIgnoreRules( IEnumerable<ProofingDiagnostic> findings ) =>
-        [ .. findings.Where( finding => !State.ProofingIgnoreRules.Any( rule => rule.Matches( finding ) ) ) ];
 }

@@ -35,20 +35,5 @@ public sealed partial class StudioWindow
             return show( project.Session, project.Book, () => work.IsCurrent && !_closed && project.IsCurrent(), work.Token );
         } );
 
-    private void ChangeProofingSettings( Action change )
-    {
-        var queue = CurrentProofingQueue;
-        change();
-        Session.Touch();
-        if ( queue is not null )
-        {
-            _proofingQueue = queue with
-            {
-                Request = queue.Request with
-                {
-                    Version = Session.ChangeVersion
-                }
-            };
-        }
-    }
+    private void ChangeProofingSettings( Action change ) => ProofingChecks.ChangeSettings( Session, change );
 }
