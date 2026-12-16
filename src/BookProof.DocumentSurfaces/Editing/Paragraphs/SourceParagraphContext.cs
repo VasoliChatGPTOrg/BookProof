@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 public static partial class SourceParagraphKeys
 {
@@ -167,7 +167,7 @@ public static partial class SourceParagraphKeys
 
     private static SourceStructureResult ExitEmpty( string source, SourceElement owner, SourceElement item, bool removeOwner, string stabilize )
     {
-        if ( item.Attributes.Any( attribute => !CanTransfer( item, attribute ) && attribute.Local != MarkupAttributes.Value && !IsIdentity( attribute ) ) )
+        if ( item.Attributes.Any( attribute => !CanTransfer( item, attribute ) && attribute.Local != MarkupAttributes.Value && !ParagraphJoin.IsIdentity( attribute ) ) )
         {
             throw Refused();
         }

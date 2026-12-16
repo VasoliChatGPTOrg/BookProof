@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 public static partial class SourceParagraphKeys
 {
@@ -12,7 +12,7 @@ public static partial class SourceParagraphKeys
         var right = BlockAt( elements, end );
         if ( left is null || right is null || left == right || left.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) ||
             ParentOf( elements, left ) is not { } parent || ParentOf( elements, right ) != parent ||
-            !CompatibleMerge( elements, parent, left, right ) ||
+            !ParagraphJoin.CompatibleMerge( elements, parent, left, right ) ||
             source.AsSpan( start, end - start ).Contains( XmlSyntax.CommentStart, StringComparison.Ordinal ) ||
             source.AsSpan( start, end - start ).Contains( XmlSyntax.ProcessingInstructionStart, StringComparison.Ordinal ) )
         {
@@ -20,7 +20,7 @@ public static partial class SourceParagraphKeys
         }
         var between = elements.Where( item => start <= item.Start && item.End <= end ).ToArray();
         if ( between.Any( item => item.IsSemanticReference || item.IsNote || item.Namespace != XmlNamespaces.Xhtml ||
-            item.Attributes.Any( IsIdentity ) || item.Depth == left.Depth && item.Local != left.Local ||
+            item.Attributes.Any( ParagraphJoin.IsIdentity ) || item.Depth == left.Depth && item.Local != left.Local ||
             !HtmlGrammar.EditableInline.Contains( item.Local ) && item.Local != left.Local && item.Local is not ( HtmlTags.Anchor or HtmlTags.LineBreak ) ) )
         {
             throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
@@ -36,7 +36,7 @@ public static partial class SourceParagraphKeys
 
         var replacement = XmlSyntax.EscapeText( text );
         var seam = replacement + string.Concat( closing.Reverse().Select( item => "</" + item.Name + ">" ) )
-            + IdentityAnchor( source, right ) + string.Concat( opening.Select( item => source[ item.Start .. item.OpenEnd ] ) );
+            + ParagraphJoin.IdentityAnchor( source, right ) + string.Concat( opening.Select( item => source[ item.Start .. item.OpenEnd ] ) );
         var output = source[ .. start ] + seam + source[ end .. right.CloseStart ] + source[ left.CloseStart .. left.End ] + source[ right.End .. ];
         SourceBuffer.ValidateXhtml( output );
         var caret = start + replacement.Length;

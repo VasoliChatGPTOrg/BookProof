@@ -53,7 +53,7 @@ internal static class UnwrapHeuristic
             start,
             end - start,
             source[ start .. end ],
-            joiner + SourceParagraphKeys.IdentityAnchor( source, second.Element ),
+            joiner + ParagraphJoin.IdentityAnchor( source, second.Element ),
             HeuristicEvidence.Grade( evidence ),
             [ .. evidence ],
             Excerpt( first, second ) );

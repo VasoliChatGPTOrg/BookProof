@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
 
-internal sealed class DocumentSurfacesSuite : BookFixtureSuite
+internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
 {
     private const BookSide Side = BookSide.Revision;
     private static readonly DocumentLocation First = new( Side, "first.xhtml" );
@@ -14,6 +14,8 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await DesignBreaks();
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

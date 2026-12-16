@@ -130,7 +130,7 @@ public static class SourceStructure
         return parent is not null && parent.Namespace == XmlNamespaces.Xhtml && HtmlGrammar.PhrasingParents.Contains( parent.Local );
     }
 
-    internal static void CheckRange( string source, int anchor, int active, CancellationToken ct = default )
+    public static void CheckRange( string source, int anchor, int active, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
         SourceBuffer.ValidateXhtml( source );

@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Edits legal XHTML text units without serializing untouched source.</summary>
 public static partial class SourceParagraphKeys
@@ -53,7 +53,7 @@ public static partial class SourceParagraphKeys
         }
     }
 
-    private static bool IsIdentityElement( SourceElement element ) => element.Attributes.Any( IsIdentity );
+    private static bool IsIdentityElement( SourceElement element ) => element.Attributes.Any( ParagraphJoin.IsIdentity );
 
     private static InvalidDataException Refused() => new( ErrorText.DesignParagraphBreakUnavailable );
 

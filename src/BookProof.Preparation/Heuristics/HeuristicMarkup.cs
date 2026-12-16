@@ -20,7 +20,7 @@ internal static class HeuristicMarkup
         if ( !document.OnlySpaceBetween( first.Element.End, second.Element.Start ) || context.Targets( document.Path, second.Element.Id ) )
             return null;
 
-        return document.Parent( first.Index ) is { } parent && SourceParagraphKeys.CompatibleMerge( document.Elements, parent, first.Element, second.Element ) ? second : null;
+        return document.Parent( first.Index ) is { } parent && ParagraphJoin.CompatibleMerge( document.Elements, parent, first.Element, second.Element ) ? second : null;
 
         static bool Joinable( HeuristicTextBlock block ) => block is { RunningText: true, IsLine: true, IsBlank: false, HasOpaqueMarkup: false };
     }
