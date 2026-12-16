@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `ae438208`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `af4f0c35`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -87,8 +87,10 @@ The catalog comparison suite uses the same
 generator as the command-line tool in tools/BookProof.Catalogs.
 [Build 1610](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49737438956)
 tested `858c5779`. [Build 1645](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237)
-tested `ce2288be`. The checkpoint records the eleven corrections for 1610
-and the first ten for 1645. Check the latest main job for the changes to
+tested `ce2288be`. [Build 1666](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49750328260)
+tested `48a6becc`. The checkpoint lists the fixes for 1610, 1645 and 1666.
+[Build 1679](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631)
+started on `af4f0c35` before the Zotero cleanup in `d0956967`. Check the latest main job for the changes to
 Synchronization, Navigation, Shell, PrintSetup and the host adapters before
 assessing the [integration and release evidence](CI-ARTIFACTS.md).
 GitHub coalesces subsequent

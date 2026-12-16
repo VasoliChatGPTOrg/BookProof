@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [ae438208](https://github.com/VasoliChatGPTOrg/BookProof/commit/ae438208),
+Through [af4f0c35](https://github.com/VasoliChatGPTOrg/BookProof/commit/af4f0c35),
 all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At ae438208 |
+| Tracked sources | At the handoff | At af4f0c35 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.8% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,536 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.55% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,440 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 128,320, including App 14,091 and Core 16,456.
+The latest source count is 128,416, including App 13,785 and Core 16,456.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -97,12 +97,37 @@ tested `ce2288be`. It passed the graph check, reused 25 packages and passed
 [Preparation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747642),
 [Review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247786069)
 and [Workspaces.Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747726)
-on fresh builds. At 08:02 UTC, References and Print were running. The first
-ten corrections are EpubStructure `4af25919`, Navigation `24e3c6b4`,
+on fresh builds. The final count was 29 verified, 12 failed and eight blocked.
+Completed jobs spanned 1,590 seconds and used 128.58 runner minutes.
+Corrections include EpubStructure `4af25919`, Navigation `24e3c6b4`,
 RichContent `daa9a17b`, Ribbon `5f423e78`, SourceEditing `3b50d2a5`,
 PdfEvidence `8407dc57`, DocumentSurfaces `9883585b`, Findings `4b8bf318`,
-Shell `4363a359` and `7caafbc2`, and Automation `f0cea0f2`.
-Recheck the current source before granting credit for any affected module.
+Shell `4363a359` and `7caafbc2`, Automation `f0cea0f2`, References `e66cde24`
+and Print `1e0060a2`.
+
+[Build 1666](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49750328260)
+tested `48a6becc`. Of 49 packages, 32 passed, 13 failed and four were blocked.
+It reused 27 packages and built Ribbon, DocumentSurfaces, PdfEvidence,
+Findings and References. Completed module jobs spanned 1,276 seconds and used
+127.00 runner minutes. Seven of 21 owners had all their packages verified.
+Run `scripts/module_timings.py --owners` against the jobs for the exact SHA
+to distinguish this number from functional acceptance.
+
+Corrections for 1666 include SourceEditing and Automation `22778f42`,
+Synchronization `c20be8c0`, EpubStructure `7bc68803`, Navigation and RichContent
+`b50626eb`, Shell `05e043c4`, Reading and EditorSurfaces `85a2ae13`, Proofing
+and PrintSetup `233f353f`, Print `1e0060a2` and Zotero `d0956967`.
+[Build 1679](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631)
+covers `af4f0c35` before the Zotero cleanup. Recheck the current source before
+granting credit for any affected module.
+
+With `5db0d5ad` the Reading contract resolves the controls on all three
+pages with the reader's actual installed catalogs. DocumentNavigation
+uses one position resolver for the status bar and synchronized scrolling.
+Fourteen features create 73 dialog requests through IDialogPresenter.
+The platform presents and disposes the views. The host supplies storage,
+print settings labels and installed publication targets. See `d9edbd8d`,
+`38b048b8` and `af4f0c35`.
 
 Synchronization now joins book and scan motions and drops results from
 retired sessions. Navigation coordinates the Changes filter with Find.
