@@ -24,6 +24,17 @@ internal sealed partial class ShellSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #647 and #652. A custom menu can outlive a feature. Only installed commands appear, in placement order.
+        await Test( "Context menus retain unavailable definitions but omit absent commands", () =>
+        {
+            CommandDefinition[] definitions = [ new( "save", "Save", "File" ), new( "open", "Open", "File", MissingHandlerReason: "offline" ) ];
+            var catalog = definitions.ToDictionary( definition => definition.Id, StringComparer.Ordinal );
+            ContextCommandGroup files = new( null, null, "open", "print", "save" );
+            Check( files.Installed( catalog ).SequenceEqual( definitions.Reverse() ) );
+            Check( new ContextCommandGroup( "Print", null, "print" ).Installed( catalog ).Length == 0 );
+            return Task.CompletedTask;
+        } );
+
         // #646 and TD-82 (#635). A command can appear on multiple pages and in a menu. Re-evaluate
         // its predicate once and honor the controls installed at refresh time, including late placements.
         await Test( "One availability read updates every current placement and skips unplaced commands",
