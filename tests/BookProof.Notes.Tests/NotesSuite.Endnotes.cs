@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Notes.Tests;
 
 // #650 and #667. Preserve the original CoreSuite.EndnoteChecks cases and assertions with their owner.
