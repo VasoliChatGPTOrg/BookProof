@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 
 namespace Vipl.BookProof.Ribbon;
 
-public sealed class ApplicationMenuLayout
+public sealed class ApplicationMenuLayout : IApplicationMenu
 {
     public const string Settings = ApplicationMenuSection.Settings;
     private readonly ILookup<string, MenuPlacement> _placements;

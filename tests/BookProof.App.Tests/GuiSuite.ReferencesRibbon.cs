@@ -342,7 +342,7 @@ internal sealed partial class GuiSuite
         Check( save.GetVisualDescendants().OfType<TextBlock>().Count() == 2, "Save does not show its shortcut" );
 
         var recent = ( ( Grid ) commands.Parent! ).Children.OfType<StackPanel>().Single( column => column.Classes.Contains( "studio-application-recent" ) );
-        Check( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ UiText.RecentProjects, UiText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
+        Check( recent.Children.OfType<TextBlock>().Select( title => title.Text ).Intersect( [ ShellText.RecentProjects, ShellText.RecentFiles ] ).Count() == 2, "The recent column lacks its two lists" );
         Check( recent.TranslatePoint( default, studio )!.Value.X > commands.TranslatePoint( default, studio )!.Value.X, "Recent items are not beside the commands" );
 
         // A long path is trimmed inside its row; the row still names the whole path.

@@ -531,4 +531,16 @@
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="BookProofProject" xml:space="preserve">
+    <value>BookProof projekat</value>
+  </data>
+  <data name="NoRecentFiles" xml:space="preserve">
+    <value>Nema nedavnih stavki</value>
+  </data>
+  <data name="RecentFiles" xml:space="preserve">
+    <value>Nedavne datoteke</value>
+  </data>
+  <data name="RecentProjects" xml:space="preserve">
+    <value>Nedavni projekti</value>
+  </data>
 </root>

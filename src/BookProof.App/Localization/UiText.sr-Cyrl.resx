@@ -1618,15 +1618,6 @@
   <data name="ApplicationMenu" xml:space="preserve">
     <value>Мени апликације</value>
   </data>
-  <data name="RecentProjects" xml:space="preserve">
-    <value>Недавни пројекти</value>
-  </data>
-  <data name="RecentFiles" xml:space="preserve">
-    <value>Недавне датотеке</value>
-  </data>
-  <data name="NoRecentFiles" xml:space="preserve">
-    <value>Нема недавних ставки</value>
-  </data>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Прво сачувајте или отворите пројекат.</value>
   </data>
@@ -2598,9 +2589,6 @@
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Висина реда</value>
-  </data>
-  <data name="BookProofProject" xml:space="preserve">
-    <value>BookProof пројекат</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Садржај књиге</value>

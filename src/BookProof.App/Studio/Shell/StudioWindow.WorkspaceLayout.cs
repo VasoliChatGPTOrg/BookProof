@@ -264,7 +264,7 @@ public sealed partial class StudioWindow
         }
 
         var phoneChrome = width < StudioLayout.Number( "Title.SecondaryQuickAccessBelow", this );
-        foreach ( var action in _secondaryQuickAccess )
+        foreach ( var action in QuickAccess.Secondary )
         {
             action.IsVisible = !phoneChrome;
         }

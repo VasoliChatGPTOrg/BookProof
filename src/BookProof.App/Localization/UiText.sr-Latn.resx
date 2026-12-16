@@ -1617,15 +1617,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ApplicationMenu" xml:space="preserve">
     <value>Meni aplikacije</value>
   </data>
-  <data name="RecentProjects" xml:space="preserve">
-    <value>Nedavni projekti</value>
-  </data>
-  <data name="RecentFiles" xml:space="preserve">
-    <value>Nedavne datoteke</value>
-  </data>
-  <data name="NoRecentFiles" xml:space="preserve">
-    <value>Nema nedavnih stavki</value>
-  </data>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Prvo sačuvajte ili otvorite projekat.</value>
   </data>
@@ -2597,9 +2588,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Visina reda</value>
-  </data>
-  <data name="BookProofProject" xml:space="preserve">
-    <value>BookProof projekat</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Sadržaj knjige</value>

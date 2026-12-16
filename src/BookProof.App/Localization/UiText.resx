@@ -1617,15 +1617,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ApplicationMenu" xml:space="preserve">
     <value>Application menu</value>
   </data>
-  <data name="RecentProjects" xml:space="preserve">
-    <value>Recent projects</value>
-  </data>
-  <data name="RecentFiles" xml:space="preserve">
-    <value>Recent files</value>
-  </data>
-  <data name="NoRecentFiles" xml:space="preserve">
-    <value>No recent items</value>
-  </data>
   <data name="NoSavedProject" xml:space="preserve">
     <value>Save or open a project first.</value>
   </data>
@@ -2597,9 +2588,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Line height</value>
-  </data>
-  <data name="BookProofProject" xml:space="preserve">
-    <value>BookProof project</value>
   </data>
   <data name="ShowBookContents" xml:space="preserve">
     <value>Book contents</value>
