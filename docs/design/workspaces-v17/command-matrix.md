@@ -198,9 +198,9 @@ None.
 | `annotation-margin-both` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-margin-wider` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotation-margin-narrower` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `source-page-previous` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
-| `source-page-next` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.SourcePages.cs` | workspaces-v17 |
-| `source-page-go` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `source-page-previous` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingContractSuite.cs` | workspaces-v17 |
+| `source-page-next` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.SourcePages.cs`<br>`ReadingContractSuite.cs` | workspaces-v17 |
+| `source-page-go` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `contents-back` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `contents-forward` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `reading-clean` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingColumns.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |

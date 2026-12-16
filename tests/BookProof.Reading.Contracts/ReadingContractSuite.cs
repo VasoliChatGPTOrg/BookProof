@@ -29,6 +29,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         await Test( "Adding a bookmark in Reading preserves an absent workspace and newer project attachments", RoundTripAsync );
         // #660 and #684. Note navigation is available even when the note and block editors are omitted.
         await Test( "Reading follows an endnote in another chapter without an editing package", FollowNoteAsync );
+        // #435, #655 and #671. A trimmed reader needs only the command router and the book to follow repeated page labels.
+        await Test( "Reading follows printed pages across chapters without an editor", FollowPageAsync );
         // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
         await Test( "The reader output omits authoring, review, print and PDF implementations", CheckOutput );
         // #672 and #521. Loading the actual satellite assemblies must work after trimming, with no Full application catalog.
@@ -237,6 +239,45 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var buffer = session.Open( BookSide.Original, note.NotePath! );
         Check( buffer is { ReadOnly: true, Modified: false } && buffer.Draft.Contains( note.Text, StringComparison.Ordinal ) );
         Check( !session.HasDrafts && !session.CanUndo );
+    }
+
+    private static async Task FollowPageAsync()
+    {
+        const string chapter = "chapter.xhtml";
+        const string second = "second.xhtml";
+        var book = await ChapterBook(
+            ( chapter, "<p>Opening <span id='first' role='doc-pagebreak' aria-label='1'></span>word</p>" ),
+            ( second, "<p>Again <span id='second' role='doc-pagebreak' aria-label='1'></span>end</p>" ) );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Original, book );
+        session.Open( BookSide.Original, chapter );
+        var version = session.ChangeVersion;
+        var text = new EditionText( () => ReadingStudioModules.Modules );
+        var definitions = SourcePageCommands.Definitions.Select( entry =>
+            new CommandDefinition( entry.Id, text.Lookup( entry.TitleKey ), ReadingText.RibbonReading, Icon: entry.Icon ) ).ToArray();
+        var router = new CommandRouter( () => null, () => definitions );
+        string? status = null;
+        List<DocumentLocation> opened = [];
+        var pages = new SourcePageCommands( () => session, () => 0, _ => Task.FromResult<int?>( 0 ), OpenAsync, message => status = message );
+        router.RegisterContentGroup( () => pages.Register( router, () => null ) );
+        router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+
+        // #435. A shared viewport offset and identical labels must not lose the exact marker or wrap at the end.
+        Check( await router.ExecuteAsync( "source-page-go" ) is null && opened is [ { Path: chapter, ElementId: "first" } ] );
+        Check( await router.ExecuteAsync( "source-page-next" ) is null && opened is [ _, { Path: second, ElementId: "second" } ] );
+        Check( await router.ExecuteAsync( "source-page-next" ) is null && status == ReadingText.NoNextSourcePage && opened.Count == 2 );
+        Check( await router.ExecuteAsync( "source-page-previous" ) is null && opened is [ _, _, { Path: chapter, ElementId: "first" } ] );
+        Check( session.ChangeVersion == version && !session.HasDrafts && session.Buffers.All( buffer => buffer.ReadOnly ) );
+        return;
+
+        Task OpenAsync( DocumentLocation location, Func<bool> current )
+        {
+            Check( current() );
+            session.Open( location.Side, location.Path );
+            session.Workspace.ActivePath = location.Path;
+            opened.Add( location );
+            return Task.CompletedTask;
+        }
     }
 
     private static Task CheckTranslations()
