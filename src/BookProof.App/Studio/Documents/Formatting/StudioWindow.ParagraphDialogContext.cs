@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
 
         public DocumentSelection? Range { get; } = window.State.ViewFor( selection.Side, selection.Path ).Selection;
 
-        public DesignDocument Model => window.SourceLocationModel( source.Buffer );
+        public DesignDocument Model => window.Linked.SourceLocationModel( source.Buffer );
 
         public bool IsCurrent =>
             window.Selections.OwnsSource( source ) && source.DraftUnchanged && window.Session.ChangeVersion == _version && window.StyleSelection == selection &&

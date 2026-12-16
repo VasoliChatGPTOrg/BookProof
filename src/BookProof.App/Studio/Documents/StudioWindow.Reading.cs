@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
             UpdateLayout();
             if ( !_rendering.Suppressed && !_restoringLocations.Suppressed && ReadCodeViewport( side ) is { } revealed )
             {
-                StoreRendererReading( revealed, EditorView.Code, ReadingInput( side ) == EditorView.Code );
+                StoreRendererReading( revealed, EditorView.Code, Linked.ReadingInput( side ) == EditorView.Code );
             }
         }
 
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
 
     private void QueueViewportReading( BookSide side, EditorView renderer )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || PdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || ReadingInput( side ) != renderer )
+        if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || PdfFocused || _bookRevealReads.Contains( side ) || _caretViewportReads.Contains( side ) || State.ActiveSide != side || Linked.ReadingInput( side ) != renderer )
             return;
         var key = ( side, renderer );
         if ( _pendingViewportReads.ContainsKey( key ) )
@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
             if ( !_pendingViewportReads.TryGetValue( key, out var pending ) || pending != sequence )
                 return;
             _pendingViewportReads.Remove( key );
-            if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _bookRevealReads.Contains( side ) || ReadingInput( side ) != renderer )
+            if ( _closed || _rendering.Suppressed || _restoringLocations.Suppressed || _bookRevealReads.Contains( side ) || Linked.ReadingInput( side ) != renderer )
                 return;
             if ( renderer == EditorView.Code )
             {
@@ -227,13 +227,13 @@ public sealed partial class StudioWindow
 
         var hit = editor.TextArea.TextView.GetPosition( new Point( x, offset + height * ReadingProbeFraction ) );
         var raw = hit is { } position && position.Line == line ? editor.Document.GetOffset( position.Line, position.Column ) : sourceLine.Offset;
-        var sourceLocation = SourceLocation( buffer, raw );
+        var sourceLocation = Linked.SourceLocation( buffer, raw );
         if ( sourceLocation.BlockIndex is not null || buffer.Error is not null || Session.BookFor( side )?.FindDocument( buffer.Path ) is null )
             return new ReadingPosition( sourceLocation, offset % height / height );
-        var opening = SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
+        var opening = Linked.SourceLocationModel( buffer ).Blocks.Select( DesignDocument.SourceStart ).FirstOrDefault( p => p >= raw && p <= sourceLine.EndOffset );
         if ( opening is { } start )
         {
-            sourceLocation = SourceLocation( buffer, start );
+            sourceLocation = Linked.SourceLocation( buffer, start );
         }
         return new ReadingPosition( sourceLocation, offset % height / height );
     }
@@ -257,12 +257,12 @@ public sealed partial class StudioWindow
     private void PublishReading( ReadingPosition reading, EditorView renderer )
     {
         var side = reading.Location.Side;
-        var active = ReadingInput( side ) == renderer;
+        var active = Linked.ReadingInput( side ) == renderer;
         var moved = !SameViewportReading( LastRendererReading( side, renderer ), reading );
         StoreRendererReading( reading, renderer, active );
         if ( !active || !moved )
             return;
-        FollowSplitViewport( reading, renderer );
+        Linked.FollowSplitViewport( reading, renderer );
         NavigationChanged( side, true );
         QueuePositionStatus();
     }
@@ -301,15 +301,15 @@ public sealed partial class StudioWindow
             var path = ReadingResource( State.ReadingResources );
             var view = State.ViewFor( side, path );
             var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
-            var independent = HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
-            RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
+            var independent = Linked.HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
+            Linked.RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
             var design = RendererReading( EditorView.Design );
             if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
             {
                 design = State.ViewFor( side, design.Location.Path ).DesignReading;
             }
 
-            RestoreDesignViewport( side, design );
+            Linked.RestoreDesignViewport( side, design );
             continue;
 
             string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>

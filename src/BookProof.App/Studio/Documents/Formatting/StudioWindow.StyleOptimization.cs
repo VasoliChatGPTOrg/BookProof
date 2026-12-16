@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
             if ( editor is not null && buffer is not null && Views.IsCurrent( buffer, editor ) )
             {
                 new SourceSelection( result.File.MapOffset( selection.Anchor ), result.File.MapOffset( selection.Active ) ).Restore( editor );
-                RestoreCodeViewport( BookSide.Revision, State.ViewFor( BookSide.Revision, buffer.Path ).CodeReading );
+                Linked.RestoreCodeViewport( BookSide.Revision, State.ViewFor( BookSide.Revision, buffer.Path ).CodeReading );
             }
             RefreshOptimizationSelection( result.File.Path );
             UpdateDocumentStatus();

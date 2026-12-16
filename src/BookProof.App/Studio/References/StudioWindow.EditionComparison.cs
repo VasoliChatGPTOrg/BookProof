@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
     private void RevealComparedSpan( SourceBuffer buffer, int offset, int end )
     {
         var side = buffer.Side;
-        var block = SourceLocationModel( buffer ).BlockAtAnchor( null, offset );
+        var block = Linked.SourceLocationModel( buffer ).BlockAtAnchor( null, offset );
         DocumentLocation start = new( side, buffer.Path )
         {
             SourceOffset = offset,

@@ -118,7 +118,7 @@ public sealed partial class StudioWindow
 
             if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
             {
-                CaptureCodeSelection( buffer, code, State.ViewFor( buffer.Side, buffer.Path ) );
+                Linked.CaptureCodeSelection( buffer, code, State.ViewFor( buffer.Side, buffer.Path ) );
             }
 
             if ( State.Editor == EditorView.Design || designFocused )

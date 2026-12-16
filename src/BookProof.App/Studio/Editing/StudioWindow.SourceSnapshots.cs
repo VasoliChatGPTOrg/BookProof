@@ -20,6 +20,6 @@ public sealed partial class StudioWindow
 
         public NativeCodeEditor EditorFor( SourceBuffer buffer ) => window.Views[ buffer.Side ].Editors[ buffer.Path ];
         public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => window.Views.IsCurrent( buffer, editor );
-        public int Offset( SourceBuffer buffer, DocumentLocation location ) => window.ResolveSourceOffset( buffer, location, 0 );
+        public int Offset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
     }
 }

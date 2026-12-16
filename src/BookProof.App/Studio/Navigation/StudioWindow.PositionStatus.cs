@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
 
         _positionAfterFileWrite = false;
         CancelPositionStatus();
-        if ( !PdfFocused && State.ActivePath is { } active && ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
+        if ( !PdfFocused && State.ActivePath is { } active && Linked.ReadingInput( State.ActiveSide ) == EditorView.Code && Session.Buffers.Any( b => b.Side == State.ActiveSide && b.Path == active && b.Error is not null ) )
         {
             SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
             PositionStatusTask = Task.CompletedTask;
@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
                 return;
             }
             var buffer = pdfFocused ? null : Session.FindBuffer( side, path );
-            if ( buffer?.Error is not null && ReadingInput( side ) == EditorView.Code )
+            if ( buffer?.Error is not null && Linked.ReadingInput( side ) == EditorView.Code )
             {
                 SetPositionText( UiText.EPUBPositionUnavailableInvalidCode, UiText.TheSourceDraftIsInvalidPrintedPagePositionsAre );
                 return;

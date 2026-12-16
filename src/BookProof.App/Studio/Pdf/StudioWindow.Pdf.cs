@@ -445,7 +445,7 @@ public sealed partial class StudioWindow
             if ( location is not null )
             {
                 var buffer = Session.Open( BookSide.Original, path );
-                var offset = ResolveSourceOffset( buffer, location, 0 );
+                var offset = Linked.ResolveSourceOffset( buffer, location, 0 );
                 var sourcePage = Book.GetSourceOutline( buffer.ValidPreview ).LastOrDefault( p => p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
                 if ( sourcePage is null )
                     return null;

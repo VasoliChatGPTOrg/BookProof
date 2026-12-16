@@ -1,10 +1,10 @@
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.DocumentSurfaces;
 
-public sealed partial class StudioWindow
+public sealed partial class LinkedEditors
 {
-    private DocumentLocation SourceLocation( SourceBuffer buffer, int offset )
+    public DocumentLocation SourceLocation( SourceBuffer buffer, int offset )
     {
         if ( buffer.Error is not null || Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null )
         {
@@ -17,11 +17,11 @@ public sealed partial class StudioWindow
         return SourceLocationModel( buffer ).LocationAtSource( buffer.Side, buffer.Path, offset );
     }
 
-    private DesignDocument SourceLocationModel( SourceBuffer buffer ) => Views[ buffer.Side ].SourceModel( buffer, Session.BookFor( buffer.Side ) );
+    public DesignDocument SourceLocationModel( SourceBuffer buffer ) => host.Views[ buffer.Side ].SourceModel( buffer, Session.BookFor( buffer.Side ) );
 
-    private void CaptureCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
+    public void CaptureCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
-        var ( anchor, captured ) = SourceSelection.Capture( editor );
+        var ( anchor, captured ) = host.Capture( editor );
         var active = Math.Clamp( captured, 0, buffer.Draft.Length );
         var start = editor.SelectionStart;
         var end = start + editor.SelectionLength;
@@ -32,11 +32,10 @@ public sealed partial class StudioWindow
         if ( !editor.IsKeyboardFocusWithin )
             return;
         LinkCodeSelection( buffer );
-        SuppressCaretViewportReads( buffer.Side );
-        NavigationChanged( buffer.Side, false );
+        host.Moved( buffer.Side, true );
     }
 
-    private int ResolveSourceOffset( SourceBuffer buffer, DocumentLocation? location, int fallback )
+    public int ResolveSourceOffset( SourceBuffer buffer, DocumentLocation? location, int fallback )
     {
         if ( location is null )
             return Math.Clamp( fallback, 0, buffer.Draft.Length );
@@ -45,34 +44,36 @@ public sealed partial class StudioWindow
         return SourceLocationModel( buffer ).SourceOffsetAtLocation( location ) ?? Math.Clamp( location.SourceOffset ?? fallback, 0, buffer.Draft.Length );
     }
 
-    private void RestoreCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
+    public void RestoreCodeSelection( SourceBuffer buffer, NativeCodeEditor editor, DocumentViewState state )
     {
         var anchor = ResolveSourceOffset( buffer, state.Selection?.Anchor, state.SelectionStart );
         var active = ResolveSourceOffset( buffer, state.Selection?.Active, state.SelectionEnd );
-        new SourceSelection( anchor, active ).Restore( editor );
+        host.Restore( editor, anchor, active );
     }
 
-    private void CaptureDesignSelection( SourceBuffer buffer, int index, string? id, int anchor, int active, int textLength, int? anchorSource = null, int? activeSource = null )
+    public void CaptureDesignSelection( SourceBuffer buffer, int index, string? id, int anchor, int active, int textLength, int? anchorSource = null, int? activeSource = null )
     {
         var state = State.ViewFor( buffer.Side, buffer.Path );
         state.ActiveSubview = EditorView.Design;
-        state.Selection = new( new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( anchor, 0, textLength ) )
-        {
-            BlockIndex = index,
-            SourceOffset = anchorSource
-        },
-            new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( active, 0, textLength ) )
-            {
-                BlockIndex = index,
-                SourceOffset = activeSource
-            } );
+        state.Selection = DesignSelection( buffer, index, id, anchor, active, textLength, anchorSource, activeSource );
         state.Position = state.Selection.Active;
         LinkDesignSelection( buffer );
         if ( State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path )
         {
-            UpdateStyleInspector();
-            UpdateDocumentStatus();
+            host.RefreshSelection();
         }
-        NavigationChanged( buffer.Side, false );
+        host.Moved( buffer.Side, false );
+    }
+
+    /// <summary>Clamp each endpoint to the rendered paragraph while preserving direction and exact source anchors.</summary>
+    public static DocumentSelection DesignSelection( SourceBuffer buffer, int index, string? id, int anchor, int active, int textLength, int? anchorSource, int? activeSource )
+    {
+        return new( Endpoint( anchor, anchorSource ), Endpoint( active, activeSource ) );
+
+        DocumentLocation Endpoint( int offset, int? source ) => new( buffer.Side, buffer.Path, string.IsNullOrEmpty( id ) ? null : id, Math.Clamp( offset, 0, textLength ) )
+        {
+            BlockIndex = index,
+            SourceOffset = source
+        };
     }
 }

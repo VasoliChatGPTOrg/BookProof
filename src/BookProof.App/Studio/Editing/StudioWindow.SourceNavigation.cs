@@ -141,7 +141,7 @@ public sealed partial class StudioWindow
         editor.Select( range.Offset, range.Length );
         editor.CaretOffset = range.Offset;
         editor.TextArea.Focus();
-        RevealCodeCaret( buffer.Side, editor );
+        Linked.RevealCodeCaret( buffer.Side, editor );
     }
 
     private void AttachSourceNavigation( NativeCodeEditor editor, SourceBuffer buffer )

@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveBuffer is not { } buffer || Session.BookFor( buffer.Side ) is not { } book )
             return;
-        var model = SourceLocationModel( buffer );
+        var model = Linked.SourceLocationModel( buffer );
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null )
             .Select( reference => ( Reference: reference, Offset: model.CurrentSourceOffset( reference ) ) )

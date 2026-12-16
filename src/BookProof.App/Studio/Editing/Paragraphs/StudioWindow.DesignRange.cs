@@ -34,8 +34,8 @@ public sealed partial class StudioWindow
                 }
             }
         }
-        HighlightDesignSelection( buffer, expandCaretElement: false );
-        LinkDesignSelection( buffer, navigate: false );
+        Linked.HighlightDesignSelection( buffer, expandCaretElement: false );
+        Linked.LinkDesignSelection( buffer, navigate: false );
         UpdateDocumentStatus();
     }
 

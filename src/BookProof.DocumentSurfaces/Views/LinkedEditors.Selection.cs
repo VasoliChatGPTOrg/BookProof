@@ -2,30 +2,30 @@ using AngleSharp.Dom;
 using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.DocumentSurfaces;
 
-public sealed partial class StudioWindow
+public sealed partial class LinkedEditors
 {
-    private bool CanLinkSelection( SourceBuffer buffer ) => buffer.Error is null && Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) &&
-        Views[ buffer.Side ].HasCurrentDesign( buffer );
+    private bool CanLinkSelection( SourceBuffer buffer ) => buffer.Error is null && host.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path ) &&
+        host.Views[ buffer.Side ].HasCurrentDesign( buffer );
 
     private void LinkCodeSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || !CanLinkSelection( buffer ) )
+        if ( host.Rendering || host.Restoring.Suppressed || !CanLinkSelection( buffer ) )
             return;
         HighlightDesignSelection( buffer, navigate );
     }
 
-    private void HighlightDesignSelection( SourceBuffer buffer, bool navigate = false, bool expandCaretElement = true )
+    public void HighlightDesignSelection( SourceBuffer buffer, bool navigate = false, bool expandCaretElement = true )
     {
-        if ( buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
+        if ( buffer.Error is not null || !host.Views[ buffer.Side ].HasCurrentDesign( buffer ) )
             return;
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         if ( selection is null )
             return;
-        using ( _restoringLocations.Enter() )
+        using ( host.Restoring.Enter() )
         {
-            var pane = Views[ buffer.Side ];
+            var pane = host.Views[ buffer.Side ];
             pane.DesignFlow?.SelectElementBlock( null );
             if ( selection.Active.BlockIndex is not { } active || !pane.TryGetDesignBlock( ( buffer.Path, active ), out var target ) )
                 return;
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
             var backward = selection.Direction == SelectionDirection.Backward;
             var start = backward ? selection.Active : selection.Anchor;
             var end = backward ? selection.Anchor : selection.Active;
-            foreach ( var ( key, control ) in Views[ buffer.Side ].DesignBlocks.Where( p => p.Key.Path == buffer.Path ) )
+            foreach ( var ( key, control ) in host.Views[ buffer.Side ].DesignBlocks.Where( p => p.Key.Path == buffer.Path ) )
             {
                 var display = EditableDesignParagraph.DisplayOf( control );
                 if ( display is null )
@@ -67,13 +67,13 @@ public sealed partial class StudioWindow
                 target.BringIntoView();
             }
 
-            UpdateLayout();
+            host.Layout();
         }
     }
 
-    private void LinkDesignSelection( SourceBuffer buffer, bool navigate = true )
+    public void LinkDesignSelection( SourceBuffer buffer, bool navigate = true )
     {
-        if ( _rendering.Suppressed || _restoringLocations.Suppressed || !CanLinkSelection( buffer ) )
+        if ( host.Rendering || host.Restoring.Suppressed || !CanLinkSelection( buffer ) )
             return;
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var selection = view.Selection;
@@ -81,14 +81,14 @@ public sealed partial class StudioWindow
             return;
         if ( selection.Active.BlockIndex is null && selection.Active.ElementId is null )
             return;
-        var code = Views[ buffer.Side ].Editors[ buffer.Path ];
+        var code = host.Views[ buffer.Side ].Editors[ buffer.Path ];
         var model = SourceLocationModel( buffer );
         var backward = selection.Direction == SelectionDirection.Backward;
         var anchor = model.SourceOffsetAtLocation( selection.Anchor, backward );
         var active = model.SourceOffsetAtLocation( selection.Active, !backward && selection.Direction != SelectionDirection.None );
         if ( anchor is null || active is null )
             return;
-        using ( _restoringLocations.Enter() )
+        using ( host.Restoring.Enter() )
         {
             view.Selection = new( selection.Anchor with
             {
@@ -100,27 +100,27 @@ public sealed partial class StudioWindow
             view.Position = view.Selection.Active;
             view.SelectionStart = Math.Min( anchor.Value, active.Value );
             view.SelectionEnd = Math.Max( anchor.Value, active.Value );
-            new SourceSelection( anchor.Value, active.Value ).Restore( code );
+            host.Restore( code, anchor.Value, active.Value );
             if ( navigate )
             {
                 RevealCodeCaret( buffer.Side, code );
             }
-            if ( selection.Active.BlockIndex is { } block && Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, block ), out var target ) )
+            if ( selection.Active.BlockIndex is { } block && host.Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, block ), out var target ) )
             {
-                Views[ buffer.Side ].DesignFlow?.SelectElementBlock( target );
+                host.Views[ buffer.Side ].DesignFlow?.SelectElementBlock( target );
             }
 
-            UpdateLayout();
+            host.Layout();
         }
     }
 
-    private void RevealCodeCaret( BookSide side, TextEditor code )
+    public void RevealCodeCaret( BookSide side, TextEditor code )
     {
-        SourceFeatures.GetValueOrDefault( code )?.Reveal( code.SelectionStart, code.SelectionLength );
+        host.Reveal( code );
         code.ScrollTo( code.TextArea.Caret.Line, code.TextArea.Caret.Column );
-        if ( Views[ side ].CodeScroll is not { Content: Control content } outer )
+        if ( host.Views[ side ].CodeScroll is not { Content: Control content } outer )
             return;
-        UpdateLayout();
+        host.Layout();
         var textView = code.TextArea.TextView;
         var point = textView.GetVisualPosition( code.TextArea.Caret.Position, VisualYPosition.LineMiddle ) - textView.ScrollOffset;
         if ( textView.TranslatePoint( point, content ) is { } caret )
@@ -129,7 +129,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RestoreLinkedSelection( SourceBuffer buffer, bool navigate = false )
+    public void RestoreLinkedSelection( SourceBuffer buffer, bool navigate = false )
     {
         if ( State.ActiveResources.GetValueOrDefault( buffer.Side ) != buffer.Path )
             return;

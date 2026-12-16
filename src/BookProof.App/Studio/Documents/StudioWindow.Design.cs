@@ -369,7 +369,7 @@ public sealed partial class StudioWindow
                 return;
             var anchor = DesignTextSelection.TextOffset( display, display.SelectionStart );
             var caret = DesignTextSelection.TextOffset( display, display.SelectionEnd );
-            CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
+            Linked.CaptureDesignSelection( buffer, blockIndex, element.Id, anchor, caret, element.TextContent.Length );
         };
         display.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateDesignParagraph( buffer, blockIndex ), RoutingStrategies.Tunnel, true );
         AttachDraftHistory( display, buffer, EditorView.Design );
@@ -440,7 +440,7 @@ public sealed partial class StudioWindow
             var anchor = start == end ? edit.CaretIndex : edit.CaretIndex <= start ? end : start;
             var first = document.Model.EditingPosition( element, anchor );
             var last = document.Model.EditingPosition( element, edit.CaretIndex );
-            CaptureDesignSelection( buffer, blockIndex, element.Id, first.TextOffset, last.TextOffset, element.TextContent.Length, first.SourceOffset, last.SourceOffset );
+            Linked.CaptureDesignSelection( buffer, blockIndex, element.Id, first.TextOffset, last.TextOffset, element.TextContent.Length, first.SourceOffset, last.SourceOffset );
         }
     }
 

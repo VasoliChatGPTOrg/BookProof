@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private async Task CopyDesignRangeAsync( SourceBuffer buffer, DocumentSelection range, bool cut )
     {
         var clipboard = Clipboard ?? throw new InvalidOperationException( UiText.ClipboardUnavailable );
-        var model = SourceLocationModel( buffer );
+        var model = Linked.SourceLocationModel( buffer );
         var reverse = range.Direction == SelectionDirection.Backward;
         var first = reverse ? range.Active : range.Anchor;
         var last = reverse ? range.Anchor : range.Active;

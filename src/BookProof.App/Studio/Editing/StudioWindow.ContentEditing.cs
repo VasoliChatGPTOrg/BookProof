@@ -220,7 +220,7 @@ public sealed partial class StudioWindow
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
     {
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        view.Selection = new( SourceLocation( buffer, result.Anchor ), SourceLocation( buffer, result.Active ) );
+        view.Selection = new( Linked.SourceLocation( buffer, result.Anchor ), Linked.SourceLocation( buffer, result.Active ) );
         view.Position = view.Selection.Active;
         view.SelectionStart = Math.Min( result.Anchor, result.Active );
         view.SelectionEnd = Math.Max( result.Anchor, result.Active );

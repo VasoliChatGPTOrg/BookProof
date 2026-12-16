@@ -218,7 +218,7 @@ public sealed partial class StudioWindow
         var position = view.Selection?.Active ?? view.Position;
         if ( position is null )
             return null;
-        var model = SourceLocationModel( buffer );
+        var model = Linked.SourceLocationModel( buffer );
         var offset = position.SourceOffset ?? model.SourceOffsetAtLocation( position );
         return offset is { } value ? model.ElementAtSourceOffset( value ) :
             position.BlockIndex is { } index and >= 0 && index < model.Blocks.Count ? model.Blocks[ index ] : null;

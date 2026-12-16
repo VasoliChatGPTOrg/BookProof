@@ -221,10 +221,10 @@ public sealed partial class StudioWindow
         var end = finding.Range.Offset + finding.Range.Length;
         if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !Selections.UsesCode &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
-            SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
+            Linked.SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && Linked.SourceLocation( buffer, end ).BlockIndex == block )
         {
             SetContentSelection( buffer, new( buffer.Draft, finding.Range.Offset, end ) );
-            HighlightDesignSelection( buffer, true, expandCaretElement: false );
+            Linked.HighlightDesignSelection( buffer, true, expandCaretElement: false );
         }
         else
         {
@@ -238,7 +238,7 @@ public sealed partial class StudioWindow
             editor.TextArea.Focus();
             new SourceSelection( finding.Range.Offset, end ).Restore( editor );
             SetContentSelection( source, new( source.Draft, finding.Range.Offset, end ) );
-            RevealCodeCaret( BookSide.Revision, editor );
+            Linked.RevealCodeCaret( BookSide.Revision, editor );
         }
         _activeProofingIssue = finding;
         UpdateContentCommands();

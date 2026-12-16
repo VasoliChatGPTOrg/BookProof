@@ -215,7 +215,7 @@ public sealed partial class StudioWindow
         }
         foreach ( var buffer in Session.Buffers )
         {
-            RestoreLinkedSelection( buffer );
+            Linked.RestoreLinkedSelection( buffer );
         }
     }
 
@@ -376,7 +376,7 @@ public sealed partial class StudioWindow
         AttachSourceNavigation( source, buffer );
         source.Tag = new DocumentLocation( buffer.Side, buffer.Path );
         DescribeCodeEditor( source, buffer );
-        RestoreCodeSelection( buffer, source, state );
+        Linked.RestoreCodeSelection( buffer, source, state );
         Views[ buffer.Side ].Editors[ buffer.Path ] = source;
         AttachCodeActivation( source, buffer );
         AttachCodeDraftSync( source, buffer, state );
@@ -467,7 +467,7 @@ public sealed partial class StudioWindow
                 new SourceSelection( Math.Min( anchor, source.Text.Length ), Math.Min( caret, source.Text.Length ) ).Restore( source );
                 if ( transformation is not null )
                 {
-                    RestoreCodeViewport( buffer.Side, transformation.MapReading( state.CodeReading ) );
+                    Linked.RestoreCodeViewport( buffer.Side, transformation.MapReading( state.CodeReading ) );
                 }
             }
             finally
@@ -478,7 +478,7 @@ public sealed partial class StudioWindow
 
         void PublishSourceSelection()
         {
-            CaptureCodeSelection( buffer, source, state );
+            Linked.CaptureCodeSelection( buffer, source, state );
             if ( source.IsKeyboardFocusWithin )
             {
                 SelectCodeParagraph( buffer, source.CaretOffset );
@@ -608,7 +608,7 @@ public sealed partial class StudioWindow
             UpdateLayout();
             foreach ( var buffer in buffers )
             {
-                RestoreLinkedSelection( buffer, true );
+                Linked.RestoreLinkedSelection( buffer, true );
             }
         }
         catch ( OperationCanceledException )

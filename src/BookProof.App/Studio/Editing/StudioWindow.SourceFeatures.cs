@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
             editor.Select( offset, 0 );
             editor.CaretOffset = offset;
             editor.TextArea.Focus();
-            RevealCodeCaret( buffer.Side, editor );
+            Linked.RevealCodeCaret( buffer.Side, editor );
             GlobalStatus.Text = UiText.Format( UiText.SourceLineOverviewNavigation, buffer.Side, buffer.Path, line );
         } );
         Views.Register( overview.Dispose );
@@ -177,7 +177,7 @@ public sealed partial class StudioWindow
             editor.Select( row.Diagnostic.Offset, row.Diagnostic.Length );
             editor.CaretOffset = row.Diagnostic.Offset + row.Diagnostic.Length;
             editor.TextArea.Focus();
-            RevealCodeCaret( row.Side, editor );
+            Linked.RevealCodeCaret( row.Side, editor );
             GlobalStatus.Text = UiText.Format( UiText.SourceError, row.Side, row.Path, row.Diagnostic.Line, row.Diagnostic.Column );
         }
         catch ( Exception ex )

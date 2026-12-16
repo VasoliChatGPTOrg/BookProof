@@ -68,7 +68,7 @@ public sealed partial class StudioWindow
             return;
         var selection = StyleSelection!;
         var buffer = Session.Open( selection.Side, selection.Path );
-        var indices = SourceLocationModel( buffer ).SelectedBlockIndices( State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
+        var indices = Linked.SourceLocationModel( buffer ).SelectedBlockIndices( State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
         try
         {
             await change( selection, indices );

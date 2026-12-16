@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         ActivateBookSource( location.Side, location.Path );
         if ( location.SourceOffset is { } offset )
         {
-            var target = SourceLocation( buffer, offset );
+            var target = Linked.SourceLocation( buffer, offset );
             view.Position = target;
             view.Selection = new( target, target );
             view.SelectionStart = view.SelectionEnd = offset;
@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         var restoring = _restoringLocations.Enter();
         SuppressBookRevealReads( location.Side );
         var found = false;
-        var reading = SourceLocation( buffer, ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
+        var reading = Linked.SourceLocation( buffer, Linked.ResolveSourceOffset( buffer, location, location.SourceOffset ?? 0 ) );
         try
         {
             UpdateLayout();
@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
 
                 editor.TextArea.Focus();
                 found = true;
-                RevealCodeCaret( location.Side, editor );
+                Linked.RevealCodeCaret( location.Side, editor );
             }
             if ( State.Editor is EditorView.Design or EditorView.Split )
             {

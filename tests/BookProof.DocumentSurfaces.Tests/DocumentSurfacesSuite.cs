@@ -17,6 +17,18 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #654 and #656. The active caret and anchor must not swap when Design reports a backward range.
+        await Test( "A backward Design range retains both source offsets when the paragraph shrinks",
+            () =>
+        {
+            SourceBuffer buffer = new( Side, First.Path, "<p>text</p>", false );
+            var selected = LinkedEditors.DesignSelection( buffer, 2, "", 7, - 1, 4, 7, 3 );
+            Check( selected.Direction == SelectionDirection.Backward );
+            Check( selected.Anchor is { TextOffset: 4, SourceOffset: 7, BlockIndex: 2, ElementId: null } );
+            Check( selected.Active is { TextOffset: 0, SourceOffset: 3, BlockIndex: 2, ElementId: null } );
+            return Task.CompletedTask;
+        } );
+
         // #656. Explicit navigation follows only a locked group containing its leader. Hidden scans stay untouched.
         await Test( "A selected change targets only the visible linked panes",
             () =>

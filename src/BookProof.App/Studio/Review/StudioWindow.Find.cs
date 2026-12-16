@@ -121,7 +121,7 @@ public sealed partial class StudioWindow
         var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
         editor.Select( hit.Offset, hit.Length );
         editor.TextArea.Focus();
-        RevealCodeCaret( hit.Document.Side, editor );
+        Linked.RevealCodeCaret( hit.Document.Side, editor );
     }
 
     private void SelectRenderedMatch( SourceBuffer buffer, DocumentSelection selection, DocumentViewState view )
@@ -133,14 +133,14 @@ public sealed partial class StudioWindow
         {
             if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
             {
-                RestoreCodeSelection( buffer, code, view );
-                RevealCodeCaret( side, code );
+                Linked.RestoreCodeSelection( buffer, code, view );
+                Linked.RevealCodeCaret( side, code );
                 if ( renderer == EditorView.Code )
                 {
                     code.TextArea.Focus();
                 }
             }
-            HighlightDesignSelection( buffer, true, expandCaretElement: false );
+            Linked.HighlightDesignSelection( buffer, true, expandCaretElement: false );
             if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && Views[ side ].TryGetDesignBlock( ( path, active ), out var target ) )
             {
                 var display = EditableDesignParagraph.DisplayOf( target );

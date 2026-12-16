@@ -82,7 +82,7 @@ public sealed partial class StudioWindow
             return [];
 
         var buffer = Session.FindBuffer( side, path );
-        var offset = buffer is null ? location.SourceOffset : ResolveSourceOffset( buffer, location, 0 );
+        var offset = buffer is null ? location.SourceOffset : Linked.ResolveSourceOffset( buffer, location, 0 );
         return offset is { } start ? await _referenceStatus.LabelsAsync( Session, path, start, ct ) : [];
     }
 }

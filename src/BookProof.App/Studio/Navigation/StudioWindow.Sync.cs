@@ -499,7 +499,7 @@ public sealed partial class StudioWindow
         StoreReading( new( location, fraction ) );
         if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
         {
-            var offset = ResolveSourceOffset( buffer, location, 0 );
+            var offset = Linked.ResolveSourceOffset( buffer, location, 0 );
             if ( selection )
             {
                 code.Select( offset, 0 );

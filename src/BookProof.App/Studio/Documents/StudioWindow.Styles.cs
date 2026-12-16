@@ -181,7 +181,7 @@ public sealed partial class StudioWindow
             UpdateStyleInspector();
             return;
         }
-        var model = SourceLocationModel( buffer );
+        var model = Linked.SourceLocationModel( buffer );
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         var indices = model.SelectedBlockIndices( selection );
         var index = model.BlockAtSourceOffset( offset );
@@ -223,7 +223,7 @@ public sealed partial class StudioWindow
                 ClearParagraphInspector();
                 return;
             }
-            var model = SourceLocationModel( buffer );
+            var model = Linked.SourceLocationModel( buffer );
             if ( selection.Index >= model.Blocks.Count )
                 return;
             var element = model.Blocks[ selection.Index ];
