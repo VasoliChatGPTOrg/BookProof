@@ -1,5 +1,4 @@
 using System.Text;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.EpubStructure.Tests;
 
