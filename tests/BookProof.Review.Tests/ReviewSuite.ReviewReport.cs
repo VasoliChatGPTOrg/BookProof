@@ -1,9 +1,12 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
+using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Review.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.ReviewReportChecks cases and assertions with their owner.
+internal sealed partial class ReviewSuite
 {
     private async Task ReviewReportChecks()
     {

@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Review.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.SplitComparison cases and assertions with their owner.
+internal sealed partial class ReviewSuite
 {
     /// <summary>An EPUB whose spine holds the given chapters, each an XHTML body.</summary>
     private async Task SplitComparison()
@@ -17,7 +20,7 @@ internal sealed partial class CoreSuite
                 Check( comparison.Changes.Count == 1 && comparison.After.BlockAt( comparison.Changes[ 0 ].AfterStart )?.Document == "part-2.xhtml",
                     "A change in a split chapter was not found once, in its own file" );
 
-                var files = SourceComparison.Compare( whole, edited );
+                var files = BookSourceComparison.Compare( whole, edited );
                 CheckComparedFiles( files, [ ( "one.xhtml", "part-1.xhtml" ), ( null, "part-2.xhtml" ) ], "The source comparison did not list the split files by reading order: " );
             } );
     }

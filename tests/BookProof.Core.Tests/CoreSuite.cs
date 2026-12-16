@@ -48,9 +48,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await DraftPolicyChecks();
         await LargeBookChecks();
         await ChangeLocations();
-        await SourceComparisons();
         await DiffGranularityChecks();
-        await ReviewReportChecks();
         await PageListChecks();
         await CustomWorkspaceChecks();
         await BookmarkChecks();
@@ -59,7 +57,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ReviewActions();
         await ReviewBatches();
         await ReviewDecisions();
-        await SplitComparison();
         await DocumentSplitChecks();
         await TextDirectionChecks();
         await NavigationAndValidation();
@@ -87,11 +84,4 @@ internal sealed partial class CoreSuite : BookFixtureSuite
 
         return Complete();
     }
-
-    // Shared by the source comparison and split comparison tests: one owner for checking which files a source comparison
-    // lists as before/after pairs, with the listed paths appended to the test's own failure message. Same gate and owner
-    // request as above.
-    private static void CheckComparedFiles( IReadOnlyList<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
-        Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
-            message + string.Join( ", ", files.Select( file => file.Path ) ) );
 }

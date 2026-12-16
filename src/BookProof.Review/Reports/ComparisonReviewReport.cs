@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Review;
 
 /// <summary>How a difference stands in review; Restored differences left the comparison when their original text came back.</summary>
 public enum ChangeReviewStatus
@@ -107,6 +107,3 @@ public static class ComparisonReviewReports
     Converters = [ typeof( CamelCaseEnumConverter<ChangeReviewStatus> ), typeof( CamelCaseEnumConverter<TextScope> ), typeof( CamelCaseEnumConverter<DiffGranularity> ) ] ) ]
 [ JsonSerializable( typeof( ComparisonReviewReport ) ) ]
 internal sealed partial class ComparisonReviewReportJson : JsonSerializerContext;
-
-/// <summary>Writes an enum value by its camel-case member name; a generated JSON contract names its converters by type.</summary>
-public sealed class CamelCaseEnumConverter<TEnum>() : JsonStringEnumConverter<TEnum>( JsonNamingPolicy.CamelCase ) where TEnum : struct, Enum;

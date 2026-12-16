@@ -11,6 +11,12 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        await SplitComparison();
+
+        await SourceComparisons();
+
+        await ReviewReportChecks();
+
         await FootnoteComparison();
 
         await ChangeClassification();
