@@ -432,4 +432,28 @@
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>Нацрт извора није исправан. Позиције одштампаних страна се не погађају из његовог последњег исправног прегледа.</value>
   </data>
+  <data name="NoNextNote" xml:space="preserve">
+    <value>У књизи нема касније референце на напомену.</value>
+  </data>
+  <data name="NoPreviousNote" xml:space="preserve">
+    <value>У књизи нема раније референце на напомену.</value>
+  </data>
+  <data name="NotePlace" xml:space="preserve">
+    <value>Референца напомене {0} од {1}</value>
+  </data>
+  <data name="NoteTargetMissing" xml:space="preserve">
+    <value>њена напомена није у књизи</value>
+  </data>
+  <data name="RibbonNextNote" xml:space="preserve">
+    <value>Следећа напомена</value>
+  </data>
+  <data name="RibbonPreviousNote" xml:space="preserve">
+    <value>Претходна напомена</value>
+  </data>
+  <data name="RibbonShowNotes" xml:space="preserve">
+    <value>Прикажи напомене</value>
+  </data>
+  <data name="ShowBookContents" xml:space="preserve">
+    <value>Садржај књиге</value>
+  </data>
 </root>

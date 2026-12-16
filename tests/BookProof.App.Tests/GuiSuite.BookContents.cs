@@ -207,6 +207,7 @@ internal sealed partial class GuiSuite
         SelectableTextBlock Paragraph() => studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().ElementAt( 1 );
     } );
 
+    // #381 (d8117d0c) and #684. Count references across documents and report missing targets without changing drafts.
     private void NotesAcrossResources() => Test( "Next and previous note cross spine documents in reading order, report the place and a missing note, and keep a draft",
         () =>
     {
@@ -218,17 +219,17 @@ internal sealed partial class GuiSuite
         Move( "next-note", "book.xhtml", "r1", 1 );
         Move( "next-note", "book.xhtml", "r1b", 2 );
         Move( "next-note", "second.xhtml", "r2", 3 );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text == UiText.Format( NavigationText.NotePlace, 3, 4 ), "A note in another document was reported as missing: " + studio.GlobalStatus.Text );
         Move( "next-note", "second.xhtml", "r3", 4 );
-        Check( studio.GlobalStatus.Text!.EndsWith( UiText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
-        NavigateTo( studio, "next-note", "second.xhtml", "r3", UiText.NoNextNote, stays: true );
+        Check( studio.GlobalStatus.Text!.EndsWith( NavigationText.NoteTargetMissing, StringComparison.Ordinal ), "The missing note was not named: " + studio.GlobalStatus.Text );
+        NavigateTo( studio, "next-note", "second.xhtml", "r3", NavigationText.NoNextNote, stays: true );
         Move( "previous-note", "second.xhtml", "r2", 3 );
         Move( "previous-note", "book.xhtml", "r1b", 2 );
         Check( DraftAndBookKept( studio, draft, baseline ), "Note navigation changed a draft or the book" );
         studio.CloseTestSession();
         return;
 
-        void Move( string command, string path, string id, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.NotePlace, place, 4 ) );
+        void Move( string command, string path, string id, int place ) => NavigateTo( studio, command, path, id, UiText.Format( NavigationText.NotePlace, place, 4 ) );
     } );
 
     /// <summary>Opens two navigation books with a pending draft and without the named preference file left by an earlier test.</summary>

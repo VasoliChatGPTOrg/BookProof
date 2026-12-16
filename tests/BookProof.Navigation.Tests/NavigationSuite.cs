@@ -21,6 +21,28 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #381, #648 and #684. A note in the next chapter must not update the status of a replacement book.
+        await Test( "Navigating to another chapter abandons the note status if the book changes", async () =>
+        {
+            EditingSession reading = new();
+            reading.SetBook( Revision, await ChapterBook( ( Chapter, "<p>Start</p>" ),
+                ( "second.xhtml", "<p>Word<a id='r' role='doc-noteref' href='#note'>1</a></p><p id='note'>Text</p>" ) ) );
+            var replacement = await Load( "revision.epub" );
+            using DesignDocument model = new( reading.Open( Revision, Chapter ).Draft );
+            List<DocumentLocation> opened = [];
+            List<string> status = [];
+            NoteNavigator notes = new( () => reading, _ => model, ( location, current ) =>
+            {
+                Check( current() );
+                opened.Add( location );
+                reading.SetBook( Revision, replacement );
+                Check( !current() );
+                return Task.CompletedTask;
+            }, status.Add );
+            await notes.MoveAsync( true );
+            Check( opened is [ { Path: "second.xhtml", ElementId: "r" } ] && status.Count == 0 );
+        } );
+
         // #684. Find writes the Changes filter before rebuilding its rows. Ignore both an immediate
         // notification and a delayed echo, but the next session may start with that same filter.
         await Test( "Find and Changes exchange a query only once and only in the Changes scope",

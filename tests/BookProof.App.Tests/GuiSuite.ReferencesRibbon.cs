@@ -444,6 +444,7 @@ internal sealed partial class GuiSuite
             double[] Widths() => [ .. body.ColumnDefinitions.Select( column => column.Width.Value ) ];
         } );
 
+        // #381 and #684. Both directions must stop at the end of the note list and leave the active reference selected.
         Test( "Next and previous note move across the book's note references in reading order and report the ends",
             () =>
         {
@@ -461,7 +462,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "next-note" );
             Check( At() == "r2", "Next note did not reach the second reference: " + At() );
             Execute( studio, "next-note" );
-            Check( At() == "r2" && studio.GlobalStatus.Text == UiText.NoNextNote, "The end of the notes was not reported: " + studio.GlobalStatus.Text );
+            Check( At() == "r2" && studio.GlobalStatus.Text == NavigationText.NoNextNote, "The end of the notes was not reported: " + studio.GlobalStatus.Text );
             Execute( studio, "previous-note" );
             Check( At() == "r1", "Previous note did not return to the first reference: " + At() );
             Check( Preserved( studio.Session.Project.After!, baseline ) && code.Text.Contains( "First note", StringComparison.Ordinal ), "Note navigation changed the book" );

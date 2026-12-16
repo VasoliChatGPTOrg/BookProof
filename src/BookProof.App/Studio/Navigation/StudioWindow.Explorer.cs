@@ -2,9 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string ContentsBackCommand = "contents-back";
-    private const string ContentsForwardCommand = "contents-forward";
-
     private BookNavigationHost NavigationHost => field ??= new( this );
     private BookContentsPanel ContentsPanel => field ??= new( NavigationHost );
     private NotesPanel Notes => field ??= new( NavigationHost );
@@ -19,11 +16,11 @@ public sealed partial class StudioWindow
         public T Named<T>( string name, T control ) where T : Control => window.Named( name, control );
         public Task OpenAsync( object target ) => window.OpenExplorerLocationAsync( target );
         public void Report( Exception failure, string title ) => window.ShowOperationFailure( failure, title, UiText.CouldNotOpenResourceMessage );
-        public void HistoryChanged() => window.UpdateCommandAvailability( [ ContentsBackCommand, ContentsForwardCommand ] );
+        public void HistoryChanged() => window.UpdateCommandAvailability( [ BookNavigationCommands.Back, BookNavigationCommands.Forward ] );
     }
 
     private Grid BookNavigation( TreeView tree ) => ContentsPanel.Build( tree,
-        IconCommand( ContentsBackCommand, ReadingText.ContentsBack, "previous" ), IconCommand( ContentsForwardCommand, ReadingText.ContentsForward, "next" ) );
+        IconCommand( BookNavigationCommands.Back, ReadingText.ContentsBack, "previous" ), IconCommand( BookNavigationCommands.Forward, ReadingText.ContentsForward, "next" ) );
 
     private void RefreshBookOutline()
     {
@@ -44,26 +41,26 @@ public sealed partial class StudioWindow
         Notes.Refresh();
     }
 
-    private void RegisterContentsHistory()
+    private void RegisterBookNavigation()
     {
-        _commandRouter.Register( ContentsBackCommand, () => ContentsPanel.NavigateHistoryAsync( true ), () => ContentsPanel.HistoryUnavailable( true ) );
-        _commandRouter.Register( ContentsForwardCommand, () => ContentsPanel.NavigateHistoryAsync( false ), () => ContentsPanel.HistoryUnavailable( false ) );
+        NoteNavigator navigator = new( () => _closed ? null : Session, Linked.SourceLocationModel,
+            ( location, current ) => OpenExplorerLocationAsync( location, current ), message => GlobalStatus.Text = message );
+        BookNavigationCommands commands = new( ContentsPanel, navigator );
+        commands.Register( _commandRouter, ShowBookContentsAsync, ShowNotesAsync, () => PanelUnavailable( PanelToggles.NotesPane ), BookViewUnavailable );
         NavigationHost.HistoryChanged();
     }
 
-    private void RegisterBookContents() => _commandRouter.Register( "book-contents",
-        async () =>
+    private async Task ShowBookContentsAsync()
     {
         await FocusToolAsync( WorkspaceDockingState.BookPane );
         ContentsPanel.ShowBookView( false );
         UpdateLayout();
         ContentsPanel.FocusEntry();
-    } );
+    }
 
-    private void RegisterNotesPanel() => _commandRouter.Register( "show-notes",
-        async () =>
+    private async Task ShowNotesAsync()
     {
         await FocusToolAsync( PanelToggles.NotesPane );
         Notes.FocusSearch();
-    }, () => PanelUnavailable( PanelToggles.NotesPane ) );
+    }
 }

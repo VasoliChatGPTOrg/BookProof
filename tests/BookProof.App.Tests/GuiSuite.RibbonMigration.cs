@@ -263,7 +263,7 @@ internal sealed partial class GuiSuite
                 foreach ( var ( page, _ ) in pages )
                 {
                     services.AddRibbonGroup( page, "notes", 15,
-                        () => new( NavigationText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
+                        () => new( NavigationText.RibbonNotes, 1, new RibbonButton( "show-notes", NavigationText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
                 }
             } );
             Execute( studio, workspace );

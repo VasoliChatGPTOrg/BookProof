@@ -1,19 +1,25 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.Core.Markup;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.Navigation;
 
-public sealed partial class StudioWindow
+/// <summary>Navigate note references with the active renderer's position model, independently of editing.</summary>
+public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuffer, DesignDocument> source,
+    Func<DocumentLocation, Func<bool>, Task> open, Action<string> report )
 {
     /// <summary>
     /// Moves to the next or previous note reference of the active book, in reading order across its documents. It reads the
     /// current DOM only and changes neither a draft nor the history.
     /// </summary>
-    private async Task MoveToNoteAsync( bool forward )
+    public async Task MoveAsync( bool forward )
     {
-        if ( ActiveBuffer is not { } buffer || Session.BookFor( buffer.Side ) is not { } book )
+        if ( current() is not { } session )
             return;
-        var model = Linked.SourceLocationModel( buffer );
-        var view = State.ViewFor( buffer.Side, buffer.Path );
+        var state = session.Workspace;
+        if ( session.FindBuffer( state.ActiveSide, state.ActivePath ) is not { } buffer || session.BookFor( buffer.Side ) is not { } book )
+            return;
+        var model = source( buffer );
+        var view = state.ViewFor( buffer.Side, buffer.Path );
         var here = NoteReferences( model.Blocks is [ var first, .. ] ? first.Owner : null )
             .Select( reference => ( Reference: reference, Offset: model.CurrentSourceOffset( reference ) ) )
             .Where( entry => entry.Offset is not null )
@@ -29,7 +35,7 @@ public sealed partial class StudioWindow
             : here.LastOrDefault( entry => entry.Offset < caret ).Reference;
         if ( inDocument is not null )
         {
-            await GoToNoteAsync( book, buffer.Side, buffer.Path, inDocument );
+            await GoToNoteAsync( session, book, buffer.Side, buffer.Path, inDocument );
             return;
         }
 
@@ -41,10 +47,10 @@ public sealed partial class StudioWindow
             var references = NoteReferences( book.FindDocument( path )?.Dom ).ToArray();
             if ( ( forward ? references.FirstOrDefault() : references.LastOrDefault() ) is not { } reference )
                 continue;
-            await GoToNoteAsync( book, buffer.Side, path, reference );
+            await GoToNoteAsync( session, book, buffer.Side, path, reference );
             return;
         }
-        GlobalStatus.Text = forward ? UiText.NoNextNote : UiText.NoPreviousNote;
+        report( forward ? NavigationText.NoNextNote : NavigationText.NoPreviousNote );
     }
 
     /// <summary>
@@ -52,9 +58,8 @@ public sealed partial class StudioWindow
     /// the ends report that there is no further note. A reference whose note is not in the book is still reached and
     /// named as such.
     /// </summary>
-    private async Task GoToNoteAsync( Book book, BookSide side, string path, IElement reference )
+    private async Task GoToNoteAsync( EditingSession session, Book book, BookSide side, string path, IElement reference )
     {
-        await OpenExplorerLocationAsync( NoteLocation( side, path, reference ) );
         var before = 0;
         var total = 0;
         foreach ( var document in book.Documents )
@@ -68,8 +73,15 @@ public sealed partial class StudioWindow
             total += ids.Count;
         }
 
-        var place = UiText.Format( UiText.NotePlace, before + 1, total );
-        GlobalStatus.Text = NoteTargetExists( book, path, reference ) ? place : UiText.Format( ControlsText.TwoPartDetail, place, UiText.NoteTargetMissing );
+        var place = ControlsText.Format( NavigationText.NotePlace, before + 1, total );
+        var message = NoteTargetExists( book, path, reference ) ? place : ControlsText.Format( ControlsText.TwoPartDetail, place, NavigationText.NoteTargetMissing );
+        await open( NoteLocation( side, path, reference ), StillCurrent );
+        if ( StillCurrent() )
+        {
+            report( message );
+        }
+
+        bool StillCurrent() => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( side ), book );
     }
 
     /// <summary>Whether the reference's link leads to an element of a document in the book.</summary>
@@ -91,10 +103,4 @@ public sealed partial class StudioWindow
     {
         ElementId = reference.Id
     };
-
-    private void RegisterNoteNavigation()
-    {
-        _commandRouter.Register( "next-note", () => MoveToNoteAsync( true ), BookViewUnavailable );
-        _commandRouter.Register( "previous-note", () => MoveToNoteAsync( false ), BookViewUnavailable );
-    }
 }

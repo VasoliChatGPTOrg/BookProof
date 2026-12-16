@@ -155,12 +155,10 @@ public sealed partial class StudioWindow
         RegisterFileCommands();
         _sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );
         RegisterApplicationMenu();
-        RegisterBookContents();
-        RegisterContentsHistory();
+        RegisterBookNavigation();
         RegisterNamedLayouts();
         RegisterDocumentSplitCommands();
         RegisterFloatingDocumentCommands();
-        RegisterNotesPanel();
         RegisterRibbonCommands();
         RegisterSourceCommands();
         _commandRouter.RegisterContentGroup( RegisterEditingCommands );

@@ -1942,12 +1942,6 @@
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Отвори Поређење да користиш уједначену типографију у оба приказа Дизајн.</value>
   </data>
-  <data name="RibbonNextNote" xml:space="preserve">
-    <value>Следећа напомена</value>
-  </data>
-  <data name="RibbonShowNotes" xml:space="preserve">
-    <value>Прикажи напомене</value>
-  </data>
   <data name="RibbonCitations" xml:space="preserve">
     <value>Цитати</value>
   </data>
@@ -1993,15 +1987,6 @@
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Покрени поређење</value>
   </data>
-  <data name="RibbonPreviousNote" xml:space="preserve">
-    <value>Претходна напомена</value>
-  </data>
-  <data name="NoNextNote" xml:space="preserve">
-    <value>У књизи нема касније референце на напомену.</value>
-  </data>
-  <data name="NoPreviousNote" xml:space="preserve">
-    <value>У књизи нема раније референце на напомену.</value>
-  </data>
   <data name="NoCaptionedFigures" xml:space="preserve">
     <value>Књига нема ниједну слику са натписом, па нема шта да се наведе.</value>
   </data>
@@ -2038,17 +2023,8 @@
   <data name="LineHeight" xml:space="preserve">
     <value>Висина реда</value>
   </data>
-  <data name="ShowBookContents" xml:space="preserve">
-    <value>Садржај књиге</value>
-  </data>
   <data name="ComparisonNeedsAnOriginal" xml:space="preserve">
     <value>Изаберите оригиналну књигу или PDF са којим се ревизија пореди</value>
-  </data>
-  <data name="NotePlace" xml:space="preserve">
-    <value>Референца напомене {0} од {1}</value>
-  </data>
-  <data name="NoteTargetMissing" xml:space="preserve">
-    <value>њена напомена није у књизи</value>
   </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>

@@ -105,7 +105,6 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "open-link-target", () => FollowRibbonLinkAsync( false ), () => ContextUnavailable( StudioRibbonTab.Link ) );
         _commandRouter.Register( "footnote-go-reference", () => FollowRibbonLinkAsync( true ), () => ContextUnavailable( StudioRibbonTab.Footnote ) );
         _commandRouter.RegisterContentGroup( RegisterActiveDocumentActions );
-        RegisterNoteNavigation();
         _commandRouter.Register( "maximize-editor", ToggleEditorMaximized );
         _commandRouter.Register( "swap-text-panes",
             async () =>

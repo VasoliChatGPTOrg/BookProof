@@ -201,8 +201,8 @@ None.
 | `source-page-previous` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-next` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.SourcePages.cs` | workspaces-v17 |
 | `source-page-go` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `contents-back` | View | `StudioWindow.Explorer.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
-| `contents-forward` | View | `StudioWindow.Explorer.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
+| `contents-back` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
+| `contents-forward` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `reading-clean` | RibbonReading | `StudioWindow.CleanReading.cs` | `StudioWindow.CleanReading.cs`<br>`ReadingRibbon.cs` | `GuiSuite.ReadingColumns.cs` | workspaces-v17 |
 | `read-first` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-last` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
@@ -305,8 +305,8 @@ None.
 | `import-book-design` | Design | `StudioWindow.DesignGallery.cs` | `StudioWindow.DesignGallery.cs`<br>`EditRibbon.cs` | `GuiSuite.DesignRename.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `table-from-clipboard` | Insert | `StudioWindow.Paste.cs` | `EditRibbon.cs` | `GuiSuite.TableSpans.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-endnote` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.FootnoteRemoval.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `next-note` | RibbonReferences | `StudioWindow.NoteNavigation.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
-| `previous-note` | RibbonReferences | `StudioWindow.NoteNavigation.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
+| `next-note` | RibbonReferences | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
+| `previous-note` | RibbonReferences | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs` | ribbon-v8.2 |
 | `insert-cross-reference` | Insert | `LinkCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Objects.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `insert-index-entry` | Insert | `ApparatusCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.ReferencesRibbon.cs`<br>`GuiSuite.TableSpans.cs`<br>`RichContentSuite.Apparatus.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-colors` | Design | `StudioWindow.BookColors.cs` | `StudioWindow.BookColors.cs` | `GuiSuite.DesignRename.cs`<br>`GuiSuite.RibbonCaptures.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -366,8 +366,8 @@ None.
 | `stylesheet` | EPUB | `SourceCompletionCommands.cs` | `PrintRibbonCommands.cs`<br>`ReferencesRibbon.cs`<br>`ValidationRibbons.cs`<br>`EditRibbon.cs`<br>`PublishingRibbon.cs`<br>`FormattingModule.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `focus-changes` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`ShellSuite.cs` | workspaces-v17 |
 | `focus-book` | Panels | `PanelFocusCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `book-contents` | Panels | `StudioWindow.Explorer.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |
-| `show-notes` | RibbonReferences | `StudioWindow.Explorer.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |
+| `book-contents` | Panels | `BookNavigationCommands.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |
+| `show-notes` | RibbonReferences | `BookNavigationCommands.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |
 | `pin-document-tab` | Workspace | `DocumentTabCommands.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`DocumentSurfacesSuite.cs` | ribbon-v8.2 |
 | `layout-save-as` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `layout-manage` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |

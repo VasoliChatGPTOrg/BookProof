@@ -99,6 +99,8 @@ BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 DISPLAY_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationDisplayCommands.cs')
 READING_NAVIGATION = BOOKMARK_COMMANDS.with_name('ReadingNavigationCommands.cs')
 SOURCE_PAGES = BOOKMARK_COMMANDS.with_name('SourcePageCommands.cs')
+BOOK_NAVIGATION = ROOT / 'src/BookProof.Navigation/BookNavigationCommands.cs'
+BOOK_EXPLORER = BOOKMARK_PANEL.with_name('StudioWindow.Explorer.cs')
 PAGE_CONTROLS = BOOKMARK_PANEL.with_name('StudioWindow.SourcePages.cs')
 READING_CONTROLS = READING_STARTUP.parent / 'Reading/StudioWindow.ReadingRibbons.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
@@ -787,6 +789,10 @@ def feature_entries():
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (DISPLAY_COMMANDS, 'Visibility', 'RibbonAnnotations', False),
                                             (DISPLAY_COMMANDS, 'Margins', 'RibbonAnnotations', False),
+                                            (BOOK_NAVIGATION, 'History', 'View', False),
+                                            (BOOK_NAVIGATION, 'References', 'RibbonReferences', True),
+                                            (BOOK_NAVIGATION, 'BookPanel', 'Panels', False),
+                                            (BOOK_NAVIGATION, 'NotesPanel', 'RibbonReferences', False),
                                             (SOURCE_PAGES, 'Definitions', 'View', False),
                                             (READING_NAVIGATION, 'Definitions', 'RibbonReading', False),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
@@ -1033,6 +1039,9 @@ def rows():
         registrations.setdefault(AUTOMATION_COMMANDS, set()).update(commands)
     if commands := bound_problem_navigation(sources):
         registrations.setdefault(PROBLEM_NAVIGATION, set()).update(commands)
+    if ('RegisterBookNavigation();' in without_comments(sources[EDITING_STARTUP])
+            and shared_router(sources, BOOK_NAVIGATION, BOOK_EXPLORER)):
+        registrations.setdefault(BOOK_NAVIGATION, set()).update(exact_module_bindings(BOOK_NAVIGATION, sources))
     for owner, commands in bound_reading_controls(sources):
         registrations.setdefault(owner, set()).update(commands)
     for owner, commands in bound_reading_commands(sources):
