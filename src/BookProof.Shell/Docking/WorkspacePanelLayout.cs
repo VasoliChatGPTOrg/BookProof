@@ -11,6 +11,7 @@ public sealed class WorkspacePanelLayout( Grid body, DocumentSurface document, C
     private GridLength _inspectorPanelWidth = body.ColumnDefinitions[ 4 ].Width;
 
     public double NavigatorWidth => Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth );
+
     public double InspectorWidth => Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth );
 
     private double Width( int column, GridLength remembered, double fallback ) =>
