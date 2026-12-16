@@ -1,5 +1,4 @@
 global using System.Collections.Immutable;
-global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using Vipl.BookProof.Core;
