@@ -4,7 +4,6 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.LogicalTree;
 
 namespace Vipl.BookProof.EditorSurfaces;
 
@@ -37,19 +36,9 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var uniform = host.ActiveUniformComparison;
         var presentation = uniform is null ? reading.ApplyTo( State.PresentationFor( side ) ) : UniformComparisonLayout.Paper( uniform );
         var renderer = NewDesignRenderer( side, presentation, uniform );
-        var flow = new DocumentFlowPanel
-        {
-            Flow = State.Flow,
-            ShowBlockBoundaries = State.ShowBlockBoundaries,
-            PageBreaks = State.PageBreaks,
-            Presentation = presentation,
-            PagesProgressRightToLeft = TextDirection.PagesProgressRightToLeft( Session.BookFor( side ) ),
-            ComparisonAlignment = uniform is null ? null : new( host.QueueUniformComparisonWidth ),
-            Paper = renderer.Paper,
-            Edge = renderer.Edge,
-            Ink = renderer.Ink
-        };
-        flow.Bind( DocumentFlowPanel.ChangeAccentProperty, host.Theme.GetResourceObservable( "Studio.Accent" ) );
+        var flow = DocumentFlowRenderer.CreatePanel( State, Session.BookFor( side ), presentation, renderer, host.Theme,
+            uniform is null ? null : new( host.QueueUniformComparisonWidth ) );
+        DocumentFlowRenderer pages = new( flow, renderer, host.Events );
 
         var documents = buffers.Select( buffer => pane.OpenDesign( buffer, Session.BookFor( side ) ) ).ToArray();
         if ( flow.ComparisonAlignment is not null )
@@ -70,21 +59,10 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
         var virtualize = documents.Sum( document => document.Model.Blocks.Count ) >= host.VirtualizationThreshold;
         foreach ( var document in documents )
         {
-            PopulateDesignDocument( flow, renderer, document, split, virtualize );
+            PopulateDesignDocument( flow, pages, renderer, document, split, virtualize );
         }
 
-        var scroll = new ScrollViewer
-        {
-            Content = flow,
-            HorizontalScrollBarVisibility = flow.Presentation.FitToPane ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto
-        };
-        // A reading scheme colors the canvas (#434); without one the theme's own, hit-testable background stays, so the wheel
-        // over the margin beside the paper still reaches this pane.
-        if ( renderer.Canvas is { } canvas )
-        {
-            scroll.Background = canvas;
-        }
-
+        var scroll = pages.CreateScrollViewer();
         if ( uniform is not null )
         {
             scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
@@ -131,7 +109,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             State.DesignReadingResources.GetValueOrDefault( side, firstPath ), EditorView.Design );
     }
 
-    private void PopulateDesignDocument( DocumentFlowPanel flow, DesignTextRenderer renderer, RenderedDesignDocument document, bool split, bool virtualize )
+    private void PopulateDesignDocument( DocumentFlowPanel flow, DocumentFlowRenderer pages, DesignTextRenderer renderer, RenderedDesignDocument document, bool split, bool virtualize )
     {
         var buffer = document.Buffer;
         if ( buffer.Error is not null && !split )
@@ -148,144 +126,23 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             flow.Children.Add( host.ResourceBoundary( buffer ) );
         }
 
-        var positions = renderer.MapPositions( buffer, document.Model );
         var zoom = host.ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
-        var presented = new Dictionary<IElement, Control?>( ReferenceEqualityComparer.Instance );
-        for ( var index = 0; index < document.Model.Blocks.Count; index ++ )
+        if ( pages.Append( document, zoom, virtualize, Decorate,
+                element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
+                element => SelectDesignImage( document, element ) ) )
         {
-            var element = document.Model.Blocks[ index ];
-            var formatting = DesignDocument.Formatting( element );
-            if ( CssProperties.HidesContent( formatting.GetValueOrDefault( CssProperties.Display ), formatting.GetValueOrDefault( CssProperties.Visibility ) ) )
-            {
-                presented.Add( element, null );
-                continue;
-            }
-            var blockIndex = index;
-            var location = new DocumentLocation( buffer.Side, buffer.Path, string.IsNullOrEmpty( element.Id ) ? null : element.Id )
-            {
-                SourceOffset = DesignDocument.SourceStart( element ),
-                BlockIndex = blockIndex
-            };
-            Control block;
-            if ( virtualize )
-            {
-                var deferred = new DeferredDesignParagraph( element.TextContent.Length, zoom, Build )
-                {
-                    Tag = location
-                };
-                flow.DeferredBlocks.Add( deferred );
-                block = deferred;
-            }
-            else
-            {
-                block = Build();
-            }
-            block.Classes.Add( StudioClasses.Markers.DesignBlockBoundary );
-            document.Blocks.Add( index, block );
-            presented.Add( element, block );
-            continue;
-            Control Build() => CreateDesignParagraph( document, blockIndex, renderer, positions, zoom, formatting, location );
+            host.AddAnnotationNotes( flow, document );
         }
-        if ( document.Model.Body is not { } body )
-            return;
-        var structure = new DesignStructureRenderer( document, renderer, presented, zoom, host.Events,
-            element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
-            element => SelectDesignImage( document, element ) );
-        var items = structure.Children( body ).ToList();
-        if ( positions is not null && flow.ComparisonAlignment is { } alignment )
+        return;
+
+        Control Decorate( int index, SelectableTextBlock display, IReadOnlyDictionary<IText, int>? positions )
         {
-            RegisterAlignmentAnchors( alignment, flow.FlowItemCount, document, items, positions );
+            host.ApplyAnnotationMarks( document, index, display );
+            host.InkInput.Attach( document, index, display, zoom );
+            var paragraph = BindDesignParagraph( document, index, document.Model.Blocks[ index ], display, renderer, positions );
+            RestoreDesignSelection( buffer, index, display );
+            return paragraph;
         }
-        flow.Children.AddRange( items );
-        AddPrintedPageMarks( flow, document, items );
-        host.AddAnnotationNotes( flow, document );
-    }
-
-    private static void RegisterAlignmentAnchors( DesignAlignment alignment, int startIndex, RenderedDesignDocument document, IReadOnlyList<Control> items,
-        IReadOnlyDictionary<IText, int> positions )
-    {
-        for ( var index = 0; index < items.Count; index ++ )
-        {
-            if ( items[ index ].Tag is not DocumentLocation { BlockIndex: { } block } )
-                continue;
-            var element = document.Model.Blocks[ block ];
-            var text = DesignDocument.TextNodes( element ).Where( node => node.Data.Length > 0 ).ToArray();
-            if ( text.Length == 0 || !text.All( positions.ContainsKey ) )
-                continue;
-            var start = positions[ text[ 0 ] ];
-            var last = text[ ^ 1 ];
-            alignment.Register( startIndex + index, document.Buffer, start, positions[ last ] + last.Data.Length - start, element.LocalName );
-        }
-    }
-
-    /// <summary>
-    /// Places the document's own printed page markers on the flow items that show their blocks; a document without markers has
-    /// none. A marker in a hidden block opens the next shown block.
-    /// </summary>
-    private static void AddPrintedPageMarks( DocumentFlowPanel flow, RenderedDesignDocument document, IReadOnlyList<Control> items )
-    {
-        var breaks = PrintedPageBreaks.Of( document.Model );
-        if ( breaks.Count == 0 )
-            return;
-        var shown = new Dictionary<int, List<PrintedBreak>>();
-        foreach ( var mark in breaks )
-        {
-            var index = mark.BlockIndex;
-            while ( index < document.Model.Blocks.Count && !document.Blocks.ContainsKey( index ) )
-            {
-                index ++;
-            }
-
-            if ( index == document.Model.Blocks.Count )
-                continue;
-            var placed = index == mark.BlockIndex ? mark : mark with
-            {
-                BlockIndex = index,
-                TextOffset = 0
-            };
-            if ( !shown.TryGetValue( index, out var marks ) )
-            {
-                shown[ index ] = marks = [];
-            }
-
-            marks.Add( placed );
-        }
-
-        var indexes = new Dictionary<Control, int>( ReferenceEqualityComparer.Instance );
-        foreach ( var ( index, block ) in document.Blocks )
-        {
-            indexes[ block ] = index;
-        }
-
-        foreach ( var item in items )
-        {
-            var first = true;
-            foreach ( var block in item.GetLogicalDescendants().Prepend( item ).OfType<Control>().Where( indexes.ContainsKey ) )
-            {
-                var index = indexes[ block ];
-                foreach ( var mark in shown.GetValueOrDefault( index ) ?? [] )
-                {
-                    flow.PrintedMarks.Add( new( item, block, mark, document.Model.Blocks[ index ].TextContent.Length, first && mark.TextOffset == 0 ) );
-                }
-
-                first = false;
-            }
-        }
-    }
-
-    private Control CreateDesignParagraph( RenderedDesignDocument document, int index, DesignTextRenderer renderer,
-        IReadOnlyDictionary<IText, int>? positions, double zoom, IReadOnlyDictionary<string, string> formatting, DocumentLocation location )
-    {
-        var element = document.Model.Blocks[ index ];
-        var display = renderer.CreateBlock( formatting, element.LocalName, zoom );
-        renderer.ApplyDirection( display, TextDirection.IsRightToLeft( element ), formatting );
-        renderer.Fill( display, element, positions );
-        host.ApplyAnnotationMarks( document, index, display );
-        host.InkInput.Attach( document, index, display, zoom );
-        display.Tag = location;
-        var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
-        RestoreDesignSelection( document.Buffer, index, display );
-        return paragraph;
     }
 
     private void RestoreDesignSelection( SourceBuffer buffer, int index, SelectableTextBlock display )

@@ -21,6 +21,9 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>See the image reference for {0} in Code.</value>
   </data>
+  <data name="MediaUnavailable" xml:space="preserve">
+    <value>Cannot display {0}.</value>
+  </data>
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Open the &lt;{0}&gt; element in Code to view its content.</value>
   </data>

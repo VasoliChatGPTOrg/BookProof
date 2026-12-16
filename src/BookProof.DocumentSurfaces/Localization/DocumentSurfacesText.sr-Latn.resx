@@ -21,6 +21,9 @@
   <data name="DesignImageOpenInCode" xml:space="preserve">
     <value>Referencu slike za {0} pogledajte u Kodu.</value>
   </data>
+  <data name="MediaUnavailable" xml:space="preserve">
+    <value>Nije moguće prikazati {0}.</value>
+  </data>
   <data name="DesignMediaOpenInCode" xml:space="preserve">
     <value>Otvorite element &lt;{0}&gt; u Kodu da vidite njegov sadržaj.</value>
   </data>

@@ -7,7 +7,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Places the book's rendered paragraphs and structural content in document order.</summary>
 public sealed class DesignStructureRenderer( RenderedDesignDocument document, DesignTextRenderer text,
-    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, EventWork events, Action<IElement> openCode, Action<IElement> selectImage )
+    IReadOnlyDictionary<IElement, Control?> paragraphs, double zoom, EventWork events, Action<IElement>? openCode, Action<IElement>? selectImage )
 {
     private const string ListBullet = "•";
 
@@ -57,7 +57,7 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         {
             if ( IsMediaVisible( element ) )
             {
-                yield return Fallback( element, ControlsText.Format( DocumentSurfacesText.DesignMediaOpenInCode, element.LocalName ) );
+                yield return Fallback( element, DocumentSurfacesText.DesignMediaOpenInCode, element.LocalName );
             }
             yield break;
         }
@@ -183,7 +183,7 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         return !CssProperties.HidesContent( css.GetValueOrDefault( CssProperties.Display ), css.GetValueOrDefault( CssProperties.Visibility ) );
     }
 
-    private Button Image( IElement element, bool inlineSvg = false )
+    private Control Image( IElement element, bool inlineSvg = false )
     {
         var source = element.GetAttribute( MarkupAttributes.Src )?.Trim() ?? "";
         var alt = element.GetAttribute( MarkupAttributes.Alt ) ??
@@ -200,28 +200,29 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         var maximumHeight = ImageLimit( element, CssProperties.Height, CssProperties.MaxHeight, MarkupAttributes.Height );
         image.MaxWidth = maximumWidth * zoom;
         image.MaxHeight = maximumHeight * zoom;
-        var host = new Button
+        var activate = inlineSvg ? openCode : selectImage;
+        ContentControl host;
+        if ( activate is null )
         {
-            Content = image,
-            Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id ),
-            HorizontalAlignment = ImageAlignment( element ),
-            Classes = { StudioClasses.DesignImageTarget }
-        };
+            host = new ContentControl();
+        }
+        else
+        {
+            var button = new Button { Classes = { StudioClasses.DesignImageTarget } };
+            button.Click += ( _, args ) =>
+            {
+                if ( ReferenceEquals( args.Source, button ) )
+                {
+                    activate( element );
+                }
+            };
+            host = button;
+        }
+        host.Content = image;
+        host.Tag = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id );
+        host.HorizontalAlignment = ImageAlignment( element );
         AutomationProperties.SetName( host, alt ?? DocumentSurfacesText.DesignBookImage );
-        ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? DocumentSurfacesText.EditImageHelp );
-        host.Click += ( _, args ) =>
-        {
-            if ( !ReferenceEquals( args.Source, host ) )
-                return;
-            if ( inlineSvg )
-            {
-                openCode( element );
-            }
-            else
-            {
-                selectImage( element );
-            }
-        };
+        ToolTip.SetTip( host, element.GetAttribute( MarkupAttributes.Title ) ?? ( activate is null ? alt : DocumentSurfacesText.EditImageHelp ) );
         host.Loaded += ( _, _ ) => events.Start( async () =>
         {
             var bitmap = inlineSvg ? await document.Images.FindInlineSvgAsync( element.OuterHtml, zoom ) : await document.Images.FindAsync( source, zoom );
@@ -229,7 +230,7 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
                 return;
             if ( bitmap is null )
             {
-                host.Content = Fallback( element, ControlsText.Format( DocumentSurfacesText.DesignImageOpenInCode, label.Length == 0 ? DocumentSurfacesText.DesignBookImage : label ) );
+                host.Content = Fallback( element, DocumentSurfacesText.DesignImageOpenInCode, label.Length == 0 ? DocumentSurfacesText.DesignBookImage : label );
                 return;
             }
             image.Source = bitmap;
@@ -292,8 +293,11 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         return label;
     }
 
-    private Border Fallback( IElement element, string message )
+    private Border Fallback( IElement element, string template, string label )
     {
+        if ( openCode is null )
+            return Frame( [ Text( ControlsText.Format( DocumentSurfacesText.MediaUnavailable, label ) ) ], StudioClasses.DesignFallback );
+        var message = ControlsText.Format( template, label );
         var location = new DocumentLocation( document.Buffer.Side, document.Buffer.Path, element.Id );
         var action = new Button
         {
