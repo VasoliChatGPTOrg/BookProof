@@ -144,8 +144,6 @@ internal interface IStudioDialogs : IEpubStructureDialogs<Window>
 
     Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request );
 
-    Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request );
-
     Task SourceComparisonAsync( Window owner, ImmutableArray<SourceFileComparison> files );
 
     Task<InspectionSource?> ComparisonDetailsAsync( Window owner, ComparisonDetails report );

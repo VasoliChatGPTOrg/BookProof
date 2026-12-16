@@ -11,9 +11,12 @@ namespace Vipl.BookProof.App.Tests;
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
 internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IReferenceDialogs, IDictionaryLookupDialogs
 {
-    private readonly StudioDialogs _native = new( storage );
+    private readonly IStudioDialogs _native = new StudioDialogs( storage );
     private readonly ReferenceDialogs _references = new( storage );
     private readonly DictionaryLookupDialogs _dictionaryLookup = new();
+
+    // #649 and #651. Unscripted module dialogs still use the real host for the requested window.
+    public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => _native.ShowAsync<TResult>( owner, view );
 
     /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
     internal static Task<T?> Unchanged<T>( T offered ) where T : class => Task.FromResult<T?>( offered );
