@@ -385,9 +385,9 @@ public sealed partial class StudioWindow
             if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
-                if ( Session.Workspace.SmoothSync && window._livePdfContinuous is { } continuous )
+                if ( Session.Workspace.SmoothSync && window.PdfPages.Continuous is { } continuous )
                 {
-                    motions.Add( window.MoveContinuousPdfAsync( continuous, page, ct ) );
+                    motions.Add( window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct ) );
                 }
                 else
                 {

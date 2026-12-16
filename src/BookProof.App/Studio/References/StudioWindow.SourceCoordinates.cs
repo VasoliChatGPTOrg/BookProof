@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
         var message = await workbench.ShowAsync( id,
             () => _closed ? null : Session,
-            page => SetLivePdfPageAsync( page, false ),
+            page => PdfPages.SetLivePdfPageAsync( page, false ),
             RevealReferenceRangeAsync );
         if ( message is not null )
         {

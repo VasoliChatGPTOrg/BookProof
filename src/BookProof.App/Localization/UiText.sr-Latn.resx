@@ -132,9 +132,6 @@
   <data name="ClearPdfVerificationHelp" xml:space="preserve">
     <value>Uklanja ručnu proveru prema PDF strani {0}.</value>
   </data>
-  <data name="ClearReferenceRectangle" xml:space="preserve">
-    <value>Ukloni referentni pravougaonik</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Ostava</value>
   </data>
@@ -435,17 +432,11 @@
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>Prva vidljiva izmena</value>
   </data>
-  <data name="FitPDFPage" xml:space="preserve">
-    <value>Uklopi PDF stranu</value>
-  </data>
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Uklopi širinu PDF-a</value>
   </data>
   <data name="FitPage" xml:space="preserve">
     <value>Uklopi stranu</value>
-  </data>
-  <data name="FitWidth" xml:space="preserve">
-    <value>Uklopi širinu</value>
   </data>
   <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
     <value>Ispravite ili odbacite neispravan nacrt u {0} pre {1}</value>
@@ -648,9 +639,6 @@
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Sledeća kartica dokumenta</value>
   </data>
-  <data name="NextPDFPage" xml:space="preserve">
-    <value>Sledeća PDF strana</value>
-  </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>Nema aktivne izmene nacrta za ponavljanje; primenite ili odbacite nacrte pre ponavljanja potvrđene transakcije.</value>
   </data>
@@ -689,9 +677,6 @@
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>Nema odgovarajućih komandi</value>
-  </data>
-  <data name="NoPDFLoaded2" xml:space="preserve">
-    <value>Nijedan PDF nije učitan</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Nema PDF-a</value>
@@ -771,9 +756,6 @@
   <data name="OpenStylesheetSource" xml:space="preserve">
     <value>Otvori izvor stilskog lista</value>
   </data>
-  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
-    <value>Otvorite originalni skenirani PDF da uporedite sva tri izvora.</value>
-  </data>
   <data name="Opened" xml:space="preserve">
     <value>Otvoreno: {0}</value>
   </data>
@@ -812,9 +794,6 @@
   </data>
   <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
     <value>Originalne boje PDF-a su vraćene · originalni PDF je nepromenjen</value>
-  </data>
-  <data name="PDFPage" xml:space="preserve">
-    <value>PDF strana</value>
   </data>
   <data name="PDFRenderingFailedMessage" xml:space="preserve">
     <value>Iscrtavanje PDF-a nije uspelo: {0}</value>
@@ -939,21 +918,11 @@
   <data name="PdfMarkerMissing" xml:space="preserve">
     <value>Oznaka nedostaje · {0}</value>
   </data>
-  <data name="PdfNightColors" xml:space="preserve">
-    <value>Noćne boje (samo prikaz)</value>
-  </data>
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Noćne boje (samo prikaz; isključite ih da pregledate originalne boje skena)</value>
   </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Originalne boje skena</value>
-  </data>
-  <data name="PdfPageCount" xml:space="preserve">
-    <value>/ {0}</value>
-  </data>
-  <data name="PdfPageRenderFailed" xml:space="preserve">
-    <value>PDF stranu {0} nije moguće iscrtati. Za ponovni pokušaj koristite Ponovo iscrtaj ovu PDF stranu.
-{1}</value>
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB str. višeznačna</value>
@@ -1008,9 +977,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Prethodna kartica dokumenta</value>
-  </data>
-  <data name="PreviousPDFPage" xml:space="preserve">
-    <value>Prethodna PDF strana</value>
   </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>nepoznato</value>
@@ -1117,9 +1083,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Iscrtani list uređivača: {0} od {1}; ovo je straničenje samo za prikaz.</value>
   </data>
-  <data name="RenderingPDFPage" xml:space="preserve">
-    <value>Iscrtavanje PDF strane {0}…</value>
-  </data>
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Zameni u trenutnom sirovom izvoru</value>
   </data>
@@ -1182,9 +1145,6 @@
   </data>
   <data name="RetryEpubExport" xml:space="preserve">
     <value>Ponovi izvoz</value>
-  </data>
-  <data name="RetryPage" xml:space="preserve">
-    <value>Ponovi stranu</value>
   </data>
   <data name="RetryProjectSave" xml:space="preserve">
     <value>Ponovi čuvanje</value>
@@ -1326,9 +1286,6 @@
   </data>
   <data name="SetPDFReferenceRectangle" xml:space="preserve">
     <value>Postavi referentni pravougaonik PDF-a</value>
-  </data>
-  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
-    <value>Postavi referentni pravougaonik…</value>
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Postavi jezik izabranog XHTML elementa</value>
@@ -1564,15 +1521,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="PdfTextUnreadable" xml:space="preserve">
     <value>Tekstualni sloj PDF-a nije mogao da se pročita; sken se sinhronizuje samo preko kalibrisanih oznaka strana.</value>
-  </data>
-  <data name="ContinuousPdfView" xml:space="preserve">
-    <value>Kontinuirani prikaz PDF-a</value>
-  </data>
-  <data name="PdfContinuousShown" xml:space="preserve">
-    <value>Strane PDF-a su prikazane u jednoj neprekidnoj koloni.</value>
-  </data>
-  <data name="PdfSinglePageShown" xml:space="preserve">
-    <value>PDF je prikazan stranu po stranu.</value>
   </data>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Prebacite PDF na prikaz jedne strane da biste postavili ili uklonili referentni pravougaonik.</value>
@@ -1881,12 +1829,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ZoomDescription" xml:space="preserve">
     <value>Uvećanje {0} · {1}</value>
-  </data>
-  <data name="ZoomInPDF" xml:space="preserve">
-    <value>Uvećaj PDF</value>
-  </data>
-  <data name="ZoomOutPDF" xml:space="preserve">
-    <value>Umanji PDF</value>
   </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Lista sa oznakama</value>

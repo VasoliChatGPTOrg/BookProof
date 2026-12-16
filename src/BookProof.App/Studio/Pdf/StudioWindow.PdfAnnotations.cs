@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private void UpdatePdfReferenceRegion()
     {
         UpdatePdfInspector();
-        if ( _livePdfImage is not PdfReferenceImage image )
+        if ( PdfPages.DisplayedImage is not PdfReferenceImage image )
             return;
         image.Region = DisplayedPdfRegion;
         var help = UiText.Format( UiText.ReadOnlyPdfPageHelp, Session.Project.PdfPage ) + ( image.Region is null ? UiText.NoPdfRegionHelp : UiText.PdfRegionHelp );
@@ -149,9 +149,9 @@ public sealed partial class StudioWindow
             _pdfInspection.Image.Height = _scan.Raster.Size.Height;
         }
         _pdfInspection.Image.Region = visible ? DisplayedPdfRegion : null;
-        var appearance = State.PdfView.NightColors ? UiText.PdfNightColors : UiText.PdfOriginalColors;
+        var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColors : UiText.PdfOriginalColors;
         var status = !loaded ? UiText.PdfInspectorEmpty :
-            _scan.Rendering ? UiText.Format( UiText.RenderingPDFPage, Session.Project.PdfPage ) : _scan.RenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, _scan.PageCount, appearance );
+            _scan.Rendering ? UiText.Format( PdfEvidenceText.RenderingPDFPage, Session.Project.PdfPage ) : _scan.RenderError ?? UiText.Format( UiText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, _scan.PageCount, appearance );
         _pdfInspection.Status.Text = status;
         Describe( _pdfInspection.Status, status );
         var help = loaded ? UiText.Format( UiText.PdfInspectorHelp, Session.Project.PdfPage, _scan.PageCount, appearance ) + ( _pdfInspection.Image.Region is null ? UiText.PdfInspectorNoRegion : UiText.PdfInspectorRegion ) : UiText.PdfInspectorUnavailable;
@@ -191,7 +191,7 @@ public sealed partial class StudioWindow
         State.PdfView.NightColors = !State.PdfView.NightColors;
         Session.Touch();
         UpdatePdfAppearanceControls();
-        _livePdfContinuous?.RenderAgain();
+        PdfPages.Continuous?.RenderAgain();
         await RenderLivePdfAsync();
         GlobalStatus.Text = State.PdfView.NightColors ? UiText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : UiText.PDFOriginalColorsRestoredOriginalPDFUnchanged;
     }
@@ -204,11 +204,11 @@ public sealed partial class StudioWindow
         }
 
         var appearance = State.PdfView.NightColors ? UiText.PdfNightColorsHelp : UiText.PdfOriginalColors;
-        if ( _livePdfZoomLabel is not null )
+        if ( PdfPages.ZoomLabel is not null )
         {
-            var zoom = State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? UiText.FitWidth : $"{State.PdfView.Zoom:P0}";
-            _livePdfZoomLabel.Text = State.PdfView.NightColors ? UiText.Format( ControlsText.CombinedPositions, zoom, UiText.PdfNightColors ) : zoom;
-            Explain( _livePdfZoomLabel, appearance );
+            var zoom = State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? PdfEvidenceText.FitWidth : $"{State.PdfView.Zoom:P0}";
+            PdfPages.ZoomLabel.Text = State.PdfView.NightColors ? UiText.Format( ControlsText.CombinedPositions, zoom, PdfEvidenceText.PdfNightColors ) : zoom;
+            Explain( PdfPages.ZoomLabel, appearance );
         }
         UpdatePdfReferenceRegion();
     }

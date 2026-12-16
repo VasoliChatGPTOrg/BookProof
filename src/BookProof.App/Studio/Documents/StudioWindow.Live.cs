@@ -179,13 +179,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Forgets the PDF pane controls of a layout without the scan column.</summary>
-    private void ReleaseLivePdfControls()
-    {
-        _livePdfImage = null;
-        _livePdfPageInput = null;
-        _livePdfViewport = null;
-        _livePdfZoomLabel = null;
-    }
+    private void ReleaseLivePdfControls() => PdfPages.Detach();
 
     /// <summary>Keeps the selected change in the new comparison; true when an unchanged comparison lost its unique original.</summary>
     private bool RetainSelectedChange( Comparison? previousComparison, TextChange? previousChange, Book? previousOriginal, Book? before )
@@ -224,7 +218,7 @@ public sealed partial class StudioWindow
         var panes = new List<Control>();
         if ( triple )
         {
-            panes.Add( LivePdfPane() );
+            panes.Add( PdfPages.LivePdfPane() );
         }
         BookSide[] order = State is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
         panes.AddRange( order

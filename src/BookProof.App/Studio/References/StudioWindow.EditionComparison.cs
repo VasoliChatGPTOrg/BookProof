@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
             side => Views[ side ].Host is not null,
             RevealComparedSpan,
             () => _scan.PageCount == 0 ? null : _scan.Identity,
-            page => SetLivePdfPageAsync( page, false ) );
+            page => PdfPages.SetLivePdfPageAsync( page, false ) );
         var status = await navigation.ShowAsync( choice );
         if ( _closed )
             return;

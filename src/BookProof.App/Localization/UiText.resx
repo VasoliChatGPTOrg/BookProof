@@ -132,9 +132,6 @@
   <data name="ClearPdfVerificationHelp" xml:space="preserve">
     <value>Remove the manual verification against PDF page {0}.</value>
   </data>
-  <data name="ClearReferenceRectangle" xml:space="preserve">
-    <value>Clear reference rectangle</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Clipboard</value>
   </data>
@@ -435,17 +432,11 @@
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>First visible change</value>
   </data>
-  <data name="FitPDFPage" xml:space="preserve">
-    <value>Fit PDF page</value>
-  </data>
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Fit PDF width</value>
   </data>
   <data name="FitPage" xml:space="preserve">
     <value>Fit page</value>
-  </data>
-  <data name="FitWidth" xml:space="preserve">
-    <value>Fit width</value>
   </data>
   <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
     <value>Fix or discard the invalid draft in {0} before {1}</value>
@@ -648,9 +639,6 @@
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Next document tab</value>
   </data>
-  <data name="NextPDFPage" xml:space="preserve">
-    <value>Next PDF page</value>
-  </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>No active draft edit to redo; apply/discard drafts before redoing a committed transaction.</value>
   </data>
@@ -689,9 +677,6 @@
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
-  </data>
-  <data name="NoPDFLoaded2" xml:space="preserve">
-    <value>No PDF loaded</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
@@ -771,9 +756,6 @@
   <data name="OpenStylesheetSource" xml:space="preserve">
     <value>Open stylesheet source</value>
   </data>
-  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
-    <value>Open the original scanned PDF to compare all three sources.</value>
-  </data>
   <data name="Opened" xml:space="preserve">
     <value>Opened {0}</value>
   </data>
@@ -812,9 +794,6 @@
   </data>
   <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
     <value>PDF original colors restored · original PDF unchanged</value>
-  </data>
-  <data name="PDFPage" xml:space="preserve">
-    <value>PDF page</value>
   </data>
   <data name="PDFRenderingFailedMessage" xml:space="preserve">
     <value>PDF rendering failed: {0}</value>
@@ -939,21 +918,11 @@
   <data name="PdfMarkerMissing" xml:space="preserve">
     <value>Missing marker · {0}</value>
   </data>
-  <data name="PdfNightColors" xml:space="preserve">
-    <value>Night colors (display only)</value>
-  </data>
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Night colors (display only; turn off to inspect original scan colors)</value>
   </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Original scan colors</value>
-  </data>
-  <data name="PdfPageCount" xml:space="preserve">
-    <value>/ {0}</value>
-  </data>
-  <data name="PdfPageRenderFailed" xml:space="preserve">
-    <value>PDF page {0} could not be rendered. Use Render this PDF page again to retry.
-{1}</value>
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB p. ambiguous</value>
@@ -1008,9 +977,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
-  </data>
-  <data name="PreviousPDFPage" xml:space="preserve">
-    <value>Previous PDF page</value>
   </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>unknown</value>
@@ -1117,9 +1083,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Rendered editor sheet: {0} of {1}; this is view-only pagination.</value>
   </data>
-  <data name="RenderingPDFPage" xml:space="preserve">
-    <value>Rendering PDF page {0}…</value>
-  </data>
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Replace in current raw source</value>
   </data>
@@ -1182,9 +1145,6 @@
   </data>
   <data name="RetryEpubExport" xml:space="preserve">
     <value>Retry export</value>
-  </data>
-  <data name="RetryPage" xml:space="preserve">
-    <value>Retry page</value>
   </data>
   <data name="RetryProjectSave" xml:space="preserve">
     <value>Retry save</value>
@@ -1326,9 +1286,6 @@
   </data>
   <data name="SetPDFReferenceRectangle" xml:space="preserve">
     <value>Set PDF reference rectangle</value>
-  </data>
-  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
-    <value>Set reference rectangle…</value>
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Set selected XHTML element language</value>
@@ -1564,15 +1521,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="PdfTextUnreadable" xml:space="preserve">
     <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
-  </data>
-  <data name="ContinuousPdfView" xml:space="preserve">
-    <value>Continuous PDF view</value>
-  </data>
-  <data name="PdfContinuousShown" xml:space="preserve">
-    <value>PDF pages are shown in one continuous column.</value>
-  </data>
-  <data name="PdfSinglePageShown" xml:space="preserve">
-    <value>The PDF is shown one page at a time.</value>
   </data>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Switch the PDF to the single-page view to set or clear a reference rectangle.</value>
@@ -1881,12 +1829,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ZoomDescription" xml:space="preserve">
     <value>{0} zoom · {1}</value>
-  </data>
-  <data name="ZoomInPDF" xml:space="preserve">
-    <value>Zoom in PDF</value>
-  </data>
-  <data name="ZoomOutPDF" xml:space="preserve">
-    <value>Zoom out PDF</value>
   </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Bulleted list</value>

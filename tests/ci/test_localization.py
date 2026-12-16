@@ -395,7 +395,8 @@ class SerbianCatalogTests(unittest.TestCase):
         self.assertTrue(titles <= keys)
         self.assertTrue({'WaitForTheFileWriteBeforeReplacingTheSource', 'PdfRegionNeedsSinglePage',
                          'OpenAnOriginalPDFFirst', 'NoExplicitAnchorsToReset'} <= keys)
-        self.assertEqual(set(), keys - entries(ROOT / 'src/BookProof.App/Localization/UiText.resx').keys())
+        # #657. The scan presenter owns its controls' labels, which the shared command catalog also resolves.
+        self.assertEqual(set(), keys - interface_keys())
 
     def test_queue_labels_include_navigation_limits_and_decision_feedback(self):
         # #646 and #477. Keep both directional limits and all translated messages available after the move.

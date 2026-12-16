@@ -133,9 +133,6 @@
   <data name="ClearPdfVerificationHelp" xml:space="preserve">
     <value>Уклања ручну проверу према PDF страни {0}.</value>
   </data>
-  <data name="ClearReferenceRectangle" xml:space="preserve">
-    <value>Уклони референтни правоугаоник</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Остава</value>
   </data>
@@ -436,17 +433,11 @@
   <data name="FirstVisibleChange" xml:space="preserve">
     <value>Прва видљива измена</value>
   </data>
-  <data name="FitPDFPage" xml:space="preserve">
-    <value>Уклопи PDF страну</value>
-  </data>
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Уклопи ширину PDF-а</value>
   </data>
   <data name="FitPage" xml:space="preserve">
     <value>Уклопи страну</value>
-  </data>
-  <data name="FitWidth" xml:space="preserve">
-    <value>Уклопи ширину</value>
   </data>
   <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
     <value>Исправите или одбаците неисправан нацрт у {0} пре {1}</value>
@@ -649,9 +640,6 @@
   <data name="NextDocumentTab" xml:space="preserve">
     <value>Следећа картица документа</value>
   </data>
-  <data name="NextPDFPage" xml:space="preserve">
-    <value>Следећа PDF страна</value>
-  </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>Нема активне измене нацрта за понављање; примените или одбаците нацрте пре понављања потврђене трансакције.</value>
   </data>
@@ -690,9 +678,6 @@
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>Нема одговарајућих команди</value>
-  </data>
-  <data name="NoPDFLoaded2" xml:space="preserve">
-    <value>Ниједан PDF није учитан</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Нема PDF-а</value>
@@ -772,9 +757,6 @@
   <data name="OpenStylesheetSource" xml:space="preserve">
     <value>Отвори извор стилског листа</value>
   </data>
-  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
-    <value>Отворите оригинални скенирани PDF да упоредите сва три извора.</value>
-  </data>
   <data name="Opened" xml:space="preserve">
     <value>Отворено: {0}</value>
   </data>
@@ -813,9 +795,6 @@
   </data>
   <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
     <value>Оригиналне боје PDF-а су враћене · оригинални PDF је непромењен</value>
-  </data>
-  <data name="PDFPage" xml:space="preserve">
-    <value>PDF страна</value>
   </data>
   <data name="PDFRenderingFailedMessage" xml:space="preserve">
     <value>Исцртавање PDF-а није успело: {0}</value>
@@ -940,21 +919,11 @@
   <data name="PdfMarkerMissing" xml:space="preserve">
     <value>Ознака недостаје · {0}</value>
   </data>
-  <data name="PdfNightColors" xml:space="preserve">
-    <value>Ноћне боје (само приказ)</value>
-  </data>
   <data name="PdfNightColorsHelp" xml:space="preserve">
     <value>Ноћне боје (само приказ; искључите их да прегледате оригиналне боје скена)</value>
   </data>
   <data name="PdfOriginalColors" xml:space="preserve">
     <value>Оригиналне боје скена</value>
-  </data>
-  <data name="PdfPageCount" xml:space="preserve">
-    <value>/ {0}</value>
-  </data>
-  <data name="PdfPageRenderFailed" xml:space="preserve">
-    <value>PDF страну {0} није могуће исцртати. За поновни покушај користите Поново исцртај ову PDF страну.
-{1}</value>
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB стр. вишезначна</value>
@@ -1009,9 +978,6 @@
   </data>
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Претходна картица документа</value>
-  </data>
-  <data name="PreviousPDFPage" xml:space="preserve">
-    <value>Претходна PDF страна</value>
   </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>непознато</value>
@@ -1118,9 +1084,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Исцртани лист уређивача: {0} од {1}; ово је страничење само за приказ.</value>
   </data>
-  <data name="RenderingPDFPage" xml:space="preserve">
-    <value>Исцртавање PDF стране {0}…</value>
-  </data>
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Замени у тренутном сировом извору</value>
   </data>
@@ -1183,9 +1146,6 @@
   </data>
   <data name="RetryEpubExport" xml:space="preserve">
     <value>Понови извоз</value>
-  </data>
-  <data name="RetryPage" xml:space="preserve">
-    <value>Понови страну</value>
   </data>
   <data name="RetryProjectSave" xml:space="preserve">
     <value>Понови чување</value>
@@ -1327,9 +1287,6 @@
   </data>
   <data name="SetPDFReferenceRectangle" xml:space="preserve">
     <value>Постави референтни правоугаоник PDF-а</value>
-  </data>
-  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
-    <value>Постави референтни правоугаоник…</value>
   </data>
   <data name="SetSelectedXHTMLElementLanguage" xml:space="preserve">
     <value>Постави језик изабраног XHTML елемента</value>
@@ -1565,15 +1522,6 @@
   </data>
   <data name="PdfTextUnreadable" xml:space="preserve">
     <value>Текстуални слој PDF-а није могао да се прочита; скен се синхронизује само преко калибрисаних ознака страна.</value>
-  </data>
-  <data name="ContinuousPdfView" xml:space="preserve">
-    <value>Континуирани приказ PDF-а</value>
-  </data>
-  <data name="PdfContinuousShown" xml:space="preserve">
-    <value>Стране PDF-а су приказане у једној непрекидној колони.</value>
-  </data>
-  <data name="PdfSinglePageShown" xml:space="preserve">
-    <value>PDF је приказан страну по страну.</value>
   </data>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Пребаците PDF на приказ једне стране да бисте поставили или уклонили референтни правоугаоник.</value>
@@ -1882,12 +1830,6 @@
   </data>
   <data name="ZoomDescription" xml:space="preserve">
     <value>Увећање {0} · {1}</value>
-  </data>
-  <data name="ZoomInPDF" xml:space="preserve">
-    <value>Увећај PDF</value>
-  </data>
-  <data name="ZoomOutPDF" xml:space="preserve">
-    <value>Умањи PDF</value>
   </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Листа са ознакама</value>

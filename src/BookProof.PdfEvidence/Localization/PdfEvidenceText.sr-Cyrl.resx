@@ -85,4 +85,62 @@
   <data name="UseANonemptyRectangleCompletelyInsideThePage" xml:space="preserve">
     <value>Користите непразан правоугаоник потпуно унутар стране.</value>
   </data>
+  <data name="ClearReferenceRectangle" xml:space="preserve">
+    <value>Уклони референтни правоугаоник</value>
+  </data>
+  <data name="ContinuousPdfView" xml:space="preserve">
+    <value>Континуирани приказ PDF-а</value>
+  </data>
+  <data name="FitPDFPage" xml:space="preserve">
+    <value>Уклопи PDF страну</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Уклопи ширину</value>
+  </data>
+  <data name="NextPDFPage" xml:space="preserve">
+    <value>Следећа PDF страна</value>
+  </data>
+  <data name="NoPDFLoaded2" xml:space="preserve">
+    <value>Ниједан PDF није учитан</value>
+  </data>
+  <data name="OpenTheOriginalScannedPDFToCompareAllThree" xml:space="preserve">
+    <value>Отворите оригинални скенирани PDF да упоредите сва три извора.</value>
+  </data>
+  <data name="PDFPage" xml:space="preserve">
+    <value>PDF страна</value>
+  </data>
+  <data name="PdfContinuousShown" xml:space="preserve">
+    <value>Стране PDF-а су приказане у једној непрекидној колони.</value>
+  </data>
+  <data name="PdfNightColors" xml:space="preserve">
+    <value>Ноћне боје (само приказ)</value>
+  </data>
+  <data name="PdfPageCount" xml:space="preserve">
+    <value>/ {0}</value>
+  </data>
+  <data name="PdfPageRenderFailed" xml:space="preserve">
+    <value>PDF страну {0} није могуће исцртати. За поновни покушај користите Поново исцртај ову PDF страну.
+{1}</value>
+  </data>
+  <data name="PdfSinglePageShown" xml:space="preserve">
+    <value>PDF је приказан страну по страну.</value>
+  </data>
+  <data name="PreviousPDFPage" xml:space="preserve">
+    <value>Претходна PDF страна</value>
+  </data>
+  <data name="RenderingPDFPage" xml:space="preserve">
+    <value>Исцртавање PDF стране {0}…</value>
+  </data>
+  <data name="RetryPage" xml:space="preserve">
+    <value>Понови страну</value>
+  </data>
+  <data name="SetReferenceRectangleEllipsis" xml:space="preserve">
+    <value>Постави референтни правоугаоник…</value>
+  </data>
+  <data name="ZoomInPDF" xml:space="preserve">
+    <value>Увећај PDF</value>
+  </data>
+  <data name="ZoomOutPDF" xml:space="preserve">
+    <value>Умањи PDF</value>
+  </data>
 </root>

@@ -52,10 +52,10 @@ public sealed partial class StudioWindow
         }
         if ( PdfFocused )
         {
-            SetPositionText( UiText.Format( UiText.EPUBPResolving, PdfIndex() ), Session.Project.PdfName ?? UiText.NoPDFLoaded2 );
+            SetPositionText( UiText.Format( UiText.EPUBPResolving, PdfIndex() ), Session.Project.PdfName ?? PdfEvidenceText.NoPDFLoaded2 );
             if ( Session.Project.PdfContent.IsDefault )
             {
-                SetPositionText( UiText.NoPDFLoaded2, UiText.OpenAPDFReference );
+                SetPositionText( PdfEvidenceText.NoPDFLoaded2, UiText.OpenAPDFReference );
                 PositionStatusTask = Task.CompletedTask;
                 return;
             }

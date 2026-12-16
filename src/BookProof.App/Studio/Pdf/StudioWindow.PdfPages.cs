@@ -1,0 +1,59 @@
+namespace Vipl.BookProof.App;
+
+public sealed partial class StudioWindow
+{
+    private PdfPagePresenter PdfPages => field ??= new( new PdfPageHost( this ) );
+
+    internal Task PdfRenderTask => PdfPages.PdfRenderTask;
+
+    private Task RenderLivePdfAsync() => PdfPages.RenderLivePdfAsync();
+    private void CapturePdfReading() => PdfPages.CapturePdfReading();
+    private void RestorePdfReading() => PdfPages.RestorePdfReading();
+    private void SetManualPdfZoom( double zoom ) => PdfPages.SetManualPdfZoom( zoom );
+
+    private sealed class PdfPageHost( StudioWindow window ) : IPdfPageHost
+    {
+        public EditingSession Session => window.Session;
+        public LivePdfScan Scan => window._scan;
+        public PdfPageCache PdfRenderer => window.PdfRenderer;
+        public Control Theme => window;
+        public int PreviewDpi => window.Options.Pdf.PreviewDpi;
+        public bool Closed => window._closed;
+        public bool Retired => window._pdfRetired;
+        public bool Rendering => window._rendering.Suppressed;
+        public bool RestoringLocations => window._restoringLocations.Suppressed;
+        public bool Synchronizing => window._synchronizing.Suppressed;
+        public bool PdfFocused => window.PdfFocused;
+        public SuppressionScope RestoringPdf => window._restoringPdf;
+        public LatestOperation DisplayOperation => window._pdfDisplayOperation;
+        public WorkerSlots DisplayGate => window._pdfDisplayGate;
+        public SyncScrollAnimator Scroll => window._syncScroll;
+        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+        public EventWork Events => window.Events;
+        public string PdfTitle => UiText.PDF;
+        public string OpenTitle => UiText.OpenPDF;
+
+        public Control EmptyPane( string title, string message, Button action ) => window.SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, title, SourcePlaceholder( message, action ) );
+        public Control ScanPane( string name, Control content ) => window.SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
+        public void RegisterCleanup( Action cleanup ) => window.Views.Register( cleanup );
+        public Button Cmd( string id, string label, string icon ) => window.Cmd( id, label, icon );
+        public Button PdfIconButton( string id, string label, string icon ) => window.PdfIconButton( id, label, icon );
+        public MenuItem PdfMenuItem( string id, string label, bool check = false ) => window.PdfMenuItem( id, label, check );
+        public IDisposable BeginRender( Action cancel ) => window.Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, cancel );
+        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
+        public void ReportFailure( Exception error ) => window.ShowOperationFailure( error, PdfEvidenceText.PDFSource );
+        public void CancelChangeNavigation() => window.CancelChangeNavigation();
+        public void ActivatePdfSource() => window.ActivatePdfSource();
+        public void UpdatePdfAppearanceControls() => window.UpdatePdfAppearanceControls();
+        public void UpdatePdfReferenceRegion() => window.UpdatePdfReferenceRegion();
+        public void UpdatePdfInspector() => window.UpdatePdfInspector();
+        public void UpdateLayout() => window.UpdateLayout();
+        public void QueuePositionStatus() => window.QueuePositionStatus();
+        public void UpdateSelectedChangeDetails() => window.UpdateSelectedChangeDetails();
+        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+        public void UpdateZoomStatus() => window.UpdateZoomStatus();
+        public void PdfNavigationChanged() => window.PdfNavigationChanged();
+        public void UpdateLivePdfControls() => window.UpdateLivePdfControls();
+        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
+    }
+}

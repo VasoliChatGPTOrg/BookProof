@@ -1,8 +1,8 @@
 using Avalonia.Media.Imaging;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.PdfEvidence;
 
-public sealed partial class StudioWindow
+public sealed partial class PdfPagePresenter
 {
     /// <summary>The scan's pages in one scrolling column, while the PDF view is continuous.</summary>
     private PdfContinuousView? _livePdfContinuous;
@@ -11,9 +11,9 @@ public sealed partial class StudioWindow
     private const double PdfPointsPerInch = 72;
 
     /// <summary>Each page's size at zoom 1, in the units of the rasters the page cache renders.</summary>
-    private IReadOnlyList<Size> PdfPageSizes( ImmutableArray<byte> pdf )
+    public IReadOnlyList<Size> PdfPageSizes( ImmutableArray<byte> pdf )
     {
-        var scale = Options.Pdf.PreviewDpi / PdfPointsPerInch;
+        var scale = host.PreviewDpi / PdfPointsPerInch;
         return [ .. PdfRasterizer.PageSizes( [ .. pdf ] ).Select( size => size * scale ) ];
     }
 
@@ -21,8 +21,8 @@ public sealed partial class StudioWindow
     {
         _livePdfImage = null;
         _livePdfViewport = null;
-        var view = _livePdfContinuous = new PdfContinuousView( _scan.PageSizes, StudioLayout.Number( "PdfContinuous.PageGap" ), RenderContinuousPdfPageAsync );
-        Views.Register( () =>
+        var view = _livePdfContinuous = new PdfContinuousView( Scan.PageSizes, StudioLayout.Number( "PdfContinuous.PageGap" ), RenderContinuousPdfPageAsync );
+        host.RegisterCleanup( () =>
         {
             view.Dispose();
             if ( ReferenceEquals( _livePdfContinuous, view ) )
@@ -47,25 +47,25 @@ public sealed partial class StudioWindow
     /// <summary>The reader scrolled another page under the reading line: it becomes the shown page and leads locked synchronization.</summary>
     private void ShowContinuousPdfPage( int page )
     {
-        if ( page == Session.Project.PdfPage || _restoringPdf.Suppressed )
+        if ( page == Session.Project.PdfPage || host.RestoringPdf.Suppressed )
             return;
         Session.ShowPdfPage( page );
         Session.Touch();
         State.PdfView.Page = page;
         _livePdfPageInput?.Value = page;
 
-        QueuePositionStatus();
-        UpdateSelectedChangeDetails();
+        host.QueuePositionStatus();
+        host.UpdateSelectedChangeDetails();
         if ( State is { ThreeWay: true, Mode: WorkMode.Compare } )
         {
-            PdfNavigationChanged();
+            host.PdfNavigationChanged();
         }
     }
 
     /// <summary>Moves the continuous column to the shown page, as rendering one page does in the single-page view.</summary>
     private void ShowShownPageContinuously( PdfContinuousView view, int page )
     {
-        using ( _restoringPdf.Enter() )
+        using ( host.RestoringPdf.Enter() )
         {
             var fraction = State.PdfView.Page == page ? State.PdfView.ViewportY : 0;
             State.PdfView.Page = page;
@@ -73,25 +73,25 @@ public sealed partial class StudioWindow
             _livePdfPageInput?.Value = page;
         }
 
-        QueuePositionStatus();
-        UpdateSelectedChangeDetails();
+        host.QueuePositionStatus();
+        host.UpdateSelectedChangeDetails();
     }
 
     /// <summary>
     /// Glides the continuous column to the page synchronization shows, which becomes the shown page at once; the glide stops
     /// where it is when <paramref name="operation"/> is cancelled.
     /// </summary>
-    private Task MoveContinuousPdfAsync( PdfContinuousView view, int page, CancellationToken operation )
+    public Task MoveContinuousPdfAsync( PdfContinuousView view, int page, CancellationToken operation )
     {
         State.PdfView.Page = page;
         State.PdfView.ViewportY = 0;
         view.ShowPage( page );
         _livePdfPageInput?.Value = page;
 
-        QueuePositionStatus();
-        UpdateSelectedChangeDetails();
+        host.QueuePositionStatus();
+        host.UpdateSelectedChangeDetails();
         var viewport = view.Viewport;
-        return _syncScroll.MoveAsync( viewport,
+        return host.Scroll.MoveAsync( viewport,
             () => viewport.Offset.Y,
             view.MoveTo,
             () => ReferenceEquals( _livePdfContinuous, view ) ? view.OffsetOf( page ) : null,
@@ -109,8 +109,8 @@ public sealed partial class StudioWindow
         }
 
         view.SetZoom( state.Zoom );
-        UpdatePdfAppearanceControls();
-        UpdateZoomStatus();
+        host.UpdatePdfAppearanceControls();
+        host.UpdateZoomStatus();
     }
 
     private void CaptureContinuousPdfReading( PdfContinuousView view )
@@ -121,24 +121,24 @@ public sealed partial class StudioWindow
         state.ViewportX = view.Viewport.Extent.Width > 0 ? Math.Clamp( view.Viewport.Offset.X / view.Viewport.Extent.Width, 0, 1 ) : 0;
     }
 
-    private async Task TogglePdfContinuousAsync()
+    public async Task TogglePdfContinuousAsync()
     {
         CapturePdfReading();
         State.PdfView.Continuous = !State.PdfView.Continuous;
         Session.Touch();
-        await RefreshAfterDraftEditAsync();
+        await host.RefreshAfterDraftEditAsync();
         if ( !State.PdfView.Continuous )
         {
             await RenderLivePdfAsync();
         }
 
         UpdatePdfContinuousControls();
-        GlobalStatus.Text = State.PdfView.Continuous ? UiText.PdfContinuousShown : UiText.PdfSinglePageShown;
+        host.ShowStatus( State.PdfView.Continuous ? PdfEvidenceText.PdfContinuousShown : PdfEvidenceText.PdfSinglePageShown );
     }
 
-    private void UpdatePdfContinuousControls()
+    public void UpdatePdfContinuousControls()
     {
-        foreach ( var control in Commands.GetValueOrDefault( "pdf-continuous" ) ?? [] )
+        foreach ( var control in host.Commands.GetValueOrDefault( "pdf-continuous" ) ?? [] )
         {
             control.Classes.Set( StudioClasses.Selected, State.PdfView.Continuous );
             if ( control is MenuItem item )

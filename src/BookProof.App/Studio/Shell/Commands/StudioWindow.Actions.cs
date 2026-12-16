@@ -142,7 +142,7 @@ public sealed partial class StudioWindow
         {
             if ( !_settingPdfAlignment.Suppressed )
             {
-                await SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
+                await PdfPages.SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
             }
         } );
         _pdfAlignment.Offset.ValueChanged += ( _, _ ) => Events.Start( async () =>

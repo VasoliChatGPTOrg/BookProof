@@ -162,9 +162,9 @@ public sealed partial class StudioWindow : Window
             Content = BuildDocument( screen ?? "edit" )
         } );
         _pdfInspection = new( _names,
-            PdfIconButton( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
-            PdfIconButton( "pdf-next", UiText.NextPDFPage, "next" ),
-            Cmd( "pdf-retry", UiText.RetryPage, "redo" ),
+            PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
+            PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
+            Cmd( "pdf-retry", PdfEvidenceText.RetryPage, "redo" ),
             Cmd( "open-pdf", UiText.OpenPDF, "pdf-source" ),
             Cmd( "three-way", UiText.Label3Way, "three-way" ) );
         _pdfInspection.Image.Bind( PdfReferenceImage.RegionBrushProperty, this.GetResourceObservable( "Studio.Accent" ) );
@@ -466,10 +466,10 @@ public sealed partial class StudioWindow : Window
         RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
         Children =
         {
-            Row( Cmd( "pdf-previous", UiText.PreviousPDFPage, "previous" ),
+            Row( Cmd( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
                 Text( "7 / 286" ),
-                Cmd( "pdf-next", UiText.NextPDFPage, "next" ),
-                Choice( UiText.PDFZoom, UiText.FitWidth, "100%", "150%" ) ),
+                Cmd( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
+                Choice( UiText.PDFZoom, PdfEvidenceText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
                 Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },
