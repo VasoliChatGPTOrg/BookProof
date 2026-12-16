@@ -18,12 +18,18 @@ public static class ViewRibbon
             new RibbonSection( tab, "document", 10, () => tools.Group( "Document", 0,
                 tools.Pair( ( "focus-find", "FindInEPUB", "search" ), ( "reading-fit-width", "FitWidth", "fit-width" ) ) ) ),
             new RibbonSection( tab, "appearance", 20, () => Appearance( tools ) ),
-            new RibbonSection( tab, "display", 30, () => tools.Group( "RibbonDisplay", 2,
-                new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
-                    tools.Small( "document-view-preferences", "DocumentViewPreferences", "settings" ) ) ) ),
-            new RibbonSection( tab, "panels", 40, () => tools.Group( "Panels", 0,
-                tools.Pair( ( "toggle-panel:bookmarks", "RibbonBookmarks", "bookmark" ), ( "panel-annotations", "RibbonAnnotations", "list" ) ),
-                tools.Small( "toggle-panel:history", "History", "history" ) ) ) );
+            new RibbonSection( tab,
+                "display",
+                30,
+                () => tools.Group( "RibbonDisplay", 2,
+                    new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
+                        tools.Small( "document-view-preferences", "DocumentViewPreferences", "settings" ) ) ) ),
+            new RibbonSection( tab,
+                "panels",
+                40,
+                () => tools.Group( "Panels", 0,
+                    tools.Pair( ( "toggle-panel:bookmarks", "RibbonBookmarks", "bookmark" ), ( "panel-annotations", "RibbonAnnotations", "list" ) ),
+                    tools.Small( "toggle-panel:history", "History", "history" ) ) ) );
     }
 
     private static RibbonGroupContent Appearance( RibbonTools tools ) => tools.Group( "Appearance", 1,
