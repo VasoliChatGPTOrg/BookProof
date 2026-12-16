@@ -6,10 +6,7 @@ public sealed partial class StudioWindow
 {
     private void ApplyBoundaries()
     {
-        foreach ( var flow in Views.DesignFlows )
-        {
-            flow.ShowBlockBoundaries = State.ShowBlockBoundaries;
-        }
+        DocumentFlowRenderer.ApplyBoundaries( Views.DesignFlows, State );
         UpdateEditorContext();
     }
 

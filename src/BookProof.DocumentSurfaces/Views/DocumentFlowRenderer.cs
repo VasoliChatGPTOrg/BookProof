@@ -28,6 +28,15 @@ public sealed class DocumentFlowRenderer( DocumentFlowPanel flow, DesignTextRend
         return flow;
     }
 
+    /// <summary>Update already mounted flows without rebuilding a paragraph or moving its selection.</summary>
+    public static void ApplyBoundaries( IEnumerable<DocumentFlowPanel> flows, WorkspaceState state )
+    {
+        foreach ( var panel in flows )
+        {
+            panel.ShowBlockBoundaries = state.ShowBlockBoundaries;
+        }
+    }
+
     public ScrollViewer CreateScrollViewer()
     {
         var scroll = new ScrollViewer
