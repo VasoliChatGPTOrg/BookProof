@@ -11,8 +11,13 @@ public sealed class SearchMatchNavigation( Func<EditingSession?> current, Func<D
         var side = hit.Document.Side;
         var path = hit.Document.Path;
         var book = session.BookFor( side );
-        if ( hit.Selection is not null && !ReferenceEquals( searchedBooks?.GetValueOrDefault( side ), book ) )
-            return NavigationText.TheBookChangedSinceRenderedSearchRunFindAgain;
+        if ( book is null || !book.Resources.ContainsKey( path ) ||
+            ( hit.Selection is not null || searchedBooks is not null ) && !ReferenceEquals( searchedBooks?.GetValueOrDefault( side ), book ) )
+        {
+            return hit.Selection is null
+                ? NavigationText.TheSourceChangedSinceThisSearchRunFindAgain
+                : NavigationText.TheBookChangedSinceRenderedSearchRunFindAgain;
+        }
         var buffer = session.Open( side, path );
         if ( buffer.Draft != hit.Document.Source )
             return NavigationText.TheSourceChangedSinceThisSearchRunFindAgain;

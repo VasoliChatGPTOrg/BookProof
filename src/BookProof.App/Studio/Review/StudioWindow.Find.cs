@@ -86,43 +86,17 @@ public sealed partial class StudioWindow
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )
     {
         SearchMatchNavigation navigation = new( () => _closed ? null : Session, ( location, current ) => OpenExplorerLocationAsync( location, current ) );
-        if ( await navigation.OpenAsync( hit, searchedBooks, SelectCodeMatch, SelectRenderedMatch ) is { } message )
+        if ( await navigation.OpenAsync( hit, searchedBooks, Linked.SelectCodeMatch, SelectRenderedMatch ) is { } message )
         {
             GlobalStatus.Text = message;
         }
-    }
-
-    private void SelectCodeMatch( SourceSearchMatch hit )
-    {
-        var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
-        editor.Select( hit.Offset, hit.Length );
-        editor.TextArea.Focus();
-        Linked.RevealCodeCaret( hit.Document.Side, editor );
     }
 
     private void SelectRenderedMatch( SourceBuffer buffer, DocumentSelection selection, DocumentViewState view )
     {
         var side = buffer.Side;
         var path = buffer.Path;
-        var renderer = view.ActiveSubview;
-        using ( _restoringLocations.Enter() )
-        {
-            if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
-            {
-                Linked.RestoreCodeSelection( buffer, code, view );
-                Linked.RevealCodeCaret( side, code );
-                if ( renderer == EditorView.Code )
-                {
-                    code.TextArea.Focus();
-                }
-            }
-            Linked.HighlightDesignSelection( buffer, true, expandCaretElement: false );
-            if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && Views[ side ].TryGetDesignBlock( ( path, active ), out var target ) )
-            {
-                var display = EditableDesignParagraph.DisplayOf( target );
-                display?.Focus();
-            }
-        }
+        Linked.SelectRenderedMatch( buffer, selection, view );
         if ( selection.Active.BlockIndex is { } block )
         {
             StyleSelection = new( side, path, block, buffer.Revision );

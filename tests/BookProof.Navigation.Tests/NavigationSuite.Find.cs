@@ -34,6 +34,21 @@ internal sealed partial class NavigationSuite
 
     private async Task FindSessions( IServiceScopeFactory factory )
     {
+        // #684. A replacement book can have the same path and bytes. A stale raw result cannot switch its editor to Code.
+        await Test( "Raw search results belong to the book that supplied the source", async () =>
+        {
+            var session = await OpenRevisionAsync();
+            var snapshot = Snapshot( session, "judgement" );
+            var hit = snapshot.Result.Matches.First();
+            session.SetBook( Revision, await Load( "revision.epub" ) );
+            var view = session.Workspace.ViewFor( Revision, Chapter );
+            view.Editor = EditorView.Design;
+            SearchMatchNavigation navigation = new( () => session, ( _, _ ) => throw new InvalidOperationException() );
+            var reason = await navigation.OpenAsync( hit, snapshot.Books, _ => throw new InvalidOperationException(),
+                ( _, _, _ ) => throw new InvalidOperationException() );
+            Check( !string.IsNullOrWhiteSpace( reason ) && view.Editor == EditorView.Design );
+        } );
+
         // #684. The editor can change while the shell opens a result. Never select offsets from the old source.
         await Test( "Find refuses a stale source after opening it and keeps the active pane of a rendered result",
             async () =>
