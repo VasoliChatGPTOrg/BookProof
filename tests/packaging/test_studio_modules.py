@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from command_matrix import studio_modules
 
-RIBBON = 'Vipl.BookProof.App.Shell.Ribbon.RibbonModule'
+RIBBON = 'Vipl.BookProof.Ribbon.RibbonModule'
 # #645, #647 and #648. Keep the exact required session order independent of the MSBuild implementation.
 SERVICES = ('Automation', 'Navigation', 'Proofing', 'RichContent', 'Review', 'Synchronization', 'EpubStructure',
             'PdfEvidence', 'PrintSetup', 'Publishing', 'DocumentSurfaces', 'SourceEditing', 'Shell', 'Formatting',
@@ -70,7 +70,7 @@ class StudioModuleTests(unittest.TestCase):
         types = re.findall(r'new global::([\w.]+)\(\)', manifest.read_text(encoding='utf-8-sig'))
         self.assertEqual([item['StudioModule'] for item in items['BookProofModuleReference'] if 'StudioModule' in item], types)
         # #659. The same switches exclude both the native adapters and the feature constructors on either host.
-        expected = []
+        expected = ['Vipl.BookProof.App.Shell.Ribbon.RibbonHost']
         if REFERENCES in types:
             expected.append('Vipl.BookProof.App.References.ReferenceDialogs')
         if ZOTERO in types:

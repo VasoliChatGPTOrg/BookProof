@@ -28,6 +28,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var manifest = ReadingStudioModules.Manifest;
         var registrations = new ServiceCollection();
         manifest.RegisterPreferences( registrations, "profiles" );
+        registrations.AddSingleton( new RibbonCatalog( key => key, () => new HashSet<string> { "document-view-preferences" },
+            tab => tab.ToString(), id => id, id => id ) );
         await using var services = ModuleComposition.Build( registrations, ReadingStudioModules.Modules );
         // #651 and #671. Resolving the real Shell preferences must never point Reading at the full edition's profile.
         Check( services.GetRequiredService<StudioAppearance>().SettingsPath == manifest.SettingsPath( "profiles" ) );
@@ -37,6 +39,12 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.
         Check( manifest.Packages.Length == 12 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 12 );
         // #647 and #671. Only Shell and Reading supply panels here. Omitted editors contribute no panel commands.
+        // #647 and #671. Build the actual ribbon and menu. A reader has no contextual editor or comparison pages.
+        var ribbon = services.GetRequiredService<RibbonContributions>();
+        Check( ribbon.ContextTabs.IsEmpty );
+        Check( ribbon.Pages.Select( page => page.Tab ).ToHashSet().SetEquals( [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ] ) );
+        var settings = services.GetRequiredService<ApplicationMenuLayout>().Commands( ApplicationMenuLayout.Settings );
+        Check( settings.Single().Command == "document-view-preferences" );
         var panels = services.GetServices<PanelDefinition>().Select( panel => panel.Id ).Order( StringComparer.Ordinal );
         Check( panels.SequenceEqual( [ "annotations", "bookmarks", "history" ] ) );
         Check( !services.GetServices<PanelPlacement>().Any() );

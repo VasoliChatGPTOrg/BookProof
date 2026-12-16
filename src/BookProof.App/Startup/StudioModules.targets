@@ -10,7 +10,7 @@
     <BookProofModuleReference Include="BookProof.Module.BlockEditing" ProjectPath="../BookProof.BlockEditing/BookProof.BlockEditing.csproj" />
     <!-- The headless print model: both hosts read profiles, settings and paper; only the desktop host carries the print engine. -->
     <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.App.Shell.Ribbon.RibbonModule" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.Ribbon.RibbonModule" StudioHost="Vipl.BookProof.App.Shell.Ribbon.RibbonHost" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Automation" StudioModule="Vipl.BookProof.Automation.AutomationModule" ProjectPath="../BookProof.Automation/BookProof.Automation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Navigation" StudioModule="Vipl.BookProof.Navigation.NavigationModule" ProjectPath="../BookProof.Navigation/BookProof.Navigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Proofing" StudioModule="Vipl.BookProof.Proofing.ProofingModule" ProjectPath="../BookProof.Proofing/BookProof.Proofing.csproj" />

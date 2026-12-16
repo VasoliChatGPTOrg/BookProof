@@ -419,7 +419,7 @@ internal sealed partial class GuiSuite
             {
                 try
                 {
-                    _ = RibbonModule.Compose( tabs, sections );
+                    _ = RibbonHost.Catalog.Compose( tabs, sections );
                 }
                 catch ( InvalidOperationException error )
                 {

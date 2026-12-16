@@ -10,7 +10,7 @@
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Ribbon" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Ribbon/BookProof.Ribbon.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.Ribbon.RibbonModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Ribbon/BookProof.Ribbon.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" StudioModule="Vipl.BookProof.DocumentSurfaces.DocumentSurfacesModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />

@@ -367,7 +367,7 @@ class ModuleBuildTests(unittest.TestCase):
         # The feature and the workspace must both be present and registered by direct constructor calls.
         full = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
         registrations = {item.get('Include'): item.get('StudioModule') for item in full.iter('BookProofModuleReference')}
-        for name in ('Reading', 'Workspaces.Reading', 'Shell', 'DocumentSurfaces'):
+        for name in ('Reading', 'Workspaces.Reading', 'Shell', 'DocumentSurfaces', 'Ribbon'):
             package = 'BookProof.Module.' + name
             self.assertTrue(registrations[package])
             self.assertEqual(registrations[package], declared[package].get('StudioModule'))
@@ -402,7 +402,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #659 and #649 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): References and
         # Zotero own their dialogs, whose latest-request work is the contract's, so both consume it as well.
         # #700: both hosts discover PrintSetup through the composition contract, including without the Print layout.
-        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
+        self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Ribbon', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.References', 'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
                           'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.Lexicon', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
@@ -692,7 +692,8 @@ class ModuleBuildTests(unittest.TestCase):
         owner = 'BookProof.Module.Ribbon'
         # #647 extends e00c5fb0 with the portable descriptions. The layout still has no workspace consumers.
         # #649: validation places preflight by command ID. A reader can render the ribbon without PrintModel.
-        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.UI'],
+        # #645 and #647. The renderer registers itself in both editions through the common composition contract.
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
                      'src/BookProof.Ribbon/Rendering/RibbonStrip.cs', 'tests/BookProof.Ribbon.Tests/Program.cs'):

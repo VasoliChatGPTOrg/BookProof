@@ -54,7 +54,10 @@ class ZoteroEditionTests(unittest.TestCase):
         # #647 and #659 (bf8cd0d6, 9a429d0c, 020c6c0d). The required Ribbon package owns the
         # shared page. A reduced host still installs it without compiling a second copy.
         self.assertIn('BookProof.Module.Ribbon', modules)
-        self.assertIn('Shell/Ribbon/RibbonModule.cs', files)
+        # #645 and #647. The module is shared with Reading. Full Studio retains only its catalog adapter.
+        self.assertIn('Shell/Ribbon/RibbonHost.cs', files)
+        self.assertNotIn('Shell/Ribbon/RibbonModule.cs', files)
+        self.assertTrue((ROOT / 'src/BookProof.Ribbon/RibbonModule.cs').is_file())
         self.assertNotIn('Shell/Ribbon/ReferencesRibbon.cs', files)
         ribbon = ROOT / 'src/BookProof.Ribbon'
         items = subprocess.check_output(['dotnet', 'msbuild', str(ribbon), '-nologo', '-getItem:Compile'], cwd=ROOT)
