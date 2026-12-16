@@ -378,4 +378,19 @@
   <data name="ChangeNavigationTruncated" xml:space="preserve">
     <value>{0}: selection continues beyond this source range</value>
   </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>Copy selected text</value>
+  </data>
+  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
+    <value>Document changed in another view; reopen this paragraph before editing.</value>
+  </data>
+  <data name="LastValidDesignPreview" xml:space="preserve">
+    <value>{0} · Preview shows last valid XHTML. Fix source errors to resume Design editing.</value>
+  </data>
+  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
+    <value>Read-only original · {0}. Select text to copy with {1} or the context menu. Book content cannot be edited here.</value>
+  </data>
+  <data name="SelectParagraph" xml:space="preserve">
+    <value>Select paragraph</value>
+  </data>
 </root>

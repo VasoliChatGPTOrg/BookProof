@@ -18,7 +18,6 @@ public sealed partial class StudioWindow
     private IReadOnlyList<PageMarker> _liveBaselinePages = [];
     private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
-    private SourceBuffer? _designChanging;
 
     internal Task PreviewUpdateTask { get; private set; } = Task.CompletedTask;
 
@@ -313,7 +312,7 @@ public sealed partial class StudioWindow
         {
             EditorView.Code => LiveCodeDocuments( buffers ),
             EditorView.Split => LiveSplit( buffers ),
-            _ => LiveDesignDocuments( buffers )
+            _ => DesignView.Render( buffers )
         } );
         var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
         pane.AddHandler( PointerPressedEvent,
@@ -526,7 +525,7 @@ public sealed partial class StudioWindow
         var code = LiveCodeDocuments( buffers );
         var preview = new ContentControl
         {
-            Content = LiveDesignDocuments( buffers, split: true )
+            Content = DesignView.Render( buffers, split: true )
         };
         var validity = new TextBlock
         {
@@ -588,7 +587,7 @@ public sealed partial class StudioWindow
 
         void RefreshPreview( object? sender, EventArgs args )
         {
-            if ( ReferenceEquals( sender, _designChanging ) )
+            if ( ReferenceEquals( sender, DesignView.Changing ) )
                 return;
             UpdateSplitPreviewStatus( buffers, preview, validity );
             PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
@@ -603,7 +602,7 @@ public sealed partial class StudioWindow
             await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
             if ( !operation.IsCurrent )
                 return;
-            preview.Content = LiveDesignDocuments( buffers, split: true );
+            preview.Content = DesignView.Render( buffers, split: true );
             UpdateSplitPreviewStatus( buffers, preview, validity );
             UpdateLayout();
             foreach ( var buffer in buffers )

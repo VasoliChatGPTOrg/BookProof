@@ -249,9 +249,6 @@
   <data name="Copy" xml:space="preserve">
     <value>Copy</value>
   </data>
-  <data name="CopySelectedText" xml:space="preserve">
-    <value>Copy selected text</value>
-  </data>
   <data name="CorrectionPanel" xml:space="preserve">
     <value>Correction panel</value>
   </data>
@@ -341,9 +338,6 @@
   </data>
   <data name="Document" xml:space="preserve">
     <value>Document</value>
-  </data>
-  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
-    <value>Document changed in another view; reopen this paragraph before editing.</value>
   </data>
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Document paper and zoom reset</value>
@@ -599,9 +593,6 @@
   </data>
   <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
     <value>{0} language updated in the active draft · Undo restores it</value>
-  </data>
-  <data name="LastValidDesignPreview" xml:space="preserve">
-    <value>{0} · Preview shows last valid XHTML. Fix source errors to resume Design editing.</value>
   </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Last visible change</value>
@@ -1126,9 +1117,6 @@
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
   </data>
-  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
-    <value>Read-only original · {0}. Select text to copy with {1} or the context menu. Book content cannot be edited here.</value>
-  </data>
   <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
     <value>Read-only PDF page {0}. </value>
   </data>
@@ -1380,9 +1368,6 @@
   </data>
   <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
     <value> Select an HTML resource first.</value>
-  </data>
-  <data name="SelectParagraph" xml:space="preserve">
-    <value>Select paragraph</value>
   </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Select text or navigate to a supported paragraph.</value>

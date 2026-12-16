@@ -379,4 +379,19 @@
   <data name="ChangeNavigationTruncated" xml:space="preserve">
     <value>{0}: избор се наставља изван овог опсега извора</value>
   </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>Копирај изабрани текст</value>
+  </data>
+  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
+    <value>Документ је измењен у другом приказу; поново отворите овај пасус пре уређивања.</value>
+  </data>
+  <data name="LastValidDesignPreview" xml:space="preserve">
+    <value>{0} · Преглед приказује последњи исправан XHTML. Исправите грешке у извору да наставите уређивање у Дизајну.</value>
+  </data>
+  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
+    <value>Оригинал само за читање · {0}. Изаберите текст за копирање помоћу {1} или контекстног менија. Садржај књиге се овде не може уређивати.</value>
+  </data>
+  <data name="SelectParagraph" xml:space="preserve">
+    <value>Изабери пасус</value>
+  </data>
 </root>

@@ -250,9 +250,6 @@
   <data name="Copy" xml:space="preserve">
     <value>Копирај</value>
   </data>
-  <data name="CopySelectedText" xml:space="preserve">
-    <value>Копирај изабрани текст</value>
-  </data>
   <data name="CorrectionPanel" xml:space="preserve">
     <value>Панел исправки</value>
   </data>
@@ -342,9 +339,6 @@
   </data>
   <data name="Document" xml:space="preserve">
     <value>Документ</value>
-  </data>
-  <data name="DocumentChangedInAnotherViewReopenThisParagraphBefore" xml:space="preserve">
-    <value>Документ је измењен у другом приказу; поново отворите овај пасус пре уређивања.</value>
   </data>
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Папир и увећање документа су враћени на почетно</value>
@@ -600,9 +594,6 @@
   </data>
   <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
     <value>Језик за {0} је ажуриран у активном нацрту · Опозови га враћа</value>
-  </data>
-  <data name="LastValidDesignPreview" xml:space="preserve">
-    <value>{0} · Преглед приказује последњи исправан XHTML. Исправите грешке у извору да наставите уређивање у Дизајну.</value>
   </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Последња видљива измена</value>
@@ -1127,9 +1118,6 @@
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Оригинал само за читање</value>
   </data>
-  <data name="ReadOnlyOriginalSelectTextToCopy" xml:space="preserve">
-    <value>Оригинал само за читање · {0}. Изаберите текст за копирање помоћу {1} или контекстног менија. Садржај књиге се овде не може уређивати.</value>
-  </data>
   <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
     <value>PDF страна {0} само за читање. </value>
   </data>
@@ -1381,9 +1369,6 @@
   </data>
   <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
     <value> Прво изаберите HTML ресурс.</value>
-  </data>
-  <data name="SelectParagraph" xml:space="preserve">
-    <value>Изабери пасус</value>
   </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Изаберите текст или пређите на подржани пасус.</value>

@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App;
@@ -257,27 +256,6 @@ public sealed partial class StudioWindow
         Describe( tab, label );
         AttachDocumentTab( tab, location );
         return tab;
-    }
-
-    private static void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
-    {
-        AutomationProperties.SetHelpText( display, UiText.Format( UiText.ReadOnlyOriginalSelectTextToCopy, buffer.Path, ShortcutConvention.Current.Describe( Key.C, ShortcutKeys.Command ) ) );
-        var copy = new MenuItem
-        {
-            Header = UiText.CopySelectedText
-        };
-        var all = new MenuItem
-        {
-            Header = UiText.SelectParagraph
-        };
-        copy.Click += ( _, _ ) => display.Copy();
-        all.Click += ( _, _ ) => display.SelectAll();
-        var menu = new ContextMenu
-        {
-            Items = { copy, all }
-        };
-        menu.Opening += ( _, _ ) => copy.IsEnabled = display.CanCopy;
-        display.ContextMenu = menu;
     }
 
     private TextBlock ResourceBoundary( SourceBuffer buffer, bool design = false )
