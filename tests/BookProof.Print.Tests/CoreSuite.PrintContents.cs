@@ -224,14 +224,42 @@ internal sealed partial class CoreSuite
                 Check( PrintPageTexts( started.Layout )[ 3 ] == "Uvod 7 Prvi deo 7 Tačka 7 Uvod 8 Трећа глава 9", "Contents at the end do not name a numbering that starts late: " + PrintPageTexts( started.Layout )[ 3 ] );
 
                 var many = string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<h2 id='g{number}'>Glava {number}</h2><p>Tekst {number}.</p>" ) );
-                var entries = "<nav epub:type='toc'><ol>" + string.Concat( Enumerable.Range( 1, 40 ).Select( number => $"<li><a href='prva.xhtml#g{number}'>Glava {number}</a></li>" ) ) + "</ol></nav>";
+                var entries = ChapterNavigation( 40 );
                 var moved = ( await PrintOnA6( await PrintContentsBook( entries, many ), PrintProfileStating( ( "tocPlacement", "beginning" ), ( "skipNumber", 3m ), ( "frontRoman", true ) ) ) ).Layout;
                 var front = string.Join( " ", PrintPageTexts( moved ).Take( moved.Contents[ 0 ].PageIndex ?? 0 ) ) + " ";
                 Check( moved.Contents.All( line => line.PageIndex is { } page && line.PageLabel == moved.Pages[ page ].Running.Label && line.PageLabel.Length > 0
                            && front.Contains( $"{line.Label} {line.PageLabel} ", StringComparison.Ordinal ) ) && moved.Findings.IsEmpty,
                     "Contents that move the chapters do not name the labels of their final pages: " + front );
             } );
+
+        // Issue #589 ("verify ... pagination convergence"; finding ContentsPageLabelsUnsettled, at most 3 extra rounds) and
+        // #689 (transferred open point "no test triggers the unsettled-labels finding"): when a label is so long that it wraps
+        // every contents line, the contents take a second page and move the chapters to a page with a short label, which lets the
+        // contents shrink again. The labels never settle, the print still completes after the bounded rounds and reports the
+        // finding once, while a page map whose labels fit converges without it.
+        await Test( "Printed contents whose page labels keep moving the chapters stop after the bounded rounds and are reported as unsettled",
+            async () =>
+            {
+                var chapters = string.Concat( Enumerable.Range( 1, 8 ).Select( number => $"<h2 id='g{number}'>G{number}</h2>" ) );
+                var entries = ChapterNavigation( 8 );
+                var alternating = await PrintContentsBook( entries, chapters );
+                var before = ResourceBytes( alternating );
+                var unsettled = ( await PrintOnA6( alternating, PrintProfileStating( ( "tocPlacement", "beginning" ),
+                    ( "pageMap", "2 = Vrlo-duga-oznaka-strane-koja-sigurno-prelama-red-1; 3- = 1" ) ) ) ).Layout;
+                Check( unsettled.Findings.Count( finding => finding.Kind == PrintFindingKind.ContentsPageLabelsUnsettled ) == 1
+                       && unsettled.Findings.Single( finding => finding.Kind == PrintFindingKind.ContentsPageLabelsUnsettled ).Message == PrintText.PrintContentsPageLabelsUnsettled
+                       && unsettled.Contents.Length == 8 && PrintLeftBook( alternating, before ),
+                    "Alternating contents labels were not reported once as unsettled: " + string.Join( " ", unsettled.Findings.Select( finding => finding.Kind ) ) );
+                var settled = ( await PrintOnA6( alternating, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "pageMap", "2 = A-1; 3- = 1" ) ) ) ).Layout;
+                Check( settled.Findings.All( finding => finding.Kind != PrintFindingKind.ContentsPageLabelsUnsettled )
+                       && settled.Contents.All( line => line.PageIndex is { } page && line.PageLabel == settled.Pages[ page ].Running.Label ),
+                    "Contents whose labels fit were reported as unsettled or name other pages: " + string.Join( " ", settled.Findings.Select( finding => finding.Kind ) ) );
+            } );
         return;
+
+        // The navigation document listing "Glava 1" to "Glava count", each leading to the heading g1 to gcount of prva.xhtml.
+        static string ChapterNavigation( int count ) =>
+            "<nav epub:type='toc'><ol>" + string.Concat( Enumerable.Range( 1, count ).Select( number => $"<li><a href='prva.xhtml#g{number}'>Glava {number}</a></li>" ) ) + "</ol></nav>";
 
         static string ListedEntries( PrintContents contents ) => string.Join( " | ",
             contents.Entries.Select( entry => $"{entry.Level} {entry.Label} > {entry.Path[ "OEBPS/".Length .. ]}#{entry.Fragment}" ) );
