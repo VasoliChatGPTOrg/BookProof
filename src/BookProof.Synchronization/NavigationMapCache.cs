@@ -4,7 +4,7 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Synchronization;
 
 /// <summary>Shares the current map across synchronization, status and navigation requests on one dispatcher.</summary>
-public sealed class NavigationMapCache( Func<EditingSession> current, Func<PdfTextLayer?> pdfLayer, Func<bool> closed ) : IDisposable
+public sealed class NavigationMapCache( Func<EditingSession> currentSession, Func<PdfTextLayer?> pdfLayer, Func<bool> closed ) : IDisposable
 {
     private readonly LatestOperation _navigationMapWork = new();
     private NavigationInput? _navigationBefore, _navigationAfter;
@@ -51,7 +51,7 @@ public sealed class NavigationMapCache( Func<EditingSession> current, Func<PdfTe
 
     private Task<NavigationMap> CurrentBuild()
     {
-        var session = current();
+        var session = currentSession();
         var before = Capture( BookSide.Original );
         var after = Capture( BookSide.Revision );
         var pdf = pdfLayer();

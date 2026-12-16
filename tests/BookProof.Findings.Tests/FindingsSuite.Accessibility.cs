@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Findings.Accessibility;
 
 namespace Vipl.BookProof.Findings.Tests;
 

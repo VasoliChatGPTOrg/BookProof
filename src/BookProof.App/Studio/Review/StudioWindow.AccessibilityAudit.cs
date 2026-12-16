@@ -1,4 +1,3 @@
-using Vipl.BookProof.Findings.Accessibility;
 using Vipl.BookProof.Findings.Localization;
 
 namespace Vipl.BookProof.App;

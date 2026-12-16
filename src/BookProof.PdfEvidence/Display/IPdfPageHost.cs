@@ -33,7 +33,7 @@ public interface IPdfPageHost
     MenuItem PdfMenuItem( string id, string label, bool check = false );
     IDisposable BeginRender( Action cancel );
     void ShowStatus( string message );
-    void ReportFailure( Exception error );
+    void ReportFailure( Exception failure );
     void CancelChangeNavigation();
     void ActivatePdfSource();
     void UpdatePdfAppearanceControls();

@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Findings.Accessibility;
+namespace Vipl.BookProof.Findings;
 
 /// <summary>Audits the revision in reading order and publishes the exact rows shared by Review and the audit dialog.</summary>
 public static class AccessibilityFindings

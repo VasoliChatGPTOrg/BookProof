@@ -41,7 +41,7 @@ public sealed partial class StudioWindow
         public MenuItem PdfMenuItem( string id, string label, bool check = false ) => window.PdfMenuItem( id, label, check );
         public IDisposable BeginRender( Action cancel ) => window.Work.Begin( WorkKind.RenderingPdf, UiText.WorkRenderingPdf, cancel );
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
-        public void ReportFailure( Exception error ) => window.ShowOperationFailure( error, PdfEvidenceText.PDFSource );
+        public void ReportFailure( Exception failure ) => window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource );
         public void CancelChangeNavigation() => window.CancelChangeNavigation();
         public void ActivatePdfSource() => window.ActivatePdfSource();
         public void UpdatePdfAppearanceControls() => window.UpdatePdfAppearanceControls();

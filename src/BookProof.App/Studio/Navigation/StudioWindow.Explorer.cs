@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         public bool IsRendering => window._rendering.Suppressed;
         public T Named<T>( string name, T control ) where T : Control => window.Named( name, control );
         public Task OpenAsync( object target ) => window.OpenExplorerLocationAsync( target );
-        public void Report( Exception error, string title ) => window.ShowOperationFailure( error, title, UiText.CouldNotOpenResourceMessage );
+        public void Report( Exception failure, string title ) => window.ShowOperationFailure( failure, title, UiText.CouldNotOpenResourceMessage );
         public void HistoryChanged() => window.UpdateCommandAvailability( [ ContentsBackCommand, ContentsForwardCommand ] );
     }
 

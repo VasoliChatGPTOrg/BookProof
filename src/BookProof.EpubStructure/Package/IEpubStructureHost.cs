@@ -12,8 +12,8 @@ public interface IEpubStructureHost<TOwner>
     string BookTitle { get; }
     Task<string?> PickResourceAsync( string title, string[] patterns );
     Task<ImmutableArray<byte>> ReadResourceAsync( string file );
-    bool IsExpected( Exception error );
-    void Report( Exception error, string operation, string context );
+    bool IsExpected( Exception failure );
+    void Report( Exception failure, string operation, string context );
     void FollowUp( string command );
     Task OpenAsync( DocumentLocation location );
     Task RefreshAsync();

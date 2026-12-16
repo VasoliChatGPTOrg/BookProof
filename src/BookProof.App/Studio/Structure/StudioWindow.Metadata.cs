@@ -25,8 +25,8 @@ public sealed partial class StudioWindow
             set => window.GlobalStatus.Text = value;
         }
 
-        public bool IsExpected( Exception error ) => CommandFailurePolicy.IsExpected( error );
-        public void Report( Exception error, string operation, string context ) => window.ShowOperationFailure( error, operation, context );
+        public bool IsExpected( Exception failure ) => CommandFailurePolicy.IsExpected( failure );
+        public void Report( Exception failure, string operation, string context ) => window.ShowOperationFailure( failure, operation, context );
         public void FollowUp( string command ) => window.FollowUpCommandTask = window.RunAfterCurrentCommandAsync( command );
         public Task OpenAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
         public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();

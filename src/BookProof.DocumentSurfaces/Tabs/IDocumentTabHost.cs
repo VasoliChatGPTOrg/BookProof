@@ -23,7 +23,7 @@ public interface IDocumentTabHost
     Task ExecuteAsync( string id );
     void RestoreDocumentFocus();
     void ShowStatus( string message );
-    void ReportFailure( Exception error, string message );
+    void ReportFailure( Exception failure, string message );
     void PrepareMove();
     void CancelSourceInput();
 

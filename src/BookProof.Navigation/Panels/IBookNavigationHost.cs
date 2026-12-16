@@ -11,6 +11,6 @@ public interface IBookNavigationHost
     bool IsRendering { get; }
     T Named<T>( string name, T control ) where T : Control;
     Task OpenAsync( object target );
-    void Report( Exception error, string title );
+    void Report( Exception failure, string title );
     void HistoryChanged();
 }
