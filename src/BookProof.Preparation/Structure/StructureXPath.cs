@@ -32,15 +32,13 @@ public sealed class StructureXPath
     /// <summary>The prefixes an expression can use besides <c>xml</c>, in the order a refusal lists them.</summary>
     public static ImmutableArray<string> Prefixes { get; } = [ .. Bindings.Select( binding => binding.Prefix ) ];
 
-    // Each evaluation runs a clone, so one selector can serve several documents and threads.
-    private readonly XPathExpression? _all, _first;
+    private readonly XPathExpression? _selector;
 
-    private StructureXPath( string expression, string effective, XPathExpression? all, XPathExpression? first )
+    private StructureXPath( string expression, string effective, XPathExpression? selector )
     {
         Expression = expression;
         Effective = effective;
-        _all = all;
-        _first = first;
+        _selector = selector;
     }
 
     /// <summary>The expression as written.</summary>
@@ -50,7 +48,7 @@ public sealed class StructureXPath
     public string Effective { get; }
 
     /// <summary>Whether the expression is empty or <see cref="Off"/>, so that it selects nothing and reads no document.</summary>
-    public bool IsOff => _all is null;
+    public bool IsOff => _selector is null;
 
     /// <summary>Checks and compiles <paramref name="expression"/>.</summary>
     /// <exception cref="InvalidDataException">The expression cannot select elements; the message names it.</exception>
@@ -64,7 +62,7 @@ public sealed class StructureXPath
 
         var trimmed = expression.Trim();
         if ( trimmed.Length == 0 || trimmed == Off )
-            return new( expression, trimmed, null, null );
+            return new( expression, trimmed, null );
 
         var namespaces = Namespaces();
         var scan = XPathNameScanner.Qualify( expression, ElementPrefix, namespaces );
@@ -80,9 +78,9 @@ public sealed class StructureXPath
             throw new InvalidDataException( refusal );
         }
 
-        var all = Compile( scan.Qualified, expression, namespaces );
-        return all.ReturnType == XPathResultType.NodeSet
-            ? new( expression, scan.Qualified, all, Compile( "(" + scan.Qualified + ")[1]", expression, namespaces ) )
+        var selector = Compile( scan.Qualified, expression, namespaces );
+        return selector.ReturnType == XPathResultType.NodeSet
+            ? new( expression, scan.Qualified, selector )
             : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathExpressionNotNodeSet, expression ) );
     }
 
@@ -93,7 +91,11 @@ public sealed class StructureXPath
     /// <exception cref="InvalidDataException">The expression selects text, an attribute or another node that is not an element.</exception>
     internal IEnumerable<XPathNavigator> SelectElements( XPathNavigator document )
     {
-        var selected = Nodes( document, _all );
+        // Only the checked node-set expression reaches the navigator. SelectFirst consumes the
+        // same sequence without constructing another XPath expression from the user's text.
+        if ( _selector is null )
+            yield break;
+        var selected = document.Select( _selector );
         while ( selected.MoveNext() )
         {
             yield return Element( selected.Current! );
@@ -102,25 +104,10 @@ public sealed class StructureXPath
 
     /// <summary>The first element in document order the expression selects in <paramref name="document"/>, or null.</summary>
     /// <exception cref="InvalidDataException">The first node selected is not an element.</exception>
-    internal XPathNavigator? SelectFirst( XPathNavigator document )
-    {
-        var selected = Nodes( document, _first );
-        return selected.MoveNext() ? Element( selected.Current! ).Clone() : null;
-    }
+    internal XPathNavigator? SelectFirst( XPathNavigator document ) => SelectElements( document ).FirstOrDefault()?.Clone();
 
     private XPathNavigator Element( XPathNavigator node ) => node.NodeType == XPathNodeType.Element ? node
         : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathSelectsNonElements, Expression ) );
-
-    // Parse has verified that these compiled expressions return node sets. Book text is only read as data.
-    private static XPathNodeIterator Nodes( XPathNavigator document, XPathExpression? selector )
-    {
-        if ( selector is null )
-        {
-            throw new InvalidOperationException( "A selector that is off selects nothing." );
-        }
-
-        return ( XPathNodeIterator ) document.Evaluate( selector.Clone() );
-    }
 
     private static XPathExpression Compile( string qualified, string expression, IXmlNamespaceResolver namespaces )
     {

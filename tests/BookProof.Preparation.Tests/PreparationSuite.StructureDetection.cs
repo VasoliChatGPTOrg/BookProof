@@ -245,6 +245,17 @@ internal sealed partial class PreparationSuite
                     output.Marks.Select( mark => $"{mark.Element.Anchor.Path}#{mark.Element.Anchor.Fragment}:{mark.Chapter}:{mark.Rule}:{mark.Break}" ) );
             } );
 
+        // #682 and #453: the first result of a union follows document order, including a quoted predicate.
+        await Test( "Structure start takes the first match of the validated selector without rewriting it",
+            () =>
+            {
+                ImmutableArray<StructureSource> sources = [ new( "chapter.xhtml", StructureXhtml( "<h1>Title</h1><p id='later'>Later</p>" ) ) ];
+                const string selector = "//p[@id='later'] | //h1";
+                var result = StructureDetection.Detect( sources, new( "", ChapterMark.None, "", selector, false ) );
+                Check( result.Start is { Element: "h1", Excerpt: "Title" } );
+                return Task.CompletedTask;
+            } );
+
         // Issue #453 (cancellable bounded evaluation): a cancelled preview or detection stops before the next document and
         // returns nothing partial, so a superseded preview cannot replace a newer one.
         await Test( "Structure detection stops before the next document when its evaluation is cancelled",
