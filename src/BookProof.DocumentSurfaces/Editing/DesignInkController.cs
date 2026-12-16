@@ -8,6 +8,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public sealed class DesignInkController( Func<EditingSession> current, Action modeChanged, Action<string> report )
 {
     private EditingSession Session => current();
+
     private WorkspaceState State => Session.Workspace;
 
     /// <summary>What the pointer does on Design text while ink is on: draw with a brush, or erase whole strokes.</summary>

@@ -3,8 +3,13 @@ using Avalonia.Threading;
 namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>Matches complete blocks off the UI thread and keeps the two panes aligned across width changes.</summary>
-public sealed class UniformComparisonLayout( DocumentViews views, Func<bool> active, Func<Comparison?> comparisonForView,
-    SuppressionScope restoring, SuppressionScope rendering, Func<BookSide, ReadingPosition?> read, Action<BookSide, ReadingPosition> restore,
+public sealed class UniformComparisonLayout( DocumentViews views,
+    Func<bool> active,
+    Func<Comparison?> comparisonForView,
+    SuppressionScope restoring,
+    SuppressionScope rendering,
+    Func<BookSide, ReadingPosition?> read,
+    Action<BookSide, ReadingPosition> restore,
     Action updateLayout ) : IDisposable
 {
     private const int UniformPaperInset = 16;

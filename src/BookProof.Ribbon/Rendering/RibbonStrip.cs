@@ -37,12 +37,12 @@ public sealed class RibbonStrip : Panel
             group.Measure( new( group.WidthFor( placement.Size ), availableSize.Height ) );
         }
         OverflowGroups = [ .. groups.Where( ( _, index ) => layout.Groups[ index ].InOverflow ) ];
-        if ( OverflowButton is { } shown )
-        {
-            shown.IsVisible = OverflowGroups.Count > 0;
-            shown.Measure( new( shown.IsVisible ? double.PositiveInfinity : 0, availableSize.Height ) );
-        }
-        return new( layout.Width, StudioLayout.Number( "Ribbon.CommandHeight", this ) );
+        var size = new Size( layout.Width, StudioLayout.Number( "Ribbon.CommandHeight", this ) );
+        if ( OverflowButton is not { } shown )
+            return size;
+        shown.IsVisible = OverflowGroups.Count > 0;
+        shown.Measure( new( shown.IsVisible ? double.PositiveInfinity : 0, availableSize.Height ) );
+        return size;
     }
 
     private double MeasureOverflow()

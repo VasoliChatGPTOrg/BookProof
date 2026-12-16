@@ -14,6 +14,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public sealed class DocumentSplitPresenter( IDocumentSplitHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     public NativeCodeEditor? SecondDocumentView { get; private set; }

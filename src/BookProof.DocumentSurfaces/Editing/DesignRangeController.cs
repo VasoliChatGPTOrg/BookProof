@@ -28,7 +28,9 @@ public interface IDesignRangeHost
 public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews views, EventWork events )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private SourceBuffer? ActiveBuffer => Session.FindBuffer( State.ActiveSide, State.ActivePath );
 
     private DesignDocument SourceLocationModel( SourceBuffer buffer ) => views[ buffer.Side ].SourceModel( buffer, Session.BookFor( buffer.Side ) );

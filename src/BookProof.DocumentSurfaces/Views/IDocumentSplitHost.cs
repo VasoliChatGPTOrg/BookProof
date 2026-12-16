@@ -7,8 +7,12 @@ public interface IDocumentSplitHost
 {
     EditingSession Session { get; }
     DocumentViews Views { get; }
+
     Button CloseButton();
+
     NativeCodeEditor CreateCodeView( SourceBuffer buffer, Action<Action> releaseWith );
+
     DesignTextRenderer RendererFor( BookSide side );
+
     void Refresh();
 }
