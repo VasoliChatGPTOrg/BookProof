@@ -660,4 +660,7 @@
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Prihvaćene izmene transformacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Plan automatizacije</value>
+  </data>
 </root>

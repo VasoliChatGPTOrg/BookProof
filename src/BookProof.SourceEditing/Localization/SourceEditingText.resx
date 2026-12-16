@@ -532,4 +532,13 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
   </data>
+  <data name="RibbonDrafts" xml:space="preserve">
+    <value>Drafts</value>
+  </data>
+  <data name="RibbonEditHtml" xml:space="preserve">
+    <value>Edit HTML</value>
+  </data>
+  <data name="RibbonSourceEditor" xml:space="preserve">
+    <value>Source editor</value>
+  </data>
 </root>

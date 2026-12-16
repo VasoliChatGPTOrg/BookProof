@@ -533,4 +533,13 @@
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Грешке и упозорења извора · изаберите да отворите тачан опсег. Ознаке нацрт/потврђено идентификују проверени текст; провере профила остају засебне.</value>
   </data>
+  <data name="RibbonDrafts" xml:space="preserve">
+    <value>Нацрти</value>
+  </data>
+  <data name="RibbonEditHtml" xml:space="preserve">
+    <value>Уреди HTML</value>
+  </data>
+  <data name="RibbonSourceEditor" xml:space="preserve">
+    <value>Уређивач извора</value>
+  </data>
 </root>

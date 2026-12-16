@@ -1300,4 +1300,7 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="OpenCssRule" xml:space="preserve">
     <value>Otvori pravilo: {0}</value>
   </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Izmeni stil…</value>
+  </data>
 </root>

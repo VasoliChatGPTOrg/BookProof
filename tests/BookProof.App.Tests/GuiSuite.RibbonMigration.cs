@@ -246,14 +246,14 @@ internal sealed partial class GuiSuite
         // must fit between their built-in groups without replacing either validation command.
         Test( "Structure accepts one ordered contribution on EPUB and Validation",
             () => CheckOrderedGroups( "workspace-structure",
-                ( StudioRibbonTab.Epub, [ UiText.Source, NavigationText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
+                ( StudioRibbonTab.Epub, [ UiText.Source, NavigationText.RibbonNotes, SourceEditingText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
                 ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, NavigationText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
 
         // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
         // on Proofing and View while keeping the dictionaries and panels in their original order.
         Test( "Review accepts one ordered contribution on Proofing and View",
             () => CheckOrderedGroups( "workspace-review",
-                ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
+                ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
                 ( StudioRibbonTab.View, [ UiText.Document, NavigationText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
 
         void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )

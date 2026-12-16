@@ -1,6 +1,7 @@
 using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Preferences;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Reading;
 
@@ -13,6 +14,8 @@ public sealed class ReadingModule : IBookProofModule, ILocalizedModule
 
     public void Register( IServiceCollection services )
     {
+        services.AddSingleton( new PanelDefinition( "bookmarks", () => ReadingText.RibbonBookmarks ) );
+        services.AddSingleton( new PanelDefinition( "annotations", () => ReadingText.RibbonAnnotations ) );
         services.AddSingleton( provider =>
         {
             var preferences = provider.GetRequiredService<IWorkspacePreferences>();

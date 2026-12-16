@@ -288,4 +288,7 @@ Suggestion: {4}</value>
   <data name="PersonalDictionaryChanged" xml:space="preserve">
     <value>The personal dictionary changed. Reopen it before saving edits.</value>
   </data>
+  <data name="RibbonIssues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
 </root>

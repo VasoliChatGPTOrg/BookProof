@@ -3,6 +3,7 @@ using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Formatting.Themes;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Formatting;
 
@@ -22,5 +23,12 @@ public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyl
 
     public Styles CreateStyles() => new FormattingLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddSingleton( new PanelDefinition( "styles", () => FormattingText.Styles ) );
+        services.AddSingleton( new PanelPlacement( "styles", "new-style", 10, () => FormattingText.NewStyle, "plus" ) );
+        services.AddSingleton( new PanelPlacement( "styles", "modify-style", 20, () => FormattingText.ModifyStyle, "edit" ) );
+        services.AddSingleton( new PanelPlacement( "styles", "stylesheet", 30, () => FormattingText.Stylesheet, "stylesheet" ) );
+        services.AddScoped<ISessionParticipant<EditingSession>, DraftStyleOptimizer>();
+    }
 }

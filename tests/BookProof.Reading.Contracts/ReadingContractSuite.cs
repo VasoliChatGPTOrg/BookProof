@@ -5,8 +5,9 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
+using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Reading.Contracts;
@@ -35,6 +36,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
         // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.
         Check( manifest.Packages.Length == 12 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 12 );
+        // #647 and #671. Only Shell and Reading supply panels here. Omitted editors contribute no panel commands.
+        var panels = services.GetServices<PanelDefinition>().Select( panel => panel.Id ).Order( StringComparer.Ordinal );
+        Check( panels.SequenceEqual( [ "annotations", "bookmarks", "history" ] ) );
+        Check( !services.GetServices<PanelPlacement>().Any() );
         var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
         Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
         var saved = new WorkspaceState

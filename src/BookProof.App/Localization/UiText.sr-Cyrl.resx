@@ -499,9 +499,6 @@
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Недостаје боја синтаксе извора: {0}</value>
   </data>
-  <data name="ModifyStyle" xml:space="preserve">
-    <value>Измени стил…</value>
-  </data>
   <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
     <value>Помери картицу тренутног документа улево</value>
   </data>
@@ -1825,9 +1822,6 @@
   <data name="RibbonLinks" xml:space="preserve">
     <value>Везе</value>
   </data>
-  <data name="RibbonEditHtml" xml:space="preserve">
-    <value>Уреди HTML</value>
-  </data>
   <data name="RibbonEditCss" xml:space="preserve">
     <value>Уреди CSS</value>
   </data>
@@ -1842,9 +1836,6 @@
   </data>
   <data name="RibbonApplyAll" xml:space="preserve">
     <value>Примени све</value>
-  </data>
-  <data name="RibbonDrafts" xml:space="preserve">
-    <value>Нацрти</value>
   </data>
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Уреди садржај</value>
@@ -2017,9 +2008,6 @@
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Примени предлог исправке</value>
   </data>
-  <data name="RibbonIssues" xml:space="preserve">
-    <value>Налази</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Изабери датотеку…</value>
   </data>
@@ -2124,9 +2112,6 @@
   </data>
   <data name="RibbonSearchPanel" xml:space="preserve">
     <value>Панел претраге</value>
-  </data>
-  <data name="RibbonSourceEditor" xml:space="preserve">
-    <value>Уређивач извора</value>
   </data>
   <data name="RibbonSearch" xml:space="preserve">
     <value>Претрага</value>
@@ -3091,9 +3076,6 @@
   <data name="RibbonPublishing" xml:space="preserve">
     <value>Објављивање</value>
   </data>
-  <data name="RibbonPublication" xml:space="preserve">
-    <value>Публикација</value>
-  </data>
   <data name="RibbonPreflight" xml:space="preserve">
     <value>Провера пре издавања</value>
   </data>
@@ -3114,9 +3096,6 @@
   </data>
   <data name="RibbonAutomationRun" xml:space="preserve">
     <value>Покретање</value>
-  </data>
-  <data name="AutomationPanel" xml:space="preserve">
-    <value>План аутоматизације</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>План аутоматизације још нема фаза.</value>

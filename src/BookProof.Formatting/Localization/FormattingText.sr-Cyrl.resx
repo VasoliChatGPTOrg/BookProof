@@ -1301,4 +1301,7 @@ ID: {1}
   <data name="OpenCssRule" xml:space="preserve">
     <value>Отвори правило: {0}</value>
   </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Измени стил…</value>
+  </data>
 </root>

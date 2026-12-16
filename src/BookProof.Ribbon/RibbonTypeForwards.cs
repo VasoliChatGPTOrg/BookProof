@@ -16,3 +16,5 @@ using Vipl.BookProof.Ribbon;
 [ assembly: TypeForwardedTo( typeof( SearchRequest ) ) ]
 [ assembly: TypeForwardedTo( typeof( FindPlaces ) ) ]
 [ assembly: TypeForwardedTo( typeof( PlaceSearchProvider ) ) ]
+[ assembly: TypeForwardedTo( typeof( PanelDefinition ) ) ]
+[ assembly: TypeForwardedTo( typeof( PanelPlacement ) ) ]

@@ -108,4 +108,7 @@
   <data name="PublicationReadinessShown" xml:space="preserve">
     <value>Spremnost publikacije: {0}</value>
   </data>
+  <data name="RibbonPublication" xml:space="preserve">
+    <value>Publikacija</value>
+  </data>
 </root>

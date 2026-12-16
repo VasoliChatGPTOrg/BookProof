@@ -81,6 +81,8 @@ class ModuleBuildTests(unittest.TestCase):
         consumers.add('BookProof.Module.Lexicon')
         # #655. Reading owns the fields selected by the portable ribbon descriptors.
         consumers.add('BookProof.Module.Reading')
+        # #647. Panel owners describe their actions in the portable contract without importing the renderer.
+        consumers.update('BookProof.Module.' + name for name in ('Automation', 'Formatting', 'Proofing', 'Publishing', 'SourceEditing'))
         self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
@@ -440,7 +442,7 @@ class ModuleBuildTests(unittest.TestCase):
         # rules, heuristics and plans that Automation runs left Core for the headless Preparation package, so the functional
         # area lists both packages and Automation consumes that domain. Preparation is neither a layout nor the editor.
         self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Preferences'))
+                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Preferences', 'BookProof.Module.Ribbon.Contracts'))
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
@@ -473,7 +475,7 @@ class ModuleBuildTests(unittest.TestCase):
         # check protects is unchanged, and the exact dependency list still refuses any other package.
         # #649: the style dialogs preview with the presentation rules the document views own.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.SourceEditing', 'BookProof.Module.EpubNavigation'))
+                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.EditorSurfaces', 'BookProof.Module.SourceEditing', 'BookProof.Module.EpubNavigation', 'BookProof.Module.Ribbon.Contracts'))
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
@@ -481,7 +483,7 @@ class ModuleBuildTests(unittest.TestCase):
         # consumes the accessor generator and the shared UI package as well.
         # #649: the proofing issues panel moved here and shows its rows in the findings table, which Findings owns.
         self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Findings', 'BookProof.Module.Typography', 'BookProof.Module.Preferences'))
+                                   uses=('BookProof.Module.Findings', 'BookProof.Module.Typography', 'BookProof.Module.Preferences', 'BookProof.Module.Ribbon.Contracts'))
 
     def test_structural_edits_have_headless_owners(self):
         # #678 and #667. Design breaks and list commands share one list engine. Print shares notes with the editor.
@@ -551,7 +553,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
         # #677. Typography previews apply through the same guarded editor as the other content commands.
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography', 'BookProof.Module.BlockEditing'), dependents=('BookProof.Module.Formatting',))
+                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography', 'BookProof.Module.BlockEditing', 'BookProof.Module.Ribbon.Contracts'), dependents=('BookProof.Module.Formatting',))
 
     def test_linked_editor_changes_do_not_rebuild_the_reader(self):
         # #654 and #671. A split view needs AvaloniaEdit. Neither the EPUB renderer nor Reading ships that adapter.
@@ -589,8 +591,8 @@ class ModuleBuildTests(unittest.TestCase):
                           if item.get('Include') == owner])
         files = tracked(ROOT)
         before = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.EpubNavigation', 'BookProof.Module.Generators',
-                          'BookProof.Module.UI'], before[owner]['dependencies'])
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.EpubNavigation', 'BookProof.Module.Ribbon.Contracts',
+                          'BookProof.Module.Generators', 'BookProof.Module.UI'], before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Publishing.Tests/BookProof.Publishing.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
         for path in ('src/BookProof.Publishing/PublicationReadiness.cs', 'src/BookProof.Publishing/PublicationPanel.cs',

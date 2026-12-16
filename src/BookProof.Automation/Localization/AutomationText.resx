@@ -660,4 +660,7 @@
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
   </data>
+  <data name="AutomationPanel" xml:space="preserve">
+    <value>Automation plan</value>
+  </data>
 </root>

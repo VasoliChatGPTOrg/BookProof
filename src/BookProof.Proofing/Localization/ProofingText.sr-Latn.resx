@@ -288,4 +288,7 @@ Predlog: {4}</value>
   <data name="PersonalDictionaryChanged" xml:space="preserve">
     <value>Lični rečnik je promenjen. Ponovo ga otvorite pre čuvanja izmena.</value>
   </data>
+  <data name="RibbonIssues" xml:space="preserve">
+    <value>Nalazi</value>
+  </data>
 </root>

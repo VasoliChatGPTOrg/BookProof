@@ -532,4 +532,13 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Greške i upozorenja izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
   </data>
+  <data name="RibbonDrafts" xml:space="preserve">
+    <value>Nacrti</value>
+  </data>
+  <data name="RibbonEditHtml" xml:space="preserve">
+    <value>Uredi HTML</value>
+  </data>
+  <data name="RibbonSourceEditor" xml:space="preserve">
+    <value>Uređivač izvora</value>
+  </data>
 </root>

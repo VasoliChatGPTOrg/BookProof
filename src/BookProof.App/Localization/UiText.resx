@@ -498,9 +498,6 @@
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Missing source syntax color: {0}</value>
   </data>
-  <data name="ModifyStyle" xml:space="preserve">
-    <value>Modify style…</value>
-  </data>
   <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
     <value>Move current document tab left</value>
   </data>
@@ -1824,9 +1821,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonLinks" xml:space="preserve">
     <value>Links</value>
   </data>
-  <data name="RibbonEditHtml" xml:space="preserve">
-    <value>Edit HTML</value>
-  </data>
   <data name="RibbonEditCss" xml:space="preserve">
     <value>Edit CSS</value>
   </data>
@@ -1841,9 +1835,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonApplyAll" xml:space="preserve">
     <value>Apply all</value>
-  </data>
-  <data name="RibbonDrafts" xml:space="preserve">
-    <value>Drafts</value>
   </data>
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Edit TOC</value>
@@ -2016,9 +2007,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Replace proofing suggestion</value>
   </data>
-  <data name="RibbonIssues" xml:space="preserve">
-    <value>Issues</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Choose file…</value>
   </data>
@@ -2123,9 +2111,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonSearchPanel" xml:space="preserve">
     <value>Search panel</value>
-  </data>
-  <data name="RibbonSourceEditor" xml:space="preserve">
-    <value>Source editor</value>
   </data>
   <data name="RibbonSearch" xml:space="preserve">
     <value>Search</value>
@@ -3090,9 +3075,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonPublishing" xml:space="preserve">
     <value>Publishing</value>
   </data>
-  <data name="RibbonPublication" xml:space="preserve">
-    <value>Publication</value>
-  </data>
   <data name="RibbonPreflight" xml:space="preserve">
     <value>Preflight</value>
   </data>
@@ -3113,9 +3095,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonAutomationRun" xml:space="preserve">
     <value>Run</value>
-  </data>
-  <data name="AutomationPanel" xml:space="preserve">
-    <value>Automation plan</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>The automation plan has no stages yet.</value>

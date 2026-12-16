@@ -768,7 +768,9 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertEqual({'Source.Wrap', '"view-code"'}, command_matrix.placement_targets(panel + '\n' + menu))
         self.assertFalse(command_matrix.placement_targets('// ' + panel + '\n/* ' + menu + ' */'))
         row = next(row for row in self.rows if row['id'] == 'view-code')
-        location = 'src/BookProof.App/Shell/Ribbon/ToolPanels.cs'
+        # #647. The source owner places view-code. The shared panel layout validates the contributions.
+        location = 'src/BookProof.SourceEditing/SourceEditingModule.cs'
+        self.assertNotIn('src/BookProof.App/Shell/Ribbon/ToolPanels.cs', row['placements'])
         self.assertIn(location, row['placements'])
         self.assertNotIn(location, row['handlers'])
 

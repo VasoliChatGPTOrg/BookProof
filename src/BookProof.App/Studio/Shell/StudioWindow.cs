@@ -339,7 +339,7 @@ public sealed partial class StudioWindow : Window
                     FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
                 }
             } ),
-            Cmd( StyleCommands.Modify, UiText.ModifyStyle, "stylesheet" ),
+            Cmd( StyleCommands.Modify, FormattingText.ModifyStyle, "stylesheet" ),
             Cmd( ParagraphPropertyWorkflows.PropertiesCommand, FormattingText.DirectParagraphFormatting, "settings" ),
             Row( InlineFormattingControls(), CharacterColorControls() ),
             ListEditingControls(),

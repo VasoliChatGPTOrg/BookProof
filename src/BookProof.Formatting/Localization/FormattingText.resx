@@ -1300,4 +1300,7 @@ A named style keeps your book consistent.</value>
   <data name="OpenCssRule" xml:space="preserve">
     <value>Open the rule: {0}</value>
   </data>
+  <data name="ModifyStyle" xml:space="preserve">
+    <value>Modify style…</value>
+  </data>
 </root>

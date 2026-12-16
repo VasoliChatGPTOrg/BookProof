@@ -498,9 +498,6 @@
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Nedostaje boja sintakse izvora: {0}</value>
   </data>
-  <data name="ModifyStyle" xml:space="preserve">
-    <value>Izmeni stil…</value>
-  </data>
   <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
     <value>Pomeri karticu trenutnog dokumenta ulevo</value>
   </data>
@@ -1824,9 +1821,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonLinks" xml:space="preserve">
     <value>Veze</value>
   </data>
-  <data name="RibbonEditHtml" xml:space="preserve">
-    <value>Uredi HTML</value>
-  </data>
   <data name="RibbonEditCss" xml:space="preserve">
     <value>Uredi CSS</value>
   </data>
@@ -1841,9 +1835,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonApplyAll" xml:space="preserve">
     <value>Primeni sve</value>
-  </data>
-  <data name="RibbonDrafts" xml:space="preserve">
-    <value>Nacrti</value>
   </data>
   <data name="RibbonEditToc" xml:space="preserve">
     <value>Uredi sadržaj</value>
@@ -2016,9 +2007,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Primeni predlog ispravke</value>
   </data>
-  <data name="RibbonIssues" xml:space="preserve">
-    <value>Nalazi</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Izaberi datoteku…</value>
   </data>
@@ -2123,9 +2111,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonSearchPanel" xml:space="preserve">
     <value>Panel pretrage</value>
-  </data>
-  <data name="RibbonSourceEditor" xml:space="preserve">
-    <value>Uređivač izvora</value>
   </data>
   <data name="RibbonSearch" xml:space="preserve">
     <value>Pretraga</value>
@@ -3090,9 +3075,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonPublishing" xml:space="preserve">
     <value>Objavljivanje</value>
   </data>
-  <data name="RibbonPublication" xml:space="preserve">
-    <value>Publikacija</value>
-  </data>
   <data name="RibbonPreflight" xml:space="preserve">
     <value>Provera pre izdavanja</value>
   </data>
@@ -3113,9 +3095,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonAutomationRun" xml:space="preserve">
     <value>Pokretanje</value>
-  </data>
-  <data name="AutomationPanel" xml:space="preserve">
-    <value>Plan automatizacije</value>
   </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>Plan automatizacije još nema faza.</value>

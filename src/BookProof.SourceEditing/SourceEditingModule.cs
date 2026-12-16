@@ -2,6 +2,7 @@ using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.SourceEditing.Themes;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.SourceEditing;
 
@@ -16,6 +17,9 @@ public sealed class SourceEditingModule : IBookProofModule, ILocalizedModule, IS
 
     public void Register( IServiceCollection services )
     {
+        services.AddSingleton( new PanelDefinition( "source", () => SourceEditingText.RibbonSourceEditor ) );
+        services.AddSingleton( new PanelPlacement( "source", "view-code", 10, () => SourceEditingText.RibbonEditHtml, "code" ) );
+        services.AddSingleton( new PanelPlacement( "source", "drafts", 20, () => SourceEditingText.RibbonDrafts, "draft" ) );
         services.AddScoped<ISessionParticipant<EditingSession>, SourceEditingSession>();
         services.AddScoped<ISessionParticipant<EditingSession>, ReplacementSession>();
     }

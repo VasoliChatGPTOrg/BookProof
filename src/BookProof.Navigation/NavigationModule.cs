@@ -18,6 +18,7 @@ public sealed class NavigationModule : IBookProofModule, ILocalizedModule, IStyl
 
     public void Register( IServiceCollection services )
     {
+        services.AddSingleton( new PanelDefinition( "notes", () => NavigationText.RibbonNotes ) );
         services.AddSingleton<BookPlaces>();
         services.AddScoped<ISessionParticipant<EditingSession>, FindSession>();
         services.AddSingleton( provider => new PlaceSearchProvider( SearchCategory.Structure, provider.GetRequiredService<BookPlaces>().StructureAsync ) );
