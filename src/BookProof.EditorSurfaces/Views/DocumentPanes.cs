@@ -65,11 +65,10 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
     {
         var triple = state is { ThreeWay: true, Mode: WorkMode.Compare };
         BookSide[] order = state is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
-        return order
+        return [ .. order
             .Where( side => state.Mode != WorkMode.Edit || side != BookSide.Original && hasRevision )
             // A reference out of view stays attached and compared; only its pane is left out.
-            .Where( side => side != BookSide.Original || !triple || state.OriginalPaneShown )
-            .ToArray();
+            .Where( side => side != BookSide.Original || !triple || state.OriginalPaneShown ) ];
     }
 
     public void AttachLiveBooks( Book? before, Book? after )
