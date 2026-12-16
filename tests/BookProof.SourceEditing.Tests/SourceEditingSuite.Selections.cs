@@ -10,9 +10,13 @@ internal sealed partial class SourceEditingSuite
         public EditingSession Session { get; } = session;
         public bool CanApply { get; set; } = true;
         public bool PdfFocused { get; set; }
+
         public void BeginCodeEdit() => throw new InvalidOperationException();
+
         public NativeCodeEditor EditorFor( SourceBuffer buffer ) => throw new InvalidOperationException();
+
         public bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor ) => throw new InvalidOperationException();
+
         public int Offset( SourceBuffer buffer, DocumentLocation location ) => location.SourceOffset ?? location.TextOffset;
     }
 
