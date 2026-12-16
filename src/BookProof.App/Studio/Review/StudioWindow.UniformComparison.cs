@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
 
     private async Task<UniformComparison?> EditUniformComparisonAsync( UniformComparison original )
     {
-        var settings = await DialogViewWindow.ShowAsync<UniformComparison?>( this, new DialogViewWindow( new UniformComparisonDialog( original ) ) );
+        var settings = await DialogViewWindow.ShowAsync<UniformComparison?>( this, new UniformComparisonDialog( original ) );
         return _closed ? null : settings;
     }
 
