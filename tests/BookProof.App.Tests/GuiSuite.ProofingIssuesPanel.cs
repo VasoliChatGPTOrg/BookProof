@@ -65,7 +65,11 @@ internal sealed partial class GuiSuite
         var search = Find<TextBox>( studio, "StudioProofingIssueSearch" );
         list.SelectedIndex = 0;
 
+        // #661 and #464. Refresh the feature's own counter after the filter invalidates the active command target.
+        var counter = Find<TextBlock>( studio, "StudioProofingIssueCount" );
+        Check( counter.Text == UiText.Format( ReviewText.ChangeIndexTotal, 1, 2 ) );
         search.Text = "ﬃ";
+        Check( counter.Text == UiText.Format( ReviewText.ChangeIndexTotal, 0, 1 ) );
         Check( list is { ItemCount: 1, SelectedIndex: - 1 } && studio.CommandUnavailable( "replace-proof-issue" ) is not null,
             "The search did not hide the other finding or left the hidden finding active" );
 

@@ -49,7 +49,7 @@ public sealed class ProofingIssuesPanel
                 ItemTemplate = new FuncDataTemplate<ViewChoice<ProofingFindingRow>?>( ( row, _ ) => row is null ? new TextBlock() : FindingsTable.Row( TableRow( row.Value ), Glyph ) )
             } );
         Describe( Findings, ProofingText.RibbonProofingIssuesPanel );
-        _count = Text( "", StudioClasses.Muted );
+        _count = RegisterControl( names, "StudioProofingIssueCount", Text( "", StudioClasses.Muted ) );
         _basis = RegisterControl( names, "StudioProofingIssueBasis", WrappedText( "" ) );
         _basis.Classes.Add( StudioClasses.Muted );
         _detail = RegisterControl( names, "StudioProofingIssueDetail", WrappedText( "" ) );

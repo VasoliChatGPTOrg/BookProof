@@ -10,6 +10,7 @@ public sealed partial class StudioWindow
 
     private void RegisterBookmarkCommands()
     {
+        ContentControlsChanged += ShowBookmarks;
         RegisterAnnotationCommands();
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         RegisterCleanReading();

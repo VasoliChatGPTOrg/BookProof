@@ -15,5 +15,11 @@ public sealed partial class StudioWindow
         return _publicationPanel.Build();
     }
 
-    private void ShowPublicationPanel() => _publicationPanel?.Refresh();
+    private void ShowPublicationPanel()
+    {
+        if ( _publicationPanel is not null && PanelVisible( PublicationPane ) )
+        {
+            _publicationPanel.Refresh();
+        }
+    }
 }

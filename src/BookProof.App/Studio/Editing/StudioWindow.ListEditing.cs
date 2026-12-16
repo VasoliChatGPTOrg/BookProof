@@ -33,6 +33,7 @@ public sealed partial class StudioWindow
 
     private void RegisterListCommands()
     {
+        ContentControlsChanged += UpdateListToggleState;
         ListCommands commands = new( () => _sessionScope?.Find<RichContentSession>(), ContentEditingUnavailable,
             () => ActiveListSelection().ItemsOnly, ProfileElementsUnavailable, UiText.Lookup );
         commands.Register( _commandRouter, EditListAsync );

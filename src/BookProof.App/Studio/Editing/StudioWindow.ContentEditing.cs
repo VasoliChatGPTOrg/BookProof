@@ -11,6 +11,7 @@ public sealed partial class StudioWindow : IContentCommandHost
     Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
 
     // Subscribers belong to this window and attach once, alongside their commands.
+    private event Action? ContentRefreshing;
     private event Action? ContentControlsChanged;
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
@@ -59,31 +60,11 @@ public sealed partial class StudioWindow : IContentCommandHost
 
     private void UpdateContentCommands()
     {
-        UpdateProofingFilterContext();
         if ( !_actionsAttached )
             return;
-        if ( PanelVisible( PublicationPane ) )
-        {
-            ShowPublicationPanel();
-        }
-
-        if ( PanelVisible( AutomationPane ) )
-        {
-            PlanPanel.Refresh();
-        }
-        else
-        {
-            UpdateAutomationCommands();
-        }
-
+        ContentRefreshing?.Invoke();
         UpdateCommandAvailability( _commandRouter.ContentChangeCommands );
-        UpdateScriptFormattingState();
-        UpdateListToggleState();
         ContentControlsChanged?.Invoke();
-        UpdateProofingCounter();
-        _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
-        ShowBookmarks();
-        ShowProjectPrintProfile();
     }
 
     internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands.Handlers;

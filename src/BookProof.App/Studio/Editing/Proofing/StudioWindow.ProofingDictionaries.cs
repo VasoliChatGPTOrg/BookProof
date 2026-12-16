@@ -5,6 +5,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    private void ShowProofingDictionaries() => _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
+
     private Task ManageProofingDictionariesAsync() => RunDictionaryDialogAsync( "manage-dictionaries",
         async ( project, personal, isCurrent, token ) =>
     {

@@ -160,6 +160,7 @@ public sealed partial class StudioWindow
 
     private void RegisterPrintCommands()
     {
+        ContentControlsChanged += ShowProjectPrintProfile;
         Printing.RegisterCommands( _commandRouter, _printCommands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
         RegisterTransformRuleCommands();
         RegisterPreparationReviewCommands();

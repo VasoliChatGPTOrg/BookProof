@@ -62,6 +62,7 @@ public sealed partial class StudioWindow
 
     private void RegisterInlineFormattingCommands()
     {
+        ContentControlsChanged += UpdateScriptFormattingState;
         InlineFormattingCommands formatting = new( ContentEditingUnavailable, ContentSelectionUnavailable, HasInlineSelection, () => _copiedInlineFormatting is not null );
         formatting.Register( _commandRouter, new( ToggleInlineFormattingAsync, ClearInlineFormattingAsync, CopyInlineFormattingAsync, ApplyCopiedFormattingAsync ) );
     }

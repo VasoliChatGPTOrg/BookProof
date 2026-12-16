@@ -523,6 +523,7 @@ public sealed partial class StudioWindow
 
     private void RegisterFileCommands()
     {
+        ContentRefreshing += ShowPublicationPanel;
         ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
         files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
             SaveLiveAsync, ExportLiveAsync, ShowPublicationReadinessAsync, ExportValidationReportAsync, ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
