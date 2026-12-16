@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Core.Markup;
 /// <summary>Lexical XML markers shared by tolerant source scanners; parsers keep their own exact rules.</summary>
 public static partial class XmlSyntax
 {
-    internal const string StylesheetInstruction = "<?xml-stylesheet";
+    public const string StylesheetInstruction = "<?xml-stylesheet";
     public const string CommentStart = "<!--";
     public const string CommentEnd = "-->";
     public const string CDataStart = "<![CDATA[";
