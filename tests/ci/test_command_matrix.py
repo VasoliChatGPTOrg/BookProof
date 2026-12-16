@@ -57,11 +57,11 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Formatting/FontCommands', '('),
                              ('BookProof.DocumentSurfaces/InkCommands', '('),
                              ('BookProof.DocumentSurfaces/DocumentPaneCommands', '('),
-                             ('BookProof.Shell/ProjectLifecycleCommands', '('),
+                             ('BookProof.Shell/Projects/ProjectLifecycleCommands', '('),
                              ('BookProof.Reading/SourcePageCommands', '('),
                              ('BookProof.Navigation/BookNavigationCommands', '('),
                              ('BookProof.Shell/DraftCommands', '('),
-                             ('BookProof.Shell/ProjectFileCommands', '('),
+                             ('BookProof.Shell/Projects/ProjectFileCommands', '('),
                              ('BookProof.Findings/Reports/ValidationReportCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
                              ('BookProof.SourceEditing/SourceLanguageCommands', '('),
@@ -137,7 +137,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('RibbonReferences', 'show-notes', 'show-notes', 1, 'BookProof.Navigation/BookNavigationCommands.cs'),
                 ('RibbonAnnotations', 'ink-pen', 'ink-eraser', 4, 'BookProof.DocumentSurfaces/InkCommands.cs'),
                 ('Workspace', 'split-document-right', 'redock-document', 5, 'BookProof.DocumentSurfaces/DocumentPaneCommands.cs'),
-                ('File', 'new-project', 'project-properties', 5, 'BookProof.Shell/ProjectLifecycleCommands.cs'),
+                ('File', 'new-project', 'project-properties', 5, 'BookProof.Shell/Projects/ProjectLifecycleCommands.cs'),
                 ('Font', 'font-size-increase', 'small-caps', 3, 'BookProof.Formatting/FontCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'proof-no-language', 'proof-no-language', 1, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
@@ -184,11 +184,11 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'apply-selected-drafts', 'apply-selected-drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
                 ('Source', 'drafts', 'drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
                 ('EPUB', 'report', 'report', 1, 'BookProof.Findings/Reports/ValidationReportCommands.cs'),
-                ('Compare', 'open-original', 'open-original', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
-                ('File', 'open-revision', 'open-revision', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
-                ('Compare', 'open-pdf', 'open-pdf', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
-                ('File', 'open-project', 'publication-readiness', 4, 'BookProof.Shell/ProjectFileCommands.cs'),
-                ('Compare', 'remove-original-source', 'remove-revision-source', 2, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('Compare', 'open-original', 'open-original', 1, 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
+                ('File', 'open-revision', 'open-revision', 1, 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
+                ('Compare', 'open-pdf', 'open-pdf', 1, 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
+                ('File', 'open-project', 'publication-readiness', 4, 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
+                ('Compare', 'remove-original-source', 'remove-revision-source', 2, 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
                 ('Panels', 'tool-docking', 'tool-docking', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Panels', 'hide-inspector', 'hide-inspector', 1, 'BookProof.Shell/PanelLayoutCommands.cs'),
                 ('Workspace', 'balance-source-columns', 'focus-source-divider', 2, 'BookProof.Shell/PanelLayoutCommands.cs'),
@@ -957,7 +957,7 @@ class CommandMatrixTests(unittest.TestCase):
     def test_project_file_commands_require_exact_bindings_and_the_live_file_adapter(self):
         # #646, #471 and #632 (2019c944). A save callback or report format cannot stand in for an exact command key.
         blocking = next(row for row in self.rows if row['id'] == 'show-blocking-error')
-        self.assertEqual(['src/BookProof.Shell/ProjectFileCommands.cs'], blocking['handlers'])
+        self.assertEqual(['src/BookProof.Shell/Projects/ProjectFileCommands.cs'], blocking['handlers'])
         self.assertTrue(blocking['registered'])
         self.assertEqual('Validation', blocking['category'])
         self.assertEqual([], blocking['placements'])
@@ -1210,7 +1210,7 @@ class CommandMatrixTests(unittest.TestCase):
 
     def test_only_the_command_router_can_register_a_catalog_id(self):
         # #646/#632: unrelated Register callbacks and action arguments falsely attributed these commands to dialogs.
-        for identifier, path in (('save', 'BookProof.Shell/ProjectFileCommands.cs'),
+        for identifier, path in (('save', 'BookProof.Shell/Projects/ProjectFileCommands.cs'),
                                  ('layout-save', 'BookProof.Shell/LayoutCommands.cs'),
                                  ('apply-drafts', 'BookProof.Shell/DraftCommands.cs')):
             with self.subTest(identifier=identifier):

@@ -4,6 +4,7 @@
     <Description>Offline dictionaries and language-aware lexical lookup.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />

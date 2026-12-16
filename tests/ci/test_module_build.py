@@ -568,7 +568,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertIsNotNone(ET.parse(ROOT / modules[owner]['project']).find('.//' + editor))
         for module in reader['dependencies']:
             self.assertIsNone(ET.parse(ROOT / modules[module]['project']).find('.//' + editor), module)
-        path = 'src/BookProof.EditorSurfaces/Views/LinkedEditors.cs'
+        path = 'src/BookProof.EditorSurfaces/Views/Linking/LinkedEditors.cs'
         changed = {**files, path: (files[path][0], 'd' * 40)}
         self.assertEqual({owner, 'BookProof.Module.Formatting'},
                          {item['id'] for item in plan(registry, changed)['modules'] if item['version'] != modules[item['id']]['version']})
@@ -782,7 +782,7 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.Shell',
                               # #649: the review, findings and find panels consume the shared UI package as well.
                               'BookProof.Module.Review', 'BookProof.Module.Findings', 'BookProof.Module.Navigation'},
-            'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
+            'src/BookProof.Zotero/Web/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             # #659 and #603. The credential contract and its isolation tests travel with the optional provider.
             'src/BookProof.Zotero/CredentialStore.cs': provider,
@@ -804,7 +804,7 @@ class ModuleBuildTests(unittest.TestCase):
             'src/BookProof.References/Citations/CitationUnlinking.cs': references,
             'tests/BookProof.References.Tests/ReferenceSuite.CitationEditing.cs': references,
             'tests/BookProof.References.Tests/ReferenceSuite.CitationStyles.cs': references,
-            'src/BookProof.References/Citations/CitationStylePreview.cs': references,
+            'src/BookProof.References/Citations/Styles/CitationStylePreview.cs': references,
         }
         for path, expected in cases.items():
             with self.subTest(path=path):

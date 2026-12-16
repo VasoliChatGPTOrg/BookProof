@@ -211,7 +211,7 @@ def draft_command_keys():
 def project_file_keys():
     """#646 and #477. Project actions and file busy states are resolved by the active language."""
     # #681. The palette report entry follows the format commands into Findings.
-    return (module_command_keys('BookProof.Shell/ProjectFileCommands.cs') | module_command_keys('BookProof.Shell/FileCommandRules.cs')
+    return (module_command_keys('BookProof.Shell/Projects/ProjectFileCommands.cs') | module_command_keys('BookProof.Shell/Projects/FileCommandRules.cs')
             | module_command_keys('BookProof.Findings/Reports/ValidationReportCommands.cs'))
 
 
@@ -294,7 +294,7 @@ def source_command_keys():
 
 def workspace_command_keys():
     """#646, #647 and #477. The workspace picker and router share the same localized refusal."""
-    return module_command_keys('BookProof.Shell/ShellSession.cs')
+    return module_command_keys('BookProof.Shell/Sessions/ShellSession.cs')
 
 
 def apparatus_command_keys():
@@ -388,7 +388,7 @@ COMMAND_TABLES = {
         'RibbonIncreaseFontSize', 'RibbonDecreaseFontSize', 'RibbonSmallCaps'},
     'BookProof.Navigation/BookNavigationCommands.cs': {
         'ContentsBack', 'ContentsForward', 'RibbonNextNote', 'RibbonPreviousNote', 'ShowBookContents', 'RibbonShowNotes'},
-    'BookProof.Shell/ProjectLifecycleCommands.cs': {
+    'BookProof.Shell/Projects/ProjectLifecycleCommands.cs': {
         'NewProject', 'CloseProject', 'SaveProjectAs', 'RevertProject', 'ProjectProperties'},
 }
 

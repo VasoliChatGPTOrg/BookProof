@@ -4,6 +4,7 @@
     <Description>Shared Avalonia primitives of the BookProof interface: the dialog base, common controls, the typed style classes and layout metrics, with their interface text.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/ControlsText.resx" CatalogNamespace="Vipl.BookProof.UI.Localization" CatalogAccess="public" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
