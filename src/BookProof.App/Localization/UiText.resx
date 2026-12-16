@@ -111,38 +111,11 @@
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Change 1 of 24 · OCR correction</value>
   </data>
-  <data name="ChangeLocatedInActivePane" xml:space="preserve">
-    <value>Selected change located · active pane only</value>
-  </data>
-  <data name="ChangeLocatedInGroup" xml:space="preserve">
-    <value>Selected change located · Locked group</value>
-  </data>
-  <data name="ChangeNavigationDraftsRetained" xml:space="preserve">
-    <value>Revision drafts retained; Apply/discard before locating committed changes</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
   </data>
-  <data name="ChangeNavigationNoAnchor" xml:space="preserve">
-    <value>{0}: no visible text anchor</value>
-  </data>
-  <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
-    <value>PDF: no resolved page anchor for this change</value>
-  </data>
-  <data name="ChangeNavigationTruncated" xml:space="preserve">
-    <value>{0}: selection continues beyond this source range</value>
-  </data>
   <data name="ChangeOf" xml:space="preserve">
     <value>Change {0} of {1} · {2} · {3} · {4}</value>
-  </data>
-  <data name="ChangePdfVerificationDetails" xml:space="preserve">
-    <value>Manually verified against PDF page {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
-  </data>
-  <data name="ChangePdfVerificationStale" xml:space="preserve">
-    <value>Previous PDF verification is stale for this change/context. Verify again after checking the scan.</value>
-  </data>
-  <data name="ChangeSourceAnchor" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} changes · local processing</value>
@@ -233,15 +206,6 @@
   </data>
   <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
     <value>Collecting local XHTML suggestions…</value>
-  </data>
-  <data name="CombinedPositions" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
-    <value>Committed comparison · revision drafts not located</value>
-  </data>
-  <data name="CommittedChangeHeader" xml:space="preserve">
-    <value>Change {0} · {1} · Committed</value>
   </data>
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
@@ -1086,9 +1050,6 @@
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB p. ambiguous</value>
-  </data>
-  <data name="PdfPositionLabel" xml:space="preserve">
-    <value>EPUB p. {0}</value>
   </data>
   <data name="PdfPositionNotLoaded" xml:space="preserve">
     <value>PDF not loaded</value>

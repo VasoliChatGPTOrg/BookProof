@@ -112,38 +112,11 @@
   <data name="Change1Of24OCRCorrection" xml:space="preserve">
     <value>Измена 1 од 24 · OCR исправка</value>
   </data>
-  <data name="ChangeLocatedInActivePane" xml:space="preserve">
-    <value>Изабрана измена је пронађена · само активно окно</value>
-  </data>
-  <data name="ChangeLocatedInGroup" xml:space="preserve">
-    <value>Изабрана измена је пронађена · закључана група</value>
-  </data>
-  <data name="ChangeNavigationDraftsRetained" xml:space="preserve">
-    <value>Нацрти ревизије су задржани; примените их или одбаците пре проналажења потврђених измена</value>
-  </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Кретање кроз измене није успело: {0}</value>
   </data>
-  <data name="ChangeNavigationNoAnchor" xml:space="preserve">
-    <value>{0}: нема видљивог текстуалног сидра</value>
-  </data>
-  <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
-    <value>PDF: нема разрешеног сидра стране за ову измену</value>
-  </data>
-  <data name="ChangeNavigationTruncated" xml:space="preserve">
-    <value>{0}: избор се наставља изван овог опсега извора</value>
-  </data>
   <data name="ChangeOf" xml:space="preserve">
     <value>Измена {0} од {1} · {2} · {3} · {4}</value>
-  </data>
-  <data name="ChangePdfVerificationDetails" xml:space="preserve">
-    <value>Ручно проверено према PDF страни {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
-  </data>
-  <data name="ChangePdfVerificationStale" xml:space="preserve">
-    <value>Претходна PDF провера је застарела за ову измену и контекст. Проверите поново после прегледа скена.</value>
-  </data>
-  <data name="ChangeSourceAnchor" xml:space="preserve">
-    <value>{0}: {1}</value>
   </data>
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} измена · локална обрада</value>
@@ -234,15 +207,6 @@
   </data>
   <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
     <value>Прикупљање локалних XHTML предлога…</value>
-  </data>
-  <data name="CombinedPositions" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
-    <value>Потврђено поређење · нацрти ревизије нису пронађени</value>
-  </data>
-  <data name="CommittedChangeHeader" xml:space="preserve">
-    <value>Измена {0} · {1} · Потврђено</value>
   </data>
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Задржана потврђена историја: {0} снимака, {1} MiB; {2} старијих снимака је одбачено. Задржава се најмање један снимак, укључујући и превелик снимак.</value>
@@ -1087,9 +1051,6 @@
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB стр. вишезначна</value>
-  </data>
-  <data name="PdfPositionLabel" xml:space="preserve">
-    <value>EPUB стр. {0}</value>
   </data>
   <data name="PdfPositionNotLoaded" xml:space="preserve">
     <value>PDF није учитан</value>

@@ -360,4 +360,22 @@
   <data name="PreviewOfResource" xml:space="preserve">
     <value>Preview of {0}</value>
   </data>
+  <data name="ChangeLocatedInActivePane" xml:space="preserve">
+    <value>Selected change located · active pane only</value>
+  </data>
+  <data name="ChangeLocatedInGroup" xml:space="preserve">
+    <value>Selected change located · Locked group</value>
+  </data>
+  <data name="ChangeNavigationDraftsRetained" xml:space="preserve">
+    <value>Revision drafts retained; Apply/discard before locating committed changes</value>
+  </data>
+  <data name="ChangeNavigationNoAnchor" xml:space="preserve">
+    <value>{0}: no visible text anchor</value>
+  </data>
+  <data name="ChangeNavigationPdfUnmapped" xml:space="preserve">
+    <value>PDF: no resolved page anchor for this change</value>
+  </data>
+  <data name="ChangeNavigationTruncated" xml:space="preserve">
+    <value>{0}: selection continues beyond this source range</value>
+  </data>
 </root>

@@ -207,7 +207,7 @@ public sealed partial class StudioWindow
         if ( _livePdfZoomLabel is not null )
         {
             var zoom = State.PdfView.FitPage ? UiText.FitPage : State.PdfView.FitWidth ? UiText.FitWidth : $"{State.PdfView.Zoom:P0}";
-            _livePdfZoomLabel.Text = State.PdfView.NightColors ? UiText.Format( UiText.CombinedPositions, zoom, UiText.PdfNightColors ) : zoom;
+            _livePdfZoomLabel.Text = State.PdfView.NightColors ? UiText.Format( ControlsText.CombinedPositions, zoom, UiText.PdfNightColors ) : zoom;
             Explain( _livePdfZoomLabel, appearance );
         }
         UpdatePdfReferenceRegion();

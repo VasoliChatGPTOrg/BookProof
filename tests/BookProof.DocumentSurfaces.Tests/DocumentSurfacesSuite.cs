@@ -17,6 +17,19 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656. Explicit navigation follows only a locked group containing its leader. Hidden scans stay untouched.
+        await Test( "A selected change targets only the visible linked panes",
+            () =>
+        {
+            WorkspaceState state = new() { SyncMode = SynchronizationMode.Locked, SyncGroup = SyncPanes.All };
+            Check( ChangeNavigator.Targets( state, SyncPanes.Revision, SyncPanes.Books ) == ( SyncPanes.Books, true ) );
+            state.SyncGroup = SyncPanes.Books;
+            Check( ChangeNavigator.Targets( state, SyncPanes.Pdf, SyncPanes.All ) == ( SyncPanes.Pdf, false ) );
+            state.SyncMode = SynchronizationMode.Manual;
+            Check( ChangeNavigator.Targets( state, SyncPanes.Original, SyncPanes.All ) == ( SyncPanes.Original, false ) );
+            return Task.CompletedTask;
+        } );
+
         // #656. Repeated paragraphs are ambiguous, so only unique reciprocal matches may align the two Design views.
         await Test( "Uniform comparison aligns unique blocks and skips repeated paragraphs",
             async () =>

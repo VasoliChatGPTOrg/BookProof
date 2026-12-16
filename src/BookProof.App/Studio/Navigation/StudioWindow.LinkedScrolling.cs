@@ -75,7 +75,7 @@ public sealed partial class StudioWindow
         var side = location.Side;
         if ( _rendering.Suppressed || _restoringLocations.Suppressed || _capturingWorkspaceReading.Suppressed || _closed || FileWriteInProgress || PdfFocused || State.ActiveSide != side || !State.IsSplitScrollLinked( side ) || !HasSplit( side, location.Path ) )
             return false;
-        if ( !SelectedChangeTask.IsCompleted && _changeWork.IsRunning )
+        if ( !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true )
             return false;
         return !Session.Buffers.Any( b => b.Side == side && b.Path == State.ActiveResources.GetValueOrDefault( side ) && b.Error is not null );
     }

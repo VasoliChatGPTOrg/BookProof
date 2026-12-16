@@ -155,7 +155,7 @@ public sealed partial class StudioWindow
         var markers = map.PrintedPagesOn( physical, mapping );
         var ( printed, markerDetail ) = markers switch
         {
-            [ var page ] => ( UiText.Format( UiText.PdfPositionLabel, page.Label ), UiText.Format( UiText.OriginalPrintedPageDetail, page.Label, page.Document, page.Key ) ),
+            [ var page ] => ( UiText.Format( ControlsText.PdfPositionLabel, page.Label ), UiText.Format( UiText.OriginalPrintedPageDetail, page.Label, page.Document, page.Key ) ),
             [] => ( UiText.PdfPositionUnmapped, UiText.MissingOriginalPrintedPage ),
             _ => ( UiText.PdfPositionAmbiguous, UiText.AmbiguousOriginalPrintedPage )
         };
@@ -183,7 +183,7 @@ public sealed partial class StudioWindow
         var marker = map.SourcePageAt( location );
         var paragraph = normalized.BlockIndex is { } block ? UiText.Format( UiText.ParagraphNumber, block + 1 ) : UiText.ParagraphPositionUnknown;
         var text = JoinPosition( reading ? UiText.Format( UiText.ReadingPosition, paragraph ) : paragraph,
-            UiText.Format( UiText.PdfPositionLabel, marker?.Label ?? UiText.PrintedLabelUnknown ) );
+            UiText.Format( ControlsText.PdfPositionLabel, marker?.Label ?? UiText.PrintedLabelUnknown ) );
 
         var canonical = references.IsEmpty ? null : string.Join( " · ", references );
         if ( canonical is not null )
@@ -231,5 +231,5 @@ public sealed partial class StudioWindow
             : ( null, UiText.ContinuousPositionDetail );
     }
 
-    private static string JoinPosition( string first, string second ) => UiText.Format( UiText.CombinedPositions, first, second );
+    private static string JoinPosition( string first, string second ) => UiText.Format( ControlsText.CombinedPositions, first, second );
 }

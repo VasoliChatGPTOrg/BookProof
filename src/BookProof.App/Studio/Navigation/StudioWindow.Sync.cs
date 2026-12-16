@@ -314,7 +314,7 @@ public sealed partial class StudioWindow
             case true when _bookRevealReads.Contains( side ):
             // Reflow/caret visibility can emit scroll events while an explicit change is loading.
             // Actual pointer input cancels that navigation at the source pane boundary instead.
-            case true when !SelectedChangeTask.IsCompleted && _changeWork.IsRunning:
+            case true when !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true:
                 return;
         }
         CancelChangeNavigation();

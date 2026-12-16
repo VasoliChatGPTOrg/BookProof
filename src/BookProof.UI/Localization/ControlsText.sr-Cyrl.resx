@@ -214,4 +214,10 @@
   <data name="On" xml:space="preserve">
     <value>Укључено</value>
   </data>
+  <data name="CombinedPositions" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PdfPositionLabel" xml:space="preserve">
+    <value>EPUB стр. {0}</value>
+  </data>
 </root>

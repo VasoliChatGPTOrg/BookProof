@@ -193,7 +193,7 @@ internal sealed partial class GuiSuite
         Dispatcher.UIThread.RunJobs();
         PumpPosition( studio );
         Check( studio.ReferenceStatusVisible && studio.PositionStatus.Text!.Contains( UiText.Format( UiText.CanonicalReferencePosition, "A341 · B274" ), StringComparison.Ordinal ) &&
-            studio.PositionStatus.Text.Contains( UiText.Format( UiText.PdfPositionLabel, UiText.PrintedLabelUnknown ), StringComparison.Ordinal ),
+            studio.PositionStatus.Text.Contains( UiText.Format( ControlsText.PdfPositionLabel, UiText.PrintedLabelUnknown ), StringComparison.Ordinal ),
             "The status bar did not show the canonical references beside the printed page: " + studio.PositionStatus.Text );
 
         // An export writes a separate copy with readable markers and the A pagination as its page list; the revision stays as it was.

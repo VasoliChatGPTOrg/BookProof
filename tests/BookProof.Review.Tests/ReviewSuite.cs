@@ -18,6 +18,17 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656. The evidence panel must distinguish a draft and stale PDF verification from a current decision.
+        await WithQueue( "Committed evidence identifies excluded drafts and stale verification",
+            ( _, _, queue ) =>
+        {
+            var evidence = ChangeEvidenceText.Describe( queue.Focus!, queue.Comparison!, true, null, true, "navigation" );
+            Check( evidence.Contains( ReviewText.CommittedChangeDraftsExcluded, StringComparison.Ordinal ) );
+            Check( evidence.Contains( ReviewText.ChangePdfVerificationStale, StringComparison.Ordinal ) );
+            Check( evidence.EndsWith( "navigation", StringComparison.Ordinal ) );
+            return Task.CompletedTask;
+        } );
+
         // #324 and #646. A filter can keep its name and search text when another view skips a member of the pending queue.
         await WithQueue( "An approval cannot outlive its visible targets, filter, correction or comparison",
             async ( decisions, session, queue ) =>

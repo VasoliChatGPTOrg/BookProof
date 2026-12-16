@@ -489,4 +489,19 @@
   <data name="RevisionAlreadyReviewed" xml:space="preserve">
     <value>Ова промена Ревизије је већ прегледана.</value>
   </data>
+  <data name="ChangePdfVerificationDetails" xml:space="preserve">
+    <value>Ручно проверено према PDF страни {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
+  </data>
+  <data name="ChangePdfVerificationStale" xml:space="preserve">
+    <value>Претходна PDF провера је застарела за ову измену и контекст. Проверите поново после прегледа скена.</value>
+  </data>
+  <data name="ChangeSourceAnchor" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
+    <value>Потврђено поређење · нацрти ревизије нису пронађени</value>
+  </data>
+  <data name="CommittedChangeHeader" xml:space="preserve">
+    <value>Измена {0} · {1} · Потврђено</value>
+  </data>
 </root>

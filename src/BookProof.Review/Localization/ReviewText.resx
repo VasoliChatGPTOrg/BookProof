@@ -488,4 +488,19 @@ Revision: {5}</value>
   <data name="RevisionAlreadyReviewed" xml:space="preserve">
     <value>This Revision change is already reviewed.</value>
   </data>
+  <data name="ChangePdfVerificationDetails" xml:space="preserve">
+    <value>Manually verified against PDF page {0} · {1:yyyy-MM-dd HH:mm} UTC</value>
+  </data>
+  <data name="ChangePdfVerificationStale" xml:space="preserve">
+    <value>Previous PDF verification is stale for this change/context. Verify again after checking the scan.</value>
+  </data>
+  <data name="ChangeSourceAnchor" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CommittedChangeDraftsExcluded" xml:space="preserve">
+    <value>Committed comparison · revision drafts not located</value>
+  </data>
+  <data name="CommittedChangeHeader" xml:space="preserve">
+    <value>Change {0} · {1} · Committed</value>
+  </data>
 </root>
