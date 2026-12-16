@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
+            GlobalStatus.Text = SourceEditingText.LanguageTargetChangedSelectTheCurrentTargetAndRetry;
             return;
         }
         var range = input.Range;

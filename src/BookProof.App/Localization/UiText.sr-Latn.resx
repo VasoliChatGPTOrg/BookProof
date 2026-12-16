@@ -123,9 +123,6 @@
   <data name="CleanHTML" xml:space="preserve">
     <value>Očisti HTML</value>
   </data>
-  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
-    <value>{0} izmena čišćenja je upisano u aktivni nacrt · {1} poništava ovu izmenu</value>
-  </data>
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Ukloni referentni pravougaonik PDF-a</value>
   </data>
@@ -173,9 +170,6 @@
   </data>
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Skupi traku</value>
-  </data>
-  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
-    <value>Prikupljanje lokalnih XHTML predloga…</value>
   </data>
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Zadržana potvrđena istorija: {0} snimaka, {1} MiB; {2} starijih snimaka je odbačeno. Zadržava se najmanje jedan snimak, uključujući i prevelik snimak.</value>
@@ -552,21 +546,6 @@
   <data name="Language2" xml:space="preserve">
     <value>Jezik…</value>
   </data>
-  <data name="LanguageDocumentTarget" xml:space="preserve">
-    <value>Trenutni HTML dokument</value>
-  </data>
-  <data name="LanguageEditCanceled" xml:space="preserve">
-    <value>Izmena jezika je otkazana.</value>
-  </data>
-  <data name="LanguageElementTarget" xml:space="preserve">
-    <value>Element &lt;{0}&gt;</value>
-  </data>
-  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
-    <value>Cilj jezika se promenio; izaberite trenutni cilj i pokušajte ponovo.</value>
-  </data>
-  <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
-    <value>Jezik za {0} je ažuriran u aktivnom nacrtu · Opozovi ga vraća</value>
-  </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Poslednja vidljiva izmena</value>
   </data>
@@ -608,9 +587,6 @@
   </data>
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
-  </data>
-  <data name="LocalSuggestionsEnterTabInsertsEscapeCancels" xml:space="preserve">
-    <value>{0} · {1} lokalnih predloga{2} · Enter/Tab umeće, Escape otkazuje</value>
   </data>
   <data name="LocationSelected" xml:space="preserve">
     <value>{0} · {1}{2} · lokacija je izabrana</value>
@@ -690,9 +666,6 @@
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>Nijedna izmena ne odgovara trenutnim filterima.</value>
   </data>
-  <data name="NoCleanupChangesSelected" xml:space="preserve">
-    <value>Nije izabrana nijedna izmena čišćenja</value>
-  </data>
   <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
     <value>Nijedan dokument nije otvoren. Izaberite resurs iz Knjige.</value>
   </data>
@@ -713,9 +686,6 @@
   </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>{0} nije učitan</value>
-  </data>
-  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
-    <value>Nema lokalnih XHTML dovršavanja u ovom kontekstu izvora</value>
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>Nema odgovarajućih komandi</value>
@@ -1090,9 +1060,6 @@
   <data name="ReadingPosition" xml:space="preserve">
     <value>Čitanje: {0}</value>
   </data>
-  <data name="ReadingTheLanguageTarget" xml:space="preserve">
-    <value>Čitanje cilja jezika…</value>
-  </data>
   <data name="Redid" xml:space="preserve">
     <value>Ponovljeno</value>
   </data>
@@ -1429,20 +1396,8 @@
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · sklapanje/uparivanje nije dostupno</value>
   </data>
-  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
-    <value>Atributi izvora su već formatirani</value>
-  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Kolone izvora su uravnotežene</value>
-  </data>
-  <data name="SourceCompletionTruncated" xml:space="preserve">
-    <value> od {0}; kucajte dalje da suzite</value>
-  </data>
-  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
-    <value>Kontekst izvora se promenio; ponovo zatražite dovršavanje.</value>
-  </data>
-  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
-    <value>Izvor ili kontekst su se promenili dok je pregled čišćenja bio otvoren; napravite novi pregled.</value>
   </data>
   <data name="SourceDiagnosticIdentity" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
@@ -1483,17 +1438,11 @@
   <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
     <value>Izvor ili kursor su se promenili; ponovite Idi na red iz trenutnog uređivača.</value>
   </data>
-  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
-    <value>Izvor ili izbor su se promenili; ponovite strukturnu komandu iz trenutnog izbora.</value>
-  </data>
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Izvor ili cilj su se promenili; navigacija do reference nije primenjena.</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Izvor {2}:{3}</value>
-  </data>
-  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
-    <value>Izvor, profil ili izbor su se promenili; izmena jezika nije primenjena.</value>
   </data>
   <data name="SourceRegionLimitHelp" xml:space="preserve">
     <value>
@@ -1505,20 +1454,11 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Jezik izabranog elementa…</value>
   </data>
-  <data name="SourceStructureIsUnchanged" xml:space="preserve">
-    <value>Struktura izvora je nepromenjena</value>
-  </data>
-  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
-    <value>Struktura izvora je ažurirana u aktivnom nacrtu · {0} poništava ovu izmenu</value>
-  </data>
   <data name="SourceSyntaxDiagnostics" xml:space="preserve">
     <value>Dijagnostika sintakse izvora</value>
   </data>
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Greške i upozorenja izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
-  </data>
-  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
-    <value>Atributi oznaka izvora su formatirani · beline teksta su sačuvane · {0} poništava ovu izmenu</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Izvori</value>
@@ -1673,9 +1613,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="Table" xml:space="preserve">
     <value>Tabela</value>
   </data>
-  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
-    <value>Jezik cilja je nepromenjen.</value>
-  </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>Aktivno okno je van vidljive grupe sinhronizacije.</value>
   </data>
@@ -1687,9 +1624,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Znak BookProof-a mora koristiti svoj kanonski viewBox od 24 jedinice.</value>
-  </data>
-  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
-    <value>Pregled čišćenja ne odgovara ovom nacrtu.</value>
   </data>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
@@ -1709,9 +1643,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Izabrana izmena više nema jedinstveno originalno sidro. Izaberite trenutnu izmenu.</value>
   </data>
-  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
-    <value>Izabrani pasus nema tačan cilj u izvoru.</value>
-  </data>
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>Nacrt izvora nije ispravan. Pozicije odštampanih strana se ne pogađaju iz njegovog poslednjeg ispravnog pregleda.</value>
   </data>
@@ -1720,9 +1651,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>Srpski katalog interfejsa nedostaje u ovoj verziji.</value>
-  </data>
-  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
-    <value>Aktivni profil validacije ne dozvoljava {0}. Izričito promenite profil da biste ga dodali.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>

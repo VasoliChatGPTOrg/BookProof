@@ -364,8 +364,8 @@ internal sealed partial class GuiSuite
                 AllowedElements = null!
             } );
             // #646 and b9ec5fc8. A malformed profile must block list creation without preventing validation from reporting the export error.
-            Check( studio.CommandUnavailable( "list" ) == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ul>, <li>" ) );
-            Check( studio.CommandUnavailable( "ordered-list" ) == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ol>, <li>" ) );
+            Check( studio.CommandUnavailable( "list" ) == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<ul>, <li>" ) );
+            Check( studio.CommandUnavailable( "ordered-list" ) == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<ol>, <li>" ) );
             Execute( studio, "validation", "export" );
             Check( studio.GlobalStatus.Text!.Contains( "Validation failed" ) && Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && !studio.Session.HasDrafts );
             studio.Session.ChangeValidationProfile( new ValidationProfile

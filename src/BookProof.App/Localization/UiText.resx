@@ -123,9 +123,6 @@
   <data name="CleanHTML" xml:space="preserve">
     <value>Clean HTML</value>
   </data>
-  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
-    <value>{0} cleanup edits placed in the active draft · {1} undoes this edit</value>
-  </data>
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Clear PDF reference rectangle</value>
   </data>
@@ -173,9 +170,6 @@
   </data>
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Collapse ribbon</value>
-  </data>
-  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
-    <value>Collecting local XHTML suggestions…</value>
   </data>
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
@@ -552,21 +546,6 @@
   <data name="Language2" xml:space="preserve">
     <value>Language…</value>
   </data>
-  <data name="LanguageDocumentTarget" xml:space="preserve">
-    <value>Current HTML document</value>
-  </data>
-  <data name="LanguageEditCanceled" xml:space="preserve">
-    <value>Language edit canceled.</value>
-  </data>
-  <data name="LanguageElementTarget" xml:space="preserve">
-    <value>Element &lt;{0}&gt;</value>
-  </data>
-  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
-    <value>Language target changed; select the current target and retry.</value>
-  </data>
-  <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
-    <value>{0} language updated in the active draft · Undo restores it</value>
-  </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Last visible change</value>
   </data>
@@ -608,9 +587,6 @@
   </data>
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · local reference opened</value>
-  </data>
-  <data name="LocalSuggestionsEnterTabInsertsEscapeCancels" xml:space="preserve">
-    <value>{0} · {1} local suggestions{2} · Enter/Tab inserts, Escape cancels</value>
   </data>
   <data name="LocationSelected" xml:space="preserve">
     <value>{0} · {1}{2} · location selected</value>
@@ -690,9 +666,6 @@
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
-  <data name="NoCleanupChangesSelected" xml:space="preserve">
-    <value>No cleanup changes selected</value>
-  </data>
   <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
     <value>No document open. Choose a resource from Book.</value>
   </data>
@@ -713,9 +686,6 @@
   </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>No {0} loaded</value>
-  </data>
-  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
-    <value>No local XHTML completions in this source context</value>
   </data>
   <data name="NoMatchingCommands" xml:space="preserve">
     <value>No matching commands</value>
@@ -1090,9 +1060,6 @@
   <data name="ReadingPosition" xml:space="preserve">
     <value>Reading {0}</value>
   </data>
-  <data name="ReadingTheLanguageTarget" xml:space="preserve">
-    <value>Reading the language target…</value>
-  </data>
   <data name="Redid" xml:space="preserve">
     <value>Redid</value>
   </data>
@@ -1429,20 +1396,8 @@
   <data name="SourceAnalysisUnavailableSuffix" xml:space="preserve">
     <value> · folding/matching unavailable</value>
   </data>
-  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
-    <value>Source attributes are already formatted</value>
-  </data>
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
-  </data>
-  <data name="SourceCompletionTruncated" xml:space="preserve">
-    <value> of {0}; type more to narrow</value>
-  </data>
-  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
-    <value>Source context changed; request completion again.</value>
-  </data>
-  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
-    <value>Source/context changed while the cleanup preview was open; generate a new preview.</value>
   </data>
   <data name="SourceDiagnosticIdentity" xml:space="preserve">
     <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
@@ -1483,17 +1438,11 @@
   <data name="SourceOrCaretChangedRetryGoToLineFrom" xml:space="preserve">
     <value>Source or caret changed; retry Go to line from the current editor.</value>
   </data>
-  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
-    <value>Source or selection changed; retry the structural command from the current selection.</value>
-  </data>
   <data name="SourceOrTargetChangedReferenceNavigationWasNotApplied" xml:space="preserve">
     <value>Source or target changed; reference navigation was not applied.</value>
   </data>
   <data name="SourcePosition" xml:space="preserve">
     <value>{0} · {1} · Source {2}:{3}</value>
-  </data>
-  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
-    <value>Source, profile or selection changed; the language edit was not applied.</value>
   </data>
   <data name="SourceRegionLimitHelp" xml:space="preserve">
     <value>
@@ -1505,20 +1454,11 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Selected element language…</value>
   </data>
-  <data name="SourceStructureIsUnchanged" xml:space="preserve">
-    <value>Source structure is unchanged</value>
-  </data>
-  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
-    <value>Source structure updated in the active draft · {0} undoes this edit</value>
-  </data>
   <data name="SourceSyntaxDiagnostics" xml:space="preserve">
     <value>Source syntax diagnostics</value>
   </data>
   <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
     <value>Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
-  </data>
-  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
-    <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
@@ -1673,9 +1613,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Table" xml:space="preserve">
     <value>Table</value>
   </data>
-  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
-    <value>Target language is unchanged.</value>
-  </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>The active pane is outside the visible synchronization group.</value>
   </data>
@@ -1687,9 +1624,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>The BookProof mark must use its canonical 24-unit view box.</value>
-  </data>
-  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
-    <value>The cleanup preview does not match this draft.</value>
   </data>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
@@ -1709,9 +1643,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>The selected change no longer has a unique original anchor. Select a current change.</value>
   </data>
-  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
-    <value>The selected paragraph has no exact source target.</value>
-  </data>
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>The source draft is invalid. Printed-page positions are not guessed from its last-valid preview.</value>
   </data>
@@ -1720,9 +1651,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>The Serbian interface catalog is missing from this build.</value>
-  </data>
-  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
-    <value>The active validation profile does not permit {0}. Change the profile explicitly to add it.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>

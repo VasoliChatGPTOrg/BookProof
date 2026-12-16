@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
 
         // Prose, comments and a caret that moved away stay silent, and the status line is left alone.
         Restart( baseline, baseline.IndexOf( "judgement", StringComparison.Ordinal ) );
-        Check( Typed( "a b/ \"" ) is null && studio.GlobalStatus.Text != UiText.NoLocalXHTMLCompletionsInThisSourceContext && studio.GlobalStatus.Text != UiText.CollectingLocalXHTMLSuggestions,
+        Check( Typed( "a b/ \"" ) is null && studio.GlobalStatus.Text != SourceEditingText.NoLocalXHTMLCompletionsInThisSourceContext && studio.GlobalStatus.Text != SourceEditingText.CollectingLocalXHTMLSuggestions,
             "Typing prose offered completion or reported on it: " + studio.GlobalStatus.Text );
         Restart( baseline.Insert( bodyEnd, "<!-- note" ), bodyEnd + 9 );
         Check( Typed( " <" ) is null, "Typing inside a comment offered completion" );

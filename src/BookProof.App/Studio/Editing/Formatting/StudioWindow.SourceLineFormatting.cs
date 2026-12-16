@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             return;
         if ( !work.IsCurrent || !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {
-            GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
+            GlobalStatus.Text = SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;
         }
         CaptureWorkspaceReading();

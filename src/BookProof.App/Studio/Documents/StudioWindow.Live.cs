@@ -371,7 +371,7 @@ public sealed partial class StudioWindow
         AttachTouchZoom( source );
         DescribeCodeInput( source );
         AttachSourceContextMenu( source, buffer, syntax );
-        AttachSourceCompletion( source, buffer );
+        Completion.AttachSourceCompletion( source, buffer );
         AttachSourceNavigation( source, buffer );
         source.Tag = new DocumentLocation( buffer.Side, buffer.Path );
         DescribeCodeEditor( source, buffer );

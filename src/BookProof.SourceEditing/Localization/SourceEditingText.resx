@@ -430,4 +430,76 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
     <value>Run Find in the current session before replacing.</value>
   </data>
+  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
+    <value>{0} cleanup edits placed in the active draft · {1} undoes this edit</value>
+  </data>
+  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
+    <value>Collecting local XHTML suggestions…</value>
+  </data>
+  <data name="LanguageDocumentTarget" xml:space="preserve">
+    <value>Current HTML document</value>
+  </data>
+  <data name="LanguageEditCanceled" xml:space="preserve">
+    <value>Language edit canceled.</value>
+  </data>
+  <data name="LanguageElementTarget" xml:space="preserve">
+    <value>Element &lt;{0}&gt;</value>
+  </data>
+  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
+    <value>Language target changed; select the current target and retry.</value>
+  </data>
+  <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
+    <value>{0} language updated in the active draft · Undo restores it</value>
+  </data>
+  <data name="LocalSuggestionsEnterTabInsertsEscapeCancels" xml:space="preserve">
+    <value>{0} · {1} local suggestions{2} · Enter/Tab inserts, Escape cancels</value>
+  </data>
+  <data name="NoCleanupChangesSelected" xml:space="preserve">
+    <value>No cleanup changes selected</value>
+  </data>
+  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
+    <value>No local XHTML completions in this source context</value>
+  </data>
+  <data name="ReadingTheLanguageTarget" xml:space="preserve">
+    <value>Reading the language target…</value>
+  </data>
+  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
+    <value>Source attributes are already formatted</value>
+  </data>
+  <data name="SourceCompletionTruncated" xml:space="preserve">
+    <value> of {0}; type more to narrow</value>
+  </data>
+  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
+    <value>Source context changed; request completion again.</value>
+  </data>
+  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
+    <value>Source/context changed while the cleanup preview was open; generate a new preview.</value>
+  </data>
+  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
+    <value>Source or selection changed; retry the structural command from the current selection.</value>
+  </data>
+  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
+    <value>Source, profile or selection changed; the language edit was not applied.</value>
+  </data>
+  <data name="SourceStructureIsUnchanged" xml:space="preserve">
+    <value>Source structure is unchanged</value>
+  </data>
+  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
+    <value>Source structure updated in the active draft · {0} undoes this edit</value>
+  </data>
+  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
+    <value>Source tag attributes formatted · text whitespace preserved · {0} undoes this edit</value>
+  </data>
+  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
+    <value>Target language is unchanged.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
+    <value>The active validation profile does not permit {0}. Change the profile explicitly to add it.</value>
+  </data>
+  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
+    <value>The cleanup preview does not match this draft.</value>
+  </data>
+  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
+    <value>The selected paragraph has no exact source target.</value>
+  </data>
 </root>

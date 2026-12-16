@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
+            GlobalStatus.Text = SourceEditingText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;
         }
         await session.ApplySourceTransformationsAsync( changes, work.Token );

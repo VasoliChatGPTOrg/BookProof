@@ -431,4 +431,76 @@
   <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
     <value>Покрените Пронађи у тренутној сесији пре замене.</value>
   </data>
+  <data name="CleanupEditsPlacedInTheActiveDraft" xml:space="preserve">
+    <value>{0} измена чишћења је уписано у активни нацрт · {1} поништава ову измену</value>
+  </data>
+  <data name="CollectingLocalXHTMLSuggestions" xml:space="preserve">
+    <value>Прикупљање локалних XHTML предлога…</value>
+  </data>
+  <data name="LanguageDocumentTarget" xml:space="preserve">
+    <value>Тренутни HTML документ</value>
+  </data>
+  <data name="LanguageEditCanceled" xml:space="preserve">
+    <value>Измена језика је отказана.</value>
+  </data>
+  <data name="LanguageElementTarget" xml:space="preserve">
+    <value>Елемент &lt;{0}&gt;</value>
+  </data>
+  <data name="LanguageTargetChangedSelectTheCurrentTargetAndRetry" xml:space="preserve">
+    <value>Циљ језика се променио; изаберите тренутни циљ и покушајте поново.</value>
+  </data>
+  <data name="LanguageUpdatedInTheActiveDraftUndoRestoresIt" xml:space="preserve">
+    <value>Језик за {0} је ажуриран у активном нацрту · Опозови га враћа</value>
+  </data>
+  <data name="LocalSuggestionsEnterTabInsertsEscapeCancels" xml:space="preserve">
+    <value>{0} · {1} локалних предлога{2} · Enter/Tab умеће, Escape отказује</value>
+  </data>
+  <data name="NoCleanupChangesSelected" xml:space="preserve">
+    <value>Није изабрана ниједна измена чишћења</value>
+  </data>
+  <data name="NoLocalXHTMLCompletionsInThisSourceContext" xml:space="preserve">
+    <value>Нема локалних XHTML довршавања у овом контексту извора</value>
+  </data>
+  <data name="ReadingTheLanguageTarget" xml:space="preserve">
+    <value>Читање циља језика…</value>
+  </data>
+  <data name="SourceAttributesAreAlreadyFormatted" xml:space="preserve">
+    <value>Атрибути извора су већ форматирани</value>
+  </data>
+  <data name="SourceCompletionTruncated" xml:space="preserve">
+    <value> од {0}; куцајте даље да сузите</value>
+  </data>
+  <data name="SourceContextChangedRequestCompletionAgain" xml:space="preserve">
+    <value>Контекст извора се променио; поново затражите довршавање.</value>
+  </data>
+  <data name="SourceContextChangedWhileTheCleanupPreviewWasOpen" xml:space="preserve">
+    <value>Извор или контекст су се променили док је преглед чишћења био отворен; направите нови преглед.</value>
+  </data>
+  <data name="SourceOrSelectionChangedRetryTheStructuralCommandFrom" xml:space="preserve">
+    <value>Извор или избор су се променили; поновите структурну команду из тренутног избора.</value>
+  </data>
+  <data name="SourceProfileOrSelectionChangedTheLanguageEditWas" xml:space="preserve">
+    <value>Извор, профил или избор су се променили; измена језика није примењена.</value>
+  </data>
+  <data name="SourceStructureIsUnchanged" xml:space="preserve">
+    <value>Структура извора је непромењена</value>
+  </data>
+  <data name="SourceStructureUpdatedInTheActiveDraft" xml:space="preserve">
+    <value>Структура извора је ажурирана у активном нацрту · {0} поништава ову измену</value>
+  </data>
+  <data name="SourceTagAttributesFormattedTextWhitespacePreserved" xml:space="preserve">
+    <value>Атрибути ознака извора су форматирани · белине текста су сачуване · {0} поништава ову измену</value>
+  </data>
+  <data name="TargetLanguageIsUnchanged" xml:space="preserve">
+    <value>Језик циља је непромењен.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitElements" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава {0}. Изричито промените профил да бисте га додали.</value>
+  </data>
+  <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
+    <value>Преглед чишћења не одговара овом нацрту.</value>
+  </data>
+  <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
+    <value>Изабрани пасус нема тачан циљ у извору.</value>
+  </data>
 </root>

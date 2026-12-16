@@ -64,10 +64,11 @@ internal sealed partial class GuiSuite
             editor.Select( editor.Text.IndexOf( "OCR error", StringComparison.Ordinal ), "OCR".Length );
             studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( HtmlTags.Superscript );
             Execute( studio, "source-wrap" );
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<sup>" ), "Wrapping in an unpermitted element was not refused: " + studio.GlobalStatus.Text );
+            // #654. Both source edits and list commands use the profile refusal from SourceEditing.
+            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<sup>" ), "Wrapping in an unpermitted element was not refused: " + studio.GlobalStatus.Text );
             editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             Execute( studio, "list" );
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( UiText.TheActiveProfileDoesNotPermitElements, "<ul>" ), "A bulleted list was not refused: " + studio.GlobalStatus.Text );
+            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<ul>" ), "A bulleted list was not refused: " + studio.GlobalStatus.Text );
 
             var typed = draft.Replace( "</body>", "<ul><li>Typed list</li></ul></body>", StringComparison.Ordinal );
             studio.Session.UpdateDraft( buffer, typed );
