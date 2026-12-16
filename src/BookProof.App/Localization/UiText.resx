@@ -444,9 +444,6 @@
   <data name="Images" xml:space="preserve">
     <value>Images</value>
   </data>
-  <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
-    <value>Input opening canceled because the current session changed or a file write started.</value>
-  </data>
   <data name="Inspector" xml:space="preserve">
     <value>Inspector</value>
   </data>
@@ -761,9 +758,6 @@
   </data>
   <data name="Project" xml:space="preserve">
     <value>Project</value>
-  </data>
-  <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
-    <value>Project changed while confirming PDF replacement. Open again.</value>
   </data>
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Project changed while the confirmation was open. Repeat the operation.</value>
@@ -1243,9 +1237,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
     <value>The original is read only; it has no editable draft history.</value>
   </data>
-  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
-    <value>The revision must be an EPUB. The current session has not been changed.</value>
-  </data>
   <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
     <value>The ruler is available in Design or Split.</value>
   </data>
@@ -1430,9 +1421,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
     <value>Wait for the EPUB export to finish.</value>
-  </data>
-  <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
-    <value>Wait for the file write before opening another project.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Wait for the file write before replacing a book.</value>

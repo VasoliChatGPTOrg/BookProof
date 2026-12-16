@@ -25,6 +25,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
     {
         await Recovery();
         await ProjectSaving();
+        await ProjectOpening();
 
         // #651 and #653: a second module instance must merge a preference update with the newest file, even after a cached read.
         await Test( "Preference updates preserve changes from another window",

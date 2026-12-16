@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
     {
         var restored = false;
         var path = RecoverySession.ProjectArchive( recovery.Version );
-        await ReplaceInputAsync( async request => restored = await LoadProjectAsync( path, false, request, recovery ) );
+        await ReplaceInputAsync( async request => restored = await ProjectReader.LoadProjectAsync( path, false, request, recovery ) );
         return restored;
     }
 }

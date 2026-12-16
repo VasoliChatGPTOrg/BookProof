@@ -451,4 +451,16 @@
   <data name="SelectSourceToZoom" xml:space="preserve">
     <value>Изаберите књигу или PDF да бисте променили увећање.</value>
   </data>
+  <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
+    <value>Отварање улаза је отказано јер се тренутна сесија променила или је почео упис датотеке.</value>
+  </data>
+  <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
+    <value>Пројекат се променио током потврде замене PDF-а. Отворите га поново.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
+    <value>Ревизија мора бити EPUB. Тренутна сесија није промењена.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
+    <value>Сачекајте упис датотеке пре отварања другог пројекта.</value>
+  </data>
 </root>

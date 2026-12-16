@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
             using var file = await PickBrowserFileAsync( title, patterns, mimeTypes );
             if ( file is null || !request.IsCurrent )
                 return;
-            await OpenBookAsync( side, async token =>
+            await ProjectReader.OpenBookAsync( side, async token =>
             {
                 await using var stream = await file.OpenReadAsync();
                 return await Book.LoadStreamAsync( file.Name, stream, token );
@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
             using var file = await PickBrowserFileAsync( UiText.OriginalPDF, [ FilePatterns.Pdf ], [ PdfMimeType ] );
             if ( file is null || !request.IsCurrent )
                 return;
-            await OpenPdfAsync( async token =>
+            await ProjectReader.OpenPdfAsync( async token =>
             {
                 await using var stream = await file.OpenReadAsync();
                 return await _files.Scans.ReadAsync( stream, token );
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
                 Patterns = [ FilePatterns.Epub ], MimeTypes = [ EpubFormat.MimeType ]
             } ]
         } );
-        if ( file is null || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+        if ( file is null || !ProjectReader.ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             return;
 
         await Writes.ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),

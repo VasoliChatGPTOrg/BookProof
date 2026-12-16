@@ -450,4 +450,16 @@
   <data name="SelectSourceToZoom" xml:space="preserve">
     <value>Select a book or PDF to zoom.</value>
   </data>
+  <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
+    <value>Input opening canceled because the current session changed or a file write started.</value>
+  </data>
+  <data name="ProjectChangedWhileConfirmingPDFReplacementOpenAgain" xml:space="preserve">
+    <value>Project changed while confirming PDF replacement. Open again.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
+    <value>The revision must be an EPUB. The current session has not been changed.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeOpeningAnotherProject" xml:space="preserve">
+    <value>Wait for the file write before opening another project.</value>
+  </data>
 </root>

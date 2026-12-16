@@ -265,50 +265,36 @@ public sealed partial class StudioWindow
         }
     }
 
-    internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
-        => ReplaceInputAsync( request => LoadProjectAsync( path, confirmReplacement, request ) );
+    private ProjectInputs<PdfSourceInfo> ProjectReader => field ??= new( new ProjectInputHost( this ), _fileWrites );
 
-    /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
-    private async Task<bool> LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request, RecoveryRestore? recovery = null )
+    private sealed class ProjectInputHost( StudioWindow window ) : IProjectInputHost<PdfSourceInfo>
     {
-        if ( FileWriteInProgress )
-        {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeOpeningAnotherProject );
-        }
+        public EditingSession Session => window.Session;
+        public bool Closed => window._closed;
 
-        var currentSession = Session;
-        var ( project, pdf ) = await _files.ReadProjectAsync( path, request.Token );
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return false;
-        if ( confirmReplacement && !await ConfirmLiveReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
-            return false;
+        public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
+            window._files.ReadProjectAsync( path, ct );
 
-        await PresentWorkspaceAsync( () => AdoptProject( project, path ),
-            () => ShowProjectAsync( project, pdf ),
-            () =>
-            {
-                if ( recovery is null )
-                {
-                    Session.MarkSaved();
-                }
-                else
-                {
-                    _liveProjectPath = recovery.Version.ProjectPath;
-                    recovery.ApplyTo( Session );
-                }
+        public Task<bool> ConfirmReplacementAsync() => window.ConfirmLiveReplacementAsync();
+        public Task<ConfirmationChoice> ConfirmPdfAsync() => window.Choices.ReplacePdfAsync( window );
+        public Task SaveAsync() => window.SaveLiveAsync();
 
-                UpdateFileCommands();
-                if ( project.LoadWarnings.Count > 0 )
-                {
-                    GlobalStatus.Text = string.Join( " ", project.LoadWarnings );
-                }
-            } );
-        if ( recovery is null )
-        {
-            _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
-        }
-        return true;
+        public Task PresentProjectAsync( ReviewProject project, string path, PdfSourceInfo? pdf, Action finish ) =>
+            window.PresentWorkspaceAsync( () => window.AdoptProject( project, path ), () => window.ShowProjectAsync( project, pdf ), finish );
+
+        public Task LoadBookAsync( BookSide side, Book book ) => window.LoadBookAsync( side, book );
+
+        public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, PdfSourceInfo prepared ) =>
+            window.LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
+
+        public void RestoreProjectPath( string? path ) => window._liveProjectPath = path;
+        public void UpdateFileCommands() => window.UpdateFileCommands();
+        public void Remember( RecentFileKind kind, string path ) => window._runtime.RecentFiles.Remember( kind, path );
+        public void Status( string message ) => window.GlobalStatus.Text = message;
     }
+
+    internal Task LoadProjectLiveAsync( string path, bool confirmReplacement = false )
+        => ReplaceInputAsync( request => ProjectReader.LoadProjectAsync( path, confirmReplacement, request ) );
 
     /// <summary>
     /// Retires the current views, makes another workspace current and shows it with its saved mode, docking, ribbon, PDF focus,
@@ -396,82 +382,11 @@ public sealed partial class StudioWindow
         editor.TextArea.Focus();
     }
 
-    private bool ReplacementSessionCurrent( EditingSession session )
-    {
-        if ( !_closed && !FileWriteInProgress && ReferenceEquals( session, Session ) )
-            return true;
-        GlobalStatus.Text = UiText.InputOpeningCanceledBecauseTheCurrentSessionChangedOr;
-        return false;
-    }
-
     internal Task OpenBookFromPathAsync( BookSide side, string path )
-        => ReplaceInputAsync( request => OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
-
-    private async Task OpenBookAsync( BookSide side, Func<CancellationToken, Task<Book>> read, string? path, LatestOperation.Ticket request )
-    {
-        if ( FileWriteInProgress )
-            return;
-        var session = Session;
-        var candidate = await read( request.Token );
-        if ( !request.IsCurrent )
-            return;
-        if ( side == BookSide.Revision && !candidate.IsEpub )
-        {
-            throw new InvalidDataException( UiText.TheRevisionMustBeAnEPUBTheCurrentSession );
-        }
-
-        if ( !ReplacementSessionCurrent( session ) )
-            return;
-        if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmLiveReplacementAsync() )
-            return;
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
-            return;
-        await LoadBookAsync( side, candidate );
-        if ( path is not null )
-        {
-            _runtime.RecentFiles.Remember( side == BookSide.Revision ? RecentFileKind.Revision : RecentFileKind.Original, path );
-        }
-    }
+        => ReplaceInputAsync( request => ProjectReader.OpenBookAsync( side, token => WorkspaceFiles.ReadBookAsync( path, token ), path, request ) );
 
     internal Task OpenPdfFromPathAsync( string path )
-        => ReplaceInputAsync( request => OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
-
-    private async Task OpenPdfAsync( Func<CancellationToken, Task<( ImmutableArray<byte> Content, PdfSourceInfo Pdf )>> read, string name, string? path,
-        LatestOperation.Ticket request )
-    {
-        if ( FileWriteInProgress )
-            return;
-        var session = Session;
-        var ( bytes, prepared ) = await read( request.Token );
-        if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
-            return;
-        if ( !session.Project.PdfContent.IsDefault && ( session.Dirty || session.HasDrafts ) )
-        {
-            var version = session.ChangeVersion;
-            var choice = await Choices.ReplacePdfAsync( this );
-            if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
-            {
-                GlobalStatus.Text = UiText.ProjectChangedWhileConfirmingPDFReplacementOpenAgain;
-                return;
-            }
-            if ( choice == ConfirmationChoice.Save )
-            {
-                await SaveLiveAsync();
-                if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) || session.Dirty || session.HasDrafts )
-                    return;
-            }
-            else if ( choice != ConfirmationChoice.Replace )
-                return;
-        }
-        if ( request.IsCurrent && ReplacementSessionCurrent( session ) )
-        {
-            await LoadLivePdfContentAsync( bytes, name, sourcePath: path, prepared: prepared );
-            if ( path is not null )
-            {
-                _runtime.RecentFiles.Remember( RecentFileKind.Pdf, path );
-            }
-        }
-    }
+        => ReplaceInputAsync( request => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
 
     private readonly SuppressionScope _openingFileBlock = new();
 

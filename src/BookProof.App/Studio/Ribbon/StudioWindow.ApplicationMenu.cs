@@ -171,7 +171,7 @@ public sealed partial class StudioWindow
             async () =>
         {
             var session = Session;
-            if ( await SaveLivePathAsync( FilePatterns.ProjectFileName( session.Project ), FilePatterns.Project ) is { } path && ReplacementSessionCurrent( session ) )
+            if ( await SaveLivePathAsync( FilePatterns.ProjectFileName( session.Project ), FilePatterns.Project ) is { } path && ProjectReader.ReplacementSessionCurrent( session ) )
             {
                 await SaveProjectToAsync( path );
             }
@@ -182,7 +182,7 @@ public sealed partial class StudioWindow
         {
             var session = Session;
             var path = _liveProjectPath;
-            if ( path is not null && await ConfirmLiveReplacementAsync() && ReplacementSessionCurrent( session ) )
+            if ( path is not null && await ConfirmLiveReplacementAsync() && ProjectReader.ReplacementSessionCurrent( session ) )
             {
                 await LoadProjectLiveAsync( path );
             }
@@ -208,7 +208,7 @@ public sealed partial class StudioWindow
     private async Task ResetProjectAsync()
     {
         var session = Session;
-        if ( !await ConfirmLiveReplacementAsync() || !ReplacementSessionCurrent( session ) )
+        if ( !await ConfirmLiveReplacementAsync() || !ProjectReader.ReplacementSessionCurrent( session ) )
             return;
         var project = new ReviewProject
         {

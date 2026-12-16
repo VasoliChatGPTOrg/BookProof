@@ -1,22 +1,25 @@
-namespace Vipl.BookProof.App.Files;
+using System.Text.Json.Serialization;
+using Vipl.BookProof.Core;
 
-internal enum RecentFileKind
+namespace Vipl.BookProof.Shell.Preferences;
+
+public enum RecentFileKind
 {
     Project, Revision, Original, Pdf
 }
 
-internal sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
+public sealed record RecentWorkspaceFile( RecentFileKind Kind, string Path );
 
 /// <summary>Local history of successful file operations. Display names never replace the paths or source roles used to reopen them.</summary>
-internal sealed class RecentWorkspaceFiles( string settingsPath )
+public sealed class RecentWorkspaceFiles( string settingsPath )
 {
     private const int MaximumPerList = 8;
-    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], PreferenceJson.Default.RecentWorkspaceFileArray, normalize: Reopenable,
-        readOptions: SavedEntries.ForEntries<RecentWorkspaceFile>( PreferenceJson.Default.Options ) );
+    private readonly PreferenceStore<RecentWorkspaceFile[]> _store = new( settingsPath, [], RecentFileJson.Default.RecentWorkspaceFileArray, normalize: Reopenable,
+        readOptions: SavedEntries.ForEntries<RecentWorkspaceFile>( RecentFileJson.Default.Options ) );
 
-    internal RecentWorkspaceFile[] Read() => _store.Read();
+    public RecentWorkspaceFile[] Read() => _store.Read();
 
-    internal void Remember( RecentFileKind kind, string path )
+    public void Remember( RecentFileKind kind, string path )
     {
         var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         try
@@ -40,3 +43,6 @@ internal sealed class RecentWorkspaceFiles( string settingsPath )
     private static RecentWorkspaceFile[] Reopenable( RecentWorkspaceFile[] entries ) =>
         [ .. entries.Where( entry => Enum.IsDefined( entry.Kind ) && Path.IsPathFullyQualified( entry.Path ) ) ];
 }
+
+[ JsonSerializable( typeof( RecentWorkspaceFile[] ) ) ]
+internal sealed partial class RecentFileJson : JsonSerializerContext;

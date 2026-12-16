@@ -348,7 +348,7 @@ public sealed partial class StudioWindow
     {
         var session = Session;
         var path = _liveProjectPath ?? await SaveLivePathAsync( FilePatterns.ProjectFileName( Session.Project ), FilePatterns.Project );
-        if ( path is null || !ReplacementSessionCurrent( session ) )
+        if ( path is null || !ProjectReader.ReplacementSessionCurrent( session ) )
             return;
         await SaveProjectToAsync( path );
     }
@@ -391,7 +391,7 @@ public sealed partial class StudioWindow
         if ( session is { Dirty: false, HasDrafts: false } )
             return true;
         var result = await Choices.UnsavedProjectAsync( this );
-        if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+        if ( !ProjectReader.ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
         {
             GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
             return false;
@@ -399,7 +399,7 @@ public sealed partial class StudioWindow
         if ( result == ConfirmationChoice.Save )
         {
             await SaveLiveAsync();
-            return ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
+            return ProjectReader.ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
         }
         if ( result != ConfirmationChoice.Discard )
             return false;
