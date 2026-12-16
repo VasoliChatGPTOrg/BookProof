@@ -1,9 +1,8 @@
 namespace Vipl.BookProof.Findings.Navigation;
 
 /// <summary>The open document and the two ways to reveal a problem that prevents a file write.</summary>
-public interface IFileBlockHost
+public interface IFileBlockHost : IProblemNavigationHost
 {
-    EditingSession? AvailableSession { get; }
     ValidationCheck Validation { get; }
 
     Task FocusProblemsAsync();
@@ -19,6 +18,27 @@ public interface IFileBlockHost
 public sealed class FileBlockNavigator( IFileBlockHost host )
 {
     private readonly SuppressionScope _opening = new();
+
+    public async Task ShowAsync( string reason, bool navigate )
+    {
+        host.Report( reason );
+        if ( !navigate || host.AvailableSession is not { } session )
+            return;
+        try
+        {
+            if ( await OpenAsync( reason ) is { } detail && ReferenceEquals( session, host.AvailableSession ) )
+            {
+                host.Report( detail );
+            }
+        }
+        catch ( Exception error )
+        {
+            if ( ReferenceEquals( session, host.AvailableSession ) )
+            {
+                host.Failed( error, ControlsText.Validation );
+            }
+        }
+    }
 
     public async Task<string?> OpenAsync( string reason )
     {
@@ -45,6 +65,8 @@ public sealed class FileBlockNavigator( IFileBlockHost host )
         if ( !ReferenceEquals( check, host.Validation ) || check.FirstError is not { } problem )
             return null;
         host.SelectProblem( problem );
+        if ( !Current() || !ReferenceEquals( check, host.Validation ) )
+            return null;
         if ( problem.Source is null )
             return ControlsText.Format( FindingsText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
         var status = await host.OpenProblemAsync( problem );

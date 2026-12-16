@@ -18,6 +18,9 @@ internal sealed partial class FindingsSuite
         Check( buffer.Diagnostic is not null );
         var host = new BlockHost( session );
         FileBlockNavigator navigation = new( host );
+        // #681 and #648. A busy command may report its refusal without moving the user to another pane.
+        await navigation.ShowAsync( "busy", false );
+        Check( host is { Message: "busy", Visits: 0 } );
         Check( await navigation.OpenAsync( "save" ) is not null && host.Visits == 1 );
         host.OnFocus = () =>
         {
@@ -28,14 +31,33 @@ internal sealed partial class FindingsSuite
         Check( host.Visits == 1 && buffer is { Modified: true, Draft: invalid } );
         host.OnFocus = () => host.AvailableSession = new EditingSession();
         Check( await navigation.OpenAsync( "save" ) is null && host.Visits == 1 );
+
+        // #681. A delayed failure belongs only to the window session that requested the diagnostic.
+        var failure = new InvalidOperationException();
+        host.OnFocus = () =>
+        {
+            host.AvailableSession = session;
+            throw failure;
+        };
+        await navigation.ShowAsync( "replaced", true );
+        Check( host is { Message: "replaced", Failure: null } );
+        host.OnFocus = () => throw failure;
+        await navigation.ShowAsync( "current", true );
+        Check( host.Failure == failure );
     }
 
     private sealed class BlockHost( EditingSession session ) : IFileBlockHost
     {
         public EditingSession? AvailableSession { get; internal set; } = session;
         public ValidationCheck Validation { get; } = new();
+        internal string? Message { get; private set; }
+        internal Exception? Failure { get; private set; }
         internal int Visits { get; private set; }
         internal Action? OnFocus { get; set; }
+
+        public void Report( string message ) => Message = message;
+
+        public void Failed( Exception exception, string title ) => Failure = exception;
 
         public Task FocusProblemsAsync()
         {

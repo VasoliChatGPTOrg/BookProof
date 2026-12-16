@@ -309,29 +309,8 @@ public sealed partial class StudioWindow
 
     private string? BlockingFileIssue() => FileRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
-    private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask = ShowFileBlockCoreAsync( reason );
-
-    private async Task ShowFileBlockCoreAsync( string reason )
-    {
-        GlobalStatus.Text = reason;
-        if ( CommandExecuting && _commandRouter.CurrentId != "show-blocking-error" )
-            return;
-        var session = Session;
-        try
-        {
-            if ( await FileBlocks.OpenAsync( reason ) is { } detail )
-            {
-                GlobalStatus.Text = detail;
-            }
-        }
-        catch ( Exception ex )
-        {
-            if ( !_closed && ReferenceEquals( session, Session ) )
-            {
-                ShowOperationFailure( ex, ControlsText.Validation, FindingsText.CouldNotOpenValidationProblemMessage );
-            }
-        }
-    }
+    private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask =
+        FileBlocks.ShowAsync( reason, !CommandExecuting || _commandRouter.CurrentId == "show-blocking-error" );
 
     private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 

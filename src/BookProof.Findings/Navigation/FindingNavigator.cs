@@ -2,10 +2,17 @@ using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Findings.Navigation;
 
-public interface IFindingNavigationHost
+public interface IProblemNavigationHost
 {
     EditingSession? AvailableSession { get; }
 
+    void Report( string message );
+
+    void Failed( Exception exception, string title );
+}
+
+public interface IFindingNavigationHost : IProblemNavigationHost
+{
     void ShowAudit();
 
     Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result );
@@ -13,10 +20,6 @@ public interface IFindingNavigationHost
     Task RevealAsync( DocumentLocation location, int length, Func<bool> current );
 
     Task OpenAsync( InspectionSource source, Func<bool> current, string changed );
-
-    void Report( string message );
-
-    void Failed( Exception exception, string title );
 }
 
 /// <summary>Only the check that published a selected row can authorize following its source in the same session.</summary>
