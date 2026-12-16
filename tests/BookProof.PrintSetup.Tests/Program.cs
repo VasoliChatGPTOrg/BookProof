@@ -34,7 +34,7 @@ try
     using ( var first = OpenHost() )
     {
         Check( "Keep a portable print profile", first.GetRequiredService<PrintProfileStore>().Write( [ profile ] ) );
-        first.GetRequiredService<PaperFavorites>().Set( paper, true );
+        first.GetRequiredService<PaperFavorites>().SetFavorite( paper, true );
     }
     using var reopened = OpenHost();
     Check( "Reload the print profile in another host", reopened.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id );
