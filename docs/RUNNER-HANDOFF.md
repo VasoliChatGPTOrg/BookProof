@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `fc4573cf`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `b57543d4`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -57,7 +57,10 @@ the older runner notes are historical.
 covers through `23b831d7`. Core passed there. InspectCode flagged a UI namespace,
 addressed in `922cb188`. Preparation's five findings in run 1397 are addressed
 in `c4aff138`. [Run 1435](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49688747669)
-exposed a UI test disposal finding fixed in `f8ef49df`. Confirm the fixes in a newer run.
+passed Core and exposed a UI test disposal finding fixed in `f8ef49df`.
+Notes cleanup landed in `288e00cd` and the Typography test import in `190da2c7`.
+[Run 1455](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49694571290)
+only covers through `bf7a253d`. Confirm later changes separately.
 GitHub coalesces subsequent pushes.
 Check the tested SHA for all later work, particularly the three new headless
 packages and the integrated adapters. Keep the module-only mode during extraction,

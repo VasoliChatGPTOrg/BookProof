@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [fc4573cf](https://github.com/VasoliChatGPTOrg/BookProof/commit/fc4573cf),
+Through [b57543d4](https://github.com/VasoliChatGPTOrg/BookProof/commit/b57543d4),
 all 21 functional areas have registered owners across 43 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At fc4573cf |
+| Tracked sources | At the handoff | At b57543d4 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 39.8% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 20,198 |
-| StudioWindow files under App/Studio | 172 | 166 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 38.1% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 18,660 |
+| StudioWindow files under App/Studio | 172 | 163 |
 
-The latest source count is 125,591, including App 27,202 and Core 22,820.
+The latest source count is 126,066, including App 25,664 and Core 22,339.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -22,10 +22,14 @@ and the checks before a command applies its result. Find is read-only in Navigat
 editor provides replacement and undo (#684). EpubStructure owns metadata,
 resource and package edits (#679). Zotero owns account access, References
 owns citation actions (#659), and Shell owns responsive panel layout (#651).
-The window still coordinates
-document lifetime, large parts of the editor and ribbon, review and print.
+PrintSetup owns the shared settings, preview and output selection (#700).
+Review owns comparison evidence, source pairing, the report, correction labels
+and their tests. Synchronization owns shared navigation maps and scheduling.
+DocumentSurfaces owns navigation to a change, scan follow and linked Code and
+Design selections (#656). The window still coordinates document lifetime,
+parts of editing and ribbon, review and print.
 
-[Core passed at 23b831d7](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49681622227/job/153034415443).
+[Core passed at de300f45](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49688747669/job/153057007418).
 Later moves need their own evidence. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 
