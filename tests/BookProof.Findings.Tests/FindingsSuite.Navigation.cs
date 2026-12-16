@@ -25,7 +25,7 @@ internal sealed partial class FindingsSuite
             session.UpdateDraft( buffer, invalid );
         };
         Check( await navigation.OpenAsync( "save" ) == FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave );
-        Check( host.Visits == 1 && buffer.Modified && buffer.Draft == invalid );
+        Check( host.Visits == 1 && buffer is { Modified: true, Draft: invalid } );
         host.OnFocus = () => host.AvailableSession = new EditingSession();
         Check( await navigation.OpenAsync( "save" ) is null && host.Visits == 1 );
     }
