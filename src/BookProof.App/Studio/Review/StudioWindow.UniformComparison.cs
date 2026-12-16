@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
     private void QueueUniformComparisonWidth()
     {
         _uniformLayout ??= new( Views, () => !_closed && ActiveUniformComparison is not null, () => _closed ? null : LiveComparison,
-            _restoringLocations, _rendering, ReadDesignViewport, Linked.RestoreDesignViewport, UpdateLayout );
+            _restoringLocations, _rendering, Positions.ReadDesignViewport, Linked.RestoreDesignViewport, UpdateLayout );
         _uniformLayout.QueueLayout();
     }
 

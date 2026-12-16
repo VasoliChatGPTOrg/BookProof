@@ -12,7 +12,7 @@ public sealed partial class StudioWindow
         view.ActiveSubview = renderer;
         if ( _rendering.Suppressed || _restoringLocations.Suppressed )
             return;
-        _bookRevealReads.Remove( side );
+        Positions.EndReveal( side );
         view.Editor = Linked.HasSplit( side, path ) ? EditorView.Split : renderer;
         ActivateBookSource( side, path );
         UpdateActiveDocumentTabs();
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         {
             if ( code )
             {
-                window.SuppressCaretViewportReads( side );
+                window.Positions.SuppressCaretViewportReads( side );
             }
             window.NavigationChanged( side, false );
         }

@@ -447,7 +447,7 @@ public sealed partial class StudioWindow
     private void RetireLiveWorkspace()
     {
         CleanupLiveViews();
-        _bookRevealReads.Clear();
+        Positions.ClearReveals();
         ClearLivePdfData();
         StyleSelection = null;
         _scan.SourcePath = null;

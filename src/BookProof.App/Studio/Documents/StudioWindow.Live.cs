@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         _fileWrites.ClearFailure( FileWrite.Project );
         _fileWrites.ClearFailure( FileWrite.Revision );
         Session.SetBook( side, book );
-        _bookRevealReads.Remove( side );
+        Positions.EndReveal( side );
         PdfFocused = false;
         if ( side == BookSide.Revision )
         {
@@ -77,7 +77,7 @@ public sealed partial class StudioWindow
         }
 
         Session.RemoveBook( side );
-        _bookRevealReads.Remove( side );
+        Positions.EndReveal( side );
         PdfFocused = false;
         if ( Session.Project.Before is null || Session.Project.After is null )
         {
@@ -319,26 +319,23 @@ public sealed partial class StudioWindow
             ( _, _ ) =>
         {
             CancelChangeNavigation();
-            _bookRevealReads.Remove( side );
+            Positions.EndReveal( side );
             ActivateBookSource( side, State.ActiveResources.GetValueOrDefault( side, path ) );
         },
             RoutingStrategies.Bubble,
             true );
         pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
         {
-            _bookRevealReads.Remove( side );
+            Positions.EndReveal( side );
             CancelChangeNavigation();
         }, RoutingStrategies.Tunnel, true );
-        pane.AddHandler( KeyDownEvent, ( _, _ ) => _bookRevealReads.Remove( side ), RoutingStrategies.Tunnel, true );
+        pane.AddHandler( KeyDownEvent, ( _, _ ) => Positions.EndReveal( side ), RoutingStrategies.Tunnel, true );
         return pane;
     }
 
     private void RebuildBookPane( BookSide side )
     {
-        foreach ( var key in _pendingViewportReads.Keys.Where( k => k.Side == side ).ToArray() )
-        {
-            _pendingViewportReads.Remove( key );
-        }
+        Positions.ForgetPending( side );
 
         if ( Views[ side ].Host is null )
             return;
@@ -620,7 +617,7 @@ public sealed partial class StudioWindow
         _syncScroll.StopAll();
         _sourceEdits.Cancel();
         _sourceCompletion.Cancel();
-        _pendingViewportReads.Clear();
+        Positions.ForgetPending();
         Views.Clear();
     }
 }

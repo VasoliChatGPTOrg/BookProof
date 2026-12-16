@@ -298,7 +298,7 @@ public sealed partial class StudioWindow
         RetireNavigationMap();
         ResetUniformMatches();
         _syncReading.Clear();
-        _bookRevealReads.Clear();
+        Positions.ClearReveals();
         _syncDetail = null;
     }
 
@@ -309,9 +309,9 @@ public sealed partial class StudioWindow
         switch ( reading )
         {
             case false when !explicitReveal:
-                _bookRevealReads.Remove( side );
+                Positions.EndReveal( side );
                 break;
-            case true when _bookRevealReads.Contains( side ):
+            case true when Positions.Revealing( side ):
             // Reflow/caret visibility can emit scroll events while an explicit change is loading.
             // Actual pointer input cancels that navigation at the source pane boundary instead.
             case true when !SelectedChangeTask.IsCompleted && _changeNavigator?.IsRunning == true:
