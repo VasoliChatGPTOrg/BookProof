@@ -11,6 +11,18 @@ internal sealed partial class GuiSuite
 {
     private void ValidationAndFind()
     {
+        // #684. A reading-only host has no replacement fields, even when focus is requested by a shared shortcut.
+        Test( "Read-only Find keeps navigation and omits replacement controls",
+            () =>
+        {
+            var names = new NameScope();
+            var panel = new FindPanel( names, ( _, _, _ ) => new Button(), ( _, _, _ ) => new Button(), editable: false );
+            panel.FocusSource( true );
+            Check( names.Find( "StudioFind" ) is TextBox );
+            Check( names.Find( "StudioReplace" ) is null );
+            Check( names.Find( "StudioReplacementTools" ) is null );
+        } );
+
         // Issue #164 (VALID-03): the Problems panel lists errors, warnings and suggestions with their rule, location and source
         // navigation, and keeps its selection and severity filter without a Studio window; the Find panel half came with the
         // same component extraction (e9e62d57). Issue #470: Step walks the listed problems in order and wraps at either end.

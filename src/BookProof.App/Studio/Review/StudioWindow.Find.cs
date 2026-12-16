@@ -21,6 +21,8 @@ public sealed partial class StudioWindow
 
     private FindSession? ActiveFind => _sessionScope?.Find<FindSession>();
 
+    private ReplacementSession? Replacements => _sessionScope?.Find<ReplacementSession>();
+
     internal Task FindTask => ActiveFind?.Pending ?? Task.CompletedTask;
 
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
@@ -70,9 +72,9 @@ public sealed partial class StudioWindow
         _findContext = null;
         _findAppliedChangeQuery = null;
         _findPanel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
-        if ( ActiveFind is { } find )
+        if ( Replacements is { } replacements )
         {
-            find.UndoChanged += UpdateReplacementUndo;
+            replacements.UndoChanged += UpdateReplacementUndo;
         }
         UpdateReplacementUndo();
     }
@@ -306,7 +308,7 @@ public sealed partial class StudioWindow
     private async Task PreviewFindReplacementAsync( bool all )
     {
         await FindTask;
-        if ( ActiveFind is not { Current: { } snapshot } find )
+        if ( ActiveFind?.Current is not { } snapshot || Replacements is not { } replacements )
         {
             throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
         }
@@ -321,7 +323,7 @@ public sealed partial class StudioWindow
         var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
         if ( !await DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) )
             return;
-        if ( !find.ApplyReplacement( plan ) )
+        if ( !ReferenceEquals( Replacements, replacements ) || !replacements.ApplyReplacement( plan ) )
             return;
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
@@ -351,8 +353,8 @@ public sealed partial class StudioWindow
             RunPanelSearch,
             MoveFindAsync,
             NavigateFindResultAsync,
-            PreviewFindReplacementAsync,
-            RefreshAfterReplacementUndoAsync );
+            new( PreviewFindReplacementAsync, () => Replacements?.CanUndo == true,
+                () => Replacements?.UndoReplacement() == true, RefreshAfterReplacementUndoAsync ) );
         return;
 
         Task RunPanelSearch()

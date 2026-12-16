@@ -30,6 +30,7 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
 
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await ReplacementChecks( factory );
 
         // #646 and #632. Keep exact IDs and await the active editor's navigation, including local references (5d28a33c).
         await WithEditor( "Source routing keeps navigation pending and rejects unknown suffixes",

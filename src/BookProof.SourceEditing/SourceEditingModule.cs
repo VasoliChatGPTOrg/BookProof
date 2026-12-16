@@ -14,5 +14,9 @@ public sealed class SourceEditingModule : IBookProofModule, ILocalizedModule, IS
 
     public Styles CreateStyles() => new SourceEditingLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, SourceEditingSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, SourceEditingSession>();
+        services.AddScoped<ISessionParticipant<EditingSession>, ReplacementSession>();
+    }
 }

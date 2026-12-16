@@ -151,44 +151,5 @@ internal sealed partial class NavigationSuite
             await peer.Pending;
             Check( peer.Current is not null && displayed == 2 && !session.HasDrafts );
         } );
-
-        // #159 (44c49c41) and #648. A revision replacement invalidates the inverse permanently. Unrelated edits do not.
-        await Test( "Undo belongs to one view and one revision and retains subsequent typing",
-            async () =>
-        {
-            var session = new EditingSession();
-            var book = await Load( "revision.epub" );
-            session.SetBook( Revision, book );
-            using var first = OpenView( factory, session, out var find );
-            using var second = OpenView( factory, session, out var peer );
-            var original = book.GetDocumentSource( Chapter );
-            var hits = Snapshot( session, "judgement" ).Result.Matches;
-            var plan = session.PreviewReplacement( hits, "verdict" );
-            List<bool> enabled = [];
-            find.UndoChanged += () => enabled.Add( find.CanUndo );
-            Check( find.ApplyReplacement( plan ) );
-            Check( find.CanUndo && !peer.CanUndo && !peer.UndoReplacement() );
-            var buffer = session.Open( Revision, Chapter );
-            var after = buffer.Draft;
-            Check( after != original && book.GetDocumentSource( Chapter ) == original );
-            var typing = after + "<!-- keep this -->";
-            session.UpdateDraft( buffer, typing );
-            first.OnChanged();
-            Check( Throws<BookOperationRefusedException>( () => find.UndoReplacement() ) );
-            Check( buffer.Draft == typing && find.CanUndo );
-            session.UpdateDraft( buffer, after );
-            Check( find.UndoReplacement() && buffer.Draft == original && !find.CanUndo );
-
-            Check( find.ApplyReplacement( plan ) );
-            buffer.Discard();
-            session.SetBook( Revision, await Load( "revision.epub" ) );
-            Check( !find.CanUndo && !find.UndoReplacement() );
-            first.OnChanged();
-            session.SetBook( Revision, book );
-            first.OnChanged();
-            Check( !find.CanUndo && enabled.SequenceEqual( [ true, false, true, false ] ) );
-            second.Dispose();
-            Check( !peer.ApplyReplacement( plan ) && !session.HasDrafts );
-        } );
     }
 }

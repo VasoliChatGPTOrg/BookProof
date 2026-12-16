@@ -11,8 +11,22 @@ internal sealed partial class NavigationSuite
         string[] ids = [ "find", "find-run", "find-next", "find-previous", "find-selected", "replace", "replace-all", "undo-replacement" ];
         List<string> calls = [];
         FindSession? active = null;
+        FindSession? replacementOwner = null;
+        Action? undo = null;
         var language = "first";
         FindCommands commands = new( () => active, key => language + "/" + key );
+
+        // #684. A read-only workspace can bind all navigation commands without an editor.
+        await Test( "Find without editing omits replacement and undo handlers",
+            () =>
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            var readOnly = commands.Register( router, () => Record( "focus" ), () => Record( "run" ), _ => Record( "move" ), () => Record( "selected" ) );
+            Check( readOnly.SequenceEqual( ids.Take( 5 ) ) );
+            Check( !ids.Skip( 5 ).Any( router.HasHandler ) );
+            Check( router.ContentChangeCommands.IsEmpty );
+            return Task.CompletedTask;
+        } );
 
         // #646, #471 and #632. Panel commands are exact bindings. A collision on the final ID must roll back the group.
         await Test( "Find rejects an incomplete or conflicting group and never consumes neighboring commands",
@@ -53,14 +67,17 @@ internal sealed partial class NavigationSuite
             Check( calls.SequenceEqual( [ "focus", "run", "forward", "back", "selected", "one", "all" ] ) );
             calls.Clear();
             var batch = session.PreviewReplacement( Snapshot( session, "judgement" ).Result.Matches, "verdict" );
-            Check( owner.ApplyReplacement( batch ) && router.Unavailable( FindCommands.Undo ) is null );
+            var inverse = session.ApplyReplacement( batch );
+            replacementOwner = owner;
+            undo = () => session.ApplyReplacement( inverse );
+            Check( router.Unavailable( FindCommands.Undo ) is null );
             active = peer;
             language = "second";
             Check( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" );
-            Check( owner.CanUndo && session.HasDrafts && calls.Count == 0 );
+            Check( undo is not null && session.HasDrafts && calls.Count == 0 );
             active = owner;
             Check( await router.ExecuteAsync( FindCommands.Undo ) is null );
-            Check( !session.HasDrafts && !owner.CanUndo && calls.SequenceEqual( [ "refresh" ] ) );
+            Check( !session.HasDrafts && undo is null && calls.SequenceEqual( [ "refresh" ] ) );
             Check( await router.ExecuteAsync( FindCommands.Undo ) == "second/NoReplacementToUndo" && calls.Count == 1 );
         } );
         return;
@@ -75,8 +92,16 @@ internal sealed partial class NavigationSuite
                 _ => "invalid"
             } ),
             () => Record( "selected" ),
-            all => Record( all ? "all" : "one" ),
-            () => Record( "refresh" ) );
+            new( all => Record( all ? "all" : "one" ), () => undo is not null && active == replacementOwner, Undo, () => Record( "refresh" ) ) );
+
+        bool Undo()
+        {
+            if ( undo is null || active != replacementOwner )
+                return false;
+            undo();
+            undo = null;
+            return true;
+        }
 
         Task Record( string name )
         {

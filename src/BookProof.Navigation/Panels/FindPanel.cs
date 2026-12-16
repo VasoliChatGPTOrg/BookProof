@@ -17,12 +17,13 @@ public enum FindRepresentation
 
 public sealed class FindPanel : ToolPanel
 {
-    private readonly TextBox _query, _replacement;
+    private readonly TextBox _query;
+    private readonly TextBox? _replacement;
     private readonly ComboBox _scope, _representation;
     private readonly MenuItem[] _options;
     private readonly Button _optionsButton, _previous, _next;
     private readonly TextBlock _status;
-    private readonly Expander _replacementTools;
+    private readonly Expander? _replacementTools;
     private readonly SuppressionScope _settingResults = new();
 
     public ListBox Results { get; }
@@ -35,7 +36,7 @@ public sealed class FindPanel : ToolPanel
         set => _query.Text = value;
     }
 
-    public string Replacement => _replacement.Text ?? "";
+    public string Replacement => _replacement?.Text ?? "";
 
     public FindScope Scope => ( _scope.SelectedItem as ViewChoice<FindScope> )?.Value ?? FindScope.CurrentDocument;
 
@@ -49,7 +50,7 @@ public sealed class FindPanel : ToolPanel
         options.WholeWord ? NavigationText.WholeWord : NavigationText.AnyText,
         options.UseRegex ? NavigationText.DotNetRegex : NavigationText.LiteralMatching );
 
-    public FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon ) : base( names )
+    public FindPanel( NameScope names, Func<string, string, string?, Button> command, Func<string, string, string, Button> icon, bool editable = true ) : base( names )
     {
         RowDefinitions = new( "Auto,Auto,*,Auto" );
         Classes.Add( StudioClasses.FindPanel );
@@ -62,10 +63,13 @@ public sealed class FindPanel : ToolPanel
             new( FindRepresentation.Rendered, NavigationText.FindRenderedText ) ) );
         ToolTip.SetTip( _representation, NavigationText.RawSourceSearchesTagsAttributesAndExactSourceCharacters );
         _query = Named( "StudioFind", Field( NavigationText.Find2 ) );
-        _replacement = Named( "StudioReplace", Field( NavigationText.Replace ) );
+        if ( editable )
+        {
+            _replacement = Named( "StudioReplace", Field( NavigationText.Replace ) );
+            _replacement.Classes.Add( StudioClasses.FindField );
+            ToolTip.SetTip( _replacement, NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
+        }
         _query.Classes.Add( StudioClasses.FindField );
-        _replacement.Classes.Add( StudioClasses.FindField );
-        ToolTip.SetTip( _replacement, NavigationText.ReplacementIsLiteralTextRegexCaptureContextSubstitutionsAre );
         _options =
         [
             .. new[]
@@ -116,6 +120,8 @@ public sealed class FindPanel : ToolPanel
         } );
         AutomationProperties.SetName( Results, NavigationText.FindResults );
         Place( this, Results, 2 );
+        if ( _replacement is null )
+            return;
         var undo = command( FindCommands.Undo, NavigationText.UndoReplacement, "undo" );
         undo.IsEnabled = false;
         _replacementTools = Named( "StudioReplacementTools",
@@ -182,13 +188,13 @@ public sealed class FindPanel : ToolPanel
     public void FocusSource( bool replace )
     {
         SearchRawSource( FindScope.CurrentDocument );
-        if ( replace )
+        if ( replace && _replacementTools is not null )
         {
             _replacementTools.IsExpanded = true;
         }
 
         UpdateLayout();
-        ( replace ? _replacement : _query ).Focus();
+        ( replace && _replacement is not null ? _replacement : _query ).Focus();
     }
 
     public void ShowResults( FindPanelResult[] results, string status, string? detail = null )
