@@ -60,7 +60,7 @@ internal sealed class PreferenceSuite : BookFixtureSuite
                 loadingThread = Environment.CurrentManagedThreadId;
                 return value;
             } );
-            PreferenceFile.WriteJson( path, new[] { "written after construction" }, TestPreferences.Default.StringArray );
+            PreferenceFile.WriteJson( path, [ "written after construction" ], TestPreferences.Default.StringArray );
             Check( store.Current.SequenceEqual( [ "written after construction" ] ), "The store read its file while it was constructed." );
             Check( loadingThread is { } thread && thread != Environment.CurrentManagedThreadId, "The first load ran on the thread that asked for the value." );
             return Task.CompletedTask;
