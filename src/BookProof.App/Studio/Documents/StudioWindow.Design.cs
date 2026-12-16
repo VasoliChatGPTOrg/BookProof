@@ -16,7 +16,9 @@ public sealed partial class StudioWindow
     private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost, ISplitSurfaceHost, IDocumentPaneHost
     {
         public bool PdfFocused => window.PdfFocused;
-        public Control EditorModes( BookSide side ) => window.PaneEditorModes( side );
+        public string Caption( string key ) => UiText.Lookup( key );
+        public bool Enabled( string id ) => window.CommandUnavailable( id ) is null;
+        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
         public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );
         public Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views ) => window.WithFloatingDocument( buffers, views );
         public void CancelChangeNavigation() => window.CancelChangeNavigation();

@@ -16,12 +16,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Нацрт активног извора није исправан; исправите га пре поравнавања из Кода.</value>
   </data>
-  <data name="ActiveViewPrefix" xml:space="preserve">
-    <value>Активни приказ. </value>
-  </data>
-  <data name="ActiveViewSuffix" xml:space="preserve">
-    <value> (активно)</value>
-  </data>
   <data name="AmbiguousOriginalPrintedPage" xml:space="preserve">
     <value>Више од једне ознаке оригиналног EPUB-а одговара овој физичкој страни; јединствена локација у извору се не наводи.</value>
   </data>
@@ -145,9 +139,6 @@
   <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
     <value>Приказ кода: HTML XML CSS</value>
   </data>
-  <data name="CodeViewHelp" xml:space="preserve">
-    <value>Приказује тренутни ресурс као изворни код.</value>
-  </data>
   <data name="CollapseOrExpandRibbon" xml:space="preserve">
     <value>Скупи или прошири траку</value>
   </data>
@@ -261,9 +252,6 @@
   </data>
   <data name="DesignView" xml:space="preserve">
     <value>Приказ Дизајн · XHTML преглед</value>
-  </data>
-  <data name="DesignViewHelp" xml:space="preserve">
-    <value>Прегледајте књигу са подржаном типографијом и бојама. За цео XHTML и CSS отворите Код или Подељено. Скрипте књиге остају неактивне у Дизајну.</value>
   </data>
   <data name="Discard" xml:space="preserve">
     <value>Одбаци</value>
@@ -1000,9 +988,6 @@
   <data name="SelectAnUnambiguousOriginalPageMarkerFirst" xml:space="preserve">
     <value>Прво изаберите једнозначну оригиналну ознаку стране.</value>
   </data>
-  <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
-    <value> Прво изаберите HTML ресурс.</value>
-  </data>
   <data name="SelectTextOrNavigateToASupportedParagraph" xml:space="preserve">
     <value>Изаберите текст или пређите на подржани пасус.</value>
   </data>
@@ -1135,9 +1120,6 @@
   </data>
   <data name="SplitViewCodeAndDesign" xml:space="preserve">
     <value>Подељени приказ: Код и Дизајн</value>
-  </data>
-  <data name="SplitViewHelp" xml:space="preserve">
-    <value>Приказује повезане Код и Дизајн за тренутни HTML.</value>
   </data>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Отворите EPUB да започнете</value>
@@ -1437,12 +1419,6 @@
   </data>
   <data name="View" xml:space="preserve">
     <value>Приказ</value>
-  </data>
-  <data name="View2" xml:space="preserve">
-    <value>Приказ {0}{1}</value>
-  </data>
-  <data name="ViewChangesPreserveDrafts" xml:space="preserve">
-    <value>{0}{1} Промене приказа чувају нацрте.{2}</value>
   </data>
   <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
     <value>Сачекајте да се тренутни упис датотеке заврши.</value>

@@ -529,4 +529,28 @@
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Изворни документ</value>
   </data>
+  <data name="ActiveViewPrefix" xml:space="preserve">
+    <value>Активни приказ. </value>
+  </data>
+  <data name="ActiveViewSuffix" xml:space="preserve">
+    <value> (активно)</value>
+  </data>
+  <data name="CodeViewHelp" xml:space="preserve">
+    <value>Приказује тренутни ресурс као изворни код.</value>
+  </data>
+  <data name="DesignViewHelp" xml:space="preserve">
+    <value>Прегледајте књигу са подржаном типографијом и бојама. За цео XHTML и CSS отворите Код или Подељено. Скрипте књиге остају неактивне у Дизајну.</value>
+  </data>
+  <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
+    <value> Прво изаберите HTML ресурс.</value>
+  </data>
+  <data name="SplitViewHelp" xml:space="preserve">
+    <value>Приказује повезане Код и Дизајн за тренутни HTML.</value>
+  </data>
+  <data name="View2" xml:space="preserve">
+    <value>Приказ {0}{1}</value>
+  </data>
+  <data name="ViewChangesPreserveDrafts" xml:space="preserve">
+    <value>{0}{1} Промене приказа чувају нацрте.{2}</value>
+  </data>
 </root>

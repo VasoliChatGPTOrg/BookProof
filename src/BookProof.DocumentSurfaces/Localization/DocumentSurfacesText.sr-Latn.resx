@@ -528,4 +528,28 @@
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Izvorni dokument</value>
   </data>
+  <data name="ActiveViewPrefix" xml:space="preserve">
+    <value>Aktivni prikaz. </value>
+  </data>
+  <data name="ActiveViewSuffix" xml:space="preserve">
+    <value> (aktivno)</value>
+  </data>
+  <data name="CodeViewHelp" xml:space="preserve">
+    <value>Prikazuje trenutni resurs kao izvorni kod.</value>
+  </data>
+  <data name="DesignViewHelp" xml:space="preserve">
+    <value>Pregledajte knjigu sa podržanom tipografijom i bojama. Za ceo XHTML i CSS otvorite Kod ili Podeljeno. Skripte knjige ostaju neaktivne u Dizajnu.</value>
+  </data>
+  <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
+    <value> Prvo izaberite HTML resurs.</value>
+  </data>
+  <data name="SplitViewHelp" xml:space="preserve">
+    <value>Prikazuje povezane Kod i Dizajn za trenutni HTML.</value>
+  </data>
+  <data name="View2" xml:space="preserve">
+    <value>Prikaz {0}{1}</value>
+  </data>
+  <data name="ViewChangesPreserveDrafts" xml:space="preserve">
+    <value>{0}{1} Promene prikaza čuvaju nacrte.{2}</value>
+  </data>
 </root>

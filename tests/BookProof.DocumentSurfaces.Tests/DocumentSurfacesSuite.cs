@@ -128,6 +128,8 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
                 ( "view-split", EditorView.Split ), ( "view-design", EditorView.Design ), ( "view-code", EditorView.Code )
             } )
             {
+                // #654: pane toggles must point to the same editor the router actually selects.
+                Check( DocumentViewCommands.EditorFor( id ) == kind );
                 Check( await router.ExecuteAsync( id ) is null && editor == kind );
             }
             pdf = true;

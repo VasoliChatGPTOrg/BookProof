@@ -105,7 +105,7 @@ public sealed partial class StudioWindow
         }
 
         UpdateRenderedLayoutCommands();
-        UpdateEditorViewCommands();
+        Panes.UpdateEditorViewCommands( Commands );
     }
 
     /// <summary>Language, formatting, cleanup, view preference and content scope commands that follow the active editor.</summary>
@@ -182,42 +182,6 @@ public sealed partial class StudioWindow
             {
                 control.IsEnabled = reason is null;
                 ToolTip.SetTip( control, code ? UiText.AvailableInDesignOrSplitViewSourceCodeIs : id == "pages" ? UiText.ShowDocumentPages : UiText.ShowTheOptionalRuler );
-            }
-        }
-    }
-
-    /// <summary>Marks the active Code, Split or Design command and describes each for assistive technology.</summary>
-    private static string EditorViewHelp( EditorView view ) => view switch
-    {
-        EditorView.Code => UiText.CodeViewHelp,
-        EditorView.Split => UiText.SplitViewHelp,
-        _ => UiText.DesignViewHelp
-    };
-
-    private void UpdateEditorViewCommands()
-    {
-        var hasDocument = !PdfFocused && State.ActivePath is { } path && Session.BookFor( State.ActiveSide )?.Resources.ContainsKey( path ) == true;
-        foreach ( var ( id, view ) in new[]
-        {
-            ( "view-code", EditorView.Code ),
-            ( "view-split", EditorView.Split ),
-            ( "view-design", EditorView.Design )
-        } )
-        {
-            var enabled = CommandUnavailable( id ) is null;
-            var active = hasDocument && State.Editor == view;
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = enabled;
-                control.IsVisible = !PdfFocused;
-                control.Classes.Set( StudioClasses.EditorActive, active );
-                AutomationProperties.SetName( control, UiText.Format( UiText.View2, view, active ? UiText.ActiveViewSuffix : "" ) );
-                var description = EditorViewHelp( view );
-                if ( view == EditorView.Design )
-                {
-                    ToolTip.SetTip( control, description );
-                }
-                AutomationProperties.SetHelpText( control, UiText.Format( UiText.ViewChangesPreserveDrafts, active ? UiText.ActiveViewPrefix : "", description, control.IsEnabled ? "" : UiText.SelectHtmlResourceFirstSuffix ) );
             }
         }
     }

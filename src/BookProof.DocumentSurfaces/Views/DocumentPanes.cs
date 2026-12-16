@@ -17,7 +17,11 @@ public interface IDocumentPaneHost
     EditingSession Session { get; }
     DocumentViews Views { get; }
     bool PdfFocused { get; }
-    Control EditorModes( BookSide side );
+    bool Closed { get; }
+    EventWork Events { get; }
+    string Caption( string key );
+    bool Enabled( string id );
+    Task ExecuteAsync( string id );
     Button Command( string id, string label, string icon );
     Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views );
     void CancelChangeNavigation();
@@ -26,7 +30,7 @@ public interface IDocumentPaneHost
 }
 
 /// <summary>Owns book pane identity, source selection, document boundaries and the lifetime of the rendered editors.</summary>
-public sealed class DocumentPanes( IDocumentPaneHost host, SplitSurface splitView, DesignSurface designView )
+public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface splitView, DesignSurface designView )
 {
     private EditingSession Session => host.Session;
     private WorkspaceState State => Session.Workspace;
@@ -155,7 +159,7 @@ public sealed class DocumentPanes( IDocumentPaneHost host, SplitSurface splitVie
         {
             if ( bookSide is { } side )
             {
-                Place( header, host.EditorModes( side ), 0, 2 );
+                Place( header, PaneEditorModes( side ), 0, 2 );
                 heading.Name = $"Studio{side}SourceHeader";
                 bookName.Name = $"Studio{side}SourceBook";
                 file.Name = $"Studio{side}SourceFile";

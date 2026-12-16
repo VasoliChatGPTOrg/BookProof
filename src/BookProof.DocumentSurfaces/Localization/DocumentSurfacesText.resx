@@ -528,4 +528,28 @@
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
   </data>
+  <data name="ActiveViewPrefix" xml:space="preserve">
+    <value>Active view. </value>
+  </data>
+  <data name="ActiveViewSuffix" xml:space="preserve">
+    <value> (active)</value>
+  </data>
+  <data name="CodeViewHelp" xml:space="preserve">
+    <value>Show the current resource as source code.</value>
+  </data>
+  <data name="DesignViewHelp" xml:space="preserve">
+    <value>Preview the book with supported typography and colors. Open Code or Split for the full XHTML and CSS. Book scripts remain inert in Design.</value>
+  </data>
+  <data name="SelectHtmlResourceFirstSuffix" xml:space="preserve">
+    <value> Select an HTML resource first.</value>
+  </data>
+  <data name="SplitViewHelp" xml:space="preserve">
+    <value>Show linked Code and Design for the current HTML.</value>
+  </data>
+  <data name="View2" xml:space="preserve">
+    <value>{0} view{1}</value>
+  </data>
+  <data name="ViewChangesPreserveDrafts" xml:space="preserve">
+    <value>{0}{1} View changes preserve drafts.{2}</value>
+  </data>
 </root>
