@@ -184,7 +184,15 @@ class ArchitectureTests(unittest.TestCase):
         completion = [line.strip() for line in editing.splitlines()
                       if '_sourceEdits' in line and ('Completion' in line or 'CompleteSource' in line)]
         self.assertEqual([], completion, 'Completion must not supersede source-changing command workflows')
-        self.assertIn('_sourceCompletion.RunAsync( async work =>', editing)
+        # #654. The presenter receives the dedicated slot for both explicit requests and typing.
+        self.assertIn('SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion )', editing)
+        self.assertIn('Completion.CompleteSourceAsync', editing)
+        presenter = ROOT / 'src/BookProof.SourceEditing/Completion/SourceCompletionPresenter.cs'
+        source = presenter.read_text(encoding='utf-8')
+        self.assertIn('LatestOperation requests', source)
+        self.assertIn('CompleteSourceAsync() => requests.RunAsync(', source)
+        self.assertIn('TypingCompletionTask = requests.RunAsync(', source)
+        self.assertNotIn('SourceCommandWorkflows', source)
 
 if __name__ == '__main__':
     unittest.main()
