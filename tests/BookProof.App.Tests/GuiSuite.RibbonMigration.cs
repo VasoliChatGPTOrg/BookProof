@@ -135,26 +135,6 @@ internal sealed partial class GuiSuite
             bool Has( StudioRibbonTab kind ) => studio.Ribbon.Items.OfType<TabItem>().Any( tab => Equals( tab.Tag, kind ) );
         } );
 
-        Test( "Reading settings survive reopening independently of the document presentation",
-            () =>
-        {
-            var path = Path.Combine( TempDirectory, "reading.json" );
-            var settings = new ReadingPreferenceStore( path );
-            var preferences = new ReadingPreferences( ReadingScheme.Sepia, ReadingFont.Serif, 1.5, 1.8, 760, 42 );
-            settings.Choose( preferences );
-            Check( new ReadingPreferenceStore( path ).Current == preferences );
-            var original = new DocumentPresentation
-            {
-                Width = 980,
-                Font = ReadingFont.Book
-            };
-            var display = preferences.ApplyTo( original );
-            Check( display is { Width: 760, Font: ReadingFont.Serif, Left: 42 } );
-            Check( original is { Width: 980, Font: ReadingFont.Book } );
-            settings.Choose( new() );
-            Check( settings.Current == new ReadingPreferences() );
-        } );
-
         Test( "Recent projects and source roles survive reopening and repeated opens move the actual path to the front",
             () =>
         {

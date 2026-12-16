@@ -446,7 +446,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: Reading owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.EpubNavigation', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts'))
+                                   uses=('BookProof.Module.EpubNavigation', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Shell'))
 
     def test_typography_is_a_headless_domain_shared_by_text_consumers(self):
         # #677 and #667. Editing a text transformation rebuilds its actual consumers without rebuilding Core or UI.
@@ -519,8 +519,9 @@ class ModuleBuildTests(unittest.TestCase):
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
         # #651: the shell hosts its own panels and status fields, still without concrete feature dependencies.
+        # #671: Reading and Lexicon consume the workspace preference location and persistence policy.
         self.check_session_package('Shell', 'ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon',))
+                                   uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon', 'BookProof.Module.Reading'))
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
