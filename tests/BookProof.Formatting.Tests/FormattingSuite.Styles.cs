@@ -6,6 +6,19 @@ internal sealed partial class FormattingSuite
 {
     private async Task StyleCommandsAsync()
     {
+        // #677: both galleries, the Styles panel and command search share one ordered set of per-style actions.
+        await Test( "Style actions begin with Apply and use the same style identifier for every command",
+            () =>
+        {
+            var style = BookStyles.Defaults.First();
+            var actions = FormattingGallery.StyleActions( style ).ToArray();
+            string[] prefixes = [ StyleCommands.SelectPrefix, StyleCommands.ModifyPrefix, StyleCommands.DuplicatePrefix,
+                StyleCommands.RenamePrefix, StyleCommands.DeletePrefix, StyleCommands.UpdatePrefix ];
+            Check( actions.Select( action => action.Id ).SequenceEqual( prefixes.Select( prefix => prefix + style.Id ) ) );
+            Check( actions.All( action => !string.IsNullOrWhiteSpace( action.Title ) ) );
+            return Task.CompletedTask;
+        } );
+
         // #646, #471 and #632. Formatting owns the fifteen style library handlers, the two selection handlers and the
         // six per-style namespaces. The refusals are the window's own before the move: a revision for the library,
         // the file write in progress for export (#254, 6b04d412) and a writable revision paragraph for the selection

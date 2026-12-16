@@ -23,16 +23,8 @@ public sealed partial class StudioWindow
     /// <summary>The paragraph property, style update and style-from-selection workflows, which the Formatting module owns.</summary>
     private ParagraphPropertyWorkflows ParagraphWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
-    private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style )
-    {
-        var name = BookStyles.DisplayName( style );
-        yield return new( StyleCommands.SelectPrefix + style.Id, UiText.Format( FormattingText.ApplyNamedStyleCommand, name ), FormattingText.Styles );
-        yield return new( StyleCommands.ModifyPrefix + style.Id, UiText.Format( FormattingText.ModifyNamedStyleAction, name ), FormattingText.Styles );
-        yield return new( StyleCommands.DuplicatePrefix + style.Id, UiText.Format( FormattingText.DuplicateNamedStyleAction, name ), FormattingText.Styles );
-        yield return new( StyleCommands.RenamePrefix + style.Id, UiText.Format( FormattingText.RenameNamedStyleAction, name ), FormattingText.Styles );
-        yield return new( StyleCommands.DeletePrefix + style.Id, UiText.Format( FormattingText.DeleteNamedStyleAction, name ), FormattingText.Styles );
-        yield return new( StyleCommands.UpdatePrefix + style.Id, UiText.Format( FormattingText.UpdateStyleToMatchSelection, name ), FormattingText.Styles );
-    }
+    private static IEnumerable<CommandDefinition> NamedStyleCommands( NamedStyle style ) =>
+        FormattingGallery.StyleActions( style ).Select( action => new CommandDefinition( action.Id, action.Title, FormattingText.Styles ) );
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
     private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost
@@ -48,8 +40,21 @@ public sealed partial class StudioWindow
         public bool Available( string command ) => window.CommandUnavailable( command ) is null;
         public Task RunAsync( string command ) => window.ExecuteAsync( command );
         public void RefreshDesignCommands() => window.UpdateCommandAvailability( window._bookDesignCommands );
-        public IEnumerable<( string Id, string Title )> StyleActions( NamedStyle style ) =>
-            NamedStyleCommands( style ).Skip( 1 ).Select( action => ( action.Id, action.Title ) );
+
+        public bool CanApplyStyle => window.CanApplyNamedStyle();
+
+        public Button StyleButton( string id, string title ) => window.Cmd( id, title );
+
+        public void TrackStyleItem( string id, MenuItem item )
+        {
+            window.Track( id, item );
+            if ( window._actionsAttached )
+            {
+                item.Click += ( _, _ ) => window.StartCommand( id );
+            }
+        }
+
+        public void UntrackStyleControl( string id, Control control ) => window.Commands.GetValueOrDefault( id )?.Remove( control );
 
         public IEnumerable<( string Id, string Title )> DesignActions =>
         [
@@ -59,7 +64,7 @@ public sealed partial class StudioWindow
 
         public Button ListAction( string id, string title, string icon, Flyout flyout ) => window.GalleryListAction( id, title, icon, flyout );
 
-        public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel ) => RibbonGallery.Create( cards, title, expand, cancel );
+        public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
 
         public bool Closed => window._closed;
 

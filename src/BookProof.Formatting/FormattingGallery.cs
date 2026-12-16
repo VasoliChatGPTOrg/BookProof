@@ -17,14 +17,17 @@ public interface IFormattingGalleryHost
     bool Available( string command );
     Task RunAsync( string command );
     void RefreshDesignCommands();
-    IEnumerable<( string Id, string Title )> StyleActions( NamedStyle style );
+    bool CanApplyStyle { get; }
+    Button StyleButton( string id, string title );
+    void TrackStyleItem( string id, MenuItem item );
+    void UntrackStyleControl( string id, Control control );
     IEnumerable<( string Id, string Title )> DesignActions { get; }
     Button ListAction( string id, string title, string icon, Flyout flyout );
-    Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel );
+    Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false );
 }
 
 /// <summary>Shows styles, themes and palettes and reverts transient formatting on focus or pointer departure.</summary>
-public sealed class FormattingGallery( IFormattingGalleryHost host, BookDesignWorkflows designs, EventWork events )
+public sealed partial class FormattingGallery( IFormattingGalleryHost host, BookDesignWorkflows designs, EventWork events )
 {
     private const string StyleSpecimen = "AaBbCc";
     private const string HeadingStyleSpecimen = "AaBb";
@@ -223,7 +226,7 @@ public sealed class FormattingGallery( IFormattingGalleryHost host, BookDesignWo
         var button = GalleryAction( StyleCommands.SelectPrefix + style.Id, BookStyles.DisplayName( style ), StyleCardContent( style ), flyout );
         button.Classes.Set( StudioClasses.Selected, host.SelectedStyleId == style.Id );
         var menu = new ContextMenu();
-        foreach ( var definition in host.StyleActions( style ) )
+        foreach ( var definition in StyleActions( style ).Skip( 1 ) )
         {
             var item = new MenuItem
             {

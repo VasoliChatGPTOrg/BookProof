@@ -130,7 +130,7 @@ public sealed partial class StudioWindow : Window
         ConfigureRibbonTitleBar();
         _navigation = new( _names, new ChangesPanel( _names, icon => Glyph( icon ), Mockup ? Preview.Excerpts : null ) );
         _document = new( _names, this );
-        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), StyleGallery( BookStyles.Defaults ) );
+        _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), Galleries.BuildStyles( BookStyles.Defaults ) );
         _validation = new( _names );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,

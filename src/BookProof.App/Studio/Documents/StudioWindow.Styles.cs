@@ -1,7 +1,4 @@
 using AngleSharp.Dom;
-using Avalonia.Automation;
-using Avalonia.Layout;
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
@@ -15,115 +12,15 @@ public sealed partial class StudioWindow
 
     private readonly SuppressionScope _updatingStyleControls = new();
 
-    /// <summary>The Styles panel's live list of the book's styles, with the commands its rows registered.</summary>
-    internal StackPanel StylesPanelList { get; } = new()
-    {
-        Name = "StudioStylesPanelList"
-    };
+    internal StackPanel StylesPanelList => Galleries.StylesPanelList;
 
-    private List<( string Id, Control Control )> _stylesPanelCommands = [];
-
-    /// <summary>Retires the previous gallery's command controls, including those built before actions were attached.</summary>
     private void ReplaceStyleGallery( IReadOnlyList<NamedStyle> styles )
     {
-        foreach ( var ( id, control ) in _ribbon.CurrentGallery.Commands )
-        {
-            Commands.GetValueOrDefault( id )?.Remove( control );
-        }
-
+        Galleries.Retire( _ribbon.CurrentGallery.Commands );
         Galleries.ClearPreview();
-        _ribbon.ReplaceGallery( StyleGallery( styles ) );
+        _ribbon.ReplaceGallery( Galleries.BuildStyles( styles ) );
         Galleries.RefreshDesignGallery();
-        ReplaceStylesPanel( styles );
-    }
-
-    /// <summary>
-    /// Lists every style of the book in the Styles panel with its name and paragraph count. A row applies its style through the
-    /// gallery's own command and offers the gallery's style actions in its context menu.
-    /// </summary>
-    private void ReplaceStylesPanel( IReadOnlyList<NamedStyle> styles )
-    {
-        foreach ( var ( id, control ) in _stylesPanelCommands )
-        {
-            Commands.GetValueOrDefault( id )?.Remove( control );
-        }
-
-        List<( string Id, Control Control )> commands = [];
-        var usage = Session.Project.After is { } book ? StyleUsage.Counts( book, styles ) : null;
-        StylesPanelList.Children.Clear();
-        foreach ( var style in styles )
-        {
-            var command = SelectStyleCommand( style.Id );
-            var name = BookStyles.DisplayName( style );
-            var button = Cmd( command, name );
-            commands.Add( ( command, button ) );
-            button.Content = Row( FormattingGallery.StyleSpecimenText( style ), Text( name ) );
-            button.ContextMenu = StyleContextMenu( style, commands );
-            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
-            button.IsEnabled = CanApplyNamedStyle();
-            var uses = usage?.GetValueOrDefault( style.Id ) ?? 0;
-            var count = Text( UiText.Format( FormattingText.StyleParagraphCount, uses ), StudioClasses.Muted );
-            AutomationProperties.SetName( count, UiText.Format( FormattingText.StyleUsageDescription, name, uses ) );
-            StylesPanelList.Children.Add( Row( button, count ) );
-        }
-
-        _stylesPanelCommands = commands;
-    }
-
-    private StyleGalleryPresentation StyleGallery( IReadOnlyList<NamedStyle> styles )
-    {
-        List<( string Id, Control Control )> commands = [];
-        var content = Strip( false );
-        var quick = Strip( true );
-        return new( content, quick, [ .. commands ] );
-        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), FormattingText.RibbonMoreStyles, flyout => Galleries.ExpandedStyles( styles, flyout ), Galleries.ClearPreview, forQuickAccess );
-    }
-
-    /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
-    private StackPanel StyleCards( IReadOnlyList<NamedStyle> styles, List<( string Id, Control Control )> commands )
-    {
-        var cards = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Classes = { StudioClasses.StyleGallery }
-        };
-        foreach ( var style in styles )
-        {
-            var command = SelectStyleCommand( style.Id );
-            var button = Cmd( command, BookStyles.DisplayName( style ) );
-            commands.Add( ( command, button ) );
-            button.ContextMenu = StyleContextMenu( style, commands );
-            button.Content = FormattingGallery.StyleCardContent( style );
-            button.Classes.Remove( StudioClasses.Command );
-            button.Classes.Add( StudioClasses.StyleCard );
-            button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
-            button.IsEnabled = CanApplyNamedStyle();
-            Galleries.AttachStylePreview( button, style );
-            cards.Children.Add( button );
-        }
-        return cards;
-    }
-
-    private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
-    {
-        var menu = new ContextMenu();
-        foreach ( var definition in NamedStyleCommands( style ) )
-        {
-            var command = definition.Id;
-            var item = new MenuItem
-            {
-                Header = definition.Title,
-                Tag = command
-            };
-            Track( command, item );
-            commands.Add( ( command, item ) );
-            if ( _actionsAttached )
-            {
-                item.Click += ( _, _ ) => StartCommand( command );
-            }
-            menu.Items.Add( item );
-        }
-        return menu;
+        Galleries.ReplacePanel( styles );
     }
 
     private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;
