@@ -37,12 +37,12 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
         _availability = new( CheckAvailabilityAsync );
     }
 
-    /// <summary>The first <c>secret-tool</c> in <paramref name="searchPath"/>, a list of directories like PATH; null when there is none.</summary>
-    internal static string? FindTool( string? searchPath ) => searchPath?
-        .Split( Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries )
-        .Where( Path.IsPathFullyQualified )
-        .Select( directory => Path.Combine( directory, ToolName ) )
-        .FirstOrDefault( File.Exists );
+    /// <summary>Only system clients may receive secrets. A user-controlled PATH must never select the executable.</summary>
+    internal static string? FindTool( Func<string, bool> exists )
+    {
+        string[] clients = [ "/usr/bin/" + ToolName, "/bin/" + ToolName, "/usr/local/bin/" + ToolName ];
+        return clients.FirstOrDefault( exists );
+    }
 
     /// <summary>Asks the Secret Service once per store whether it answers; the answer stands for the rest of the session.</summary>
     public Task<CredentialStoreAvailability> AvailabilityAsync( CancellationToken ct ) => _availability.Value.WaitAsync( ct );

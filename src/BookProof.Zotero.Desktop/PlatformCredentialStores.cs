@@ -17,7 +17,7 @@ public static class PlatformCredentialStores
         if ( OperatingSystem.IsMacOS() )
             return new KeychainCredentialStore();
         if ( OperatingSystem.IsLinux() )
-            return new SecretServiceCredentialStore( SecretServiceCredentialStore.FindTool( Environment.GetEnvironmentVariable( "PATH" ) ) );
+            return new SecretServiceCredentialStore( SecretServiceCredentialStore.FindTool( File.Exists ) );
         return new UnavailableCredentialStore( CredentialStoreAvailability.NoPlatformStore );
     }
 }

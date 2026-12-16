@@ -85,7 +85,7 @@ available the key lasts until BookProof closes and the dialog says so.
 |---|---|---|---|
 | Windows | Credential Manager (DPAPI-protected generic credential, this computer only, not roaming) | P/Invoke `CredReadW`, `CredWriteW`, `CredDeleteW` in advapi32 | Compiles; not run on Windows yet |
 | macOS | Default (login) Keychain, generic password | P/Invoke Security framework `SecKeychain*GenericPassword` | Compiles; not run on macOS yet. macOS may ask to allow access; a refusal is reported |
-| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is on an absolute `PATH` entry and a Secret Service answers on the session bus |
+| Linux | Secret Service (GNOME Keyring, KWallet, KeePassXC …) | libsecret's `secret-tool` client; the secret travels on its standard streams, never in arguments | Available only when `secret-tool` is in `/usr/bin`, `/bin` or `/usr/local/bin` and a Secret Service answers on the session bus |
 | Browser, Android, iOS | none | `UnavailableCredentialStore` (`src/BookProof.SingleView/Startup`) | Session-only by construction; the Zotero web API is desktop-only |
 
 No new package or native library is needed: the Windows and macOS stores call system libraries, and the Linux store

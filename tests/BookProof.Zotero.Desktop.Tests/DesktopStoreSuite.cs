@@ -76,10 +76,13 @@ internal sealed class DesktopStoreSuite : BookFixtureSuite
         const string Secret = "FakeSecret-Ključ-ž-0001";
         const string Replacement = "FakeSecret-Replacement-02";
 
-        // Only an absolute PATH entry that holds the client is used; without one the store keeps nothing.
-        Check( SecretServiceCredentialStore.FindTool( string.Join( Path.PathSeparator, "relative", Path.Combine( directory, "missing" ), directory ) ) == tool
-               && SecretServiceCredentialStore.FindTool( "secret-tool" ) is null && SecretServiceCredentialStore.FindTool( null ) is null,
-            "secret-tool was not found on the absolute PATH entries only" );
+        // #659. A user-writable directory containing a client must never intercept the Zotero key.
+        Check( SecretServiceCredentialStore.FindTool( path => path == tool ) is null,
+            "An untrusted secret-tool was selected" );
+        Check( SecretServiceCredentialStore.FindTool( _ => true ) == "/usr/bin/secret-tool",
+            "The system secret-tool lost priority" );
+        Check( SecretServiceCredentialStore.FindTool( path => path == "/bin/secret-tool" ) == "/bin/secret-tool",
+            "The system fallback was ignored" );
         var withoutTool = new SecretServiceCredentialStore( null );
         Check( await withoutTool.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.SecretServiceMissing, "A store without secret-tool reports itself available" );
         Check( await RefusedAsync( withoutTool.WriteAsync( key, Secret, CancellationToken.None ) ), "A store without secret-tool accepted a secret" );
