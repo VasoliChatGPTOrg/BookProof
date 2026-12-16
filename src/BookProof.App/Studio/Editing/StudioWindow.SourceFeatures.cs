@@ -4,17 +4,6 @@ using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
 
-internal sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, SourceDiagnostic Diagnostic, bool IsDraft )
-{
-    public BookSide Side => Buffer.Side;
-
-    public string Path => Buffer.Path;
-
-    public override string ToString() => UiText.Format( UiText.SourceFindingIdentity,
-        Diagnostic.Severity == SourceDiagnosticSeverity.Error ? ControlsText.AccessibilityError : ControlsText.AccessibilityWarning,
-        UiText.Format( UiText.SourceDiagnosticIdentity, IsDraft ? ControlsText.Draft : UiText.CommittedSource, UiText.Caption( Side ), Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
-}
-
 public sealed partial class StudioWindow
 {
     internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
@@ -146,38 +135,11 @@ public sealed partial class StudioWindow
         return buffer.Diagnostic is { } diagnostic ? [ diagnostic ] : [];
     }
 
-    private readonly SuppressionScope _settingSourceDiagnostics = new();
+    private readonly SourceDiagnosticsPanel _sourceDiagnostics;
 
     internal Task DiagnosticNavigationTask { get; private set; } = Task.CompletedTask;
 
-    private StackPanel BuildSourceDiagnostics()
-    {
-        var list = _validation.Diagnostics;
-        list.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_settingSourceDiagnostics.Suppressed && list.SelectedItem is SourceDiagnosticRow row )
-            {
-                DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row );
-            }
-        };
-        return _validation.SourceDiagnostics;
-    }
-
-    private void UpdateSourceDiagnostics()
-    {
-        var list = _validation.Diagnostics;
-        var old = list.SelectedItem as SourceDiagnosticRow;
-        var rows = Session.Buffers
-            .OrderBy( b => b.Path, StringComparer.Ordinal )
-            .SelectMany( b => CurrentFindings( b ).Select( diagnostic => new SourceDiagnosticRow( b, b.Draft, diagnostic, b.Modified ) ) )
-            .ToArray();
-        using ( _settingSourceDiagnostics.Enter() )
-        {
-            list.ItemsSource = rows;
-            list.SelectedItem = rows.FirstOrDefault( r => r == old );
-        }
-        _validation.SourceDiagnostics.IsVisible = rows.Length > 0;
-    }
+    private void UpdateSourceDiagnostics() => _sourceDiagnostics.Refresh( Session.Buffers, CurrentFindings );
 
     internal async Task NavigateSourceDiagnosticAsync( SourceDiagnosticRow row )
     {

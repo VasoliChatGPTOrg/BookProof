@@ -518,4 +518,19 @@
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · ред извора {2} · навигација кроз преглед</value>
   </data>
+  <data name="CommittedSource" xml:space="preserve">
+    <value>Потврђени извор</value>
+  </data>
+  <data name="SourceDiagnosticIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
+  </data>
+  <data name="SourceFindingIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
+    <value>Дијагностика синтаксе извора</value>
+  </data>
+  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
+    <value>Грешке и упозорења извора · изаберите да отворите тачан опсег. Ознаке нацрт/потврђено идентификују проверени текст; провере профила остају засебне.</value>
+  </data>
 </root>

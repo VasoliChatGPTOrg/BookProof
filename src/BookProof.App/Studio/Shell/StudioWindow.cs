@@ -132,6 +132,7 @@ public sealed partial class StudioWindow : Window
         _document = new( _names, this );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), Galleries.BuildStyles( BookStyles.Defaults ) );
         _validation = new( _names );
+        _sourceDiagnostics = new( _names, row => DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
             finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
@@ -367,7 +368,7 @@ public sealed partial class StudioWindow : Window
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     Content = new StackPanel
                     {
-                        Children = { _validation.Scope, BuildSourceDiagnostics(), _problems }
+                        Children = { _validation.Scope, _sourceDiagnostics.Content, _problems }
                     }
                 } )
         } );

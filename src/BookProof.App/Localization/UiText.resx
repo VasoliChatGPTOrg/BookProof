@@ -147,9 +147,6 @@
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
   </data>
-  <data name="CommittedSource" xml:space="preserve">
-    <value>Committed source</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Compare</value>
   </data>
@@ -1041,9 +1038,6 @@
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Source columns balanced</value>
   </data>
-  <data name="SourceDiagnosticIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
-  </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
   </data>
@@ -1086,12 +1080,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Selected element language…</value>
-  </data>
-  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
-    <value>Source syntax diagnostics</value>
-  </data>
-  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
-    <value>Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
@@ -3008,9 +2996,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Completion is offered on request only.</value>
-  </data>
-  <data name="SourceFindingIdentity" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="RibbonHighlightText" xml:space="preserve">
     <value>Highlight</value>

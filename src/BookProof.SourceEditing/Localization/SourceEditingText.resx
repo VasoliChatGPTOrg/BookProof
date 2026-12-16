@@ -517,4 +517,19 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · source line {2} · overview navigation</value>
   </data>
+  <data name="CommittedSource" xml:space="preserve">
+    <value>Committed source</value>
+  </data>
+  <data name="SourceDiagnosticIdentity" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
+  </data>
+  <data name="SourceFindingIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
+    <value>Source syntax diagnostics</value>
+  </data>
+  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
+    <value>Source errors and warnings · select to open the exact range. Draft/committed labels identify the checked text; profile checks remain separate.</value>
+  </data>
 </root>

@@ -148,9 +148,6 @@
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Задржана потврђена историја: {0} снимака, {1} MiB; {2} старијих снимака је одбачено. Задржава се најмање један снимак, укључујући и превелик снимак.</value>
   </data>
-  <data name="CommittedSource" xml:space="preserve">
-    <value>Потврђени извор</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Поређење</value>
   </data>
@@ -1042,9 +1039,6 @@
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Колоне извора су уравнотежене</value>
   </data>
-  <data name="SourceDiagnosticIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
-  </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Дијагностика извора је застарела; изаберите тренутну грешку.</value>
   </data>
@@ -1087,12 +1081,6 @@
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Језик изабраног елемента…</value>
-  </data>
-  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
-    <value>Дијагностика синтаксе извора</value>
-  </data>
-  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
-    <value>Грешке и упозорења извора · изаберите да отворите тачан опсег. Ознаке нацрт/потврђено идентификују проверени текст; провере профила остају засебне.</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Извори</value>
@@ -3009,9 +2997,6 @@
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Допуњавање се нуди само на захтев.</value>
-  </data>
-  <data name="SourceFindingIdentity" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="RibbonHighlightText" xml:space="preserve">
     <value>Истакни</value>

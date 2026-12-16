@@ -147,9 +147,6 @@
   <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
     <value> Zadržana potvrđena istorija: {0} snimaka, {1} MiB; {2} starijih snimaka je odbačeno. Zadržava se najmanje jedan snimak, uključujući i prevelik snimak.</value>
   </data>
-  <data name="CommittedSource" xml:space="preserve">
-    <value>Potvrđeni izvor</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Poređenje</value>
   </data>
@@ -1041,9 +1038,6 @@
   <data name="SourceColumnsBalanced" xml:space="preserve">
     <value>Kolone izvora su uravnotežene</value>
   </data>
-  <data name="SourceDiagnosticIdentity" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}:{4} · {5} · {6}</value>
-  </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Dijagnostika izvora je zastarela; izaberite trenutnu grešku.</value>
   </data>
@@ -1086,12 +1080,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="SourceSelectedLanguageMenu" xml:space="preserve">
     <value>Jezik izabranog elementa…</value>
-  </data>
-  <data name="SourceSyntaxDiagnostics" xml:space="preserve">
-    <value>Dijagnostika sintakse izvora</value>
-  </data>
-  <data name="SourceSyntaxErrorsSelectToOpenTheExactRange" xml:space="preserve">
-    <value>Greške i upozorenja izvora · izaberite da otvorite tačan opseg. Oznake nacrt/potvrđeno identifikuju provereni tekst; provere profila ostaju zasebne.</value>
   </data>
   <data name="Sources" xml:space="preserve">
     <value>Izvori</value>
@@ -3008,9 +2996,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Dopunjavanje se nudi samo na zahtev.</value>
-  </data>
-  <data name="SourceFindingIdentity" xml:space="preserve">
-    <value>{0} · {1}</value>
   </data>
   <data name="RibbonHighlightText" xml:space="preserve">
     <value>Istakni</value>

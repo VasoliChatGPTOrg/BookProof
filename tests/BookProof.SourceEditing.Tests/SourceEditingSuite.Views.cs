@@ -6,10 +6,10 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 internal sealed partial class SourceEditingSuite
 {
-    private Task ViewChecks()
+    private async Task ViewChecks()
     {
         // #654 and #667: GuiSuite.AttributeChecks keeps Studio integration. These original dialog assertions run with SourceEditing.
-        return Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",
+        await Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",
             () =>
         {
             ViewTestHost.Start( new SourceEditingModule().CreateStyles );
@@ -27,6 +27,26 @@ internal sealed partial class SourceEditingSuite
             dialog.FindControl<TextBox>( "AttributeNewValue" )!.Text = "Opening";
             Check( view.Candidate().SequenceEqual( new ElementAttribute[] { new( "id", "second" ), new( "title", "Opening" ) } ), "The dialog did not return the edited, removed and added attributes" );
             dialog.Close();
+            return Task.CompletedTask;
+        } );
+
+        // #654 and #681: a panel refresh preserves an exact row without firing another navigation.
+        await Test( "Refreshing source diagnostics keeps the same selection and drops a replaced buffer",
+            () =>
+        {
+            var visits = 0;
+            var panel = new SourceDiagnosticsPanel( new NameScope(), _ => visits ++ );
+            var buffer = new SourceBuffer( BookSide.Revision, Path, "<p>", false );
+            var diagnostic = new SourceDiagnostic( 0, 3, 1, 1, "xml", "Unclosed tag" );
+            panel.Refresh( [ buffer ], _ => [ diagnostic ] );
+            var list = panel.Content.Children.OfType<ListBox>().Single();
+            list.SelectedIndex = 0;
+            panel.Refresh( [ buffer ], _ => [ diagnostic ] );
+            Check( panel.Content.IsVisible && list.SelectedIndex == 0 && visits == 1 );
+            panel.Refresh( [ new SourceBuffer( BookSide.Revision, Path, buffer.Draft, false ) ], _ => [ diagnostic ] );
+            Check( list.SelectedItem is null && visits == 1 );
+            panel.Refresh( [], _ => [] );
+            Check( !panel.Content.IsVisible );
             return Task.CompletedTask;
         } );
     }

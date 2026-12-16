@@ -30,6 +30,10 @@
     <Thickness x:Key="Studio.Layout.ReplacePreview.Before.Margin">0,0,4,0</Thickness>
     <Thickness x:Key="Studio.Layout.ReplacePreview.After.Margin">4,0,0,0</Thickness>
     <x:Double x:Key="Studio.Layout.SourceTag.TagChoice.MinWidth">150</x:Double>
+    <x:Double x:Key="Studio.Layout.SourceDiagnostics.MinHeight">48</x:Double>
+    <x:Double x:Key="Studio.Layout.SourceDiagnostics.MaxHeight">150</x:Double>
+    <Thickness x:Key="Studio.Layout.SourceDiagnostics.Item.Margin">6,3</Thickness>
+    <Thickness x:Key="Studio.Layout.SourceDiagnostics.Heading.Margin">8,0</Thickness>
   </Styles.Resources>
   <Style Selector="Window.studio-language-dialog">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.LanguageDialog.Width}" />
@@ -109,5 +113,15 @@
   </Style>
   <Style Selector="Window.studio TextBox.studio-replace-preview-after">
     <Setter Property="Margin" Value="{DynamicResource Studio.Layout.ReplacePreview.After.Margin}" />
+  </Style>
+  <Style Selector="Window.studio ListBox.studio-source-diagnostics">
+    <Setter Property="MinHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MinHeight}" />
+    <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceDiagnostics.MaxHeight}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-diagnostic">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Item.Margin}" />
+  </Style>
+  <Style Selector="Window.studio TextBlock.studio-source-diagnostics-heading">
+    <Setter Property="Margin" Value="{DynamicResource Studio.Layout.SourceDiagnostics.Heading.Margin}" />
   </Style>
 </Styles>
