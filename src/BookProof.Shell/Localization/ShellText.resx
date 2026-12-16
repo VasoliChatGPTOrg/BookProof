@@ -384,4 +384,40 @@
   <data name="Unpin" xml:space="preserve">
     <value>Unpin</value>
   </data>
+  <data name="EPUBExportFailedMessage" xml:space="preserve">
+    <value>EPUB export failed: {0}</value>
+  </data>
+  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
+    <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
+  </data>
+  <data name="ProjectSaveFailedMessage" xml:space="preserve">
+    <value>Project save failed: {0}</value>
+  </data>
+  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
+    <value>Dictionary export failed.</value>
+  </data>
+  <data name="ReportExportFailedMessage" xml:space="preserve">
+    <value>Report export failed: {0}</value>
+  </data>
+  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
+    <value>Reviewed EPUB exported · project save is separate</value>
+  </data>
+  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
+    <value>Reviewed EPUB snapshot exported; newer changes remain unsaved</value>
+  </data>
+  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
+    <value>The style library was not written; the destination and the book are unchanged.</value>
+  </data>
+  <data name="ValidationFailedError" xml:space="preserve">
+    <value>Validation failed: {0}</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
+    <value>Wait for the current file write before exporting.</value>
+  </data>
+  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the EPUB export before saving a project.</value>
+  </data>
+  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
+    <value>Wait for the report export before saving a project.</value>
+  </data>
 </root>

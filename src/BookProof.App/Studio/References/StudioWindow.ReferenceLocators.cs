@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
     internal Task ExportReferencesToAsync( string path, string scheme, bool pageList )
     {
         ReferenceExportReport? report = null;
-        return ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
+        return Writes.ExportRevisionAsync( ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
             ( book, protectedPaths ) => Storage.WriteRevisionBytesAsync( book,
                 path,
                 protectedPaths,

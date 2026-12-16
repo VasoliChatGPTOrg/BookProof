@@ -20,6 +20,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         await Recovery();
+        await ProjectSaving();
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

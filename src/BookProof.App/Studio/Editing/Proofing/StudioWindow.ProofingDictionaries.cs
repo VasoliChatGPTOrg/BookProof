@@ -112,7 +112,7 @@ public sealed partial class StudioWindow
         var entries = choice.Scope == ProofingDictionaryScope.Project ? project : personal;
         var protectedPaths = ProtectedFileInputs().Append( _runtime.PersonalDictionary.SettingsPath );
         token.ThrowIfCancellationRequested();
-        await WriteFileAsync( FileWrite.ProofingDictionary,
+        await Writes.WriteFileAsync( FileWrite.ProofingDictionary,
             async () =>
             {
                 await Storage.WriteProofingDictionaryAsync( path, choice.Language, entries, protectedPaths );

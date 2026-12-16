@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Reflection;
 using Avalonia.Automation;
 using Avalonia.Threading;
@@ -201,149 +200,68 @@ public sealed partial class StudioWindow
     }
 
     internal Task ExportRevisionToAsync( string path )
-        => ExportRevisionAsync(
+        => Writes.ExportRevisionAsync(
             ( book, protectedPaths ) => EpubExport.ValidateDestination( book, path, protectedPaths ),
             ( book, protectedPaths ) => Storage.WriteRevisionAsync( book, path, protectedPaths ) );
 
-    private async Task ExportRevisionAsync( Action<Book, string?[]> validateDestination, Func<Book, string?[], Task> export, Func<string?>? completion = null )
+    internal Task SaveProjectToAsync( string path ) => Writes.SaveProjectToAsync( path );
+
+    private ProjectWrites Writes => field ??= new( new ProjectWriteHost( this ), _fileWrites, FileRules );
+
+    private sealed class ProjectWriteHost( StudioWindow window ) : IProjectWriteHost
     {
-        if ( FileWriteInProgress )
+        public EditingSession Session => window.Session;
+
+        public ValidationCheck Validation => window._analysis.Validation;
+
+        public bool Closed => window._closed;
+
+        public string?[] ProtectedFileInputs() => window.ProtectedFileInputs();
+
+        public void CaptureReading() => window.CaptureWorkspaceReading();
+
+        public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
+
+        public Task SaveAsync( ReviewProject project, string path ) => window.Storage.SaveProjectAsync( project, path );
+
+        public void RememberProject( string path )
         {
-            throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteBeforeExporting );
+            window._liveProjectPath = path;
+            window._runtime.RecentFiles.Remember( RecentFileKind.Project, path );
         }
 
-        await WriteFileAsync( FileWrite.Revision,
-            async () =>
-            {
-                var book = Session.Project.After ?? throw new BookOperationRefusedException( ControlsText.OpenARevisionEPUBFirst );
-                var protectedPaths = ProtectedFileInputs();
-                validateDestination( book, protectedPaths );
-                await Session.ApplyDraftsAsync();
-                book = Session.Project.After!;
-                await RefreshAfterStructureChangeAsync();
-                var check = _analysis.Validation;
-                if ( check.Failure is not null )
-                {
-                    throw new BookOperationRefusedException( UiText.Format( UiText.ValidationFailedError, check.Failure ) );
-                }
+        public Task ClearRecoveryAsync() => window._recovery?.ClearAfterSaveAsync() ?? Task.CompletedTask;
 
-                if ( check.BlocksExport( Session.Project.Profile ) )
-                {
-                    throw new BookOperationRefusedException( UiText.ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe );
-                }
-
-                var version = Session.ChangeVersion;
-                await export( book, protectedPaths );
-                GlobalStatus.Text = version == Session.ChangeVersion
-                    ? completion?.Invoke() ?? UiText.ReviewedEPUBExportedProjectSaveIsSeparate
-                    : UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved;
-            } );
-    }
-
-    internal async Task SaveProjectToAsync( string path )
-    {
-        switch ( _fileWrites.Active )
+        public void ReportSave( bool current )
         {
-            case null:
-                // No other file write is running, so the save starts now.
-                break;
-            case FileWrite.Project:
-                await ( _fileWrites.Pending ?? Task.CompletedTask );
-                return;
-            case FileWrite.Revision:
-                throw new BookOperationRefusedException( UiText.WaitForTheEPUBExportBeforeSavingAProject );
-            case FileWrite.Report:
-                throw new BookOperationRefusedException( UiText.WaitForTheReportExportBeforeSavingAProject );
-            case FileWrite.ProofingDictionary:
-                throw new BookOperationRefusedException( UiText.WaitForTheCurrentFileWriteToFinish );
-            case FileWrite.StyleLibrary:
-                throw new BookOperationRefusedException( UiText.WaitForTheStyleLibraryExportToFinish );
-            default:
-                // Every file write kind is listed above.
-                throw new UnreachableException();
+            window.SaveLabel.Text = current ? ShellText.Saved : UiText.Unsaved;
+            window.GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
+            window.Announcer.Announce( AnnouncementTopic.Save, window.GlobalStatus.Text );
         }
 
-        Session.Project.ValidateSaveDestination( path );
-        CaptureWorkspaceReading();
-        var session = Session;
-        await WriteFileAsync( FileWrite.Project,
-            async () =>
-            {
-                await session.ApplyDraftsAsync();
-                var version = session.ChangeVersion;
-                await Storage.SaveProjectAsync( session.Project, path );
-                var current = ReferenceEquals( Session, session ) && session.MarkSaved( version );
-                if ( ReferenceEquals( Session, session ) )
-                {
-                    _liveProjectPath = path;
-                    _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
-                }
+        public void ReportExport( string message ) => window.GlobalStatus.Text = message;
 
-                if ( current && _recovery is not null )
-                {
-                    await _recovery.ClearAfterSaveAsync();
-                }
+        public void ReportFailure( Exception failure, string operation, string message ) => window.ShowOperationFailure( failure, operation, message );
 
-                if ( _closed )
-                    return;
-                await RefreshAfterStructureChangeAsync();
-                SaveLabel.Text = current ? ShellText.Saved : UiText.Unsaved;
-                GlobalStatus.Text = current ? ShellText.ProjectSaved : UiText.ProjectSnapshotSavedNewerChangesRemainUnsaved;
-                Announcer.Announce( AnnouncementTopic.Save, GlobalStatus.Text );
-            } );
-    }
-
-    private Task WriteFileAsync( FileWrite kind, Func<Task> write ) => _fileWrites.Begin( kind, () => CompleteFileWriteAsync( kind, write ) );
-
-    private async Task CompleteFileWriteAsync( FileWrite kind, Func<Task> write )
-    {
-        IDisposable? inputs = null;
-        try
+        public IDisposable SuspendInput()
         {
-            CancelSynchronization();
-            if ( !PositionStatusTask.IsCompleted )
+            window.CancelSynchronization();
+            if ( !window.PositionStatusTask.IsCompleted )
             {
-                DeferPositionStatus();
+                window.DeferPositionStatus();
             }
 
-            inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-            await write();
+            return window._inputGate.Lock( window.DocumentHost, window.LeftHost, window.InspectorHost );
         }
-        catch ( OperationCanceledException )
+
+        public void Resume( bool restoreFocus )
         {
-            throw;
-        }
-        catch ( Exception error ) when ( kind != FileWrite.Project || !_closed )
-        {
-            _fileWrites.RecordFailure( kind, error.Message );
-            if ( kind == FileWrite.Project )
+            if ( restoreFocus )
             {
-                await RefreshAfterStructureChangeAsync();
-            }
-            var message = kind switch
-            {
-                FileWrite.Project => UiText.ProjectSaveFailedMessage,
-                FileWrite.Revision => UiText.EPUBExportFailedMessage,
-                FileWrite.StyleLibrary => UiText.StyleLibraryExportFailedMessage,
-                FileWrite.ProofingDictionary => UiText.ProofingDictionaryExportFailed,
-                _ => UiText.ReportExportFailedMessage
-            };
-            ShowOperationFailure( error, kind == FileWrite.Project ? ControlsText.Save : ControlsText.ExportEPUB, message );
-            throw;
-        }
-        finally
-        {
-            using ( inputs )
-            {
-                _fileWrites.End();
+                window.ResumeAfterFileWrite();
             }
 
-            if ( inputs is not null )
-            {
-                ResumeAfterFileWrite();
-            }
-
-            ResumePositionStatus();
+            window.ResumePositionStatus();
         }
     }
 
@@ -666,7 +584,7 @@ public sealed partial class StudioWindow
         var report = CreateValidationReport();
         var inputs = ProtectedFileInputs();
         ValidationReportExport.ValidateDestination( path, inputs );
-        await WriteFileAsync( FileWrite.Report,
+        await Writes.WriteFileAsync( FileWrite.Report,
             async () =>
             {
                 await Storage.WriteReportAsync( report, path, inputs );

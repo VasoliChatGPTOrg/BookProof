@@ -384,4 +384,40 @@
   <data name="Unpin" xml:space="preserve">
     <value>Otkači</value>
   </data>
+  <data name="EPUBExportFailedMessage" xml:space="preserve">
+    <value>Izvoz EPUB-a nije uspeo: {0}</value>
+  </data>
+  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
+    <value>Izvoz je blokiran: razrešite greške validacije ili izričito promenite profil.</value>
+  </data>
+  <data name="ProjectSaveFailedMessage" xml:space="preserve">
+    <value>Čuvanje projekta nije uspelo: {0}</value>
+  </data>
+  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
+    <value>Izvoz rečnika nije uspeo.</value>
+  </data>
+  <data name="ReportExportFailedMessage" xml:space="preserve">
+    <value>Izvoz izveštaja nije uspeo: {0}</value>
+  </data>
+  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
+    <value>Pregledani EPUB je izvezen · čuvanje projekta je zasebno</value>
+  </data>
+  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
+    <value>Snimak pregledanog EPUB-a je izvezen; novije izmene ostaju nesačuvane</value>
+  </data>
+  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
+    <value>Biblioteka stilova nije upisana; odredište i knjiga su nepromenjeni.</value>
+  </data>
+  <data name="ValidationFailedError" xml:space="preserve">
+    <value>Validacija nije uspela: {0}</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
+    <value>Sačekajte trenutni upis datoteke pre izvoza.</value>
+  </data>
+  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
+    <value>Sačekajte izvoz EPUB-a pre čuvanja projekta.</value>
+  </data>
+  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
+    <value>Sačekajte izvoz izveštaja pre čuvanja projekta.</value>
+  </data>
 </root>

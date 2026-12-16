@@ -321,9 +321,6 @@
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
-  <data name="EPUBExportFailedMessage" xml:space="preserve">
-    <value>EPUB export failed: {0}</value>
-  </data>
   <data name="EPUBPResolving" xml:space="preserve">
     <value>{0} · EPUB p. resolving</value>
   </data>
@@ -371,9 +368,6 @@
   </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
-  </data>
-  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
-    <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Return to editor</value>
@@ -837,9 +831,6 @@
   <data name="ProjectSaveCommandName" xml:space="preserve">
     <value>{0} project</value>
   </data>
-  <data name="ProjectSaveFailedMessage" xml:space="preserve">
-    <value>Project save failed: {0}</value>
-  </data>
   <data name="ProjectSaveHelp" xml:space="preserve">
     <value>Save the portable project, applying valid drafts. Export is a separate action.</value>
   </data>
@@ -927,9 +918,6 @@
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · drafts excluded</value>
   </data>
-  <data name="ReportExportFailedMessage" xml:space="preserve">
-    <value>Report export failed: {0}</value>
-  </data>
   <data name="ReportExportHelp" xml:space="preserve">
     <value>Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.</value>
   </data>
@@ -986,12 +974,6 @@
   </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Review the selected book-wide validation problem. No files were written.</value>
-  </data>
-  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
-    <value>Reviewed EPUB exported · project save is separate</value>
-  </data>
-  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
-    <value>Reviewed EPUB snapshot exported; newer changes remain unsaved</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
@@ -1563,9 +1545,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
   </data>
-  <data name="ValidationFailedError" xml:space="preserve">
-    <value>Validation failed: {0}</value>
-  </data>
   <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
     <value>Validation JSON report exported · {0} · captured project version {1}{2}{3}</value>
   </data>
@@ -1593,9 +1572,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} View changes preserve drafts.{2}</value>
   </data>
-  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
-    <value>Wait for the current file write before exporting.</value>
-  </data>
   <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
     <value>Wait for the current file write to finish.</value>
   </data>
@@ -1604,9 +1580,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Wait for the document change to finish.</value>
-  </data>
-  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
-    <value>Wait for the EPUB export before saving a project.</value>
   </data>
   <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
     <value>Wait for the EPUB export to finish.</value>
@@ -1622,9 +1595,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
     <value>Wait for the project save to finish.</value>
-  </data>
-  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
-    <value>Wait for the report export before saving a project.</value>
   </data>
   <data name="WaitForTheReportExportToFinish" xml:space="preserve">
     <value>Wait for the report export to finish.</value>
@@ -2712,9 +2682,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
   </data>
-  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
-    <value>The style library was not written; the destination and the book are unchanged.</value>
-  </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Wait for the style library export to finish.</value>
   </data>
@@ -2906,9 +2873,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ProofingDictionaryExported" xml:space="preserve">
     <value>Dictionary exported to {0}.</value>
-  </data>
-  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
-    <value>Dictionary export failed.</value>
   </data>
   <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
     <value>Open a text resource to add a bookmark.</value>

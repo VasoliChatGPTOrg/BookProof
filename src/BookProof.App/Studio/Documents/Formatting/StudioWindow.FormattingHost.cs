@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
         public async Task<string> ReadLibraryAsync( string path, CancellationToken cancellation ) =>
             Encoding.UTF8.GetString( ( await window.Storage.ReadResourceAsync( path, cancellation ) ).AsSpan() );
 
-        public Task WriteLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, string written ) => window.WriteFileAsync( FileWrite.StyleLibrary,
+        public Task WriteLibraryAsync( IReadOnlyList<NamedStyle> styles, string path, string written ) => window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
             {
                 await window.Storage.WriteStyleLibraryAsync( styles, path, window.ProtectedFileInputs() );
@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
 
         public Task<string> ReadDesignAsync( string path, CancellationToken cancellation ) => ReadLibraryAsync( path, cancellation );
 
-        public Task WriteDesignAsync( BookTheme design, string path, string written ) => window.WriteFileAsync( FileWrite.StyleLibrary,
+        public Task WriteDesignAsync( BookTheme design, string path, string written ) => window.Writes.WriteFileAsync( FileWrite.StyleLibrary,
             async () =>
             {
                 await window.Storage.WriteBookDesignAsync( design, null, path, window.ProtectedFileInputs() );

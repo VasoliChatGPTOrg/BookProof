@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await WriteFileAsync( FileWrite.Report,
+        await Writes.WriteFileAsync( FileWrite.Report,
             async () =>
             {
                 await Storage.WriteReviewReportAsync( report, path, ProtectedFileInputs() );

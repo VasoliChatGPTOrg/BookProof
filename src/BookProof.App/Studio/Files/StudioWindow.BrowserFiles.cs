@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
         if ( file is null || !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
             return;
 
-        await ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),
+        await Writes.ExportRevisionAsync( ( book, _ ) => EpubExport.ValidateDestination( book, file.Name, [] ),
             async ( book, _ ) =>
             {
                 var bytes = await book.ExportBytesAsync();

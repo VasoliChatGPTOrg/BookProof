@@ -71,7 +71,7 @@ public sealed class FileCommandRules( Func<string, string> text, Func<string, ob
     public string? ReportUnavailable( FileWrite? active, ValidationCheck validation ) => active is not null ? text( "WaitForTheCurrentFileWriteToFinish" )
         : validation.Report is null ? text( "OpenARevisionAndRunValidationBeforeExportingIts" ) : null;
 
-    private string? WriteInProgress( FileWrite? active ) => active switch
+    internal string? WriteInProgress( FileWrite? active ) => active switch
     {
         FileWrite.Project => text( "WaitForTheProjectSaveToFinish" ),
         FileWrite.Revision => text( "WaitForTheEPUBExportToFinish" ),

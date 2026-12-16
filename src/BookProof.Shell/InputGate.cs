@@ -1,14 +1,14 @@
-namespace Vipl.BookProof.App.Infrastructure;
+namespace Vipl.BookProof.Shell;
 
-internal sealed class InputGate
+public sealed class InputGate
 {
     private readonly Dictionary<Control, ( int Count, bool Enabled )> _held = [];
 
-    internal bool IsLocked => _held.Count > 0;
+    public bool IsLocked => _held.Count > 0;
 
-    internal event Action? Changed;
+    public event Action? Changed;
 
-    internal IDisposable Lock( params Control[] controls )
+    public IDisposable Lock( params Control[] controls )
     {
         foreach ( var control in controls )
         {

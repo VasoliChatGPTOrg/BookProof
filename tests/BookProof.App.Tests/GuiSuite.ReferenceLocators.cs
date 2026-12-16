@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
             studio.Files.RevisionBytesWritten = () => session.UpdateDraft( buffer, changed );
             var path = Path.Combine( TempDirectory, "locator-snapshot.epub" );
             Pump( studio.ExportReferencesToAsync( path, LocatorKantA.Id, true ) );
-            Check( studio.GlobalStatus.Text == UiText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved &&
+            Check( studio.GlobalStatus.Text == ShellText.ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved &&
                    buffer.Modified && buffer.Draft == changed, "The marker summary hid the newer draft warning: " + studio.GlobalStatus.Text );
             var reading = Book.LoadAsync( path );
             Pump( reading );

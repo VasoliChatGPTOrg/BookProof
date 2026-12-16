@@ -4,6 +4,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Tests;
 

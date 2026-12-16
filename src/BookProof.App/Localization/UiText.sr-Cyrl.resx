@@ -322,9 +322,6 @@
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
-  <data name="EPUBExportFailedMessage" xml:space="preserve">
-    <value>Извоз EPUB-а није успео: {0}</value>
-  </data>
   <data name="EPUBPResolving" xml:space="preserve">
     <value>{0} · EPUB стр. се разрешава</value>
   </data>
@@ -372,9 +369,6 @@
   </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Прошири траку</value>
-  </data>
-  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
-    <value>Извоз је блокиран: разрешите грешке валидације или изричито промените профил.</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Назад у уређивач</value>
@@ -838,9 +832,6 @@
   <data name="ProjectSaveCommandName" xml:space="preserve">
     <value>Пројекат: {0}</value>
   </data>
-  <data name="ProjectSaveFailedMessage" xml:space="preserve">
-    <value>Чување пројекта није успело: {0}</value>
-  </data>
   <data name="ProjectSaveHelp" xml:space="preserve">
     <value>Чува преносиви пројекат и примењује исправне нацрте. Извоз је засебна радња.</value>
   </data>
@@ -928,9 +919,6 @@
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · нацрти су искључени</value>
   </data>
-  <data name="ReportExportFailedMessage" xml:space="preserve">
-    <value>Извоз извештаја није успео: {0}</value>
-  </data>
   <data name="ReportExportHelp" xml:space="preserve">
     <value>Извози снимљени снимак валидације као JSON; опсег, верзија, локације, застарело стање и искључени нацрти су експлицитни. Ово не примењује нацрте и не чува пројекат.</value>
   </data>
@@ -987,12 +975,6 @@
   </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
-  </data>
-  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
-    <value>Прегледани EPUB је извезен · чување пројекта је засебно</value>
-  </data>
-  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
-    <value>Снимак прегледаног EPUB-а је извезен; новије измене остају несачуване</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>РЕВИДИРАНИ EPUB</value>
@@ -1564,9 +1546,6 @@
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Валидација није успела. Покрените Валидацију после исправке профила или улаза: {0}</value>
   </data>
-  <data name="ValidationFailedError" xml:space="preserve">
-    <value>Валидација није успела: {0}</value>
-  </data>
   <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
     <value>JSON извештај валидације је извезен · {0} · снимљена верзија пројекта {1}{2}{3}</value>
   </data>
@@ -1594,9 +1573,6 @@
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} Промене приказа чувају нацрте.{2}</value>
   </data>
-  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
-    <value>Сачекајте тренутни упис датотеке пре извоза.</value>
-  </data>
   <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
     <value>Сачекајте да се тренутни упис датотеке заврши.</value>
   </data>
@@ -1605,9 +1581,6 @@
   </data>
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Сачекајте да се измена документа заврши.</value>
-  </data>
-  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
-    <value>Сачекајте извоз EPUB-а пре чувања пројекта.</value>
   </data>
   <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
     <value>Сачекајте да се извоз EPUB-а заврши.</value>
@@ -1623,9 +1596,6 @@
   </data>
   <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
     <value>Сачекајте да се чување пројекта заврши.</value>
-  </data>
-  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
-    <value>Сачекајте извоз извештаја пре чувања пројекта.</value>
   </data>
   <data name="WaitForTheReportExportToFinish" xml:space="preserve">
     <value>Сачекајте да се извоз извештаја заврши.</value>
@@ -2713,9 +2683,6 @@
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Извештај о валидацији је извезен као текст</value>
   </data>
-  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
-    <value>Библиотека стилова није уписана; одредиште и књига су непромењени.</value>
-  </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Сачекајте да се извоз библиотеке стилова заврши.</value>
   </data>
@@ -2907,9 +2874,6 @@
   </data>
   <data name="ProofingDictionaryExported" xml:space="preserve">
     <value>Речник је извезен у {0}.</value>
-  </data>
-  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
-    <value>Извоз речника није успео.</value>
   </data>
   <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
     <value>Отворите текстуални ресурс да бисте додали обележивач.</value>

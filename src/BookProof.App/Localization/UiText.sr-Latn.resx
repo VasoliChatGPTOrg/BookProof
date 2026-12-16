@@ -321,9 +321,6 @@
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
-  <data name="EPUBExportFailedMessage" xml:space="preserve">
-    <value>Izvoz EPUB-a nije uspeo: {0}</value>
-  </data>
   <data name="EPUBPResolving" xml:space="preserve">
     <value>{0} · EPUB str. se razrešava</value>
   </data>
@@ -371,9 +368,6 @@
   </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Proširi traku</value>
-  </data>
-  <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
-    <value>Izvoz je blokiran: razrešite greške validacije ili izričito promenite profil.</value>
   </data>
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Nazad u uređivač</value>
@@ -837,9 +831,6 @@
   <data name="ProjectSaveCommandName" xml:space="preserve">
     <value>Projekat: {0}</value>
   </data>
-  <data name="ProjectSaveFailedMessage" xml:space="preserve">
-    <value>Čuvanje projekta nije uspelo: {0}</value>
-  </data>
   <data name="ProjectSaveHelp" xml:space="preserve">
     <value>Čuva prenosivi projekat i primenjuje ispravne nacrte. Izvoz je zasebna radnja.</value>
   </data>
@@ -927,9 +918,6 @@
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · nacrti su isključeni</value>
   </data>
-  <data name="ReportExportFailedMessage" xml:space="preserve">
-    <value>Izvoz izveštaja nije uspeo: {0}</value>
-  </data>
   <data name="ReportExportHelp" xml:space="preserve">
     <value>Izvozi snimljeni snimak validacije kao JSON; opseg, verzija, lokacije, zastarelo stanje i isključeni nacrti su eksplicitni. Ovo ne primenjuje nacrte i ne čuva projekat.</value>
   </data>
@@ -986,12 +974,6 @@
   </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Pregledajte izabrani problem validacije na nivou knjige. Nijedna datoteka nije upisana.</value>
-  </data>
-  <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
-    <value>Pregledani EPUB je izvezen · čuvanje projekta je zasebno</value>
-  </data>
-  <data name="ReviewedEPUBSnapshotExportedNewerChangesRemainUnsaved" xml:space="preserve">
-    <value>Snimak pregledanog EPUB-a je izvezen; novije izmene ostaju nesačuvane</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVIDIRANI EPUB</value>
@@ -1563,9 +1545,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Validacija nije uspela. Pokrenite Validaciju posle ispravke profila ili ulaza: {0}</value>
   </data>
-  <data name="ValidationFailedError" xml:space="preserve">
-    <value>Validacija nije uspela: {0}</value>
-  </data>
   <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
     <value>JSON izveštaj validacije je izvezen · {0} · snimljena verzija projekta {1}{2}{3}</value>
   </data>
@@ -1593,9 +1572,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} Promene prikaza čuvaju nacrte.{2}</value>
   </data>
-  <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
-    <value>Sačekajte trenutni upis datoteke pre izvoza.</value>
-  </data>
   <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
     <value>Sačekajte da se trenutni upis datoteke završi.</value>
   </data>
@@ -1604,9 +1580,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Sačekajte da se izmena dokumenta završi.</value>
-  </data>
-  <data name="WaitForTheEPUBExportBeforeSavingAProject" xml:space="preserve">
-    <value>Sačekajte izvoz EPUB-a pre čuvanja projekta.</value>
   </data>
   <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
     <value>Sačekajte da se izvoz EPUB-a završi.</value>
@@ -1622,9 +1595,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
     <value>Sačekajte da se čuvanje projekta završi.</value>
-  </data>
-  <data name="WaitForTheReportExportBeforeSavingAProject" xml:space="preserve">
-    <value>Sačekajte izvoz izveštaja pre čuvanja projekta.</value>
   </data>
   <data name="WaitForTheReportExportToFinish" xml:space="preserve">
     <value>Sačekajte da se izvoz izveštaja završi.</value>
@@ -2712,9 +2682,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Izveštaj o validaciji je izvezen kao tekst</value>
   </data>
-  <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
-    <value>Biblioteka stilova nije upisana; odredište i knjiga su nepromenjeni.</value>
-  </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Sačekajte da se izvoz biblioteke stilova završi.</value>
   </data>
@@ -2906,9 +2873,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ProofingDictionaryExported" xml:space="preserve">
     <value>Rečnik je izvezen u {0}.</value>
-  </data>
-  <data name="ProofingDictionaryExportFailed" xml:space="preserve">
-    <value>Izvoz rečnika nije uspeo.</value>
   </data>
   <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
     <value>Otvorite tekstualni resurs da biste dodali obeleživač.</value>
