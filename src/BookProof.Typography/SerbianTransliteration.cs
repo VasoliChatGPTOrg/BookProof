@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>
 /// Previews Serbian transliteration between Cyrillic and Latin in the author text of an XHTML source. Only text whose nearest xml:lang
@@ -80,8 +80,8 @@ public static partial class SerbianTransliteration
     private static void Convert( TextReview review, TypographyText group, int start, int end, bool toCyrillic )
     {
         var text = group.Text;
-        var script = toCyrillic ? ScriptDiagnostics.Script.Latin : ScriptDiagnostics.Script.Cyrillic;
-        if ( !text[ start .. end ].Any( character => char.IsLetter( character ) && ScriptDiagnostics.Of( character ) == script ) )
+        var script = toCyrillic ? CharacterScripts.Script.Latin : CharacterScripts.Script.Cyrillic;
+        if ( !text[ start .. end ].Any( character => char.IsLetter( character ) && CharacterScripts.Of( character ) == script ) )
             return;
         var reading = toCyrillic ? ReadNumeral( text, start, end ) : NumeralReading.Word;
         if ( reading == NumeralReading.Numeral )

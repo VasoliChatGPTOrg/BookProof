@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>
 /// Collects the changes of one text-normalization preview, such as transliteration, punctuation or ASCII spelling, together with the

@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>
 /// A word that a line-end hyphen split in one author text: the letters before the hyphen, the lowercase word after the line

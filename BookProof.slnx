@@ -41,6 +41,7 @@
   <Project Path="src/BookProof.Generators/BookProof.Generators.csproj" />
   <Project Path="src/BookProof.Print/BookProof.Print.csproj" />
   <Project Path="src/BookProof.Preparation/BookProof.Preparation.csproj" />
+  <Project Path="src/BookProof.Typography/BookProof.Typography.csproj" />
   <Project Path="src/BookProof.PrintModel/BookProof.PrintModel.csproj" />
   <Project Path="src/BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
   <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
@@ -85,6 +86,7 @@
   <Project Path="tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj" />
   <Project Path="tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj" />
   <Project Path="tests/BookProof.Preparation.Tests/BookProof.Preparation.Tests.csproj" />
+  <Project Path="tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj" />
   <Project Path="tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj" />
   <Project Path="tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj" />
   <Project Path="tests/BookProof.PrintModel.TestFixtures/BookProof.PrintModel.TestFixtures.csproj" />

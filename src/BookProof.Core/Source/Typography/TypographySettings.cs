@@ -2,7 +2,7 @@ using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
-internal static class TypographySettings
+public static class TypographySettings
 {
     private const int MaximumRules = 128;
     private const int MaximumPatternLength = 128;
@@ -23,7 +23,7 @@ internal static class TypographySettings
         }
     }
 
-    internal static TypographyOptions Validate( TypographyOptions options )
+    public static TypographyOptions Validate( TypographyOptions options )
     {
         if ( !Enum.IsDefined( options.Scope ) || !Enum.IsDefined( options.Quotes ) ||
             options.Substitutions.IsDefault || options.NonbreakingWords.IsDefault || options.Substitutions.Length > MaximumRules || options.NonbreakingWords.Length > MaximumRules )

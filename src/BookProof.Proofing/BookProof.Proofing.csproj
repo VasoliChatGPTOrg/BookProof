@@ -10,6 +10,7 @@
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <!-- The proofing issues panel shows its rows in the findings table that validation problems use too. -->
     <BookProofModuleReference Include="BookProof.Module.Findings" ProjectPath="../BookProof.Findings/BookProof.Findings.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

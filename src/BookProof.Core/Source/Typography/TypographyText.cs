@@ -29,6 +29,12 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
         internal TypographyText Complete() => new( _text.ToString(), _origins.ToImmutable(), Language );
     }
 
+    public static string? LanguageAt( string source, int anchor, int active, CancellationToken ct = default )
+    {
+        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
+        return SourceXml.At( elements, anchor, active )?.Effective;
+    }
+
     /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
     public static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
     {
@@ -54,7 +60,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
 
     /// <summary>Words of author text: runs of letters, combining marks, digits and underscores.</summary>
     [ GeneratedRegex( @"[\p{L}\p{M}\p{N}_]+", RegexOptions.CultureInvariant ) ]
-    internal static partial Regex Words();
+    public static partial Regex Words();
 
     /// <summary>
     /// Web addresses that start with a scheme, mailto: or www., and e-mail addresses. Each repetition is atomic or starts only where a run
@@ -68,7 +74,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
     /// Checks the source and the selection before author text is read for a change. Malformed XHTML is refused with a localized message
     /// that names the line and column, so nothing changes.
     /// </summary>
-    internal static void CheckSelection( string source, int anchor, int active, CancellationToken ct )
+    public static void CheckSelection( string source, int anchor, int active, CancellationToken ct )
     {
         try
         {
@@ -153,17 +159,17 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
     }
 
     /// <summary>The source range from the first to the last character of Text[start..start+length), with any markup between them.</summary>
-    internal SourceTextRange Span( int start, int length )
+    public SourceTextRange Span( int start, int length )
     {
         var ranges = Ranges( start, length );
         return new( ranges[ 0 ].Offset, ranges[ ^ 1 ].Offset + ranges[ ^ 1 ].Length - ranges[ 0 ].Offset );
     }
 
     /// <summary>Whether markup or a comment lies in the source between the characters at <paramref name="index"/> - 1 and <paramref name="index"/>.</summary>
-    internal bool Separated( int index ) => Origins[ index - 1 ].Offset + Origins[ index - 1 ].Length < Origins[ index ].Offset;
+    public bool Separated( int index ) => Origins[ index - 1 ].Offset + Origins[ index - 1 ].Length < Origins[ index ].Offset;
 
     /// <summary>The web and e-mail addresses in the text, without the sentence punctuation that may follow them.</summary>
-    internal List<( int Start, int End )> Addresses()
+    public List<( int Start, int End )> Addresses()
     {
         var addresses = new List<( int Start, int End )>();
         foreach ( Match match in AddressPattern().Matches( Text ) )
@@ -178,16 +184,16 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
         return addresses;
     }
 
-    internal static bool Overlaps( List<( int Start, int End )> ranges, int start, int end ) => ranges.Any( range => range.Start < end && start < range.End );
+    public static bool Overlaps( List<( int Start, int End )> ranges, int start, int end ) => ranges.Any( range => range.Start < end && start < range.End );
 
-    internal static bool IsCombiningMark( char character ) =>
+    public static bool IsCombiningMark( char character ) =>
         CharUnicodeInfo.GetUnicodeCategory( character ) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark;
 
     /// <summary>
     /// The replacement <paramref name="spell"/> gives each grapheme of text[start..end), called with the grapheme's index and length, in
     /// text order; null when one grapheme has none, so the word stays whole.
     /// </summary>
-    internal static List<TypographyReplacement>? SpellGraphemes( string text, int start, int end, Func<int, int, string?> spell )
+    public static List<TypographyReplacement>? SpellGraphemes( string text, int start, int end, Func<int, int, string?> spell )
     {
         var graphemes = new List<TypographyReplacement>();
         for ( var index = start; index < end; )

@@ -1,9 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Vipl.BookProof.Core;
-
-internal sealed record TypographyReplacement( int Start, int Length, string Text );
+namespace Vipl.BookProof.Typography;
 
 internal static class TypographyRules
 {

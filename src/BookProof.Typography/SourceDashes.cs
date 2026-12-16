@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>The dash and hyphen characters an author can insert explicitly; nothing is normalized implicitly.</summary>
 public static class SourceDashes

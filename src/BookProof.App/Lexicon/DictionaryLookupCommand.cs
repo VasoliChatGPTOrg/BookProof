@@ -25,6 +25,6 @@ internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library,
             () => storage.PickAsync( invocation.GetStorageProvider(), DictionaryUiText.DictionaryLookupImportTitle, [ .. Library.FilePatterns ] ),
             address => externalLinks.OpenAsync( invocation.Owner, address ),
             invocation.PublishStatus );
-        return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, SourceTypography.LanguageAt, work.Token );
+        return DictionaryLookup.RunAtSelectionAsync( Library, host, invocation.Source, invocation.Anchor, invocation.Active, TypographyText.LanguageAt, work.Token );
     }
 }

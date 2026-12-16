@@ -12,6 +12,17 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Typography domain (#677, #650, #667)
+
+The Formatting area has a headless package, `BookProof.Typography`, and a
+presentation package, `BookProof.Formatting`. The headless package owns
+author-character insertion, quote pairing, punctuation, text transformations,
+transliteration, OCR diagnostics and their previews. It depends on Core for
+text ranges, shared script and language primitives, preferences and change
+records. Preparation, Proofing, Automation and Formatting use the same rules.
+Tests for these rules, including persistence and undo scenarios, run in
+`BookProof.Typography.Tests`. The workspace layout is optional.
+
 ## Reviewed state
 
 | Item | Value |

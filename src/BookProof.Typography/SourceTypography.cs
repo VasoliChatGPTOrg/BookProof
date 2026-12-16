@@ -1,15 +1,9 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>Previews explicit, language-scoped author-text corrections without rewriting markup or attributes.</summary>
 public static class SourceTypography
 {
     public const string SubstitutionSeparator = "=>";
-
-    public static string? LanguageAt( string source, int anchor, int active, CancellationToken ct = default )
-    {
-        var elements = SourceStructure.ReadRange( source, anchor, active, ct );
-        return SourceXml.At( elements, anchor, active )?.Effective;
-    }
 
     public static ImmutableArray<OcrSubstitution> ParseSubstitutions( string text )
     {

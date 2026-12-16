@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
-        var language = await DescribeContentAsync( input, work, SourceTypography.LanguageAt );
+        var language = await DescribeContentAsync( input, work, TypographyText.LanguageAt );
         if ( !Current() )
             return;
         var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ) );

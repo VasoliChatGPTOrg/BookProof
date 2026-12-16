@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Typography.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.TypographyEditing cases and assertions with their owner.
+internal sealed partial class TypographySuite
 {
     private async Task TypographyEditing()
     {
@@ -113,7 +116,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var session = await SourceSession();
-                session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+                session.SetBook( BookSide.Original, await LoadSourceSample( "original.html" ) );
                 session.ReplacePdf( [ 1, 2, 3 ], null, 1, preserveAlignment: false );
                 var original = session.Project.Before!.OriginalContent.ToArray();
                 var before = session.Project.After!.Resources.ToDictionary( pair => pair.Key, pair => pair.Value.ToArray() );

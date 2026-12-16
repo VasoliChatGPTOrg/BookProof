@@ -4,7 +4,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 public enum TextTransform
 {

@@ -1,9 +1,4 @@
-namespace Vipl.BookProof.Core;
-
-public enum OcrArtifact
-{
-    LineWrap, MixedScript, Repetition
-}
+namespace Vipl.BookProof.Typography;
 
 public sealed record OcrFinding( SourceTextRange Range, string Evidence, OcrArtifact Artifact, SourceCleanupChange? Suggestion = null );
 

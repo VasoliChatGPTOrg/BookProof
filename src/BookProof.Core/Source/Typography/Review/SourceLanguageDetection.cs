@@ -17,19 +17,19 @@ public static partial class SourceLanguageDetection
     private const int MinimumLead = 2;
     private const int StrongEvidence = 5;
 
-    private sealed record Profile( string Tag, ScriptDiagnostics.Script Script, string Evidence );
+    private sealed record Profile( string Tag, CharacterScripts.Script Script, string Evidence );
 
     private static readonly Profile[] Profiles =
     [
-        new( "en", ScriptDiagnostics.Script.Latin, "the and that this with from are were have would which their there should for when your you" ),
-        new( "de", ScriptDiagnostics.Script.Latin, "der die das und ist sind nicht mit von für auch einer einem sich wird hier wir" ),
-        new( "fr", ScriptDiagnostics.Script.Latin, "les des une dans avec pour nous vous sont être cette entre mais qui dont leur aux" ),
-        new( "es", ScriptDiagnostics.Script.Latin, "los las una con para como pero donde quienes están nuestro esta del sobre ellos porque" ),
-        new( "it", ScriptDiagnostics.Script.Latin, "gli delle della sono questo questa nella come anche siamo loro perché ancora suoi degli" ),
-        new( "sr-Latn", ScriptDiagnostics.Script.Latin, "sam smo ćemo zato uvek gde ovde jeste tako veoma nešto zbog nije knjigu čitalac" ),
-        new( "sr-Cyrl", ScriptDiagnostics.Script.Cyrillic, "сам смо ћемо зато увек где овде јесте тако веома нешто због није књигу читалац" ),
-        new( "ru", ScriptDiagnostics.Script.Cyrillic, "это как этот чтобы для что быть было если уже ещё они тебе который этих когда" ),
-        new( "uk", ScriptDiagnostics.Script.Cyrillic, "який щоб якщо цього більше його вона вони такий також було тепер немає" )
+        new( "en", CharacterScripts.Script.Latin, "the and that this with from are were have would which their there should for when your you" ),
+        new( "de", CharacterScripts.Script.Latin, "der die das und ist sind nicht mit von für auch einer einem sich wird hier wir" ),
+        new( "fr", CharacterScripts.Script.Latin, "les des une dans avec pour nous vous sont être cette entre mais qui dont leur aux" ),
+        new( "es", CharacterScripts.Script.Latin, "los las una con para como pero donde quienes están nuestro esta del sobre ellos porque" ),
+        new( "it", CharacterScripts.Script.Latin, "gli delle della sono questo questa nella come anche siamo loro perché ancora suoi degli" ),
+        new( "sr-Latn", CharacterScripts.Script.Latin, "sam smo ćemo zato uvek gde ovde jeste tako veoma nešto zbog nije knjigu čitalac" ),
+        new( "sr-Cyrl", CharacterScripts.Script.Cyrillic, "сам смо ћемо зато увек где овде јесте тако веома нешто због није књигу читалац" ),
+        new( "ru", CharacterScripts.Script.Cyrillic, "это как этот чтобы для что быть было если уже ещё они тебе который этих когда" ),
+        new( "uk", CharacterScripts.Script.Cyrillic, "який щоб якщо цього більше його вона вони такий також було тепер немає" )
     ];
 
     public static DetectedLanguage Inspect( string source, int anchor, int active, CancellationToken ct = default )
@@ -39,7 +39,7 @@ public static partial class SourceLanguageDetection
         var words = TypographyText.ReadSelection( source, anchor, active, ct )
             .SelectMany( group => Words().Matches( group.Text ).Select( match => match.Value.ToLowerInvariant() ) )
             .ToArray();
-        var scripts = words.SelectMany( word => word ).Where( char.IsLetter ).Select( ScriptDiagnostics.Of ).Distinct().ToArray();
+        var scripts = words.SelectMany( word => word ).Where( char.IsLetter ).Select( CharacterScripts.Of ).Distinct().ToArray();
         if ( scripts.Length > 1 )
             return new( null, LanguageEvidence.MixedScripts );
         if ( words.Length < MinimumWords || scripts.Length == 0 )

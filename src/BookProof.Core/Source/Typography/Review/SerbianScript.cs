@@ -146,7 +146,7 @@ public static class SerbianScript
     /// The Latin spelling of each grapheme of the Cyrillic word text[start..end), or null when the word has a character outside the
     /// Serbian Cyrillic alphabet. Digits and underscores stay as written.
     /// </summary>
-    internal static List<TypographyReplacement>? CyrillicToLatin( string text, int start, int end ) =>
+    public static List<TypographyReplacement>? CyrillicToLatin( string text, int start, int end ) =>
         TypographyText.SpellGraphemes( text, start, end, ( index, length ) => LatinGraphemeSpelling( text, index, length ) );
 
     /// <summary>The Latin spelling of the Cyrillic grapheme text[index..index+length), the grapheme itself for a digit or underscore, or null.</summary>
@@ -169,7 +169,7 @@ public static class SerbianScript
     /// The Cyrillic letter of each Latin letter or digraph of the word text[start..end), or null when the word has a character outside the
     /// Serbian Latin alphabet; <paramref name="ambiguous"/> tells whether a digraph after a prefix was read as one letter without an exception.
     /// </summary>
-    internal static List<TypographyReplacement>? LatinToCyrillic( string text, int start, int end, out bool ambiguous )
+    public static List<TypographyReplacement>? LatinToCyrillic( string text, int start, int end, out bool ambiguous )
     {
         ambiguous = false;
         var graphemes = new List<LatinGrapheme>();
@@ -208,13 +208,13 @@ public static class SerbianScript
     /// A two-letter spelling of one capital letter: in capitals among capitals and otherwise with one capital, so ЉУБАВ is LJUBAV and
     /// Љубав is Ljubav. A capital standing alone, such as the initial in Љ. Ристић, follows the nearest neighbouring word of two letters.
     /// </summary>
-    internal static string CapitalSpelling( string spelling, string text, int start, int end ) =>
+    public static string CapitalSpelling( string spelling, string text, int start, int end ) =>
         NeighbourLetterIsCapital( text, start, end ) ?? InCapitals( text, start, end )
             ? spelling.ToUpperInvariant()
             : char.ToUpperInvariant( spelling[ 0 ] ) + spelling[ 1 .. ];
 
     /// <summary>Whether the nearest word of two or more letters after text[start..end), or else before it, is written in capitals.</summary>
-    internal static bool InCapitals( string text, int start, int end ) =>
+    public static bool InCapitals( string text, int start, int end ) =>
         NeighbourWordCase( text, end, 1, Math.Min( text.Length, end + NeighbourContextLength ) ) ??
         NeighbourWordCase( text, start - 1, - 1, Math.Max( - 1, start - 1 - NeighbourContextLength ) ) ?? false;
 

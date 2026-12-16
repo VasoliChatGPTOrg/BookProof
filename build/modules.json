@@ -15,7 +15,7 @@
     "Print": ["BookProof.Module.Print", "BookProof.Module.PrintModel", "BookProof.Module.PrintSetup"],
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
-    "Formatting, typography and styles": ["BookProof.Module.Formatting"],
+    "Formatting, typography and styles": ["BookProof.Module.Formatting", "BookProof.Module.Typography"],
     "Rich content": ["BookProof.Module.RichContent"],
     "EPUB structure": ["BookProof.Module.EpubStructure"],
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
@@ -343,6 +343,21 @@
       ]
     },
     {
+      "id": "BookProof.Module.Typography",
+      "version": "1.0.0",
+      "project": "src/BookProof.Typography/BookProof.Typography.csproj",
+      "assets": ["lib/net11.0/BookProof.Typography.dll"],
+      "dependencies": ["BookProof.Module.Core"],
+      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Preparation",
       "version": "1.0.0",
       "project": "src/BookProof.Preparation/BookProof.Preparation.csproj",
@@ -351,7 +366,7 @@
         "lib/net11.0/sr-Latn/BookProof.Preparation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Preparation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Generators"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.Generators"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -370,7 +385,7 @@
         "lib/net11.0/sr-Latn/BookProof.Automation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Automation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -408,7 +423,7 @@
         "lib/net11.0/sr-Latn/BookProof.Proofing.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Proofing.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -575,7 +590,7 @@
         "lib/net11.0/sr-Latn/BookProof.Formatting.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Formatting.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentSurfaces", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Typography", "BookProof.Module.DocumentSurfaces", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {

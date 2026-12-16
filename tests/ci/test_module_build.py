@@ -411,13 +411,29 @@ class ModuleBuildTests(unittest.TestCase):
         # rules, heuristics and plans that Automation runs left Core for the headless Preparation package, so the functional
         # area lists both packages and Automation consumes that domain. Preparation is neither a layout nor the editor.
         self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Preparation',))
+                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.Typography',))
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
         # #649: Reading owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True)
+
+    def test_typography_is_a_headless_domain_shared_by_text_consumers(self):
+        # #677 and #667. Editing a text transformation rebuilds its actual consumers without rebuilding Core or UI.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        owner = 'BookProof.Module.Typography'
+        self.assertEqual(['BookProof.Module.Core'], before[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj'],
+                         [test['project'] for test in before[owner]['tests']])
+        path = 'src/BookProof.Typography/SourceTextTransform.cs'
+        changed = {**files, path: (files[path][0], 'c' * 40)}
+        after = plan(registry, changed)['modules']
+        self.assertEqual({owner, 'BookProof.Module.Preparation', 'BookProof.Module.Automation', 'BookProof.Module.Proofing',
+                          'BookProof.Module.Formatting', 'BookProof.Module.Print'},
+                         {m['id'] for m in after if m['version'] != before[m['id']]['version']})
 
     def test_style_worker_is_independent_of_layout_and_editor(self):
         # #648 (c30f79b4) and #667. Draft cleanup belongs to Formatting even without the Styles workspace.
@@ -427,7 +443,7 @@ class ModuleBuildTests(unittest.TestCase):
         # check protects is unchanged, and the exact dependency list still refuses any other package.
         # #649: the style dialogs preview with the presentation rules the document views own.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentSurfaces',))
+                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces',))
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
@@ -435,7 +451,7 @@ class ModuleBuildTests(unittest.TestCase):
         # consumes the accessor generator and the shared UI package as well.
         # #649: the proofing issues panel moved here and shows its rows in the findings table, which Findings owns.
         self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Findings',))
+                                   uses=('BookProof.Module.Findings', 'BookProof.Module.Typography'))
 
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.

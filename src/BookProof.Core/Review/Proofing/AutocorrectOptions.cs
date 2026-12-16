@@ -34,7 +34,7 @@ public sealed record AutocorrectOptions( bool Enabled = false, bool PreserveCase
         var token = source[ start .. caret ].Normalize( NormalizationForm.FormC );
         if ( !rules.Any( rule => rule.Source.Equals( token, PreserveCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal ) ) )
             return null;
-        var locale = SourceTypography.LanguageAt( source, caret, caret ) ?? fallback;
+        var locale = TypographyText.LanguageAt( source, caret, caret ) ?? fallback;
         var change = ForTypedBoundary( source, caret, boundary, locale, rules );
         if ( change is null )
             return null;

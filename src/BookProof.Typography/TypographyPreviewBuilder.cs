@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>Owns sequential correction passes and their source maps for one immutable preview request.</summary>
 internal sealed class TypographyPreviewBuilder( string source, int start, int end, TypographyOptions options, CancellationToken ct )

@@ -1,17 +1,13 @@
 using System.Text.RegularExpressions;
+using static Vipl.BookProof.Core.CharacterScripts;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 public sealed record ScriptFinding( string Word, SourceTextRange Range, string Scripts, string? Suggestion );
 
 /// <summary>Reports mixed-script words and suggests only unambiguous lookalike substitutions.</summary>
 public static class ScriptDiagnostics
 {
-    internal enum Script
-    {
-        Other, Latin, Cyrillic, Greek
-    }
-
     private const string LatinLookalikes = "ABCEHKMOPTXYaceopxy";
     private const string CyrillicLookalikes = "АВСЕНКМОРТХУасеорху";
 
@@ -106,14 +102,6 @@ public static class ScriptDiagnostics
 
     public static bool UsesMultipleScripts( string word ) =>
         word.Where( char.IsLetter ).Select( Of ).Distinct().Skip( 1 ).Any();
-
-    internal static Script Of( char value ) => value switch
-    {
-        >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '\u00c0' and <= '\u024f' or >= '\u1e00' and <= '\u1eff' => Script.Latin,
-        >= '\u0400' and <= '\u052f' or >= '\ua640' and <= '\ua69f' => Script.Cyrillic,
-        >= '\u0370' and <= '\u03ff' or >= '\u1f00' and <= '\u1fff' => Script.Greek,
-        _ => Script.Other
-    };
 
     private static string Tag( Script script ) => script switch
     {

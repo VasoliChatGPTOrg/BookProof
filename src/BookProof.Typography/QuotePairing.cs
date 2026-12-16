@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>
 /// Pairs straight quotation marks into the marks of one convention without guessing. A straight mark opens after a space, an opening
