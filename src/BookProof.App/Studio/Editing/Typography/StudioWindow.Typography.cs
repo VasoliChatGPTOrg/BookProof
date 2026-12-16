@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
+        var resumeEditing = !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var language = await DescribeContentAsync( input, work, TypographyText.LanguageAt );
         if ( !Current() )
             return;
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         }
         var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
             UiText.Format( FormattingText.TypographyApplied, preview.Changes.Length ), Current );
-        if ( !applied || !OwnsSource( input.Source ) )
+        if ( !applied || !Selections.OwnsSource( input.Source ) )
             return;
         State.TypographyCorrections = preview.Options;
         if ( resumeEditing )
@@ -44,16 +44,16 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( command ) )
             return;
-        var input = CaptureContentSelection();
-        var resumeEditing = !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
+        var input = Selections.Capture();
+        var resumeEditing = !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var applied = await TransformContentAsync( input,
             ( source, _, _, ct ) =>
             {
-                var range = ContentTextRange( input );
+                var range = SourceSelectionState.TextRange( input );
                 return SourceCharacters.Insert( source, range.Anchor, range.Active, character, ct );
             },
             message );
-        if ( applied && resumeEditing && OwnsSource( input.Source ) )
+        if ( applied && resumeEditing && Selections.OwnsSource( input.Source ) )
         {
             ResumeContentParagraph( input.Source.Buffer );
         }
@@ -102,7 +102,7 @@ public sealed partial class StudioWindow
         }
         var pair = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
         var input = context.Selection;
-        var range = ContentTextRange( input );
+        var range = SourceSelectionState.TextRange( input );
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
             FormattingText.QuotationMarksInserted,
@@ -124,7 +124,7 @@ public sealed partial class StudioWindow
             return;
         }
         var input = context.Selection;
-        var range = ContentTextRange( input );
+        var range = SourceSelectionState.TextRange( input );
         await TransformContentAsync( input,
             ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
             FormattingText.CharacterInserted,

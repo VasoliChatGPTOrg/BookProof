@@ -101,7 +101,7 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( command ) )
             return;
-        var input = CaptureContentSelection();
+        var input = Selections.Capture();
         var target = new CharacterTarget( input.Source.Buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
         SourceStructureResult result;
         try

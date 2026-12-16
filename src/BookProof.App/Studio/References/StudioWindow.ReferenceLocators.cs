@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
         ReferenceSelection? selection = null;
         if ( ActiveBuffer is { Side: BookSide.Revision } buffer && ContentSelectionUnavailable() is null )
         {
-            var input = PeekContentSelection();
+            var input = Selections.Peek();
             selection = new( buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active );
         }
 

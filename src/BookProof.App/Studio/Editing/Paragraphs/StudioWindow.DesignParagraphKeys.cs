@@ -21,15 +21,15 @@ public sealed partial class StudioWindow
                 return;
 
             args.Handled = true;
-            if ( editor.IsReadOnly || !document.IsCurrent || document.Buffer.Error is not null || ContentEditingUnavailable() is not null || ContentUsesCode )
+            if ( editor.IsReadOnly || !document.IsCurrent || document.Buffer.Error is not null || ContentEditingUnavailable() is not null || Selections.UsesCode )
                 return;
 
             var soft = args.KeyModifiers == KeyModifiers.Shift;
-            var input = CaptureContentSelection();
+            var input = Selections.Capture();
             var range = input.Range;
             if ( range.Anchor == range.Active && input.Design?.Active.SourceOffset is null )
             {
-                range = ContentTextRange( input );
+                range = SourceSelectionState.TextRange( input );
             }
             SourceStructureResult? result;
             try

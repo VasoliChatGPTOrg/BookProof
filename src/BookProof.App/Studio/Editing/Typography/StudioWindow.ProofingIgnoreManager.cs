@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
 
     private async Task RevealIgnoredProofingSourceAsync( Book book, IgnoreEntry entry, Func<bool> current, CancellationToken ct )
     {
-        var sources = CaptureRevisionTextSources( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
+        var sources = Selections.ReadRevision( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
         var defaultLanguage = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var found = await Task.Run( Find, ct );
         if ( !current() )

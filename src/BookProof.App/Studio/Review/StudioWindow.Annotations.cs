@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveAnnotations is not { } view )
             return;
-        var ( source, range, _, _ ) = PeekContentSelection();
+        var ( source, range, _, _ ) = Selections.Peek();
         var added = await view.AddAsync( kind, source.Buffer, source.Text, range.Anchor, range.Active, PromptForNoteAsync );
         if ( added is not null && view.Owns( added ) )
         {

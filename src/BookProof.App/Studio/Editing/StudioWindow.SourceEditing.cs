@@ -80,11 +80,11 @@ public sealed partial class StudioWindow
             await TransformScopedSourceAsync( "clean-html", SourceEditingText.PreviewCleanHTML, true );
             return;
         }
-        var snapshot = CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
+        var snapshot = Selections.CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );
         var preview = await Dialogs.CleanupAsync( this, snapshot.Text );
         if ( preview is null || _closed )
             return;
-        if ( !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;
@@ -109,7 +109,7 @@ public sealed partial class StudioWindow
         var command = edit.Id;
         if ( CommandRefused( command ) )
             return;
-        var context = CaptureSourceContext();
+        var context = Selections.CaptureCode();
         var buffer = context.Buffer;
         var editor = context.Editor;
         string? tag = null;
@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
             if ( tag is null || _closed )
                 return;
         }
-        if ( !CurrentSourceContext( context ) || CommandUnavailable( command ) is not null )
+        if ( !Selections.IsCurrentCode( context ) || CommandUnavailable( command ) is not null )
         {
             GlobalStatus.Text = UiText.SourceOrSelectionChangedRetryTheStructuralCommandFrom;
             return;
@@ -218,7 +218,7 @@ public sealed partial class StudioWindow
         if ( !whileTyping && CommandRefused( SourceCompletionCommands.Complete ) )
             return;
         ActiveSourceCompletion?.Close();
-        var context = CaptureSourceContext();
+        var context = Selections.CaptureCode();
         var buffer = context.Buffer;
         var path = buffer.Path;
         var editor = context.Editor;
@@ -233,7 +233,7 @@ public sealed partial class StudioWindow
         }
 
         var result = await Task.Run( () => SourceCompletion.Suggest( catalog, source, path, caret, work.Token ), work.Token );
-        if ( !work.IsCurrent || !CurrentSourceOwner( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( SourceCompletionCommands.Complete ) is not null )
+        if ( !work.IsCurrent || !Selections.OwnsEditor( context ) || !context.DraftUnchanged || profile != ValidationProfileKey() || editor.CaretOffset != caret || CommandUnavailable( SourceCompletionCommands.Complete ) is not null )
             return;
         if ( result is null || result.Entries.Count == 0 )
         {
@@ -271,7 +271,7 @@ public sealed partial class StudioWindow
 
         void Insert( ISegment segment, SourceCompletionEntry entry )
         {
-            if ( !CurrentSourceOwner( context ) || profile != ValidationProfileKey() || CommandUnavailable( SourceCompletionCommands.Complete ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
+            if ( !Selections.OwnsEditor( context ) || profile != ValidationProfileKey() || CommandUnavailable( SourceCompletionCommands.Complete ) is not null || segment.Offset < 0 || segment.EndOffset > buffer.Draft.Length || buffer.Draft[ .. segment.Offset ] != before || buffer.Draft[ segment.EndOffset .. ] != after )
             {
                 GlobalStatus.Text = UiText.SourceContextChangedRequestCompletionAgain;
                 return;
@@ -343,8 +343,8 @@ public sealed partial class StudioWindow
         return button;
     }
 
-    private bool CurrentLanguageContext( LanguageContext context, bool document ) => OwnsSource( context ) && context.DraftUnchanged && State.Editor == context.Editor && ValidationProfileKey() == context.Profile &&
-        ( document || ( context.Code is not null ? ContentUsesCode && Views.IsCurrent( context.Buffer, context.Code ) && SameSelection( context.Code, context.Caret, context.Start, context.Length ) : !ContentUsesCode && StyleSelection == context.Paragraph ) );
+    private bool CurrentLanguageContext( LanguageContext context, bool document ) => Selections.OwnsSource( context ) && context.DraftUnchanged && State.Editor == context.Editor && ValidationProfileKey() == context.Profile &&
+        ( document || ( context.Code is not null ? Selections.UsesCode && Views.IsCurrent( context.Buffer, context.Code ) && SourceSelectionState.SameSelection( context.Code, context.Caret, context.Start, context.Length ) : !Selections.UsesCode && StyleSelection == context.Paragraph ) );
 
     private Task EditLanguageAsync( bool document ) => _sourceEdits.RunAsync( work => EditLanguageAsync( document, work ) );
 
@@ -399,7 +399,7 @@ public sealed partial class StudioWindow
     private LanguageContext CaptureLanguageContext()
     {
         var buffer = Session.Open( BookSide.Revision, State.ActivePath! );
-        var code = ContentUsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
+        var code = Selections.UsesCode ? Views[ BookSide.Revision ].Editors.GetValueOrDefault( buffer.Path ) : null;
         var selection = code is null ? default : SourceSelection.Capture( code );
         return new LanguageContext( Session,
             Session.Project.After!,
@@ -459,7 +459,7 @@ public sealed partial class StudioWindow
     private void RegisterSourceCommands()
     {
         SourceLanguageCommands languages = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
-            () => ContentUsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
+            () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
         languages.Register( _commandRouter, OpenLanguageMenu, document => LanguageTask = EditLanguageAsync( document ), DetectLanguageAsync );
         SourceTransformCommands transforms = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );

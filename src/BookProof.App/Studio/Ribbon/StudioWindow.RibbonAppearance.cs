@@ -204,7 +204,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( [ "custom-text-color", "custom-highlight" ],
             async id =>
         {
-            var target = CaptureContentSelection();
+            var target = Selections.Capture();
             if ( await Dialogs.ColorAsync( this ) is { } color && CurrentContentSelection( target ) )
             {
                 await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color );

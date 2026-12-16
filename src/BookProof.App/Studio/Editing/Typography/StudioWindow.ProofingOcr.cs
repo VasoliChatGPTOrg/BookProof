@@ -16,7 +16,7 @@ public sealed partial class StudioWindow
         var dialog = new OcrFindingsDialog( request.Label, findings );
         if ( await DialogViewWindow.ShowAsync<DocumentLocation?>( this, dialog ) is not { } target || !Current() )
             return;
-        if ( ContentUsesCode )
+        if ( Selections.UsesCode )
         {
             State.ViewFor( target.Side, target.Path ).Editor = EditorView.Code;
         }

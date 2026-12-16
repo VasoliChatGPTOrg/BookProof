@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var snapshot = CaptureSource( buffer );
+        var snapshot = Selections.CaptureSource( buffer );
         State.ViewFor( source.Side, source.Path ).Editor = EditorView.Code;
         await OpenExplorerLocationAsync( new DocumentLocation( source.Side, source.Path )
         {
@@ -41,6 +41,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = location + ( source.Offset.HasValue ? UiText.CheckedSourceSelectedSuffix : UiText.ResourceOpenedWithoutRangeSuffix );
         return;
 
-        bool OwnsTarget() => OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.Editor == EditorView.Code && current();
+        bool OwnsTarget() => Selections.OwnsSource( snapshot ) && snapshot.DraftUnchanged && State.Editor == EditorView.Code && current();
     }
 }

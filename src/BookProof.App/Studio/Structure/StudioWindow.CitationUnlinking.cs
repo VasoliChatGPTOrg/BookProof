@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         var session = Session;
         var library = session.Project.Citations;
         var revision = session.Project.After!;
-        var input = ContentEditingUnavailable() is null ? PeekContentSelection() : null;
+        var input = ContentEditingUnavailable() is null ? Selections.Peek() : null;
         var scopes = await Task.Run( () => ( input is null ? [ CitationUnlinkScope.Book ] : Enum.GetValues<CitationUnlinkScope>() )
                 .ToDictionary( scope => scope,
                     scope => CitationUnlinking.Select( library,

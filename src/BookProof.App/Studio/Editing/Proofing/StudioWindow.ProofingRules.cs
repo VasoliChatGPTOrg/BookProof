@@ -5,7 +5,7 @@ public sealed partial class StudioWindow
     private Task EditProofingRulesAsync() => RunProofingProjectDialogAsync( "proof-rules",
         async ( _, book, isCurrent, token ) =>
     {
-        var sources = CaptureRevisionTextSources( book );
+        var sources = Selections.ReadRevision( book );
         var metadata = book.Metadata.Where( item => item.Name == "language" ).Select( item => item.Value ).ToArray();
         var languages = await Task.Run( () => sources
             .SelectMany( source => ContentLanguages.Read( source.Path, source.Text, token ) )

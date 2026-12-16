@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var range = ContentTextRange( input );
+        var range = SourceSelectionState.TextRange( input );
         var library = Session.Project.Citations;
         var ( revision, path, source ) = ( input.Source.Book, input.Source.Buffer.Path, input.Source.Text );
         var target = await Task.Run( () => CitationInsertion.Describe( library, revision, path, source, range.Anchor, range.Active, work.Token ), work.Token );

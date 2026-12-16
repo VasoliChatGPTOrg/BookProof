@@ -5,7 +5,7 @@ public sealed partial class StudioWindow
     private Task EditProofingLanguagesAsync() => RunProofingProjectDialogAsync( "manage-languages",
         async ( _, book, isCurrent, token ) =>
     {
-        var sources = CaptureRevisionTextSources( book );
+        var sources = Selections.ReadRevision( book );
         var project = State.ProjectDictionary.ToArray();
         var personal = await _runtime.PersonalDictionary.RefreshAsync( token );
         if ( !isCurrent() )

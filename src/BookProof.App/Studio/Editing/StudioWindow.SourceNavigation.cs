@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
 
     private async Task NavigateSourceAsync( SourceAction action )
     {
-        var context = CaptureSourceContext();
+        var context = Selections.CaptureCode();
         using var operation = _sourceWork.Begin();
         try
         {
@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         var choice = await Dialogs.SourceLineAsync( this, context.Buffer.Path, lengths, current );
         if ( choice is null || token.IsCancellationRequested )
             return;
-        if ( !CurrentSourceContext( context ) )
+        if ( !Selections.IsCurrentCode( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedRetryGoToLineFrom;
             return;
@@ -79,7 +79,7 @@ public sealed partial class StudioWindow
             },
             token );
         token.ThrowIfCancellationRequested();
-        if ( !CurrentSourceContext( context ) )
+        if ( !Selections.IsCurrentCode( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedPairedSourceNavigationWasNot;
             return;
@@ -95,7 +95,7 @@ public sealed partial class StudioWindow
         var reference = await Task.Run( () => SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
         token.ThrowIfCancellationRequested();
         var destination = SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
-        if ( !CurrentSourceContext( context ) )
+        if ( !Selections.IsCurrentCode( context ) )
         {
             GlobalStatus.Text = UiText.SourceOrCaretChangedReferenceNavigationWasNotApplied;
             return;
@@ -107,7 +107,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.ReadOnlyResourceMetadata, context.Buffer.Side, destination.Path );
             return;
         }
-        var target = CaptureSource( Session.Open( context.Buffer.Side, destination.Path ) );
+        var target = Selections.CaptureSource( Session.Open( context.Buffer.Side, destination.Path ) );
         SourceSpan range = new( 0, 0 );
         if ( destination.Fragment is { } id )
         {
@@ -119,7 +119,7 @@ public sealed partial class StudioWindow
             range = await Task.Run( () => SourceNavigation.FindId( target.Text, id, !context.Book.IsEpub && targetResource.IsContent, token ), token );
         }
         token.ThrowIfCancellationRequested();
-        if ( !CurrentSourceContext( context ) || !target.DraftUnchanged )
+        if ( !Selections.IsCurrentCode( context ) || !target.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceOrTargetChangedReferenceNavigationWasNotApplied;
             return;
@@ -129,7 +129,7 @@ public sealed partial class StudioWindow
         {
             SourceOffset = range.Offset
         } );
-        if ( token.IsCancellationRequested || !OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
+        if ( token.IsCancellationRequested || !Selections.OwnsSource( target ) || !target.DraftUnchanged || !Views[ context.Buffer.Side ].Editors.TryGetValue( destination.Path, out var targetEditor ) )
             return;
         SelectSourceRange( targetEditor, target.Buffer, range );
         GlobalStatus.Text = UiText.Format( UiText.LocalReferenceOpened, context.Buffer.Side, destination.Path, destination.Fragment is null ? "" : " #" + destination.Fragment );

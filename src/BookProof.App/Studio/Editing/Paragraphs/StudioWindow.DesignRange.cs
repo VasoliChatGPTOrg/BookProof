@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private sealed class DesignRangeHost( StudioWindow window ) : IDesignRangeHost
     {
         public EditingSession Session => window.Session;
-        public bool UsesCode => window.ContentUsesCode;
+        public bool UsesCode => window.Selections.UsesCode;
 
         public void Report( string message ) => window.GlobalStatus.Text = message;
 
@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = reason;
             return;
         }
-        var input = CaptureContentSelection();
+        var input = Selections.Capture();
         try
         {
             if ( await TransformContentAsync( input, transform, DocumentSurfacesText.DesignRangeEdited ) )

@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     private bool HasInlineSelection()
     {
         var buffer = ActiveBuffer!;
-        if ( ContentUsesCode )
+        if ( Selections.UsesCode )
             return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0;
         var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
         return selection is not null && selection.Anchor != selection.Active;
@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
         ( InlineFormat Common, InlineFormat Present ) state = default;
         if ( InlineFormattingUnavailable() is null )
         {
-            var input = PeekContentSelection();
+            var input = Selections.Peek();
             try
             {
                 state = SourceInlineFormatting.Inspect( input.Source.Text, input.Range.Anchor, input.Range.Active );

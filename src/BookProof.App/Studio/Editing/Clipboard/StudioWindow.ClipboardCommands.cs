@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveBuffer is not { } buffer )
             return null;
-        if ( ContentUsesCode )
+        if ( Selections.UsesCode )
             return Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && editor.SelectionLength > 0 ? editor : null;
         if ( State.ViewFor( buffer.Side, buffer.Path ).Selection?.Active.BlockIndex is not { } index
             || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var block ) || block is not EditableDesignParagraph paragraph )

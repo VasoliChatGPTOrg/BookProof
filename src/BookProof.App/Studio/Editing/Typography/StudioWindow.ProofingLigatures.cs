@@ -41,8 +41,8 @@ public sealed partial class StudioWindow
         var book = session.Project.After!;
         var scope = CurrentProofingScopeKind;
         var path = State.ActivePath;
-        var selection = scope == ProofingScopeKind.Selection ? CaptureContentSelection() : null;
-        var sources = CaptureRevisionTextSources( book, scope == ProofingScopeKind.Book ? null : path )
+        var selection = scope == ProofingScopeKind.Selection ? Selections.Capture() : null;
+        var sources = Selections.ReadRevision( book, scope == ProofingScopeKind.Book ? null : path )
             .Select( source => new ScopedProofingSource( source.Path,
                 source.Text,
                 selection?.Range.Anchor ?? 0,

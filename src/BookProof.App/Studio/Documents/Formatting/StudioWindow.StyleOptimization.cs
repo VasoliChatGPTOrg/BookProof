@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
     {
         var context = StyleTargets.Capture();
         var path = State.ActiveSide == BookSide.Revision && context.Book.FindDocument( State.ActivePath ) is not null ? State.ActivePath : null;
-        var content = path is not null && ContentEditingUnavailable() is null ? CaptureContentSelection() : null;
+        var content = path is not null && ContentEditingUnavailable() is null ? Selections.Capture() : null;
         var selected = content is not null && content.Range.Anchor != content.Range.Active;
         StyleOptimizer?.Reset();
         using ( _optimizingStyles.Enter() )
@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
             var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );
             if ( settings is null || !work.IsCurrent || !StyleTargets.IsCurrent( context ) )
                 return;
-            if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !CurrentContentSourceSelection( content ) ) )
+            if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !Selections.IsCurrent( content ) ) )
             {
                 GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
                 return;
@@ -110,7 +110,7 @@ public sealed partial class StudioWindow
             var choice = await Dialogs.StyleOptimizationPreviewAsync( this, preview );
             if ( choice is null || !work.IsCurrent )
                 return;
-            if ( !StyleTargets.IsCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !CurrentContentSourceSelection( content ) ) )
+            if ( !StyleTargets.IsCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !Selections.IsCurrent( content ) ) )
             {
                 GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
                 return;

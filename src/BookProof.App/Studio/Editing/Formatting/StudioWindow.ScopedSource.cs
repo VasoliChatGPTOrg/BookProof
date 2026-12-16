@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.FixTheInvalidSourceDraftBeforeTransformingIt;
             return;
         }
-        var files = CaptureRevisionTextSources( input.Source.Book, scope == WholeBookSourceScope ? null : input.Source.Buffer.Path );
+        var files = Selections.ReadRevision( input.Source.Book, scope == WholeBookSourceScope ? null : input.Source.Buffer.Path );
         var format = clean ? null : State.ViewFor( input.Source.Buffer.Side, input.Source.Buffer.Path ).SourceFormat;
         var options = clean ? await DialogViewWindow.ShowAsync<SourceCleanupOptions?>( this, new ScopedSourceCleanupOptionsDialog() ) : null;
         if ( clean && options is null || !Current() )

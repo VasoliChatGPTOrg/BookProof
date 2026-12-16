@@ -150,9 +150,9 @@ public sealed partial class StudioWindow
             var buffer = session.FindBuffer( location.Side, location.Path );
             if ( buffer?.Modified == true )
             {
-                var snapshot = CaptureSource( buffer );
+                var snapshot = Selections.CaptureSource( buffer );
                 var choice = await Choices.CloseDocumentAsync( this, location );
-                if ( !SourceLive( snapshot ) || !snapshot.DraftUnchanged )
+                if ( !Selections.IsLive( snapshot ) || !snapshot.DraftUnchanged )
                 {
                     GlobalStatus.Text = UiText.TheDocumentChangedWhileTheClosePromptWasOpen;
                     return;

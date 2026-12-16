@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
         async ( context, work ) =>
     {
         var acrossBlocks = DesignRangeController.AcrossBlocks( context.Selection.Design );
-        var resumeEditing = acrossBlocks || !ContentUsesCode && _activeText?.IsKeyboardFocusWithin == true;
+        var resumeEditing = acrossBlocks || !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true;
         var content = await ClipboardService.ReadAsync( this, work.Token );
         if ( !Current() )
             return;
@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         var applied = await TransformContentAsync( context.Selection,
             ( source, _, _, ct ) =>
             {
-                var range = ContentTextRange( context.Selection );
+                var range = SourceSelectionState.TextRange( context.Selection );
                 if ( !acrossBlocks )
                     return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode.Value, context.Profile, ct );
                 var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
@@ -87,7 +87,7 @@ public sealed partial class StudioWindow
         {
             var paste = args.Key == Key.V && ShortcutConvention.Current.IsCommand( args.KeyModifiers ) && !args.KeyModifiers.HasFlag( KeyModifiers.Alt ) ||
                 args is { Key: Key.Insert, KeyModifiers: KeyModifiers.Shift };
-            if ( !paste || ContentUsesCode || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
+            if ( !paste || Selections.UsesCode || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;
             await ExecuteAsync( "paste" );

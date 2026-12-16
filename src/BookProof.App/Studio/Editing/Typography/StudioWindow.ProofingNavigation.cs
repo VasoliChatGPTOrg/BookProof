@@ -219,7 +219,7 @@ public sealed partial class StudioWindow
         if ( !CurrentTarget() )
             return;
         var end = finding.Range.Offset + finding.Range.Length;
-        if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !ContentUsesCode &&
+        if ( finding.Category is ProofingDiagnosticKind.Grammar or ProofingDiagnosticKind.Spelling && !Selections.UsesCode &&
             Session.FindBuffer( BookSide.Revision, finding.Path ) is { } buffer &&
             SourceLocation( buffer, finding.Range.Offset ).BlockIndex is { } block && SourceLocation( buffer, end ).BlockIndex == block )
         {
@@ -228,7 +228,7 @@ public sealed partial class StudioWindow
         }
         else
         {
-            if ( !ContentUsesCode )
+            if ( !Selections.UsesCode )
             {
                 await SetActiveEditorAsync( EditorView.Code );
             }

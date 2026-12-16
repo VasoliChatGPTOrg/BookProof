@@ -5,14 +5,10 @@ namespace Vipl.BookProof.SourceEditing;
 
 public readonly record struct SourceSelection( int Anchor, int Active )
 {
-    public static SourceSelection Capture( TextEditor editor )
-    {
-        var active = editor.CaretOffset;
-        var start = editor.SelectionStart;
-        var anchor = editor.SelectionLength == 0 ? active
-            : active <= start ? start + editor.SelectionLength : start;
-        return new( anchor, active );
-    }
+    public static SourceSelection Capture( TextEditor editor ) => FromOffsets( editor.CaretOffset, editor.SelectionStart, editor.SelectionLength );
+
+    public static SourceSelection FromOffsets( int caret, int start, int length ) =>
+        new( length == 0 ? caret : caret <= start ? start + length : start, caret );
 
     public void Restore( TextEditor editor, bool focus = false )
     {

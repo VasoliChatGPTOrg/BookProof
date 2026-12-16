@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
 
     private void ShowInspectorTableActions() => _inspectorTableActions?.IsVisible = ContextUnavailable( StudioRibbonTab.Table ) is null;
 
-    private Task EditTableCommandAsync( TableTransform transform ) => TransformContentAsync( CaptureContentSelection(),
+    private Task EditTableCommandAsync( TableTransform transform ) => TransformContentAsync( Selections.Capture(),
         transform.Apply, UiText.TableUpdatedDraft, transform.IsCurrent );
 
     private Task EditTableDialogAsync( TableCommand command ) => RunContentDialogAsync( command.Id,

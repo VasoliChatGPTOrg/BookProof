@@ -11,10 +11,10 @@ public sealed partial class StudioWindow
         if ( CommandRefused( "source-format-options" ) )
             return;
         var buffer = ActiveBuffer ?? Session.Open( BookSide.Revision, State.ActivePath! );
-        var snapshot = CaptureSource( buffer );
+        var snapshot = Selections.CaptureSource( buffer );
         var view = State.ViewFor( buffer.Side, buffer.Path );
         var current = view.SourceFormat ?? new SourceLineFormat( Indentation: view.SourceIndentationSize, Tabs: !view.SourceTabsToSpaces );
-        if ( await DialogViewWindow.ShowAsync<SourceLineFormat?>( this, new SourceFormatOptionsDialog( current ) ) is not { } options || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( await DialogViewWindow.ShowAsync<SourceLineFormat?>( this, new SourceFormatOptionsDialog( current ) ) is not { } options || !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
             return;
         view.SourceFormat = options;
         await FormatSourceAsync();
@@ -22,11 +22,11 @@ public sealed partial class StudioWindow
 
     private Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css ) => _sourceEdits.RunAsync( async work =>
     {
-        var snapshot = CaptureSource( buffer );
+        var snapshot = Selections.CaptureSource( buffer );
         var source = snapshot.Text;
         var formatted = await Task.Run( () => css ? SourceFormatting.FormatLongCss( source, options, work.Token )
             : SourceFormatting.FormatLongXhtml( source, 0, source.Length, options, work.Token ), work.Token );
-        if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( !work.IsCurrent || !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
             return;
         var review = FormatLinePreview( source, formatted );
         var change = new SourceFileTransformation( buffer.Path, source, formatted.Text, [ review ] );
@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         ScopedSourcePreviewDialog dialog = new( UiText.FormatSource, buffer.Path, formatted.Edits.Count == 0 ? [] : [ change ], report );
         if ( !await DialogViewWindow.ShowAsync<bool>( this, dialog ) )
             return;
-        if ( !work.IsCurrent || !OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
+        if ( !work.IsCurrent || !Selections.OwnsSource( snapshot ) || !snapshot.DraftUnchanged )
         {
             GlobalStatus.Text = UiText.SourceContextChangedWhileTheCleanupPreviewWasOpen;
             return;

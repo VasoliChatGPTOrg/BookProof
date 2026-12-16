@@ -238,7 +238,7 @@ public sealed partial class StudioWindow
 
     private void UpdateRibbonContext( IElement? selected )
     {
-        _availableContexts.Update( selected, !PdfFocused && ActiveBuffer is not null && ContentUsesCode );
+        _availableContexts.Update( selected, !PdfFocused && ActiveBuffer is not null && Selections.UsesCode );
         for ( var index = 0; index < _contextTabs.Length; index ++ )
         {
             var tab = _contextTabs[ index ];

@@ -83,9 +83,9 @@ public sealed partial class StudioWindow
     private ( SourceBuffer Buffer, int Offset )? ReadingPlace()
     {
         // A source editor that is still being built has no caret to measure from.
-        if ( !HasReadingPosition() || ContentUsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
+        if ( !HasReadingPosition() || Selections.UsesCode && !Views[ ActiveBuffer!.Side ].Editors.ContainsKey( ActiveBuffer.Path ) )
             return null;
-        var input = PeekContentSelection();
+        var input = Selections.Peek();
         return ( input.Source.Buffer, input.Range.Active );
     }
 
@@ -94,13 +94,13 @@ public sealed partial class StudioWindow
         if ( ActiveBuffer is not { } buffer )
             return false;
         var view = State.ViewFor( buffer.Side, buffer.Path );
-        return ContentUsesCode || view.Selection is not null || view.Position is not null;
+        return Selections.UsesCode || view.Selection is not null || view.Position is not null;
     }
 
     /// <summary>Bookmarks the selection, or the caret, of the active resource without changing its source or selection.</summary>
     private void AddBookmark()
     {
-        var input = PeekContentSelection();
+        var input = Selections.Peek();
         if ( ActiveBookmarks?.Add( input.Source.Buffer, input.Source.Text, input.Range.Anchor, input.Range.Active ) is not { } bookmark )
             return;
         RefreshBookmarks( bookmark.Id );

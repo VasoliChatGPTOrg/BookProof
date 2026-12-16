@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
         public DesignDocument Model => window.SourceLocationModel( source.Buffer );
 
         public bool IsCurrent =>
-            window.OwnsSource( source ) && source.DraftUnchanged && window.Session.ChangeVersion == _version && window.StyleSelection == selection &&
+            window.Selections.OwnsSource( source ) && source.DraftUnchanged && window.Session.ChangeVersion == _version && window.StyleSelection == selection &&
             window.State.ViewFor( selection.Side, selection.Path ).Selection == Range &&
             source.Book.GetDocumentSource( source.Buffer.Path ) == _committed;
     }
@@ -23,6 +23,6 @@ public sealed partial class StudioWindow
     private ParagraphDialogContext CaptureParagraphDialog()
     {
         var selection = StyleSelection!;
-        return new( this, selection, CaptureSource( Session.Open( selection.Side, selection.Path ) ) );
+        return new( this, selection, Selections.CaptureSource( Session.Open( selection.Side, selection.Path ) ) );
     }
 }
