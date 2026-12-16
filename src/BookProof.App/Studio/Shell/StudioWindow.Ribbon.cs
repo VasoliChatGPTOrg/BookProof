@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     /// <summary>Command search, settings, ribbon collapse, Save and Export stay reachable at the end of the tab row.</summary>
     private StackPanel RibbonActions()
     {
-        var search = OutlineCommand( "search-everywhere", UiText.SearchEverywhere, "search" );
+        var search = OutlineCommand( "search-everywhere", NavigationText.SearchEverywhere, "search" );
         search.Classes.Add( StudioClasses.CommandSearch );
         search.HorizontalContentAlignment = HorizontalAlignment.Left;
         ToolTip.SetTip( search, UiText.Format( UiText.SearchEverywhereWithShortcuts, ShortcutConvention.Current.CommandSearchShortcuts ) );

@@ -314,4 +314,40 @@
   <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
     <value>Izvor se promenio od ove pretrage. Ponovo pokrenite Pronađi.</value>
   </data>
+  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
+    <value>Enter pokreće izabranu komandu · Esc zatvara</value>
+  </data>
+  <data name="MatchingCommands" xml:space="preserve">
+    <value>Odgovarajuće komande</value>
+  </data>
+  <data name="NoMatchingCommands" xml:space="preserve">
+    <value>Nema odgovarajućih komandi</value>
+  </data>
+  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
+    <value>Pretraga po komandi, panelu ili stilu…</value>
+  </data>
+  <data name="SearchCategories" xml:space="preserve">
+    <value>Kategorije pretrage</value>
+  </data>
+  <data name="SearchCommands2" xml:space="preserve">
+    <value>Pretraži komande</value>
+  </data>
+  <data name="SearchEverywhere" xml:space="preserve">
+    <value>Pretraži sve</value>
+  </data>
+  <data name="SearchEverywhereHint" xml:space="preserve">
+    <value>Enter otvara izabrani rezultat · traka kategorija sužava rezultate · Esc zatvara</value>
+  </data>
+  <data name="SearchEverywhereNoResults" xml:space="preserve">
+    <value>Nema odgovarajućih rezultata</value>
+  </data>
+  <data name="SearchEverywherePrompt" xml:space="preserve">
+    <value>Pretražite tekst, komande, naslove, datoteke i izmene…</value>
+  </data>
+  <data name="SearchEverywhereResults" xml:space="preserve">
+    <value>Rezultati pretrage</value>
+  </data>
+  <data name="SearchEverywhereSearching" xml:space="preserve">
+    <value>Pretraga je u toku…</value>
+  </data>
 </root>

@@ -122,7 +122,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( error is not OperationCanceledException )
         {
-            GlobalStatus.Text = OperationFailure( error, UiText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed;
+            GlobalStatus.Text = OperationFailure( error, NavigationText.SearchEverywhere, UiText.SearchFailed ) ?? UiText.SearchFailed;
         }
 
         return places;
@@ -157,7 +157,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.SearchEverywhere );
+            ShowOperationFailure( error, NavigationText.SearchEverywhere );
         }
     }
 

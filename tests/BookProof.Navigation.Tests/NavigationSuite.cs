@@ -1,3 +1,4 @@
+using Avalonia.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -20,6 +21,26 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #684: the palette shortcut requires two isolated taps inside one interval and consumes both.
+        await Test( "Double Shift ignores interrupted or expired taps and does not count either tap twice",
+            () =>
+        {
+            var gesture = new DoubleShiftGesture( TimeSpan.FromMilliseconds( 300 ) );
+            Check( !Tap( 0 ) && !Tap( 301 ) && Tap( 601 ) );
+            Check( !Tap( 602 ) );
+            gesture.KeyDown( Key.LeftShift );
+            gesture.KeyDown( Key.A );
+            Check( !gesture.KeyUp( Key.LeftShift, TimeSpan.FromMilliseconds( 603 ) ) );
+            Check( !Tap( 604 ) && Tap( 605 ) );
+            return Task.CompletedTask;
+
+            bool Tap( int milliseconds )
+            {
+                gesture.KeyDown( Key.RightShift );
+                return gesture.KeyUp( Key.RightShift, TimeSpan.FromMilliseconds( milliseconds ) );
+            }
+        } );
+
         await ReadingContents();
         await NotesOfABook();
 

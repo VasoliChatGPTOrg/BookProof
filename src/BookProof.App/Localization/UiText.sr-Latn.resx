@@ -348,9 +348,6 @@
   <data name="EnglishLanguageName" xml:space="preserve">
     <value>English</value>
   </data>
-  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
-    <value>Enter pokreće izabranu komandu · Esc zatvara</value>
-  </data>
   <data name="EntireEPUBView" xml:space="preserve">
     <value>Prikaz celog EPUB-a</value>
   </data>
@@ -546,9 +543,6 @@
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Ručna sinhronizacija: zadrži nezavisne pozicije</value>
   </data>
-  <data name="MatchingCommands" xml:space="preserve">
-    <value>Odgovarajuće komande</value>
-  </data>
   <data name="MatchingTagsRequiresXMLOrXHTMLSource" xml:space="preserve">
     <value>Uparivanje oznaka zahteva XML ili XHTML izvor.</value>
   </data>
@@ -617,9 +611,6 @@
   </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>{0} nije učitan</value>
-  </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>Nema odgovarajućih komandi</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Nema PDF-a</value>
@@ -989,12 +980,6 @@
   </data>
   <data name="Saving" xml:space="preserve">
     <value>Čuvanje…</value>
-  </data>
-  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
-    <value>Pretraga po komandi, panelu ili stilu…</value>
-  </data>
-  <data name="SearchCommands2" xml:space="preserve">
-    <value>Pretraži komande</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Pretraga nije uspela: {0}</value>
@@ -1854,29 +1839,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="SelectionCopied" xml:space="preserve">
     <value>Izabrani tekst je kopiran u ostavu.</value>
   </data>
-  <data name="SearchEverywhere" xml:space="preserve">
-    <value>Pretraži sve</value>
-  </data>
-  <data name="SearchEverywherePrompt" xml:space="preserve">
-    <value>Pretražite tekst, komande, naslove, datoteke i izmene…</value>
-  </data>
-  <data name="SearchEverywhereResults" xml:space="preserve">
-    <value>Rezultati pretrage</value>
-  </data>
-  <data name="SearchEverywhereSearching" xml:space="preserve">
-    <value>Pretraga je u toku…</value>
-  </data>
-  <data name="SearchEverywhereNoResults" xml:space="preserve">
-    <value>Nema odgovarajućih rezultata</value>
-  </data>
-  <data name="SearchEverywhereHint" xml:space="preserve">
-    <value>Enter otvara izabrani rezultat · traka kategorija sužava rezultate · Esc zatvara</value>
-  </data>
   <data name="SearchEverywhereWithShortcuts" xml:space="preserve">
     <value>Pretraži sve (dvostruki Shift); samo komande: {0}</value>
-  </data>
-  <data name="SearchCategories" xml:space="preserve">
-    <value>Kategorije pretrage</value>
   </data>
   <data name="SearchStructureDetail" xml:space="preserve">
     <value>{0} · {1} · red {2}</value>

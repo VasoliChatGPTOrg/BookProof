@@ -348,9 +348,6 @@
   <data name="EnglishLanguageName" xml:space="preserve">
     <value>English</value>
   </data>
-  <data name="EnterRunsTheSelectedCommandEscCloses" xml:space="preserve">
-    <value>Enter runs the selected command · Esc closes</value>
-  </data>
   <data name="EntireEPUBView" xml:space="preserve">
     <value>Entire EPUB view</value>
   </data>
@@ -546,9 +543,6 @@
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Manual synchronization: keep independent positions</value>
   </data>
-  <data name="MatchingCommands" xml:space="preserve">
-    <value>Matching commands</value>
-  </data>
   <data name="MatchingTagsRequiresXMLOrXHTMLSource" xml:space="preserve">
     <value>Matching tags requires XML or XHTML source.</value>
   </data>
@@ -617,9 +611,6 @@
   </data>
   <data name="NoLoaded" xml:space="preserve">
     <value>No {0} loaded</value>
-  </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>No matching commands</value>
   </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
@@ -989,12 +980,6 @@
   </data>
   <data name="Saving" xml:space="preserve">
     <value>Saving…</value>
-  </data>
-  <data name="SearchByCommandPanelOrStyle" xml:space="preserve">
-    <value>Search by command, panel or style…</value>
-  </data>
-  <data name="SearchCommands2" xml:space="preserve">
-    <value>Search commands</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
@@ -1854,29 +1839,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SelectionCopied" xml:space="preserve">
     <value>Copied the selected text to the clipboard.</value>
   </data>
-  <data name="SearchEverywhere" xml:space="preserve">
-    <value>Search Everywhere</value>
-  </data>
-  <data name="SearchEverywherePrompt" xml:space="preserve">
-    <value>Search text, commands, headings, files and changes…</value>
-  </data>
-  <data name="SearchEverywhereResults" xml:space="preserve">
-    <value>Search results</value>
-  </data>
-  <data name="SearchEverywhereSearching" xml:space="preserve">
-    <value>Searching…</value>
-  </data>
-  <data name="SearchEverywhereNoResults" xml:space="preserve">
-    <value>No matching results</value>
-  </data>
-  <data name="SearchEverywhereHint" xml:space="preserve">
-    <value>Enter opens the selected result · the category strip narrows the results · Esc closes</value>
-  </data>
   <data name="SearchEverywhereWithShortcuts" xml:space="preserve">
     <value>Search Everywhere (double Shift); commands only: {0}</value>
-  </data>
-  <data name="SearchCategories" xml:space="preserve">
-    <value>Search categories</value>
   </data>
   <data name="SearchStructureDetail" xml:space="preserve">
     <value>{0} · {1} · line {2}</value>
