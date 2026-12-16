@@ -1,14 +1,14 @@
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 
-namespace Vipl.BookProof.App.Shell;
+namespace Vipl.BookProof.UI.Themes;
 
 /// <summary>
 /// Gives Fluent controls that have no Studio style (sliders, tree and list selection, check marks, focus borders) the
 /// accent of the palette in use. Fluent keeps a palette for Light and for Dark only; a Studio palette that inherits one
 /// of them gets, the first time it is shown, a replacement for every Fluent brush drawn in that accent.
 /// </summary>
-internal static class FluentAccent
+public static class FluentAccent
 {
     private const string AccentKey = "Studio.Accent";
 
@@ -19,7 +19,7 @@ internal static class FluentAccent
     ];
 
     /// <summary>Applies the accents now and prepares each other palette when the application first requests it.</summary>
-    internal static void Follow( Application app )
+    public static void Follow( Application app )
     {
         if ( app.Styles.OfType<FluentTheme>().FirstOrDefault() is not { } fluent )
             return;

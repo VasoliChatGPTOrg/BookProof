@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
+using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.App.Infrastructure;
+namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
 /// Generated metadata for the preference files, with the default options they have always been written with. A store

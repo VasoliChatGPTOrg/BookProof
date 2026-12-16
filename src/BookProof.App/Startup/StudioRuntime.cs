@@ -152,10 +152,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IStudioDialogs, StudioDialogs>();
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton<IExternalLinks, ExternalLinks>();
-        services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
-        services.AddSingleton<IWorkspacePreferences>( provider => provider.GetRequiredService<StudioAppearance>() );
-        services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
-        services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );
+        FullStudioModules.Manifest.RegisterPreferences( services, Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
         return ModuleComposition.Build( services, FullStudioModules.Modules, configure );
     }

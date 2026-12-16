@@ -5,6 +5,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell;
 using Vipl.BookProof.TestFixtures;
 
@@ -23,8 +24,13 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
 
     private static async Task ReadAsync()
     {
-        await using var services = ModuleComposition.Build( new ServiceCollection(), ReadingStudioModules.Modules );
         var manifest = ReadingStudioModules.Manifest;
+        var registrations = new ServiceCollection();
+        manifest.RegisterPreferences( registrations, "profiles" );
+        await using var services = ModuleComposition.Build( registrations, ReadingStudioModules.Modules );
+        // #651 and #671. Resolving the real Shell preferences must never point Reading at the full edition's profile.
+        Check( services.GetRequiredService<StudioAppearance>().SettingsPath == manifest.SettingsPath( "profiles" ) );
+        Check( services.GetRequiredService<InterfaceLanguageSetting>().SettingsPath == Path.Combine( "profiles", "BookProof.Reading", "interface-language.json" ) );
         Check( manifest.StartWorkspace == WorkspaceKind.Reading && !string.IsNullOrEmpty( manifest.Version ) );
         Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
         // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.

@@ -1,6 +1,7 @@
 using System.Globalization;
+using Vipl.BookProof.Preferences;
 
-namespace Vipl.BookProof.App.Localization;
+namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
 /// The language of BookProof's own interface. A book's language always comes from its documents. Serbian is the Latin script,
@@ -16,30 +17,28 @@ public enum InterfaceLanguage
 /// language, validation of book content and saved book bytes do not depend on it. The main window is built after it applies;
 /// a changed choice hands the open workspace to a window built in the new language, so no window mixes two languages.
 /// </summary>
-internal sealed class InterfaceLanguageSetting( string settingsPath )
+public sealed class InterfaceLanguageSetting( string settingsPath )
 {
     /// <summary>The operating system's interface culture as it was before any choice applied, which System returns to.</summary>
     private CultureInfo SystemCulture { get; } = CultureInfo.CurrentUICulture;
 
-    internal const string EnglishTag = "en";
-    internal const string SerbianLatinTag = "sr-Latn-RS";
-    internal const string SerbianCyrillicTag = "sr-Cyrl-RS";
+    public const string EnglishTag = "en";
+    public const string SerbianLatinTag = "sr-Latn-RS";
+    public const string SerbianCyrillicTag = "sr-Cyrl-RS";
     private const string SerbianLanguageCode = "sr";
     private const string CyrillicScriptSubtag = "Cyrl";
     private const string LatinScriptSubtag = "Latn";
 
-    internal static string DefaultSettingsPath { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ), "BookProof", "interface-language.json" );
-
     private readonly PreferenceStore<InterfaceLanguage> _store = PreferenceStore.Choice( settingsPath, InterfaceLanguage.System, PreferenceJson.Default.InterfaceLanguage );
 
-    internal string SettingsPath => _store.FilePath;
+    public string SettingsPath => _store.FilePath;
 
     /// <summary>The saved language, or System when none is saved or it cannot be read.</summary>
-    internal InterfaceLanguage Saved => _store.Current;
+    public InterfaceLanguage Saved => _store.Current;
 
-    internal Task StartLoading() => _store.StartLoading();
+    public Task StartLoading() => _store.StartLoading();
 
-    internal void Choose( InterfaceLanguage language )
+    public void Choose( InterfaceLanguage language )
     {
         PreferenceFile.Validate( language );
         _store.Write( language );
@@ -49,7 +48,7 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
     /// The interface culture of a language. System keeps the operating system's interface language, shows Serbian in the script
     /// it is written in there (<see cref="SystemSerbianTag"/>) and falls back to English for languages without a catalog.
     /// </summary>
-    internal static CultureInfo Culture( InterfaceLanguage language, CultureInfo system )
+    public static CultureInfo Culture( InterfaceLanguage language, CultureInfo system )
     {
         PreferenceFile.Validate( language );
         return language switch
@@ -76,10 +75,10 @@ internal sealed class InterfaceLanguageSetting( string settingsPath )
     }
 
     /// <summary>The interface culture the saved language selects on this system.</summary>
-    internal CultureInfo SavedCulture => Culture( Saved, SystemCulture );
+    public CultureInfo SavedCulture => Culture( Saved, SystemCulture );
 
     /// <summary>Applies the saved language to the interface culture of this process.</summary>
-    internal void Apply()
+    public void Apply()
     {
         var culture = SavedCulture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;

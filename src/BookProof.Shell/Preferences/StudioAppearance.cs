@@ -1,7 +1,8 @@
 using Avalonia.Platform;
 using Avalonia.Styling;
+using Vipl.BookProof.Preferences;
 
-namespace Vipl.BookProof.App.Shell;
+namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
 /// Persists the chosen appearance at one settings path. The application's requested theme variant shows the
@@ -9,14 +10,12 @@ namespace Vipl.BookProof.App.Shell;
 /// tracks OS appearance changes, an OS high-contrast request selects a high-contrast variant of the preference,
 /// and paths never need recoloring.
 /// </summary>
-internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePreferences
+public sealed class StudioAppearance( string settingsPath ) : IWorkspacePreferences
 {
     // A high-contrast variant can stand for System or an explicit choice, so the shown preference is kept with it.
     private static AppearancePreference _shownWithHighContrast;
 
-    internal static string DefaultSettingsPath { get; } = FullStudioModules.Manifest.SettingsPath( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
-
-    internal static AppearancePreference Current
+    public static AppearancePreference Current
     {
         get
         {
@@ -36,15 +35,15 @@ internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePrefer
     public string SettingsPath => _store.FilePath;
 
     /// <summary>The saved preference, or System when none is saved or it cannot be read.</summary>
-    internal AppearancePreference Saved => _store.Current;
+    public AppearancePreference Saved => _store.Current;
 
-    internal Task StartLoading() => _store.StartLoading();
+    public Task StartLoading() => _store.StartLoading();
 
     /// <summary>Shows the saved preference.</summary>
-    internal void Load() => Show( Saved );
+    public void Load() => Show( Saved );
 
     /// <summary>Saves the preference atomically and shows it.</summary>
-    internal void Choose( AppearancePreference preference )
+    public void Choose( AppearancePreference preference )
     {
         PreferenceFile.Validate( preference );
         _store.Write( preference );
@@ -52,10 +51,10 @@ internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePrefer
     }
 
     /// <summary>Shows a preference for the whole application under the platform's current colors without saving it.</summary>
-    internal static void Show( AppearancePreference preference ) => Show( preference, Application.Current?.PlatformSettings?.GetColorValues() );
+    public static void Show( AppearancePreference preference ) => Show( preference, Application.Current?.PlatformSettings?.GetColorValues() );
 
     /// <summary>Shows a preference for the whole application under the given platform colors without saving it.</summary>
-    internal static void Show( AppearancePreference preference, PlatformColorValues? platform )
+    public static void Show( AppearancePreference preference, PlatformColorValues? platform )
     {
         PreferenceFile.Validate( preference );
         _shownWithHighContrast = preference;
@@ -66,7 +65,7 @@ internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePrefer
     }
 
     /// <summary>Shows the current preference again whenever the OS changes its colors or contrast request.</summary>
-    internal static void FollowPlatform( Application app )
+    public static void FollowPlatform( Application app )
     {
         if ( app.PlatformSettings is { } settings )
         {
@@ -77,5 +76,5 @@ internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePrefer
     private static void FollowPlatform( IPlatformSettings settings ) => settings.ColorValuesChanged += ( _, platform ) => PlatformColorsChanged( platform );
 
     /// <summary>Shows the current preference under the colors and contrast request the OS just reported.</summary>
-    internal static void PlatformColorsChanged( PlatformColorValues platform ) => Show( Current, platform );
+    public static void PlatformColorsChanged( PlatformColorValues platform ) => Show( Current, platform );
 }
