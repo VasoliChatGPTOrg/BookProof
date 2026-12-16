@@ -1,134 +1,40 @@
-using Avalonia.Controls.Primitives;
-using static Vipl.BookProof.Core.WorkspaceDockingState;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private readonly List<Action> _dockHeaderUpdates = [];
+    private DockTools<FloatingToolWindow> ToolsDocking => field ??= new( new DockHost( this ), _names, Events, _navigation.Tabs, _document );
 
-    private static string ToolIcon( string id ) => id switch
+    private sealed class DockHost( StudioWindow window ) : IDockToolHost
     {
-        BookPane => "tree",
-        ChangesPane => "compare",
-        InspectorPane => "inspector",
-        ValidationPane => "validation",
-        FindPane => "search",
-        "styles" => "layers",
-        "issues" => "warning",
-        "bookmarks" => "bookmark",
-        "source" => "code",
-        "dictionaries" => "dictionary",
-        "history" => "history",
-        NotesPane => "footnote",
-        PublicationPane => "export-epub",
-        AutomationPane => "skip",
-        _ => "panels"
-    };
+        public WorkspaceState State => window.State;
+        public bool FileWriteInProgress => window.FileWriteInProgress;
 
-    /// <summary>
-    /// A side region under its header: the selected panel's icon and name, then Pin, the panel's docking options and
-    /// Hide. The header follows the region's selection and disappears with its last panel.
-    /// </summary>
-    private Grid DockRegionFrame( DockRegion region, TabControl tabs )
-    {
-        var icon = new ContentControl();
-        var title = ChromeText( "", StudioClasses.Strong );
-        var pin = new ToggleButton
-        {
-            Content = Glyph( "pin" ),
-            Classes =
-            {
-                StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.DockAction
-            }
-        };
-        Describe( pin, ShellText.PinPanel );
-        var options = DockAction( "more", UiText.PanelOptions );
-        var hide = DockAction( "close", ShellText.HidePanel );
-        var header = Named( $"Studio{region}DockHeader",
-            new Grid
-            {
-                ColumnDefinitions = new( "Auto,*,Auto" ),
-                Classes = { StudioClasses.DockHeader },
-                Children =
-                {
-                    icon, At( title, 0, 1 ), At( Row( pin, options, hide ), 0, 2 )
-                }
-            } );
+        public void Track( string id, Control control ) => window.Track( id, control );
 
-        // The Inspector's region closes through its command, so the command's own button is this one.
-        if ( region == DockRegion.Right )
+        public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
+
+        public string ToolTitle( string id ) => window.ToolTitle( id );
+
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+
+        public void CaptureWorkspaceReading() => window.CaptureWorkspaceReading();
+
+        public async Task OpenComparisonAsync()
         {
-            Track( "hide-inspector", hide );
+            window.SetWorkMode( WorkMode.Compare );
+            await window.RefreshAfterStructureChangeAsync();
         }
 
-        pin.Click += ( _, _ ) =>
+        public void ShowBottomTools() => window.ShowBottomTools();
+
+        public void RegionsChanged()
         {
-            if ( Selected() is { } id )
+            window.ApplyResponsiveWorkspace();
+            window.CaptureToolDockState();
+            if ( !window._rendering.Suppressed && !window._closed && window.ToolPaneSelected( WorkspaceDockingState.FindPane ) )
             {
-                ToolDock!.Pin( id, !ToolDock.IsPinned( id ) );
+                window.QueueFind();
             }
-        };
-        options.Click += ( _, _ ) =>
-        {
-            if ( Selected() is { } id )
-            {
-                ToolDock!.OpenPaneMenu( id, options );
-            }
-        };
-        hide.Click += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( Selected() is not { } id )
-                return;
-            if ( id == InspectorPane )
-            {
-                await ExecuteAsync( "hide-inspector" );
-                return;
-            }
-            ToolDock!.Hide( id );
-        } );
-
-        _dockHeaderUpdates.Add( Update );
-        tabs.SelectionChanged += ( _, _ ) => Update();
-
-        var frame = new Grid
-        {
-            RowDefinitions = new( "Auto,*" ),
-            Children = { header }
-        };
-        Place( frame, tabs, 1 );
-        return frame;
-
-        string? Selected() => ToolDock?.SelectedId( region );
-
-        void Update()
-        {
-            var id = Selected();
-            header.IsVisible = id is not null;
-            if ( id is null )
-                return;
-            icon.Content = Glyph( ToolIcon( id ) );
-            title.Text = ToolTitle( id );
-            pin.IsChecked = ToolDock!.IsPinned( id );
-        }
-    }
-
-    private static Button DockAction( string icon, string title )
-    {
-        var button = new Button
-        {
-            Content = Glyph( icon ),
-            Classes = { StudioClasses.Command, StudioClasses.IconCommand, StudioClasses.DockAction }
-        };
-        Describe( button, title );
-        return button;
-    }
-
-    private void UpdateDockHeaders()
-    {
-        foreach ( var update in _dockHeaderUpdates )
-        {
-            update();
         }
     }
 }

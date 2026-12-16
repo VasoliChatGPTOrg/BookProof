@@ -363,4 +363,25 @@
   <data name="WorkspaceOpened" xml:space="preserve">
     <value>{0} workspace opened. Drafts, history and reading positions are unchanged.</value>
   </data>
+  <data name="Float" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Panel" xml:space="preserve">
+    <value>{0} panel · {1}</value>
+  </data>
+  <data name="PanelOptions" xml:space="preserve">
+    <value>Panel options</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Unpin</value>
+  </data>
 </root>

@@ -364,4 +364,25 @@
   <data name="WorkspaceOpened" xml:space="preserve">
     <value>Отворен је радни простор {0}. Нацрти, историја и позиције читања нису промењени.</value>
   </data>
+  <data name="Float" xml:space="preserve">
+    <value>Одвоји</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Сакриј</value>
+  </data>
+  <data name="Panel" xml:space="preserve">
+    <value>Панел {0} · {1}</value>
+  </data>
+  <data name="PanelOptions" xml:space="preserve">
+    <value>Опције панела</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>Закачи</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Прикажи</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Откачи</value>
+  </data>
 </root>

@@ -277,7 +277,7 @@ public sealed partial class StudioWindow : Window
             Content = BookNavigation( tree )
         } );
         SelectTab( tabs, WorkspaceTabs.PaneId( WorkspaceTabs.DefaultNavigator( State.Mode ) ) );
-        return Surface( DockRegionFrame( DockRegion.Left, tabs ) );
+        return Surface( ToolsDocking.Frame( DockRegion.Left, tabs ) );
     }
 
     private static TreeViewItem PreviewTree( string header, bool expanded = false, params TreeViewItem[] children ) => new()

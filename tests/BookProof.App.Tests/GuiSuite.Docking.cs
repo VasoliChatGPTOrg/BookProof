@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
             Check( !studio.InspectorHost.IsVisible && !Marked( "inspector" ) && dock.RegionFor( "inspector" ) == DockRegion.Right
-                && AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( UiText.Show, StringComparison.Ordinal ) == true,
+                && AutomationProperties.GetName( Toggle( "inspector" ) )?.StartsWith( ShellText.Show, StringComparison.Ordinal ) == true,
                 "Hiding the Inspector did not unmark its toggle or lost its dock region" );
             Execute( studio, "toggle-panel:inspector" );
             studio.UpdateLayout();
@@ -323,7 +323,7 @@ internal sealed partial class GuiSuite
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.Panel, UiText.FindInEPUB, ShellText.DockRight ) );
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, UiText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();
             studio.CloseTestSession();
         } );

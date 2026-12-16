@@ -436,9 +436,6 @@
   <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
     <value>Исправите неисправан нацрт извора пре његове трансформације.</value>
   </data>
-  <data name="Float" xml:space="preserve">
-    <value>Одвоји</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Фонтови</value>
   </data>
@@ -465,9 +462,6 @@
   </data>
   <data name="Help" xml:space="preserve">
     <value>Помоћ</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Сакриј</value>
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Сакриј Инспектор</value>
@@ -775,9 +769,6 @@
   <data name="PairedXMLTag" xml:space="preserve">
     <value>Упарена XML ознака · {0}</value>
   </data>
-  <data name="Panel" xml:space="preserve">
-    <value>Панел {0} · {1}</value>
-  </data>
   <data name="Panels" xml:space="preserve">
     <value>Панели</value>
   </data>
@@ -807,9 +798,6 @@
   </data>
   <data name="PhysicalPdfIndexDetail" xml:space="preserve">
     <value>Физички PDF индекс: {0} од {1}. {2}</value>
-  </data>
-  <data name="Pin" xml:space="preserve">
-    <value>Закачи</value>
   </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Поставите курсор на упарени CSS граничник.</value>
@@ -1170,9 +1158,6 @@
   </data>
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
-  </data>
-  <data name="Show" xml:space="preserve">
-    <value>Прикажи</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Прикажите и учитајте најмање два изабрана извора за синхронизацију.</value>
@@ -1542,9 +1527,6 @@
   </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Необрађен објекат који није Exception: {0}</value>
-  </data>
-  <data name="Unpin" xml:space="preserve">
-    <value>Откачи</value>
   </data>
   <data name="Unsaved" xml:space="preserve">
     <value>● Несачувано</value>
@@ -3087,9 +3069,6 @@
   </data>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Тренутни EPUB</value>
-  </data>
-  <data name="PanelOptions" xml:space="preserve">
-    <value>Опције панела</value>
   </data>
   <data name="MenuSaveAndExport" xml:space="preserve">
     <value>Чување и извоз</value>

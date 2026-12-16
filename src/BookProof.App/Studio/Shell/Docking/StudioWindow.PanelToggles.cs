@@ -132,7 +132,7 @@ public sealed partial class StudioWindow
         foreach ( var pane in ToggledPanels.Select( panel => panel.Pane ).Concat( _runtime.Panels.Panes.Select( panel => panel.Id ) ) )
         {
             var visible = PanelVisible( pane );
-            var action = UiText.Format( UiText.ToolPanelAction, visible ? UiText.Hide : UiText.Show, ToolTitle( pane ).ToLower( CultureInfo.CurrentUICulture ) );
+            var action = UiText.Format( UiText.ToolPanelAction, visible ? ShellText.Hide : ShellText.Show, ToolTitle( pane ).ToLower( CultureInfo.CurrentUICulture ) );
             foreach ( var control in ToggleCommands( pane ).SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] ) )
             {
                 control.Classes.Set( StudioClasses.PanelShown, visible );

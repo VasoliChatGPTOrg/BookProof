@@ -435,9 +435,6 @@
   <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
     <value>Fix the invalid source draft before transforming it.</value>
   </data>
-  <data name="Float" xml:space="preserve">
-    <value>Float</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fonts</value>
   </data>
@@ -464,9 +461,6 @@
   </data>
   <data name="Help" xml:space="preserve">
     <value>Help</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Hide</value>
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Hide Inspector</value>
@@ -774,9 +768,6 @@
   <data name="PairedXMLTag" xml:space="preserve">
     <value>Paired XML tag · {0}</value>
   </data>
-  <data name="Panel" xml:space="preserve">
-    <value>{0} panel · {1}</value>
-  </data>
   <data name="Panels" xml:space="preserve">
     <value>Panels</value>
   </data>
@@ -806,9 +797,6 @@
   </data>
   <data name="PhysicalPdfIndexDetail" xml:space="preserve">
     <value>Physical PDF index: {0} of {1}. {2}</value>
-  </data>
-  <data name="Pin" xml:space="preserve">
-    <value>Pin</value>
   </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Place the caret on a paired CSS delimiter.</value>
@@ -1169,9 +1157,6 @@
   </data>
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
-  </data>
-  <data name="Show" xml:space="preserve">
-    <value>Show</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Show and load at least two selected sources to synchronize.</value>
@@ -1541,9 +1526,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Unhandled non-Exception object: {0}</value>
-  </data>
-  <data name="Unpin" xml:space="preserve">
-    <value>Unpin</value>
   </data>
   <data name="Unsaved" xml:space="preserve">
     <value>● Unsaved</value>
@@ -3086,9 +3068,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Current EPUB</value>
-  </data>
-  <data name="PanelOptions" xml:space="preserve">
-    <value>Panel options</value>
   </data>
   <data name="MenuSaveAndExport" xml:space="preserve">
     <value>Save &amp; export</value>

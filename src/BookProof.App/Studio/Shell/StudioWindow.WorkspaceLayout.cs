@@ -12,11 +12,6 @@ public sealed partial class StudioWindow
     internal DockWorkspace? ToolDock { get; private set; }
     internal Task FloatingToolCommandTask { get; private set; } = Task.CompletedTask;
 
-    private TabControl? _rightDockTabs;
-    private bool _dockBottomCollapsed;
-    private NavigatorTool _lastNavigatorTool;
-    private BottomTool _lastBottomTool;
-
     private string ToolTitle( string id ) => id switch
     {
         ChangesPane => ControlsText.Changes,
@@ -31,7 +26,7 @@ public sealed partial class StudioWindow
 
     private void InitializeToolDocking()
     {
-        var right = _rightDockTabs = new TabControl
+        var right = new TabControl
         {
             Classes = { StudioClasses.ToolTabs }
         };
@@ -56,21 +51,15 @@ public sealed partial class StudioWindow
         {
             CanModifyLayout = () => !_closed && !FileWriteInProgress && !_closingDocument.Suppressed
         };
-        _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
-        _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
-        ToolDock.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
-        ToolDock.Show( InspectorPane, false );
-        ToolDock.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
-        ToolDock.LayoutChanged += UpdateDockRegions;
+        ToolsDocking.Attach( ToolDock, right );
         foreach ( var region in new[] { _navigation.Tabs, right, _document.Tools } )
         {
             region.SelectionChanged += ( _, _ ) => UpdatePanelToggles();
         }
         ToolDock.LayoutChanging += BeginDockReadingScope;
         ToolDock.LayoutMutationCompleted += EndDockReadingScope;
-        ToolDock.PinChanged += ( id, _ ) => RememberDockPins( id );
         ToolDock.FloatingKeyDown += ( _, e ) => Events.Start( () => ExecuteFloatingShortcutAsync( e ) );
-        UpdateDockRegions();
+        ToolsDocking.UpdateDockRegions();
         StartDockScreenTracking();
     }
 
@@ -86,7 +75,7 @@ public sealed partial class StudioWindow
             Header = UiText.Inspector,
             Content = inspectorContent
         };
-        InspectorHost.Content = Surface( DockRegionFrame( DockRegion.Right, right ) );
+        InspectorHost.Content = Surface( ToolsDocking.Frame( DockRegion.Right, right ) );
         right.Items.Add( inspector );
         return [ .. navTabs.Select( tab => Pane( tab, DockRegion.Left ) ),
             ( InspectorPane, UiText.Inspector, inspector, DockRegion.Right ),
@@ -98,31 +87,6 @@ public sealed partial class StudioWindow
             var id = ( string ) tab.Tag!;
             return ( id, ToolTitle( id ), tab, region );
         }
-    }
-
-    /// <summary>A region counts as pinned while any of its panes is pinned; pinning the Inspector also shows it.</summary>
-    private void RememberDockPins( string id )
-    {
-        var region = ToolDock!.RegionFor( id );
-        var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
-        switch ( region )
-        {
-            case DockRegion.Left:
-                State.NavigatorPinned = pinned;
-                break;
-            case DockRegion.Right:
-                State.InspectorPinned = pinned;
-                if ( pinned )
-                {
-                    State.InspectorHidden = false;
-                }
-
-                break;
-            case DockRegion.Bottom:
-            default:
-                break;
-        }
-        UpdateDockRegions();
     }
 
     /// <summary>Command shortcuts keep working while a floating tool window has keyboard focus.</summary>
@@ -144,168 +108,11 @@ public sealed partial class StudioWindow
 
     private void SelectBottomTool( BottomTool tool ) => SelectToolPane( WorkspaceTabs.PaneId( tool ), false );
 
-    private void SelectToolPane( string id, bool activate = true )
-    {
-        if ( ToolDock is null )
-        {
-            SelectTab( WorkspaceTabs.NavigatorFor( id ) is null ? _document.Tools : _navigation.Tabs, id );
+    private void SelectToolPane( string id, bool activate = true ) => ToolsDocking.Select( id, activate );
 
-            return;
-        }
-        using var mutation = ToolDock.BeginLayoutChange();
-        ToolDock.Show( id, activate );
-        var region = ToolDock.RegionFor( id );
-        if ( activate && !ToolDock.IsFloating( id ) )
-        {
-            switch ( region )
-            {
-                case DockRegion.Left:
-                    State.NavigatorPinned = true;
-                    break;
-                case DockRegion.Right:
-                    State.InspectorHidden = false;
-                    State.InspectorPinned = true;
-                    break;
-                case DockRegion.Bottom:
-                    ShowBottomTools();
-                    break;
-                default:
-                    throw new System.Diagnostics.UnreachableException();
-            }
-        }
-        UpdateDockRegions();
-    }
+    internal Task ChangeToolDockAsync( string action, string id ) => ToolsDocking.ChangeAsync( action, id );
 
-    private void UpdateDockRegions()
-    {
-        if ( ToolDock is null || _restoringDockLayout.Suppressed )
-            return;
-        UpdateDockHeaders();
-        var selected = ToolDock.LastSelectedId;
-        if ( WorkspaceTabs.NavigatorFor( selected ) is { } navigator )
-        {
-            _lastNavigatorTool = navigator;
-        }
-
-        if ( WorkspaceTabs.BottomFor( selected ) is { } bottom )
-        {
-            _lastBottomTool = bottom;
-        }
-
-        // A region with one panel is named by its header alone.
-        _navigation.Tabs.Classes.Set( StudioClasses.InspectorOnlyDock, ToolDock.Count( DockRegion.Left ) == 1 );
-        _rightDockTabs?.Classes.Set( StudioClasses.InspectorOnlyDock,
-            ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
-        var document = ( Grid ) DocumentHost.Content!;
-        var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
-        switch ( hasBottom )
-        {
-            case false when BottomHost.IsVisible:
-                _dockBottomCollapsed = true;
-                BottomHost.IsVisible = false;
-                document.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
-                document.RowDefinitions[ DocumentToolDividerRow ].Height = new( 0 );
-                break;
-            case true when _dockBottomCollapsed:
-                _dockBottomCollapsed = false;
-                ShowBottomTools();
-                break;
-        }
-        foreach ( var id in ToolDock.PaneIds )
-        {
-            if ( ToolDock.FloatingWindow( id ) is { } window )
-            {
-                window.IsEnabled = !FileWriteInProgress;
-            }
-        }
-
-        ApplyResponsiveWorkspace();
-        CaptureToolDockState();
-        if ( !_rendering.Suppressed && !_closed && ToolPaneSelected( FindPane ) )
-        {
-            QueueFind();
-        }
-    }
-
-    internal async Task ChangeToolDockAsync( string action, string id )
-    {
-        if ( ToolDock is null || FileWriteInProgress || !ToolDock.PaneIds.Contains( id ) )
-            return;
-        if ( DockCommands.Actions.FirstOrDefault( entry => entry.Id == action ) is not { } operation )
-            return;
-        var caption = operation.Caption( ToolDock.IsPinned( id ) );
-        if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
-        {
-            SetWorkMode( WorkMode.Compare );
-            await RefreshAfterStructureChangeAsync();
-        }
-        CaptureWorkspaceReading();
-        switch ( action )
-        {
-            case "left":
-                ToolDock.Dock( id, DockRegion.Left );
-                break;
-            case "right":
-                ToolDock.Dock( id, DockRegion.Right );
-                break;
-            case "bottom":
-                ToolDock.Dock( id, DockRegion.Bottom );
-                break;
-            case "float":
-                ToolDock.Float( id );
-                break;
-            case "hide":
-                ToolDock.Hide( id );
-                break;
-            case "pin":
-                ToolDock.Pin( id, !ToolDock.IsPinned( id ) );
-                break;
-            case "show":
-                SelectToolPane( id );
-                break;
-        }
-        if ( id == InspectorPane && action == "hide" && ToolDock.RegionFor( id ) == DockRegion.Right && ToolDock.Count( DockRegion.Right ) == 0 )
-        {
-            State.InspectorHidden = true;
-            State.InspectorPinned = false;
-        }
-        UpdateDockRegions();
-        GlobalStatus.Text = UiText.Format( UiText.Panel, ToolTitle( id ), caption );
-    }
-
-    private void OpenToolDockOptions()
-    {
-        if ( ToolDock is null )
-            return;
-        var menu = new ContextMenu();
-        var actions = DockCommands.Actions;
-        foreach ( var id in ToolDock.PaneIds )
-        {
-            var parent = new MenuItem
-            {
-                Header = ToolTitle( id )
-            };
-            foreach ( var action in actions )
-            {
-                var item = new MenuItem
-                {
-                    Header = action.Caption( ToolDock.IsPinned( id ) ),
-                    Icon = Glyph( action.Icon ),
-                    Tag = action.Command( id )
-                };
-                item.Click += ( _, _ ) => StartCommand( action.Command( id ) );
-                parent.Items.Add( item );
-            }
-            menu.Items.Add( parent );
-        }
-        // The ribbon places Tool docking in a menu, so the command search can run it with no button to open at (#604).
-        var anchor = ( Control? ) Commands[ "tool-docking" ].OfType<Button>().FirstOrDefault( button => TopLevel.GetTopLevel( button ) is not null ) ?? GlobalStatus;
-
-        anchor.ContextMenu = menu;
-        menu.Open( anchor );
-    }
-
-    private readonly SuppressionScope _restoringDockLayout = new();
+    private void OpenToolDockOptions() => ToolsDocking.OpenOptions( Commands[ "tool-docking" ], GlobalStatus );
 
     /// <summary>The reading restore a dock drag holds open from its start until its regions settle.</summary>
     private IDisposable? _dockReading;
@@ -315,7 +122,7 @@ public sealed partial class StudioWindow
 
     private void BeginDockReadingScope()
     {
-        if ( _dockReading is not null || _rendering.Suppressed || _restoringDockLayout.Suppressed || _restoringToolLayout.Suppressed || _closed )
+        if ( _dockReading is not null || _rendering.Suppressed || ToolsDocking.Restoring || _restoringToolLayout.Suppressed || _closed )
             return;
         CaptureWorkspaceReading();
         _dockReading = _restoringLocations.Enter();
@@ -327,7 +134,7 @@ public sealed partial class StudioWindow
             return;
         try
         {
-            UpdateDockRegions();
+            ToolsDocking.UpdateDockRegions();
             RestoreWorkspaceReading();
         }
         finally
@@ -340,22 +147,13 @@ public sealed partial class StudioWindow
     private void CaptureToolDockState()
     {
         CaptureFloatingDocumentBounds();
-        if ( ToolDock is not null && !_restoringDockLayout.Suppressed && !_restoringToolLayout.Suppressed )
+        if ( ToolDock is not null && !ToolsDocking.Restoring && !_restoringToolLayout.Suppressed )
         {
             State.Docking = ToolDock.CaptureProjectState();
         }
     }
 
-    private void RestoreToolDockState( WorkspaceDockingState? saved )
-    {
-        if ( ToolDock is null )
-            return;
-        using ( _restoringDockLayout.Enter() )
-        {
-            ToolDock.RestoreProjectState( saved );
-        }
-        UpdateDockRegions();
-    }
+    private void RestoreToolDockState( WorkspaceDockingState? saved ) => ToolsDocking.Restore( saved );
 
     private void RestoreDockReading()
     {
@@ -428,9 +226,9 @@ public sealed partial class StudioWindow
             InspectorWidth = _panels.InspectorWidth,
             BottomHeight = editor.RowDefinitions[ DocumentToolRow ].Height.Value > 0 ? editor.RowDefinitions[ DocumentToolRow ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigation.Tabs ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
+            NavigatorTab = ToolsDocking.Navigator,
             InspectorTab = SelectedTab( _inspector.Tabs, InspectorTab.Text ),
-            ToolTab = ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( _document.Tools ) ) ?? _lastBottomTool : _lastBottomTool
+            ToolTab = ToolsDocking.Bottom
         } );
         if ( !_restoringToolLayout.Suppressed && _layoutBeforeMaximize is null )
         {

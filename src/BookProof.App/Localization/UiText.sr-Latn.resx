@@ -435,9 +435,6 @@
   <data name="FixTheInvalidSourceDraftBeforeTransformingIt" xml:space="preserve">
     <value>Ispravite neispravan nacrt izvora pre njegove transformacije.</value>
   </data>
-  <data name="Float" xml:space="preserve">
-    <value>Odvoji</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fontovi</value>
   </data>
@@ -464,9 +461,6 @@
   </data>
   <data name="Help" xml:space="preserve">
     <value>Pomoć</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Sakrij</value>
   </data>
   <data name="HideInspector" xml:space="preserve">
     <value>Sakrij Inspektor</value>
@@ -774,9 +768,6 @@
   <data name="PairedXMLTag" xml:space="preserve">
     <value>Uparena XML oznaka · {0}</value>
   </data>
-  <data name="Panel" xml:space="preserve">
-    <value>Panel {0} · {1}</value>
-  </data>
   <data name="Panels" xml:space="preserve">
     <value>Paneli</value>
   </data>
@@ -806,9 +797,6 @@
   </data>
   <data name="PhysicalPdfIndexDetail" xml:space="preserve">
     <value>Fizički PDF indeks: {0} od {1}. {2}</value>
-  </data>
-  <data name="Pin" xml:space="preserve">
-    <value>Zakači</value>
   </data>
   <data name="PlaceTheCaretOnAPairedCSSDelimiter" xml:space="preserve">
     <value>Postavite kursor na upareni CSS graničnik.</value>
@@ -1169,9 +1157,6 @@
   </data>
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
-  </data>
-  <data name="Show" xml:space="preserve">
-    <value>Prikaži</value>
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Prikažite i učitajte najmanje dva izabrana izvora za sinhronizaciju.</value>
@@ -1541,9 +1526,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="UnhandledNonExceptionObject" xml:space="preserve">
     <value>Neobrađen objekat koji nije Exception: {0}</value>
-  </data>
-  <data name="Unpin" xml:space="preserve">
-    <value>Otkači</value>
   </data>
   <data name="Unsaved" xml:space="preserve">
     <value>● Nesačuvano</value>
@@ -3086,9 +3068,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CurrentEpubTitle" xml:space="preserve">
     <value>Trenutni EPUB</value>
-  </data>
-  <data name="PanelOptions" xml:space="preserve">
-    <value>Opcije panela</value>
   </data>
   <data name="MenuSaveAndExport" xml:space="preserve">
     <value>Čuvanje i izvoz</value>
