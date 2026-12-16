@@ -124,11 +124,11 @@ public static class ReferenceExport
             var label = definition.Format( extent.Coordinate.Label );
             var pageBreak = outcome == ReferencePageListOutcome.Written && !extent.Ambiguous;
             copy.Insert( extent.Start.Path, extent.MarkerOffset, MarkerIdStem, Marker( definition, extent, label, pageBreak ), pageBreak ? label : null );
-            if ( extent.EndMarkerOffset is { } end )
-            {
-                copy.Insert( extent.End.Path, end, MarkerIdStem, EndMarker( definition, label ), null );
-                rangeEnds ++;
-            }
+            if ( extent.EndMarkerOffset is not { } end )
+                continue;
+
+            copy.Insert( extent.End.Path, end, MarkerIdStem, EndMarker( definition, label ), null );
+            rangeEnds ++;
         }
 
         var report = new ReferenceExportReport( definition.Id,
