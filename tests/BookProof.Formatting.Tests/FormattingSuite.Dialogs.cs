@@ -21,6 +21,20 @@ internal sealed partial class FormattingSuite
         // The assembly's shared session lives as long as the process and runs every check on its own UI thread.
         var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( FormattingSuite ).Assembly );
 
+        // #677 and #581. Home and Styles use the same card with a bounded specimen and the localized style name.
+        await DialogTest( ui,
+            "Gallery cards keep heading and body specimens readable at extreme font sizes",
+            () =>
+        {
+            var heading = BookStyles.Copy( BookStyles.Defaults.First( style => style.Tag == "h1" ) );
+            var body = BookStyles.Copy( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ) );
+            heading.Properties[ CssProperties.FontSize ] = "100px";
+            body.Properties[ CssProperties.FontSize ] = "1px";
+            var card = FormattingGallery.StyleCardContent( heading );
+            Check( card.Children is [ TextBlock { Text: "AaBb", FontSize: 21 }, TextBlock name ] && name.Text == BookStyles.DisplayName( heading ) );
+            Check( FormattingGallery.StyleSpecimenText( body ) is { Text: "AaBbCc", FontSize: 12 } );
+        } );
+
         // Issue #246 (f2f1ccfe, "Rename named styles without changing their selectors"): the prompt confirms only a
         // nonblank name that differs from the current one and closes with that name trimmed.
         await DialogTest( ui,
