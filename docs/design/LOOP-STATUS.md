@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [ffc7d0e5](https://github.com/VasoliChatGPTOrg/BookProof/commit/ffc7d0e5),
-all 21 functional areas have registered owners across 43 packages, including
+Through [78839c25](https://github.com/VasoliChatGPTOrg/BookProof/commit/78839c25),
+all 21 functional areas have registered owners across 45 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At ffc7d0e5 |
+| Tracked sources | At the handoff | At 78839c25 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 35.7% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 15,910 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 33.7% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 15,662 |
 | StudioWindow files under App/Studio | 172 | 163 |
 
-The latest source count is 126,723, including App 22,914 and Core 22,339.
+The latest source count is 126,945, including App 22,678 and Core 20,139.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -30,11 +30,21 @@ Design selections (#656). DocumentSurfaces and SourceEditing own editor tabs,
 Design surface lifetime, language commands and draft completion (#654).
 Reading owns positions, clean view and its read-only actions (#655).
 PdfEvidence owns presentation, alignment, calibration, scan text and marker
-selection (#657). The window still coordinates document lifetime,
+selection (#657). Shell owns recovery, draft restoration, workspace import
+and design. Ribbon.Contracts owns portable workspace definitions and
+Ribbon shares one renderer between preview and live tabs (#647, #651).
+ReviewEngine owns analysis, draft validation and semantic comparison
+without UI dependencies (#656). EpubNavigation owns table of contents,
+NCX, page lists, source pages and marker export (#679). Both new packages
+have their own test executables and matrix jobs. Core locates protected
+navigation files and preserves optional module data across editions (#650).
+The window still coordinates document lifetime,
 parts of editing and ribbon, review and print.
 
-[Core passed at bf7a253d](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49694571290/job/153077007023).
-Later moves need their own evidence. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
+The last observed Core pass at `bf7a253d` predates these moves. GitHub
+retention has since removed that run. [Run 1490](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343)
+covers `0d324418`. Check the two new jobs on a descendant of `78839c25`.
+See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 
 ## Resumed modularization — 2026-12-15

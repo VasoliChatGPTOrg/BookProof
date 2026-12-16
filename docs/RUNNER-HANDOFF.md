@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `ffc7d0e5`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `78839c25`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -53,18 +53,15 @@ tests (#667). Editor ownership and stale command checks now live in SourceEditin
 (#654). Keep the shared command router. The original architecture and counts in
 the older runner notes are historical.
 
-[Run 1414](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49681622227)
-covers through `23b831d7`. Core passed there. InspectCode flagged a UI namespace,
-addressed in `922cb188`. Preparation's five findings in run 1397 are addressed
-in `c4aff138`. [Run 1435](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49688747669)
-passed Core and exposed a UI test disposal finding fixed in `f8ef49df`.
-Notes cleanup landed in `288e00cd` and the Typography test import in `190da2c7`.
-[Run 1455](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49694571290)
-passed Core through `bf7a253d`. Follow up on eleven module failures after
-the compiler, inspection and cleanup fixes in `058d6aa4`, `e510b6e1`,
-`c2e355a6`, `254222bf`, `054d11bb` and `ffc7d0e5`.
-GitHub coalesces subsequent pushes.
-Check the tested SHA for all later work, particularly the three new headless
+Run 1455 passed Core through `bf7a253d` and reported fifteen module failures.
+The historical run is outside GitHub retention. Subsequent compiler,
+inspection and cleanup changes include `058d6aa4`, `e510b6e1`, `c2e355a6`,
+`254222bf`, `054d11bb`, `ffc7d0e5`, `b9659921`, `50af3daa` and `d8620d15`.
+Run 1485 flagged a nested branch in Core, corrected in `eae6662a`.
+[Run 1490](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343)
+only covers `0d324418`. The next run needs to include ReviewEngine
+(`76dace8e`) and EpubNavigation (`78839c25`). GitHub coalesces subsequent
+pushes. Check the tested SHA for all later work, particularly the headless
 packages and the integrated adapters. Keep the module-only mode during extraction,
 then resume the integration work and tests tracked by #675. No ticket closes
 without its complete scope and passing GitHub evidence.
