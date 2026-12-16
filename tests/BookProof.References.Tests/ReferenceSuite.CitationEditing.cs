@@ -5,6 +5,35 @@ internal sealed partial class ReferenceSuite
     // #659: retain the original #395 (0b246edb) and #389 (5ff078f3) scope, identity, source and Undo assertions.
     private async Task CitationEditingChecks()
     {
+        // #659 and #389. A changed editor must not receive a link. A new block ID preserves a backward selection.
+        await Test( "Linking keeps the selected citation and rejects a stale dialog",
+            async () =>
+            {
+                const string path = "a.xhtml";
+                const string citation = "(A, 1)";
+                var book = await ChapterBook( ( path, "<p>One " + citation + "</p>" ) );
+                var ( session, buffer, source ) = CitationLinkSession( path, book );
+                var start = source.IndexOf( citation, StringComparison.Ordinal );
+                Check( start >= 0 );
+                CitationSourceRange range = new( buffer, source, start + citation.Length, start );
+                var current = true;
+                CitationEditWorkflow edit = new( () => current ? session : null );
+                var version = session.ChangeVersion;
+                var refused = await edit.LinkAsync( range, ( _, records ) =>
+                {
+                    current = false;
+                    return Task.FromResult<CitationItem[]?>( [ new( records[ 0 ].Key ) ] );
+                }, CancellationToken.None );
+                Check( refused is { Changed: false } && refused.Message == ReferenceUiText.CitationLinkContextChanged );
+                Check( session.ChangeVersion == version && buffer.Draft == source );
+                current = true;
+                var applied = await edit.LinkAsync( range, ( _, records ) => Task.FromResult<CitationItem[]?>( [ new( records[ 0 ].Key ) ] ), CancellationToken.None );
+                Check( applied?.Source is { } result && result.Active > start && result.Text[ result.Active .. result.Anchor ] == citation );
+                Check( session.Project.Citations.Occurrences.Single().Anchor.Text == citation );
+                await session.UndoAsync();
+                Check( session.Project.After!.GetDocumentSource( path ) == source );
+            } );
+
         await Test( "Unlinking previews the selection, document and book scopes and removes only the chosen associations, keeping text, records and Undo",
             async () =>
             {

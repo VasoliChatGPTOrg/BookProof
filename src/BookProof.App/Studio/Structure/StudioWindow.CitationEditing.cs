@@ -2,31 +2,49 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    /// <summary>
-    /// Edits the records, order and locators of the linked citation at the selection. The citation keeps its identity and anchor and the
-    /// book's text does not change; unlinked text points to Link existing instead of a guessed citation.
-    /// </summary>
-    private Task EditCitationAsync() => RunContentDialogAsync( ReferenceCommandBindings.Edit,
-        async ( context, work ) =>
-    {
-        var library = Session.Project.Citations;
-        var occurrence = await DescribeCitationAsync( context.Selection, work,
-            ( revision, path, source, anchor, active, ct ) => CitationEditing.At( library, revision, path, source, anchor, active, ct ) );
-        if ( !Current() )
-            return;
-        if ( occurrence is null )
+    private Task AddCitationAsync() => RunCitationDialogAsync( ReferenceCommandBindings.Add,
+        ( workflow, input, ct ) => workflow.InsertAsync( input, context => _runtime.ReferenceDialogs.CitationInsertAsync( this, context ), ct ) );
+
+    private Task LinkExistingCitationAsync() => RunCitationDialogAsync( ReferenceCommandBindings.Link,
+        ( workflow, input, ct ) => workflow.LinkAsync( input, ( link, records ) => _runtime.ReferenceDialogs.CitationLinkAsync( this, link, records ), ct ) );
+
+    private Task EditCitationAsync() => RunCitationDialogAsync( ReferenceCommandBindings.Edit,
+        ( workflow, input, ct ) => workflow.EditAsync( input, ( occurrence, records ) => _runtime.ReferenceDialogs.CitationEditAsync( this, occurrence, records ), ct ) );
+
+    private Task RunCitationDialogAsync( string command, Func<CitationEditWorkflow, CitationSourceRange, CancellationToken, Task<CitationEditResult?>> edit )
+        => RunContentDialogAsync( command, async ( context, work ) =>
         {
-            GlobalStatus.Text = ReferenceUiText.SelectALinkedCitation;
-            return;
-        }
+            var selection = context.Selection;
+            var range = command == ReferenceCommandBindings.Add ? SourceSelectionState.TextRange( selection ) : selection.Range;
+            var input = new CitationSourceRange( selection.Source.Buffer, selection.Source.Text, range.Anchor, range.Active );
+            var workflow = new CitationEditWorkflow( () => work.IsCurrent && CurrentContentDialog( context ) ? Session : null );
+            var result = await edit( workflow, input, work.Token );
+            if ( result?.Source is { } source )
+            {
+                await ShowContentTransactionAsync( selection, source, result.Message );
+                return;
+            }
+            ReportCitationEdit( result );
+        } );
 
-        if ( await _runtime.ReferenceDialogs.CitationEditAsync( this, occurrence, library.Items ) is not { Length: > 0 } items || !Current() )
+    private Task UnlinkCitationsAsync() => _sourceEdits.RunAsync( async work =>
+    {
+        if ( CommandRefused( ReferenceCommandBindings.Unlink ) )
             return;
-        Session.ChangeCitations( library, CitationEditing.Replace( library, Session.Project.After!, occurrence.Id, [ .. items ] ) );
-        UpdateContentCommands();
-        GlobalStatus.Text = UiText.Format( ReferenceUiText.CitationEdited, occurrence.Anchor.Text, items.Length );
-        return;
-
-        bool Current() => work.IsCurrent && CurrentContentDialog( context ) && ReferenceEquals( Session.Project.Citations, library );
+        var input = ContentEditingUnavailable() is null ? Selections.Peek() : null;
+        var workflow = new CitationEditWorkflow( () => work.IsCurrent && !_closed && !FileWriteInProgress ? Session : null );
+        ReportCitationEdit( await workflow.UnlinkAsync( input is null ? null : new( input.Source.Buffer, input.Source.Text, input.Range.Anchor, input.Range.Active ),
+            ( scopes, initial ) => _runtime.ReferenceDialogs.UnlinkCitationsAsync( this, scopes, initial ), work.Token ) );
     } );
+
+    private void ReportCitationEdit( CitationEditResult? result )
+    {
+        if ( result is null )
+            return;
+        if ( result.Changed )
+        {
+            UpdateContentCommands();
+        }
+        GlobalStatus.Text = result.Message;
+    }
 }

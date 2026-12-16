@@ -435,6 +435,9 @@
   <data name="CitationInsertionContextChanged" xml:space="preserve">
     <value>The caret, draft or library changed while the citation was being composed. Nothing was inserted; add it again.</value>
   </data>
+  <data name="CitationLinkContextChanged" xml:space="preserve">
+    <value>The selection, draft or library changed. Select the citation again to link it.</value>
+  </data>
   <data name="CitationInserted" xml:space="preserve">
     <value>Inserted the citation “{0}” in {1}.</value>
   </data>

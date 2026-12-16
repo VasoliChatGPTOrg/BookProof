@@ -435,6 +435,9 @@
   <data name="CitationInsertionContextChanged" xml:space="preserve">
     <value>Kursor, nacrt ili biblioteka su se promenili dok je citat sastavljan. Ništa nije umetnuto; dodajte ga ponovo.</value>
   </data>
+  <data name="CitationLinkContextChanged" xml:space="preserve">
+    <value>Izbor, nacrt ili biblioteka su se promenili. Ponovo izaberite citat da biste ga povezali.</value>
+  </data>
   <data name="CitationInserted" xml:space="preserve">
     <value>Umetnut je citat „{0}“ u {1}.</value>
   </data>
