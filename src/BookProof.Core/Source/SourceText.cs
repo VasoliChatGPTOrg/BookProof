@@ -94,7 +94,7 @@ public static class SourceText
     public static bool WholeWord( string source, int offset, int length )
     {
         var before = offset - 1;
-        if ( SourceText.SplitsSurrogate( source, before ) )
+        if ( SplitsSurrogate( source, before ) )
         {
             before --;
         }
