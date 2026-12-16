@@ -4,8 +4,9 @@ internal sealed partial class CoreSuite
 {
     private async Task FontFamilyChecks()
     {
-        await Test( "Font-family lists keep quoted and unquoted names in order, and a book's @font-face families collect every local url() source its rules name",
-            async () =>
+        // #650 and #654. Preserve the CSS parsing shared by print and the document renderer.
+        await Test( "Font-family lists keep quoted and unquoted names in order",
+            () =>
             {
                 Check( FontFamilies.Parse( "\"Book Serif\", Georgia ,  Times   New Roman,'Noto, Sans',serif" ).SequenceEqual( new[]
                     {
@@ -14,19 +15,7 @@ internal sealed partial class CoreSuite
                     "The font-family list was not parsed in order" );
                 Check( FontFamilies.Parse( "  " ).IsEmpty && FontFamilies.Parse( null ).IsEmpty, "An empty font-family value produced families" );
                 Check( CssFontFamilies.IsGeneric( "Sans-Serif" ) && !CssFontFamilies.IsGeneric( "Georgia" ), "Generic families were not recognized" );
-
-                var book = await ContentsBook( ContentsNavigation );
-                book.Resources[ "fonts/proof.woff2" ] = [ .. "wOF2"u8.ToArray() ];
-                book.Resources[ "fonts/proof.ttf" ] = [ 0, 1, 0, 0 ];
-                book.Resources[ "styles/book.css" ] = [ .. "@font-face { font-family: 'Proof Face'; src: url(\"../fonts/proof.woff2\") format('woff2') } @media screen { @font-face { font-family: Remote Face; src: url(https://example.com/r.woff) } }"u8 ];
-                await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><style>@font-face { font-family: \"Inline Face\"; src: url(missing.ttf) } @font-face { font-family: 'proof face'; font-weight: bold; src: url(missing.ttf), url(fonts/proof.ttf) }</style></head><body><p>A</p></body></html>" );
-                var fonts = FontFamilies.Declared( book );
-                var declared = fonts.Select( font => ( font.Family, string.Join( "|", font.Resources ) ) ).ToArray();
-                Check( declared.SequenceEqual( new[]
-                    {
-                        ( "Inline Face", "" ), ( "Proof Face", "fonts/proof.woff2|fonts/proof.ttf" ), ( "Remote Face", "" )
-                    } ),
-                    "The declared book fonts were wrong: " + string.Join( "; ", declared ) );
+                return Task.CompletedTask;
             } );
     }
 

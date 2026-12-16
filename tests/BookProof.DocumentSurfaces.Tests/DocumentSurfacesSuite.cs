@@ -17,6 +17,39 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #654 and #650. Keep CoreSuite.Fonts discovery coverage with the display module.
+        await Test( "Declared font families collect local sources across stylesheets and inline rules",
+            async () =>
+            {
+                var book = await ContentsBook( ContentsNavigation );
+                book.Resources[ "fonts/proof.woff2" ] = [ .. "wOF2"u8.ToArray() ];
+                book.Resources[ "fonts/proof.ttf" ] = [ 0, 1, 0, 0 ];
+                book.Resources[ "styles/book.css" ] = [ .. "@font-face { font-family: 'Proof Face'; src: url(\"../fonts/proof.woff2\") format('woff2') } @media screen { @font-face { font-family: Remote Face; src: url(https://example.com/r.woff) } }"u8 ];
+                await book.ReplaceDocumentSourceAsync( "a.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><style>@font-face { font-family: \"Inline Face\"; src: url(missing.ttf) } @font-face { font-family: 'proof face'; font-weight: bold; src: url(missing.ttf), url(fonts/proof.ttf) }</style></head><body><p>A</p></body></html>" );
+                var fonts = BookFontDiscovery.Declared( book );
+                var declared = fonts.Select( font => ( font.Family, string.Join( "|", font.Resources ) ) ).ToArray();
+                Check( declared.SequenceEqual( new[]
+                    {
+                        ( "Inline Face", "" ), ( "Proof Face", "fonts/proof.woff2|fonts/proof.ttf" ), ( "Remote Face", "" )
+                    } ),
+                    "The declared book fonts were wrong: " + string.Join( "; ", declared ) );
+            } );
+
+        // #654 and #667. Preserve the ReviewSuite marker offsets and absence of synthetic pages.
+        await Test( "Printed page breaks come only from the book's markers and stand at the text before them in their block",
+            () =>
+            {
+                const string head = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Pages</title></head><body>";
+                using var marked = new DesignDocument( head
+                                                       + "<p>First <em>page</em><span epub:type='pagebreak' title='12'>12</span> continues.</p><span role='doc-pagebreak' aria-label='xiii'></span><p>Next page.</p></body></html>" );
+                var breaks = PrintedPageBreaks.Of( marked );
+                Check( breaks.SequenceEqual( [ new PrintedBreak( 0, "First page".Length, "12" ), new PrintedBreak( 1, 0, "xiii" ) ] ),
+                    "Printed page markers were not placed at their text offsets: " + string.Join( ", ", breaks ) );
+                using var unmarked = new DesignDocument( head + "<p>One long paragraph.</p><p>Another paragraph.</p></body></html>" );
+                Check( PrintedPageBreaks.Of( unmarked ).Count == 0, "A book without page markers received invented page breaks" );
+                return Task.CompletedTask;
+            } );
+
         // #581 and #656. A packaged document surface supplies both demo sides without an application resource loader.
         await Test( "The sample book keeps the original and revised source distinct",
             () =>
