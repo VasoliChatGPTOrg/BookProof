@@ -153,8 +153,10 @@ internal interface IStudioDialogs : IEpubStructureDialogs<Window>
     /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
     Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report );
 
+#if BOOKPROOF_PUBLISHING
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );
+#endif
 
     Task<bool> ReviewBatchAsync( Window owner, ReviewBatchRequest request );
 

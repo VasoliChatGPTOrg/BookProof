@@ -587,7 +587,12 @@ class ModuleBuildTests(unittest.TestCase):
         owner = 'BookProof.Module.Publishing'
         self.assertEqual([owner], registry['functional_owners']['Publishing'])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
-        self.assertEqual([('Vipl.BookProof.Publishing.PublishingModule', None)],
+        # #662 and #683. Full includes the readiness package by default. Omitting it must omit its layout as well.
+        enabled = "'$(BookProofIncludePublishing)' != 'false'"
+        self.assertEqual([enabled + " And '$(BookProofIncludePublishingWorkspace)' != 'false'"],
+                         [item.get('Condition') for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == 'BookProof.Module.Workspaces.Publishing'])
+        self.assertEqual([('Vipl.BookProof.Publishing.PublishingModule', enabled)],
                          [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
                           if item.get('Include') == owner])
         files = tracked(ROOT)

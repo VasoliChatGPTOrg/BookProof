@@ -11,7 +11,7 @@ public sealed record ProjectFileActions( Func<BookSide, Task> OpenBook,
     Func<Task> OpenProject,
     Func<Task> Save,
     Func<Task> Export,
-    Func<Task> ShowReadiness,
+    Func<Task>? ShowReadiness,
     Func<string, Task> ExportReport,
     Func<string, Task> ShowBlock,
     Action<string> Notify );
@@ -81,7 +81,10 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
         router.Register( OpenProject, actions.OpenProject, Unavailable );
         router.Register( Save, actions.Save, () => WriteUnavailable( Save ) );
         router.Register( Export, actions.Export, () => WriteUnavailable( Export ) );
-        router.Register( Readiness, actions.ShowReadiness, Unavailable );
+        if ( actions.ShowReadiness is not null )
+        {
+            router.Register( Readiness, actions.ShowReadiness, Unavailable );
+        }
         router.Register( Report, () => actions.ExportReport( Report ), ReportUnavailable );
         router.Register( [ "report-html", "report-text" ], actions.ExportReport, _ => ReportUnavailable() );
         router.Register( ShowBlock, () => RevealAsync( actions ), () => Unavailable() ?? ( BlockingIssue() is null ? rules.NoBlock : null ) );

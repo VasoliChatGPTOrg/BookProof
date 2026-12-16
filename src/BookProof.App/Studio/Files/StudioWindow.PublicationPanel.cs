@@ -1,3 +1,4 @@
+#if BOOKPROOF_PUBLISHING
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -23,3 +24,4 @@ public sealed partial class StudioWindow
         }
     }
 }
+#endif

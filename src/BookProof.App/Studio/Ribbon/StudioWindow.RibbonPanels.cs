@@ -57,7 +57,9 @@ public sealed partial class StudioWindow
         "bookmarks" => [ BookmarksPanelContent() ],
         AnnotationsPane => [ AnnotationsPanelContent() ],
         NotesPane => [ Notes.Build() ],
+#if BOOKPROOF_PUBLISHING
         PublicationPane => [ PublicationPanelContent() ],
+#endif
         AutomationPane => [ PlanPanel.Build() ],
         "history" => [ HistoryPanelContent() ],
         _ => []

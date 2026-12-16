@@ -38,6 +38,16 @@ and register docking commands. Ribbon renders standard controls from the
 catalog supplied at startup. The Reading contract fixes the allowed panels to
 history, bookmarks and annotations and checks the three available tabs.
 
+## Optional publishing dashboard (#662, #683)
+
+Full includes the dashboard by default. Setting `BookProofIncludePublishing=false`
+excludes both Publishing and Workspaces.Publishing from the two Studio hosts.
+The readiness dialog, its command and the contributed panel leave the composition.
+An old panel shortcut receives the normal missing-panel reason. EPUB export still
+uses the file host. The single-view integration check opens the demo with those
+assemblies and the dashboard translations absent. The independent
+`BookProofIncludePublishingWorkspace=false` switch removes only the layout.
+
 ## Block editing (#678, #650, #667)
 
 `BookProof.BlockEditing` is the headless XHTML engine shared by Design

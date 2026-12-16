@@ -44,12 +44,16 @@ internal static class StudioCommandCatalog
 
     private static IEnumerable<CommandDefinition> FileEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
         string category, CommandTone tone = CommandTone.Neutral ) =>
-        entries.Select( entry => new CommandDefinition( entry.Id,
-            UiText.Lookup( entry.TitleKey ),
-            category,
-            ProjectFileCommands.Shortcut( entry.Id ) is { } key ? new( Enum.Parse<Key>( key.ToString() ), ShortcutKeys.Command ) : null,
-            tone,
-            entry.Icon ) );
+        entries
+#if !BOOKPROOF_PUBLISHING
+            .Where( entry => entry.Id != ProjectFileCommands.Readiness )
+#endif
+            .Select( entry => new CommandDefinition( entry.Id,
+                UiText.Lookup( entry.TitleKey ),
+                category,
+                ProjectFileCommands.Shortcut( entry.Id ) is { } key ? new( Enum.Parse<Key>( key.ToString() ), ShortcutKeys.Command ) : null,
+                tone,
+                entry.Icon ) );
 
     private static IEnumerable<CommandDefinition> FormatEntries( ImmutableArray<( string Id, string TitleKey, string Icon )> entries, string category ) =>
         ShortcutEntries( entries, category, id => InlineFormattingCommands.Shortcut( id ) is { } key ? CommandKey( ( key, false ) ) : null );

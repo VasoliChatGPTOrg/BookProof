@@ -5,6 +5,7 @@ using Vipl.BookProof.SingleView.Tests;
 return HeadlessApplication.Run( "bookproof-single-view-",
     _ => args switch
 {
+    [ "--without-publishing" ] => new SingleViewSuite( null ).RunWithoutPublishing(),
     [ "--without-lexicon" ] => new SingleViewSuite( null ).RunWithoutLexicon(),
 #if BOOKPROOF_WITHOUT_REFERENCES
     [ "--without-references" ] => new SingleViewSuite( null ).RunWithoutReferences(),

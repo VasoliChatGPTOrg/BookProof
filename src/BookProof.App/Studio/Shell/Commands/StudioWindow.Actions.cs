@@ -208,7 +208,6 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) =>
         {
             _closed = true;
-            _publicationPanel?.Dispose();
             StopObservingFileSession();
             CancelSourceWork();
             DisposeSynchronization();

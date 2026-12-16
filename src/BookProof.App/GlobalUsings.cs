@@ -12,8 +12,10 @@ global using Vipl.BookProof.Formatting;
 global using Vipl.BookProof.PrintModel;
 global using Vipl.BookProof.PrintSetup;
 global using Vipl.BookProof.PrintSetup.Localization;
+#if BOOKPROOF_PUBLISHING
 global using Vipl.BookProof.Publishing;
 global using Vipl.BookProof.Publishing.Localization;
+#endif
 global using Vipl.BookProof.Proofing;
 global using Vipl.BookProof.App.Configuration;
 global using Vipl.BookProof.App.Localization;

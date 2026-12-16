@@ -265,6 +265,35 @@ internal sealed partial class SingleViewSuite( string? output )
         return _failed == 0 ? 0 : 1;
     }
 
+    // #662 and #683. Export belongs to the file host and works independently of the readiness dashboard.
+    internal int RunWithoutPublishing()
+    {
+        Test( "The edition without Publishing keeps the revision and export command", () =>
+        {
+            foreach ( var name in new[] { "BookProof.Publishing.dll", "BookProof.Publishing.resources.dll", "BookProof.Workspaces.Publishing.dll" } )
+            {
+                Check( !Directory.EnumerateFiles( AppContext.BaseDirectory, name, SearchOption.AllDirectories ).Any(), name );
+            }
+            var ( view, _, studio ) = Open( 1440, 900 );
+            try
+            {
+                Check( studio.Session.Project.After is not null && studio.HandlesCommand( "export" ), "The revision lost EPUB export" );
+                Check( studio.CommandUnavailable( "workspace-publishing" ) == UiText.WorkspaceNotIncluded, "The workspace is still available" );
+                Check( !studio.HandlesCommand( "publication-readiness" ) && !studio.Commands.ContainsKey( "publication-readiness" ),
+                    "The omitted readiness dialog still has a command" );
+                // #647. Saved aliases for missing panels return a localized refusal and stay out of the palette.
+                Check( studio.CommandUnavailable( "panel-publication" ) == UiText.PanelNotInstalled &&
+                    studio.SearchCommandsFor( "panel-publication" ).All( result => result.Id != "panel-publication" ),
+                    "The omitted dashboard still has a usable panel toggle" );
+            }
+            finally
+            {
+                view.Close();
+            }
+        } );
+        return _failed == 0 ? 0 : 1;
+    }
+
     private static ( Avalonia.Controls.Window View, SingleViewHost Host, StudioWindow Studio ) Open( int width, int height, bool touch = false )
     {
         // The same entry point the browser, Android and iOS heads use.
