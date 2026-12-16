@@ -8,9 +8,29 @@ public sealed partial class StudioWindow
 
     private FindingNavigator ProblemNavigation => field ??= new( Findings, _analysis, new ProblemNavigationHost( this ) );
 
-    private sealed class ProblemNavigationHost( StudioWindow window ) : IFindingNavigationHost
+    private sealed class ProblemNavigationHost( StudioWindow window ) : IFindingNavigationHost, IFileBlockHost
     {
         public EditingSession? AvailableSession => window._closed || window.FileWriteInProgress ? null : window.Session;
+
+        public ValidationCheck Validation => window._analysis.Validation;
+
+        public Task FocusProblemsAsync() => window.FocusToolAsync( WorkspaceDockingState.ValidationPane );
+
+        public async Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
+        {
+            window.DiagnosticNavigationTask = window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
+            await window.DiagnosticNavigationTask;
+            return window.GlobalStatus.Text;
+        }
+
+        public void Select( InspectionRow problem ) => window._problems.SelectError( problem );
+
+        public async Task<string?> OpenProblemAsync( InspectionRow problem )
+        {
+            window.ProblemNavigationTask = window.NavigateProblemAsync( problem );
+            await window.ProblemNavigationTask;
+            return window.GlobalStatus.Text;
+        }
 
         public void ShowAudit() => window.ShowAccessibilityProblems();
 

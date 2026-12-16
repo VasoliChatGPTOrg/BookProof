@@ -1,5 +1,6 @@
 using System.Reflection;
 using Avalonia.Threading;
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Shell;
@@ -333,7 +334,7 @@ public sealed partial class StudioWindow
     internal Task OpenPdfFromPathAsync( string path )
         => ReplaceInputAsync( request => ProjectReader.OpenPdfAsync( token => _files.Scans.ReadAsync( path, token ), Path.GetFileName( path ), path, request ) );
 
-    private readonly SuppressionScope _openingFileBlock = new();
+    private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 
     internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
 
@@ -344,54 +345,22 @@ public sealed partial class StudioWindow
     private async Task ShowFileBlockCoreAsync( string reason )
     {
         GlobalStatus.Text = reason;
-        if ( _openingFileBlock.Suppressed || CommandExecuting && _commandRouter.CurrentId != "show-blocking-error" || _closed || FileWriteInProgress )
+        if ( CommandExecuting && _commandRouter.CurrentId != "show-blocking-error" )
             return;
-        var opening = _openingFileBlock.Enter();
         var session = Session;
         try
         {
-            var invalid = Session.Buffers.FirstOrDefault( buffer => buffer is { Modified: true, Diagnostic: not null } );
-            await FocusToolAsync( WorkspaceDockingState.ValidationPane );
-            if ( invalid?.Diagnostic is { } diagnostic )
+            if ( await FileBlocks.OpenAsync( reason ) is { } detail )
             {
-                var source = invalid.Draft;
-                DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( new( invalid, source, diagnostic, true ) );
-                await DiagnosticNavigationTask;
-                if ( ReferenceEquals( session, Session ) && invalid.Draft == source && invalid.Diagnostic == diagnostic )
-                {
-                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWrittenAllDraftsRemainPending, reason, GlobalStatus.Text );
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.TheDraftChangedWhileOpeningItsErrorRetrySave;
-                }
-            }
-            else if ( _analysis.Validation.FirstError is { } problem )
-            {
-                _problems.SelectError( problem );
-                if ( problem.Source is not null )
-                {
-                    ProblemNavigationTask = NavigateProblemAsync( problem );
-                    await ProblemNavigationTask;
-                    GlobalStatus.Text = UiText.Format( UiText.NoFilesWereWritten, reason, GlobalStatus.Text );
-                }
-                else
-                {
-                    GlobalStatus.Text = UiText.Format( UiText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
-                }
-            }
-            else
-            {
-                GlobalStatus.Text = reason;
+                GlobalStatus.Text = detail;
             }
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, ControlsText.Validation, FindingsText.CouldNotOpenValidationProblemMessage );
-        }
-        finally
-        {
-            opening.Dispose();
+            if ( !_closed && ReferenceEquals( session, Session ) )
+            {
+                ShowOperationFailure( ex, ControlsText.Validation, FindingsText.CouldNotOpenValidationProblemMessage );
+            }
         }
     }
 

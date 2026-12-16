@@ -378,12 +378,6 @@
   <data name="NoExplicitAnchorsToReset" xml:space="preserve">
     <value>Nema eksplicitnih sidara za vraćanje.</value>
   </data>
-  <data name="NoFilesWereWritten" xml:space="preserve">
-    <value>{0} {1}. Nijedna datoteka nije upisana.</value>
-  </data>
-  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
-    <value>{0} {1}. Nijedna datoteka nije upisana; svi nacrti i dalje čekaju.</value>
-  </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Nema PDF-a</value>
   </data>
@@ -551,9 +545,6 @@
   </data>
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Vrati originalni tekst za izabranu izmenu</value>
-  </data>
-  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
-    <value>{0} Pregledajte izabrani problem validacije na nivou knjige. Nijedna datoteka nije upisana.</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVIDIRANI EPUB</value>
@@ -813,9 +804,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Znak BookProof-a mora koristiti svoj kanonski viewBox od 24 jedinice.</value>
-  </data>
-  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
-    <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Izabrana izmena više nema jedinstveno originalno sidro. Izaberite trenutnu izmenu.</value>

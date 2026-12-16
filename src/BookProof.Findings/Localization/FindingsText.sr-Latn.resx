@@ -300,4 +300,16 @@
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Izveštaj o validaciji je izvezen kao tekst</value>
   </data>
+  <data name="NoFilesWereWritten" xml:space="preserve">
+    <value>{0} {1}. Nijedna datoteka nije upisana.</value>
+  </data>
+  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
+    <value>{0} {1}. Nijedna datoteka nije upisana; svi nacrti i dalje čekaju.</value>
+  </data>
+  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
+    <value>{0} Pregledajte izabrani problem validacije na nivou knjige. Nijedna datoteka nije upisana.</value>
+  </data>
+  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
+    <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
+  </data>
 </root>

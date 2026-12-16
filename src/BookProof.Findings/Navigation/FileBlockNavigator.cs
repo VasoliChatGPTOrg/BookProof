@@ -1,0 +1,57 @@
+namespace Vipl.BookProof.Findings.Navigation;
+
+/// <summary>The open document and the two ways to reveal a problem that prevents a file write.</summary>
+public interface IFileBlockHost
+{
+    EditingSession? AvailableSession { get; }
+    ValidationCheck Validation { get; }
+
+    Task FocusProblemsAsync();
+
+    Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic );
+
+    void Select( InspectionRow problem );
+
+    Task<string?> OpenProblemAsync( InspectionRow problem );
+}
+
+/// <summary>A draft error takes precedence over committed validation. Never follow an error into a replacement project.</summary>
+public sealed class FileBlockNavigator( IFileBlockHost host )
+{
+    private readonly SuppressionScope _opening = new();
+
+    public async Task<string?> OpenAsync( string reason )
+    {
+        if ( _opening.Suppressed || host.AvailableSession is not { } session )
+            return null;
+        using var opening = _opening.Enter();
+        var invalid = session.Buffers.FirstOrDefault( buffer => buffer is { Modified: true, Diagnostic: not null } );
+        var revision = invalid?.Revision;
+        var check = host.Validation;
+        await host.FocusProblemsAsync();
+        if ( !Current() )
+            return null;
+        if ( invalid is not null )
+        {
+            if ( !SameDraft() || invalid.Diagnostic is not { } diagnostic )
+                return FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave;
+            var detail = await host.OpenDraftAsync( invalid, invalid.Draft, diagnostic );
+            if ( !Current() )
+                return null;
+            return SameDraft() && invalid.Diagnostic == diagnostic
+                ? ControlsText.Format( FindingsText.NoFilesWereWrittenAllDraftsRemainPending, reason, detail )
+                : FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave;
+        }
+        if ( !ReferenceEquals( check, host.Validation ) || check.FirstError is not { } problem )
+            return null;
+        host.Select( problem );
+        if ( problem.Source is null )
+            return ControlsText.Format( FindingsText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
+        var status = await host.OpenProblemAsync( problem );
+        return Current() && ReferenceEquals( check, host.Validation ) ? ControlsText.Format( FindingsText.NoFilesWereWritten, reason, status ) : null;
+
+        bool Current() => ReferenceEquals( session, host.AvailableSession );
+
+        bool SameDraft() => invalid is { Modified: true } && revision == invalid.Revision && ReferenceEquals( session.FindBuffer( invalid.Side, invalid.Path ), invalid );
+    }
+}

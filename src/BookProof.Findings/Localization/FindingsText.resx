@@ -300,4 +300,16 @@
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
   </data>
+  <data name="NoFilesWereWritten" xml:space="preserve">
+    <value>{0} {1}. No files were written.</value>
+  </data>
+  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
+    <value>{0} {1}. No files were written; all drafts remain pending.</value>
+  </data>
+  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
+    <value>{0} Review the selected book-wide validation problem. No files were written.</value>
+  </data>
+  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
+    <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
+  </data>
 </root>

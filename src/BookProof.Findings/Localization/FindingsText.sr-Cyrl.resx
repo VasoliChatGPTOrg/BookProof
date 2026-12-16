@@ -301,4 +301,16 @@
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Извештај о валидацији је извезен као текст</value>
   </data>
+  <data name="NoFilesWereWritten" xml:space="preserve">
+    <value>{0} {1}. Ниједна датотека није уписана.</value>
+  </data>
+  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
+    <value>{0} {1}. Ниједна датотека није уписана; сви нацрти и даље чекају.</value>
+  </data>
+  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
+    <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
+  </data>
+  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
+    <value>Нацрт се променио током отварања његове грешке. Поновите чување или извоз са тренутним извором.</value>
+  </data>
 </root>

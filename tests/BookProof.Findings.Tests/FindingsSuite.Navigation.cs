@@ -7,6 +7,54 @@ namespace Vipl.BookProof.Findings.Tests;
 
 internal sealed partial class FindingsSuite
 {
+    private static async Task FollowBlockedWrite()
+    {
+        const string path = "book.xhtml";
+        const string invalid = "<p>draft</wrong>";
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, await ChapterBook( ( path, "<p>Original</p>" ) ) );
+        var buffer = session.Open( BookSide.Revision, path );
+        session.UpdateDraft( buffer, invalid );
+        Check( buffer.Diagnostic is not null );
+        var host = new BlockHost( session );
+        FileBlockNavigator navigation = new( host );
+        Check( await navigation.OpenAsync( "save" ) is not null && host.Visits == 1 );
+        host.OnFocus = () =>
+        {
+            session.UpdateDraft( buffer, buffer.Baseline );
+            session.UpdateDraft( buffer, invalid );
+        };
+        Check( await navigation.OpenAsync( "save" ) == FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave );
+        Check( host.Visits == 1 && buffer.Modified && buffer.Draft == invalid );
+        host.OnFocus = () => host.AvailableSession = new EditingSession();
+        Check( await navigation.OpenAsync( "save" ) is null && host.Visits == 1 );
+    }
+
+    private sealed class BlockHost( EditingSession session ) : IFileBlockHost
+    {
+        public EditingSession? AvailableSession { get; internal set; } = session;
+        public ValidationCheck Validation { get; } = new();
+        internal int Visits { get; private set; }
+        internal Action? OnFocus { get; set; }
+
+        public Task FocusProblemsAsync()
+        {
+            OnFocus?.Invoke();
+            return Task.CompletedTask;
+        }
+
+        public Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
+        {
+            Check( source == buffer.Draft && diagnostic == buffer.Diagnostic );
+            Visits ++;
+            return Task.FromResult<string?>( diagnostic.Message );
+        }
+
+        public void Select( InspectionRow problem ) => throw new CheckFailedException( problem.Name );
+
+        public Task<string?> OpenProblemAsync( InspectionRow problem ) => throw new CheckFailedException( problem.Name );
+    }
+
     // #681 and #602: a selection is scoped to the published run, even if the replacement book has identical text.
     private static async Task FollowAudit()
     {

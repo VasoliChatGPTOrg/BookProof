@@ -378,12 +378,6 @@
   <data name="NoExplicitAnchorsToReset" xml:space="preserve">
     <value>No explicit anchors to reset.</value>
   </data>
-  <data name="NoFilesWereWritten" xml:space="preserve">
-    <value>{0} {1}. No files were written.</value>
-  </data>
-  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
-    <value>{0} {1}. No files were written; all drafts remain pending.</value>
-  </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
   </data>
@@ -551,9 +545,6 @@
   </data>
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Restore original text for selected change</value>
-  </data>
-  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
-    <value>{0} Review the selected book-wide validation problem. No files were written.</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>REVISED EPUB</value>
@@ -813,9 +804,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>The BookProof mark must use its canonical 24-unit view box.</value>
-  </data>
-  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
-    <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>The selected change no longer has a unique original anchor. Select a current change.</value>

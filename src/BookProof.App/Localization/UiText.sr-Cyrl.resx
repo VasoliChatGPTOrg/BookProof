@@ -379,12 +379,6 @@
   <data name="NoExplicitAnchorsToReset" xml:space="preserve">
     <value>Нема експлицитних сидара за враћање.</value>
   </data>
-  <data name="NoFilesWereWritten" xml:space="preserve">
-    <value>{0} {1}. Ниједна датотека није уписана.</value>
-  </data>
-  <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
-    <value>{0} {1}. Ниједна датотека није уписана; сви нацрти и даље чекају.</value>
-  </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Нема PDF-а</value>
   </data>
@@ -552,9 +546,6 @@
   </data>
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Врати оригинални текст за изабрану измену</value>
-  </data>
-  <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
-    <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
   </data>
   <data name="RevisedEpubSourceHeader" xml:space="preserve">
     <value>РЕВИДИРАНИ EPUB</value>
@@ -814,9 +805,6 @@
   </data>
   <data name="TheBookProofMarkMustUseItsCanonical24Unit" xml:space="preserve">
     <value>Знак BookProof-а мора користити свој канонски viewBox од 24 јединице.</value>
-  </data>
-  <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
-    <value>Нацрт се променио током отварања његове грешке. Поновите чување или извоз са тренутним извором.</value>
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>

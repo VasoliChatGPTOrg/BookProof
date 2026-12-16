@@ -15,6 +15,8 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
         await CultureIndependenceChecks();
         await ReportChecks();
         await AccessibilityAuditChecks();
+        // #681, #648 and 0ef5d224. GuiSuite.FileCommands keeps the keyboard, Code selection and no-write checks.
+        await Test( "Blocked writes follow the original draft error only while its session and revision survive", FollowBlockedWrite );
         await Test( "Audit navigation stops when a different session takes over the selected document", FollowAudit );
 
         // Issue #602 (typed finding identity, source and scope, category/severity, stable anchor, input revision/draft version):
