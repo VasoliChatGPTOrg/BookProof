@@ -49,9 +49,11 @@ public sealed class SourceDraftCommands( ISourceCommandHost host )
         return true;
     }
 
-    public string? ProfileElementsUnavailable( string[] tags )
+    public string? ProfileElementsUnavailable( string[] tags ) => CheckElements( Session.Project.Profile.AllowedElements, tags );
+
+    // The profile may still be invalid while the user is editing it. Missing rules must refuse all tags.
+    private static string? CheckElements( IReadOnlySet<string>? allowed, string[] tags )
     {
-        var allowed = Session.Project.Profile.AllowedElements;
         if ( allowed is not null && Array.TrueForAll( tags, allowed.Contains ) )
             return null;
         var refused = tags.Where( tag => allowed?.Contains( tag ) != true ).Select( tag => "<" + tag + ">" );
