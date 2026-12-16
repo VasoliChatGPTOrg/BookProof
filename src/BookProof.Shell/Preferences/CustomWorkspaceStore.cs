@@ -1,18 +1,21 @@
+using System.Collections.Immutable;
 using System.Text.Json;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
 
-namespace Vipl.BookProof.App.Files;
+namespace Vipl.BookProof.Shell.Preferences;
 
 /// <summary>
 /// The person's custom workspaces, kept beside the other preferences so every project can open them. A missing or
 /// damaged file reads as no workspaces and never prevents startup; a failed write leaves the previous file in place.
 /// </summary>
-internal sealed class CustomWorkspaceStore( string settingsPath )
+public sealed class CustomWorkspaceStore( string settingsPath )
 {
     private static readonly Lock Gate = new();
-    private static readonly JsonSerializerOptions ReadOptions = SavedEntries.ForEntries<CustomWorkspace>( PreferenceJson.Default.Options );
+    private static readonly JsonSerializerOptions ReadOptions = SavedEntries.ForEntries<CustomWorkspace>( LayoutPreferenceJson.Default.Options );
 
-    internal ImmutableArray<CustomWorkspace> Read()
+    public ImmutableArray<CustomWorkspace> Read()
     {
         lock ( Gate )
         {
@@ -28,13 +31,13 @@ internal sealed class CustomWorkspaceStore( string settingsPath )
     }
 
     /// <summary>Replaces the stored list; returns whether it was written.</summary>
-    internal bool Write( ImmutableArray<CustomWorkspace> workspaces )
+    public bool Write( ImmutableArray<CustomWorkspace> workspaces )
     {
         lock ( Gate )
         {
             try
             {
-                PreferenceFile.WriteJson( settingsPath, workspaces.ToArray(), PreferenceJson.Default.CustomWorkspaceArray );
+                PreferenceFile.WriteJson( settingsPath, workspaces.ToArray(), LayoutPreferenceJson.Default.CustomWorkspaceArray );
                 return true;
             }
             catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )

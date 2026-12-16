@@ -285,4 +285,7 @@ Suggestion: {4}</value>
   <data name="RibbonUnresolved" xml:space="preserve">
     <value>Unresolved</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>The personal dictionary changed. Reopen it before saving edits.</value>
+  </data>
 </root>

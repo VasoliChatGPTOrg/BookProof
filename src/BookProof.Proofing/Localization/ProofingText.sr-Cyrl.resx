@@ -286,4 +286,7 @@
   <data name="RibbonUnresolved" xml:space="preserve">
     <value>Нерешено</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>Лични речник је промењен. Поново га отворите пре чувања измена.</value>
+  </data>
 </root>

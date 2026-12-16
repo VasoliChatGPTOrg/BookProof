@@ -1,6 +1,7 @@
 using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Automation.Themes;
 
 namespace Vipl.BookProof.Automation;
@@ -14,5 +15,9 @@ public sealed class AutomationModule : IBookProofModule, ILocalizedModule, IStyl
 
     public Styles CreateStyles() => new AutomationLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, AutomationSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, AutomationSession>();
+        services.AddSingleton( provider => new RuleLibraryStore( provider.GetRequiredService<IWorkspacePreferences>().PathFor( RuleLibraryStore.SettingsFileName ) ) );
+    }
 }

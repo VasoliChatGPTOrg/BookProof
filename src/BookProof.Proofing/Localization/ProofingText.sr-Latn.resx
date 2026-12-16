@@ -285,4 +285,7 @@ Predlog: {4}</value>
   <data name="RibbonUnresolved" xml:space="preserve">
     <value>Nerešeno</value>
   </data>
+  <data name="PersonalDictionaryChanged" xml:space="preserve">
+    <value>Lični rečnik je promenjen. Ponovo ga otvorite pre čuvanja izmena.</value>
+  </data>
 </root>

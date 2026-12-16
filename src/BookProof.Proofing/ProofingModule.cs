@@ -1,6 +1,7 @@
 using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Proofing.Themes;
 
 namespace Vipl.BookProof.Proofing;
@@ -14,5 +15,10 @@ public sealed class ProofingModule : IBookProofModule, ILocalizedModule, IStyled
 
     public Styles CreateStyles() => new ProofingLayout();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, ProofingSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, ProofingSession>();
+        services.AddSingleton( provider => new PersonalProofingDictionary( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "proofing-dictionary.json" ) ) );
+        services.AddSingleton( provider => new InstalledSpellingDictionaries( provider.GetRequiredService<IWorkspacePreferences>() ) );
+    }
 }

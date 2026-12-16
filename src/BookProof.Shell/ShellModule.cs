@@ -3,6 +3,8 @@ using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preferences;
+using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
 
@@ -20,6 +22,8 @@ public sealed class ShellModule : IBookProofModule, ILocalizedModule, IStyledMod
     public void Register( IServiceCollection services )
     {
         services.AddScoped<ISessionParticipant<EditingSession>, ShellSession>();
+        services.AddSingleton( provider => new NamedLayoutStore( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "layouts.json" ) ) );
+        services.AddSingleton( provider => new CustomWorkspaceStore( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "workspaces.json" ) ) );
         DocumentStatusFields.Register( services );
     }
 }

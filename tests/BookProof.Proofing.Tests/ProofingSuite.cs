@@ -24,6 +24,35 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
     {
         await TypographyFindingChecks();
 
+        // #680 and GuiSuite.ProofingDictionaries. A stale personal dictionary edit must leave the concurrent update intact.
+        await Test( "A competing dictionary edit preserves the newer terms",
+            async () =>
+            {
+                var directory = Directory.CreateTempSubdirectory( "bookproof-dictionary" );
+                try
+                {
+                    var path = Path.Combine( directory.FullName, "terms.json" );
+                    var first = new PersonalProofingDictionary( path );
+                    var second = new PersonalProofingDictionary( path );
+                    var previous = first.Current;
+                    ProofingTerm term = new( "fr", "livre" );
+                    await second.ReplaceAsync( second.Current, [ term ], CancellationToken.None );
+                    try
+                    {
+                        await first.ReplaceAsync( previous, [ new( "fr", "café" ) ], CancellationToken.None );
+                        throw new CheckFailedException( "A stale dictionary edit was accepted" );
+                    }
+                    catch ( InvalidDataException )
+                    {
+                        Check( ( await first.RefreshAsync( CancellationToken.None ) ).Single() == term );
+                    }
+                }
+                finally
+                {
+                    directory.Delete( true );
+                }
+            } );
+
         // #680 and #681. Ignore once follows the local context. A superseded scan cannot discard the ignore or publish an older queue.
         await Test( "Only a current proofing scan may replace the queue and its temporary ignores",
             async () =>

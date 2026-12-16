@@ -1,12 +1,14 @@
-namespace Vipl.BookProof.App.Configuration;
+using Vipl.BookProof.Preferences;
 
-internal sealed class InstalledSpellingDictionaries( StudioAppearance appearance )
+namespace Vipl.BookProof.Proofing;
+
+public sealed class InstalledSpellingDictionaries( IWorkspacePreferences preferences )
 {
-    internal const string DirectoryName = "spelling";
+    public const string DirectoryName = "spelling";
 
-    internal string Root => Path.Combine( Path.GetDirectoryName( appearance.SettingsPath )!, DirectoryName );
+    public string Root => preferences.PathFor( DirectoryName );
 
-    internal SpellingLexicons Load( CancellationToken ct )
+    public SpellingLexicons Load( CancellationToken ct )
     {
         var dictionaries = new List<ProofingDictionaryImport>();
         try

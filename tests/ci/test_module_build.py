@@ -440,7 +440,7 @@ class ModuleBuildTests(unittest.TestCase):
         # rules, heuristics and plans that Automation runs left Core for the headless Preparation package, so the functional
         # area lists both packages and Automation consumes that domain. Preparation is neither a layout nor the editor.
         self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography', 'BookProof.Module.ReviewEngine'))
+                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Preferences'))
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
@@ -481,7 +481,7 @@ class ModuleBuildTests(unittest.TestCase):
         # consumes the accessor generator and the shared UI package as well.
         # #649: the proofing issues panel moved here and shows its rows in the findings table, which Findings owns.
         self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Findings', 'BookProof.Module.Typography'))
+                                   uses=('BookProof.Module.Findings', 'BookProof.Module.Typography', 'BookProof.Module.Preferences'))
 
     def test_structural_edits_have_headless_owners(self):
         # #678 and #667. Design breaks and list commands share one list engine. Print shares notes with the editor.
@@ -531,7 +531,9 @@ class ModuleBuildTests(unittest.TestCase):
         path = 'src/BookProof.Preferences/PreferenceStore.cs'
         changed = {**files, path: (files[path][0], 'b' * 40)}
         after = plan(registry, changed)['modules']
+        # #680 and #682. Each domain registers its own file in the active profile.
         self.assertEqual({owner, 'BookProof.Module.Lexicon', 'BookProof.Module.Shell',
+                          'BookProof.Module.Proofing', 'BookProof.Module.Automation',
                           'BookProof.Module.PrintSetup', 'BookProof.Module.Reading'},
                          {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
 

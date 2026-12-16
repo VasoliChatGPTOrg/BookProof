@@ -16,6 +16,34 @@ internal sealed partial class AutomationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #585 and #682. Keeping one rule family must preserve a different family's latest edit in another window.
+        await Test( "Independent rule libraries merge by rule family",
+            () =>
+        {
+            var directory = Directory.CreateTempSubdirectory( "bookproof-rules" );
+            try
+            {
+                var path = Path.Combine( directory.FullName, RuleLibraryStore.SettingsFileName );
+                var first = new RuleLibraryStore( path );
+                var second = new RuleLibraryStore( path );
+                Check( first.Read() == new UserRuleLibrary() );
+                Check( second.Keep( saved => saved with
+                {
+                    Css = "css"
+                } ) );
+                Check( first.Keep( saved => saved with
+                {
+                    Text = "text"
+                } ) );
+                Check( second.Read() == new UserRuleLibrary( "text", "css" ) );
+            }
+            finally
+            {
+                directory.Delete( true );
+            }
+            return Task.CompletedTask;
+        } );
+
         var module = new AutomationModule();
         await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
         var factory = provider.GetRequiredService<IServiceScopeFactory>();

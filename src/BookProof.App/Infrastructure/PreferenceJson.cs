@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Infrastructure;
 
@@ -9,8 +8,4 @@ namespace Vipl.BookProof.App.Infrastructure;
 /// </summary>
 [ JsonSerializable( typeof( InterfaceLanguage ) ) ]
 [ JsonSerializable( typeof( AppearancePreference ) ) ]
-[ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
-[ JsonSerializable( typeof( CustomWorkspace[] ) ) ]
-[ JsonSerializable( typeof( ImmutableArray<ProofingTerm> ) ) ]
-[ JsonSerializable( typeof( UserRuleLibrary ) ) ]
 internal sealed partial class PreferenceJson : JsonSerializerContext;

@@ -2608,9 +2608,6 @@
   <data name="LiveProofingWaiting" xml:space="preserve">
     <value>Чека се исправан текст ревизије за проверу.</value>
   </data>
-  <data name="PersonalDictionaryChanged" xml:space="preserve">
-    <value>Лични речник је промењен. Поново га отворите пре чувања измена.</value>
-  </data>
   <data name="ProofingDictionaryTermAdded" xml:space="preserve">
     <value>Термин је додат у речник.</value>
   </data>
