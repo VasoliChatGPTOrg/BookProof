@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
-internal interface IStudioDialogs : IEpubStructureDialogs
+internal interface IStudioDialogs : IEpubStructureDialogs<Window>
 {
     Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source );
 

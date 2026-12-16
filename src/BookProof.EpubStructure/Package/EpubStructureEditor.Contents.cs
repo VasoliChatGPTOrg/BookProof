@@ -1,6 +1,6 @@
 namespace Vipl.BookProof.EpubStructure;
 
-public sealed partial class EpubStructureEditor
+public sealed partial class EpubStructureEditor<TOwner>
 {
     public void RegisterContents<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {

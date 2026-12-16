@@ -1,11 +1,11 @@
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Workspace services shared by the EPUB editors. The host supplies navigation, file access and error reporting.</summary>
-public interface IEpubStructureHost
+public interface IEpubStructureHost<TOwner>
 {
     EditingSession Session { get; }
-    Window Owner { get; }
-    IEpubStructureDialogs Dialogs { get; }
+    TOwner Owner { get; }
+    IEpubStructureDialogs<TOwner> Dialogs { get; }
     bool Closed { get; }
     string? Status { get; set; }
     string ContentsTitle { get; }

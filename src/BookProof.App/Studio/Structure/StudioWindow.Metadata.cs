@@ -2,17 +2,17 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private EpubStructureEditor StructureEditor => field ??= new( new StructureHost( this ), new PackageCommands( () => Session, UiText.Lookup ) );
+    private EpubStructureEditor<Window> StructureEditor => field ??= new( new StructureHost( this ), new PackageCommands( () => Session, UiText.Lookup ) );
 
     private void RegisterMetadataCommands() => StructureEditor.RegisterPackage( _commandRouter );
 
     private void RegisterContentsCommands() => StructureEditor.RegisterContents( _commandRouter );
 
-    private sealed class StructureHost( StudioWindow window ) : IEpubStructureHost
+    private sealed class StructureHost( StudioWindow window ) : IEpubStructureHost<Window>
     {
         public EditingSession Session => window.Session;
         public Window Owner => window;
-        public IEpubStructureDialogs Dialogs => window.Dialogs;
+        public IEpubStructureDialogs<Window> Dialogs => window.Dialogs;
         public bool Closed => window._closed;
         public string ContentsTitle => NavigationText.Contents;
         public string BookTitle => UiText.Book;
