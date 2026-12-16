@@ -2,9 +2,11 @@ using AngleSharp.Dom;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.UI.Controls;
@@ -201,8 +203,8 @@ public sealed class RibbonTabHeader( TabControl ribbon, Control documentTitle, C
                 }
                 else if ( ReferenceEquals( tab.HeaderTemplate, CompactTabHeader ) )
                 {
-                    tab.ClearValue( Control.MaxWidthProperty );
-                    tab.ClearValue( TabItem.HeaderTemplateProperty );
+                    tab.ClearValue( Layoutable.MaxWidthProperty );
+                    tab.ClearValue( HeaderedContentControl.HeaderTemplateProperty );
                 }
                 tab.IsVisible = active || Placed( tab ) && used + _tabWidths[ tab ] <= budget;
                 if ( tab.IsVisible && !active )
