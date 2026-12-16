@@ -70,7 +70,14 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
                 FindingsRun Begin() => registry.Begin( FindingSource.Proofing, scope.Input );
 
                 Check( results.Publish( Begin(), scope, new(), [ issue ] ) );
+                // #680. A rescan can publish the same finding while its confirmation dialog is open.
+                var confirmed = results.Current( session )!;
+                Check( results.Publish( Begin(), scope, new(), [ issue ] ) );
                 var queue = results.Current( session )!;
+                Check( !confirmed.MatchesConfirmation( queue, issue, issue ) );
+                Check( queue.MatchesConfirmation( queue, issue, issue ) );
+                Check( !queue.MatchesConfirmation( queue, issue, null ) );
+                Check( queue.MatchesConfirmation( queue, null, issue ) );
                 Check( results.IgnoreOnce( queue, issue ) );
                 Check( results.Current( session )!.Open.IsEmpty );
                 var late = Begin();

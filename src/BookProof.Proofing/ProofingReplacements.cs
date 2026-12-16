@@ -64,8 +64,8 @@ public sealed class ProofingReplacements( IProofingReplacementHost host, Finding
     private async Task ApplyConfirmedProofingReplacementsAsync( LatestOperation.Ticket work, ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings,
         ProofingDiagnostic? startedFrom, ProofingBatch? batch = null )
     {
-        if ( !work.IsCurrent || !ReferenceEquals( queue, host.Queue ) || !host.Ready ||
-            ( startedFrom is not null && host.Active != startedFrom ) || batch?.StillListed( host.Visible() ) == false )
+        if ( !work.IsCurrent || !host.Ready || !queue.MatchesConfirmation( host.Queue, startedFrom, host.Active ) ||
+            batch?.StillListed( host.Visible() ) == false )
         {
             host.Report( ProofingText.ProofingQueueRequiresCheck );
             return;

@@ -23,6 +23,10 @@ public sealed record ProofingQueue( ProofingScope Request, ProofingSettings Sett
 {
     public IEnumerable<ProofingFinding> Findings => Results.Findings.OfType<ProofingFinding>();
 
+    /// <summary>A confirmation belongs to the exact scan that opened it. A batch can start without a selected row.</summary>
+    public bool MatchesConfirmation( ProofingQueue? current, ProofingDiagnostic? startedFrom, ProofingDiagnostic? active ) =>
+        ReferenceEquals( this, current ) && ( startedFrom is null || active == startedFrom );
+
     /// <summary>The findings still to correct, in the order the check reported them.</summary>
     public ImmutableArray<ProofingDiagnostic> Open => [ .. Findings.Where( finding => finding.Resolution == FindingResolution.Open ).Select( finding => finding.Diagnostic ) ];
 
