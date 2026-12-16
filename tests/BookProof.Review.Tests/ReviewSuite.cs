@@ -189,7 +189,9 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             List<string> applied = [];
             ComparisonCommands settings = new( () => decisions, key => "sr " + key );
-            settings.Register( router, () => Task.CompletedTask, ( id, options ) =>
+            settings.Register( router,
+                () => Task.CompletedTask,
+                ( id, options ) =>
             {
                 Check( session.Project.Options == options );
                 // #656. Report the applied option in the module, including the new scope or granularity.
