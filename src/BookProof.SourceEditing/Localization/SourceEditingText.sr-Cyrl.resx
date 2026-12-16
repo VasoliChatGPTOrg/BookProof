@@ -512,9 +512,6 @@
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Извор само за читање. Изаберите и копирајте текст; садржај књиге се овде не може уређивати. </value>
   </data>
-  <data name="ResourceEditingHelp" xml:space="preserve">
-    <value>Сваки HTML ресурс има сопствени уређивач и нацрт. Избор, куцање, лепљење и измене пасуса остају у тој датотеци. Спајање или дељење EPUB датотека захтева засебну структурну команду и овде није доступно.</value>
-  </data>
   <data name="SourceEditorIdentity" xml:space="preserve">
     <value>{0} изворни код · {1} · {2}</value>
   </data>

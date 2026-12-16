@@ -249,7 +249,7 @@ internal sealed partial class GuiSuite
 
         // The editor header reads title, book file, resource and edit state from the left.
         var header = SourceHeader( studio, BookSide.Revision );
-        Check( header.GetVisualDescendants().OfType<TextBlock>().First().Text == UiText.CurrentEpubTitle && Label( "Book" ) is { IsVisible: true } bookName && bookName.Text == studio.Session.Project.After!.Name
+        Check( header.GetVisualDescendants().OfType<TextBlock>().First().Text == DocumentSurfacesText.CurrentEpubTitle && Label( "Book" ) is { IsVisible: true } bookName && bookName.Text == studio.Session.Project.After!.Name
                && Label( "File" ).Text == "book.xhtml" && Label( "Role" ).FindAncestorOfType<Border>()!.Classes.Contains( "studio-source-badge" ),
             "The editor header does not identify the book, resource and state" );
         var paneCommands = header.GetVisualDescendants().OfType<Button>()

@@ -48,9 +48,6 @@
   <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
     <value>Automatski raspored panela je vraćen · alat otvarate komandama Paneli ili Pretraga</value>
   </data>
-  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
-    <value> · Pomoćni HTML · van kičme</value>
-  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Dostupno u prikazu Dizajn ili Podeljeno; izvorni kod je neprekidan.</value>
   </data>
@@ -111,14 +108,8 @@
   <data name="ChangesPanel" xml:space="preserve">
     <value>Panel izmena</value>
   </data>
-  <data name="ChapterBoundarySuffix" xml:space="preserve">
-    <value> · Granica poglavlja</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · izabran je provereni izvor</value>
-  </data>
-  <data name="ChooseADocument" xml:space="preserve">
-    <value>Izaberite dokument</value>
   </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Očisti HTML</value>
@@ -594,9 +585,6 @@
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>Nijedna izmena ne odgovara trenutnim filterima.</value>
   </data>
-  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
-    <value>Nijedan dokument nije otvoren. Izaberite resurs iz Knjige.</value>
-  </data>
   <data name="NoDocumentSelected" xml:space="preserve">
     <value>Nijedan dokument nije izabran</value>
   </data>
@@ -609,9 +597,6 @@
   <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
     <value>{0} {1}. Nijedna datoteka nije upisana; svi nacrti i dalje čekaju.</value>
   </data>
-  <data name="NoLoaded" xml:space="preserve">
-    <value>{0} nije učitan</value>
-  </data>
   <data name="NoPdf" xml:space="preserve">
     <value>Nema PDF-a</value>
   </data>
@@ -623,9 +608,6 @@
   </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Otvorite još jedan dokument da biste prelazili između kartica.</value>
-  </data>
-  <data name="Open" xml:space="preserve">
-    <value>Otvori {0}</value>
   </data>
   <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
     <value>Otvorite knjigu ili izvorni PDF pre čuvanja projekta.</value>
@@ -684,17 +666,11 @@
   <data name="Opened" xml:space="preserve">
     <value>Otvoreno: {0}</value>
   </data>
-  <data name="OriginalEpubSourceHeader" xml:space="preserve">
-    <value>ORIGINALNI EPUB</value>
-  </data>
   <data name="OriginalPDF" xml:space="preserve">
     <value>Originalni PDF</value>
   </data>
   <data name="OriginalPrintedPageDetail" xml:space="preserve">
     <value>Odštampana oznaka originalnog EPUB-a: {0}; izvor: {1}; oznaka: {2}</value>
-  </data>
-  <data name="OriginalSourceName" xml:space="preserve">
-    <value>original</value>
   </data>
   <data name="OriginalSourcePositionDetail" xml:space="preserve">
     <value>Originalni izvor: {0}; podržani pasus/blok: {1}.</value>
@@ -924,9 +900,6 @@
   <data name="ResolvingALocalSourceReference" xml:space="preserve">
     <value>Razrešavanje lokalne reference izvora…</value>
   </data>
-  <data name="ResourceBoundary" xml:space="preserve">
-    <value>Granica resursa {0}: {1}</value>
-  </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resurs je otvoren; tačan opseg nije prijavljen</value>
   </data>
@@ -947,9 +920,6 @@
   </data>
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>EPUB revizije · prvo otvorite reviziju.</value>
-  </data>
-  <data name="RevisionSourceName" xml:space="preserve">
-    <value>revizija</value>
   </data>
   <data name="Ruler" xml:space="preserve">
     <value>Lenjir</value>
@@ -1109,9 +1079,6 @@
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Dijagnostika izvora je zastarela; izaberite trenutnu grešku.</value>
-  </data>
-  <data name="SourceDocumentSuffix" xml:space="preserve">
-    <value> · Izvorni dokument</value>
   </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · greška izvora {2}:{3}</value>
@@ -2853,12 +2820,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FigureListGenerated" xml:space="preserve">
     <value>Napravljen je spisak od {0} slika.</value>
   </data>
-  <data name="CurrentEpubSourceHeader" xml:space="preserve">
-    <value>TEKUĆI EPUB</value>
-  </data>
-  <data name="OriginalOcrSourceHeader" xml:space="preserve">
-    <value>ORIGINALNI OCR</value>
-  </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Zameni mesta tekstualnim panelima</value>
   </data>
@@ -2894,9 +2855,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Visina reda</value>
-  </data>
-  <data name="CurrentEpubTitle" xml:space="preserve">
-    <value>Trenutni EPUB</value>
   </data>
   <data name="MenuSaveAndExport" xml:space="preserve">
     <value>Čuvanje i izvoz</value>

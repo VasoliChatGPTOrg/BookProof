@@ -1,4 +1,3 @@
-using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Vipl.BookProof.Shell;
 
@@ -171,7 +170,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = RefreshStatus( selectionLost, after );
         UpdateLivePdfControls();
         UpdateFileCommands();
-        AttachLiveBooks( before, after );
+        Panes.AttachLiveBooks( before, after );
     }
 
     /// <summary>Forgets the PDF pane controls of a layout without the scan column.</summary>
@@ -216,12 +215,7 @@ public sealed partial class StudioWindow
         {
             panes.Add( PdfPages.LivePdfPane() );
         }
-        BookSide[] order = State is { Mode: WorkMode.Compare, TextPanesSwapped: true } ? [ BookSide.Revision, BookSide.Original ] : [ BookSide.Original, BookSide.Revision ];
-        panes.AddRange( order
-            .Where( side => State.Mode != WorkMode.Edit || side != BookSide.Original && hasRevision )
-            // A reference out of view stays attached and compared; only its pane is left out.
-            .Where( side => side != BookSide.Original || !triple || State.OriginalPaneShown )
-            .Select( LivePane ) );
+        panes.AddRange( DocumentPanes.VisibleSides( State, hasRevision ).Select( Panes.LivePane ) );
 
         // The Print workspace shows the print of the revision beside it.
         _printPreviewPaneShown = PrintPreviewOffered && panes.Count == 1;
@@ -250,86 +244,13 @@ public sealed partial class StudioWindow
         }
     };
 
-    private void AttachLiveBooks( Book? before, Book? after )
-    {
-        if ( before is not null )
-        {
-            Views[ BookSide.Original ].Book = before;
-        }
-
-        if ( after is not null )
-        {
-            Views[ BookSide.Revision ].Book = after;
-        }
-    }
-
-    private Control LivePane( BookSide side )
-    {
-        var book = Session.BookFor( side );
-        // A pane is named by its role in the comparison, never by where it stands.
-        var title = State.Mode == WorkMode.Edit ? UiText.CurrentEpubTitle
-            : side == BookSide.Revision ? UiText.CurrentEpubSourceHeader
-            : book?.IsEpub != false ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader;
-        if ( book is not null )
-            return Views.Render( side, () => BuildBookPane( side, title ) );
-        var original = side == BookSide.Original;
-        var source = original ? UiText.OriginalSourceName : UiText.RevisionSourceName;
-        return SourcePane( BookSourceKind( side ), title, UiText.Format( UiText.NoLoaded, source ),
-            Cmd( original ? "open-original" : "open-revision", UiText.Format( UiText.Open, source ), "document" ) );
-    }
-
-    private Control BuildBookPane( BookSide side, string title )
-    {
-        var book = Session.BookFor( side )!;
-        var path = State.ResourceFor( side, book );
-        if ( path is null )
-        {
-            return SourcePane( BookSourceKind( side ),
-                title,
-                book.Name,
-                SourcePlaceholder( UiText.NoDocumentOpenChooseAResourceFromBook, Cmd( "focus-book", UiText.ChooseADocument, "outline" ) ),
-                role: side == BookSide.Original ? ControlsText.ReadOnly : ControlsText.Editable );
-        }
-
-        var buffers = State.ScopeFor( side, book ) == BookViewScope.EntireEpub
-            ? book.Documents
-                .Concat( book.AuxiliaryDocuments.Where( d => d.Path == path || State.OpenDocuments.GetValueOrDefault( side )?.Contains( d.Path ) == true ) )
-                .Select( d => Session.Open( side, d.Path ) )
-                .ToArray()
-            : [ Session.Open( side, path ) ];
-        var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
-        var view = WithFloatingDocument( buffers, () => presentation switch
-        {
-            EditorView.Code => SplitView.CodeDocuments( buffers ),
-            EditorView.Split => SplitView.Split( buffers ),
-            _ => DesignView.Render( buffers )
-        } );
-        var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
-        pane.AddHandler( PointerPressedEvent,
-            ( _, _ ) =>
-        {
-            CancelChangeNavigation();
-            Positions.EndReveal( side );
-            ActivateBookSource( side, State.ActiveResources.GetValueOrDefault( side, path ) );
-        },
-            RoutingStrategies.Bubble,
-            true );
-        pane.AddHandler( PointerWheelChangedEvent, ( _, _ ) =>
-        {
-            Positions.EndReveal( side );
-            CancelChangeNavigation();
-        }, RoutingStrategies.Tunnel, true );
-        pane.AddHandler( KeyDownEvent, ( _, _ ) => Positions.EndReveal( side ), RoutingStrategies.Tunnel, true );
-        return pane;
-    }
-
     private void RebuildBookPane( BookSide side )
     {
         Positions.ForgetPending( side );
 
         if ( Views[ side ].Host is null )
             return;
-        LivePane( side );
+        Panes.LivePane( side );
         UpdateLayout();
     }
 

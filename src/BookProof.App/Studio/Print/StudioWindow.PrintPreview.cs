@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         }
 
         QueuePrintPreview();
-        return SourcePane( SourcePaneKind.Pdf, UiText.PrintPreviewCaption, PrintSettings.Profile.Name, panel, role: ControlsText.ReadOnly );
+        return Panes.Frame( SourcePaneKind.Pdf, UiText.PrintPreviewCaption, PrintSettings.Profile.Name, panel, role: ControlsText.ReadOnly );
     }
 
     /// <summary>Shows the view of the preview in the commands that state it.</summary>

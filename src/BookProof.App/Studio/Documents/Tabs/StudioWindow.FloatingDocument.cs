@@ -67,7 +67,7 @@ public sealed partial class StudioWindow
         }
 
         ShowFloatingDocumentWindow( buffer );
-        return SourcePlaceholder( UiText.Format( UiText.DocumentShownInItsOwnWindow, Path.GetFileName( buffer.Path ) ), Cmd( RedockCommand, UiText.RedockDocument, "document" ) );
+        return DocumentPanes.Placeholder( UiText.Format( UiText.DocumentShownInItsOwnWindow, Path.GetFileName( buffer.Path ) ), Cmd( RedockCommand, UiText.RedockDocument, "document" ) );
     }
 
     private void ShowFloatingDocumentWindow( SourceBuffer buffer )

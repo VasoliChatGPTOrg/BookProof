@@ -311,14 +311,14 @@ public sealed partial class StudioWindow : Window
 
     private Control PreviewDocument( string screen ) => screen switch
     {
-        "edit" => SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, true ) ),
-        "split" => Columns( SourcePane( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", CodePreview() ), SourcePane( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
-        "code" => Columns( SourcePane( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", CodePreview( true ) ), SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", CodePreview() ) ),
-        "pdf" => Columns( SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
-            SourcePane( SourcePaneKind.Original, UiText.OriginalEpubSourceHeader, "Kant_original.epub", Paper( true, false ) ),
-            SourcePane( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Paper( false, false ) ) ),
-        _ => Columns( SourcePane( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Paper( true, false ) ),
-            SourcePane( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, false ) ) )
+        "edit" => Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, true ) ),
+        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", CodePreview() ), Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
+        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", CodePreview( true ) ), Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", CodePreview() ) ),
+        "pdf" => Columns( Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
+            Panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, "Kant_original.epub", Paper( true, false ) ),
+            Panes.Frame( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Paper( false, false ) ) ),
+        _ => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Paper( true, false ) ),
+            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, false ) ) )
     };
 
     private InspectorPanel BuildInspector() => new( _names,

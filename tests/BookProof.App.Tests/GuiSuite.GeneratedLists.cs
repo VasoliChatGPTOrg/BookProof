@@ -105,14 +105,14 @@ internal sealed partial class GuiSuite
             var ( studio, booksPreserved ) = OpenTwoNavigationBooks();
             Execute( studio, "two-way" );
 
-            Check( Title( BookSide.Revision ) == UiText.CurrentEpubSourceHeader && Title( BookSide.Original ) == UiText.OriginalEpubSourceHeader,
+            Check( Title( BookSide.Revision ) == DocumentSurfacesText.CurrentEpubSourceHeader && Title( BookSide.Original ) == DocumentSurfacesText.OriginalEpubSourceHeader,
                 $"Pane titles: {Title( BookSide.Original )} / {Title( BookSide.Revision )}" );
             Check( File( BookSide.Revision ).Contains( studio.Session.Project.After!.Name, StringComparison.Ordinal ) && File( BookSide.Revision ).Contains( "book.xhtml", StringComparison.Ordinal ),
                 "The pane does not name its file and resource: " + File( BookSide.Revision ) );
             Check( Left( BookSide.Original ) < Left( BookSide.Revision ), "The original does not start on the left" );
 
             Execute( studio, "swap-text-panes" );
-            Check( Left( BookSide.Revision ) < Left( BookSide.Original ) && Title( BookSide.Revision ) == UiText.CurrentEpubSourceHeader && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ),
+            Check( Left( BookSide.Revision ) < Left( BookSide.Original ) && Title( BookSide.Revision ) == DocumentSurfacesText.CurrentEpubSourceHeader && Header( BookSide.Original ).Classes.Contains( "studio-read-only" ),
                 "Swapping changed a role instead of only the order" );
             Execute( studio, "swap-text-panes" );
             Check( Left( BookSide.Original ) < Left( BookSide.Revision ) && booksPreserved(), "Swapping twice did not restore the order or changed a book" );

@@ -486,4 +486,46 @@
   <data name="UpdatingDesignPreview" xml:space="preserve">
     <value>Updating Design preview…</value>
   </data>
+  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
+    <value> · Auxiliary HTML · outside the spine</value>
+  </data>
+  <data name="ChapterBoundarySuffix" xml:space="preserve">
+    <value> · Chapter boundary</value>
+  </data>
+  <data name="ChooseADocument" xml:space="preserve">
+    <value>Choose a document</value>
+  </data>
+  <data name="CurrentEpubSourceHeader" xml:space="preserve">
+    <value>CURRENT EPUB</value>
+  </data>
+  <data name="CurrentEpubTitle" xml:space="preserve">
+    <value>Current EPUB</value>
+  </data>
+  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
+    <value>No document open. Choose a resource from Book.</value>
+  </data>
+  <data name="NoLoaded" xml:space="preserve">
+    <value>No {0} loaded</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open {0}</value>
+  </data>
+  <data name="OriginalEpubSourceHeader" xml:space="preserve">
+    <value>ORIGINAL EPUB</value>
+  </data>
+  <data name="OriginalOcrSourceHeader" xml:space="preserve">
+    <value>ORIGINAL OCR</value>
+  </data>
+  <data name="OriginalSourceName" xml:space="preserve">
+    <value>original</value>
+  </data>
+  <data name="ResourceBoundary" xml:space="preserve">
+    <value>{0} resource boundary: {1}</value>
+  </data>
+  <data name="RevisionSourceName" xml:space="preserve">
+    <value>revision</value>
+  </data>
+  <data name="SourceDocumentSuffix" xml:space="preserve">
+    <value> · Source document</value>
+  </data>
 </root>

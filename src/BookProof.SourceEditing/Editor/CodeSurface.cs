@@ -126,7 +126,7 @@ public sealed class CodeSurface( ICodeSurfaceHost host )
         var sourceName = ControlsText.Format( SourceEditingText.SourceEditorIdentity, SideCaption( buffer.Side ), buffer.Path, buffer.ReadOnly ? ControlsText.ReadOnly : SourceEditingText.EditableDraft );
         AutomationProperties.SetName( source, sourceName );
         AutomationProperties.SetName( source.TextArea, sourceName );
-        AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? SourceEditingText.ReadOnlyCodeHelpPrefix : "" ) + SourceEditingText.ResourceEditingHelp );
+        AutomationProperties.SetHelpText( source, ( buffer.ReadOnly ? SourceEditingText.ReadOnlyCodeHelpPrefix : "" ) + ControlsText.ResourceEditingHelp );
     }
 
     /// <summary>Focusing a Code surface activates its subview and paragraph; scrolling queues a viewport reading.</summary>

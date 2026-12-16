@@ -370,7 +370,7 @@ internal sealed partial class GuiSuite
             Check( studio.State.ThreeWay && ( ( Grid ) studio.EditorHost.Content! ).ColumnDefinitions.Count == 5 && !studio.InspectorHost.IsVisible );
             Check( studio.EditorHost.GetVisualDescendants().OfType<Image>().Any( i => i.Source is not null && i.Bounds.Width > 100 ) );
             var headers = studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Select( t => t.Text ).ToArray();
-            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? UiText.OriginalEpubSourceHeader : UiText.OriginalOcrSourceHeader ) && headers.Contains( UiText.CurrentEpubSourceHeader ) );
+            Check( headers.Contains( "ORIGINAL PDF" ) && headers.Contains( studio.Session.Project.Before!.IsEpub ? DocumentSurfacesText.OriginalEpubSourceHeader : DocumentSurfacesText.OriginalOcrSourceHeader ) && headers.Contains( DocumentSurfacesText.CurrentEpubSourceHeader ) );
             SaveCapture( studio, "live-three-way.png" );
             var currentPage = studio.Session.Project.PdfPage;
             var zoom = studio.State.PdfView.Zoom;

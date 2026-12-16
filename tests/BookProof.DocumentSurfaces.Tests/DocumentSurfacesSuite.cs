@@ -17,6 +17,27 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #654 and #656: swapping panes or hiding the reference in three-way Compare does not change the active book.
+        await Test( "Book panes follow the workspace and keep their original roles",
+            () =>
+        {
+            var state = new WorkspaceState
+            {
+                Mode = WorkMode.Edit,
+                TextPanesSwapped = true,
+                ActiveSide = BookSide.Revision
+            };
+            Check( DocumentPanes.VisibleSides( state, false ).Length == 0 );
+            Check( DocumentPanes.VisibleSides( state, true ) is [ BookSide.Revision ] );
+            state.Mode = WorkMode.Compare;
+            state.OriginalReferenceHidden = true;
+            Check( DocumentPanes.VisibleSides( state, true ) is [ BookSide.Revision, BookSide.Original ] );
+            state.ThreeWay = true;
+            Check( DocumentPanes.VisibleSides( state, true ) is [ BookSide.Revision ] );
+            Check( state.ActiveSide == BookSide.Revision );
+            return Task.CompletedTask;
+        } );
+
         // #654 and #656. The active caret and anchor must not swap when Design reports a backward range.
         await Test( "A backward Design range retains both source offsets when the paragraph shrinks",
             () =>

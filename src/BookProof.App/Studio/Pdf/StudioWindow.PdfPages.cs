@@ -40,8 +40,8 @@ public sealed partial class StudioWindow
         public string PdfTitle => UiText.PDF;
         public string OpenTitle => UiText.OpenPDF;
 
-        public Control EmptyPane( string title, string message, Button action ) => window.SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, title, SourcePlaceholder( message, action ) );
-        public Control ScanPane( string name, Control content ) => window.SourcePane( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
+        public Control EmptyPane( string title, string message, Button action ) => window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, title, DocumentPanes.Placeholder( message, action ) );
+        public Control ScanPane( string name, Control content ) => window.Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, name, content, role: ControlsText.ReadOnly );
         public void RegisterCleanup( Action cleanup ) => window.Views.Register( cleanup );
         public Button Cmd( string id, string label, string icon ) => window.Cmd( id, label, icon );
         public Button PdfIconButton( string id, string label, string icon ) => window.PdfIconButton( id, label, icon );

@@ -11,17 +11,27 @@ public sealed partial class StudioWindow
 
     private SplitSurface SplitView => field ??= new( SurfaceHost, DesignView );
 
-    private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost, ISplitSurfaceHost
+    private DocumentPanes Panes => field ??= new( SurfaceHost, SplitView, DesignView );
+
+    private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost, ISplitSurfaceHost, IDocumentPaneHost
     {
+        public bool PdfFocused => window.PdfFocused;
+        public Control EditorModes( BookSide side ) => window.PaneEditorModes( side );
+        public Button Command( string id, string label, string icon ) => window.Cmd( id, label, icon );
+        public Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views ) => window.WithFloatingDocument( buffers, views );
+        public void CancelChangeNavigation() => window.CancelChangeNavigation();
+        public void EndReveal( BookSide side ) => window.Positions.EndReveal( side );
+        public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
+
         public int DraftPreviewMilliseconds => window.Options.Timing.DraftPreviewMilliseconds;
 
         public Control CodeEditor( SourceBuffer buffer ) => window.CodeView.Render( buffer );
 
-        public TextBlock CodeBoundary( SourceBuffer buffer ) => window.ResourceBoundary( buffer );
+        public TextBlock CodeBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer );
 
-        public Border CodePane( string path, Control content ) => window.SourcePane( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
+        public Border CodePane( string path, Control content ) => window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
 
-        public Border DesignPane( bool readOnly, Control content ) => window.SourcePane( SourcePaneKind.Design, DesignSourceCaption, readOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
+        public Border DesignPane( bool readOnly, Control content ) => window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, readOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
 
         public void UpdateLayout() => window.UpdateLayout();
 
@@ -46,7 +56,7 @@ public sealed partial class StudioWindow
         public void QueueViewportReading( BookSide side, EditorView renderer ) => window.QueueViewportReading( side, renderer );
         public void AttachTouchZoom( Control surface ) => window.AttachTouchZoom( surface );
         public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
-        public TextBlock ResourceBoundary( SourceBuffer buffer ) => window.ResourceBoundary( buffer, design: true );
+        public TextBlock ResourceBoundary( SourceBuffer buffer ) => window.Panes.ResourceBoundary( buffer, design: true );
         public void AddAnnotationNotes( DocumentFlowPanel flow, RenderedDesignDocument document ) => window.AddAnnotationNotes( flow, document );
         public void ApplyAnnotationMarks( RenderedDesignDocument document, int index, SelectableTextBlock display ) => window.ApplyAnnotationMarks( document, index, display );
         public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );

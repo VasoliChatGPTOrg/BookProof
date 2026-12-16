@@ -1,20 +1,10 @@
 using System.Globalization;
-using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Path = Avalonia.Controls.Shapes.Path;
 
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private enum SourcePaneKind
-    {
-        Original, Revision, Pdf, Code, Design
-    }
-
-    private static SourcePaneKind BookSourceKind( BookSide side ) =>
-        side == BookSide.Original ? SourcePaneKind.Original : SourcePaneKind.Revision;
-
     private static string PdfSourceCaption => UiText.OriginalPDF.ToUpper( CultureInfo.CurrentUICulture );
 
     private static string DesignSourceCaption => UiText.Design.ToUpper( CultureInfo.CurrentUICulture );
@@ -102,113 +92,5 @@ public sealed partial class StudioWindow
             }
         } );
         return button;
-    }
-
-    private Border SourcePane( SourcePaneKind kind, string title, string filename, Control content, BookSide? bookSide = null, string? role = null )
-    {
-        var icon = Glyph( kind switch
-        {
-            SourcePaneKind.Original or SourcePaneKind.Pdf => "lock",
-            SourcePaneKind.Code => "code",
-            _ => "edit"
-        } );
-        var file = SourceHeaderLabel( filename, StudioClasses.SourceFilename );
-        // The identity reads title, book file, resource and edit state from the left; the pane's own commands stay right.
-        var bookName = SourceHeaderLabel( "", StudioClasses.SourceBook );
-        bookName.IsVisible = false;
-        var roleText = SourceHeaderLabel( role ?? "", StudioClasses.Markers.SourceRole );
-        var badge = new Border
-        {
-            Child = roleText,
-            IsVisible = bookSide is not null || role is not null,
-            Classes = { StudioClasses.SourceBadge }
-        };
-        var header = new Grid
-        {
-            ColumnDefinitions = StudioLayout.Columns( "SourcePane.HeaderColumns" ),
-            Children = { Row( icon, Text( title, StudioClasses.Strong ) ) }
-        };
-        Place( header, new TrimmingRow( file, bookName, file, badge ), 0, 1 );
-        var heading = new Border
-        {
-            Classes = { StudioClasses.Source },
-            Child = header
-        };
-        heading.Classes.Set( StudioClasses.RevisionHeader, kind == SourcePaneKind.Revision );
-        if ( bookSide is not null || role is not null )
-        {
-            if ( bookSide is { } side )
-            {
-                Place( header, PaneEditorModes( side ), 0, 2 );
-                heading.Name = $"Studio{side}SourceHeader";
-                bookName.Name = $"Studio{side}SourceBook";
-                file.Name = $"Studio{side}SourceFile";
-                roleText.Name = $"Studio{side}SourceRole";
-                Views[ side ].Header = new( heading, bookName, file, roleText, icon.Child as Path );
-                Views.UpdateHeaders( Session, PdfFocused );
-            }
-            else
-            {
-                Describe( heading, UiText.Format( ControlsText.ThreePartDetail, title, filename, role ) );
-                if ( kind == SourcePaneKind.Pdf )
-                {
-                    heading.Name = "StudioPdfSourceHeader";
-                    heading.Classes.Add( StudioClasses.ReadOnly );
-                    heading.Classes.Set( StudioClasses.ActiveSource, PdfFocused );
-                    Views.PdfHeader = heading;
-                }
-            }
-        }
-        var grid = new Grid
-        {
-            RowDefinitions = StudioLayout.Rows( "SourcePane.Rows", this ),
-            Children = { heading }
-        };
-        Place( grid, content, 1 );
-        CollapseRowWith( grid.RowDefinitions[ 0 ], heading );
-        return Surface( grid );
-    }
-
-    /// <summary>A header row takes no height while a style hides its header, as clean reading screen does (#434).</summary>
-    private static void CollapseRowWith( RowDefinition row, Control header )
-    {
-        var shown = row.Height;
-        header.PropertyChanged += ( _, change ) =>
-        {
-            if ( change.Property == IsVisibleProperty )
-            {
-                row.Height = header.IsVisible ? shown : new GridLength( 0 );
-            }
-        };
-    }
-
-    private static TextBlock SourceHeaderLabel( string value, string role )
-    {
-        var label = ChromeText( value, StudioClasses.Muted );
-        label.Classes.Add( role );
-        return label;
-    }
-
-    private static StackPanel SourcePlaceholder( string message, Button action ) => new()
-    {
-        Classes = { StudioClasses.SourcePlaceholder },
-        Children = { WrappedText( message ), action }
-    };
-
-    private TextBlock ResourceBoundary( SourceBuffer buffer, bool design = false )
-    {
-        var inSpine = Session.BookFor( buffer.Side )!.Documents.Any( document => document.Path == buffer.Path );
-        var caption = inSpine ? design ? UiText.ChapterBoundarySuffix : UiText.SourceDocumentSuffix : UiText.AuxiliaryDocumentSuffix;
-        var label = ChromeText( buffer.Path + caption, StudioClasses.Muted );
-        if ( design )
-        {
-            label.Classes.Add( StudioClasses.DesignResourceBoundary );
-        }
-
-        label.Tag = new DocumentLocation( buffer.Side, buffer.Path );
-        AutomationProperties.SetName( label, UiText.Format( UiText.ResourceBoundary, buffer.Side, buffer.Path ) );
-        AutomationProperties.SetHelpText( label, SourceEditingText.ResourceEditingHelp );
-        ToolTip.SetTip( label, buffer.Path + "\n" + SourceEditingText.ResourceEditingHelp );
-        return label;
     }
 }

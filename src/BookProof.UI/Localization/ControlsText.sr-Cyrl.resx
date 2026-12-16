@@ -223,4 +223,7 @@
   <data name="Review" xml:space="preserve">
     <value>Преглед</value>
   </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Сваки HTML ресурс има сопствени уређивач и нацрт. Избор, куцање, лепљење и измене пасуса остају у тој датотеци. Спајање или дељење EPUB датотека захтева засебну структурну команду и овде није доступно.</value>
+  </data>
 </root>

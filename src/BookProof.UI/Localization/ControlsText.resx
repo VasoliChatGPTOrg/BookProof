@@ -222,4 +222,7 @@
   <data name="Review" xml:space="preserve">
     <value>Review</value>
   </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
+  </data>
 </root>

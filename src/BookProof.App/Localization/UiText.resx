@@ -48,9 +48,6 @@
   <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
     <value>Automatic panel layout restored · use Panels or Search commands to reveal a tool</value>
   </data>
-  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
-    <value> · Auxiliary HTML · outside the spine</value>
-  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Available in Design or Split view; source code is continuous.</value>
   </data>
@@ -111,14 +108,8 @@
   <data name="ChangesPanel" xml:space="preserve">
     <value>Changes panel</value>
   </data>
-  <data name="ChapterBoundarySuffix" xml:space="preserve">
-    <value> · Chapter boundary</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · checked source selected</value>
-  </data>
-  <data name="ChooseADocument" xml:space="preserve">
-    <value>Choose a document</value>
   </data>
   <data name="CleanHTML" xml:space="preserve">
     <value>Clean HTML</value>
@@ -594,9 +585,6 @@
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
-  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
-    <value>No document open. Choose a resource from Book.</value>
-  </data>
   <data name="NoDocumentSelected" xml:space="preserve">
     <value>No document selected</value>
   </data>
@@ -609,9 +597,6 @@
   <data name="NoFilesWereWrittenAllDraftsRemainPending" xml:space="preserve">
     <value>{0} {1}. No files were written; all drafts remain pending.</value>
   </data>
-  <data name="NoLoaded" xml:space="preserve">
-    <value>No {0} loaded</value>
-  </data>
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
   </data>
@@ -623,9 +608,6 @@
   </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Open another document to switch tabs.</value>
-  </data>
-  <data name="Open" xml:space="preserve">
-    <value>Open {0}</value>
   </data>
   <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
     <value>Open a book or source PDF before saving a project.</value>
@@ -684,17 +666,11 @@
   <data name="Opened" xml:space="preserve">
     <value>Opened {0}</value>
   </data>
-  <data name="OriginalEpubSourceHeader" xml:space="preserve">
-    <value>ORIGINAL EPUB</value>
-  </data>
   <data name="OriginalPDF" xml:space="preserve">
     <value>Original PDF</value>
   </data>
   <data name="OriginalPrintedPageDetail" xml:space="preserve">
     <value>Printed original EPUB label: {0}; source: {1}; marker: {2}</value>
-  </data>
-  <data name="OriginalSourceName" xml:space="preserve">
-    <value>original</value>
   </data>
   <data name="OriginalSourcePositionDetail" xml:space="preserve">
     <value>Original source: {0}; supported paragraph/block: {1}.</value>
@@ -924,9 +900,6 @@
   <data name="ResolvingALocalSourceReference" xml:space="preserve">
     <value>Resolving a local source reference…</value>
   </data>
-  <data name="ResourceBoundary" xml:space="preserve">
-    <value>{0} resource boundary: {1}</value>
-  </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resource opened; no exact range reported</value>
   </data>
@@ -947,9 +920,6 @@
   </data>
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>Revision EPUB · open a revision first.</value>
-  </data>
-  <data name="RevisionSourceName" xml:space="preserve">
-    <value>revision</value>
   </data>
   <data name="Ruler" xml:space="preserve">
     <value>Ruler</value>
@@ -1109,9 +1079,6 @@
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
-  </data>
-  <data name="SourceDocumentSuffix" xml:space="preserve">
-    <value> · Source document</value>
   </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
@@ -2853,12 +2820,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FigureListGenerated" xml:space="preserve">
     <value>List of {0} figures generated.</value>
   </data>
-  <data name="CurrentEpubSourceHeader" xml:space="preserve">
-    <value>CURRENT EPUB</value>
-  </data>
-  <data name="OriginalOcrSourceHeader" xml:space="preserve">
-    <value>ORIGINAL OCR</value>
-  </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Swap text panes</value>
   </data>
@@ -2894,9 +2855,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="LineHeight" xml:space="preserve">
     <value>Line height</value>
-  </data>
-  <data name="CurrentEpubTitle" xml:space="preserve">
-    <value>Current EPUB</value>
   </data>
   <data name="MenuSaveAndExport" xml:space="preserve">
     <value>Save &amp; export</value>

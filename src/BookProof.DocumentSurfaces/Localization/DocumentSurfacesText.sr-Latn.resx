@@ -486,4 +486,46 @@
   <data name="UpdatingDesignPreview" xml:space="preserve">
     <value>Ažuriranje pregleda Dizajna…</value>
   </data>
+  <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
+    <value> · Pomoćni HTML · van kičme</value>
+  </data>
+  <data name="ChapterBoundarySuffix" xml:space="preserve">
+    <value> · Granica poglavlja</value>
+  </data>
+  <data name="ChooseADocument" xml:space="preserve">
+    <value>Izaberite dokument</value>
+  </data>
+  <data name="CurrentEpubSourceHeader" xml:space="preserve">
+    <value>TEKUĆI EPUB</value>
+  </data>
+  <data name="CurrentEpubTitle" xml:space="preserve">
+    <value>Trenutni EPUB</value>
+  </data>
+  <data name="NoDocumentOpenChooseAResourceFromBook" xml:space="preserve">
+    <value>Nijedan dokument nije otvoren. Izaberite resurs iz Knjige.</value>
+  </data>
+  <data name="NoLoaded" xml:space="preserve">
+    <value>{0} nije učitan</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otvori {0}</value>
+  </data>
+  <data name="OriginalEpubSourceHeader" xml:space="preserve">
+    <value>ORIGINALNI EPUB</value>
+  </data>
+  <data name="OriginalOcrSourceHeader" xml:space="preserve">
+    <value>ORIGINALNI OCR</value>
+  </data>
+  <data name="OriginalSourceName" xml:space="preserve">
+    <value>original</value>
+  </data>
+  <data name="ResourceBoundary" xml:space="preserve">
+    <value>Granica resursa {0}: {1}</value>
+  </data>
+  <data name="RevisionSourceName" xml:space="preserve">
+    <value>revizija</value>
+  </data>
+  <data name="SourceDocumentSuffix" xml:space="preserve">
+    <value> · Izvorni dokument</value>
+  </data>
 </root>
