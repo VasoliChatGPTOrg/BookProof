@@ -336,7 +336,7 @@ public sealed partial class StudioWindow : Window
                 Classes = { StudioClasses.InspectorFont },
                 Children =
                 {
-                    FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
+                    FontControls.FontFamilyChoice( "StudioInspectorFontFamily" ), At( FontControls.FontSizeChoice( "StudioInspectorFontSize" ), 0, 1 )
                 }
             } ),
             Cmd( StyleCommands.Modify, FormattingText.ModifyStyle, "stylesheet" ),

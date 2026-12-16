@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
         return id switch
         {
             "proof-live" => State.Proofing.Live,
-            "small-caps" => SmallCapsShown,
+            "small-caps" => FontControls.SmallCapsShown,
             "maximize-editor" => EditorMaximized,
             "swap-text-panes" => State.TextPanesSwapped,
             _ when IndependentChoice( id ) => CurrentReferences().IsChecked( id ),
@@ -163,7 +163,7 @@ public sealed partial class StudioWindow
             }
         }
         ShowCommandToggle( "proof-live", State.Proofing.Live );
-        ShowCommandToggle( "small-caps", SmallCapsShown );
+        ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
         ShowInspectorTableActions();
         _ribbonChoices.Refresh();
         ShowReadingToggles();

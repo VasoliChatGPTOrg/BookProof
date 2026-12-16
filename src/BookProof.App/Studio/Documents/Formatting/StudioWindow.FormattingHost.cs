@@ -51,16 +51,12 @@ public sealed partial class StudioWindow
 
         public void ShowStructure( BookSide side, string path, DesignDocument model, IElement inspected ) => window.StructureInspector.Show( side, path, model, inspected );
 
-        public void ShowCharacters( IReadOnlyDictionary<string, string>? characters, Book? book, string? family, string? size )
-        {
-            window._inspectedCharacters = characters;
-            window.ShowSelectionCharacters( book, family, size );
-        }
+        public void ShowCharacters( IReadOnlyDictionary<string, string>? characters, Book? book, string? family, string? size ) =>
+            window.FontControls.Show( characters, book, family, size );
 
         public void ClearSelection()
         {
-            window._inspectedCharacters = null;
-            window.ShowSelectionCharacters( window._fontChoicesBook, null, null );
+            window.FontControls.Clear();
             window.ClearParagraphIdentity();
             window.StructureInspector.Clear();
         }

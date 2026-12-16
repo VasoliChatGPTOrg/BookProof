@@ -25,8 +25,8 @@ public sealed partial class StudioWindow
 
     private static string CommandTitle( string id ) => StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Title ?? id switch
     {
-        _ when id.StartsWith( FontFamilyCommandPrefix, StringComparison.Ordinal ) => DocumentSurfacesText.Font,
-        _ when id.StartsWith( FontSizeCommandPrefix, StringComparison.Ordinal ) => FormattingText.FontSize,
+        _ when id.StartsWith( CharacterChoices.FontFamilyCommandPrefix, StringComparison.Ordinal ) => DocumentSurfacesText.Font,
+        _ when id.StartsWith( CharacterChoices.FontSizeCommandPrefix, StringComparison.Ordinal ) => FormattingText.FontSize,
         _ when id.StartsWith( StyleCommands.UpdatePrefix, StringComparison.Ordinal ) => FormattingText.UpdateStyleFromSelection,
         _ when id.StartsWith( StyleCommands.SelectPrefix, StringComparison.Ordinal ) => FormattingText.Styles,
         _ => id

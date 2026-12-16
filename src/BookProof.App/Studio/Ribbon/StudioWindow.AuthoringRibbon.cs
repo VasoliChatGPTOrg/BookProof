@@ -6,8 +6,8 @@ public sealed partial class StudioWindow
 {
     private Control CreateEditField( EditRibbonField field ) => field switch
     {
-        EditRibbonField.FontFamily => FontFamilyChoice( "StudioFontFamily" ),
-        EditRibbonField.FontSize => FontSizeChoice( "StudioFontSize" ),
+        EditRibbonField.FontFamily => FontControls.FontFamilyChoice( "StudioFontFamily" ),
+        EditRibbonField.FontSize => FontControls.FontSizeChoice( "StudioFontSize" ),
         EditRibbonField.TextColor => TextColorMenu(),
         EditRibbonField.Highlight => HighlightMenu(),
         EditRibbonField.LineSpacing => LineSpacingMenu(),

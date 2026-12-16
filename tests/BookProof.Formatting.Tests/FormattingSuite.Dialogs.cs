@@ -21,6 +21,28 @@ internal sealed partial class FormattingSuite
         // The assembly's shared session lives as long as the process and runs every check on its own UI thread.
         var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( FormattingSuite ).Assembly );
 
+        // #677. A computed value outside the list must be shown by each placement without editing the document.
+        await DialogTest( ui, "Inspector and ribbon preserve an authored size and clear their shared selection", () =>
+        {
+            var changes = 0;
+            CharacterChoices choices = new( new NameScope(), new( exception => throw exception ), _ =>
+            {
+                changes ++;
+                return Task.CompletedTask;
+            } );
+            var ribbon = choices.FontSizeChoice( "RibbonSize" );
+            var inspector = choices.FontSizeChoice( "InspectorSize" );
+            choices.Show( new Dictionary<string, string>
+            {
+                [ CssProperties.FontSize ] = "15px",
+                [ CssProperties.FontVariant ] = "small-caps"
+            }, null, null, "15px" );
+            Check( choices.SmallCapsShown && choices.StepSize( true ) == "16px" );
+            Check( ribbon.SelectedItem is "15px" && inspector.SelectedItem is "15px" && changes == 0 );
+            choices.Clear();
+            Check( !choices.SmallCapsShown && ribbon.SelectedItem is null && inspector.SelectedItem is null && changes == 0 );
+        } );
+
         // #677 and #581. Home and Styles use the same card with a bounded specimen and the localized style name.
         await DialogTest( ui,
             "Gallery cards keep heading and body specimens readable at extreme font sizes",
