@@ -4,6 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceEditing" ProjectPath="../../src/BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />

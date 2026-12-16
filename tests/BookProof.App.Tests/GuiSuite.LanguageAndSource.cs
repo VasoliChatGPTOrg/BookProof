@@ -969,13 +969,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceLine = _ => Task.FromResult<SourceLineChoice?>( null );
             Execute( studio, "source-go-line" );
             Check( editor is { SelectionStart: 3, SelectionLength: 2 } && editor.Text == before );
-            var dialog = new DialogViewWindow( new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) ) );
-            dialog.Show( studio );
-            var line = Find<NumericUpDown>( dialog, "SourceGoLine" );
-            var column = Find<NumericUpDown>( dialog, "SourceGoColumn" );
-            line.Value = 2;
-            Check( column is { Maximum: 4, Value: <= 4 } );
-            dialog.Close();
+            // #684 and #667: NavigationSuite.ViewChecks now asserts the dialog bounds in the module host.
             Execute( studio, "view-design" );
             Check( studio.SearchCommandsFor( "source-go-line" ).Single().DisabledReason is not null );
         } );

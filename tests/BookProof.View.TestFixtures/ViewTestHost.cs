@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Styling;
 
@@ -24,5 +25,17 @@ public static class ViewTestHost
         {
             Application.Current!.Styles.Add( create() );
         }
+    }
+
+    /// <summary>Show the view with its registered names just as a dialog host does, on the module's headless platform.</summary>
+    public static Window Show( Control view, NameScope names )
+    {
+        var window = new Window
+        {
+            Content = view
+        };
+        NameScope.SetNameScope( window, names );
+        window.Show();
+        return window;
     }
 }

@@ -306,6 +306,7 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
         } );
         await CompletionChecks();
         await LayoutChecks();
+        await ViewChecks();
         return Complete();
 
         Task WithEditor( string name, Func<Editor, EditingSession, Task> verify ) => Test( name,

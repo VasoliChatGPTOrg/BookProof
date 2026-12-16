@@ -50,23 +50,5 @@ internal sealed partial class GuiSuite
                 Dispatcher.UIThread.RunJobs();
             }
         } );
-
-        Test( "The attributes dialog edits, removes and adds attributes and yields the written attributes when unchanged",
-            () =>
-        {
-            var target = new AttributeTarget( "book.xhtml", 0, "p", [ new( "id", "first" ), new( "class", "body-text" ) ] );
-            var view = new AttributesDialog( new( target, [ "id", "class", "title", "lang" ] ) );
-            var dialog = TrackView( view );
-            dialog.Show();
-            Check( view.Candidate().SequenceEqual( target.Attributes ) && dialog.FindControl<TextBox>( "AttributeValue0" ) is { Text: "first" }
-                && dialog.FindControl<ComboBox>( "AttributeNewName" )!.ItemsSource!.Cast<string>().SequenceEqual( new[] { "lang", "title" } ),
-                "The dialog did not show the written attributes and the permitted additions" );
-            dialog.FindControl<TextBox>( "AttributeValue0" )!.Text = "second";
-            dialog.FindControl<CheckBox>( "AttributeRemove1" )!.IsChecked = true;
-            dialog.FindControl<ComboBox>( "AttributeNewName" )!.SelectedItem = "title";
-            dialog.FindControl<TextBox>( "AttributeNewValue" )!.Text = "Opening";
-            Check( view.Candidate().SequenceEqual( new ElementAttribute[] { new( "id", "second" ), new( "title", "Opening" ) } ), "The dialog did not return the edited, removed and added attributes" );
-            dialog.Close();
-        } );
     }
 }
