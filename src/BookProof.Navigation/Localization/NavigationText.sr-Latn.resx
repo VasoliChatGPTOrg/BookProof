@@ -302,4 +302,16 @@
   <data name="SearchingLocalProcessing" xml:space="preserve">
     <value>Pretraga je u toku… · lokalna obrada</value>
   </data>
+  <data name="RenderedTextMatchSource" xml:space="preserve">
+    <value>{0} · {1} · poklapanje iscrtanog teksta · {2} · izvor {3}:{4}</value>
+  </data>
+  <data name="SourceMatch" xml:space="preserve">
+    <value>{0} · {1} · poklapanje u izvoru {2}:{3}</value>
+  </data>
+  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
+    <value>Knjiga se promenila od pretrage iscrtanog teksta. Ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
+    <value>Izvor se promenio od ove pretrage. Ponovo pokrenite Pronađi.</value>
+  </data>
 </root>

@@ -302,4 +302,16 @@
   <data name="SearchingLocalProcessing" xml:space="preserve">
     <value>Searching… · local processing</value>
   </data>
+  <data name="RenderedTextMatchSource" xml:space="preserve">
+    <value>{0} · {1} · rendered text match · {2} · source {3}:{4}</value>
+  </data>
+  <data name="SourceMatch" xml:space="preserve">
+    <value>{0} · {1} · source match {2}:{3}</value>
+  </data>
+  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
+    <value>The book changed since rendered search. Run Find again.</value>
+  </data>
+  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
+    <value>The source changed since this search. Run Find again.</value>
+  </data>
 </root>

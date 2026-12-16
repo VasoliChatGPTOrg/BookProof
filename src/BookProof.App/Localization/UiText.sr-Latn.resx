@@ -1321,9 +1321,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Iscrtani list uređivača: {0} od {1}; ovo je straničenje samo za prikaz.</value>
   </data>
-  <data name="RenderedTextMatchSource" xml:space="preserve">
-    <value>{0} · {1} · poklapanje iscrtanog teksta · {2} · izvor {3}:{4}</value>
-  </data>
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Iscrtavanje PDF strane {0}…</value>
   </data>
@@ -1660,9 +1657,6 @@
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · red izvora {2} · navigacija kroz pregled</value>
   </data>
-  <data name="SourceMatch" xml:space="preserve">
-    <value>{0} · {1} · poklapanje u izvoru {2}:{3}</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Navigacija kroz izvor nije dostupna: {0}</value>
   </data>
@@ -1877,9 +1871,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
     <value>Aktivni resurs nema nacrt za odbacivanje.</value>
   </data>
-  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
-    <value>Knjiga se promenila od pretrage iscrtanog teksta. Ponovo pokrenite Pronađi.</value>
-  </data>
   <data name="TheBookProofMarkHasNoVectorPath" xml:space="preserve">
     <value>Znak BookProof-a nema vektorsku putanju.</value>
   </data>
@@ -1915,9 +1906,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
     <value>Izabrani pasus nema tačan cilj u izvoru.</value>
-  </data>
-  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
-    <value>Izvor se promenio od ove pretrage. Ponovo pokrenite Pronađi.</value>
   </data>
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>Nacrt izvora nije ispravan. Pozicije odštampanih strana se ne pogađaju iz njegovog poslednjeg ispravnog pregleda.</value>

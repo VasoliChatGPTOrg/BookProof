@@ -2,7 +2,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Navigation;
 using Vipl.BookProof.Navigation.Localization;
-using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App;
@@ -108,69 +107,30 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>
-    /// Opens a source match where it was found: rendered matches select their text in the current view and raw matches select
-    /// their source in Code. A match whose source or book changed after the search is refused.
-    /// </summary>
     private async Task NavigateSourceMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book>? searchedBooks )
     {
-        var buffer = Session.Open( hit.Document.Side, hit.Document.Path );
-        if ( buffer.Draft != hit.Document.Source )
+        SearchMatchNavigation navigation = new( () => _closed ? null : Session, ( location, current ) => OpenExplorerLocationAsync( location, current ) );
+        if ( await navigation.OpenAsync( hit, searchedBooks, SelectCodeMatch, SelectRenderedMatch ) is { } message )
         {
-            GlobalStatus.Text = UiText.TheSourceChangedSinceThisSearchRunFindAgain;
-            return;
+            GlobalStatus.Text = message;
         }
-        if ( hit.Selection is not null )
-        {
-            if ( !ReferenceEquals( searchedBooks?.GetValueOrDefault( hit.Document.Side ), Session.BookFor( hit.Document.Side ) ) )
-            {
-                GlobalStatus.Text = UiText.TheBookChangedSinceRenderedSearchRunFindAgain;
-                return;
-            }
-            await NavigateRenderedFindAsync( hit, buffer );
-            return;
-        }
-        State.ViewFor( hit.Document.Side, hit.Document.Path ).Editor = EditorView.Code;
-        await OpenExplorerLocationAsync( new DocumentLocation( hit.Document.Side, hit.Document.Path )
-        {
-            SourceOffset = hit.Offset
-        } );
+    }
+
+    private void SelectCodeMatch( SourceSearchMatch hit )
+    {
         var editor = Views[ hit.Document.Side ].Editors[ hit.Document.Path ];
         editor.Select( hit.Offset, hit.Length );
         editor.TextArea.Focus();
         RevealCodeCaret( hit.Document.Side, editor );
-        GlobalStatus.Text = UiText.Format( UiText.SourceMatch, hit.Document.Side, hit.Document.Path, hit.Line, hit.Column );
     }
 
-    private async Task NavigateRenderedFindAsync( SourceSearchMatch hit, SourceBuffer buffer )
+    private void SelectRenderedMatch( SourceBuffer buffer, DocumentSelection selection, DocumentViewState view )
     {
-        var selection = hit.Selection!;
-        var side = hit.Document.Side;
-        var path = hit.Document.Path;
-        var view = State.ViewFor( side, path );
-        if ( view.Editor is null )
-        {
-            var previous = State.ActiveResources.GetValueOrDefault( side );
-            var prior = previous is null ? null : State.ViewFor( side, previous );
-            view.Editor = prior?.Editor ?? ( State.ActiveSide == side ? State.Editor : EditorView.Design );
-            view.ActiveSubview = prior?.ActiveSubview ?? EditorView.Design;
-        }
-        var renderer = view.Editor switch
-        {
-            EditorView.Code => EditorView.Code,
-            EditorView.Design => EditorView.Design,
-            _ => view.ActiveSubview
-        };
-        await OpenExplorerLocationAsync( selection.Anchor );
-        if ( buffer.Draft != hit.Document.Source )
-            return;
+        var side = buffer.Side;
+        var path = buffer.Path;
+        var renderer = view.ActiveSubview;
         using ( _restoringLocations.Enter() )
         {
-            view.Selection = selection;
-            view.Position = selection.Active;
-            view.SelectionStart = hit.Offset;
-            view.SelectionEnd = hit.Offset + hit.Length;
-            view.ActiveSubview = renderer;
             if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
             {
                 RestoreCodeSelection( buffer, code, view );
@@ -196,7 +156,6 @@ public sealed partial class StudioWindow
         SuppressBookRevealReads( side );
         NavigationChanged( side, false, true );
         UpdateDocumentStatus();
-        GlobalStatus.Text = UiText.Format( UiText.RenderedTextMatchSource, side, path, view.Editor, hit.Line, hit.Column );
     }
 
     private async Task PreviewFindReplacementAsync( bool all )

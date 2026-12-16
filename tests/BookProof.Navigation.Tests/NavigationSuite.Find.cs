@@ -32,6 +32,50 @@ internal sealed partial class NavigationSuite
 
     private async Task FindSessions( IServiceScopeFactory factory )
     {
+        // #684. The editor can change while the shell opens a result. Never select offsets from the old source.
+        await Test( "Find refuses a stale source after opening it and keeps the active pane of a rendered result",
+            async () =>
+        {
+            var session = await OpenRevisionAsync();
+            var snapshot = Snapshot( session, "judgement" );
+            var hit = snapshot.Result.Matches.First();
+            var buffer = session.Open( Revision, Chapter );
+            var view = session.Workspace.ViewFor( Revision, Chapter );
+            view.Editor = EditorView.Split;
+            view.ActiveSubview = EditorView.Design;
+            var first = new DocumentLocation( Revision, Chapter, TextOffset: 1 );
+            var selection = new DocumentSelection( first, first with
+            {
+                TextOffset = 2
+            } );
+            var rendered = hit with
+            {
+                Selection = selection
+            };
+            var selected = false;
+            SearchMatchNavigation navigation = new( () => session, ( location, current ) =>
+            {
+                Check( current() && location == first );
+                return Task.CompletedTask;
+            } );
+            await navigation.OpenAsync( rendered, snapshot.Books, _ => throw new InvalidOperationException(), ( source, range, target ) =>
+            {
+                Check( source == buffer && range == selection && target == view );
+                selected = true;
+            } );
+            Check( selected && view.Selection == selection && view.ActiveSubview == EditorView.Design && view.Editor == EditorView.Split );
+            selected = false;
+            navigation = new( () => session, ( location, current ) =>
+            {
+                Check( location.SourceOffset == hit.Offset );
+                session.UpdateDraft( buffer, buffer.Draft + "<!-- edited -->" );
+                Check( !current() );
+                return Task.CompletedTask;
+            } );
+            var message = await navigation.OpenAsync( hit, snapshot.Books, _ => selected = true, ( _, _, _ ) => throw new InvalidOperationException() );
+            Check( message is null && !selected );
+        } );
+
         // #648 and #634 (dc266caf). Omitted modules leave no pending work or replacement state in a new view.
         await Test( "A host without Navigation opens a session without a Find participant",
             async () =>

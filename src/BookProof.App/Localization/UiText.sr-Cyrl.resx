@@ -1322,9 +1322,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Исцртани лист уређивача: {0} од {1}; ово је страничење само за приказ.</value>
   </data>
-  <data name="RenderedTextMatchSource" xml:space="preserve">
-    <value>{0} · {1} · поклапање исцртаног текста · {2} · извор {3}:{4}</value>
-  </data>
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Исцртавање PDF стране {0}…</value>
   </data>
@@ -1661,9 +1658,6 @@
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · ред извора {2} · навигација кроз преглед</value>
   </data>
-  <data name="SourceMatch" xml:space="preserve">
-    <value>{0} · {1} · поклапање у извору {2}:{3}</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Навигација кроз извор није доступна: {0}</value>
   </data>
@@ -1878,9 +1872,6 @@
   <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
     <value>Активни ресурс нема нацрт за одбацивање.</value>
   </data>
-  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
-    <value>Књига се променила од претраге исцртаног текста. Поново покрените Пронађи.</value>
-  </data>
   <data name="TheBookProofMarkHasNoVectorPath" xml:space="preserve">
     <value>Знак BookProof-а нема векторску путању.</value>
   </data>
@@ -1916,9 +1907,6 @@
   </data>
   <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
     <value>Изабрани пасус нема тачан циљ у извору.</value>
-  </data>
-  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
-    <value>Извор се променио од ове претраге. Поново покрените Пронађи.</value>
   </data>
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>Нацрт извора није исправан. Позиције одштампаних страна се не погађају из његовог последњег исправног прегледа.</value>

@@ -1321,9 +1321,6 @@
   <data name="RenderedSheetPositionDetail" xml:space="preserve">
     <value>Rendered editor sheet: {0} of {1}; this is view-only pagination.</value>
   </data>
-  <data name="RenderedTextMatchSource" xml:space="preserve">
-    <value>{0} · {1} · rendered text match · {2} · source {3}:{4}</value>
-  </data>
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Rendering PDF page {0}…</value>
   </data>
@@ -1660,9 +1657,6 @@
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · source line {2} · overview navigation</value>
   </data>
-  <data name="SourceMatch" xml:space="preserve">
-    <value>{0} · {1} · source match {2}:{3}</value>
-  </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>
   </data>
@@ -1877,9 +1871,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
     <value>The active resource has no draft to discard.</value>
   </data>
-  <data name="TheBookChangedSinceRenderedSearchRunFindAgain" xml:space="preserve">
-    <value>The book changed since rendered search. Run Find again.</value>
-  </data>
   <data name="TheBookProofMarkHasNoVectorPath" xml:space="preserve">
     <value>The BookProof mark has no vector path.</value>
   </data>
@@ -1915,9 +1906,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
     <value>The selected paragraph has no exact source target.</value>
-  </data>
-  <data name="TheSourceChangedSinceThisSearchRunFindAgain" xml:space="preserve">
-    <value>The source changed since this search. Run Find again.</value>
   </data>
   <data name="TheSourceDraftIsInvalidPrintedPagePositionsAre" xml:space="preserve">
     <value>The source draft is invalid. Printed-page positions are not guessed from its last-valid preview.</value>
