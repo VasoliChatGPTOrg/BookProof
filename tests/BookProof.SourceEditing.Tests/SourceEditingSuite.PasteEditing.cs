@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using System.Xml.Linq;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.SourceEditing.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.PasteEditing cases and assertions with their owner.
+internal sealed partial class SourceEditingSuite
 {
     private async Task PasteEditing()
     {

@@ -1,6 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Markup;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.RichContent.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.LinkEditing cases and assertions with their owner.
+internal sealed partial class RichContentSuite
 {
     private async Task LinkEditing()
     {
@@ -145,7 +149,7 @@ internal sealed partial class CoreSuite
                 var session = await SourceSession();
                 var book = session.Project.After!;
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
-                var original = await Sample( "original.html" );
+                var original = await LoadSourceSample( "original.html" );
                 session.SetBook( BookSide.Original, original );
                 var originalBytes = original.OriginalContent;
                 var buffer = session.Open( BookSide.Revision, "book.xhtml" );

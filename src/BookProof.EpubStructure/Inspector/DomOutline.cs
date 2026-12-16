@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>A body element of a source: its span, name, ID, classes and depth below body, which is depth zero.</summary>
 public sealed record DomNode( int Start, int End, string Name, string? Id, string? Classes, int Depth )

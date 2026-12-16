@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>An opening and a closing quotation mark that an author chooses explicitly, whatever the text's language.</summary>
 public sealed record QuotationPair( string Open, string Close );

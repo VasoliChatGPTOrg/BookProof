@@ -20,9 +20,9 @@ public sealed record SourceElement( int Start,
     SourceAttribute[] Attributes,
     string? Inherited )
 {
-    internal string? Language => Attribute( MarkupAttributes.Lang, "" );
+    public string? Language => Attribute( MarkupAttributes.Lang, "" );
 
-    internal string? XmlLanguage => Attribute( MarkupAttributes.Lang, XmlNamespaces.Xml );
+    public string? XmlLanguage => Attribute( MarkupAttributes.Lang, XmlNamespaces.Xml );
 
     public string? Effective => Language ?? XmlLanguage ?? Inherited;
 
@@ -49,7 +49,7 @@ public sealed record SourceElement( int Start,
 
 public static class SourceXml
 {
-    internal static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )
+    public static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )
     {
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );

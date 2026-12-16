@@ -11,6 +11,8 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await AccessibilityAuditChecks();
+
         // Issue #602 (typed finding identity, source and scope, category/severity, stable anchor, input revision/draft version):
         // validation, proofing and the accessibility audit keep their own evidence, but every finding answers the same questions,
         // and no two runs share an identity, so an outdated finding can never pass for a current one.

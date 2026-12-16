@@ -9,7 +9,7 @@ public sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestor
 /// <summary>Exact lexical text spans and legal character boundaries shared by formatting and paste.</summary>
 public static class SourceTextRuns
 {
-    internal static ( int Start, int End ) Bounds( string source, int anchor, int active )
+    public static ( int Start, int End ) Bounds( string source, int anchor, int active )
     {
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );
@@ -18,7 +18,7 @@ public static class SourceTextRuns
         return ( start, end );
     }
 
-    internal static List<SourceTextRun> Read( string source, int start, int end, CancellationToken ct )
+    public static List<SourceTextRun> Read( string source, int start, int end, CancellationToken ct )
         => Read( source, new SourceSpan( start, end - start ), ct );
 
     public static List<SourceTextRun> Scan( string source, CancellationToken ct ) => Read( source, null, ct );

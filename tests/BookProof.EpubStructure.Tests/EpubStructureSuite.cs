@@ -6,7 +6,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.EpubStructure.Tests;
 
-internal sealed class EpubStructureSuite : BookFixtureSuite
+internal sealed partial class EpubStructureSuite : BookFixtureSuite
 {
     private const string First = "first.xhtml";
     private const string Last = "last.xhtml";
@@ -14,6 +14,8 @@ internal sealed class EpubStructureSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await DomStructure();
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

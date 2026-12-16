@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 public sealed record SourceLinkTarget( bool Existing, string Href );
 

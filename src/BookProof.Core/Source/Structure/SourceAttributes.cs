@@ -5,7 +5,7 @@ namespace Vipl.BookProof.Core;
 /// <summary>Escaped lexical attribute updates that preserve every unrelated byte of the opening tag.</summary>
 public static class SourceAttributes
 {
-    internal static string Assignment( string name, string value ) => new XAttribute( name, value ).ToString();
+    public static string Assignment( string name, string value ) => new XAttribute( name, value ).ToString();
 
     public static SourceCleanupChange? Set( string source, SourceElement element, string name, string? value, string description )
     {

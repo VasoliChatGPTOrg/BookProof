@@ -145,7 +145,7 @@ public static class SourceStructure
         }
     }
 
-    internal static SourceElement PhrasingParent( SourceElement[] elements, int anchor, int active, string refusal )
+    public static SourceElement PhrasingParent( SourceElement[] elements, int anchor, int active, string refusal )
     {
         var parent = SourceXml.At( elements, anchor, active );
         if ( anchor != active || parent is null || parent.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.PhrasingParents.Contains( parent.Local ) ||

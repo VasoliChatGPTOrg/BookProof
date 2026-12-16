@@ -22,13 +22,11 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ResourceEditing();
         await InlineFormatting();
         await ListEditing();
-        await LinkEditing();
         await ImageEditing();
         await TableEditing();
         await TableRemoval();
         await FootnoteEditing();
         await PageMarkerEditing();
-        await PasteEditing();
         await CharacterFormatting();
         await TextTransforms();
         await TypographyEditing();
@@ -38,7 +36,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await CitationChecks();
         await ReferenceCoordinateChecks();
         await CitationLinkChecks();
-        await AccessibilityAuditChecks();
         await SourceLintChecks();
         await ReadingAnnotationChecks();
         await ReadingInkChecks();
@@ -54,7 +51,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await NotesOfABook();
         await AttributeEditing();
         await FileOperations();
-        await DomStructure();
         await CssCascade();
         await RelativeCssUnits();
         await FontFamilyChecks();
@@ -82,7 +78,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await BookStructureChecks();
         await ClipboardTableChecks();
         await EndnoteChecks();
-        await CrossReferenceChecks();
         await IndexEntryChecks();
         await TypographyFindingChecks();
         await BookmarkChecks();
@@ -127,12 +122,4 @@ internal sealed partial class CoreSuite : BookFixtureSuite
     private static void CheckComparedFiles( IReadOnlyList<SourceFileComparison> files, ( string? Before, string? After )[] expected, string message ) =>
         Check( files.Select( file => ( file.BeforePath, file.AfterPath ) ).SequenceEqual( expected ),
             message + string.Join( ", ", files.Select( file => file.Path ) ) );
-
-    private static async Task<EditingSession> SourceSession()
-    {
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
-        book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
-        return RevisionSession( book );
-    }
 }

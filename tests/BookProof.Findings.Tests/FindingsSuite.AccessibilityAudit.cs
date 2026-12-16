@@ -1,6 +1,7 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Findings.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.AccessibilityAuditChecks cases and assertions with their owner.
+internal sealed partial class FindingsSuite
 {
     private const string AccessibleChapter = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:svg='http://www.w3.org/2000/svg' lang='en'><head><title>A</title></head><body>"
         + "<h1>Part</h1><h3>Deep</h3><h3>Deep</h3><h2> </h2>"

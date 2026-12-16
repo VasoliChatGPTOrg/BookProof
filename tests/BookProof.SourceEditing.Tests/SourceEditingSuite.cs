@@ -9,6 +9,8 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await PasteEditing();
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

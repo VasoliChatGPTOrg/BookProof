@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.IO.Compression;
+using System.Text;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;
@@ -11,6 +12,32 @@ namespace Vipl.BookProof.TestFixtures;
 /// </summary>
 public abstract partial class BookFixtureSuite
 {
+    // #650, #667. Core and the link and clipboard modules exercise the same source books and buffers.
+    protected static Task<Book> LoadSourceSample( string name ) =>
+        Book.LoadAsync( Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples", name ) ) );
+
+    protected static async Task<EditingSession> SourceSession()
+    {
+        var book = await LoadSourceSample( "revision.epub" );
+        await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
+        book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
+        return RevisionSession( book );
+    }
+
+    /// <summary>A session over a chapter and a notes document with both sources open as buffers.</summary>
+    protected static async Task<( EditingSession Session, SourceBuffer Chapter, SourceBuffer Notes, string ChapterSource, string NotesSource )> NotesSession( string chapter, string notes )
+    {
+        var session = await RevisionSession( ( "chapter.xhtml", chapter ), ( "notes.xhtml", notes ) );
+        var ( chapterBuffer, notesBuffer ) = ( session.Open( BookSide.Revision, "chapter.xhtml" ), session.Open( BookSide.Revision, "notes.xhtml" ) );
+        return ( session, chapterBuffer, notesBuffer, chapterBuffer.Draft, notesBuffer.Draft );
+    }
+
+    /// <summary>A session whose revision is a book of the given chapters.</summary>
+    protected static async Task<EditingSession> RevisionSession( params ( string Path, string Body )[] chapters ) => new( new ReviewProject
+    {
+        After = await ChapterBook( chapters )
+    } );
+
     protected const string NoteNamespace = "http://www.idpf.org/2007/ops";
 
     protected static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
