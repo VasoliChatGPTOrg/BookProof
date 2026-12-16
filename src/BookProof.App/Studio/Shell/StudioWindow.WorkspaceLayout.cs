@@ -346,7 +346,7 @@ public sealed partial class StudioWindow
         PanelLayoutCommands layout = new( () => _closed ? null : WorkspaceSession, () => ActiveSourceColumns is not null, UiText.Lookup );
         layout.Register( _commandRouter, new( SetRibbonCollapsed, ApplyResponsiveWorkspace, OpenToolDockOptions,
             HideInspectorAsync, BalanceSourceColumns, FocusSourceDivider, RefreshBookOutline, status => GlobalStatus.Text = status ) );
-        DockCommands.Register( _commandRouter, _runtime.Panels, ChangeToolDockAsync,
+        DockCommands.Register( _commandRouter, _runtime.Panels.Contains, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
         PanelToggles.Register( _commandRouter, TogglePanelAsync, PanelUnavailable );

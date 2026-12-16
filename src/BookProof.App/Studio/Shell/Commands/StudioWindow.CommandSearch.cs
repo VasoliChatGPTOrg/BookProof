@@ -1,4 +1,3 @@
-using Avalonia.Automation;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Ribbon;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
@@ -11,8 +10,7 @@ public sealed partial class StudioWindow
 
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
-        // Listed once, because both the known identifiers and the search read them.
-        List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle ),
+        List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle, UiText.Panels ),
             .. _panelToggles.Aliases( ToolTitle, UiText.View ),
             .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
             .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
@@ -21,15 +19,7 @@ public sealed partial class StudioWindow
             extra.AddRange( BookStyles.Catalog( book ).SelectMany( NamedStyleCommands ) );
         }
 
-        var known = StudioCommandCatalog.Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
-        var controls = Commands.Where( entry => !known.Contains( entry.Key ) && _commandRouter.HasHandler( entry.Key ) );
-        var additional = controls.Select( entry =>
-        {
-            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : AutomationProperties.GetName( control ) )
-                .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
-            return title is null ? null : new CommandDefinition( entry.Key, title, UiText.Ribbon );
-        } ).OfType<CommandDefinition>();
-        return [ .. _commandRouter.Search( query, extra.Concat( additional ) ).Select( match =>
+        return [ .. _commandRouter.SearchPlaced( query, extra, Commands, UiText.Ribbon ).Select( match =>
             match.Id == UniformTypographyCommand ? match with
             {
                 Checked = ActiveUniformComparison is not null

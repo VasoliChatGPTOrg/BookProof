@@ -375,6 +375,22 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( await view.ComparisonReadyAsync( () => throw new InvalidOperationException(), () => cancelled ++ ) );
             Check( cancelled == 1 );
         } );
+        // #646 and #651. A pane omitted from the edition has neither a docking handler nor a palette entry.
+        await Test( "All dock actions use the same installed pane and handler as the palette", async () =>
+        {
+            CommandRouter router = new( () => null, () => [] );
+            List<string> actions = [];
+            DockCommands.Register( router, pane => pane == "history", ( action, pane ) =>
+            {
+                actions.Add( action + ":" + pane );
+                return Task.CompletedTask;
+            }, () => null );
+            var entries = DockCommands.Definitions( [ "history" ], pane => pane, "Panels" ).ToArray();
+            Check( entries.Length == DockAction.All.Length && entries.All( entry => router.HasHandler( entry.Id ) ) );
+            Check( !router.HasHandler( "tool:hide:issues" ) && router.HasHandler( "tool:show:book" ) );
+            Check( await router.ExecuteAsync( "tool:hide:history" ) is null );
+            Check( actions is [ "hide:history" ] );
+        } );
         // #647 and #651. A Reading composition contributes only its own panels to the palette.
         await Test( "Panel aliases, unavailable controls and direct toggles share one pane identity",
             async () =>

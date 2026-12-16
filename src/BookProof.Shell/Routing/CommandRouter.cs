@@ -1,3 +1,4 @@
+using Avalonia.Automation;
 using Avalonia.Input;
 using Vipl.BookProof.Modules;
 
@@ -74,6 +75,20 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
             .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category,
                 definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
+
+    /// <summary>Search every registered action once. A placed control supplies a title only for an undeclared handler.</summary>
+    public IReadOnlyList<CommandMatch> SearchPlaced( string query, IReadOnlyList<CommandDefinition> extra,
+        IReadOnlyDictionary<string, List<Control>> controls, string category )
+    {
+        var known = Definitions.Concat( extra ).Select( definition => definition.Id ).ToHashSet( StringComparer.Ordinal );
+        var additional = controls.Where( entry => !known.Contains( entry.Key ) && HasHandler( entry.Key ) ).Select( entry =>
+        {
+            var title = entry.Value.Select( control => control is MenuItem { Header: string label } ? label : AutomationProperties.GetName( control ) )
+                .FirstOrDefault( label => !string.IsNullOrWhiteSpace( label ) );
+            return title is null ? null : new CommandDefinition( entry.Key, title, category );
+        } ).OfType<CommandDefinition>();
+        return Search( query, extra.Concat( additional ) );
+    }
 
     public string? Shortcut( KeyEventArgs key, bool source = false )
     {
