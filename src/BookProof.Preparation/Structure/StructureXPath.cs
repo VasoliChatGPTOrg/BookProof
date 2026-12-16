@@ -94,7 +94,9 @@ public sealed class StructureXPath
         // Only the checked node-set expression reaches the navigator. SelectFirst consumes the
         // same sequence without constructing another XPath expression from the user's text.
         if ( _selector is null )
+        {
             yield break;
+        }
         var selected = document.Select( _selector );
         while ( selected.MoveNext() )
         {
