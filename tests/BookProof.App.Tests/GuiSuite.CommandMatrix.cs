@@ -40,6 +40,40 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // #646 and TD-82 (#635, fc7acf2f). Every subscribed placement follows the router immediately
+    // across book and PDF focus changes, including actions outside the searchable catalog.
+    private void ContentPlacementAvailability() => Test( "Content commands follow both books, PDF focus and the return to editing",
+        () =>
+    {
+        var books = OpenBooks( NavigationBook(), NavigationBook() );
+        CheckContentPlacements( books );
+        books.CloseTestSession();
+
+        var demo = PdfFocusedDemo();
+        Check( demo.State.PdfFocused );
+        CheckContentPlacements( demo );
+        Execute( demo, "edit" );
+        Check( !demo.State.PdfFocused && demo.State.ActiveSide == BookSide.Revision );
+        CheckContentPlacements( demo );
+        demo.CloseTestSession();
+    } );
+
+    private static void CheckContentPlacements( StudioWindow studio )
+    {
+        var checkedControls = 0;
+        foreach ( var id in studio.ContentChangeCommands )
+        {
+            if ( !studio.Commands.TryGetValue( id, out var controls ) )
+                continue;
+
+            var available = studio.CommandUnavailable( id ) is null;
+            Check( controls.All( control => control.IsEnabled == available ), $"Stale content command placement for {id}" );
+            checkedControls += controls.Count;
+        }
+
+        Check( checkedControls > 0 );
+    }
+
     // #646: the initially empty Studio showed enabled style, design and history buttons despite router refusals.
     // Include both searchable and ribbon-only actions. A built-in design must stay protected after opening a book.
     private void StyleCommandAvailability() => Test( "Style and design placements follow the book and protect built-in designs",

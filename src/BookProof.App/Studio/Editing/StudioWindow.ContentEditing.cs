@@ -63,9 +63,11 @@ public sealed partial class StudioWindow : IContentCommandHost
         if ( !_actionsAttached )
             return;
         ContentRefreshing?.Invoke();
-        UpdateCommandAvailability( _commandRouter.ContentChangeCommands );
+        UpdateCommandAvailability( ContentChangeCommands );
         ContentControlsChanged?.Invoke();
     }
+
+    internal ImmutableArray<string> ContentChangeCommands => _commandRouter.ContentChangeCommands;
 
     internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands.Handlers;
 
