@@ -152,16 +152,7 @@ public sealed partial class StudioWindow
         if ( !_actionsAttached )
             return;
         LayoutPicker.Refresh();
-        foreach ( var gap in _ribbonGaps.Values )
-        {
-            if ( !Commands.TryGetValue( gap.Id, out var controls ) )
-                continue;
-            var enabled = CommandUnavailable( gap.Id ) is null;
-            foreach ( var control in controls )
-            {
-                control.IsEnabled = enabled;
-            }
-        }
+        UpdateCommandAvailability( _ribbonGaps.Keys );
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", FontControls.SmallCapsShown );
         ShowInspectorTableActions();

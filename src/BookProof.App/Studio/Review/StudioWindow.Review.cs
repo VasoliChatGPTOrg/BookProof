@@ -1,5 +1,3 @@
-using Avalonia.Automation;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Review;
@@ -144,32 +142,6 @@ public sealed partial class StudioWindow
         "continuous",
         .. DocumentFlowCommands.Breaks.Select( command => command.Id )
     ];
-
-    private void ShowCommandToggle( string id, bool? isChecked, string? tip = null )
-    {
-        foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-        {
-            switch ( control )
-            {
-                case MenuItem item:
-                    item.ToggleType = MenuItemToggleType.CheckBox;
-                    item.IsChecked = isChecked == true;
-                    break;
-                case ToggleButton toggle:
-                    toggle.IsChecked = isChecked;
-                    break;
-            }
-            if ( tip is not null )
-            {
-                ToolTip.SetTip( control, tip );
-            }
-            else if ( control is ToggleButton && AutomationProperties.GetName( control ) is { Length: > 0 } name )
-            {
-                // A toggle without its own help says what it is, how to reach it and whether it is on.
-                ToolTip.SetTip( control, UiText.Format( ControlsText.TwoPartDetail, CommandTip( id, name ), isChecked == true ? UiText.CommandStateOn : UiText.CommandStateOff ) );
-            }
-        }
-    }
 
     /// <summary>Pages and the ruler apply to Design and Split; in Code their tips say so.</summary>
     private void UpdateRenderedLayoutCommands()

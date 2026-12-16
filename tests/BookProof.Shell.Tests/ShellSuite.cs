@@ -1,7 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Avalonia.Input;
 using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -22,6 +23,35 @@ internal sealed partial class ShellSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #646 and TD-82 (#635). A command can appear on multiple pages and in a menu. Re-evaluate
+        // its predicate once and honor the controls installed at refresh time, including late placements.
+        await Test( "One availability read updates every current placement and skips unplaced commands",
+            () =>
+        {
+            var reads = 0;
+            string? reason = "busy";
+            CommandRouter router = new( () => null, () => [] );
+            router.Register( "placed", () => { }, () =>
+            {
+                reads ++;
+                return reason;
+            } );
+            router.Register( "unplaced", () => { }, () => throw new InvalidOperationException() );
+            Dictionary<string, List<Control>> controls = new( StringComparer.Ordinal )
+            {
+                [ "placed" ] = [ new Button(), new Button() ]
+            };
+            CommandPlacements placements = new( router, controls, ( _, _, _ ) => throw new InvalidOperationException() );
+            placements.Refresh( [ "unplaced", "placed" ], _ => "help" );
+            Check( reads == 1 && controls[ "placed" ].All( c => !c.IsEnabled && Equals( ToolTip.GetTip( c ), "busy" ) ) );
+            var removed = controls[ "placed" ][ 0 ];
+            controls[ "placed" ][ 0 ] = new Button();
+            reason = null;
+            placements.Refresh( [ "placed" ], _ => "help" );
+            Check( reads == 2 && !removed.IsEnabled && controls[ "placed" ].All( c => c.IsEnabled && Equals( ToolTip.GetTip( c ), "help" ) ) );
+            return Task.CompletedTask;
+        } );
+
         await Recovery();
         await ProjectSaving();
         await ProjectOpening();
