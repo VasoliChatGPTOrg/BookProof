@@ -4,9 +4,6 @@ namespace Vipl.BookProof.PdfEvidence;
 
 public sealed partial class PdfPagePresenter
 {
-    /// <summary>The scan's pages in one scrolling column, while the PDF view is continuous.</summary>
-    private PdfContinuousView? _livePdfContinuous;
-
     /// <summary>PDF page sizes are in points, 72 to the inch.</summary>
     private const double PdfPointsPerInch = 72;
 
@@ -19,15 +16,15 @@ public sealed partial class PdfPagePresenter
 
     private ScrollViewer LivePdfContinuous()
     {
-        _livePdfImage = null;
+        DisplayedImage = null;
         _livePdfViewport = null;
-        var view = _livePdfContinuous = new PdfContinuousView( Scan.PageSizes, StudioLayout.Number( "PdfContinuous.PageGap" ), RenderContinuousPdfPageAsync );
+        var view = Continuous = new PdfContinuousView( Scan.PageSizes, StudioLayout.Number( "PdfContinuous.PageGap" ), RenderContinuousPdfPageAsync );
         host.RegisterCleanup( () =>
         {
             view.Dispose();
-            if ( ReferenceEquals( _livePdfContinuous, view ) )
+            if ( ReferenceEquals( Continuous, view ) )
             {
-                _livePdfContinuous = null;
+                Continuous = null;
             }
         } );
         view.Viewport.SizeChanged += ( _, _ ) => ApplyLivePdfZoom();
@@ -94,7 +91,7 @@ public sealed partial class PdfPagePresenter
         return host.Scroll.MoveAsync( viewport,
             () => viewport.Offset.Y,
             view.MoveTo,
-            () => ReferenceEquals( _livePdfContinuous, view ) ? view.OffsetOf( page ) : null,
+            () => ReferenceEquals( Continuous, view ) ? view.OffsetOf( page ) : null,
             () => viewport.Viewport.Height,
             operation );
     }

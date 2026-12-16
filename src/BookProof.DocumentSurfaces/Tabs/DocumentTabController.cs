@@ -8,6 +8,8 @@ namespace Vipl.BookProof.DocumentSurfaces;
 /// <summary>Owns tab presentation, keyboard and pointer input, reordering and draft-safe close decisions.</summary>
 public sealed class DocumentTabController( IDocumentTabHost host )
 {
+    private bool CanChangeTabs => host is { FileWriteInProgress: false, Closing.Suppressed: false };
+
     private TabControl DocumentTabs => host.Tabs;
 
     private EditingSession Session => host.Session;
@@ -102,7 +104,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         {
             Items = { close }
         };
-        tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = !host.FileWriteInProgress && !host.Closing.Suppressed;
+        tab.ContextMenu.Opening += ( _, _ ) => close.IsEnabled = CanChangeTabs;
         AttachDocumentTabOrdering( tab, location );
         Button? closeButton = null;
         tab.TemplateApplied += ( _, e ) =>
@@ -130,7 +132,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public async Task CloseDocumentTabAsync( DocumentLocation location )
     {
-        if ( host.Closing.Suppressed || host.FileWriteInProgress )
+        if ( !CanChangeTabs )
         {
             host.ShowStatus( DocumentSurfacesText.WaitForTheCurrentDocumentOrFileOperation );
             return;
@@ -200,7 +202,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public Task ReorderDocumentTabAsync( DocumentLocation location, int position, bool relative = false )
     {
-        if ( host.FileWriteInProgress || host.Closing.Suppressed ||
+        if ( !CanChangeTabs ||
             TabSession?.Reorder( location, position, relative, BeforeTabMove ) is not { } index )
             return Task.CompletedTask;
         UpdateActiveDocumentTabs();
@@ -215,7 +217,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     public async Task OpenDocumentTabAsync( DocumentLocation location )
     {
-        if ( host.FileWriteInProgress || host.Closing.Suppressed || Session.BookFor( location.Side ) is not { } book || !WorkspaceState.IsTextResource( book, location.Path ) )
+        if ( !CanChangeTabs || Session.BookFor( location.Side ) is not { } book || !WorkspaceState.IsTextResource( book, location.Path ) )
             return;
         host.PrepareMove();
         host.ActivateBookSource( location.Side, location.Path );
@@ -243,7 +245,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         tab.ContextMenu.Items.Add( right );
         tab.ContextMenu.Opening += ( _, _ ) =>
         {
-            var view = host.FileWriteInProgress || host.Closing.Suppressed ? null : TabSession;
+            var view = CanChangeTabs ? TabSession : null;
             left.IsEnabled = view?.CanMove( location, - 1 ) == true;
             right.IsEnabled = view?.CanMove( location, 1 ) == true;
         };
@@ -292,8 +294,8 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         menu.Opening += ( _, _ ) =>
         {
             var open = Session.BookFor( location.Side ) is { } book ? State.OpenDocumentPathsFor( location.Side, book ).Count : 0;
-            closeOthers.IsEnabled = !host.FileWriteInProgress && !host.Closing.Suppressed && open > 1;
-            pin.IsEnabled = !host.FileWriteInProgress && !host.Closing.Suppressed;
+            closeOthers.IsEnabled = CanChangeTabs && open > 1;
+            pin.IsEnabled = CanChangeTabs;
         };
         return;
 
@@ -334,7 +336,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
     /// </summary>
     public async Task ToggleDocumentTabPinAsync( DocumentLocation location )
     {
-        if ( host.FileWriteInProgress || host.Closing.Suppressed || Session.BookFor( location.Side ) is not { } book )
+        if ( !CanChangeTabs || Session.BookFor( location.Side ) is not { } book )
             return;
         var pinned = State.TogglePinned( book, location );
         Session.Touch();
@@ -351,7 +353,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var dragging = false;
         handle.PointerPressed += ( _, e ) =>
         {
-            if ( host.FileWriteInProgress || host.Closing.Suppressed || !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
+            if ( !CanChangeTabs || !e.GetCurrentPoint( handle ).Properties.IsLeftButtonPressed )
                 return;
             start = e.GetPosition( DocumentTabs );
             dragging = false;

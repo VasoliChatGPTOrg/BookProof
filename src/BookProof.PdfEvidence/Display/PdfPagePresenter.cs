@@ -18,35 +18,34 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 
     private PdfPageCache PdfRenderer => host.PdfRenderer;
 
-    private Image? _livePdfImage;
     private ScrollViewer? _livePdfViewport;
     private NumericUpDown? _livePdfPageInput;
-    private TextBlock? _livePdfZoomLabel;
 
     private TextBlock? _livePdfRenderStatus;
     private Button? _livePdfRetry;
 
-    public Image? DisplayedImage => _livePdfImage;
+    public Image? DisplayedImage { get; private set; }
 
-    public TextBlock? ZoomLabel => _livePdfZoomLabel;
+    public TextBlock? ZoomLabel { get; private set; }
 
-    public PdfContinuousView? Continuous => _livePdfContinuous;
+    /// <summary>The scan's pages in one scrolling column, while the PDF view is continuous.</summary>
+    public PdfContinuousView? Continuous { get; private set; }
 
     /// <summary>Forgets the controls of a layout without a scan column.</summary>
     public void Detach()
     {
-        _livePdfImage = null;
+        DisplayedImage = null;
         _livePdfPageInput = null;
         _livePdfViewport = null;
-        _livePdfZoomLabel = null;
+        ZoomLabel = null;
         _livePdfRenderStatus = null;
         _livePdfRetry = null;
     }
 
     public void Dispose()
     {
-        _livePdfContinuous?.Dispose();
-        _livePdfContinuous = null;
+        Continuous?.Dispose();
+        Continuous = null;
         Detach();
     }
 
@@ -96,7 +95,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
                 await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
         } );
-        _livePdfZoomLabel = Text( PdfEvidenceText.FitWidth, StudioClasses.Muted );
+        ZoomLabel = Text( PdfEvidenceText.FitWidth, StudioClasses.Muted );
         foreach ( var control in new Control[]
         {
             host.PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
@@ -108,7 +107,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             host.PdfIconButton( "pdf-continuous", PdfEvidenceText.ContinuousPdfView, "continuous" ),
             host.PdfIconButton( "pdf-zoom-out", PdfEvidenceText.ZoomOutPDF, "zoom-out" ),
             host.PdfIconButton( "pdf-zoom-in", PdfEvidenceText.ZoomInPDF, "zoom-in" ),
-            _livePdfZoomLabel
+            ZoomLabel
         } )
         {
             toolbar.Children.Add( control );
@@ -141,7 +140,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         regionMenu.Items.Add( new Separator() );
         regionMenu.Items.Add( host.PdfMenuItem( "pdf-night-colors", PdfEvidenceText.PdfNightColors, true ) );
         image.ContextMenu = regionMenu;
-        _livePdfImage = image;
+        DisplayedImage = image;
         UpdatePdfReferenceRegion();
         UpdatePdfAppearanceControls();
         return image;
@@ -194,7 +193,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         }, RoutingStrategies.Tunnel, true );
         pane.GotFocus += ( _, _ ) =>
         {
-            if ( !host.Rendering && !host.RestoringLocations && !host.Synchronizing )
+            if ( host is { Rendering: false, RestoringLocations: false, Synchronizing: false } )
             {
                 host.ActivatePdfSource();
             }
@@ -211,7 +210,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         if ( bytes.IsDefault || Scan.PageCount == 0 )
             return;
         var page = Math.Clamp( Session.Project.PdfPage, 1, Scan.PageCount );
-        if ( _livePdfContinuous is { } continuous )
+        if ( Continuous is { } continuous )
         {
             ShowShownPageContinuously( continuous, page );
             return;
@@ -280,7 +279,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         using ( host.RestoringPdf.Enter() )
         {
             var old = Scan.Show( page, image );
-            _livePdfImage?.Source = image;
+            DisplayedImage?.Source = image;
 
             UpdatePdfInspector();
             old?.Dispose();
@@ -306,7 +305,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     private void UpdatePdfRenderStatus()
     {
         UpdatePdfInspector();
-        _livePdfImage?.IsVisible = Scan is { Rendering: false, RenderError: null };
+        DisplayedImage?.IsVisible = Scan is { Rendering: false, RenderError: null };
 
         _livePdfRetry?.IsVisible = Scan.RenderError is not null;
 
@@ -319,13 +318,13 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 
     public void ApplyLivePdfZoom()
     {
-        if ( _livePdfContinuous is { } continuous )
+        if ( Continuous is { } continuous )
         {
             ApplyContinuousPdfZoom( continuous );
             return;
         }
 
-        if ( _livePdfImage is null || Scan.Raster is null )
+        if ( DisplayedImage is null || Scan.Raster is null )
             return;
         var view = State.PdfView;
         if ( view.FitWidth || view.FitPage )
@@ -334,8 +333,8 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             view.Zoom = PdfZoom.Fit( view.FitPage, viewport, Scan.Raster.Size, StudioLayout.Number( "PdfViewport.MinimumFit" ), StudioLayout.Number( "PdfViewport.FitInset" ) );
         }
 
-        _livePdfImage.Width = Scan.Raster.Size.Width * view.Zoom;
-        _livePdfImage.Height = Scan.Raster.Size.Height * view.Zoom;
+        DisplayedImage.Width = Scan.Raster.Size.Width * view.Zoom;
+        DisplayedImage.Height = Scan.Raster.Size.Height * view.Zoom;
         UpdatePdfAppearanceControls();
         host.UpdateZoomStatus();
     }
@@ -384,9 +383,9 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 
     public void CapturePdfReading()
     {
-        if ( _livePdfContinuous is { } continuous )
+        if ( Continuous is { } continuous )
         {
-            if ( !host.Rendering && !host.RestoringLocations && !host.RestoringPdf.Suppressed )
+            if ( host is { Rendering: false, RestoringLocations: false, RestoringPdf.Suppressed: false } )
             {
                 CaptureContinuousPdfReading( continuous );
             }
@@ -394,25 +393,25 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
             return;
         }
 
-        if ( host.Rendering || host.RestoringLocations || host.RestoringPdf.Suppressed || Scan.Rendering || Scan.RenderError is not null || _livePdfViewport is null || _livePdfImage is null || !double.IsFinite( _livePdfImage.Width ) || !double.IsFinite( _livePdfImage.Height ) || _livePdfImage.Width <= 0 || _livePdfImage.Height <= 0 )
+        if ( host.Rendering || host.RestoringLocations || host.RestoringPdf.Suppressed || Scan.Rendering || Scan.RenderError is not null || _livePdfViewport is null || DisplayedImage is null || !double.IsFinite( DisplayedImage.Width ) || !double.IsFinite( DisplayedImage.Height ) || DisplayedImage.Width <= 0 || DisplayedImage.Height <= 0 )
             return;
         var view = State.PdfView;
         view.Page = Session.Project.PdfPage;
-        view.ViewportX = Math.Clamp( _livePdfViewport.Offset.X / _livePdfImage.Width, 0, 1 );
-        view.ViewportY = Math.Clamp( _livePdfViewport.Offset.Y / _livePdfImage.Height, 0, 1 );
+        view.ViewportX = Math.Clamp( _livePdfViewport.Offset.X / DisplayedImage.Width, 0, 1 );
+        view.ViewportY = Math.Clamp( _livePdfViewport.Offset.Y / DisplayedImage.Height, 0, 1 );
     }
 
     public void RestorePdfReading()
     {
-        if ( _livePdfContinuous is { } continuous )
+        if ( Continuous is { } continuous )
         {
             continuous.ScrollToPage( Session.Project.PdfPage, State.PdfView.Page == Session.Project.PdfPage ? State.PdfView.ViewportY : 0 );
             return;
         }
 
-        if ( _livePdfViewport is not null && _livePdfImage is not null && double.IsFinite( _livePdfImage.Width ) && double.IsFinite( _livePdfImage.Height ) && State.PdfView.Page == Session.Project.PdfPage )
+        if ( _livePdfViewport is not null && DisplayedImage is not null && double.IsFinite( DisplayedImage.Width ) && double.IsFinite( DisplayedImage.Height ) && State.PdfView.Page == Session.Project.PdfPage )
         {
-            _livePdfViewport.Offset = new( State.PdfView.ViewportX * Math.Max( 0, _livePdfImage.Width ), State.PdfView.ViewportY * Math.Max( 0, _livePdfImage.Height ) );
+            _livePdfViewport.Offset = new( State.PdfView.ViewportX * Math.Max( 0, DisplayedImage.Width ), State.PdfView.ViewportY * Math.Max( 0, DisplayedImage.Height ) );
         }
     }
 }
