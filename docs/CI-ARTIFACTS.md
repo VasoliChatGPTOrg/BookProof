@@ -195,6 +195,12 @@ eligible to publish when all gates pass. A newer pending push replaces a pending
 dispatch. Always inspect the event SHA and the integration input on the running
 workflow. The cleanup review option generates a review patch only.
 
+On an integration dispatch, `source-checks` verifies repository policy and
+duplicated code alongside the module jobs. It checks out submodules and uses
+the pinned SDK. It runs once without a package restore and the Linux `test`
+result requires it alongside the application checks and all GUI shards.
+Packaging tests and the syntax token report remain in `linux-checks`.
+
 The `reading-edition` contract uses the static reader profile. On new contract
 inputs it also launches a trimmed Linux x64 test executable. Its reported
 duration includes the tests. It opens an EPUB through the independent reader,

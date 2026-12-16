@@ -38,7 +38,8 @@ class GuiShardTests(unittest.TestCase):
 
     def test_the_test_results_require_their_checks_and_every_shard(self):
         workflow = jobs()
-        for aggregate, parts in (('test', '[linux-checks, gui-linux]'), ('test-macos', '[macos-checks, gui-macos]')):
+        # #675. Keep every existing shard and require the source policies that ran inside linux-checks.
+        for aggregate, parts in (('test', '[linux-checks, gui-linux, source-checks]'), ('test-macos', '[macos-checks, gui-macos]')):
             with self.subTest(job=aggregate):
                 job = workflow[aggregate]
                 self.assertIn(f'needs: {parts}', job)

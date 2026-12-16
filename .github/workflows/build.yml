@@ -749,6 +749,28 @@ jobs:
           path: .bookproof/last-composition.json
           key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
+  # #675. These source checks need the checked-out repository and SDK, independent of package receipts.
+  source-checks:
+    name: Repository policies and duplicate code
+    needs: prepare
+    if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.100'
+      - name: Run CI policy tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s tests/ci -v
+      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
+      - name: Check duplicated code blocks
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_clones.py
+
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
     needs: [prepare, module-builds]
@@ -1036,13 +1058,6 @@ jobs:
       - name: Run packaging tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/packaging -v
-      - name: Run CI policy tests
-        if: ${{ !cancelled() }}
-        run: python3 -m unittest discover -s tests/ci -v
-      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
-      - name: Check duplicated code blocks
-        if: ${{ !cancelled() }}
-        run: python3 scripts/check_clones.py
       # Reports application syntax tokens against 5c2a070 as a signal for repetition; growth from features is expected.
       - name: Measure application syntax tokens
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -1091,13 +1106,13 @@ jobs:
           if-no-files-found: ignore
 
   test:
-    needs: [linux-checks, gui-linux]
+    needs: [linux-checks, gui-linux, source-checks]
     if: ${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}
     outputs:
       compiled: ${{ needs.linux-checks.outputs.compiled }}
     runs-on: ubuntu-latest
     steps:
-      - name: Require the Linux checks and every GUI shard
+      - name: Require repository policies, Linux checks and every GUI shard
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'

@@ -13,9 +13,9 @@ record the SHA, and work on the next independent task while the run is queued or
 executing. Core and Print run their own suites against locked packages in the
 module job and the native macOS matrix. Use the Actions test job for integrated
 compilation, formatting, catalog tests, GUI, packaging and CI checks.
-It passes only when the `linux-checks` job and
-every `GUI tests (Linux n)` shard pass (#676); a failure is in one of those
-jobs. Each check runs even after an earlier one fails,
+It requires `source-checks`, `linux-checks` and
+every `GUI tests (Linux n)` shard (#675, #676). Check `source-checks` for
+policy and duplicate code failures even when a package blocks integration. Each check runs even after an earlier one fails,
 so read every failed step of a run before pushing a fix; the .NET suites are
 skipped only when their build fails. A GUI check runs in exactly one shard;
 `BOOKPROOF_TEST_SHARD=index/count` reproduces a shard locally. When GitHub combines pushes,

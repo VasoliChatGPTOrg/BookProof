@@ -15,6 +15,23 @@ class ModuleIterationTests(unittest.TestCase):
         self.assertNotIn('inputs.run_integration', pipeline['module-builds'])
         self.assertNotIn('continue-on-error', pipeline['module-builds'])
 
+    def test_source_policies_run_once_in_parallel_with_packages_only_during_integration(self):
+        # #675. Package failures must not hide policy regressions. The Linux aggregate still requires both.
+        pipeline = jobs()
+        checks = pipeline['source-checks']
+        self.assertIn('needs: prepare\n', checks)
+        self.assertIn("inputs.run_integration && !inputs.full_cleanup_review && !cancelled()", checks)
+        self.assertIn("needs.prepare.result == 'success'", checks)
+        self.assertIn('actions/setup-dotnet@', checks)
+        self.assertIn('submodules: true', checks)
+        self.assertNotIn('continue-on-error', checks)
+        self.assertNotIn('restore-module-composition', checks)
+        for command in ('python3 -m unittest discover -s tests/ci -v', 'python3 scripts/check_clones.py'):
+            with self.subTest(command=command):
+                self.assertEqual(1, sum(job.count(command) for job in pipeline.values()))
+                self.assertIn('if: ${{ !cancelled() }}\n        run: ' + command, checks)
+        self.assertIn('needs: [linux-checks, gui-linux, source-checks]', pipeline['test'])
+
     def test_downstream_jobs_cannot_run_after_module_only_success_or_failure(self):
         pipeline = jobs()
         conditions = {name: re.search(r'^    if: (.+(?:\n      .+)?)', job, re.MULTILINE)[1]
