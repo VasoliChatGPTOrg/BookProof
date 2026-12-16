@@ -5,10 +5,26 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private DesignSurface DesignView => field ??= new( new DesignSurfaceHost( this ) );
+    private DesignSurfaceHost SurfaceHost => field ??= new( this );
 
-    private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost
+    private DesignSurface DesignView => field ??= new( SurfaceHost );
+
+    private SplitSurface SplitView => field ??= new( SurfaceHost, DesignView );
+
+    private sealed class DesignSurfaceHost( StudioWindow window ) : IDesignSurfaceHost, ISplitSurfaceHost
     {
+        public int DraftPreviewMilliseconds => window.Options.Timing.DraftPreviewMilliseconds;
+
+        public Control CodeEditor( SourceBuffer buffer ) => window.LiveCodeSurface( buffer );
+
+        public TextBlock CodeBoundary( SourceBuffer buffer ) => window.ResourceBoundary( buffer );
+
+        public Border CodePane( string path, Control content ) => window.SourcePane( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
+
+        public Border DesignPane( bool readOnly, Control content ) => window.SourcePane( SourcePaneKind.Design, DesignSourceCaption, readOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
+
+        public void UpdateLayout() => window.UpdateLayout();
+
         public Control Theme => window;
         public EditingSession Session => window.Session;
         public DocumentViews Views => window.Views;

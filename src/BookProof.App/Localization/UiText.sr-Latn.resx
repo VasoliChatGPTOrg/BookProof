@@ -267,9 +267,6 @@
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Jezik interfejsa</value>
   </data>
-  <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
-    <value>Dizajn prikazuje poslednji ispravan XHTML · neispravan Kod: {0}</value>
-  </data>
   <data name="DesignView" xml:space="preserve">
     <value>Prikaz Dizajn · XHTML pregled</value>
   </data>
@@ -494,9 +491,6 @@
   </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Neispravna konfiguracija Studija. Dimenzije prozora, odlaganja operacija i ograničenja PDF iscrtavanja i keša moraju biti ispravne pozitivne vrednosti; odlaganja unosa mogu biti nula.</value>
-  </data>
-  <data name="InvalidDraftDesignHelp" xml:space="preserve">
-    <value>Neispravan nacrt je zadržan. Dizajn ga ne može zameniti; ispravite Kod ili izričito odbacite nacrt.</value>
   </data>
   <data name="Label2Way" xml:space="preserve">
     <value>Dvosmerno</value>
@@ -1478,9 +1472,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Ukloni inline element izvora koji sadrži izbor</value>
-  </data>
-  <data name="UpdatingDesignPreview" xml:space="preserve">
-    <value>Ažuriranje pregleda Dizajna…</value>
   </data>
   <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
     <value>Prvo koristite Kod ili Podeljeno u tekstualnom resursu knjige.</value>

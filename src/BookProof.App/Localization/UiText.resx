@@ -267,9 +267,6 @@
   <data name="InterfaceLanguageTitle" xml:space="preserve">
     <value>Interface language</value>
   </data>
-  <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
-    <value>Design shows last valid XHTML · invalid Code: {0}</value>
-  </data>
   <data name="DesignView" xml:space="preserve">
     <value>Design view · XHTML preview</value>
   </data>
@@ -494,9 +491,6 @@
   </data>
   <data name="InvalidConfiguration" xml:space="preserve">
     <value>Invalid Studio configuration. Window dimensions, operation delays and PDF rendering/cache limits must be valid positive values; debounces may be zero.</value>
-  </data>
-  <data name="InvalidDraftDesignHelp" xml:space="preserve">
-    <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
   </data>
   <data name="Label2Way" xml:space="preserve">
     <value>2-way</value>
@@ -1478,9 +1472,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UnwrapContainingSourceInlineElement" xml:space="preserve">
     <value>Unwrap containing source inline element</value>
-  </data>
-  <data name="UpdatingDesignPreview" xml:space="preserve">
-    <value>Updating Design preview…</value>
   </data>
   <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
     <value>Use Code or Split in a textual book resource first.</value>

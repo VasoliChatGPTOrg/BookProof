@@ -140,7 +140,9 @@ internal sealed partial class GuiSuite
             Pump( studio.PreviewUpdateTask );
             studio.UpdateLayout();
             Check( buffer is { Draft: "<html><broken>", Error: not null } && buffer.ValidPreview == lastValid );
-            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text?.Contains( "last valid XHTML" ) == true ) );
+            // #654: the split surface names the invalid draft and keeps its last valid preview.
+            var warning = UiText.Format( DocumentSurfacesText.DesignShowsLastValidXHTMLInvalidCode, buffer.Path );
+            Check( studio.EditorHost.GetVisualDescendants().OfType<TextBlock>().Any( t => t.Text == warning ) );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
         } );
 

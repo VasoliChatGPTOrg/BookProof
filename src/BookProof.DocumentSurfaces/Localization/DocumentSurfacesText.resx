@@ -477,4 +477,13 @@
   <data name="WritableTabHelp" xml:space="preserve">
     <value>Editable. No unapplied draft.</value>
   </data>
+  <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
+    <value>Design shows last valid XHTML · invalid Code: {0}</value>
+  </data>
+  <data name="InvalidDraftDesignHelp" xml:space="preserve">
+    <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
+  </data>
+  <data name="UpdatingDesignPreview" xml:space="preserve">
+    <value>Updating Design preview…</value>
+  </data>
 </root>

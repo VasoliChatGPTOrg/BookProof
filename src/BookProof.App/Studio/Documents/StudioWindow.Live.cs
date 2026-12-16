@@ -1,7 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Avalonia.VisualTree;
 using AvaloniaEdit.Rendering;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 using Vipl.BookProof.Shell;
@@ -19,7 +18,7 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
 
-    internal Task PreviewUpdateTask { get; private set; } = Task.CompletedTask;
+    internal Task PreviewUpdateTask => SplitView.PreviewUpdateTask;
 
     private TextBox? _activeText;
 
@@ -304,8 +303,8 @@ public sealed partial class StudioWindow
         var presentation = State.ViewFor( side, path ).Editor ?? EditorView.Design;
         var view = WithFloatingDocument( buffers, () => presentation switch
         {
-            EditorView.Code => LiveCodeDocuments( buffers ),
-            EditorView.Split => LiveSplit( buffers ),
+            EditorView.Code => SplitView.CodeDocuments( buffers ),
+            EditorView.Split => SplitView.Split( buffers ),
             _ => DesignView.Render( buffers )
         } );
         var pane = SourcePane( BookSourceKind( side ), title, path, view, bookSide: side );
@@ -478,131 +477,6 @@ public sealed partial class StudioWindow
             {
                 UpdateDocumentStatus();
             }
-        }
-    }
-
-    private Control LiveCodeDocuments( SourceBuffer[] buffers )
-    {
-        if ( buffers.Length == 1 )
-            return LiveCodeSurface( buffers[ 0 ] );
-        var stack = new StackPanel
-        {
-            Classes = { StudioClasses.ResourceStack }
-        };
-        foreach ( var buffer in buffers )
-        {
-            stack.Children.Add( ResourceBoundary( buffer ) );
-            stack.Children.Add( LiveCodeSurface( buffer ) );
-        }
-        var scroll = new ScrollViewer
-        {
-            Content = stack
-        };
-        Views[ buffers[ 0 ].Side ].CodeScroll = scroll;
-        scroll.AddHandler( PointerWheelChangedEvent, ( _, _ ) => ActivateCode(), RoutingStrategies.Tunnel, true );
-        scroll.AddHandler( PointerPressedEvent, ( _, _ ) => ActivateCode(), RoutingStrategies.Tunnel, true );
-        AttachTouchZoom( scroll );
-        scroll.ScrollChanged += ( _, _ ) => QueueViewportReading( buffers[ 0 ].Side, EditorView.Code );
-        return scroll;
-
-        void ActivateCode()
-        {
-            ActivateRenderedSubview( buffers[ 0 ].Side, State.ActiveResources.GetValueOrDefault( buffers[ 0 ].Side, buffers[ 0 ].Path ), EditorView.Code );
-        }
-    }
-
-    private Grid LiveSplit( SourceBuffer[] buffers )
-    {
-        var code = LiveCodeDocuments( buffers );
-        var preview = new ContentControl
-        {
-            Content = DesignView.Render( buffers, split: true )
-        };
-        var validity = new TextBlock
-        {
-            TextWrapping = TextWrapping.Wrap,
-            Classes = { StudioClasses.PreviewState }
-        };
-        var design = new Grid
-        {
-            RowDefinitions = new( "Auto,*" )
-        };
-        design.Children.Add( validity );
-        Place( design, preview, 1 );
-        UpdateSplitPreviewStatus( buffers, preview, validity );
-        AttachSplitPreviewRefresh( buffers, preview, validity );
-        return LinkedSplitLayout( buffers, code, design );
-    }
-
-    /// <summary>Names invalid or stale drafts above the Design preview and keeps their paragraphs read-only.</summary>
-    private void UpdateSplitPreviewStatus( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
-    {
-        var invalid = buffers.Where( b => b.Error is not null ).ToArray();
-        var stale = buffers.Any( b => !Views[ b.Side ].HasCurrentDesign( b ) );
-        validity.Text = invalid.Length > 0 ? UiText.Format( UiText.DesignShowsLastValidXHTMLInvalidCode, string.Join( ", ", invalid.Select( b => b.Path ) ) ) : stale ? UiText.UpdatingDesignPreview : "";
-        validity.IsVisible = invalid.Length > 0 || stale;
-        var disabledPaths = buffers
-            .Where( buffer => buffer.Error is not null || !Views[ buffer.Side ].HasCurrentDesign( buffer ) )
-            .Select( buffer => buffer.Path )
-            .ToHashSet( StringComparer.Ordinal );
-        foreach ( var paragraph in preview.GetVisualDescendants().OfType<EditableDesignParagraph>() )
-        {
-            if ( paragraph.Tag is DocumentLocation location && disabledPaths.Contains( location.Path ) )
-            {
-                paragraph.Editor.IsReadOnly = true;
-            }
-        }
-
-        var help = invalid.Length > 0 ? string.Join( "\n", invalid.Select( b => b.Path + ": " + b.Error ) ) + "\n" + UiText.InvalidDraftDesignHelp : validity.Text;
-        Describe( validity, validity.Text, help );
-    }
-
-    /// <summary>Rebuilds the Design preview after the draft preview delay whenever a draft changes outside Design.</summary>
-    private void AttachSplitPreviewRefresh( SourceBuffer[] buffers, ContentControl preview, TextBlock validity )
-    {
-        var work = new LatestOperation();
-        Views.Own( work );
-        foreach ( var buffer in buffers )
-        {
-            buffer.Changed += RefreshPreview;
-        }
-
-        Views.Register( () =>
-        {
-            foreach ( var buffer in buffers )
-            {
-                buffer.Changed -= RefreshPreview;
-            }
-        } );
-        return;
-
-        void RefreshPreview( object? sender, EventArgs args )
-        {
-            if ( ReferenceEquals( sender, DesignView.Changing ) )
-                return;
-            UpdateSplitPreviewStatus( buffers, preview, validity );
-            PreviewUpdateTask = RefreshSplitPreviewAsync( buffers, preview, validity, work );
-        }
-    }
-
-    private async Task RefreshSplitPreviewAsync( SourceBuffer[] buffers, ContentControl preview, TextBlock validity, LatestOperation work )
-    {
-        using var operation = work.Begin();
-        try
-        {
-            await Task.Delay( Options.Timing.DraftPreviewMilliseconds, operation.Token );
-            if ( !operation.IsCurrent )
-                return;
-            preview.Content = DesignView.Render( buffers, split: true );
-            UpdateSplitPreviewStatus( buffers, preview, validity );
-            UpdateLayout();
-            foreach ( var buffer in buffers )
-            {
-                Linked.RestoreLinkedSelection( buffer, true );
-            }
-        }
-        catch ( OperationCanceledException )
-        {
         }
     }
 

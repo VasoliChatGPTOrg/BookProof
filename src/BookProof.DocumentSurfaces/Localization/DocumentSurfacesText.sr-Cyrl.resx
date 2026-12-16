@@ -478,4 +478,13 @@
   <data name="WritableTabHelp" xml:space="preserve">
     <value>Може се уређивати. Нема непримењеног нацрта.</value>
   </data>
+  <data name="DesignShowsLastValidXHTMLInvalidCode" xml:space="preserve">
+    <value>Дизајн приказује последњи исправан XHTML · неисправан Код: {0}</value>
+  </data>
+  <data name="InvalidDraftDesignHelp" xml:space="preserve">
+    <value>Неисправан нацрт је задржан. Дизајн га не може заменити; исправите Код или изричито одбаците нацрт.</value>
+  </data>
+  <data name="UpdatingDesignPreview" xml:space="preserve">
+    <value>Ажурирање прегледа Дизајна…</value>
+  </data>
 </root>
