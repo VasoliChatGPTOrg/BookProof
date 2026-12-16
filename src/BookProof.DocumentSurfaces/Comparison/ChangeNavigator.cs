@@ -16,14 +16,23 @@ public interface IChangeNavigationHost
     bool PdfFocused { get; }
     int PageCount { get; }
     IReadOnlyList<PageMarker> Pages { get; }
+
     SyncPanes PaneFor( BookSide side );
+
     Task<NavigationMap> MapAsync( CancellationToken ct );
+
     Task RenderPdfAsync();
+
     string? Unavailable( DocumentLocation location );
+
     void Position( DocumentLocation location, CancellationToken glides );
+
     void SelectionChanged( DocumentLocation location );
+
     void Layout();
+
     void Report( string message );
+
     void Fail( Exception exception );
 }
 
@@ -34,6 +43,7 @@ public sealed class ChangeNavigator( IChangeNavigationHost host, DocumentViews v
     private CancellationTokenSource? _changeGlides;
 
     public Task Completion { get; private set; } = Task.CompletedTask;
+
     public bool IsRunning => _changeWork.IsRunning;
 
     public void Dispose()

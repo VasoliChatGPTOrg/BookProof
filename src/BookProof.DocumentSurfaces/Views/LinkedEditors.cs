@@ -10,12 +10,19 @@ public interface ILinkedEditorHost
     bool Rendering { get; }
     SuppressionScope Restoring { get; }
     bool ScrollBlocked { get; }
+
     ( int Anchor, int Active ) Capture( TextEditor editor );
+
     void Restore( TextEditor editor, int anchor, int active );
+
     void Reveal( TextEditor editor );
+
     void Layout();
+
     void RefreshSelection();
+
     void Moved( BookSide side, bool code );
+
     void Store( ReadingPosition reading, EditorView renderer, bool logical );
 }
 
@@ -23,5 +30,6 @@ public interface ILinkedEditorHost
 public sealed partial class LinkedEditors( ILinkedEditorHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 }

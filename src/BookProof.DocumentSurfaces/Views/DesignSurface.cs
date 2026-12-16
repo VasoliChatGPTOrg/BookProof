@@ -12,6 +12,7 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public sealed class DesignSurface( IDesignSurfaceHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     /// <summary>The buffer whose own synchronous notification should not rebuild the paragraph being typed into.</summary>

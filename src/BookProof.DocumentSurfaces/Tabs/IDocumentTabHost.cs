@@ -14,17 +14,29 @@ public interface IDocumentTabHost
     string PinLabel { get; }
 
     void UpdateBookTabs();
+
     void UpdateBookTabStates();
+
     void ActivateBookSource( BookSide side, string path );
+
     Task RefreshAfterStructureChangeAsync();
+
     Task RefreshAfterDraftEditAsync();
+
     Task SaveLiveAsync();
+
     void StopLiveProofing();
+
     Task ExecuteAsync( string id );
+
     void RestoreDocumentFocus();
+
     void ShowStatus( string message );
+
     void ReportFailure( Exception failure, string message );
+
     void PrepareMove();
+
     void CancelSourceInput();
 
     /// <summary>Returns null if the source changed during the prompt and the answer no longer applies.</summary>

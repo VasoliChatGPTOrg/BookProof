@@ -9,9 +9,13 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public sealed class DocumentTabController( IDocumentTabHost host )
 {
     private TabControl DocumentTabs => host.Tabs;
+
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private DocumentSurfacesSession? TabSession => host.TabSession;
+
     private EventWork Events => host.Events;
 
     public Task DocumentTabActionTask { get; private set; } = Task.CompletedTask;
@@ -412,7 +416,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         var location = ( DocumentLocation ) tab.Tag!;
         var draft = buffer?.Modified == true;
         var invalid = draft && buffer?.Error is not null;
-        SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
+        SetDocumentTabState( tab, Path.GetFileName( location.Path ), readOnly, draft, invalid );
         var pinned = State.IsPinned( location.Side, location.Path );
         tab.Classes.Set( StudioClasses.Pinned, pinned );
         // The tab's menu names the action that is possible now.
@@ -457,7 +461,7 @@ public sealed class DocumentTabController( IDocumentTabHost host )
 
     private TabItem DocumentTab( DocumentLocation location )
     {
-        var header = ChromeText( System.IO.Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
+        var header = ChromeText( Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
         var tab = new TabItem
         {
             Classes = { StudioClasses.DocumentTab },

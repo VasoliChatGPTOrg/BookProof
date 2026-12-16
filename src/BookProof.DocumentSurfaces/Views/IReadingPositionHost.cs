@@ -14,8 +14,12 @@ public interface IReadingPositionHost
     bool FocusDocument { get; }
 
     void UpdateLayout();
+
     void ReadingChanged( BookSide side );
+
     void CapturePanels();
+
     void CaptureCompanion();
+
     void RestoreCompanion();
 }

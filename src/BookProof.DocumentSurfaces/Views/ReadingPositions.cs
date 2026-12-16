@@ -8,8 +8,11 @@ namespace Vipl.BookProof.DocumentSurfaces;
 public sealed class ReadingPositions( IReadingPositionHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private DocumentViews Views => host.Views;
+
     private LinkedEditors Linked => host.Linked;
 
     /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
@@ -32,7 +35,9 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     }
 
     public void ClearReveals() => _bookRevealReads.Clear();
+
     public void EndReveal( BookSide side ) => _bookRevealReads.Remove( side );
+
     public bool Revealing( BookSide side ) => _bookRevealReads.Contains( side );
 
     public void SuppressCaretViewportReads( BookSide side )
