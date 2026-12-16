@@ -18,7 +18,8 @@ internal sealed partial class ZoteroSuite
         using var desktop = new ZoteroConnection( () => connected, value => connected = value );
         TaskCompletionSource<bool?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
         using var workflow = new ZoteroConnectionWorkflow( new( desktop, store.Web ),
-            new( () => choice.Task, _ => throw new InvalidOperationException(), () => closed, () => changes ++, messages.Add ), isBrowser: false );
+            new( () => choice.Task, _ => throw new InvalidOperationException(), () => closed, () => changes ++, messages.Add ),
+            isBrowser: false );
         Dictionary<string, Func<Task>> bindings = [];
         workflow.Register( ( id, run, _ ) => bindings.Add( id, run ), () => null, () => Task.CompletedTask );
         var pending = bindings[ "zotero-connect" ]();

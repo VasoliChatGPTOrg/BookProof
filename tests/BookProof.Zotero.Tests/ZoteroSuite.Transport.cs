@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Zotero.Tests;
 
 internal sealed partial class ZoteroSuite
