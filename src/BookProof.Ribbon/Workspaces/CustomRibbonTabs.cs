@@ -37,14 +37,8 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
 
         var layout = restore( workspace );
         Descriptor = layout.Descriptor;
-        foreach ( var definition in workspace.Ribbons )
+        foreach ( var tab in workspace.Ribbons.Select( CreateTab ) )
         {
-            var tab = new TabItem
-            {
-                Header = definition.Name,
-                Tag = definition.Id,
-                Content = Draw( definition )
-            };
             _tabs.Add( tab );
             ribbon.Items.Add( tab );
         }
@@ -58,6 +52,13 @@ public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> cre
             select( layout.Descriptor.First );
         }
     }
+
+    private TabItem CreateTab( CustomRibbonTab definition ) => new()
+    {
+        Header = definition.Name,
+        Tag = definition.Id,
+        Content = Draw( definition )
+    };
 
     /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
     public RibbonStrip Draw( CustomRibbonTab ribbon )
