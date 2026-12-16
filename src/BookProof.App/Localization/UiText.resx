@@ -57,9 +57,6 @@
   <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
     <value> · Auxiliary HTML · outside the spine</value>
   </data>
-  <data name="AuxiliaryPrefix" xml:space="preserve">
-    <value>Auxiliary · </value>
-  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Available in Design or Split view; source code is continuous.</value>
   </data>
@@ -77,9 +74,6 @@
   </data>
   <data name="Book" xml:space="preserve">
     <value>Book</value>
-  </data>
-  <data name="Book2" xml:space="preserve">
-    <value>{0} book {1}{2}</value>
   </data>
   <data name="BookCss" xml:space="preserve">
     <value>book.css</value>
@@ -297,9 +291,6 @@
   <data name="Content" xml:space="preserve">
     <value>Content</value>
   </data>
-  <data name="Contents" xml:space="preserve">
-    <value>Contents</value>
-  </data>
   <data name="Continuous" xml:space="preserve">
     <value>Continuous</value>
   </data>
@@ -456,9 +447,6 @@
   <data name="EditableDraft" xml:space="preserve">
     <value>Editable draft</value>
   </data>
-  <data name="EditableRevision" xml:space="preserve">
-    <value>Editable revision</value>
-  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
   </data>
@@ -494,9 +482,6 @@
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
-  </data>
-  <data name="ExplorerResourceDescription" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3} · {4:N0} committed bytes</value>
   </data>
   <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
     <value>Export blocked: resolve validation errors or explicitly change the profile.</value>
@@ -597,9 +582,6 @@
   <data name="Float" xml:space="preserve">
     <value>Float</value>
   </data>
-  <data name="FontResources" xml:space="preserve">
-    <value>Fonts</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fonts</value>
   </data>
@@ -662,9 +644,6 @@
   </data>
   <data name="Image" xml:space="preserve">
     <value>Image</value>
-  </data>
-  <data name="ImageResources" xml:space="preserve">
-    <value>Images</value>
   </data>
   <data name="Images" xml:space="preserve">
     <value>Images</value>
@@ -873,9 +852,6 @@
   <data name="NoBookPosition" xml:space="preserve">
     <value>No book position.</value>
   </data>
-  <data name="NoBookSelected" xml:space="preserve">
-    <value>no book selected</value>
-  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
@@ -1026,9 +1002,6 @@
   <data name="OriginalSourcePositionDetail" xml:space="preserve">
     <value>Original source: {0}; supported paragraph/block: {1}.</value>
   </data>
-  <data name="OtherResources" xml:space="preserve">
-    <value>Other</value>
-  </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
   </data>
@@ -1064,9 +1037,6 @@
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>PDF zoom</value>
-  </data>
-  <data name="PackageAndNavigation" xml:space="preserve">
-    <value>Package and navigation</value>
   </data>
   <data name="PackageOpf" xml:space="preserve">
     <value>package.opf</value>
@@ -1261,10 +1231,6 @@
   <data name="PreviousVisibleChange" xml:space="preserve">
     <value>Previous visible change ({0})</value>
   </data>
-  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
-    <value>Printed EPUB label: {0}. This is not an editor sheet or physical PDF index.
-{1} · source line {2}</value>
-  </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>unknown</value>
   </data>
@@ -1301,9 +1267,6 @@
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
   </data>
-  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
-    <value>, read only</value>
-  </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
   </data>
@@ -1315,9 +1278,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
-  </data>
-  <data name="ReadOnlySuffix" xml:space="preserve">
-    <value> · Read-only</value>
   </data>
   <data name="ReadOnlyTabHelp" xml:space="preserve">
     <value>Read-only. Select and copy text.</value>
@@ -1453,9 +1413,6 @@
   </data>
   <data name="ResourceEditingHelp" xml:space="preserve">
     <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
-  </data>
-  <data name="ResourceGroupCount" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="ResourceMetadataInInspector" xml:space="preserve">
     <value>{0} · {1} · resource metadata in Inspector</value>
@@ -1748,13 +1705,6 @@
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
   </data>
-  <data name="SourceLine2" xml:space="preserve">
-    <value>{0} · {1} · {2} · source line {3} · {4}</value>
-  </data>
-  <data name="SourceLine3" xml:space="preserve">
-    <value>{0}
-{1} · source line {2}</value>
-  </data>
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · source line {2} · overview navigation</value>
   </data>
@@ -1827,9 +1777,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="Structure" xml:space="preserve">
     <value>Structure</value>
-  </data>
-  <data name="StyleResources" xml:space="preserve">
-    <value>Styles</value>
   </data>
   <data name="Sync" xml:space="preserve">
     <value>Sync</value>
@@ -1971,9 +1918,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TextContent" xml:space="preserve">
     <value>Text content</value>
-  </data>
-  <data name="TextResources" xml:space="preserve">
-    <value>Text</value>
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>The active pane is outside the visible synchronization group.</value>
@@ -2987,9 +2931,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonCover" xml:space="preserve">
     <value>Cover</value>
   </data>
-  <data name="RibbonResources" xml:space="preserve">
-    <value>Resources</value>
-  </data>
   <data name="RibbonIdentifiers" xml:space="preserve">
     <value>Identifiers</value>
   </data>
@@ -3800,9 +3741,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Open Compare to use uniform typography in both Design panes.</value>
   </data>
-  <data name="RibbonNotes" xml:space="preserve">
-    <value>Notes</value>
-  </data>
   <data name="RibbonNextNote" xml:space="preserve">
     <value>Next note</value>
   </data>
@@ -3998,45 +3936,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PinnedTabHelpPrefix" xml:space="preserve">
     <value>Pinned. </value>
   </data>
-  <data name="SearchNotes" xml:space="preserve">
-    <value>Search notes</value>
-  </data>
-  <data name="NotesFilter" xml:space="preserve">
-    <value>Notes shown</value>
-  </data>
-  <data name="AllNotes" xml:space="preserve">
-    <value>All notes</value>
-  </data>
-  <data name="RibbonEndnotes" xml:space="preserve">
-    <value>Endnotes</value>
-  </data>
-  <data name="NotesWithProblems" xml:space="preserve">
-    <value>With problems</value>
-  </data>
-  <data name="GoToNoteReference" xml:space="preserve">
-    <value>Go to reference</value>
-  </data>
-  <data name="GoToNoteText" xml:space="preserve">
-    <value>Go to note</value>
-  </data>
-  <data name="NoteProblemMissing" xml:space="preserve">
-    <value>The note is not in the book</value>
-  </data>
-  <data name="NoteProblemUnidentified" xml:space="preserve">
-    <value>The reference has no identifier</value>
-  </data>
-  <data name="NoteProblemUnreferenced" xml:space="preserve">
-    <value>No reference leads to this note</value>
-  </data>
-  <data name="NoteWithoutReference" xml:space="preserve">
-    <value>Note without a reference</value>
-  </data>
-  <data name="NotesSummary" xml:space="preserve">
-    <value>{0} of {1} notes shown · {2} with problems</value>
-  </data>
-  <data name="NotesDraftsNotListed" xml:space="preserve">
-    <value>unapplied drafts are not listed</value>
-  </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
@@ -4166,26 +4065,11 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ProgressPercent" xml:space="preserve">
     <value>{0}%</value>
   </data>
-  <data name="FilterContents" xml:space="preserve">
-    <value>Filter contents</value>
-  </data>
-  <data name="ContentsFromHeadings" xml:space="preserve">
-    <value>From headings — the book has no table of contents</value>
-  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Back in contents</value>
   </data>
   <data name="ContentsForward" xml:space="preserve">
     <value>Forward in contents</value>
-  </data>
-  <data name="ContentsMissingAnchor" xml:space="preserve">
-    <value>{0} (target missing)</value>
-  </data>
-  <data name="NoEarlierContentsPlace" xml:space="preserve">
-    <value>There is no earlier place in the contents history.</value>
-  </data>
-  <data name="NoLaterContentsPlace" xml:space="preserve">
-    <value>There is no later place in the contents history.</value>
   </data>
   <data name="NextSourcePage" xml:space="preserve">
     <value>Next source page</value>

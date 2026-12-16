@@ -153,7 +153,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Contents, UiText.TableOfContentsCouldNotBeChanged );
+            ShowOperationFailure( error, NavigationText.Contents, UiText.TableOfContentsCouldNotBeChanged );
             return;
         }
 
@@ -174,7 +174,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
         {
-            ShowOperationFailure( error, UiText.Contents, UiText.TableOfContentsCouldNotBeChanged );
+            ShowOperationFailure( error, NavigationText.Contents, UiText.TableOfContentsCouldNotBeChanged );
             return;
         }
 

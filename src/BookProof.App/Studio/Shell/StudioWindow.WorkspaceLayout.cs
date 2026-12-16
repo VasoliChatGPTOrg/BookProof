@@ -20,7 +20,7 @@ public sealed partial class StudioWindow
     private string ToolTitle( string id ) => id switch
     {
         ChangesPane => ControlsText.Changes,
-        BookPane => UiText.Contents,
+        BookPane => NavigationText.Contents,
         InspectorPane => UiText.Inspector,
         CorrectionPane => ReviewText.Correction,
         ValidationPane => ControlsText.Validation,

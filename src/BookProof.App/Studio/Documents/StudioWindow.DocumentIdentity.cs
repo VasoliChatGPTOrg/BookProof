@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Path = Avalonia.Controls.Shapes.Path;
 
@@ -259,13 +258,6 @@ public sealed partial class StudioWindow
         AttachDocumentTab( tab, location );
         return tab;
     }
-
-    private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>
-    {
-        var label = ChromeText( value ?? "" );
-        label.Bind( MaxWidthProperty, tree.GetObservable( BoundsProperty, bounds => Math.Max( 24, bounds.Width - 32 - depth * 18 ) ) );
-        return label;
-    } );
 
     private static void AttachOriginalReading( SelectableTextBlock display, SourceBuffer buffer )
     {

@@ -1,10 +1,12 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.Navigation;
 
-public sealed partial class StudioWindow
+/// <summary>Lists references, note bodies and broken links for the active side without editing drafts.</summary>
+public sealed class NotesPanel( IBookNavigationHost host )
 {
-    private const string NotesPane = "notes";
+    private EditingSession Session => host.Session;
+    private WorkspaceState State => Session.Workspace;
 
     /// <summary>Which notes the panel lists.</summary>
     private enum NotesFilter
@@ -32,30 +34,30 @@ public sealed partial class StudioWindow
     /// The notes panel: every note reference of the book being read with its note, searchable and filtered by kind, and
     /// the notes with a problem. It lists and navigates only; notes are edited in the EPUB through the note commands.
     /// </summary>
-    private StackPanel NotesPanelContent()
+    public StackPanel Build()
     {
-        Named( "StudioNotesList", _notesList );
-        Named( "StudioNotesSearch", _notesSearch );
-        Named( "StudioNotesFilter", _notesFilter );
-        Named( "StudioNotesSummary", _notesSummary );
-        AutomationProperties.SetName( _notesList, UiText.RibbonNotes );
-        AutomationProperties.SetName( _notesSearch, UiText.SearchNotes );
-        AutomationProperties.SetName( _notesFilter, UiText.NotesFilter );
-        _notesSearch.PlaceholderText = UiText.SearchNotes;
+        host.Named( "StudioNotesList", _notesList );
+        host.Named( "StudioNotesSearch", _notesSearch );
+        host.Named( "StudioNotesFilter", _notesFilter );
+        host.Named( "StudioNotesSummary", _notesSummary );
+        AutomationProperties.SetName( _notesList, NavigationText.RibbonNotes );
+        AutomationProperties.SetName( _notesSearch, NavigationText.SearchNotes );
+        AutomationProperties.SetName( _notesFilter, NavigationText.NotesFilter );
+        _notesSearch.PlaceholderText = NavigationText.SearchNotes;
         _notesFilter.ItemsSource = new ViewChoice<NotesFilter>[]
         {
-            new( NotesFilter.All, UiText.AllNotes ),
+            new( NotesFilter.All, NavigationText.AllNotes ),
             new( NotesFilter.Footnotes, ControlsText.Footnotes ),
-            new( NotesFilter.Endnotes, UiText.RibbonEndnotes ),
-            new( NotesFilter.Problems, UiText.NotesWithProblems )
+            new( NotesFilter.Endnotes, NavigationText.RibbonEndnotes ),
+            new( NotesFilter.Problems, NavigationText.NotesWithProblems )
         };
         _notesFilter.SelectedIndex = 0;
-        _goToNoteReference = Named( "StudioNoteGoToReference", NoteAction( UiText.GoToNoteReference, "previous", note => ( note.ReferencePath, note.ReferenceId ) ) );
-        _goToNoteBody = Named( "StudioNoteGoToBody", NoteAction( UiText.GoToNoteText, "next", note => ( note.NotePath, note.NoteId ) ) );
-        _notesSearch.TextChanged += ( _, _ ) => RefreshNotesPanel();
-        _notesFilter.SelectionChanged += ( _, _ ) => RefreshNotesPanel();
+        _goToNoteReference = host.Named( "StudioNoteGoToReference", NoteAction( NavigationText.GoToNoteReference, "previous", note => ( note.ReferencePath, note.ReferenceId ) ) );
+        _goToNoteBody = host.Named( "StudioNoteGoToBody", NoteAction( NavigationText.GoToNoteText, "next", note => ( note.NotePath, note.NoteId ) ) );
+        _notesSearch.TextChanged += ( _, _ ) => Refresh();
+        _notesFilter.SelectionChanged += ( _, _ ) => Refresh();
         _notesList.SelectionChanged += ( _, _ ) => UpdateNoteActions();
-        _notesList.DoubleTapped += ( _, _ ) => Events.Start( async () =>
+        _notesList.DoubleTapped += ( _, _ ) => host.Events.Start( async () =>
         {
             if ( SelectedNote is { } note )
             {
@@ -81,7 +83,7 @@ public sealed partial class StudioWindow
             Classes = { StudioClasses.Command }
         };
         Describe( button, title );
-        button.Click += ( _, _ ) => Events.Start( async () =>
+        button.Click += ( _, _ ) => host.Events.Start( async () =>
         {
             if ( SelectedNote is { } note )
             {
@@ -104,11 +106,11 @@ public sealed partial class StudioWindow
             return;
         try
         {
-            await OpenExplorerLocationAsync( new DocumentLocation( NotesSide, path, id ) );
+            await host.OpenAsync( new DocumentLocation( NotesSide, path, id ) );
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, UiText.RibbonNotes, UiText.CouldNotOpenResourceMessage );
+            host.Report( ex, NavigationText.RibbonNotes );
         }
     }
 
@@ -126,14 +128,14 @@ public sealed partial class StudioWindow
 
     private static string NoteProblemText( NoteProblem problem ) => problem switch
     {
-        NoteProblem.MissingNote => UiText.NoteProblemMissing,
-        NoteProblem.UnidentifiedReference => UiText.NoteProblemUnidentified,
-        NoteProblem.Unreferenced => UiText.NoteProblemUnreferenced,
+        NoteProblem.MissingNote => NavigationText.NoteProblemMissing,
+        NoteProblem.UnidentifiedReference => NavigationText.NoteProblemUnidentified,
+        NoteProblem.Unreferenced => NavigationText.NoteProblemUnreferenced,
         _ => ""
     };
 
     /// <summary>Lists the notes of the committed book; unapplied drafts are named as not listed rather than guessed at.</summary>
-    private void RefreshNotesPanel()
+    public void Refresh()
     {
         if ( _goToNoteReference is null )
             return;
@@ -143,7 +145,7 @@ public sealed partial class StudioWindow
         _notesList.Items.Clear();
         if ( book is null )
         {
-            _notesSummary.Text = UiText.NoBookSelected;
+            _notesSummary.Text = NavigationText.NoBookSelected;
             UpdateNoteActions();
             return;
         }
@@ -153,8 +155,8 @@ public sealed partial class StudioWindow
         var query = _notesSearch.Text?.Trim() ?? "";
         foreach ( var note in notes.Where( note => NoteShown( note, filter, query ) ) )
         {
-            var heading = note.Label.Length > 0 ? UiText.Format( ControlsText.TwoPartDetail, note.Label, note.ReferencePath ) : UiText.Format( ControlsText.TwoPartDetail, UiText.NoteWithoutReference, note.NotePath );
-            var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? UiText.Format( ControlsText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
+            var heading = note.Label.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, note.Label, note.ReferencePath ) : ControlsText.Format( ControlsText.TwoPartDetail, NavigationText.NoteWithoutReference, note.NotePath );
+            var detail = note.Problem == NoteProblem.None ? note.Text : note.Text.Length > 0 ? ControlsText.Format( ControlsText.TwoPartDetail, NoteProblemText( note.Problem ), note.Text ) : NoteProblemText( note.Problem );
             var item = new ListBoxItem
             {
                 Tag = note,
@@ -167,7 +169,7 @@ public sealed partial class StudioWindow
                 }
             };
             item.Classes.Set( StudioClasses.Markers.NoteProblem, note.Problem != NoteProblem.None );
-            AutomationProperties.SetName( item, UiText.Format( ControlsText.TwoPartDetail, heading, detail ) );
+            AutomationProperties.SetName( item, ControlsText.Format( ControlsText.TwoPartDetail, heading, detail ) );
             ToolTip.SetTip( item, detail );
             _notesList.Items.Add( item );
             if ( note == keep )
@@ -176,16 +178,14 @@ public sealed partial class StudioWindow
             }
         }
 
-        var summary = UiText.Format( UiText.NotesSummary, _notesList.ItemCount, notes.Length, notes.Count( note => note.Problem != NoteProblem.None ) );
-        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? UiText.Format( ControlsText.TwoPartDetail, summary, UiText.NotesDraftsNotListed ) : summary;
+        var summary = ControlsText.Format( NavigationText.NotesSummary, _notesList.ItemCount, notes.Length, notes.Count( note => note.Problem != NoteProblem.None ) );
+        _notesSummary.Text = Session.Buffers.Any( buffer => buffer.Side == side && buffer.Modified ) ? ControlsText.Format( ControlsText.TwoPartDetail, summary, NavigationText.NotesDraftsNotListed ) : summary;
         UpdateNoteActions();
     }
 
-    private void RegisterNotesPanel() => _commandRouter.Register( "show-notes",
-        async () =>
+    public void FocusSearch()
     {
-        await FocusToolAsync( NotesPane );
-        RefreshNotesPanel();
+        Refresh();
         _notesSearch.Focus();
-    }, () => PanelUnavailable( NotesPane ) );
+    }
 }

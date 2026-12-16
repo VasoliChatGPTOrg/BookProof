@@ -19,6 +19,9 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await ReadingContents();
+        await NotesOfABook();
+
         var services = new ServiceCollection();
         services.AddSingleton<SearchText>( Caption );
         await using var available = ModuleComposition.Build( services, [ new NavigationModule() ] );

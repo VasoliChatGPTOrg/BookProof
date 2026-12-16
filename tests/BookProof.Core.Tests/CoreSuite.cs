@@ -42,9 +42,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ResourceReplacements();
         await MetadataEditing();
         await TableOfContentsEditing();
-        await ReadingContents();
         await ImageDescriptionChecks();
-        await NotesOfABook();
         await AttributeEditing();
         await FileOperations();
         await CssCascade();

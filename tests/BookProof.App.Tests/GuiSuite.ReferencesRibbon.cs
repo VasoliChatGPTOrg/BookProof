@@ -288,7 +288,7 @@ internal sealed partial class GuiSuite
         var dock = studio.ToolDock!;
 
         Execute( studio, "focus-book" );
-        Check( Title( "Left" ) == UiText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
+        Check( Title( "Left" ) == NavigationText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
         Execute( studio, "focus-changes" );
         Check( Title( "Left" ) == ControlsText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
 
@@ -299,7 +299,7 @@ internal sealed partial class GuiSuite
         Check( !dock.IsPinned( "changes" ) && pin.IsChecked == false, "Pin did not release the selected panel" );
 
         Click( Action( "Left", ShellText.HidePanel ) );
-        Check( dock.IsHidden( "changes" ) && Title( "Left" ) == UiText.Contents, "Hide did not close only the selected panel" );
+        Check( dock.IsHidden( "changes" ) && Title( "Left" ) == NavigationText.Contents, "Hide did not close only the selected panel" );
         Click( Action( "Right", ShellText.HidePanel ) );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.InspectorHidden, "The Inspector header did not hide the Inspector" );
@@ -523,7 +523,7 @@ internal sealed partial class GuiSuite
         var version = studio.Session.ChangeVersion;
 
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-        string[] groups = [ UiText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, UiText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
+        string[] groups = [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, UiText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
         Check( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
 
         // Existing note, navigation and index commands moved here with their identities; Insert keeps content, structure and links.

@@ -195,7 +195,7 @@ internal sealed partial class GuiSuite
             var owner = Track( new Window() );
             var root = new Grid();
             owner.Content = root;
-            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", UiText.Contents, new TextBox() ) );
+            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", NavigationText.Contents, new TextBox() ) );
             owner.Show();
             reduced.RestoreProjectState( original );
             Check( !reduced.PaneIds.Contains( "source" ) && !reduced.PaneIds.Contains( "history" ) );

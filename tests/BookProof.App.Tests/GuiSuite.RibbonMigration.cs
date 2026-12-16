@@ -233,7 +233,7 @@ internal sealed partial class GuiSuite
             var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
             var strip = ( RibbonStrip ) tab.Content!;
             var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
-            Check( labels.SequenceEqual( [ UiText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
+            Check( labels.SequenceEqual( [ NavigationText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
             // The portable declaration has no control references. Exercise the button rendered in its actual group.
             var content = OpenRibbonGroup( tab, UiText.Workspace );
             var action = content.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "maximize-editor" ) );
@@ -266,15 +266,15 @@ internal sealed partial class GuiSuite
         // must fit between their built-in groups without replacing either validation command.
         Test( "Structure accepts one ordered contribution on EPUB and Validation",
             () => CheckOrderedGroups( "workspace-structure",
-                ( StudioRibbonTab.Epub, [ UiText.Source, UiText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
-                ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, UiText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
+                ( StudioRibbonTab.Epub, [ UiText.Source, NavigationText.RibbonNotes, UiText.RibbonDrafts, UiText.Structure, UiText.RibbonPackage, ControlsText.Validation ] ),
+                ( StudioRibbonTab.Validation, [ UiText.RibbonChecks, NavigationText.RibbonNotes, UiText.RibbonFindings, UiText.RibbonValidationProfiles ] ) ) );
 
         // #647 and #239 (8891740c, 7aa8e154). Review must accept the same placement
         // on Proofing and View while keeping the dictionaries and panels in their original order.
         Test( "Review accepts one ordered contribution on Proofing and View",
             () => CheckOrderedGroups( "workspace-review",
-                ( StudioRibbonTab.Proofing, [ UiText.Proofing, UiText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
-                ( StudioRibbonTab.View, [ UiText.Document, UiText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
+                ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, UiText.RibbonIssues ] ),
+                ( StudioRibbonTab.View, [ UiText.Document, NavigationText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
 
         void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
         {
@@ -283,7 +283,7 @@ internal sealed partial class GuiSuite
                 foreach ( var ( page, _ ) in pages )
                 {
                     services.AddRibbonGroup( page, "notes", 15,
-                        () => new( UiText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
+                        () => new( NavigationText.RibbonNotes, 1, new RibbonButton( "show-notes", UiText.RibbonShowNotes, "list", RibbonCommandSize.Small ) ) );
                 }
             } );
             Execute( studio, workspace );

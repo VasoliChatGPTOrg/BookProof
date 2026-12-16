@@ -175,4 +175,120 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="SourceLine" xml:space="preserve">
     <value>Red izvora</value>
   </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>Sve napomene</value>
+  </data>
+  <data name="AuxiliaryPrefix" xml:space="preserve">
+    <value>Pomoćno · </value>
+  </data>
+  <data name="Book2" xml:space="preserve">
+    <value>{0} knjiga {1}{2}</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>Iz naslova — knjiga nema sadržaj</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (odredište nedostaje)</value>
+  </data>
+  <data name="EditableRevision" xml:space="preserve">
+    <value>Revizija koja se može uređivati</value>
+  </data>
+  <data name="ExplorerResourceDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4:N0} potvrđenih bajtova</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Filtriraj sadržaj</value>
+  </data>
+  <data name="FontResources" xml:space="preserve">
+    <value>Fontovi</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Idi na referencu</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Idi na napomenu</value>
+  </data>
+  <data name="ImageResources" xml:space="preserve">
+    <value>Slike</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>knjiga nije izabrana</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>Nema ranijeg mesta u istoriji sadržaja.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>Napomena nije u knjizi</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>Referenca nema identifikator</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>Nijedna referenca ne vodi do ove napomene</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Napomena bez reference</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>neprimenjeni nacrti nisu uključeni</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Prikazane napomene</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>Prikazano {0} od {1} napomena · {2} sa problemima</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>Sa problemima</value>
+  </data>
+  <data name="OtherResources" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="PackageAndNavigation" xml:space="preserve">
+    <value>Paket i navigacija</value>
+  </data>
+  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
+    <value>Odštampana EPUB oznaka: {0}. Ovo nije list uređivača niti fizički PDF indeks.
+{1} · red izvora {2}</value>
+  </data>
+  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
+    <value>, samo za čitanje</value>
+  </data>
+  <data name="ReadOnlySuffix" xml:space="preserve">
+    <value> · Samo za čitanje</value>
+  </data>
+  <data name="ResourceGroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Završne napomene</value>
+  </data>
+  <data name="RibbonNotes" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
+  <data name="RibbonResources" xml:space="preserve">
+    <value>Resursi</value>
+  </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Pretraži napomene</value>
+  </data>
+  <data name="SourceLine2" xml:space="preserve">
+    <value>{0} · {1} · {2} · red izvora {3} · {4}</value>
+  </data>
+  <data name="SourceLine3" xml:space="preserve">
+    <value>{0}
+{1} · red izvora {2}</value>
+  </data>
+  <data name="StyleResources" xml:space="preserve">
+    <value>Stilovi</value>
+  </data>
+  <data name="TextResources" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
 </root>

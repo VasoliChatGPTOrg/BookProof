@@ -176,4 +176,120 @@
   <data name="SourceLine" xml:space="preserve">
     <value>Ред извора</value>
   </data>
+  <data name="AllNotes" xml:space="preserve">
+    <value>Све напомене</value>
+  </data>
+  <data name="AuxiliaryPrefix" xml:space="preserve">
+    <value>Помоћно · </value>
+  </data>
+  <data name="Book2" xml:space="preserve">
+    <value>{0} књига {1}{2}</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="ContentsFromHeadings" xml:space="preserve">
+    <value>Из наслова — књига нема садржај</value>
+  </data>
+  <data name="ContentsMissingAnchor" xml:space="preserve">
+    <value>{0} (одредиште недостаје)</value>
+  </data>
+  <data name="EditableRevision" xml:space="preserve">
+    <value>Ревизија која се може уређивати</value>
+  </data>
+  <data name="ExplorerResourceDescription" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3} · {4:N0} потврђених бајтова</value>
+  </data>
+  <data name="FilterContents" xml:space="preserve">
+    <value>Филтрирај садржај</value>
+  </data>
+  <data name="FontResources" xml:space="preserve">
+    <value>Фонтови</value>
+  </data>
+  <data name="GoToNoteReference" xml:space="preserve">
+    <value>Иди на референцу</value>
+  </data>
+  <data name="GoToNoteText" xml:space="preserve">
+    <value>Иди на напомену</value>
+  </data>
+  <data name="ImageResources" xml:space="preserve">
+    <value>Слике</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>књига није изабрана</value>
+  </data>
+  <data name="NoEarlierContentsPlace" xml:space="preserve">
+    <value>Нема ранијег места у историји садржаја.</value>
+  </data>
+  <data name="NoLaterContentsPlace" xml:space="preserve">
+    <value>Нема каснијег места у историји садржаја.</value>
+  </data>
+  <data name="NoteProblemMissing" xml:space="preserve">
+    <value>Напомена није у књизи</value>
+  </data>
+  <data name="NoteProblemUnidentified" xml:space="preserve">
+    <value>Референца нема идентификатор</value>
+  </data>
+  <data name="NoteProblemUnreferenced" xml:space="preserve">
+    <value>Ниједна референца не води до ове напомене</value>
+  </data>
+  <data name="NoteWithoutReference" xml:space="preserve">
+    <value>Напомена без референце</value>
+  </data>
+  <data name="NotesDraftsNotListed" xml:space="preserve">
+    <value>непримењени нацрти нису укључени</value>
+  </data>
+  <data name="NotesFilter" xml:space="preserve">
+    <value>Приказане напомене</value>
+  </data>
+  <data name="NotesSummary" xml:space="preserve">
+    <value>Приказано {0} од {1} напомена · {2} са проблемима</value>
+  </data>
+  <data name="NotesWithProblems" xml:space="preserve">
+    <value>Са проблемима</value>
+  </data>
+  <data name="OtherResources" xml:space="preserve">
+    <value>Остало</value>
+  </data>
+  <data name="PackageAndNavigation" xml:space="preserve">
+    <value>Пакет и навигација</value>
+  </data>
+  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
+    <value>Одштампана EPUB ознака: {0}. Ово није лист уређивача нити физички PDF индекс.
+{1} · ред извора {2}</value>
+  </data>
+  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
+    <value>, само за читање</value>
+  </data>
+  <data name="ReadOnlySuffix" xml:space="preserve">
+    <value> · Само за читање</value>
+  </data>
+  <data name="ResourceGroupCount" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="RibbonEndnotes" xml:space="preserve">
+    <value>Завршне напомене</value>
+  </data>
+  <data name="RibbonNotes" xml:space="preserve">
+    <value>Напомене</value>
+  </data>
+  <data name="RibbonResources" xml:space="preserve">
+    <value>Ресурси</value>
+  </data>
+  <data name="SearchNotes" xml:space="preserve">
+    <value>Претражи напомене</value>
+  </data>
+  <data name="SourceLine2" xml:space="preserve">
+    <value>{0} · {1} · {2} · ред извора {3} · {4}</value>
+  </data>
+  <data name="SourceLine3" xml:space="preserve">
+    <value>{0}
+{1} · ред извора {2}</value>
+  </data>
+  <data name="StyleResources" xml:space="preserve">
+    <value>Стилови</value>
+  </data>
+  <data name="TextResources" xml:space="preserve">
+    <value>Текст</value>
+  </data>
 </root>

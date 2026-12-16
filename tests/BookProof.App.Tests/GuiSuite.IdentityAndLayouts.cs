@@ -377,8 +377,8 @@ internal sealed partial class GuiSuite
                 "Find help diverged from the regex timeout" );
 
             var nodes = Find<TreeView>( studio, "StudioBookTree" ).GetLogicalDescendants().OfType<TreeViewItem>().Select( item => item.Header as string ?? "" ).ToArray();
-            Check( nodes.Any( header => header.StartsWith( BookSide.Original + " · ", StringComparison.Ordinal ) && header.EndsWith( UiText.ReadOnlySuffix, StringComparison.Ordinal ) ) );
-            Check( nodes.Any( header => header.StartsWith( UiText.PackageAndNavigation + " (", StringComparison.Ordinal ) ) && nodes.Any( header => header.StartsWith( UiText.TextResources + " (", StringComparison.Ordinal ) ) );
+            Check( nodes.Any( header => header.StartsWith( BookSide.Original + " · ", StringComparison.Ordinal ) && header.EndsWith( NavigationText.ReadOnlySuffix, StringComparison.Ordinal ) ) );
+            Check( nodes.Any( header => header.StartsWith( NavigationText.PackageAndNavigation + " (", StringComparison.Ordinal ) ) && nodes.Any( header => header.StartsWith( NavigationText.TextResources + " (", StringComparison.Ordinal ) ) );
 
             var reviewed = studio.Commands[ "reviewed" ].OfType<Button>().First();
             Check( AutomationProperties.GetName( reviewed ) == UiText.MarkReviewed );

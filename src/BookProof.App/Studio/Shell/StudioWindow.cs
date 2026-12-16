@@ -272,7 +272,7 @@ public sealed partial class StudioWindow : Window
         }
         tabs.Items.Add( new TabItem
         {
-            Header = UiText.Contents,
+            Header = NavigationText.Contents,
             Tag = BookPane,
             Content = BookNavigation( tree )
         } );

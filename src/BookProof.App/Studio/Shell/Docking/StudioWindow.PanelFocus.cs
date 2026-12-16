@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         switch ( pane )
         {
             case BookPane:
-                ShowBookView( true );
+                ContentsPanel.ShowBookView( true );
                 break;
             case FindPane:
                 EnsureFindPaneSpace();

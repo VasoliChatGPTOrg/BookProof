@@ -135,7 +135,7 @@ public sealed partial class StudioWindow
     {
         return gap.Eligibility switch
         {
-            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? UiText.NoBookSelected : null,
+            RibbonEligibility.Book => PdfFocused || Session.BookFor( State.ActiveSide ) is null ? NavigationText.NoBookSelected : null,
             RibbonEligibility.Revision => RevisionUnavailable(),
             RibbonEligibility.Comparison => gap.Id is "skip-change" or "mark-unresolved" ? VisibleChangeUnavailable() : ComparisonContentUnavailable(),
             RibbonEligibility.Editable => ContentEditingUnavailable(),

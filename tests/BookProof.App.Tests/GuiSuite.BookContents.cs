@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
             "The panel does not list the book's reading contents: " + string.Join( "; ", Targets().Select( target => target.Label ) ) );
         var documents = studio.Session.Project.After!.Documents.Select( document => document.Path ).ToHashSet();
         Check( Targets().All( target => target.Location.Side == BookSide.Revision && documents.Contains( target.Location.Path ) ), "A package resource poses as contents" );
-        Check( contentsView.IsChecked == true && list.IsEffectivelyVisible && !tree.IsEffectivelyVisible && AutomationProperties.GetName( list ) == UiText.Contents,
+        Check( contentsView.IsChecked == true && list.IsEffectivelyVisible && !tree.IsEffectivelyVisible && AutomationProperties.GetName( list ) == NavigationText.Contents,
             "The contents are not the panel's first view" );
         Check( MarkedPath() == studio.State.ActivePath, $"The marked entry {MarkedPath()} is not the active document {studio.State.ActivePath}" );
 
@@ -104,10 +104,10 @@ internal sealed partial class GuiSuite
         var breadcrumb = Find<TextBlock>( studio, "StudioContentsBreadcrumb" );
         var source = Find<TextBlock>( studio, "StudioContentsSource" );
 
-        var missing = UiText.Format( UiText.ContentsMissingAnchor, "Lost place" );
+        var missing = UiText.Format( NavigationText.ContentsMissingAnchor, "Lost place" );
         Check( Labels().SequenceEqual( [ "Opening", "Deep water", missing, "Closing" ] ), "Listed contents: " + string.Join( "; ", Labels() ) );
         Check( !source.IsVisible, "A book with a table of contents says its headings stand in" );
-        Check( studio.CommandUnavailable( "contents-back" ) == UiText.NoEarlierContentsPlace && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "The history offers a place before anything was visited" );
+        Check( studio.CommandUnavailable( "contents-back" ) == NavigationText.NoEarlierContentsPlace && studio.CommandUnavailable( "contents-forward" ) == NavigationText.NoLaterContentsPlace, "The history offers a place before anything was visited" );
         Check( studio.SearchCommandsFor( "contents-back" ).Any() && studio.SearchCommandsFor( "contents-forward" ).Any(), "The history commands are not in Search Everywhere" );
 
         // Filtering keeps the match with the entry it stands under and neither navigates nor edits.
@@ -131,7 +131,7 @@ internal sealed partial class GuiSuite
         Check( studio.CommandUnavailable( "contents-forward" ) is null, "Forward is not offered after Back" );
         Execute( studio, "contents-forward" );
         Pump( studio.RefreshLiveAsync() );
-        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-forward" ) == UiText.NoLaterContentsPlace, "Forward did not return to the later entry" );
+        Check( studio.State.ActivePath == "second.xhtml" && studio.CommandUnavailable( "contents-forward" ) == NavigationText.NoLaterContentsPlace, "Forward did not return to the later entry" );
         Check( DraftAndBookKept( studio, draft, baseline ), "Contents navigation changed a draft or the book" );
         studio.CloseTestSession();
 
@@ -140,7 +140,7 @@ internal sealed partial class GuiSuite
         Pump( unlisted.ReplaceDocumentSourceAsync( "nav.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Contents</title></head><body><p>None</p></body></html>" ) );
         var fallback = OpenRevision( unlisted );
         var note = Find<TextBlock>( fallback, "StudioContentsSource" );
-        Check( note.IsVisible && note.Text == UiText.ContentsFromHeadings, "The heading fallback is not named" );
+        Check( note.IsVisible && note.Text == NavigationText.ContentsFromHeadings, "The heading fallback is not named" );
         Check( Find<ListBox>( fallback, "StudioContentsList" ).Items.OfType<ListBoxItem>().Any( row => ( ( ContentsTarget ) row.Tag! ).Label == "Deep water" ), "The headings are not listed as contents" );
         fallback.CloseTestSession();
         return;
@@ -473,7 +473,7 @@ internal sealed partial class GuiSuite
         Check( studio.ToolDock!.IsSelected( "notes" ) && list.IsEffectivelyVisible && search.IsKeyboardFocusWithin, "Show notes did not bring its panel forward with the search focused" );
         Check( Listed().Select( note => ( note.Label, note.Problem ) ).SequenceEqual( [ ( "1", NoteProblem.None ), ( "2", NoteProblem.MissingNote ), ( "3", NoteProblem.None ), ( "", NoteProblem.Unreferenced ) ] ),
             "Listed notes: " + string.Join( "; ", Listed().Select( note => note.Label + ":" + note.Problem ) ) );
-        Check( summary.Text == UiText.Format( UiText.NotesSummary, 4, 4, 2 ), "Summary: " + summary.Text );
+        Check( summary.Text == UiText.Format( NavigationText.NotesSummary, 4, 4, 2 ), "Summary: " + summary.Text );
         Choose( 1 );
         Check( Listed().Select( note => note.Label ).SequenceEqual( [ "1" ] ), "The footnote filter lists other notes" );
         Choose( 2 );
@@ -483,7 +483,7 @@ internal sealed partial class GuiSuite
             "The problem filter does not list exactly the broken and unreferenced notes" );
         Choose( 0 );
         Type( "closing" );
-        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "3" ] ) && summary.Text == UiText.Format( UiText.NotesSummary, 1, 4, 2 ), "Search did not find the note by its text" );
+        Check( Listed().Select( note => note.Label ).SequenceEqual( [ "3" ] ) && summary.Text == UiText.Format( NavigationText.NotesSummary, 1, 4, 2 ), "Search did not find the note by its text" );
         Type( "second.xhtml" );
         Check( Listed().Length == 2, "Search did not find notes by their chapter" );
         Type( "" );
@@ -506,7 +506,7 @@ internal sealed partial class GuiSuite
         // A draft is not guessed at: the list stays the committed one and says so.
         DraftBefore( studio, "One", " " );
         Pump( studio.RefreshLiveAsync() );
-        Check( summary.Text!.EndsWith( UiText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
+        Check( summary.Text!.EndsWith( NavigationText.NotesDraftsNotListed, StringComparison.Ordinal ) && Listed().Length == 4, "An unapplied draft is not named: " + summary.Text );
         studio.CloseTestSession();
         return;
 

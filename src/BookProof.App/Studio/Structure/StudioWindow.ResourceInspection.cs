@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
             selected.Side,
             book.Name,
             resource.Path,
-            ResourceGroupLabel( resource.Group ),
+            ResourceExplorer.ResourceGroupLabel( resource.Group ),
             resource.MediaType,
             resource.ByteLength,
             unavailable ?? UiText.ReplacementKeepsThePathReferencesAndManifestEntry );

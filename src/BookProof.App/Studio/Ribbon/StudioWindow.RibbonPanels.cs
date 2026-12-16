@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
         "dictionaries" => [ ( _proofingDictionariesPanel = new( _names ) ).Content ],
         "bookmarks" => [ BookmarksPanelContent() ],
         AnnotationsPane => [ AnnotationsPanelContent() ],
-        NotesPane => [ NotesPanelContent() ],
+        NotesPane => [ Notes.Build() ],
         PublicationPane => [ PublicationPanelContent() ],
         AutomationPane => [ PlanPanel.Build() ],
         "history" => [ HistoryPanelContent() ],

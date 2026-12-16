@@ -57,9 +57,6 @@
   <data name="AuxiliaryDocumentSuffix" xml:space="preserve">
     <value> · Pomoćni HTML · van kičme</value>
   </data>
-  <data name="AuxiliaryPrefix" xml:space="preserve">
-    <value>Pomoćno · </value>
-  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Dostupno u prikazu Dizajn ili Podeljeno; izvorni kod je neprekidan.</value>
   </data>
@@ -77,9 +74,6 @@
   </data>
   <data name="Book" xml:space="preserve">
     <value>Knjiga</value>
-  </data>
-  <data name="Book2" xml:space="preserve">
-    <value>{0} knjiga {1}{2}</value>
   </data>
   <data name="BookCss" xml:space="preserve">
     <value>book.css</value>
@@ -297,9 +291,6 @@
   <data name="Content" xml:space="preserve">
     <value>Sadržaj</value>
   </data>
-  <data name="Contents" xml:space="preserve">
-    <value>Sadržaj</value>
-  </data>
   <data name="Continuous" xml:space="preserve">
     <value>Neprekidno</value>
   </data>
@@ -456,9 +447,6 @@
   <data name="EditableDraft" xml:space="preserve">
     <value>Nacrt koji se može uređivati</value>
   </data>
-  <data name="EditableRevision" xml:space="preserve">
-    <value>Revizija koja se može uređivati</value>
-  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Može se uređivati · zajednički nacrt</value>
   </data>
@@ -494,9 +482,6 @@
   </data>
   <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
     <value>{0} eksplicitnih sidara. Izaberite red da ga podesite ili uklonite.</value>
-  </data>
-  <data name="ExplorerResourceDescription" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3} · {4:N0} potvrđenih bajtova</value>
   </data>
   <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
     <value>Izvoz je blokiran: razrešite greške validacije ili izričito promenite profil.</value>
@@ -597,9 +582,6 @@
   <data name="Float" xml:space="preserve">
     <value>Odvoji</value>
   </data>
-  <data name="FontResources" xml:space="preserve">
-    <value>Fontovi</value>
-  </data>
   <data name="Fonts" xml:space="preserve">
     <value>Fontovi</value>
   </data>
@@ -662,9 +644,6 @@
   </data>
   <data name="Image" xml:space="preserve">
     <value>Slika</value>
-  </data>
-  <data name="ImageResources" xml:space="preserve">
-    <value>Slike</value>
   </data>
   <data name="Images" xml:space="preserve">
     <value>Slike</value>
@@ -873,9 +852,6 @@
   <data name="NoBookPosition" xml:space="preserve">
     <value>Nema pozicije u knjizi.</value>
   </data>
-  <data name="NoBookSelected" xml:space="preserve">
-    <value>knjiga nije izabrana</value>
-  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>Nijedna izmena ne odgovara trenutnim filterima.</value>
   </data>
@@ -1026,9 +1002,6 @@
   <data name="OriginalSourcePositionDetail" xml:space="preserve">
     <value>Originalni izvor: {0}; podržani pasus/blok: {1}.</value>
   </data>
-  <data name="OtherResources" xml:space="preserve">
-    <value>Ostalo</value>
-  </data>
   <data name="PDF" xml:space="preserve">
     <value>PDF</value>
   </data>
@@ -1064,9 +1037,6 @@
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>Uvećanje PDF-a</value>
-  </data>
-  <data name="PackageAndNavigation" xml:space="preserve">
-    <value>Paket i navigacija</value>
   </data>
   <data name="PackageOpf" xml:space="preserve">
     <value>package.opf</value>
@@ -1261,10 +1231,6 @@
   <data name="PreviousVisibleChange" xml:space="preserve">
     <value>Prethodna vidljiva izmena ({0})</value>
   </data>
-  <data name="PrintedEPUBLabelThisIsNotAnEditorSheet" xml:space="preserve">
-    <value>Odštampana EPUB oznaka: {0}. Ovo nije list uređivača niti fizički PDF indeks.
-{1} · red izvora {2}</value>
-  </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>nepoznato</value>
   </data>
@@ -1301,9 +1267,6 @@
   <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
     <value>Izvor samo za čitanje. Izaberite i kopirajte tekst; sadržaj knjige se ovde ne može uređivati. </value>
   </data>
-  <data name="ReadOnlyCommaSuffix" xml:space="preserve">
-    <value>, samo za čitanje</value>
-  </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Original samo za čitanje</value>
   </data>
@@ -1315,9 +1278,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · metapodaci resursa samo za čitanje</value>
-  </data>
-  <data name="ReadOnlySuffix" xml:space="preserve">
-    <value> · Samo za čitanje</value>
   </data>
   <data name="ReadOnlyTabHelp" xml:space="preserve">
     <value>Samo za čitanje. Izaberite i kopirajte tekst.</value>
@@ -1453,9 +1413,6 @@
   </data>
   <data name="ResourceEditingHelp" xml:space="preserve">
     <value>Svaki HTML resurs ima sopstveni uređivač i nacrt. Izbor, kucanje, lepljenje i izmene pasusa ostaju u toj datoteci. Spajanje ili deljenje EPUB datoteka zahteva zasebnu strukturnu komandu i ovde nije dostupno.</value>
-  </data>
-  <data name="ResourceGroupCount" xml:space="preserve">
-    <value>{0} ({1})</value>
   </data>
   <data name="ResourceMetadataInInspector" xml:space="preserve">
     <value>{0} · {1} · metapodaci resursa u Inspektoru</value>
@@ -1748,13 +1705,6 @@
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Sklapanje izvora je ažurirano · tekst knjige i istorija nacrta su nepromenjeni{0}</value>
   </data>
-  <data name="SourceLine2" xml:space="preserve">
-    <value>{0} · {1} · {2} · red izvora {3} · {4}</value>
-  </data>
-  <data name="SourceLine3" xml:space="preserve">
-    <value>{0}
-{1} · red izvora {2}</value>
-  </data>
   <data name="SourceLineOverviewNavigation" xml:space="preserve">
     <value>{0} · {1} · red izvora {2} · navigacija kroz pregled</value>
   </data>
@@ -1827,9 +1777,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="Structure" xml:space="preserve">
     <value>Struktura</value>
-  </data>
-  <data name="StyleResources" xml:space="preserve">
-    <value>Stilovi</value>
   </data>
   <data name="Sync" xml:space="preserve">
     <value>Sinhronizacija</value>
@@ -1971,9 +1918,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TextContent" xml:space="preserve">
     <value>Tekstualni sadržaj</value>
-  </data>
-  <data name="TextResources" xml:space="preserve">
-    <value>Tekst</value>
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>Aktivno okno je van vidljive grupe sinhronizacije.</value>
@@ -2987,9 +2931,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonCover" xml:space="preserve">
     <value>Korice</value>
   </data>
-  <data name="RibbonResources" xml:space="preserve">
-    <value>Resursi</value>
-  </data>
   <data name="RibbonIdentifiers" xml:space="preserve">
     <value>Identifikatori</value>
   </data>
@@ -3800,9 +3741,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="UniformTypographyRequiresCompare" xml:space="preserve">
     <value>Otvori Poređenje da koristiš ujednačenu tipografiju u oba prikaza Dizajn.</value>
   </data>
-  <data name="RibbonNotes" xml:space="preserve">
-    <value>Napomene</value>
-  </data>
   <data name="RibbonNextNote" xml:space="preserve">
     <value>Sledeća napomena</value>
   </data>
@@ -3998,45 +3936,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="PinnedTabHelpPrefix" xml:space="preserve">
     <value>Zakačeno. </value>
   </data>
-  <data name="SearchNotes" xml:space="preserve">
-    <value>Pretraži napomene</value>
-  </data>
-  <data name="NotesFilter" xml:space="preserve">
-    <value>Prikazane napomene</value>
-  </data>
-  <data name="AllNotes" xml:space="preserve">
-    <value>Sve napomene</value>
-  </data>
-  <data name="RibbonEndnotes" xml:space="preserve">
-    <value>Završne napomene</value>
-  </data>
-  <data name="NotesWithProblems" xml:space="preserve">
-    <value>Sa problemima</value>
-  </data>
-  <data name="GoToNoteReference" xml:space="preserve">
-    <value>Idi na referencu</value>
-  </data>
-  <data name="GoToNoteText" xml:space="preserve">
-    <value>Idi na napomenu</value>
-  </data>
-  <data name="NoteProblemMissing" xml:space="preserve">
-    <value>Napomena nije u knjizi</value>
-  </data>
-  <data name="NoteProblemUnidentified" xml:space="preserve">
-    <value>Referenca nema identifikator</value>
-  </data>
-  <data name="NoteProblemUnreferenced" xml:space="preserve">
-    <value>Nijedna referenca ne vodi do ove napomene</value>
-  </data>
-  <data name="NoteWithoutReference" xml:space="preserve">
-    <value>Napomena bez reference</value>
-  </data>
-  <data name="NotesSummary" xml:space="preserve">
-    <value>Prikazano {0} od {1} napomena · {2} sa problemima</value>
-  </data>
-  <data name="NotesDraftsNotListed" xml:space="preserve">
-    <value>neprimenjeni nacrti nisu uključeni</value>
-  </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
@@ -4166,26 +4065,11 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ProgressPercent" xml:space="preserve">
     <value>{0}%</value>
   </data>
-  <data name="FilterContents" xml:space="preserve">
-    <value>Filtriraj sadržaj</value>
-  </data>
-  <data name="ContentsFromHeadings" xml:space="preserve">
-    <value>Iz naslova — knjiga nema sadržaj</value>
-  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Nazad kroz sadržaj</value>
   </data>
   <data name="ContentsForward" xml:space="preserve">
     <value>Napred kroz sadržaj</value>
-  </data>
-  <data name="ContentsMissingAnchor" xml:space="preserve">
-    <value>{0} (odredište nedostaje)</value>
-  </data>
-  <data name="NoEarlierContentsPlace" xml:space="preserve">
-    <value>Nema ranijeg mesta u istoriji sadržaja.</value>
-  </data>
-  <data name="NoLaterContentsPlace" xml:space="preserve">
-    <value>Nema kasnijeg mesta u istoriji sadržaja.</value>
   </data>
   <data name="NextSourcePage" xml:space="preserve">
     <value>Sledeća izvorna strana</value>

@@ -5,28 +5,28 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using UiDispatcher = Avalonia.Threading.Dispatcher;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.Navigation;
 
 /// <summary>A reading-contents row: where it leads and the draft revision its heading position was read from.</summary>
-internal sealed record ContentsTarget( DocumentLocation Location, string Label, int Revision )
+public sealed record ContentsTarget( DocumentLocation Location, string Label, int Revision )
 {
     /// <summary>The entry's position in the unfiltered contents.</summary>
     public int Index { get; init; } = - 1;
 }
 
-public sealed partial class StudioWindow
+/// <summary>Owns the contents list, filter, breadcrumbs and back and forward history for the current book.</summary>
+public sealed class BookContentsPanel( IBookNavigationHost host )
 {
-    private const string ShowContentsCommand = "book-contents";
-    private const string ContentsBackCommand = "contents-back";
-    private const string ContentsForwardCommand = "contents-forward";
+    private EditingSession Session => host.Session;
+    private WorkspaceState State => Session.Workspace;
     private const string BreadcrumbSeparator = " › ";
 
     private readonly TextBox _contentsFilter = new()
     {
-        PlaceholderText = UiText.FilterContents
+        PlaceholderText = NavigationText.FilterContents
     };
     private readonly TextBlock _contentsBreadcrumb = ChromeText( "", StudioClasses.Muted );
-    private readonly TextBlock _contentsSource = ChromeText( UiText.ContentsFromHeadings, StudioClasses.Muted );
+    private readonly TextBlock _contentsSource = ChromeText( NavigationText.ContentsFromHeadings, StudioClasses.Muted );
     private readonly NavigationHistory<object> _contentsHistory = new();
     private ImmutableArray<ContentsEntry> _contentsEntries = [];
     private BookSide _contentsSide;
@@ -39,8 +39,8 @@ public sealed partial class StudioWindow
         Classes = { StudioClasses.ContentsList }
     };
     private readonly TextBlock _contentsBook = ChromeText( "", StudioClasses.PropertySection );
-    private readonly ToggleButton _contentsView = BookViewChoice( UiText.Contents );
-    private readonly ToggleButton _resourcesView = BookViewChoice( UiText.RibbonResources );
+    private readonly ToggleButton _contentsView = BookViewChoice( NavigationText.Contents );
+    private readonly ToggleButton _resourcesView = BookViewChoice( NavigationText.RibbonResources );
     private readonly SuppressionScope _fillingContents = new();
 
     private static ToggleButton BookViewChoice( string title )
@@ -58,17 +58,17 @@ public sealed partial class StudioWindow
     /// The book panel: the reading contents a reader navigates by, and the package resources as a separate view. The
     /// contents never list stylesheets, fonts or package files, and the resources never pose as chapters.
     /// </summary>
-    private Grid BookNavigation( TreeView resources )
+    public Grid Build( TreeView resources, Button back, Button forward )
     {
-        Named( "StudioContentsList", _contentsList );
-        Named( "StudioContentsBook", _contentsBook );
-        Named( "StudioBookContentsView", _contentsView );
-        Named( "StudioBookResourcesView", _resourcesView );
-        Named( "StudioContentsFilter", _contentsFilter );
-        Named( "StudioContentsBreadcrumb", _contentsBreadcrumb );
-        Named( "StudioContentsSource", _contentsSource );
-        AutomationProperties.SetName( _contentsList, UiText.Contents );
-        Describe( _contentsFilter, UiText.FilterContents );
+        host.Named( "StudioContentsList", _contentsList );
+        host.Named( "StudioContentsBook", _contentsBook );
+        host.Named( "StudioBookContentsView", _contentsView );
+        host.Named( "StudioBookResourcesView", _resourcesView );
+        host.Named( "StudioContentsFilter", _contentsFilter );
+        host.Named( "StudioContentsBreadcrumb", _contentsBreadcrumb );
+        host.Named( "StudioContentsSource", _contentsSource );
+        AutomationProperties.SetName( _contentsList, NavigationText.Contents );
+        Describe( _contentsFilter, NavigationText.FilterContents );
         _contentsBreadcrumb.TextTrimming = TextTrimming.CharacterEllipsis;
         var heading = new Grid
         {
@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
             Children =
             {
                 _contentsBook,
-                At( Row( IconCommand( ContentsBackCommand, UiText.ContentsBack, "previous" ), IconCommand( ContentsForwardCommand, UiText.ContentsForward, "next" ) ), 0, 1 )
+                At( Row( back, forward ), 0, 1 )
             }
         };
         var contents = new Grid
@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
         // The text property changes at once; the list follows without waiting for a layout pass and without navigating.
         _contentsFilter.WhenTextChanges( () =>
         {
-            if ( !_closed )
+            if ( !host.IsClosed )
             {
                 FillContents();
             }
@@ -109,14 +109,14 @@ public sealed partial class StudioWindow
         _resourcesView.Click += ( _, _ ) => SelectBookView( true );
         SelectBookView( false );
 
-        _contentsList.SelectionChanged += ( _, _ ) => Events.Start( async () =>
+        _contentsList.SelectionChanged += ( _, _ ) => host.Events.Start( async () =>
         {
-            if ( _fillingContents.Suppressed || _rendering.Suppressed || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } row )
+            if ( _fillingContents.Suppressed || host.IsRendering || _contentsList.SelectedItem is not ListBoxItem { Tag: ContentsTarget target } row )
                 return;
 
             // Navigation can rebuild the list synchronously. Let Avalonia finish notifying the original selection first.
             await UiDispatcher.Yield();
-            if ( _closed || !ReferenceEquals( _contentsList.SelectedItem, row ) )
+            if ( host.IsClosed || !ReferenceEquals( _contentsList.SelectedItem, row ) )
                 return;
             try
             {
@@ -130,12 +130,12 @@ public sealed partial class StudioWindow
                 _contentsHistory.Visit( place );
                 _contentsChosen = target.Index;
                 ShowContentsBreadcrumb( target.Index );
-                UpdateContentsHistoryCommands();
-                await OpenExplorerLocationAsync( place );
+                host.HistoryChanged();
+                await host.OpenAsync( place );
             }
             catch ( Exception ex )
             {
-                ShowOperationFailure( ex, UiText.Contents, UiText.CouldNotOpenResourceMessage );
+                host.Report( ex, NavigationText.Contents );
             }
         } );
         return views;
@@ -147,15 +147,15 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void ShowBookView( bool resources ) =>
+    public void ShowBookView( bool resources ) =>
         ( resources ? _resourcesView : _contentsView ).RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
 
     /// <summary>Lists the contents of the book being read and marks the entry of the active document without navigating.</summary>
-    private void RefreshBookContents()
+    public void Refresh()
     {
         _contentsSide = Session.BookFor( State.ActiveSide ) is not null ? State.ActiveSide : Session.Project.After is not null ? BookSide.Revision : BookSide.Original;
         var book = Session.BookFor( _contentsSide );
-        _contentsBook.Text = book is null ? UiText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
+        _contentsBook.Text = book is null ? NavigationText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
         _contentsEntries = book is null ? [] : BookContents.Read( book, ContentsDocumentSource );
         // Headings stand in for a missing table of contents, and the panel says so.
         _contentsSource.IsVisible = book is not null && !BookContents.Listed( book );
@@ -165,7 +165,7 @@ public sealed partial class StudioWindow
             _contentsHistoryBook = identity;
             _contentsHistory.Clear();
             _contentsChosen = - 1;
-            UpdateContentsHistoryCommands();
+            host.HistoryChanged();
         }
 
         FillContents();
@@ -198,9 +198,9 @@ public sealed partial class StudioWindow
                 {
                     SourceOffset = entry.SourceOffset
                 };
-                var label = missing.Contains( index ) ? UiText.Format( UiText.ContentsMissingAnchor, entry.Label ) : entry.Label;
+                var label = missing.Contains( index ) ? ControlsText.Format( NavigationText.ContentsMissingAnchor, entry.Label ) : entry.Label;
                 var row = ChromeText( label );
-                row.Margin = new Thickness( entry.Depth * StudioLayout.Number( "Contents.Indent", this ), 0, 0, 0 );
+                row.Margin = new Thickness( entry.Depth * StudioLayout.Number( "Contents.Indent", _contentsList ), 0, 0, 0 );
                 var item = new ListBoxItem
                 {
                     Content = row,
@@ -209,8 +209,8 @@ public sealed partial class StudioWindow
                         Index = index
                     }
                 };
-                AutomationProperties.SetName( item, UiText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
-                ToolTip.SetTip( item, UiText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
+                AutomationProperties.SetName( item, ControlsText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
+                ToolTip.SetTip( item, ControlsText.Format( ControlsText.TwoPartDetail, label, entry.Path ) );
                 _contentsList.Items.Add( item );
                 if ( index == current )
                 {
@@ -232,37 +232,28 @@ public sealed partial class StudioWindow
         ToolTip.SetTip( _contentsBreadcrumb, _contentsBreadcrumb.Text );
     }
 
-    private void UpdateContentsHistoryCommands() => UpdateCommandAvailability( [ ContentsBackCommand, ContentsForwardCommand ] );
-
     /// <summary>Goes to the previous or next place of the contents history; the history itself keeps its places.</summary>
-    private async Task GoContentsHistoryAsync( bool back )
+    public async Task NavigateHistoryAsync( bool back )
     {
         if ( ( back ? _contentsHistory.Back() : _contentsHistory.Forward() ) is not { } place )
             return;
         var location = place is ExplorerHeading heading ? heading.Location : ( DocumentLocation ) place;
         _contentsChosen = ContentsNavigation.Find( _contentsEntries, location.Path, location.ElementId, location.SourceOffset );
-        UpdateContentsHistoryCommands();
-        await OpenExplorerLocationAsync( place );
+        host.HistoryChanged();
+        await host.OpenAsync( place );
     }
 
-    private void RegisterContentsHistory()
-    {
-        _commandRouter.Register( ContentsBackCommand, () => GoContentsHistoryAsync( true ), () => _contentsHistory.CanGoBack ? null : UiText.NoEarlierContentsPlace );
-        _commandRouter.Register( ContentsForwardCommand, () => GoContentsHistoryAsync( false ), () => _contentsHistory.CanGoForward ? null : UiText.NoLaterContentsPlace );
-        UpdateContentsHistoryCommands();
-    }
+    public string? HistoryUnavailable( bool back ) => back
+        ? _contentsHistory.CanGoBack ? null : NavigationText.NoEarlierContentsPlace
+        : _contentsHistory.CanGoForward ? null : NavigationText.NoLaterContentsPlace;
 
-    private void RegisterBookContents() => _commandRouter.Register( ShowContentsCommand,
-        async () =>
+    public void FocusEntry()
     {
-        await FocusToolAsync( WorkspaceDockingState.BookPane );
-        ShowBookView( false );
         // The marked entry takes the focus so the arrow keys continue from the document being read.
-        UpdateLayout();
         var entry = _contentsList.SelectedItem as ListBoxItem ?? _contentsList.Items.OfType<ListBoxItem>().FirstOrDefault();
         if ( entry?.Focus( NavigationMethod.Directional ) != true )
         {
             _contentsList.Focus();
         }
-    } );
+    }
 }

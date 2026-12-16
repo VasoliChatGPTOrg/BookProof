@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Navigation;
 
 /// <summary>
 /// Reading-contents rules that do not depend on a view: which entries a filter keeps, the path of ancestors to an

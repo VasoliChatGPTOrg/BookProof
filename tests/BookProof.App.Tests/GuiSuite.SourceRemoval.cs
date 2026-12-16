@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
                                                          && studio.Session.Project.Reviewed.Count == 0 && Preserved( studio.Session.Project.After!, revision ) && !studio.Session.HasDrafts
                                                          && studio.GlobalStatus.Text == UiText.Format( UiText.BookSourceRemoved, ControlsText.Original ),
                 "Removing the original did not leave a valid revision workspace: " + studio.GlobalStatus.Text );
-            Check( RemovalUnavailable( studio, "remove-original-source" ) == UiText.NoBookSelected, "Remove stayed available without an original" );
+            Check( RemovalUnavailable( studio, "remove-original-source" ) == NavigationText.NoBookSelected, "Remove stayed available without an original" );
 
             ReopenedWithout( studio, BookSide.Original, revision );
         } );
@@ -117,7 +117,7 @@ internal sealed partial class GuiSuite
                                                         && studio.Session.Project.Reviewed.Count == 0 && !studio.Session.HasDrafts && !studio.State.ThreeWay && Preserved( studio.Session.Project.Before!, original )
                                                         && studio.GlobalStatus.Text == UiText.Format( UiText.BookSourceRemoved, ControlsText.Revision ),
                 "Removing the revision did not leave a valid original workspace: " + studio.GlobalStatus.Text );
-            Check( RemovalUnavailable( studio, "remove-revision-source" ) == UiText.NoBookSelected, "Remove stayed available without a revision" );
+            Check( RemovalUnavailable( studio, "remove-revision-source" ) == NavigationText.NoBookSelected, "Remove stayed available without a revision" );
 
             ReopenedWithout( studio, BookSide.Revision, original );
         } );

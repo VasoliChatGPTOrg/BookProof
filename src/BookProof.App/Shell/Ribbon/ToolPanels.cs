@@ -23,7 +23,7 @@ internal static class ToolPanels
 
         services.AddSingleton( new PanelDefinition( "bookmarks", () => ReadingText.RibbonBookmarks ) );
         services.AddSingleton( new PanelDefinition( "history", () => ShellText.History ) );
-        services.AddSingleton( new PanelDefinition( "notes", () => UiText.RibbonNotes ) );
+        services.AddSingleton( new PanelDefinition( "notes", () => NavigationText.RibbonNotes ) );
         services.AddSingleton( new PanelDefinition( "annotations", () => UiText.RibbonAnnotations ) );
         services.AddSingleton( new PanelDefinition( "publication", () => UiText.RibbonPublication ) );
         services.AddSingleton( new PanelDefinition( "automation", () => UiText.AutomationPanel ) );

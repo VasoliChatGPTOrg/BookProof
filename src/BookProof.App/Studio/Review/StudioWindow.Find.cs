@@ -368,7 +368,7 @@ public sealed partial class StudioWindow
         {
             FindScope.Changes => ControlsText.Changes,
             FindScope.Revision => UiText.RevisionEpubTarget,
-            _ => UiText.Format( UiText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? UiText.NoBookSelected )
+            _ => UiText.Format( UiText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? NavigationText.NoBookSelected )
         };
         var changes = _findPanel.Scope == FindScope.Changes;
         var representation = changes ? UiText.FindChangeExcerptRepresentation : _findPanel.Rendered ? UiText.FindRenderedRepresentation : UiText.FindRawRepresentation;
