@@ -82,7 +82,7 @@ public sealed class ProofingReplacements( IProofingReplacementHost host, Finding
 
     /// <summary>The queue, the active finding and that finding with the replacement chosen for it.</summary>
     private ( ProofingQueue Queue, ProofingDiagnostic Finding, ProofingDiagnostic Chosen )? CaptureProofingReplacement( string command ) =>
-        !host.Refused( command ) && host.Queue is { } queue && host.Active is { Suggestion: not null } finding
+        !host.Refused( command ) && host is { Queue: { } queue, Active: { Suggestion: not null } finding }
             ? ( queue, finding, finding.WithReplacement( host.Replacement( finding )! ) ) : null;
 
     private async Task ApplyProofingReplacementsAsync( ProofingQueue queue, IReadOnlyList<ProofingDiagnostic> findings, CancellationToken ct )
