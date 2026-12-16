@@ -1146,8 +1146,8 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertEqual('Review', row['category'])
         self.assertTrue(row['registered'])
         self.assertEqual(['src/BookProof.Lexicon/DictionaryLookupCommand.cs'], row['handlers'])
-        # #647 moves the original #653 placement into Reading. Keep all three independent surfaces.
-        self.assertCountEqual(['ReadingRibbon.cs', 'StudioWindow.WorkspaceRibbon.cs',
+        # #647, #653 and #671. Full Studio contributes the Reading group. Keep all three independent surfaces.
+        self.assertCountEqual(['RibbonModule.cs', 'StudioWindow.WorkspaceRibbon.cs',
                                'StudioWindow.DesignContextMenu.cs'], [Path(path).name for path in row['placements']])
 
     def test_module_definition_alone_does_not_prove_registration(self):
