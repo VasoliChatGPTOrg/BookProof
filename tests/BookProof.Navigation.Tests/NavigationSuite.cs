@@ -22,7 +22,8 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         // #381, #648 and #684. A note in the next chapter must not update the status of a replacement book.
-        await Test( "Navigating to another chapter abandons the note status if the book changes", async () =>
+        await Test( "Navigating to another chapter abandons the note status if the book changes",
+            async () =>
         {
             EditingSession reading = new();
             reading.SetBook( Revision, await ChapterBook( ( Chapter, "<p>Start</p>" ),

@@ -23,7 +23,8 @@ internal sealed partial class ReadingSuite
     private async Task Commands( IServiceScopeFactory factory )
     {
         // #435, #648 and #655. Identical markers in a replacement EPUB cannot satisfy an older page picker.
-        await Test( "Page choices are scoped to the book even when the replacement repeats the same page", async () =>
+        await Test( "Page choices are scoped to the book even when the replacement repeats the same page",
+            async () =>
         {
             const string chapter = "<p>Opening <span id='p1' role='doc-pagebreak' aria-label='1'></span>words</p>";
             var session = new EditingSession();

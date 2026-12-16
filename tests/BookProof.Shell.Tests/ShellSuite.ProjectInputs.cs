@@ -11,7 +11,8 @@ internal sealed partial class ShellSuite
     private async Task ProjectClosing()
     {
         // #648 and #651. The second native close is posted, so it can arrive after a new session is installed.
-        await Test( "Repeated close requests share a prompt and its answer cannot close the next project", async () =>
+        await Test( "Repeated close requests share a prompt and its answer cannot close the next project",
+            async () =>
         {
             InputHost host = new();
             ProjectInputs<string> reader = new( host, new() );
@@ -33,7 +34,8 @@ internal sealed partial class ShellSuite
         } );
 
         // #651. Releasing the write gate retries the native close exactly once and honors later edits.
-        await Test( "A close deferred for a file write still checks for unsaved work on retry", async () =>
+        await Test( "A close deferred for a file write still checks for unsaved work on retry",
+            async () =>
         {
             InputHost host = new();
             FileWriteState writes = new();

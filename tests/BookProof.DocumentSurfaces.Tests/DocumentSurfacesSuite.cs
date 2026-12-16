@@ -18,7 +18,8 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
         // #581 and #656. A packaged document surface supplies both demo sides without an application resource loader.
-        await Test( "The sample book keeps the original and revised source distinct", () =>
+        await Test( "The sample book keeps the original and revised source distinct",
+            () =>
         {
             var sample = DocumentPreview.Sample;
             Check( !string.IsNullOrWhiteSpace( sample.Title ) && !sample.Excerpts.IsDefaultOrEmpty );
@@ -287,7 +288,8 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         } );
 
         // #579, #583 and #654. Floating replaces the second view. Redocking restores the same document without editing it.
-        await WithTabs( "Split and floating commands share a book tab and leave PDF focus alone", async ( view, state ) =>
+        await WithTabs( "Split and floating commands share a book tab and leave PDF focus alone",
+            async ( view, state ) =>
         {
             state.ActivePath = First.Path;
             var pdf = true;

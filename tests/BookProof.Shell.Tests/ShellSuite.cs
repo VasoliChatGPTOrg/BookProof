@@ -26,7 +26,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         // #647 and #652. A custom menu can outlive a feature. Only installed commands appear, in placement order.
-        await Test( "Context menus retain unavailable definitions but omit absent commands", () =>
+        await Test( "Context menus retain unavailable definitions but omit absent commands",
+            () =>
         {
             CommandDefinition[] definitions = [ new( "save", "Save", "File" ), new( "open", "Open", "File", MissingHandlerReason: "offline" ) ];
             var catalog = definitions.ToDictionary( definition => definition.Id, StringComparer.Ordinal );
@@ -37,7 +38,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         } );
 
         // #646 and #652. F5 belongs to the explorer alone. An absent file module leaves no empty group.
-        await Test( "Explorer shortcuts and file actions follow the installed catalog", () =>
+        await Test( "Explorer shortcuts and file actions follow the installed catalog",
+            () =>
         {
             CommandDefinition[] definitions = [ new( "refresh-outline", "Refresh", "Book", new( Key.F5, Scope: ShortcutScope.Explorer ) ) ];
             CommandRouter router = new( () => null, () => definitions );
@@ -52,7 +54,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         } );
 
         // #646 and #681. A refused write reveals its finding only after the document and file gates reopen.
-        await Test( "Workspace dispatch waits for file writes and reveals a blocked export without running it", async () =>
+        await Test( "Workspace dispatch waits for file writes and reveals a blocked export without running it",
+            async () =>
         {
             CommandRouter router = new( () => null, () => [] );
             InputGate inputs = new();
@@ -78,7 +81,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         } );
 
         // #646 and #651. The initial catalog and controls created for a live view use the same dispatch path.
-        await Test( "Menu, ribbon and later buttons dispatch their own placed IDs once", () =>
+        await Test( "Menu, ribbon and later buttons dispatch their own placed IDs once",
+            () =>
         {
             List<string> dispatched = [];
             Button ribbon = new();
@@ -164,7 +168,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
         // #648 and #634. A save keeps the edit version. Each window decides independently which deliveries still matter.
-        await Test( "A saved session drops queued edits and a retired window receives no further changes", () =>
+        await Test( "A saved session drops queued edits and a retired window receives no further changes",
+            () =>
         {
             var session = new EditingSession();
             var queued = new Queue<Action>();
@@ -414,7 +419,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( !change.IsCurrent && view.Prepare( EditLayout ) is null );
         } );
         // #651. Every window uses the same preferences while a project can change during a dialog.
-        await Test( "An older layout dialog cannot save another project or undo a second window's save", async () =>
+        await Test( "An older layout dialog cannot save another project or undo a second window's save",
+            async () =>
         {
             var folder = Directory.CreateTempSubdirectory();
             try
@@ -441,7 +447,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             }
         } );
         // #651. A layout can finish after its window has already opened a different project.
-        await Test( "A named layout cannot replace the status or slots of a later session", async () =>
+        await Test( "A named layout cannot replace the status or slots of a later session",
+            async () =>
         {
             InputHost host = new();
             host.Session.SetBook( BookSide.Revision, await BookAsync() );
@@ -547,7 +554,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( cancelled == 1 );
         } );
         // #646 and #651. A pane omitted from the edition has neither a docking handler nor a palette entry.
-        await Test( "All dock actions use the same installed pane and handler as the palette", async () =>
+        await Test( "All dock actions use the same installed pane and handler as the palette",
+            async () =>
         {
             CommandRouter router = new( () => null, () => [] );
             List<string> actions = [];
@@ -679,7 +687,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             }
         } );
         // #646 and #651. The project menu must not save a replacement session or revert a new path after a picker.
-        await Test( "Project menu choices belong to the current session and saved path", async () =>
+        await Test( "Project menu choices belong to the current session and saved path",
+            async () =>
         {
             EditingSession active = new();
             var path = "first";
@@ -712,7 +721,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         } );
 
         // #317, #648 and #651. A newer draft can replace a pending one without changing the count in the prompt.
-        await Test( "Removing the revision requires fresh confirmation after a draft changes", async () =>
+        await Test( "Removing the revision requires fresh confirmation after a draft changes",
+            async () =>
         {
             var session = new EditingSession();
             var book = await BookAsync();
