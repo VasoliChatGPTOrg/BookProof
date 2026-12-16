@@ -13,6 +13,7 @@ public sealed partial class StudioWindow
         ContentControlsChanged += ShowBookmarks;
         RegisterAnnotationCommands();
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
+        _commandRouter.RegisterContentGroup( RegisterSourcePages );
         RegisterCleanReading();
         BookmarkCommands commands = new( () => Reader.ActiveBookmarks, () => SelectedBookmark, Reader.HasReadingPosition, UiText.Lookup );
         commands.Register( _commandRouter, Reader.AddBookmark, Reader.RemoveSelectedBookmark, Reader.GoToSelectedBookmarkAsync, Reader.RenameSelectedBookmarkAsync );

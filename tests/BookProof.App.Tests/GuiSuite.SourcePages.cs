@@ -8,6 +8,7 @@ internal sealed partial class GuiSuite
         + "<nav epub:type='toc' id='contents'><ol><li><a href='book.xhtml'>Opening</a></li><li><a href='second.xhtml'>Closing</a></li></ol></nav>"
         + "<nav epub:type='page-list'><ol><li><a href='book.xhtml#pv'>v</a></li><li><a href='book.xhtml#p1'>1</a></li><li><a href='second.xhtml#p1b'>1</a></li><li><a href='second.xhtml#lost'>9</a></li></ol></nav></body></html>";
 
+    // #435 and #655. The Reading provider must preserve page markers, duplicate labels, boundaries and draft positions.
     private void SourcePageNavigationChecks() => Test( "Source page commands follow the page list across documents, name repeated labels, stop at the ends, go to a chosen page and say when a book has none",
         () =>
     {
@@ -19,12 +20,12 @@ internal sealed partial class GuiSuite
         Check( studio.SearchCommandsFor( "source-page-go" ).Any() && studio.CommandUnavailable( "source-page-next" ) is null, "The source page commands are not registered" );
         Move( "source-page-next", "book.xhtml", "pv", "v", 1 );
         Move( "source-page-next", "book.xhtml", "p1", "1", 2 );
-        Check( studio.GlobalStatus.Text!.EndsWith( UiText.Format( UiText.SourcePageLabelShared, 2, "1" ), StringComparison.Ordinal ), "A repeated label is not named: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text!.EndsWith( UiText.Format( ReadingText.SourcePageLabelShared, 2, "1" ), StringComparison.Ordinal ), "A repeated label is not named: " + studio.GlobalStatus.Text );
         Move( "source-page-next", "second.xhtml", "p1b", "1", 3 );
-        NavigateTo( studio, "source-page-next", "second.xhtml", "p1b", UiText.NoNextSourcePage, stays: true );
+        NavigateTo( studio, "source-page-next", "second.xhtml", "p1b", ReadingText.NoNextSourcePage, stays: true );
         Move( "source-page-previous", "book.xhtml", "p1", "1", 2 );
         Move( "source-page-previous", "book.xhtml", "pv", "v", 1 );
-        NavigateTo( studio, "source-page-previous", "book.xhtml", "pv", UiText.NoPreviousSourcePage, stays: true );
+        NavigateTo( studio, "source-page-previous", "book.xhtml", "pv", ReadingText.NoPreviousSourcePage, stays: true );
 
         // Going to a page by its label offers the book's own pages; a cancelled choice stays where it was.
         SourcePageRequest? asked = null;
@@ -64,11 +65,11 @@ internal sealed partial class GuiSuite
         var plain = OpenRevision( TwoChapterBook( "<h1>Opening</h1><p>Text</p>", "<h1>Closing</h1>" ) );
         var active = plain.State.ActivePath;
         Execute( plain, "source-page-next" );
-        Check( plain.GlobalStatus.Text == UiText.NoSourcePages && plain.State.ActivePath == active, "A book without source pages did not say so: " + plain.GlobalStatus.Text );
+        Check( plain.GlobalStatus.Text == ReadingText.NoSourcePages && plain.State.ActivePath == active, "A book without source pages did not say so: " + plain.GlobalStatus.Text );
         plain.CloseTestSession();
         return;
 
-        void Move( string command, string path, string id, string pageLabel, int place ) => NavigateTo( studio, command, path, id, UiText.Format( UiText.SourcePagePlace, pageLabel, place, 3 ) );
+        void Move( string command, string path, string id, string pageLabel, int place ) => NavigateTo( studio, command, path, id, UiText.Format( ReadingText.SourcePagePlace, pageLabel, place, 3 ) );
 
         int? Selected() => ( list.SelectedItem as ListBoxItem )?.Tag as int?;
     } );

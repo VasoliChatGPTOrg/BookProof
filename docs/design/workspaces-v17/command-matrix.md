@@ -198,9 +198,9 @@ None.
 | `annotation-margin-both` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs` | workspaces-v17 |
 | `annotation-margin-wider` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotation-margin-narrower` | RibbonAnnotations | `AnnotationDisplayCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `source-page-previous` | View | `StudioWindow.SourcePages.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
-| `source-page-next` | View | `StudioWindow.SourcePages.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.SourcePages.cs` | workspaces-v17 |
-| `source-page-go` | View | `StudioWindow.SourcePages.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
+| `source-page-previous` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs` | workspaces-v17 |
+| `source-page-next` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.SourcePages.cs` | workspaces-v17 |
+| `source-page-go` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `contents-back` | View | `StudioWindow.Explorer.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `contents-forward` | View | `StudioWindow.Explorer.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `reading-clean` | RibbonReading | `StudioWindow.CleanReading.cs` | `StudioWindow.CleanReading.cs`<br>`ReadingRibbon.cs` | `GuiSuite.ReadingColumns.cs` | workspaces-v17 |
@@ -350,7 +350,7 @@ None.
 | `generate-toc` | EPUB | `ContentsCommands.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `element-attributes` | EPUB | `StudioWindow.Attributes.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.Attributes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `file-add-document` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
-| `file-rename` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
+| `file-rename` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |
 | `file-references` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
 | `file-remove` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
 | `file-move-up` | EPUB | `EpubFileCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |

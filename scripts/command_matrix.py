@@ -98,6 +98,8 @@ ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 DISPLAY_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationDisplayCommands.cs')
 READING_NAVIGATION = BOOKMARK_COMMANDS.with_name('ReadingNavigationCommands.cs')
+SOURCE_PAGES = BOOKMARK_COMMANDS.with_name('SourcePageCommands.cs')
+PAGE_CONTROLS = BOOKMARK_PANEL.with_name('StudioWindow.SourcePages.cs')
 READING_CONTROLS = READING_STARTUP.parent / 'Reading/StudioWindow.ReadingRibbons.cs'
 ANNOTATION_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationCommands.cs')
 PROOFING_COMMANDS = ROOT / 'src/BookProof.Proofing/ProofingCommands.cs'
@@ -399,6 +401,7 @@ def bound_reading_controls(sources):
         return
     startup = without_comments(sources[BOOKMARK_PANEL])
     for owner, panel, call in ((DISPLAY_COMMANDS, ANNOTATION_PANEL, 'RegisterAnnotationCommands();'),
+                               (SOURCE_PAGES, PAGE_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterSourcePages );'),
                                (READING_NAVIGATION, READING_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );')):
         if re.search(r'^\s*' + re.escape(call), startup, re.MULTILINE) and shared_router(sources, owner, panel):
             yield owner, exact_module_bindings(owner, sources)
@@ -784,6 +787,7 @@ def feature_entries():
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (DISPLAY_COMMANDS, 'Visibility', 'RibbonAnnotations', False),
                                             (DISPLAY_COMMANDS, 'Margins', 'RibbonAnnotations', False),
+                                            (SOURCE_PAGES, 'Definitions', 'View', False),
                                             (READING_NAVIGATION, 'Definitions', 'RibbonReading', False),
                                             (ANNOTATION_COMMANDS, 'Selection', 'RibbonAnnotations', True),
                                             (CORRECTION_COMMANDS, 'Exclusions', 'Review', False),

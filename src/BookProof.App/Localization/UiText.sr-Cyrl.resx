@@ -2143,24 +2143,6 @@
   <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
     <value>Отворите радни простор Поређење да бисте изабрали видљиве референтне изворе.</value>
   </data>
-  <data name="NoSourcePages" xml:space="preserve">
-    <value>Ова књига нема листу страна ни ознаке страна.</value>
-  </data>
-  <data name="NoNextSourcePage" xml:space="preserve">
-    <value>У књизи нема касније изворне стране.</value>
-  </data>
-  <data name="NoPreviousSourcePage" xml:space="preserve">
-    <value>У књизи нема раније изворне стране.</value>
-  </data>
-  <data name="SourcePagePlace" xml:space="preserve">
-    <value>Изворна страна {0} · {1} од {2}</value>
-  </data>
-  <data name="SourcePageLabelShared" xml:space="preserve">
-    <value>{0} страна носи ознаку {1}</value>
-  </data>
-  <data name="SourcePagesChanged" xml:space="preserve">
-    <value>Изворне стране су се промениле; изаберите страну поново.</value>
-  </data>
   <data name="FindReferencesToTheSelectedFile" xml:space="preserve">
     <value>Пронађи референце на изабрану датотеку</value>
   </data>

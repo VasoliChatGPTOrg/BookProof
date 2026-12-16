@@ -22,6 +22,42 @@ internal sealed partial class ReadingSuite
 
     private async Task Commands( IServiceScopeFactory factory )
     {
+        // #435, #648 and #655. Identical markers in a replacement EPUB cannot satisfy an older page picker.
+        await Test( "Page choices are scoped to the book even when the replacement repeats the same page", async () =>
+        {
+            const string chapter = "<p>Opening <span id='p1' role='doc-pagebreak' aria-label='1'></span>words</p>";
+            var session = new EditingSession();
+            session.SetBook( Revision, await ChapterBook( ( Start, chapter ) ) );
+            session.Open( Revision, Start );
+            var replacement = await ChapterBook( ( Start, chapter ) );
+            var router = ReadingRouter();
+            var choice = new TaskCompletionSource<int?>( TaskCreationOptions.RunContinuationsAsynchronously );
+            var prompts = 0;
+            List<DocumentLocation> opened = [];
+            List<string> messages = [];
+            SourcePageCommands commands = new( () => session, () => 0, _ =>
+            {
+                prompts ++;
+                return choice.Task;
+            },
+                ( location, current ) =>
+            {
+                Check( current() );
+                opened.Add( location );
+                return Task.CompletedTask;
+            }, messages.Add );
+            commands.Register( router, () => null );
+            Check( SourcePageCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
+            var pending = router.ExecuteAsync( "source-page-go" );
+            Check( prompts == 1 );
+            session.SetBook( Revision, replacement );
+            session.Open( Revision, Start );
+            choice.SetResult( 0 );
+            Check( await pending is null && opened.Count == 0 && messages.Count == 1 );
+            Check( await router.ExecuteAsync( "source-page-go" ) is null && prompts == 2 );
+            Check( opened is [ { Side: Revision, Path: Start, ElementId: "p1" } ] );
+        } );
+
         // #646, #438 and #632. Only supported swatches may change a saved project. Replaying a limit must not make it dirty.
         await WithView( "Note margins stop at both limits and only a supported color can change the next mark",
             async ( session, scope, router ) =>
