@@ -275,10 +275,10 @@ public sealed partial class DesignDocument : IDisposable
         return prefix.Body?.TextContent.Length ?? 0;
     }
 
-    internal int TextOffsetInElement( int opening, int sourceOffset ) => RenderedLength( opening,
+    public int TextOffsetInElement( int opening, int sourceOffset ) => RenderedLength( opening,
         Math.Clamp( sourceOffset, opening, _sourceEnds.GetValueOrDefault( opening, _source.Length ) ) );
 
-    internal int SourceOffsetInElement( int opening, int textOffset, bool preferPrevious ) => SourceOffsetForText( opening,
+    public int SourceOffsetInElement( int opening, int textOffset, bool preferPrevious ) => SourceOffsetForText( opening,
         _sourceEnds.GetValueOrDefault( opening, _source.Length ), textOffset, preferPrevious );
 
     /// <summary>Walks element source counting rendered characters; markup and comments count nothing and entities count as decoded text.</summary>

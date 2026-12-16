@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Compatibility and preserved identity for adjacent XHTML blocks in Design edits and OCR preparation.</summary>
 public static class ParagraphJoin

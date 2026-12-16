@@ -8,6 +8,7 @@ internal sealed partial class BlockEditingSuite : BookFixtureSuite
     {
         await ListEditing();
         await DesignBreaks();
+        await TargetsAndBreaks();
         return Complete();
     }
 }

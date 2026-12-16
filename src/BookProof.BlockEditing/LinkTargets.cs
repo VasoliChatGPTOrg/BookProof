@@ -2,7 +2,7 @@ using System.Net;
 using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>What a cross-reference can point to.</summary>
 public enum CrossReferenceKind

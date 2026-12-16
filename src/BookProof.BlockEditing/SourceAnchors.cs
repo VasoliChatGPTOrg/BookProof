@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>
 /// Inserts a named link target at a caret in phrasing content: an empty span that carries only the new ID, so the

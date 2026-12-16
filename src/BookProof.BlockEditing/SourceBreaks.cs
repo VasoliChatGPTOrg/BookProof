@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>
 /// Inserts a thematic break, or another block such as a generated bibliography, at a block boundary. A caret inside

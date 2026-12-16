@@ -348,7 +348,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Notes/BookProof.Notes.csproj",
       "assets": ["lib/net11.0/BookProof.Notes.dll"],
-      "dependencies": ["BookProof.Module.Core"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.BlockEditing"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -442,7 +442,7 @@
         "lib/net11.0/sr-Latn/BookProof.Preparation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Preparation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.Generators"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.Generators"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -761,7 +761,7 @@
         "lib/net11.0/sr-Latn/BookProof.References.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.References.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {

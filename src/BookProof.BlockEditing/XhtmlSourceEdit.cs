@@ -1,7 +1,7 @@
 using System.Xml.Linq;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Edits a private XML tree, replaces only the affected source fragment and follows the selected text.</summary>
 public sealed class XhtmlSourceEdit : IDisposable

@@ -1,4 +1,5 @@
 using TextEditor = AvaloniaEdit.TextEditor;
+using Vipl.BookProof.BlockEditing;
 
 namespace Vipl.BookProof.App.Tests;
 
