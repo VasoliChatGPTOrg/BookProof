@@ -190,9 +190,8 @@ internal sealed partial class ReferenceSuite
             async () =>
             {
                 var ( session, style, book, written ) = await ApaBibliographySession();
-                const string path = BibliographyDocument;
                 var source = written.Replace( "<html ", "<html lang=\"sr-Latn-RS\" xml:lang=\"sr-Latn-RS\" ", StringComparison.Ordinal );
-                await book.ReplaceDocumentSourceAsync( path, source );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, source );
                 var holder = SourceXml.Read( source ).ToArray();
                 var language = BibliographyGeneration.Language( style, book, holder );
                 var citation = style.LanguageAt( holder.First( element => element.Local == "p" ).Effective );
@@ -204,10 +203,10 @@ internal sealed partial class ReferenceSuite
                 var english = BibliographyGeneration.Prepare( scope, style, "Literatura" );
                 Check( serbian.Language == "sr-Latn-RS" && english.Language == style.LanguageAt( null ),
                     $"The bibliography did not take the document's language: {serbian.Language} / {english.Language}" );
-                await book.ReplaceDocumentSourceAsync( path, BibliographyGeneration.InsertAtEnd( source, serbian ).Text );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, BibliographyGeneration.InsertAtEnd( source, serbian ).Text );
                 Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty, "A refresh right after insertion changed the bibliography" );
 
-                await book.ReplaceDocumentSourceAsync( path, BibliographyGeneration.InsertAtEnd( source, english ).Text );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, BibliographyGeneration.InsertAtEnd( source, english ).Text );
                 var moved = CitationRefresh.Prepare( session.Project.Citations, book ).Changes;
                 Check( moved.Any( change => change is { Target: CitationRefreshTarget.BibliographyLanguage, After: "sr-Latn-RS" } ),
                     "A bibliography in the style's default language was not moved to its document's language" );
@@ -225,7 +224,6 @@ internal sealed partial class ReferenceSuite
             async () =>
             {
                 var ( session, style, book, source ) = await ApaBibliographySession();
-                const string path = BibliographyDocument;
                 var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( session.Project.Citations, book ), style, "Literatura" );
                 var ids = EntryIds( BibliographyGeneration.InsertAtEnd( source, bibliography ).Text );
                 var declared = $"<p id='&#98;{ids[ 0 ][ 1 .. ]}'>Existing anchor</p><!-- id='{ids[ 1 ]}' -->";
@@ -234,17 +232,17 @@ internal sealed partial class ReferenceSuite
                 var first = ids[ 0 ] + "-2";
                 SameTexts( EntryIds( inserted.Text ), first, ids[ 1 ] );
                 Check( inserted.Text.Contains( declared, StringComparison.Ordinal ), "Generating a bibliography rewrote the existing anchor" );
-                await book.ReplaceDocumentSourceAsync( path, inserted.Text );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, inserted.Text );
                 Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty,
                     "Refreshing an unchanged bibliography changed its assigned IDs" );
 
                 var linked = inserted.Text.Replace( declared, $"<p><a href='#{first}'>See the entry</a></p>", StringComparison.Ordinal );
-                await book.ReplaceDocumentSourceAsync( path, linked );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, linked );
                 Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty,
                     "Removing an old ID collision made refresh change the linked bibliography entry ID" );
 
                 var duplicate = inserted.Text.Replace( $"id=\"{ids[ 1 ]}\"", $"id=\"{first}\"", StringComparison.Ordinal );
-                await book.ReplaceDocumentSourceAsync( path, duplicate );
+                await book.ReplaceDocumentSourceAsync( BibliographyDocument, duplicate );
                 var refused = CitationRefresh.Prepare( session.Project.Citations, book );
                 Check( refused.Changes.IsEmpty && refused.Kept.Any( item => item.Reason == CitationRefreshKeptReason.BibliographyEdited ),
                     "Refresh attempted to replace an existing bibliography with duplicate entry IDs" );
