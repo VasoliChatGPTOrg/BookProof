@@ -57,7 +57,7 @@ public sealed partial class StudioWindow
         {
             foreach ( var item in menu.Items.OfType<MenuItem>() )
             {
-                ToolTip.SetTip( item, ReadAvailability( item ) );
+                ToolTip.SetTip( item, RibbonRenderer.ReadAvailability( item ) );
             }
         };
         return menu;

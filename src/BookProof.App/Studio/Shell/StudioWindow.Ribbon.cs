@@ -16,10 +16,10 @@ public sealed partial class StudioWindow
         Ribbon.ZIndex = 1;
         foreach ( var page in _runtime.Ribbons.Pages )
         {
-            Ribbon.Items.Add( RibbonTab( page.Tab, page.Title() ) );
+            Ribbon.Items.Add( RibbonRenderer.Tab( page.Tab, page.Title() ) );
         }
 
-        TabItem[] contextual = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonTab( entry.Tab, entry.Title() ) ) ];
+        TabItem[] contextual = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonRenderer.Tab( entry.Tab, entry.Title() ) ) ];
         TabHeader.Attach( contextual, HeaderQuickAccess(), RibbonActions() );
         SelectRibbonTab( State.RibbonTab );
         SetRibbonCollapsed( State.RibbonCollapsed );
