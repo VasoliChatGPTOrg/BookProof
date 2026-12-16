@@ -13,7 +13,7 @@ public interface IProjectInputHost<TScan> where TScan : class
 
     Task<( ReviewProject Project, TScan? Pdf )> ReadProjectAsync( string path, CancellationToken ct );
 
-    Task<bool> ConfirmReplacementAsync();
+    Task<ConfirmationChoice> UnsavedProjectAsync();
 
     Task<ConfirmationChoice> ConfirmPdfAsync();
 
@@ -47,6 +47,39 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         return false;
     }
 
+    /// <summary>A superseded open cannot discard drafts or start saving after its prompt returns.</summary>
+    public async Task<bool> ConfirmReplacementAsync( LatestOperation.Ticket? request = null )
+    {
+        if ( host.Closed || writes.InProgress || request is { IsCurrent: false } )
+            return false;
+        var session = Session;
+        var version = session.ChangeVersion;
+        if ( session is { Dirty: false, HasDrafts: false } )
+            return true;
+        var result = await host.UnsavedProjectAsync();
+        if ( request is { IsCurrent: false } )
+            return false;
+        if ( !ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
+        {
+            host.Status( ShellText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe );
+            return false;
+        }
+        if ( result == ConfirmationChoice.Save )
+        {
+            await host.SaveAsync();
+            return request is not { IsCurrent: false } && ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
+        }
+        if ( result != ConfirmationChoice.Discard )
+            return false;
+        foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
+        {
+            buffer.Discard();
+        }
+
+        session.MarkSaved();
+        return true;
+    }
+
     /// <summary>Opens a project, or a recovery version as unsaved work, and reports whether it became the current workspace.</summary>
     public async Task<bool> LoadProjectAsync( string path, bool confirmReplacement, LatestOperation.Ticket request, RecoveryRestore? recovery = null )
     {
@@ -59,7 +92,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         var ( project, pdf ) = await host.ReadProjectAsync( path, request.Token );
         if ( !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
-        if ( confirmReplacement && !await host.ConfirmReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
+        if ( confirmReplacement && !await ConfirmReplacementAsync( request ) || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
 
         await host.PresentProjectAsync( project,
@@ -105,7 +138,7 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
 
         if ( !ReplacementSessionCurrent( session ) )
             return;
-        if ( !session.CanAttachWithoutReplacement( side ) && !await host.ConfirmReplacementAsync() )
+        if ( !session.CanAttachWithoutReplacement( side ) && !await ConfirmReplacementAsync( request ) )
             return;
         if ( !request.IsCurrent || !ReplacementSessionCurrent( session ) )
             return;

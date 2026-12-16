@@ -220,7 +220,7 @@ public sealed partial class StudioWindow
         public Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) =>
             window._files.ReadProjectAsync( path, ct );
 
-        public Task<bool> ConfirmReplacementAsync() => window.ConfirmLiveReplacementAsync();
+        public Task<ConfirmationChoice> UnsavedProjectAsync() => window.Choices.UnsavedProjectAsync( window );
         public Task<ConfirmationChoice> ConfirmPdfAsync() => window.Choices.ReplacePdfAsync( window );
         public Task SaveAsync() => window.SaveLiveAsync();
 

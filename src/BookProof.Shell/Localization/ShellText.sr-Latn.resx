@@ -690,4 +690,7 @@
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne sadrži taj radni prostor.</value>
   </data>
+  <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
+    <value>Projekat se promenio dok je potvrda bila otvorena. Ponovite operaciju.</value>
+  </data>
 </root>

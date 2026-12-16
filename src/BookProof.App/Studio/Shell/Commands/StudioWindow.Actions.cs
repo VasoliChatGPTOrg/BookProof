@@ -190,7 +190,7 @@ public sealed partial class StudioWindow
             var confirming = _confirmingClose.Enter();
             try
             {
-                if ( await ConfirmLiveReplacementAsync() )
+                if ( await ProjectReader.ConfirmReplacementAsync() )
                 {
                     _liveClosingApproved = true;
                     Dispatcher.UIThread.Post( Close );
@@ -379,35 +379,5 @@ public sealed partial class StudioWindow
         await RefreshAfterStructureChangeAsync();
         SaveLabel.Text = UiText.Demo;
         GlobalStatus.Text = UiText.DemoLoadedLocalProcessing;
-    }
-
-    private async Task<bool> ConfirmLiveReplacementAsync()
-    {
-        if ( _closed || FileWriteInProgress )
-            return false;
-        var session = Session;
-        var version = session.ChangeVersion;
-        if ( session is { Dirty: false, HasDrafts: false } )
-            return true;
-        var result = await Choices.UnsavedProjectAsync( this );
-        if ( !ProjectReader.ReplacementSessionCurrent( session ) || session.ChangeVersion != version )
-        {
-            GlobalStatus.Text = UiText.ProjectChangedWhileTheConfirmationWasOpenRepeatThe;
-            return false;
-        }
-        if ( result == ConfirmationChoice.Save )
-        {
-            await SaveLiveAsync();
-            return ProjectReader.ReplacementSessionCurrent( session ) && session is { Dirty: false, HasDrafts: false };
-        }
-        if ( result != ConfirmationChoice.Discard )
-            return false;
-        foreach ( var buffer in session.Buffers.Where( b => b.Modified ) )
-        {
-            buffer.Discard();
-        }
-
-        session.MarkSaved();
-        return true;
     }
 }

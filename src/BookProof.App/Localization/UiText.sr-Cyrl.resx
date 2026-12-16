@@ -595,9 +595,6 @@
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Претходна картица документа</value>
   </data>
-  <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
-    <value>Пројекат се променио док је потврда била отворена. Поновите операцију.</value>
-  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Снимак пројекта је сачуван; новије измене остају несачуване</value>
   </data>

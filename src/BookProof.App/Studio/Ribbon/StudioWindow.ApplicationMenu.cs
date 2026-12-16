@@ -47,7 +47,7 @@ public sealed partial class StudioWindow
         {
             var session = Session;
             var path = _liveProjectPath;
-            if ( path is not null && await ConfirmLiveReplacementAsync() && ProjectReader.ReplacementSessionCurrent( session ) )
+            if ( path is not null && await ProjectReader.ConfirmReplacementAsync() && ProjectReader.ReplacementSessionCurrent( session ) )
             {
                 await LoadProjectLiveAsync( path );
             }
@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
     private async Task ResetProjectAsync()
     {
         var session = Session;
-        if ( !await ConfirmLiveReplacementAsync() || !ProjectReader.ReplacementSessionCurrent( session ) )
+        if ( !await ProjectReader.ConfirmReplacementAsync() || !ProjectReader.ReplacementSessionCurrent( session ) )
             return;
         var project = new ReviewProject
         {

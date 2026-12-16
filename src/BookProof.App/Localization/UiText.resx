@@ -594,9 +594,6 @@
   <data name="PreviousDocumentTab" xml:space="preserve">
     <value>Previous document tab</value>
   </data>
-  <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
-    <value>Project changed while the confirmation was open. Repeat the operation.</value>
-  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Project snapshot saved; newer changes remain unsaved</value>
   </data>

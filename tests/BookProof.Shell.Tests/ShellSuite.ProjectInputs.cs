@@ -10,6 +10,28 @@ internal sealed partial class ShellSuite
 {
     private async Task ProjectOpening()
     {
+        // #648 and #651. Discard belongs to one open request, even if two pickers share the same session.
+        await Test( "A superseded confirmation cannot discard a draft in the same project",
+            async () =>
+            {
+                var host = new InputHost();
+                var reader = new ProjectInputs<string>( host, new FileWriteState() );
+                var session = host.Session;
+                session.SetBook( BookSide.Revision, await BookAsync() );
+                var draft = session.Open( BookSide.Revision, "first.xhtml" );
+                var pending = draft.Draft + "\n";
+                session.UpdateDraft( draft, pending );
+                using var operation = new LatestOperation();
+                using var first = operation.Begin();
+                var waiting = reader.ConfirmReplacementAsync( first );
+                Check( !waiting.IsCompleted );
+                using var next = operation.Begin();
+                host.Answer.SetResult( ConfirmationChoice.Discard );
+                Check( !await waiting && session.Dirty && draft.Modified && draft.Draft == pending );
+                Check( await reader.ConfirmReplacementAsync( next ) );
+                Check( !session.Dirty && !draft.Modified );
+            } );
+
         // #651 and #648: loading a book can finish after a session switch or a more recent file picker request.
         await Test( "A delayed book read cannot replace a new session or enter its recent files",
             async () =>
@@ -38,6 +60,7 @@ internal sealed partial class ShellSuite
     private sealed class InputHost : IProjectInputHost<string>
     {
         public EditingSession Session { get; set; } = new();
+        internal TaskCompletionSource<ConfirmationChoice> Answer { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         public bool Closed => false;
         internal RecentWorkspaceFile? Recent { get; private set; }
 
@@ -52,7 +75,7 @@ internal sealed partial class ShellSuite
         public void Status( string message ) => Check( !string.IsNullOrEmpty( message ) );
 
         public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
-        public Task<bool> ConfirmReplacementAsync() => throw new NotSupportedException();
+        public Task<ConfirmationChoice> UnsavedProjectAsync() => Answer.Task;
         public Task<ConfirmationChoice> ConfirmPdfAsync() => throw new NotSupportedException();
         public Task SaveAsync() => throw new NotSupportedException();
         public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish ) => throw new NotSupportedException();
