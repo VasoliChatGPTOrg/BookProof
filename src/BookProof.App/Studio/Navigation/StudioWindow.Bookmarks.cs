@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
 
         public bool HasEditor( SourceBuffer buffer ) => window.Views[ buffer.Side ].Editors.ContainsKey( buffer.Path );
         public Button Command( string id, string caption, string icon ) => window.Cmd( id, caption, icon );
-        public void StartCommand( string id ) => window.Events.Start( () => window.ExecuteCommandAsync( id ) );
+        public void StartCommand( string id ) => window.StartCommand( id );
         public void UpdateContentCommands() => window.UpdateContentCommands();
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
         public Task<string?> RenameAsync( BookBookmark bookmark ) => window.Dialogs.BookmarkNameAsync( window, bookmark );

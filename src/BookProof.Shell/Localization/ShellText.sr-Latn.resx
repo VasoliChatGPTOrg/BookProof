@@ -840,4 +840,10 @@
   <data name="FinishingTheFileWriteBeforeClosing" xml:space="preserve">
     <value>Završavanje upisa datoteke pre zatvaranja…</value>
   </data>
+  <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
+    <value>Upis datoteke je u toku. Nove izmene ostaju nesačuvane.</value>
+  </data>
+  <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
+    <value>Sačekajte da se izmena dokumenta završi.</value>
+  </data>
 </root>

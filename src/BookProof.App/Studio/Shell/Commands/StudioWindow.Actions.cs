@@ -4,7 +4,6 @@ using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
 
@@ -134,7 +133,10 @@ public sealed partial class StudioWindow
         CultureInfo.CurrentUICulture = _interfaceCulture;
         try
         {
-            await ExecuteCommandAsync( id );
+            if ( await _commandRouter.DispatchAsync( id, _fileWrites, _inputGate, BlockingFileIssue, ShowFileBlockAsync ) is { } reason )
+            {
+                GlobalStatus.Text = reason;
+            }
         }
         catch ( Exception error )
         {
@@ -143,31 +145,6 @@ public sealed partial class StudioWindow
         finally
         {
             QueueDraftStyles();
-        }
-    }
-
-    private async Task ExecuteCommandAsync( string id )
-    {
-        if ( FileWriteInProgress || _inputGate.IsLocked )
-        {
-            GlobalStatus.Text = FileWriteInProgress ? UiText.AFileWriteIsInProgressNewEditsRemain : UiText.WaitForTheDocumentChangeToFinish;
-            return;
-        }
-        if ( id is ProjectFileCommands.Save or ProjectFileCommands.Export && FileCommandUnavailable( id ) is { } unavailable )
-        {
-            if ( BlockingFileIssue() is not null )
-            {
-                await ShowFileBlockAsync( unavailable );
-            }
-            else
-            {
-                GlobalStatus.Text = unavailable;
-            }
-            return;
-        }
-        if ( await _commandRouter.ExecuteAsync( id ) is { } reason )
-        {
-            GlobalStatus.Text = reason;
         }
     }
 

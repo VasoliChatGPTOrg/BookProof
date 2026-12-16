@@ -60,6 +60,22 @@ public sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortcut
 public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList<CommandDefinition>> definitions )
     : CommandRegistry<CommandDefinition>( unavailable, definitions )
 {
+    /// <summary>Nested actions, keyboard shortcuts and placements share the same write and document gates.</summary>
+    public async Task<string?> DispatchAsync( string id, FileWriteState writes, InputGate inputs, Func<string?> blockingIssue, Func<string, Task> reveal )
+    {
+        if ( writes.InProgress )
+            return ShellText.AFileWriteIsInProgressNewEditsRemain;
+        if ( inputs.IsLocked )
+            return ShellText.WaitForTheDocumentChangeToFinish;
+        if ( id is not ( ProjectFileCommands.Save or ProjectFileCommands.Export ) )
+            return await ExecuteAsync( id );
+        var refusal = IsExecuting ? Unavailable( id ) : await ExecuteAsync( id );
+        if ( refusal is null || blockingIssue() is null )
+            return refusal;
+        await reveal( refusal );
+        return null;
+    }
+
     public void VerifyCatalog( IReadOnlyCollection<string> placements, IReadOnlyCollection<string>? pending = null )
     {
         VerifyDefinitions( Definitions );

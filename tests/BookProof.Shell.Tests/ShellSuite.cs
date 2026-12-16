@@ -36,6 +36,32 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        // #646 and #681. A refused write reveals its finding only after the document and file gates reopen.
+        await Test( "Workspace dispatch waits for file writes and reveals a blocked export without running it", async () =>
+        {
+            CommandRouter router = new( () => null, () => [] );
+            InputGate inputs = new();
+            FileWriteState writes = new();
+            List<string> revealed = [];
+            router.Register( ProjectFileCommands.Export, () => Task.FromException( new InvalidOperationException() ), () => "invalid" );
+            using ( inputs.Lock( new Button() ) )
+            {
+                Check( await Export() == ShellText.WaitForTheDocumentChangeToFinish );
+                await writes.Begin( FileWrite.Project, () => Task.CompletedTask );
+                Check( await Export() == ShellText.AFileWriteIsInProgressNewEditsRemain );
+                writes.End();
+            }
+            Check( revealed.Count == 0 );
+            Check( await Export() is null && revealed is [ "invalid" ] );
+            return;
+
+            Task<string?> Export() => router.DispatchAsync( ProjectFileCommands.Export, writes, inputs, () => "problem", reason =>
+            {
+                revealed.Add( reason );
+                return Task.CompletedTask;
+            } );
+        } );
+
         // #646 and #651. The initial catalog and controls created for a live view use the same dispatch path.
         await Test( "Menu, ribbon and later buttons dispatch their own placed IDs once", () =>
         {

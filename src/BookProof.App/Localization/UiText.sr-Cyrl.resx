@@ -10,9 +10,6 @@
   <data name="ABundledLicenseIsMissing" xml:space="preserve">
     <value>Недостаје приложена лиценца.</value>
   </data>
-  <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
-    <value>Упис датотеке је у току. Нове измене остају несачуване.</value>
-  </data>
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Нацрт активног извора није исправан; исправите га пре поравнавања из Кода.</value>
   </data>
@@ -891,9 +888,6 @@
   </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Сачекајте да се заврши тренутна операција алата или документа.</value>
-  </data>
-  <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
-    <value>Сачекајте да се измена документа заврши.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Сачекајте упис датотеке пре замене књиге.</value>

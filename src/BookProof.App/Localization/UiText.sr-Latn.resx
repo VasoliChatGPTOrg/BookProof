@@ -9,9 +9,6 @@
   <data name="ABundledLicenseIsMissing" xml:space="preserve">
     <value>Nedostaje priložena licenca.</value>
   </data>
-  <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
-    <value>Upis datoteke je u toku. Nove izmene ostaju nesačuvane.</value>
-  </data>
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Nacrt aktivnog izvora nije ispravan; ispravite ga pre poravnavanja iz Koda.</value>
   </data>
@@ -890,9 +887,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Sačekajte da se završi trenutna operacija alata ili dokumenta.</value>
-  </data>
-  <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
-    <value>Sačekajte da se izmena dokumenta završi.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Sačekajte upis datoteke pre zamene knjige.</value>

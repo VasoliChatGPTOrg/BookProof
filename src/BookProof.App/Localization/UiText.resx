@@ -9,9 +9,6 @@
   <data name="ABundledLicenseIsMissing" xml:space="preserve">
     <value>A bundled license is missing.</value>
   </data>
-  <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
-    <value>A file write is in progress. New edits remain unsaved.</value>
-  </data>
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
@@ -890,9 +887,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Wait for the current tool or document operation.</value>
-  </data>
-  <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
-    <value>Wait for the document change to finish.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Wait for the file write before replacing a book.</value>
