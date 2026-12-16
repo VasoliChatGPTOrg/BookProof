@@ -3,6 +3,8 @@ namespace Vipl.BookProof.PdfEvidence;
 /// <summary>Zoom of the displayed scan: fitting keeps an inset and a usable minimum extent, and manual steps stay within the view bounds.</summary>
 public static class PdfZoom
 {
+    public static ModuleCapability Capability { get; } = new( "pdf-zoom" );
+
     private const double Step = .25;
 
     /// <summary>The zoom that fits the raster's width, or its whole page, into the viewport.</summary>

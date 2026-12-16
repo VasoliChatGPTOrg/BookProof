@@ -367,6 +367,13 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
         }
     }
 
+    /// <summary>Applies the common status bar command without losing the scan's reading position.</summary>
+    public void ZoomAtReadingPosition( double zoom )
+    {
+        SetManualPdfZoom( zoom );
+        RestorePdfReading();
+    }
+
     public void SetManualPdfZoom( double zoom )
     {
         var view = State.PdfView;

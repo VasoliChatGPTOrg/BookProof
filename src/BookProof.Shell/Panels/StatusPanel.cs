@@ -1,4 +1,6 @@
+using System.Globalization;
 using Avalonia.Automation;
+using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 
@@ -7,6 +9,8 @@ namespace Vipl.BookProof.Shell.Panels;
 /// <summary>Owns the global status controls and their responsive document-context layout.</summary>
 public sealed class StatusPanel
 {
+    private readonly SuppressionScope _updatingZoom = new();
+
     public Grid Root { get; }
     private Grid Messages { get; }
     private Grid Document { get; }
@@ -160,6 +164,29 @@ public sealed class StatusPanel
     };
 
     /// <summary>A button beside the zoom slider that moves it by one of the slider's own steps.</summary>
+    /// <summary>Only a user gesture requests a new zoom. Projecting another pane's current value is silent.</summary>
+    public void OnZoomChanged( Action changed ) => ZoomSlider.PropertyChanged += ( _, change ) =>
+    {
+        if ( change.Property == RangeBase.ValueProperty && !_updatingZoom.Suppressed )
+        {
+            changed();
+        }
+    };
+
+    public void ShowZoom( double zoom, double maximum, string source, bool enabled )
+    {
+        using ( _updatingZoom.Enter() )
+        {
+            ZoomSlider.IsEnabled = enabled;
+            ZoomSlider.Maximum = Math.Max( maximum * DocumentViewState.PercentScale, Math.Ceiling( zoom * DocumentViewState.PercentScale ) );
+            ZoomSlider.Value = zoom * DocumentViewState.PercentScale;
+            ZoomLabel.Text = Math.Round( zoom * DocumentViewState.PercentScale ).ToString( CultureInfo.InvariantCulture ) + "%";
+            var label = ControlsText.Format( ShellText.ZoomDescription, source, ZoomLabel.Text );
+            Describe( ZoomSlider, label );
+            AutomationProperties.SetName( ZoomLabel, label );
+        }
+    }
+
     private Button ZoomStep( string icon, string title, int direction )
     {
         var button = new Button

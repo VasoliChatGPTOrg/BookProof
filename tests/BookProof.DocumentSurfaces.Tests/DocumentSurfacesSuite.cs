@@ -17,6 +17,20 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #652: zoom in a book and zoom in a uniform comparison have different owners even for the same path.
+        await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",
+            async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+            var state = session.Workspace;
+            BookZoom.Apply( session, Side, 1.5, false );
+            Check( state.ViewFor( Side, First.Path ).Zoom == 1.5 && state.ViewFor( Side, Second.Path ).Zoom == 1.5 );
+            BookZoom.Apply( session, Side, double.MaxValue, true );
+            Check( state.UniformComparison.Zoom == DocumentViewState.MaximumZoom );
+            Check( state.ViewFor( Side, First.Path ).Zoom == 1.5 && !session.CanUndo );
+        } );
+
         // #654 and #656: swapping panes or hiding the reference in three-way Compare does not change the active book.
         await Test( "Book panes follow the workspace and keep their original roles",
             () =>

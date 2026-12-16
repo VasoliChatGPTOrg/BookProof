@@ -1461,9 +1461,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="Xhtml" xml:space="preserve">
     <value>XHTML</value>
   </data>
-  <data name="ZoomDescription" xml:space="preserve">
-    <value>Uvećanje {0} · {1}</value>
-  </data>
   <data name="BulletedList" xml:space="preserve">
     <value>Lista sa oznakama</value>
   </data>

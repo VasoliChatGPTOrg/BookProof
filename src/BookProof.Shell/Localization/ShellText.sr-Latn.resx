@@ -444,4 +444,10 @@
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
   </data>
+  <data name="ZoomDescription" xml:space="preserve">
+    <value>Uvećanje {0} · {1}</value>
+  </data>
+  <data name="SelectSourceToZoom" xml:space="preserve">
+    <value>Izaberite knjigu ili PDF da biste promenili uvećanje.</value>
+  </data>
 </root>

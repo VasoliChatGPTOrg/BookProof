@@ -444,4 +444,10 @@
   <data name="ShortcutShiftPrefix" xml:space="preserve">
     <value>Shift+</value>
   </data>
+  <data name="ZoomDescription" xml:space="preserve">
+    <value>{0} zoom · {1}</value>
+  </data>
+  <data name="SelectSourceToZoom" xml:space="preserve">
+    <value>Select a book or PDF to zoom.</value>
+  </data>
 </root>
