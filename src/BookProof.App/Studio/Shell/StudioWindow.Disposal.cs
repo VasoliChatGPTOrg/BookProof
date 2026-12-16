@@ -37,7 +37,7 @@ public sealed partial class StudioWindow : IDisposable
         _dockReading?.Dispose();
         _dockReading = null;
         _recovery?.Dispose();
-        PdfPages.Continuous?.Dispose();
+        _pdfPages?.Dispose();
         _pdfDisplayGate.Dispose();
         _scan.Dispose();
         Announcer.Dispose();

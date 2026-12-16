@@ -8,7 +8,7 @@ using Avalonia.Media.Imaging;
 namespace Vipl.BookProof.PdfEvidence;
 
 /// <summary>Owns the single-page and continuous scan surfaces, page switches, raster publication and viewport state.</summary>
-public sealed partial class PdfPagePresenter( IPdfPageHost host )
+public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 {
     private EditingSession Session => host.Session;
     private WorkspaceState State => Session.Workspace;
@@ -36,6 +36,13 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
         _livePdfZoomLabel = null;
         _livePdfRenderStatus = null;
         _livePdfRetry = null;
+    }
+
+    public void Dispose()
+    {
+        _livePdfContinuous?.Dispose();
+        _livePdfContinuous = null;
+        Detach();
     }
 
     public Control LivePdfPane()
