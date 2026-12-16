@@ -12,6 +12,21 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
         await PasteEditing();
         await SourceSelectionChecks();
 
+        // #654. Detection uses only the selection, accepts either direction and abstains for mixed scripts.
+        await Test( "Language detection ignores text outside the selection and declines conflicting evidence",
+            () =>
+            {
+                const string text = "the and that this with from";
+                const string source = "<p>" + text + " сам смо</p>";
+                const int start = 3;
+                var end = start + text.Length;
+                var detected = SourceLanguageDetection.Inspect( source, end, start );
+                Check( detected == new DetectedLanguage( "en", LanguageEvidence.Strong ) );
+                Check( SourceLanguageDetection.Inspect( source, start, source.IndexOf( '<', start ) ).Evidence == LanguageEvidence.MixedScripts );
+                Check( SourceLanguageDetection.Inspect( source, start, start ).Evidence == LanguageEvidence.Insufficient );
+                return Task.CompletedTask;
+            } );
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

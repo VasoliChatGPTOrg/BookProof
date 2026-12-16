@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 public enum LanguageEvidence
 {
@@ -58,7 +58,13 @@ public static partial class SourceLanguageDetection
         return new( scores[ 0 ].Tag, scores[ 0 ].Count >= StrongEvidence ? LanguageEvidence.Strong : LanguageEvidence.Moderate );
     }
 
-    internal static SourceStructureResult Apply( string source, int anchor, int active, string tag, ValidationProfile profile, CancellationToken ct )
+    extension( EditingSession session )
+    {
+        public Task<SourceStructureResult> ApplyDetectedLanguageAsync( SourceBuffer buffer, int anchor, int active, string tag, CancellationToken ct = default )
+            => session.EditSelectedXhtmlAsync( buffer, ( source, profile, token ) => Apply( source, anchor, active, tag, profile, token ), ct );
+    }
+
+    private static SourceStructureResult Apply( string source, int anchor, int active, string tag, ValidationProfile profile, CancellationToken ct )
     {
         var range = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span );
         var target = SourceLanguage.Describe( range.Text, range.Anchor, range.Active, ct: ct );
