@@ -143,12 +143,12 @@ Serbian has one spelling in two scripts with a one-to-one letter mapping, so the
 transliteration of the Latin ones rather than a second translation.
 
 The generated Cyrillic catalogs are checked in next to their Latin sources.
-`SerbianCyrillicCatalog` (src/BookProof.Core/Localization) produces them; the `tools/BookProof.Catalogs` program writes them:
+The `tools/BookProof.Catalogs` program uses the Serbian script rules in `BookProof.Typography` to generate and write them.
 
     dotnet run --project tools/BookProof.Catalogs -c Release             # rewrite the catalogs that differ
     dotnet run --project tools/BookProof.Catalogs -c Release -- --check  # exit 1 when one differs
 
-The `BookProof.Tests` integration suite regenerates all seven catalogs in memory and compares them
+The `BookProof.Tests` integration suite regenerates all catalogs in memory and compares them
 with the checked-in files. It catches missing updates after a Latin entry changes. A runtime
 transliterating `ResourceManager` was rejected: it would hide the Cyrillic text from review, from the catalog parity checks
 and from the satellite-assembly packaging, and it would run on every lookup in every head, the trimmed browser included.

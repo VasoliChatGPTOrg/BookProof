@@ -1,4 +1,4 @@
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Catalogs;
 
 // Rewrites every generated Serbian Cyrillic catalog under src/ from its Serbian Latin catalog, issue #521:
 //     dotnet run --project tools/BookProof.Catalogs -c Release             rewrite the catalogs that differ

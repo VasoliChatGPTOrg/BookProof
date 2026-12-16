@@ -8,6 +8,15 @@ internal sealed partial class TypographySuite
 {
     private async Task TextTransforms()
     {
+        // #440, #653 and #677: preserve the dictionary's digraph and capitalization checks from GuiSuite.DictionaryLookup.
+        await Test( "Serbian dictionary queries preserve capitalization and digraphs across scripts",
+            () =>
+        {
+            Check( SerbianScript.OtherScript( "љубав" ) == "ljubav" );
+            Check( SerbianScript.OtherScript( "knjiga" ) == "књига" );
+            Check( SerbianScript.OtherScript( "БЕОГРАД" ) == "BEOGRAD" );
+            return Task.CompletedTask;
+        } );
         await Test( "Sentence case follows Serbian digraphs across inline tags", CheckSentenceCase );
         await Test( "OCR line-wrap review distinguishes likely joins, compounds and soft hyphens", CheckDehyphenation );
         await Test( "Serbian transliteration respects digraph cases lexical exceptions and declared foreign spans", CheckSerbianTransliteration );

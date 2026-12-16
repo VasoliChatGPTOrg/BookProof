@@ -1,4 +1,4 @@
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Catalogs;
 
 namespace Vipl.BookProof.Tests;
 

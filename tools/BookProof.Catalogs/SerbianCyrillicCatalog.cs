@@ -1,15 +1,17 @@
 using System.Collections.Frozen;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Vipl.BookProof.Typography;
 
-namespace Vipl.BookProof.Core.Localization;
+namespace Vipl.BookProof.Catalogs;
 
 /// <summary>
 /// Generates the Serbian Cyrillic interface catalogs (sr-Cyrl) from the Serbian Latin ones (sr-Latn) by transliteration, issue #521.
 /// Serbian has one spelling in two scripts, so every <c>*.sr-Latn.resx</c> catalog under a source directory yields a checked-in
-/// <c>*.sr-Cyrl.resx</c> next to it; the Core suite regenerates them and fails when a checked-in catalog differs, and
+/// <c>*.sr-Cyrl.resx</c> next to it; the integration suite regenerates them and fails when a checked-in catalog differs, and
 /// the tools/BookProof.Catalogs program writes them. Words convert as whole words through <see cref="SerbianScript"/>, so its digraph
 /// exceptions (nad|živeti, in|jekcija) decide lj, nj and dž here as well. Composite format items stay exactly as written, and so do
 /// the technical tokens a Serbian Cyrillic text writes in Latin letters: acronyms, units, keys, markup and CSS vocabulary, file

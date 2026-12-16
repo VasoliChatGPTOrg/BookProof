@@ -3,7 +3,7 @@ using System.Collections.Frozen;
 using System.Globalization;
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>
 /// The thirty letters of the Serbian alphabet in Cyrillic and Latin and the spelling of whole words in the other script. Cyrillic љ, њ
@@ -127,7 +127,7 @@ public static class SerbianScript
     /// The whole Latin <paramref name="word"/> in Cyrillic, or null when it has a character outside the Serbian Latin alphabet;
     /// <paramref name="ambiguous"/> tells whether a digraph after a prefix was read as one letter without an exception.
     /// </summary>
-    internal static string? LatinWordToCyrillic( string word, out bool ambiguous ) =>
+    public static string? LatinWordToCyrillic( string word, out bool ambiguous ) =>
         LatinToCyrillic( word, 0, word.Length, out ambiguous ) is { } letters ? Spelled( word, letters ) : null;
 
     /// <summary>The word with each of its graphemes replaced by the spelling of <paramref name="letters"/>.</summary>
