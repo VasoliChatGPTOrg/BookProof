@@ -24,6 +24,9 @@ public sealed record ReferenceExtent( ReferenceCoordinateState State, ReferenceP
 
     /// <summary>Where a marker before the labelled text goes in the source: the anchored text, or the start of its element's content.</summary>
     internal int MarkerOffset { get; init; }
+
+    /// <summary>Where a marker after an explicit range's last characters goes in the source; null for a milestone or an end not written as it reads.</summary>
+    internal int? EndMarkerOffset { get; init; }
 }
 
 /// <summary>
@@ -98,10 +101,14 @@ public sealed class ReferenceMap
                     continue;
                 }
 
-                var end = state is { End: { } last, Coordinate.End: { } anchor } && _sources.Place( last, anchor ) is { } finish
-                    ? new ReferencePlace( _documents[ finish.Path ], finish.Path, finish.Offset + finish.Length )
-                    : null;
-                placed.Add( new( state, new( _documents[ start.Path ], start.Path, start.Offset ), end, start.Exact, start.Exact ? start.Offset : start.ContentStart ) );
+                var finish = state is { End: { } last, Coordinate.End: { } anchor } ? _sources.Place( last, anchor ) : null;
+                var end = finish is null ? null : new ReferencePlace( _documents[ finish.Path ], finish.Path, finish.Offset + finish.Length );
+                placed.Add( new( state,
+                    new( _documents[ start.Path ], start.Path, start.Offset ),
+                    end,
+                    start.Exact,
+                    start.Exact ? start.Offset : start.ContentStart,
+                    finish is { Exact: true } ? finish.Offset + finish.Length : null ) );
             }
 
             var extents = CompleteMilestones( placed, book, ct );
@@ -111,7 +118,7 @@ public sealed class ReferenceMap
         }
     }
 
-    private readonly record struct Placement( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker );
+    private readonly record struct Placement( ReferenceCoordinateState State, ReferencePlace Start, ReferencePlace? End, bool Exact, int Marker, int? EndMarker );
 
     private static ImmutableArray<ReferenceExtent> CompleteMilestones( List<Placement> placed, Book book, CancellationToken ct )
     {
@@ -136,7 +143,8 @@ public sealed class ReferenceMap
 
             extents[ index ] = new( entry.State, entry.Start, entry.End ?? boundary, entry.Exact )
             {
-                MarkerOffset = entry.Marker
+                MarkerOffset = entry.Marker,
+                EndMarkerOffset = entry.EndMarker
             };
         }
 

@@ -247,6 +247,12 @@ Standards assessed:
   annotation; only the scheme ID, the labels and the scheme name. Marker IDs are new `bookproof-reference-N` IDs unused in the book.
 - `ReferenceExport.Read` reads the markers of an exported (or any) EPUB back in reading order with their page-break state; the page
   list reads back through `SourcePages` like any other.
+- **Range ends (#686).** An explicit range whose end anchor is written in the source as it reads gets an empty end marker right after
+  its last characters: a span with `data-reference-scheme` and `data-reference-end` (the label it ends), written as a tag pair, with no
+  visible text, label attribute or page-break semantics, since printed editions mark where a passage starts, not where it stops. The
+  report counts them (`RangeEnds`); a milestone gets none, because its end is the next marker. `Read` pairs each end marker with the
+  nearest earlier start of its scheme and label that has no end yet (`EndPath`, `EndId`), so the gap after a range survives a reopen;
+  an end marker without such a start is ignored.
 
 ### Application
 

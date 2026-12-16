@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation;
 
@@ -95,6 +96,8 @@ internal sealed partial class ReferenceSuite
             ReferenceLocatorIndependence );
         await Test( "A reference export writes readable markers and one source pagination as the EPUB page list, reopens offline and leaks no private data",
             ReferenceExportRoundTrip );
+        await Test( "An exported explicit range closes with an empty end marker after its last characters, and reopening pairs it with its start",
+            ReferenceExportRangeEnds );
         // #608 and #659: report counts, unresolved positions and page-list decisions in the same
         // language as the rest of References, without requiring a desktop or an installed provider.
         await Test( "Reference export summaries explain omissions and page list outcomes in the selected language", ReferenceExportSummary );
@@ -480,5 +483,39 @@ internal sealed partial class ReferenceSuite
         };
         Check( ( await ReferenceExport.ExportAsync( plain, bare, KantA.Id, pageList: true ) ).Report.PageList == ReferencePageListOutcome.NoNavigation,
             "A book without a navigation document was given a page list" );
+    }
+
+    // Issue #686 ("range-end import/export"), transferred from the #608 open point "explicit ranges get no end markers": an explicit
+    // range (B34 and Stephanus 514a end at their End anchors) gets an empty end marker naming its scheme and label right after its last
+    // characters, the visible text and the start markers stay as #608 wrote them, a milestone gets none, the report counts the ends,
+    // and ReferenceExport.Read pairs each end with its start on reopen, so the gap after a range survives the export.
+    private static async Task ReferenceExportRangeEnds()
+    {
+        var revision = await LocatorBook();
+        var library = LocatorSystems();
+        var parallel = await ReferenceExport.ExportAsync( revision, library, KantB.Id, pageList: false );
+        var reopened = await Book.LoadBytesAsync( "b.epub", parallel.Bytes );
+        var markers = ReferenceExport.Read( reopened );
+        Check( parallel.Report is { Markers: 4, RangeEnds: 1 } && markers.Length == 4, "The B export did not count one range end: " + parallel.Report );
+        Check( markers.Single( marker => marker.Label == "B34" ) is { EndPath: LocatorChapterOne, EndId: { Length: > 0 } end }
+               && markers.Where( marker => marker.Label != "B34" ).All( marker => marker is { EndPath: null, EndId: null } )
+               && Regex.IsMatch( reopened.GetDocumentSource( LocatorChapterOne ),
+                   $"über Zeit\\.<span id=\"{end}\" {ReferenceExport.SchemeAttribute}=\"{KantB.Id}\" {ReferenceExport.EndAttribute}=\"B34\"[^>]*></span></p>" ),
+            "The B34 range does not end with an empty marker written as a pair after its last characters: " + string.Join( " | ", markers ) );
+        var text = string.Concat( reopened.Documents.Select( document => document.Dom.Body!.TextContent ) );
+        Check( text.Contains( "[B34]Zweiter Absatz über Zeit.\nDritter Absatz nur in A.", StringComparison.Ordinal ),
+            "The end marker changed the text a reader sees: " + text );
+        foreach ( var document in reopened.Documents )
+        {
+            CheckXhtmlDocument( reopened.GetDocumentSource( document.Path ) );
+        }
+
+        var canonical = await ReferenceExport.ExportAsync( revision, library, Stephanus.Id, pageList: true );
+        Check( canonical.Report is { Markers: 1, RangeEnds: 1 }
+               && ReferenceExport.Read( await Book.LoadBytesAsync( "s.epub", canonical.Bytes ) ) is [ { Label: "514a", PageBreak: false, EndPath: LocatorGreek, EndId: not null } ],
+            "The Stephanus range did not keep its end on reopen" );
+        var pages = await ReferenceExport.ExportAsync( revision, library, KantA.Id, pageList: true );
+        Check( pages.Report.RangeEnds == 0 && ReferenceExport.Read( await Book.LoadBytesAsync( "a.epub", pages.Bytes ) ).All( marker => marker.EndId is null ),
+            "Milestones were given end markers" );
     }
 }

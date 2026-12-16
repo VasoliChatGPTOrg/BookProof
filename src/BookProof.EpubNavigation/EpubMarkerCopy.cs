@@ -47,6 +47,12 @@ public sealed class EpubMarkerCopy
         }
 
         element.Add( marker.Attributes(), marker.Nodes() );
+        if ( element.IsEmpty && !marker.IsEmpty )
+        {
+            // An empty marker written with a closing tag keeps it, so that an HTML parser does not open it over the following text (#686).
+            element.Value = string.Empty;
+        }
+
         if ( !_edits.TryGetValue( path, out var document ) )
         {
             document = [];
