@@ -1,5 +1,4 @@
 global using System.Collections.Immutable;
-global using Avalonia;
 global using Avalonia.Controls;
 global using Avalonia.Media;
 global using Vipl.BookProof.BlockEditing;
@@ -8,7 +7,6 @@ global using Vipl.BookProof.Notes;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.RichContent.Localization;
-global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Dialogs;
 global using Vipl.BookProof.UI.Localization;
 global using Vipl.BookProof.UI.Themes;
