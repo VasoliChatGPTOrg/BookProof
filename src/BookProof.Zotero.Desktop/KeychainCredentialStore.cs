@@ -48,24 +48,25 @@ internal sealed partial class KeychainCredentialStore : NativeCredentialStore
         try
         {
             var status = FindItem( service, account, out var item );
-            if ( status == Success )
+            switch ( status )
             {
-                try
-                {
-                    status = NativeMethods.SecKeychainItemModifyAttributesAndData( item, 0, ( uint ) secretBytes.Length, secretBytes );
-                }
-                finally
-                {
-                    NativeMethods.CFRelease( item );
-                }
-            }
-            else if ( status == ItemNotFound )
-            {
-                status = NativeMethods.SecKeychainAddGenericPassword( 0, ( uint ) service.Length, service, ( uint ) account.Length, account, ( uint ) secretBytes.Length, secretBytes, out var added );
-                if ( status == Success )
-                {
-                    NativeMethods.CFRelease( added );
-                }
+                case Success:
+                    try
+                    {
+                        status = NativeMethods.SecKeychainItemModifyAttributesAndData( item, 0, ( uint ) secretBytes.Length, secretBytes );
+                    }
+                    finally
+                    {
+                        NativeMethods.CFRelease( item );
+                    }
+                    break;
+                case ItemNotFound:
+                    status = NativeMethods.SecKeychainAddGenericPassword( 0, ( uint ) service.Length, service, ( uint ) account.Length, account, ( uint ) secretBytes.Length, secretBytes, out var added );
+                    if ( status == Success )
+                    {
+                        NativeMethods.CFRelease( added );
+                    }
+                    break;
             }
 
             if ( status != Success )
