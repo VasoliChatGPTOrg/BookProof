@@ -544,7 +544,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
         # #651: the shell hosts its own panels and status fields, still without concrete feature dependencies.
         # #651 and #671. Only Lexicon needs shell routing. Storage has its own headless owner.
-        self.check_session_package('Shell', 'ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
+        self.check_session_package('Shell', 'Sessions/ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
                                    domain=('BookProof.Module.Preferences',), uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon',))
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
