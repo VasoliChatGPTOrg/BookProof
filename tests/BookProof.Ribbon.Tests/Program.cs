@@ -245,9 +245,9 @@ var full = new ServiceCollection();
 
 new RibbonCatalog( Translate, () => new HashSet<string>(), InvalidRegistration, id => id, id => id ).RegisterStudioPages( full );
 
-using ( var provider = full.BuildServiceProvider() )
+await using ( var provider = full.BuildServiceProvider() )
 {
-    var dictionaries = provider.GetServices<RibbonSection>().Single( section => section.Tab == StudioRibbonTab.Reading && section.Id == "dictionaries" );
+    var dictionaries = provider.GetServices<RibbonSection>().Single( section => section is { Tab: StudioRibbonTab.Reading, Id: "dictionaries" } );
     Check( dictionaries.Order == 60 && dictionaries.Create() is { CommandSurface: StudioCommandSurface.ReadingDictionaries, Items.IsEmpty: true, Priority: 3 },
         "Full Studio keeps the Reading dictionary surface after source pages" );
 }
