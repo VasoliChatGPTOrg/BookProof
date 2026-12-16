@@ -208,4 +208,10 @@
   <data name="NumberedName" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
 </root>

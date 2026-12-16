@@ -267,18 +267,6 @@
   <data name="Comparison" xml:space="preserve">
     <value>Comparison</value>
   </data>
-  <data name="ComparisonContentCommittedSources" xml:space="preserve">
-    <value>Comparison content: {0} · committed sources</value>
-  </data>
-  <data name="ComparisonOptions" xml:space="preserve">
-    <value>Comparison options</value>
-  </data>
-  <data name="ComparisonOptionsSummary" xml:space="preserve">
-    <value>Comparison content: {0}. Ignore whitespace: {1}. Ignore soft hyphens: {2}. Hidden text: {3}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.</value>
-  </data>
-  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
-    <value>Comparison options updated · committed sources · drafts retained</value>
-  </data>
   <data name="CompatibilityCopy" xml:space="preserve">
     <value>Compatibility copy</value>
   </data>
@@ -329,9 +317,6 @@
   </data>
   <data name="CurrentHTMLFile" xml:space="preserve">
     <value>Current HTML file</value>
-  </data>
-  <data name="CustomOptionsSuffix" xml:space="preserve">
-    <value> · Custom</value>
   </data>
   <data name="Cut" xml:space="preserve">
     <value>Cut</value>
@@ -474,9 +459,6 @@
   <data name="EpubExportHelp" xml:space="preserve">
     <value>Apply valid drafts, validate, and export a separate reviewed EPUB copy. This does not save the project.</value>
   </data>
-  <data name="Excluded" xml:space="preserve">
-    <value>Excluded</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Expand ribbon</value>
   </data>
@@ -567,9 +549,6 @@
   <data name="Footnote" xml:space="preserve">
     <value>Footnote</value>
   </data>
-  <data name="FootnotesAndEndnotes" xml:space="preserve">
-    <value>Footnotes/endnotes</value>
-  </data>
   <data name="FormatSource" xml:space="preserve">
     <value>Format source</value>
   </data>
@@ -584,9 +563,6 @@
   </data>
   <data name="GoToSourceLineAndColumn" xml:space="preserve">
     <value>Go to source line and column</value>
-  </data>
-  <data name="GroupChangesByFile" xml:space="preserve">
-    <value>Group changes by file</value>
   </data>
   <data name="HTMLSourceIsUnavailable" xml:space="preserve">
     <value>{0}: HTML source is unavailable ({1})</value>
@@ -609,32 +585,11 @@
   <data name="HtmlSourceHeading" xml:space="preserve">
     <value>HTML SOURCE</value>
   </data>
-  <data name="IgnoreSoftHyphens" xml:space="preserve">
-    <value>Ignore soft hyphens</value>
-  </data>
-  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
-    <value>Ignore U+00AD discretionary hyphens when comparing text. Ordinary hyphens remain significant. Source soft hyphens are preserved.</value>
-  </data>
-  <data name="IgnoreWhitespace" xml:space="preserve">
-    <value>Ignore whitespace</value>
-  </data>
-  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
-    <value>Compare semantic text tokens without whitespace tokens. Word boundaries, case, punctuation and numbers remain significant. Book text and exported whitespace do not change.</value>
-  </data>
   <data name="Image" xml:space="preserve">
     <value>Image</value>
   </data>
   <data name="Images" xml:space="preserve">
     <value>Images</value>
-  </data>
-  <data name="IncludeHiddenText" xml:space="preserve">
-    <value>Include hidden text</value>
-  </data>
-  <data name="IncludeHiddenTextHelp" xml:space="preserve">
-    <value>Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched.</value>
-  </data>
-  <data name="Included" xml:space="preserve">
-    <value>Included</value>
   </data>
   <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
     <value>Input opening canceled because the current session changed or a file write started.</value>
@@ -882,12 +837,6 @@
   <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
     <value>No validation snapshot is available. Run Validation first.</value>
   </data>
-  <data name="Off" xml:space="preserve">
-    <value>Off</value>
-  </data>
-  <data name="On" xml:space="preserve">
-    <value>On</value>
-  </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Open another document to switch tabs.</value>
   </data>
@@ -956,12 +905,6 @@
   </data>
   <data name="Opened" xml:space="preserve">
     <value>Opened {0}</value>
-  </data>
-  <data name="OptionsAllText" xml:space="preserve">
-    <value>Options · All text</value>
-  </data>
-  <data name="OptionsNotes" xml:space="preserve">
-    <value>Options · Notes</value>
   </data>
   <data name="OriginalEpubSourceHeader" xml:space="preserve">
     <value>ORIGINAL EPUB</value>
@@ -1522,9 +1465,6 @@
   <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
     <value>Self-closing tag · no separate closing tag</value>
   </data>
-  <data name="SemanticText" xml:space="preserve">
-    <value>Semantic text</value>
-  </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Interface language: Srpski (latinica)</value>
   </data>
@@ -1632,9 +1572,6 @@
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Source diagnostic is stale; select the current error.</value>
-  </data>
-  <data name="SourceDiff" xml:space="preserve">
-    <value>Source diff</value>
   </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
@@ -1861,9 +1798,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TargetLanguageIsUnchanged" xml:space="preserve">
     <value>Target language is unchanged.</value>
-  </data>
-  <data name="TextContent" xml:space="preserve">
-    <value>Text content</value>
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>The active pane is outside the visible synchronization group.</value>
@@ -2394,12 +2328,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ChangeTypesUnavailable" xml:space="preserve">
     <value>Open an Original and Revision to inspect change types.</value>
-  </data>
-  <data name="ChangeTypesStale" xml:space="preserve">
-    <value>The comparison changed. Reopen change types before navigating.</value>
-  </data>
-  <data name="AnalyzingChangeTypes" xml:space="preserve">
-    <value>Analyzing committed change types…</value>
   </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
@@ -3384,15 +3312,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
     <value>{0} unapplied revision drafts are discarded.</value>
-  </data>
-  <data name="DiffGranularityChanged" xml:space="preserve">
-    <value>Text differences now compare {0}; committed sources and drafts are retained.</value>
-  </data>
-  <data name="DiffGranularityWords" xml:space="preserve">
-    <value>words</value>
-  </data>
-  <data name="DiffGranularityCharacters" xml:space="preserve">
-    <value>characters</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Select one or more changes in the Changes list; Ctrl or Shift adds to the selection.</value>

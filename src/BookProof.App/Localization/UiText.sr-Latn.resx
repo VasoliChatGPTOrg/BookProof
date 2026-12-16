@@ -267,18 +267,6 @@
   <data name="Comparison" xml:space="preserve">
     <value>Poređenje</value>
   </data>
-  <data name="ComparisonContentCommittedSources" xml:space="preserve">
-    <value>Sadržaj poređenja: {0} · potvrđeni izvori</value>
-  </data>
-  <data name="ComparisonOptions" xml:space="preserve">
-    <value>Opcije poređenja</value>
-  </data>
-  <data name="ComparisonOptionsSummary" xml:space="preserve">
-    <value>Sadržaj poređenja: {0}. Zanemari beline: {1}. Zanemari meke crtice: {2}. Skriveni tekst: {3}. Potvrđeni izvori; nacrti na čekanju se ne porede. Trenutni HTML / ceo EPUB određuje samo prikaz dokumenta.</value>
-  </data>
-  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
-    <value>Opcije poređenja su ažurirane · potvrđeni izvori · nacrti su zadržani</value>
-  </data>
   <data name="CompatibilityCopy" xml:space="preserve">
     <value>Kompatibilna kopija</value>
   </data>
@@ -329,9 +317,6 @@
   </data>
   <data name="CurrentHTMLFile" xml:space="preserve">
     <value>Trenutna HTML datoteka</value>
-  </data>
-  <data name="CustomOptionsSuffix" xml:space="preserve">
-    <value> · Prilagođeno</value>
   </data>
   <data name="Cut" xml:space="preserve">
     <value>Iseci</value>
@@ -474,9 +459,6 @@
   <data name="EpubExportHelp" xml:space="preserve">
     <value>Primenite ispravne nacrte, validirajte i izvezite zasebnu pregledanu kopiju EPUB-a. Ovo ne čuva projekat.</value>
   </data>
-  <data name="Excluded" xml:space="preserve">
-    <value>Isključeno</value>
-  </data>
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Proširi traku</value>
   </data>
@@ -567,9 +549,6 @@
   <data name="Footnote" xml:space="preserve">
     <value>Fusnota</value>
   </data>
-  <data name="FootnotesAndEndnotes" xml:space="preserve">
-    <value>Fusnote/završne napomene</value>
-  </data>
   <data name="FormatSource" xml:space="preserve">
     <value>Formatiraj izvor</value>
   </data>
@@ -584,9 +563,6 @@
   </data>
   <data name="GoToSourceLineAndColumn" xml:space="preserve">
     <value>Idi na red i kolonu izvora</value>
-  </data>
-  <data name="GroupChangesByFile" xml:space="preserve">
-    <value>Grupiši izmene po datoteci</value>
   </data>
   <data name="HTMLSourceIsUnavailable" xml:space="preserve">
     <value>{0}: HTML izvor nije dostupan ({1})</value>
@@ -609,32 +585,11 @@
   <data name="HtmlSourceHeading" xml:space="preserve">
     <value>HTML IZVOR</value>
   </data>
-  <data name="IgnoreSoftHyphens" xml:space="preserve">
-    <value>Zanemari meke crtice</value>
-  </data>
-  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
-    <value>Pri poređenju teksta zanemaruje meke crtice U+00AD. Obične crtice ostaju značajne. Meke crtice u izvoru se čuvaju.</value>
-  </data>
-  <data name="IgnoreWhitespace" xml:space="preserve">
-    <value>Zanemari beline</value>
-  </data>
-  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
-    <value>Poredi semantičke tekstualne tokene bez tokena belina. Granice reči, velika i mala slova, interpunkcija i brojevi ostaju značajni. Tekst knjige i izvezene beline se ne menjaju.</value>
-  </data>
   <data name="Image" xml:space="preserve">
     <value>Slika</value>
   </data>
   <data name="Images" xml:space="preserve">
     <value>Slike</value>
-  </data>
-  <data name="IncludeHiddenText" xml:space="preserve">
-    <value>Uključi skriveni tekst</value>
-  </data>
-  <data name="IncludeHiddenTextHelp" xml:space="preserve">
-    <value>Uključuje tekst sakriven podržanim CSS i HTML pravilima vidljivosti. Skripte i kod stilova ostaju isključeni; resursi se nikada ne izvršavaju niti preuzimaju.</value>
-  </data>
-  <data name="Included" xml:space="preserve">
-    <value>Uključeno</value>
   </data>
   <data name="InputOpeningCanceledBecauseTheCurrentSessionChangedOr" xml:space="preserve">
     <value>Otvaranje ulaza je otkazano jer se trenutna sesija promenila ili je počeo upis datoteke.</value>
@@ -882,12 +837,6 @@
   <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
     <value>Snimak validacije nije dostupan. Prvo pokrenite Validaciju.</value>
   </data>
-  <data name="Off" xml:space="preserve">
-    <value>Isključeno</value>
-  </data>
-  <data name="On" xml:space="preserve">
-    <value>Uključeno</value>
-  </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Otvorite još jedan dokument da biste prelazili između kartica.</value>
   </data>
@@ -956,12 +905,6 @@
   </data>
   <data name="Opened" xml:space="preserve">
     <value>Otvoreno: {0}</value>
-  </data>
-  <data name="OptionsAllText" xml:space="preserve">
-    <value>Opcije · Sav tekst</value>
-  </data>
-  <data name="OptionsNotes" xml:space="preserve">
-    <value>Opcije · Napomene</value>
   </data>
   <data name="OriginalEpubSourceHeader" xml:space="preserve">
     <value>ORIGINALNI EPUB</value>
@@ -1522,9 +1465,6 @@
   <data name="SelfClosingTagNoSeparateClosingTag" xml:space="preserve">
     <value>Samozatvarajuća oznaka · nema zasebne zatvarajuće oznake</value>
   </data>
-  <data name="SemanticText" xml:space="preserve">
-    <value>Semantički tekst</value>
-  </data>
   <data name="SerbianInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Srpski (latinica)</value>
   </data>
@@ -1632,9 +1572,6 @@
   </data>
   <data name="SourceDiagnosticIsStaleSelectTheCurrentError" xml:space="preserve">
     <value>Dijagnostika izvora je zastarela; izaberite trenutnu grešku.</value>
-  </data>
-  <data name="SourceDiff" xml:space="preserve">
-    <value>Razlike izvora</value>
   </data>
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Izvorni dokument</value>
@@ -1861,9 +1798,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="TargetLanguageIsUnchanged" xml:space="preserve">
     <value>Jezik cilja je nepromenjen.</value>
-  </data>
-  <data name="TextContent" xml:space="preserve">
-    <value>Tekstualni sadržaj</value>
   </data>
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>Aktivno okno je van vidljive grupe sinhronizacije.</value>
@@ -2394,12 +2328,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ChangeTypesUnavailable" xml:space="preserve">
     <value>Otvorite Original i Reviziju da pregledate vrste promena.</value>
-  </data>
-  <data name="ChangeTypesStale" xml:space="preserve">
-    <value>Poređenje se promenilo. Ponovo otvorite vrste promena pre navigacije.</value>
-  </data>
-  <data name="AnalyzingChangeTypes" xml:space="preserve">
-    <value>Analiza vrsta potvrđenih promena…</value>
   </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
@@ -3384,15 +3312,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
     <value>Odbacuje se neprimenjenih nacrta revizije: {0}.</value>
-  </data>
-  <data name="DiffGranularityChanged" xml:space="preserve">
-    <value>Razlike u tekstu sada se porede po {0}; potvrđeni izvori i nacrti su zadržani.</value>
-  </data>
-  <data name="DiffGranularityWords" xml:space="preserve">
-    <value>rečima</value>
-  </data>
-  <data name="DiffGranularityCharacters" xml:space="preserve">
-    <value>znakovima</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>

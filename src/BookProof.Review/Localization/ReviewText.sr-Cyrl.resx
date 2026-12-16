@@ -378,4 +378,79 @@
   <data name="Correction" xml:space="preserve">
     <value>Исправка</value>
   </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Анализа врста потврђених промена…</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>Поређење се променило. Поново отворите врсте промена пре навигације.</value>
+  </data>
+  <data name="ComparisonContentCommittedSources" xml:space="preserve">
+    <value>Садржај поређења: {0} · потврђени извори</value>
+  </data>
+  <data name="ComparisonOptions" xml:space="preserve">
+    <value>Опције поређења</value>
+  </data>
+  <data name="ComparisonOptionsSummary" xml:space="preserve">
+    <value>Садржај поређења: {0}. Занемари белине: {1}. Занемари меке цртице: {2}. Скривени текст: {3}. Потврђени извори; нацрти на чекању се не пореде. Тренутни HTML / цео EPUB одређује само приказ документа.</value>
+  </data>
+  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
+    <value>Опције поређења су ажуриране · потврђени извори · нацрти су задржани</value>
+  </data>
+  <data name="CustomOptionsSuffix" xml:space="preserve">
+    <value> · Прилагођено</value>
+  </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Разлике у тексту сада се пореде по {0}; потврђени извори и нацрти су задржани.</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>знаковима</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>речима</value>
+  </data>
+  <data name="Excluded" xml:space="preserve">
+    <value>Искључено</value>
+  </data>
+  <data name="FootnotesAndEndnotes" xml:space="preserve">
+    <value>Фусноте/завршне напомене</value>
+  </data>
+  <data name="GroupChangesByFile" xml:space="preserve">
+    <value>Групиши измене по датотеци</value>
+  </data>
+  <data name="IgnoreSoftHyphens" xml:space="preserve">
+    <value>Занемари меке цртице</value>
+  </data>
+  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
+    <value>При поређењу текста занемарује меке цртице U+00AD. Обичне цртице остају значајне. Меке цртице у извору се чувају.</value>
+  </data>
+  <data name="IgnoreWhitespace" xml:space="preserve">
+    <value>Занемари белине</value>
+  </data>
+  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
+    <value>Пореди семантичке текстуалне токене без токена белина. Границе речи, велика и мала слова, интерпункција и бројеви остају значајни. Текст књиге и извезене белине се не мењају.</value>
+  </data>
+  <data name="IncludeHiddenText" xml:space="preserve">
+    <value>Укључи скривени текст</value>
+  </data>
+  <data name="IncludeHiddenTextHelp" xml:space="preserve">
+    <value>Укључује текст сакривен подржаним CSS и HTML правилима видљивости. Скрипте и код стилова остају искључени; ресурси се никада не извршавају нити преузимају.</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Укључено</value>
+  </data>
+  <data name="OptionsAllText" xml:space="preserve">
+    <value>Опције · Сав текст</value>
+  </data>
+  <data name="OptionsNotes" xml:space="preserve">
+    <value>Опције · Напомене</value>
+  </data>
+  <data name="SemanticText" xml:space="preserve">
+    <value>Семантички текст</value>
+  </data>
+  <data name="SourceDiff" xml:space="preserve">
+    <value>Разлике извора</value>
+  </data>
+  <data name="TextContent" xml:space="preserve">
+    <value>Текстуални садржај</value>
+  </data>
 </root>

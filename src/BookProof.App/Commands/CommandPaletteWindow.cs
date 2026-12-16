@@ -203,7 +203,7 @@ internal sealed class CommandPaletteWindow : StudioDialog, IDisposable
         CommandMatch command => ResultRow( command.Icon,
             command.Title,
             command.DisabledReason ?? command.Category,
-            command.Checked is { } enabled ? enabled ? UiText.On : UiText.Off : command.Shortcut,
+            command.Checked is { } enabled ? enabled ? ControlsText.On : ControlsText.Off : command.Shortcut,
             command.DisabledReason is not null ),
         PlaceMatch place => ResultRow( PlaceIcon( place.Category ), place.Title, place.Detail, SearchEverywhere.CategoryName( place.Category ), false ),
         _ => new TextBlock()

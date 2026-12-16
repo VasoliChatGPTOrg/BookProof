@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
 
         var session = Session;
         var preview = approval.Preview;
-        var content = ContentScopeLabel( preview.Options.Scope );
+        var content = ChangeTypeText.Scope( preview.Options.Scope );
         var filters = scope == ReviewBatchScope.WholeBook
             ? UiText.Format( UiText.ReviewBatchWholeBookFilters, content, queue.VisibleCount )
             : UiText.Format( UiText.ReviewBatchFilters, _navigation.Changes.Filter.SelectedItem, string.IsNullOrEmpty( queue.Query ) ? UiText.ReviewBatchNoSearch : queue.Query, content );

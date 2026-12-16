@@ -24,7 +24,7 @@ internal sealed partial class GuiSuite
                 && characters.Any( change => change.Fingerprint == stable.Fingerprint ) && characters.All( change => change.BeforeText != "error" ),
                 "Character granularity did not refine the changed word: " + string.Join( " | ", characters.Select( change => change.BeforeText + "→" + change.AfterText ) ) );
             Check( studio.Session.Project.Reviewed.SetEquals( [ stable.Fingerprint ] ) && BooksPreserved( studio, original, revision ) && !studio.Session.HasDrafts
-                && studio.GlobalStatus.Text == UiText.Format( UiText.DiffGranularityChanged, UiText.DiffGranularityCharacters ),
+                && studio.GlobalStatus.Text == UiText.Format( ReviewText.DiffGranularityChanged, ReviewText.DiffGranularityCharacters ),
                 "Changing granularity did not keep only stable decisions and both books: " + studio.GlobalStatus.Text );
 
             ReopenProject( studio, "characters.bookproof" );

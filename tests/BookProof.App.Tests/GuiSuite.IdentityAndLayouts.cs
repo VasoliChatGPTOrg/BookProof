@@ -346,8 +346,8 @@ internal sealed partial class GuiSuite
             var options = Find<MenuItem>( studio, "StudioComparisonOptions" );
             foreach ( var ( command, label, caption ) in new[]
             {
-                ( "compare-notes", UiText.FootnotesAndEndnotes, UiText.OptionsNotes ),
-                ( "compare-all", ReviewText.MainTextAndFootnotes, UiText.OptionsAllText ),
+                ( "compare-notes", ReviewText.FootnotesAndEndnotes, ReviewText.OptionsNotes ),
+                ( "compare-all", ReviewText.MainTextAndFootnotes, ReviewText.OptionsAllText ),
                 ( "compare-main", ReviewText.MainText, ControlsText.Options2 )
             } )
             {
@@ -359,17 +359,17 @@ internal sealed partial class GuiSuite
 
             foreach ( var ( command, label, help ) in new[]
             {
-                ( "ignore-whitespace", UiText.IgnoreWhitespace, UiText.IgnoreWhitespaceHelp ),
-                ( "ignore-soft-hyphens", UiText.IgnoreSoftHyphens, UiText.IgnoreSoftHyphensHelp ),
-                ( "include-hidden", UiText.IncludeHiddenText, UiText.IncludeHiddenTextHelp )
+                ( "ignore-whitespace", ReviewText.IgnoreWhitespace, ReviewText.IgnoreWhitespaceHelp ),
+                ( "ignore-soft-hyphens", ReviewText.IgnoreSoftHyphens, ReviewText.IgnoreSoftHyphensHelp ),
+                ( "include-hidden", ReviewText.IncludeHiddenText, ReviewText.IncludeHiddenTextHelp )
             } )
             {
                 Check( Option( command ).Header as string == label && AutomationProperties.GetHelpText( Option( command ) ) == help );
             }
 
             Execute( studio, "include-hidden" );
-            Check( options.Header as string == ControlsText.Options2 + UiText.CustomOptionsSuffix + " ▾" );
-            Check( AutomationProperties.GetHelpText( options ) == UiText.Format( UiText.ComparisonOptionsSummary, ReviewText.MainText, UiText.On, UiText.On, UiText.Included ) );
+            Check( options.Header as string == ControlsText.Options2 + ReviewText.CustomOptionsSuffix + " ▾" );
+            Check( AutomationProperties.GetHelpText( options ) == UiText.Format( ReviewText.ComparisonOptionsSummary, ReviewText.MainText, ControlsText.On, ControlsText.On, ReviewText.Included ) );
             Execute( studio, "include-hidden" );
 
             Check( Find<MenuItem>( studio, "StudioFindMatchCase" ).Header as string == NavigationText.MatchCase && Find<MenuItem>( studio, "StudioFindRegex" ).Header as string == NavigationText.RegularExpressionDotNet );

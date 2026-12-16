@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Review.Tests;
@@ -174,6 +175,14 @@ internal sealed partial class ReviewSuite : BookFixtureSuite
             settings.Register( router, () => Task.CompletedTask, ( id, options ) =>
             {
                 Check( session.Project.Options == options );
+                // #656. Report the applied option in the module, including the new scope or granularity.
+                var caption = ComparisonOptionsMenu.Applied( id, options );
+                Check( id switch
+                {
+                    ComparisonCommands.Granularity => caption.Contains( options.Granularity == DiffGranularity.Word ? ReviewText.DiffGranularityWords : ReviewText.DiffGranularityCharacters, StringComparison.Ordinal ),
+                    ComparisonCommands.Whitespace or ComparisonCommands.Hyphens or ComparisonCommands.Hidden => caption == ReviewText.ComparisonOptionsUpdatedCommittedSourcesDraftsRetained,
+                    _ => caption.Contains( ChangeTypeText.Scope( options.Scope ), StringComparison.Ordinal )
+                } );
                 applied.Add( id );
             } );
             var unnormalized = original with

@@ -377,4 +377,79 @@ Revision: {5}</value>
   <data name="Correction" xml:space="preserve">
     <value>Correction</value>
   </data>
+  <data name="AnalyzingChangeTypes" xml:space="preserve">
+    <value>Analyzing committed change types…</value>
+  </data>
+  <data name="ChangeTypesStale" xml:space="preserve">
+    <value>The comparison changed. Reopen change types before navigating.</value>
+  </data>
+  <data name="ComparisonContentCommittedSources" xml:space="preserve">
+    <value>Comparison content: {0} · committed sources</value>
+  </data>
+  <data name="ComparisonOptions" xml:space="preserve">
+    <value>Comparison options</value>
+  </data>
+  <data name="ComparisonOptionsSummary" xml:space="preserve">
+    <value>Comparison content: {0}. Ignore whitespace: {1}. Ignore soft hyphens: {2}. Hidden text: {3}. Committed sources; pending drafts are not compared. Current HTML / Entire EPUB only controls the document view.</value>
+  </data>
+  <data name="ComparisonOptionsUpdatedCommittedSourcesDraftsRetained" xml:space="preserve">
+    <value>Comparison options updated · committed sources · drafts retained</value>
+  </data>
+  <data name="CustomOptionsSuffix" xml:space="preserve">
+    <value> · Custom</value>
+  </data>
+  <data name="DiffGranularityChanged" xml:space="preserve">
+    <value>Text differences now compare {0}; committed sources and drafts are retained.</value>
+  </data>
+  <data name="DiffGranularityCharacters" xml:space="preserve">
+    <value>characters</value>
+  </data>
+  <data name="DiffGranularityWords" xml:space="preserve">
+    <value>words</value>
+  </data>
+  <data name="Excluded" xml:space="preserve">
+    <value>Excluded</value>
+  </data>
+  <data name="FootnotesAndEndnotes" xml:space="preserve">
+    <value>Footnotes/endnotes</value>
+  </data>
+  <data name="GroupChangesByFile" xml:space="preserve">
+    <value>Group changes by file</value>
+  </data>
+  <data name="IgnoreSoftHyphens" xml:space="preserve">
+    <value>Ignore soft hyphens</value>
+  </data>
+  <data name="IgnoreSoftHyphensHelp" xml:space="preserve">
+    <value>Ignore U+00AD discretionary hyphens when comparing text. Ordinary hyphens remain significant. Source soft hyphens are preserved.</value>
+  </data>
+  <data name="IgnoreWhitespace" xml:space="preserve">
+    <value>Ignore whitespace</value>
+  </data>
+  <data name="IgnoreWhitespaceHelp" xml:space="preserve">
+    <value>Compare semantic text tokens without whitespace tokens. Word boundaries, case, punctuation and numbers remain significant. Book text and exported whitespace do not change.</value>
+  </data>
+  <data name="IncludeHiddenText" xml:space="preserve">
+    <value>Include hidden text</value>
+  </data>
+  <data name="IncludeHiddenTextHelp" xml:space="preserve">
+    <value>Include text hidden by supported CSS and HTML visibility rules. Scripts and style code remain excluded; resources are never executed or fetched.</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Included</value>
+  </data>
+  <data name="OptionsAllText" xml:space="preserve">
+    <value>Options · All text</value>
+  </data>
+  <data name="OptionsNotes" xml:space="preserve">
+    <value>Options · Notes</value>
+  </data>
+  <data name="SemanticText" xml:space="preserve">
+    <value>Semantic text</value>
+  </data>
+  <data name="SourceDiff" xml:space="preserve">
+    <value>Source diff</value>
+  </data>
+  <data name="TextContent" xml:space="preserve">
+    <value>Text content</value>
+  </data>
 </root>

@@ -207,4 +207,10 @@
   <data name="NumberedName" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
+  <data name="Off" xml:space="preserve">
+    <value>Isključeno</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>Uključeno</value>
+  </data>
 </root>

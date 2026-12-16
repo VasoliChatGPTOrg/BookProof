@@ -14,7 +14,7 @@ public sealed partial class StudioWindow : IDisposable
             return;
         _disposed = true;
         StopObservingFileSession();
-        _changeTypesWork.Dispose();
+        _changeTypes?.Dispose();
         _changeWork.Dispose();
         _printing?.Dispose();
         _inputReplacement.Dispose();

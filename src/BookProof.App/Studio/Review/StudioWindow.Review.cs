@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
             LiveComparison?.Changes.Count ?? 0,
             _liveChange.Category,
             ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
-            ContentScopeLabel( Session.Project.Options.Scope ) );
+            ChangeTypeText.Scope( Session.Project.Options.Scope ) );
         if ( _liveChange is not null )
         {
             Announcer.Announce( AnnouncementTopic.Selection, _correction.Caption.Text );
