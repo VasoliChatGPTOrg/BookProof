@@ -16,7 +16,8 @@ internal sealed partial class FindingsSuite
     private async Task ReportChecks()
     {
         // #646 and #681. Move the report-html binding check from ShellSuite and cover every export format.
-        await Test( "Report formats share the same refusal and dispatch only their exact IDs", async () =>
+        await Test( "Report formats share the same refusal and dispatch only their exact IDs",
+            async () =>
         {
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
             List<string> calls = [];

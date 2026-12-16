@@ -35,7 +35,8 @@ internal sealed partial class NavigationSuite
     private async Task FindSessions( IServiceScopeFactory factory )
     {
         // #684. A replacement book can have the same path and bytes. A stale raw result cannot switch its editor to Code.
-        await Test( "Raw search results belong to the book that supplied the source", async () =>
+        await Test( "Raw search results belong to the book that supplied the source",
+            async () =>
         {
             var session = await OpenRevisionAsync();
             var snapshot = Snapshot( session, "judgement" );
