@@ -1173,6 +1173,12 @@ jobs:
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
         run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
+      - name: Verify restored platform packages
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/product-composition
+        with:
+          version: ${{ needs.prepare.outputs.version }}
+          platform: Browser
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
@@ -1382,6 +1388,12 @@ jobs:
       # A debug-signed APK for sideloading and emulator tests; it is not a store build.
       - name: Build the APK
         run: dotnet publish src/BookProof.Android -c Release -o artifacts/android -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Verify restored platform packages
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/product-composition
+        with:
+          version: ${{ needs.prepare.outputs.version }}
+          platform: Android
       - uses: actions/upload-artifact@v7
         with:
           name: BookProof-android-apk
@@ -1432,6 +1444,13 @@ jobs:
         run: >-
           dotnet build src/BookProof.iOS -c Release -r iossimulator-arm64
           -p:BuildVersion=${{ needs.prepare.outputs.version }}
+      - name: Verify restored platform packages
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/product-composition
+        with:
+          version: ${{ needs.prepare.outputs.version }}
+          platform: iOS
+          runtime: iossimulator-arm64
       - uses: actions/upload-artifact@v7
         with:
           name: BookProof-ios-simulator-app
@@ -1513,6 +1532,13 @@ jobs:
         run: .\tests\runners\Test-ImageManifest.ps1
       - name: Publish self-contained app
         run: dotnet publish src/BookProof.App -c Release -r ${{ matrix.rid }} --self-contained true -p:BuildVersion=${{ needs.prepare.outputs.version }} -o artifacts/publish/${{ matrix.rid }}
+      - name: Verify restored platform packages
+        if: needs.prepare.outputs.has_modules == 'true'
+        uses: ./.github/actions/product-composition
+        with:
+          version: ${{ needs.prepare.outputs.version }}
+          platform: App
+          runtime: ${{ matrix.rid }}
       - name: Package versioned download
         run: python scripts/package.py --runtime ${{ matrix.rid }} --publish-dir artifacts/publish/${{ matrix.rid }} --output-dir artifacts/downloads --version ${{ needs.prepare.outputs.version }}
       - name: Verify the standalone Windows executable
