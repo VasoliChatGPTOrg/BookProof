@@ -48,7 +48,7 @@ public sealed partial class StudioWindow
         {
             ApplySourceTheme( view, syntax );
             ApplyCodeGuides( view );
-            AttachDraftHistory( view, buffer, EditorView.Code );
+            DraftHistory.Attach( view, buffer, EditorView.Code );
         }
     }
 

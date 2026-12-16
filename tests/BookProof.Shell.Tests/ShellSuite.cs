@@ -651,6 +651,9 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( await router.ExecuteAsync( "apply-selected-drafts" ) == "sr NoPendingDrafts" );
             var draft = session.Open( BookSide.Revision, "first.xhtml" );
             session.UpdateDraft( draft, draft.Draft + "\n" );
+            // #651 and #654. Both editor menus must stop addressing a draft when the workspace is replaced.
+            Check( HistoryControls.MenuStep( session, draft, false ).Scope == HistoryScope.Draft );
+            Check( !HistoryControls.MenuStep( new EditingSession(), draft, false ).CanStep );
             Check( await router.ExecuteAsync( "apply-selected-drafts" ) is null );
             Check( await router.ExecuteAsync( "apply-drafts" ) is null );
             Check( await router.ExecuteAsync( "undo" ) is null );

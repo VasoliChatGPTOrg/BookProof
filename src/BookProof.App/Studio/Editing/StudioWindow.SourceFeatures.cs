@@ -88,7 +88,7 @@ public sealed partial class StudioWindow
             window.AttachSourceFeatures( editor, buffer, syntax );
         }
 
-        public void AttachHistory( TextEditor editor, SourceBuffer buffer ) => window.AttachDraftHistory( editor, buffer, EditorView.Code );
+        public void AttachHistory( TextEditor editor, SourceBuffer buffer ) => window.DraftHistory.Attach( editor, buffer, EditorView.Code );
 
         public void AttachInput( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
         {

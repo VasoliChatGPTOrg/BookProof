@@ -135,9 +135,6 @@
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Collapse ribbon</value>
   </data>
-  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
-    <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Compare</value>
   </data>
@@ -681,15 +678,6 @@
   <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Redo active draft or committed transaction</value>
   </data>
-  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
-    <value>redo the latest committed book transaction.</value>
-  </data>
-  <data name="RedoDocumentDraftEdit" xml:space="preserve">
-    <value>Redo document draft edit</value>
-  </data>
-  <data name="RedoDraftHistoryHelp" xml:space="preserve">
-    <value>redo the active resource draft edit · one history shared by Code and Design.</value>
-  </data>
   <data name="RefreshBookOutline" xml:space="preserve">
     <value>Refresh Book outline</value>
   </data>
@@ -1078,9 +1066,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
   </data>
-  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
-    <value>The original is read only; it has no editable draft history.</value>
-  </data>
   <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
     <value>The ruler is available in Design or Split.</value>
   </data>
@@ -1166,15 +1151,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Undo active draft or committed transaction</value>
-  </data>
-  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
-    <value>undo the latest committed book transaction.</value>
-  </data>
-  <data name="UndoDocumentDraftEdit" xml:space="preserve">
-    <value>Undo document draft edit</value>
-  </data>
-  <data name="UndoDraftHistoryHelp" xml:space="preserve">
-    <value>undo the active resource draft edit · one history shared by Code and Design.</value>
   </data>
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>There is no replacement to undo in this view.</value>
@@ -1364,12 +1340,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
-  </data>
-  <data name="UndoRevisionTransaction" xml:space="preserve">
-    <value>Undo committed Revision transaction</value>
-  </data>
-  <data name="RedoRevisionTransaction" xml:space="preserve">
-    <value>Redo committed Revision transaction</value>
   </data>
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>History changed while its overview was open. Reopen it before choosing a step.</value>

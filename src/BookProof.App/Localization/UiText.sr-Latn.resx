@@ -135,9 +135,6 @@
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Skupi traku</value>
   </data>
-  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
-    <value> Zadržana potvrđena istorija: {0} snimaka, {1} MiB; {2} starijih snimaka je odbačeno. Zadržava se najmanje jedan snimak, uključujući i prevelik snimak.</value>
-  </data>
   <data name="Compare" xml:space="preserve">
     <value>Poređenje</value>
   </data>
@@ -681,15 +678,6 @@
   <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Ponovi aktivni nacrt ili potvrđenu transakciju</value>
   </data>
-  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
-    <value>ponavlja poslednju potvrđenu transakciju knjige.</value>
-  </data>
-  <data name="RedoDocumentDraftEdit" xml:space="preserve">
-    <value>Ponovi izmenu nacrta dokumenta</value>
-  </data>
-  <data name="RedoDraftHistoryHelp" xml:space="preserve">
-    <value>ponavlja izmenu nacrta aktivnog resursa · jedna istorija zajednička za Kod i Dizajn.</value>
-  </data>
   <data name="RefreshBookOutline" xml:space="preserve">
     <value>Osveži strukturu knjige</value>
   </data>
@@ -1078,9 +1066,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
   </data>
-  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
-    <value>Original je samo za čitanje; nema istoriju nacrta koja se može uređivati.</value>
-  </data>
   <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
     <value>Lenjir je dostupan u Dizajnu ili Podeljenom prikazu.</value>
   </data>
@@ -1166,15 +1151,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
     <value>Opozovi aktivni nacrt ili potvrđenu transakciju</value>
-  </data>
-  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
-    <value>opoziva poslednju potvrđenu transakciju knjige.</value>
-  </data>
-  <data name="UndoDocumentDraftEdit" xml:space="preserve">
-    <value>Opozovi izmenu nacrta dokumenta</value>
-  </data>
-  <data name="UndoDraftHistoryHelp" xml:space="preserve">
-    <value>opoziva izmenu nacrta aktivnog resursa · jedna istorija zajednička za Kod i Dizajn.</value>
   </data>
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>U ovom prikazu nema zamene koju možete da poništite.</value>
@@ -1364,12 +1340,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>Oznake samo za prikaz: · razmak, → tabulator, ° nerastavljivi razmak, ¬ meki prelom reči, ↵ prelom reda, ¶ kraj pasusa. Kopiranje i izvoz zadržavaju izvorni tekst.</value>
-  </data>
-  <data name="UndoRevisionTransaction" xml:space="preserve">
-    <value>Poništi potvrđenu transakciju revizije</value>
-  </data>
-  <data name="RedoRevisionTransaction" xml:space="preserve">
-    <value>Ponovi potvrđenu transakciju revizije</value>
   </data>
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>

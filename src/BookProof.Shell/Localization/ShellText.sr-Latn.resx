@@ -546,4 +546,34 @@
   <data name="ToolPanelAction" xml:space="preserve">
     <value>{0} panel {1}</value>
   </data>
+  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
+    <value> Zadržana potvrđena istorija: {0} snimaka, {1} MiB; {2} starijih snimaka je odbačeno. Zadržava se najmanje jedan snimak, uključujući i prevelik snimak.</value>
+  </data>
+  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
+    <value>ponavlja poslednju potvrđenu transakciju knjige.</value>
+  </data>
+  <data name="RedoDocumentDraftEdit" xml:space="preserve">
+    <value>Ponovi izmenu nacrta dokumenta</value>
+  </data>
+  <data name="RedoDraftHistoryHelp" xml:space="preserve">
+    <value>ponavlja izmenu nacrta aktivnog resursa · jedna istorija zajednička za Kod i Dizajn.</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Ponovi potvrđenu transakciju revizije</value>
+  </data>
+  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
+    <value>Original je samo za čitanje; nema istoriju nacrta koja se može uređivati.</value>
+  </data>
+  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
+    <value>opoziva poslednju potvrđenu transakciju knjige.</value>
+  </data>
+  <data name="UndoDocumentDraftEdit" xml:space="preserve">
+    <value>Opozovi izmenu nacrta dokumenta</value>
+  </data>
+  <data name="UndoDraftHistoryHelp" xml:space="preserve">
+    <value>opoziva izmenu nacrta aktivnog resursa · jedna istorija zajednička za Kod i Dizajn.</value>
+  </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Poništi potvrđenu transakciju revizije</value>
+  </data>
 </root>

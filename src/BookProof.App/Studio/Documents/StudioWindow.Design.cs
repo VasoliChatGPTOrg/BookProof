@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
         public void NavigateToBookLocation( DocumentLocation location, SourceBuffer buffer ) => window.NavigateToBookLocation( location, buffer );
         public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
         public void SelectParagraph( SourceBuffer buffer, int index ) => window.SelectParagraph( buffer, index );
-        public void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer ) => window.AttachDraftHistory( control, buffer, renderer );
+        public void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer ) => window.DraftHistory.Attach( control, buffer, renderer );
         public void AttachAutocorrect( DesignParagraphTextBox editor, SourceBuffer buffer, IElement element ) => window.AttachDesignAutocorrect( editor, buffer, () => EffectiveLanguage( element ) );
         public void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) => window.AttachDesignDraftMenu( edit, buffer );
         public void AttachDesignParagraphKeys( DesignParagraphTextBox editor, RenderedDesignDocument document, IElement element ) => window.AttachDesignParagraphKeys( editor, document, element );

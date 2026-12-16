@@ -63,7 +63,8 @@ internal sealed partial class GuiSuite
             var menu = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].ContextMenu!;
             studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].RaiseEvent( new ContextRequestedEventArgs() );
             Dispatcher.UIThread.RunJobs();
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoRevisionTransaction ) );
+            // #651. The same menu caption is now supplied by the shared Shell history controls.
+            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, ShellText.UndoRevisionTransaction ) );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -150,7 +151,8 @@ internal sealed partial class GuiSuite
             var menu = code.ContextMenu!;
             code.RaiseEvent( new ContextRequestedEventArgs() );
             Dispatcher.UIThread.RunJobs();
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.UndoDocumentDraftEdit ) );
+            // #651. The same menu caption is now supplied by the shared Shell history controls.
+            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, ShellText.UndoDocumentDraftEdit ) );
             Check( !undo.IsEnabled && studio.Session.CanUndo );
             var version = studio.Session.ChangeVersion;
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );

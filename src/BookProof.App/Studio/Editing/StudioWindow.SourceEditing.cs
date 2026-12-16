@@ -39,7 +39,7 @@ public sealed partial class StudioWindow
     private void AttachSourceContextMenu( NativeEditor editor, SourceBuffer buffer, SourceGrammar grammar ) =>
         editor.ContextMenu = SourceContextMenu.Create( editor,
             grammar,
-            menu => AddDocumentHistoryMenu( menu, buffer, EditorView.Code ),
+            menu => DraftHistory.AddMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
             StartCommand );

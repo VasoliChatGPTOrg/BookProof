@@ -1,4 +1,3 @@
-using Avalonia.Interactivity;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -7,60 +6,12 @@ public sealed partial class StudioWindow
 {
     private SourceBuffer? ActiveDraftBuffer => DraftCommands.ActiveDraft( Session, PdfFocused );
 
-    private void AttachDraftHistory( Control control, SourceBuffer buffer, EditorView renderer )
-    {
-        control.AddHandler( KeyDownEvent,
-            ( _, e ) => Events.Start( async () =>
-        {
-            if ( !ShortcutConvention.Current.IsHistoryKey( e.KeyModifiers, e.Key, out var redo ) )
-                return;
-            e.Handled = true;
-            if ( buffer.ReadOnly )
-            {
-                GlobalStatus.Text = UiText.TheOriginalIsReadOnlyItHasNoEditable;
-                return;
-            }
-            ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-            await ExecuteAsync( redo ? "redo" : "undo" );
-        } ),
-            RoutingStrategies.Tunnel,
-            true );
-    }
-
-    private void AddDocumentHistoryMenu( ContextMenu menu, SourceBuffer buffer, EditorView renderer )
-    {
-        foreach ( var id in new[] { "undo", "redo" } )
-        {
-            var item = new MenuItem
-            {
-                Header = id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit
-            };
-            menu.Opening += ( _, _ ) =>
-            {
-                item.IsEnabled = Available();
-                var committed = item.IsEnabled && Session.DescribeHistory( buffer, id == "redo" ).Scope == HistoryScope.Revision;
-                item.Header = committed
-                    ? id == "undo" ? UiText.UndoRevisionTransaction : UiText.RedoRevisionTransaction
-                    : id == "undo" ? UiText.UndoDocumentDraftEdit : UiText.RedoDocumentDraftEdit;
-            };
-            item.Click += ( _, _ ) => Events.Start( async () =>
-            {
-                if ( !Available() )
-                    return;
-                ActivateRenderedSubview( buffer.Side, buffer.Path, renderer );
-                await ExecuteAsync( id );
-            } );
-            menu.Items.Add( item );
-            continue;
-            bool Available() => !buffer.ReadOnly && Session.Buffers.Contains( buffer ) && Session.DescribeHistory( buffer, id == "redo" ).CanStep;
-        }
-        menu.Items.Add( new Separator() );
-    }
+    private HistoryControls DraftHistory => field ??= new( () => Session, Events, ActivateRenderedSubview, ExecuteAsync, message => GlobalStatus.Text = message );
 
     private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer )
     {
         var menu = new ContextMenu();
-        AddDocumentHistoryMenu( menu, buffer, EditorView.Design );
+        DraftHistory.AddMenu( menu, buffer, EditorView.Design );
         var cut = new MenuItem
         {
             Header = UiText.Cut
@@ -141,31 +92,7 @@ public sealed partial class StudioWindow
 
     private void UpdateHistoryCommands()
     {
-        const int bytesPerMebibyte = 1 << 20;
-        foreach ( var control in Commands.GetValueOrDefault( "history" ) ?? [] )
-        {
-            control.IsEnabled = CommandUnavailable( "history" ) is null;
-        }
+        DraftHistory.Update( ActiveDraftBuffer, Commands, CommandUnavailable );
         UpdateHistoryPanel();
-        var buffer = ActiveDraftBuffer;
-        foreach ( var ( id, draft, draftHelp, committedHelp ) in new[]
-        {
-            ( "undo", Session.DescribeHistory( buffer, false ).Scope == HistoryScope.Draft, UiText.UndoDraftHistoryHelp, UiText.UndoCommittedHistoryHelp ),
-            ( "redo", Session.DescribeHistory( buffer, true ).Scope == HistoryScope.Draft, UiText.RedoDraftHistoryHelp, UiText.RedoCommittedHistoryHelp )
-        } )
-        {
-            var reason = CommandUnavailable( id );
-            var help = reason ?? ( draft ? draftHelp : committedHelp );
-            if ( !draft )
-            {
-                help += UiText.Format( UiText.CommittedHistoryRetentionHelp, Session.HistoryCount, Session.HistoryBytes / bytesPerMebibyte, Session.TrimmedHistoryCount );
-            }
-
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = reason is null;
-                Explain( control, help );
-            }
-        }
     }
 }

@@ -546,4 +546,34 @@
   <data name="ToolPanelAction" xml:space="preserve">
     <value>{0} {1} panel</value>
   </data>
+  <data name="CommittedHistoryRetentionHelp" xml:space="preserve">
+    <value> Retained committed history: {0} snapshots, {1} MiB; {2} older snapshots trimmed. At least one snapshot is retained, including an oversize snapshot.</value>
+  </data>
+  <data name="RedoCommittedHistoryHelp" xml:space="preserve">
+    <value>redo the latest committed book transaction.</value>
+  </data>
+  <data name="RedoDocumentDraftEdit" xml:space="preserve">
+    <value>Redo document draft edit</value>
+  </data>
+  <data name="RedoDraftHistoryHelp" xml:space="preserve">
+    <value>redo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="RedoRevisionTransaction" xml:space="preserve">
+    <value>Redo committed Revision transaction</value>
+  </data>
+  <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
+    <value>The original is read only; it has no editable draft history.</value>
+  </data>
+  <data name="UndoCommittedHistoryHelp" xml:space="preserve">
+    <value>undo the latest committed book transaction.</value>
+  </data>
+  <data name="UndoDocumentDraftEdit" xml:space="preserve">
+    <value>Undo document draft edit</value>
+  </data>
+  <data name="UndoDraftHistoryHelp" xml:space="preserve">
+    <value>undo the active resource draft edit · one history shared by Code and Design.</value>
+  </data>
+  <data name="UndoRevisionTransaction" xml:space="preserve">
+    <value>Undo committed Revision transaction</value>
+  </data>
 </root>
