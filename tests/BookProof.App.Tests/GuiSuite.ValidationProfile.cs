@@ -65,10 +65,10 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.SourceTag = _ => Task.FromResult<string?>( HtmlTags.Superscript );
             Execute( studio, "source-wrap" );
             // #654. Both source edits and list commands use the profile refusal from SourceEditing.
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<sup>" ), "Wrapping in an unpermitted element was not refused: " + studio.GlobalStatus.Text );
+            CheckRefusal( "<sup>" );
             editor.CaretOffset = editor.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             Execute( studio, "list" );
-            Check( buffer.Draft == draft && studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, "<ul>" ), "A bulleted list was not refused: " + studio.GlobalStatus.Text );
+            CheckRefusal( "<ul>" );
 
             var typed = draft.Replace( "</body>", "<ul><li>Typed list</li></ul></body>", StringComparison.Ordinal );
             studio.Session.UpdateDraft( buffer, typed );
@@ -76,6 +76,13 @@ internal sealed partial class GuiSuite
             Execute( studio, "apply-drafts" );
             Check( buffer.Draft == typed && Preserved( studio.Session.Project.After!, committed ) && studio.GlobalStatus.Text?.Contains( "<ul>", StringComparison.Ordinal ) == true,
                 "Apply did not refuse a typed element by name: " + studio.GlobalStatus.Text );
+            return;
+
+            void CheckRefusal( string element )
+            {
+                Check( buffer.Draft == draft, $"Refusing {element} changed the draft" );
+                Check( studio.GlobalStatus.Text == UiText.Format( SourceEditingText.TheActiveProfileDoesNotPermitElements, element ), $"Unexpected refusal for {element} in {studio.GlobalStatus.Text}" );
+            }
         } );
 
         Test( "The validation profile dialog lists every allowed set, refuses names with whitespace and yields an equal profile when unchanged",

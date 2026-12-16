@@ -13,6 +13,15 @@ internal sealed partial class GuiSuite
         string? Target( int row ) => ( ( StackPanel ) children[ row ] ).Children.OfType<TextBlock>().Last().Text;
     }
 
+    // #651. Open the real editor menu before looking up the localized undo action on either book side.
+    private static ( ContextMenu Menu, MenuItem Undo ) OpenSourceUndo( Control editor, string caption )
+    {
+        var menu = editor.ContextMenu!;
+        editor.RaiseEvent( new ContextRequestedEventArgs() );
+        Dispatcher.UIThread.RunJobs();
+        return ( menu, menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, caption ) ) );
+    }
+
     private void TransactionalHistory()
     {
         Test( "The history overview steps the same active draft and committed transaction history as the toolbar",
@@ -60,11 +69,7 @@ internal sealed partial class GuiSuite
             var source = buffer.Draft;
             studio.Session.UpdateDraft( buffer, source + "<!-- committed from source -->" );
             Execute( studio, "apply-drafts" );
-            var menu = studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].ContextMenu!;
-            studio.Views[ BookSide.Revision ].Editors[ buffer.Path ].RaiseEvent( new ContextRequestedEventArgs() );
-            Dispatcher.UIThread.RunJobs();
-            // #651. The same menu caption is now supplied by the shared Shell history controls.
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, ShellText.UndoRevisionTransaction ) );
+            var ( menu, undo ) = OpenSourceUndo( studio.Views[ BookSide.Revision ].Editors[ buffer.Path ], ShellText.UndoRevisionTransaction );
             Check( undo.IsEnabled && studio.Commands[ "undo" ].All( command => command.IsEnabled ) );
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
@@ -148,11 +153,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Original, original ) );
             Execute( studio, "view-code" );
             var code = studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ];
-            var menu = code.ContextMenu!;
-            code.RaiseEvent( new ContextRequestedEventArgs() );
-            Dispatcher.UIThread.RunJobs();
-            // #651. The same menu caption is now supplied by the shared Shell history controls.
-            var undo = menu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, ShellText.UndoDocumentDraftEdit ) );
+            var ( menu, undo ) = OpenSourceUndo( code, ShellText.UndoDocumentDraftEdit );
             Check( !undo.IsEnabled && studio.Session.CanUndo );
             var version = studio.Session.ChangeVersion;
             undo.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
