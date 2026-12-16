@@ -77,6 +77,8 @@ class ModuleBuildTests(unittest.TestCase):
         consumers.add('BookProof.Module.Navigation')
         # #651: the shared status contribution contract is portable, independent of the ribbon renderer.
         consumers.add('BookProof.Module.Shell')
+        # #655. Reading owns the fields selected by the portable ribbon descriptors.
+        consumers.add('BookProof.Module.Reading')
         self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
@@ -417,7 +419,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
         # #649: Reading owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True)
+        self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True,
+                                   uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts'))
 
     def test_typography_is_a_headless_domain_shared_by_text_consumers(self):
         # #677 and #667. Editing a text transformation rebuilds its actual consumers without rebuilding Core or UI.
@@ -459,7 +462,7 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         modules = {m['id']: m for m in plan(registry, files)['modules']}
         for name, source, dependents in [
-            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'RichContent'}),
+            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'Reading', 'RichContent'}),
             ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
         ]:
             with self.subTest(name=name):
@@ -497,9 +500,9 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.
         # #649: DocumentSurfaces owns the document views and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        # Formatting builds on the surface's font and style presentation, so it is the one package that follows.
+        # #655. Formatting and Reading both consume presentation types owned by the surface.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.BlockEditing',), dependents=('BookProof.Module.Formatting',))
+                                   uses=('BookProof.Module.BlockEditing',), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
 
     def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
         # #683, #600 and #667. The dashboard and the workspace layout change independently.

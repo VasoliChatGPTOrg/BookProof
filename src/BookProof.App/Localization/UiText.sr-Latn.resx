@@ -3607,18 +3607,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonUnderlineText" xml:space="preserve">
     <value>Podvuci</value>
   </data>
-  <data name="AnnotationMarginNone" xml:space="preserve">
-    <value>Bez margine za beleške</value>
-  </data>
-  <data name="AnnotationMarginLeft" xml:space="preserve">
-    <value>Beleške na levoj margini</value>
-  </data>
-  <data name="AnnotationMarginRight" xml:space="preserve">
-    <value>Beleške na desnoj margini</value>
-  </data>
-  <data name="AnnotationMarginBoth" xml:space="preserve">
-    <value>Beleške na obe margine</value>
-  </data>
   <data name="AnnotationMarginWider" xml:space="preserve">
     <value>Šira margina za beleške</value>
   </data>
@@ -3775,12 +3763,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="InkEraserCommandTitle" xml:space="preserve">
     <value>Briši poteze mastila</value>
   </data>
-  <data name="AnnotationMarginSide" xml:space="preserve">
-    <value>Margine za beleške</value>
-  </data>
-  <data name="AnnotationMarginWidth" xml:space="preserve">
-    <value>Širina margine za beleške</value>
-  </data>
   <data name="ReadAtFirstChapter" xml:space="preserve">
     <value>Ovo je prvo poglavlje knjige.</value>
   </data>
@@ -3831,18 +3813,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonTextMarks" xml:space="preserve">
     <value>Oznake teksta</value>
-  </data>
-  <data name="ReadingColumns" xml:space="preserve">
-    <value>Kolone</value>
-  </data>
-  <data name="ReadingColumnsAutomatic" xml:space="preserve">
-    <value>Automatske kolone</value>
-  </data>
-  <data name="ReadingColumnsCount" xml:space="preserve">
-    <value>Kolona: {0}</value>
-  </data>
-  <data name="ReadingOneColumn" xml:space="preserve">
-    <value>Jedna kolona</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>

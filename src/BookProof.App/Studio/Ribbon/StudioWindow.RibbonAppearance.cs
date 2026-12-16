@@ -91,39 +91,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Button ReadingGallery()
-    {
-        var panel = new StackPanel();
-        var flyout = new Flyout
-        {
-            Content = panel
-        };
-        foreach ( var ( id, scheme ) in ReadingSchemes )
-        {
-            var button = Cmd( id, ReadingCaption( scheme ) );
-            button.Click += ( _, _ ) => flyout.Hide();
-            panel.Children.Add( button );
-        }
-        var settings = Cmd( "reading-settings", DocumentSurfacesText.ReadingSettings, "settings" );
-        settings.Click += ( _, _ ) => flyout.Hide();
-        panel.Children.Add( settings );
-        return ChoiceTrigger( DocumentSurfacesText.RibbonReadingStyle, flyout, () => ReadingCaption( _runtime.Reading.Current.Scheme ) );
-    }
-
-    private static readonly ( string Id, ReadingScheme Scheme )[] ReadingSchemes =
-    [
-        ( "reading-book", ReadingScheme.Book ), ( "reading-light", ReadingScheme.Light ),
-        ( "reading-sepia", ReadingScheme.Sepia ), ( "reading-dark", ReadingScheme.Dark )
-    ];
-
-    private static string ReadingCaption( ReadingScheme scheme ) => scheme switch
-    {
-        ReadingScheme.Light => DocumentSurfacesText.Light,
-        ReadingScheme.Dark => DocumentSurfacesText.Dark,
-        ReadingScheme.Sepia => DocumentSurfacesText.ReadingSepia,
-        _ => DocumentSurfacesText.FollowBookCss
-    };
-
     private readonly List<Action> _choiceValueUpdates = [];
 
     /// <summary>Shows the value in use in every labelled choice of the ribbon.</summary>
@@ -163,7 +130,7 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonAppearance()
     {
-        foreach ( var ( id, scheme ) in ReadingSchemes )
+        foreach ( var ( id, scheme ) in ReadingFields.Schemes )
         {
             _commandRouter.Register( id, () => ChooseReadingAsync( _runtime.Reading.Current with
             {

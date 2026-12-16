@@ -156,4 +156,34 @@
   <data name="CleanReadingShown" xml:space="preserve">
     <value>Clean screen: move the pointer to the top edge for the ribbon; Escape restores the workspace.</value>
   </data>
+  <data name="AnnotationMarginBoth" xml:space="preserve">
+    <value>Notes in both margins</value>
+  </data>
+  <data name="AnnotationMarginLeft" xml:space="preserve">
+    <value>Notes in the left margin</value>
+  </data>
+  <data name="AnnotationMarginNone" xml:space="preserve">
+    <value>No note margin</value>
+  </data>
+  <data name="AnnotationMarginRight" xml:space="preserve">
+    <value>Notes in the right margin</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Note margins</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Note margin width</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Automatic columns</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>{0} columns</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>One column</value>
+  </data>
 </root>

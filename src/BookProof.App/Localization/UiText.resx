@@ -3607,18 +3607,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonUnderlineText" xml:space="preserve">
     <value>Underline</value>
   </data>
-  <data name="AnnotationMarginNone" xml:space="preserve">
-    <value>No note margin</value>
-  </data>
-  <data name="AnnotationMarginLeft" xml:space="preserve">
-    <value>Notes in the left margin</value>
-  </data>
-  <data name="AnnotationMarginRight" xml:space="preserve">
-    <value>Notes in the right margin</value>
-  </data>
-  <data name="AnnotationMarginBoth" xml:space="preserve">
-    <value>Notes in both margins</value>
-  </data>
   <data name="AnnotationMarginWider" xml:space="preserve">
     <value>Wider note margin</value>
   </data>
@@ -3775,12 +3763,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="InkEraserCommandTitle" xml:space="preserve">
     <value>Erase ink strokes</value>
   </data>
-  <data name="AnnotationMarginSide" xml:space="preserve">
-    <value>Note margins</value>
-  </data>
-  <data name="AnnotationMarginWidth" xml:space="preserve">
-    <value>Note margin width</value>
-  </data>
   <data name="ReadAtFirstChapter" xml:space="preserve">
     <value>This is the first chapter of the book.</value>
   </data>
@@ -3831,18 +3813,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonTextMarks" xml:space="preserve">
     <value>Text marks</value>
-  </data>
-  <data name="ReadingColumns" xml:space="preserve">
-    <value>Columns</value>
-  </data>
-  <data name="ReadingColumnsAutomatic" xml:space="preserve">
-    <value>Automatic columns</value>
-  </data>
-  <data name="ReadingColumnsCount" xml:space="preserve">
-    <value>{0} columns</value>
-  </data>
-  <data name="ReadingOneColumn" xml:space="preserve">
-    <value>One column</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Select an open book document to float.</value>

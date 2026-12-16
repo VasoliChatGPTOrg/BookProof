@@ -157,4 +157,34 @@
   <data name="CleanReadingShown" xml:space="preserve">
     <value>Чист екран: померите показивач до горње ивице за траку; Escape враћа радни простор.</value>
   </data>
+  <data name="AnnotationMarginBoth" xml:space="preserve">
+    <value>Белешке на обе маргине</value>
+  </data>
+  <data name="AnnotationMarginLeft" xml:space="preserve">
+    <value>Белешке на левој маргини</value>
+  </data>
+  <data name="AnnotationMarginNone" xml:space="preserve">
+    <value>Без маргине за белешке</value>
+  </data>
+  <data name="AnnotationMarginRight" xml:space="preserve">
+    <value>Белешке на десној маргини</value>
+  </data>
+  <data name="AnnotationMarginSide" xml:space="preserve">
+    <value>Маргине за белешке</value>
+  </data>
+  <data name="AnnotationMarginWidth" xml:space="preserve">
+    <value>Ширина маргине за белешке</value>
+  </data>
+  <data name="ReadingColumns" xml:space="preserve">
+    <value>Колоне</value>
+  </data>
+  <data name="ReadingColumnsAutomatic" xml:space="preserve">
+    <value>Аутоматске колоне</value>
+  </data>
+  <data name="ReadingColumnsCount" xml:space="preserve">
+    <value>Колона: {0}</value>
+  </data>
+  <data name="ReadingOneColumn" xml:space="preserve">
+    <value>Једна колона</value>
+  </data>
 </root>
