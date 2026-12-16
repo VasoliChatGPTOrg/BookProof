@@ -376,7 +376,7 @@ jobs:
 
   build-bookproof-module-printsetup:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-pdfevidence, build-bookproof-module-printmodel, build-bookproof-module-ui]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-pdfevidence, build-bookproof-module-printmodel, build-bookproof-module-shell, build-bookproof-module-ui]
     strategy:
       fail-fast: false
       matrix:
@@ -384,7 +384,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
-      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.PdfEvidence,BookProof.Module.PrintModel,BookProof.Module.UI}'
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.PdfEvidence,BookProof.Module.PrintModel,BookProof.Module.Ribbon.Contracts,BookProof.Module.Shell,BookProof.Module.UI}'
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}

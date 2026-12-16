@@ -4,11 +4,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
 using Vipl.BookProof.PrintSetup.Localization;
+using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.UI.Controls;
 
 // #700 and #521: both hosts can change language without the optional Print workspace or the desktop engine.
@@ -18,6 +21,29 @@ PrintSetupModule module = new();
 await SerbianCatalogChecks.Verify( module.Texts );
 
 var failures = 0;
+
+// #658 and #700. The same portable profile and paper choices survive a new host without Studio or a desktop engine.
+var directory = Directory.CreateTempSubdirectory( "bookproof-print-settings" );
+try
+{
+    var path = Path.Combine( directory.FullName, "appearance.json" );
+    ServiceProvider OpenHost() => ModuleComposition.Build( new ServiceCollection().AddSingleton<IWorkspacePreferences>( new Preferences( path ) ), [ module ] );
+
+    var profile = PrintProfiles.Create( PrintProfiles.NewId(), "Proof copy" );
+    var paper = PaperCatalog.All.First( format => !format.IsCustom ).Id;
+    using ( var first = OpenHost() )
+    {
+        Check( "Keep a portable print profile", first.GetRequiredService<PrintProfileStore>().Write( [ profile ] ) );
+        first.GetRequiredService<PaperFavorites>().Set( paper, true );
+    }
+    using var second = OpenHost();
+    Check( "Reload the print profile in another host", second.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id );
+    Check( "Reload the favorite paper in another host", second.GetRequiredService<PaperFavorites>().Contains( paper ) );
+}
+finally
+{
+    directory.Delete( true );
+}
 
 foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
 {
@@ -157,6 +183,8 @@ void Check( string name, bool passed )
         failures ++;
     }
 }
+
+internal sealed record Preferences( string SettingsPath ) : IWorkspacePreferences;
 
 internal sealed class Favorites : IPaperFavorites
 {

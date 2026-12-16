@@ -1,14 +1,16 @@
-namespace Vipl.BookProof.App.Shell.Panels;
+using Vipl.BookProof.Shell.Preferences;
+
+namespace Vipl.BookProof.PrintSetup;
 
 /// <summary>
 /// The paper formats the reader marked as favorites, listed first in every paper picker. Only catalog formats can be
 /// favorites; an identifier the catalog no longer has is dropped when the file is read.
 /// </summary>
-internal sealed class PaperFavorites( string path ) : IPaperFavorites
+public sealed class PaperFavorites( string path ) : IPaperFavorites
 {
-    internal const string SettingsFileName = "paper-favorites.json";
+    public const string SettingsFileName = "paper-favorites.json";
 
-    private readonly PreferenceStore<string[]> _store = new( path, [], PreferenceJson.Default.StringArray, normalize: Known );
+    private readonly PreferenceStore<string[]> _store = new( path, [], PrintPreferenceJson.Default.StringArray, normalize: Known );
 
     public bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
 

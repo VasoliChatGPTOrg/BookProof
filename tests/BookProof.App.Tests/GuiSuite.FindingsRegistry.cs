@@ -1,4 +1,3 @@
-using Vipl.BookProof.App.Shell.Panels;
 using Vipl.BookProof.ReviewEngine;
 using InputPointer = Avalonia.Input.Pointer;
 

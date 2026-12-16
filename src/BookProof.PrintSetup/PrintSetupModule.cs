@@ -3,6 +3,7 @@ using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PrintSetup.Themes;
+using Vipl.BookProof.Shell.Preferences;
 
 namespace Vipl.BookProof.PrintSetup;
 
@@ -17,6 +18,13 @@ public sealed class PrintSetupModule : IBookProofModule, ILocalizedModule, IStyl
 
     public void Register( IServiceCollection services )
     {
-        // Each window creates its own controls on demand with the host's options, favorites and file picker.
+        services.AddSingleton( provider => new PrintProfileStore( PreferencePath( provider, PrintProfileStore.SettingsFileName ) ) );
+        services.AddSingleton( provider => new PaperFavorites( PreferencePath( provider, PaperFavorites.SettingsFileName ) ) );
+    }
+
+    private static string PreferencePath( IServiceProvider provider, string fileName )
+    {
+        var settings = provider.GetRequiredService<IWorkspacePreferences>();
+        return Path.Combine( Path.GetDirectoryName( settings.SettingsPath )!, fileName );
     }
 }

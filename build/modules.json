@@ -691,7 +691,7 @@
         "lib/net11.0/sr-Latn/BookProof.PrintSetup.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.PrintSetup.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.PdfEvidence", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.PdfEvidence", "BookProof.Module.Shell", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {

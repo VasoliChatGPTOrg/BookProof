@@ -576,11 +576,12 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         before = {m['id']: m for m in plan(registry, files)['modules']}
         self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.PrintModel',
-                          'BookProof.Module.PdfEvidence', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
+                          'BookProof.Module.PdfEvidence', 'BookProof.Module.Shell', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
-        for path in ('src/BookProof.PrintSetup/Settings/PrintSettingsPanel.cs', 'src/BookProof.PrintSetup/Preview/PrintPreviewPanel.cs',
+        for path in ('src/BookProof.PrintSetup/Settings/PrintProfileStore.cs', 'src/BookProof.PrintSetup/Settings/PaperFavorites.cs',
+                     'src/BookProof.PrintSetup/Settings/PrintSettingsPanel.cs', 'src/BookProof.PrintSetup/Preview/PrintPreviewPanel.cs',
                      'src/BookProof.PrintSetup/Themes/PrintSetupLayout.axaml', 'tests/BookProof.PrintSetup.Tests/Program.cs'):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'a' * 40)}
