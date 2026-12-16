@@ -1,6 +1,7 @@
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Zotero.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.CredentialStoreChecks cases and assertions with their owner.
+internal sealed partial class ZoteroSuite
 {
     private async Task CredentialStoreChecks()
     {

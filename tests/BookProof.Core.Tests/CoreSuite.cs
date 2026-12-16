@@ -30,7 +30,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await SourceLintChecks();
         await ReadingAnnotationChecks();
         await ReadingInkChecks();
-        await CredentialStoreChecks();
         await CitationEqualityChecks();
         await Recovery();
         await ProfileChanges();

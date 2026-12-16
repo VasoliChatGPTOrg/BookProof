@@ -10,6 +10,8 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
+        await CredentialStoreChecks();
+
         // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
         await Test( "Zotero translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( ZoteroUiText.Resources ) );
 

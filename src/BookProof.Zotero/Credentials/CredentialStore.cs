@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>Whether a credential store can keep a secret after the application closes, and if not, why.</summary>
 public enum CredentialStoreAvailability

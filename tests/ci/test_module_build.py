@@ -683,6 +683,9 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.Review', 'BookProof.Module.Findings', 'BookProof.Module.Navigation'},
             'src/BookProof.Zotero/ZoteroWebProvider.cs': provider,
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
+            # #659 and #603. The credential contract and its isolation tests travel with the optional provider.
+            'src/BookProof.Zotero/Credentials/CredentialStore.cs': provider,
+            'tests/BookProof.Zotero.Tests/ZoteroSuite.CredentialStore.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,
             'src/BookProof.Zotero/ReferenceProviders.cs': provider,
