@@ -55,6 +55,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     public const string PageBreakRulesCommand = "print-page-break-rules";
 
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     /// <summary>Stage dialogs share the rule file services but never apply a preview or save project rules.</summary>

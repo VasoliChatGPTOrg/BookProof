@@ -1,8 +1,8 @@
 using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Automation.Themes;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Automation;
