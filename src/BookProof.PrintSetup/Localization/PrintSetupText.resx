@@ -1698,4 +1698,25 @@
   <data name="PrintReportNotExported" xml:space="preserve">
     <value>The print report was not saved: {0}</value>
   </data>
+  <data name="PrintProfileCoverAdded" xml:space="preserve">
+    <value>Embedded {0} in the print profile.</value>
+  </data>
+  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
+    <value>The cover could not be embedded. {0}</value>
+  </data>
+  <data name="PrintProfileEmbedCover" xml:space="preserve">
+    <value>Embed cover from file…</value>
+  </data>
+  <data name="PrintProfileExported" xml:space="preserve">
+    <value>Print profile "{0}" exported to {1}.</value>
+  </data>
+  <data name="PrintProfileImport" xml:space="preserve">
+    <value>Import profile file…</value>
+  </data>
+  <data name="PrintProfileImported" xml:space="preserve">
+    <value>Print profile "{0}" imported from {1}.</value>
+  </data>
+  <data name="PrintProfileNotImported" xml:space="preserve">
+    <value>{0} could not be imported: {1}</value>
+  </data>
 </root>

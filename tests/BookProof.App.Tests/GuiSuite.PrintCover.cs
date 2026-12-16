@@ -143,8 +143,8 @@ internal sealed partial class GuiSuite
         Check( panel.Profile == portable && panel.FileFieldOf( "coverFile" )!.Preview.IsVisible, "Undo did not restore the embedded cover and its preview" );
 
         // Issue #444: the print profile menu can create a portable cover from an ordinary image file.
-        studio.Files.Pick = ( title, _ ) => Task.FromResult( title == UiText.PrintProfileEmbedCover ? image : null );
-        studio.PrintProfileChoices().Single( choice => choice.Label == UiText.PrintProfileEmbedCover ).Run();
+        studio.Files.Pick = ( title, _ ) => Task.FromResult( title == PrintSetupText.PrintProfileEmbedCover ? image : null );
+        studio.PrintProfileChoices().Single( choice => choice.Label == PrintSetupText.PrintProfileEmbedCover ).Run();
         WaitForUi( () => panel.Profile.EmbeddedCover?.Name == Path.GetFileName( image ) );
         Check( panel.Profile.EmbeddedCover!.Bytes.SequenceEqual( File.ReadAllBytes( image ) ) &&
                panel.FileFieldOf( "coverFile" ) is { Path.Text: "", Preview.IsVisible: true } &&

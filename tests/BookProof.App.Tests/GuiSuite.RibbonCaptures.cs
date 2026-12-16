@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
         studio =>
         {
             Execute( studio, "print-inspector" );
-            studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), UiText.PrintProfileImport );
+            studio.PrintSettings.Change( PrintProfileFile.Parse( RefusedPrintProfile ), PrintSetupText.PrintProfileImport );
         },
         studio =>
         {
@@ -171,7 +171,7 @@ internal sealed partial class GuiSuite
     {
         Execute( studio, "print-paragraph-settings" );
         var profile = PrintProfiles.Edit( PrintProfiles.Edit( studio.PrintSettings.Profile, "minLeading", PrintSettingValue.Of( 160m ) ), "blankLine", PrintSettingValue.Of( true ) );
-        studio.PrintSettings.Change( profile, UiText.PrintProfileImport );
+        studio.PrintSettings.Change( profile, PrintSetupText.PrintProfileImport );
     }
 
     // Issue #587 (effective computed preview; GUI captures): the spacing fields of the same profile, where the blank line
@@ -188,7 +188,7 @@ internal sealed partial class GuiSuite
         studio =>
         {
             Execute( studio, "print-font-options" );
-            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), UiText.PrintProfileImport );
+            studio.PrintSettings.Change( PrintProfiles.Edit( studio.PrintSettings.Profile, "font", PrintSettingValue.Of( "Nepostojeća familija 592" ) ), PrintSetupText.PrintProfileImport );
         },
         studio => studio.PrintSettings.Reveal( PrintSettingCategory.Fonts, "font", false ) );
 

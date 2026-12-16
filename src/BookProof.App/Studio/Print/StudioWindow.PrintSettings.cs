@@ -141,87 +141,15 @@ public sealed partial class StudioWindow
         PrintSettings.Reveal( category, key );
     }
 
-    /// <summary>Writes the project's profile as a portable versioned file. Neither the project nor a book changes.</summary>
-    private async Task ExportPrintProfileAsync()
-    {
-        var profile = PrintSettings.Profile;
-        if ( await SaveLivePathAsync( FilePatterns.PrintProfileFileName( profile.Name ), FilePatterns.PrintProfilePattern ) is not { } path || _closed )
-            return;
-        await Storage.WritePrintProfileAsync( profile, path, ProtectedFileInputs() );
-        GlobalStatus.Text = UiText.Format( UiText.PrintProfileExported, profile.Name, Path.GetFileName( path ) );
-    }
-
     /// <summary>What the profile command offers: kept presets, profile import and portable cover selection.</summary>
     internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() =>
     [
         .. KeptPrintProfiles().Select( preset => ( preset.Name, ( Action ) ( () => ProfileEditor.UsePreset( preset ) ) ) ),
-        ( UiText.PrintProfileImport, () => _ = ImportPrintProfileAsync() ),
-        ( UiText.PrintProfileEmbedCover, () => Events.Start( EmbedPrintCoverAsync ) )
+        ( PrintSetupText.PrintProfileImport, () => _ = ImportPrintProfileAsync() ),
+        ( PrintSetupText.PrintProfileEmbedCover, () => Events.Start( Printing.EmbedPrintCoverAsync ) )
     ];
 
-    /// <summary>Copies an explicitly selected image into the current print profile as one undo step.</summary>
-    internal async Task EmbedPrintCoverAsync()
-    {
-        var session = Session;
-        var profile = PrintSettings.Profile;
-        if ( await PickLiveAsync( UiText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] ) is not { } path || !PrintProfileEditIsCurrent( session, profile ) )
-            return;
-
-        try
-        {
-            var image = await Storage.ReadImageAsync( path, CancellationToken.None );
-            if ( !PrintProfileEditIsCurrent( session, profile ) )
-                return;
-
-            var name = Path.GetFileName( path );
-            var updated = PrintProfiles.WithEmbeddedCover( profile, name, image.Bytes );
-            ChangePrintProfile( updated, UiText.PrintProfileEmbedCover );
-            GlobalStatus.Text = UiText.Format( UiText.PrintProfileCoverAdded, name );
-        }
-        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
-        {
-            if ( PrintProfileEditIsCurrent( session, profile ) )
-            {
-                GlobalStatus.Text = UiText.Format( UiText.PrintProfileCoverNotAdded, refused.Message );
-            }
-        }
-    }
-
-    /// <summary>Checks that an awaited profile edit still owns its session and the profile it started from.</summary>
-    private bool PrintProfileEditIsCurrent( EditingSession session, PrintProfile profile )
-    {
-        if ( _closed || !ReferenceEquals( session, Session ) )
-            return false;
-        if ( ReferenceEquals( profile, PrintSettings.Profile ) )
-            return true;
-        GlobalStatus.Text = PrintSetupText.PrintOutputSourceChanged;
-        return false;
-    }
-
-    /// <summary>Reads a profile file into the project. A file that is not a usable profile changes nothing and is explained.</summary>
-    internal async Task ImportPrintProfileAsync()
-    {
-        var session = Session;
-        var startingProfile = PrintSettings.Profile;
-        if ( await PickLiveAsync( UiText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] ) is not { } path || !PrintProfileEditIsCurrent( session, startingProfile ) )
-            return;
-        try
-        {
-            var bytes = await Storage.ReadResourceAsync( path, CancellationToken.None );
-            if ( !PrintProfileEditIsCurrent( session, startingProfile ) )
-                return;
-            var profile = PrintProfileFile.ParseUtf8( bytes.AsSpan() );
-            ChangePrintProfile( profile, UiText.Format( PrintSetupText.PrintSettingsUseProfile, profile.Name ) );
-            GlobalStatus.Text = UiText.Format( UiText.PrintProfileImported, profile.Name, Path.GetFileName( path ) );
-        }
-        catch ( Exception refused ) when ( refused is InvalidDataException or IOException or UnauthorizedAccessException )
-        {
-            if ( PrintProfileEditIsCurrent( session, startingProfile ) )
-            {
-                GlobalStatus.Text = UiText.Format( UiText.PrintProfileNotImported, Path.GetFileName( path ), refused.Message );
-            }
-        }
-    }
+    internal Task ImportPrintProfileAsync() => Printing.ImportPrintProfileAsync();
 
     /// <summary>Opens the profile choices beside the profile command, or over the ribbon when the command came from elsewhere.</summary>
     private void ShowPrintProfileChoices()
@@ -271,7 +199,7 @@ public sealed partial class StudioWindow
         _commandRouter.Register( "print-profile-save", () => ProfileEditor.KeepPreset( KeptPrintProfiles(), _runtime.PrintProfiles.Write ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-new", () => ProfileEditor.StartProfile( false, KeptPrintProfiles() ), RevisionUnavailable );
         _commandRouter.Register( "print-profile-duplicate", () => ProfileEditor.StartProfile( true, KeptPrintProfiles() ), RevisionUnavailable );
-        _commandRouter.Register( "print-profile-export", ExportPrintProfileAsync, RevisionUnavailable );
+        _commandRouter.Register( "print-profile-export", () => Printing.ExportPrintProfileAsync(), RevisionUnavailable );
         RegisterTransformRuleCommands();
         RegisterPreparationReviewCommands();
     }

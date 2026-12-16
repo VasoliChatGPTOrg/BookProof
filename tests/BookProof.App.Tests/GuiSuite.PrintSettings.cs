@@ -101,7 +101,7 @@ internal sealed partial class GuiSuite
         var file = Path.Combine( TempDirectory, "novel.bpprint" );
         var suggested = ExportTo( studio, "print-profile-export", file );
         Check( suggested == FilePatterns.PrintProfileFileName( panel.Profile.Name ) + "|" + FilePatterns.PrintProfilePattern && PrintProfileFile.Parse( File.ReadAllText( file ) ) == panel.Profile
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileExported, panel.Profile.Name, "novel.bpprint" ),
+            && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintProfileExported, panel.Profile.Name, "novel.bpprint" ),
             "The profile was not exported as it is: " + studio.GlobalStatus.Text );
         Execute( studio, "print-profile-save", "print-profile-save" );
         Check( File.Exists( store ) && studio.KeptPrintProfiles() is [ var kept ] && kept == panel.Profile, "Keeping the profile twice did not store it once" );
@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
         // The profile command offers the kept preset and a file import. A preset or an imported file replaces the project's
         // profile whole, with settings this application does not know; a file that is no profile changes nothing.
         var choices = studio.PrintProfileChoices();
-        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, UiText.PrintProfileImport, UiText.PrintProfileEmbedCover ] ),
+        Check( choices.Select( choice => choice.Label ).SequenceEqual( [ before.Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileEmbedCover ] ),
             "The profile command offers " + string.Join( ", ", choices.Select( choice => choice.Label ) ) );
         choices[ 0 ].Run();
         Check( panel.Profile == before && PrintProfileFile.Parse( studio.State.PrintProfile! ) == before && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintProfileApplied, before.Name ),
@@ -127,11 +127,11 @@ internal sealed partial class GuiSuite
         var newer = PrintProfileFile.Serialize( PrintProfiles.Set( PrintProfiles.Create( "poetry", "Poetry" ), "gutter", PrintSettingValue.Of( 9m ) ) ).Replace( "\"settings\": {", "\"settings\": {\"laterSetting\": \"kept\",", StringComparison.Ordinal );
         ImportPrintProfileFile( studio, Path.GetFileName( file ), newer );
         Check( panel.Profile is { Id: "poetry", Name: "Poetry" } && Value( "gutter" ).Number == 9m && studio.State.PrintProfile!.Contains( "laterSetting", StringComparison.Ordinal )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintProfileImported, "Poetry", "novel.bpprint" ),
+            && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintProfileImported, "Poetry", "novel.bpprint" ),
             "The profile file was not imported whole: " + studio.GlobalStatus.Text );
         File.WriteAllText( file, "{ \"format\": \"something-else\" }" );
         Pump( studio.ImportPrintProfileAsync() );
-        Check( panel.Profile.Id == "poetry" && studio.GlobalStatus.Text!.StartsWith( UiText.Format( UiText.PrintProfileNotImported, "novel.bpprint", "" ), StringComparison.Ordinal ),
+        Check( panel.Profile.Id == "poetry" && studio.GlobalStatus.Text!.StartsWith( UiText.Format( PrintSetupText.PrintProfileNotImported, "novel.bpprint", "" ), StringComparison.Ordinal ),
             "A file that is no profile was not refused: " + studio.GlobalStatus.Text );
 
         // Issue #444: the old import cannot replace a profile edited while its file read was pending.

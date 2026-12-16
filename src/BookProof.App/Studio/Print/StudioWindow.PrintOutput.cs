@@ -28,6 +28,20 @@ public sealed partial class StudioWindow
 
         public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => window.Dialogs.PrintPreflightAsync( window, report );
 
+        public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => input == PrintProfileInput.Cover
+            ? window.PickLiveAsync( PrintSetupText.PrintProfileEmbedCover, [ .. ImageAsset.FilePatterns ] )
+            : window.PickLiveAsync( PrintSetupText.PrintProfileImport, [ FilePatterns.PrintProfilePattern ] );
+
+        public async Task<ImmutableArray<byte>> ReadProfileInputAsync( PrintProfileInput input, string path ) => input == PrintProfileInput.Cover
+            ? ( await window.Storage.ReadImageAsync( path, CancellationToken.None ) ).Bytes
+            : await window.Storage.ReadResourceAsync( path, CancellationToken.None );
+
+        public Task<string?> SaveProfilePathAsync( string profileName ) =>
+            window.SaveLivePathAsync( FilePatterns.PrintProfileFileName( profileName ), FilePatterns.PrintProfilePattern );
+
+        public Task WriteProfileAsync( PrintProfile profile, string path ) =>
+            window.Storage.WritePrintProfileAsync( profile, path, window.ProtectedFileInputs() );
+
         public Task<string?> SavePathAsync( PrintDestination destination ) => destination switch
         {
             PrintDestination.Pdf => window.SaveLivePathAsync( FilePatterns.PrintPdfFileName( Session.Project.After?.Name ), FilePatterns.Pdf ),

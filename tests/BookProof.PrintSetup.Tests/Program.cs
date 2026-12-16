@@ -36,9 +36,9 @@ try
         Check( "Keep a portable print profile", first.GetRequiredService<PrintProfileStore>().Write( [ profile ] ) );
         first.GetRequiredService<PaperFavorites>().Set( paper, true );
     }
-    using var second = OpenHost();
-    Check( "Reload the print profile in another host", second.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id );
-    Check( "Reload the favorite paper in another host", second.GetRequiredService<PaperFavorites>().Contains( paper ) );
+    using var reopened = OpenHost();
+    Check( "Reload the print profile in another host", reopened.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id );
+    Check( "Reload the favorite paper in another host", reopened.GetRequiredService<PaperFavorites>().Contains( paper ) );
 }
 finally
 {
@@ -141,6 +141,17 @@ await workspace.RunPrintOutputCommandAsync( PrintOutputCommand.ExportPdf );
 
 Check( "Export refuses a missing print engine before asking for a path", unsupported.Status == PrintSetupText.PrintPreviewNeedsDesktop );
 
+// #658 and GuiSuite.PrintSettings. Changing a setting while the picker is open invalidates the pending file.
+unsupported.PickInput = () =>
+{
+    second.Change( PrintProfiles.Edit( second.Profile, "gutter", PrintSettingValue.Of( 13m ) ), "Newer setting" );
+    return Task.FromResult<string?>( "pending.bpprint" );
+};
+
+await workspace.ImportPrintProfileAsync();
+
+Check( "A superseded profile import stops before reading the file", unsupported.Status == PrintSetupText.PrintOutputSourceChanged );
+
 workspace.Cancel();
 
 // #461 and #596 (99ffc418): a missing PDF blocks output and diagnostic export includes book text only on request.
@@ -224,6 +235,16 @@ internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspa
     public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => throw new NotSupportedException();
 
     public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
+
+    public Func<Task<string?>>? PickInput { get; set; }
+
+    public Task<string?> PickProfileInputAsync( PrintProfileInput input ) => PickInput?.Invoke() ?? throw new NotSupportedException();
+
+    public Task<ImmutableArray<byte>> ReadProfileInputAsync( PrintProfileInput input, string path ) => throw new NotSupportedException();
+
+    public Task<string?> SaveProfilePathAsync( string profileName ) => throw new NotSupportedException();
+
+    public Task WriteProfileAsync( PrintProfile profile, string path ) => throw new NotSupportedException();
 
     public Task<string?> SavePathAsync( PrintDestination destination ) => throw new NotSupportedException();
 

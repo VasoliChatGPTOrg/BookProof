@@ -3093,27 +3093,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Choose a replacement cover image</value>
   </data>
-  <data name="PrintProfileExported" xml:space="preserve">
-    <value>Print profile "{0}" exported to {1}.</value>
-  </data>
-  <data name="PrintProfileImport" xml:space="preserve">
-    <value>Import profile file…</value>
-  </data>
-  <data name="PrintProfileImported" xml:space="preserve">
-    <value>Print profile "{0}" imported from {1}.</value>
-  </data>
-  <data name="PrintProfileEmbedCover" xml:space="preserve">
-    <value>Embed cover from file…</value>
-  </data>
-  <data name="PrintProfileCoverAdded" xml:space="preserve">
-    <value>Embedded {0} in the print profile.</value>
-  </data>
-  <data name="PrintProfileCoverNotAdded" xml:space="preserve">
-    <value>The cover could not be embedded. {0}</value>
-  </data>
-  <data name="PrintProfileNotImported" xml:space="preserve">
-    <value>{0} could not be imported: {1}</value>
-  </data>
   <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
     <value>Accept all listed suggestions</value>
   </data>
