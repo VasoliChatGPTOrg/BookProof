@@ -41,7 +41,8 @@ class CommandMatrixTests(unittest.TestCase):
         definitions = [line for path in sources for line in path.read_text(encoding='utf-8').splitlines()
                        if re.match(r'^\s*new\( "', line)]
         # #646: count the declared command list independently of discovery through FullStudioModules.
-        for path in (ROOT / 'src/BookProof.App').rglob('*Module.cs'):
+        # #653. Dictionary lives outside the host. Count every module declaration even if an edition drops its hook.
+        for path in (ROOT / 'src').rglob('*Module.cs'):
             text = path.read_text(encoding='utf-8')
             if 'IStudioCommandModule' in text:
                 commands = text.split('IEnumerable<CommandDefinition> Definitions =>', 1)[1].split(';', 1)[0]
@@ -990,7 +991,9 @@ class CommandMatrixTests(unittest.TestCase):
     def test_contents_require_exact_bindings_and_the_startup_adapter(self):
         # #646, #471 and #632. The four contents and overview handlers are direct EpubStructure registrations.
         owner, panel, start = command_matrix.CONTENTS_COMMANDS, command_matrix.CONTENTS_PANEL, command_matrix.EDITING_STARTUP
-        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        # #679. Disconnect the host and the editor separately. Neither hop alone binds a command.
+        adapter = command_matrix.STRUCTURE_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, adapter, panel, start)}
         names = ('Edit', 'Generate', 'PageList', 'Overview')
         expected = {'ContentsCommands.' + name for name in names}
         self.assertEqual(expected, command_matrix.bound_contents_commands(sources))
@@ -1000,7 +1003,8 @@ class CommandMatrixTests(unittest.TestCase):
                 broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
                 self.assertEqual(expected - {'ContentsCommands.' + name},
                                  command_matrix.bound_contents_commands({**sources, owner: broken}))
-        for path, call in ((start, 'RegisterContentsCommands();'), (panel, 'contents.Register( _commandRouter,')):
+        for path, call in ((start, 'RegisterContentsCommands();'), (adapter, 'StructureEditor.RegisterContents( _commandRouter )'),
+                           (panel, 'contents.Register( router,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_contents_commands({**sources, path: sources[path].replace(call, '// ' + call)}))
 
@@ -1029,7 +1033,9 @@ class CommandMatrixTests(unittest.TestCase):
         # refresh with the session, as the host registrations did.
         owner, panel = command_matrix.PACKAGE_COMMANDS, command_matrix.PACKAGE_PANEL
         start, files = command_matrix.EDITING_STARTUP, command_matrix.FILE_PANEL
-        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, files)}
+        # #679. Disconnect the host and the editor separately. Neither hop alone binds a command.
+        adapter = command_matrix.STRUCTURE_PANEL
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, adapter, panel, start, files)}
         names = ('Metadata', 'Cover', 'Manifest')
         expected = {'PackageCommands.' + name for name in names}
         self.assertEqual(expected, command_matrix.bound_package_commands(sources))
@@ -1040,7 +1046,8 @@ class CommandMatrixTests(unittest.TestCase):
                 self.assertEqual(expected - {'PackageCommands.' + name},
                                  command_matrix.bound_package_commands({**sources, owner: changed}))
         for path, call in ((start, '_sessionCommands = _commandRouter.RegisterGroup( RegisterSessionCommands );'),
-                           (files, 'RegisterMetadataCommands();'), (panel, 'package.Register( _commandRouter,')):
+                           (files, 'RegisterMetadataCommands();'), (adapter, 'StructureEditor.RegisterPackage( _commandRouter )'),
+                           (panel, 'package.Register( router,')):
             with self.subTest(call=call):
                 edited = {**sources, path: sources[path].replace(call, '// ' + call)}
                 self.assertEqual(set(), command_matrix.bound_package_commands(edited))

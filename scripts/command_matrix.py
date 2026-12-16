@@ -40,8 +40,10 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 # #649 (publication dashboard moved to EpubStructure): its Validation row shows the caption of the Validation category,
 # so the catalog of the shared controls owns that caption as well.
 CATEGORY_CATALOGS = {'Review': 'ControlsText', 'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
-                     'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText', 'Validation': 'ControlsText'}
-DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText)\.(\w+)')
+                     'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText', 'Validation': 'ControlsText',
+                     'Font': 'DocumentSurfacesText', 'RibbonAnnotations': 'ReadingText', 'Paragraph': 'ControlsText',
+                     'Sync': 'ReviewText', 'InterfaceLanguageTitle': 'ShellText'}
+DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText|DocumentSurfacesText|ReadingText|ShellText)\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
 LIST_COMMANDS = TABLE_COMMANDS.with_name('ListCommands.cs')
@@ -160,9 +162,10 @@ LINK_PANEL = EDITING_PANEL.with_name('StudioWindow.LinkEditing.cs')
 IMAGE_COMMANDS = APPARATUS_COMMANDS.with_name('ImageCommands.cs')
 IMAGE_PANEL = EDITING_PANEL.with_name('StudioWindow.ImageEditing.cs')
 CONTENTS_COMMANDS = ROOT / 'src/BookProof.EpubStructure/ContentsCommands.cs'
-CONTENTS_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Contents.cs'
+STRUCTURE_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Metadata.cs'
+CONTENTS_PANEL = CONTENTS_COMMANDS.parent / 'Package/EpubStructureEditor.Contents.cs'
 PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
-PACKAGE_PANEL = CONTENTS_PANEL.with_name('StudioWindow.Metadata.cs')
+PACKAGE_PANEL = CONTENTS_PANEL.with_name('EpubStructureEditor.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
@@ -307,7 +310,7 @@ def file_entries():
 def format_entries():
     """The four toggles keep their keyboard shortcuts through a dedicated catalog projection."""
     group = 'InlineFormattingCommands.Toggles'
-    yield f'.. FormatEntries( {group}, UiText.Font ),', (group, [(identifier, 'Font')
+    yield f'.. FormatEntries( {group}, DocumentSurfacesText.Font ),', (group, [(identifier, 'Font')
                                                                    for identifier in portable_commands(INLINE_COMMANDS, 'Toggles')])
 
 
@@ -575,7 +578,22 @@ def bound_marker_commands(sources):
 
 def bound_contents_commands(sources):
     """The navigation document commands and the structure overview register once at window startup."""
-    return startup_adapter(sources, CONTENTS_COMMANDS, CONTENTS_PANEL, 'RegisterContentsCommands')
+    if not re.search(r'^\s*RegisterContentsCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
+        return set()
+    return structure_bindings(sources, CONTENTS_COMMANDS, CONTENTS_PANEL, 'Contents', 'Contents')
+
+
+def structure_bindings(sources, owner, editor, adapter, group):
+    # Follow the exact router from the Studio adapter through the package editor to its command group.
+    hook = rf'private void Register{adapter}Commands\(\)\s*=>\s*StructureEditor\.Register{group}\( _commandRouter \);'
+    if not re.search(hook, without_comments(sources[STRUCTURE_PANEL])):
+        return set()
+    signature = rf'public void Register{group}<T>\( CommandRegistry<T> router \) where T : ICommandDeclaration\s*'
+    call = (r'\{\s*ContentsCommands (\w+) = new\( [^;]+;\s*\1\.Register\( router,'
+            if owner == CONTENTS_COMMANDS else r'=>\s*package\.Register\( router,')
+    if not re.search(signature + call, without_comments(sources[editor])):
+        return set()
+    return exact_module_bindings(owner, sources)
 
 
 def bound_style_commands(sources):
@@ -591,7 +609,7 @@ def bound_package_commands(sources):
     group = without_comments(sources[FILE_PANEL]).partition('private void RegisterSessionCommands()')[2].partition('\n    }')[0]
     if not re.search(r'^\s*RegisterMetadataCommands\(\);', group, re.MULTILINE):
         return set()
-    return exact_module_bindings(PACKAGE_COMMANDS, sources) if shared_router(sources, PACKAGE_COMMANDS, PACKAGE_PANEL) else set()
+    return structure_bindings(sources, PACKAGE_COMMANDS, PACKAGE_PANEL, 'Metadata', 'Package')
 
 
 def bound_object_commands(sources):
@@ -803,7 +821,7 @@ def projected_commands():
     filters = [key.strip('"') if key.startswith('"') else constants[key] for key in choices]
 
     def projection(source, ids):
-        category = re.search(r'(?:UiText|ControlsText)\.(\w+),\s*(?:ProblemShortcut\( command\.Id \), )?Icon:', source)[1]
+        category = re.search(r'(?:UiText|ControlsText|DocumentSurfacesText|ReadingText|ShellText)\.(\w+),\s*(?:ProblemShortcut\( command\.Id \), )?Icon:', source)[1]
         return [(key, category) for key in ids]
 
     return {
