@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [b281a87b](https://github.com/VasoliChatGPTOrg/BookProof/commit/b281a87b),
+Through [ae438208](https://github.com/VasoliChatGPTOrg/BookProof/commit/ae438208),
 all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At b281a87b |
+| Tracked sources | At the handoff | At ae438208 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.9% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,608 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.8% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,536 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 128,266, including App 14,163 and Core 16,456.
+The latest source count is 128,320, including App 14,091 and Core 16,456.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -83,15 +83,34 @@ of EPUB export. The [CI guide](../CI-ARTIFACTS.md) describes dependency
 checks, the source and package modes, contracts, promotion and recovery.
 
 [Build 1610](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49737438956)
-tested `858c5779`. At 07:36 UTC on 2026-12-16, 24 module jobs had passed,
-eight had failed and four were still running. Completed jobs spanned 3,082
-seconds and consumed 256.65 runner minutes. This incomplete run cannot
-establish a speedup. Fixes since that SHA include Preferences `ba6481e5`,
-PdfEvidence `23988b07`, EpubStructure `90127d45`, Navigation `399d644a`,
-Ribbon `e8f75cbd`, Findings `e71d10cb`, SourceEditing `166a3d94` and
-DocumentSurfaces `b281a87b`. A later SHA must confirm the module results.
-The generated matrix and dependency check include the Print workspace
-correction in `42047d5c`. Contract and platform evidence remains outstanding.
+tested `858c5779`. Of 49 packages, 26 passed, 11 failed and 12 remained
+blocked. Completed module jobs spanned 3,556 seconds and consumed 303.37
+runner minutes. This failed run cannot establish a speedup. Corrections
+include Preferences `ba6481e5`, PdfEvidence `23988b07`, EpubStructure `90127d45`,
+Navigation `399d644a`, Ribbon `e8f75cbd`, Findings `e71d10cb`, SourceEditing
+`166a3d94`, DocumentSurfaces `b281a87b`, Preparation `8eaaa0a6`, Review
+`ce2288be` and RichContent `357a20de`.
+
+[Build 1645](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237)
+tested `ce2288be`. It passed the graph check, reused 25 packages and passed
+[Preferences](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247549130),
+[Preparation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747642),
+[Review](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247786069)
+and [Workspaces.Print](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49746150237/job/153247747726)
+on fresh builds. At 08:02 UTC, References and Print were running. The first
+ten corrections are EpubStructure `4af25919`, Navigation `24e3c6b4`,
+RichContent `daa9a17b`, Ribbon `5f423e78`, SourceEditing `3b50d2a5`,
+PdfEvidence `8407dc57`, DocumentSurfaces `9883585b`, Findings `4b8bf318`,
+Shell `4363a359` and `7caafbc2`, and Automation `f0cea0f2`.
+Recheck the current source before granting credit for any affected module.
+
+Synchronization now joins book and scan motions and drops results from
+retired sessions. Navigation coordinates the Changes filter with Find.
+SourceEditing verifies selected search rows and builds the replacement
+batch from the captured search. PrintSetup owns the profile menu.
+The host still supplies the live views and the shared command router.
+The edition check compares each restore target to its full runtime set,
+including the desktop-only exceptions. Integrated evidence remains pending.
 
 [Core passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830/job/153134985621)
 in build 1514 at `87c46da6`. EpubNavigation and Proofing needed compiler
