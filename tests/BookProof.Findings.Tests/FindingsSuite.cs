@@ -13,6 +13,7 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         await AccessibilityAuditChecks();
+        await Test( "Audit navigation stops when a different session takes over the selected document", FollowAudit );
 
         // Issue #602 (typed finding identity, source and scope, category/severity, stable anchor, input revision/draft version):
         // validation, proofing and the accessibility audit keep their own evidence, but every finding answers the same questions,

@@ -201,9 +201,6 @@
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Could not open source diagnostic: {0}</value>
   </data>
-  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
-    <value>Could not open validation problem: {0}</value>
-  </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
@@ -1272,9 +1269,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
     <value>This heading changed or is ambiguous in the current draft. The Book outline was refreshed; select the current heading again.</value>
   </data>
-  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
-    <value>This is a book-wide finding without one source location. Review its rule and details.</value>
-  </data>
   <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
     <value>This marker has no explicit anchor.</value>
   </data>
@@ -1394,12 +1388,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
-  </data>
-  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
-    <value>Validation problem is stale; run Validation and select the current finding.</value>
-  </data>
-  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
-    <value>Validation source changed; run Validation before navigating this finding.</value>
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validation: {0}</value>
@@ -3041,9 +3029,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Completion is offered on request only.</value>
-  </data>
-  <data name="AccessibilityFindingsStale" xml:space="preserve">
-    <value>The book changed after the audit; run it again.</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>

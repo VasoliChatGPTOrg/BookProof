@@ -1,4 +1,3 @@
-using Vipl.BookProof.Findings.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -25,7 +24,7 @@ internal sealed partial class GuiSuite
             {
                 Execute( studio, "accessibility-audit" );
                 Check( studio.Findings.Current( studio.Session, FindingSource.Accessibility ) is null );
-                Check( !offered && studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale );
+                Check( !offered && studio.GlobalStatus.Text == FindingsText.AccessibilityFindingsStale );
             }
             finally
             {
@@ -40,7 +39,7 @@ internal sealed partial class GuiSuite
                     return;
 
                 studio.Findings.Withdraw( context, source );
-                studio.GlobalStatus.Text = UiText.AccessibilityFindingsStale;
+                studio.GlobalStatus.Text = FindingsText.AccessibilityFindingsStale;
             }
         } );
 
@@ -93,7 +92,7 @@ internal sealed partial class GuiSuite
             };
             var caret = code.CaretOffset;
             Execute( studio, "accessibility-audit" );
-            Check( studio.GlobalStatus.Text == UiText.AccessibilityFindingsStale && code.CaretOffset == caret, "A finding from before an edit was still navigated to" );
+            Check( studio.GlobalStatus.Text == FindingsText.AccessibilityFindingsStale && code.CaretOffset == caret, "A finding from before an edit was still navigated to" );
         } );
     }
 }

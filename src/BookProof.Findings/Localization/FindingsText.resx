@@ -264,4 +264,19 @@
   <data name="WarningsFilter" xml:space="preserve">
     <value>Warnings</value>
   </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>The book changed after the audit; run it again.</value>
+  </data>
+  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
+    <value>Could not open validation problem: {0}</value>
+  </data>
+  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
+    <value>This is a book-wide finding without one source location. Review its rule and details.</value>
+  </data>
+  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
+    <value>Validation problem is stale; run Validation and select the current finding.</value>
+  </data>
+  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
+    <value>Validation source changed; run Validation before navigating this finding.</value>
+  </data>
 </root>

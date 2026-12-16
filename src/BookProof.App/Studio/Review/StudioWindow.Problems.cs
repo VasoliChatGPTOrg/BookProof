@@ -6,6 +6,25 @@ public sealed partial class StudioWindow
 {
     private readonly ProblemsPanel _problems;
 
+    private FindingNavigation ProblemNavigation => field ??= new( Findings, _analysis, new ProblemNavigationHost( this ) );
+
+    private sealed class ProblemNavigationHost( StudioWindow window ) : IFindingNavigationHost
+    {
+        public EditingSession? AvailableSession => window._closed || window.FileWriteInProgress ? null : window.Session;
+
+        public void ShowAudit() => window.ShowAccessibilityProblems();
+
+        public Task<AccessibilityAuditFinding?> ChooseAsync( FindingsSnapshot result ) => window.Dialogs.AccessibilityFindingsAsync( window, result );
+
+        public Task RevealAsync( DocumentLocation location, int length, Func<bool> current ) => window.RevealSourceRangeAsync( location, length, current );
+
+        public Task OpenAsync( InspectionSource source, Func<bool> current, string changed ) => window.OpenAnalyzedSourceAsync( source, current, changed );
+
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+
+        public void Failed( Exception error, string title ) => window.ShowOperationFailure( error, title, FindingsText.CouldNotOpenValidationProblemMessage );
+    }
+
     internal Task ProblemNavigationTask { get; private set; } = Task.CompletedTask;
 
     private void RegisterProblemNavigation()
@@ -26,32 +45,7 @@ public sealed partial class StudioWindow
         _ => Task.CompletedTask
     };
 
-    /// <summary>Whether the problem belongs to the registry's validation result and that result checks the current revision and profile.</summary>
-    private bool IsProblemCurrent( InspectionRow row ) =>
-        _analysis.IsFindingCurrent( Session.Project, row ) && CurrentValidationFindings().Any( finding => ReferenceEquals( finding.Row, row ) );
+    internal Task NavigateProblemAsync( InspectionRow row ) => ProblemNavigation.NavigateAsync( row );
 
-    internal async Task NavigateProblemAsync( InspectionRow row )
-    {
-        if ( FileWriteInProgress || _closed )
-            return;
-        try
-        {
-            if ( !IsProblemCurrent( row ) )
-            {
-                GlobalStatus.Text = UiText.ValidationProblemIsStaleRunValidationAndSelectThe;
-                return;
-            }
-            if ( row.Source is not { } source )
-            {
-                GlobalStatus.Text = UiText.ThisIsABookWideFindingWithoutOneSource;
-                return;
-            }
-            await OpenAnalyzedSourceAsync( source, () => IsProblemCurrent( row ),
-                UiText.ValidationSourceChangedRunValidationBeforeNavigatingThisFinding );
-        }
-        catch ( Exception ex )
-        {
-            ShowOperationFailure( ex, ControlsText.Validation, UiText.CouldNotOpenValidationProblemMessage );
-        }
-    }
+    private Task NavigateAccessibilityFindingAsync( AccessibilityAuditFinding finding ) => ProblemNavigation.NavigateAsync( finding );
 }

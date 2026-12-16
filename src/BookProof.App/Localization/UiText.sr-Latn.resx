@@ -201,9 +201,6 @@
   <data name="CouldNotOpenSourceDiagnosticMessage" xml:space="preserve">
     <value>Dijagnostiku izvora nije moguće otvoriti: {0}</value>
   </data>
-  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
-    <value>Problem validacije nije moguće otvoriti: {0}</value>
-  </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>
@@ -1272,9 +1269,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ThisHeadingChangedOrIsAmbiguousInTheCurrent" xml:space="preserve">
     <value>Ovaj naslov se promenio ili je višeznačan u trenutnom nacrtu. Struktura knjige je osvežena; ponovo izaberite trenutni naslov.</value>
   </data>
-  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
-    <value>Ovo je nalaz na nivou knjige bez jedne lokacije u izvoru. Pregledajte njegovo pravilo i detalje.</value>
-  </data>
   <data name="ThisMarkerHasNoExplicitAnchor" xml:space="preserve">
     <value>Ova oznaka nema eksplicitno sidro.</value>
   </data>
@@ -1394,12 +1388,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Panel validacije</value>
-  </data>
-  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
-    <value>Problem validacije je zastareo; pokrenite Validaciju i izaberite trenutni nalaz.</value>
-  </data>
-  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
-    <value>Izvor validacije se promenio; pokrenite Validaciju pre prelaska na ovaj nalaz.</value>
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validacija: {0}</value>
@@ -3041,9 +3029,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Dopunjavanje se nudi samo na zahtev.</value>
-  </data>
-  <data name="AccessibilityFindingsStale" xml:space="preserve">
-    <value>Knjiga je izmenjena posle provere; pokrenite je ponovo.</value>
   </data>
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>

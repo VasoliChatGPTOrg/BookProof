@@ -442,7 +442,7 @@ public sealed partial class StudioWindow
         }
         catch ( Exception ex )
         {
-            ShowOperationFailure( ex, ControlsText.Validation, UiText.CouldNotOpenValidationProblemMessage );
+            ShowOperationFailure( ex, ControlsText.Validation, FindingsText.CouldNotOpenValidationProblemMessage );
         }
         finally
         {

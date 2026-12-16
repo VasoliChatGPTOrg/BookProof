@@ -265,4 +265,19 @@
   <data name="WarningsFilter" xml:space="preserve">
     <value>Упозорења</value>
   </data>
+  <data name="AccessibilityFindingsStale" xml:space="preserve">
+    <value>Књига је измењена после провере; покрените је поново.</value>
+  </data>
+  <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
+    <value>Проблем валидације није могуће отворити: {0}</value>
+  </data>
+  <data name="ThisIsABookWideFindingWithoutOneSource" xml:space="preserve">
+    <value>Ово је налаз на нивоу књиге без једне локације у извору. Прегледајте његово правило и детаље.</value>
+  </data>
+  <data name="ValidationProblemIsStaleRunValidationAndSelectThe" xml:space="preserve">
+    <value>Проблем валидације је застарео; покрените Валидацију и изаберите тренутни налаз.</value>
+  </data>
+  <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
+    <value>Извор валидације се променио; покрените Валидацију пре преласка на овај налаз.</value>
+  </data>
 </root>
