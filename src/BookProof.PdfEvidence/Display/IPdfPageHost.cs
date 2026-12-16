@@ -50,6 +50,14 @@ public interface IPdfPageHost
     void UpdateDocumentStatus();
     void UpdateZoomStatus();
     void PdfNavigationChanged();
-    void UpdateLivePdfControls();
+    PdfAlignmentPanel Alignment { get; }
+    SyncPanes ActiveSyncPane { get; }
+
+    int SourceOffset( SourceBuffer buffer, DocumentLocation location );
+    void MarkUnsaved();
+    void SelectSyncGroup( SyncPanes panes );
+    void CancelSynchronization();
+    void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help );
+    void ReportRenderFailure( Exception failure, string message );
     Task RefreshAfterDraftEditAsync();
 }

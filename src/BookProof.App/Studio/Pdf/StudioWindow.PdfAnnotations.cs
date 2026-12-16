@@ -8,7 +8,6 @@ public sealed partial class StudioWindow
 
     private bool HasStalePdfVerification() => PdfPages.HasStalePdfVerification();
     private void UpdatePdfVerificationControls() => PdfPages.UpdatePdfVerificationControls();
-    private void UpdatePdfAppearanceControls() => PdfPages.UpdatePdfAppearanceControls();
     private void UpdatePdfInspector() => PdfPages.UpdatePdfInspector();
 
     private readonly WorkerSlots _pdfDisplayGate = new( 1 );

@@ -86,94 +86,9 @@ public sealed partial class StudioWindow
         UpdateStyleInspector();
     }
 
-    private readonly SuppressionScope _settingPdfAlignment = new();
+    private void UpdateLivePdfControls() => PdfPages.UpdateLivePdfControls();
 
-    private PageMarker? SelectedLiveSourceMarker()
-    {
-        if ( _pdfCalibrationKey is { } chosen )
-        {
-            var matches = _liveBaselinePages.Where( p => p.Key == chosen ).ToArray();
-            return matches.Length == 1 ? matches[ 0 ] : null;
-        }
-        if ( State is { ActiveSide: BookSide.Original, ActivePath: { } path } )
-        {
-            var location = State.ViewFor( BookSide.Original, path ).Position;
-            if ( location?.ElementId is { } id )
-            {
-                var markers = _liveBaselinePages.Where( p => p.Document == path && p.Key == path + "#" + id ).ToArray();
-                if ( markers.Length == 1 )
-                    return markers[ 0 ];
-            }
-            if ( location is not null )
-            {
-                var buffer = Session.Open( BookSide.Original, path );
-                var offset = Linked.ResolveSourceOffset( buffer, location, 0 );
-                var sourcePage = Book.GetSourceOutline( buffer.ValidPreview ).LastOrDefault( p => p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
-                if ( sourcePage is null )
-                    return null;
-                var matches = _liveBaselinePages.Where( p => p.Key == path + "#" + sourcePage.Id ).ToArray();
-                return matches.Length == 1 ? matches[ 0 ] : null;
-            }
-        }
-        var projected = _liveChange is null ? null : LiveComparison?.Before.PageAt( _liveChange.BeforeStart );
-        return projected is null ? null : _liveBaselinePages.FirstOrDefault( p => p.Key == projected.Key );
-    }
-
-    private void UpdateLivePdfControls()
-    {
-        PdfPages.UpdatePdfContinuousControls();
-        using ( _settingPdfAlignment.Enter() )
-        {
-            var page = _pdfAlignment.Page;
-            page.Maximum = Math.Max( 1, _scan.PageCount );
-            page.Value = Session.Project.PdfPage;
-            page.IsEnabled = _scan.PageCount > 0;
-            var offset = _pdfAlignment.Offset;
-            offset.Value = Session.Project.PageMapping.Offset;
-            offset.IsEnabled = _scan.PageCount > 0;
-            var follow = _pdfAlignment.Follow;
-            follow.IsChecked = State.FollowPdf;
-            follow.IsEnabled = _scan.PageCount > 0;
-        }
-        RefreshPdfAnchorChoices();
-        UpdatePdfVerificationControls();
-        UpdatePdfAppearanceControls();
-    }
-
-    internal async Task FollowLivePdfAsync( bool allowNavigation = true )
-    {
-        if ( _pdfRetired )
-            return;
-        RefreshPdfAnchorChoices();
-        var label = _pdfAlignment.Mapping;
-        var marker = SelectedLiveSourceMarker();
-        if ( Session.Project.PdfContent.IsDefault )
-        {
-            label.Text = PdfEvidenceText.NoPDFLoaded2;
-            return;
-        }
-        if ( marker is null )
-        {
-            label.Text = _pdfCalibrationKey is null ? UiText.NoSourcePageMarkerAtThisLocationChangeChoose : UiText.Format( UiText.MissingOrAmbiguousOriginalMarker, _pdfCalibrationKey );
-            return;
-        }
-        var mapping = Session.Project.PageMapping.Describe( marker, _liveBaselinePages );
-        var resolved = mapping.PdfPage;
-        label.Text = MappingDescription( marker, mapping );
-        Describe( label, label.Text );
-        QueuePositionStatus();
-        if ( !resolved.HasValue || resolved > _scan.PageCount || !allowNavigation || _pdfCalibrationKey is not null || !State.FollowPdf || !State.SyncScrolling || State.EffectiveSyncMode != SynchronizationMode.Locked || !State.EffectiveSyncGroup.HasFlag( SyncPanes.Pdf ) || !State.EffectiveSyncGroup.HasFlag( ActiveSyncPane ) || PdfFocused || Session.Project.PdfPage == resolved )
-            return;
-        Session.ShowPdfPage( resolved.Value );
-        try
-        {
-            await RenderLivePdfAsync();
-        }
-        catch ( Exception ex )
-        {
-            ShowOperationFailure( ex, PdfEvidenceText.PDFSource, UiText.PDFRenderingFailedMessage );
-        }
-    }
+    internal Task FollowLivePdfAsync( bool allowNavigation = true ) => PdfPages.FollowLivePdfAsync( allowNavigation );
 
     private async Task<bool> ConfirmPdfRemovalAsync( string? name ) =>
         await Choices.RemoveSourceAsync( this, name ?? UiText.PDF, UiText.RemovePdfConsequence ) == ConfirmationChoice.Discard && !_closed;
@@ -222,7 +137,7 @@ public sealed partial class StudioWindow
         commands.Register( _commandRouter,
             new( PdfPages.MoveLivePdfAsync, PdfPages.ApplyLivePdfZoom, zoomIn => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
                 RenderLivePdfAsync, PdfPages.TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
-            new( SelectedLiveSourceMarker, () => _pdfSelectedAnchor, () => _pdfSelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
+            new( PdfPages.SelectedLiveSourceMarker, () => PdfPages.SelectedAnchor, () => PdfPages.SelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
             new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),
             new( PdfPages.PdfPageReady, () => _liveChange is not null, () => CurrentPdfVerification() is not null,
                 () => PdfPages.VerificationContext( Session.Project.PdfPage ) is not null, PdfPages.EditPdfRegionAsync, PdfPages.VerifySelectedChange ) );

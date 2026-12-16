@@ -373,9 +373,6 @@
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Прошири траку</value>
   </data>
-  <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
-    <value>{0} експлицитних сидара. Изаберите ред да га подесите или уклоните.</value>
-  </data>
   <data name="ExportBlockedResolveValidationErrorsOrExplicitlyChangeThe" xml:space="preserve">
     <value>Извоз је блокиран: разрешите грешке валидације или изричито промените профил.</value>
   </data>
@@ -387,9 +384,6 @@
   </data>
   <data name="ExportingEPUB" xml:space="preserve">
     <value>Извоз је у току…</value>
-  </data>
-  <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
-    <value>Резервни померај за нумеричке EPUB ознаке</value>
   </data>
   <data name="File" xml:space="preserve">
     <value>Датотека</value>
@@ -589,9 +583,6 @@
   <data name="MissingBundledResource" xml:space="preserve">
     <value>Недостаје приложени ресурс: {0}</value>
   </data>
-  <data name="MissingOrAmbiguousOriginalMarker" xml:space="preserve">
-    <value>Оригинална ознака недостаје или је вишезначна · {0}</value>
-  </data>
   <data name="MissingOriginalPrintedPage" xml:space="preserve">
     <value>Ниједна ознака оригиналног EPUB-а не одговара овој физичкој страни.</value>
   </data>
@@ -643,9 +634,6 @@
   <data name="NoDocumentSelected" xml:space="preserve">
     <value>Ниједан документ није изабран</value>
   </data>
-  <data name="NoExplicitAnchorsNumericLabelsUseTheFallbackOffset" xml:space="preserve">
-    <value>Нема експлицитних сидара. Нумеричке ознаке користе резервни померај.</value>
-  </data>
   <data name="NoExplicitAnchorsToReset" xml:space="preserve">
     <value>Нема експлицитних сидара за враћање.</value>
   </data>
@@ -666,9 +654,6 @@
   </data>
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>У активном документу нема семантичке локације. Изаберите текст или померите приказ до пасуса.</value>
-  </data>
-  <data name="NoSourcePageMarkerAtThisLocationChangeChoose" xml:space="preserve">
-    <value>На овој локацији или измени нема ознаке стране извора. Изаберите ознаку оригиналног EPUB-а.</value>
   </data>
   <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
     <value>Снимак валидације није доступан. Прво покрените Валидацију.</value>
@@ -766,9 +751,6 @@
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF нема читљивих страна.</value>
   </data>
-  <data name="PDFRenderingFailedMessage" xml:space="preserve">
-    <value>Исцртавање PDF-а није успело: {0}</value>
-  </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF је замењен · калибрација је враћена за нови скен</value>
   </data>
@@ -805,65 +787,8 @@
   <data name="ParagraphPositionUnknown" xml:space="preserve">
     <value>Непознат пасус</value>
   </data>
-  <data name="PdfAnchorFollowSelection" xml:space="preserve">
-    <value>Са тренутне оригиналне локације / изабране измене</value>
-  </data>
-  <data name="PdfAnchorLabel" xml:space="preserve">
-    <value>EPUB стр. {0} → PDF {1} · {2}{3}</value>
-  </data>
-  <data name="PdfAnchorMarkerAmbiguous" xml:space="preserve">
-    <value> · вишезначна ознака</value>
-  </data>
-  <data name="PdfAnchorMarkerMissing" xml:space="preserve">
-    <value> · ознака недостаје</value>
-  </data>
-  <data name="PdfAnchorPageOutOfRange" xml:space="preserve">
-    <value> · ван PDF-а</value>
-  </data>
-  <data name="PdfAnchorRemoveHelp" xml:space="preserve">
-    <value>Уклања ову експлицитну калибрацију; може се применити резервно мапирање.</value>
-  </data>
-  <data name="PdfAnchorResetHelp" xml:space="preserve">
-    <value>Уклања све експлицитне калибрације; задржава нумерички резервни померај.</value>
-  </data>
-  <data name="PdfAnchorSetHelp" xml:space="preserve">
-    <value>Повезује изабрану EPUB ознаку са тренутном физичком PDF страном.</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Само за читање · PDF страна {1} од {2} · {3}</value>
-  </data>
-  <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
-    <value>На основу EPUB стр. {0} · {1} → PDF {2}.</value>
-  </data>
-  <data name="PdfMappingExplicit" xml:space="preserve">
-    <value>Директно калибрисано сидро.</value>
-  </data>
-  <data name="PdfMappingNeedsCalibration" xml:space="preserve">
-    <value>→ потребна је калибрација</value>
-  </data>
-  <data name="PdfMappingNumeric" xml:space="preserve">
-    <value>Нумеричка разлика ознаке у односу на калибрисано сидро.</value>
-  </data>
-  <data name="PdfMappingOffset" xml:space="preserve">
-    <value>Нумеричка EPUB ознака + резервни померај {0:+0;-0;0}.</value>
-  </data>
-  <data name="PdfMappingOrdinal" xml:space="preserve">
-    <value>Наставак по редоследу ознака од калибрисаног сидра; одштампане ознаке нису нумеричке.</value>
-  </data>
-  <data name="PdfMappingOutOfRange" xml:space="preserve">
-    <value> · ван учитаног PDF-а</value>
-  </data>
-  <data name="PdfMappingPhysicalPage" xml:space="preserve">
-    <value>→ Физичка PDF страна {0}</value>
-  </data>
-  <data name="PdfMappingUnresolved" xml:space="preserve">
-    <value>Нема једнозначног ефективног мапирања.</value>
-  </data>
-  <data name="PdfMarkerLabel" xml:space="preserve">
-    <value>EPUB стр. {0} · {1}</value>
-  </data>
-  <data name="PdfMarkerMissing" xml:space="preserve">
-    <value>Ознака недостаје · {0}</value>
   </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB стр. вишезначна</value>
@@ -876,9 +801,6 @@
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF тросмерно</value>
-  </data>
-  <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
-    <value>Физичка PDF страна за калибрацију</value>
   </data>
   <data name="PhysicalPdfIndex" xml:space="preserve">
     <value>PDF страна {0}/{1}</value>

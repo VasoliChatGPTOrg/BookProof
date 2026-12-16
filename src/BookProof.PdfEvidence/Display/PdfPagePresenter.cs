@@ -277,7 +277,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
             Scan.CompleteRender();
             UpdatePdfRenderStatus();
             ApplyLivePdfZoom();
-            host.UpdateLivePdfControls();
+            UpdateLivePdfControls();
             UpdatePdfReferenceRegion();
             host.UpdateLayout();
             RestorePdfReading();

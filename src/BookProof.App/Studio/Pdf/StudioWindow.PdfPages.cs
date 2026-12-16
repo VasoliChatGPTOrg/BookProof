@@ -58,7 +58,15 @@ public sealed partial class StudioWindow
         public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
         public void UpdateZoomStatus() => window.UpdateZoomStatus();
         public void PdfNavigationChanged() => window.PdfNavigationChanged();
-        public void UpdateLivePdfControls() => window.UpdateLivePdfControls();
+        public PdfAlignmentPanel Alignment => window._pdfAlignment;
+        public SyncPanes ActiveSyncPane => window.ActiveSyncPane;
+
+        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
+        public void MarkUnsaved() => window.SaveLabel.Text = UiText.Unsaved;
+        public void SelectSyncGroup( SyncPanes panes ) => window.SelectSyncGroup( panes );
+        public void CancelSynchronization() => window.CancelSynchronization();
+        public void UpdateCommandAvailability( IEnumerable<string> ids, Func<string, string> help ) => window.UpdateCommandAvailability( ids, help );
+        public void ReportRenderFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource, message );
         public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
     }
 }

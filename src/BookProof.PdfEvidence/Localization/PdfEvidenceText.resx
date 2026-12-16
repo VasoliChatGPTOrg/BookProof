@@ -217,4 +217,82 @@
   <data name="VerifyAgainstPdfCaption" xml:space="preserve">
     <value>Verify selected change against PDF</value>
   </data>
+  <data name="ExplicitAnchorsSelectARowToAdjustOrRemove" xml:space="preserve">
+    <value>{0} explicit anchors. Select a row to adjust or remove it.</value>
+  </data>
+  <data name="FallbackOffsetForNumericEPUBLabels" xml:space="preserve">
+    <value>Fallback offset for numeric EPUB labels</value>
+  </data>
+  <data name="MissingOrAmbiguousOriginalMarker" xml:space="preserve">
+    <value>Missing or ambiguous original marker · {0}</value>
+  </data>
+  <data name="NoExplicitAnchorsNumericLabelsUseTheFallbackOffset" xml:space="preserve">
+    <value>No explicit anchors. Numeric labels use the fallback offset.</value>
+  </data>
+  <data name="NoSourcePageMarkerAtThisLocationChangeChoose" xml:space="preserve">
+    <value>No source page marker at this location/change. Choose an original EPUB marker.</value>
+  </data>
+  <data name="PDFRenderingFailedMessage" xml:space="preserve">
+    <value>PDF rendering failed: {0}</value>
+  </data>
+  <data name="PdfAnchorFollowSelection" xml:space="preserve">
+    <value>From current original location / selected change</value>
+  </data>
+  <data name="PdfAnchorLabel" xml:space="preserve">
+    <value>EPUB p. {0} → PDF {1} · {2}{3}</value>
+  </data>
+  <data name="PdfAnchorMarkerAmbiguous" xml:space="preserve">
+    <value> · ambiguous marker</value>
+  </data>
+  <data name="PdfAnchorMarkerMissing" xml:space="preserve">
+    <value> · missing marker</value>
+  </data>
+  <data name="PdfAnchorPageOutOfRange" xml:space="preserve">
+    <value> · outside PDF</value>
+  </data>
+  <data name="PdfAnchorRemoveHelp" xml:space="preserve">
+    <value>Remove this explicit calibration; fallback mapping may apply.</value>
+  </data>
+  <data name="PdfAnchorResetHelp" xml:space="preserve">
+    <value>Remove all explicit calibrations; retain the numeric fallback offset.</value>
+  </data>
+  <data name="PdfAnchorSetHelp" xml:space="preserve">
+    <value>Link the selected EPUB marker to the current physical PDF page.</value>
+  </data>
+  <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
+    <value>Based on EPUB p. {0} · {1} → PDF {2}.</value>
+  </data>
+  <data name="PdfMappingExplicit" xml:space="preserve">
+    <value>Direct calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingNeedsCalibration" xml:space="preserve">
+    <value>→ calibration required</value>
+  </data>
+  <data name="PdfMappingNumeric" xml:space="preserve">
+    <value>Numeric label difference from calibrated anchor.</value>
+  </data>
+  <data name="PdfMappingOffset" xml:space="preserve">
+    <value>Numeric EPUB label + fallback offset {0:+0;-0;0}.</value>
+  </data>
+  <data name="PdfMappingOrdinal" xml:space="preserve">
+    <value>Marker-order continuation from calibrated anchor; printed labels are nonnumeric.</value>
+  </data>
+  <data name="PdfMappingOutOfRange" xml:space="preserve">
+    <value> · outside the loaded PDF</value>
+  </data>
+  <data name="PdfMappingPhysicalPage" xml:space="preserve">
+    <value>→ Physical PDF page {0}</value>
+  </data>
+  <data name="PdfMappingUnresolved" xml:space="preserve">
+    <value>No unambiguous effective mapping.</value>
+  </data>
+  <data name="PdfMarkerLabel" xml:space="preserve">
+    <value>EPUB p. {0} · {1}</value>
+  </data>
+  <data name="PdfMarkerMissing" xml:space="preserve">
+    <value>Missing marker · {0}</value>
+  </data>
+  <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
+    <value>Physical PDF page for calibration</value>
+  </data>
 </root>

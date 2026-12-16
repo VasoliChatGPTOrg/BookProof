@@ -61,7 +61,7 @@ public sealed partial class StudioWindow
         AttachDocumentTabActions();
         AttachRibbonActions();
         AttachDocumentAndReviewEvents();
-        AttachPdfInputEvents();
+        PdfPages.AttachPdfInputEvents();
         AttachWorkspaceShortcuts();
         AttachInlineFormattingShortcuts();
         AttachPasteShortcuts();
@@ -132,43 +132,6 @@ public sealed partial class StudioWindow
             if ( !_rendering.Suppressed )
             {
                 _navigation.Changes.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
-            }
-        };
-    }
-
-    private void AttachPdfInputEvents()
-    {
-        _pdfAlignment.Page.ValueChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( !_settingPdfAlignment.Suppressed )
-            {
-                await PdfPages.SetLivePdfPageAsync( ( int ) ( _pdfAlignment.Page.Value ?? 1 ), synchronize: false );
-            }
-        } );
-        _pdfAlignment.Offset.ValueChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( _settingPdfAlignment.Suppressed )
-                return;
-            var offset = ( int ) ( _pdfAlignment.Offset.Value ?? 0 );
-            if ( offset == Session.Project.PageMapping.Offset )
-                return;
-            CancelSynchronization();
-            Session.SetPdfPageOffset( offset );
-            SaveLabel.Text = UiText.Unsaved;
-            await FollowLivePdfAsync();
-        } );
-        _pdfAlignment.Follow.IsCheckedChanged += ( _, _ ) =>
-        {
-            if ( _settingPdfAlignment.Suppressed )
-                return;
-            State.FollowPdf = _pdfAlignment.Follow.IsChecked == true;
-            if ( !State.FollowPdf )
-            {
-                SelectSyncGroup( SyncPanes.Books );
-            }
-            else
-            {
-                SelectSyncGroup( State.EffectiveSyncGroup | SyncPanes.Pdf );
             }
         };
     }
