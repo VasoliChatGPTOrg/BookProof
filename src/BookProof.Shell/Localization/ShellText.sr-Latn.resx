@@ -336,4 +336,31 @@
   <data name="RecoveryVersionsDiscarded" xml:space="preserve">
     <value>Verzije za oporavak su odbačene</value>
   </data>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je otvoren. {1} njegovih komandi ovde nije poznato i prikazano je onemogućeno.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>Radni prostor nije mogao da se sačuva uz podešavanja.</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Uvoz {0} je otkazan; sačuvani radni prostori nisu izmenjeni.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen iz {1}. Otvorite ga iz birača radnih prostora.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Radni prostor {0} je uvezen. {1} komandi ovde nije poznato i ostaje nerazrešeno u definiciji: {2}.</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Radni prostor {0} je sačuvan i otvoren. Nacrti, istorija i pozicije čitanja nisu izmenjeni.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>Sačuvani raspored iz {1} uvezen je kao radni prostor {0}.</value>
+  </data>
+  <data name="WorkspaceOpened" xml:space="preserve">
+    <value>Otvoren je radni prostor {0}. Nacrti, istorija i pozicije čitanja nisu promenjeni.</value>
+  </data>
 </root>

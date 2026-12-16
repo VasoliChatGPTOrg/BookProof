@@ -3219,9 +3219,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="CurrentWorkspaceFormat" xml:space="preserve">
     <value>{0} · current</value>
   </data>
-  <data name="WorkspaceOpened" xml:space="preserve">
-    <value>{0} workspace opened. Drafts, history and reading positions are unchanged.</value>
-  </data>
   <data name="WorkspaceAlreadyOpen" xml:space="preserve">
     <value>The {0} workspace is already open.</value>
   </data>
@@ -3309,24 +3306,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Workspace {0} exported to {1}.</value>
   </data>
-  <data name="WorkspaceImported" xml:space="preserve">
-    <value>Workspace {0} imported from {1}. Open it from the workspace picker.</value>
-  </data>
-  <data name="WorkspaceMigrated" xml:space="preserve">
-    <value>The saved layout in {1} was imported as workspace {0}.</value>
-  </data>
-  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
-    <value>Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.</value>
-  </data>
-  <data name="WorkspaceImportRefused" xml:space="preserve">
-    <value>{0} was not imported: {1}</value>
-  </data>
-  <data name="WorkspaceImportCancelled" xml:space="preserve">
-    <value>Importing {0} was cancelled; the kept workspaces are unchanged.</value>
-  </data>
-  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
-    <value>The workspace could not be stored with the preferences.</value>
-  </data>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>This edition does not include that workspace.</value>
   </data>
@@ -3354,17 +3333,11 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Keep both</value>
   </data>
-  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
-    <value>Workspace {0} opened. {1} of its commands are unknown here and shown disabled.</value>
-  </data>
   <data name="CustomizeRibbonCommand" xml:space="preserve">
     <value>Customize workspace and ribbon…</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>My workspace</value>
-  </data>
-  <data name="WorkspaceKept" xml:space="preserve">
-    <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
   </data>
   <data name="CompleteWhileTypingCommand" xml:space="preserve">
     <value>Complete While Typing</value>

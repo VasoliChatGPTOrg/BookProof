@@ -109,7 +109,7 @@ public sealed partial class StudioWindow
         FitRibbonHeader();
         ShowActiveLayoutName();
         UpdateRibbonAvailability();
-        GlobalStatus.Text = UiText.Format( UiText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
+        GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
     }
 
     /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>

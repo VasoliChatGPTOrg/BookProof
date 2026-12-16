@@ -230,7 +230,7 @@ internal sealed partial class GuiSuite
             Check( studio.State is { ActiveWorkspace: WorkspaceKind.Review, Mode: WorkMode.Edit, EditingArrangement: EditingArrangement.Proofreading }
                 && Equals( ( studio.Ribbon.SelectedItem as TabItem )?.Tag, StudioRibbonTab.Proofing ),
                 "Review did not open with its own arrangement and ribbon: " + studio.GlobalStatus.Text );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceOpened, UiText.WorkspaceReviewTitle ), "Review did not announce itself: " + studio.GlobalStatus.Text );
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceOpened, UiText.WorkspaceReviewTitle ), "Review did not announce itself: " + studio.GlobalStatus.Text );
             Check( Tab( StudioRibbonTab.View ).IsVisible && !Tab( StudioRibbonTab.Home ).IsVisible && !Tab( StudioRibbonTab.Design ).IsVisible && !Tab( StudioRibbonTab.Compare ).IsVisible,
                 "Review shows ribbons that are not its own" );
             Check( Kept(), "Opening Review changed the draft or the book" );

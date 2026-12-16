@@ -1,10 +1,14 @@
+using System.Collections.Immutable;
+using System.Text;
 using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.UI.Dialogs;
 
 namespace Vipl.BookProof.Shell.Tests;
 
@@ -18,6 +22,46 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await Recovery();
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+
+        // #651: a pending import belongs to this workspace. A close during either await leaves the kept list alone.
+        await Test( "Closing during portable workspace import cannot overwrite the kept definition",
+            async () =>
+            {
+                var state = new WorkspaceState
+                {
+                    Mode = WorkMode.Edit
+                };
+                var saved = WorkspaceLibrary.Capture( EditLayout, state, null, StudioRibbonTab.Home, "Desk", WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit ) );
+                ImmutableArray<byte> bytes = [ .. Encoding.UTF8.GetBytes( CustomWorkspaceFile.Serialize( saved ) ) ];
+                var closed = false;
+                var writes = 0;
+                var choices = 0;
+                var library = new WorkspaceLibrary( () => [ saved ],
+                    _ =>
+                    {
+                        writes ++;
+                        return true;
+                    }, _ => true, () => closed );
+                await library.ImportAsync( "desk.bpworkspace",
+                    _ =>
+                    {
+                        closed = true;
+                        return Task.FromResult( bytes );
+                    }, Resolve );
+                Check( writes == 0 && choices == 0 );
+                closed = false;
+                await library.ImportAsync( "desk.bpworkspace", _ => Task.FromResult( bytes ), Resolve );
+                Check( writes == 0 && choices == 1 );
+                return;
+
+                Task<ConfirmationChoice> Resolve( string name )
+                {
+                    Check( name == saved.Name );
+                    choices ++;
+                    closed = true;
+                    return Task.FromResult( ConfirmationChoice.Replace );
+                }
+            } );
 
         // #651 and #573. A phone keeps the selected visible tool and falls back in navigator, inspector, bottom order.
         await Test( "A compact workspace shows one available tool region without changing the saved layout",

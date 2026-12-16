@@ -3220,9 +3220,6 @@
   <data name="CurrentWorkspaceFormat" xml:space="preserve">
     <value>{0} · тренутни</value>
   </data>
-  <data name="WorkspaceOpened" xml:space="preserve">
-    <value>Отворен је радни простор {0}. Нацрти, историја и позиције читања нису промењени.</value>
-  </data>
   <data name="WorkspaceAlreadyOpen" xml:space="preserve">
     <value>Радни простор {0} је већ отворен.</value>
   </data>
@@ -3310,24 +3307,6 @@
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Радни простор {0} је извезен у {1}.</value>
   </data>
-  <data name="WorkspaceImported" xml:space="preserve">
-    <value>Радни простор {0} је увезен из {1}. Отворите га из бирача радних простора.</value>
-  </data>
-  <data name="WorkspaceMigrated" xml:space="preserve">
-    <value>Сачувани распоред из {1} увезен је као радни простор {0}.</value>
-  </data>
-  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
-    <value>Радни простор {0} је увезен. {1} команди овде није познато и остаје неразрешено у дефиницији: {2}.</value>
-  </data>
-  <data name="WorkspaceImportRefused" xml:space="preserve">
-    <value>{0} није увезен: {1}</value>
-  </data>
-  <data name="WorkspaceImportCancelled" xml:space="preserve">
-    <value>Увоз {0} је отказан; сачувани радни простори нису измењени.</value>
-  </data>
-  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
-    <value>Радни простор није могао да се сачува уз подешавања.</value>
-  </data>
   <data name="WorkspaceNotIncluded" xml:space="preserve">
     <value>Ово издање не садржи тај радни простор.</value>
   </data>
@@ -3355,17 +3334,11 @@
   <data name="KeepBothWorkspaces" xml:space="preserve">
     <value>Задржи оба</value>
   </data>
-  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
-    <value>Радни простор {0} је отворен. {1} његових команди овде није познато и приказано је онемогућено.</value>
-  </data>
   <data name="CustomizeRibbonCommand" xml:space="preserve">
     <value>Прилагоди радни простор и траку…</value>
   </data>
   <data name="NewWorkspaceName" xml:space="preserve">
     <value>Мој радни простор</value>
-  </data>
-  <data name="WorkspaceKept" xml:space="preserve">
-    <value>Радни простор {0} је сачуван и отворен. Нацрти, историја и позиције читања нису измењени.</value>
   </data>
   <data name="CompleteWhileTypingCommand" xml:space="preserve">
     <value>Допуњавај током куцања</value>

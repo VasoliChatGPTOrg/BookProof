@@ -336,4 +336,31 @@
   <data name="RecoveryVersionsDiscarded" xml:space="preserve">
     <value>Recovery versions discarded</value>
   </data>
+  <data name="CustomWorkspaceOpenedUnresolved" xml:space="preserve">
+    <value>Workspace {0} opened. {1} of its commands are unknown here and shown disabled.</value>
+  </data>
+  <data name="WorkspaceCouldNotBeStored" xml:space="preserve">
+    <value>The workspace could not be stored with the preferences.</value>
+  </data>
+  <data name="WorkspaceImportCancelled" xml:space="preserve">
+    <value>Importing {0} was cancelled; the kept workspaces are unchanged.</value>
+  </data>
+  <data name="WorkspaceImportRefused" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
+  <data name="WorkspaceImported" xml:space="preserve">
+    <value>Workspace {0} imported from {1}. Open it from the workspace picker.</value>
+  </data>
+  <data name="WorkspaceImportedUnresolved" xml:space="preserve">
+    <value>Workspace {0} imported. {1} commands are unknown here and stay in the definition unresolved: {2}.</value>
+  </data>
+  <data name="WorkspaceKept" xml:space="preserve">
+    <value>Workspace {0} is kept and open. Drafts, history and reading positions are unchanged.</value>
+  </data>
+  <data name="WorkspaceMigrated" xml:space="preserve">
+    <value>The saved layout in {1} was imported as workspace {0}.</value>
+  </data>
+  <data name="WorkspaceOpened" xml:space="preserve">
+    <value>{0} workspace opened. Drafts, history and reading positions are unchanged.</value>
+  </data>
 </root>

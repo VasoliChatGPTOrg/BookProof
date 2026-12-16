@@ -35,7 +35,7 @@ internal sealed partial class GuiSuite
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( FilePatterns.WorkspacePattern ) ? file : null );
         Execute( studio, "workspace-import" );
         Check( Kept().SequenceEqual( [ "Proofing desk" ] ) && File.Exists( store )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, "Proofing desk", 1, "future-command" ) && Untouched(),
+            && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceImportedUnresolved, "Proofing desk", 1, "future-command" ) && Untouched(),
             "The workspace was not imported with its unresolved command named: " + studio.GlobalStatus.Text );
         Check( PickerRows().SequenceEqual( [ UiText.Format( ControlsText.TwoPartDetail, "Proofing desk", UiText.WorkspaceReviewTitle ) ] ), "The picker does not list the kept workspace: " + string.Join( ", ", PickerRows() ) );
 
@@ -44,7 +44,7 @@ internal sealed partial class GuiSuite
         Check( studio.State is { ActiveWorkspace: WorkspaceKind.Edit, InspectorHidden: false }, "The Edit workspace did not open with its Inspector" );
         Execute( studio, "workspace-custom:desk-1" );
         Check( studio.State is { ActiveWorkspace: WorkspaceKind.Review, InspectorHidden: true }
-               && studio.GlobalStatus.Text == UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, "Proofing desk", 1 ) && Untouched(),
+               && studio.GlobalStatus.Text == UiText.Format( ShellText.CustomWorkspaceOpenedUnresolved, "Proofing desk", 1 ) && Untouched(),
             "The kept workspace was not opened over its built-in one: " + studio.GlobalStatus.Text );
 
         // Its own tab is drawn by the ribbon's command controls: Paste is the registered command although Home is hidden.
@@ -91,7 +91,7 @@ internal sealed partial class GuiSuite
         };
         var before = File.ReadAllText( store );
         Execute( studio, "workspace-import" );
-        Check( collided == "Proofing desk" && File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportCancelled, "review-desk.bpworkspace" ),
+        Check( collided == "Proofing desk" && File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceImportCancelled, "review-desk.bpworkspace" ),
             "A cancelled collision changed the kept workspaces: " + studio.GlobalStatus.Text );
         studio.Answers.WorkspaceCollision = _ => Task.FromResult( ConfirmationChoice.Save );
         Execute( studio, "workspace-import" );
@@ -123,7 +123,7 @@ internal sealed partial class GuiSuite
         {
             File.WriteAllText( file, text );
             Execute( studio, "workspace-import" );
-            Check( File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportRefused, "review-desk.bpworkspace", reason ) && Untouched(),
+            Check( File.ReadAllText( store ) == before && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceImportRefused, "review-desk.bpworkspace", reason ) && Untouched(),
                 "A file that is not a usable workspace changed the kept workspaces: " + studio.GlobalStatus.Text );
         }
     } );
@@ -149,7 +149,7 @@ internal sealed partial class GuiSuite
             File.WriteAllText( file, CustomWorkspaceFile.Serialize( desk ) );
             studio.Files.Pick = ( _, _ ) => Task.FromResult<string?>( file );
             Execute( studio, "workspace-import" );
-            Check( studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceImportedUnresolved, desk.Name, 1, incomplete ),
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceImportedUnresolved, desk.Name, 1, incomplete ),
                 "The import recognized an incomplete layout command: " + studio.GlobalStatus.Text );
             Execute( studio, "workspace-custom:" + desk.Id );
             studio.UpdateLayout();
@@ -278,7 +278,7 @@ internal sealed partial class GuiSuite
         studio.UpdateLayout();
         var own = studio.Ribbon.Items.OfType<TabItem>().Single( tab => tab.Header as string == "Desk" );
         var placed = own.GetLogicalDescendants().OfType<Button>().ToArray();
-        Check( studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] ) && File.Exists( store ) && studio.GlobalStatus.Text == UiText.Format( UiText.WorkspaceKept, "Writing desk" )
+        Check( studio.KeptWorkspaceNames().SequenceEqual( [ "Writing desk" ] ) && File.Exists( store ) && studio.GlobalStatus.Text == UiText.Format( ShellText.WorkspaceKept, "Writing desk" )
             && ReferenceEquals( studio.Ribbon.SelectedItem, own ) && Untouched(),
             "The design was not kept and opened: " + studio.GlobalStatus.Text + " / opens with " + ( studio.Ribbon.SelectedItem as TabItem )?.Header + " / " + string.Join( ", ", studio.KeptWorkspaceNames() ) );
         Check( studio.Ribbon.Items.OfType<TabItem>().Where( tab => tab.IsVisible ).All( tab => tab.Tag is not StudioRibbonTab.Home )
