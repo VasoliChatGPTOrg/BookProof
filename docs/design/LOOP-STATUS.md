@@ -2,19 +2,31 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [2db71263](https://github.com/VasoliChatGPTOrg/BookProof/commit/2db71263),
+Through [5a3fd74c](https://github.com/VasoliChatGPTOrg/BookProof/commit/5a3fd74c),
 all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 2db71263 |
+| Tracked sources | At the handoff | At 5a3fd74c |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.20% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,156 |
-| StudioWindow files under App/Studio | 172 | 161 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 22.72% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 10,609 |
+| StudioWindow files under App/Studio | 172 | 160 |
 
-The latest source count is 128,690, including App 13,401 and Core 16,456.
+The latest source count is 128,946, including App 12,836 and Core 16,456.
+Shell now owns project replacement, confirmation and command routing
+(`423588d7`, `6553ce71`, `b1fb92eb`, `69969a4e`). The router keeps active
+operations intact during cancellation and picker requests (`8d26f185`).
+The explorer uses EPUB-owned commands and the installed keyboard shortcuts
+(`e6dc2942`). Navigation rejects stale raw matches and supplies contents
+history and note traversal (`8fb25dd4`, `13b8b316`). Review restores the
+selected change after comparison (`258e2ad2`). DocumentSurfaces owns the
+sample book, split and floating view operations and guide updates
+(`03e60b7d`, `2ce1a73d`, `cca7f604`). Reading supplies printed source pages
+and clean view. DocumentSurfaces supplies the ink tools. Formatting applies
+the font commands (`94639446`, `5a3fd74c`, `986f538b`).
+
 Shell restores project arrangements and named layouts (`bef21bf7`, `fffb6204`,
 `8a1a3424`). DocumentSurfaces renders flow, page markers and images in both the
 read-only and editable views (`f148f26e`). Reading can now open an independent
@@ -139,7 +151,20 @@ at `f148f26e` verified
 [DocumentNavigation](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153289032440),
 [UI](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153288848971)
 and [Ribbon.Contracts](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351/job/153289032283).
-Check later commits separately.
+This run verified 34/49 packages (16 built, 18 reused). Nine failed
+and six were blocked. Eight functional areas had every package verified.
+Completed jobs spanned 2,007 seconds and used 201.52 runner minutes.
+The corrections were Findings `456a06fc`, Automation `8811da80`, PrintSetup
+`91081e2e`, DocumentSurfaces `e2e090c5`, Ribbon `458a9412`, SourceEditing
+`7bc38d46`, Navigation `b79cbd72`, Shell `d2980447` and Zotero `74d8b5c0`.
+
+[Build 1714](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753)
+at `8fb25dd4` verified the [Composition package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153309766780)
+with command execution modes and the [EPUB structure package](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49765063753/job/153314753183)
+with the explorer menu. It predates the Zotero correction and the most recent
+editor adapters. Check the next run for Automation `82ae201f`, DocumentSurfaces
+`cca7f604`, Navigation and Findings `383f2daa`, Ribbon `fc94bffc`,
+SourceEditing `b9409b4e`, Shell `d745f8bb` and PrintSetup `6ae88a46`.
 
 With `5db0d5ad` the Reading contract resolves the controls on all three
 pages with the reader's actual installed catalogs. DocumentNavigation
