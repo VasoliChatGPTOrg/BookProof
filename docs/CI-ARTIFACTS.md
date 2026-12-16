@@ -197,7 +197,11 @@ workflow. The cleanup review option generates a review patch only.
 
 The `reading-edition` contract uses the static reader profile. On new contract
 inputs it also launches a trimmed Linux x64 test executable. Its reported
-duration includes the tests. It supplies no end-user Reading download.
+duration includes the tests. It opens an EPUB through the independent reader,
+checks navigation and bookmarks, and saves an archive containing a Print
+workspace, a newer module section and binary data. The GUI suite exercises
+the shared renderer with an actual theme. The test executable supplies no
+end-user Reading download.
 `BookProofIncludePublishing=false`, `BookProofIncludeLexicon=false` and the
 References and Zotero switches exercise omitted features in the Studio hosts.
 

@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `af4f0c35`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `2db71263`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -90,9 +90,10 @@ tested `858c5779`. [Build 1645](https://github.com/VasoliChatGPTOrg/BookProof/ac
 tested `ce2288be`. [Build 1666](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49750328260)
 tested `48a6becc`. The checkpoint lists the fixes for 1610, 1645 and 1666.
 [Build 1679](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49754330631)
-started on `af4f0c35` before the Zotero cleanup in `d0956967`. Check the latest main job for the changes to
-Synchronization, Navigation, Shell, PrintSetup and the host adapters before
-assessing the [integration and release evidence](CI-ARTIFACTS.md).
+on `af4f0c35` verified 25 packages including Print. The two cleanup failures
+were fixed by `22a4cae5` and `c0e12444`. [Build 1694](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49758699351)
+on `f148f26e` passed both of those jobs. Inspect later jobs for ReadingChapter,
+the report commands, control bindings and the Reading archive round trip.
 GitHub coalesces subsequent
 pushes. Check the tested SHA for all later work, particularly the headless
 packages and the integrated adapters. Keep the module-only mode during extraction,
