@@ -136,12 +136,13 @@ internal sealed partial class GuiSuite
             var studio = OpenTwoDocumentTabs();
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation { Path: "second.xhtml" } );
             var headers = tab.ContextMenu!.Items.OfType<MenuItem>().Select( item => item.Header as string ).ToArray();
-            string[] expected = [ UiText.CloseOtherTabs, UiText.PinTab, UiText.SplitRight, UiText.SplitDown, UiText.FloatDocument, UiText.MaximizeEditor, UiText.RevealInResources ];
+            // #654. The tab controller owns the context menu and its localized labels.
+            string[] expected = [ DocumentSurfacesText.CloseOtherTabs, UiText.PinTab, DocumentSurfacesText.SplitRight, DocumentSurfacesText.SplitDown, DocumentSurfacesText.FloatDocument, DocumentSurfacesText.MaximizeEditor, DocumentSurfacesText.RevealInResources ];
             Check( expected.All( headers.Contains ), "The tab menu lacks: " + string.Join( ", ", expected.Except( headers ) ) );
 
             var open = studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).ToArray();
             Check( open.Length == 2, "The fixture does not have two open tabs: " + string.Join( ",", open ) );
-            tab.ContextMenu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, UiText.CloseOtherTabs ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
+            tab.ContextMenu.Items.OfType<MenuItem>().Single( item => Equals( item.Header, DocumentSurfacesText.CloseOtherTabs ) ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.DocumentTabActionTask );
             Settle( studio );
             Check( studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).SequenceEqual( [ "second.xhtml" ] ), "Close others did not leave exactly the chosen tab" );

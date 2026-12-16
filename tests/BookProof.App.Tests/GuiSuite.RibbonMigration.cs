@@ -226,9 +226,9 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
-                    new( UiText.View, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
+                    new( UiText.View, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
                 services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
-                    new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
+                    new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
             } );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
             var strip = ( RibbonStrip ) tab.Content!;
@@ -303,7 +303,7 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.Home, "proof", 25,
-                    () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", UiText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
+                    () => new( ControlsText.Preview, 2, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Icon ) ) );
             } );
             var home = SelectRibbonPage( studio, StudioRibbonTab.Home );
             var groups = ( ( RibbonStrip ) home.Content! ).Children.OfType<RibbonGroup>();
@@ -398,7 +398,7 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddSingleton( new ApplicationMenuSection( "additional", 5, () => UiText.MenuApplication ) );
-                services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => UiText.MaximizeEditor ) );
+                services.AddSingleton( new MenuPlacement( "additional", "maximize-editor", 10, () => DocumentSurfacesText.MaximizeEditor ) );
                 services.AddSingleton( new MenuPlacement( ApplicationMenuLayout.Settings, "theme-graphite", 15, () => UiText.Graphite ) );
             } );
             Execute( studio, "application-menu" );

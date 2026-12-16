@@ -393,4 +393,88 @@
   <data name="SelectParagraph" xml:space="preserve">
     <value>Select paragraph</value>
   </data>
+  <data name="ActiveDocumentHelpPrefix" xml:space="preserve">
+    <value>Active document. </value>
+  </data>
+  <data name="BookTabIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close {0}</value>
+  </data>
+  <data name="CloseDocument" xml:space="preserve">
+    <value>Close document</value>
+  </data>
+  <data name="CloseDocument2" xml:space="preserve">
+    <value>Close {0} document {1}</value>
+  </data>
+  <data name="CloseDocumentCanceled" xml:space="preserve">
+    <value>Close document canceled.</value>
+  </data>
+  <data name="CloseDocumentFailedMessage" xml:space="preserve">
+    <value>Close document failed: {0}</value>
+  </data>
+  <data name="CloseOtherTabs" xml:space="preserve">
+    <value>Close others</value>
+  </data>
+  <data name="ClosedEPUBResourceRetained" xml:space="preserve">
+    <value>Closed {0} · EPUB resource retained</value>
+  </data>
+  <data name="FloatDocument" xml:space="preserve">
+    <value>Float</value>
+  </data>
+  <data name="InvalidDraftTabHelp" xml:space="preserve">
+    <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
+  </data>
+  <data name="MaximizeEditor" xml:space="preserve">
+    <value>Maximize editor</value>
+  </data>
+  <data name="MoveTabLeft" xml:space="preserve">
+    <value>Move tab left</value>
+  </data>
+  <data name="MoveTabRight" xml:space="preserve">
+    <value>Move tab right</value>
+  </data>
+  <data name="MovedToTabDraftsRetained" xml:space="preserve">
+    <value>Moved {0} to tab {1} · drafts retained</value>
+  </data>
+  <data name="PinnedTabHelpPrefix" xml:space="preserve">
+    <value>Pinned. </value>
+  </data>
+  <data name="ReadOnlyTabHelp" xml:space="preserve">
+    <value>Read-only. Select and copy text.</value>
+  </data>
+  <data name="RevealInResources" xml:space="preserve">
+    <value>Reveal in Resources</value>
+  </data>
+  <data name="SplitDown" xml:space="preserve">
+    <value>Split down</value>
+  </data>
+  <data name="SplitRight" xml:space="preserve">
+    <value>Split right</value>
+  </data>
+  <data name="TabPinned" xml:space="preserve">
+    <value>{0} pinned to the start of its tabs</value>
+  </data>
+  <data name="TabUnpinned" xml:space="preserve">
+    <value>{0} is no longer pinned</value>
+  </data>
+  <data name="TheDocumentChangedWhileTheClosePromptWasOpen" xml:space="preserve">
+    <value>The document changed while the close prompt was open. Close canceled.</value>
+  </data>
+  <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
+    <value>The project was not fully saved. The document remains open.</value>
+  </data>
+  <data name="UnappliedDraftTabHelp" xml:space="preserve">
+    <value>Unapplied draft. Apply updates the book; Save also persists the project.</value>
+  </data>
+  <data name="UnpinTab" xml:space="preserve">
+    <value>Unpin tab</value>
+  </data>
+  <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
+    <value>Wait for the current document or file operation.</value>
+  </data>
+  <data name="WritableTabHelp" xml:space="preserve">
+    <value>Editable. No unapplied draft.</value>
+  </data>
 </root>

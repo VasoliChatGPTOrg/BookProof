@@ -98,7 +98,7 @@ public sealed partial class StudioWindow
                 GalleryListAction( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels", flyout ),
                 GalleryListAction( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open", flyout ),
                 GalleryListAction( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save", flyout ),
-                GalleryListAction( "maximize-editor", UiText.MaximizeEditor, "document", flyout )
+                GalleryListAction( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document", flyout )
             }
         };
         // Reserve the gallery inset inside and outside the flyout on narrow screens.

@@ -296,7 +296,7 @@ public sealed partial class StudioWindow : Window
         {
             documents.Items.Add( new TabItem
             {
-                Header = Row( Glyph( "document" ), Text( "Predgovor.xhtml" ), IconCommand( "close-tab", UiText.CloseDocument, "close" ) )
+                Header = Row( Glyph( "document" ), Text( "Predgovor.xhtml" ), IconCommand( "close-tab", DocumentSurfacesText.CloseDocument, "close" ) )
             } );
             documents.Items.Add( new TabItem
             {

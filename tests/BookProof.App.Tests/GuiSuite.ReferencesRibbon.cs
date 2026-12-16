@@ -256,7 +256,7 @@ internal sealed partial class GuiSuite
             .Where( button => button.Classes.Contains( "studio-pane-command" ) )
             .Select( AutomationProperties.GetName )
             .ToArray();
-        Check( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, UiText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
+        Check( paneCommands.SequenceEqual( [ UiText.RibbonStartComparison, DocumentSurfacesText.MaximizeEditor ] ), "The editing header lacks its comparison and maximize commands: " + string.Join( ", ", paneCommands ) );
         Check( Left( "Book" ) < Left( "File" ) && Left( "File" ) < Left( "Role" ), "The header identity is out of order" );
 
         var zoom = Find<Slider>( studio, "StudioZoom" );

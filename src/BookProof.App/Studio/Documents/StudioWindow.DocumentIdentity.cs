@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
         // Comparison panes are narrow and keep their whole identity; the editing pane has room for its own maximize.
         if ( State.Mode == WorkMode.Edit )
         {
-            row.Children.Add( PaneCommand( "maximize-editor", UiText.MaximizeEditor, "document" ) );
+            row.Children.Add( PaneCommand( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document" ) );
         }
         return row;
     }
@@ -194,69 +194,6 @@ public sealed partial class StudioWindow
         Classes = { StudioClasses.SourcePlaceholder },
         Children = { WrappedText( message ), action }
     };
-
-    private void UpdateDocumentTabState( TabItem tab, SourceBuffer? buffer, bool readOnly )
-    {
-        var location = ( DocumentLocation ) tab.Tag!;
-        var draft = buffer?.Modified == true;
-        var invalid = draft && buffer?.Error is not null;
-        SetDocumentTabState( tab, System.IO.Path.GetFileName( location.Path ), readOnly, draft, invalid );
-        var pinned = State.IsPinned( location.Side, location.Path );
-        tab.Classes.Set( StudioClasses.Pinned, pinned );
-        // The tab's menu names the action that is possible now.
-        tab.ContextMenu?.Items.OfType<MenuItem>().FirstOrDefault( item => Equals( item.Tag, PinMenuItem ) )?.Header = pinned ? UiText.UnpinTab : UiText.PinTab;
-        if ( pinned )
-        {
-            AutomationProperties.SetHelpText( tab, UiText.PinnedTabHelpPrefix + AutomationProperties.GetHelpText( tab ) );
-        }
-    }
-
-    private static void SetDocumentTabState( TabItem tab, string title, bool readOnly, bool draft, bool invalid )
-    {
-        tab.Classes.Set( StudioClasses.Draft, draft );
-        tab.Classes.Set( StudioClasses.ReadOnly, readOnly );
-        if ( tab.Header is TextBlock label )
-        {
-            label.Text = title + ( draft ? " ●" : "" );
-        }
-
-        var state = readOnly ? UiText.ReadOnlyTabHelp : invalid ? UiText.InvalidDraftTabHelp : draft ? UiText.UnappliedDraftTabHelp : UiText.WritableTabHelp;
-        AutomationProperties.SetHelpText( tab, ( tab.IsSelected ? UiText.ActiveDocumentHelpPrefix : "" ) + state );
-    }
-
-    private void UpdateDocumentTabStates()
-    {
-        if ( State.Mode == WorkMode.Compare )
-        {
-            UpdateBookTabStates();
-            return;
-        }
-
-        var buffers = Session.Buffers.ToDictionary( buffer => ( buffer.Side, buffer.Path ) );
-        var editable = Session.Project.After?.AllDocuments.Select( document => document.Path ).ToHashSet( StringComparer.Ordinal ) ?? [];
-        foreach ( var tab in DocumentTabs.Items.OfType<TabItem>() )
-        {
-            if ( tab.Tag is not DocumentLocation location )
-                continue;
-            var buffer = buffers.GetValueOrDefault( ( location.Side, location.Path ) );
-            UpdateDocumentTabState( tab, buffer, buffer?.ReadOnly ?? ( location.Side == BookSide.Original || !editable.Contains( location.Path ) ) );
-        }
-    }
-
-    private TabItem DocumentTab( DocumentLocation location )
-    {
-        var header = ChromeText( System.IO.Path.GetFileName( location.Path ), StudioClasses.DocumentTabTitle );
-        var tab = new TabItem
-        {
-            Classes = { StudioClasses.DocumentTab },
-            Header = header,
-            Tag = location
-        };
-        var label = UiText.Format( UiText.BookTabIdentity, UiText.Caption( location.Side ), location.Path );
-        Describe( tab, label );
-        AttachDocumentTab( tab, location );
-        return tab;
-    }
 
     private TextBlock ResourceBoundary( SourceBuffer buffer, bool design = false )
     {

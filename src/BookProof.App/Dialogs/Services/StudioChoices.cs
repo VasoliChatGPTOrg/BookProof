@@ -11,7 +11,7 @@ internal sealed class StudioChoices : IStudioChoices
     public Task<ConfirmationChoice> CloseDocumentAsync( Window owner, DocumentLocation location ) =>
         DialogViewWindow.ShowAsync<ConfirmationChoice>( owner, new ConfirmationDialog( "StudioCloseDocumentDialog",
             StudioClasses.CloseDocumentDialog,
-            UiText.CloseDocument,
+            DocumentSurfacesText.CloseDocument,
             UiText.Format( UiText.ThisDocumentHasAnUnappliedDraftSaveProjectIncludes, UiText.Caption( location.Side ), location.Path ),
             ( UiText.SaveProjectThenClose, ConfirmationChoice.Save ),
             ( UiText.DiscardThisDraft, ConfirmationChoice.Discard ),

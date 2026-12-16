@@ -404,12 +404,12 @@ internal sealed partial class GuiSuite
         Choose( "second.xhtml", UiText.PinTab );
         Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ) && Tab( "second.xhtml" ).Classes.Contains( "studio-pinned" ) && !Tab( "book.xhtml" ).Classes.Contains( "studio-pinned" ),
             "The pinned tab does not lead its strip with its mark: " + string.Join( ",", Open() ) );
-        Check( Equals( Menu( "second.xhtml", UiText.PinTab, UiText.UnpinTab ).Header, UiText.UnpinTab ), "The pinned tab does not offer Unpin" );
-        Check( AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.StartsWith( UiText.PinnedTabHelpPrefix, StringComparison.Ordinal ), "The pinned tab does not say that it is pinned: " + AutomationProperties.GetHelpText( Tab( "second.xhtml" ) ) );
+        Check( Equals( Menu( "second.xhtml", UiText.PinTab, DocumentSurfacesText.UnpinTab ).Header, DocumentSurfacesText.UnpinTab ), "The pinned tab does not offer Unpin" );
+        Check( AutomationProperties.GetHelpText( Tab( "second.xhtml" ) )!.StartsWith( DocumentSurfacesText.PinnedTabHelpPrefix, StringComparison.Ordinal ), "The pinned tab does not say that it is pinned: " + AutomationProperties.GetHelpText( Tab( "second.xhtml" ) ) );
         Check( Preserved( studio.Session.Project.After!, baseline ), "Pinning changed the book" );
 
         // Close others from the unpinned tab keeps the pinned one.
-        Choose( "book.xhtml", UiText.CloseOtherTabs );
+        Choose( "book.xhtml", DocumentSurfacesText.CloseOtherTabs );
         Check( Open().SequenceEqual( [ "second.xhtml", "book.xhtml" ] ), "Close others closed a pinned tab: " + string.Join( ",", Open() ) );
 
         // The pin belongs to the workspace: a layout switch and a reopened project keep it.

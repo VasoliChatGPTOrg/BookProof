@@ -864,11 +864,11 @@ internal sealed partial class GuiSuite
             var navigation = studio.ExecuteAsync( "source-go-line" );
             Check( !navigation.IsCompleted );
             CloseRevisionTabAnswering( studio, path, ConfirmationChoice.Cancel );
-            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.CloseDocumentCanceled );
             pending.SetResult( new( 3, 1 ) );
             Pump( navigation );
             Check( SourceSelection.Capture( editor ) == selection );
-            Check( studio.GlobalStatus.Text == UiText.CloseDocumentCanceled );
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.CloseDocumentCanceled );
             Check( studio.Session.Open( BookSide.Revision, path ).Draft == draft );
             studio.CloseTestSession();
         } );

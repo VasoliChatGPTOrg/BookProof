@@ -12,9 +12,6 @@
   <data name="AFileWriteIsInProgressNewEditsRemain" xml:space="preserve">
     <value>A file write is in progress. New edits remain unsaved.</value>
   </data>
-  <data name="ActiveDocumentHelpPrefix" xml:space="preserve">
-    <value>Active document. </value>
-  </data>
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
@@ -93,9 +90,6 @@
   <data name="BookSourcePositionDetail" xml:space="preserve">
     <value>{0} source: {1}. {2}</value>
   </data>
-  <data name="BookTabIdentity" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="BundledBooksDidNotProduceTheirExpectedEditorialDifferences" xml:space="preserve">
     <value>Bundled books did not produce their expected editorial differences.</value>
   </data>
@@ -147,26 +141,8 @@
   <data name="Clipboard" xml:space="preserve">
     <value>Clipboard</value>
   </data>
-  <data name="Close" xml:space="preserve">
-    <value>Close {0}</value>
-  </data>
   <data name="CloseCurrentDocumentTab" xml:space="preserve">
     <value>Close current document tab</value>
-  </data>
-  <data name="CloseDocument" xml:space="preserve">
-    <value>Close document</value>
-  </data>
-  <data name="CloseDocument2" xml:space="preserve">
-    <value>Close {0} document {1}</value>
-  </data>
-  <data name="CloseDocumentCanceled" xml:space="preserve">
-    <value>Close document canceled.</value>
-  </data>
-  <data name="CloseDocumentFailedMessage" xml:space="preserve">
-    <value>Close document failed: {0}</value>
-  </data>
-  <data name="ClosedEPUBResourceRetained" xml:space="preserve">
-    <value>Closed {0} · EPUB resource retained</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Code</value>
@@ -567,9 +543,6 @@
   <data name="InvalidDraftDesignHelp" xml:space="preserve">
     <value>The invalid draft is retained. Design cannot replace it; fix Code or explicitly discard the draft.</value>
   </data>
-  <data name="InvalidDraftTabHelp" xml:space="preserve">
-    <value>Invalid unapplied draft. Fix the source before Apply, Save or Export.</value>
-  </data>
   <data name="Label2Way" xml:space="preserve">
     <value>2-way</value>
   </data>
@@ -686,15 +659,6 @@
   </data>
   <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
     <value>Move current document tab right</value>
-  </data>
-  <data name="MoveTabLeft" xml:space="preserve">
-    <value>Move tab left</value>
-  </data>
-  <data name="MoveTabRight" xml:space="preserve">
-    <value>Move tab right</value>
-  </data>
-  <data name="MovedToTabDraftsRetained" xml:space="preserve">
-    <value>Moved {0} to tab {1} · drafts retained</value>
   </data>
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Native PDF/image/font verification failed.</value>
@@ -1122,9 +1086,6 @@
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
-  </data>
-  <data name="ReadOnlyTabHelp" xml:space="preserve">
-    <value>Read-only. Select and copy text.</value>
   </data>
   <data name="ReadingPosition" xml:space="preserve">
     <value>Reading {0}</value>
@@ -1730,9 +1691,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheCleanupPreviewDoesNotMatchThisDraft" xml:space="preserve">
     <value>The cleanup preview does not match this draft.</value>
   </data>
-  <data name="TheDocumentChangedWhileTheClosePromptWasOpen" xml:space="preserve">
-    <value>The document changed while the close prompt was open. Close canceled.</value>
-  </data>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
   </data>
@@ -1741,9 +1699,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
     <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
-  </data>
-  <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
-    <value>The project was not fully saved. The document remains open.</value>
   </data>
   <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
     <value>The revision must be an EPUB. The current session has not been changed.</value>
@@ -1846,9 +1801,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>
   </data>
-  <data name="UnappliedDraftTabHelp" xml:space="preserve">
-    <value>Unapplied draft. Apply updates the book; Save also persists the project.</value>
-  </data>
   <data name="Undid" xml:space="preserve">
     <value>Undid</value>
   </data>
@@ -1948,9 +1900,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} View changes preserve drafts.{2}</value>
   </data>
-  <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
-    <value>Wait for the current document or file operation.</value>
-  </data>
   <data name="WaitForTheCurrentFileWriteBeforeExporting" xml:space="preserve">
     <value>Wait for the current file write before exporting.</value>
   </data>
@@ -1998,9 +1947,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Wrap source selection in an inline tag</value>
-  </data>
-  <data name="WritableTabHelp" xml:space="preserve">
-    <value>Editable. No unapplied draft.</value>
   </data>
   <data name="Xhtml" xml:space="preserve">
     <value>XHTML</value>
@@ -3424,9 +3370,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="NoPreviousNote" xml:space="preserve">
     <value>There is no earlier note reference in this book.</value>
   </data>
-  <data name="MaximizeEditor" xml:space="preserve">
-    <value>Maximize editor</value>
-  </data>
   <data name="NoCaptionedFigures" xml:space="preserve">
     <value>The book has no figure with a caption, so there is nothing to list.</value>
   </data>
@@ -3451,23 +3394,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Swap text panes</value>
   </data>
-  <data name="CloseOtherTabs" xml:space="preserve">
-    <value>Close others</value>
-  </data>
   <data name="PinTab" xml:space="preserve">
     <value>Pin tab</value>
-  </data>
-  <data name="SplitRight" xml:space="preserve">
-    <value>Split right</value>
-  </data>
-  <data name="SplitDown" xml:space="preserve">
-    <value>Split down</value>
-  </data>
-  <data name="FloatDocument" xml:space="preserve">
-    <value>Float</value>
-  </data>
-  <data name="RevealInResources" xml:space="preserve">
-    <value>Reveal in Resources</value>
   </data>
   <data name="NoIndexTerms" xml:space="preserve">
     <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
@@ -3543,18 +3471,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Saved layouts updated: {0}</value>
-  </data>
-  <data name="UnpinTab" xml:space="preserve">
-    <value>Unpin tab</value>
-  </data>
-  <data name="TabPinned" xml:space="preserve">
-    <value>{0} pinned to the start of its tabs</value>
-  </data>
-  <data name="TabUnpinned" xml:space="preserve">
-    <value>{0} is no longer pinned</value>
-  </data>
-  <data name="PinnedTabHelpPrefix" xml:space="preserve">
-    <value>Pinned. </value>
   </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>

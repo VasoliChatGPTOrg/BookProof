@@ -393,4 +393,88 @@
   <data name="SelectParagraph" xml:space="preserve">
     <value>Izaberi pasus</value>
   </data>
+  <data name="ActiveDocumentHelpPrefix" xml:space="preserve">
+    <value>Aktivni dokument. </value>
+  </data>
+  <data name="BookTabIdentity" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zatvori {0}</value>
+  </data>
+  <data name="CloseDocument" xml:space="preserve">
+    <value>Zatvori dokument</value>
+  </data>
+  <data name="CloseDocument2" xml:space="preserve">
+    <value>Zatvori {0} dokument {1}</value>
+  </data>
+  <data name="CloseDocumentCanceled" xml:space="preserve">
+    <value>Zatvaranje dokumenta je otkazano.</value>
+  </data>
+  <data name="CloseDocumentFailedMessage" xml:space="preserve">
+    <value>Zatvaranje dokumenta nije uspelo: {0}</value>
+  </data>
+  <data name="CloseOtherTabs" xml:space="preserve">
+    <value>Zatvori ostale</value>
+  </data>
+  <data name="ClosedEPUBResourceRetained" xml:space="preserve">
+    <value>Zatvoreno: {0} · EPUB resurs je zadržan</value>
+  </data>
+  <data name="FloatDocument" xml:space="preserve">
+    <value>Izdvoji u prozor</value>
+  </data>
+  <data name="InvalidDraftTabHelp" xml:space="preserve">
+    <value>Neispravan neprimenjeni nacrt. Ispravite izvor pre primene, čuvanja ili izvoza.</value>
+  </data>
+  <data name="MaximizeEditor" xml:space="preserve">
+    <value>Uvećaj uređivač</value>
+  </data>
+  <data name="MoveTabLeft" xml:space="preserve">
+    <value>Pomeri karticu ulevo</value>
+  </data>
+  <data name="MoveTabRight" xml:space="preserve">
+    <value>Pomeri karticu udesno</value>
+  </data>
+  <data name="MovedToTabDraftsRetained" xml:space="preserve">
+    <value>{0} je premešteno na karticu {1} · nacrti su zadržani</value>
+  </data>
+  <data name="PinnedTabHelpPrefix" xml:space="preserve">
+    <value>Zakačeno. </value>
+  </data>
+  <data name="ReadOnlyTabHelp" xml:space="preserve">
+    <value>Samo za čitanje. Izaberite i kopirajte tekst.</value>
+  </data>
+  <data name="RevealInResources" xml:space="preserve">
+    <value>Prikaži u resursima</value>
+  </data>
+  <data name="SplitDown" xml:space="preserve">
+    <value>Podeli nadole</value>
+  </data>
+  <data name="SplitRight" xml:space="preserve">
+    <value>Podeli udesno</value>
+  </data>
+  <data name="TabPinned" xml:space="preserve">
+    <value>{0} je zakačen na početak kartica</value>
+  </data>
+  <data name="TabUnpinned" xml:space="preserve">
+    <value>{0} više nije zakačen</value>
+  </data>
+  <data name="TheDocumentChangedWhileTheClosePromptWasOpen" xml:space="preserve">
+    <value>Dokument se promenio dok je upit za zatvaranje bio otvoren. Zatvaranje je otkazano.</value>
+  </data>
+  <data name="TheProjectWasNotFullySavedTheDocumentRemains" xml:space="preserve">
+    <value>Projekat nije u potpunosti sačuvan. Dokument ostaje otvoren.</value>
+  </data>
+  <data name="UnappliedDraftTabHelp" xml:space="preserve">
+    <value>Neprimenjeni nacrt. Primena ažurira knjigu; čuvanje i trajno beleži projekat.</value>
+  </data>
+  <data name="UnpinTab" xml:space="preserve">
+    <value>Otkači karticu</value>
+  </data>
+  <data name="WaitForTheCurrentDocumentOrFileOperation" xml:space="preserve">
+    <value>Sačekajte da se završi trenutna operacija nad dokumentom ili datotekom.</value>
+  </data>
+  <data name="WritableTabHelp" xml:space="preserve">
+    <value>Može se uređivati. Nema neprimenjenog nacrta.</value>
+  </data>
 </root>
