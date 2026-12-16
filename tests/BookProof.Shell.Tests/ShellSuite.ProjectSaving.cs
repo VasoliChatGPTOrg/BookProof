@@ -93,14 +93,18 @@ internal sealed partial class ShellSuite
         internal FileWriteState State { get; } = new();
         internal bool ReplaceOnCapture { get; init; }
         internal int InputChanges { get; private set; }
+
         internal ProjectWrites Writes => new( this, State, new( Translate, ( template, _ ) => template ) );
+
         internal int Saves { get; private set; }
         internal bool? Reported { get; private set; }
         internal bool Cleared { get; private set; }
         internal bool Remembered { get; private set; }
         internal bool Resumed { get; private set; }
         public EditingSession Session { get; set; } = new();
+
         public ValidationCheck Validation => new();
+
         public bool Closed => false;
 
         public string?[] ProtectedFileInputs() => [];

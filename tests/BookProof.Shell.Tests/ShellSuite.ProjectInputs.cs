@@ -110,7 +110,9 @@ internal sealed partial class ShellSuite
     {
         public EditingSession Session { get; set; } = new();
         internal TaskCompletionSource<ConfirmationChoice> Answer { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+
         public bool Closed => false;
+
         internal RecentWorkspaceFile? Recent { get; private set; }
 
         public Task LoadBookAsync( BookSide side, Book book )
@@ -124,6 +126,7 @@ internal sealed partial class ShellSuite
         public void Status( string message ) => Check( !string.IsNullOrEmpty( message ) );
 
         public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
+
         internal List<Func<bool>> Closures { get; } = [];
         internal int Prompts { get; private set; }
 
@@ -134,11 +137,17 @@ internal sealed partial class ShellSuite
             Prompts ++;
             return Answer.Task;
         }
+
         public Task<ConfirmationChoice> ConfirmPdfAsync() => throw new NotSupportedException();
+
         public Task SaveAsync() => throw new NotSupportedException();
+
         public Task PresentProjectAsync( ReviewProject project, string path, string? pdf, Action finish ) => throw new NotSupportedException();
+
         public Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, string prepared ) => throw new NotSupportedException();
+
         public void RestoreProjectPath( string? path ) => throw new NotSupportedException();
+
         public void UpdateFileCommands() => throw new NotSupportedException();
     }
 }

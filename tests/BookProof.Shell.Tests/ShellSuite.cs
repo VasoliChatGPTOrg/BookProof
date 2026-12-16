@@ -43,10 +43,17 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         {
             CommandDefinition[] definitions = [ new( "refresh-outline", "Refresh", "Book", new( Key.F5, Scope: ShortcutScope.Explorer ) ) ];
             CommandRouter router = new( () => null, () => definitions );
-            KeyEventArgs refresh = new() { Key = Key.F5 };
+            KeyEventArgs refresh = new()
+            {
+                Key = Key.F5
+            };
             Check( router.Shortcut( refresh ) is null && router.Shortcut( refresh, true ) is null );
             Check( router.ExplorerShortcut( refresh ) == "refresh-outline" );
-            Check( router.ExplorerShortcut( new() { Key = Key.F5, KeyModifiers = KeyModifiers.Alt } ) is null );
+            Check( router.ExplorerShortcut( new()
+            {
+                Key = Key.F5,
+                KeyModifiers = KeyModifiers.Alt
+            } ) is null );
             List<string> tracked = [];
             var menu = ContextMenuCommands.Explorer( definitions, [ ( "file-rename", "Rename" ) ], ( id, _ ) => tracked.Add( id ) );
             Check( tracked is [ "refresh-outline" ] && menu.Items.Single() is MenuItem { InputGesture.Key: Key.F5 } );
@@ -88,7 +95,10 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Button ribbon = new();
             MenuItem menu = new();
             Button later = new();
-            Dictionary<string, List<Control>> controls = new() { [ "read" ] = [ ribbon, menu ] };
+            Dictionary<string, List<Control>> controls = new()
+            {
+                [ "read" ] = [ ribbon, menu ]
+            };
             CommandPlacements placements = new( new( () => null, () => [] ), controls, ( _, _, _ ) => throw new InvalidOperationException() );
             placements.Attach( dispatched.Add );
             CommandPlacements.Attach( "bookmark", later, dispatched.Add );
@@ -107,12 +117,16 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             var reads = 0;
             string? reason = "busy";
             CommandRouter router = new( () => null, () => [] );
-            router.Register( "placed", () => { }, () =>
+            router.Register( "placed", () =>
+            {
+            }, () =>
             {
                 reads ++;
                 return reason;
             } );
-            router.Register( "unplaced", () => { }, () => throw new InvalidOperationException() );
+            router.Register( "unplaced", () =>
+            {
+            }, () => throw new InvalidOperationException() );
             Dictionary<string, List<Control>> controls = new( StringComparer.Ordinal )
             {
                 [ "placed" ] = [ new Button(), new Button() ]
@@ -453,8 +467,19 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             InputHost host = new();
             host.Session.SetBook( BookSide.Revision, await BookAsync() );
             TaskCompletionSource pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
-            LayoutController layouts = new( () => host.Session, () => { }, () => new(), ( _, _ ) => pending.Task, kind => kind.ToString(), key => key );
-            var loading = layouts.ApplyNamedAsync( new() { Name = "reader", Kind = WorkspaceLayoutKind.Edit } );
+            LayoutController layouts = new( () => host.Session,
+                () =>
+{
+},
+                () => new(),
+                ( _, _ ) => pending.Task,
+                kind => kind.ToString(),
+                key => key );
+            var loading = layouts.ApplyNamedAsync( new()
+            {
+                Name = "reader",
+                Kind = WorkspaceLayoutKind.Edit
+            } );
             Check( !loading.IsCompleted );
             host.Session = new();
             pending.SetResult();
@@ -698,16 +723,22 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             ProjectLifecycleCommands commands = new( () => active, () => path, session => ReferenceEquals( session, active ), () => confirmation.Task );
             List<string> writes = [];
             List<string> reads = [];
-            commands.Register( router, new( _ => Done(), _ => destination.Task, name =>
+            commands.Register( router,
+                new( _ => Done(),
+                    _ => destination.Task,
+                    name =>
             {
                 writes.Add( name );
                 return Task.CompletedTask;
             },
-                name =>
+                    name =>
             {
                 reads.Add( name );
                 return Task.CompletedTask;
-            }, () => null, _ => Done(), "PDF" ) );
+            },
+                    () => null,
+                    _ => Done(),
+                    "PDF" ) );
             Check( ProjectLifecycleCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
             var save = router.ExecuteAsync( "save-project-as" );
             active = new();
