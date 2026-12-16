@@ -1,4 +1,5 @@
 using AngleSharp.Html.Parser;
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Pages;
@@ -238,6 +239,18 @@ var validation = ValidationRibbons.Validation( Translate );
 var proofing = ProofingRibbon.Create( Translate );
 
 var view = ViewRibbon.Create( Translate );
+
+// #671 and #653. Only Full Studio supplies the optional dictionary surface on the Reading page.
+var full = new ServiceCollection();
+
+new RibbonCatalog( Translate, () => new HashSet<string>(), InvalidRegistration, id => id, id => id ).RegisterStudioPages( full );
+
+using ( var provider = full.BuildServiceProvider() )
+{
+    var dictionaries = provider.GetServices<RibbonSection>().Single( section => section.Tab == StudioRibbonTab.Reading && section.Id == "dictionaries" );
+    Check( dictionaries.Order == 60 && dictionaries.Create() is { CommandSurface: StudioCommandSurface.ReadingDictionaries, Items.IsEmpty: true, Priority: 3 },
+        "Full Studio keeps the Reading dictionary surface after source pages" );
+}
 
 WorkspaceRibbon[] reversed = [ view, validation, proofing, epub ];
 

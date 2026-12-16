@@ -147,7 +147,7 @@ public sealed class NotesPanel( IBookNavigationHost host )
         _notesList.Items.Clear();
         if ( book is null )
         {
-            _notesSummary.Text = NavigationText.NoBookSelected;
+            _notesSummary.Text = ControlsText.NoBookSelected;
             UpdateNoteActions();
             return;
         }

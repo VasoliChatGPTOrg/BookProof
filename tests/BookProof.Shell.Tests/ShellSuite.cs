@@ -8,6 +8,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Docking;
+using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
@@ -547,6 +548,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             var pending = draft.Draft + "\n";
             session.UpdateDraft( draft, pending );
             Check( draft is { Modified: true, Error: null } );
+            // #651 and #671. File operations must explain a busy project even when the App catalog is absent.
+            Check( new FileCommandRules().Unavailable( FileCommandRules.Save, FileWrite.Project, session, new() ) == ShellText.WaitForTheProjectSaveToFinish );
             FileCommandRules rules = new( key => "sr " + key, ( template, _ ) => template );
             var validation = new ValidationCheck();
             var writes = new FileWriteState();

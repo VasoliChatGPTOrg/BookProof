@@ -186,4 +186,82 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>One column</value>
   </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Back in contents</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Forward in contents</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Erase ink strokes</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Draw with marker</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Draw with pen</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Draw with pencil</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Next source page</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Previous source page</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Beginning of book</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>End of book</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Next chapter</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Next screen</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Previous chapter</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Previous screen</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Clean screen</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Draw</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="RibbonHighlightText" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Margins</value>
+  </data>
+  <data name="RibbonNavigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="RibbonReading" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Source pages</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Text marks</value>
+  </data>
+  <data name="RibbonUnderlineText" xml:space="preserve">
+    <value>Underline</value>
+  </data>
 </root>

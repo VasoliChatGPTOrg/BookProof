@@ -10,6 +10,7 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
+using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Localization;
@@ -36,7 +37,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var manifest = ReadingStudioModules.Manifest;
         var registrations = new ServiceCollection();
         manifest.RegisterPreferences( registrations, "profiles" );
-        registrations.AddSingleton( new RibbonCatalog( key => key, () => new HashSet<string> { "document-view-preferences" },
+        var text = new EditionText( () => ReadingStudioModules.Modules );
+        registrations.AddSingleton( new RibbonCatalog( text.Lookup, () => new HashSet<string> { "document-view-preferences" },
             tab => tab.ToString(), id => id, id => id ) );
         await using var services = ModuleComposition.Build( registrations, ReadingStudioModules.Modules );
         // #651 and #671. Resolving the real Shell preferences must never point Reading at the full edition's profile.
@@ -46,13 +48,24 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
         // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.
         Check( manifest.Packages.Length == 12 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 12 );
-        // #647 and #671. Only Shell and Reading supply panels here. Omitted editors contribute no panel commands.
         // #647 and #671. Build the actual ribbon and menu. A reader has no contextual editor or comparison pages.
         var ribbon = services.GetRequiredService<RibbonContributions>();
         Check( ribbon.ContextTabs.IsEmpty );
         Check( ribbon.Pages.Select( page => page.Tab ).ToHashSet().SetEquals( [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ] ) );
+        // #671 and #649. Resolve deferred titles and buttons without the App, Navigation, Proofing or PDF catalogs.
+        foreach ( var page in ribbon.Pages )
+        {
+            Check( !string.IsNullOrWhiteSpace( page.Title() ) );
+            foreach ( var section in ribbon.Sections( page.Tab ) )
+            {
+                var group = section.Create();
+                Check( !group.Items.IsEmpty && !string.IsNullOrWhiteSpace( group.Caption ), section.Id );
+            }
+        }
+        Check( ribbon.Sections( StudioRibbonTab.Reading ).All( section => section.Id != "dictionaries" ) );
         var settings = services.GetRequiredService<ApplicationMenuLayout>().Commands( ApplicationMenuLayout.Settings );
         Check( settings.Single().Command == "document-view-preferences" );
+        // #647 and #671. Only Shell and Reading supply panels here. Omitted editors contribute no panel commands.
         var panels = services.GetServices<PanelDefinition>().Select( panel => panel.Id ).Order( StringComparer.Ordinal );
         Check( panels.SequenceEqual( [ "annotations", "bookmarks", "history" ] ) );
         Check( !services.GetServices<PanelPlacement>().Any() );
@@ -78,7 +91,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         session.SetBook( side, book );
         using var view = new SessionScope<EditingSession>( services.GetRequiredService<IServiceScopeFactory>(), session );
         var shell = view.Find<ShellSession>()!;
-        Check( shell.Unavailable( layout.Kind, key => key ) is null );
+        Check( shell.Unavailable( layout.Kind, text.Lookup ) is null );
         var transition = shell.Prepare( layout )!;
         Check( transition.TryEnter( session.Workspace.ActiveWorkspace, new(), out _ ) );
         Check( session.Workspace.ActiveWorkspace == WorkspaceKind.Reading );

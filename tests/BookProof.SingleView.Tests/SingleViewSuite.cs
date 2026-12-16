@@ -4,6 +4,7 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.App.Dialogs;
 using Vipl.BookProof.App.Infrastructure;
 using Vipl.BookProof.App.Localization;
+using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.App.Tests;
@@ -11,6 +12,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.PdfEvidence;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
+using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.UI.Dialogs;
 using Vipl.BookProof.UI.Localization;
 using BookProofApp = Vipl.BookProof.App.App;
@@ -175,7 +177,7 @@ internal sealed partial class SingleViewSuite( string? output )
         Check( File.Exists( binary ) == included, $"The {tab} package does not match the edition" );
         var pages = studio.Ribbon.Items.OfType<TabItem>().Count( item => Equals( item.Tag, tab ) );
         Check( pages == ( included ? 1 : 0 ), $"The {tab} page does not match the edition" );
-        Check( studio.CommandUnavailable( "workspace-" + name ) == ( included ? null : UiText.WorkspaceNotIncluded ),
+        Check( studio.CommandUnavailable( "workspace-" + name ) == ( included ? null : ShellText.WorkspaceNotIncluded ),
             $"The {tab} command does not match the edition" );
     }
 
@@ -192,7 +194,7 @@ internal sealed partial class SingleViewSuite( string? output )
             var installed = FullStudioModules.Modules.Any( module => module.Descriptor.Id.Value == "workspace." + id );
             var binary = Path.Combine( AppContext.BaseDirectory, $"BookProof.Workspaces.{name}.dll" );
             Check( File.Exists( binary ) == installed, $"The {name} binary does not match the edition" );
-            Check( studio.CommandUnavailable( "workspace-" + id ) == ( installed ? null : UiText.WorkspaceNotIncluded ),
+            Check( studio.CommandUnavailable( "workspace-" + id ) == ( installed ? null : ShellText.WorkspaceNotIncluded ),
                 $"The {name} command does not match the installed workspace" );
         }
     }
@@ -210,7 +212,7 @@ internal sealed partial class SingleViewSuite( string? output )
         StudioRibbonTab[] tabs = [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput ];
         var registered = studio.Ribbon.Items.OfType<TabItem>().Select( page => page.Tag ).OfType<StudioRibbonTab>().Where( tabs.Contains );
         Check( registered.SequenceEqual( included ? tabs : [] ), "The Print tabs do not match the edition" );
-        Check( studio.CommandUnavailable( "workspace-print" ) == ( included ? null : UiText.WorkspaceNotIncluded ),
+        Check( studio.CommandUnavailable( "workspace-print" ) == ( included ? null : ShellText.WorkspaceNotIncluded ),
             "The Print workspace command does not match the edition" );
     }
 
@@ -254,7 +256,7 @@ internal sealed partial class SingleViewSuite( string? output )
                 var reading = studio.Ribbon.Items.OfType<TabItem>().Single( item => Equals( item.Tag, StudioRibbonTab.Reading ) );
                 var strip = ( RibbonStrip ) reading.Content!;
                 var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-                Check( captions.SequenceEqual( [ UiText.RibbonNavigation, UiText.RibbonChapters, ControlsText.Typography, UiText.RibbonFlow, UiText.RibbonSourcePages ] ),
+                Check( captions.SequenceEqual( [ ReadingText.RibbonNavigation, ReadingText.RibbonChapters, ControlsText.Typography, ReadingText.RibbonFlow, ReadingText.RibbonSourcePages ] ),
                     "The edition without Lexicon did not retain exactly the five Reading groups" );
             }
             finally
@@ -278,7 +280,7 @@ internal sealed partial class SingleViewSuite( string? output )
             try
             {
                 Check( studio.Session.Project.After is not null && studio.HandlesCommand( "export" ), "The revision lost EPUB export" );
-                Check( studio.CommandUnavailable( "workspace-publishing" ) == UiText.WorkspaceNotIncluded, "The workspace is still available" );
+                Check( studio.CommandUnavailable( "workspace-publishing" ) == ShellText.WorkspaceNotIncluded, "The workspace is still available" );
                 Check( !studio.HandlesCommand( "publication-readiness" ) && !studio.Commands.ContainsKey( "publication-readiness" ),
                     "The omitted readiness dialog still has a command" );
                 // #647. Saved aliases for missing panels return a localized refusal and stay out of the palette.

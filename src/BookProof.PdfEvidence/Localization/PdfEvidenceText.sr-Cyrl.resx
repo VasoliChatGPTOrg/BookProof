@@ -94,9 +94,6 @@
   <data name="FitPDFPage" xml:space="preserve">
     <value>Уклопи PDF страну</value>
   </data>
-  <data name="FitWidth" xml:space="preserve">
-    <value>Уклопи ширину</value>
-  </data>
   <data name="NextPDFPage" xml:space="preserve">
     <value>Следећа PDF страна</value>
   </data>

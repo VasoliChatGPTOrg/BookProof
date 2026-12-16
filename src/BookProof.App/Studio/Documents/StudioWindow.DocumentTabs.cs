@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
         public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
         public void RestoreDocumentFocus() => window._focusRestoredDocument = true;
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
-        public void ReportFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, UiText.Document, message );
+        public void ReportFailure( Exception failure, string message ) => window.ShowOperationFailure( failure, ShellText.Document, message );
 
         public void PrepareMove()
         {

@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
     }
 
     private Grid BookNavigation( TreeView tree ) => ContentsPanel.Build( tree,
-        IconCommand( ContentsBackCommand, UiText.ContentsBack, "previous" ), IconCommand( ContentsForwardCommand, UiText.ContentsForward, "next" ) );
+        IconCommand( ContentsBackCommand, ReadingText.ContentsBack, "previous" ), IconCommand( ContentsForwardCommand, ReadingText.ContentsForward, "next" ) );
 
     private void RefreshBookOutline()
     {

@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
     private void RegisterStyleCommands()
     {
         StyleCommands styles = new( RevisionUnavailable,
-            () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null,
+            () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null,
             CanApplyNamedStyle,
             () => _selectedStyleId );
         styles.Register( _commandRouter,

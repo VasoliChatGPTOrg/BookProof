@@ -187,4 +187,82 @@
   <data name="ReadingOneColumn" xml:space="preserve">
     <value>Једна колона</value>
   </data>
+  <data name="ContentsBack" xml:space="preserve">
+    <value>Назад кроз садржај</value>
+  </data>
+  <data name="ContentsForward" xml:space="preserve">
+    <value>Напред кроз садржај</value>
+  </data>
+  <data name="InkEraserCommandTitle" xml:space="preserve">
+    <value>Бриши потезе мастила</value>
+  </data>
+  <data name="InkMarkerCommandTitle" xml:space="preserve">
+    <value>Цртај маркером</value>
+  </data>
+  <data name="InkPenCommandTitle" xml:space="preserve">
+    <value>Цртај оловком за мастило</value>
+  </data>
+  <data name="InkPencilCommandTitle" xml:space="preserve">
+    <value>Цртај графитном оловком</value>
+  </data>
+  <data name="NextSourcePage" xml:space="preserve">
+    <value>Следећа изворна страна</value>
+  </data>
+  <data name="PreviousSourcePage" xml:space="preserve">
+    <value>Претходна изворна страна</value>
+  </data>
+  <data name="ReadFirst" xml:space="preserve">
+    <value>Почетак књиге</value>
+  </data>
+  <data name="ReadLast" xml:space="preserve">
+    <value>Крај књиге</value>
+  </data>
+  <data name="ReadNextChapter" xml:space="preserve">
+    <value>Следеће поглавље</value>
+  </data>
+  <data name="ReadNextScreen" xml:space="preserve">
+    <value>Следећи екран</value>
+  </data>
+  <data name="ReadPreviousChapter" xml:space="preserve">
+    <value>Претходно поглавље</value>
+  </data>
+  <data name="ReadPreviousScreen" xml:space="preserve">
+    <value>Претходни екран</value>
+  </data>
+  <data name="RibbonChapters" xml:space="preserve">
+    <value>Поглавља</value>
+  </data>
+  <data name="RibbonCleanScreen" xml:space="preserve">
+    <value>Чист екран</value>
+  </data>
+  <data name="RibbonDraw" xml:space="preserve">
+    <value>Цртање</value>
+  </data>
+  <data name="RibbonFlow" xml:space="preserve">
+    <value>Ток текста</value>
+  </data>
+  <data name="RibbonHighlightText" xml:space="preserve">
+    <value>Истакни</value>
+  </data>
+  <data name="RibbonMargins" xml:space="preserve">
+    <value>Маргине</value>
+  </data>
+  <data name="RibbonNavigation" xml:space="preserve">
+    <value>Навигација</value>
+  </data>
+  <data name="RibbonReading" xml:space="preserve">
+    <value>Читање</value>
+  </data>
+  <data name="RibbonReviewMarks" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
+  <data name="RibbonSourcePages" xml:space="preserve">
+    <value>Стране извора</value>
+  </data>
+  <data name="RibbonTextMarks" xml:space="preserve">
+    <value>Ознаке текста</value>
+  </data>
+  <data name="RibbonUnderlineText" xml:space="preserve">
+    <value>Подвуци</value>
+  </data>
 </root>

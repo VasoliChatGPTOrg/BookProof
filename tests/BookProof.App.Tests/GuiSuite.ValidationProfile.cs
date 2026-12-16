@@ -14,7 +14,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, book ) );
             Execute( studio, "validation" );
             var problems = Find<ListBox>( studio, "StudioProblems" );
-            Check( MarkReported() && ExportRefusal() == UiText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
+            Check( MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "The default profile did not report the element or block Export on the duplicate ID" );
 
             var original = studio.Session.Project.Profile;
             var version = studio.Session.ChangeVersion;
@@ -29,7 +29,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "validation-profile" );
             Check( studio.Session.Project.Profile.AllowedElements.Contains( "mark" ) && studio.Session.ChangeVersion > version && studio.Session.Dirty
                 && studio.GlobalStatus.Text == UiText.ValidationProfileChanged, "Applying a profile was not recorded as an unsaved change" );
-            Check( !MarkReported() && ExportRefusal() == UiText.ValidationExportBlocked, "Validation did not run again under the active profile" );
+            Check( !MarkReported() && ExportRefusal() == ShellText.ValidationExportBlocked, "Validation did not run again under the active profile" );
 
             studio.DialogAnswers.Profile = current => Task.FromResult<ValidationProfile?>( current with
             {

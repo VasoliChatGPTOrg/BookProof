@@ -93,9 +93,6 @@
   <data name="FitPDFPage" xml:space="preserve">
     <value>Fit PDF page</value>
   </data>
-  <data name="FitWidth" xml:space="preserve">
-    <value>Fit width</value>
-  </data>
   <data name="NextPDFPage" xml:space="preserve">
     <value>Next PDF page</value>
   </data>

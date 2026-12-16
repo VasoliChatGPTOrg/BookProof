@@ -28,16 +28,15 @@ var pages = provider.GetServices<WorkspaceRibbonFactory>().Select( create => cre
 if ( pages is not [ { Page: { Tab: StudioRibbonTab.Reading, Order: 120 } } reading,
     { Page: { Tab: StudioRibbonTab.Annotations, Order: 130 } } marks ] ||
     reading.Page.Title() != "RibbonReading" || marks.Page.Title() != "RibbonAnnotations" ||
-    !Ordered( reading, "navigation", "chapters", "typography", "flow", "source-pages", "dictionaries" ) ||
+    !Ordered( reading, "navigation", "chapters", "typography", "flow", "source-pages" ) ||
     !Ordered( marks, "text-marks", "draw", "colors", "margins", "review-marks" ) )
     return 1;
 
 Console.WriteLine( "PASS Reading and Annotations keep their ordered groups" );
 
-// #653 and #441. The optional dictionary commands come from the installed providers.
+// #671 and #441. The standalone reader has no dictionary group. Full Studio registers that surface.
 // Page markers remain a checkbox and the reading scale and leading stay in the same column.
-if ( reading.Sections[ 5 ].Create() is not { CommandSurface: StudioCommandSurface.ReadingDictionaries, Items.IsEmpty: true, Priority: 3 } ||
-    reading.Sections[ 4 ].Create().Items is not [ RibbonColumn { Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow ] } ] ||
+if ( reading.Sections[ 4 ].Create().Items is not [ RibbonColumn { Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow ] } ] ||
     reading.Sections[ 2 ].Create().Items is not [ RibbonColumn, RibbonColumn
     {
         Items: [ RibbonField { Kind: RibbonFieldKind.ReadingScale },
@@ -45,7 +44,7 @@ if ( reading.Sections[ 5 ].Create() is not { CommandSurface: StudioCommandSurfac
     }, RibbonColumn ] )
     return 1;
 
-Console.WriteLine( "PASS Reading fields and the optional dictionary surface retain their positions" );
+Console.WriteLine( "PASS Reading fields retain their positions without a dictionary provider" );
 
 // #441. All ink tools are toggles and the two margin controls remain paired.
 if ( marks.Sections[ 1 ].Create().Items is not [ RibbonColumn

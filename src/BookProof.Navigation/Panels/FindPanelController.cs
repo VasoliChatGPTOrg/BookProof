@@ -211,7 +211,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         {
             FindScope.Changes => ControlsText.Changes,
             FindScope.Revision => NavigationText.RevisionEpubTarget,
-            _ => ControlsText.Format( NavigationText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? NavigationText.NoBookSelected )
+            _ => ControlsText.Format( NavigationText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? ControlsText.NoBookSelected )
         };
         var changes = panel.Scope == FindScope.Changes;
         var representation = changes ? NavigationText.FindChangeExcerptRepresentation : panel.Rendered ? NavigationText.FindRenderedRepresentation : NavigationText.FindRawRepresentation;

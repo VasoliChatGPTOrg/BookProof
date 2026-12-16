@@ -42,7 +42,8 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 CATEGORY_CATALOGS = {'Review': 'ControlsText', 'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
                      'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText', 'Validation': 'ControlsText',
                      'Font': 'DocumentSurfacesText', 'RibbonAnnotations': 'ReadingText', 'Paragraph': 'ControlsText',
-                     'Sync': 'ReviewText', 'InterfaceLanguageTitle': 'ShellText'}
+                     'Sync': 'ReviewText', 'InterfaceLanguageTitle': 'ShellText', 'RibbonReading': 'ReadingText',
+                     'View': 'ShellText', 'Panels': 'ShellText'}
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText|DocumentSurfacesText|ReadingText|ShellText)\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
 TABLE_COMMANDS = ROOT / 'src/BookProof.RichContent/TableCommands.cs'
@@ -329,7 +330,7 @@ def panel_entries():
         for table, body in PANEL_GROUP.findall(source):
             group = f'{owner.stem}.{table}'
             category = {'Columns': 'Workspace', 'Ribbon': 'View'}.get(table, 'Panels')
-            marker = f'.. PanelEntries( {group}, UiText.{category} ),'
+            marker = f'.. PanelEntries( {group}, {CATEGORY_CATALOGS.get(category, "UiText")}.{category} ),'
             keys = re.findall(r'new\( ("[a-z-]+"|\w+), "', body)
             identifiers = [key.strip('"') if key.startswith('"') else constants[key] for key in keys]
             yield marker, (group, [(identifier, category) for identifier in identifiers])

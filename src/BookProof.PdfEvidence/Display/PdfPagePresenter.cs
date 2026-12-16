@@ -95,14 +95,14 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
                 await SetLivePdfPageAsync( ( int ) ( pageInput.Value ?? 1 ), synchronize: true );
             }
         } );
-        ZoomLabel = Text( PdfEvidenceText.FitWidth, StudioClasses.Muted );
+        ZoomLabel = Text( ControlsText.FitWidth, StudioClasses.Muted );
         foreach ( var control in new Control[]
         {
             host.PdfIconButton( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
             _livePdfPageInput,
             Text( ControlsText.Format( PdfEvidenceText.PdfPageCount, Scan.PageCount ), StudioClasses.Muted ),
             host.PdfIconButton( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
-            host.PdfIconButton( "pdf-fit", PdfEvidenceText.FitWidth, "fit-width" ),
+            host.PdfIconButton( "pdf-fit", ControlsText.FitWidth, "fit-width" ),
             host.PdfIconButton( "pdf-fit-page", PdfEvidenceText.FitPDFPage, "pages" ),
             host.PdfIconButton( "pdf-continuous", PdfEvidenceText.ContinuousPdfView, "continuous" ),
             host.PdfIconButton( "pdf-zoom-out", PdfEvidenceText.ZoomOutPDF, "zoom-out" ),

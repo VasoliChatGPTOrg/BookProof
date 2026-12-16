@@ -27,6 +27,10 @@ public sealed record RibbonCatalog( Func<string, string> Text, Func<IReadOnlySet
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Epub );
         services.AddSingleton<WorkspaceRibbonFactory>( ValidationRibbons.Validation );
         services.AddSingleton<WorkspaceRibbonFactory>( ProofingRibbon.Create );
+        services.AddRibbonGroup( StudioRibbonTab.Reading, "dictionaries", 60, () => new( Text( "RibbonDictionaries" ), 3 )
+        {
+            CommandSurface = StudioCommandSurface.ReadingDictionaries
+        } );
     }
 }
 
@@ -37,7 +41,9 @@ public sealed class RibbonModule : IBookProofModule
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton<WorkspaceRibbonFactory>( ViewRibbon.Create );
+        services.AddSingleton<WorkspaceRibbonFactory>( provider =>
+            provider.GetServices<WorkspaceDescriptor>().Select( workspace => workspace.Kind ).SequenceEqual( [ WorkspaceKind.Reading ] )
+                ? ViewRibbon.Reader : ViewRibbon.Create );
         services.AddSingleton( provider =>
         {
             var catalog = provider.GetRequiredService<RibbonCatalog>();

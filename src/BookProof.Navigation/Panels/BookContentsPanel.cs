@@ -42,7 +42,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
         Classes = { StudioClasses.ContentsList }
     };
     private readonly TextBlock _contentsBook = ChromeText( "", StudioClasses.PropertySection );
-    private readonly ToggleButton _contentsView = BookViewChoice( NavigationText.Contents );
+    private readonly ToggleButton _contentsView = BookViewChoice( ControlsText.Contents );
     private readonly ToggleButton _resourcesView = BookViewChoice( NavigationText.RibbonResources );
     private readonly SuppressionScope _fillingContents = new();
 
@@ -70,7 +70,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
         host.Named( "StudioContentsFilter", _contentsFilter );
         host.Named( "StudioContentsBreadcrumb", _contentsBreadcrumb );
         host.Named( "StudioContentsSource", _contentsSource );
-        AutomationProperties.SetName( _contentsList, NavigationText.Contents );
+        AutomationProperties.SetName( _contentsList, ControlsText.Contents );
         Describe( _contentsFilter, NavigationText.FilterContents );
         _contentsBreadcrumb.TextTrimming = TextTrimming.CharacterEllipsis;
         var heading = new Grid
@@ -138,7 +138,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
             }
             catch ( Exception ex )
             {
-                host.Report( ex, NavigationText.Contents );
+                host.Report( ex, ControlsText.Contents );
             }
         } );
         return views;
@@ -158,7 +158,7 @@ public sealed class BookContentsPanel( IBookNavigationHost host )
     {
         _contentsSide = Session.BookFor( State.ActiveSide ) is not null ? State.ActiveSide : Session.Project.After is not null ? BookSide.Revision : BookSide.Original;
         var book = Session.BookFor( _contentsSide );
-        _contentsBook.Text = book is null ? NavigationText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
+        _contentsBook.Text = book is null ? ControlsText.NoBookSelected : book.Name.ToUpper( CultureInfo.CurrentUICulture );
         _contentsEntries = book is null ? [] : BookContents.Read( book, ContentsDocumentSource );
         // Headings stand in for a missing table of contents, and the panel says so.
         _contentsSource.IsVisible = book is not null && !BookContents.Listed( book );

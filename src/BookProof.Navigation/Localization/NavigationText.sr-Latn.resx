@@ -165,9 +165,6 @@
   <data name="Book2" xml:space="preserve">
     <value>{0} knjiga {1}{2}</value>
   </data>
-  <data name="Contents" xml:space="preserve">
-    <value>Sadržaj</value>
-  </data>
   <data name="ContentsFromHeadings" xml:space="preserve">
     <value>Iz naslova — knjiga nema sadržaj</value>
   </data>
@@ -194,9 +191,6 @@
   </data>
   <data name="ImageResources" xml:space="preserve">
     <value>Slike</value>
-  </data>
-  <data name="NoBookSelected" xml:space="preserve">
-    <value>knjiga nije izabrana</value>
   </data>
   <data name="NoEarlierContentsPlace" xml:space="preserve">
     <value>Nema ranijeg mesta u istoriji sadržaja.</value>

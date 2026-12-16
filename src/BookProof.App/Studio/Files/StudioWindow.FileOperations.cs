@@ -21,7 +21,7 @@ public sealed partial class StudioWindow
     private SessionScope<EditingSession>? _sessionScope;
     private readonly InputGate _inputGate = new();
 
-    private static readonly FileCommandRules FileRules = new( UiText.Lookup, UiText.Format );
+    private static readonly FileCommandRules FileRules = new();
     private readonly FileWriteState _fileWrites = new();
     private bool _closed, _closeAfterWrite;
 

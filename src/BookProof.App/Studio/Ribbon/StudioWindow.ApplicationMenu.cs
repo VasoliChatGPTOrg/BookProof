@@ -24,8 +24,8 @@ public sealed partial class StudioWindow
 
     private void RegisterProjectCommands()
     {
-        _commandRouter.Register( "close-project", ResetProjectAsync, () => HasProject ? null : NavigationText.NoBookSelected );
-        _commandRouter.Register( "project-properties", ShowProjectPropertiesAsync, () => HasProject ? null : NavigationText.NoBookSelected );
+        _commandRouter.Register( "close-project", ResetProjectAsync, () => HasProject ? null : ControlsText.NoBookSelected );
+        _commandRouter.Register( "project-properties", ShowProjectPropertiesAsync, () => HasProject ? null : ControlsText.NoBookSelected );
     }
 
     private void RegisterApplicationMenu()

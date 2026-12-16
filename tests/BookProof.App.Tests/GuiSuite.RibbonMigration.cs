@@ -206,14 +206,14 @@ internal sealed partial class GuiSuite
             var studio = OpenComposedStudio( services =>
             {
                 services.AddRibbonGroup( StudioRibbonTab.References, "second", 15, () =>
-                    new( UiText.View, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
+                    new( ShellText.View, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Small ) ) );
                 services.AddRibbonGroup( StudioRibbonTab.References, "first", 15, () =>
                     new( UiText.Workspace, 1, new RibbonButton( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "fit-width", RibbonCommandSize.Large ) ) );
             } );
             var tab = SelectRibbonPage( studio, StudioRibbonTab.References );
             var strip = ( RibbonStrip ) tab.Content!;
             var labels = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).Take( 4 );
-            Check( labels.SequenceEqual( [ NavigationText.RibbonNotes, UiText.Workspace, UiText.View, UiText.RibbonCitations ] ) );
+            Check( labels.SequenceEqual( [ NavigationText.RibbonNotes, UiText.Workspace, ShellText.View, UiText.RibbonCitations ] ) );
             // The portable declaration has no control references. Exercise the button rendered in its actual group.
             var content = OpenRibbonGroup( tab, UiText.Workspace );
             var action = content.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "maximize-editor" ) );
@@ -233,7 +233,7 @@ internal sealed partial class GuiSuite
         {
             const StudioRibbonTab tab = StudioRibbonTab.Typesetting;
             var studio = OpenComposedStudio( services => services.AddRibbonGroup( tab, "styles", 15, () =>
-                new( UiText.Workspace, 1, new RibbonButton( "panel-styles", UiText.View, "panels", RibbonCommandSize.Small ) ) ) );
+                new( UiText.Workspace, 1, new RibbonButton( "panel-styles", ShellText.View, "panels", RibbonCommandSize.Small ) ) ) );
             Execute( studio, "workspace-print" );
             var strip = ( RibbonStrip ) SelectRibbonPage( studio, tab ).Content!;
             Settle( studio );
@@ -254,7 +254,7 @@ internal sealed partial class GuiSuite
         Test( "Review accepts one ordered contribution on Proofing and View",
             () => CheckOrderedGroups( "workspace-review",
                 ( StudioRibbonTab.Proofing, [ UiText.Proofing, NavigationText.RibbonNotes, UiText.RibbonChecks, ControlsText.Language, ProofingText.RibbonDictionaries, UiText.RibbonTextCleanup, ProofingText.RibbonIssues ] ),
-                ( StudioRibbonTab.View, [ UiText.Document, NavigationText.RibbonNotes, UiText.Appearance, UiText.RibbonDisplay, UiText.Panels ] ) ) );
+                ( StudioRibbonTab.View, [ ShellText.Document, NavigationText.RibbonNotes, ShellText.Appearance, ShellText.RibbonDisplay, ShellText.Panels ] ) ) );
 
         void CheckOrderedGroups( string workspace, params ( StudioRibbonTab Page, string[] Headers )[] pages )
         {
@@ -301,13 +301,13 @@ internal sealed partial class GuiSuite
             () =>
         {
             var studio = OpenComposedStudio( services => services.AddRibbonGroup( StudioRibbonTab.Compare, "search", 15, () =>
-                new( UiText.FindInEPUB, 1, new RibbonButton( "focus-find", UiText.FindInEPUB, "search", RibbonCommandSize.Small ) ) ) );
+                new( ShellText.FindInEPUB, 1, new RibbonButton( "focus-find", ShellText.FindInEPUB, "search", RibbonCommandSize.Small ) ) ) );
             Execute( studio, "mode-compare" );
             var page = SelectRibbonPage( studio, StudioRibbonTab.Compare );
             var strip = ( RibbonStrip ) page.Content!;
             var captions = strip.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName );
-            Check( captions.SequenceEqual( [ UiText.Sources, UiText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, ControlsText.Review, UiText.RibbonBatch ] ) );
-            var search = OpenRibbonGroup( page, UiText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
+            Check( captions.SequenceEqual( [ UiText.Sources, ShellText.FindInEPUB, UiText.Comparison, UiText.UniformTypographyGroup, ControlsText.Changes, ControlsText.Review, UiText.RibbonBatch ] ) );
+            var search = OpenRibbonGroup( page, ShellText.FindInEPUB ).GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Tag, "focus-find" ) );
             Check( studio.Commands[ "focus-find" ].Contains( search ) );
         } );
 

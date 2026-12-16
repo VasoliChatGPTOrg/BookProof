@@ -195,7 +195,7 @@ internal sealed partial class GuiSuite
             var owner = Track( new Window() );
             var root = new Grid();
             owner.Content = root;
-            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", NavigationText.Contents, new TextBox() ) );
+            var reduced = DockTools( owner, root, ( "changes", ControlsText.Changes, new TextBox() ), ( "book", ControlsText.Contents, new TextBox() ) );
             owner.Show();
             reduced.RestoreProjectState( original );
             Check( !reduced.PaneIds.Contains( "source" ) && !reduced.PaneIds.Contains( "history" ) );
@@ -323,7 +323,7 @@ internal sealed partial class GuiSuite
             move.RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Pump( studio.CommandTask );
             Check( studio.ToolDock!.RegionFor( "find" ) == DockRegion.Right );
-            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, UiText.FindInEPUB, ShellText.DockRight ) );
+            Check( studio.GlobalStatus.Text == UiText.Format( ShellText.Panel, ShellText.FindInEPUB, ShellText.DockRight ) );
             menu.Close();
             studio.CloseTestSession();
         } );

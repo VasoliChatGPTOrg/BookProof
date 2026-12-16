@@ -618,4 +618,76 @@
   <data name="Unsaved" xml:space="preserve">
     <value>● Nesačuvano</value>
   </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Izgled</value>
+  </data>
+  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
+    <value>Primenite ili odbacite nacrte ove knjige pre uklanjanja.</value>
+  </data>
+  <data name="BeforeApplyingFragment" xml:space="preserve">
+    <value>primene.</value>
+  </data>
+  <data name="BeforeExportingFragment" xml:space="preserve">
+    <value>izvoza.</value>
+  </data>
+  <data name="BeforeSavingFragment" xml:space="preserve">
+    <value>čuvanja.</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Dokument</value>
+  </data>
+  <data name="FindInEPUB" xml:space="preserve">
+    <value>Pronađi u EPUB-u</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
+    <value>Ispravite ili odbacite neispravan nacrt u {0} pre {1}</value>
+  </data>
+  <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
+    <value>Nema blokirajuće greške izvora ni validacije.</value>
+  </data>
+  <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
+    <value>Otvorite knjigu ili izvorni PDF pre čuvanja projekta.</value>
+  </data>
+  <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
+    <value>Otvorite reviziju i pokrenite Validaciju pre izvoza njenog izveštaja.</value>
+  </data>
+  <data name="Panels" xml:space="preserve">
+    <value>Paneli</value>
+  </data>
+  <data name="RibbonDisplay" xml:space="preserve">
+    <value>Prikaz oznaka</value>
+  </data>
+  <data name="RibbonPageMarkers" xml:space="preserve">
+    <value>Oznake strana</value>
+  </data>
+  <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
+    <value>Nema izmenjenih nacrta.</value>
+  </data>
+  <data name="ValidationExportBlocked" xml:space="preserve">
+    <value>Izvoz je blokiran greškama validacije. Otvorite Validaciju da pregledate potvrđenu reviziju.</value>
+  </data>
+  <data name="ValidationExportRetryRequired" xml:space="preserve">
+    <value>Validacija nije uspela. Pokrenite Validaciju posle ispravke profila ili ulaza: {0}</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Prikaz</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
+    <value>Sačekajte da se trenutni upis datoteke završi.</value>
+  </data>
+  <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
+    <value>Sačekajte da se izvoz EPUB-a završi.</value>
+  </data>
+  <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
+    <value>Sačekajte da se čuvanje projekta završi.</value>
+  </data>
+  <data name="WaitForTheReportExportToFinish" xml:space="preserve">
+    <value>Sačekajte da se izvoz izveštaja završi.</value>
+  </data>
+  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
+    <value>Sačekajte da se izvoz biblioteke stilova završi.</value>
+  </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>Ovo izdanje ne sadrži taj radni prostor.</value>
+  </data>
 </root>

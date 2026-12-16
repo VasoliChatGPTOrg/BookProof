@@ -15,11 +15,11 @@ public sealed partial class StudioWindow
     private string ToolTitle( string id ) => id switch
     {
         ChangesPane => ControlsText.Changes,
-        BookPane => NavigationText.Contents,
+        BookPane => ControlsText.Contents,
         InspectorPane => UiText.Inspector,
         CorrectionPane => ReviewText.Correction,
         ValidationPane => ControlsText.Validation,
-        FindPane => UiText.FindInEPUB,
+        FindPane => ShellText.FindInEPUB,
         PdfAlignmentPane => UiText.PDFAlignment,
         _ => _runtime.Panels.Title( id ) ?? id
     };

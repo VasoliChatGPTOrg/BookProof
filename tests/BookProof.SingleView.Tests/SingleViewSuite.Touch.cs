@@ -10,6 +10,7 @@ using Vipl.BookProof.App;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Shell.Docking;
+using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
@@ -113,7 +114,7 @@ internal sealed partial class SingleViewSuite
                 "The compact header hid a workspace title in the phone picker" );
             var commands = choices.Select( row => row.Tag as string );
             var installed = StudioWorkspaces.Definitions
-                .Where( command => studio.CommandUnavailable( command.Id ) != UiText.WorkspaceNotIncluded )
+                .Where( command => studio.CommandUnavailable( command.Id ) != ShellText.WorkspaceNotIncluded )
                 .Select( command => command.Id );
             Check( commands.SequenceEqual( installed ), "The phone picker and the installed workspace commands disagree" );
         } );

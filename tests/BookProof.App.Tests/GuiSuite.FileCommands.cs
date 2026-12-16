@@ -13,9 +13,9 @@ internal sealed partial class GuiSuite
             FileCommandRules rules = new( UiText.Lookup, UiText.Format );
             var validation = new ValidationCheck();
             var empty = new EditingSession();
-            Check( rules.Unavailable( FileCommandRules.Save, null, empty, validation ) == UiText.OpenABookOrSourcePDFBeforeSavingA );
+            Check( rules.Unavailable( FileCommandRules.Save, null, empty, validation ) == ShellText.OpenABookOrSourcePDFBeforeSavingA );
             Check( rules.Unavailable( FileCommandRules.Export, null, empty, validation ) == ControlsText.OpenARevisionEPUBFirst );
-            Check( rules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == UiText.WaitForTheProjectSaveToFinish );
+            Check( rules.Unavailable( FileCommandRules.Export, FileWrite.Project, empty, validation ) == ShellText.WaitForTheProjectSaveToFinish );
             var session = new EditingSession( new ReviewProject
             {
                 After = NavigationBook()
@@ -27,15 +27,15 @@ internal sealed partial class GuiSuite
             string[] commands = [ FileCommandRules.Apply, FileCommandRules.Save, FileCommandRules.Export ];
             foreach ( var command in commands )
             {
-                Check( rules.Unavailable( command, FileWrite.ProofingDictionary, session, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
+                Check( rules.Unavailable( command, FileWrite.ProofingDictionary, session, validation ) == ShellText.WaitForTheCurrentFileWriteToFinish );
                 Check( rules.Unavailable( command, null, session, validation ) is null );
             }
             session.UpdateDraft( buffer, "<html" );
             var blocked = rules.Unavailable( FileCommandRules.Export, null, session, validation );
             Check( blocked is not null && blocked.Contains( "second.xhtml" ) );
             Check( rules.BlockingIssue( null, session, validation ) == rules.Unavailable( FileCommandRules.Save, null, session, validation ) );
-            Check( rules.ReportUnavailable( FileWrite.Report, validation ) == UiText.WaitForTheCurrentFileWriteToFinish );
-            Check( rules.ReportUnavailable( null, validation ) == UiText.OpenARevisionAndRunValidationBeforeExportingIts );
+            Check( rules.ReportUnavailable( FileWrite.Report, validation ) == ShellText.WaitForTheCurrentFileWriteToFinish );
+            Check( rules.ReportUnavailable( null, validation ) == ShellText.OpenARevisionAndRunValidationBeforeExportingIts );
         } );
         // Introduced by 527928c7 "Implement SAVE-04 atomic save acknowledgement and retained late drafts": a save
         // writes its snapshot, never marks a later draft as saved and restores editor input. Issue #503 (TD-56): the
@@ -283,7 +283,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadBookAsync( BookSide.Revision, existing ) );
             Check( studio.Commands[ "save" ].All( c => c.IsEnabled ) && studio.Commands[ "export" ].All( c => !c.IsEnabled ),
                 "Committed validation errors did not block Export independently of Save" );
-            Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == UiText.ValidationExportBlocked );
+            Check( studio.SearchCommandsFor( "export" ).Single( c => c.Id == "export" ).DisabledReason == ShellText.ValidationExportBlocked );
         } );
         // Introduced by 0ef5d224 "Open guarded source errors when Save or Export is blocked" (no issue cited): blocked Save
         // and Export navigate to inactive invalid drafts without applying source or writing files.

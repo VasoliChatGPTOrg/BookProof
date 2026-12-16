@@ -234,4 +234,13 @@
   <data name="Light" xml:space="preserve">
     <value>Light</value>
   </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>no book selected</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Fit width</value>
+  </data>
 </root>

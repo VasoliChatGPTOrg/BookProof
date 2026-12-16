@@ -618,4 +618,76 @@
   <data name="Unsaved" xml:space="preserve">
     <value>● Unsaved</value>
   </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
+    <value>Apply or discard this book's drafts before removing it.</value>
+  </data>
+  <data name="BeforeApplyingFragment" xml:space="preserve">
+    <value>applying.</value>
+  </data>
+  <data name="BeforeExportingFragment" xml:space="preserve">
+    <value>exporting.</value>
+  </data>
+  <data name="BeforeSavingFragment" xml:space="preserve">
+    <value>saving.</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="FindInEPUB" xml:space="preserve">
+    <value>Find in EPUB</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
+    <value>Fix or discard the invalid draft in {0} before {1}</value>
+  </data>
+  <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
+    <value>No blocking source or validation error is available.</value>
+  </data>
+  <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
+    <value>Open a book or source PDF before saving a project.</value>
+  </data>
+  <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
+    <value>Open a revision and run Validation before exporting its report.</value>
+  </data>
+  <data name="Panels" xml:space="preserve">
+    <value>Panels</value>
+  </data>
+  <data name="RibbonDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="RibbonPageMarkers" xml:space="preserve">
+    <value>Page markers</value>
+  </data>
+  <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
+    <value>There are no modified drafts.</value>
+  </data>
+  <data name="ValidationExportBlocked" xml:space="preserve">
+    <value>Export blocked by validation errors. Open Validation to review the committed revision.</value>
+  </data>
+  <data name="ValidationExportRetryRequired" xml:space="preserve">
+    <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
+    <value>Wait for the current file write to finish.</value>
+  </data>
+  <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
+    <value>Wait for the EPUB export to finish.</value>
+  </data>
+  <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
+    <value>Wait for the project save to finish.</value>
+  </data>
+  <data name="WaitForTheReportExportToFinish" xml:space="preserve">
+    <value>Wait for the report export to finish.</value>
+  </data>
+  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
+    <value>Wait for the style library export to finish.</value>
+  </data>
+  <data name="WorkspaceNotIncluded" xml:space="preserve">
+    <value>This edition does not include that workspace.</value>
+  </data>
 </root>

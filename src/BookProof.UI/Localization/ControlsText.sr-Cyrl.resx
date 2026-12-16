@@ -235,4 +235,13 @@
   <data name="Light" xml:space="preserve">
     <value>Светла</value>
   </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>књига није изабрана</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Уклопи ширину</value>
+  </data>
 </root>

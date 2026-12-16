@@ -124,7 +124,7 @@ internal sealed partial class GuiSuite
             {
                 opened = kind;
                 return Task.CompletedTask;
-            }, kind => blocked == kind ? UiText.WorkspaceNotIncluded : null );
+            }, kind => blocked == kind ? ShellText.WorkspaceNotIncluded : null );
             var kinds = Enum.GetValues<WorkspaceKind>();
             Check( definitions.Length == kinds.Length );
             foreach ( var ( definition, kind ) in definitions.Zip( kinds ) )
@@ -132,7 +132,7 @@ internal sealed partial class GuiSuite
                 Check( definition.Id == "workspace-" + kind.ToString().ToLowerInvariant() && router.HasHandler( definition.Id ) );
                 Check( StudioCommandCatalog.Definitions.Single( item => item.Id == definition.Id ) == definition );
                 blocked = kind;
-                Check( router.Unavailable( definition.Id ) == UiText.WorkspaceNotIncluded );
+                Check( router.Unavailable( definition.Id ) == ShellText.WorkspaceNotIncluded );
                 blocked = null;
                 Pump( router.ExecuteAsync( definition.Id ) );
                 Check( opened == kind );
@@ -153,7 +153,7 @@ internal sealed partial class GuiSuite
             Pump( studio.LoadDemoLiveAsync() );
             Execute( studio, "workspace-review" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && studio.CommandUnavailable( "accessibility-audit" ) is null );
-            Check( studio.CommandUnavailable( "workspace-accessibility" ) == UiText.WorkspaceNotIncluded );
+            Check( studio.CommandUnavailable( "workspace-accessibility" ) == ShellText.WorkspaceNotIncluded );
             Execute( studio, "workspace-accessibility" );
             Check( studio.State.ActiveWorkspace == WorkspaceKind.Review && !runtime.Workspaces.Choices.Any( item => item.Kind == WorkspaceKind.Accessibility ) );
             var saved = new WorkspaceState

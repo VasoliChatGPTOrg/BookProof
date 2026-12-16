@@ -185,7 +185,7 @@ public sealed partial class PdfPagePresenter
         var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColorsHelp : PdfEvidenceText.PdfOriginalColors;
         if ( ZoomLabel is not null )
         {
-            var zoom = State.PdfView.FitPage ? PdfEvidenceText.FitPage : State.PdfView.FitWidth ? PdfEvidenceText.FitWidth : $"{State.PdfView.Zoom:P0}";
+            var zoom = State.PdfView.FitPage ? PdfEvidenceText.FitPage : State.PdfView.FitWidth ? ControlsText.FitWidth : $"{State.PdfView.Zoom:P0}";
             ZoomLabel.Text = State.PdfView.NightColors ? ControlsText.Format( ControlsText.CombinedPositions, zoom, PdfEvidenceText.PdfNightColors ) : zoom;
             Explain( ZoomLabel, appearance );
         }

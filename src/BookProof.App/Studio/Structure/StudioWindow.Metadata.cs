@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         public Window Owner => window;
         public IEpubStructureDialogs<Window> Dialogs => window.Dialogs;
         public bool Closed => window._closed;
-        public string ContentsTitle => NavigationText.Contents;
+        public string ContentsTitle => ControlsText.Contents;
         public string BookTitle => UiText.Book;
         public Task<string?> PickResourceAsync( string title, string[] patterns ) => window.PickLiveAsync( title, patterns );
         public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => window.Storage.ReadResourceAsync( file, CancellationToken.None );

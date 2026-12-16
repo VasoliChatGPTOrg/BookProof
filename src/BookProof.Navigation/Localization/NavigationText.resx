@@ -165,9 +165,6 @@
   <data name="Book2" xml:space="preserve">
     <value>{0} book {1}{2}</value>
   </data>
-  <data name="Contents" xml:space="preserve">
-    <value>Contents</value>
-  </data>
   <data name="ContentsFromHeadings" xml:space="preserve">
     <value>From headings — the book has no table of contents</value>
   </data>
@@ -194,9 +191,6 @@
   </data>
   <data name="ImageResources" xml:space="preserve">
     <value>Images</value>
-  </data>
-  <data name="NoBookSelected" xml:space="preserve">
-    <value>no book selected</value>
   </data>
   <data name="NoEarlierContentsPlace" xml:space="preserve">
     <value>There is no earlier place in the contents history.</value>

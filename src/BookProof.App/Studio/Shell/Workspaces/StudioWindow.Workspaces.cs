@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     private ShellSession? WorkspaceSession => _sessionScope?.Find<ShellSession>();
 
     private string? WorkspaceUnavailable( WorkspaceKind kind ) => Workspaces.Contains( kind ) && WorkspaceSession is { } view
-        ? view.Unavailable( kind, UiText.Lookup ) : UiText.WorkspaceNotIncluded;
+        ? view.Unavailable( kind, UiText.Lookup ) : ShellText.WorkspaceNotIncluded;
 
     /// <summary>The picker's workspace section: every built-in workspace, the open one marked.</summary>
     private UniformGrid WorkspaceChoices( Flyout flyout )

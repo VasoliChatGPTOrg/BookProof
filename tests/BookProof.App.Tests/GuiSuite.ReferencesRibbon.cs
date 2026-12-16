@@ -52,9 +52,9 @@ internal sealed partial class GuiSuite
 
         // The arrangement in use is the project's: a reopened project names it again.
         Execute( studio, "layout-reading" );
-        Check( Shown() == UiText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "The picker does not name the reading arrangement: " + Shown() );
+        Check( Shown() == ReadingText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "The picker does not name the reading arrangement: " + Shown() );
         ReopenProject( studio, "layout-name.bookproof" );
-        Check( Shown() == UiText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "Reopening the project lost the arrangement in use: " + Shown() );
+        Check( Shown() == ReadingText.RibbonReading && studio.State.EditingArrangement == EditingArrangement.Reading, "Reopening the project lost the arrangement in use: " + Shown() );
         Execute( studio, "layout-edit" );
         Check( Shown() == UiText.RibbonEditing && studio.State.EditingArrangement == EditingArrangement.Editing );
 
@@ -287,7 +287,7 @@ internal sealed partial class GuiSuite
         var dock = studio.ToolDock!;
 
         Execute( studio, "focus-book" );
-        Check( Title( "Left" ) == NavigationText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
+        Check( Title( "Left" ) == ControlsText.Contents && Title( "Right" ) == UiText.Inspector, $"Headers name {Title( "Left" )} and {Title( "Right" )}" );
         Execute( studio, "focus-changes" );
         Check( Title( "Left" ) == ControlsText.Changes, "The header did not follow the selected panel: " + Title( "Left" ) );
 
@@ -298,7 +298,7 @@ internal sealed partial class GuiSuite
         Check( !dock.IsPinned( "changes" ) && pin.IsChecked == false, "Pin did not release the selected panel" );
 
         Click( Action( "Left", ShellText.HidePanel ) );
-        Check( dock.IsHidden( "changes" ) && Title( "Left" ) == NavigationText.Contents, "Hide did not close only the selected panel" );
+        Check( dock.IsHidden( "changes" ) && Title( "Left" ) == ControlsText.Contents, "Hide did not close only the selected panel" );
         Click( Action( "Right", ShellText.HidePanel ) );
         Dispatcher.UIThread.RunJobs();
         Check( studio.State.InspectorHidden, "The Inspector header did not hide the Inspector" );
@@ -522,7 +522,7 @@ internal sealed partial class GuiSuite
         var version = studio.Session.ChangeVersion;
 
         var references = ( RibbonStrip ) SelectRibbonPage( studio, StudioRibbonTab.References ).Content!;
-        string[] groups = [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, UiText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
+        string[] groups = [ NavigationText.RibbonNotes, UiText.RibbonCitations, UiText.RibbonBibliography, ReadingText.RibbonNavigation, UiText.RibbonCaptionsAndIndex, UiText.RibbonZotero ];
         Check( references.Children.OfType<RibbonGroup>().Select( AutomationProperties.GetName ).SequenceEqual( groups ), "References groups differ from V8.2" );
 
         // Existing note, navigation and index commands moved here with their identities; Insert keeps content, structure and links.

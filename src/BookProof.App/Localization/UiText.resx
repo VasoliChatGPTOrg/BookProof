@@ -15,9 +15,6 @@
   <data name="ActiveSourceDraftIsInvalidFixItBeforeAligning" xml:space="preserve">
     <value>Active source draft is invalid; fix it before aligning from Code.</value>
   </data>
-  <data name="Appearance" xml:space="preserve">
-    <value>Appearance</value>
-  </data>
   <data name="AppearanceLocalProcessing" xml:space="preserve">
     <value>Appearance: {0} · local processing</value>
   </data>
@@ -44,15 +41,6 @@
   </data>
   <data name="BalanceSourceColumns" xml:space="preserve">
     <value>Balance source columns</value>
-  </data>
-  <data name="BeforeApplyingFragment" xml:space="preserve">
-    <value>applying.</value>
-  </data>
-  <data name="BeforeExportingFragment" xml:space="preserve">
-    <value>exporting.</value>
-  </data>
-  <data name="BeforeSavingFragment" xml:space="preserve">
-    <value>saving.</value>
   </data>
   <data name="Book" xml:space="preserve">
     <value>Book</value>
@@ -243,9 +231,6 @@
   <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
     <value>Dock float pin or hide workspace tools</value>
   </data>
-  <data name="Document" xml:space="preserve">
-    <value>Document</value>
-  </data>
   <data name="DocumentPaperAndZoomReset" xml:space="preserve">
     <value>Document paper and zoom reset</value>
   </data>
@@ -309,9 +294,6 @@
   <data name="FindInCurrentRawSource" xml:space="preserve">
     <value>Find in current raw source</value>
   </data>
-  <data name="FindInEPUB" xml:space="preserve">
-    <value>Find in EPUB</value>
-  </data>
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Find in EPUB panel</value>
   </data>
@@ -332,9 +314,6 @@
   </data>
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Fit PDF width</value>
-  </data>
-  <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
-    <value>Fix or discard the invalid draft in {0} before {1}</value>
   </data>
   <data name="FixOrDiscardTheInvalidSourceDraftBeforeNavigating" xml:space="preserve">
     <value>Fix or discard the invalid source draft before navigating to a heading. The outline describes the last valid preview.</value>
@@ -492,9 +471,6 @@
   <data name="NoActiveDraftEditToUndoApplyDiscardDrafts" xml:space="preserve">
     <value>No active draft edit to undo; apply/discard drafts before undoing a committed transaction.</value>
   </data>
-  <data name="NoBlockingSourceOrValidationErrorIsAvailable" xml:space="preserve">
-    <value>No blocking source or validation error is available.</value>
-  </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>No changes match the current filters.</value>
   </data>
@@ -519,17 +495,11 @@
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Open another document to switch tabs.</value>
   </data>
-  <data name="OpenABookOrSourcePDFBeforeSavingA" xml:space="preserve">
-    <value>Open a book or source PDF before saving a project.</value>
-  </data>
   <data name="OpenABookSourceBeforeUsingOrSavingA" xml:space="preserve">
     <value>Open a book source before using or saving a workspace layout.</value>
   </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Open a document in each selected book source before synchronizing.</value>
-  </data>
-  <data name="OpenARevisionAndRunValidationBeforeExportingIts" xml:space="preserve">
-    <value>Open a revision and run Validation before exporting its report.</value>
   </data>
   <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
     <value>Open an EPUB to use the Edit layout.</value>
@@ -596,9 +566,6 @@
   </data>
   <data name="PairedXMLTag" xml:space="preserve">
     <value>Paired XML tag · {0}</value>
-  </data>
-  <data name="Panels" xml:space="preserve">
-    <value>Panels</value>
   </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
@@ -1042,9 +1009,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="TheSerbianInterfaceCatalogIsMissing" xml:space="preserve">
     <value>The Serbian interface catalog is missing from this build.</value>
   </data>
-  <data name="ThereAreNoModifiedDrafts" xml:space="preserve">
-    <value>There are no modified drafts.</value>
-  </data>
   <data name="ThisDocumentHasAnUnappliedDraftSaveProjectIncludes" xml:space="preserve">
     <value>{0} · {1}
 
@@ -1152,12 +1116,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Validation profile changed · validation and Export use it · save the project to keep it</value>
   </data>
-  <data name="ValidationExportBlocked" xml:space="preserve">
-    <value>Export blocked by validation errors. Open Validation to review the committed revision.</value>
-  </data>
-  <data name="ValidationExportRetryRequired" xml:space="preserve">
-    <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
-  </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
   </data>
@@ -1167,32 +1125,17 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="VerifySelectedChange" xml:space="preserve">
     <value>Verify selected change</value>
   </data>
-  <data name="View" xml:space="preserve">
-    <value>View</value>
-  </data>
-  <data name="WaitForTheCurrentFileWriteToFinish" xml:space="preserve">
-    <value>Wait for the current file write to finish.</value>
-  </data>
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Wait for the current tool or document operation.</value>
   </data>
   <data name="WaitForTheDocumentChangeToFinish" xml:space="preserve">
     <value>Wait for the document change to finish.</value>
   </data>
-  <data name="WaitForTheEPUBExportToFinish" xml:space="preserve">
-    <value>Wait for the EPUB export to finish.</value>
-  </data>
   <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
     <value>Wait for the file write before replacing a book.</value>
   </data>
   <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
     <value>Wait for the file write before replacing the source PDF.</value>
-  </data>
-  <data name="WaitForTheProjectSaveToFinish" xml:space="preserve">
-    <value>Wait for the project save to finish.</value>
-  </data>
-  <data name="WaitForTheReportExportToFinish" xml:space="preserve">
-    <value>Wait for the report export to finish.</value>
   </data>
   <data name="WaitForTheSelectedPDFPageToRenderSuccessfully" xml:space="preserve">
     <value>Wait for the selected PDF page to render successfully.</value>
@@ -1905,9 +1848,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonFormatting" xml:space="preserve">
     <value>Formatting</value>
   </data>
-  <data name="RibbonPageMarkers" xml:space="preserve">
-    <value>Page markers</value>
-  </data>
   <data name="RibbonTypes" xml:space="preserve">
     <value>Types</value>
   </data>
@@ -1935,9 +1875,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonBatch" xml:space="preserve">
     <value>Batch</value>
   </data>
-  <data name="RibbonReading" xml:space="preserve">
-    <value>Reading</value>
-  </data>
   <data name="RibbonPaginated" xml:space="preserve">
     <value>Paginated</value>
   </data>
@@ -1949,9 +1886,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonOcrDifferences" xml:space="preserve">
     <value>OCR differences</value>
-  </data>
-  <data name="RibbonDisplay" xml:space="preserve">
-    <value>Display</value>
   </data>
   <data name="RibbonSearchPanel" xml:space="preserve">
     <value>Search panel</value>
@@ -2048,9 +1982,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonValidateSource" xml:space="preserve">
     <value>Validate source</value>
-  </data>
-  <data name="RibbonNavigation" xml:space="preserve">
-    <value>Navigation</value>
   </data>
   <data name="RibbonApplyBookColors" xml:space="preserve">
     <value>Apply book colors</value>
@@ -2175,9 +2106,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ExportValidationTextReport" xml:space="preserve">
     <value>Export text validation report</value>
   </data>
-  <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
-    <value>Wait for the style library export to finish.</value>
-  </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>
   </data>
@@ -2231,9 +2159,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="BookSourceRemoved" xml:space="preserve">
     <value>Removed the {0} from the project; save to keep the change.</value>
-  </data>
-  <data name="ApplyOrDiscardTheBookDraftsBeforeRemovingIt" xml:space="preserve">
-    <value>Apply or discard this book's drafts before removing it.</value>
   </data>
   <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
     <value>{0} unapplied revision drafts are discarded.</value>
@@ -2595,18 +2520,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
     <value>Open the Compare workspace to choose its visible reference sources.</value>
   </data>
-  <data name="ContentsBack" xml:space="preserve">
-    <value>Back in contents</value>
-  </data>
-  <data name="ContentsForward" xml:space="preserve">
-    <value>Forward in contents</value>
-  </data>
-  <data name="NextSourcePage" xml:space="preserve">
-    <value>Next source page</value>
-  </data>
-  <data name="PreviousSourcePage" xml:space="preserve">
-    <value>Previous source page</value>
-  </data>
   <data name="NoSourcePages" xml:space="preserve">
     <value>This book has no page list and no page markers.</value>
   </data>
@@ -2642,9 +2555,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="WorkspaceExported" xml:space="preserve">
     <value>Workspace {0} exported to {1}.</value>
-  </data>
-  <data name="WorkspaceNotIncluded" xml:space="preserve">
-    <value>This edition does not include that workspace.</value>
   </data>
   <data name="InvalidSearchRegistration" xml:space="preserve">
     <value>Invalid or duplicate search category {0}.</value>
@@ -2687,12 +2597,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Completion is offered on request only.</value>
-  </data>
-  <data name="RibbonHighlightText" xml:space="preserve">
-    <value>Highlight</value>
-  </data>
-  <data name="RibbonUnderlineText" xml:space="preserve">
-    <value>Underline</value>
   </data>
   <data name="AnnotationMarginWider" xml:space="preserve">
     <value>Wider note margin</value>
@@ -2790,68 +2694,14 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Class inventory</value>
   </data>
-  <data name="InkPenCommandTitle" xml:space="preserve">
-    <value>Draw with pen</value>
-  </data>
-  <data name="InkPencilCommandTitle" xml:space="preserve">
-    <value>Draw with pencil</value>
-  </data>
-  <data name="InkMarkerCommandTitle" xml:space="preserve">
-    <value>Draw with marker</value>
-  </data>
-  <data name="InkEraserCommandTitle" xml:space="preserve">
-    <value>Erase ink strokes</value>
-  </data>
   <data name="ReadAtFirstChapter" xml:space="preserve">
     <value>This is the first chapter of the book.</value>
   </data>
   <data name="ReadAtLastChapter" xml:space="preserve">
     <value>This is the last chapter of the book.</value>
   </data>
-  <data name="ReadFirst" xml:space="preserve">
-    <value>Beginning of book</value>
-  </data>
-  <data name="ReadLast" xml:space="preserve">
-    <value>End of book</value>
-  </data>
-  <data name="ReadNextChapter" xml:space="preserve">
-    <value>Next chapter</value>
-  </data>
-  <data name="ReadPreviousChapter" xml:space="preserve">
-    <value>Previous chapter</value>
-  </data>
-  <data name="ReadNextScreen" xml:space="preserve">
-    <value>Next screen</value>
-  </data>
-  <data name="ReadPreviousScreen" xml:space="preserve">
-    <value>Previous screen</value>
-  </data>
   <data name="ReadOpenDesignFirst" xml:space="preserve">
     <value>Open the reading view of a document first.</value>
-  </data>
-  <data name="RibbonChapters" xml:space="preserve">
-    <value>Chapters</value>
-  </data>
-  <data name="RibbonCleanScreen" xml:space="preserve">
-    <value>Clean screen</value>
-  </data>
-  <data name="RibbonDraw" xml:space="preserve">
-    <value>Draw</value>
-  </data>
-  <data name="RibbonFlow" xml:space="preserve">
-    <value>Flow</value>
-  </data>
-  <data name="RibbonMargins" xml:space="preserve">
-    <value>Margins</value>
-  </data>
-  <data name="RibbonReviewMarks" xml:space="preserve">
-    <value>Review</value>
-  </data>
-  <data name="RibbonSourcePages" xml:space="preserve">
-    <value>Source pages</value>
-  </data>
-  <data name="RibbonTextMarks" xml:space="preserve">
-    <value>Text marks</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Select an open book document to float.</value>

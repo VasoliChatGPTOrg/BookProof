@@ -22,13 +22,13 @@ internal sealed partial class GuiSuite
             var committed = Snapshot( studio.Session.Project.After! );
             foreach ( var ( command, fragment ) in new[]
             {
-                ( "apply-drafts", UiText.BeforeApplyingFragment ),
-                ( "save", UiText.BeforeSavingFragment ),
-                ( "export", UiText.BeforeExportingFragment )
+                ( "apply-drafts", ShellText.BeforeApplyingFragment ),
+                ( "save", ShellText.BeforeSavingFragment ),
+                ( "export", ShellText.BeforeExportingFragment )
             } )
             {
                 var refusal = studio.SearchCommandsFor( command ).Single( match => match.Id == command ).DisabledReason;
-                Check( refusal == UiText.Format( UiText.FixOrDiscardTheInvalidDraftInBefore, "second.xhtml", fragment ), $"{command} did not refuse the invalid inactive draft by name: {refusal}" );
+                Check( refusal == UiText.Format( ShellText.FixOrDiscardTheInvalidDraftInBefore, "second.xhtml", fragment ), $"{command} did not refuse the invalid inactive draft by name: {refusal}" );
                 Execute( studio, command );
             }
 

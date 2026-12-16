@@ -234,4 +234,13 @@
   <data name="Light" xml:space="preserve">
     <value>Svetla</value>
   </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="NoBookSelected" xml:space="preserve">
+    <value>knjiga nije izabrana</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Uklopi širinu</value>
+  </data>
 </root>

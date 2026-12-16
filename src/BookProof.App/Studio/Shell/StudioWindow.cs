@@ -110,7 +110,7 @@ public sealed partial class StudioWindow : Window
         _search = runtime.Search;
         _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
-        _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null, () => StudioCommandCatalog.Definitions );
+        _commandRouter = new( () => FileWriteInProgress ? ShellText.WaitForTheCurrentFileWriteToFinish : null, () => StudioCommandCatalog.Definitions );
         State = screen is null
             ? new()
             {
@@ -273,7 +273,7 @@ public sealed partial class StudioWindow : Window
         }
         tabs.Items.Add( new TabItem
         {
-            Header = NavigationText.Contents,
+            Header = ControlsText.Contents,
             Tag = BookPane,
             Content = BookNavigation( tree )
         } );
@@ -374,7 +374,7 @@ public sealed partial class StudioWindow : Window
         } );
         tabs.Items.Add( new TabItem
         {
-            Header = UiText.FindInEPUB,
+            Header = ShellText.FindInEPUB,
             Tag = FindPane,
             Content = _findPanel
         } );
@@ -471,7 +471,7 @@ public sealed partial class StudioWindow : Window
             Row( Cmd( "pdf-previous", PdfEvidenceText.PreviousPDFPage, "previous" ),
                 Text( "7 / 286" ),
                 Cmd( "pdf-next", PdfEvidenceText.NextPDFPage, "next" ),
-                Choice( UiText.PDFZoom, PdfEvidenceText.FitWidth, "100%", "150%" ) ),
+                Choice( UiText.PDFZoom, ControlsText.FitWidth, "100%", "150%" ) ),
             At( new Border
             {
                 Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },

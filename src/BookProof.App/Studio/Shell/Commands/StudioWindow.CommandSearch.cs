@@ -10,8 +10,8 @@ public sealed partial class StudioWindow
 
     internal IReadOnlyList<CommandMatch> SearchCommandsFor( string query )
     {
-        List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle, UiText.Panels ),
-            .. _panelToggles.Aliases( ToolTitle, UiText.View ),
+        List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle, ShellText.Panels ),
+            .. _panelToggles.Aliases( ToolTitle, ShellText.View ),
             .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
             .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
         if ( Session.Project.After is { } book )
