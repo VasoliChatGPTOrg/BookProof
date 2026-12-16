@@ -163,7 +163,7 @@ public sealed class PaperPicker
     {
         if ( _listing.Suppressed )
             return;
-        _favorites.Set( _value, Favorite.IsChecked == true );
+        _favorites.SetFavorite( _value, Favorite.IsChecked == true );
         List();
     }
 }

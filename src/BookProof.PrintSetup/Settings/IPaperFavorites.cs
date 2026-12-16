@@ -5,5 +5,5 @@ public interface IPaperFavorites
 {
     bool Contains( string id );
 
-    void Set( string id, bool favorite );
+    void SetFavorite( string id, bool favorite );
 }

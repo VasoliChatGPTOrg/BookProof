@@ -15,7 +15,7 @@ public sealed class PaperFavorites( string path ) : IPaperFavorites
     public bool Contains( string id ) => _store.Current.Contains( id, StringComparer.Ordinal );
 
     /// <summary>Marks or unmarks a catalog format; the favorites stay as they were when they cannot be saved.</summary>
-    public void Set( string id, bool favorite )
+    public void SetFavorite( string id, bool favorite )
     {
         if ( Contains( id ) == favorite || PaperCatalog.Resolve( id ) is not { IsCustom: false } )
             return;

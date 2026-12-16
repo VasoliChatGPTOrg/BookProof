@@ -243,7 +243,7 @@ internal sealed class Favorites : IPaperFavorites
 
     public bool Contains( string id ) => _formats.Contains( id );
 
-    public void Set( string id, bool favorite )
+    public void SetFavorite( string id, bool favorite )
     {
         if ( favorite )
         {
