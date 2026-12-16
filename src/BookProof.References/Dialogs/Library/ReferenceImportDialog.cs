@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+
 namespace Vipl.BookProof.References;
 
 public sealed class ReferenceImportDialog : DialogView

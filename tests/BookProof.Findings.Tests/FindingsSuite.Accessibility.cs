@@ -4,6 +4,7 @@ namespace Vipl.BookProof.Findings.Tests;
 
 internal sealed partial class FindingsSuite
 {
+    // #650 and #681. Keep the spine audit with its Findings owner after the Core split.
     private static async Task AuditSpine()
     {
         const string image = "<img src='draft.png'/>";

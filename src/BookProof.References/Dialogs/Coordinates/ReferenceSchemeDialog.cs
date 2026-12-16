@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The reference scheme choices shared by the locator (#608) and edition comparison (#609) dialogs.</summary>
