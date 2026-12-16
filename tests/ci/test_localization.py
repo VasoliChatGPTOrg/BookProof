@@ -19,6 +19,7 @@ CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProo
             ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
             ROOT / 'src/BookProof.Reading/Localization/ReadingText',
             ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText',
+            ROOT / 'src/BookProof.Publishing/Localization/PublishingText',
             ROOT / 'src/BookProof.Shell/Localization/ShellText',
             ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
             ROOT / 'src/BookProof.PdfEvidence/Localization/PdfEvidenceText',
@@ -36,6 +37,7 @@ MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / '
                    ROOT / 'src/BookProof.RichContent/Localization/RichContentText',
                    ROOT / 'src/BookProof.Reading/Localization/ReadingText',
                    ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText',
+                   ROOT / 'src/BookProof.Publishing/Localization/PublishingText',
                    ROOT / 'src/BookProof.Shell/Localization/ShellText',
                    ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
                    ROOT / 'src/BookProof.DocumentSurfaces/Localization/DocumentSurfacesText',
@@ -367,6 +369,8 @@ DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
     # #700, #442 and #647: the setup module resolves print settings directly and the shared host resolves tab keys.
     'PrintSetupText': (print_setting_keys, workspace_ribbon_keys),
+    # #683 and #600. The command table and the workspace resolve Publishing captions through installed catalogs.
+    'PublishingText': (project_file_keys, workspace_ribbon_keys),
     'UiText': (launcher_placeholder_keys, packaged_message_keys, workspace_ribbon_keys,
                reference_source_keys, automation_keys, severity_keys, validation_run_keys, book_search_keys,
                reading_command_keys, proofing_correction_keys, proofing_scan_keys,

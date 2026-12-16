@@ -4577,9 +4577,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Class inventory</value>
   </data>
-  <data name="PublicationReadinessShown" xml:space="preserve">
-    <value>Publication readiness: {0}</value>
-  </data>
   <data name="StructureOverviewOpened" xml:space="preserve">
     <value>Opened {0} from the structure overview.</value>
   </data>
@@ -4729,12 +4726,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonExportGroup" xml:space="preserve">
     <value>Export</value>
-  </data>
-  <data name="PublicationPanel" xml:space="preserve">
-    <value>Publication panel</value>
-  </data>
-  <data name="PublicationPanelState" xml:space="preserve">
-    <value>{0} · {1} · {2} chapters. Shown from the committed revision; {3} drafts pending. {4}</value>
   </data>
   <data name="MoveElementsApplied" xml:space="preserve">
     <value>{0} elements moved in {1} documents.</value>

@@ -207,8 +207,11 @@ internal sealed class StudioDialogs( IWorkspaceStorage storage ) : IStudioDialog
 
     public Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request ) => DialogViewWindow.ShowAsync<StructureOverviewChoice?>( owner, new StructureOverviewDialog( request ) );
 
-    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness ) =>
-        DialogViewWindow.ShowAsync<string?>( owner, new PublicationReadinessDialog( readiness, PublicationCheckCommands.For, PublicationCheckCommands.Export ) );
+    public Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness )
+    {
+        var targets = owner is StudioWindow studio ? studio.OutputTargets : new PublicationTargets( _ => false );
+        return DialogViewWindow.ShowAsync<string?>( owner, new PublicationReadinessDialog( readiness, targets.Settle, targets.Epub ) );
+    }
 
     public async Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report ) =>
         await DialogViewWindow.ShowAsync<PrintPreflightChoice?>( owner, new PrintPreflightDialog( report ) ) ?? new( PrintPreflightAction.Close );

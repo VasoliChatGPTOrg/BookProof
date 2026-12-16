@@ -1,8 +1,40 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.TestFixtures;
+
+namespace Vipl.BookProof.Publishing.Tests;
 
 // The publication dashboard of a revision: metadata, cover, contents, drafts and validation as export readiness (#465).
-internal sealed partial class CoreSuite
+internal sealed class PublishingSuite : BookFixtureSuite
 {
+    internal async Task<int> RunAsync()
+    {
+        await PublicationReadinessChecks();
+
+        // #683, #465 and #600. Missing output and validation providers leave no action and never alter the book.
+        await Test( "Publishing resolves only installed targets and corrections without touching the revision",
+            async () =>
+        {
+            var book = await PublicationBook( "<dc:title>Proof</dc:title>", cover: false, navigation: false );
+            var before = ResourceBytes( book );
+            var report = PublicationReadiness.Read( book, new( new(), true, false, false, 0, 0 ), new() );
+            var validation = report[ PublicationCheckKind.Validation ];
+            HashSet<string> installed = [ "export" ];
+            PublicationTargets targets = new( installed.Contains );
+            Check( targets.Epub == "export" && targets.Print is null && targets.Settle( validation ) is null );
+            Check( validation.Finding == PublicationFinding.ValidationNotRun && report.CanExport );
+            installed.Remove( "export" );
+            installed.Add( "workspace-print" );
+            installed.Add( "validation" );
+            Check( targets.Epub is null && targets.Print == "workspace-print" && targets.Settle( validation ) == "validation" );
+            Check( targets.Settle( report[ PublicationCheckKind.Format ] ) is null );
+            installed.Clear();
+            Check( targets.Epub is null && targets.Print is null && report.Checks.All( check => targets.Settle( check ) is null ) );
+            Check( SameResources( book, before ) );
+        } );
+
+        return Complete();
+    }
+
     private static Task<Book> PublicationBook( string metadata, bool cover, bool navigation )
     {
         var files = new Dictionary<string, string>

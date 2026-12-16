@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Publishing;
 
 /// <summary>What a publication must have or pass before it is exported, in the order a publisher settles it.</summary>
 public enum PublicationCheckKind

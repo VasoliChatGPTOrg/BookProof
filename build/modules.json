@@ -21,7 +21,7 @@
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
     "Automation and preparation": ["BookProof.Module.Automation", "BookProof.Module.Preparation"],
-    "Publishing": []
+    "Publishing": ["BookProof.Module.Publishing"]
   },
   "workspaces": {
     "Edit": "BookProof.Module.Workspaces.Edit",
@@ -599,6 +599,25 @@
       "tests": [
         {
           "project": "tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Publishing",
+      "version": "1.0.0",
+      "project": "src/BookProof.Publishing/BookProof.Publishing.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.Publishing.dll",
+        "lib/net11.0/sr-Latn/BookProof.Publishing.resources.dll",
+        "lib/net11.0/sr-Cyrl/BookProof.Publishing.resources.dll"
+      ],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Publishing.Tests/BookProof.Publishing.Tests.csproj",
           "kind": "run",
           "macos": true
         }

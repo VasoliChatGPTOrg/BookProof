@@ -3559,6 +3559,19 @@ desktop tests still check the native dialog and rendered output. Single-view che
 edition without the workspace. The remaining window coordination and output adapters are tracked
 in #581 and #658. See #699 for the separate PrintModel verification.
 
+### Publishing dashboard and readiness (#683, #600 and #465)
+
+The functional Publishing package owns the committed-book readiness report, check labels, action
+selection, cover preview, panel, dialog and geometry. The workspace layout stays independently
+versioned. Both hosts obtain the same dashboard through the studio manifest. The host supplies
+the active session, validation snapshot and installed commands. The package has no print engine,
+validation service or EPUB editor dependency. Absent corrections and output targets have no action.
+The existing export command still owns confirmation, draft handling and writes.
+
+The package suite runs the original Core readiness scenarios and a provider availability check.
+The App suite retains the publishing ribbon and dashboard interaction checks. A registry entry
+records ownership. Issue completion still requires the applicable GitHub checks.
+
 ## 12. What could not be assessed
 
 - **Run-time totals.** The command and router totals and the shared-member

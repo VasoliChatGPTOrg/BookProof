@@ -170,7 +170,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [BookProof.Module.EpubStructure, BookProof.Module.Reading, BookProof.Module.Review, BookProof.Module.RichContent, BookProof.Module.SourceEditing]
+        module: [BookProof.Module.EpubStructure, BookProof.Module.Publishing, BookProof.Module.Reading, BookProof.Module.Review, BookProof.Module.RichContent, BookProof.Module.SourceEditing]
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}

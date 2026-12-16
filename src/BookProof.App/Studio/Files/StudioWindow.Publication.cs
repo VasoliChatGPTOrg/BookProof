@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
     private async Task ShowPublicationReadinessAsync()
     {
         var readiness = ReadPublicationReadiness();
-        GlobalStatus.Text = UiText.Format( UiText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
+        GlobalStatus.Text = UiText.Format( PublishingText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
         if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
         {
             FollowUpCommandTask = RunAfterCurrentCommandAsync( command );

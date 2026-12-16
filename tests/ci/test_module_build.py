@@ -374,7 +374,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.References', 'BookProof.Module.Zotero',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -463,6 +463,28 @@ class ModuleBuildTests(unittest.TestCase):
         # Formatting builds on the surface's font and style presentation, so it is the one package that follows.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
                                    dependents=('BookProof.Module.Formatting',))
+
+    def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
+        # #683, #600 and #667. The dashboard and the workspace layout change independently.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        owner = 'BookProof.Module.Publishing'
+        self.assertEqual([owner], registry['functional_owners']['Publishing'])
+        manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        self.assertEqual([('Vipl.BookProof.Publishing.PublishingModule', None)],
+                         [(item.get('StudioModule'), item.get('Condition')) for item in manifest.iter('BookProofModuleReference')
+                          if item.get('Include') == owner])
+        files = tracked(ROOT)
+        before = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Generators',
+                          'BookProof.Module.UI'], before[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Publishing.Tests/BookProof.Publishing.Tests.csproj'],
+                         [test['project'] for test in before[owner]['tests']])
+        for path in ('src/BookProof.Publishing/PublicationReadiness.cs', 'src/BookProof.Publishing/PublicationPanel.cs',
+                     'src/BookProof.Publishing/Themes/PublishingLayout.axaml', 'tests/BookProof.Publishing.Tests/PublishingSuite.cs'):
+            with self.subTest(path=path):
+                changed = {**files, path: (files[path][0], 'b' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
 
     def test_print_setup_is_independent_of_the_print_workspace_and_engine(self):
         # #700 and #658. Both editions need the inspector, including a single-view host without the Print layout.
@@ -614,6 +636,8 @@ class ModuleBuildTests(unittest.TestCase):
                               'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence',
                               # #700: the hosted print controls have their own catalog and satellite checks.
                               'BookProof.Module.PrintSetup',
+                              # #683: Publishing consumes the common UI controls.
+                              'BookProof.Module.Publishing',
                               # #647: the ribbon renders the shared UI controls.
                               'BookProof.Module.Ribbon',
                               # #651: the shell's permanent controls consume the UI package too.

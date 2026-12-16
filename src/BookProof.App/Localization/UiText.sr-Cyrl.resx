@@ -4578,9 +4578,6 @@
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Попис класа</value>
   </data>
-  <data name="PublicationReadinessShown" xml:space="preserve">
-    <value>Спремност публикације: {0}</value>
-  </data>
   <data name="StructureOverviewOpened" xml:space="preserve">
     <value>Отворено {0} из прегледа структуре.</value>
   </data>
@@ -4730,12 +4727,6 @@
   </data>
   <data name="RibbonExportGroup" xml:space="preserve">
     <value>Извоз</value>
-  </data>
-  <data name="PublicationPanel" xml:space="preserve">
-    <value>Панел публикације</value>
-  </data>
-  <data name="PublicationPanelState" xml:space="preserve">
-    <value>{0} · {1} · поглавља: {2}. Приказано из потврђене ревизије; нацрта на чекању: {3}. {4}</value>
   </data>
   <data name="MoveElementsApplied" xml:space="preserve">
     <value>Премештено елемената: {0}, у докумената: {1}.</value>

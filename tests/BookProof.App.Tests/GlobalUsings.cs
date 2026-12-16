@@ -16,6 +16,8 @@ global using Vipl.BookProof.Formatting;
 global using Vipl.BookProof.PrintModel;
 global using Vipl.BookProof.PrintSetup;
 global using Vipl.BookProof.PrintSetup.Localization;
+global using Vipl.BookProof.Publishing;
+global using Vipl.BookProof.Publishing.Localization;
 global using Vipl.BookProof.Proofing;
 global using Vipl.BookProof.References;
 global using Vipl.BookProof.App.Startup;
