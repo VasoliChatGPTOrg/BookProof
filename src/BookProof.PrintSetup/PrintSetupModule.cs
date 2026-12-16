@@ -2,8 +2,8 @@ using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.PrintSetup.Themes;
 using Vipl.BookProof.Preferences;
+using Vipl.BookProof.PrintSetup.Themes;
 
 namespace Vipl.BookProof.PrintSetup;
 

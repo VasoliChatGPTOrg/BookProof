@@ -6,6 +6,7 @@ namespace Vipl.BookProof.PrintSetup;
 public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDisposable
 {
     private EditingSession Session => host.Session;
+
     private PrintSettingsPanel PrintSettings => host.Settings;
 
     public void Cancel()

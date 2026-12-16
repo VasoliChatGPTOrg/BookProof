@@ -216,7 +216,7 @@ public static class PrintSettingText
         PrintValueKind.Number => value.Number.ToString( CultureInfo.CurrentCulture ),
         _ when definition.Kind == PrintSettingKind.Paper && PaperCatalog.Resolve( value.Text ) is { } format => PaperName( format, PaperUnit.Millimeter ),
         _ when definition.Kind == PrintSettingKind.Device && DeviceProfileCatalog.Find( value.Text ) is { } device => device.Name,
-        _ => value.Text.Length == 0 ? StudioControls.NoValue : Choice( definition, value.Text )
+        _ => value.Text.Length == 0 ? NoValue : Choice( definition, value.Text )
     };
 
     /// <summary>A catalog format by its name, or a custom one by its dimensions in <paramref name="unit"/>.</summary>
