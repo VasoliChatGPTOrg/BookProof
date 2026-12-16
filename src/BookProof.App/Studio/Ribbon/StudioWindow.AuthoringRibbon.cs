@@ -14,8 +14,8 @@ public sealed partial class StudioWindow
         EditRibbonField.Block => RibbonBlockChoice(),
         EditRibbonField.QuickStyles => _ribbon.QuickGallery,
         EditRibbonField.Styles => BuildStyleGallery(),
-        EditRibbonField.Design => BuildDesignGallery(),
-        EditRibbonField.BookColors => BookColorsGallery(),
+        EditRibbonField.Design => Galleries.BuildDesignGallery(),
+        EditRibbonField.BookColors => Galleries.BookColorsGallery( BookColorsPrefix ),
         _ => throw new ArgumentOutOfRangeException( nameof( field ) )
     };
 }

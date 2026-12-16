@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Shell;
 
@@ -34,9 +35,26 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost
+    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost
     {
         public EditingSession Session => window.Session;
+        public DocumentViews Views => window.Views;
+        public bool CanChangeDesign => window.RevisionUnavailable() is null;
+        public bool Available( string command ) => window.CommandUnavailable( command ) is null;
+        public Task RunAsync( string command ) => window.ExecuteAsync( command );
+        public void RefreshDesignCommands() => window.UpdateCommandAvailability( window._bookDesignCommands );
+        public IEnumerable<( string Id, string Title )> StyleActions( NamedStyle style ) =>
+            NamedStyleCommands( style ).Skip( 1 ).Select( action => ( action.Id, action.Title ) );
+
+        public IEnumerable<( string Id, string Title )> DesignActions =>
+        [
+            ( "edit-book-design", FormattingText.RibbonEditTheme ), ( "duplicate-book-design", ShellText.DuplicateStyle ),
+            ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", ShellText.RibbonDelete )
+        ];
+
+        public Button ListAction( string id, string title, string icon, Flyout flyout ) => window.GalleryListAction( id, title, icon, flyout );
+
+        public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel ) => RibbonGallery.Create( cards, title, expand, cancel );
 
         public bool Closed => window._closed;
 
@@ -89,8 +107,8 @@ public sealed partial class StudioWindow
 
         public string? CandidateDesign
         {
-            get => window._candidateDesign;
-            set => window._candidateDesign = value;
+            get => window.Galleries.CandidateDesign;
+            set => window.Galleries.CandidateDesign = value;
         }
 
         public Task<string?> PickDesignAsync() => window.PickLiveAsync( FormattingText.RibbonImportBookDesign, [ FilePatterns.BookDesignPattern ] );

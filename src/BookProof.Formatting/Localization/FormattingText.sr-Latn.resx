@@ -1246,4 +1246,16 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonSpecialCharacters" xml:space="preserve">
     <value>Posebni znakovi…</value>
   </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Ukloni direktno formatiranje</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Boje</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Prilagodi boje</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Koristi boje dizajna</value>
+  </data>
 </root>

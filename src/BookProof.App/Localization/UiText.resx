@@ -2784,9 +2784,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonUpdateFromSelection" xml:space="preserve">
     <value>Update from selection</value>
   </data>
-  <data name="RibbonClearFormatting" xml:space="preserve">
-    <value>Clear formatting</value>
-  </data>
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Active style</value>
   </data>
@@ -2828,15 +2825,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="RibbonBookThemeGallery" xml:space="preserve">
     <value>Book theme gallery</value>
-  </data>
-  <data name="RibbonCustomizeColors" xml:space="preserve">
-    <value>Customize colors</value>
-  </data>
-  <data name="RibbonUseDesignColors" xml:space="preserve">
-    <value>Use design colors</value>
-  </data>
-  <data name="RibbonColors" xml:space="preserve">
-    <value>Colors</value>
   </data>
   <data name="RibbonApplyTheme" xml:space="preserve">
     <value>Apply theme</value>

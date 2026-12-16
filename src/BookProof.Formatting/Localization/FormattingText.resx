@@ -1246,4 +1246,16 @@ A named style keeps your book consistent.</value>
   <data name="RibbonSpecialCharacters" xml:space="preserve">
     <value>Special characters…</value>
   </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Clear formatting</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Customize colors</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Use design colors</value>
+  </data>
 </root>

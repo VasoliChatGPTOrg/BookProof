@@ -161,18 +161,6 @@ public sealed partial class StudioWindow
         return trigger;
     }
 
-    private static Button GalleryTrigger( string label, string icon, Flyout flyout )
-    {
-        var trigger = new Button
-        {
-            Content = Row( Glyph( icon ), ChromeText( label ), Glyph( "chevron-down" ) ),
-            Flyout = flyout,
-            Classes = { StudioClasses.Command, StudioClasses.RibbonSmall }
-        };
-        Describe( trigger, label );
-        return trigger;
-    }
-
     private void RegisterRibbonAppearance()
     {
         foreach ( var ( id, scheme ) in ReadingSchemes )

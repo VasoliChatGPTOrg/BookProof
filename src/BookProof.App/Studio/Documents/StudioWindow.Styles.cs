@@ -9,12 +9,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string StyleSpecimen = "AaBbCc";
-    private const string HeadingStyleSpecimen = "AaBb";
-    private const double StyleSpecimenBasisSize = 14;
-    private const double StyleSpecimenMinimumSize = 12;
-    private const double StyleSpecimenMaximumSize = 21;
-
     private string _selectedStyleId = BookStyles.BodyId;
 
     internal ParagraphSelection? StyleSelection { get; private set; }
@@ -37,9 +31,9 @@ public sealed partial class StudioWindow
             Commands.GetValueOrDefault( id )?.Remove( control );
         }
 
-        ClearGalleryPreview();
+        Galleries.ClearPreview();
         _ribbon.ReplaceGallery( StyleGallery( styles ) );
-        RefreshDesignGallery();
+        Galleries.RefreshDesignGallery();
         ReplaceStylesPanel( styles );
     }
 
@@ -63,7 +57,7 @@ public sealed partial class StudioWindow
             var name = BookStyles.DisplayName( style );
             var button = Cmd( command, name );
             commands.Add( ( command, button ) );
-            button.Content = Row( StyleSpecimenText( style ), Text( name ) );
+            button.Content = Row( FormattingGallery.StyleSpecimenText( style ), Text( name ) );
             button.ContextMenu = StyleContextMenu( style, commands );
             button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
@@ -82,7 +76,7 @@ public sealed partial class StudioWindow
         var content = Strip( false );
         var quick = Strip( true );
         return new( content, quick, [ .. commands ] );
-        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), FormattingText.RibbonMoreStyles, flyout => ExpandedStyles( styles, flyout ), ClearGalleryPreview, forQuickAccess );
+        Control Strip( bool forQuickAccess ) => RibbonGallery.Create( StyleCards( styles, commands ), FormattingText.RibbonMoreStyles, flyout => Galleries.ExpandedStyles( styles, flyout ), Galleries.ClearPreview, forQuickAccess );
     }
 
     /// <summary>One strip of style cards; every card applies its style, previews it on hover and offers the style's actions.</summary>
@@ -99,31 +93,16 @@ public sealed partial class StudioWindow
             var button = Cmd( command, BookStyles.DisplayName( style ) );
             commands.Add( ( command, button ) );
             button.ContextMenu = StyleContextMenu( style, commands );
-            button.Content = StyleCardContent( style );
+            button.Content = FormattingGallery.StyleCardContent( style );
             button.Classes.Remove( StudioClasses.Command );
             button.Classes.Add( StudioClasses.StyleCard );
             button.Classes.Set( StudioClasses.Selected, _selectedStyleId == style.Id );
             button.IsEnabled = CanApplyNamedStyle();
-            PreviewOn( button, () => PreviewStyle( style ) );
+            Galleries.AttachStylePreview( button, style );
             cards.Children.Add( button );
         }
         return cards;
     }
-
-    /// <summary>The specimen above the style's name, as every gallery card shows it.</summary>
-    private static StackPanel StyleCardContent( NamedStyle style ) => new()
-    {
-        Classes = { StudioClasses.StyleCardContent },
-        Children =
-        {
-            StyleSpecimenText( style ),
-            new TextBlock
-            {
-                Text = BookStyles.DisplayName( style ),
-                Classes = { StudioClasses.StyleCardName }
-            }
-        }
-    };
 
     private ContextMenu StyleContextMenu( NamedStyle style, List<( string Id, Control Control )> commands )
     {
@@ -145,20 +124,6 @@ public sealed partial class StudioWindow
             menu.Items.Add( item );
         }
         return menu;
-    }
-
-    private static TextBlock StyleSpecimenText( NamedStyle style )
-    {
-        var properties = style.Properties;
-        var size = StylePresentation.Length( properties.GetValueOrDefault( CssProperties.FontSize ), StyleSpecimenBasisSize );
-        return new TextBlock
-        {
-            Text = style.Tag is { } tag && HtmlGrammar.Headings.Contains( tag ) ? HeadingStyleSpecimen : StyleSpecimen,
-            FontFamily = StylePresentation.Font( properties.GetValueOrDefault( CssProperties.FontFamily ) ),
-            FontSize = Math.Clamp( size, StyleSpecimenMinimumSize, StyleSpecimenMaximumSize ),
-            FontWeight = StylePresentation.Weight( properties.GetValueOrDefault( CssProperties.FontWeight ) ),
-            FontStyle = StylePresentation.Slant( properties.GetValueOrDefault( CssProperties.FontStyle ) )
-        };
     }
 
     private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;

@@ -2784,9 +2784,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonUpdateFromSelection" xml:space="preserve">
     <value>Ažuriraj iz izbora</value>
   </data>
-  <data name="RibbonClearFormatting" xml:space="preserve">
-    <value>Ukloni direktno formatiranje</value>
-  </data>
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Aktivni stil</value>
   </data>
@@ -2828,15 +2825,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="RibbonBookThemeGallery" xml:space="preserve">
     <value>Galerija dizajna knjige</value>
-  </data>
-  <data name="RibbonCustomizeColors" xml:space="preserve">
-    <value>Prilagodi boje</value>
-  </data>
-  <data name="RibbonUseDesignColors" xml:space="preserve">
-    <value>Koristi boje dizajna</value>
-  </data>
-  <data name="RibbonColors" xml:space="preserve">
-    <value>Boje</value>
   </data>
   <data name="RibbonApplyTheme" xml:space="preserve">
     <value>Primeni dizajn</value>

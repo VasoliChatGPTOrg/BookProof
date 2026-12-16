@@ -2785,9 +2785,6 @@
   <data name="RibbonUpdateFromSelection" xml:space="preserve">
     <value>Ажурирај из избора</value>
   </data>
-  <data name="RibbonClearFormatting" xml:space="preserve">
-    <value>Уклони директно форматирање</value>
-  </data>
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Активни стил</value>
   </data>
@@ -2829,15 +2826,6 @@
   </data>
   <data name="RibbonBookThemeGallery" xml:space="preserve">
     <value>Галерија дизајна књиге</value>
-  </data>
-  <data name="RibbonCustomizeColors" xml:space="preserve">
-    <value>Прилагоди боје</value>
-  </data>
-  <data name="RibbonUseDesignColors" xml:space="preserve">
-    <value>Користи боје дизајна</value>
-  </data>
-  <data name="RibbonColors" xml:space="preserve">
-    <value>Боје</value>
   </data>
   <data name="RibbonApplyTheme" xml:space="preserve">
     <value>Примени дизајн</value>

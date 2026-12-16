@@ -1247,4 +1247,16 @@ ID: {1}
   <data name="RibbonSpecialCharacters" xml:space="preserve">
     <value>Посебни знакови…</value>
   </data>
+  <data name="RibbonClearFormatting" xml:space="preserve">
+    <value>Уклони директно форматирање</value>
+  </data>
+  <data name="RibbonColors" xml:space="preserve">
+    <value>Боје</value>
+  </data>
+  <data name="RibbonCustomizeColors" xml:space="preserve">
+    <value>Прилагоди боје</value>
+  </data>
+  <data name="RibbonUseDesignColors" xml:space="preserve">
+    <value>Користи боје дизајна</value>
+  </data>
 </root>
