@@ -190,7 +190,7 @@ public sealed partial class StudioWindow
         var layout = UiText.Lookup( ActiveLayout().TitleKey );
         var workspace = ActiveWorkspace.Kind;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = _customWorkspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : StudioWorkspaces.Title( workspace ) );
+        _layoutName.Text = CustomTabs.Workspace?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : StudioWorkspaces.Title( workspace ) );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
             AutomationProperties.SetHelpText( picker, UiText.Format( UiText.WorkspacePickerHelp, StudioWorkspaces.Title( workspace ), layout ) );

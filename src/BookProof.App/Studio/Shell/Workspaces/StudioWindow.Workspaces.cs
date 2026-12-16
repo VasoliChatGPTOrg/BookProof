@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
 
     private StudioWorkspaces Workspaces => _runtime.Workspaces;
 
-    private WorkspaceDescriptor ActiveWorkspace => _customDescriptor ?? Workspaces.Current( State );
+    private WorkspaceDescriptor ActiveWorkspace => CustomTabs.Descriptor ?? Workspaces.Current( State );
 
     private ShellSession? WorkspaceSession => _sessionScope?.Find<ShellSession>();
 
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         {
             var row = WorkspaceChoice( CustomWorkspacePrefix + kept.Id, kept.Name, "panels", flyout );
             row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
-            row.Classes.Set( StudioClasses.Selected, kept.Id == _customWorkspace?.Id );
+            row.Classes.Set( StudioClasses.Selected, kept.Id == CustomTabs.Workspace?.Id );
             row.IsEnabled = WorkspaceUnavailable( kept.Base ) is null;
             ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, kept.Name, StudioWorkspaces.Title( kept.Base ) ) );
             grid.Children.Add( row );

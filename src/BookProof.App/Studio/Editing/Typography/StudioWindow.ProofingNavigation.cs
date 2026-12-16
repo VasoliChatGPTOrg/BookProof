@@ -28,7 +28,7 @@ public sealed partial class StudioWindow
 
     private ProofingSession? ActiveProofing => _sessionScope?.Find<ProofingSession>();
 
-    private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => _customWorkspace?.Id,
+    private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
         () => CurrentProofingQueue is not null, HasListedProofingIssue, UiText.Lookup );
 
     private ProofingQueue? _proofingQueue;
@@ -44,11 +44,11 @@ public sealed partial class StudioWindow
     private void RegisterProofingNavigation() => ProofingTools.Register( _commandRouter, ShowProofingIssuesAsync, MoveProofingIssueAsync,
         RevealSelectedProofingIssueAsync, RefreshFilteredProofingIssues );
 
-    private ProofingFilters CurrentProofingFilters => ActiveProofing?.Filters( _customWorkspace?.Id ) ?? default;
+    private ProofingFilters CurrentProofingFilters => ActiveProofing?.Filters( CustomTabs.Workspace?.Id ) ?? default;
 
     private void SetProofingSearch( string text )
     {
-        ActiveProofing?.SetSearch( _customWorkspace?.Id, text );
+        ActiveProofing?.SetSearch( CustomTabs.Workspace?.Id, text );
         RefreshFilteredProofingIssues();
     }
 
@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
 
     private void UpdateProofingFilterContext()
     {
-        if ( ActiveProofing?.EnterWorkspace( _customWorkspace?.Id ) != false )
+        if ( ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id ) != false )
         {
             _activeProofingIssue = null;
         }

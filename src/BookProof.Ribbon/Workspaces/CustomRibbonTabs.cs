@@ -1,0 +1,102 @@
+using Avalonia.Controls;
+using Avalonia.LogicalTree;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.UI.Themes;
+using static Vipl.BookProof.UI.Controls.StudioControls;
+
+namespace Vipl.BookProof.Ribbon.Workspaces;
+
+/// <summary>The workspace designer preview and the live header share one renderer and control lifetime.</summary>
+public sealed class CustomRibbonTabs( Func<CustomCommandPlacement, Control?> create,
+    Action<string, Button> release, Action<TabItem> forgetWidth, Func<string, string> unresolved )
+{
+    private readonly List<TabItem> _tabs = [];
+
+    public CustomWorkspace? Workspace { get; private set; }
+
+    public WorkspaceDescriptor? Descriptor { get; private set; }
+
+    public bool Contains( TabItem tab ) => _tabs.Contains( tab );
+
+    public void Show( TabControl ribbon, CustomWorkspace? workspace, Func<CustomWorkspace, WorkspaceRibbonLayout> restore,
+        Action<StudioRibbonTab> select )
+    {
+        foreach ( var tab in _tabs )
+        {
+            Release( tab );
+            forgetWidth( tab );
+            ribbon.Items.Remove( tab );
+        }
+
+        _tabs.Clear();
+        Workspace = workspace;
+        Descriptor = null;
+        if ( workspace is null )
+            return;
+
+        var layout = restore( workspace );
+        Descriptor = layout.Descriptor;
+        foreach ( var definition in workspace.Ribbons )
+        {
+            var tab = new TabItem
+            {
+                Header = definition.Name,
+                Tag = definition.Id,
+                Content = Draw( definition )
+            };
+            _tabs.Add( tab );
+            ribbon.Items.Add( tab );
+        }
+
+        if ( _tabs.FirstOrDefault( tab => ( string ) tab.Tag! == layout.CustomTabId ) is { } initial )
+        {
+            ribbon.SelectedItem = initial;
+        }
+        else
+        {
+            select( layout.Descriptor.First );
+        }
+    }
+
+    /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
+    public RibbonStrip Draw( CustomRibbonTab ribbon )
+    {
+        var strip = new RibbonStrip();
+        strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => RibbonControls.Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
+        return strip;
+    }
+
+    /// <summary>Takes the command controls under a removed strip out of the command registry, so a command never refreshes a control that is gone.</summary>
+    public void Release( Control removed )
+    {
+        foreach ( var control in removed.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) )
+        {
+            release( ( string ) control.Tag!, control );
+        }
+    }
+
+    /// <summary>
+    /// One placement as the ribbon's own control for the command, in the placement's size. A command unknown here keeps its
+    /// place as a disabled control that names it, so the definition stays whole and visible.
+    /// </summary>
+    private Control PlacedCommand( CustomCommandPlacement placement )
+    {
+        if ( create( placement ) is { } known )
+            return known;
+        var missing = new Button
+        {
+            Content = Text( placement.Command ),
+            IsEnabled = false,
+            Classes =
+            {
+                StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.UnresolvedCommand
+            }
+        };
+        var reason = unresolved( placement.Command );
+        Describe( missing, reason );
+        ToolTip.SetTip( missing, reason );
+        ToolTip.SetShowOnDisabled( missing, true );
+        return missing;
+    }
+}

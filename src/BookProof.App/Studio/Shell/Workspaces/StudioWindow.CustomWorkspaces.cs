@@ -1,6 +1,4 @@
 using System.Text;
-using Avalonia.LogicalTree;
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
 
@@ -13,14 +11,20 @@ public sealed partial class StudioWindow
     private const string ImportWorkspaceCommand = "workspace-import";
     private const string CustomizeWorkspaceCommand = "workspace-customize";
 
-    /// <summary>The custom workspace opened last and still shown; its definition is what Export writes.</summary>
-    private CustomWorkspace? _customWorkspace;
+    private CustomRibbonTabs CustomTabs => field ??= new( CreatePlacedCommand,
+        ( id, control ) => Commands.GetValueOrDefault( id )?.Remove( control ),
+        tab => _tabWidths.Remove( tab ),
+        id => UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
 
-    /// <summary>The open custom workspace's built-in workspace with the tabs the custom one shows and offers instead.</summary>
-    private WorkspaceDescriptor? _customDescriptor;
-
-    /// <summary>The ribbon tabs drawn from the open custom workspace's own definition.</summary>
-    private readonly List<TabItem> _customTabs = [];
+    private Control? CreatePlacedCommand( CustomCommandPlacement placement )
+    {
+        var id = placement.Command;
+        if ( !_commandRouter.IsKnown( id ) )
+            return null;
+        var title = CommandTitle( id );
+        var icon = StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Icon ?? "document";
+        return CreateRibbonControl( new RibbonButton( id, title, icon, placement.Size ) );
+    }
 
     private ImmutableArray<CustomWorkspace> KeptWorkspaces() => _runtime.CustomWorkspaces.Read();
 
@@ -34,7 +38,7 @@ public sealed partial class StudioWindow
     {
         var descriptor = ActiveWorkspace;
         var layout = WorkspaceLayouts.Current( State );
-        if ( _customWorkspace is { } open )
+        if ( CustomTabs.Workspace is { } open )
         {
             return open with
             {
@@ -148,102 +152,21 @@ public sealed partial class StudioWindow
             : UiText.Format( UiText.CustomWorkspaceOpenedUnresolved, workspace.Name, unresolved );
     }
 
-    /// <summary>
-    /// Makes <paramref name="workspace"/> the open custom workspace, or none: the header shows the built-in tabs it names
-    /// and its own tabs, drawn by the ribbon's own command controls, and opens the tab it starts with.
-    /// </summary>
     private void ShowCustomWorkspace( CustomWorkspace? workspace )
     {
-        foreach ( var tab in _customTabs )
+        CustomTabs.Show( Ribbon, workspace,
+            saved => WorkspaceRibbonLayout.Restore( Workspaces.For( saved.Base ), saved, _runtime.Ribbons.Pages ), SelectRibbonTab );
+        _problems.SetContext( State, workspace?.Id );
+        if ( workspace is not null )
         {
-            ReleaseCommandControls( tab );
-            _tabWidths.Remove( tab );
-            Ribbon.Items.Remove( tab );
+            FitRibbonHeader();
         }
 
-        _customTabs.Clear();
-        _customWorkspace = workspace;
-        _customDescriptor = null;
-        if ( workspace is null )
-        {
-            _problems.SetContext( State, null );
-            ShowActiveLayoutName();
-            return;
-        }
-
-        var layout = WorkspaceRibbonLayout.Restore( Workspaces.For( workspace.Base ), workspace, _runtime.Ribbons.Pages );
-        _customDescriptor = layout.Descriptor;
-        var tabs = workspace.Ribbons.Select( ribbon => new TabItem
-        {
-            Header = ribbon.Name,
-            Tag = ribbon.Id,
-            Content = CustomRibbonStrip( ribbon )
-        } );
-        foreach ( var tab in tabs )
-        {
-            _customTabs.Add( tab );
-            Ribbon.Items.Add( tab );
-        }
-
-        if ( _customTabs.FirstOrDefault( tab => ( string ) tab.Tag! == layout.CustomTabId ) is { } initial )
-        {
-            Ribbon.SelectedItem = initial;
-        }
-        else
-        {
-            SelectRibbonTab( _customDescriptor.First );
-        }
-
-        _problems.SetContext( State, workspace.Id );
-        FitRibbonHeader();
         ShowActiveLayoutName();
-        UpdateRibbonAvailability();
-    }
-
-    /// <summary>One of a workspace's own tabs as a ribbon strip of its groups; the header and the editor's preview draw it alike.</summary>
-    private RibbonStrip CustomRibbonStrip( CustomRibbonTab ribbon )
-    {
-        var strip = new RibbonStrip();
-        strip.Children.AddRange( ribbon.Groups.Select( ( group, priority ) => Group( group.Name, priority, [ .. group.Commands.Select( PlacedCommand ) ] ) ) );
-        return strip;
-    }
-
-    /// <summary>Takes the command controls under a removed strip out of the command registry, so a command never refreshes a control that is gone.</summary>
-    private void ReleaseCommandControls( Control removed )
-    {
-        foreach ( var control in removed.GetLogicalDescendants().OfType<Button>().Where( button => button.Tag is string ) )
+        if ( workspace is not null )
         {
-            Commands.GetValueOrDefault( ( string ) control.Tag! )?.Remove( control );
+            UpdateRibbonAvailability();
         }
-    }
-
-    /// <summary>
-    /// One placement as the ribbon's own control for the command, in the placement's size. A command unknown here keeps its
-    /// place as a disabled control that names it, so the definition stays whole and visible.
-    /// </summary>
-    private Control PlacedCommand( CustomCommandPlacement placement )
-    {
-        var id = placement.Command;
-        if ( !_commandRouter.IsKnown( id ) )
-        {
-            var missing = new Button
-            {
-                Content = Text( id ),
-                IsEnabled = false,
-                Classes =
-                {
-                    StudioClasses.CommandSurface, StudioClasses.Command, StudioClasses.RibbonSmall, StudioClasses.Markers.UnresolvedCommand
-                }
-            };
-            Describe( missing, UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
-            ToolTip.SetTip( missing, UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
-            ToolTip.SetShowOnDisabled( missing, true );
-            return missing;
-        }
-
-        var title = CommandTitle( id );
-        var icon = StudioCommandCatalog.Definitions.FirstOrDefault( definition => definition.Id == id )?.Icon ?? "document";
-        return CreateRibbonControl( new RibbonButton( id, title, icon, placement.Size ) );
     }
 
     /// <summary>
@@ -253,7 +176,7 @@ public sealed partial class StudioWindow
     private async Task CustomizeWorkspaceAsync()
     {
         var kept = KeptWorkspaces();
-        var start = _customWorkspace is null
+        var start = CustomTabs.Workspace is null
             ? CaptureWorkspaceDefinition() with
             {
                 Name = UiText.NewWorkspaceName
@@ -264,7 +187,7 @@ public sealed partial class StudioWindow
             .Where( tab => tab.Tag is StudioRibbonTab id && descriptor.Offers( id ) )
             .Select( tab => ( ( StudioRibbonTab ) tab.Tag!, ( string ) tab.Header! ) ) ];
         string[] taken = [ .. kept.Where( workspace => workspace.Id != start.Id ).Select( workspace => workspace.Name ) ];
-        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken, new( CustomRibbonStrip, ReleaseCommandControls ) ) ) is not { } designed || _closed )
+        if ( await Dialogs.WorkspaceDesignAsync( this, new( start, StudioCommandCatalog.Definitions, builtIn, taken, new( CustomTabs.Draw, CustomTabs.Release ) ) ) is not { } designed || _closed )
             return;
         ImmutableArray<CustomWorkspace> next = [ .. kept.Where( workspace => workspace.Id != designed.Id ), designed ];
         if ( next.Length > CustomWorkspaces.MaximumCount || !_runtime.CustomWorkspaces.Write( next ) )

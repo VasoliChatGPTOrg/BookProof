@@ -104,10 +104,10 @@ public sealed partial class StudioWindow
     /// The open workspace decides which ribbons exist: Compare, for one, only while the comparison workspace is open.
     /// Contextual tabs follow the selection in every workspace.
     /// </summary>
-    private bool RibbonTabAvailable( TabItem tab ) => _contextTabs.Contains( tab ) || _customTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Offers( id );
+    private bool RibbonTabAvailable( TabItem tab ) => _contextTabs.Contains( tab ) || CustomTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Offers( id );
 
     /// <summary>Whether the tab has a place in the header; the workspace's other tabs open from More tabs.</summary>
-    private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || _customTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
+    private bool RibbonTabPlaced( TabItem tab ) => _contextTabs.Contains( tab ) || CustomTabs.Contains( tab ) || tab.Tag is StudioRibbonTab id && ActiveWorkspace.Tabs.Contains( id );
 
     private void RibbonChromeSizeChanged( object? sender, SizeChangedEventArgs args )
     {

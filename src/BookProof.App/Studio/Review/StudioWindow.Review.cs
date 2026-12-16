@@ -35,7 +35,7 @@ public sealed partial class StudioWindow
 
     private void UpdateWorkModeControls()
     {
-        _problems.SetContext( State, _customWorkspace?.Id );
+        _problems.SetContext( State, CustomTabs.Workspace?.Id );
         FitRibbonHeader();
         _correction.Tab.IsVisible = State.Mode == WorkMode.Compare;
         var tools = _document.Tools;
