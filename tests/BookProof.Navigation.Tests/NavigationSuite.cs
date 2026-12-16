@@ -34,7 +34,9 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
             Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( caret, 0d ) );
             view.Position = null;
             Check( PositionStatusPresenter.PositionFor( state, Revision, Chapter, false ) == ( viewport, 0d ) );
-            Check( PositionStatusPresenter.PositionFor( state, Revision, null, true ).Location is null );
+            // #684/#656. A missing path must also clear the fraction passed to synchronized followers.
+            var missing = PositionStatusPresenter.PositionFor( state, Revision, null, true );
+            Check( missing.Location is null && missing.Fraction == 0 );
             return Task.CompletedTask;
         } );
 
