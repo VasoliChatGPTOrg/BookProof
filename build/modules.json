@@ -461,7 +461,7 @@
         "lib/net11.0/sr-Latn/BookProof.Automation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Automation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {

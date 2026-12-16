@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == renamedFirst && studio.Session.Project.After!.GetDocumentSource( "second.xhtml" ) == renamedSecond,
                 "Apply did not write exactly the accepted element changes: " + studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) );
             Check( studio.HtmlTransformRules.Rules.Length == 1 && studio.Session.HistoryCount == history + 1 && Preserved( studio.Session.Project.Before!, original )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.HtmlRulesApplied, 2, 2 ),
+                && studio.GlobalStatus.Text == UiText.Format( AutomationText.HtmlRulesApplied, 2, 2 ),
                 "Apply was not one step, changed the Original or did not keep the rules: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( Preserved( studio.Session.Project.After!, revision ), "One Undo did not restore the documents" );

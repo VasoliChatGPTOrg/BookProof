@@ -1,8 +1,5 @@
 namespace Vipl.BookProof.App.Files;
 
-/// <summary>The rule editors' last kept rules of each kind, as rules file texts; a kind never kept is null.</summary>
-internal sealed record UserRuleLibrary( string? Text = null, string? Css = null, string? Html = null );
-
 /// <summary>
 /// The person's text, CSS and HTML transform rules, kept beside the other preferences so every project can use them (#585,
 /// owner decision of 2026-12-10: rule sets persist in the user data settings). A project keeps its own rules as before; a

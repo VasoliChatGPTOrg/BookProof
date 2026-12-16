@@ -634,4 +634,31 @@
   <data name="TransformRulesNothingWritten" xml:space="preserve">
     <value>Прихваћене измене остављају све документе какви су били, па ништа није уписано.</value>
   </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Прихваћене CSS измене ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Прихваћени хеуристички предлози ({0}) примењени су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Прихваћене HTML измене ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>Премештено елемената: {0}, у докумената: {1}.</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Прихваћене измене нормализације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>Пројекат се променио док је преглед структуре био отворен, па његова подешавања нису сачувана.</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Подешавања структуре сачувана су у профилу штампе; „Опозови“ у инспектору то поништава. Књига није измењена.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>Профил штампе већ садржи ова подешавања структуре, па ништа није сачувано.</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Прихваћене измене трансформације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
+  </data>
 </root>

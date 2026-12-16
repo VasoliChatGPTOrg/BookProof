@@ -151,7 +151,7 @@ internal sealed partial class GuiSuite
                 && chapter.Split( "<p class=" ).Length == 3 && chapter.Contains( "bookproof-overrides", StringComparison.Ordinal )
                 && Book.Decode( revision.Resources[ overrides ] ).Contains( "text-indent: 1em", StringComparison.Ordinal )
                 && studio.Session.HistoryCount == baseline.History + 1 && Preserved( studio.Session.Project.Before!, baseline.Original )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.HeuristicsApplied, 2, 1 ),
+                && studio.GlobalStatus.Text == UiText.Format( AutomationText.HeuristicsApplied, 2, 1 ),
                 "Apply did not give the paragraphs a direct formatting indent in one step: " + chapter );
             CheckApplyUndoRedo( studio, first, second, "book.xhtml" );
             studio.CloseTestSession();
@@ -208,7 +208,7 @@ internal sealed partial class GuiSuite
             dialog,
             command,
             baseline,
-            UiText.Format( UiText.HeuristicsApplied, inFirst.Length + inSecond.Length, documents ),
+            UiText.Format( AutomationText.HeuristicsApplied, inFirst.Length + inSecond.Length, documents ),
             inFirst,
             inSecond );
 

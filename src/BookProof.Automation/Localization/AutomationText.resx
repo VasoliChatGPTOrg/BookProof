@@ -633,4 +633,31 @@
   <data name="TransformRulesNothingWritten" xml:space="preserve">
     <value>The accepted changes leave every document as it was, so nothing was written.</value>
   </data>
+  <data name="CssRulesApplied" xml:space="preserve">
+    <value>Applied the accepted CSS changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="HeuristicsApplied" xml:space="preserve">
+    <value>Applied the accepted heuristic proposals ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="HtmlRulesApplied" xml:space="preserve">
+    <value>Applied the accepted HTML changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="MoveElementsApplied" xml:space="preserve">
+    <value>{0} elements moved in {1} documents.</value>
+  </data>
+  <data name="NormalizationApplied" xml:space="preserve">
+    <value>Applied the accepted normalization changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
+  <data name="StructureSettingsProjectChanged" xml:space="preserve">
+    <value>The project changed while the structure review was open, so its settings were not stored.</value>
+  </data>
+  <data name="StructureSettingsStored" xml:space="preserve">
+    <value>Stored the structure settings in the print profile; the inspector’s Undo reverses it. The book was not changed.</value>
+  </data>
+  <data name="StructureSettingsUnchanged" xml:space="preserve">
+    <value>The print profile already states these structure settings, so nothing was stored.</value>
+  </data>
+  <data name="TransformRulesApplied" xml:space="preserve">
+    <value>Applied the accepted transform changes ({0}) to the Revision’s documents ({1}) as one step; Undo reverses it.</value>
+  </data>
 </root>

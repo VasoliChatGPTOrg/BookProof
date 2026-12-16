@@ -59,7 +59,7 @@ internal sealed partial class GuiSuite
             Check( CompareMarked( dialog, "TransformCompareBefore" ) == "Шекспир</i>ова" && CompareMarked( dialog, "TransformCompareAfter" ) == "Šekspir</i>ova",
                 "The word split by markup was not compared as one change" );
 
-            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( UiText.NormalizationApplied, 5, 2 ),
+            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( AutomationText.NormalizationApplied, 5, 2 ),
                 [ ( "Љубав и <i>Шекспир</i>ова драма", "Ljubav и <i>Šekspir</i>ova drama" ) ], ( "Ђорђе чита", "Đorđe čita" ) );
             CheckApplyUndoRedo( studio, first, second );
             studio.CloseTestSession();

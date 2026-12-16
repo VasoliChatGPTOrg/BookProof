@@ -55,7 +55,7 @@ internal sealed partial class GuiSuite
             var panel = studio.PrintSettings;
             var stored = panel.Profile;
             Check( StructureStored( stored ) == "chapterXpath=//h1; chapterMark=both; breakXpath=//hr; startXpath=//p[@class='start']; removeFirstImage=true; tocLevel3="
-                && PrintProfileFile.Parse( studio.State.PrintProfile! ) == stored && studio.GlobalStatus.Text == UiText.StructureSettingsStored,
+                && PrintProfileFile.Parse( studio.State.PrintProfile! ) == stored && studio.GlobalStatus.Text == AutomationText.StructureSettingsStored,
                 "Store settings did not keep exactly the changed settings in the project's print profile: " + StructureStored( stored ) );
             Check( BooksAndHistoryKept( studio, baseline ),
                 "Storing the structure settings changed a book, a draft or the history" );
@@ -92,7 +92,7 @@ internal sealed partial class GuiSuite
             var ( unchanged, unchangedCommand ) = OpenViewDialog<StructureDetectionDialog>( studio, "print-detect-chapters" );
             RunTransformDryRun( unchanged );
             InvokeTextDialogButton( unchanged, AutomationText.StructureApply, unchangedCommand );
-            Check( studio.GlobalStatus.Text == UiText.StructureSettingsUnchanged && studio.PrintSettings.Profile.Values.IsEmpty && !studio.PrintSettings.Undo.IsEnabled,
+            Check( studio.GlobalStatus.Text == AutomationText.StructureSettingsUnchanged && studio.PrintSettings.Profile.Values.IsEmpty && !studio.PrintSettings.Undo.IsEnabled,
                 "A review that changed no setting stored a step: " + studio.GlobalStatus.Text );
             studio.CloseTestSession();
         } );

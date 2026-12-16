@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
             CheckInlineStylesRefusedThenPermitted( studio,
                 dialog,
                 command,
-                UiText.Format( UiText.CssRulesApplied, 5, 2 ),
+                UiText.Format( AutomationText.CssRulesApplied, 5, 2 ),
                 () => Preserved( studio.Session.Project.After!, revision ) && studio.Session.HistoryCount == history && studio.CssTransformRules.Rules.Length == 1,
                 "the rules" );
             var steps = studio.Session.HistoryCount;
@@ -62,7 +62,7 @@ internal sealed partial class GuiSuite
             var written = studio.Session.Project.After!.GetDocumentSource( "book.xhtml" );
             Check( written == first.Replace( "<p id='a'>", "<p id='a' style=\"text-align: right\">", StringComparison.Ordinal ).Replace( "<p>Djordje", "<p style=\"text-align: right; text-indent: 0\">Djordje", StringComparison.Ordinal ),
                 "Apply did not write exactly the accepted style changes: " + written );
-            Check( studio.Session.HistoryCount == steps + 1 && Preserved( studio.Session.Project.Before!, original ) && studio.GlobalStatus.Text == UiText.Format( UiText.CssRulesApplied, 5, 2 ),
+            Check( studio.Session.HistoryCount == steps + 1 && Preserved( studio.Session.Project.Before!, original ) && studio.GlobalStatus.Text == UiText.Format( AutomationText.CssRulesApplied, 5, 2 ),
                 "Apply was not one step or changed the Original: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ) == first, "One Undo did not restore the document" );

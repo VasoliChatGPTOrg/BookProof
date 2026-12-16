@@ -172,7 +172,7 @@ internal sealed partial class GuiSuite
             Check( AcceptedChanges( dialog ).SequenceEqual( [ 1, 2, 3, 4, 6, 7, 8, 10 ] ) && CompareMarked( dialog, "TransformCompareAfter" ) == "—",
                 "Single changes were not rejected one by one" );
 
-            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( UiText.TransformRulesApplied, 8, 2 ),
+            CheckReviewApplied( studio, dialog, command, baseline, UiText.Format( AutomationText.TransformRulesApplied, 8, 2 ),
                 [ ( "Његош -- песник „Горски вијенац“ (1847) -- крај.", "Његош — песник «Горски вијенац» (1847)\u2009—\u2009крај." ), ( "Djordje -- Đorđe", "Djordje\u2009—\u2009Đorđe" ) ],
                 ( " -- ", "\u2009—\u2009" ) );
             Check( studio.Session.ChangeVersion > baseline.Version && studio.TransformRules.Rules.Length == 4, "Apply did not advance the change version or did not keep the rules" );

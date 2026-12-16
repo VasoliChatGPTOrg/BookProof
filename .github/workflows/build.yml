@@ -106,7 +106,7 @@ jobs:
   # Generated module jobs (scripts/module_matrix.py workflow --write).
   build-bookproof-module-automation:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-preparation, build-bookproof-module-typography, build-bookproof-module-ui]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-preparation, build-bookproof-module-printmodel, build-bookproof-module-typography, build-bookproof-module-ui]
     strategy:
       fail-fast: false
       matrix:
