@@ -45,9 +45,34 @@ finally
     directory.Delete( true );
 }
 
+// #700 and #443. Reopening a profile menu must observe saved presets without issuing a command.
+ImmutableArray<PrintProfile> presets = [];
+
+List<string> invoked = [];
+
+PrintProfileMenu profileMenu = new( () => presets, preset => invoked.Add( preset.Id ), () => invoked.Add( "import" ), () => invoked.Add( "cover" ) );
+
+Check( "An empty menu offers import and cover", profileMenu.Choices().Count == 2 );
+
+presets = [ PrintProfiles.Create( PrintProfiles.NewId(), "My profile" ) ];
+
+var optionsBeforeLanguageChange = profileMenu.Choices();
+
+Check( "A saved preset is offered first without applying it", optionsBeforeLanguageChange[ 0 ].Label == presets[ 0 ].Name && invoked.Count == 0 );
+
+foreach ( var choice in optionsBeforeLanguageChange )
+{
+    choice.Run();
+}
+
+Check( "Each menu item runs its own action once", invoked.SequenceEqual( [ presets[ 0 ].Id, "import", "cover" ] ) );
+
 foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
 {
     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
+    // #700 and #521. An existing menu follows all three interface languages before the next opening.
+    Check( $"Print menu language in {language}", profileMenu.Choices().Select( choice => choice.Label )
+        .SequenceEqual( [ presets[ 0 ].Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileEmbedCover ] ) );
     Check( $"Setting labels and help in {language}", PrintSettingRegistry.All.All( HasCaptions ) );
     Check( $"Category names in {language}", Enum.GetValues<PrintSettingCategory>().All( category => PrintSettingText.Category( category ).Length > 0 ) );
 

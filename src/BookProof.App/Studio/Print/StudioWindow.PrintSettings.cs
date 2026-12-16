@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     {
         ShowPrintInspectorTab();
         ShowPrintBookStyle();
-        ShowPrintCommandAvailability();
+        UpdateCommandAvailability( _printCommands.Keys );
         ProfileEditor.ShowProjectProfile( State );
     }
 
@@ -105,19 +105,6 @@ public sealed partial class StudioWindow
         return UiText.Format( ControlsText.TwoPartDetail, state is { } on ? UiText.Format( ControlsText.TwoPartDetail, named, on ? UiText.CommandStateOn : UiText.CommandStateOff ) : named, effect );
     }
 
-    /// <summary>Enables each print command that can run now; one that waits for a missing part stays disabled and its tooltip says why.</summary>
-    private void ShowPrintCommandAvailability()
-    {
-        foreach ( var id in _printCommands.Keys )
-        {
-            var available = CommandUnavailable( id ) is null;
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = available;
-            }
-        }
-    }
-
     private bool? PrintCommandState( string id ) => _printCommands.TryGetValue( id, out var command ) ? Printing.CommandState( command ) : null;
 
     private void RevealPrintSettings( PrintSettingCategory category, string? key )
@@ -131,32 +118,15 @@ public sealed partial class StudioWindow
         PrintSettings.Reveal( category, key );
     }
 
-    /// <summary>What the profile command offers: kept presets, profile import and portable cover selection.</summary>
-    internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() =>
-    [
-        .. KeptPrintProfiles().Select( preset => ( preset.Name, ( Action ) ( () => ProfileEditor.UsePreset( preset ) ) ) ),
-        ( PrintSetupText.PrintProfileImport, () => _ = ImportPrintProfileAsync() ),
-        ( PrintSetupText.PrintProfileEmbedCover, () => Events.Start( Printing.EmbedPrintCoverAsync ) )
-    ];
+    private PrintProfileMenu ProfileMenu => field ??= new( KeptPrintProfiles, preset => ProfileEditor.UsePreset( preset ),
+        () => _ = ImportPrintProfileAsync(), () => Events.Start( Printing.EmbedPrintCoverAsync ) );
+
+    internal IReadOnlyList<( string Label, Action Run )> PrintProfileChoices() => ProfileMenu.Choices();
 
     internal Task ImportPrintProfileAsync() => Printing.ImportPrintProfileAsync();
 
-    /// <summary>Opens the profile choices beside the profile command, or over the ribbon when the command came from elsewhere.</summary>
-    private void ShowPrintProfileChoices()
-    {
-        var menu = new MenuFlyout();
-        foreach ( var ( label, run ) in PrintProfileChoices() )
-        {
-            var item = new MenuItem
-            {
-                Header = label
-            };
-            item.Click += ( _, _ ) => run();
-            menu.Items.Add( item );
-        }
-
-        menu.ShowAt( Commands.GetValueOrDefault( "print-profile" )?.FirstOrDefault( control => control.IsEffectivelyVisible ) ?? Ribbon );
-    }
+    private void ShowPrintProfileChoices() =>
+        ProfileMenu.ShowAt( Commands.GetValueOrDefault( "print-profile" )?.FirstOrDefault( control => control.IsEffectivelyVisible ) ?? Ribbon );
 
     private void RegisterPrintCommands()
     {
