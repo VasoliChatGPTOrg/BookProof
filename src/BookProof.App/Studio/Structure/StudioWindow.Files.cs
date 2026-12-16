@@ -19,7 +19,7 @@ public sealed partial class StudioWindow
     /// Splits the active document at the caret into a new spine document after it, named by the user, and opens the new
     /// document. The caret and source are rechecked after the name is chosen; the split and link updates are one Undo step.
     /// </summary>
-    private Task InsertSectionBreakAsync() => RunContentDialogAsync( EpubFileCommands.SectionBreak,
+    private Task InsertSectionBreakAsync() => ContentEdits.RunDialogAsync( EpubFileCommands.SectionBreak,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         var choice = await Dialogs.FileNameAsync( this, new( UiText.Format( UiText.SectionBreakHeading, path ), suggested ) );
         if ( choice is null )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.SectionBreakTargetChanged;
             return;

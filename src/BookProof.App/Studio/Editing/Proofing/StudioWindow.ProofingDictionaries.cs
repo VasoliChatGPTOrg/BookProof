@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
     private void ReplaceProjectDictionary( IEnumerable<ProofingTerm> terms ) =>
         ChangeProofingSettings( () => State.ProjectDictionary = [ .. terms ] );
 
-    private Task AddProofingTermAsync( string command ) => RunContentDialogAsync( command,
+    private Task AddProofingTermAsync( string command ) => ContentEdits.RunDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.ProofingDictionaryTermAdded;
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private Task ImportProofingDictionaryAsync() => RunProofingProjectDialogAsync( "import-dictionary",

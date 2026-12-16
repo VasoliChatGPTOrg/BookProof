@@ -79,16 +79,13 @@ public sealed partial class StudioWindow
         ShowProjectPrintProfile();
     }
 
-    private bool CurrentContentSelection( ContentSelection input )
-        => ContentEditingUnavailable() is null && Selections.IsCurrent( input );
-
     internal ImmutableArray<IStudioContentCommand> ContentCommands => _runtime.ContentCommands.Handlers;
 
     private void RegisterContentCommands()
     {
         var commands = _runtime.ContentCommands;
         _commandRouter.Register( [ .. commands.Ids ],
-            id => RunContentDialogAsync( id,
+            id => ContentEdits.RunDialogAsync( id,
                 ( context, work ) =>
         {
             var input = context.Selection;
@@ -114,14 +111,6 @@ public sealed partial class StudioWindow
     private static ContentCommandScope ContentScope( SourceBuffer buffer ) =>
         buffer.ReadOnly ? ContentCommandScope.ReadOnly : ContentCommandScope.Writable;
 
-    private Task RunContentDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => _sourceEdits.RunAsync( async work =>
-    {
-        if ( CommandRefused( command ) )
-            return;
-        var context = new ContentDialogContext( Selections.Capture(), Session.ChangeVersion, Session.Project.Profile );
-        await edit( context, work );
-    } );
-
     /// <summary>Confirms and commits a removal at the content selection; <paramref name="describe"/> may replace the message with a preview of the target.</summary>
     private Task RemoveContentAsync( string command,
         string name,
@@ -130,7 +119,7 @@ public sealed partial class StudioWindow
         string stale,
         string status,
         Func<SourceBuffer, int, int, CancellationToken, Task<SourceStructureResult>> remove,
-        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => RunContentDialogAsync( command,
+        Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe = null ) => ContentEdits.RunDialogAsync( command,
             async ( context, work ) =>
     {
         var detail = describe is null ? message : await describe( context.Selection, work );
@@ -139,7 +128,7 @@ public sealed partial class StudioWindow
         var dialog = new DialogViewWindow( new ConfirmationDialog( name, StudioClasses.ConfirmChangesDialog, title, detail, ( title, ConfirmationChoice.Discard ) ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = stale;
             return;
@@ -148,74 +137,6 @@ public sealed partial class StudioWindow
         var change = await remove( input.Source.Buffer, input.Range.Anchor, input.Range.Active, work.Token );
         await ShowContentTransactionAsync( input, change, status );
     } );
-
-    private bool CurrentContentDialog( ContentDialogContext context ) => CurrentContentSelection( context.Selection ) && context.Version == Session.ChangeVersion;
-
-    private static Task<T> DescribeContentAsync<T>( ContentSelection input, LatestOperation.Ticket work, Func<string, int, int, CancellationToken, T> describe )
-        => Task.Run( () => describe( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
-
-    private Task<bool> TransformContentAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status )
-        => TransformContentAsync( Selections.Capture(), transform, status );
-
-    private async Task<bool> TransformContentAsync( ContentSelection input, Func<string, int, int, CancellationToken, SourceStructureResult> transform, string status, Func<bool>? stillCurrent = null )
-    {
-        using var work = _sourceWork.Begin();
-        SourceStructureResult result;
-        try
-        {
-            result = await Task.Run( () => transform( input.Source.Text, input.Range.Anchor, input.Range.Active, work.Token ), work.Token );
-        }
-        catch ( OperationCanceledException ) when ( work.Token.IsCancellationRequested )
-        {
-            return false;
-        }
-        if ( !work.IsCurrent || !CurrentContentSelection( input ) || stillCurrent?.Invoke() == false )
-            return false;
-        if ( result.Text == input.Source.Text )
-        {
-            RestoreContentResultSelection( input, result );
-            GlobalStatus.Text = UiText.ContentSelectionUnchanged;
-            return true;
-        }
-        if ( !await ApplyContentResultAsync( input, result ) )
-            return false;
-        GlobalStatus.Text = status;
-        UpdateDocumentStatus();
-        return true;
-    }
-
-    private async Task<bool> ApplyContentResultAsync( ContentSelection input, SourceStructureResult result )
-    {
-        var buffer = input.Source.Buffer;
-        if ( input.Source is SourceContext code )
-        {
-            if ( !Selections.UsesCode || !Selections.IsCurrentCode( code ) )
-                return false;
-            code.Editor.Document.Replace( 0, code.Editor.Document.TextLength, result.Text );
-            RestoreContentResultSelection( input, result );
-        }
-        else
-        {
-            if ( !Selections.IsCurrentDesign( input ) )
-                return false;
-            Session.UpdateDraft( buffer, result.Text );
-            RestoreContentResultSelection( input, result );
-            await RefreshAfterDraftEditAsync();
-        }
-        return true;
-    }
-
-    private void RestoreContentResultSelection( ContentSelection input, SourceStructureResult result )
-    {
-        if ( input.Source is SourceContext code )
-        {
-            new SourceSelection( result.Anchor, result.Active ).Restore( code.Editor, true );
-        }
-        else
-        {
-            SetContentSelection( input.Source.Buffer, result );
-        }
-    }
 
     private void SetContentSelection( SourceBuffer buffer, SourceStructureResult result )
     {

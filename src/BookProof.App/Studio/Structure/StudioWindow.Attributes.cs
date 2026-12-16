@@ -8,14 +8,14 @@ public sealed partial class StudioWindow
     /// Edits the attributes of the element at the selection. Applying commits pending drafts with the change as one
     /// undoable transaction that also updates every reference to a renamed ID.
     /// </summary>
-    private Task EditElementAttributesAsync() => RunContentDialogAsync( "element-attributes",
+    private Task EditElementAttributesAsync() => ContentEdits.RunDialogAsync( "element-attributes",
         async ( context, work ) =>
     {
         var input = context.Selection;
         AttributeTarget target;
         try
         {
-            target = await DescribeContentAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( input.Source.Buffer.Path, source, anchor, active, ct ) );
+            target = await SourceContentEdits.DescribeAsync( input, work, ( source, anchor, active, ct ) => ElementAttributes.Describe( input.Source.Buffer.Path, source, anchor, active, ct ) );
         }
         catch ( InvalidDataException error )
         {
@@ -54,6 +54,6 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.AttributesChanged;
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 }

@@ -16,20 +16,20 @@ public sealed partial class StudioWindow
     /// Inserts the bibliography at the caret of the editable revision document as one undoable draft edit (#393). A document or caret
     /// that changed while the dialog was open leaves the draft as it is.
     /// </summary>
-    private Task InsertBibliographyAtCaretAsync() => RunContentDialogAsync( ReferenceCommandBindings.Bibliography,
+    private Task InsertBibliographyAtCaretAsync() => ContentEdits.RunDialogAsync( ReferenceCommandBindings.Bibliography,
         async ( context, work ) =>
     {
         var path = context.Selection.Source.Buffer.Path;
         if ( await RunBibliographyAsync( work, new( path, Current ) ) is not { } bibliography )
             return;
 
-        await TransformContentAsync( context.Selection,
+        await ContentEdits.TransformAsync( context.Selection,
             ( source, anchor, active, ct ) => BibliographyGeneration.Insert( context.Selection.Source.Book, source, anchor, active, bibliography, ct ),
             UiText.Format( ReferenceUiText.BibliographyInserted, bibliography.Entries.Length ),
             Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>

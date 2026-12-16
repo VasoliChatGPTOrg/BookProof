@@ -502,4 +502,7 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
     <value>Izabrani pasus nema tačan cilj u izvoru.</value>
   </data>
+  <data name="ContentSelectionUnchanged" xml:space="preserve">
+    <value>Izabrani sadržaj nije promenjen.</value>
+  </data>
 </root>

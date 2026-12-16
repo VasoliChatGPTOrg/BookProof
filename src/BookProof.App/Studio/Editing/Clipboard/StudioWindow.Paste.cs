@@ -5,7 +5,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task PasteContentAsync( PasteMode? requested = null ) => RunContentDialogAsync( "paste",
+    private Task PasteContentAsync( PasteMode? requested = null ) => ContentEdits.RunDialogAsync( "paste",
         async ( context, work ) =>
     {
         var acrossBlocks = DesignRangeController.AcrossBlocks( context.Selection.Design );
@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.PasteContextChanged;
             return;
         }
-        var applied = await TransformContentAsync( context.Selection,
+        var applied = await ContentEdits.TransformAsync( context.Selection,
             ( source, _, _, ct ) =>
             {
                 var range = SourceSelectionState.TextRange( context.Selection );
@@ -42,14 +42,14 @@ public sealed partial class StudioWindow
 
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>
     /// Reads a table from the clipboard, previews its size before insertion and inserts it after the block at the caret as one draft
     /// change. Cancelling or a changed selection leaves the source and selection as they were.
     /// </summary>
-    private Task InsertClipboardTableAsync() => RunContentDialogAsync( "table-from-clipboard",
+    private Task InsertClipboardTableAsync() => ContentEdits.RunDialogAsync( "table-from-clipboard",
         async ( context, work ) =>
     {
         var content = await ClipboardService.ReadAsync( this, work.Token );
@@ -64,13 +64,13 @@ public sealed partial class StudioWindow
             return;
         }
 
-        await TransformContentAsync( context.Selection,
+        await ContentEdits.TransformAsync( context.Selection,
             ( source, anchor, active, ct ) => SourceTables.InsertRows( source, anchor, active, table, headerRow, context.Profile, ct ),
             UiText.TableUpdatedDraft,
             Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private void RegisterPasteCommands()

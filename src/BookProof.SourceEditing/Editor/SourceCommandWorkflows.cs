@@ -1,4 +1,6 @@
-namespace Vipl.BookProof.App.Infrastructure;
+using Vipl.BookProof.Modules;
+
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>
 /// Owns the cancellation policy of the studio's source-changing command workflows (TD-80, proposed in #527): one
@@ -12,15 +14,15 @@ namespace Vipl.BookProof.App.Infrastructure;
 /// workspace views and a workflow's own Cancel button end the current workflow through <see cref="Cancel"/>. Callers own
 /// this coordinator on the UI dispatcher.
 /// </remarks>
-internal sealed class SourceCommandWorkflows : IDisposable
+public sealed class SourceCommandWorkflows : IDisposable
 {
     private readonly LatestOperation _current = new();
 
     /// <summary>Supersedes the workflow in progress and runs <paramref name="workflow"/> with a new ticket.</summary>
-    internal Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => _current.RunAsync( workflow );
+    public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => _current.RunAsync( workflow );
 
     /// <summary>Ends the workflow in progress, if any; its ticket stops being current.</summary>
-    internal void Cancel() => _current.Cancel();
+    public void Cancel() => _current.Cancel();
 
     public void Dispose() => _current.Dispose();
 }

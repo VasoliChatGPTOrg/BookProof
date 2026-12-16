@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = SourceScopes.Single( choice => choice.Value == scope ).Caption;
     }
 
-    private Task TransformScopedSourceAsync( string command, string title, bool clean ) => RunContentDialogAsync( command,
+    private Task TransformScopedSourceAsync( string command, string title, bool clean ) => ContentEdits.RunDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -72,7 +72,7 @@ public sealed partial class StudioWindow
         await RefreshAfterDraftEditAsync();
         return;
 
-        bool Current() => work.IsCurrent && !_closed && scope == _sourceScope && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && !_closed && scope == _sourceScope && ContentEdits.IsCurrent( context );
 
         SourceFileTransformation Preview( string path, string source )
         {

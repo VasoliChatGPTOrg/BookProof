@@ -5,12 +5,12 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditTypographyAsync() => RunContentDialogAsync( TypographyCommands.Review,
+    private Task EditTypographyAsync() => ContentEdits.RunDialogAsync( TypographyCommands.Review,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var resumeEditing = !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true;
-        var language = await DescribeContentAsync( input, work, TypographyText.LanguageAt );
+        var language = await SourceContentEdits.DescribeAsync( input, work, TypographyText.LanguageAt );
         if ( !Current() )
             return;
         var preview = await Dialogs.TypographyAsync( this, new( input.Source.Text, input.Range.Anchor, input.Range.Active, language, State.TypographyCorrections ) );
@@ -25,7 +25,7 @@ public sealed partial class StudioWindow
         {
             throw new InvalidDataException( FormattingText.TypographyPreviewDoesNotMatchDraft );
         }
-        var applied = await TransformContentAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
+        var applied = await ContentEdits.TransformAsync( input, ( _, anchor, active, _ ) => preview.Result( anchor, active ),
             UiText.Format( FormattingText.TypographyApplied, preview.Changes.Length ), Current );
         if ( !applied || !Selections.OwnsSource( input.Source ) )
             return;
@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
 
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private async Task InsertAuthorCharacterAsync( string command, AuthorCharacter character, string message )
@@ -46,7 +46,7 @@ public sealed partial class StudioWindow
             return;
         var input = Selections.Capture();
         var resumeEditing = !Selections.UsesCode && _activeText?.IsKeyboardFocusWithin == true;
-        var applied = await TransformContentAsync( input,
+        var applied = await ContentEdits.TransformAsync( input,
             ( source, _, _, ct ) =>
             {
                 var range = SourceSelectionState.TextRange( input );
@@ -90,7 +90,7 @@ public sealed partial class StudioWindow
             UiText.Format( FormattingText.QuotationChoice, pair.Open, pair.Close, names[ index ] ) ) ) ];
     }
 
-    private Task WrapInQuotationMarksAsync() => RunContentDialogAsync( TypographyCommands.Quotes,
+    private Task WrapInQuotationMarksAsync() => ContentEdits.RunDialogAsync( TypographyCommands.Quotes,
         async ( context, work ) =>
     {
         if ( await DialogViewWindow.ShowAsync<string?>( this, new TextChoiceDialog( UiText.RibbonQuotes, QuotationChoices(), ControlsText.Insert ) ) is not { } chosen )
@@ -103,17 +103,17 @@ public sealed partial class StudioWindow
         var pair = SourceQuotes.Pairs[ int.Parse( chosen, CultureInfo.InvariantCulture ) ];
         var input = context.Selection;
         var range = SourceSelectionState.TextRange( input );
-        await TransformContentAsync( input,
+        await ContentEdits.TransformAsync( input,
             ( source, _, _, ct ) => SourceQuotes.Wrap( source, range.Anchor, range.Active, pair, ct ),
             FormattingText.QuotationMarksInserted,
             Current );
         return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private Task<string?> ChooseSymbolAsync() => DialogViewWindow.ShowAsync<string?>( this, new UnicodeInsertionDialog() );
 
-    private Task InsertCharacterAsync( string command, Func<Task<string?>> chooseCharacter ) => RunContentDialogAsync( command,
+    private Task InsertCharacterAsync( string command, Func<Task<string?>> chooseCharacter ) => ContentEdits.RunDialogAsync( command,
         async ( context, work ) =>
     {
         if ( await chooseCharacter() is not { } character )
@@ -125,12 +125,12 @@ public sealed partial class StudioWindow
         }
         var input = context.Selection;
         var range = SourceSelectionState.TextRange( input );
-        await TransformContentAsync( input,
+        await ContentEdits.TransformAsync( input,
             ( source, _, _, ct ) => SourcePaste.Apply( source, range.Anchor, range.Active, new( character, null ), PasteMode.MatchTargetStyle, context.Profile, ct ),
             FormattingText.CharacterInserted,
             Current );
         return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private Task PreviewCaseAsync( string command, ImmutableArray<CaseChoice> choices ) => PreviewTextTransformAsync( command,
@@ -149,7 +149,7 @@ public sealed partial class StudioWindow
         ] );
 
     private Task PreviewTextTransformAsync( string command, string title, Func<ContentSelection, CancellationToken, ViewChoice<SourceCleanupPreview>[]> plan, bool selectOccurrences = false ) =>
-        RunContentDialogAsync( command,
+        ContentEdits.RunDialogAsync( command,
             async ( context, work ) =>
         {
             var choices = await Task.Run( () => plan( context.Selection, work.Token ), work.Token );
@@ -163,12 +163,12 @@ public sealed partial class StudioWindow
                 GlobalStatus.Text = UiText.TypographyContextChanged;
                 return;
             }
-            await TransformContentAsync( context.Selection,
+            await ContentEdits.TransformAsync( context.Selection,
                 ( _, anchor, active, _ ) => new( result.After, result.MapOffset( anchor ), result.MapOffset( active ) ),
                 UiText.Format( FormattingText.TypographyApplied, result.Changes.Count ),
                 Current );
             return;
-            bool Current() => work.IsCurrent && CurrentContentDialog( context );
+            bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
         } );
 
     private static ( int Start, int End, string Scope ) ReviewTextScope( ContentSelection input ) =>
@@ -216,7 +216,7 @@ public sealed partial class StudioWindow
         } );
 
     private Task InspectTextAsync<T>( string command, Func<string, int, int, CancellationToken, ImmutableArray<T>> inspect,
-        Func<ImmutableArray<T>, string, DialogView> createDialog ) => RunContentDialogAsync( command,
+        Func<ImmutableArray<T>, string, DialogView> createDialog ) => ContentEdits.RunDialogAsync( command,
             async ( context, work ) =>
     {
         var input = context.Selection;
@@ -234,7 +234,7 @@ public sealed partial class StudioWindow
 
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private Task PreviewConfusablesAsync() => PreviewTextTransformAsync( "cleanup-confusables",

@@ -13,13 +13,13 @@ public sealed partial class StudioWindow
     private Task InsertEndnoteAsync() => EditNoteAsync( ApparatusCommands.Endnote, true );
 
     /// <summary>Creates or edits a footnote, or creates an endnote, after the note dialog confirms the label, text and backlink.</summary>
-    private Task EditNoteAsync( string command, bool endnote ) => RunContentDialogAsync( command,
+    private Task EditNoteAsync( string command, bool endnote ) => ContentEdits.RunDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var ( target, notes ) = await DescribeContentAsync( input,
+        var ( target, notes ) = await SourceContentEdits.DescribeAsync( input,
             work,
             ( _, anchor, active, ct ) =>
                 ( SourceFootnotes.Describe( catalog, path, anchor, active, ct ), endnote ? SourceFootnotes.EndnoteDocument( catalog, ct ) : null ) );
@@ -52,7 +52,7 @@ public sealed partial class StudioWindow
         await ShowContentTransactionAsync( input, result, notes is null ? UiText.FootnoteUpdated : UiText.Format( UiText.EndnoteInserted, notes ) );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>
@@ -60,7 +60,7 @@ public sealed partial class StudioWindow
     /// Cancelling leaves the source and selection unchanged.
     /// </summary>
     /// <summary>Regenerates the index from the marked terms after a preview of its entries, additions and dropped locators.</summary>
-    private Task RegenerateIndexAsync() => RunContentDialogAsync( ApparatusCommands.Index,
+    private Task RegenerateIndexAsync() => ContentEdits.RunDialogAsync( ApparatusCommands.Index,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -86,16 +86,16 @@ public sealed partial class StudioWindow
         var result = await Session.RegenerateIndexAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, language, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexGenerated, plan.Entries.Count, plan.IndexPath ) );
         return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
-    private Task AddIndexEntryAsync() => RunContentDialogAsync( ApparatusCommands.IndexEntry,
+    private Task AddIndexEntryAsync() => ContentEdits.RunDialogAsync( ApparatusCommands.IndexEntry,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var target = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceIndex.Describe( catalog, path, anchor, active, ct ) );
+        var target = await SourceContentEdits.DescribeAsync( input, work, ( _, anchor, active, ct ) => SourceIndex.Describe( catalog, path, anchor, active, ct ) );
         if ( !Current() || await Dialogs.IndexEntryAsync( this, target ) is not { } term )
             return;
         if ( !Current() )
@@ -108,7 +108,7 @@ public sealed partial class StudioWindow
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.IndexEntryAdded, term, target.IndexPath ) );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
@@ -123,7 +123,7 @@ public sealed partial class StudioWindow
     {
         var catalog = FootnoteCatalog.Capture( Session );
         var path = input.Source.Buffer.Path;
-        var removal = await DescribeContentAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.DescribeRemoval( catalog, path, anchor, active, ct ) );
+        var removal = await SourceContentEdits.DescribeAsync( input, work, ( _, anchor, active, ct ) => SourceFootnotes.DescribeRemoval( catalog, path, anchor, active, ct ) );
         return removal.RemovesBody
             ? UiText.Format( UiText.RemoveFootnoteAndBody, removal.Label, removal.NotePath, removal.Text )
             : UiText.Format( UiText.RemoveFootnoteReferenceOnly, removal.Label, removal.RemainingReferences );

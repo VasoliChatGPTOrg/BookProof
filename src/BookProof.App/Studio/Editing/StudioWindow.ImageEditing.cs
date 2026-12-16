@@ -2,13 +2,13 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditImageAsync() => RunContentDialogAsync( ImageCommands.Edit,
+    private Task EditImageAsync() => ContentEdits.RunDialogAsync( ImageCommands.Edit,
         async ( context, work ) =>
     {
         var input = context.Selection;
         var profile = context.Profile;
         var resources = input.Source.Book.GetResourceCatalog().Where( resource => resource.Group == ResourceGroup.Images ).ToImmutableArray();
-        var target = await DescribeContentAsync( input, work, SourceImages.Describe );
+        var target = await SourceContentEdits.DescribeAsync( input, work, SourceImages.Describe );
         if ( !Current() )
             return;
         var path = CurrentImagePath( input.Source.Buffer.Path, target.Reference, resources );
@@ -28,13 +28,13 @@ public sealed partial class StudioWindow
             return;
         }
         var resource = resources.SingleOrDefault( item => item.Path == choice.Image.Path ) ?? throw new InvalidDataException( RichContentText.ChooseBookImage );
-        await TransformContentAsync( input,
+        await ContentEdits.TransformAsync( input,
             ( source, anchor, active, ct ) => SourceImages.Apply( source, anchor, active, choice.Image, resource, input.Source.Buffer.Path, profile, ct ),
             UiText.ImageUpdatedDraft,
             Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private static string? CurrentImagePath( string path, string reference, ImmutableArray<BookResource> resources )
@@ -55,16 +55,16 @@ public sealed partial class StudioWindow
     private Task RemoveImageAsync() => RemoveContentAsync( ImageCommands.Remove, "StudioRemoveImageDialog", UiText.RibbonRemoveImage,
         UiText.RemoveSelectedImageConfirmation, UiText.ImageEditContextChanged, UiText.SelectedImageRemoved, Session.RemoveImageAsync );
 
-    private Task AlignImageAsync() => RunContentDialogAsync( ImageCommands.Align,
+    private Task AlignImageAsync() => ContentEdits.RunDialogAsync( ImageCommands.Align,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        if ( !await DescribeContentAsync( input, work, SourceImages.CanAlign ) || !CurrentContentDialog( context ) )
+        if ( !await SourceContentEdits.DescribeAsync( input, work, SourceImages.CanAlign ) || !ContentEdits.IsCurrent( context ) )
             return;
         var alignment = await DialogViewWindow.ShowAsync<string?>( this, new ImageAlignmentDialog() );
         if ( alignment is null )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.ImageEditContextChanged;
             return;

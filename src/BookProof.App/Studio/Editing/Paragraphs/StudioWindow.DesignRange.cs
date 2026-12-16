@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
         var input = Selections.Capture();
         try
         {
-            if ( await TransformContentAsync( input, transform, DocumentSurfacesText.DesignRangeEdited ) )
+            if ( await ContentEdits.TransformAsync( input, transform, DocumentSurfacesText.DesignRangeEdited ) )
             {
                 ResumeContentParagraph( input.Source.Buffer );
             }

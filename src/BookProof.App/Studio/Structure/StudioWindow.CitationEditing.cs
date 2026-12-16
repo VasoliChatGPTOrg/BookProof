@@ -12,12 +12,12 @@ public sealed partial class StudioWindow
         ( workflow, input, ct ) => workflow.EditAsync( input, ( occurrence, records ) => _runtime.ReferenceDialogs.CitationEditAsync( this, occurrence, records ), ct ) );
 
     private Task RunCitationDialogAsync( string command, Func<CitationEditWorkflow, CitationSourceRange, CancellationToken, Task<CitationEditResult?>> edit )
-        => RunContentDialogAsync( command, async ( context, work ) =>
+        => ContentEdits.RunDialogAsync( command, async ( context, work ) =>
         {
             var selection = context.Selection;
             var range = command == ReferenceCommandBindings.Add ? SourceSelectionState.TextRange( selection ) : selection.Range;
             var input = new CitationSourceRange( selection.Source.Buffer, selection.Source.Text, range.Anchor, range.Active );
-            var workflow = new CitationEditWorkflow( () => work.IsCurrent && CurrentContentDialog( context ) ? Session : null );
+            var workflow = new CitationEditWorkflow( () => work.IsCurrent && ContentEdits.IsCurrent( context ) ? Session : null );
             var result = await edit( workflow, input, work.Token );
             if ( result?.Source is { } source )
             {

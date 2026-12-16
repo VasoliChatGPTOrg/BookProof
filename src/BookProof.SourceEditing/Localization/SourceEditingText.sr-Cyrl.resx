@@ -503,4 +503,7 @@
   <data name="TheSelectedParagraphHasNoExactSourceTarget" xml:space="preserve">
     <value>Изабрани пасус нема тачан циљ у извору.</value>
   </data>
+  <data name="ContentSelectionUnchanged" xml:space="preserve">
+    <value>Изабрани садржај није промењен.</value>
+  </data>
 </root>

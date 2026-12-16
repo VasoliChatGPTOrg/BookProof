@@ -112,16 +112,16 @@ internal sealed partial class GuiSuite
             leader.Select( leader.Text.IndexOf( "Paragraph 20", StringComparison.Ordinal ), "Paragraph".Length );
             Dispatcher.UIThread.RunJobs();
             Execute( studio, "clear-formatting" );
-            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
+            Check( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged, "Clearing plain text was not refused: " + studio.GlobalStatus.Text );
             SettleSynchronization( studio );
             var automatic = SyncDetail();
-            Check( studio.GlobalStatus.Text == UiText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
+            Check( studio.GlobalStatus.Text == SourceEditingText.ContentSelectionUnchanged && automatic != locked && !automatic.Contains( UiText.SyncPreparing, StringComparison.Ordinal ),
                 $"Automatic synchronization replaced the refused command's status or left no result: {studio.GlobalStatus.Text} · detail {automatic}" );
 
             // Synchronizing on request reports its result in the global status and in the detail.
             Execute( studio, "sync-now" );
             Pump( () => studio.SynchronizationTask );
-            Check( studio.GlobalStatus.Text != UiText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
+            Check( studio.GlobalStatus.Text != SourceEditingText.ContentSelectionUnchanged && SyncDetail().EndsWith( studio.GlobalStatus.Text!, StringComparison.Ordinal ),
                 $"Sync now did not report its result in both places: {studio.GlobalStatus.Text} · detail {SyncDetail()}" );
             studio.CloseTestSession();
             return;

@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditLinkAsync() => RunContentDialogAsync( LinkCommands.Link,
+    private Task EditLinkAsync() => ContentEdits.RunDialogAsync( LinkCommands.Link,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -24,14 +24,14 @@ public sealed partial class StudioWindow
         await ApplyLinkAsync( input, choice, profile, targets, UiText.LinkUpdatedDraft, Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>
     /// Links the selected text to a chosen heading, figure, table or anchor of the book with a relative internal reference. The visible
     /// text stays as it is; cancelling or a changed selection leaves the source unchanged.
     /// </summary>
-    private Task InsertCrossReferenceAsync() => RunContentDialogAsync( LinkCommands.CrossReference,
+    private Task InsertCrossReferenceAsync() => ContentEdits.RunDialogAsync( LinkCommands.CrossReference,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
         await ApplyLinkAsync( input, new( href ), context.Profile, targets, UiText.Format( UiText.CrossReferenceInserted, href ), Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     /// <summary>Applies a confirmed link edit to the selection, or reports that the selection changed while the dialog was open.</summary>
@@ -62,7 +62,7 @@ public sealed partial class StudioWindow
         }
 
         var path = input.Source.Buffer.Path;
-        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceLinks.Apply( source, anchor, active, edit, profile, targets, path, ct ), status, current );
+        await ContentEdits.TransformAsync( input, ( source, anchor, active, ct ) => SourceLinks.Apply( source, anchor, active, edit, profile, targets, path, ct ), status, current );
     }
 
     private void RegisterLinkCommands()

@@ -62,5 +62,5 @@ public sealed partial class StudioWindow
         !_closed && ReferenceEquals( request.Session, Session ) && ReferenceEquals( request.Book, request.Session.Project.After ) &&
         request.Version == request.Session.ChangeVersion && request.Kind == CurrentProofingScopeKind &&
         ( request.Kind == ProofingScopeKind.Book || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
-        ( request.Selection is null || CurrentContentSelection( request.Selection ) );
+        ( request.Selection is null || ContentEdits.IsCurrent( request.Selection ) );
 }

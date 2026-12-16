@@ -27,7 +27,7 @@ public sealed partial class StudioWindow
         {
             throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
         }
-        await TransformContentAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
+        await ContentEdits.TransformAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
     }
 
     private void UpdateScriptFormattingState()

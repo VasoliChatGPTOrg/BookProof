@@ -43,11 +43,11 @@ public sealed partial class StudioWindow
         } );
     }
 
-    private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => RunContentDialogAsync( command,
+    private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => ContentEdits.RunDialogAsync( command,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var described = await DescribeContentAsync( input, work, SourcePageMarkers.Describe );
+        var described = await SourceContentEdits.DescribeAsync( input, work, SourcePageMarkers.Describe );
         var target = propose?.Invoke( input, described ) ?? described;
         if ( !Current() )
             return;
@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
         await ShowContentTransactionAsync( input, result, UiText.PageMarkerUpdated );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private void RegisterPageMarkerCommands()
@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
     /// Asks for an ID that the active resource does not use and inserts an empty target with it at the caret, after
     /// checking that the source and caret are still the ones the dialog was opened for.
     /// </summary>
-    private Task InsertAnchorAsync() => RunContentDialogAsync( MarkerCommands.Anchor,
+    private Task InsertAnchorAsync() => ContentEdits.RunDialogAsync( MarkerCommands.Anchor,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -87,13 +87,13 @@ public sealed partial class StudioWindow
         var id = await Dialogs.AnchorAsync( this, input.Source.Buffer.Path, used, suggested );
         if ( string.IsNullOrWhiteSpace( id ) )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.AnchorTargetChanged;
             return;
         }
 
-        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) );
+        await ContentEdits.TransformAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) );
     } );
 
 
@@ -102,6 +102,6 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( MarkerCommands.ThematicBreak ) )
             return;
-        await TransformContentAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted );
+        await ContentEdits.TransformAsync( SourceBreaks.InsertThematicBreak, UiText.ThematicBreakInserted );
     }
 }

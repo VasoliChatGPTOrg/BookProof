@@ -18,14 +18,14 @@ public sealed partial class StudioWindow
 
     private void ShowInspectorTableActions() => _inspectorTableActions?.IsVisible = ContextUnavailable( StudioRibbonTab.Table ) is null;
 
-    private Task EditTableCommandAsync( TableTransform transform ) => TransformContentAsync( Selections.Capture(),
+    private Task EditTableCommandAsync( TableTransform transform ) => ContentEdits.TransformAsync( Selections.Capture(),
         transform.Apply, UiText.TableUpdatedDraft, transform.IsCurrent );
 
-    private Task EditTableDialogAsync( TableCommand command ) => RunContentDialogAsync( command.Id,
+    private Task EditTableDialogAsync( TableCommand command ) => ContentEdits.RunDialogAsync( command.Id,
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var target = await DescribeContentAsync( input, work, SourceTables.Describe );
+        var target = await SourceContentEdits.DescribeAsync( input, work, SourceTables.Describe );
         if ( !Current() )
             return;
         if ( command.Operation == TableOperation.Caption && !target.Existing )
@@ -40,24 +40,24 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.TableEditContextChanged;
             return;
         }
-        await TransformContentAsync( input, ( source, anchor, active, ct ) => SourceTables.Apply( source, anchor, active, choice, context.Profile, ct ),
+        await ContentEdits.TransformAsync( input, ( source, anchor, active, ct ) => SourceTables.Apply( source, anchor, active, choice, context.Profile, ct ),
             UiText.TableUpdatedDraft, Current );
         return;
 
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
-    private Task EditCaptionAsync() => RunContentDialogAsync( "insert-caption",
+    private Task EditCaptionAsync() => ContentEdits.RunDialogAsync( "insert-caption",
         async ( context, work ) =>
     {
         var input = context.Selection;
-        var target = await DescribeContentAsync( input, work, SourceCaptions.Describe );
-        if ( target is null || !work.IsCurrent || !CurrentContentDialog( context ) )
+        var target = await SourceContentEdits.DescribeAsync( input, work, SourceCaptions.Describe );
+        if ( target is null || !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
             return;
         var text = await DialogViewWindow.ShowAsync<string?>( this, new CaptionDialog( target ) );
         if ( text is null || text == target.Text )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.TableEditContextChanged;
             return;
@@ -70,7 +70,7 @@ public sealed partial class StudioWindow
     /// Generates the list of figures from the book's captions after a preview. Figures without a unique identifier are
     /// listed without a link and counted in the result, so nothing is linked to a guessed target.
     /// </summary>
-    private Task GenerateFigureListAsync() => RunContentDialogAsync( "list-of-figures",
+    private Task GenerateFigureListAsync() => ContentEdits.RunDialogAsync( "list-of-figures",
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -95,7 +95,7 @@ public sealed partial class StudioWindow
         var result = await Session.ApplyFigureListAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, UiText.RibbonListOfFigures, figures, work.Token );
         await ShowContentTransactionAsync( input, result, UiText.Format( UiText.FigureListGenerated, figures.Length ) );
         return;
-        bool Current() => work.IsCurrent && CurrentContentDialog( context );
+        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
     } );
 
     private void RegisterTableCommands()

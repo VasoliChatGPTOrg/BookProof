@@ -1734,9 +1734,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>This command is unavailable for the selected source.</value>
   </data>
-  <data name="ContentSelectionUnchanged" xml:space="preserve">
-    <value>The selected content is unchanged.</value>
-  </data>
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Replace…</value>
   </data>

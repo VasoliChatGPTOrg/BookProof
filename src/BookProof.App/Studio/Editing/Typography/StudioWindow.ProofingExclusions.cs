@@ -5,7 +5,7 @@ public sealed partial class StudioWindow
     private const string ExcludeProofing = "exclude";
     private const string RestoreProofing = "restore";
 
-    private Task EditProofingExclusionAsync() => RunContentDialogAsync( ProofingCorrectionCommands.Exclude,
+    private Task EditProofingExclusionAsync() => ContentEdits.RunDialogAsync( ProofingCorrectionCommands.Exclude,
         async ( context, work ) =>
     {
         var input = context.Selection;
@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
             [ new( ExcludeProofing, UiText.ProofingExcludeRange ), new( RestoreProofing, UiText.ProofingRestoreRange ) ], ControlsText.Apply ) );
         if ( await dialog.ShowDialog<string?>( this ) is not { } choice )
             return;
-        if ( !work.IsCurrent || !CurrentContentDialog( context ) )
+        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
         {
             GlobalStatus.Text = UiText.TypographyContextChanged;
             return;

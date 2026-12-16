@@ -160,7 +160,7 @@ public sealed partial class StudioWindow
             async id =>
         {
             var target = Selections.Capture();
-            if ( await Dialogs.ColorAsync( this ) is { } color && CurrentContentSelection( target ) )
+            if ( await Dialogs.ColorAsync( this ) is { } color && ContentEdits.IsCurrent( target ) )
             {
                 await ApplyCharacterStyleAsync( id, id == "custom-highlight" ? CssProperties.BackgroundColor : CssProperties.Color, color );
             }

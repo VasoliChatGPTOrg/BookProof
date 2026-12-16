@@ -1735,9 +1735,6 @@
   <data name="ContentCommandUnavailableForSource" xml:space="preserve">
     <value>Ова команда није доступна за изабрани извор.</value>
   </data>
-  <data name="ContentSelectionUnchanged" xml:space="preserve">
-    <value>Изабрани садржај није промењен.</value>
-  </data>
   <data name="ReplaceResourceCommand" xml:space="preserve">
     <value>Замени…</value>
   </data>

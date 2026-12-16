@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private async Task EditListAsync( ListTransform edit )
     {
         var input = Selections.Capture();
-        if ( await TransformContentAsync( input, edit.Apply, UiText.ListStructureUpdatedDraft, edit.IsCurrent ) && input.Design is not null )
+        if ( await ContentEdits.TransformAsync( input, edit.Apply, UiText.ListStructureUpdatedDraft, edit.IsCurrent ) && input.Design is not null )
         {
             Linked.HighlightDesignSelection( input.Source.Buffer, expandCaretElement: false );
         }
