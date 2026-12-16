@@ -35,6 +35,16 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
 
     private ( ProofingDiagnostic Finding, string Replacement )? _chosen;
 
+    public ProofingDiagnostic? ActiveFinding { get; private set; }
+
+    public void SelectFinding( ProofingDiagnostic? finding )
+    {
+        if ( _session is not null )
+        {
+            ActiveFinding = finding;
+        }
+    }
+
     public string? Replacement( ProofingDiagnostic finding ) => _chosen is { } choice && ReferenceEquals( choice.Finding, finding )
         ? choice.Replacement : finding.Suggestion?.After;
 
@@ -94,6 +104,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
         if ( !ReferenceEquals( _context?.State, _session?.Workspace ) )
         {
             _context = null;
+            ActiveFinding = null;
         }
     }
 
@@ -101,6 +112,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
     {
         _session = null;
         _chosen = null;
+        ActiveFinding = null;
         _context = null;
         _filters.Clear();
     }
@@ -114,6 +126,7 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
         if ( _context == context )
             return false;
         _context = context;
+        ActiveFinding = null;
         return true;
     }
 

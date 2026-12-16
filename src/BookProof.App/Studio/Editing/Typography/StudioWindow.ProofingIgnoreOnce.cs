@@ -8,7 +8,7 @@ public sealed partial class StudioWindow
     /// </summary>
     private string? ProofingActionUnavailable( FindingAction action )
     {
-        if ( _activeProofingIssue is not { } active || CurrentProofingQueue?.Find( active ) is not { } finding )
+        if ( ActiveProofingIssue is not { } active || CurrentProofingQueue?.Find( active ) is not { } finding )
             return UiText.SelectProofingIssueFirst;
         return Findings.Refusal( Session, finding, CorrectionTarget, action ) is { } refusal ? ProofingRefusalText( refusal ) : null;
     }
@@ -22,11 +22,11 @@ public sealed partial class StudioWindow
 
     private void IgnoreProofingOccurrence()
     {
-        if ( CommandRefused( ProofingCorrectionCommands.IgnoreOnce ) || CurrentProofingQueue is not { } queue || _activeProofingIssue is not { } finding )
+        if ( CommandRefused( ProofingCorrectionCommands.IgnoreOnce ) || CurrentProofingQueue is not { } queue || ActiveProofingIssue is not { } finding )
             return;
         if ( !ProofingChecks.IgnoreOnce( queue, finding ) )
             return;
-        _activeProofingIssue = null;
+        ActiveProofing?.SelectFinding( null );
         GlobalStatus.Text = UiText.ProofingOccurrenceIgnored;
         UpdateContentCommands();
     }

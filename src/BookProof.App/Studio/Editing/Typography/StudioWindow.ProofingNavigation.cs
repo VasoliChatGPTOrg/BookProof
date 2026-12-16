@@ -10,7 +10,7 @@ public sealed partial class StudioWindow
         () => CurrentProofingQueue is not null, HasListedProofingIssue, UiText.Lookup );
 
     private ProofingResults ProofingChecks => field ??= new( Findings );
-    private ProofingDiagnostic? _activeProofingIssue;
+    private ProofingDiagnostic? ActiveProofingIssue => ActiveProofing?.ActiveFinding;
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
     private ProofingQueue? CurrentProofingQueue => _closed ? null : ProofingChecks.Current( Session );
@@ -31,45 +31,33 @@ public sealed partial class StudioWindow
         CurrentProofingQueue?.Request.Sources.FirstOrDefault( candidate => candidate.Path == finding.Path ) is { } source
             ? ProofingFindingContext.Of( source.Text, finding.Range ) : null;
 
-    private void UpdateProofingFilterContext()
-    {
-        if ( ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id ) != false )
-        {
-            _activeProofingIssue = null;
-        }
-    }
+    private void UpdateProofingFilterContext() => ActiveProofing?.EnterWorkspace( CustomTabs.Workspace?.Id );
 
-    /// <summary>Selection follows the listed rows, including resolved findings that can still be revealed.</summary>
     private void RefreshFilteredProofingIssues()
     {
-        if ( _activeProofingIssue is { } active && !ListedProofingFindings().Any( row => row.Finding == active ) )
+        if ( ActiveProofingIssue is not null && !HasListedProofingIssue() )
         {
-            _activeProofingIssue = null;
+            ActiveProofing?.SelectFinding( null );
         }
         UpdateContentCommands();
     }
 
-    /// <summary>The findings the correction commands act on: the listed findings that are still unresolved.</summary>
-    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues( ImmutableArray<ProofingFindingRow>? listed = null ) =>
-        [ .. ( listed ?? ListedProofingFindings() ).Where( row => row.Status == FindingResolution.Open ).Select( row => row.Finding ) ];
+    private ProofingList ProofingRows() => new( CurrentProofingQueue?.Listed( CurrentProofingFilters, IsKnownProofingTerm ) ?? [], ActiveProofingIssue );
 
-    private ImmutableArray<ProofingFindingRow> ListedProofingFindings() =>
-        CurrentProofingQueue?.Listed( CurrentProofingFilters, IsKnownProofingTerm ) ?? [];
+    private ImmutableArray<ProofingDiagnostic> VisibleProofingIssues() => ProofingRows().Unresolved;
 
-    /// <summary>Accepted findings can still be revealed at the range of the correction.</summary>
-    private bool HasListedProofingIssue() => _activeProofingIssue is { } finding && ListedProofingFindings().Any( row => row.Finding == finding );
+    private bool HasListedProofingIssue() => ActiveProofingIssue is not null && ProofingRows().ContainsActive;
 
     private void UpdateProofingCounter()
     {
-        var listed = ListedProofingFindings();
-        var visible = VisibleProofingIssues( listed );
-        var index = _activeProofingIssue is { } active ? visible.IndexOf( active ) : - 1;
-        _proofingCounter.Text = UiText.Format( ReviewText.ChangeIndexTotal, index + 1, visible.Length );
+        var list = ProofingRows();
+        var count = list.Unresolved.Length;
+        _proofingCounter.Text = UiText.Format( ReviewText.ChangeIndexTotal, list.Position, count );
         Describe( _proofingCounter, _proofingCounter.Text );
-        UpdateLiveProofingStatus( visible.Length );
-        var chosen = _activeProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
-        _proofingIssuesPanel?.Show( listed, _activeProofingIssue, chosen, _proofingCounter.Text, CurrentProofingFilters.Search ?? "", CurrentProofingQueue?.Request.Label );
-        _status.ShowIssues( visible.Length );
+        UpdateLiveProofingStatus( count );
+        var chosen = ActiveProofingIssue is { } finding ? ChosenProofingReplacement( finding ) : null;
+        _proofingIssuesPanel?.Show( list.Rows, ActiveProofingIssue, chosen, _proofingCounter.Text, CurrentProofingFilters.Search ?? "", CurrentProofingQueue?.Request.Label );
+        _status.ShowIssues( count );
     }
 
     private bool SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
@@ -77,7 +65,7 @@ public sealed partial class StudioWindow
     {
         if ( !ProofingChecks.Publish( run, request, settings, findings, live, providers, resolved ) )
             return false;
-        _activeProofingIssue = null;
+        ActiveProofing?.SelectFinding( null );
         UpdateContentCommands();
         return true;
     }
@@ -85,7 +73,7 @@ public sealed partial class StudioWindow
     /// <summary>Forgets the proofing queue and withdraws its registry result.</summary>
     private void ClearProofingQueue()
     {
-        _activeProofingIssue = null;
+        ActiveProofing?.SelectFinding( null );
         ProofingChecks.Clear( Session );
     }
 
@@ -104,26 +92,23 @@ public sealed partial class StudioWindow
     {
         if ( CommandRefused( direction < 0 ? ProofingCommands.Previous : ProofingCommands.Next ) || CurrentProofingQueue is not { } queue )
             return;
-        var listed = ListedProofingFindings();
-        // Previous and next step over accepted and ignored rows to the nearest unresolved finding in that direction.
-        var index = _activeProofingIssue is { } active ? listed.Select( row => row.Finding ).ToList().IndexOf( active ) : - 1;
-        if ( FindingNavigation.Step( listed.Length, index, direction, candidate => listed[ candidate ].Status == FindingResolution.Open ) is not { } next )
+        if ( ProofingRows().Next( direction ) is not { } next )
         {
             GlobalStatus.Text = UiText.ProofingFilterEmpty;
             return;
         }
-        await RevealProofingIssueAsync( queue, listed[ next ].Finding );
+        await RevealProofingIssueAsync( queue, next );
     }
 
     private void ShowSelectedProofingIssue( ProofingDiagnostic? issue )
     {
-        _activeProofingIssue = issue;
+        ActiveProofing?.SelectFinding( issue );
         UpdateContentCommands();
     }
 
     private Task RevealSelectedProofingIssueAsync()
     {
-        if ( CommandRefused( ProofingCommands.Reveal ) || CurrentProofingQueue is not { } queue || _activeProofingIssue is not { } finding )
+        if ( CommandRefused( ProofingCommands.Reveal ) || CurrentProofingQueue is not { } queue || ActiveProofingIssue is not { } finding )
             return Task.CompletedTask;
         return RevealProofingIssueAsync( queue, finding );
     }
@@ -160,7 +145,7 @@ public sealed partial class StudioWindow
             SetContentSelection( source, new( source.Draft, finding.Range.Offset, end ) );
             Linked.RevealCodeCaret( BookSide.Revision, editor );
         }
-        _activeProofingIssue = finding;
+        ActiveProofing?.SelectFinding( finding );
         UpdateContentCommands();
         return;
 

@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
 
     private void ChooseProofingReplacement( string replacement )
     {
-        if ( _activeProofingIssue is { } finding && ActiveProofing?.Choose( finding, replacement ) == true )
+        if ( ActiveProofingIssue is { } finding && ActiveProofing?.Choose( finding, replacement ) == true )
         {
             UpdateContentCommands();
         }
@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     {
         public EditingSession? Current => window._closed ? null : window.Session;
         public ProofingQueue? Queue => window.CurrentProofingQueue;
-        public ProofingDiagnostic? Active => window._activeProofingIssue;
+        public ProofingDiagnostic? Active => window.ActiveProofingIssue;
         public bool Ready => window.ProofingCorrectionPaneUnavailable() is null;
 
         public bool Refused( string command ) => window.CommandRefused( command );

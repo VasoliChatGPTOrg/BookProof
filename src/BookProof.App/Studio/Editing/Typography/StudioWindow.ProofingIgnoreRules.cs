@@ -7,7 +7,7 @@ public sealed partial class StudioWindow
     private async Task IgnoreMatchingProofingIssuesAsync()
     {
         if ( CommandRefused( ProofingCorrectionCommands.IgnoreAll ) || CurrentProofingQueue is not { } queue ||
-            _activeProofingIssue is not { MatchText: { } text } issue )
+            ActiveProofingIssue is not { MatchText: { } text } issue )
             return;
         var request = queue.Request;
         var range = request.Selection;
@@ -20,13 +20,13 @@ public sealed partial class StudioWindow
             message, ( UiText.RibbonIgnoreAll, ConfirmationChoice.Discard ) ) );
         if ( await dialog.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard )
             return;
-        if ( !ReferenceEquals( queue, CurrentProofingQueue ) || _activeProofingIssue != issue )
+        if ( !ReferenceEquals( queue, CurrentProofingQueue ) || ActiveProofingIssue != issue )
         {
             GlobalStatus.Text = ProofingText.ProofingQueueRequiresCheck;
             return;
         }
         ProofingChecks.IgnoreMatching( queue, rule );
-        _activeProofingIssue = null;
+        ActiveProofing?.SelectFinding( null );
         GlobalStatus.Text = UiText.ProofingIgnoreRuleSaved;
         UpdateContentCommands();
     }

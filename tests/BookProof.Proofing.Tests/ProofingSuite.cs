@@ -131,7 +131,24 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
-        // #602 (827e427b) and #648. Workspace selection is local to a view even when two views share the same book.
+        // #661 and GuiSuite.ProofingIssuesPanel. Navigation starts at the selected row even when it no longer counts as open.
+        await Test( "Resolved findings remain selectable and navigation wraps only through open findings", () =>
+        {
+            ProofingDiagnostic first = new( Chapter, new( 2, 1 ), "x" );
+            ProofingDiagnostic accepted = new( Chapter, new( 4, 1 ), "y" );
+            ProofingDiagnostic last = new( Chapter, new( 6, 1 ), "z" );
+            ProofingList list = new( [ new( first, FindingResolution.Open ), new( accepted, FindingResolution.Accepted ),
+                new( last, FindingResolution.Open ) ], accepted );
+            Check( list.ContainsActive && list.Position == 0 && list.Unresolved is [ var start, var finish ] && start == first && finish == last );
+            Check( list.Next( - 1 ) == first && list.Next( 1 ) == last );
+            ProofingList end = new( list.Rows, last );
+            Check( end.Position == 2 && end.Next( 1 ) == first );
+            ProofingList hidden = new( [ new( first, FindingResolution.Ignored ) ], last );
+            Check( !hidden.ContainsActive && hidden.Unresolved.IsEmpty && hidden.Next( - 1 ) is null );
+            return Task.CompletedTask;
+        } );
+
+        // #602 (827e427b), #648 and #661. Workspace selection is local to a view even when two views share the same book.
         await WithView( "Custom layouts retain separate query and category without changing the session or another window",
             async ( session, view, router ) =>
         {
@@ -139,12 +156,15 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
             var second = peer.Find<ProofingSession>()!;
             var version = session.ChangeVersion;
             Check( view.EnterWorkspace( null ) && !view.EnterWorkspace( null ) );
+            ProofingDiagnostic selected = new( Chapter, new( 2, 1 ), "x" );
+            view.SelectFinding( selected );
+            Check( !view.EnterWorkspace( null ) && view.ActiveFinding == selected && second.ActiveFinding is null );
             view.SetSearch( null, "ﬀ" );
             Check( await router.ExecuteAsync( "proof-filter-spelling" ) is null );
             Check( view.Filters( null ) == new ProofingFilters( ProofingFilter.Spelling, "ﬀ" ) );
             Check( second.Filters( null ) == default );
             session.Workspace.Workspace = WorkspaceKind.Structure;
-            Check( view.EnterWorkspace( null ) && view.Filters( null ) == default );
+            Check( view.EnterWorkspace( null ) && view.Filters( null ) == default && view.ActiveFinding is null );
             view.SetSearch( null, "ﬃ" );
             session.Workspace.Workspace = WorkspaceKind.Review;
             Check( view.EnterWorkspace( null ) && view.Filters( null ).Search == "ﬀ" );
