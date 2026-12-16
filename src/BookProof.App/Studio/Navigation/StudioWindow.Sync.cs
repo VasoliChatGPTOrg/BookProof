@@ -376,7 +376,7 @@ public sealed partial class StudioWindow
 
         public void Report( string message, bool manual ) => window.SetSyncResult( message, manual );
 
-        public string? Failure( Exception error ) => window.OperationFailure( error, UiText.SyncScrolling, UiText.SynchronizationFailed );
+        public string? Failure( Exception exception ) => window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
         public async Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct )
         {

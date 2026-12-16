@@ -13,7 +13,7 @@ public interface IFindPanelHost
     bool PanelSelected { get; }
     int DelayMilliseconds { get; }
     IDisposable ReportSearch( Action cancel );
-    string? Failure( Exception error );
+    string? Failure( Exception exception );
     void FilterChanges( string query );
     IEnumerable<TextChange> Changes { get; }
     object? ChangeFilter { get; }

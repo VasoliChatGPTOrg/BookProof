@@ -23,7 +23,7 @@ public interface IChangeNavigationHost
     void SelectionChanged( DocumentLocation location );
     void Layout();
     void Report( string message );
-    void Fail( Exception error );
+    void Fail( Exception exception );
 }
 
 /// <summary>Follows a committed difference in the visible editor panes and keeps the original typing focus.</summary>

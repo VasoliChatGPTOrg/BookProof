@@ -23,7 +23,7 @@ public interface ISyncHost
     ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading );
     string Describe( SyncStatus status );
     void Report( string message, bool manual );
-    string? Failure( Exception error );
+    string? Failure( Exception exception );
     Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct );
 }
 

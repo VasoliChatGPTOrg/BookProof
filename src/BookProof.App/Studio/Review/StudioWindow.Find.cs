@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         public bool PanelSelected => window.ToolPaneSelected( "find" );
         public int DelayMilliseconds => window.Options.Timing.FindMilliseconds;
         public IDisposable ReportSearch( Action cancel ) => window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
-        public string? Failure( Exception error ) => window.OperationFailure( error, NavigationText.Find, UiText.SearchFailed );
+        public string? Failure( Exception exception ) => window.OperationFailure( exception, NavigationText.Find, UiText.SearchFailed );
         public void FilterChanges( string query ) => window.ApplyFindChangeQuery( query );
         public IEnumerable<TextChange> Changes => window._navigation.Changes.Results.Items.OfType<TextChange>();
         public object? ChangeFilter => window._navigation.Changes.Filter.SelectedItem;

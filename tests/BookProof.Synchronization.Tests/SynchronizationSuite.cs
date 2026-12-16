@@ -176,7 +176,7 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
 
         public void Report( string message, bool manual ) => Last = ( message, manual );
 
-        public string? Failure( Exception error ) => error.Message;
+        public string? Failure( Exception exception ) => exception.Message;
 
         public Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct ) => throw new InvalidOperationException();
     }

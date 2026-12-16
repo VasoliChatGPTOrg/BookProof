@@ -85,9 +85,9 @@ public sealed partial class StudioWindow
             window.GlobalStatus.Text = message;
         }
 
-        public void Fail( Exception error )
+        public void Fail( Exception exception )
         {
-            var failure = window.OperationFailure( error, ControlsText.Changes, UiText.ChangeNavigationFailedMessage );
+            var failure = window.OperationFailure( exception, ControlsText.Changes, UiText.ChangeNavigationFailedMessage );
             if ( failure is null )
                 return;
             window.GlobalStatus.Text = failure;
