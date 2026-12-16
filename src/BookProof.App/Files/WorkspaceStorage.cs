@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia.Platform.Storage;
+using Vipl.BookProof.Ribbon;
 using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Files;

@@ -282,6 +282,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.Contracts.dll"],
+      "inputs": ["tests/BookProof.TestFixtures"],
       "dependencies": ["BookProof.Module.Core"],
       "tests": [
         {

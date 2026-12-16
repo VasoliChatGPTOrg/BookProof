@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Shell.Dialogs;
 

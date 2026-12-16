@@ -1,10 +1,20 @@
+using System.Collections.Immutable;
 using System.Text.Json;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.TestFixtures;
 using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed class CustomWorkspaceSuite : BookFixtureSuite
 {
+    internal async Task<int> Run()
+    {
+        await CustomWorkspaceChecks();
+        return Complete();
+    }
+
     /// <summary>A workspace with its own tab holding Paste, a style command and a command this application does not know.</summary>
     private static bool Known( string command ) => command is "paste" or "new-style";
 

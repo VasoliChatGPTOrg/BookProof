@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual confirmation prompts for one test window and shows the real dialogs for the rest.</summary>

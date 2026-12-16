@@ -47,7 +47,7 @@ if ( match.Target is not DocumentLocation { Side: BookSide.Original, Path: "chap
 
 Console.WriteLine( "PASS A search provider declares its target and lifetime without the ribbon renderer" );
 
-return 0;
+return await new Vipl.BookProof.Tests.CustomWorkspaceSuite().Run();
 
 static WorkspaceRibbon Publish( Func<string, string> text ) => new( new( tab, 140, () => text( "title" ) ),
     new RibbonSection( tab,

@@ -1,4 +1,8 @@
-namespace Vipl.BookProof.Core;
+using System.Collections.Immutable;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
+
+namespace Vipl.BookProof.Ribbon;
 
 /// <summary>How large a command is drawn where a custom ribbon group places it.</summary>
 public enum RibbonCommandSize
@@ -47,7 +51,6 @@ public static class CustomWorkspaces
 {
     public const int MaximumNameLength = 60;
     public const int MaximumCount = 32;
-    public const int MaximumIdLength = 64;
     private const int MaximumCommandIdLength = 120;
     public const int MaximumRibbons = 12;
     public const int MaximumGroups = 16;
@@ -59,7 +62,7 @@ public static class CustomWorkspaces
     /// <exception cref="InvalidDataException">The definition contradicts itself; the message names the entry.</exception>
     public static CustomWorkspaceCheck Validate( CustomWorkspace? workspace, Func<string, bool> knownCommand )
     {
-        if ( workspace is null || !ValidId( workspace.Id ) || !Enum.IsDefined( workspace.Base ) || !Enum.IsDefined( workspace.Arrangement ) || !Enum.IsDefined( workspace.Layout ) )
+        if ( workspace is null || !PortableIdentifier.IsValid( workspace.Id ) || !Enum.IsDefined( workspace.Base ) || !Enum.IsDefined( workspace.Arrangement ) || !Enum.IsDefined( workspace.Layout ) )
         {
             throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
         }
@@ -169,8 +172,6 @@ public static class CustomWorkspaces
 
     private static ImmutableArray<T> Listed<T>( ImmutableArray<T> values ) => values.IsDefault ? [] : values;
 
-    private static bool ValidId( string? id ) => id is { Length: > 0 and <= MaximumIdLength } && id.All( character => char.IsAsciiLetterOrDigit( character ) || character is '-' or '_' );
-
     private static string CheckedName( string? name ) => name?.Trim() is { Length: > 0 and <= MaximumNameLength } trimmed && !trimmed.Any( char.IsControl )
         ? trimmed
         : throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceNameIsInvalid, MaximumNameLength ) );
@@ -190,7 +191,7 @@ public static class CustomWorkspaces
     private static CustomRibbonTab CheckedRibbon( CustomRibbonTab ribbon )
     {
         var groups = Listed( ribbon.Groups );
-        if ( !ValidId( ribbon.Id ) || groups.Length > MaximumGroups )
+        if ( !PortableIdentifier.IsValid( ribbon.Id ) || groups.Length > MaximumGroups )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, ribbon.Id ) );
         }
@@ -201,7 +202,7 @@ public static class CustomWorkspaces
     private static CustomRibbonGroup CheckedGroup( CustomRibbonGroup group )
     {
         var commands = Listed( group.Commands );
-        if ( !ValidId( group.Id ) || commands.Length > MaximumCommands || SavedEntries.HasNullEntry( commands )
+        if ( !PortableIdentifier.IsValid( group.Id ) || commands.Length > MaximumCommands || SavedEntries.HasNullEntry( commands )
             || commands.Any( placement => !Enum.IsDefined( placement.Size ) || placement.Command is not { Length: > 0 and <= MaximumCommandIdLength } ) )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, group.Id ) );

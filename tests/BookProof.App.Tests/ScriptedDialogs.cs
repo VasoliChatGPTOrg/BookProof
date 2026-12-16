@@ -1,5 +1,6 @@
 using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 

@@ -1,7 +1,10 @@
+using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Ribbon;
 
 public sealed record CustomWorkspaceDocument( string Format, int Version, CustomWorkspace Workspace );
 

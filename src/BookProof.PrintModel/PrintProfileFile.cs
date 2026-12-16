@@ -226,7 +226,7 @@ public static class PrintProfileFile
             }
 
             var id = Text( root, Id );
-            if ( id is null || id.Length is 0 or > CustomWorkspaces.MaximumIdLength || id.Any( character => !char.IsAsciiLetterOrDigit( character ) && character is not ( '-' or '_' ) ) )
+            if ( !PortableIdentifier.IsValid( id ) )
             {
                 throw new InvalidDataException( PrintModelText.ThePrintProfileFileCannotBeRead );
             }
