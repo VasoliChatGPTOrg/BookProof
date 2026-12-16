@@ -88,7 +88,7 @@ internal sealed partial class NavigationSuite
                 Check( source == buffer && range == selection && target == view );
                 selected = true;
             } );
-            Check( selected && view.Selection == selection && view.ActiveSubview == EditorView.Design && view.Editor == EditorView.Split );
+            Check( selected && view.Selection == selection && view is { ActiveSubview: EditorView.Design, Editor: EditorView.Split } );
             selected = false;
             navigation = new( () => session,
                 ( location, current ) =>
