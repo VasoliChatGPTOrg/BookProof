@@ -11,7 +11,7 @@ public sealed record BookRevision
         Metadata = book?.Metadata ?? [];
     }
 
-    internal Book? Book { get; }
+    public Book? Book { get; }
 
     private long Resources { get; }
 
@@ -21,7 +21,7 @@ public sealed record BookRevision
 
     public static BookRevision Capture( Book? book ) => new( book );
 
-    internal bool Matches( BookRevision? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
+    public bool Matches( BookRevision? other ) => other is not null && ReferenceEquals( Book, other.Book ) && Resources == other.Resources && Documents.SequenceEqual( other.Documents ) && Metadata.SequenceEqual( other.Metadata );
 
     public bool MatchesCurrent( Book? book )
     {

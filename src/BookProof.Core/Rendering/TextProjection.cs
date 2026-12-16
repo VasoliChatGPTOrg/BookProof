@@ -53,7 +53,7 @@ public sealed partial class TextProjection
     /// The words just before and after a position, kept apart, so a marker or reference that moves within the same words has a
     /// different context.
     /// </summary>
-    internal string ContextAt( int position )
+    public string ContextAt( int position )
     {
         var low = 0;
         var high = Tokens.Count;

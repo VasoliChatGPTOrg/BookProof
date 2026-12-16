@@ -41,17 +41,33 @@ public sealed record InspectionRow( string Category, string Name, string Value, 
     [ JsonIgnore ]
     public string DisplayLocation => LocalizedLocation ?? Location;
 
-    internal static InspectionRow ForRule( string category, InspectionRule rule, string value, string location, string severity, InspectionMessage? detail = null ) =>
+    public static InspectionRow ForRule( string category, InspectionRule rule, string value, string location, string severity, InspectionMessage? detail = null ) =>
         new( category, RuleCaption( rule ).Invariant(), value, location, severity, detail?.Invariant() ?? "" )
         {
             Rule = rule,
             LocalizedDetail = detail?.Localized()
         };
 
-    internal static InspectionRow ForRule( string category, InspectionRule rule, string value, InspectionMessage location, string severity ) =>
+    public static InspectionRow ForRule( string category, InspectionRule rule, string value, InspectionMessage location, string severity ) =>
         ForRule( category, rule, value, location.Invariant(), severity ) with
         {
             LocalizedLocation = location.Localized()
+        };
+
+    public static InspectionRow ForRule( string category, InspectionRule rule, InspectionMessage value, string location, string severity, InspectionMessage detail ) =>
+        ForRule( category, rule, value.Invariant(), location, severity, detail ) with
+        {
+            LocalizedValue = value.Localized()
+        };
+
+    /// <summary>Keep stable comparison text for reports alongside the reader's localized captions.</summary>
+    public static InspectionRow ForChange( InspectionMessage name, InspectionMessage value, InspectionMessage location, InspectionMessage detail ) =>
+        new( ChangeCategory, name.Invariant(), value.Invariant(), location.Invariant(), WarningSeverity, detail.Invariant() )
+        {
+            LocalizedLocation = location.Localized(),
+            LocalizedName = name.Localized(),
+            LocalizedValue = value.Localized(),
+            LocalizedDetail = detail.Localized()
         };
 
     private static InspectionMessage RuleCaption( InspectionRule rule ) => new( "InspectionRule" + rule );
@@ -108,7 +124,7 @@ public enum InspectionRule
     EpubContentCompatibility
 }
 
-internal readonly record struct InspectionMessage( string Key, params object?[] Values )
+public readonly record struct InspectionMessage( string Key, params object?[] Values )
 {
     internal string Invariant() => string.Format( CultureInfo.InvariantCulture, ErrorText.Lookup( Key, CultureInfo.InvariantCulture ), Values );
 

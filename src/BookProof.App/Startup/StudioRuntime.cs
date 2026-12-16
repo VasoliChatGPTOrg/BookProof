@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Startup;

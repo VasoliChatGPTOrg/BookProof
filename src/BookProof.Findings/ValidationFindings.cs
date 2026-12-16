@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine;
+
 namespace Vipl.BookProof.Findings;
 
 /// <summary>Coordinates committed validation with the session's published findings and the existing comparison worker.</summary>

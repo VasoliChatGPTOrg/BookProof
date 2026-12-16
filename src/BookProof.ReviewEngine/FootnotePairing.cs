@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
 /// <summary>
 /// A footnote of one book: its body, the reference that links to it, the label readers see and its text. Two notes are

@@ -19,7 +19,7 @@ public static partial class Inspector
     public static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side = BookSide.Revision, CancellationToken cancellationToken = default )
         => Inspect( book, profile, side, includeInventory: true, cancellationToken );
 
-    internal static List<InspectionRow> InspectIssues( Book book, ValidationProfile profile, CancellationToken cancellationToken )
+    public static List<InspectionRow> InspectIssues( Book book, ValidationProfile profile, CancellationToken cancellationToken )
         => Inspect( book, profile, BookSide.Revision, includeInventory: false, cancellationToken );
 
     private static List<InspectionRow> Inspect( Book book, ValidationProfile profile, BookSide side, bool includeInventory, CancellationToken cancellationToken )

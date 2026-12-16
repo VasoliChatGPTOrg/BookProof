@@ -9,13 +9,9 @@ internal sealed partial class CoreSuite : BookFixtureSuite
 
     private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
 
-    private const string FootnoteMarkup = "<aside id='n1' epub:type='footnote'><a href='#r1'>1</a><p>Tekst fusnote.</p></aside>";
-    private const string NoteReferenceMarkup = "<a id='r1' href='#n1' epub:type='noteref'>[1]</a>";
-
     internal async Task<int> Run( string[] args )
     {
         await WorkspaceAndSource();
-        await ValidationStateChecks();
         await MarkupAndErrors();
         await Projections();
         await Editing();

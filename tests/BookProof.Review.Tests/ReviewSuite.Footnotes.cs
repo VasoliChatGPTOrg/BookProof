@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Review.Tests;
 
@@ -36,7 +37,7 @@ internal sealed partial class ReviewSuite
                 Check( pairs[ 0 ].Changes == ( FootnoteChange.Moved | FootnoteChange.TextChanged ) && pairs[ 1 ].Changes == ( FootnoteChange.Moved | FootnoteChange.Renumbered ),
                     $"The moved notes did not report their own changes: {pairs[ 0 ].Changes}, {pairs[ 1 ].Changes}" );
 
-                var findings = Inspector.CompareSemantics( before, after ).Select( row => row.Name ).ToArray();
+                var findings = SemanticInspector.CompareSemantics( before, after ).Select( row => row.Name ).ToArray();
                 Check( findings.Count( name => name == "Footnote moved" ) == 2 && findings.Count( name => name == "Footnote label changed" ) == 1
                                                                                && findings.Count( name => name == "Footnote text changed" ) == 1 && !findings.Any( name => name is "Footnote removed" or "Footnote added" ),
                     "The semantic audit did not report the moved notes once each: " + string.Join( ", ", findings ) );

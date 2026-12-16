@@ -2,19 +2,6 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
-    private static async Task<( EditingSession Session, Comparison Comparison )> BatchFixture( long historyBytes = EditingSession.DefaultHistoryByteLimit )
-    {
-        var before = await ChapterBook( ( "a.xhtml", "<p>First old ending. Another old ending.</p>" ), ( "b.xhtml", "<p>Third old ending. Fourth old ending.</p>" ) );
-        var after = await ChapterBook( ( "a.xhtml", "<p>First new ending. Another new ending.</p>" ), ( "b.xhtml", "<p>Third new ending. Fourth new ending.</p>" ) );
-        var session = new EditingSession( new ReviewProject
-        {
-            Before = before,
-            After = after
-        }, historyByteLimit: historyBytes );
-        var comparison = ComparisonEngine.Compare( before, after, session.Project.Options );
-        return ( session, comparison );
-    }
-
     private async Task ReviewBatches()
     {
         await Test( "A file batch includes only the visible hunks anchored in its explicit source file",

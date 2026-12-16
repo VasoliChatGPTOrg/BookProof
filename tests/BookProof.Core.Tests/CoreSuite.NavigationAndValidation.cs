@@ -51,52 +51,6 @@ internal sealed partial class CoreSuite
                 Check( model.BlockAtAnchor( "hidden", null ) is null && model.BlockAtAnchor( "missing", null ) is null );
                 return Task.CompletedTask;
             } );
-        await Test( "Validation source ranges identify duplicate IDs and anonymous elements in exact serialized Unicode source",
-            async () =>
-            {
-                var book = await Html( "<p id='same'>😀 First</p>\r\n<p id='same' data-special='x>y'>Second</p><p hidden='hidden'>Hidden</p>", "<link rel='stylesheet' href='rules.css'/>" );
-                book.Resources[ "rules.css" ] = [ .. "p{display:none;position:absolute}"u8 ];
-                book.AttachStyles();
-                var source = book.Documents[ 0 ].Serialize();
-                var rows = Inspector.Inspect( book, new ValidationProfile() );
-                var liveFindings = ReviewAnalysis.Inspect( new ReviewProject
-                {
-                    After = book
-                } ).ToArray();
-                Check( liveFindings.Length < rows.Count && liveFindings.SequenceEqual( rows.Where( row => row.Category == InspectionRow.IssueCategory ) ) );
-                var duplicate = rows.Single( row => row.Name == "Duplicate ID" ).Source!;
-                var expected = source.IndexOf( "<p id='same' data-special", StringComparison.Ordinal );
-                Check( duplicate.Offset == expected && duplicate.Text == source && duplicate is { Side: BookSide.Revision, Line: 2 } && source.Substring( expected, duplicate.Length ) == "<p id='same' data-special='x>y'>" );
-                Check( rows.Single( row => row.Name == "Hidden content" ).Source!.Offset == source.IndexOf( "<p hidden", StringComparison.Ordinal ) );
-                var css = rows.Single( row => row.Name == "CSS hides content" ).Source!;
-                Check( css is { Path: "rules.css", Offset: null, Text: "p{display:none;position:absolute}" } );
-                Check( Inspector.Inspect( book, new ValidationProfile(), BookSide.Original ).Single( row => row.Name == "Duplicate ID" ).Source!.Side == BookSide.Original );
-                var doc = book.Documents[ 0 ];
-                doc.Dom.QuerySelector( "p" )!.SetAttribute( "data-dirty", "yes" );
-                Check( doc.Dirty );
-                duplicate = Inspector.Inspect( book, new ValidationProfile() ).Single( row => row.Name == "Duplicate ID" ).Source!;
-                source = doc.Serialize();
-                Check( duplicate.Text == source && duplicate.Offset == source.IndexOf( "<p id=\"same\" data-special", StringComparison.Ordinal ) && !source.Contains( "data-bookproof-injected" ) );
-            } );
-        await Test( "Semantic problem navigation distinguishes original removals revision additions and ambiguous markers",
-            async () =>
-            {
-                var before = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Text</p>" );
-                var after = await Html( "<span id='new' role='doc-pagebreak' aria-label='2'></span><p>Text</p>" );
-                var rows = Inspector.CompareSemantics( before, after );
-                var removed = rows.Single( row => row.Name == "Page marker removed" ).Source!;
-                var added = rows.Single( row => row.Name == "Page marker added" ).Source!;
-                Check( removed.Side == BookSide.Original && removed.Text.Substring( removed.Offset!.Value, removed.Length ).Contains( "id='old'" ) );
-                Check( added.Side == BookSide.Revision && added.Text.Substring( added.Offset!.Value, added.Length ).Contains( "id='new'" ) );
-                var revisedContext = await Html( "<span id='old' role='doc-pagebreak' aria-label='1'></span><p>Changed text</p>" );
-                var context = Inspector.CompareSemantics( before, revisedContext ).Single( row => row.Name == "Page context changed" );
-                Check( context.DisplayDetail == context.Detail && context.Detail.Contains( "BEFORE" ) && context.Detail.Contains( "AFTER" ) );
-                using var json = JsonDocument.Parse( JsonSerializer.Serialize( context, FixtureJson.Default.InspectionRow ) );
-                Check( json.RootElement.GetProperty( nameof( InspectionRow.Detail ) ).GetString() == context.Detail &&
-                       !json.RootElement.TryGetProperty( nameof( InspectionRow.DisplayDetail ), out _ ) );
-                var duplicate = await Html( "<span id='same' role='doc-pagebreak' aria-label='1'></span><span id='same' role='doc-pagebreak' aria-label='2'></span>" );
-                Check( Inspector.CompareSemantics( await Html( "<p>No pages</p>" ), duplicate ).Where( row => row.Name == "Page marker added" ).All( row => row.Source is { Offset: null } ) );
-            } );
         await Test( "Source overview preferences persist by source and resource and default off in older workspace JSON",
             async () =>
             {

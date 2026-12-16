@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine;
+
 namespace Vipl.BookProof.Findings;
 
 public sealed record ValidationPresentation( string Detail, string Summary, string Global, bool Stale )

@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite

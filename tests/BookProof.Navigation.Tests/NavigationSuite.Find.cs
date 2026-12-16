@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Navigation.Tests;
 

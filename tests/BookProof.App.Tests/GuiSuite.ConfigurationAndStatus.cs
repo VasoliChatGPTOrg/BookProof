@@ -8,6 +8,7 @@ using Avalonia.Automation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.App.Tests;
 

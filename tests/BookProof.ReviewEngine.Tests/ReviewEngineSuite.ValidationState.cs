@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.ReviewEngine.Tests;
+
+// #656 moves the analysis currency and overlapping draft tests from CoreSuite.ValidationState.
+internal sealed partial class ReviewEngineSuite
 {
     private async Task ValidationStateChecks()
     {
@@ -8,8 +11,8 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var session = new EditingSession();
-                session.SetBook( BookSide.Original, await Sample( "revision.epub" ) );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                session.SetBook( BookSide.Original, await LoadSourceSample( "revision.epub" ) );
+                session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
                 var analysis = new ReviewAnalysis();
                 await analysis.PrepareAsync( session.Project, session.ChangeVersion );
                 var committed = analysis.Comparison;
@@ -127,7 +130,7 @@ internal sealed partial class CoreSuite
                 var session = new EditingSession();
                 var analysis = new ReviewAnalysis();
                 Check( analysis.StateFor( session ).Phase == ValidationPhase.NoRevision );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
                 Check( analysis.StateFor( session ).Phase == ValidationPhase.Pending );
                 Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion ) );
                 var version = analysis.Validation.Version;
@@ -159,7 +162,7 @@ internal sealed partial class CoreSuite
             {
                 var project = new ReviewProject
                 {
-                    After = await Sample( "revision.epub" )
+                    After = await LoadSourceSample( "revision.epub" )
                 };
                 var session = new EditingSession( project );
                 var analysis = new ReviewAnalysis( _ => [ new( "Issues", "Test rule", "Finding", "book.xhtml", "Warning" ) ] );
@@ -195,7 +198,7 @@ internal sealed partial class CoreSuite
                 book.ReplaceMetadata( [] );
                 Check( !analysis.IsContentCurrent( project ) );
                 Check( await analysis.PrepareAsync( project, session.ChangeVersion ) );
-                session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+                session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
                 Check( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
             } );
     }
@@ -203,7 +206,7 @@ internal sealed partial class CoreSuite
     private static async Task ConcurrentDraftPreviews()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub" ) );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var original = buffer.Draft;
         session.UpdateDraft( buffer, original.Replace( "universal", "updated", StringComparison.Ordinal ) );

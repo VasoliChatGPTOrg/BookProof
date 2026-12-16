@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Vipl.BookProof.Findings.Themes;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Findings;
 

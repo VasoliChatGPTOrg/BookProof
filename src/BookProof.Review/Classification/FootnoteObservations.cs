@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine;
+
 namespace Vipl.BookProof.Review;
 
 /// <summary>
@@ -14,7 +16,7 @@ internal static class FootnoteObservations
         or InspectionRule.FootnoteMoved or InspectionRule.FootnoteMovedIntoText or InspectionRule.FootnoteMovedOutOfText
         or InspectionRule.FootnoteLabelChanged or InspectionRule.FootnoteAnchorContextChanged or InspectionRule.FootnoteTextChanged;
 
-    internal static IEnumerable<ComparisonObservation> Read( Inspector.SemanticAudit audit, CancellationToken ct )
+    internal static IEnumerable<ComparisonObservation> Read( SemanticInspector.SemanticAudit audit, CancellationToken ct )
     {
         foreach ( var pair in audit.Footnotes )
         {
@@ -71,7 +73,7 @@ internal static class FootnoteObservations
         return value.Length <= MaximumNoteExcerpt ? value : value[ .. MaximumNoteExcerpt ] + "…";
     }
 
-    private static ComparisonObservation Observation( Inspector.SemanticAudit audit, FootnotePair pair, ChangeEvidence evidence, string excerpt ) =>
+    private static ComparisonObservation Observation( SemanticInspector.SemanticAudit audit, FootnotePair pair, ChangeEvidence evidence, string excerpt ) =>
         new( ChangeAspect.Footnote,
             evidence,
             excerpt,

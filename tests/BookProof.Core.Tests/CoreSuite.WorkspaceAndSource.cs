@@ -173,36 +173,6 @@ internal sealed partial class CoreSuite
                     return "";
                 }
             } );
-        await Test( "Analysis snapshots stay immutable and superseded results cannot publish",
-            async () =>
-            {
-                using var entered = new ManualResetEventSlim();
-                using var release = new ManualResetEventSlim();
-                var firstSource = "";
-                var calls = 0;
-                var project = new ReviewProject
-                {
-                    After = await Sample( "revision.epub" )
-                };
-                var source = project.After.GetDocumentSource( "book.xhtml" );
-                var analysis = new ReviewAnalysis( snapshot =>
-                {
-                    if ( Interlocked.Increment( ref calls ) != 1 )
-                    {
-                        return ReviewAnalysis.Inspect( snapshot );
-                    }
-
-                    firstSource = snapshot.After!.GetDocumentSource( "book.xhtml" );
-                    entered.Set();
-                    return release.Wait( TimeSpan.FromSeconds( 20 ) ) ? ReviewAnalysis.Inspect( snapshot ) : throw new TimeoutException();
-                } );
-                var old = analysis.PrepareAsync( project, 1 );
-                Check( await Task.Run( () => entered.Wait( TimeSpan.FromSeconds( 20 ) ) ) );
-                await project.After.ReplaceDocumentSourceAsync( "book.xhtml", source.Replace( "</body>", "<p>new content</p></body>" ) );
-                var current = analysis.PrepareAsync( project, 2 );
-                release.Set();
-                Check( !await old && await current && firstSource == source && analysis.Validation.Version == 2 );
-            } );
         // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
         // cited): resources expose immutable content, and revisions track every observable change across all read paths.
         // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
@@ -251,31 +221,6 @@ internal sealed partial class CoreSuite
                 Check( resources is { Revision: 3, Count: 0 } );
                 return Task.CompletedTask;
             } );
-        await Test( "Immutable resource versions freeze navigation inputs and invalidate comparison only on replacement",
-            async () =>
-            {
-                var project = new ReviewProject
-                {
-                    Before = await Sample( "original.html" ),
-                    After = await Sample( "revision.epub" )
-                };
-                byte[] input = [ 1, 2, 3 ];
-                var book = project.After;
-                book.Resources[ "asset.bin" ] = [ .. input ];
-                var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( project, 1 );
-                var captured = NavigationInput.Capture( book, [] );
-                var revision = book.Resources.Revision;
-                input[ 0 ] = 8;
-                book.Resources[ "asset.bin" ] = [ 1, 2, 3 ];
-                Check( book.Resources.Revision == revision && analysis.IsComparisonCurrent( project ) );
-                await analysis.PrepareAsync( project, 2 );
-                Check( analysis is { ComparisonRuns: 1, ValidationRuns: 1 } );
-                book.Resources[ "asset.bin" ] = book.Resources[ "asset.bin" ].SetItem( 0, 9 );
-                Check( book.Resources.Revision == revision + 1 && !analysis.IsComparisonCurrent( project ) && captured.Resources[ "asset.bin" ][ 0 ] == 1 );
-                await analysis.PrepareAsync( project, 3 );
-                Check( analysis.IsComparisonCurrent( project ) && analysis is { ComparisonRuns: 2, ValidationRuns: 2 } );
-            } );
         await Test( "Committed snapshots share unchanged assets and retain independent bytes after caller mutation",
             async () =>
             {
@@ -299,41 +244,6 @@ internal sealed partial class CoreSuite
                 await session.UndoAsync();
                 await session.UndoAsync();
                 Check( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
-            } );
-        await Test( "Review analysis caches content work across view changes and invalidates tracked resources documents and profiles",
-            async () =>
-            {
-                var project = new ReviewProject
-                {
-                    Before = await Sample( "original.html" ),
-                    After = await Sample( "revision.epub" )
-                };
-                var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( project, 1 );
-                var comparison = analysis.Comparison;
-                var validation = analysis.Validation;
-                project.Workspace.ThreeWay = true;
-                new EditingSession( project ).ShowPdfPage( 2 );
-                await analysis.PrepareAsync( project, 2 );
-                Check( ReferenceEquals( comparison, analysis.Comparison ) && ReferenceEquals( validation, analysis.Validation ) && analysis is { ComparisonRuns: 1, ValidationRuns: 1 } );
-                project.After.Resources[ "unused.bin" ] = [ 1, 2, 3 ];
-                await analysis.PrepareAsync( project, 3 );
-                Check( analysis is { ComparisonRuns: 2, ValidationRuns: 2 } );
-                var paragraph = project.After.Documents[ 0 ].Dom.QuerySelector( "p" )!;
-                paragraph.TextContent += " changed";
-                Check( project.After.Documents[ 0 ].Dirty );
-                await analysis.PrepareAsync( project, 4 );
-                Check( analysis is { ComparisonRuns: 3, ValidationRuns: 3 } );
-                new EditingSession( project ).ChangeValidationProfile( project.Profile with
-                {
-                    AllowInlineStyles = !project.Profile.AllowInlineStyles
-                } );
-                await analysis.PrepareAsync( project, 5 );
-                Check( analysis.ValidationRuns == 4 );
-                await analysis.PrepareAsync( project, 6, true );
-                Check( analysis is { ValidationRuns: 5, Validation.Version: 6 } );
-                analysis.Clear();
-                Check( analysis.Comparison is null && analysis.Validation.Report is null );
             } );
         await Test( "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot",
             async () =>

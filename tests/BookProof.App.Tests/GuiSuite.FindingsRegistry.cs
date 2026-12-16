@@ -1,5 +1,6 @@
 using Vipl.BookProof.App.Shell.Panels;
 using Vipl.BookProof.Findings.Localization;
+using Vipl.BookProof.ReviewEngine;
 using InputPointer = Avalonia.Input.Pointer;
 
 namespace Vipl.BookProof.App.Tests;

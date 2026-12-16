@@ -329,7 +329,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #645: since the package now registers its own services it also consumes the composition contract.
         # #649: Findings owns the Problems panel, its text and the validation dialogs, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          modules[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Findings.Tests/BookProof.Findings.Tests.csproj'],
                          [test['project'] for test in modules[owner]['tests']])
@@ -392,7 +392,7 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         # #649: Navigation owns the Find panel and its text, so it consumes the accessor generator and the shared UI
         # package as well.
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts',
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Ribbon.Contracts',
                           'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj'],
@@ -572,14 +572,15 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
         # #649: Review owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing', owns_catalog=True, owns_dialogs=True)
+        self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing', owns_catalog=True, owns_dialogs=True,
+                                   domain=('BookProof.Module.ReviewEngine',))
 
     def check_session_package(self, module, participant, function, owns_catalog=False, owns_dialogs=False, domain=(), uses=(), dependents=()):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         owner = f'BookProof.Module.{module}'
-        # #646 and #667. Exercise the entire two-package Compare boundary on both isolation tests.
-        expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review'] if function == 'Compare / OCR proofing' else [owner, *domain]
+        # #646 and #667. Exercise the entire Compare boundary on both isolation tests.
+        expected = ['BookProof.Module.Synchronization', 'BookProof.Module.Review', 'BookProof.Module.ReviewEngine'] if function == 'Compare / OCR proofing' else [owner, *domain]
         self.assertIn(owner, expected)
         self.assertEqual(expected, registry['functional_owners'][function])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')

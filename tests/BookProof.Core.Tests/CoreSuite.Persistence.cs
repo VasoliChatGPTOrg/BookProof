@@ -1,9 +1,6 @@
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core.Localization;
-using CompareOptions = Vipl.BookProof.Core.CompareOptions;
 
 namespace Vipl.BookProof.Tests;
 
@@ -767,44 +764,6 @@ internal sealed partial class CoreSuite
                 const string css = "@import \"base.css\";\np { background: url(paper.png) }";
                 Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Value == "base.css" );
                 Check( SourceNavigation.ReferenceAt( css, css.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Value == "paper.png" );
-            } );
-        // Introduced by commit 3f7c027b ("Route every remaining visible caption through a localization catalog"); no
-        // issue is recorded for it. It protects captions from the domain catalog while report fields stay invariant.
-        await Test( "Core captions shown on the desktop use the domain catalog while report fields stay invariant",
-            async () =>
-            {
-                Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
-                Check( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
-                var interfaceCulture = CultureInfo.CurrentUICulture;
-                try
-                {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
-                    var body = BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId );
-                    Check( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), CultureInfo.InvariantCulture )
-                           && BookStyles.DisplayName( body ) == ErrorText.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
-                        "Default style names in the book depend on the interface language or are not shown translated" );
-                    var renamed = body with
-                    {
-                        Name = "Uvod"
-                    };
-                    Check( BookStyles.DisplayName( renamed ) == renamed.Name, "A renamed default style lost its saved name" );
-                }
-                finally
-                {
-                    CultureInfo.CurrentUICulture = interfaceCulture;
-                }
-                const string import = "@import \"base.css\";\np { background: url(paper.png) }";
-                Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true ).Kind == "@import" );
-                Check( SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true ).Kind == "url" );
-
-                var book = await Html( "<p>x</p>", "<meta name='author' content='Ana'/>" );
-                Check( book.Metadata.Any( item => item is { Name: "title", Attributes: "title" } ) && book.Metadata.Any( item => item is { Name: "author", Value: "Ana", Attributes: "meta[name]" } ),
-                    "Standalone metadata provenance used prose instead of markup names" );
-
-                var before = await Html( "<p>A<a href='#n1' epub:type='noteref'>1</a></p><aside id='n1' epub:type='footnote'><p>Note</p></aside>" );
-                var after = await Html( "<p>A</p>" );
-                var wholeBook = Inspector.CompareSemantics( before, after ).First( row => row.Location == "Whole book" );
-                Check( wholeBook.DisplayLocation == ErrorText.InspectionWholeBookLocation, "Book-wide comparison locations bypassed the catalog" );
             } );
         await Test( "Resource catalog reports committed edited sizes and preserves standalone assets",
             async () =>

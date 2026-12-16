@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine;
+
 namespace Vipl.BookProof.Review;
 
 /// <summary>Describes observable differences separately from the editable text-hunk queue.</summary>
@@ -38,7 +40,7 @@ public static class ComparisonClassifier
 
         observations.AddRange( new MatchedStructure( comparison, ct ).Read() );
         observations.AddRange( ComparedStyles.Read( comparison, ct ) );
-        var audit = Inspector.Audit( comparison.Before.Book, comparison.After.Book, ct );
+        var audit = SemanticInspector.Audit( comparison.Before.Book, comparison.After.Book, ct );
         observations.AddRange( FootnoteObservations.Read( audit, ct ) );
         foreach ( var finding in audit.Rows )
         {

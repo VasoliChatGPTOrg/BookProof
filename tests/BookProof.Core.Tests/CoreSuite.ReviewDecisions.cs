@@ -79,27 +79,6 @@ internal sealed partial class CoreSuite
                 Check( session.Project.Reviewed.Count == comparison.Changes.Count, "Undo of the preceding drafts did not restore their decisions" );
             } );
 
-        await Test( "Only current committed analysis can prune external content changes and pruning marks the project unsaved once",
-            async () =>
-            {
-                var ( session, comparison ) = await BatchFixture();
-                foreach ( var change in comparison.Changes )
-                {
-                    session.MarkReviewed( change, true );
-                }
-
-                var analysis = new ReviewAnalysis();
-                await analysis.PrepareAsync( session.Project, session.ChangeVersion );
-                session.Project.After!.FindDocument( "a.xhtml" )!.Edit( dom => dom.Body!.TextContent = "Completely changed content" );
-                session.MarkSaved();
-                Check( !analysis.ReconcileReviewDecisions( session ) && session.Project.Reviewed.Count == comparison.Changes.Count, "Stale analysis pruned current decisions" );
-                await analysis.PrepareAsync( session.Project, session.ChangeVersion );
-                var version = session.ChangeVersion;
-                Check( analysis.ReconcileReviewDecisions( session ), "Current analysis retained obsolete content decisions" );
-                Check( session.Project.Reviewed.Count == 2 && session.Dirty && session.ChangeVersion == version + 1, "Pruning did not retain the untouched file and record one project mutation" );
-                Check( !analysis.ReconcileReviewDecisions( session ) && session.ChangeVersion == version + 1, "Unchanged analysis repeatedly dirtied the project" );
-            } );
-
         await Test( "History never resurrects decisions from another baseline or comparison scope",
             async () =>
             {
@@ -139,35 +118,6 @@ internal sealed partial class CoreSuite
                 await session.RedoAsync();
                 Check( session.Project.Reviewed.Count == 0, "Decision-only Redo accepted obsolete identities" );
                 Check( ReferenceEquals( original, session.Project.Before ) && ReferenceEquals( revision, session.Project.After ), "Decision-only Redo replaced a live book" );
-            } );
-
-        await Test( "A saved project keeps matching decisions and removes unknown identities only after current analysis",
-            async () =>
-            {
-                var ( session, comparison ) = await BatchFixture();
-                var selected = comparison.Changes.Last();
-                var project = new ReviewProject
-                {
-                    Before = session.Project.Before,
-                    After = session.Project.After,
-                    Reviewed = [ selected.Fingerprint, "obsolete identity" ]
-                };
-                var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
-                try
-                {
-                    await project.SaveAsync( path );
-                    var loaded = new EditingSession( await ReviewProject.LoadAsync( path ) );
-                    Check( loaded.Project.Reviewed.Count == 2, "Loading silently rewrote persisted review state" );
-                    var analysis = new ReviewAnalysis();
-                    await analysis.PrepareAsync( loaded.Project, loaded.ChangeVersion );
-                    Check( analysis.ReconcileReviewDecisions( loaded ) && loaded.Project.Reviewed.SetEquals( [ selected.Fingerprint ] ), "Current analysis did not retain the saved matching identity" );
-                    await loaded.Project.SaveAsync( path );
-                    Check( ( await ReviewProject.LoadAsync( path ) ).Reviewed.SetEquals( [ selected.Fingerprint ] ), "The reconciled decision did not survive another round trip" );
-                }
-                finally
-                {
-                    File.Delete( path );
-                }
             } );
     }
 }

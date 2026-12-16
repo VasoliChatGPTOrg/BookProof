@@ -39,8 +39,11 @@ public sealed partial class EditingSession
             .Where( group => group.Count() == 1 )
             .Select( group => group.Key ) );
 
-    internal bool RetainReviewed( Comparison comparison )
+    /// <summary>Keep only unambiguous decisions while the compared inputs still own this session.</summary>
+    public bool RetainReviewed( Comparison comparison, BookRevision original, BookRevision revision )
     {
+        if ( !original.MatchesCurrent( Project.Before ) || !revision.MatchesCurrent( Project.After ) )
+            return false;
         var retained = MatchReviewed( Project.Reviewed, comparison );
         if ( retained.SetEquals( Project.Reviewed ) )
             return false;

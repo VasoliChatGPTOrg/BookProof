@@ -77,17 +77,6 @@ internal sealed partial class CoreSuite
                 Check( Compare( a, b ).Changes.Count == 0 );
                 Check( ComparisonEngine.Compare( a, b, new CompareOptions( IgnoreSoftHyphens: false ) ).Changes.Count > 0 );
             } );
-        await Test( "Page marker inside a word neither inserts space nor loses identity",
-            async () =>
-            {
-                var a = await Html( "<p>filo<a id='page12' role='doc-pagebreak' aria-label='12'></a>zofija</p>" );
-                var b = await Html( "<p>filozofija</p>" );
-                var c = Compare( a, b );
-                Check( c.Changes.Count == 0 );
-                Check( c.Before.Pages.Count == 1 );
-                Check( c.Before.Pages[ 0 ].Label == "12" );
-                Check( Inspector.CompareSemantics( a, b ).Any( x => x is { Name: "Page marker removed", Severity: "Error" } ) );
-            } );
         await Test( "Moving footnote bodies leaves main and note text unchanged",
             async () =>
             {
@@ -254,24 +243,6 @@ internal sealed partial class CoreSuite
                 var a = await Html( "<p><a id='p5' role='doc-pagebreak' aria-label='5'></a>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup );
                 var p = TextProjection.Build( a, new CompareOptions( Scope: TextScope.Footnotes ) );
                 Check( p.PageAt( 1 )?.Label == "5" );
-            } );
-        // Introduced with the imported source in commit f19c93bd ("Import BookProof source from supplied archive"); no
-        // issue is recorded for it. It protects reporting a moved page marker when the surrounding text is identical.
-        await Test( "Moving a page marker is reported even with identical text",
-            async () =>
-            {
-                const string marker = "<a id='p1' role='doc-pagebreak' aria-label='1'></a>";
-                var a = await Html( "<p>one " + marker + "two three four five six seven eight nine ten eleven twelve</p>" );
-                var b = await Html( "<p>one two three four five six seven " + marker + "eight nine ten eleven twelve</p>" );
-                Check( Compare( a, b ).Changes.Count == 0 );
-                Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Page context changed" ) );
-            } );
-        await Test( "Changed note associations are audited outside lexical comparison",
-            async () =>
-            {
-                var a = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup );
-                var b = await Html( "<p>Text" + NoteReferenceMarkup + ".</p>" + FootnoteMarkup.Replace( "Tekst", "Drugi tekst" ) );
-                Check( Inspector.CompareSemantics( a, b ).Any( x => x.Name == "Footnote text changed" ) );
             } );
         await Test( "Declared legacy encodings are decoded without mojibake",
             async () =>

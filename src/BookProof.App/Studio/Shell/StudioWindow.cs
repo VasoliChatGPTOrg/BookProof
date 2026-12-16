@@ -6,6 +6,7 @@ using Avalonia.Layout;
 using Avalonia.Platform;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Review.Localization;
+using Vipl.BookProof.ReviewEngine;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;

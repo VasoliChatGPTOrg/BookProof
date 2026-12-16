@@ -2,9 +2,9 @@ using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using static Vipl.BookProof.Core.InspectionRow;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
-public static partial class Inspector
+public static partial class SemanticInspector
 {
     private static readonly InspectionMessage WholeBook = new( nameof( ErrorText.InspectionWholeBookLocation ) );
     private static readonly InspectionMessage PackageMetadata = new( nameof( ErrorText.InspectionPackageMetadataLocation ) );
@@ -83,11 +83,10 @@ public static partial class Inspector
             if ( beforeContext == afterContext )
                 return;
             var message = new InspectionMessage( nameof( ErrorText.InspectionPageContextHelp ), page.Label );
-            _rows.Add( ForRule( ChangeCategory, InspectionRule.PageContextChanged, message.Invariant(), page.Key,
+            _rows.Add( ForRule( ChangeCategory, InspectionRule.PageContextChanged, message, page.Key,
                 WarningSeverity, ContextText( beforeContext, afterContext ) ) with
             {
-                Source = _afterSource.Page( match ),
-                LocalizedValue = message.Localized()
+                Source = _afterSource.Page( match )
             } );
         }
 
@@ -158,13 +157,9 @@ public static partial class Inspector
                 var name = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedName ), key );
                 var value = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedValue ) );
                 var detail = ContextText( original, revised );
-                _rows.Add( new InspectionRow( ChangeCategory, name.Invariant(), value.Invariant(), PackageMetadata.Invariant(), WarningSeverity, detail.Invariant() )
+                _rows.Add( ForChange( name, value, PackageMetadata, detail ) with
                 {
-                    LocalizedLocation = PackageMetadata.Localized(),
-                    Source = after.PackagePath is { } package ? _afterSource.Resource( package ) : null,
-                    LocalizedName = name.Localized(),
-                    LocalizedValue = value.Localized(),
-                    LocalizedDetail = detail.Localized()
+                    Source = after.PackagePath is { } package ? _afterSource.Resource( package ) : null
                 } );
             }
         }
