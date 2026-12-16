@@ -53,7 +53,7 @@ internal sealed partial class GuiSuite
             SettlePrintComparison( studio );
             var before = preview.Before ?? throw new InvalidOperationException( "Nothing was compared: " + preview.BeforeNote + " " + preview.StatusText );
             Check( preview.Comparing && PrintCommandChecked( studio, "print-compare" ) && before.Basis == PrintComparisonBasis.Original && preview.Artifacts == print
-                && preview.Captions.SequenceEqual( [ UiText.PrintCompareBeforeOriginal, PrintSetupText.PrintCompareAfter ] ),
+                && preview.Captions.SequenceEqual( [ PrintSetupText.PrintCompareBeforeOriginal, PrintSetupText.PrintCompareAfter ] ),
                 "Before and after did not put the print of the Original before the unchanged print of the Revision" );
 
             // The before print is the engine's print of the Original with the same profile, byte for byte.
@@ -189,7 +189,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "workspace-print" );
             SettlePrintComparison( studio );
             var preview = studio.PrintPreview;
-            var needs = UiText.Format( UiText.PrintCompareNeedsBasis, PrintSetupText.PrintCommandCompare );
+            var needs = UiText.Format( PrintSetupText.PrintCompareNeedsBasis, PrintSetupText.PrintCommandCompare );
             Check( studio.CommandUnavailable( "print-compare" ) == needs && studio.Commands[ "print-compare" ].All( control => !control.IsEnabled && Equals( ToolTip.GetTip( control ), needs ) ),
                 "Before and after is offered with nothing to compare with, or does not say what it needs" );
             Execute( studio, "print-compare" );
@@ -206,7 +206,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "print-compare" );
             SettlePrintComparison( studio );
             var before = preview.Before ?? throw new InvalidOperationException( "Nothing was compared: " + preview.BeforeNote );
-            Check( before.Basis == PrintComparisonBasis.EarlierProfile && before.Profile == earlier && preview.Captions[ 0 ] == UiText.Format( UiText.PrintCompareBeforeProfile, "test" )
+            Check( before.Basis == PrintComparisonBasis.EarlierProfile && before.Profile == earlier && preview.Captions[ 0 ] == UiText.Format( PrintSetupText.PrintCompareBeforeProfile, "test" )
                 && !before.Pages.Same && before.Artifacts.PageCount < preview.Artifacts!.PageCount && preview.ShownBeforeUnits.Single().Image is not null,
                 $"The print was not compared with the profile before the change: {before.Basis}, {before.Artifacts.PageCount} pages" );
 

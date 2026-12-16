@@ -126,7 +126,7 @@ public sealed partial class StudioWindow
         var profile = PrintSettings.Profile;
         var binding = command.Binding;
         if ( binding.Preview is { } preview )
-            return PrintPreviewCommandState( preview );
+            return Printing.PrintPreviewCommandState( preview );
         return binding.Action == PrintRibbonAction.Toggle ? PrintProfiles.Value( profile, binding.Key! ).Flag : PrintProfiles.Value( profile, binding.Key! ).Text == binding.Choice;
     }
 
@@ -194,7 +194,7 @@ public sealed partial class StudioWindow
             return false;
         if ( ReferenceEquals( profile, PrintSettings.Profile ) )
             return true;
-        GlobalStatus.Text = UiText.PrintOutputSourceChanged;
+        GlobalStatus.Text = PrintSetupText.PrintOutputSourceChanged;
         return false;
     }
 
@@ -277,8 +277,8 @@ public sealed partial class StudioWindow
     }
 
     private void RegisterPrintPreviewCommand( string id, PrintPreviewCommand preview ) =>
-        _commandRouter.Register( id, () => RunPrintPreviewCommand( preview ), preview == PrintPreviewCommand.Compare ? PrintCompareUnavailable : PrintPreviewUnavailable );
+        _commandRouter.Register( id, () => Printing.RunPrintPreviewCommand( preview ), preview == PrintPreviewCommand.Compare ? Printing.PrintCompareUnavailable : Printing.PrintPreviewUnavailable );
 
     private void RegisterPrintOutputCommand( string id, PrintOutputCommand output ) =>
-        _commandRouter.Register( id, () => RunPrintOutputCommandAsync( output ), PrintPreviewUnavailable );
+        _commandRouter.Register( id, () => Printing.RunPrintOutputCommandAsync( output ), Printing.PrintPreviewUnavailable );
 }

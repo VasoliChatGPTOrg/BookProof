@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
                 $"Export PDF did not write the shown pages: asked {asked}, {new FileInfo( pdf ).Length} bytes" );
         }
 
-        Check( studio.GlobalStatus.Text!.Contains( UiText.Format( UiText.PrintPdfExportedPages, print.PageCount, "print-output.pdf" ), StringComparison.Ordinal ), "The status does not name the written PDF: " + studio.GlobalStatus.Text );
+        Check( studio.GlobalStatus.Text!.Contains( UiText.Format( PrintSetupText.PrintPdfExportedPages, print.PageCount, "print-output.pdf" ), StringComparison.Ordinal ), "The status does not name the written PDF: " + studio.GlobalStatus.Text );
 
         // A draft is part of the print: the export waits for the print of the draft and writes that one; the draft stays a draft.
         var buffer = ReviseDraft( studio, "First 1:", "Drafted 1:" );
@@ -103,7 +103,7 @@ internal sealed partial class GuiSuite
         var pages = PrintPreflightReport.Create( unfolded, studio.PrintSettings.Profile, PrintPreviewSurface.Pages );
         Check( pages.CanWrite && pages.Items.All( item => item.Severity != PrintPreflightSeverity.Blocking ) && pages.Items.Any( item => item.Severity == PrintPreflightSeverity.Note )
             && text == pages.ToText() && text.Contains( pages.Summary, StringComparison.Ordinal ) && pages.Lines.All( line => text.Contains( line, StringComparison.Ordinal ) )
-            && studio.GlobalStatus.Text == UiText.Format( UiText.PrintReportExported, "print-report.txt" ),
+            && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintReportExported, "print-report.txt" ),
             "The report is not the preflight of the pages as text: " + text );
 
         // The native dialog lists the same lines and can ask for the report.
@@ -152,7 +152,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult( new PrintPreflightChoice( PrintPreflightAction.SaveReport ) );
             };
             Execute( studio, "print-preflight" );
-            Check( studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, "Preflight accepted a report after its dialog became stale" );
+            Check( studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged, "Preflight accepted a report after its dialog became stale" );
 
             var diagnostics = Path.Combine( TempDirectory, "print-stale-diagnostics.zip" );
             File.WriteAllText( diagnostics, previous );
@@ -163,7 +163,7 @@ internal sealed partial class GuiSuite
                 return Task.FromResult<string?>( diagnostics );
             };
             Execute( studio, "print-preflight" );
-            Check( File.ReadAllText( diagnostics ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged && Preserved( book, bytes ),
+            Check( File.ReadAllText( diagnostics ) == previous && studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged && Preserved( book, bytes ),
                 "Preflight replaced diagnostics after the profile changed while choosing the destination, or changed the book" );
 
             // Issue #470: the direct report and PDF commands also keep their original inputs through the destination picker.
@@ -182,7 +182,7 @@ internal sealed partial class GuiSuite
                 Check( !pending.IsCompleted, "The report did not wait for background layout" );
                 change();
                 Pump( pending );
-                Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, failure );
+                Check( File.ReadAllText( report ) == previous && studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged, failure );
             }
 
             void RefusesPickerChange( string command, string destination, Action change )
@@ -194,7 +194,7 @@ internal sealed partial class GuiSuite
                     return Task.FromResult<string?>( destination );
                 };
                 Execute( studio, command );
-                Check( File.ReadAllText( destination ) == previous && studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged,
+                Check( File.ReadAllText( destination ) == previous && studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged,
                     $"{command} replaced its destination after the print changed during the picker" );
             }
 
@@ -239,7 +239,7 @@ internal sealed partial class GuiSuite
                && shown.Checks.Any( check => check.Message.StartsWith( PrintModelText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
                && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Note
                                            && item.Message == ErrorText.Format( ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
-               && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
+               && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
             "The diagnostics were not saved without the book's text from the preflight of the tagged print: " + studio.GlobalStatus.Text );
 
         includesBookText = true;
@@ -249,7 +249,7 @@ internal sealed partial class GuiSuite
         var foreign = Path.Combine( TempDirectory, "print-diagnostics.txt" );
         File.Delete( foreign );
         Pump( studio.ExportPrintDiagnosticsToAsync( foreign, false ) );
-        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( UiText.PrintDiagnosticsNotExported, PrintModelText.ChoosePrintDiagnosticsDestination ),
+        Check( !File.Exists( foreign ) && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintDiagnosticsNotExported, PrintModelText.ChoosePrintDiagnosticsDestination ),
             "Diagnostics were written under a foreign extension or not explained: " + studio.GlobalStatus.Text );
 
         // The native dialog leaves the book's text out until the user ticks it, and closes with that choice.

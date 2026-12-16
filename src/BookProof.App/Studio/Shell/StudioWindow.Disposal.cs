@@ -16,9 +16,7 @@ public sealed partial class StudioWindow : IDisposable
         StopObservingFileSession();
         _changeTypesWork.Dispose();
         _changeWork.Dispose();
-        _printPreviewRefresh.Dispose();
-        _printOutput.Dispose();
-        _printPreview?.Dispose();
+        _printing?.Dispose();
         _inputReplacement.Dispose();
         _liveProofing.Dispose();
         _pdfDisplayOperation.Dispose();

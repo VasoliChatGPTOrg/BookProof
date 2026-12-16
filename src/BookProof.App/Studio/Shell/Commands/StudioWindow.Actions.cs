@@ -251,8 +251,7 @@ public sealed partial class StudioWindow
             DisposeSynchronization();
             CleanupLiveViews();
             DisposeLivePdf();
-            _printPreviewRefresh.Cancel();
-            _printOutput.Cancel();
+            _printing?.Cancel();
             // A successor window shows the same comparison; it clears it when it closes.
             if ( !_handedOver )
             {

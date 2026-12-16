@@ -1,4 +1,5 @@
 using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.PrintSetup.Localization;
 
 namespace Vipl.BookProof.App.Print;
 
@@ -11,5 +12,5 @@ internal static class PrintEngine
     internal static PrintFontCatalog InstalledFonts => PrintFontCatalog.Empty;
 
     internal static Task<PrintArtifacts> RenderAsync( BookSnapshot book, PrintProfile profile, CancellationToken cancellationToken ) =>
-        throw new PlatformNotSupportedException( UiText.PrintPreviewNeedsDesktop );
+        throw new PlatformNotSupportedException( PrintSetupText.PrintPreviewNeedsDesktop );
 }

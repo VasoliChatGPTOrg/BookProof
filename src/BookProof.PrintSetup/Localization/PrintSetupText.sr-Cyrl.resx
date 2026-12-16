@@ -1651,4 +1651,52 @@
   <data name="PrintSettingsUseProfile" xml:space="preserve">
     <value>Употреба профила „{0}”</value>
   </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Пре: оригинал</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Пре: профил пре измене „{0}“</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>Штампа за поређење није могла да се направи: {0}</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>„{0}“ тражи оригинал или измењено подешавање штампе у овом пројекту, са којим би се штампа упоредила.</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>Нема са чим да се штампа упореди: пројекат нема оригинал ни ранији профил.</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Дијагностика штампе сачувана је у {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>Дијагностика штампе није сачувана: {0}</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Штампа се прелама…</value>
+  </data>
+  <data name="PrintOutputSourceChanged" xml:space="preserve">
+    <value>Књига, нацрти, профил или приказ штампе су промењени. Покушајте поново.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Провера пред штампу наводи {0} упозорења.</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>PDF са {0} страна извезен је у {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>PDF са {0} страна табака извезен је у {1}.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>Преглед штампе није могао да се направи: {0}</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>За штампу је потребна апликација за рачунар; ово издање нема механизам штампе.</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Извештај о штампи сачуван је у {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>Извештај о штампи није сачуван: {0}</value>
+  </data>
 </root>

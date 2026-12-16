@@ -1650,4 +1650,52 @@
   <data name="PrintSettingsUseProfile" xml:space="preserve">
     <value>Use profile “{0}”</value>
   </data>
+  <data name="PrintCompareBeforeOriginal" xml:space="preserve">
+    <value>Before: Original</value>
+  </data>
+  <data name="PrintCompareBeforeProfile" xml:space="preserve">
+    <value>Before: profile before “{0}”</value>
+  </data>
+  <data name="PrintCompareFailed" xml:space="preserve">
+    <value>The print to compare with could not be made: {0}</value>
+  </data>
+  <data name="PrintCompareNeedsBasis" xml:space="preserve">
+    <value>{0} needs the Original, or a print setting changed in this project, to compare the print with.</value>
+  </data>
+  <data name="PrintCompareNoBasis" xml:space="preserve">
+    <value>There is nothing to compare the print with: the project has no Original and no earlier profile.</value>
+  </data>
+  <data name="PrintDiagnosticsExported" xml:space="preserve">
+    <value>Saved the print diagnostics to {0}.</value>
+  </data>
+  <data name="PrintDiagnosticsNotExported" xml:space="preserve">
+    <value>The print diagnostics were not saved: {0}</value>
+  </data>
+  <data name="PrintOutputPreparing" xml:space="preserve">
+    <value>Laying out the print…</value>
+  </data>
+  <data name="PrintOutputSourceChanged" xml:space="preserve">
+    <value>The book, drafts, print profile or print view changed. Try again.</value>
+  </data>
+  <data name="PrintOutputWarnings" xml:space="preserve">
+    <value>Preflight lists {0} warnings.</value>
+  </data>
+  <data name="PrintPdfExportedPages" xml:space="preserve">
+    <value>Exported the PDF of {0} pages to {1}.</value>
+  </data>
+  <data name="PrintPdfExportedSheets" xml:space="preserve">
+    <value>Exported the PDF of {0} sheet sides to {1}.</value>
+  </data>
+  <data name="PrintPreviewFailed" xml:space="preserve">
+    <value>The print preview could not be made: {0}</value>
+  </data>
+  <data name="PrintPreviewNeedsDesktop" xml:space="preserve">
+    <value>Printing needs the desktop application; this build has no print engine.</value>
+  </data>
+  <data name="PrintReportExported" xml:space="preserve">
+    <value>Saved the print report to {0}.</value>
+  </data>
+  <data name="PrintReportNotExported" xml:space="preserve">
+    <value>The print report was not saved: {0}</value>
+  </data>
 </root>

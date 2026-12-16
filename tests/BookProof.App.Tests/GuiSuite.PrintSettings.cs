@@ -146,7 +146,7 @@ internal sealed partial class GuiSuite
         Pump( importing );
         studio.Files.ReadResource = null;
         Check( panel.Profile == editedProfile && PrintProfileFile.Restore( studio.State.PrintProfile ) == editedProfile &&
-               studio.GlobalStatus.Text == UiText.PrintOutputSourceChanged, "A delayed import replaced a newer edit or hid why it was refused" );
+               studio.GlobalStatus.Text == PrintSetupText.PrintOutputSourceChanged, "A delayed import replaced a newer edit or hid why it was refused" );
 
         Execute( studio, "workspace-edit" );
         Check( !PrintTab().IsVisible && !PrintTab().IsSelected, "Leaving the Print workspace kept its inspector tab" );

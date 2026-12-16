@@ -1,9 +1,11 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Catalog.TestFixtures;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
 using Vipl.BookProof.PrintSetup.Localization;
@@ -100,6 +102,21 @@ Check( "The inspector receives the last typed gutter", second.StatusOf( "gutter"
 
 Check( "One undo reverts both edits", second.UndoChange() && second.Profile == original && !second.UndoChange() );
 
+// #700 and #446. A platform without a print engine may edit a profile, but must never pick a destination or render.
+PreviewHost unsupported = new( second );
+
+using var workspace = new PrintWorkspace( unsupported );
+
+workspace.QueuePrintPreview();
+
+Check( "Preview explains a missing print engine", workspace.PrintPreview.Message == PrintSetupText.PrintPreviewNeedsDesktop );
+
+await workspace.RunPrintOutputCommandAsync( PrintOutputCommand.ExportPdf );
+
+Check( "Export refuses a missing print engine before asking for a path", unsupported.Status == PrintSetupText.PrintPreviewNeedsDesktop );
+
+workspace.Cancel();
+
 // #461 and #596 (99ffc418): a missing PDF blocks output and diagnostic export includes book text only on request.
 // Exercise the shared view directly, without a native window, a printer or a PDF renderer.
 var sheets = PrintImpositionPlan.Create( 0, 0, 0, new( PrintImpositionKind.Sequential, 0, PrintSheetDuplex.Off, 0, 0, 0, 0, 0, false ) );
@@ -158,4 +175,33 @@ internal sealed class Favorites : IPaperFavorites
             _formats.Remove( id );
         }
     }
+}
+
+internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspaceHost
+{
+    public EditingSession Session { get; } = new();
+    public PrintSettingsPanel Settings => settings;
+    public PrintPreviewOptions Options { get; } = new();
+    public bool PreviewOffered => true;
+    public bool IsSupported => false;
+    public bool Closed => false;
+    public string? Status { get; private set; }
+
+    public string? RevisionUnavailable() => null;
+
+    public void ViewChanged() { }
+
+    public void Report( string message ) => Status = message;
+
+    public Task<PrintArtifacts> RenderAsync( BookSnapshot snapshot, PrintProfile profile, CancellationToken cancellationToken ) => throw new NotSupportedException();
+
+    public Task<PrintPreflightChoice> ReviewAsync( PrintPreflightReport report ) => throw new NotSupportedException();
+
+    public Task<string?> SavePathAsync( PrintDestination destination ) => throw new NotSupportedException();
+
+    public Task WritePdfAsync( ImmutableArray<byte> pdf, string path ) => throw new NotSupportedException();
+
+    public Task WriteReportAsync( string report, string path ) => throw new NotSupportedException();
+
+    public Task WriteDiagnosticsAsync( byte[] diagnostics, string path ) => throw new NotSupportedException();
 }
