@@ -21,7 +21,9 @@ public interface IDesignRangeHost
 
     Task ExecuteAsync( string command );
 
-    Task EditAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform );
+    Task InsertBreakAsync( bool soft );
+
+    Task ReplaceAsync( string value );
 }
 
 /// <summary>Owns cross-paragraph selection for a set of document panes. Resolve the session at input time so reopening a book does not retain an old draft.</summary>
@@ -158,8 +160,7 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
         {
             case { Key: Key.Enter, KeyModifiers: KeyModifiers.None or KeyModifiers.Shift }:
                 args.Handled = true;
-                var soft = args.KeyModifiers == KeyModifiers.Shift;
-                await host.EditAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+                await host.InsertBreakAsync( args.KeyModifiers == KeyModifiers.Shift );
                 break;
             case { KeyModifiers: KeyModifiers.None, Key: Key.Back or Key.Delete }:
                 args.Handled = true;
@@ -352,6 +353,5 @@ public sealed class DesignRangeController( IDesignRangeHost host, DocumentViews 
         return backward ? boundaries.LastOrDefault( item => item < offset ) : boundaries.FirstOrDefault( item => item > offset, text.Length );
     }
 
-    public Task ReplaceAsync( string value ) =>
-        host.EditAsync( ( source, start, end, token ) => SourceParagraphKeys.ReplaceAcrossBlocks( source, start, end, value, token ) );
+    public Task ReplaceAsync( string value ) => host.ReplaceAsync( value );
 }

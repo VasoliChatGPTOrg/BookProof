@@ -17,7 +17,11 @@ public sealed partial class StudioWindow
 
         public Task ExecuteAsync( string command ) => window.ExecuteAsync( command );
 
-        public Task EditAsync( Func<string, int, int, CancellationToken, SourceStructureResult> transform ) => window.EditDesignRangeAsync( transform );
+        public Task InsertBreakAsync( bool soft ) =>
+            window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.Break( source, start, end, soft, token ) );
+
+        public Task ReplaceAsync( string value ) =>
+            window.EditDesignRangeAsync( ( source, start, end, token ) => SourceParagraphKeys.ReplaceAcrossBlocks( source, start, end, value, token ) );
     }
 
     private void ShowDesignRange( SourceBuffer buffer, DocumentSelection range, bool focus )

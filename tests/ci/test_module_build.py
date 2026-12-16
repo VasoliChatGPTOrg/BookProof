@@ -465,12 +465,18 @@ class ModuleBuildTests(unittest.TestCase):
         modules = {m['id']: m for m in plan(registry, files)['modules']}
         for name, source, dependents in [
             # #654 and #678: paste and table import now share the headless clipboard sanitizer.
-            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'Reading', 'RichContent', 'SourceEditing'}),
+            # #671: the reader displays a selection without bringing in any block-edit implementation.
+            # #679 and #659: preparation, notes and citations share the structural XHTML operations.
+            ('BlockEditing', 'SourceLists', {'Automation', 'Formatting', 'Notes', 'Preparation', 'Print',
+                                             'References', 'RichContent', 'SourceEditing', 'Zotero'}),
             ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
         ]:
             with self.subTest(name=name):
                 owner = f'BookProof.Module.{name}'
-                self.assertEqual(['BookProof.Module.Core'], modules[owner]['dependencies'])
+                dependencies = ['BookProof.Module.Core']
+                if name == 'Notes':
+                    dependencies.append('BookProof.Module.BlockEditing')
+                self.assertEqual(dependencies, modules[owner]['dependencies'])
                 self.assertEqual([f'tests/BookProof.{name}.Tests/BookProof.{name}.Tests.csproj'],
                                  [test['project'] for test in modules[owner]['tests']])
                 path = f'src/BookProof.{name}/{source}.cs'
@@ -507,7 +513,7 @@ class ModuleBuildTests(unittest.TestCase):
         # generator and the shared UI package as well.
         # #655. Formatting and Reading both consume presentation types owned by the surface.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.BlockEditing'), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
+                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
 
     def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
         # #683, #600 and #667. The dashboard and the workspace layout change independently.
