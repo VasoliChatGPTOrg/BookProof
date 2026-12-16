@@ -4,6 +4,7 @@ using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
@@ -18,6 +19,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
     {
         // #671 and #672: use the generated static composition, including its real scoped registrations.
         await Test( "The Reading edition opens a book, finds rendered text and bookmarks it without an editor", ReadAsync );
+        // #660 and #684. Note navigation is available even when the note and block editors are omitted.
+        await Test( "Reading follows an endnote in another chapter without an editing package", FollowNoteAsync );
         // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
         await Test( "The reader output omits authoring, review, print and PDF implementations", CheckOutput );
         return Complete();
@@ -93,10 +96,36 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( !buffer.Modified && session.Project.After == book );
     }
 
+    private static async Task FollowNoteAsync()
+    {
+        const string chapter = "chapter.xhtml";
+        const string notes = "notes.xhtml";
+        var book = await ChapterBook(
+            ( chapter, "<p>Chapter<a id='ref' role='doc-noteref' href='notes.xhtml#note'>1</a></p>" ),
+            ( notes, "<aside id='note' role='doc-endnote'><p>Endnote text</p></aside>" ) );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Original, book );
+        var note = BookNotes.Read( book ).Single();
+        Check( note is { ReferencePath: chapter, ReferenceId: "ref", NotePath: notes, NoteId: "note", Kind: NoteKind.Endnote, Problem: NoteProblem.None } );
+        var buffer = session.Open( BookSide.Original, note.NotePath! );
+        Check( buffer is { ReadOnly: true, Modified: false } && buffer.Draft.Contains( note.Text, StringComparison.Ordinal ) );
+        Check( !session.HasDrafts && !session.CanUndo );
+    }
+
     private static Task CheckOutput()
     {
         var files = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
             .Select( Path.GetFileName ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        // #660 and #671. Include transitive implementation assemblies, even if the code never loads them.
+        var expected = ReadingStudioModules.Manifest.Packages.Select( package => package.Id == "BookProof.Module.Composition"
+            ? "BookProof.Modules.dll" : package.Id.Replace( "BookProof.Module.", "BookProof.", StringComparison.Ordinal ) + ".dll" )
+            .ToHashSet( StringComparer.OrdinalIgnoreCase );
+        expected.Add( "BookProof.Reading.Contracts.dll" );
+        expected.Add( "BookProof.TestFixtures.dll" );
+        var delivered = files.OfType<string>().Where( file => file.StartsWith( "BookProof.", StringComparison.OrdinalIgnoreCase ) &&
+            file.EndsWith( ".dll", StringComparison.OrdinalIgnoreCase ) && !file.EndsWith( ".resources.dll", StringComparison.OrdinalIgnoreCase ) ).ToArray();
+        Check( expected.SetEquals( delivered ), string.Join( ", ", delivered ) );
+        Check( !files.Contains( "BookProof.dll" ) );
         Check( files.Contains( "BookProof.Reading.dll" ) && files.Contains( "BookProof.Workspaces.Reading.dll" ) );
         foreach ( var excluded in new[]
             {
