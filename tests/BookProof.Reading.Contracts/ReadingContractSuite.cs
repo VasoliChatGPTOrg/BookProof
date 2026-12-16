@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.Core;
@@ -24,6 +25,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
     {
         // #671 and #672: use the generated static composition, including its real scoped registrations.
         await Test( "The Reading edition opens a book, finds rendered text and bookmarks it without an editor", ReadAsync );
+        // #650 and #671. Run the archive compatibility check inside the reduced and trimmed product as well.
+        await Test( "Adding a bookmark in Reading preserves an absent workspace and newer project attachments", RoundTripAsync );
         // #660 and #684. Note navigation is available even when the note and block editors are omitted.
         await Test( "Reading follows an endnote in another chapter without an editing package", FollowNoteAsync );
         // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
@@ -33,15 +36,18 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         return Complete();
     }
 
-    private static async Task ReadAsync()
+    private static ServiceProvider OpenReader( EditionText text )
     {
-        var manifest = ReadingStudioModules.Manifest;
         var registrations = new ServiceCollection();
-        manifest.RegisterPreferences( registrations, "profiles" );
-        var text = new EditionText( () => ReadingStudioModules.Modules );
+        ReadingStudioModules.Manifest.RegisterPreferences( registrations, "profiles" );
         registrations.AddSingleton( new RibbonCatalog( text.Lookup, () => new HashSet<string> { "document-view-preferences" },
             tab => tab.ToString(), id => id, id => id ) );
-        await using var services = ModuleComposition.Build( registrations, ReadingStudioModules.Modules );
+        return ModuleComposition.Build( registrations, ReadingStudioModules.Modules );
+    }
+
+    private static WorkspaceDescriptor CheckComposition( IServiceProvider services, EditionText text )
+    {
+        var manifest = ReadingStudioModules.Manifest;
         // #651 and #671. Resolving the real Shell preferences must never point Reading at the full edition's profile.
         Check( services.GetRequiredService<StudioAppearance>().SettingsPath == manifest.SettingsPath( "profiles" ) );
         Check( services.GetRequiredService<InterfaceLanguageSetting>().SettingsPath == Path.Combine( "profiles", "BookProof.Reading", "interface-language.json" ) );
@@ -84,7 +90,14 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( saved.Workspace == WorkspaceKind.Print );
         Check( layout.Kind == WorkspaceKind.Reading && layout.First == StudioRibbonTab.Reading );
         Check( layout.Arrangement == EditingArrangement.Reading && layout.Offers( StudioRibbonTab.Annotations ) );
+        return layout;
+    }
 
+    private static async Task ReadAsync()
+    {
+        var text = new EditionText( () => ReadingStudioModules.Modules );
+        await using var services = OpenReader( text );
+        var layout = CheckComposition( services, text );
         const string chapter = "chapter.xhtml";
         const BookSide side = BookSide.Revision;
         var book = await ChapterBook( ( chapter, "<p>One <em>passage</em> to mark.</p>" ) );
@@ -121,6 +134,57 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var mark = bookmarks.Add( buffer, buffer.Draft, match.Offset, match.Offset + match.Length );
         Check( mark is not null && session.Workspace.Bookmarks.Single() == mark );
         Check( !buffer.Modified && session.Project.After == book );
+    }
+
+    private static async Task RoundTripAsync()
+    {
+        const string chapter = "desk.xhtml";
+        const string module = "optional";
+        const string attachment = "sample.bin";
+        const string passage = "Marked passage";
+        ImmutableArray<byte> bytes = [ 4, 0, 255 ];
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var archive = Path.Combine( folder.FullName, "desk.bookproof" );
+            var book = await ChapterBook( ( chapter, $"<p>{passage}</p>" ) );
+            var full = new ReviewProject { After = book };
+            full.Workspace.Mode = WorkMode.Edit;
+            full.Workspace.Workspace = WorkspaceKind.Print;
+            full.Workspace.Surfaces[ WorkspaceKind.Print ] = new()
+            {
+                Layout = WorkspaceLayoutKind.Edit,
+                Preset = new() { NavigatorPinned = true }
+            };
+            var data = JsonElement.Parse( """{"label":"Штампа","pages":[1,2]}""" );
+            var attachments = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( attachment, bytes );
+            Check( full.TryWriteModule( module, 0, new( 2, data ), attachments ) );
+            await full.SaveAsync( archive );
+
+            await using var reader = OpenReader( new( () => ReadingStudioModules.Modules ) );
+            var registry = new WorkspaceRegistry( reader.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), ReadingStudioModules.Manifest.StartWorkspace );
+            var project = await ReviewProject.LoadAsync( archive );
+            Check( registry.Current( project.Workspace ).Kind == WorkspaceKind.Reading && !registry.Contains( WorkspaceKind.Print ) );
+            Check( !project.TryReadModule( module, 1, out _ ) && !project.TryWriteModule( module, 2, new( 1, data ) ) );
+            EditingSession session = new( project );
+            using var scope = new SessionScope<EditingSession>( reader.GetRequiredService<IServiceScopeFactory>(), session );
+            var source = session.Open( BookSide.Revision, chapter );
+            var start = OffsetOf( source.Draft, passage );
+            var mark = scope.Find<BookmarkSession>()!.Add( source, source.Draft, start, start + passage.Length );
+            Check( mark is not null && !session.HasDrafts );
+            await project.SaveAsync( archive );
+
+            var reopened = await ReviewProject.LoadAsync( archive );
+            Check( reopened.Workspace.Bookmarks.Single().Id == mark!.Id );
+            Check( reopened.Workspace.Workspace == WorkspaceKind.Print );
+            Check( reopened.Workspace.Surfaces[ WorkspaceKind.Print ].Preset is { NavigatorPinned: true } );
+            Check( reopened.TryReadModule( module, 2, out var restored ) && restored is { Version: 2 } && JsonElement.DeepEquals( data, restored.Data ) );
+            Check( reopened.ReadModuleAttachment( module, attachment ).SequenceEqual( bytes ) );
+        }
+        finally
+        {
+            folder.Delete( true );
+        }
     }
 
     // #646, #649 and #671. The standalone reader must resolve both captions and end-of-book messages without App.
