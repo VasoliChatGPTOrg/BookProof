@@ -535,6 +535,7 @@ internal sealed partial class GuiSuite
         }
     } );
 
+    // #381 and #677. The font step controls retain separate glyphs and the localized command title in their tips.
     private void RibbonIconsAndTips() => Test( "Icon-only ribbon commands of one group have distinct glyphs, and command tips carry the shortcut and the state",
         () =>
     {
@@ -556,7 +557,7 @@ internal sealed partial class GuiSuite
         Check( AutomationProperties.GetName( bold ) == FormattingText.Bold && ToolTip.GetTip( bold ) as string == UiText.Format( UiText.CommandTipWithShortcut, FormattingText.Bold, shortcut ),
             "Bold does not name its shortcut in its tip: " + ToolTip.GetTip( bold ) );
         var grow = studio.Commands[ "font-size-increase" ].OfType<Button>().First();
-        Check( ToolTip.GetTip( grow ) as string == UiText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
+        Check( ToolTip.GetTip( grow ) as string == FormattingText.RibbonIncreaseFontSize, "A command without a shortcut does not show its plain name" );
 
         SelectRibbonPage( studio, StudioRibbonTab.View );
         var blocks = studio.Commands[ "show-blocks" ].OfType<ToggleButton>().First();

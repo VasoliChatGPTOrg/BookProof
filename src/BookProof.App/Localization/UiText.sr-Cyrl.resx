@@ -1966,15 +1966,6 @@
   <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
     <value>Прекини везу са Zotero веб API-јем</value>
   </data>
-  <data name="RibbonIncreaseFontSize" xml:space="preserve">
-    <value>Повећај величину фонта</value>
-  </data>
-  <data name="RibbonDecreaseFontSize" xml:space="preserve">
-    <value>Смањи величину фонта</value>
-  </data>
-  <data name="RibbonSmallCaps" xml:space="preserve">
-    <value>Мала верзална слова</value>
-  </data>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Радње над стилом</value>
   </data>

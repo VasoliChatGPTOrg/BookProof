@@ -1310,4 +1310,13 @@ ID: {1}
   <data name="RibbonApplyBookColors" xml:space="preserve">
     <value>Примени боје књиге</value>
   </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Смањи величину фонта</value>
+  </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Повећај величину фонта</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Мала верзална слова</value>
+  </data>
 </root>

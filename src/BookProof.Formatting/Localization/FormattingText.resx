@@ -1309,4 +1309,13 @@ A named style keeps your book consistent.</value>
   <data name="RibbonApplyBookColors" xml:space="preserve">
     <value>Apply book colors</value>
   </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Decrease font size</value>
+  </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Increase font size</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Small caps</value>
+  </data>
 </root>

@@ -68,6 +68,32 @@ internal sealed partial class FormattingSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #646 and #677. Use the latest selection and CSS values, even if the picker opened before a selection change.
+        await Test( "Font actions share availability and preserve the selected value and command",
+            async () =>
+        {
+            var blocked = true;
+            var smallCaps = false;
+            var inspected = 0;
+            List<( string Id, string Property, string Value )> changes = [];
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            FontCommands commands = new( up => up ? "18px" : "14px", () => smallCaps,
+                ( id, property, value ) =>
+            {
+                changes.Add( ( id, property, value ) );
+                return Task.CompletedTask;
+            }, () => inspected ++ );
+            commands.Register( router, () => blocked ? "selection" : null );
+            Check( await router.ExecuteAsync( "font-size-increase" ) == "selection" && inspected == 0 );
+            blocked = false;
+            Check( await router.ExecuteAsync( "font-family:Example Book" ) is null );
+            Check( changes.Single() == ( "font-family:Example Book", "font-family", "\"Example Book\"" ) );
+            Check( await router.ExecuteAsync( "font-size-decrease" ) is null && changes.Last().Value == "14px" );
+            Check( await router.ExecuteAsync( "small-caps" ) is null && changes.Last().Value == "small-caps" );
+            smallCaps = true;
+            Check( await router.ExecuteAsync( "small-caps" ) is null && changes.Last().Value == "normal" && inspected == 3 );
+        } );
+
         // #649, #521 and #677. Formatting owns its interface text: both Serbian scripts translate every entry with
         // the same placeholders, and the two languages a test switches between really differ.
         await Test( "Formatting translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( FormattingText.Resources ) );

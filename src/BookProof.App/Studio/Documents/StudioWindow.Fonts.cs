@@ -8,26 +8,8 @@ public sealed partial class StudioWindow
 
     private void RegisterFontCommands()
     {
-        _commandRouter.RegisterPrefix( CharacterChoices.FontFamilyCommandPrefix,
-            command => ApplyCharacterStyleAsync( command, CssProperties.FontFamily, CharacterStyles.FamilyValue( command[ CharacterChoices.FontFamilyCommandPrefix.Length .. ] ) ),
-            InlineFormattingUnavailable );
-        _commandRouter.RegisterPrefix( CharacterChoices.FontSizeCommandPrefix,
-            command => ApplyCharacterStyleAsync( command, CssProperties.FontSize, command[ CharacterChoices.FontSizeCommandPrefix.Length .. ] ),
-            InlineFormattingUnavailable );
-        _commandRouter.Register( [ "font-size-increase", "font-size-decrease" ],
-            async command =>
-        {
-            await ApplyCharacterStyleAsync( command, CssProperties.FontSize, FontControls.StepSize( command == "font-size-increase" ) );
-            UpdateStyleInspector();
-        },
-            _ => InlineFormattingUnavailable() );
-        _commandRouter.Register( "small-caps",
-            async () =>
-        {
-            await ApplyCharacterStyleAsync( "small-caps", CssProperties.FontVariantCaps, FontControls.SmallCapsShown ? "normal" : CharacterChoices.SmallCapsValue );
-            UpdateStyleInspector();
-        },
-            InlineFormattingUnavailable );
+        FontCommands commands = new( FontControls.StepSize, () => FontControls.SmallCapsShown, ApplyCharacterStyleAsync, UpdateStyleInspector );
+        commands.Register( _commandRouter, InlineFormattingUnavailable );
     }
 
     /// <summary>Applies a picked family or size; a refused or failed pick shows the selection's actual values again.</summary>

@@ -1965,15 +1965,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonDisconnectZoteroWeb" xml:space="preserve">
     <value>Disconnect Zotero web API</value>
   </data>
-  <data name="RibbonIncreaseFontSize" xml:space="preserve">
-    <value>Increase font size</value>
-  </data>
-  <data name="RibbonDecreaseFontSize" xml:space="preserve">
-    <value>Decrease font size</value>
-  </data>
-  <data name="RibbonSmallCaps" xml:space="preserve">
-    <value>Small caps</value>
-  </data>
   <data name="RibbonStyleActions" xml:space="preserve">
     <value>Style actions</value>
   </data>

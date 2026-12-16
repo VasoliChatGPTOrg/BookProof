@@ -1309,4 +1309,13 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonApplyBookColors" xml:space="preserve">
     <value>Primeni boje knjige</value>
   </data>
+  <data name="RibbonDecreaseFontSize" xml:space="preserve">
+    <value>Smanji veličinu fonta</value>
+  </data>
+  <data name="RibbonIncreaseFontSize" xml:space="preserve">
+    <value>Povećaj veličinu fonta</value>
+  </data>
+  <data name="RibbonSmallCaps" xml:space="preserve">
+    <value>Mala verzalna slova</value>
+  </data>
 </root>

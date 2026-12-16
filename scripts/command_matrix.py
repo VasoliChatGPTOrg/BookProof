@@ -157,6 +157,8 @@ ZOTERO_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.ZoteroCon
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
+FONT_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('FontCommands.cs')
+FONT_PANEL = TAB_PANEL.with_name('StudioWindow.Fonts.cs')
 SOURCE_FORMATTING_MENU = TYPOGRAPHY_COMMANDS.with_name('SourceFormattingMenu.cs')
 INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
 STYLE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('StyleCommands.cs')
@@ -773,6 +775,7 @@ def feature_entries():
                                             (STYLE_COMMANDS, 'Editing', 'Styles', False),
                                             (STYLE_COMMANDS, 'Library', 'Styles', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
+                                            (FONT_COMMANDS, 'Definitions', 'Font', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
                                             (TYPOGRAPHY_COMMANDS, 'Corrections', 'Edit', False),
@@ -1068,6 +1071,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_style_commands(sources):
         registrations.setdefault(STYLE_COMMANDS, set()).update(commands)
+    if editing_adapter(sources, FONT_COMMANDS, FONT_PANEL):
+        registrations.setdefault(FONT_COMMANDS, set()).update(exact_module_bindings(FONT_COMMANDS, sources))
     if commands := bound_inline_formatting(sources):
         registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
     if commands := bound_typography_commands(sources):
