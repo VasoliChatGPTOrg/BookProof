@@ -169,7 +169,7 @@ public static class SourceNavigation
         }
 
         var start = matches[ 0 ];
-        return new( start, SourceFormatting.TagEnd( source, start ) - start );
+        return new( start, SourceXml.TagEnd( source, start ) - start );
     }
 
     /// <summary>A raw attribute in tag source; <see cref="HasValue"/> is false for a name without an assignment.</summary>
@@ -203,7 +203,7 @@ public static class SourceNavigation
     {
         if ( element.SourceReference?.Position.Index is not { } opening || opening < 0 || opening >= source.Length || source[ opening ] != '<' )
             return null;
-        var end = SourceFormatting.TagEnd( source, opening );
+        var end = SourceXml.TagEnd( source, opening );
         if ( caret < opening || caret > end )
             return null;
         var names = new HashSet<string>( StringComparer.OrdinalIgnoreCase );

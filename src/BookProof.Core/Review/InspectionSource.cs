@@ -73,7 +73,7 @@ public sealed class InspectionSourceIndex( Book book, BookSide side, Cancellatio
             locations[ original[ i ] ] = resource with
             {
                 Offset = offset,
-                Length = SourceFormatting.TagEnd( source, offset ) - offset,
+                Length = SourceXml.TagEnd( source, offset ) - offset,
                 Line = position.Line,
                 Column = position.Column
             };

@@ -24,7 +24,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await CitationChecks();
         await ReferenceCoordinateChecks();
         await CitationLinkChecks();
-        await SourceLintChecks();
         await ReadingAnnotationChecks();
         await ReadingInkChecks();
         await CitationEqualityChecks();

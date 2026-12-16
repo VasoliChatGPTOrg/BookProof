@@ -2,6 +2,11 @@ using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
+public enum SourceDiagnosticSeverity
+{
+    Error, Warning
+}
+
 /// <summary>A UTF-16 source range reported against one exact draft, with one-based editor coordinates.</summary>
 public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Column, string Rule, string Message )
 {
@@ -18,11 +23,11 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
         var diagnostic = At( source, info.LineNumber, Math.Max( 1, info.LinePosition - 1 ), ErrorText.XhtmlRootRule, message );
         return diagnostic with
         {
-            Length = SourceFormatting.TagEnd( source, diagnostic.Offset ) - diagnostic.Offset
+            Length = SourceXml.TagEnd( source, diagnostic.Offset ) - diagnostic.Offset
         };
     }
 
-    internal static SourceDiagnostic At( string source, int line, int column, string rule, string message )
+    public static SourceDiagnostic At( string source, int line, int column, string rule, string message )
     {
         var starts = SourceText.LineStarts( source );
         var index = Math.Clamp( line - 1, 0, starts.Length - 1 );

@@ -131,7 +131,7 @@ internal sealed class HeuristicTextBlock
             if ( closing || !document.TryElementAt( offset, out var element ) )
             {
                 HasOpaqueMarkup |= !closing;
-                offset = SourceFormatting.TagEnd( source, offset );
+                offset = SourceXml.TagEnd( source, offset );
                 continue;
             }
 

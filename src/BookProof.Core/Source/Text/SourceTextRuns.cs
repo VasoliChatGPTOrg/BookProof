@@ -39,7 +39,7 @@ public static class SourceTextRuns
                 offset = next;
                 continue;
             }
-            var finish = SourceFormatting.TagEnd( source, offset );
+            var finish = SourceXml.TagEnd( source, offset );
             if ( selection is not null && ( selection.Offset > offset && selection.Offset < finish ||
                 selection.Offset + selection.Length > offset && selection.Offset + selection.Length < finish ||
                 source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < selection.Offset + selection.Length && finish > selection.Offset ) )

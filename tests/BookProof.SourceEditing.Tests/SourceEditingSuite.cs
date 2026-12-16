@@ -9,6 +9,9 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await SourceLintChecks();
+        await SourceFormattingChecks();
+
         await PasteEditing();
         await SourceSelectionChecks();
         await LanguageEditing();

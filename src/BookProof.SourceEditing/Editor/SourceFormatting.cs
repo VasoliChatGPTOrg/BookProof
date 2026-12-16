@@ -1,7 +1,7 @@
 using System.Text;
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.SourceEditing;
 
 public sealed record SourceFormatToken( int Before, int After, int Length );
 
@@ -89,53 +89,6 @@ public static partial class SourceFormatting
     }
 
     /// <summary>Returns the offset after the closing marker, or the closing length minus one when it is missing.</summary>
-    private static int MarkerEnd( string source, int start, string opening, string closing ) => source.IndexOf( closing, start + opening.Length, StringComparison.Ordinal ) + closing.Length;
-
-    public static int TagEnd( string source, int start )
-    {
-        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CommentStart ) )
-            return MarkerEnd( source, start, XmlSyntax.CommentStart, XmlSyntax.CommentEnd );
-        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CDataStart ) )
-            return MarkerEnd( source, start, XmlSyntax.CDataStart, XmlSyntax.CDataEnd );
-        if ( source.AsSpan( start ).StartsWith( XmlSyntax.ProcessingInstructionStart ) )
-            return MarkerEnd( source, start, XmlSyntax.ProcessingInstructionStart, XmlSyntax.ProcessingInstructionEnd );
-        var quote = '\0';
-        var brackets = 0;
-        for ( var i = start + 1; i < source.Length; i ++ )
-        {
-            var c = source[ i ];
-            if ( quote != '\0' )
-            {
-                if ( c == quote )
-                {
-                    quote = '\0';
-                }
-
-                continue;
-            }
-            if ( source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
-            {
-                i = MarkerEnd( source, i, XmlSyntax.CommentStart, XmlSyntax.CommentEnd ) - 1;
-                continue;
-            }
-            switch ( c )
-            {
-                case '\'' or '"':
-                    quote = c;
-                    continue;
-                case '[':
-                    brackets ++;
-                    break;
-                case ']':
-                    brackets --;
-                    break;
-                case '>' when brackets == 0:
-                    return i + 1;
-            }
-        }
-        throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
-    }
-
     private static bool Equivalent( string before, string after, bool collapsedWhitespace = false )
     {
         using var left = SourceText.ReadXml( before );

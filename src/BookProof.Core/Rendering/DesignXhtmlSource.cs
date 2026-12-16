@@ -76,7 +76,7 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
         {
             if ( source[ offset ] == '<' )
             {
-                offset = SourceFormatting.TagEnd( source, offset );
+                offset = SourceXml.TagEnd( source, offset );
                 continue;
             }
 

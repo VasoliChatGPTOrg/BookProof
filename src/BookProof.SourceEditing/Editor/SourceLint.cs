@@ -3,12 +3,7 @@ using AngleSharp.Css.Dom;
 using AngleSharp.Css.Dom.Events;
 using AngleSharp.Css.Parser;
 
-namespace Vipl.BookProof.Core;
-
-public enum SourceDiagnosticSeverity
-{
-    Error, Warning
-}
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>One exact draft to analyze, captured with the buffer's authoritative syntax diagnostic.</summary>
 public sealed class SourceLintRequest

@@ -46,7 +46,7 @@ internal static class HeuristicMarkup
 
             if ( source.AsSpan( offset ).StartsWith( "</" ) )
             {
-                var tagEnd = SourceFormatting.TagEnd( source, offset );
+                var tagEnd = SourceXml.TagEnd( source, offset );
                 kept.Append( source, offset, tagEnd - offset );
                 offset = tagEnd;
                 continue;
@@ -147,7 +147,7 @@ internal static class HeuristicMarkup
         {
             if ( source[ offset ] == '<' )
             {
-                offset = SourceFormatting.TagEnd( source, offset ) - 1;
+                offset = SourceXml.TagEnd( source, offset ) - 1;
             }
             else if ( !HeuristicDocumentModel.IsXmlSpace( source[ offset ] ) )
             {

@@ -21,9 +21,9 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
 
     public bool Modified => !ReadOnly && Draft != Baseline;
 
-    internal ResourceSyntax? ResourceSyntax { get; private set; }
+    public ResourceSyntax? ResourceSyntax { get; private set; }
 
-    internal bool RequiresXhtml { get; private set; } = true;
+    public bool RequiresXhtml { get; private set; } = true;
 
     public event EventHandler? Changed;
 

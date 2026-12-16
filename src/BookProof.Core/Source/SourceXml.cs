@@ -49,6 +49,53 @@ public sealed record SourceElement( int Start,
 
 public static class SourceXml
 {
+    private static int MarkerEnd( string source, int start, string opening, string closing ) => source.IndexOf( closing, start + opening.Length, StringComparison.Ordinal ) + closing.Length;
+
+    public static int TagEnd( string source, int start )
+    {
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CommentStart ) )
+            return MarkerEnd( source, start, XmlSyntax.CommentStart, XmlSyntax.CommentEnd );
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.CDataStart ) )
+            return MarkerEnd( source, start, XmlSyntax.CDataStart, XmlSyntax.CDataEnd );
+        if ( source.AsSpan( start ).StartsWith( XmlSyntax.ProcessingInstructionStart ) )
+            return MarkerEnd( source, start, XmlSyntax.ProcessingInstructionStart, XmlSyntax.ProcessingInstructionEnd );
+        var quote = '\0';
+        var brackets = 0;
+        for ( var i = start + 1; i < source.Length; i ++ )
+        {
+            var c = source[ i ];
+            if ( quote != '\0' )
+            {
+                if ( c == quote )
+                {
+                    quote = '\0';
+                }
+
+                continue;
+            }
+            if ( source.AsSpan( i ).StartsWith( XmlSyntax.CommentStart ) )
+            {
+                i = MarkerEnd( source, i, XmlSyntax.CommentStart, XmlSyntax.CommentEnd ) - 1;
+                continue;
+            }
+            switch ( c )
+            {
+                case '\'' or '"':
+                    quote = c;
+                    continue;
+                case '[':
+                    brackets ++;
+                    break;
+                case ']':
+                    brackets --;
+                    break;
+                case '>' when brackets == 0:
+                    return i + 1;
+            }
+        }
+        throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
+    }
+
     public static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )
     {
         var start = Math.Min( anchor, active );
@@ -85,7 +132,7 @@ public static class SourceXml
             yield return stack.Pop() with
             {
                 CloseStart = start,
-                End = SourceFormatting.TagEnd( source, start )
+                End = TagEnd( source, start )
             };
         }
     }
@@ -93,7 +140,7 @@ public static class SourceXml
     private static SourceElement ReadOpeningElement( string source, XmlReader reader, int[] lines, SourceElement? parent )
     {
         var start = Offset( reader, lines ) - 1;
-        var end = SourceFormatting.TagEnd( source, start );
+        var end = TagEnd( source, start );
         var info = ( IXmlLineInfo ) reader;
         var line = info.LineNumber;
         var column = info.LinePosition - 1;
