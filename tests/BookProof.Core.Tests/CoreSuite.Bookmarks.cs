@@ -57,8 +57,8 @@ internal sealed partial class CoreSuite
             } );
 
         // Issue #437: bookmarks name moved, ambiguous or missing text without rewriting the bookmark and show reading
-        // progress; this protects those states, relabelling in place and progress that follows the documents.
-        await Test( "A bookmark names whether its text is in place, moved, ambiguous or gone, is relabelled without moving and reading progress follows the documents",
+        // progress; this protects those states, relabelling in place and the original location. ReadingSuite checks progress.
+        await Test( "A bookmark names whether its text is in place, moved, ambiguous or gone, is relabelled without moving",
             () =>
             {
                 var start = BookmarkSource.IndexOf( "Second", StringComparison.Ordinal );
@@ -83,12 +83,6 @@ internal sealed partial class CoreSuite
                 Check( BookBookmarks.Relabel( bookmarks, bookmark.Id, " " ) && bookmarks[ 0 ].Label == "Second", "An empty name did not return to the bookmarked text" );
                 Check( BookBookmarks.Matches( bookmark, null ) && BookBookmarks.Matches( bookmark, " SECOND " ) && BookBookmarks.Matches( bookmark, "a.xhtml" ) && !BookBookmarks.Matches( bookmark, "third" ),
                     "The filter does not match name, resource and text without case" );
-
-                ( string Path, int Length )[] spine = [ ( "a.xhtml", 100 ), ( "b.xhtml", 300 ) ];
-                Check( ReadingProgress.Fraction( spine, "a.xhtml", 0 ) == 0 && ReadingProgress.Fraction( spine, "b.xhtml", 100 ) == .5 && ReadingProgress.Fraction( spine, "b.xhtml", 900 ) == 1
-                       && ReadingProgress.Fraction( spine, "style.css", 0 ) is null && ReadingProgress.Fraction( [], "a.xhtml", 0 ) is null,
-                    "Progress is not measured in the documents of the reading order" );
-                Check( ReadingProgress.Percent( .999 ) == 99 && ReadingProgress.Percent( 1 ) == 100 && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
                 return Task.CompletedTask;
             } );
     }

@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Reading;
 
 /// <summary>
 /// How far a place is through a book, measured in the book's own documents: the source length of the documents before
@@ -12,17 +12,15 @@ public static class ReadingProgress
     /// </summary>
     public static double? Fraction( IReadOnlyList<( string Path, int Length )> spine, string path, int offset )
     {
-        long before = 0;
         long total = 0;
         long? place = null;
         foreach ( var ( document, length ) in spine )
         {
             if ( place is null && document == path )
             {
-                place = before + Math.Clamp( offset, 0, length );
+                place = total + Math.Clamp( offset, 0, length );
             }
 
-            before += length;
             total += length;
         }
 

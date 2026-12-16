@@ -36,6 +36,20 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
         await ReadingToolsWithoutEditor( factory );
         await ReadingSettings();
 
+        // #437 and #655. Preserve CoreSuite.Bookmarks coverage of document offsets and the final percentage.
+        await Test( "Reading progress follows the spine and reaches 100 percent only at the end",
+            () =>
+            {
+                ( string Path, int Length )[] spine = [ ( "a.xhtml", 100 ), ( "b.xhtml", 300 ) ];
+                Check( ReadingProgress.Fraction( spine, "a.xhtml", 0 ) == 0 && ReadingProgress.Fraction( spine, "b.xhtml", 100 ) == .5 && ReadingProgress.Fraction( spine, "b.xhtml", 900 ) == 1
+                       && ReadingProgress.Fraction( spine, "style.css", 0 ) is null && ReadingProgress.Fraction( [], "a.xhtml", 0 ) is null,
+                    "Progress is not measured in the documents of the reading order" );
+                Check( ReadingProgress.Percent( .999 ) == 99 && ReadingProgress.Percent( 1 ) == 100 && ReadingProgress.Percent( 0 ) == 0, "Only the end of the book may read as one hundred percent" );
+                Check( ReadingProgress.Fraction( spine, "b.xhtml", -1 ) == .25 );
+                Check( ReadingProgress.Fraction( [ ( Start, 0 ) ], Start, 0 ) is null );
+                return Task.CompletedTask;
+            } );
+
         // #655 and #671. The standalone reader accepts only book chapters and releases stale previews.
         await Test( "Reading a chapter preserves the draft and invalidates the view when its source changes", async () =>
         {
