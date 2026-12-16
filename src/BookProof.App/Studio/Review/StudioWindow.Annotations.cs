@@ -4,8 +4,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string AnnotationsPane = "annotations";
-
     private readonly ConditionalWeakTable<RenderedDesignDocument, AnnotationSpan[]> _annotationSpans = [];
 
     private void RegisterAnnotationCommands()

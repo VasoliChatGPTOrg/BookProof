@@ -5,8 +5,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string SourceToolPane = "source";
-
     private SourceBuffer? _sourcePanelBuffer;
     private readonly SuppressionScope _sourcePanelSyncing = new();
 

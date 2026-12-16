@@ -3,7 +3,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string PublicationPane = "publication";
     private PublicationPanel? _publicationPanel;
 
     internal PublicationTargets OutputTargets => field ??= new( HandlesCommand );
@@ -18,7 +17,7 @@ public sealed partial class StudioWindow
 
     private void ShowPublicationPanel()
     {
-        if ( _publicationPanel is not null && PanelVisible( PublicationPane ) )
+        if ( _publicationPanel is not null && PanelVisible( PanelToggles.PublicationPane ) )
         {
             _publicationPanel.Refresh();
         }

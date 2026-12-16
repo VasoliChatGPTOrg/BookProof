@@ -2,7 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string NotesPane = "notes";
     private const string ContentsBackCommand = "contents-back";
     private const string ContentsForwardCommand = "contents-forward";
 
@@ -64,7 +63,7 @@ public sealed partial class StudioWindow
     private void RegisterNotesPanel() => _commandRouter.Register( "show-notes",
         async () =>
     {
-        await FocusToolAsync( NotesPane );
+        await FocusToolAsync( PanelToggles.NotesPane );
         Notes.FocusSearch();
-    }, () => PanelUnavailable( NotesPane ) );
+    }, () => PanelUnavailable( PanelToggles.NotesPane ) );
 }

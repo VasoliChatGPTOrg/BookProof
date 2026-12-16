@@ -52,15 +52,15 @@ public sealed partial class StudioWindow
     {
         "styles" => [ StylesPanelList ],
         "issues" => ProofingPanelControls(),
-        SourceToolPane => [ SourcePanelEditor ],
+        PanelToggles.SourceToolPane => [ SourcePanelEditor ],
         "dictionaries" => [ ( _proofingDictionariesPanel = new( _names ) ).Content ],
         "bookmarks" => [ BookmarksPanelContent() ],
-        AnnotationsPane => [ AnnotationsPanelContent() ],
-        NotesPane => [ Notes.Build() ],
+        PanelToggles.AnnotationsPane => [ AnnotationsPanelContent() ],
+        PanelToggles.NotesPane => [ Notes.Build() ],
 #if BOOKPROOF_PUBLISHING
-        PublicationPane => [ PublicationPanelContent() ],
+        PanelToggles.PublicationPane => [ PublicationPanelContent() ],
 #endif
-        AutomationPane => [ PlanPanel.Build() ],
+        PanelToggles.AutomationPane => [ PlanPanel.Build() ],
         "history" => [ HistoryPanelContent() ],
         _ => []
     };

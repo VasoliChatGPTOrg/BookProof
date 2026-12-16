@@ -395,9 +395,11 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await Test( "Panel aliases, unavailable controls and direct toggles share one pane identity",
             async () =>
         {
-            var toggles = new PanelToggles( [ "history", "bookmarks", WorkspaceDockingState.AnnotationsPane ] );
+            var toggles = new PanelToggles( [ "history", "bookmarks", "annotations" ] );
             var aliases = toggles.Aliases( pane => pane, "View" ).Select( command => command.Id );
             Check( aliases.SequenceEqual( [ "panel-history", "panel-bookmarks", "panel-annotations" ] ) );
+            // #647, #662. Saved Full aliases stay unavailable in Reading, including the dashboard.
+            Check( toggles.Absent.IsSupersetOf( [ "panel-automation", "panel-publication", "panel-source", "show-notes" ] ) );
             Check( toggles.Absent.Contains( "panel-issues" ) && toggles.Absent.Contains( "layout-proofreading" ) );
             Check( toggles.Absent.Contains( "toggle-panel:issues" ) && !toggles.Absent.Contains( "toggle-panel:history" ) );
             CommandRouter router = new( () => null, () => [] );

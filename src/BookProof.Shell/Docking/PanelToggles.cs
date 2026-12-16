@@ -9,6 +9,12 @@ namespace Vipl.BookProof.Shell.Docking;
 /// <summary>Shares panel toggles, aliases and accessible state between the ribbon, menus and command search.</summary>
 public sealed class PanelToggles
 {
+    public const string SourceToolPane = "source";
+    public const string AnnotationsPane = "annotations";
+    public const string PublicationPane = "publication";
+    public const string AutomationPane = "automation";
+    public const string NotesPane = "notes";
+
     private const string TogglePanelPrefix = "toggle-panel:";
 
     /// <summary>The panels the View ribbon shows and hides, in ribbon order, with their icons.</summary>

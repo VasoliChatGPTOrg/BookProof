@@ -4,8 +4,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string AutomationPane = "automation";
-
     private AutomationPanel PlanPanel => field ??= new( new AutomationPanelHost( this ), _names, Events );
 
     private AutomationSession? Automation => _sessionScope?.Find<AutomationSession>();
@@ -53,7 +51,7 @@ public sealed partial class StudioWindow
 
     private void RefreshAutomation()
     {
-        if ( PanelVisible( AutomationPane ) )
+        if ( PanelVisible( PanelToggles.AutomationPane ) )
         {
             PlanPanel.Refresh();
         }
