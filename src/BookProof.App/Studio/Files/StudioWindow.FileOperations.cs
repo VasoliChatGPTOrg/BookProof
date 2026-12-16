@@ -254,7 +254,7 @@ public sealed partial class StudioWindow
             return window._inputGate.Lock( window.DocumentHost, window.LeftHost, window.InspectorHost );
         }
 
-        public void Resume( bool restoreFocus )
+        public void ResumeInput( bool restoreFocus )
         {
             if ( restoreFocus )
             {

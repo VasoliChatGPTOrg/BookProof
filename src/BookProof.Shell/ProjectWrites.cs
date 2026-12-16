@@ -31,7 +31,7 @@ public interface IProjectWriteHost
 
     IDisposable SuspendInput();
 
-    void Resume( bool restoreFocus );
+    void ResumeInput( bool restoreFocus );
 }
 
 /// <summary>Serializes saves and exports for one window. A completed snapshot can only mark its own version saved.</summary>
@@ -96,9 +96,11 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
                 throw new UnreachableException();
         }
 
+        var session = host.Session;
         session.Project.ValidateSaveDestination( path );
         host.CaptureReading();
-        var session = host.Session;
+        if ( !ReferenceEquals( host.Session, session ) )
+            return;
         await WriteFileAsync( FileWrite.Project,
             async () =>
             {
@@ -163,7 +165,7 @@ public sealed class ProjectWrites( IProjectWriteHost host, FileWriteState state,
                 state.End();
             }
 
-            host.Resume( inputs is not null );
+            host.ResumeInput( inputs is not null );
         }
     }
 }

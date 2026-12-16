@@ -24,6 +24,22 @@ internal sealed partial class ShellSuite
                 Check( !host.State.InProgress && host.InputChanges == 2 && host.Resumed );
             } );
 
+        // #651/#648. Reading capture can replace the project after the original destination was validated.
+        await Test( "Replacing the session during reading capture aborts the save before locking input",
+            async () =>
+            {
+                var host = new SaveHost
+                {
+                    ReplaceOnCapture = true
+                };
+                var original = host.Session;
+                original.SetBook( BookSide.Revision, await BookAsync() );
+                host.Finished.SetResult();
+                await host.Writes.SaveProjectToAsync( "retired.bookproof" );
+                Check( !ReferenceEquals( original, host.Session ) );
+                Check( host is { Saves: 0, InputChanges: 0, Remembered: false, Cleared: false, Reported: null } );
+            } );
+
         // #651: a late storage completion has no authority over the new workspace or its recovery file.
         await Test( "A previous project cannot publish a saved path or a success message in its replacement",
             async () =>
@@ -47,6 +63,7 @@ internal sealed partial class ShellSuite
 
         internal TaskCompletionSource Finished { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
         internal FileWriteState State { get; } = new();
+        internal bool ReplaceOnCapture { get; init; }
         internal int InputChanges { get; private set; }
         internal ProjectWrites Writes => new( this, State, new( Translate, ( template, _ ) => template ) );
         internal int Saves { get; private set; }
@@ -62,7 +79,10 @@ internal sealed partial class ShellSuite
 
         public void CaptureReading()
         {
-            // This fixture has no open document view.
+            if ( ReplaceOnCapture )
+            {
+                Session = new();
+            }
         }
 
         public Task RefreshAsync() => Task.CompletedTask;
@@ -89,6 +109,6 @@ internal sealed partial class ShellSuite
 
         public IDisposable SuspendInput() => _input.Lock();
 
-        public void Resume( bool restoreFocus ) => Resumed = restoreFocus && !_input.IsLocked;
+        public void ResumeInput( bool restoreFocus ) => Resumed = restoreFocus && !_input.IsLocked;
     }
 }
