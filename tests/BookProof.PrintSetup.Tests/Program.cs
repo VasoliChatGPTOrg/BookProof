@@ -8,10 +8,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
 using Vipl.BookProof.PrintSetup.Localization;
-using Vipl.BookProof.Preferences;
 using Vipl.BookProof.UI.Controls;
 
 // #700 and #521: both hosts can change language without the optional Print workspace or the desktop engine.
@@ -24,6 +24,7 @@ var failures = 0;
 
 // #658 and #700. The same portable profile and paper choices survive a new host without Studio or a desktop engine.
 var directory = Directory.CreateTempSubdirectory( "bookproof-print-settings" );
+
 try
 {
     var path = Path.Combine( directory.FullName, "appearance.json" );
@@ -71,7 +72,8 @@ foreach ( var language in new[] { "en", "sr-Latn", "sr-Cyrl" } )
 {
     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( language );
     // #700 and #521. An existing menu follows all three interface languages before the next opening.
-    Check( $"Print menu language in {language}", profileMenu.Choices().Select( choice => choice.Label )
+    Check( $"Print menu language in {language}",
+        profileMenu.Choices().Select( choice => choice.Label )
         .SequenceEqual( [ presets[ 0 ].Name, PrintSetupText.PrintProfileImport, PrintSetupText.PrintProfileEmbedCover ] ) );
     Check( $"Setting labels and help in {language}", PrintSettingRegistry.All.All( HasCaptions ) );
     Check( $"Category names in {language}", Enum.GetValues<PrintSettingCategory>().All( category => PrintSettingText.Category( category ).Length > 0 ) );
@@ -103,9 +105,15 @@ PrintPreviewOptions options = new();
 
 Check( "The default preview options are valid", options.IsValid );
 
-Check( "Zoom resolution cannot fall below preview resolution", !new PrintPreviewOptions { MaximumZoomDpi = options.PreviewDpi - 1 }.IsValid );
+Check( "Zoom resolution cannot fall below preview resolution", !new PrintPreviewOptions
+{
+    MaximumZoomDpi = options.PreviewDpi - 1
+}.IsValid );
 
-Check( "A preview must have space for at least one page", !new PrintPreviewOptions { CachedPages = 0 }.IsValid );
+Check( "A preview must have space for at least one page", !new PrintPreviewOptions
+{
+    CachedPages = 0
+}.IsValid );
 
 using var preview = new PrintPreviewPanel( options );
 
@@ -129,7 +137,13 @@ Check( "Undo restores the initial profile", panel.UndoChange() && panel.Profile 
 Check( "Redo restores the edited profile", panel.RedoChange() && panel.Profile == changed );
 
 // #700 and TD-78. Updating the print ribbon must not record a change. Typing twice in one field makes one undo step.
-PrintProfileEditor editor = new( second, _ => { }, () => { }, () => { } );
+PrintProfileEditor editor = new( second, _ =>
+{
+}, () =>
+{
+}, () =>
+{
+} );
 
 Dictionary<string, List<Control>> fields = new( StringComparer.Ordinal );
 
@@ -138,6 +152,7 @@ PrintRibbonFields ribbon = new( () => editor, ( id, control ) => fields.Add( id,
 var gutter = PrintRibbonCommands.Create().Single( command => command.Id == "print-gutter" );
 
 ribbon.Create( gutter );
+
 ribbon.Refresh( [ gutter ], fields );
 
 var number = ( NumericUpDown ) fields[ gutter.Id ].Single();
@@ -147,6 +162,7 @@ var original = second.Profile;
 Check( "Showing an inherited gutter leaves the inspector history empty", number.Value == second.StatusOf( "gutter" ).Effective.Value.Number && !second.UndoChange() );
 
 number.Value = 7;
+
 number.Value = 8;
 
 Check( "The inspector receives the last typed gutter", second.StatusOf( "gutter" ).Effective.Value.Number == 8 );
@@ -160,14 +176,26 @@ using var workspace = new PrintWorkspace( unsupported );
 
 // #442, #658 and #700. PrintSetup owns the bindings on both hosts. No inspector or native file picker is needed to query them.
 var bindings = PrintRibbonCommands.Create();
+
 var router = new CommandRegistry<PrintDeclaration>( () => null, () => [ .. bindings.Select( command => new PrintDeclaration( command.Id ) ) ] );
-workspace.RegisterCommands( router, bindings, () => throw new InvalidOperationException(), new PrintProfileStore( Path.Combine( directory.FullName, PrintProfileStore.SettingsFileName ) ),
-    ( _, _ ) => throw new InvalidOperationException(), () => throw new InvalidOperationException() );
+
+workspace.RegisterCommands( router,
+    bindings,
+    () => throw new InvalidOperationException(),
+    new PrintProfileStore( Path.Combine( directory.FullName, PrintProfileStore.SettingsFileName ) ),
+    ( _, _ ) => throw new InvalidOperationException(),
+    () => throw new InvalidOperationException() );
+
 string[] profileActions = [ "print-profile", "print-profile-save", "print-profile-new", "print-profile-duplicate", "print-profile-export" ];
+
 Check( "Every profile action is routed", profileActions.All( router.HasHandler ) );
+
 Check( "Unrelated settings stay available without the desktop engine", router.Unavailable( "print-gutter" ) is null );
-Check( "All output commands explain the missing engine", bindings.Where( command => command.Binding.Action == PrintRibbonAction.Output )
+
+Check( "All output commands explain the missing engine",
+    bindings.Where( command => command.Binding.Action == PrintRibbonAction.Output )
     .All( command => router.HasHandler( command.Id ) && router.Unavailable( command.Id ) == PrintSetupText.PrintPreviewNeedsDesktop ) );
+
 Check( "The separate preparation editors retain their commands", bindings.Where( command => command.Binding.Action is PrintRibbonAction.Rules or PrintRibbonAction.Review )
     .All( command => !router.HasHandler( command.Id ) ) );
 
@@ -259,16 +287,24 @@ internal sealed class Favorites : IPaperFavorites
 internal sealed class PreviewHost( PrintSettingsPanel settings ) : IPrintWorkspaceHost
 {
     public EditingSession Session { get; } = new();
+
     public PrintSettingsPanel Settings => settings;
+
     public PrintPreviewOptions Options { get; } = new();
+
     public bool PreviewOffered => true;
+
     public bool IsSupported => false;
+
     public bool Closed => false;
+
     public string? Status { get; private set; }
 
     public string? RevisionUnavailable() => null;
 
-    public void ViewChanged() { }
+    public void ViewChanged()
+    {
+    }
 
     public void Report( string message ) => Status = message;
 
