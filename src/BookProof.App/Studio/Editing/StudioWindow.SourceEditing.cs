@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     private readonly LatestOperation _sourceCompletion = new();
 
     private SourceCommandHost SourceHost => field ??= new( this );
-    private SourceDraftCommands DraftCommands => field ??= new( SourceHost );
+    private SourceDraftCommands SourceDraftActions => field ??= new( SourceHost );
     private SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion );
     private SourceLanguageEditor LanguageEditor => field ??= new( SourceHost );
 
@@ -22,8 +22,8 @@ public sealed partial class StudioWindow
     internal Task TypingCompletionTask => Completion.TypingCompletionTask;
     internal Task LanguageTask { get; private set; } = Task.CompletedTask;
 
-    private Task FormatSourceAsync() => DraftCommands.FormatSourceAsync();
-    private string? ProfileElementsUnavailable( string[] tags ) => DraftCommands.ProfileElementsUnavailable( tags );
+    private Task FormatSourceAsync() => SourceDraftActions.FormatSourceAsync();
+    private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
 
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
     {
@@ -88,8 +88,8 @@ public sealed partial class StudioWindow
         languages.Register( _commandRouter, OpenLanguageMenu, document => LanguageTask = EditLanguageAsync( document ), DetectLanguageAsync );
         SourceTransformCommands transforms = new( () => _sessionScope?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
-        transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, DraftCommands.CleanSourceAsync,
-            SelectSourceScopeAsync, SetSourceScope, DraftCommands.EditSourceStructureAsync ) );
+        transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, SourceDraftActions.CleanSourceAsync,
+            SelectSourceScopeAsync, SetSourceScope, SourceDraftActions.EditSourceStructureAsync ) );
         SourceCommands commands = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
         commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
         SourceCompletionCommands completion = new( () => _sessionScope?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
