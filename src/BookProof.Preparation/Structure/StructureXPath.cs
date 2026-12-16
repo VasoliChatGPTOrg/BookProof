@@ -93,7 +93,7 @@ public sealed class StructureXPath
     /// <exception cref="InvalidDataException">The expression selects text, an attribute or another node that is not an element.</exception>
     internal IEnumerable<XPathNavigator> SelectElements( XPathNavigator document )
     {
-        var selected = document.Select( Compiled( _all ).Clone() );
+        var selected = Nodes( document, _all );
         while ( selected.MoveNext() )
         {
             yield return Element( selected.Current! );
@@ -104,14 +104,23 @@ public sealed class StructureXPath
     /// <exception cref="InvalidDataException">The first node selected is not an element.</exception>
     internal XPathNavigator? SelectFirst( XPathNavigator document )
     {
-        var selected = document.Select( Compiled( _first ).Clone() );
+        var selected = Nodes( document, _first );
         return selected.MoveNext() ? Element( selected.Current! ).Clone() : null;
     }
 
     private XPathNavigator Element( XPathNavigator node ) => node.NodeType == XPathNodeType.Element ? node
         : throw new InvalidDataException( ErrorText.Format( PreparationText.XPathSelectsNonElements, Expression ) );
 
-    private static XPathExpression Compiled( XPathExpression? expression ) => expression ?? throw new InvalidOperationException( "A selector that is off selects nothing." );
+    // Parse has verified that these compiled expressions return node sets. Book text is only read as data.
+    private static XPathNodeIterator Nodes( XPathNavigator document, XPathExpression? selector )
+    {
+        if ( selector is null )
+        {
+            throw new InvalidOperationException( "A selector that is off selects nothing." );
+        }
+
+        return ( XPathNodeIterator ) document.Evaluate( selector.Clone() );
+    }
 
     private static XPathExpression Compile( string qualified, string expression, IXmlNamespaceResolver namespaces )
     {

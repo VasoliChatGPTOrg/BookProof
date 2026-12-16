@@ -90,6 +90,17 @@ internal sealed partial class PreparationSuite
                 return Task.CompletedTask;
             } );
 
+        // #682, build 1397. ID uniqueness reads the document, while excerpts stop at the selected element.
+        await Test( "A structure excerpt includes nested text and excludes markup and following siblings",
+            () =>
+            {
+                var source = StructureXhtml( "<h1 id='a'>One <em>two</em><!-- hidden --> <![CDATA[three]]></h1><p id='a'>Four</p>" );
+                var match = StructureDetection.Preview( [ new StructureSource( "chapter.xhtml", source ) ], "//h1" ).Matches.Single();
+                Check( match.Excerpt == "One two three" );
+                Check( match.Anchor.ElementId is null );
+                return Task.CompletedTask;
+            } );
+
         // Issue #453 (no external access): DTDs, entities and resolvers are never read, so a hostile content document cannot
         // pull a local file or a network resource into a preview or the output; the document is reported, not searched.
         await Test( "Structure detection never expands an external entity or loads a DTD, and reports the document it cannot read",

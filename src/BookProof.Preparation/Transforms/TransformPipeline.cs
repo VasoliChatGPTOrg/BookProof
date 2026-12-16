@@ -110,6 +110,8 @@ public static class TransformPipeline
         {
             if ( accept ? !accepted.Add( change ) : !accepted.Remove( change ) )
                 continue;
+            if ( accepted.Count == ( accept ? count : 0 ) )
+                break;
             foreach ( var next in linked( change ) )
             {
                 pending.Push( next );
