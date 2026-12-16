@@ -13,32 +13,8 @@ public sealed partial class StudioWindow
         "",
         "",
         State.Mode == WorkMode.Compare,
-        Row( Cmd( "restore", UiText.RestoreOriginal, "restore" ), Cmd( "apply-next", UiText.ApplyNext, "apply-next", true ),
-            Cmd( "reviewed", UiText.MarkReviewed, "reviewed" ) ) );
-
-    /// <summary>
-    /// States on every Accept, Restore and Apply control which way text moves: Accept keeps the revision and copies
-    /// nothing, Restore copies the Original into the revision, and Apply writes the correction into the revision. No
-    /// merge command ever writes to the Original.
-    /// </summary>
-    private void DescribeMergeDirections()
-    {
-        foreach ( var ( id, direction ) in new[]
-        {
-            ( "accept", UiText.AcceptKeepsTheRevision ),
-            ( "restore", UiText.RestoreCopiesTheOriginalIntoTheRevision ),
-            ( "apply-next", UiText.ApplyWritesTheCorrectionIntoTheRevision )
-        } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                var label = AutomationProperties.GetName( control );
-                AutomationProperties.SetName( control, UiText.Format( UiText.MergeCommandWithDirection, label, direction ) );
-                AutomationProperties.SetHelpText( control, direction );
-                ToolTip.SetTip( control, direction );
-            }
-        }
-    }
+        Row( Cmd( "restore", ReviewText.RestoreOriginal, "restore" ), Cmd( "apply-next", ReviewText.ApplyNext, "apply-next", true ),
+            Cmd( "reviewed", ReviewText.MarkReviewed, "reviewed" ) ) );
 
     private void SetWorkMode( WorkMode mode )
     {
@@ -101,36 +77,11 @@ public sealed partial class StudioWindow
     private void UpdateLiveCorrection()
     {
         UpdateSelectedChangeDetails();
-        _correction.Before.Text = _liveChange?.BeforeText ?? "";
-        _correction.After.Text = _liveChange?.AfterText ?? "";
-        _correction.Caption.Text = _liveChange is null ? UiText.NoSelectedChange2 : UiText.Format( UiText.ChangeOf,
-            _liveChange.Number,
-            LiveComparison?.Changes.Count ?? 0,
-            _liveChange.Category,
-            ReviewStateLabel( Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ),
-            ChangeTypeText.Scope( Session.Project.Options.Scope ) );
-        if ( _liveChange is not null )
-        {
-            Announcer.Announce( AnnouncementTopic.Selection, _correction.Caption.Text );
-        }
-        foreach ( var button in ( Commands.GetValueOrDefault( "reviewed" ) ?? [] ).OfType<Button>() )
-        {
-            var label = _liveChange is not null && Session.Project.Reviewed.Contains( _liveChange.Fingerprint ) ? UiText.MarkPending : UiText.MarkReviewed;
-            button.Content = Row( Glyph( "reviewed" ), Text( label ) );
-            Describe( button, label );
-        }
+        _correction.ShowChange( _liveChange, LiveComparison?.Changes.Count ?? 0, Session.Project, Commands,
+            text => Announcer.Announce( AnnouncementTopic.Selection, text ) );
         UpdateReviewCommandAvailability();
-
-        var list = _navigation.Changes.Results;
-        _changePosition.Text = UiText.Format( UiText.ChangeIndexTotal, list.SelectedIndex + 1, list.ItemCount );
-        foreach ( var id in new[] { "previous", "next" } )
-        {
-            foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
-            {
-                control.IsEnabled = list.ItemCount > 0;
-                ToolTip.SetTip( control, UiText.Format( id == "previous" ? UiText.PreviousVisibleChange : UiText.NextVisibleChange, StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Shortcut ) );
-            }
-        }
+        CorrectionPanel.ShowPosition( _navigation.Changes.Results, _changePosition, Commands,
+            id => StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Shortcut?.ToString() );
     }
 
     private void UpdateEditorContext()
@@ -301,7 +252,7 @@ public sealed partial class StudioWindow
         RegisterChangeNavigation();
         RegisterComparisonOptionCommands();
         RegisterComparisonTools();
-        DescribeMergeDirections();
+        CorrectionPanel.DescribeMergeDirections( Commands );
         RegisterDecisionCommands();
         _commandRouter.Register( "validation",
             async () =>
@@ -358,6 +309,4 @@ public sealed partial class StudioWindow
         Session.Project.After is null || Session.Project.Before is null ? UiText.OpenAnOriginalAndRevisionToCompareContent : null;
 
     private string? VisibleChangeUnavailable() => _liveChange is null ? UiText.SelectAVisibleChangeFirst : null;
-
-    private static string ReviewStateLabel( bool reviewed ) => reviewed ? UiText.Reviewed : UiText.Pending;
 }

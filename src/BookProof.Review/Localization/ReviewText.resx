@@ -503,4 +503,49 @@ Revision: {5}</value>
   <data name="CommittedChangeHeader" xml:space="preserve">
     <value>Change {0} · {1} · Committed</value>
   </data>
+  <data name="AcceptKeepsTheRevision" xml:space="preserve">
+    <value>Keeps the revision text and marks the change reviewed; nothing is copied in either direction.</value>
+  </data>
+  <data name="ApplyNext" xml:space="preserve">
+    <value>Apply &amp; next</value>
+  </data>
+  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
+    <value>Writes the corrected text into the revision and selects the next change (correction → Revision); the Original never changes.</value>
+  </data>
+  <data name="ChangeIndexTotal" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="ChangeOf" xml:space="preserve">
+    <value>Change {0} of {1} · {2} · {3} · {4}</value>
+  </data>
+  <data name="MarkPending" xml:space="preserve">
+    <value>Mark pending</value>
+  </data>
+  <data name="MarkReviewed" xml:space="preserve">
+    <value>Mark reviewed</value>
+  </data>
+  <data name="MergeCommandWithDirection" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="NextVisibleChange" xml:space="preserve">
+    <value>Next visible change ({0})</value>
+  </data>
+  <data name="NoSelectedChange2" xml:space="preserve">
+    <value>No selected change</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="PreviousVisibleChange" xml:space="preserve">
+    <value>Previous visible change ({0})</value>
+  </data>
+  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
+    <value>Copies the Original text into the revision (Original → Revision); the Original never changes.</value>
+  </data>
+  <data name="RestoreOriginal" xml:space="preserve">
+    <value>Restore original</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
 </root>

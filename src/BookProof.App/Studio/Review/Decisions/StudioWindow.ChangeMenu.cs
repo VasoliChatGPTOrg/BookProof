@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private static ( string Id, string Header )?[] ChangeMenuCommands() =>
     [
         ( "accept", UiText.RibbonConfirmChange ),
-        ( "restore", UiText.RestoreOriginal ),
+        ( "restore", ReviewText.RestoreOriginal ),
         ( "focus-correction", UiText.RibbonEditManually ),
         ( "skip-change", UiText.RibbonSkipChange ),
         ( "mark-unresolved", UiText.RibbonMarkUnresolved ),

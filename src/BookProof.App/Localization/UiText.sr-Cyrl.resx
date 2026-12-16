@@ -43,9 +43,6 @@
   <data name="ApplyDrafts" xml:space="preserve">
     <value>Примени нацрте</value>
   </data>
-  <data name="ApplyNext" xml:space="preserve">
-    <value>Примени и следеће</value>
-  </data>
   <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
     <value>Примените или одбаците нацрте ревизије пре бележења PDF провере.</value>
   </data>
@@ -114,9 +111,6 @@
   </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Кретање кроз измене није успело: {0}</value>
-  </data>
-  <data name="ChangeOf" xml:space="preserve">
-    <value>Измена {0} од {1} · {2} · {3} · {4}</value>
   </data>
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} измена · локална обрада</value>
@@ -673,12 +667,6 @@
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Ручна синхронизација: задржи независне позиције</value>
   </data>
-  <data name="MarkPending" xml:space="preserve">
-    <value>Означи као непрегледано</value>
-  </data>
-  <data name="MarkReviewed" xml:space="preserve">
-    <value>Означи као прегледано</value>
-  </data>
   <data name="MatchingCommands" xml:space="preserve">
     <value>Одговарајуће команде</value>
   </data>
@@ -733,9 +721,6 @@
   <data name="NextPDFPage" xml:space="preserve">
     <value>Следећа PDF страна</value>
   </data>
-  <data name="NextVisibleChange" xml:space="preserve">
-    <value>Следећа видљива измена ({0})</value>
-  </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>Нема активне измене нацрта за понављање; примените или одбаците нацрте пре понављања потврђене трансакције.</value>
   </data>
@@ -789,9 +774,6 @@
   </data>
   <data name="NoPdfRegionHelp" xml:space="preserve">
     <value>Нема референтне области засноване на координатама.</value>
-  </data>
-  <data name="NoSelectedChange2" xml:space="preserve">
-    <value>Није изабрана ниједна измена</value>
   </data>
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>У активном документу нема семантичке локације. Изаберите текст или померите приказ до пасуса.</value>
@@ -1064,9 +1046,6 @@
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF тросмерно</value>
   </data>
-  <data name="Pending" xml:space="preserve">
-    <value>На чекању</value>
-  </data>
   <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
     <value>Физичка PDF страна за калибрацију</value>
   </data>
@@ -1108,9 +1087,6 @@
   </data>
   <data name="PreviousPDFPage" xml:space="preserve">
     <value>Претходна PDF страна</value>
-  </data>
-  <data name="PreviousVisibleChange" xml:space="preserve">
-    <value>Претходна видљива измена ({0})</value>
   </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>непознато</value>
@@ -1286,9 +1262,6 @@
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · ресурс је отворен; тачан опсег није пријављен</value>
   </data>
-  <data name="RestoreOriginal" xml:space="preserve">
-    <value>Врати оригинал</value>
-  </data>
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Врати оригинални текст за изабрану измену</value>
   </data>
@@ -1306,9 +1279,6 @@
   </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
-  </data>
-  <data name="Reviewed" xml:space="preserve">
-    <value>Прегледано</value>
   </data>
   <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
     <value>Прегледани EPUB је извезен · чување пројекта је засебно</value>
@@ -2276,18 +2246,6 @@
   <data name="SourceFilesDiffer" xml:space="preserve">
     <value>Разликује се изворних датотека: {0}.</value>
   </data>
-  <data name="AcceptKeepsTheRevision" xml:space="preserve">
-    <value>Задржава текст ревизије и означава измену као прегледану; ништа се не копира ни у једном смеру.</value>
-  </data>
-  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
-    <value>Копира текст оригинала у ревизију (оригинал → ревизија); оригинал се никада не мења.</value>
-  </data>
-  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
-    <value>Уписује исправљени текст у ревизију и бира следећу измену (исправка → ревизија); оригинал се никада не мења.</value>
-  </data>
-  <data name="MergeCommandWithDirection" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -3118,9 +3076,6 @@
   </data>
   <data name="Ribbon" xml:space="preserve">
     <value>Трака</value>
-  </data>
-  <data name="ChangeIndexTotal" xml:space="preserve">
-    <value>{0} од {1}</value>
   </data>
   <data name="NoSelectedText" xml:space="preserve">
     <value>Нема изабраног текста</value>

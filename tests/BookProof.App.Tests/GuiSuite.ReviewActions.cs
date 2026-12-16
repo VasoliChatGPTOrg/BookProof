@@ -5,6 +5,7 @@ namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
+    // #656. Verify the labels provided by the Review module on the registered Studio controls.
     private ( Book Original, Book Revision ) ReviewBooks( string first = "OCR mistake", string second = "Paragraph twenty:" )
     {
         var original = NavigationBook();
@@ -37,7 +38,7 @@ internal sealed partial class GuiSuite
             var labels = studio.Commands[ "accept" ].OfType<Button>().Select( button => button.Content ).OfType<Panel>()
                 .SelectMany( panel => panel.Children.OfType<TextBlock>() );
             Check( labels.Any( label => label.Text == UiText.RibbonConfirmChange ), "The visible review action did not identify confirmation" );
-            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => AutomationProperties.GetHelpText( button ) == UiText.AcceptKeepsTheRevision ) );
+            Check( studio.Commands[ "accept" ].OfType<Button>().Any( button => AutomationProperties.GetHelpText( button ) == ReviewText.AcceptKeepsTheRevision ) );
         } );
 
         Test( "Apply plus Next commits a correction before advancing even when that hunk still differs from Original",

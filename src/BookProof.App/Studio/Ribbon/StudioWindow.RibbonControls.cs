@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
         button.Classes.Add( StudioClasses.RibbonLarge );
         if ( id == "accept" )
         {
-            Explain( button, UiText.AcceptKeepsTheRevision );
+            Explain( button, ReviewText.AcceptKeepsTheRevision );
         }
         return button;
     }

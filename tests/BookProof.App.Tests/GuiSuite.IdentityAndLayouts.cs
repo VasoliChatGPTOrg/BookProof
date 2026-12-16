@@ -381,9 +381,9 @@ internal sealed partial class GuiSuite
             Check( nodes.Any( header => header.StartsWith( NavigationText.PackageAndNavigation + " (", StringComparison.Ordinal ) ) && nodes.Any( header => header.StartsWith( NavigationText.TextResources + " (", StringComparison.Ordinal ) ) );
 
             var reviewed = studio.Commands[ "reviewed" ].OfType<Button>().First();
-            Check( AutomationProperties.GetName( reviewed ) == UiText.MarkReviewed );
+            Check( AutomationProperties.GetName( reviewed ) == ReviewText.MarkReviewed );
             Execute( studio, "reviewed" );
-            Check( AutomationProperties.GetName( reviewed ) == UiText.MarkPending, "Review toggle did not offer the pending state" );
+            Check( AutomationProperties.GetName( reviewed ) == ReviewText.MarkPending, "Review toggle did not offer the pending state" );
 
             string[] tones = [ "studio-accent-command", "studio-success-command", "studio-danger-command" ];
             Check( Toned( "reviewed", tones[ 0 ] ) && Toned( "accept", tones[ 1 ] ) && Toned( "open-pdf", tones[ 2 ] ) && Toned( "export" ),

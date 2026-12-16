@@ -42,9 +42,6 @@
   <data name="ApplyDrafts" xml:space="preserve">
     <value>Apply drafts</value>
   </data>
-  <data name="ApplyNext" xml:space="preserve">
-    <value>Apply &amp; next</value>
-  </data>
   <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
     <value>Apply or discard revision drafts before recording PDF verification.</value>
   </data>
@@ -113,9 +110,6 @@
   </data>
   <data name="ChangeNavigationFailedMessage" xml:space="preserve">
     <value>Change navigation failed: {0}</value>
-  </data>
-  <data name="ChangeOf" xml:space="preserve">
-    <value>Change {0} of {1} · {2} · {3} · {4}</value>
   </data>
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} changes · local processing</value>
@@ -672,12 +666,6 @@
   <data name="ManualSynchronizationKeepIndependentPositions" xml:space="preserve">
     <value>Manual synchronization: keep independent positions</value>
   </data>
-  <data name="MarkPending" xml:space="preserve">
-    <value>Mark pending</value>
-  </data>
-  <data name="MarkReviewed" xml:space="preserve">
-    <value>Mark reviewed</value>
-  </data>
   <data name="MatchingCommands" xml:space="preserve">
     <value>Matching commands</value>
   </data>
@@ -732,9 +720,6 @@
   <data name="NextPDFPage" xml:space="preserve">
     <value>Next PDF page</value>
   </data>
-  <data name="NextVisibleChange" xml:space="preserve">
-    <value>Next visible change ({0})</value>
-  </data>
   <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
     <value>No active draft edit to redo; apply/discard drafts before redoing a committed transaction.</value>
   </data>
@@ -788,9 +773,6 @@
   </data>
   <data name="NoPdfRegionHelp" xml:space="preserve">
     <value>No coordinate-backed reference region.</value>
-  </data>
-  <data name="NoSelectedChange2" xml:space="preserve">
-    <value>No selected change</value>
   </data>
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>No semantic location in the active document. Select text or scroll to a paragraph.</value>
@@ -1063,9 +1045,6 @@
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF 3-way</value>
   </data>
-  <data name="Pending" xml:space="preserve">
-    <value>Pending</value>
-  </data>
   <data name="PhysicalPDFPageForCalibration" xml:space="preserve">
     <value>Physical PDF page for calibration</value>
   </data>
@@ -1107,9 +1086,6 @@
   </data>
   <data name="PreviousPDFPage" xml:space="preserve">
     <value>Previous PDF page</value>
-  </data>
-  <data name="PreviousVisibleChange" xml:space="preserve">
-    <value>Previous visible change ({0})</value>
   </data>
   <data name="PrintedLabelUnknown" xml:space="preserve">
     <value>unknown</value>
@@ -1285,9 +1261,6 @@
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resource opened; no exact range reported</value>
   </data>
-  <data name="RestoreOriginal" xml:space="preserve">
-    <value>Restore original</value>
-  </data>
   <data name="RestoreOriginalTextForSelectedChange" xml:space="preserve">
     <value>Restore original text for selected change</value>
   </data>
@@ -1305,9 +1278,6 @@
   </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Review the selected book-wide validation problem. No files were written.</value>
-  </data>
-  <data name="Reviewed" xml:space="preserve">
-    <value>Reviewed</value>
   </data>
   <data name="ReviewedEPUBExportedProjectSaveIsSeparate" xml:space="preserve">
     <value>Reviewed EPUB exported · project save is separate</value>
@@ -2275,18 +2245,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="SourceFilesDiffer" xml:space="preserve">
     <value>{0} source files differ.</value>
   </data>
-  <data name="AcceptKeepsTheRevision" xml:space="preserve">
-    <value>Keeps the revision text and marks the change reviewed; nothing is copied in either direction.</value>
-  </data>
-  <data name="RestoreCopiesTheOriginalIntoTheRevision" xml:space="preserve">
-    <value>Copies the Original text into the revision (Original → Revision); the Original never changes.</value>
-  </data>
-  <data name="ApplyWritesTheCorrectionIntoTheRevision" xml:space="preserve">
-    <value>Writes the corrected text into the revision and selects the next change (correction → Revision); the Original never changes.</value>
-  </data>
-  <data name="MergeCommandWithDirection" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -3117,9 +3075,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="Ribbon" xml:space="preserve">
     <value>Ribbon</value>
-  </data>
-  <data name="ChangeIndexTotal" xml:space="preserve">
-    <value>{0} of {1}</value>
   </data>
   <data name="NoSelectedText" xml:space="preserve">
     <value>No selected text</value>
