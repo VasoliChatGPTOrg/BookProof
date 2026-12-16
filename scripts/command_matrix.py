@@ -143,6 +143,7 @@ WORKSPACE_REGISTRATION = re.compile(
     r'^\s*StudioWorkspaces\.Register\( _commandRouter, SwitchWorkspaceAsync, WorkspaceUnavailable \);', re.MULTILINE)
 REFERENCE_BINDINGS = ROOT / 'src/BookProof.References/ReferenceCommandBindings.cs'
 ZOTERO_STATE = ROOT / 'src/BookProof.Zotero/Presentation/ZoteroCommandState.cs'
+ZOTERO_WORKFLOW = ZOTERO_STATE.with_name('ZoteroConnectionWorkflow.cs')
 ZOTERO_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.ZoteroConnection.cs'
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
@@ -264,8 +265,11 @@ def bound_zotero_commands(sources, manifest=COMPOSITION):
     panel = without_comments(sources[REFERENCE_PANEL])
     if not re.search(r'^\s*RegisterZoteroCommands\(\);', panel, re.MULTILINE):
         return set()
-    hook = r'partial void RegisterZoteroCommands\(\)\s*=>\s*ZoteroState\.Register\( _commandRouter\.Register,'
-    if not re.search(hook, without_comments(sources[ZOTERO_PANEL])):
+    hook = r'partial void RegisterZoteroCommands\(\)\s*\{\s*ZoteroWorkflow\.Register\( _commandRouter\.Register,'
+    forward = (r'public void Register\( RegisterReferenceCommand register, [^)]*\)\s*=>\s*'
+               r'State\.Register\( register, revisionUnavailable,')
+    if not re.search(hook, without_comments(sources[ZOTERO_PANEL])) or not re.search(
+            forward, without_comments(sources[ZOTERO_WORKFLOW])):
         return set()
     return reference_handlers(sources, ZOTERO_STATE, 'Register')
 

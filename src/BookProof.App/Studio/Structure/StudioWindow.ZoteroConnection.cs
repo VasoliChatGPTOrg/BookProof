@@ -18,13 +18,17 @@ public sealed partial class StudioWindow
 
     internal ZoteroWebConnection ZoteroWeb => _runtime.ReferenceProviders.Web;
 
-    partial void RegisterZoteroCommands() => ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync );
+    partial void RegisterZoteroCommands()
+    {
+        ZoteroWorkflow.Register( _commandRouter.Register, RevisionUnavailable, BrowseZoteroLibraryAsync );
+        ContentControlsChanged += ShowZoteroWebState;
+    }
 
     /// <summary>
     /// Shows the web API's true state on its ribbon command, as help text and in the tooltip, which also appears while
     /// the command is unavailable because a key is connected.
     /// </summary>
-    partial void ShowZoteroWebState()
+    private void ShowZoteroWebState()
     {
         var state = ZoteroWorkflow.State.WebDescription;
         foreach ( var control in Commands.GetValueOrDefault( ZoteroCommandState.ConnectWeb ) ?? [] )

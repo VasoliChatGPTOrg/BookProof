@@ -10,7 +10,8 @@ public sealed partial class StudioWindow : IContentCommandHost
 
     Task<bool> IContentCommandHost.OpenAsync( Uri address ) => _runtime.ExternalLinks.OpenAsync( this, address );
 
-    partial void ShowZoteroWebState();
+    // Subscribers belong to this window and attach once, alongside their commands.
+    private event Action? ContentControlsChanged;
 
     private StackPanel ContentCommandControls( IEnumerable<string> ids ) => Row( ids
         .Select( id =>
@@ -78,7 +79,7 @@ public sealed partial class StudioWindow : IContentCommandHost
         UpdateCommandAvailability( _commandRouter.ContentChangeCommands );
         UpdateScriptFormattingState();
         UpdateListToggleState();
-        ShowZoteroWebState();
+        ContentControlsChanged?.Invoke();
         UpdateProofingCounter();
         _proofingDictionariesPanel?.Show( State.ProjectDictionary, _runtime.PersonalDictionary.Current );
         ShowBookmarks();

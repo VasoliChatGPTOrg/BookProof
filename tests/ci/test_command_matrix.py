@@ -812,7 +812,9 @@ class CommandMatrixTests(unittest.TestCase):
         # #659, #646, #632. Omitting Zotero leaves the five identities but no connected provider handler.
         owner, provider = command_matrix.ZOTERO_STATE, command_matrix.ZOTERO_PANEL
         panel, startup = command_matrix.REFERENCE_PANEL, command_matrix.EDITING_STARTUP
-        sources = {p: p.read_text(encoding='utf-8') for p in (owner, provider, panel, startup)}
+        # #659 and #646. The reusable connection workflow must forward the same delegate to the provider's state.
+        workflow = command_matrix.ZOTERO_WORKFLOW
+        sources = {p: p.read_text(encoding='utf-8') for p in (owner, provider, panel, startup, workflow)}
         names = ('Library', 'Desktop', 'ConnectWeb', 'RefreshWeb', 'DisconnectWeb')
         expected = {owner.stem + '.' + key for key in names}
         bound = command_matrix.bound_zotero_commands
@@ -826,7 +828,8 @@ class CommandMatrixTests(unittest.TestCase):
             self.assertEqual(set(), bound(sources, offline))
         for path, old, new in ((startup, 'RegisterReferenceCommands();', ''),
                                (panel, 'RegisterZoteroCommands();', '// RegisterZoteroCommands();'),
-                               (provider, '_commandRouter.Register,', '_commandRouter.RegisterPrefix,')):
+                               (provider, '_commandRouter.Register,', '_commandRouter.RegisterPrefix,'),
+                               (workflow, 'State.Register( register,', 'State.Register( unrelated,')):
             with self.subTest(disconnected=old):
                 self.assertIn(old, sources[path])
                 self.assertEqual(set(), bound({**sources, path: sources[path].replace(old, new)}))
