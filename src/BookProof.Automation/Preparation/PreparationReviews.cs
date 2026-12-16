@@ -10,19 +10,33 @@ public interface IPreparationReviewHost
     EditingSession Session { get; }
     bool Closed { get; }
     PrintProfile Profile { get; }
+
     bool CommandRefused( string command );
+
     Task RunAsync( Func<LatestOperation.Ticket, Task> workflow );
+
     void Report( string message );
+
     Task RefreshAfterDraftEditAsync();
+
     void ChangeStructure( PrintProfile profile );
+
     UserRuleLibrary ReadRules();
+
     void KeepRules( Func<UserRuleLibrary, UserRuleLibrary> change );
+
     Task<TransformRulesChoice?> TransformRulesAsync( TransformRulesRequest request );
+
     Task<CssRulesChoice?> CssRulesAsync( CssRulesRequest request );
+
     Task<HtmlRulesChoice?> HtmlRulesAsync( HtmlRulesRequest request );
+
     Task<HtmlMovePreview?> MoveElementsAsync( MoveElementsRequest request );
+
     Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( TextNormalizationRequest request );
+
     Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( OcrHeuristicsRequest request );
+
     Task<StructureReviewOptions?> StructureDetectionAsync( StructureDetectionRequest request );
 }
 

@@ -6,10 +6,15 @@ namespace Vipl.BookProof.Formatting;
 public interface ITypographyHost
 {
     bool DesignFocused { get; }
+
     void ResumeParagraph( SourceBuffer buffer );
+
     void Report( string status );
+
     Task<T> ShowAsync<T>( DialogView view );
+
     Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request );
+
     Task NavigateAsync( DocumentLocation location );
 }
 

@@ -8,10 +8,15 @@ public interface ISourceEditHost
     EditingSession Session { get; }
     SourceSelectionState Selections { get; }
     bool CanEdit { get; }
+
     bool CommandRefused( string command );
+
     void SetContentSelection( SourceBuffer buffer, SourceStructureResult result );
+
     Task RefreshAfterDraftEditAsync();
+
     void Report( string message );
+
     void UpdateDocumentStatus();
 }
 
