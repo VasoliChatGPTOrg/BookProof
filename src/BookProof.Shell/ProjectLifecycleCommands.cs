@@ -4,8 +4,13 @@ using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Shell;
 
-public sealed record ProjectLifecycleActions( Func<ReviewProject, Task> Present, Func<ReviewProject, Task<string?>> ChoosePath,
-    Func<string, Task> Save, Func<string, Task> Load, Func<string?> SaveUnavailable, Func<string, Task> Properties, string PdfCaption );
+public sealed record ProjectLifecycleActions( Func<ReviewProject, Task> Present,
+    Func<ReviewProject, Task<string?>> ChoosePath,
+    Func<string, Task> Save,
+    Func<string, Task> Load,
+    Func<string?> SaveUnavailable,
+    Func<string, Task> Properties,
+    string PdfCaption );
 
 /// <summary>Project menu operations bind each asynchronous choice to the session that opened it.</summary>
 public sealed class ProjectLifecycleCommands( Func<EditingSession> current, Func<string?> path, Func<EditingSession, bool> canReplace, Func<Task<bool>> confirm )
