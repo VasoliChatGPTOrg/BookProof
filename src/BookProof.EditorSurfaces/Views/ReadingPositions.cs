@@ -18,9 +18,6 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     /// <summary>Reading probes sit slightly below the top edge so a partly hidden first line is skipped.</summary>
     private const double ReadingProbeFraction = .1;
 
-    /// <summary>Readings of one anchor closer than this share of its height come from the same scroll position, differing only by rounding.</summary>
-    private const double UnmovedReadingFraction = 1e-6;
-
     private readonly Dictionary<( BookSide Side, EditorView Renderer ), int> _pendingViewportReads = [];
     private readonly HashSet<BookSide> _bookRevealReads = [];
     private int _viewportReadSequence;
@@ -60,7 +57,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             host.UpdateLayout();
             if ( !host.Rendering && !host.Restoring && ReadCodeViewport( side ) is { } revealed )
             {
-                StoreRendererReading( revealed, EditorView.Code, Linked.ReadingInput( side ) == EditorView.Code );
+                DocumentViewport.Store( State, revealed, EditorView.Code, Linked.ReadingInput( side ) == EditorView.Code );
             }
         }
 
@@ -125,29 +122,8 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     public void StoreReading( ReadingPosition reading )
     {
-        StoreRendererReading( reading, EditorView.Code, true );
-        StoreRendererReading( reading, EditorView.Design, false );
-    }
-
-    private void StoreRendererReading( ReadingPosition reading, EditorView renderer, bool logical )
-    {
-        var side = reading.Location.Side;
-        var path = reading.Location.Path;
-        var view = State.ViewFor( side, path );
-        if ( renderer == EditorView.Code )
-        {
-            view.CodeReading = reading;
-            State.CodeReadingResources[ side ] = path;
-        }
-        else
-        {
-            view.DesignReading = reading;
-            State.DesignReadingResources[ side ] = path;
-        }
-        if ( !logical )
-            return;
-        view.Reading = reading;
-        State.ReadingResources[ side ] = path;
+        DocumentViewport.Store( State, reading, EditorView.Code, true );
+        DocumentViewport.Store( State, reading, EditorView.Design, false );
     }
 
     private void CaptureDesignReading( BookSide side )
@@ -235,18 +211,6 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         return new ReadingPosition( sourceLocation, offset % height / height );
     }
 
-    private ReadingPosition? LastRendererReading( BookSide side, EditorView renderer )
-    {
-        var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
-        if ( !resources.TryGetValue( side, out var path ) )
-            return null;
-        var view = State.ViewFor( side, path );
-        return renderer == EditorView.Code ? view.CodeReading : view.DesignReading;
-    }
-
-    private static bool SameViewportReading( ReadingPosition? previous, ReadingPosition current ) =>
-        previous is not null && previous.Location == current.Location && Math.Abs( previous.Fraction - current.Fraction ) < UnmovedReadingFraction;
-
     /// <summary>
     /// Records a renderer's viewport reading. Only a reading that moved navigates: layout passes and restored viewports raise
     /// scroll events at an unchanged reading, and those must not replace a caret that locked synchronization follows.
@@ -255,9 +219,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     {
         var side = reading.Location.Side;
         var active = Linked.ReadingInput( side ) == renderer;
-        var moved = !SameViewportReading( LastRendererReading( side, renderer ), reading );
-        StoreRendererReading( reading, renderer, active );
-        if ( !active || !moved )
+        if ( !DocumentViewport.Store( State, reading, renderer, active ) )
             return;
         Linked.FollowSplitViewport( reading, renderer );
         host.ReadingChanged( side );
@@ -274,32 +236,15 @@ public sealed class ReadingPositions( IReadingPositionHost host )
             var active = State.ResourceFor( side, book );
             if ( active is null )
                 continue;
-            var path = ReadingResource( State.ReadingResources );
-            var view = State.ViewFor( side, path );
-            var reading = view.Reading ?? ( view.Position is null ? null : new ReadingPosition( view.Position ) );
             var independent = Linked.HasSplit( side, active ) && !State.IsSplitScrollLinked( side );
-            Linked.RestoreCodeViewport( side, RendererReading( EditorView.Code ) );
-            var design = RendererReading( EditorView.Design );
+            Linked.RestoreCodeViewport( side, DocumentViewport.Restore( State, side, book, active, EditorView.Code, independent ) );
+            var design = DocumentViewport.Restore( State, side, book, active, EditorView.Design, independent );
             if ( design is { Location: { BlockIndex: null, ElementId: null } } && Session.Open( side, design.Location.Path ).Error is not null )
             {
                 design = State.ViewFor( side, design.Location.Path ).DesignReading;
             }
 
             Linked.RestoreDesignViewport( side, design );
-            continue;
-
-            string ReadingResource( IReadOnlyDictionary<BookSide, string> resources ) =>
-                State.ScopeFor( side, book ) == BookViewScope.EntireEpub && resources.TryGetValue( side, out var remembered ) &&
-                book.FindDocument( remembered ) is not null ? remembered : active;
-
-            ReadingPosition? RendererReading( EditorView renderer )
-            {
-                if ( !independent )
-                    return reading;
-                var resources = renderer == EditorView.Code ? State.CodeReadingResources : State.DesignReadingResources;
-                var preference = State.ViewFor( side, ReadingResource( resources ) );
-                return ( renderer == EditorView.Code ? preference.CodeReading : preference.DesignReading ) ?? reading;
-            }
         }
         foreach ( var ( key, target ) in Views.Blocks )
         {

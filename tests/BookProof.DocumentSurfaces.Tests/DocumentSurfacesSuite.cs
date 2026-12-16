@@ -17,6 +17,31 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #655, #656 and TD-67. Reflow must not move the synchronized caret. A split can retain distinct chapters.
+        await Test( "Reading resumes across chapters without overwriting the independent source viewport",
+            async () =>
+            {
+                var book = await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) );
+                var state = new WorkspaceState
+                {
+                    Mode = WorkMode.Edit,
+                    Scope = BookViewScope.EntireEpub
+                };
+                ReadingPosition source = new( First, 0.25 );
+                ReadingPosition page = new( Second, 0.5 );
+                Check( DocumentViewport.Store( state, page, EditorView.Design, true ) );
+                Check( !DocumentViewport.Store( state, new( Second, 0.5000001 ), EditorView.Design, true ) );
+                Check( !DocumentViewport.Store( state, source, EditorView.Code, false ) );
+                Check( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Code, true ) == source );
+                Check( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Code )?.Location == Second );
+                state.ViewFor( Side, First.Path ).Position = First;
+                state.Scope = BookViewScope.CurrentHtml;
+                Check( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Design )?.Location == First );
+                state.Scope = BookViewScope.EntireEpub;
+                state.ReadingResources[ Side ] = Third.Path;
+                Check( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Design )?.Location == First );
+            } );
+
         // #652: zoom in a book and zoom in a uniform comparison have different owners even for the same path.
         await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",
             async () =>

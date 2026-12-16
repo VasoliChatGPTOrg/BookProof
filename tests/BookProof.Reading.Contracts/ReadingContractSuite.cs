@@ -97,6 +97,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( session.Workspace.ActiveWorkspace == WorkspaceKind.Reading );
         Check( view.Find<DocumentSurfacesSession>()?.Active?.Path == chapter );
         Check( view.Find<AnnotationSession>() is not null );
+        // #655 and #671. Persist a rendered reading position without importing the editor package.
+        var reading = new ReadingPosition( new( side, chapter, TextOffset: 4 ), 0.25 );
+        Check( DocumentViewport.Store( session.Workspace, reading, EditorView.Design, true ) );
+        Check( DocumentViewport.Restore( session.Workspace, side, book, chapter, EditorView.Design ) == reading );
         var buffer = session.Open( side, chapter );
         var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
         {
