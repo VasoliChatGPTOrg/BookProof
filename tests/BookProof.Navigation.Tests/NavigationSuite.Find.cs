@@ -60,14 +60,18 @@ internal sealed partial class NavigationSuite
                 Check( current() && location == first );
                 return Task.CompletedTask;
             } );
-            await navigation.OpenAsync( rendered, snapshot.Books, _ => throw new InvalidOperationException(), ( source, range, target ) =>
+            await navigation.OpenAsync( rendered,
+                snapshot.Books,
+                _ => throw new InvalidOperationException(),
+                ( source, range, target ) =>
             {
                 Check( source == buffer && range == selection && target == view );
                 selected = true;
             } );
             Check( selected && view.Selection == selection && view.ActiveSubview == EditorView.Design && view.Editor == EditorView.Split );
             selected = false;
-            navigation = new( () => session, ( location, current ) =>
+            navigation = new( () => session,
+                ( location, current ) =>
             {
                 Check( location.SourceOffset == hit.Offset );
                 session.UpdateDraft( buffer, buffer.Draft + "<!-- edited -->" );

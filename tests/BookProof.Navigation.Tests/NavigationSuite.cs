@@ -23,7 +23,8 @@ internal sealed partial class NavigationSuite : BookFixtureSuite
     {
         // #684. Find writes the Changes filter before rebuilding its rows. Ignore both an immediate
         // notification and a delayed echo, but the next session may start with that same filter.
-        await Test( "Find and Changes exchange a query only once and only in the Changes scope", () =>
+        await Test( "Find and Changes exchange a query only once and only in the Changes scope",
+            () =>
         {
             ChangeQueryLink link = new();
             var applied = false;
