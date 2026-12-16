@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private readonly ProblemsPanel _problems;
 
-    private FindingNavigation ProblemNavigation => field ??= new( Findings, _analysis, new ProblemNavigationHost( this ) );
+    private FindingNavigator ProblemNavigation => field ??= new( Findings, _analysis, new ProblemNavigationHost( this ) );
 
     private sealed class ProblemNavigationHost( StudioWindow window ) : IFindingNavigationHost
     {

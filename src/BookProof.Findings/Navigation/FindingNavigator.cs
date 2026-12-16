@@ -20,7 +20,7 @@ public interface IFindingNavigationHost
 }
 
 /// <summary>Only the check that published a selected row can authorize following its source in the same session.</summary>
-public sealed class FindingNavigation( FindingsRegistry registry, ReviewAnalysis analysis, IFindingNavigationHost host )
+public sealed class FindingNavigator( FindingsRegistry registry, ReviewAnalysis analysis, IFindingNavigationHost host )
 {
     public async Task AuditAsync( Func<bool> active, CancellationToken ct )
     {

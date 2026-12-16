@@ -17,7 +17,7 @@ internal sealed partial class FindingsSuite
         session.SetBook( BookSide.Revision, book );
         var host = new NavigationHost( session );
         using var analysis = new ReviewAnalysis();
-        var navigation = new FindingNavigation( new(), analysis, host );
+        var navigation = new FindingNavigator( new(), analysis, host );
         await navigation.AuditAsync( () => true, CancellationToken.None );
         Check( host.Revealed is { Path: path } location && location.SourceOffset == book.GetDocumentSource( path ).IndexOf( image, StringComparison.Ordinal ) );
         Check( host.Length == image.Length && host.Current?.Invoke() == true );
