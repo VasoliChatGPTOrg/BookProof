@@ -10,7 +10,8 @@ internal sealed partial class DocumentNavigationSuite
     private async Task Locations()
     {
         // #684 and #656. Both clients must follow the chapter under the viewport independently of the caret.
-        await Test( "The status bar and synchronized panes resolve the same active resource and position", () =>
+        await Test( "The status bar and synchronized panes resolve the same active resource and position",
+            () =>
         {
             const string chapter = "book.xhtml";
             const string next = "next.xhtml";
@@ -27,7 +28,10 @@ internal sealed partial class DocumentNavigationSuite
             Check( DocumentPosition.Resolve( state, side, chapter, false ) == new DocumentPosition( chapter, viewport, 0 ) );
             Check( DocumentPosition.Resolve( state, side, null, true ) == default );
             state.ReadingResources[ side ] = next;
-            var following = viewport with { Path = next };
+            var following = viewport with
+            {
+                Path = next
+            };
             state.ViewFor( side, next ).Reading = new( following, 0.5 );
             Check( DocumentPosition.Resolve( state, side, chapter, true ) == new DocumentPosition( next, following, 0.5 ) );
             Check( DocumentPosition.Resolve( state, side, chapter, false ).Path == chapter );
