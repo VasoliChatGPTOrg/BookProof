@@ -69,7 +69,7 @@ UI text lives in [English resources](src/BookProof.App/Localization/UiText.resx)
 domain errors and recovery warnings use [Core resources](src/BookProof.Core/Localization/ErrorText.resx).
 The build generates the typed accessors of either catalog from its RESX file.
 Dialog defaults and shared-control geometry live in
-[theme metrics](src/BookProof.App/Themes/StudioLayout.axaml). Theme definitions can
+[theme metrics](src/BookProof.UI/Themes/StudioLayout.axaml). Theme definitions can
 override `Studio.Layout.*` resources without changing constructors. Constraints and
 control metrics update through DynamicResource; actual user/saved window sizes take
 priority. Light/Dark appearance remains independent of those dimensions.

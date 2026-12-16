@@ -121,7 +121,7 @@ Source-editor theme integration is covered by completed THEME-03.
 ## Rendering contract acceptance (THEME-08)
 
 The production [Glyph factory](../../Controls/StudioControls.cs) constructs native
-paths from cached geometry. [Studio styles](../../../BookProof.App/Themes/StudioStyles.axaml)
+paths from cached geometry. [Studio styles](../../Themes/StudioStyles.axaml)
 explicitly set dynamic `Path.Stroke` brushes; a parent's `Foreground` is not
 assumed to tint an external SVG/Image. No separate SVG renderer, bitmap mask,
 font-icon fallback or raster contact-sheet sprite is required by this path.
