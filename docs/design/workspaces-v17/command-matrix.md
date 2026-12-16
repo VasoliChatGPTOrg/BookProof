@@ -184,10 +184,10 @@ None.
 | `annotate-highlight` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`GuiSuite.RightToLeft.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotate-underline` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotate-note` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `ink-pen` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
-| `ink-pencil` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
-| `ink-marker` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
-| `ink-eraser` | RibbonAnnotations | `StudioWindow.Ink.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
+| `ink-pen` | RibbonAnnotations | `InkCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
+| `ink-pencil` | RibbonAnnotations | `InkCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
+| `ink-marker` | RibbonAnnotations | `InkCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`Program.cs` | workspaces-v17 |
+| `ink-eraser` | RibbonAnnotations | `InkCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingInk.cs`<br>`DocumentSurfacesSuite.cs`<br>`Program.cs` | workspaces-v17 |
 | `annotation-edit` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotation-remove` | RibbonAnnotations | `AnnotationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `annotation-go` | RibbonAnnotations | `AnnotationCommands.cs` | — | `GuiSuite.ReadingAnnotations.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
@@ -203,7 +203,7 @@ None.
 | `source-page-go` | View | `SourcePageCommands.cs` | `ViewRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SourcePages.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `contents-back` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
 | `contents-forward` | View | `BookNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs` | workspaces-v17 |
-| `reading-clean` | RibbonReading | `StudioWindow.CleanReading.cs` | `StudioWindow.CleanReading.cs`<br>`ReadingRibbon.cs` | `GuiSuite.ReadingColumns.cs` | workspaces-v17 |
+| `reading-clean` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingColumns.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-first` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-last` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-previous-screen` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |

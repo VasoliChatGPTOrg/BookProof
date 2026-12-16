@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
     {
         ReadingNavigationCommands navigation = new( () => _closed ? null : Session, UiText.Lookup );
         navigation.Register( _commandRouter, new( ReadingControls.ToggleJustificationAsync, location => OpenExplorerLocationAsync( location ),
-            ReadingControls.ScrollToBoundary, ReadingControls.ReadScreen, message => GlobalStatus.Text = message ) );
+            ReadingControls.ScrollToBoundary, ReadingControls.ReadScreen, message => GlobalStatus.Text = message, () => CleanView.Show( !CleanReading ) ) );
     }
 
     private sealed class ReadingFieldHost( StudioWindow window ) : IReadingFieldHost

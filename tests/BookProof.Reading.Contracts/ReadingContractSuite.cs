@@ -195,13 +195,17 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var commands = new ReadingNavigationCommands( () => session, text.Lookup );
         var router = new CommandRouter( () => null, () => definitions );
         string? status = null;
+        var clean = false;
         ReadingActions actions = new( () => throw new InvalidOperationException(),
             _ => throw new InvalidOperationException(),
             ( _, _ ) => throw new InvalidOperationException(),
             ( _, _ ) => false,
-            message => status = message );
+            message => status = message,
+            () => clean = !clean );
         router.RegisterContentGroup( () => commands.Register( router, actions ) );
         router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+        // #434 and #655. An independent reader can enter clean view without installing the editor.
+        Check( await router.ExecuteAsync( "reading-clean" ) is null && clean );
         Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == ReadingText.ReadAtFirstChapter );
         Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == ReadingText.ReadAtLastChapter );
         Check( await router.ExecuteAsync( "read-next-screen" ) is null && status == ReadingText.ReadOpenDesignFirst );
@@ -210,6 +214,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             .Concat( AnnotationCommands.Selection.Select( command => command.TitleKey ) )
             .Concat( AnnotationDisplayCommands.Margins.Select( command => command.TitleKey ) )
             .Concat( AnnotationDisplayCommands.Visibility.Select( command => command.TitleKey ) )
+            .Concat( SourcePageCommands.Definitions.Select( command => command.TitleKey ) )
+            .Concat( InkCommands.Definitions.Select( command => command.TitleKey ) )
             .Concat( DocumentFlowCommands.Layout.Select( command => command.TitleKey ) );
         foreach ( var key in titles )
         {

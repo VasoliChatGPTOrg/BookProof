@@ -269,6 +269,23 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
             void Capture() => captures ++;
         } );
 
+        // #439 and #654. The four drawing modes are mutually exclusive, and every placement uses the same active ID.
+        await Test( "Ink commands switch tools and restore text selection on the second activation",
+            async () =>
+        {
+            List<string> status = [];
+            var changes = 0;
+            DesignInkController input = new( () => throw new InvalidOperationException(), () => changes ++, status.Add );
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            new InkCommands( input ).Register( router, () => null );
+            foreach ( var entry in InkCommands.Definitions )
+            {
+                Check( await router.ExecuteAsync( entry.Id ) is null && InkCommands.Active( input.ActiveInkMode ) == entry.Id );
+            }
+            Check( await router.ExecuteAsync( "ink-eraser" ) is null && input.ActiveInkMode is null );
+            Check( changes == 5 && status.Count == 5 );
+        } );
+
         // #579, #583 and #654. Floating replaces the second view. Redocking restores the same document without editing it.
         await WithTabs( "Split and floating commands share a book tab and leave PDF focus alone", async ( view, state ) =>
         {

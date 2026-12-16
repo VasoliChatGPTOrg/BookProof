@@ -82,6 +82,8 @@ TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
 FLOW_COMMANDS = TAB_COMMANDS.with_name('DocumentFlowCommands.cs')
 PANE_COMMANDS = TAB_COMMANDS.with_name('DocumentPaneCommands.cs')
+INK_COMMANDS = TAB_COMMANDS.with_name('InkCommands.cs')
+INK_PANEL = ROOT / 'src/BookProof.App/Studio/Ink/StudioWindow.Ink.cs'
 PANE_HOST = TAB_PANEL.parent / 'Tabs/StudioWindow.DocumentSplit.cs'
 VIEW_COMMANDS = TAB_COMMANDS.with_name('DocumentViewCommands.cs')
 VIEW_PANEL = TAB_PANEL.with_name('StudioWindow.ViewPreferences.cs')
@@ -776,6 +778,7 @@ def feature_entries():
                                             (STYLE_COMMANDS, 'Library', 'Styles', False),
                                             (INLINE_COMMANDS, 'Removal', 'Edit', False),
                                             (FONT_COMMANDS, 'Definitions', 'Font', False),
+                                            (INK_COMMANDS, 'Definitions', 'RibbonAnnotations', False),
                                             (INLINE_COMMANDS, 'Painter', 'Edit', False),
                                             (INLINE_COMMANDS, 'Scripts', 'Font', False),
                                             (TYPOGRAPHY_COMMANDS, 'Corrections', 'Edit', False),
@@ -1071,6 +1074,8 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_style_commands(sources):
         registrations.setdefault(STYLE_COMMANDS, set()).update(commands)
+    if editing_adapter(sources, INK_COMMANDS, INK_PANEL):
+        registrations.setdefault(INK_COMMANDS, set()).update(exact_module_bindings(INK_COMMANDS, sources))
     if editing_adapter(sources, FONT_COMMANDS, FONT_PANEL):
         registrations.setdefault(FONT_COMMANDS, set()).update(exact_module_bindings(FONT_COMMANDS, sources))
     if commands := bound_inline_formatting(sources):

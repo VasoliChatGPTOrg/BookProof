@@ -120,7 +120,8 @@ internal sealed partial class ReadingSuite
             string? status = null;
             var direction = 0;
             var justified = false;
-            ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message );
+            var clean = false;
+            ReadingActions actions = new( Toggle, OpenChapter, ( _, first ) => edges.Add( first ), Scroll, message => status = message, () => clean = !clean );
             router.RegisterContentGroup( () => commands.Register( router, actions ) );
             Check( ReadingNavigationCommands.Definitions.All( entry => router.ContentChangeCommands.Contains( entry.Id ) ) );
             Check( await router.ExecuteAsync( "read-first" ) == "WorkspaceNotIncluded" );
@@ -128,6 +129,9 @@ internal sealed partial class ReadingSuite
             Check( await router.ExecuteAsync( "read-last" ) == "OpenARevisionEPUBFirst" );
             current = session;
             Check( await router.ExecuteAsync( "reading-justify" ) is null && justified );
+            // #434 and #655. Clean view toggles independently of the saved text alignment.
+            Check( await router.ExecuteAsync( "reading-clean" ) is null && clean && justified );
+            Check( await router.ExecuteAsync( "reading-clean" ) is null && !clean && justified );
             var old = router.ExecuteAsync( "read-last" );
             Check( !old.IsCompleted && session.Workspace.ActivePath == End );
             current = await Open( BookSide.Original );

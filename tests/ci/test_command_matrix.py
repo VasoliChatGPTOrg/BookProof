@@ -53,6 +53,13 @@ class CommandMatrixTests(unittest.TestCase):
         for owner, start in (('BookProof.RichContent/TableCommands', 'new('),
                              ('BookProof.Formatting/TypographyCommands', '('),
                              ('BookProof.Formatting/InlineFormattingCommands', '('),
+                             # #646, #654, #655 and #684. Count every feature table even when its adapter is missing.
+                             ('BookProof.Formatting/FontCommands', '('),
+                             ('BookProof.DocumentSurfaces/InkCommands', '('),
+                             ('BookProof.DocumentSurfaces/DocumentPaneCommands', '('),
+                             ('BookProof.Shell/ProjectLifecycleCommands', '('),
+                             ('BookProof.Reading/SourcePageCommands', '('),
+                             ('BookProof.Navigation/BookNavigationCommands', '('),
                              ('BookProof.Shell/DraftCommands', '('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
                              ('BookProof.Findings/Reports/ValidationReportCommands', '('),
@@ -122,7 +129,16 @@ class CommandMatrixTests(unittest.TestCase):
                 ('View', 'bookmark-add', 'bookmark-rename', 4, 'BookProof.Reading/BookmarkCommands.cs'),
                 ('RibbonAnnotations', 'annotate-highlight', 'annotate-note', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('RibbonAnnotations', 'annotations-show', 'annotation-margin-narrower', 7, 'BookProof.Reading/AnnotationDisplayCommands.cs'),
-                ('RibbonReading', 'read-first', 'reading-justify', 7, 'BookProof.Reading/ReadingNavigationCommands.cs'),
+                ('RibbonReading', 'reading-clean', 'reading-justify', 8, 'BookProof.Reading/ReadingNavigationCommands.cs'),
+                ('View', 'source-page-previous', 'source-page-go', 3, 'BookProof.Reading/SourcePageCommands.cs'),
+                ('View', 'contents-back', 'contents-forward', 2, 'BookProof.Navigation/BookNavigationCommands.cs'),
+                ('RibbonReferences', 'next-note', 'previous-note', 2, 'BookProof.Navigation/BookNavigationCommands.cs'),
+                ('Panels', 'book-contents', 'book-contents', 1, 'BookProof.Navigation/BookNavigationCommands.cs'),
+                ('RibbonReferences', 'show-notes', 'show-notes', 1, 'BookProof.Navigation/BookNavigationCommands.cs'),
+                ('RibbonAnnotations', 'ink-pen', 'ink-eraser', 4, 'BookProof.DocumentSurfaces/InkCommands.cs'),
+                ('Workspace', 'split-document-right', 'redock-document', 5, 'BookProof.DocumentSurfaces/DocumentPaneCommands.cs'),
+                ('File', 'new-project', 'project-properties', 5, 'BookProof.Shell/ProjectLifecycleCommands.cs'),
+                ('Font', 'font-size-increase', 'small-caps', 3, 'BookProof.Formatting/FontCommands.cs'),
                 ('RibbonAnnotations', 'annotation-edit', 'annotation-go', 3, 'BookProof.Reading/AnnotationCommands.cs'),
                 ('Review', 'proof-no-language', 'proof-no-language', 1, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
                 ('Review', 'ignore-once', 'replace-listed-proof', 5, 'BookProof.Proofing/ProofingCorrectionCommands.cs'),
@@ -1248,16 +1264,22 @@ class CommandMatrixTests(unittest.TestCase):
     def test_local_command_lists_must_reach_the_router_intact(self):
         # #646 and #632: partial lists, accidental keys and menu references must leave missing IDs visible.
         # Inline formatting moved to exact Formatting bindings; its f2f414a9 spread stays here as a fixture.
-        studio = ROOT / 'src/BookProof.App/Studio'
         inline = '''
             private static readonly ImmutableArray<string> InlineCommandIds = [ "bold", "italic" ];
             _commandRouter.Register( [ .. InlineCommandIds ], ToggleInlineFormattingAsync, _ => InlineFormattingUnavailable() );
         '''
-        for path, key, before, after in (
-                (None, 'italic', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
-                ('Ink/StudioWindow.Ink.cs', 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
+        # #439 and #654. Keep the 6ae88a46 tuple registration as a regression fixture after the ink move.
+        ink = '''
+            private static readonly ( InkMode Mode, string Command )[] InkCommands = [ ( InkMode.Marker, "ink-marker" ) ];
+            foreach ( var ( mode, command ) in InkCommands )
+            {
+                _commandRouter.Register( command, () => InkInput.ToggleInkMode( mode ), DesignViewUnavailable );
+            }
+        '''
+        for source, key, before, after in (
+                (inline, 'italic', '.. InlineCommandIds', '.. InlineCommandIds.Take( 1 )'),
+                (ink, 'ink-marker', '_commandRouter.Register( command,', '_commandRouter.Register( mode,')):
             with self.subTest(key=key):
-                source = (studio / path).read_text(encoding='utf-8') if path else inline
                 literal = f'"{key}"'
                 self.assertIn(literal, command_matrix.registration_keys(source))
                 self.assertNotIn(literal, command_matrix.registration_keys(source.replace(before, after)))
@@ -1367,14 +1389,16 @@ class CommandMatrixTests(unittest.TestCase):
                          set(command_matrix.portable_commands(owner, 'Margins')))
 
     def test_reading_display_and_navigation_use_the_correct_groups_and_exact_router(self):
-        # #646, #441 and #632. Follow both independent registration paths through the bookmark adapter.
+        # #646, #441, #435 and #632. Follow all three registration paths through the bookmark adapter.
         start, group = command_matrix.READING_STARTUP, command_matrix.BOOKMARK_PANEL
         notes, ribbon = command_matrix.ANNOTATION_PANEL, command_matrix.READING_CONTROLS
         display, navigation = command_matrix.DISPLAY_COMMANDS, command_matrix.READING_NAVIGATION
-        sources = {path: path.read_text(encoding='utf-8') for path in (start, group, notes, ribbon, display, navigation)}
+        pages, picker = command_matrix.SOURCE_PAGES, command_matrix.PAGE_CONTROLS
+        sources = {path: path.read_text(encoding='utf-8') for path in (start, group, notes, ribbon, display, navigation, pages, picker)}
         expected = dict(command_matrix.bound_reading_controls(sources))
         for owner, names in ((display, ('Show', 'None', 'Left', 'Right', 'Both', 'Wider', 'Narrower')),
-                             (navigation, ('First', 'Last', 'Previous', 'Next', 'ScreenBack', 'ScreenForward', 'Justify'))):
+                             (pages, ('Previous', 'Next', 'GoToPage')),
+                             (navigation, ('Clean', 'First', 'Last', 'Previous', 'Next', 'ScreenBack', 'ScreenForward', 'Justify'))):
             self.assertEqual({owner.stem + '.' + name for name in names}, expected[owner])
             for name in names:
                 call = 'router.Register( ' + name + ','
@@ -1383,14 +1407,17 @@ class CommandMatrixTests(unittest.TestCase):
                         changed = {**sources, owner: sources[owner].replace(call, wrong)}
                         remaining = expected[owner] - {owner.stem + '.' + name}
                         self.assertEqual({**expected, owner: remaining}, dict(command_matrix.bound_reading_controls(changed)))
-        for path, call, remaining in (
-                (start, 'RegisterBookmarkCommands();', {}),
-                (group, 'RegisterAnnotationCommands();', {navigation: expected[navigation]}),
-                (group, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );', {display: expected[display]}),
-                (notes, 'display.Register( _commandRouter,', {navigation: expected[navigation]}),
-                (ribbon, 'navigation.Register( _commandRouter,', {display: expected[display]})):
+        for path, call, owner in (
+                (start, 'RegisterBookmarkCommands();', None),
+                (group, 'RegisterAnnotationCommands();', display),
+                (group, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );', navigation),
+                (group, '_commandRouter.RegisterContentGroup( RegisterSourcePages );', pages),
+                (notes, 'display.Register( _commandRouter,', display),
+                (picker, 'commands.Register( _commandRouter,', pages),
+                (ribbon, 'navigation.Register( _commandRouter,', navigation)):
             with self.subTest(call=call):
                 changed = {**sources, path: sources[path].replace(call, '// ' + call)}
+                remaining = {} if owner is None else {key: value for key, value in expected.items() if key != owner}
                 self.assertEqual(remaining, dict(command_matrix.bound_reading_controls(changed)))
 
     def test_every_row_has_a_category(self):

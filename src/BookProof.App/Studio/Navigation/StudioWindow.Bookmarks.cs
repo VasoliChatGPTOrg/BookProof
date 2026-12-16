@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
         RegisterAnnotationCommands();
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
-        RegisterCleanReading();
+        CleanView.Attach();
         BookmarkCommands commands = new( () => Reader.ActiveBookmarks, () => SelectedBookmark, Reader.HasReadingPosition, UiText.Lookup );
         commands.Register( _commandRouter, Reader.AddBookmark, Reader.RemoveSelectedBookmark, Reader.GoToSelectedBookmarkAsync, Reader.RenameSelectedBookmarkAsync );
     }
