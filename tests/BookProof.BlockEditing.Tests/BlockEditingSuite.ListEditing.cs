@@ -1,6 +1,11 @@
-namespace Vipl.BookProof.Tests;
+using System.Xml.Linq;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Markup;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.BlockEditing.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.ListEditing cases and assertions with their owner.
+internal sealed partial class BlockEditingSuite
 {
     private async Task ListEditing()
     {
@@ -121,7 +126,7 @@ internal sealed partial class CoreSuite
         await Test( "List edits share draft Undo history and export valid XHTML without changing unrelated EPUB resources",
             async () =>
             {
-                var book = await Sample( "revision.epub" );
+                var book = await LoadSourceSample( "revision.epub" );
                 var source = XhtmlSource( "<p id='a'>Alpha</p><p id='b'>Beta</p>" );
                 await book.ReplaceDocumentSourceAsync( "book.xhtml", source );
                 var original = book.Resources.ToDictionary( item => item.Key, item => item.Value );

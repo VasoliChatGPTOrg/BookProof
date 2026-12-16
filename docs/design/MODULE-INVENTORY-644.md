@@ -12,6 +12,15 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Block editing (#678, #650, #667)
+
+`BookProof.BlockEditing` is the headless XHTML engine shared by Design
+and the rich content commands. Both a break in an empty nested list item
+and the Outdent command use the same list implementation. The block and
+list tests run with it. DocumentSurfaces keeps the live range controller
+and RichContent owns the list command bindings. Neither needs the other
+package's user interface.
+
 ## Notes and indexes (#678, #650, #667)
 
 Rich content has a headless `BookProof.Notes` package for editing reciprocal

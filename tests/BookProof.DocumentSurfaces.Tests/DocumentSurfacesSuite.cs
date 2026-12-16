@@ -14,8 +14,6 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
-        await DesignBreaks();
-
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

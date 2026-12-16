@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Core.Markup;

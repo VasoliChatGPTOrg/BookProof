@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>
 /// Owns list grouping and nesting; all mutations stay on the caller's private XML tree. Runs of nodes are read-only lists,

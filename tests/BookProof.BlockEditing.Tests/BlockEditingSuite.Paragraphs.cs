@@ -1,7 +1,7 @@
-namespace Vipl.BookProof.DocumentSurfaces.Tests;
+namespace Vipl.BookProof.BlockEditing.Tests;
 
-// #650 and #667. The original #351 cases and selection directions now run with the Design edit commands.
-internal sealed partial class DocumentSurfacesSuite
+// #650 and #667. The original #351 cases and selection directions now run with the block editing engine.
+internal sealed partial class BlockEditingSuite
 {
     private async Task DesignBreaks()
     {

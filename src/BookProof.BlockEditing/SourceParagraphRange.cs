@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.DocumentSurfaces;
+namespace Vipl.BookProof.BlockEditing;
 
 public static partial class SourceParagraphKeys
 {

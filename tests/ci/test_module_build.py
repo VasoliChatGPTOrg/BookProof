@@ -453,12 +453,32 @@ class ModuleBuildTests(unittest.TestCase):
         self.check_session_package('Proofing', 'ProofingSession', 'Spelling and live proofing', owns_catalog=True, owns_dialogs=True,
                                    uses=('BookProof.Module.Findings', 'BookProof.Module.Typography'))
 
+    def test_structural_edits_have_headless_owners(self):
+        # #678 and #667. Design breaks and list commands share one list engine. Print shares notes with the editor.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        modules = {m['id']: m for m in plan(registry, files)['modules']}
+        for name, source, dependents in [
+            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'RichContent'}),
+            ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
+        ]:
+            with self.subTest(name=name):
+                owner = f'BookProof.Module.{name}'
+                self.assertEqual(['BookProof.Module.Core'], modules[owner]['dependencies'])
+                self.assertEqual([f'tests/BookProof.{name}.Tests/BookProof.{name}.Tests.csproj'],
+                                 [test['project'] for test in modules[owner]['tests']])
+                path = f'src/BookProof.{name}/{source}.cs'
+                changed = {**files, path: (files[path][0], 'd' * 40)}
+                after = plan(registry, changed)['modules']
+                self.assertEqual({f'BookProof.Module.{module}' for module in dependents | {name}},
+                                 {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
+
     def test_table_commands_are_independent_of_the_edit_layout(self):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
         # #649: RichContent owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Notes',))
+                                   domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'))
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
@@ -479,7 +499,7 @@ class ModuleBuildTests(unittest.TestCase):
         # generator and the shared UI package as well.
         # Formatting builds on the surface's font and style presentation, so it is the one package that follows.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
-                                   dependents=('BookProof.Module.Formatting',))
+                                   uses=('BookProof.Module.BlockEditing',), dependents=('BookProof.Module.Formatting',))
 
     def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
         # #683, #600 and #667. The dashboard and the workspace layout change independently.
