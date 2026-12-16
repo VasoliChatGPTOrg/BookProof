@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;

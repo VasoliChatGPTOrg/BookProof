@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing;
 using Avalonia.Automation;
 
 namespace Vipl.BookProof.SourceEditing;
@@ -12,7 +13,7 @@ public sealed class SourceTagDialog : DialogView
         SizeToContent = SizeToContent.Height;
         var tag = new ComboBox
         {
-            ItemsSource = wrap ? SourceStructure.InlineTags : SourceStructure.InlineTags.Concat( SourceStructure.ParagraphTags ).ToArray(),
+            ItemsSource = wrap ? SourceTags.InlineTags : SourceTags.InlineTags.Concat( SourceTags.ParagraphTags ).ToArray(),
             SelectedItem = wrap ? "span" : "strong",
             Classes = { StudioClasses.SourceTagTagChoice }
         };

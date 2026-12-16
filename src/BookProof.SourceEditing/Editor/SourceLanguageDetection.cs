@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Typography;
 
@@ -67,7 +68,7 @@ public static partial class SourceLanguageDetection
 
     private static SourceStructureResult Apply( string source, int anchor, int active, string tag, ValidationProfile profile, CancellationToken ct )
     {
-        var range = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span );
+        var range = SourceTags.Wrap( source, anchor, active, HtmlTags.Span );
         var target = SourceLanguage.Describe( range.Text, range.Anchor, range.Active, ct: ct );
         var preview = SourceLanguage.Preview( range.Text, target, new( LanguageMode.Tag, tag ), profile, ct );
         return new( preview.After, preview.MapOffset( range.Anchor ), preview.MapOffset( range.Active ) );

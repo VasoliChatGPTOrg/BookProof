@@ -43,7 +43,7 @@ public static class SourceLinks
 
     private static SourceStructureResult Insert( string source, int anchor, int active, string attribute, CancellationToken ct )
     {
-        var wrapped = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span );
+        var wrapped = SourceTags.Wrap( source, anchor, active, HtmlTags.Span );
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );
         var elements = SourceXml.Read( wrapped.Text, ct ).ToArray();

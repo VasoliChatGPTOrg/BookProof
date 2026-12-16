@@ -87,7 +87,7 @@ public static partial class SourceIndex
     private static ( string Text, int Start ) Mark( string source, int anchor, int active, string id, CancellationToken ct )
     {
         var start = Math.Min( anchor, active );
-        var wrapped = SourceStructure.Wrap( source, anchor, active, HtmlTags.Span ).Text;
+        var wrapped = SourceTags.Wrap( source, anchor, active, HtmlTags.Span ).Text;
         var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element is { Local: HtmlTags.Span, AttributeCount: 0 } );
         var attributes = $" {MarkupAttributes.Id}=\"{id}\" {EpubNamespace} epub:type=\"{TermType}\"";
         var text = wrapped[ .. ( span.OpenEnd - 1 ) ] + attributes + wrapped[ ( span.OpenEnd - 1 ) .. ];

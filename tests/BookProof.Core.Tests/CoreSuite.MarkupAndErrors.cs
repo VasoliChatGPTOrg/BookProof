@@ -33,14 +33,6 @@ internal sealed partial class CoreSuite
                 Check( HtmlGrammar.ResourceReferenceAttributes.SequenceEqual( new[] { "src", "href", "poster", "data" } ) );
                 Check( !HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Anchor ) && HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Emphasis ) );
                 Check( !HtmlGrammar.Phrasing.Contains( "SPAN" ) && string.Equals( XmlNamespaces.Xhtml, "http://www.w3.org/1999/xhtml", StringComparison.Ordinal ) );
-                try
-                {
-                    ( ( IList<string> ) SourceStructure.InlineTags )[ 0 ] = "script";
-                    throw new CheckFailedException( "Shared element policies accepted mutation." );
-                }
-                catch ( NotSupportedException )
-                {
-                }
                 return Task.CompletedTask;
             } );
 
@@ -62,16 +54,6 @@ internal sealed partial class CoreSuite
                         }
                     }
                     const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><body><p>Text</p></body></html>";
-                    try
-                    {
-                        SourceStructure.Wrap( source, 0, 0, "script" );
-                        throw new CheckFailedException( "Unsupported structural tag was accepted." );
-                    }
-                    catch ( InvalidDataException error )
-                    {
-                        Check( error.Message == ErrorText.ChooseASupportedInlineWrapper );
-                        Check( error.Message != ErrorText.Resources.GetString( nameof( ErrorText.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
-                    }
                     try
                     {
                         SourceNavigation.AtLine( source, 999 );

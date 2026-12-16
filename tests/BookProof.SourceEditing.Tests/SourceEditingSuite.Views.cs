@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.View.TestFixtures;
 

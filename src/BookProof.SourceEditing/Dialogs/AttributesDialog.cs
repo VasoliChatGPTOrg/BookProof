@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing;
 using Avalonia.Layout;
 
 namespace Vipl.BookProof.SourceEditing;
