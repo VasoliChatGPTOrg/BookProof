@@ -8,8 +8,13 @@ namespace Vipl.BookProof.SourceEditing;
 /// </summary>
 public static class SourceContextMenu
 {
-    public static ContextMenu Create( TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate,
-        Func<string, string?> unavailable, Action<string> execute, IEnumerable<( string Title, string Id )> formatting )
+    public static ContextMenu Create( TextEditor editor,
+        SourceGrammar grammar,
+        Action<ContextMenu> addHistory,
+        Action activate,
+        Func<string, string?> unavailable,
+        Action<string> execute,
+        IEnumerable<( string Title, string Id )> formatting )
     {
         var menu = new ContextMenu();
         addHistory( menu );
