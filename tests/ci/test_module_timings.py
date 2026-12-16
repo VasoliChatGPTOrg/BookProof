@@ -1,6 +1,7 @@
 """#670: the module matrix must distinguish measured work from reuse and preserve failing gates."""
 from contextlib import redirect_stdout
 import io
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -126,6 +127,30 @@ class MatrixReportTests(unittest.TestCase):
 
     def render(self, *jobs):
         return timings.report([{'total_count': len(jobs), 'jobs': jobs}], self.logs)
+
+    # #675/#643. In build 1610 twelve dependent packages had no verification job. Use the historical
+    # registry and require every package of an owner, without counting layouts or generators as owners.
+    def test_inventory_uses_the_tested_commit_and_distinguishes_missing_jobs(self):
+        names = [f'BookProof.Module.M{index}' for index in range(1, 7)]
+        registry = {'modules': [{'id': name} for name in names],
+                    'functional_owners': {'Reader': names[:2], 'Editor': names[2:4], 'Proofing': names[4:5]}}
+        jobs = [self.job(1), self.job(2, check='skipped'), self.job(3), self.job(5, conclusion='failure'), self.job(6)]
+        with patch('module_timings.subprocess.run') as show:
+            show.return_value.returncode = 0
+            show.return_value.stdout = json.dumps(registry).encode()
+            result = timings.report([{'total_count': len(jobs), 'jobs': jobs}], owners=True)
+            self.assertEqual(['git', 'show', FIRST_COMMIT + ':build/modules.json'], show.call_args.args[0])
+            self.assertIn('**4/6** packages verified.', result)
+            self.assertIn('**1/3** functional areas have all listed packages verified.', result)
+            self.assertIn('All listed packages passed for Reader.', result)
+            self.assertIn('No verification job reported for BookProof.Module.M4.', result)
+            registry['modules'].pop()
+            show.return_value.stdout = json.dumps(registry).encode()
+            with self.assertRaisesRegex(ValueError, 'Unregistered module jobs'):
+                timings.report([{'total_count': len(jobs), 'jobs': jobs}], owners=True)
+            show.return_value.returncode = 1
+            with self.assertRaisesRegex(ValueError, 'Fetch the tested revision'):
+                timings.report([{'total_count': len(jobs), 'jobs': jobs}], owners=True)
 
     # #670. In run 1291, inspecting Core tests took much longer than running them.
     # Rank the actual job spans and keep the scope on the slowest leaf, including failed work.

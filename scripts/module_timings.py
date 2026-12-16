@@ -6,8 +6,9 @@ from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import re
+import subprocess
 
-from module_build import SOURCE_REPOSITORY
+from module_build import REGISTRY, ROOT, SOURCE_COMMIT, SOURCE_REPOSITORY
 
 JOB_TIME_RESOLUTION = timedelta(seconds=1)
 JOB = re.compile(r'(BookProof\.Module\.[A-Za-z0-9_.-]+) / Cleanup, quality, tests and package')
@@ -109,7 +110,35 @@ def module_table(rows):
         yield f'| [{owner}]({url}) | {outcome} | {duration:.1f} | {phase} | {seconds} |'
 
 
-def report(pages, folder=None, *, split_scopes=False):
+def owner_summary(matrix):
+    """Match verification jobs to the tested revision, even while newer changes are on main."""
+    commit = matrix[0][1]['head_sha']
+    if not SOURCE_COMMIT.fullmatch(commit):
+        raise ValueError('Expected a full commit ID for the module registry')
+    source = subprocess.run(['git', 'show', f'{commit}:{REGISTRY}'], cwd=ROOT, capture_output=True)
+    if source.returncode:
+        raise ValueError(f'Cannot read {REGISTRY} at {commit}. Fetch the tested revision first.')
+    registry = json.loads(source.stdout)
+    packages = {item['id'] for item in registry['modules']}
+    owners = registry['functional_owners']
+    outcomes = {package: origin(job) for package, job in matrix}
+    unexpected = outcomes.keys() - packages
+    if unexpected:
+        raise ValueError(f'Unregistered module jobs at {commit}: {sorted(unexpected)}')
+    verified = {name for name, outcome in outcomes.items() if outcome in ('built', 'reused')}
+    covered = [owner for owner, required in owners.items() if required and set(required) <= verified]
+    yield ''
+    yield f'**{len(verified)}/{len(packages)}** packages verified. ' \
+          f'**{len(covered)}/{len(owners)}** functional areas have all listed packages verified.'
+    yield 'This measures package checks only. Feature scope and integration require separate evidence.'
+    if covered:
+        yield 'All listed packages passed for ' + ', '.join(covered) + '.'
+    missing = packages - outcomes.keys()
+    if missing:
+        yield 'No verification job reported for ' + ', '.join(sorted(missing)) + '.'
+
+
+def report(pages, folder=None, *, split_scopes=False, owners=False):
     matrix = matrix_jobs(pages)
     first = matrix[0][1]
     counts = Counter()
@@ -153,6 +182,8 @@ def report(pages, folder=None, *, split_scopes=False):
         span = (max(end for _, end in durations) - min(start for start, _ in durations)).total_seconds()
         _, work = measured_time(durations)
         lines.append(f'Completed jobs spanned {span:.1f} seconds and used {work:.2f} runner minutes.')
+    if owners:
+        lines.extend(owner_summary(matrix))
     if missing_times:
         lines.append('No job duration for ' + ', '.join(sorted(missing_times)) + '.')
     if problems:
@@ -181,12 +212,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pages', type=Path, nargs='+', help='JSON pages from the GitHub Actions jobs endpoint')
     parser.add_argument('--logs', type=Path, help='Directory of raw GitHub logs named <job ID>.log')
+    parser.add_argument('--owners', action='store_true',
+                        help='Compare package jobs with the functional inventory at the tested Git commit')
     parser.add_argument('--split-scopes', action='store_true',
                         help='Separate source analysis, test analysis and each test project in the phase table')
     args = parser.parse_args()
     try:
         pages = [json.loads(path.read_text(encoding='utf-8-sig')) for path in args.pages]
-        print(report(pages, args.logs, split_scopes=args.split_scopes))
+        print(report(pages, args.logs, split_scopes=args.split_scopes, owners=args.owners))
     except (OSError, KeyError, ValueError) as error:
         parser.error(str(error))
 

@@ -137,7 +137,14 @@ mkdir -p timings
 gh api "repos/{owner}/{repo}/actions/jobs/$JOB_ID/logs" > "timings/$JOB_ID.log"
 python3 scripts/module_timings.py jobs.json --logs timings
 python3 scripts/module_timings.py jobs.json --logs timings --split-scopes
+python3 scripts/module_timings.py jobs.json --owners
 ```
+
+The optional `--owners` view reads the manifest from the tested Git commit.
+Fetch that revision if it is absent. The report flags missing package jobs
+and counts a functional area only when each listed package has a passing
+build or verified reuse in that attempt. It cannot establish completion of
+the feature or its end-to-end tests.
 
 The matrix span includes gaps between completed module jobs. Runner minutes count
 each job separately, including setup and cache transfer. They measure work and do
