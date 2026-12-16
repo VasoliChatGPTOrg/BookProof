@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Lexicon;
 
 namespace Vipl.BookProof.App.Tests;
 

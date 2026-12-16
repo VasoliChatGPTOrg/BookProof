@@ -77,6 +77,8 @@ class ModuleBuildTests(unittest.TestCase):
         consumers.add('BookProof.Module.Navigation')
         # #651: the shared status contribution contract is portable, independent of the ribbon renderer.
         consumers.add('BookProof.Module.Shell')
+        # #653: the dictionary module contributes its own command placements.
+        consumers.add('BookProof.Module.Lexicon')
         # #655. Reading owns the fields selected by the portable ribbon descriptors.
         consumers.add('BookProof.Module.Reading')
         self.assertEqual({'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Ribbon', *consumers},
@@ -376,7 +378,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
                           'BookProof.Module.References', 'BookProof.Module.Zotero',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
-                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
+                          'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.Lexicon', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
 
     def test_navigation_providers_change_independently_of_shell_and_layouts(self):
@@ -435,7 +437,7 @@ class ModuleBuildTests(unittest.TestCase):
         changed = {**files, path: (files[path][0], 'c' * 40)}
         after = plan(registry, changed)['modules']
         self.assertEqual({owner, 'BookProof.Module.Preparation', 'BookProof.Module.Automation', 'BookProof.Module.Proofing',
-                          'BookProof.Module.SourceEditing', 'BookProof.Module.Formatting', 'BookProof.Module.Print'},
+                          'BookProof.Module.SourceEditing', 'BookProof.Module.Formatting', 'BookProof.Module.Print', 'BookProof.Module.Lexicon'},
                          {m['id'] for m in after if m['version'] != before[m['id']]['version']})
 
     def test_style_worker_is_independent_of_layout_and_editor(self):
@@ -487,7 +489,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
         # #651: the shell hosts its own panels and status fields, still without concrete feature dependencies.
         self.check_session_package('Shell', 'ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Ribbon.Contracts',))
+                                   uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon',))
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.

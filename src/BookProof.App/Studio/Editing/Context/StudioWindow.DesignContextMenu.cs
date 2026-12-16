@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
         new( null, () => AnyAvailable( "footnote-remove" ), "footnote-remove" ),
         // Adding a word is always possible, so the finding itself decides whether the proofing actions belong here.
         new( UiText.Proofing, () => AnyAvailable( "ignore-once" ), "replace-proof-issue", "ignore-once", "ignore-all", "add-project-word" ),
-        new( UiText.Review, () => AnyAvailable( "accept", "restore", "skip-change", "mark-unresolved" ), "accept", "restore", "skip-change", "mark-unresolved" ),
+        new( ControlsText.Review, () => AnyAvailable( "accept", "restore", "skip-change", "mark-unresolved" ), "accept", "restore", "skip-change", "mark-unresolved" ),
         new( null, null, "view-code" )
     ];
 

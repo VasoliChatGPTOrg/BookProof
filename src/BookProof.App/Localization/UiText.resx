@@ -939,9 +939,6 @@
   <data name="RetryProjectSave" xml:space="preserve">
     <value>Retry save</value>
   </data>
-  <data name="Review" xml:space="preserve">
-    <value>Review</value>
-  </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Review the selected book-wide validation problem. No files were written.</value>
   </data>

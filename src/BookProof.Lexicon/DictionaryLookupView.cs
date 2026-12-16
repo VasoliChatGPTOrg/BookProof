@@ -1,14 +1,21 @@
-using Vipl.BookProof.Lexicon;
+using Avalonia.Controls;
 using Vipl.BookProof.Lexicon.Localization;
+using Vipl.BookProof.Typography;
+using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Dialogs;
+using Vipl.BookProof.UI.Localization;
+using Vipl.BookProof.UI.Themes;
+using static Vipl.BookProof.UI.Controls.StudioControls;
+using static Vipl.BookProof.UI.Dialogs.DialogForms;
 
-namespace Vipl.BookProof.App.Lexicon;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>
 /// Looks a word up in the imported dictionaries of its language (#440) and lists them with their attribution. The
 /// look-up reads only those dictionaries and changes neither the book nor a draft; adding or removing a dictionary
 /// closes the dialog with that request, and the window reopens it on the same word.
 /// </summary>
-internal sealed class DictionaryLookupView : DialogView
+public sealed class DictionaryLookupView : DialogView
 {
     private readonly LexicalDictionaries _sources;
     private readonly TextBox _word, _language;
@@ -17,7 +24,7 @@ internal sealed class DictionaryLookupView : DialogView
 
     private DictionaryLookupQuery Query => new( _word.Text, _language.Text );
 
-    internal DictionaryLookupView( DictionaryLookupRequest request )
+    public DictionaryLookupView( DictionaryLookupRequest request )
     {
         _sources = request.Dictionaries;
         Title = DictionaryUiText.DictionaryLookupCommandTitle;

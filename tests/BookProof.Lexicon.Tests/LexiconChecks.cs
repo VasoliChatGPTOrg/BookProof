@@ -2,8 +2,12 @@ using System.Buffers.Binary;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
 using Vipl.BookProof.Lexicon.Localization;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Routing;
 
 namespace Vipl.BookProof.Lexicon.Tests;
 
@@ -163,6 +167,22 @@ internal static partial class LexiconChecks
     internal static async Task<int> RunAsync()
     {
         var failed = 0;
+
+        // #653 and #646: the installed module supplies both the selection handler and its three placements without either host.
+        await Test( "The dictionary module registers one handler for reading and editing",
+            () =>
+        {
+            var services = new ServiceCollection();
+            var module = new DictionaryModule();
+            module.Register( services );
+            var command = module.Definitions.Single();
+            Check( command.Id == "dictionary-lookup" && command.RequiredContentScope == ContentCommandScope.All );
+            Check( services.Single( entry => entry.ServiceType == typeof( IStudioContentCommand ) ).ImplementationType == typeof( DictionaryLookupCommand ) );
+            Check( module.Placements.All( item => item.Id == command.Id ) );
+            Check( module.Placements.Select( item => item.Surface ).ToHashSet().SetEquals(
+                [ StudioCommandSurface.ReadingDictionaries, StudioCommandSurface.ProofingDictionaries, StudioCommandSurface.DesignText ] ) );
+            return Task.CompletedTask;
+        } );
 
         // #667 routes the #521, #653 and #659 runtime checks to the owner of the packaged resources.
         await Test( "Lexicon translates every interface template in both Serbian scripts", () => SerbianCatalogChecks.Verify( DictionaryUiText.Resources ) );

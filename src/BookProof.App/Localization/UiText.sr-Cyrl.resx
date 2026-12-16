@@ -940,9 +940,6 @@
   <data name="RetryProjectSave" xml:space="preserve">
     <value>Понови чување</value>
   </data>
-  <data name="Review" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
   <data name="ReviewTheSelectedBookWideValidationProblemNoFiles" xml:space="preserve">
     <value>{0} Прегледајте изабрани проблем валидације на нивоу књиге. Ниједна датотека није уписана.</value>
   </data>

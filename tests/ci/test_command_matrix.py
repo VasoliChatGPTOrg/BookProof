@@ -1133,14 +1133,14 @@ class CommandMatrixTests(unittest.TestCase):
         row = next(row for row in self.rows if row['id'] == 'dictionary-lookup')
         self.assertEqual('Review', row['category'])
         self.assertTrue(row['registered'])
-        self.assertEqual(['src/BookProof.App/Lexicon/DictionaryLookupCommand.cs'], row['handlers'])
+        self.assertEqual(['src/BookProof.Lexicon/DictionaryLookupCommand.cs'], row['handlers'])
         # #647 moves the original #653 placement into Reading. Keep all three independent surfaces.
         self.assertCountEqual(['ReadingRibbon.cs', 'StudioWindow.WorkspaceRibbon.cs',
                                'StudioWindow.DesignContextMenu.cs'], [Path(path).name for path in row['placements']])
 
     def test_module_definition_alone_does_not_prove_registration(self):
         # #646: a handler's constant may still be referenced by metadata after its registration disappears.
-        directory = ROOT / 'src/BookProof.App/Lexicon'
+        directory = ROOT / 'src/BookProof.Lexicon'
         module = directory / 'DictionaryModule.cs'
         handler = directory / 'DictionaryLookupCommand.cs'
         sources = {path: path.read_text(encoding='utf-8') for path in (module, handler)}
@@ -1178,7 +1178,7 @@ class CommandMatrixTests(unittest.TestCase):
     def test_omitted_feature_cannot_supply_a_handler_or_placement(self):
         # #645/#646: source still exists on disk when the manifest does not import the Lexicon feature.
         app = ROOT / 'src/BookProof.App'
-        sources = {path: path.read_text(encoding='utf-8') for path in (app / 'Lexicon').glob('*.cs')}
+        sources = {path: path.read_text(encoding='utf-8') for path in (ROOT / 'src/BookProof.Lexicon').glob('*.cs')}
         without_lexicon = app / 'References/ReferencesFeature.targets'
         self.assertEqual(('', {}, {}), command_matrix.module_catalog(sources, without_lexicon))
 

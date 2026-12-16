@@ -3,9 +3,6 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_LEXICON</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeLexicon)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.Lexicon" StudioModule="Vipl.BookProof.App.Lexicon.DictionaryModule" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(BookProofIncludeLexicon)' == 'false'">
-    <Compile Remove="$(AppSources)Lexicon/**/*.cs" />
+    <BookProofModuleReference Include="BookProof.Module.Lexicon" StudioModule="Vipl.BookProof.Lexicon.DictionaryModule" ProjectPath="../BookProof.Lexicon/BookProof.Lexicon.csproj" />
   </ItemGroup>
 </Project>

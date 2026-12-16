@@ -220,4 +220,7 @@
   <data name="PdfPositionLabel" xml:space="preserve">
     <value>EPUB стр. {0}</value>
   </data>
+  <data name="Review" xml:space="preserve">
+    <value>Преглед</value>
+  </data>
 </root>

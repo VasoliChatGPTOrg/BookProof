@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
         };
         monitor.Failed += error =>
         {
-            if ( OperationFailure( error, UiText.Review, FindingsText.DraftAnalysisFailed ) is { } failure )
+            if ( OperationFailure( error, ControlsText.Review, FindingsText.DraftAnalysisFailed ) is { } failure )
             {
                 GlobalStatus.Text = failure;
             }

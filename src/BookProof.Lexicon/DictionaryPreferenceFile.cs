@@ -1,15 +1,15 @@
-using Vipl.BookProof.Lexicon;
+using Vipl.BookProof.Shell.Preferences;
 
-namespace Vipl.BookProof.App.Lexicon;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>Persists the library's source list as a user preference with the established path and JSON shape.</summary>
-internal sealed class DictionaryPreferenceFile( IWorkspacePreferences preferences ) : ILexicalDictionarySourceStore
+public sealed class DictionaryPreferenceFile( IWorkspacePreferences preferences ) : ILexicalDictionarySourceStore
 {
     private readonly PreferenceStore<LexicalDictionarySource[]> _store = new(
         Path.Combine( Path.GetDirectoryName( preferences.SettingsPath )!, DictionaryPreferenceJson.SettingsFile ), [],
         DictionaryPreferenceJson.Default.LexicalDictionarySourceArray, normalize: LexicalDictionaryLibrary.NormalizeSources );
 
-    internal string SettingsPath => _store.FilePath;
+    public string SettingsPath => _store.FilePath;
 
     public IReadOnlyList<LexicalDictionarySource> Current => _store.Current;
 

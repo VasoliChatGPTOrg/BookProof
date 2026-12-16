@@ -1,19 +1,20 @@
-using Vipl.BookProof.Lexicon;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell.Routing;
+using Vipl.BookProof.Typography;
 
-namespace Vipl.BookProof.App.Lexicon;
+namespace Vipl.BookProof.Lexicon;
 
 /// <summary>Looks up the word at the caret or the first selected word in the imported dictionaries of its language (#440).</summary>
-internal sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, IDictionaryLookupDialogs dialogs ) : IStudioContentCommand
+public sealed class DictionaryLookupCommand( LexicalDictionaryLibrary library, IDictionaryLookupDialogs dialogs ) : IStudioContentCommand
 {
-    internal const string CommandId = "dictionary-lookup";
+    public const string CommandId = "dictionary-lookup";
 
     public string Id => CommandId;
 
     public ContentCommandScope Scope => ContentCommandScope.All;
 
-    internal LexicalDictionaryLibrary Library { get; } = library;
+    public LexicalDictionaryLibrary Library { get; } = library;
 
     public Task ExecuteAsync( ContentCommandInvocation invocation )
     {

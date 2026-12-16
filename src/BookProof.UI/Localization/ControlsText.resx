@@ -219,4 +219,7 @@
   <data name="PdfPositionLabel" xml:space="preserve">
     <value>EPUB p. {0}</value>
   </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
 </root>

@@ -18,7 +18,7 @@ WORKSPACES = ('Edit', 'Compare', 'Reading', 'Print', 'Structure', 'Review', 'Pub
 # #647: Structure is a reserved namespace in Visual Basic (CA1716). Keep the stable workspace ID.
 NAMESPACES = {'Structure': 'BookStructure'}
 LAYOUTS = [f'Vipl.BookProof.Workspaces.{NAMESPACES.get(name, name)}.{name}WorkspaceModule' for name in WORKSPACES]
-LEXICON = 'Vipl.BookProof.App.Lexicon.DictionaryModule'
+LEXICON = 'Vipl.BookProof.Lexicon.DictionaryModule'
 REFERENCES = 'Vipl.BookProof.App.References.ReferencesModule'
 ZOTERO = 'Vipl.BookProof.App.References.ZoteroModule'
 

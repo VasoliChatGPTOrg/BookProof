@@ -39,7 +39,7 @@ PLACEMENT_PARTS = ('Ribbon', 'Menu', 'Workspaces', 'PrintRibbons', 'Toolbar')
 # with two of the host's categories. The host's command catalog names each category from the catalog that owns it.
 # #649 (publication dashboard moved to EpubStructure): its Validation row shows the caption of the Validation category,
 # so the catalog of the shared controls owns that caption as well.
-CATEGORY_CATALOGS = {'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
+CATEGORY_CATALOGS = {'Review': 'ControlsText', 'Styles': 'FormattingText', 'Insert': 'ControlsText', 'Language': 'ControlsText',
                      'RibbonDictionaries': 'ProofingText', 'TypographyGroup': 'ProofingText', 'Validation': 'ControlsText'}
 DEFINITION = re.compile(r'new\( "([a-z0-9-]+)", (?:UiText\.Format\([^)]*\)|[^,]+), (?:UiText|ControlsText)\.(\w+)')
 TABLE_ACTIONS = ROOT / 'src/BookProof.App/Commands/TableEditingCommands.cs'
@@ -102,7 +102,7 @@ CORRECTION_COMMANDS = PROOFING_COMMANDS.with_name('ProofingCorrectionCommands.cs
 CORRECTION_PANEL = ROOT / 'src/BookProof.App/Studio/Editing' / 'Proofing/StudioWindow.ProofingReplacement.cs'
 PROOFING_SCAN = PROOFING_COMMANDS.with_name('ProofingScanCommands.cs')
 SCAN_PROJECTION = ('.. ProofingScanCommands.Combined.Select( command => new CommandDefinition( command.Id,\n'
-                   '            UiText.Lookup( command.TitleKey ), UiText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),')
+                   '            UiText.Lookup( command.TitleKey ), ControlsText.Review, Tone: CommandTone.Success, Icon: command.Icon ) ),')
 PROOFING_SETTINGS = PROOFING_COMMANDS.with_name('ProofingSettingsCommands.cs')
 EDITING_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs'
 TABLE_PANEL = EDITING_PANEL.with_name('StudioWindow.TableEditing.cs')

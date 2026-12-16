@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
         // Table, image, proofing and review actions have no target in a plain paragraph, so they and their dividers are absent.
         foreach ( var caption in new[]
         {
-            UiText.Table, UiText.Image, UiText.Proofing, UiText.Review
+            UiText.Table, UiText.Image, UiText.Proofing, ControlsText.Review
         } )
         {
             var group = Group( plain, caption );
