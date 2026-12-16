@@ -2566,6 +2566,40 @@ with Findings. The owner decides (open question 1).
   RID. It adds a trust and signing surface. MOD-30 (#674) evaluates it as a
   separate opt-in profile.
 
+#### Desktop evaluation (#674, 2026-12-16)
+
+The [FR17-TEST catalog](https://github.com/VasoliChatGPTOrg/FR17-TEST/blob/ccd5e2fc012e04655ef90ed78cb611d4ba12f6df/src/FineReader.App/Modules/ModuleCatalog.cs)
+loads an ordered list of module folders and discovers one exported implementation
+per assembly. Its [load context](https://github.com/VasoliChatGPTOrg/FR17-TEST/blob/ccd5e2fc012e04655ef90ed78cb611d4ba12f6df/src/FineReader.App/Modules/ModuleLoadContext.cs)
+shares the host assemblies, then earlier module assemblies, then resolves private
+dependencies and native imports from the module's deployment. Linked targets
+disable folder discovery. That design makes it possible to add a desktop
+workspace after installation at the cost of a second distribution profile.
+
+BookProof keeps linked constructors for every head. The NuGet graph already
+provides versioned delivery and optional features. Loading by simple assembly
+name would allow an earlier dependency to control the type identity seen by a
+later module. Composition, Avalonia, shared document types and native rendering
+libraries must be consistent in the process. Separate load contexts cannot
+isolate untrusted code or guarantee that two native versions coexist safely.
+
+A future desktop profile would need an explicit owner decision, a signed
+manifest of permitted packages and hashes, a compatible shared API version,
+a per-RID native dependency check and restart-only activation. Reject missing,
+unexpected or incompatible modules before activating the workspace. Test
+private managed dependency conflicts and native resolution on each supported
+RID. Preserve the default single-file executable and never scan writable user
+folders at startup.
+
+The [Windows x64 preview 0.3.0.854](https://github.com/VasoliChatGPTOrg/BookProof/releases/tag/windows-test-0.3.0.854)
+was 71,869,125 bytes at `430a8190`. This historical prerelease predates the
+extraction. The original run has expired. The Windows x64 and x86 jobs now
+record executable bytes and elapsed milliseconds from launching the isolated
+executable through `--verify-distribution` and exit in the step summary.
+This includes bundle extraction and verification. No measurement of time to
+the first interactive window or comparable folder-profile build is available.
+Do not infer a startup improvement from the package count.
+
 ### ADR-4: One transactional session; feature domain logic out of `EditingSession` partials
 
 - **Decision.** Keep a single `EditingSession`, a single history and Undo, and

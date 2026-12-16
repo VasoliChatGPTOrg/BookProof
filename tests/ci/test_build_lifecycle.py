@@ -200,6 +200,16 @@ class ReleaseTests(unittest.TestCase):
             discard(api, {'id': 13, 'draft': False, 'tag_name': 'build-0.2.0.16'})
         api.request.assert_not_called()
 
+    # #674. Measure the same isolated process as the distribution check, with no second launch or sidecar files.
+    def test_distribution_measurement_covers_one_standalone_launch(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/build.yml').read_text(encoding='utf-8')
+        check = workflow.split('- name: Verify the standalone Windows executable', 1)[1].split('- name:', 1)[0]
+        self.assertEqual(1, check.count('Start-Process'))
+        stages = ['Stopwatch]::StartNew()', 'Start-Process', '$verification.Stop()', 'The executable needs adjacent files',
+                  '$exe.Length', '$verification.ElapsedMilliseconds']
+        positions = [check.index(stage) for stage in stages]
+        self.assertEqual(sorted(positions), positions)
+
     def test_verified_windows_preview_remains_downloadable_when_release_publication_fails(self):
         workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/build.yml').read_text(encoding='utf-8')
         verification = workflow.split('- name: Verify the standalone Windows executable', 1)[1].split('- name:', 1)[0]
