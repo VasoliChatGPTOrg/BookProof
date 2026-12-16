@@ -678,6 +678,33 @@ internal sealed partial class ShellSuite : BookFixtureSuite
                 operations.Add( "apply" );
             }
         } );
+        // #317, #648 and #651. A newer draft can replace a pending one without changing the count in the prompt.
+        await Test( "Removing the revision requires fresh confirmation after a draft changes", async () =>
+        {
+            var session = new EditingSession();
+            var book = await BookAsync();
+            session.SetBook( BookSide.Revision, book );
+            var draft = session.Open( BookSide.Revision, "first.xhtml" );
+            session.UpdateDraft( draft, "<first" );
+            List<BookSide> shown = [];
+            var captures = 0;
+            BookSources sources = new( () => session, new(), () => captures ++, () => throw new InvalidOperationException(), side =>
+            {
+                shown.Add( side );
+                return Task.CompletedTask;
+            } );
+            var result = await sources.RemoveAsync( BookSide.Revision, ( _, _ ) =>
+            {
+                session.UpdateDraft( draft, "<second" );
+                return Task.FromResult( ConfirmationChoice.Discard );
+            } );
+            Check( result is null && captures == 0 && shown.Count == 0 );
+            Check( session.Project.After == book && draft.Draft == "<second" && draft.Modified );
+            result = await sources.RemoveAsync( BookSide.Revision, ( _, _ ) => Task.FromResult( ConfirmationChoice.Discard ) );
+            Check( result is not null && captures == 1 && shown is [ BookSide.Revision ] );
+            Check( session.Project.After is null && !session.HasDrafts );
+        } );
+
         // #646, fdbeb901 and the Apply/Save/Export contract. All writers share the busy gate, including dictionary export.
         await Test( "File commands cannot overlap dictionary writes and return to the same valid draft",
             async () =>

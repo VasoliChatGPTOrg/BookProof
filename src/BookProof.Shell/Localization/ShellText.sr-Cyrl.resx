@@ -850,4 +850,19 @@
   <data name="RefreshOutline" xml:space="preserve">
     <value>Освежи структуру</value>
   </data>
+  <data name="BookSourceRemoved" xml:space="preserve">
+    <value>{0} је уклоњен из пројекта; сачувајте да бисте задржали промену.</value>
+  </data>
+  <data name="RemoveOriginalConsequence" xml:space="preserve">
+    <value>Оригинал напушта пројекат заједно са калибрацијом страна, а поређење и његове одлуке о прегледу више не важе. Ревизија и оригинална датотека на диску остају непромењене.</value>
+  </data>
+  <data name="RemoveRevisionConsequence" xml:space="preserve">
+    <value>Ревизија напушта пројекат заједно са историјом измена, а поређење и његове одлуке о прегледу више не важе. Оригинал и EPUB датотека на диску остају непромењени; извезите или сачувајте пре тога да бисте задржали измене.</value>
+  </data>
+  <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
+    <value>Одбацује се непримењених нацрта ревизије: {0}.</value>
+  </data>
+  <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
+    <value>Сачекајте упис датотеке пре замене књиге.</value>
+  </data>
 </root>

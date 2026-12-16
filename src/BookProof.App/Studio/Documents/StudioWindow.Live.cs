@@ -18,70 +18,30 @@ public sealed partial class StudioWindow
 
     private TextBox? _activeText;
 
-    internal async Task LoadBookAsync( BookSide side, Book book )
-    {
-        if ( FileWriteInProgress )
-        {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingABook );
-        }
+    private BookSources Sources => field ??= new( () => _closed ? null : Session, _fileWrites,
+        CaptureWorkspaceReading, () => _inputGate.Lock( DocumentHost, LeftHost, InspectorHost ), PresentBookAsync );
 
-        CaptureWorkspaceReading();
-        using var input = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        _fileWrites.ClearFailure( FileWrite.Project );
-        _fileWrites.ClearFailure( FileWrite.Revision );
-        Session.SetBook( side, book );
-        Positions.EndReveal( side );
-        PdfFocused = false;
-        if ( side == BookSide.Revision )
-        {
-            SelectSideForRebuild( BookSide.Revision );
-        }
+    internal Task LoadBookAsync( BookSide side, Book book ) => Sources.LoadAsync( side, book );
 
-        SetWorkMode( State.Mode );
-        await RefreshAfterStructureChangeAsync();
-    }
-
-    /// <summary>
-    /// Detaches one book after confirmation. Pending drafts of that book refuse; its views, reading positions and the
-    /// comparison decisions go with it, and the workspace switches to the layout the remaining sources support. The file
-    /// the book was loaded from is not touched.
-    /// </summary>
     private async Task RemoveBookAsync( BookSide side )
     {
-        if ( Session.BookFor( side ) is not { } book )
-            return;
-        var session = Session;
-        // Only revision drafts may be discarded by the removal itself; the confirmation names how many.
-        var drafts = side == BookSide.Revision ? Session.Buffers.Where( buffer => buffer.Side == side && buffer.Modified ).ToArray() : [];
-        var consequence = side == BookSide.Original ? UiText.RemoveOriginalConsequence
-            : drafts.Length == 0 ? UiText.RemoveRevisionConsequence
-            : UiText.RemoveRevisionConsequence + " " + UiText.Format( UiText.RemoveRevisionDiscardsDrafts, drafts.Length );
-        if ( await Choices.RemoveSourceAsync( this, book.Title, consequence ) != ConfirmationChoice.Discard
-            || !ReferenceEquals( session, Session ) || !ReferenceEquals( Session.BookFor( side ), book )
-            || Session.Buffers.Count( buffer => buffer.Side == side && buffer.Modified ) != drafts.Length )
-            return;
-        if ( FileWriteInProgress )
+        if ( await Sources.RemoveAsync( side, ( title, message ) => Choices.RemoveSourceAsync( this, title, message ) ) is { } status )
         {
-            throw new BookOperationRefusedException( UiText.WaitForTheFileWriteBeforeReplacingABook );
+            GlobalStatus.Text = status;
         }
+    }
 
-        CaptureWorkspaceReading();
-        foreach ( var draft in drafts )
-        {
-            draft.Discard();
-        }
-
-        Session.RemoveBook( side );
+    private Task PresentBookAsync( BookSide side )
+    {
         Positions.EndReveal( side );
         PdfFocused = false;
-        if ( Session.Project.Before is null || Session.Project.After is null )
+        if ( side == BookSide.Revision && Session.Project.After is not null )
         {
-            State.ThreeWay = false;
+            SelectSideForRebuild( side );
         }
 
         SetWorkMode( State.Mode );
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.BookSourceRemoved, UiText.Caption( side ) );
+        return RefreshAfterStructureChangeAsync();
     }
 
     // Session: kept, the replacement shows its workspace through RefreshAfterStructureChangeAsync on this slot, which supersedes an earlier refresh or validation.

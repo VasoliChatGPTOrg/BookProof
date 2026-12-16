@@ -879,9 +879,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="WaitForTheCurrentToolOrDocumentOperation" xml:space="preserve">
     <value>Sačekajte da se završi trenutna operacija alata ili dokumenta.</value>
   </data>
-  <data name="WaitForTheFileWriteBeforeReplacingABook" xml:space="preserve">
-    <value>Sačekajte upis datoteke pre zamene knjige.</value>
-  </data>
   <data name="WaitForTheFileWriteBeforeReplacingTheSource" xml:space="preserve">
     <value>Sačekajte upis datoteke pre zamene izvornog PDF-a.</value>
   </data>
@@ -1823,18 +1820,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PdfSourceRemoved" xml:space="preserve">
     <value>Skenirani PDF je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
-  </data>
-  <data name="RemoveOriginalConsequence" xml:space="preserve">
-    <value>Original napušta projekat zajedno sa kalibracijom strana, a poređenje i njegove odluke o pregledu više ne važe. Revizija i originalna datoteka na disku ostaju nepromenjene.</value>
-  </data>
-  <data name="RemoveRevisionConsequence" xml:space="preserve">
-    <value>Revizija napušta projekat zajedno sa istorijom izmena, a poređenje i njegove odluke o pregledu više ne važe. Original i EPUB datoteka na disku ostaju nepromenjeni; izvezite ili sačuvajte pre toga da biste zadržali izmene.</value>
-  </data>
-  <data name="BookSourceRemoved" xml:space="preserve">
-    <value>{0} je uklonjen iz projekta; sačuvajte da biste zadržali promenu.</value>
-  </data>
-  <data name="RemoveRevisionDiscardsDrafts" xml:space="preserve">
-    <value>Odbacuje se neprimenjenih nacrta revizije: {0}.</value>
   </data>
   <data name="ReviewBatchSelectChanges" xml:space="preserve">
     <value>Izaberite jednu ili više promena na listi promena; Ctrl ili Shift dodaje izboru.</value>
