@@ -663,4 +663,13 @@
   <data name="AutomationPanel" xml:space="preserve">
     <value>Automation plan</value>
   </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Exported {0} stages to {1}.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Imported {0} stages from {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} was not imported: {1}</value>
+  </data>
 </root>

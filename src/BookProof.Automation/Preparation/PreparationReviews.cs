@@ -57,6 +57,35 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
     private EditingSession Session => host.Session;
     private WorkspaceState State => Session.Workspace;
 
+    /// <summary>Stage dialogs share the rule file services but never apply a preview or save project rules.</summary>
+    public async Task<AutomationStage?> ChooseStageRulesAsync( AutomationStageKind kind, AutomationStage? stage, int stageCount )
+    {
+        var session = Session;
+        if ( host.Closed || session.Project.After is not { } book )
+            return null;
+        ImmutableArray<string> documents = [ .. book.AllDocuments.Select( document => document.Path ) ];
+        var name = stage?.Name ?? ControlsText.Format( ControlsText.NumberedName, AutomationPanel.AutomationKindTitle( kind ), stageCount + 1 );
+        return kind switch
+        {
+            AutomationStageKind.Css => await host.CssRulesAsync( new( stage?.CssRules ?? CssTransformRuleSet.Empty, documents, session.PreviewCssTransformsAsync, true, files,
+                !session.Project.Profile.AllowInlineStyles ) ) is { } css
+                ? AutomationStage.Of( name, css.Rules )
+                : null,
+            AutomationStageKind.Move => await host.MoveElementsAsync( new( session.PreviewHtmlMoveAsync, stage?.MoveRule, true ) ) is { } move
+                ? AutomationStage.Of( name, move.Rule with
+                {
+                    Name = name
+                } )
+                : null,
+            AutomationStageKind.Html => await host.HtmlRulesAsync( new( stage?.HtmlRules ?? HtmlTransformRuleSet.Empty, documents, session.PreviewHtmlTransformsAsync, true, files ) ) is { } html
+                ? AutomationStage.Of( name, html.Rules )
+                : null,
+            _ => await host.TransformRulesAsync( new( stage?.TextRules ?? TransformRuleSet.Empty, stage is null, documents, session.PreviewTextTransformsAsync, true, files ) ) is { } text
+                ? AutomationStage.Of( name, text.Rules )
+                : null
+        };
+    }
+
     public Task EditTextAsync() => OpenRuleEditorAsync( TextRulesCommand, AutomationStageKind.Text );
 
     public Task AddTextRuleAsync() => OpenRuleEditorAsync( AddTextRuleCommand, AutomationStageKind.Text );

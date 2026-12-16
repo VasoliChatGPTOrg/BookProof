@@ -2950,15 +2950,6 @@
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Изаберите бар једну фазу која је покренута.</value>
   </data>
-  <data name="AutomationImported" xml:space="preserve">
-    <value>Увезено фаза: {0} из {1}.</value>
-  </data>
-  <data name="AutomationNotImported" xml:space="preserve">
-    <value>{0} није увезен: {1}</value>
-  </data>
-  <data name="AutomationExported" xml:space="preserve">
-    <value>Извезено фаза: {0} у {1}.</value>
-  </data>
   <data name="ReferencesNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује алатке за референце.</value>
   </data>

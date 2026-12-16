@@ -185,7 +185,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
         _ => ControlsText.Format( AutomationText.AutomationResultRan, stage.Number, stage.Name, stage.Changes, stage.ChangedPaths.Length )
     };
 
-    public static string AutomationKindTitle( AutomationStageKind kind ) => kind switch
+    internal static string AutomationKindTitle( AutomationStageKind kind ) => kind switch
     {
         AutomationStageKind.Css => AutomationText.AutomationKindCss,
         AutomationStageKind.Html => AutomationText.AutomationKindHtml,
@@ -211,7 +211,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
     private int SelectedAutomationStage => _automationStages?.SelectedIndex ?? - 1;
 
-    public void ShowAutomationChange( AutomationPlan plan, int selected, string status )
+    private void ShowAutomationChange( AutomationPlan plan, int selected, string status )
     {
         if ( host.IsClosed || !ReferenceEquals( Automation?.Plan, plan ) )
             return;
@@ -239,7 +239,7 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
 
         if ( Automation is not { } automation )
             return;
-        var change = await automation.EditStageAsync( index, stage => host.ChooseStageRulesAsync( kind, stage ) );
+        var change = await automation.EditStageAsync( index, stage => host.Reviews.ChooseStageRulesAsync( kind, stage, automation.Plan.Stages.Length ) );
         if ( change is not null )
         {
             ShowAutomationChange( change.Plan, change.Selected, ControlsText.Format( AutomationText.AutomationStageKept, change.Stage.Name ) );

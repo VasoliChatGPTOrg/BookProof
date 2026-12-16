@@ -2949,15 +2949,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Choose at least one stage that ran.</value>
   </data>
-  <data name="AutomationImported" xml:space="preserve">
-    <value>Imported {0} stages from {1}.</value>
-  </data>
-  <data name="AutomationNotImported" xml:space="preserve">
-    <value>{0} was not imported: {1}</value>
-  </data>
-  <data name="AutomationExported" xml:space="preserve">
-    <value>Exported {0} stages to {1}.</value>
-  </data>
   <data name="ReferencesNotIncluded" xml:space="preserve">
     <value>This edition does not include reference tools.</value>
   </data>

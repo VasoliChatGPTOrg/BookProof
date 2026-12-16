@@ -663,4 +663,13 @@
   <data name="AutomationPanel" xml:space="preserve">
     <value>Plan automatizacije</value>
   </data>
+  <data name="AutomationExported" xml:space="preserve">
+    <value>Izvezeno faza: {0} u {1}.</value>
+  </data>
+  <data name="AutomationImported" xml:space="preserve">
+    <value>Uvezeno faza: {0} iz {1}.</value>
+  </data>
+  <data name="AutomationNotImported" xml:space="preserve">
+    <value>{0} nije uvezen: {1}</value>
+  </data>
 </root>

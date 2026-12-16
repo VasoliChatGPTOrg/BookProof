@@ -254,7 +254,7 @@ internal sealed partial class GuiSuite
         Check( File.Exists( path ) && studio.AutomationPlan.Stages.IsEmpty, "The plan was not exported or its stages were not removed" );
         studio.Files.Pick = ( _, patterns ) => Task.FromResult( patterns.Contains( "*.bpautomation" ) ? path : null );
         Execute( studio, "automation-import" );
-        Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( UiText.AutomationImported, 2, "plan.bpautomation" ),
+        Check( AutomationPlanFile.Serialize( studio.AutomationPlan ) == exported && studio.GlobalStatus.Text == UiText.Format( AutomationText.AutomationImported, 2, "plan.bpautomation" ),
             "The imported plan is not the exported one: " + studio.GlobalStatus.Text );
         Check( Preserved( studio.Session.Project.After!, revision ) && studio.Session.Dirty, "Editing, exporting or importing the plan changed the book, or the project was not marked unsaved" );
 

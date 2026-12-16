@@ -1,5 +1,5 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
 using Vipl.BookProof.PrintModel;
@@ -10,6 +10,25 @@ internal sealed partial class AutomationSuite
 {
     private async Task PreparationReviewChecks()
     {
+        // #662, #598 and #585. A stage edits isolated rules through the same file service as the project editor.
+        await Test( "A plan stage can keep a preview without changing the revision or the saved rules",
+            async () =>
+        {
+            using ReviewHost host = new( await RevisionSessionAsync() );
+            var rules = ReviewRules( "flavour" );
+            host.Edit = async request =>
+            {
+                Check( request.ForStage && request.AddRule && request.Files is not null && request.Tabs is null );
+                Check( request.Documents.Contains( "book.xhtml" ) );
+                var preview = await request.Preview( rules, CancellationToken.None );
+                Check( !preview.Findings.IsEmpty );
+                return new( rules, TextTransformSelection.All( preview ) );
+            };
+            var stage = await host.Reviews().ChooseStageRulesAsync( AutomationStageKind.Text, null, 0 );
+            Check( stage?.TextRules == rules );
+            Check( host.Library.Text is null && host.Session.Workspace.TextTransformRules is null && host.Session.HistoryCount == 0 );
+        } );
+
         // #682, #585. A tab switch keeps rules without applying them, but only in the project that opened the editor.
         await Test( "A rule tab cannot persist a previous project's rules or open in its replacement",
             async () =>

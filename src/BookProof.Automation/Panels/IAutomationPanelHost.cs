@@ -19,7 +19,15 @@ public interface IAutomationPanelHost
 
     void Report( string message );
 
-    Task<AutomationStage?> ChooseStageRulesAsync( AutomationStageKind kind, AutomationStage? stage );
+    PreparationReviews Reviews { get; }
+
+    Task<string?> PickPlanAsync();
+
+    Task<ImmutableArray<byte>> ReadPlanAsync( string path, CancellationToken cancellation );
+
+    Task<string?> SavePlanPathAsync();
+
+    Task WritePlanAsync( AutomationPlan plan, string path );
 
     Task RefreshEditorsAsync();
 }
