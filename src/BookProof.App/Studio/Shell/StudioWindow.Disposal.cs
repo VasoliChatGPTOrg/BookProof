@@ -34,8 +34,7 @@ public sealed partial class StudioWindow : IDisposable
         _sourceWork.Dispose();
         _syncWork.Dispose();
         _uniformLayout?.Dispose();
-        RetireNavigationMap();
-        _navigationMapWork.Dispose();
+        _maps?.Dispose();
         _dockReading?.Dispose();
         _dockReading = null;
         _recovery?.Dispose();

@@ -12,6 +12,27 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SynchronizationModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.
+        await Test( "Navigation reuses the map until its book or PDF inputs change",
+            async () =>
+        {
+            var book = await ChapterBook( ( "one.xhtml", "<p>One passage</p>" ) );
+            EditingSession session = new( new ReviewProject { After = book } );
+            PdfTextLayer? layer = null;
+            using NavigationMapCache maps = new( () => session, () => layer, () => false );
+            var first = await maps.GetAsync( CancellationToken.None );
+            var build = maps.Build;
+            Check( ReferenceEquals( first, await maps.GetAsync( CancellationToken.None ) ) && ReferenceEquals( build, maps.Build ) );
+            layer = new( [ "One passage" ] );
+            var second = await maps.GetAsync( CancellationToken.None );
+            Check( !ReferenceEquals( first, second ) );
+            var buffer = session.Open( BookSide.Revision, "one.xhtml" );
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "One passage", "Another passage", StringComparison.Ordinal ) );
+            Check( !ReferenceEquals( second, await maps.GetAsync( CancellationToken.None ) ) );
+            maps.Retire();
+            Check( maps.Build is null );
+        } );
+
         // #646 and #648. The workspace retains explicit and legacy settings together. Retirement stops all later writes.
         await Test( "Modes and groups follow the active session and preserve legacy preferences",
             () =>

@@ -280,10 +280,9 @@ public sealed partial class StudioWindow
     private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
-    // Session: reset by RetireNavigationMap.
-    private readonly LatestOperation _navigationMapWork = new();
-    private NavigationInput? _navigationBefore, _navigationAfter;
-    private PdfTextLayer? _navigationPdf;
+    private NavigationMapCache? _maps;
+    private NavigationMapCache Maps => _maps ??= new( () => Session, () => _pdfText, () => _closed );
+
     internal Task SynchronizationTask = Task.CompletedTask;
 
     private void CancelSynchronization()
@@ -352,76 +351,11 @@ public sealed partial class StudioWindow
         return SynchronizationTask;
     }
 
-    private static bool SameNavigationInput( NavigationInput? a, NavigationInput? b ) => a is null || b is null ? a == b :
-        a.Name == b.Name && a.Documents.SequenceEqual( b.Documents ) && ReferenceEquals( a.Resources, b.Resources );
+    private Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null ) => Maps.GetAsync( ct, waiting );
 
-    /// <summary>
-    /// The navigation map of the current books and valid drafts. Synchronization, position status and change navigation wait
-    /// for one background build: cancelling any of them leaves the build running, so a book that takes seconds to map still
-    /// synchronizes while its panes keep scrolling. Only new inputs or closing the books retire a build.
-    /// </summary>
-    private async Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null )
-    {
-        while ( true )
-        {
-            // A closed window has retired its map; work that resumes afterwards stops instead of building another.
-            if ( _closed )
-            {
-                throw new OperationCanceledException( ct );
-            }
+    internal Task<NavigationMap>? NavigationMapBuild => _maps?.Build;
 
-            var build = CurrentNavigationMapBuild();
-            if ( !build.IsCompleted )
-            {
-                waiting?.Invoke();
-            }
-
-            var map = await build.WaitAsync( ct );
-            if ( ReferenceEquals( build, NavigationMapBuild ) )
-                return map;
-        }
-    }
-
-    private Task<NavigationMap> CurrentNavigationMapBuild()
-    {
-        var before = Capture( BookSide.Original );
-        var after = Capture( BookSide.Revision );
-        var pdf = _pdfText;
-        if ( NavigationMapBuild is { IsFaulted: false, IsCanceled: false } current && SameNavigationInput( before, _navigationBefore ) && SameNavigationInput( after, _navigationAfter )
-            && ReferenceEquals( pdf, _navigationPdf ) )
-            return current;
-        RetireNavigationMap();
-        var work = _navigationMapWork.Begin().Token;
-        _navigationBefore = before;
-        _navigationAfter = after;
-        _navigationPdf = pdf;
-        return NavigationMapBuild = Task.Run( () => new NavigationMap( before, after, pdf, work ), work );
-        NavigationInput? Capture( BookSide side ) => Session.BookFor( side ) is { } book ? NavigationInput.Capture( book, Session.Buffers.Where( b => b.Side == side ) ) : null;
-    }
-
-    /// <summary>The navigation map build that synchronization currently waits for, if any.</summary>
-    internal Task<NavigationMap>? NavigationMapBuild { get; private set; }
-
-    /// <summary>Cancels the current map build and disposes its map once the build has finished; callers waiting for it build again.</summary>
-    private void RetireNavigationMap()
-    {
-        if ( NavigationMapBuild is not { } build )
-            return;
-        _navigationMapWork.Cancel();
-        _ = build.ContinueWith( finished =>
-        {
-            if ( finished.IsCompletedSuccessfully )
-            {
-                finished.Result.Dispose();
-            }
-        },
-            CancellationToken.None,
-            TaskContinuationOptions.ExecuteSynchronously,
-            TaskScheduler.Default );
-        NavigationMapBuild = null;
-        _navigationBefore = _navigationAfter = null;
-        _navigationPdf = null;
-    }
+    private void RetireNavigationMap() => _maps?.Retire();
 
     private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )
     {
