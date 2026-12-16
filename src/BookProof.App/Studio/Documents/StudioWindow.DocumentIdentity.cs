@@ -207,8 +207,8 @@ public sealed partial class StudioWindow
 
         label.Tag = new DocumentLocation( buffer.Side, buffer.Path );
         AutomationProperties.SetName( label, UiText.Format( UiText.ResourceBoundary, buffer.Side, buffer.Path ) );
-        AutomationProperties.SetHelpText( label, UiText.ResourceEditingHelp );
-        ToolTip.SetTip( label, buffer.Path + "\n" + UiText.ResourceEditingHelp );
+        AutomationProperties.SetHelpText( label, SourceEditingText.ResourceEditingHelp );
+        ToolTip.SetTip( label, buffer.Path + "\n" + SourceEditingText.ResourceEditingHelp );
         return label;
     }
 }

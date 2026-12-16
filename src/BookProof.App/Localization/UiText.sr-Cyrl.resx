@@ -334,9 +334,6 @@
   <data name="EditMode" xml:space="preserve">
     <value>Режим уређивања</value>
   </data>
-  <data name="EditableDraft" xml:space="preserve">
-    <value>Нацрт који се може уређивати</value>
-  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Може се уређивати · заједнички нацрт</value>
   </data>
@@ -832,9 +829,6 @@
   <data name="Proofing" xml:space="preserve">
     <value>Коректура</value>
   </data>
-  <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
-    <value>Извор само за читање. Изаберите и копирајте текст; садржај књиге се овде не може уређивати. </value>
-  </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Оригинал само за читање</value>
   </data>
@@ -942,9 +936,6 @@
   </data>
   <data name="ResourceBoundary" xml:space="preserve">
     <value>Граница ресурса {0}: {1}</value>
-  </data>
-  <data name="ResourceEditingHelp" xml:space="preserve">
-    <value>Сваки HTML ресурс има сопствени уређивач и нацрт. Избор, куцање, лепљење и измене пасуса остају у тој датотеци. Спајање или дељење EPUB датотека захтева засебну структурну команду и овде није доступно.</value>
   </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · ресурс је отворен; тачан опсег није пријављен</value>
@@ -1165,9 +1156,6 @@
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Изворни документ</value>
   </data>
-  <data name="SourceEditorIdentity" xml:space="preserve">
-    <value>{0} изворни код · {1} · {2}</value>
-  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · грешка извора {2}:{3}</value>
   </data>
@@ -1179,9 +1167,6 @@
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Склапање извора је ажурирано · текст књиге и историја нацрта су непромењени{0}</value>
-  </data>
-  <data name="SourceLineOverviewNavigation" xml:space="preserve">
-    <value>{0} · {1} · ред извора {2} · навигација кроз преглед</value>
   </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Навигација кроз извор није доступна: {0}</value>

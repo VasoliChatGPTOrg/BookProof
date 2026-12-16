@@ -15,7 +15,7 @@ public sealed partial class StudioWindow
     {
         public int DraftPreviewMilliseconds => window.Options.Timing.DraftPreviewMilliseconds;
 
-        public Control CodeEditor( SourceBuffer buffer ) => window.LiveCodeSurface( buffer );
+        public Control CodeEditor( SourceBuffer buffer ) => window.CodeView.Render( buffer );
 
         public TextBlock CodeBoundary( SourceBuffer buffer ) => window.ResourceBoundary( buffer );
 

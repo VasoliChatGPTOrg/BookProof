@@ -333,9 +333,6 @@
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>
   </data>
-  <data name="EditableDraft" xml:space="preserve">
-    <value>Editable draft</value>
-  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Editable · shared draft</value>
   </data>
@@ -831,9 +828,6 @@
   <data name="Proofing" xml:space="preserve">
     <value>Proofing</value>
   </data>
-  <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
-    <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
-  </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
   </data>
@@ -941,9 +935,6 @@
   </data>
   <data name="ResourceBoundary" xml:space="preserve">
     <value>{0} resource boundary: {1}</value>
-  </data>
-  <data name="ResourceEditingHelp" xml:space="preserve">
-    <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
   </data>
   <data name="ResourceOpenedWithoutRangeSuffix" xml:space="preserve">
     <value> · resource opened; no exact range reported</value>
@@ -1164,9 +1155,6 @@
   <data name="SourceDocumentSuffix" xml:space="preserve">
     <value> · Source document</value>
   </data>
-  <data name="SourceEditorIdentity" xml:space="preserve">
-    <value>{0} source code · {1} · {2}</value>
-  </data>
   <data name="SourceError" xml:space="preserve">
     <value>{0} · {1} · source error {2}:{3}</value>
   </data>
@@ -1178,9 +1166,6 @@
   </data>
   <data name="SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged" xml:space="preserve">
     <value>Source folding updated · book text and draft history unchanged{0}</value>
-  </data>
-  <data name="SourceLineOverviewNavigation" xml:space="preserve">
-    <value>{0} · {1} · source line {2} · overview navigation</value>
   </data>
   <data name="SourceNavigationUnavailableMessage" xml:space="preserve">
     <value>Source navigation unavailable: {0}</value>

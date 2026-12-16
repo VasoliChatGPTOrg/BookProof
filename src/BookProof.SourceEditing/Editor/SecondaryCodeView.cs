@@ -20,17 +20,7 @@ public static class SecondaryCodeView
     {
         var state = session.Workspace.ViewFor( buffer.Side, buffer.Path );
         var syntax = SourceEditingSession.GrammarFor( session.BookFor( buffer.Side )!.GetResource( buffer.Path ) );
-        var view = new NativeCodeEditor
-        {
-            Text = buffer.Draft,
-            IsReadOnly = buffer.ReadOnly,
-            ShowLineNumbers = true,
-            FontFamily = Mono,
-            FontSize = state.SourceFontSize * state.SourceZoom * state.Zoom,
-            WordWrap = false,
-            Tag = new DocumentLocation( buffer.Side, buffer.Path ),
-            Classes = { StudioClasses.CodeSurface }
-        };
+        var view = CodeSurface.CreateEditor( buffer, state );
         configure( view, syntax );
         view.Document.UndoStack.SizeLimit = 0;
         AutomationProperties.SetName( view, name );

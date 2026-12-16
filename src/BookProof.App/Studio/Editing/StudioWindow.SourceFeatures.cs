@@ -78,36 +78,61 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, feature.Truncated ? UiText.Format( UiText.SourceFoldingLimitSuffix, SourceLayout.MaximumRegions ) : "" );
     }
 
-    private Control LiveCodeSurface( SourceBuffer buffer )
+    private CodeSurface CodeView => field ??= new( new CodeSurfaceHost( this ) );
+
+    private sealed class CodeSurfaceHost( StudioWindow window ) : ICodeSurfaceHost
     {
-        var editor = LiveCode( buffer );
-        if ( !State.ViewFor( buffer.Side, buffer.Path ).ShowSourceOverview )
-            return editor;
-        var overview = new SourceOverview( editor,
-            buffer,
-            line =>
+        public EditingSession Session => window.Session;
+        public bool Closed => window._closed;
+        public bool Writing => window.FileWriteInProgress;
+        public bool Rendering => window._rendering.Suppressed;
+        public bool Restoring => window._restoringLocations.Suppressed;
+
+        public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => window.Views.IsCurrent( buffer, editor );
+
+        public void OnDetach( Action cleanup ) => window.Views.Register( cleanup );
+
+        public void Configure( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
         {
-            if ( _closed || _rendering.Suppressed || FileWriteInProgress || !Session.Buffers.Contains( buffer ) || !Views.IsCurrent( buffer, editor ) )
-                return;
-            ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-            var offset = editor.Document.GetLineByNumber( line ).Offset;
-            editor.Select( offset, 0 );
-            editor.CaretOffset = offset;
-            editor.TextArea.Focus();
-            Linked.RevealCodeCaret( buffer.Side, editor );
-            GlobalStatus.Text = UiText.Format( UiText.SourceLineOverviewNavigation, buffer.Side, buffer.Path, line );
-        } );
-        Views.Register( overview.Dispose );
-        return new Grid
-        {
-            ColumnDefinitions = new( "*,Auto" ),
-            Children = { editor, AtOverview( overview ) }
-        };
-        static Control AtOverview( Control control )
-        {
-            Grid.SetColumn( control, 1 );
-            return control;
+            window.ApplySourceTheme( editor, syntax );
+            window.ApplyCodeGuides( editor );
+            window.AttachSourceFeatures( editor, buffer, syntax );
         }
+
+        public void AttachHistory( TextEditor editor, SourceBuffer buffer ) => window.AttachDraftHistory( editor, buffer, EditorView.Code );
+
+        public void AttachInput( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
+        {
+            window.AttachTouchZoom( editor );
+            DescribeCodeInput( editor );
+            window.AttachSourceContextMenu( editor, buffer, syntax );
+            window.Completion.AttachSourceCompletion( editor, buffer );
+            window.AttachSourceNavigation( editor, buffer );
+        }
+
+        public void Register( TextEditor editor, SourceBuffer buffer, DocumentViewState state )
+        {
+            window.Linked.RestoreCodeSelection( buffer, editor, state );
+            window.Views[ buffer.Side ].Editors[ buffer.Path ] = editor;
+        }
+
+        public void AttachAutocorrect( TextEditor editor, SourceBuffer buffer ) => window.AttachCodeAutocorrect( editor, buffer );
+
+        public void Activate( SourceBuffer buffer ) => window.ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
+
+        public void SelectParagraph( SourceBuffer buffer, int offset ) => window.SelectCodeParagraph( buffer, offset );
+
+        public void QueueReading( BookSide side ) => window.QueueViewportReading( side, EditorView.Code );
+
+        public void RevealCodeCaret( BookSide side, TextEditor editor ) => window.Linked.RevealCodeCaret( side, editor );
+
+        public void CaptureCodeSelection( SourceBuffer buffer, TextEditor editor, DocumentViewState state ) => window.Linked.CaptureCodeSelection( buffer, editor, state );
+
+        public void RestoreCodeViewport( BookSide side, ReadingPosition? reading ) => window.Linked.RestoreCodeViewport( side, reading );
+
+        public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+
+        public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
     }
 
     /// <summary>

@@ -17,6 +17,9 @@ internal sealed partial class GuiSuite
         var first = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( studio.SecondDocumentView is not null, "Split right did not open a second view" );
         var second = studio.SecondDocumentView!;
+        // #654: primary and secondary editors share the same source defaults, with a separate caret per view.
+        Check( first.ShowLineNumbers && second.ShowLineNumbers && !first.WordWrap && !second.WordWrap );
+        Check( first.IsReadOnly == buffer.ReadOnly && second.IsReadOnly == buffer.ReadOnly );
         Check( !ReferenceEquals( first, second ) && Split() is { ColumnDefinitions.Count: 3 } && first.Text == buffer.Draft && second.Text == buffer.Draft,
             "Split right did not show a second view of the draft beside the first" );
 

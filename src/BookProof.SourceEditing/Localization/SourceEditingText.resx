@@ -505,4 +505,19 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="ContentSelectionUnchanged" xml:space="preserve">
     <value>The selected content is unchanged.</value>
   </data>
+  <data name="EditableDraft" xml:space="preserve">
+    <value>Editable draft</value>
+  </data>
+  <data name="ReadOnlyCodeHelpPrefix" xml:space="preserve">
+    <value>Read-only source. Select and copy text; book content cannot be edited here. </value>
+  </data>
+  <data name="ResourceEditingHelp" xml:space="preserve">
+    <value>Each HTML resource has its own editor and draft. Selection, typing, paste and paragraph edits stay within that file. Joining or splitting EPUB files requires a separate structural command and is not available here.</value>
+  </data>
+  <data name="SourceEditorIdentity" xml:space="preserve">
+    <value>{0} source code · {1} · {2}</value>
+  </data>
+  <data name="SourceLineOverviewNavigation" xml:space="preserve">
+    <value>{0} · {1} · source line {2} · overview navigation</value>
+  </data>
 </root>
