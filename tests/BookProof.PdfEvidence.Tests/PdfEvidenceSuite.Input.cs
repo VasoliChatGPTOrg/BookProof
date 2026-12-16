@@ -62,6 +62,7 @@ internal sealed partial class PdfEvidenceSuite
     private sealed class ForwardOnlyScan( byte[] bytes ) : MemoryStream( bytes )
     {
         public override bool CanSeek => false;
+
         public override long Length => throw new NotSupportedException();
     }
 }
