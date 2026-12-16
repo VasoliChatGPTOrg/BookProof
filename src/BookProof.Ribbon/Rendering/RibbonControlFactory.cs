@@ -10,15 +10,25 @@ namespace Vipl.BookProof.Ribbon.Rendering;
 public interface IRibbonControlHost
 {
     IEnumerable<RibbonButton> Buttons( StudioCommandSurface surface );
+
     Control Field( RibbonItem item );
+
     Button Command( string id, string label, string? icon, bool checkable );
+
     Button Icon( RibbonButton button );
+
     Button Named( string name, Button button );
+
     Button Decorate( string id, Button button );
+
     string? Help( string id );
+
     string? Unavailable( string id );
+
     ( bool Selected, bool Independent )? Choice( string id );
+
     void Track( string id, Control control );
+
     void Start( string id );
 }
 

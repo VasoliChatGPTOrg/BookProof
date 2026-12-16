@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;

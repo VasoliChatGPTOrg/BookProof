@@ -17,9 +17,13 @@ public interface ILayoutPickerHost
     WorkspaceKind Workspace { get; }
     string WorkspaceTitle { get; }
     string? CustomName { get; }
+
     Control WorkspaceChoices( Flyout flyout );
+
     Control Actions( Flyout flyout );
+
     Button Choice( string id, string title, Flyout flyout, Control content );
+
     IEnumerable<Button> SavedLayouts( Flyout flyout );
 }
 
