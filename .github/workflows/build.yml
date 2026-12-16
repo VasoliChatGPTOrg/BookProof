@@ -1677,6 +1677,29 @@ jobs:
           else
             test "$DRAFT" = skipped
           fi
+      - uses: actions/checkout@v7
+        if: needs.prepare-release.outputs.release_id != ''
+        with:
+          persist-credentials: false
+      - name: Gather the verified Full targets for the draft
+        if: needs.prepare-release.outputs.release_id != ''
+        uses: actions/download-artifact@v7
+        with:
+          pattern: BookProof-Full-composition-*
+          path: artifacts/release-composition
+          merge-multiple: true
+      - name: Require one locked composition before promotion
+        if: needs.prepare-release.outputs.release_id != ''
+        run: |
+          python3 scripts/release_composition.py artifacts/release-composition \
+            --version "$(python3 scripts/build_version.py)" --commit "$GITHUB_SHA"
+      - name: Retain the platform manifests, first-party module inventory and checksums
+        if: needs.prepare-release.outputs.release_id != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-Full-release-composition
+          path: artifacts/release-composition/
+          if-no-files-found: error
 
   publish-pages:
     needs: [prepare, quality-gate]
