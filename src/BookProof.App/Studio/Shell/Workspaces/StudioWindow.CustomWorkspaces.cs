@@ -95,7 +95,7 @@ public sealed partial class StudioWindow
             TabHeader.Fit();
         }
 
-        ShowActiveLayoutName();
+        LayoutPicker.Refresh();
         if ( workspace is not null )
         {
             UpdateRibbonAvailability();

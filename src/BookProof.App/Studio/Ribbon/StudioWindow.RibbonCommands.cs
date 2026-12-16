@@ -151,7 +151,7 @@ public sealed partial class StudioWindow
     {
         if ( !_actionsAttached )
             return;
-        ShowActiveLayoutName();
+        LayoutPicker.Refresh();
         foreach ( var gap in _ribbonGaps.Values )
         {
             if ( !Commands.TryGetValue( gap.Id, out var controls ) )
@@ -165,7 +165,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "proof-live", State.Proofing.Live );
         ShowCommandToggle( "small-caps", SmallCapsShown );
         ShowInspectorTableActions();
-        ShowChoiceValues();
+        _ribbonChoices.Refresh();
         ShowReadingToggles();
         var count = Session.Buffers.Count( b => b.Modified );
         _status.ShowDrafts( count );
@@ -229,6 +229,6 @@ public sealed partial class StudioWindow
             SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
             await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
         }
-        ShowActiveLayoutName();
+        LayoutPicker.Refresh();
     }
 }

@@ -23,13 +23,13 @@ public sealed partial class StudioWindow
         public ReadingPreferences Preferences => window._runtime.Reading.Current;
         public INameScope Names => window._names;
 
-        public void RegisterRefresh( Action refresh ) => window._choiceValueUpdates.Add( refresh );
+        public void RegisterRefresh( Action refresh ) => window._ribbonChoices.OnRefresh( refresh );
         public ScrollViewer? Scroll( BookSide side ) => window.Views[ side ].DesignScroll;
         public Task ChooseReadingAsync( ReadingPreferences reading ) => window.ChooseReadingAsync( reading );
         public Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) => window.ChangeAnnotationDisplayAsync( change );
         public void ShowCommandToggle( string id, bool active ) => window.ShowCommandToggle( id, active );
         public IBrush AnnotationBrush( string color ) => window.AnnotationBrush( color );
-        public Button ChoiceTrigger( string label, Flyout flyout, Func<string> current ) => window.ChoiceTrigger( label, flyout, current );
+        public Button ChoiceTrigger( string label, Flyout flyout, Func<string> current ) => window._ribbonChoices.Trigger( label, flyout, current );
         public Button Cmd( string id, string label, string? icon = null, bool checkable = false ) => window.Cmd( id, label, icon, checkable: checkable );
     }
 }

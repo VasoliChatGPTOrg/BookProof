@@ -43,20 +43,20 @@ internal static partial class UiText
 
     internal static string Caption( AppearancePreference preference ) => preference switch
     {
-        AppearancePreference.Light => Light,
-        AppearancePreference.Dark => Dark,
+        AppearancePreference.Light => ControlsText.Light,
+        AppearancePreference.Dark => ControlsText.Dark,
         AppearancePreference.Graphite => Graphite,
         AppearancePreference.WarmLight => WarmLight,
-        _ => System
+        _ => ShellText.System
     };
 
     /// <summary>A language's name in that language, so a reader can find their own language in any interface language.</summary>
     private static string Caption( InterfaceLanguage language ) => language switch
     {
-        InterfaceLanguage.English => EnglishLanguageName,
-        InterfaceLanguage.Serbian => SerbianLanguageName,
-        InterfaceLanguage.SerbianCyrillic => SerbianCyrillicLanguageName,
-        _ => System
+        InterfaceLanguage.English => ShellText.EnglishLanguageName,
+        InterfaceLanguage.Serbian => ShellText.SerbianLanguageName,
+        InterfaceLanguage.SerbianCyrillic => ShellText.SerbianCyrillicLanguageName,
+        _ => ShellText.System
     };
 
     private static object? Present( object? argument ) => argument switch

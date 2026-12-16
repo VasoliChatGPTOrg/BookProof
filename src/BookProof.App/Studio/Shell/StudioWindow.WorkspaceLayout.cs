@@ -300,7 +300,7 @@ public sealed partial class StudioWindow
         {
             var theme = StudioThemes.Choices.Single( choice => choice.Command == id ).Preference;
             Appearance.Choose( theme );
-            ShowChoiceValues();
+            _ribbonChoices.Refresh();
             Announcer.Announce( AnnouncementTopic.Appearance, UiText.Format( UiText.AppearanceLocalProcessing, UiText.Caption( theme ) ) );
         } );
         RegisterInterfaceLanguageCommands();
