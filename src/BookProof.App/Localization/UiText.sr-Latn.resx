@@ -2534,15 +2534,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FileOperationFailed" xml:space="preserve">
     <value>Operacija nad datotekom nije primenjena: {0}</value>
   </data>
-  <data name="BreadcrumbSeparator" xml:space="preserve">
-    <value>›</value>
-  </data>
-  <data name="SelectElement" xml:space="preserve">
-    <value>Izaberi {0}</value>
-  </data>
-  <data name="MoreDomElements" xml:space="preserve">
-    <value>Još {0} elemenata</value>
-  </data>
   <data name="CssDeclarationApplied" xml:space="preserve">
     <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
   </data>
@@ -4606,24 +4597,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="InkEraserCommandTitle" xml:space="preserve">
     <value>Briši poteze mastila</value>
-  </data>
-  <data name="InkDrawingOn" xml:space="preserve">
-    <value>Crtanje je uključeno: prevucite preko teksta u prikazu Dizajn da biste crtali. Ponovo izaberite alat da biste birali tekst kao obično.</value>
-  </data>
-  <data name="InkEraserOn" xml:space="preserve">
-    <value>Gumica je uključena: kliknite na potez u prikazu Dizajn da biste ga obrisali celog. Ponovo izaberite gumicu za kraj.</value>
-  </data>
-  <data name="InkModeOff" xml:space="preserve">
-    <value>Crtanje je isključeno; pokazivač bira tekst.</value>
-  </data>
-  <data name="InkStrokeDrawn" xml:space="preserve">
-    <value>Dodat je jedan potez mastila; knjiga nije menjana.</value>
-  </data>
-  <data name="InkStrokeErased" xml:space="preserve">
-    <value>Obrisan je jedan potez mastila.</value>
-  </data>
-  <data name="InkNothingToErase" xml:space="preserve">
-    <value>Ovde nema poteza mastila za brisanje.</value>
   </data>
   <data name="AnnotationMarginSide" xml:space="preserve">
     <value>Margine za beleške</value>

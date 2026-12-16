@@ -315,4 +315,13 @@
   <data name="UseAsCover" xml:space="preserve">
     <value>Koristi kao naslovnu</value>
   </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>Još {0} elemenata</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Izaberi {0}</value>
+  </data>
 </root>

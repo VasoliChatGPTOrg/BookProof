@@ -315,4 +315,13 @@
   <data name="UseAsCover" xml:space="preserve">
     <value>Use as cover</value>
   </data>
+  <data name="BreadcrumbSeparator" xml:space="preserve">
+    <value>›</value>
+  </data>
+  <data name="MoreDomElements" xml:space="preserve">
+    <value>{0} more elements</value>
+  </data>
+  <data name="SelectElement" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
 </root>

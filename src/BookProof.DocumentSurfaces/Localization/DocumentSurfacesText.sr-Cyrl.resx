@@ -310,4 +310,22 @@
   <data name="DesignRangeResourceBoundary" xml:space="preserve">
     <value>Селекција мора остати у једном XHTML ресурсу.</value>
   </data>
+  <data name="InkDrawingOn" xml:space="preserve">
+    <value>Цртање је укључено: превуците преко текста у приказу Дизајн да бисте цртали. Поново изаберите алат да бисте бирали текст као обично.</value>
+  </data>
+  <data name="InkEraserOn" xml:space="preserve">
+    <value>Гумица је укључена: кликните на потез у приказу Дизајн да бисте га обрисали целог. Поново изаберите гумицу за крај.</value>
+  </data>
+  <data name="InkModeOff" xml:space="preserve">
+    <value>Цртање је искључено; показивач бира текст.</value>
+  </data>
+  <data name="InkNothingToErase" xml:space="preserve">
+    <value>Овде нема потеза мастила за брисање.</value>
+  </data>
+  <data name="InkStrokeDrawn" xml:space="preserve">
+    <value>Додат је један потез мастила; књига није мењана.</value>
+  </data>
+  <data name="InkStrokeErased" xml:space="preserve">
+    <value>Обрисан је један потез мастила.</value>
+  </data>
 </root>

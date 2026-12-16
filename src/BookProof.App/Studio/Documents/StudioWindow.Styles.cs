@@ -284,7 +284,7 @@ public sealed partial class StudioWindow
         ClearParagraphIdentity();
 
         _inspector.Structure.Text = FormattingText.NoParagraphSelected;
-        ClearDomStructure();
+        StructureInspector.Clear();
         _inspector.Css.Text = "";
         _inspector.Cascade.Children.Clear();
     }
@@ -331,7 +331,7 @@ public sealed partial class StudioWindow
             inspected.Id ?? StudioControls.NoValue,
             inspected.ClassName );
         _inspector.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
-        ShowDomStructure( selection.Side, selection.Path, model, inspected );
+        StructureInspector.Show( selection.Side, selection.Path, model, inspected );
         ShowCssCascade( selection.Side, selection.Path, model, inspected );
     }
 

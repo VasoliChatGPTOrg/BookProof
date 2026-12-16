@@ -273,7 +273,7 @@ public sealed partial class StudioWindow
         renderer.ApplyDirection( display, TextDirection.IsRightToLeft( element ), formatting );
         renderer.Fill( display, element, positions );
         ApplyAnnotationMarks( document, index, display );
-        AttachInk( document, index, display, zoom );
+        InkInput.Attach( document, index, display, zoom );
         display.Tag = location;
         var paragraph = BindDesignParagraph( document, index, element, display, renderer, positions );
         RestoreDesignSelection( document.Buffer, index, display );
