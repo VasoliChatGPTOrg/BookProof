@@ -1,5 +1,6 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Tests;
 
 // #647 and #471. A separately packaged contribution keeps command identity and presentation
 // while each host supplies its own captions, including after a language switch.
@@ -47,7 +48,7 @@ if ( match.Target is not DocumentLocation { Side: BookSide.Original, Path: "chap
 
 Console.WriteLine( "PASS A search provider declares its target and lifetime without the ribbon renderer" );
 
-return await new Vipl.BookProof.Tests.CustomWorkspaceSuite().Run();
+return await new CustomWorkspaceSuite().Run();
 
 static WorkspaceRibbon Publish( Func<string, string> text ) => new( new( tab, 140, () => text( "title" ) ),
     new RibbonSection( tab,
