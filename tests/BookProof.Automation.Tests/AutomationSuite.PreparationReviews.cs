@@ -1,5 +1,5 @@
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
 using Vipl.BookProof.PrintModel;
@@ -106,19 +106,28 @@ internal sealed partial class AutomationSuite
         private readonly LatestOperation _work = new();
 
         public EditingSession Session { get; set; } = session;
+
         public bool Closed => false;
+
         public PrintProfile Profile => throw new NotSupportedException();
+
         internal UserRuleLibrary Library { get; private set; } = new();
         internal string? Status { get; private set; }
         internal int CssVisits { get; private set; }
         internal Func<TransformRulesRequest, Task<TransformRulesChoice?>> Edit { get; set; } = _ => throw new NotSupportedException();
 
         internal PreparationReviews Reviews() => new( this, new( () => throw new NotSupportedException(), _ => throw new NotSupportedException() ) );
+
         public bool CommandRefused( string command ) => false;
+
         public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => _work.RunAsync( workflow );
+
         public void Report( string message ) => Status = message;
+
         public UserRuleLibrary ReadRules() => Library;
+
         public void KeepRules( Func<UserRuleLibrary, UserRuleLibrary> change ) => Library = change( Library );
+
         public Task<TransformRulesChoice?> TransformRulesAsync( TransformRulesRequest request ) => Edit( request );
 
         public Task<CssRulesChoice?> CssRulesAsync( CssRulesRequest request )
@@ -128,12 +137,19 @@ internal sealed partial class AutomationSuite
         }
 
         public Task RefreshAfterDraftEditAsync() => throw new NotSupportedException();
+
         public void ChangeStructure( PrintProfile profile ) => throw new NotSupportedException();
+
         public Task<HtmlRulesChoice?> HtmlRulesAsync( HtmlRulesRequest request ) => throw new NotSupportedException();
+
         public Task<HtmlMovePreview?> MoveElementsAsync( MoveElementsRequest request ) => throw new NotSupportedException();
+
         public Task<PreparationSelection<TextNormalizationOptions, TextNormalizationFinding>?> TextNormalizationAsync( TextNormalizationRequest request ) => throw new NotSupportedException();
+
         public Task<PreparationSelection<OcrHeuristicOptions, HeuristicProposal>?> OcrHeuristicsAsync( OcrHeuristicsRequest request ) => throw new NotSupportedException();
+
         public Task<StructureReviewOptions?> StructureDetectionAsync( StructureDetectionRequest request ) => throw new NotSupportedException();
+
         public void Dispose() => _work.Dispose();
     }
 }
