@@ -4,9 +4,9 @@ public sealed partial class EpubStructureEditor<TOwner>
 {
     public string? ReplacementUnavailable( DocumentLocation? selection )
     {
-        if ( selection is not { } selected || Session.BookFor( selected.Side )?.FindResource( selected.Path ) is not { } resource )
+        if ( selection is null || Session.BookFor( selection.Side )?.FindResource( selection.Path ) is not { } resource )
             return EpubStructureText.SelectARevisionImageOrFontInBookToReplaceIt;
-        if ( selected.Side == BookSide.Original )
+        if ( selection.Side == BookSide.Original )
             return EpubStructureText.OriginalResourcesAreReadOnly;
         return ResourceReplacement.CanReplace( resource ) ? null : EpubStructureText.OnlyBinaryImagesAndFontsCanBeReplaced;
     }
