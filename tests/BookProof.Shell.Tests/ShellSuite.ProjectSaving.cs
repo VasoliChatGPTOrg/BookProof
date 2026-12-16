@@ -42,8 +42,8 @@ internal sealed partial class ShellSuite
                 host.Session.UpdateDraft( buffer, buffer.Draft + "\n" );
                 host.Finished.SetResult();
                 await Task.WhenAll( first, second );
-                Check( host.Saves == 1 && host.Session.HasDrafts && host.Reported == false && !host.Cleared );
-                Check( !host.State.InProgress && host.InputChanges == 2 && host.Resumed );
+                Check( host is { Saves: 1, Session.HasDrafts: true, Reported: false, Cleared: false } );
+                Check( host is { State.InProgress: false, InputChanges: 2, Resumed: true } );
             } );
 
         // #651/#648. Reading capture can replace the project after the original destination was validated.
@@ -67,8 +67,8 @@ internal sealed partial class ShellSuite
                 host.Session = new();
                 host.Finished.SetResult();
                 await save;
-                Check( !host.Remembered && !host.Cleared && host.Reported is null );
-                Check( host.State.Pending is null && host.InputChanges == 2 && host.Resumed );
+                Check( host is { Remembered: false, Cleared: false, Reported: null } );
+                Check( host is { State.Pending: null, InputChanges: 2, Resumed: true } );
             } );
     }
 

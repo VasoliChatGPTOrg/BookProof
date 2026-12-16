@@ -115,7 +115,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             () =>
         {
             var reads = 0;
-            string? reason = "busy";
+            var reason = "busy";
             CommandRouter router = new( () => null, () => [] );
             router.Register( "placed", () =>
             {
@@ -178,8 +178,8 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( router.Search( "", [] ) is [ { Id: "source-action" } ] );
             return Task.CompletedTask;
         } );
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
+        var factory = provider.GetRequiredService<IServiceScopeFactory>();
 
         // #648 and #634. A save keeps the edit version. Each window decides independently which deliveries still matter.
         await Test( "A saved session drops queued edits and a retired window receives no further changes",
@@ -773,7 +773,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
                 return Task.FromResult( ConfirmationChoice.Discard );
             } );
             Check( result is null && captures == 0 && shown.Count == 0 );
-            Check( session.Project.After == book && draft.Draft == "<second" && draft.Modified );
+            Check( session.Project.After == book && draft is { Draft: "<second", Modified: true } );
             result = await sources.RemoveAsync( BookSide.Revision, ( _, _ ) => Task.FromResult( ConfirmationChoice.Discard ) );
             Check( result is not null && captures == 1 && shown is [ BookSide.Revision ] );
             Check( session.Project.After is null && !session.HasDrafts );

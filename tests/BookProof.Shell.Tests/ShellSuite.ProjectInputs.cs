@@ -56,7 +56,7 @@ internal sealed partial class ShellSuite
             host.Session.SetBook( BookSide.Revision, await BookAsync() );
             host.Answer.SetResult( ConfirmationChoice.Cancel );
             await reader.RequestCloseAsync( () => canceled ++, false );
-            Check( canceled == 3 && host.Prompts == 1 && host.Closures.Count == 1 );
+            Check( canceled == 3 && host is { Prompts: 1, Closures.Count: 1 } );
         } );
     }
 
