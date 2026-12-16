@@ -1,6 +1,5 @@
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core.Markup;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.RichContent.Tests;
 
