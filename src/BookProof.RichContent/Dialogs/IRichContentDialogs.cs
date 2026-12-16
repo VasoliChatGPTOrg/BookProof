@@ -3,6 +3,11 @@ namespace Vipl.BookProof.RichContent;
 /// <summary>Creates the RichContent views and requests their typed results from the current platform.</summary>
 public interface IRichContentDialogs<in TOwner> : IDialogPresenter<TOwner>
 {
+    ImageFiles Images { get; }
+
+    Task<ImageDialogChoice?> ImageAsync( TOwner owner, ImageDialogRequest request ) =>
+        ShowAsync<ImageDialogChoice?>( owner, new SourceImageDialog( Images, request ) );
+
     Task<LinkEdit?> LinkAsync( TOwner owner, LinkDialogRequest request ) =>
         ShowAsync<LinkEdit?>( owner, new SourceLinkDialog( request ) );
 

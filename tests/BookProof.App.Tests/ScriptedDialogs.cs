@@ -18,6 +18,13 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     // #649 and #651. Unscripted module dialogs still use the real host for the requested window.
     public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => _native.ShowAsync<TResult>( owner, view );
 
+    public ImageFiles Images => _native.Images;
+    public string NormalizationTitle => _native.NormalizationTitle;
+    public OcrHeuristicsLabels OcrLabels => _native.OcrLabels;
+    public StructureDetectionLabels StructureLabels => _native.StructureLabels;
+
+    public PublicationTargets TargetsFor( Window owner ) => _native.TargetsFor( owner );
+
     /// <summary>The answer of an editor that is confirmed exactly as it was offered.</summary>
     internal static Task<T?> Unchanged<T>( T offered ) where T : class => Task.FromResult<T?>( offered );
 
