@@ -57,7 +57,8 @@ public sealed partial class StudioWindow
         {
             control.Classes.Add( StudioClasses.Primary );
         }
-        return control;
+        // A shared page can place a print action without importing the print model.
+        return _printCommands.ContainsKey( button.Id ) ? Titled( control ) : control;
     }
 
     private TabItem RibbonTab( StudioRibbonTab id, string title )

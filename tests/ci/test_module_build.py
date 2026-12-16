@@ -616,12 +616,8 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         owner = 'BookProof.Module.Ribbon'
         # #647 extends e00c5fb0 with the portable descriptions. The layout still has no workspace consumers.
-        # #649 with the owner direction of 2026-12-15 under #644 (a module owns its whole domain): the print ribbon tables
-        # and their placement type left Core for the headless PrintModel package, and the validation ribbon places the
-        # print preflight control, so the renderer names that package. It still depends on no workspace and no feature.
-        # #647: the common renderer uses the UI controls and their localized labels.
-        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.PrintModel', 'BookProof.Module.Ribbon.Contracts',
-                          'BookProof.Module.UI'],
+        # #649: validation places preflight by command ID. A reader can render the ribbon without PrintModel.
+        self.assertEqual(['BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
                      'src/BookProof.Ribbon/Rendering/RibbonStrip.cs', 'tests/BookProof.Ribbon.Tests/Program.cs'):

@@ -1,6 +1,5 @@
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Pages;
 using Vipl.BookProof.Ribbon.Workspaces;
@@ -267,11 +266,12 @@ Check( sourceGroups[ 4 ].Items[ 2 ] is RibbonColumn
 },
     "Both Cancel controls address one validation job with distinct accessible names" );
 
+// #647 and #649: the shared check page describes preflight using the same portable button contract as other commands.
 Check( checkingGroups[ 0 ].Items.Last() is RibbonColumn
 {
-    Items: [ RibbonControl<PrintRibbonPlacement> { Placement: { Command: "print-preflight", Size: PrintRibbonSize.Small } } ]
+    Items: [ RibbonButton { Id: "print-preflight", Label: "sr/PrintCommandPreflight", Icon: "print-preflight", Size: RibbonCommandSize.Small } ]
 },
-    "Print preflight retains its live availability and full title through the print placement" );
+    "Validation presents print preflight as a localized small command" );
 
 var reviewTools = sharedTools.Sections( StudioRibbonTab.Proofing ).Select( section => section.Create() ).ToArray();
 
