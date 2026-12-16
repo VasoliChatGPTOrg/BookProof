@@ -180,7 +180,8 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
             case AutomationStageKind.Html:
                 HtmlTransformRules = HtmlTransformRuleFile.Parse( rulesFile );
                 break;
-            default:
+            case AutomationStageKind.Text:
+            case AutomationStageKind.Move:
                 TransformRules = TransformRuleFile.Parse( rulesFile );
                 break;
         }
@@ -305,17 +306,6 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
         var session = Session;
         var book = session.Project.After!;
 
-        bool Current()
-        {
-            if ( work.IsCurrent && !host.Closed && ReferenceEquals( session, Session ) && ReferenceEquals( book, session.Project.After ) )
-                return true;
-            if ( work.IsCurrent && !host.Closed )
-            {
-                host.Report( ErrorText.SourceTransformationChanged );
-            }
-            return false;
-        }
-
         if ( await edit( session, [ .. book.AllDocuments.Select( document => document.Path ) ], Current ) is not { } outcome || !Current() )
             return;
 
@@ -335,6 +325,18 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
         catch ( BookOperationRefusedException refused )
         {
             host.Report( refused.Message );
+        }
+
+        return;
+
+        bool Current()
+        {
+            if ( !work.IsCurrent || host.Closed )
+                return false;
+            if ( ReferenceEquals( session, Session ) && ReferenceEquals( book, session.Project.After ) )
+                return true;
+            host.Report( ErrorText.SourceTransformationChanged );
+            return false;
         }
     } );
 

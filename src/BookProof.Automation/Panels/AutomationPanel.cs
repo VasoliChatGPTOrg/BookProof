@@ -286,20 +286,19 @@ public sealed partial class AutomationPanel( IAutomationPanelHost host, INameSco
             return;
         if ( Automation?.ScopeStage( SelectedAutomationStage, selected.OfType<string>() ) is not { } change )
             return;
-        var stage = change.Stage;
-        ShowAutomationChange( change.Plan,
-            change.Selected,
+        var ( plan, index, stage ) = change;
+        ShowAutomationChange( plan,
+            index,
             stage.Scope.IsEmpty ? ControlsText.Format( AutomationText.AutomationStageEveryDocument, stage.Name )
             : ControlsText.Format( AutomationText.AutomationStageScoped, stage.Name, stage.Scope.Length ) );
     }
 
     private void ToggleChosenAutomationStage()
     {
-        if ( Automation?.ToggleStage( SelectedAutomationStage ) is { } change )
-        {
-            var stage = change.Stage;
-            ShowAutomationChange( change.Plan, change.Selected, ControlsText.Format( stage.Enabled ? AutomationText.AutomationStageOn : AutomationText.AutomationStageOff, stage.Name ) );
-        }
+        if ( Automation?.ToggleStage( SelectedAutomationStage ) is not { } change )
+            return;
+        var ( plan, index, stage ) = change;
+        ShowAutomationChange( plan, index, ControlsText.Format( stage.Enabled ? AutomationText.AutomationStageOn : AutomationText.AutomationStageOff, stage.Name ) );
     }
 
     private void RemoveChosenAutomationStage()

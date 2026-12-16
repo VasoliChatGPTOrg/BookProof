@@ -6,23 +6,11 @@ public sealed record ReplacementQuery( IReadOnlyList<SourceSearchMatch> Matches,
     internal IReadOnlyList<SourceSearchMatch> Targets( bool all )
     {
         if ( all )
-        {
-            if ( !Complete )
-            {
-                throw new BookOperationRefusedException( SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
-            }
-
-            return Matches;
-        }
-
+            return Complete ? Matches : throw new BookOperationRefusedException( SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
         if ( Selected is not { } hit )
             return [];
-        if ( !Matches.Any( match => ReferenceEquals( match, hit ) ) )
-        {
-            throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
-        }
-
-        return [ hit ];
+        return Matches.Any( match => ReferenceEquals( match, hit ) ) ? [ hit ]
+            : throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
     }
 }
 

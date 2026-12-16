@@ -22,5 +22,5 @@ public sealed class RuleLibraryStore( string settingsPath )
     public UserRuleLibrary Read() => _store.Read();
 
     /// <summary>Replaces the kept rules of one kind; returns whether the file was written.</summary>
-    public bool Keep( Func<UserRuleLibrary, UserRuleLibrary> change ) => _store.TryUpdate( library => change( library ) );
+    public bool Keep( Func<UserRuleLibrary, UserRuleLibrary> change ) => _store.TryUpdate( change );
 }
