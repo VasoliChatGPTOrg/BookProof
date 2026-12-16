@@ -1,11 +1,13 @@
 using System.Collections.Immutable;
 using System.Text;
 using Avalonia;
+using Avalonia.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Docking;
+using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
@@ -21,6 +23,27 @@ internal sealed partial class ShellSuite : BookFixtureSuite
     {
         await Recovery();
         await ProjectSaving();
+
+        // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.
+        await Test( "A shell router resolves workspace and source bindings against its current catalog",
+            () =>
+        {
+            CommandDefinition[] catalog =
+            [
+                new( "workspace-action", "Workspace", "Commands", new( Key.F6 ) ),
+                new( "source-action", "Source", "Commands", new( Key.F6, Scope: ShortcutScope.Source ) )
+            ];
+            var router = new CommandRouter( () => null, () => catalog );
+            var press = new KeyEventArgs
+            {
+                Key = Key.F6
+            };
+            Check( router.Shortcut( press ) == "workspace-action" && router.Shortcut( press, true ) == "source-action" );
+            catalog = [ catalog[ 1 ] ];
+            Check( router.Shortcut( press ) is null && router.Shortcut( press, true ) == "source-action" );
+            Check( router.Search( "", [] ) is [ { Id: "source-action" } ] );
+            return Task.CompletedTask;
+        } );
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

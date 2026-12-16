@@ -1,10 +1,10 @@
 using Avalonia.Input;
 using Vipl.BookProof.Modules;
 
-namespace Vipl.BookProof.App.Commands;
+namespace Vipl.BookProof.Shell.Routing;
 
 /// <summary>The emphasis every placed control of a command shares.</summary>
-internal enum CommandTone
+public enum CommandTone
 {
     Neutral, Accent, Success, Danger
 }
@@ -15,7 +15,7 @@ internal enum CommandTone
 /// declare the source capabilities its handlers must cover. Commands opt into a fresh availability check when
 /// the current book, draft or selection changes, independently of the number of controls that display them.
 /// </summary>
-internal sealed record CommandDefinition( string Id,
+public sealed record CommandDefinition( string Id,
     string Title,
     string Category,
     CommandShortcut? Shortcut = null,
@@ -25,13 +25,13 @@ internal sealed record CommandDefinition( string Id,
     ContentCommandScope? RequiredContentScope = null,
     bool RefreshOnContentChange = false ) : ICommandDeclaration, ISearchableCommand;
 
-internal enum ShortcutScope
+public enum ShortcutScope
 {
     Workspace, Source, Explorer
 }
 
 [ Flags ]
-internal enum ShortcutKeys
+public enum ShortcutKeys
 {
     None = 0,
     Command = 1,
@@ -39,9 +39,9 @@ internal enum ShortcutKeys
     Alt = 4
 }
 
-internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = ShortcutKeys.None, ShortcutScope Scope = ShortcutScope.Workspace )
+public sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = ShortcutKeys.None, ShortcutScope Scope = ShortcutScope.Workspace )
 {
-    internal bool Matches( KeyEventArgs key )
+    public bool Matches( KeyEventArgs key )
     {
         if ( key.Key != Key )
             return false;
@@ -53,31 +53,29 @@ internal sealed record CommandShortcut( Key Key, ShortcutKeys Modifiers = Shortc
             && ( Modifiers != ShortcutKeys.None || modifiers == KeyModifiers.None );
     }
 
-    public override string ToString() => ShortcutConvention.Current.Describe( Key, Modifiers ) + ( Scope == ShortcutScope.Explorer ? UiText.ShortcutInBookSuffix : "" );
+    public override string ToString() => ShortcutConvention.Current.Describe( Key, Modifiers ) + ( Scope == ShortcutScope.Explorer ? ShellText.ShortcutInBookSuffix : "" );
 }
 
-internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList<CommandDefinition>>? definitions = null )
-    : CommandRegistry<CommandDefinition>( unavailable, definitions ?? Catalog )
+public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList<CommandDefinition>> definitions )
+    : CommandRegistry<CommandDefinition>( unavailable, definitions )
 {
-    private static IReadOnlyList<CommandDefinition> Catalog() => StudioCommandCatalog.Definitions;
-
-    internal void VerifyCatalog( IReadOnlyCollection<string> placements )
+    public void VerifyCatalog( IReadOnlyCollection<string> placements, IReadOnlyCollection<string>? pending = null )
     {
         VerifyDefinitions( Definitions );
-        VerifyHandlers( placements, StudioCommandCatalog.PendingPlacements );
+        VerifyHandlers( placements, pending ?? [] );
     }
 
     /// <summary>Rejects ambiguous identities and shortcuts before looking up any command presentation or handler.</summary>
-    internal static void VerifyDefinitions( IReadOnlyList<CommandDefinition> definitions ) =>
+    public static void VerifyDefinitions( IReadOnlyList<CommandDefinition> definitions ) =>
         CommandCatalog.VerifyDefinitions( definitions, definitions.Select( definition => definition.Shortcut ).OfType<CommandShortcut>() );
 
-    internal IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra ) =>
+    public IReadOnlyList<CommandMatch> Search( string query, IEnumerable<CommandDefinition> extra ) =>
         CommandSearch.Find( query, Definitions.Concat( extra ) )
             .Select( definition => new CommandMatch( definition.Id, definition.Title, definition.Category,
                 definition.Shortcut?.ToString(), Unavailable( definition.Id ), definition.Icon ) )
             .ToArray();
 
-    internal static string? Shortcut( KeyEventArgs key, bool source = false )
+    public string? Shortcut( KeyEventArgs key, bool source = false )
     {
         var command = ShortcutConvention.Current.IsCommand( key.KeyModifiers );
         if ( command && !key.KeyModifiers.HasFlag( KeyModifiers.Alt ) && !source )
@@ -93,7 +91,7 @@ internal sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyLi
             }
         }
         var scope = source ? ShortcutScope.Source : ShortcutScope.Workspace;
-        return StudioCommandCatalog.Definitions.FirstOrDefault( definition =>
+        return Definitions.FirstOrDefault( definition =>
             definition.Shortcut is { } shortcut && shortcut.Scope == scope && shortcut.Matches( key ) )?.Id;
     }
 }

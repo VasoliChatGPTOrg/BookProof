@@ -1074,30 +1074,6 @@
   <data name="Settings" xml:space="preserve">
     <value>Podešavanja</value>
   </data>
-  <data name="ShortcutAltPrefix" xml:space="preserve">
-    <value>Alt+</value>
-  </data>
-  <data name="ShortcutControlPrefix" xml:space="preserve">
-    <value>Ctrl+</value>
-  </data>
-  <data name="ShortcutMacCommand" xml:space="preserve">
-    <value>⌘</value>
-  </data>
-  <data name="ShortcutMacOption" xml:space="preserve">
-    <value>⌥</value>
-  </data>
-  <data name="ShortcutMacShift" xml:space="preserve">
-    <value>⇧</value>
-  </data>
-  <data name="ShortcutAlternatives" xml:space="preserve">
-    <value>{0} ili {1}</value>
-  </data>
-  <data name="ShortcutInBookSuffix" xml:space="preserve">
-    <value> u Knjizi</value>
-  </data>
-  <data name="ShortcutShiftPrefix" xml:space="preserve">
-    <value>Shift+</value>
-  </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Prikažite i učitajte najmanje dva izabrana izvora za sinhronizaciju.</value>
   </data>

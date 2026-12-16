@@ -71,7 +71,7 @@ public sealed partial class StudioWindow
         AddHandler( KeyDownEvent,
             ( _, args ) => Events.Start( async () =>
         {
-            var id = CommandRouter.Shortcut( args );
+            var id = _commandRouter.Shortcut( args );
             if ( id is null || !InlineFormattingCommands.ToggleIds.Contains( id ) || Views[ State.ActiveSide ].Host?.IsKeyboardFocusWithin != true )
                 return;
             args.Handled = true;

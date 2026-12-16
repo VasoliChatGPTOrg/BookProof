@@ -205,7 +205,7 @@ internal sealed partial class GuiSuite
         Test( "Command verification rejects a catalog command answered only by a prefix, such as an open focus prefix",
             () =>
         {
-            var router = new CommandRouter( () => null );
+            var router = new CommandRouter( () => null, () => StudioCommandCatalog.Definitions );
             router.Register( [ .. StudioCommandCatalog.Definitions.Select( definition => definition.Id ).Where( id => id != "focus-book" ) ], _ => Task.CompletedTask );
             router.RegisterPrefix( "focus-", _ => Task.CompletedTask );
             Check( router.HasHandler( "focus-nonexistent" ), "The prefix binding no longer answers for its own identifiers" );

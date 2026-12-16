@@ -94,7 +94,7 @@ public sealed partial class StudioWindow
     {
         if ( e.Handled || e.KeyModifiers.HasFlag( KeyModifiers.Alt ) || !ShortcutConvention.Current.IsCommand( e.KeyModifiers ) )
             return;
-        var id = CommandRouter.Shortcut( e );
+        var id = _commandRouter.Shortcut( e );
         if ( id is null )
             return;
         e.Handled = true;

@@ -162,7 +162,7 @@ public sealed partial class StudioWindow
             }
             if ( e.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
                 return;
-            var id = CommandRouter.Shortcut( e );
+            var id = _commandRouter.Shortcut( e );
             if ( id is not null && !InlineFormattingCommands.ToggleIds.Contains( id ) )
             {
                 e.Handled = true;
@@ -313,7 +313,7 @@ public sealed partial class StudioWindow
         RegisterReferenceCommands();
         _commandRouter.Register( "command-search", () => ShowCommandSearchAsync() );
         _commandRouter.Register( "search-everywhere", () => ShowCommandSearchAsync( SearchCategory.All ) );
-        _commandRouter.VerifyCatalog( Commands.Keys );
+        _commandRouter.VerifyCatalog( Commands.Keys, StudioCommandCatalog.PendingPlacements );
     }
 
     private async Task SetActiveEditorAsync( EditorView editor )

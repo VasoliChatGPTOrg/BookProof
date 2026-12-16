@@ -43,7 +43,7 @@ public sealed partial class StudioWindow
             ( _, e ) => Events.Start( async () =>
         {
             doubleShift.KeyDown( e.Key );
-            if ( CommandRouter.Shortcut( e ) != "command-search" )
+            if ( _commandRouter.Shortcut( e ) != "command-search" )
                 return;
             e.Handled = true;
             await ExecuteAsync( "command-search" );

@@ -17,7 +17,7 @@ public sealed partial class StudioWindow
         commands.Register( _commandRouter, TabActions.SelectAdjacentDocumentTabAsync, MoveDocumentTabAsync, CloseDocumentTabAsync, TabActions.ToggleDocumentTabPinAsync );
     }
 
-    private void AttachDocumentTabActions() => TabActions.AttachShortcuts( this, e => CommandRouter.Shortcut( e ) );
+    private void AttachDocumentTabActions() => TabActions.AttachShortcuts( this, e => _commandRouter.Shortcut( e ) );
     private void UpdateActiveDocumentTabs() => TabActions.UpdateActiveDocumentTabs();
     private void UpdateDocumentTabStates() => TabActions.UpdateDocumentTabStates();
 

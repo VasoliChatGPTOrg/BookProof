@@ -148,7 +148,7 @@ public sealed partial class StudioWindow
     {
         EventHandler<KeyEventArgs> handler = ( _, e ) => Events.Start( async () =>
         {
-            var id = CommandRouter.Shortcut( e, true );
+            var id = _commandRouter.Shortcut( e, true );
             if ( id is null )
                 return;
             e.Handled = true;

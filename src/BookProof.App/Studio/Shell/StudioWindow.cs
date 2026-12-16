@@ -110,7 +110,7 @@ public sealed partial class StudioWindow : Window
         _search = runtime.Search;
         _files = runtime.Files;
         PdfRenderer = runtime.Pdf;
-        _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null );
+        _commandRouter = new( () => FileWriteInProgress ? UiText.WaitForTheCurrentFileWriteToFinish : null, () => StudioCommandCatalog.Definitions );
         State = screen is null
             ? new()
             {

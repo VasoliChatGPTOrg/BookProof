@@ -40,7 +40,7 @@ internal sealed partial class GuiSuite
         {
             var blocked = false;
             var calls = 0;
-            var router = new CommandRouter( () => blocked ? "Blocked" : null );
+            var router = new CommandRouter( () => blocked ? "Blocked" : null, () => StudioCommandCatalog.Definitions );
             router.RegisterPrefix( "act", _ => Task.CompletedTask, () => "Prefix blocked" );
             router.Register( [ "action" ], _ =>
                     {
@@ -92,7 +92,7 @@ internal sealed partial class GuiSuite
                 ( Key.Y, command, false, "redo" )
             } )
             {
-                Check( CommandRouter.Shortcut( new KeyEventArgs
+                Check( router.Shortcut( new KeyEventArgs
                 {
                     Key = key,
                     KeyModifiers = modifiers

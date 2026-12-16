@@ -26,6 +26,8 @@ global using Vipl.BookProof.App.Startup;
 global using Vipl.BookProof.App.Localization;
 global using Vipl.BookProof.App.Configuration;
 global using Vipl.BookProof.App.Commands;
+global using Vipl.BookProof.Shell.Routing;
+global using CommandMatch = Vipl.BookProof.Modules.CommandMatch;
 global using Vipl.BookProof.App.Infrastructure;
 global using Vipl.BookProof.App.Diagnostics;
 global using Vipl.BookProof.App.Workspace;

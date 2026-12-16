@@ -8,11 +8,6 @@ using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;
 
-public sealed record CommandMatch( string Id, string Title, string Category, string? Shortcut, string? DisabledReason, string? Icon = null )
-{
-    public bool? Checked { get; init; }
-}
-
 /// <summary>Finds the places of one Search Everywhere category, or of all of them, for a query; it owns its own debounce.</summary>
 public delegate Task<IReadOnlyList<PlaceMatch>> PlaceSearch( string query, SearchCategory category, CancellationToken ct );
 
