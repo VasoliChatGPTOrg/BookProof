@@ -16,7 +16,7 @@ public interface IFindingNavigationHost
 
     void Report( string message );
 
-    void Failed( Exception error, string title );
+    void Failed( Exception exception, string title );
 }
 
 /// <summary>Only the check that published a selected row can authorize following its source in the same session.</summary>

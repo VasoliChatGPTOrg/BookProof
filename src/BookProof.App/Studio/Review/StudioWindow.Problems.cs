@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
 
         public void Report( string message ) => window.GlobalStatus.Text = message;
 
-        public void Failed( Exception error, string title ) => window.ShowOperationFailure( error, title, FindingsText.CouldNotOpenValidationProblemMessage );
+        public void Failed( Exception exception, string title ) => window.ShowOperationFailure( exception, title, FindingsText.CouldNotOpenValidationProblemMessage );
     }
 
     internal Task ProblemNavigationTask { get; private set; } = Task.CompletedTask;

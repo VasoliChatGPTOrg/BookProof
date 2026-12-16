@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
 
         public void Show( string text, string detail ) => window.SetPositionText( text, detail );
 
-        public string? Failure( Exception error, string context ) => window.OperationFailure( error, UiText.Document, context );
+        public string? Failure( Exception exception, string context ) => window.OperationFailure( exception, UiText.Document, context );
     }
 
     private void SetPositionText( string text, string detail )

@@ -20,7 +20,7 @@ public interface IPositionStatusHost
     Task<ImmutableArray<string>> ReferencesAsync( BookSide side, string path, DocumentLocation location, CancellationToken ct );
     ( string? Caption, string? Detail ) RenderedSheet( DocumentLocation location, bool reading );
     void Show( string text, string detail );
-    string? Failure( Exception error, string context );
+    string? Failure( Exception exception, string context );
 }
 
 /// <summary>Resolves the active source or scan to a printed position and ignores superseded map lookups.</summary>
