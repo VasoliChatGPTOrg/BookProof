@@ -39,7 +39,6 @@ internal sealed partial class CoreSuite
                 Check( CitationAnchors.Resolve( exported, cited.Occurrences.Single().Anchor ).Status == CitationAnchorStatus.Resolved, "The readable citation text is not in the exported EPUB" );
             } );
         await Test( "Invalid citation updates and pending drafts keep the previous library and history", CitationValidation );
-        await Test( "Citation ranges follow revision splits, renames, merged content and undo", CitationStructuralEdits );
         // Issue #383: citations keep stable document anchors; this protects reporting ambiguous and manually changed
         // ranges without changing the book.
         await Test( "Ambiguous and manually changed citation ranges are reported without changing the book", CitationUnresolved );
@@ -174,50 +173,6 @@ internal sealed partial class CoreSuite
         Check( session.Project.Citations.Items.IsEmpty && buffer is { Draft: malformed, Error: not null } );
         await session.RedoAsync();
         Check( session.Project.Citations.Items.Length == 2 && buffer is { Draft: malformed, CanUndo: true } );
-    }
-
-    private static async Task CitationStructuralEdits()
-    {
-        var session = new EditingSession( new()
-        {
-            After = await CitationBook()
-        } );
-        session.ChangeCitations( session.Project.Citations, CitedWorks() );
-        var source = session.Project.After!.GetDocumentSource( CitationChapter );
-        var split = await session.SplitDocumentAsync( CitationChapter, source, source.IndexOf( "<p ", StringComparison.Ordinal ), "part.xhtml" );
-        CheckRange( split );
-        var renamed = await session.RenameResourceAsync( split, "renamed.xhtml" );
-        CheckRange( renamed );
-
-        var moved = session.Open( BookSide.Revision, renamed );
-        var appendix = session.Open( BookSide.Revision, "appendix.xhtml" );
-        var movedXml = XDocument.Parse( moved.Draft );
-        var appendixXml = XDocument.Parse( appendix.Draft );
-        var citation = movedXml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "ref" );
-        var chapterBody = citation.Parent!;
-        citation.Remove();
-        chapterBody.Add( new XElement( chapterBody.Name.Namespace + "p", "See appendix" ) );
-        appendixXml.Descendants( chapterBody.Name ).Single().Add( citation );
-        session.UpdateDraft( moved, movedXml.ToString() );
-        session.UpdateDraft( appendix, appendixXml.ToString() );
-        await session.ApplyDraftsAsync();
-        CheckRange( appendix.Path );
-        foreach ( var path in new[] { renamed, split, CitationChapter } )
-        {
-            await session.UndoAsync();
-            CheckRange( path );
-        }
-
-        return;
-
-        void CheckRange( string path )
-        {
-            var anchor = session.Project.Citations.Occurrences.Single().Anchor;
-            var result = CitationAnchors.Resolve( session.Project.After!, anchor );
-            Check( result.Status == CitationAnchorStatus.Resolved && result.Path == path && result.ElementId == anchor.ElementId,
-                $"Expected the citation in {path}, got {result}" );
-            Check( result.Start == CitationLead.Length && result.Length == CitationQuote.Length );
-        }
     }
 
     private static async Task CitationUnresolved()

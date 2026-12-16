@@ -18,7 +18,6 @@ internal sealed partial class CoreSuite
         await Test( "Reference systems survive save and reopen byte for byte with Unicode, and stay out of older projects and the EPUB", ReferenceSystemPersistence );
         await Test( "Unsupported, malformed and invalid reference system entries fail loading with a localized error", ReferenceSystemLoadErrors );
         await Test( "A reference system edit is one Undo step that keeps drafts; stale, drafted and mismatched anchors are refused", ReferenceSystemEditing );
-        await Test( "Reference coordinates follow splits, renames, merged content and undo, and a replaced revision unplaces them", ReferenceStructuralEdits );
     }
 
     // Issue #606: "scheme and ordered structured labels, single/range locators". Protects parsing, formatting, ordering and containment
@@ -541,71 +540,5 @@ internal sealed partial class CoreSuite
     // Issue #606: "split/merge/rename/Undo" through the shared #383 relocation. Protects that start and end anchors follow a split and a
     // rename, that content merged into another document by hand still resolves, that Undo restores each step, and that replacing the
     // revision keeps the schemes and labels but no longer claims their places.
-    private static async Task ReferenceStructuralEdits()
-    {
-        var session = new EditingSession( new()
-        {
-            After = await ReferenceBook()
-        } );
-        session.ChangeReferences( session.Project.References, ReferenceSystems() );
-        var source = session.Project.After!.GetDocumentSource( GreekChapter );
-        var bekkerAt = source.LastIndexOf( "<p", source.IndexOf( "b1094", StringComparison.Ordinal ), StringComparison.Ordinal );
-        var split = await session.SplitDocumentAsync( GreekChapter, source, bekkerAt, "bekker.xhtml" );
-        CheckPlaces( GreekChapter, split, BibleChapter );
-        CheckSaved( GreekChapter, split );
-        var renamed = await session.RenameResourceAsync( GreekChapter, "plato.xhtml" );
-        CheckPlaces( renamed, split, BibleChapter );
-        CheckSaved( renamed, split );
 
-        var bekker = session.Open( BookSide.Revision, split );
-        var bible = session.Open( BookSide.Revision, BibleChapter );
-        var bekkerXml = XDocument.Parse( bekker.Draft );
-        var bibleXml = XDocument.Parse( bible.Draft );
-        var paragraph = bekkerXml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "b1094" );
-        var body = paragraph.Parent!;
-        paragraph.Remove();
-        body.Add( new XElement( body.Name.Namespace + "p", "Moved" ) );
-        bibleXml.Descendants( body.Name ).Single().Add( paragraph );
-        session.UpdateDraft( bekker, bekkerXml.ToString() );
-        session.UpdateDraft( bible, bibleXml.ToString() );
-        await session.ApplyDraftsAsync();
-        CheckPlaces( renamed, BibleChapter, BibleChapter );
-
-        await session.UndoAsync();
-        CheckPlaces( renamed, split, BibleChapter );
-        await session.UndoAsync();
-        CheckPlaces( GreekChapter, split, BibleChapter );
-        CheckSaved( GreekChapter, split );
-        await session.UndoAsync();
-        CheckPlaces( GreekChapter, GreekChapter, BibleChapter );
-        CheckSaved( GreekChapter, GreekChapter );
-
-        var schemes = session.Project.References.Schemes;
-        session.SetBook( BookSide.Revision, await ReferenceBook() );
-        var detached = session.Project.References;
-        Check( detached.Schemes.SequenceEqual( schemes ) && detached.Coordinates.Length == ReferenceSystems().Coordinates.Length &&
-            detached.Resolve( session.Project.After! ).All( state => state.Status == ReferenceCoordinateStatus.Unplaced ),
-            "A replaced revision kept the previous revision's places or dropped the labels" );
-        return;
-
-        // A rename or split records the new path in the anchors; a manual move is found by the anchor's unique ID until then.
-        void CheckSaved( string plato, string aristotle )
-        {
-            var coordinates = session.Project.References.Coordinates;
-            var stephanus = coordinates.Single( coordinate => coordinate.Scheme == Stephanus.Id );
-            Check( stephanus.Anchor!.Path == plato && stephanus.End!.Path == plato && coordinates.Single( coordinate => coordinate.Scheme == Bekker.Id ).Anchor!.Path == aristotle,
-                $"The saved anchors do not name {plato} and {aristotle}" );
-        }
-
-        void CheckPlaces( string plato, string aristotle, string verse )
-        {
-            var states = session.Project.References.Resolve( session.Project.After! );
-            Check( states.Count( state => state.Status == ReferenceCoordinateStatus.Resolved ) == 8, "A coordinate stopped resolving" );
-            var stephanus = states.Single( state => state.Coordinate.Scheme == Stephanus.Id );
-            Check( stephanus is { Start.Path: var start, End.Path: var end } && start == plato && end == plato && stephanus.End!.Start == PlatoEndOffset,
-                $"Expected Stephanus 514a in {plato}, got {stephanus.Start} – {stephanus.End}" );
-            Check( states.Single( state => state.Coordinate.Scheme == Bekker.Id ).Start?.Path == aristotle, $"Expected Bekker 1094a1 in {aristotle}" );
-            Check( states.Single( state => state.Coordinate.Scheme == Bible.Id ).Start?.Path == verse );
-        }
-    }
 }

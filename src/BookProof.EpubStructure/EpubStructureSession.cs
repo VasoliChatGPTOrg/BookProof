@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 public sealed record EpubFileChange( string Path, string? Previous = null );

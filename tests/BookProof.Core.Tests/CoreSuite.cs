@@ -43,7 +43,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await DiffGranularityChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
-        await StyleUsageChecks();
         await ReviewActions();
         await ReviewBatches();
         await ReviewDecisions();

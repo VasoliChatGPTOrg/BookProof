@@ -448,7 +448,7 @@ class ModuleBuildTests(unittest.TestCase):
         # check protects is unchanged, and the exact dependency list still refuses any other package.
         # #649: the style dialogs preview with the presentation rules the document views own.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.SourceEditing'))
+                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.SourceEditing', 'BookProof.Module.EpubNavigation'))
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.

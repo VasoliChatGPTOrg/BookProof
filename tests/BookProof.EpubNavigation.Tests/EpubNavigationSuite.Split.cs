@@ -1,6 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.EpubNavigation.Tests;
+
+// #679 and #667: the CoreSuite section break case uses the EPUB split operation and the original assertions.
+
+internal sealed partial class EpubNavigationSuite
 {
     private async Task StyleUsageChecks()
     {

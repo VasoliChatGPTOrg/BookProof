@@ -15,9 +15,9 @@ public static class EpubFormat
     public const string NcxExtension = ".ncx";
     internal const string XmlExtension = ".xml";
     public const string JsonExtension = ".json";
-    internal const string ContainerDirectory = "META-INF/";
+    public const string ContainerDirectory = "META-INF/";
     internal const string ContainerPath = ContainerDirectory + "container.xml";
-    internal const string MimetypePath = "mimetype";
+    public const string MimetypePath = "mimetype";
     public const string MimeType = "application/epub+zip";
     public const string Html = "text/html";
     public const string Xhtml = "application/xhtml+xml";
