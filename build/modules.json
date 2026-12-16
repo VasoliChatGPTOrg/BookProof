@@ -926,6 +926,8 @@
       ],
       "inputs": [
         "build/editions",
+        "scripts/product_composition.py",
+        "src/BookProof.UI/Assets/Fonts/LICENSE.txt",
         "tests/BookProof.TestFixtures"
       ]
     }

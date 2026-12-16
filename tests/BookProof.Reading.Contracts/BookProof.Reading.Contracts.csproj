@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
+    <Content Include="../../LICENSE;../../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../src/BookProof.UI/Assets/Fonts/LICENSE.txt" Link="FONT-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="../../build/editions/Reading.targets" />
 </Project>

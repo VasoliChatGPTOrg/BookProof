@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.App.Startup;
 using Vipl.BookProof.Core;
@@ -6,10 +7,12 @@ using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Reading.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.UI.Localization;
 
 namespace Vipl.BookProof.Reading.Contracts;
 
@@ -23,6 +26,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         await Test( "Reading follows an endnote in another chapter without an editing package", FollowNoteAsync );
         // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
         await Test( "The reader output omits authoring, review, print and PDF implementations", CheckOutput );
+        // #672 and #521. Loading the actual satellite assemblies must work after trimming, with no Full application catalog.
+        await Test( "Reading and shared controls keep both Serbian scripts", CheckTranslations );
         return Complete();
     }
 
@@ -112,6 +117,17 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( !session.HasDrafts && !session.CanUndo );
     }
 
+    private static Task CheckTranslations()
+    {
+        var latin = CultureInfo.GetCultureInfo( "sr-Latn" );
+        var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
+        Check( ReadingText.Resources.GetString( nameof( ReadingText.RibbonBookmarks ), latin ) == "Obeleživači" );
+        Check( ReadingText.Resources.GetString( nameof( ReadingText.RibbonBookmarks ), cyrillic ) == "Обележивачи" );
+        Check( ControlsText.Resources.GetString( nameof( ControlsText.Cancel ), latin ) == "Otkaži" );
+        Check( ControlsText.Resources.GetString( nameof( ControlsText.Cancel ), cyrillic ) == "Откажи" );
+        return Task.CompletedTask;
+    }
+
     private static Task CheckOutput()
     {
         var files = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
@@ -131,7 +147,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             {
                 "BookProof.App", "BookProof.EditorSurfaces", "BookProof.SourceEditing", "BookProof.BlockEditing", "BookProof.Review", "BookProof.ReviewEngine",
                 "BookProof.Print", "BookProof.PrintModel", "BookProof.PrintSetup", "BookProof.PdfEvidence",
-                "BookProof.Zotero", "BookProof.Zotero.Desktop", "AvaloniaEdit"
+                "BookProof.Zotero", "BookProof.Zotero.Desktop", "AvaloniaEdit", "PDFtoImage", "PeachPDF"
             } )
         {
             Check( !files.Contains( excluded + ".dll" ), excluded );

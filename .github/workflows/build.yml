@@ -782,6 +782,24 @@ jobs:
         env:
           CONTRACT_ID: ${{ matrix.contract.id }}
         run: python3 scripts/module_build.py contract --contract "$CONTRACT_ID"
+      - name: Publish and launch the trimmed Reading contract
+        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        env:
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          dotnet publish tests/BookProof.Reading.Contracts -c Release -r linux-x64 --self-contained true \
+            -p:BookProofBuildingModule=contract.reading-edition -p:BuildVersion="$BUILD_VERSION" \
+            -p:PublishTrimmed=true -p:TrimMode=full -o artifacts/reading
+          python3 scripts/product_composition.py Reading.Contracts --version "$BUILD_VERSION" --runtime linux-x64 \
+            --output artifacts/reading-composition.json
+          python3 tests/BookProof.Reading.Contracts/check_publish.py artifacts/reading
+      - name: Retain the trimmed Reading composition
+        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: BookProof-Reading-contract-linux-x64
+          path: artifacts/reading-composition.json
+          if-no-files-found: error
       - name: Save passing contract evidence
         if: steps.contract-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5

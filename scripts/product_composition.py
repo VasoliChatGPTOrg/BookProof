@@ -22,7 +22,7 @@ def check_package(feed, entry, library):
 
 
 def resolved_modules(assets, lock, registry, feed, runtime):
-    """Select target-specific packages, excluding unrelated feed packages and private build tools."""
+    """Select target-specific packages, excluding unrelated feed packages and recording build-only dependencies when selected."""
     registered = {PurePosixPath(item['project']).name.casefold() for item in registry['modules']}
     entries = {item['id'].casefold(): item for item in lock['modules']}
     selected = {}
@@ -56,19 +56,20 @@ def resolved_modules(assets, lock, registry, feed, runtime):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('platform', choices=['App', 'Browser', 'Android', 'iOS', 'SingleView'])
+    parser.add_argument('platform', choices=['App', 'Browser', 'Android', 'iOS', 'Reading.Contracts'])
     parser.add_argument('--runtime', default='')
     parser.add_argument('--version', required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     lock = ROOT / WORK / 'composition.lock.json'
-    assets = ROOT / 'src' / ('BookProof.' + args.platform) / 'obj/project.assets.json'
+    reading = args.platform == 'Reading.Contracts'
+    assets = ROOT / ('tests' if reading else 'src') / ('BookProof.' + args.platform) / 'obj/project.assets.json'
     targets, packages = resolved_modules(json.loads(assets.read_text(encoding='utf-8-sig')),
                                          json.loads(lock.read_text()), json.loads((ROOT / REGISTRY).read_text()),
                                          ROOT / WORK / 'feed', args.runtime)
     manifest = {
         'schema': 1,
-        'edition': 'Full',
+        'edition': 'Reading' if reading else 'Full',
         'platform': args.platform,
         'version': args.version,
         'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
