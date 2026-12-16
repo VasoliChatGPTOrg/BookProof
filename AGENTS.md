@@ -112,6 +112,18 @@
   Prefer evidence-backed, incremental improvements over perfection or blanket
   rewrites. Audit this principle in periodic quality reviews (initial audit #527).
 
+## Module changes
+
+- Use [the module inventory](docs/design/MODULE-INVENTORY-644.md) and
+  [CI and composition guide](docs/CI-ARTIFACTS.md) to identify owners.
+  Keep feature implementation dependencies out of Shell. Register installed
+  capabilities through the shared command and session contracts.
+- Declare production and test package dependencies in `build/modules.json`.
+  Refresh the generated workflow with `python3 scripts/module_matrix.py workflow --write`
+  after graph changes. Record the exact tested SHA. A package job verifies
+  its own scope. Full application and platform behavior require integration
+  evidence from a run that actually executed those stages.
+
 ## Continuous execution and stopping conditions
 
 - When assigned an ongoing implementation batch, epic or backlog, treat the

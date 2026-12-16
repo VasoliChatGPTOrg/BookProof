@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [61ad6629](https://github.com/VasoliChatGPTOrg/BookProof/commit/61ad6629),
+Through [b281a87b](https://github.com/VasoliChatGPTOrg/BookProof/commit/b281a87b),
 all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 61ad6629 |
+| Tracked sources | At the handoff | At b281a87b |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 24.1% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,902 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 23.9% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,608 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 128,151, including App 14,447 and Core 16,456.
+The latest source count is 128,266, including App 14,163 and Core 16,456.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -75,6 +75,23 @@ Shell owns project inputs and recent files. UI supplies the palette, shared
 metrics and theme selection. Six packages contribute dialog geometry (#649).
 Lexicon, Navigation and SourceEditing run dialog checks in a headless module
 host. Studio retains the corresponding cross-module interactions (#667).
+
+DocumentSurfaces applies live guides, highlights and margin notes.
+Proofing owns row selection, filtering and stepping. Automation opens its
+own stage editors. The Publishing dashboard can be omitted independently
+of EPUB export. The [CI guide](../CI-ARTIFACTS.md) describes dependency
+checks, the source and package modes, contracts, promotion and recovery.
+
+[Build 1610](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49737438956)
+tested `858c5779`. At 07:36 UTC on 2026-12-16, 24 module jobs had passed,
+eight had failed and four were still running. Completed jobs spanned 3,082
+seconds and consumed 256.65 runner minutes. This incomplete run cannot
+establish a speedup. Fixes since that SHA include Preferences `ba6481e5`,
+PdfEvidence `23988b07`, EpubStructure `90127d45`, Navigation `399d644a`,
+Ribbon `e8f75cbd`, Findings `e71d10cb`, SourceEditing `166a3d94` and
+DocumentSurfaces `b281a87b`. A later SHA must confirm the module results.
+The generated matrix and dependency check include the Print workspace
+correction in `42047d5c`. Contract and platform evidence remains outstanding.
 
 [Core passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830/job/153134985621)
 in build 1514 at `87c46da6`. EpubNavigation and Proofing needed compiler

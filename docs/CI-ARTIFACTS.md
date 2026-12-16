@@ -48,20 +48,45 @@ and uncheck deletion. A normal manual run applies the policy immediately.
 ## Prebuilt modules (MOD-22 / MOD-23)
 
 The one Build BookProof workflow plans the dependency graph in `prepare`. The registry
-`build/modules.json` includes the composition pilot `BookProof.Module.Composition`.
+`build/modules.json` maps 21 functional owners to packages. Its workspace table
+separates layout packages from the services they use.
 An empty registry skips module setup, package cache and module jobs. For registered modules, each entry names its `id` (BookProof.Module.*),
 base `version`, `project`, `dependencies` (package IDs), `inputs` (tracked shared paths/globs)
 and `tests` (objects with project and kind: test or run). Include all non-module project
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
-A workspace service can live in its package. For example, Findings declares
-Core and Composition as build dependencies. The shared
-`src/BookProof.App/Startup/StudioModules.targets` reference names its
-`StudioModule` type. Both desktop and SingleView generate a direct constructor
-call from that reference. Their containers each own one registry and analysis
-worker. A change to the registration in Findings rebuilds Findings alone.
-A change to the underlying Composition contract also rebuilds Findings.
+Run `python3 scripts/module_matrix.py workflow --write` after changing the graph.
+The planner checks the generated job dependencies. It also compares each module's
+production references, test references and shared fixtures with its declared
+dependencies. The same check follows edition imports in contract projects.
+Include a package used only by a module test in that module's dependencies.
+Declare a shared fixture directory in `inputs`. A stale dependency costs builds
+on each change to the unnecessary upstream package.
+
+### Adding a capability
+
+1. Add the package project and its executable tests to the source solution.
+   Use the same module ID for the consumer reference, registry entry and tests.
+   Put runtime assemblies, translations and analyzer files in the expected
+   package assets. Choose the existing functional owner or document a new one.
+2. Register the module in `src/BookProof.App/Startup/StudioModules.targets`
+   with its fully qualified `StudioModule` type. Use `StudioHost` only for
+   platform adapters. Include a Reading dependency in `build/editions/Reading.targets`
+   and in the Reading contract only when it is needed by that edition.
+3. Keep the command ID, required document capabilities and handler together.
+   Lexicon's `DictionaryModule` contributes definitions and placements.
+   `DictionaryLookupCommand` receives the captured selection and a lifetime
+   ticket from Shell. The `command-routing` contract exercises both document
+   scopes and omission. Use `python3 scripts/command_matrix.py` to refresh
+   the generated command inventory.
+4. Push to the branch. The module job publishes an immutable package and
+   receipt to the current workflow after cleanup, inspections and component
+   tests succeed. A verified cleanup commit starts another run. The original
+   SHA remains failed. A source change in Findings also changes Proofing
+   because its issue panel uses the shared findings table.
+
+### Source and binary references
 
 Consumers use `<BookProofModuleReference Include="BookProof.Module.Example" ProjectPath="../Example/Example.csproj" />`.
 Local and global source inspection builds use its project path; integrated CI resolves it
@@ -72,9 +97,7 @@ and direct, unlocked PackageReference entries to registered packages. The planne
 order. Each module has a named Actions matrix job using the same reusable workflow.
 Only modules with identical prerequisites can share a matrix, and producers get their own
 job so consumers can start as soon as their inputs are ready. Each worker verifies the
-upstream packages from this run before consulting its own cache. After changing the module
-registry, run `python3 scripts/module_matrix.py workflow --write`; the planning job checks
-that the committed job graph matches the registry.
+upstream packages from this run before consulting its own cache.
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate
@@ -148,3 +171,46 @@ fixtures, cross-module tests, application checks and distribution run in the ful
 Plan changed modules first. Each missing module version goes through mandatory scoped cleanup, its own quality gates (InspectCode, Qodana and CodeQL), candidate compilation and own tests before the package is promoted. Independent modules may run concurrently. Inter-module contract tests are a separate matrix, keyed by declared input fingerprints and exact dependency versions. Only after they pass does mandatory integrated cleanup run. A changed cleanup patch must be committed to a new SHA; PRs/tags/missing credentials fail closed with a patch. Integrated Qodana, InspectCode and CodeQL analyze the filtered solution with exact binary dependencies, not the module source. Existing monolithic Qodana baseline stays in effect with zero registered modules; once modular, local and integrated scopes use zero findings and the periodic full-source review checks global findings without changing the historical baseline. Candidate test compilation is necessary before tests; final deliverables/releases are gated by successful verification.
 
 Module cleanup publishes only a verified scoped patch to a new immutable commit; the old SHA never passes. The integrated test gate precedes browser and mobile packaging. Platform launch smoke tests run on their candidate binaries, and Android/iOS results are required for release builds (main, explicit version tags or manual builds). The desktop's existing diagnostic Windows preview may still be generated after a failed downstream test, but it is not a passing release.
+
+
+## Integration and release evidence (#664, #665, #672, #673, #675)
+
+The preparation summary compares the accumulated checkout with the last verified
+package composition on main. The summary can be absent on a cold cache. A
+matching version still needs a valid package receipt and matching upstream
+hashes. Contract tests have separate evidence keys for their own inputs and
+the transitive packages they consume.
+
+During the migration a push stops after the module stage. A maintainer can run
+the integration and distribution stages for the current main with
+`gh workflow run build.yml --ref main -f run_integration=true`. The dispatch is
+eligible to publish when all gates pass. A newer pending push replaces a pending
+dispatch. Always inspect the event SHA and the integration input on the running
+workflow. The cleanup review option generates a review patch only.
+
+The `reading-edition` contract uses the static reader profile. On new contract
+inputs it also launches a trimmed Linux x64 test executable. Its reported
+duration includes the tests. It supplies no end-user Reading download.
+`BookProofIncludePublishing=false`, `BookProofIncludeLexicon=false` and the
+References and Zotero switches exercise omitted features in the Studio hosts.
+
+A Full release candidate has seven desktop manifests and one each for browser,
+Android and the iOS simulator. Each resolves NuGet's SHA-512 against the archive
+pinned by SHA-256 in the composition lock. The quality gate checks one source
+commit, product version and lock across those targets. The
+`BookProof-Full-release-composition` workflow artifact contains the manifests,
+a CycloneDX inventory of first-party modules and `SHA256SUMS`. The inventory
+records the original source commit per package. Third-party notices still
+ship with the product. The separate Windows x64 test preview is outside this
+release set.
+
+For a compatibility regression, identify the last working release and its
+manifest. Compare the affected package hashes and original source commits.
+Revert the incompatible source change on main, preserving later unrelated
+changes. Let the planner reselect all dependents and use the same integration
+gates for the replacement build. For an exact archived release, use the
+retained binaries and verify their published checksums. A rebuild with a new
+run number has a new product version. Never replace a package under an
+existing version or downgrade a user's project in place. Check a copy with
+the previous reader and retain the original if the newer schema cannot be
+opened safely.
