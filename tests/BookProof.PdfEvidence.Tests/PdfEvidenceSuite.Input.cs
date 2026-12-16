@@ -18,18 +18,18 @@ internal sealed partial class PdfEvidenceSuite
                 MaximumInputMiB = 1
             } );
             using MemoryStream file = new( bytes );
-            using ForwardOnlyScan blob = new( bytes );
+            await using ForwardOnlyScan blob = new( bytes );
             await RefuseOversizedAsync( reader, file );
-            Check( file.CanRead && file.Position == 0 );
+            Check( file is { CanRead: true, Position: 0 } );
             await RefuseOversizedAsync( reader, blob );
-            Check( blob.CanRead && blob.Position == limit + 1 );
+            Check( blob is { CanRead: true, Position: limit + 1 } );
         } );
 
         // #657. Superseding a file picker must stop the previous read even when the source ignores cancellation.
         await Test( "A cancelled scan read does not consume the browser stream",
             async () =>
         {
-            using ForwardOnlyScan blob = new( [ 1, 2, 3 ] );
+            await using ForwardOnlyScan blob = new( [ 1, 2, 3 ] );
             PdfInputReader reader = new( new()
             {
                 MaximumInputMiB = 1
