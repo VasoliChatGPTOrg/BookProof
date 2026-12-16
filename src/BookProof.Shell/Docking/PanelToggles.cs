@@ -1,6 +1,5 @@
 using System.Globalization;
 using Avalonia.Automation;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Routing;
 using static Vipl.BookProof.Core.WorkspaceDockingState;
 
@@ -79,7 +78,7 @@ public sealed class PanelToggles
 
     public static void Register( CommandRouter router, Func<string, Task> toggle, Func<string, string?> unavailable )
     {
-        foreach ( var ( pane, _ ) in WorkspaceDockingState.Defaults )
+        foreach ( var ( pane, _ ) in Defaults )
         {
             RegisterToggle( TogglePanelPrefix + pane, pane );
         }

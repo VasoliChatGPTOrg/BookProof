@@ -45,7 +45,8 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
         Describe( pin, ShellText.PinPanel );
         var options = HeaderAction( "more", ShellText.PanelOptions );
         var hide = HeaderAction( "close", ShellText.HidePanel );
-        var header = RegisterControl( names, $"Studio{region}DockHeader",
+        var header = RegisterControl( names,
+            $"Studio{region}DockHeader",
             new Grid
             {
                 ColumnDefinitions = new( "Auto,*,Auto" ),

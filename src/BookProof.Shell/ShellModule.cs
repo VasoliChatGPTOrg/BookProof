@@ -4,10 +4,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
-using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Shell;
 

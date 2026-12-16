@@ -12,15 +12,25 @@ public interface IProjectInputHost<TScan> where TScan : class
     bool Closed { get; }
 
     Task<( ReviewProject Project, TScan? Pdf )> ReadProjectAsync( string path, CancellationToken ct );
+
     Task<bool> ConfirmReplacementAsync();
+
     Task<ConfirmationChoice> ConfirmPdfAsync();
+
     Task SaveAsync();
+
     Task PresentProjectAsync( ReviewProject project, string path, TScan? pdf, Action finish );
+
     Task LoadBookAsync( BookSide side, Book book );
+
     Task LoadPdfAsync( ImmutableArray<byte> bytes, string name, string? path, TScan prepared );
+
     void RestoreProjectPath( string? path );
+
     void UpdateFileCommands();
+
     void Remember( RecentFileKind kind, string path );
+
     void Status( string message );
 }
 
@@ -52,7 +62,9 @@ public sealed class ProjectInputs<TScan>( IProjectInputHost<TScan> host, FileWri
         if ( confirmReplacement && !await host.ConfirmReplacementAsync() || !request.IsCurrent || !ReplacementSessionCurrent( currentSession ) )
             return false;
 
-        await host.PresentProjectAsync( project, path, pdf,
+        await host.PresentProjectAsync( project,
+            path,
+            pdf,
             () =>
             {
                 if ( recovery is null )

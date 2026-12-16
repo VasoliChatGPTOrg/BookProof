@@ -1,4 +1,3 @@
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Ribbon;
@@ -10,10 +9,15 @@ namespace Vipl.BookProof.Shell.Panels;
 public interface IQuickAccessHost
 {
     CommandDefinition Definition( string id );
+
     Button Command( string id, string label, string? icon, bool primary );
+
     Button Icon( string id, string label, string icon );
+
     Button Settings( string title );
+
     bool Enabled( string id );
+
     void Start( string id );
 }
 

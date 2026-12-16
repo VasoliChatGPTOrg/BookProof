@@ -87,9 +87,14 @@ public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> read
     /// Opens the ribbon editor on the open custom workspace, or on a new one over the open built-in workspace. A confirmed
     /// definition is kept with the preferences and shown at once; Cancel keeps the ribbon and the kept workspaces as they were.
     /// </summary>
-    public async Task EditAsync( CustomWorkspace start, WorkspaceDescriptor descriptor, TabControl ribbon,
-        IReadOnlyList<ISearchableCommand> commands, WorkspaceRibbonPreview preview,
-        Func<WorkspaceDesignRequest, Task<CustomWorkspace?>> design, Action<CustomWorkspace> show, Action<string> report )
+    public async Task EditAsync( CustomWorkspace start,
+        WorkspaceDescriptor descriptor,
+        TabControl ribbon,
+        IReadOnlyList<ISearchableCommand> commands,
+        WorkspaceRibbonPreview preview,
+        Func<WorkspaceDesignRequest, Task<CustomWorkspace?>> design,
+        Action<CustomWorkspace> show,
+        Action<string> report )
     {
         var kept = readKept();
         ( StudioRibbonTab, string )[] builtIn = [ .. ribbon.Items.OfType<TabItem>()

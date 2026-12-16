@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.UI.Diagnostics;
@@ -33,15 +34,20 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
     where TWindow : ContentControl, IFloatingTool
 {
     private readonly SuppressionScope _restoringDockLayout = new();
+
     internal DockLayout<TWindow>? Layout { get; private set; }
+
     private WorkspaceState State => host.State;
+
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
     private NavigatorTool _lastNavigatorTool;
     private BottomTool _lastBottomTool;
 
     public bool Restoring => _restoringDockLayout.Suppressed;
+
     public NavigatorTool Navigator => Layout is null ? WorkspaceTabs.NavigatorFor( SelectedPane( navigation ) ) ?? _lastNavigatorTool : _lastNavigatorTool;
+
     public BottomTool Bottom => Layout is null ? WorkspaceTabs.BottomFor( SelectedPane( document.Tools ) ) ?? _lastBottomTool : _lastBottomTool;
 
     public void Attach( DockLayout<TWindow> dock, TabControl right )
@@ -108,7 +114,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                     host.ShowBottomTools();
                     break;
                 default:
-                    throw new System.Diagnostics.UnreachableException();
+                    throw new UnreachableException();
             }
         }
         UpdateDockRegions();

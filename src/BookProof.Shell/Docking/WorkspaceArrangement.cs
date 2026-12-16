@@ -26,6 +26,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
     DocumentSurface document, TabControl inspector, SuppressionScope restoring ) where TWindow : ContentControl, IFloatingTool
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     /// <summary>The tool layout to return to while the editor is maximized; null when it is not.</summary>
