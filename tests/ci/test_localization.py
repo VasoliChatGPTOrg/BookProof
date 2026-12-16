@@ -137,7 +137,8 @@ def workspace_ribbon_keys():
     # second. Pairs are two (command, caption key, glyph) tuples.
     sources = ROOT / 'src'
     for path in (*sources.glob('BookProof.Workspaces.*/*Ribbon.cs'), *sources.glob('BookProof.Ribbon/*Ribbon*.cs'),
-                 *sources.glob('BookProof.Ribbon/Pages/*Ribbon.cs')):
+                 *sources.glob('BookProof.Ribbon/Pages/*Ribbon.cs'),
+                 sources / 'BookProof.Ribbon/Workspaces/WorkspaceLayoutPicker.cs'):
         text = path.read_text(encoding='utf-8')
         keys.update(re.findall(r'\btext\( "([A-Za-z][A-Za-z0-9_]*)" \)', text))
         if 'new RibbonTools(' not in text:

@@ -43,6 +43,15 @@ class PrintEngineTests(unittest.TestCase):
                             self.assertIn("submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", body)
                             self.assertIn("if: needs.prepare.outputs.has_modules == 'true'\n"
                                           "        uses: ./.github/actions/restore-module-composition", body)
+                        elif workflow.name == 'build.yml' and name == 'intermodule-tests':
+                            # #668 and #675. Publish the reduced Reading host only against verified contract inputs.
+                            restore = body.index('uses: ./.github/actions/restore-module-composition')
+                            contract = body.index('python3 scripts/module_build.py contract --contract')
+                            publish = body.index('dotnet publish tests/BookProof.Reading.Contracts')
+                            self.assertLess(restore, contract)
+                            self.assertLess(contract, publish)
+                            self.assertIn('-p:BookProofBuildingModule=contract.reading-edition', body[publish:])
+                            self.assertEqual(1, len(BUILDS.findall(body)))
                         elif workflow.name == 'build.yml' and name == 'module-macos':
                             # #667, 63465328: native suites run against locked packages. The module matrix test
                             # separately verifies that Print fetches its PeachPDF fixtures before an uncached run.
@@ -84,6 +93,8 @@ class PrintEngineTests(unittest.TestCase):
         modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')
                    if item.get('OutputItemType') != 'Analyzer']
         self.assertEqual([('BookProof.Module.Core', '../BookProof.Core/BookProof.Core.csproj'),
+                          # #684. PrintContentsSources uses the headless EPUB navigation reader.
+                          ('BookProof.Module.EpubNavigation', '../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj'),
                           ('BookProof.Module.PrintModel', '../BookProof.PrintModel/BookProof.PrintModel.csproj'),
                           ('BookProof.Module.Preparation', '../BookProof.Preparation/BookProof.Preparation.csproj'),
                           ('BookProof.Module.Notes', '../BookProof.Notes/BookProof.Notes.csproj')], modules)
