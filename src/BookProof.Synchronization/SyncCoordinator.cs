@@ -14,6 +14,7 @@ public enum SyncStatus
 public interface ISyncHost
 {
     EditingSession Session { get; }
+    ISyncFollowers Followers { get; }
     SyncPanes Active { get; }
     SyncPanes Visible { get; }
     int PageCount { get; }
@@ -30,8 +31,6 @@ public interface ISyncHost
     void Report( string message, bool manual );
 
     string? Failure( Exception exception );
-
-    Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct );
 }
 
 /// <summary>Coalesces locked scrolling and checks session, leader and group ownership after the shared map is built.</summary>
@@ -119,8 +118,8 @@ public sealed class SyncCoordinator( ISyncHost host, NavigationMapCache maps ) :
             if ( !operation.IsCurrent || !ReferenceEquals( session, host.Session ) || host.Active != leader || group != ( state.EffectiveSyncGroup & host.Visible ) )
                 return;
             var plan = SyncPlanner.Plan( map, leader, group, location, session.Project.PdfPage, session.Project.PageMapping, host.PageCount );
-            var outcome = await host.ApplyAsync( plan, fraction, reading, ct );
-            if ( operation.IsCurrent && ReferenceEquals( session, host.Session ) )
+            var outcome = await plan.ApplyAsync( host.Followers, fraction, reading, ct );
+            if ( outcome is not null && operation.IsCurrent && ReferenceEquals( session, host.Session ) )
             {
                 host.Report( outcome, manual );
             }

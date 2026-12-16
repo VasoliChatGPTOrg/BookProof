@@ -7,16 +7,6 @@ public sealed partial class StudioWindow
 {
     private SynchronizationSession? SyncSession => _sessionScope?.Find<SynchronizationSession>();
 
-    private static string DescribeNotice( SyncNotice notice ) => notice switch
-    {
-        SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
-        SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
-        SyncNotice.PdfTextUnmatched => UiText.SyncPdfTextUnmatched,
-        SyncNotice.NoPdfMarker => UiText.SyncNoPdfMarker,
-        SyncNotice.NeedsPdfCalibration => UiText.SyncNeedsPdfCalibration,
-        _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
-    };
-
     private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
     private SyncControls AlignmentMenu => field ??= new( new SyncControlsHost( this ), UiText.Lookup );
@@ -165,7 +155,7 @@ public sealed partial class StudioWindow
 
     private SyncHost SyncAdapter => field ??= new( this );
 
-    private sealed class SyncHost( StudioWindow window ) : ISyncHost, ISynchronizedBookHost
+    private sealed class SyncHost( StudioWindow window ) : ISyncHost, ISyncFollowers, ISynchronizedBookHost
     {
         public EditingSession Session => window.Session;
         public SyncPanes Active => window.ActiveSyncPane;
@@ -206,26 +196,25 @@ public sealed partial class StudioWindow
 
         public string? Failure( Exception exception ) => window.OperationFailure( exception, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
-        public async Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct )
-        {
-            var messages = plan.Messages.Select( DescribeNotice ).ToList();
-            var motions = Books.Apply( plan.Targets, fraction, reading, messages, ct );
-            if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
-            {
-                Session.ShowPdfPage( page );
-                if ( Session.Workspace.SmoothSync && window.PdfPages.Continuous is { } continuous )
-                {
-                    motions.Add( window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct ) );
-                }
-                else
-                {
-                    await window.RenderLivePdfAsync();
-                }
-            }
+        public ISyncFollowers Followers => this;
+        public string Aligned => UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors;
 
-            await Task.WhenAll( motions ).WaitAsync( ct );
-            return messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages );
-        }
+        public string Describe( SyncNotice notice ) => notice switch
+        {
+            SyncNotice.NoOriginalAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Original ) ),
+            SyncNotice.NoRevisionAnchor => UiText.Format( UiText.SyncNoTargetAnchor, UiText.Caption( BookSide.Revision ) ),
+            SyncNotice.PdfTextUnmatched => UiText.SyncPdfTextUnmatched,
+            SyncNotice.NoPdfMarker => UiText.SyncNoPdfMarker,
+            SyncNotice.NeedsPdfCalibration => UiText.SyncNeedsPdfCalibration,
+            _ => throw new ArgumentOutOfRangeException( nameof( notice ) )
+        };
+
+        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct ) =>
+            Books.Apply( targets, fraction, reading, messages, ct );
+
+        public Task MovePdfAsync( int page, bool smooth, CancellationToken ct ) => smooth && window.PdfPages.Continuous is { } continuous
+            ? window.PdfPages.MoveContinuousPdfAsync( continuous, page, ct )
+            : window.RenderLivePdfAsync();
     }
 
     /// <summary>

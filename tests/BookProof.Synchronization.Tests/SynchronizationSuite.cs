@@ -31,6 +31,50 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
             Check( coordinator.ShouldFollow );
         } );
 
+        // #656 and #523. The live Studio used to schedule these motions. Keep both in flight and
+        // report success only after the slower view settles, even if the PDF finished first.
+        await Test( "The plan waits for both followers and never renders an unchanged PDF page",
+            async () =>
+        {
+            FollowerView view = new();
+            SyncPlan plan = new( [ new( new( BookSide.Original, "one.xhtml" ), false ) ], 3, [] );
+            var result = plan.ApplyAsync( view, 0.25, true, CancellationToken.None );
+            Check( view.Session.Project.PdfPage == 3 && view.Moves is [ ( 3, true ) ] );
+            Check( view.BookPosition == ( "one.xhtml", 0.25, true ) );
+            view.Scan.SetResult();
+            Check( !result.IsCompleted );
+            view.Book.SetResult();
+            Check( await result == view.Aligned );
+            Check( await plan.ApplyAsync( view, 0.25, true, CancellationToken.None ) == view.Aligned );
+            Check( view.Moves.Count == 1 );
+            view.Session.Workspace.SmoothSync = false;
+            SyncPlan next = new( [], 4, [ SyncNotice.NoOriginalAnchor, SyncNotice.NoRevisionAnchor ] );
+            Check( await next.ApplyAsync( view, 0, false, CancellationToken.None ) == "NoOriginalAnchor · NoRevisionAnchor" );
+            Check( view.Moves is [ ( 3, true ), ( 4, false ) ] );
+        } );
+
+        // #656 and #648. A book rebuild can replace the project synchronously. A later replacement
+        // during animation must also prevent an obsolete success message.
+        await Test( "Replacing the session while following a plan cannot move a new PDF or publish stale alignment",
+            async () =>
+        {
+            SyncPlan plan = new( [], 3, [] );
+            FollowerView rebuilt = new( true );
+            var original = rebuilt.Session;
+            rebuilt.Book.SetResult();
+            rebuilt.Scan.SetResult();
+            Check( await plan.ApplyAsync( rebuilt, 0, false, CancellationToken.None ) is null );
+            Check( !ReferenceEquals( original, rebuilt.Session ) && original.Project.PdfPage == 1 );
+            Check( rebuilt.Session.Project.PdfPage == 1 && rebuilt.Moves.Count == 0 );
+
+            FollowerView moving = new();
+            var result = plan.ApplyAsync( moving, 0, false, CancellationToken.None );
+            moving.Session = new();
+            moving.Scan.SetResult();
+            moving.Book.SetResult();
+            Check( await result is null && moving.Session.Project.PdfPage == 1 );
+        } );
+
         // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.
         await Test( "Navigation reuses the map until its book or PDF inputs change",
             async () =>
@@ -160,6 +204,37 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
         return Complete();
     }
 
+    private sealed class FollowerView( bool replaceOnMove = false ) : ISyncFollowers
+    {
+        public EditingSession Session { get; set; } = new();
+        public string Aligned => "Aligned";
+        internal TaskCompletionSource Book { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal TaskCompletionSource Scan { get; } = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        internal List<( int Page, bool Smooth )> Moves { get; } = [];
+        internal ( string Path, double Fraction, bool Reading )? BookPosition { get; private set; }
+
+        public string Describe( SyncNotice notice ) => notice.ToString();
+
+        public List<Task> MoveBooks( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken ct )
+        {
+            if ( targets is [ var target ] )
+            {
+                BookPosition = ( target.Location.Path, fraction, reading );
+            }
+            if ( replaceOnMove )
+            {
+                Session = new();
+            }
+            return [ Book.Task ];
+        }
+
+        public Task MovePdfAsync( int page, bool smooth, CancellationToken ct )
+        {
+            Moves.Add( ( page, smooth ) );
+            return Scan.Task;
+        }
+    }
+
     private sealed class WaitingView : ISyncHost
     {
         public EditingSession Session { get; } = new();
@@ -188,6 +263,6 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
         // #656. The fake host reports every failure using the non-null exception message.
         public string Failure( Exception exception ) => exception.Message;
 
-        public Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct ) => throw new InvalidOperationException();
+        public ISyncFollowers Followers => throw new InvalidOperationException();
     }
 }

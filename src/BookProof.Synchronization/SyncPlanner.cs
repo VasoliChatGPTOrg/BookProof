@@ -8,9 +8,6 @@ public enum SyncNotice
     NoOriginalAnchor, NoRevisionAnchor, PdfTextUnmatched, NoPdfMarker, NeedsPdfCalibration
 }
 
-/// <summary>The positions a synchronization moves other sources to, the PDF page it shows and why any member stays put.</summary>
-public sealed record SyncPlan( IReadOnlyList<NavigationTarget> Targets, int? PdfPage, IReadOnlyList<SyncNotice> Messages );
-
 /// <summary>
 /// Maps the leader's position to every other member of the sync group. Books follow semantic anchors. The PDF follows a
 /// printed page marker that the page mapping resolves to a physical page of the scan, or else the page whose text layer
