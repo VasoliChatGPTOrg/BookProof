@@ -11,6 +11,7 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
     {
         await PasteEditing();
         await SourceSelectionChecks();
+        await LanguageEditing();
 
         // #654. Detection uses only the selection, accepts either direction and abstains for mixed scripts.
         await Test( "Language detection ignores text outside the selection and declines conflicting evidence",

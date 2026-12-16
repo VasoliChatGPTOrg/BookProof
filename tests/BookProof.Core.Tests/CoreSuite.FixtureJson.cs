@@ -19,7 +19,6 @@ internal sealed partial class CoreSuite
     [ JsonSerializable( typeof( string ) ) ]
     [ JsonSerializable( typeof( ImmutableArray<NamedStyleSnapshot> ) ) ]
     [ JsonSerializable( typeof( InspectionRow ) ) ]
-    [ JsonSerializable( typeof( SourceLanguageTarget ) ) ]
     [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
     [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
     [ JsonSerializable( typeof( OptimizationMetadata ) ) ]
