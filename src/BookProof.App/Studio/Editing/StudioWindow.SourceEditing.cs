@@ -6,13 +6,13 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
+    /// <summary>The source-changing command workflows: one at a time, newest wins (see <see cref="SourceCommandWorkflows"/>).</summary>
     private readonly SourceCommandWorkflows _sourceEdits = new();
 
     /// <summary>Completion by command or while typing; it supersedes only an earlier completion, never a command workflow (TD-80).</summary>
     // Session: reset by CleanupLiveViews, which retires the editor it completes in.
     private readonly LatestOperation _sourceCompletion = new();
 
-    /// <summary>How long typing must pause before completion is offered, so a burst of keys starts one computation.</summary>
     private SourceCommandHost SourceHost => field ??= new( this );
     private SourceDraftCommands DraftCommands => field ??= new( SourceHost );
     private SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion );

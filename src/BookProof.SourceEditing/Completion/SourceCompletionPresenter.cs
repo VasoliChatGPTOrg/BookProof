@@ -34,7 +34,7 @@ public sealed class SourceCompletionPresenter( ISourceCommandHost host, LatestOp
         public void Complete( TextArea textArea, ISegment completionSegment, EventArgs args ) => insert( completionSegment, entry );
     }
 
-    /// <summary>The source-changing command workflows: one at a time, newest wins (see <see cref="SourceCommandWorkflows"/>).</summary>
+    /// <summary>How long typing must pause before completion is offered, so a burst of keys starts one computation.</summary>
     private static readonly TimeSpan TypingCompletionDelay = TimeSpan.FromMilliseconds( 120 );
 
     /// <summary>The completion that typing last asked for; it ends when the popup is shown, nothing is offered or newer work replaced it.</summary>
