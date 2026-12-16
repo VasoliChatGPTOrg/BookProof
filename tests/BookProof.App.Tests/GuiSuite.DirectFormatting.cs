@@ -1,6 +1,5 @@
 using System.Xml.Linq;
 using Avalonia.Media;
-using Vipl.BookProof.UI.Themes;
 using Vipl.BookProof.Formatting.Localization;
 
 namespace Vipl.BookProof.App.Tests;

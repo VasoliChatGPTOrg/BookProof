@@ -179,7 +179,7 @@ FOCUS_REGISTRATION = re.compile(
 TABLE_IDS = 'TableEditingCommands.Ids'
 CATEGORY_IDS = 'ValidationCategoryCommands.Ids'
 CATEGORY_PLACEMENT = re.compile(r'^\s*RibbonIconMenu\([^;\n]*,\s*ValidationCategoryMenu\.Choices\(\)\s*\)', re.MULTILINE)
-THEMES = ROOT / 'src/BookProof.App/Shell/StudioThemes.cs'
+THEMES = ROOT / 'src/BookProof.UI/Themes/StudioThemes.cs'
 CONSTANT = re.compile(r'const string (\w+) = "([a-z0-9-]+)"')
 REGISTER = re.compile(r'^[ \t]*(?:\w+[^;{}\r\n]*\)\s*=>\s*)?_commandRouter\.Register\(\s*'
                       r'(\[[^\[\]]*\]|[\w.]+|"[a-z0-9-]+")\s*,', re.MULTILINE)
@@ -844,7 +844,8 @@ def catalog(module_definitions, projections=None):
 
 # Only flat, typed data declarations are evidence. Leave expressions we cannot prove to the coverage check.
 TUPLE_TABLE = re.compile(
-    r'^\s*(?:private|internal) static readonly (?:ImmutableArray<)?\(([\w ,]+)\)(?:\[\]|>) (\w+) =\s*\[([^;\[\]]*)\];',
+    r'^\s*(?:(?:private|internal) static readonly |public static )'
+    r'(?:ImmutableArray<)?\(([\w ,]+)\)(?:\[\]|>) (\w+)(?: \{ get; \})? =\s*\[([^;\[\]]*)\];',
     re.MULTILINE)
 REGISTER_LOOP = re.compile(
     r'^\s*foreach \( var \( ([\w ,]+) \) in (\w+) \)\s*\{\s*_commandRouter\.Register\( (\w+),', re.MULTILINE)

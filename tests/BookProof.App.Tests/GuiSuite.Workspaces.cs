@@ -1,7 +1,6 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 

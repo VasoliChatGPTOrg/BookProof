@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.SourceEditing" x:Class="Vipl.BookProof.SourceEditing.Themes.SourceEditingLayout">
+<Styles xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editing="using:Vipl.BookProof.SourceEditing" x:Class="Vipl.BookProof.SourceEditing.Themes.SourceEditingLayout">
   <!-- Geometry of the dialogs and the source overview SourceEditing owns (#649). The host adds these styles after its own; a view that
        hosts the workspace may still replace a metric in its own resources, as the touch layouts do (#573). -->
   <Styles.Resources>
@@ -67,5 +67,8 @@
   <Style Selector="editing|SourceOverview">
     <Setter Property="Width" Value="{DynamicResource Studio.Layout.SourceOverview.Width}" />
     <Setter Property="MaxHeight" Value="{DynamicResource Studio.Layout.SourceOverview.MaxHeight}" />
+  </Style>
+  <Style Selector="edit|TextEditor:disabled">
+    <Setter Property="Opacity" Value="0.55" />
   </Style>
 </Styles>

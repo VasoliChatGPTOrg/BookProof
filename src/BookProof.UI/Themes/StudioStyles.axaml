@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit" xmlns:shell="clr-namespace:Vipl.BookProof.App.Shell">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:studio="using:Vipl.BookProof.UI.Themes" x:Class="Vipl.BookProof.UI.Themes.StudioPalette">
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
@@ -100,7 +100,7 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#B0BAC9</SolidColorBrush>
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Dark. -->
-        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.Graphite}">
+        <ResourceDictionary x:Key="{x:Static studio:StudioThemes.Graphite}">
           <SolidColorBrush x:Key="Studio.Border">#414549</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Source">#242629</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Canvas">#101214</SolidColorBrush>
@@ -145,7 +145,7 @@
           <SolidColorBrush x:Key="Studio.Disabled">#545B61</SolidColorBrush>
           <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#81D3C1" Thickness="1" />
         </ResourceDictionary>
-        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.WarmLight}">
+        <ResourceDictionary x:Key="{x:Static studio:StudioThemes.WarmLight}">
           <SolidColorBrush x:Key="Studio.Border">#D2C7B6</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Source">#FAF7EF</SolidColorBrush>
           <SolidColorBrush x:Key="Studio.Canvas">#DFD8C9</SolidColorBrush>
@@ -190,7 +190,7 @@
           <SolidColorBrush x:Key="Studio.Disabled">#BAA994</SolidColorBrush>
           <Pen x:Key="Studio.Editor.SelectionBorder" Brush="#865526" Thickness="1" />
         </ResourceDictionary>
-        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastDark}">
+        <ResourceDictionary x:Key="{x:Static studio:StudioThemes.HighContrastDark}">
           <!-- Fluent buttons draw a translucent fill; high contrast uses the surface with a full-contrast border. -->
           <SolidColorBrush x:Key="ButtonBackground">#000000</SolidColorBrush>
           <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#1F1F1F</SolidColorBrush>
@@ -249,7 +249,7 @@
           <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused">#D6D6D6</SolidColorBrush>
         </ResourceDictionary>
         <!-- Maximum-contrast tokens for the OS high-contrast request; Fluent controls inherit Light. -->
-        <ResourceDictionary x:Key="{x:Static shell:StudioThemes.HighContrastLight}">
+        <ResourceDictionary x:Key="{x:Static studio:StudioThemes.HighContrastLight}">
           <!-- Fluent buttons draw a translucent fill; high contrast uses the surface with a full-contrast border. -->
           <SolidColorBrush x:Key="ButtonBackground">#FFFFFF</SolidColorBrush>
           <SolidColorBrush x:Key="ButtonBackgroundPointerOver">#E6E6E6</SolidColorBrush>
@@ -454,9 +454,6 @@
   <Style Selector="Window.studio TabItem">
     <Setter Property="Padding" Value="9,4" />
     <Setter Property="FontSize" Value="12" />
-  </Style>
-  <Style Selector="edit|TextEditor:disabled">
-    <Setter Property="Opacity" Value="0.55" />
   </Style>
   <Style Selector="Window.studio Button.studio-editor-active, Window.studio Button.studio-panel-shown">
     <Setter Property="BorderThickness" Value="0,0,0,1" />

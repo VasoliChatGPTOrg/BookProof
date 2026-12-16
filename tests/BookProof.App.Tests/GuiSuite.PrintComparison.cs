@@ -1,6 +1,5 @@
 using Avalonia.Automation;
 using Vipl.BookProof.App.Print;
-using Vipl.BookProof.UI.Themes;
 
 namespace Vipl.BookProof.App.Tests;
 

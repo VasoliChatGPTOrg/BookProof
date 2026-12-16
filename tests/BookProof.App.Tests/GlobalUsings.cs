@@ -46,6 +46,7 @@ global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Diagnostics;
 global using Vipl.BookProof.UI.Dialogs;
 global using Vipl.BookProof.UI.Localization;
+global using Vipl.BookProof.UI.Themes;
 global using Vipl.BookProof.App.Status;
 global using Vipl.BookProof.App.References;
 global using Vipl.BookProof.Zotero;

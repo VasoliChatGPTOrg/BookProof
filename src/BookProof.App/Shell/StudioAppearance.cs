@@ -3,11 +3,6 @@ using Avalonia.Styling;
 
 namespace Vipl.BookProof.App.Shell;
 
-public enum AppearancePreference
-{
-    System, Light, Dark, Graphite, WarmLight
-}
-
 /// <summary>
 /// Persists the chosen appearance at one settings path. The application's requested theme variant shows the
 /// current preference, so every workspace reads and changes the same application-wide theme. Native Default

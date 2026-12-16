@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Vipl.BookProof.UI.Themes.StudioMetrics">
   <Styles.Resources>
     <ResourceDictionary>
       <x:Double x:Key="Studio.Layout.SourceTagDialog.Width">490</x:Double>

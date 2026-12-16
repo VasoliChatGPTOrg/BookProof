@@ -76,7 +76,13 @@ await SerbianCatalogChecks.Verify( ControlsText.Resources );
 Console.WriteLine( "PASS The shared controls translate every interface template in both Serbian scripts" );
 
 // #667: the package uses the same isolated host as each feature view.
-ViewTestHost.Start();
+ViewTestHost.Start( () => new StudioPalette(), () => new StudioMetrics() );
+
+// #649: loading the packaged UI alone provides palette variants, the source header and touch layout contracts.
+Check( "The shared package supplies Studio themes and source layout without the application",
+    StudioThemes.IsDark( StudioThemes.Graphite ) && !StudioThemes.IsDark( StudioThemes.WarmLight ) &&
+    StudioLayout.Columns( "SourcePane.HeaderColumns" ).Count == 3 &&
+    StudioLayout.Metric<ResourceDictionary>( "TouchMetrics" ).Count > 0 );
 
 // 7230f37a: geometry comes from the Studio.Layout resources; a missing or negative metric is refused with its full
 // resource name in the interface language instead of a silent default, and a host's own value precedes the application's.
