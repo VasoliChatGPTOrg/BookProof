@@ -1,5 +1,3 @@
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Supplies the live edit guards and the Design view updates for a source transformation.</summary>

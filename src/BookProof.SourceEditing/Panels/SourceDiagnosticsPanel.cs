@@ -11,8 +11,14 @@ public sealed record SourceDiagnosticRow( SourceBuffer Buffer, string Source, So
 
     public override string ToString() => ControlsText.Format( SourceEditingText.SourceFindingIdentity,
         Diagnostic.Severity == SourceDiagnosticSeverity.Error ? ControlsText.AccessibilityError : ControlsText.AccessibilityWarning,
-        ControlsText.Format( SourceEditingText.SourceDiagnosticIdentity, IsDraft ? ControlsText.Draft : SourceEditingText.CommittedSource,
-            Side == BookSide.Original ? ControlsText.Original : ControlsText.Revision, Path, Diagnostic.Line, Diagnostic.Column, Diagnostic.Rule, Diagnostic.Message ) );
+        ControlsText.Format( SourceEditingText.SourceDiagnosticIdentity,
+            IsDraft ? ControlsText.Draft : SourceEditingText.CommittedSource,
+            Side == BookSide.Original ? ControlsText.Original : ControlsText.Revision,
+            Path,
+            Diagnostic.Line,
+            Diagnostic.Column,
+            Diagnostic.Rule,
+            Diagnostic.Message ) );
 }
 
 /// <summary>Preserves the selected diagnostic only for the same buffer, draft and range. Refresh never navigates.</summary>
@@ -59,7 +65,8 @@ public sealed class SourceDiagnosticsPanel
     public void Refresh( IEnumerable<SourceBuffer> buffers, Func<SourceBuffer, ImmutableArray<SourceDiagnostic>> findings )
     {
         var old = _diagnostics.SelectedItem as SourceDiagnosticRow;
-        var rows = buffers.OrderBy( buffer => buffer.Path, StringComparer.Ordinal )
+        var rows = buffers
+            .OrderBy( buffer => buffer.Path, StringComparer.Ordinal )
             .SelectMany( buffer => findings( buffer ).Select( diagnostic => new SourceDiagnosticRow( buffer, buffer.Draft, diagnostic, buffer.Modified ) ) )
             .ToArray();
         using ( _setting.Enter() )

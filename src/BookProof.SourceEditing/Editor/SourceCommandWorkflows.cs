@@ -1,5 +1,3 @@
-using Vipl.BookProof.Modules;
-
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>

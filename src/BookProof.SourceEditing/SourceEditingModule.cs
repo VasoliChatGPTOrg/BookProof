@@ -1,8 +1,8 @@
 using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.SourceEditing.Themes;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.SourceEditing.Themes;
 
 namespace Vipl.BookProof.SourceEditing;
 
