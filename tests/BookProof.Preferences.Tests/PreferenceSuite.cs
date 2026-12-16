@@ -82,11 +82,17 @@ internal sealed class PreferenceSuite : BookFixtureSuite
                 CancellationToken.None );
             Check( entered.Wait( PreferenceStoreBlockedTimeout ), "The first store never started its update." );
             var writing = Task.Run( () => other.Write( [ "other" ] ) );
-            var independent = await Task.WhenAny( writing, Task.Delay( PreferenceStoreBlockedTimeout ) ) == writing;
-            release.Set();
-            await writing;
-            await holding;
-            Check( independent && other.Read().SequenceEqual( [ "other" ] ) && held.Read().SequenceEqual( [ "held" ] ),
+            // #651 and #667. The other path must finish before the first lock is released. Clean up both tasks even on timeout.
+            try
+            {
+                await writing.WaitAsync( PreferenceStoreBlockedTimeout );
+            }
+            finally
+            {
+                release.Set();
+                await Task.WhenAll( writing, holding );
+            }
+            Check( other.Read().SequenceEqual( [ "other" ] ) && held.Read().SequenceEqual( [ "held" ] ),
                 "A store waited for an update of a store at another path." );
         } );
     }
