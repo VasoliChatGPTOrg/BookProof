@@ -414,9 +414,6 @@
   <data name="GoToSourceLineAndColumn" xml:space="preserve">
     <value>Idi na red i kolonu izvora</value>
   </data>
-  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
-    <value>{0}: HTML izvor nije dostupan ({1})</value>
-  </data>
   <data name="Help" xml:space="preserve">
     <value>Pomoć</value>
   </data>
@@ -1102,9 +1099,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncAllLabel" xml:space="preserve">
     <value>PDF + Original + Revizija</value>
   </data>
-  <data name="SyncApproximateMatch" xml:space="preserve">
-    <value>{0}: najbliža granica poklopljenog teksta</value>
-  </data>
   <data name="SyncAutomaticNavigation" xml:space="preserve">
     <value>Navigacija u izabranom izvoru se prati automatski.</value>
   </data>
@@ -1170,9 +1164,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Sinhronizovani panoi odmah prikazuju odlomak vodećeg panoa.</value>
-  </data>
-  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
-    <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>
   <data name="SyncScrolling" xml:space="preserve">
     <value>Sinhronizuj pomeranje</value>

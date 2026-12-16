@@ -552,4 +552,13 @@
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} View changes preserve drafts.{2}</value>
   </data>
+  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
+    <value>{0}: HTML source is unavailable ({1})</value>
+  </data>
+  <data name="SyncApproximateMatch" xml:space="preserve">
+    <value>{0}: nearest matched text boundary</value>
+  </data>
+  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
+    <value>{0}: invalid Code draft retained</value>
+  </data>
 </root>

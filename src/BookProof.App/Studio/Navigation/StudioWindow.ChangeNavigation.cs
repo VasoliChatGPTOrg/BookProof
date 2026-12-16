@@ -64,7 +64,7 @@ public sealed partial class StudioWindow
 
         public Task RenderPdfAsync() => window.RenderLivePdfAsync();
 
-        public string? Unavailable( DocumentLocation location ) => window.SynchronizedLocationUnavailable( location );
+        public string? Unavailable( DocumentLocation location ) => window.SyncAdapter.Books.Unavailable( location );
 
         public void Position( DocumentLocation location, CancellationToken glides ) =>
             _ = window.PositionSynchronizedBook( Session.Open( location.Side, location.Path ), location, 0, true, glides );

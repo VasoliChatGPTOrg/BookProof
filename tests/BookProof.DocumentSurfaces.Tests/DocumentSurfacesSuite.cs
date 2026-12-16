@@ -16,6 +16,7 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await SynchronizedPositions();
 
         // #652: zoom in a book and zoom in a uniform comparison have different owners even for the same path.
         await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",

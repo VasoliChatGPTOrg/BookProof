@@ -553,4 +553,13 @@
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} Промене приказа чувају нацрте.{2}</value>
   </data>
+  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
+    <value>{0}: HTML извор није доступан ({1})</value>
+  </data>
+  <data name="SyncApproximateMatch" xml:space="preserve">
+    <value>{0}: најближа граница поклопљеног текста</value>
+  </data>
+  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
+    <value>{0}: неисправан нацрт Кода је задржан</value>
+  </data>
 </root>

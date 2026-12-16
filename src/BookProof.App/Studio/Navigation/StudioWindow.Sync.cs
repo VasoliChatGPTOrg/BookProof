@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
 
     // Session: reset by CancelSynchronization.
     private SyncCoordinator? _coordinator;
-    private SyncCoordinator Synchronizer => _coordinator ??= new( new SyncHost( this ), Maps );
+    private SyncCoordinator Synchronizer => _coordinator ??= new( SyncAdapter, Maps );
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
@@ -163,13 +163,29 @@ public sealed partial class StudioWindow
 
     private void RetireNavigationMap() => _maps?.Retire();
 
-    private sealed class SyncHost( StudioWindow window ) : ISyncHost
+    private SyncHost SyncAdapter => field ??= new( this );
+
+    private sealed class SyncHost( StudioWindow window ) : ISyncHost, ISynchronizedBookHost
     {
         public EditingSession Session => window.Session;
         public SyncPanes Active => window.ActiveSyncPane;
         public SyncPanes Visible => window.VisibleSyncPanes;
         public int PageCount => window._scan.PageCount;
         public int Interval => window.Options.Timing.SynchronizationMilliseconds;
+
+        internal SynchronizedBooks Books => field ??= new( this, window.Views, window._syncScroll, window._synchronizing, window._restoringLocations );
+
+        public bool PdfFocused => window.PdfFocused;
+
+        public void UpdateLayout() => window.UpdateLayout();
+
+        public void UpdateTabs() => window.UpdateActiveDocumentTabs();
+
+        public void Rebuild( BookSide side ) => window.RebuildBookPane( side );
+
+        public void StoreReading( ReadingPosition reading ) => window.StoreReading( reading );
+
+        public int SourceOffset( SourceBuffer buffer, DocumentLocation location ) => window.Linked.ResolveSourceOffset( buffer, location, 0 );
 
         public bool Reading( BookSide side ) => window._syncReading.GetValueOrDefault( side );
 
@@ -193,7 +209,7 @@ public sealed partial class StudioWindow
         public async Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct )
         {
             var messages = plan.Messages.Select( DescribeNotice ).ToList();
-            var motions = window.ApplySyncTargets( plan.Targets, fraction, reading, messages, ct );
+            var motions = Books.Apply( plan.Targets, fraction, reading, messages, ct );
             if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
@@ -212,44 +228,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Positions the followers and returns the motions, owned by <paramref name="operation"/>, that bring smooth followers onto their targets.</summary>
-    private List<Task> ApplySyncTargets( IReadOnlyList<NavigationTarget> targets, double fraction, bool reading, List<string> messages, CancellationToken operation )
-    {
-        var motions = new List<Task>();
-        using ( _synchronizing.Enter() )
-        {
-            using ( _restoringLocations.Enter() )
-            {
-                foreach ( var target in targets )
-                {
-                    if ( SynchronizedLocationUnavailable( target.Location ) is { } unavailableLocation )
-                    {
-                        messages.Add( unavailableLocation );
-                        continue;
-                    }
-                    var buffer = Session.Open( target.Location.Side, target.Location.Path );
-                    var targetView = State.ViewFor( target.Location.Side, target.Location.Path );
-                    if ( buffer.Error is not null && targetView.Editor is EditorView.Code or EditorView.Split )
-                    {
-                        messages.Add( UiText.Format( UiText.SyncRetainedInvalidDraft, UiText.Caption( target.Location.Side ) ) );
-                        continue;
-                    }
-                    if ( PositionSynchronizedBook( buffer, target.Location, fraction, !reading, operation ) is { } motion )
-                    {
-                        motions.Add( motion );
-                    }
-
-                    if ( target.Approximate )
-                    {
-                        messages.Add( UiText.Format( UiText.SyncApproximateMatch, UiText.Caption( target.Location.Side ) ) );
-                    }
-                }
-                UpdateLayout();
-            }
-        }
-        return motions;
-    }
-
     /// <summary>
     /// Records a synchronization result in the synchronization control's detail. Only a synchronization the reader asked for
     /// also writes the global status: automatic synchronization runs an interval after a caret or text change, and writing
@@ -264,87 +242,6 @@ public sealed partial class StudioWindow
         }
 
         AlignmentMenu.Refresh();
-    }
-
-    private string? SynchronizedLocationUnavailable( DocumentLocation location ) =>
-        Session.BookFor( location.Side )?.FindDocument( location.Path ) is null ?
-            UiText.Format( UiText.HTMLSourceIsUnavailable, location.Side, location.Path ) : null;
-
-    /// <summary>
-    /// Positions a follower book; a smooth Design follower returns the motion that brings it onto the target, which stops where
-    /// it is when <paramref name="operation"/> is cancelled.
-    /// </summary>
-    private Task? PositionSynchronizedBook( SourceBuffer buffer, DocumentLocation location, double fraction, bool selection, CancellationToken operation )
-    {
-        var side = location.Side;
-        var path = location.Path;
-        var view = State.ViewFor( side, path );
-        var previousPath = State.ActiveResources.GetValueOrDefault( side );
-        var resourceChanged = previousPath != path;
-        if ( resourceChanged && previousPath is not null )
-        {
-            view.Editor ??= State.ViewFor( side, previousPath ).Editor;
-        }
-
-        if ( RememberSideDocument( side, path ) )
-        {
-            if ( !PdfFocused )
-            {
-                State.Editor = view.Editor ?? EditorView.Design;
-            }
-
-            UpdateActiveDocumentTabs();
-        }
-        var rendered = Views[ side ].Editors.ContainsKey( path ) || Views[ side ].HasDesign( path );
-        var scope = State.ScopeFor( side, Session.BookFor( side )! );
-        if ( resourceChanged && scope == BookViewScope.CurrentHtml || scope == BookViewScope.EntireEpub && !rendered )
-        {
-            RebuildBookPane( side );
-        }
-
-        if ( selection )
-        {
-            view.Position = location;
-            view.Selection = new( location, location );
-            view.SelectionStart = view.SelectionEnd = location.SourceOffset ?? 0;
-        }
-        StoreReading( new( location, fraction ) );
-        if ( Views[ side ].Editors.TryGetValue( path, out var code ) )
-        {
-            var offset = Linked.ResolveSourceOffset( buffer, location, 0 );
-            if ( selection )
-            {
-                code.Select( offset, 0 );
-                code.CaretOffset = offset;
-            }
-            Views[ side ].ScrollCodeLine( code, offset, fraction );
-        }
-        if ( location.BlockIndex is not { } block )
-            return null;
-        var views = Views[ side ];
-        Task? motion = null;
-        Control? target;
-        if ( State.SmoothSync && views.DesignScroll is { } scroll && views.DesignBlockOffset( path, block, fraction ) is not null )
-        {
-            views.TryGetDesignBlock( ( path, block ), out target );
-            motion = _syncScroll.MoveAsync( scroll,
-                () => scroll.Offset.Y,
-                offset => scroll.Offset = new( scroll.Offset.X, offset ),
-                () => ReferenceEquals( views.DesignScroll, scroll ) ? views.DesignBlockOffset( path, block, fraction ) : null,
-                () => scroll.Viewport.Height,
-                operation );
-        }
-        else
-        {
-            target = views.ScrollDesignBlock( path, block, fraction );
-        }
-
-        if ( selection && EditableDesignParagraph.DisplayOf( target ) is { } display )
-        {
-            DesignTextSelection.Select( display, location.TextOffset, location.TextOffset );
-        }
-
-        return motion;
     }
 
     private void RegisterSynchronizationCommands()

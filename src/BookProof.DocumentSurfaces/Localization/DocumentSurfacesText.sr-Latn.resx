@@ -552,4 +552,13 @@
   <data name="ViewChangesPreserveDrafts" xml:space="preserve">
     <value>{0}{1} Promene prikaza čuvaju nacrte.{2}</value>
   </data>
+  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
+    <value>{0}: HTML izvor nije dostupan ({1})</value>
+  </data>
+  <data name="SyncApproximateMatch" xml:space="preserve">
+    <value>{0}: najbliža granica poklopljenog teksta</value>
+  </data>
+  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
+    <value>{0}: neispravan nacrt Koda je zadržan</value>
+  </data>
 </root>

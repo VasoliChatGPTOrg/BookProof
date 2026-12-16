@@ -26,20 +26,6 @@ public sealed partial class StudioWindow
         State.ActivePath = State.ResourceFor( BookSide.Revision, revision );
     }
 
-    /// <summary>
-    /// Remembers the document a side shows, as reading or synchronization moves it, and makes it the active path when that
-    /// side is active. Returns whether the side is the active one.
-    /// </summary>
-    private bool RememberSideDocument( BookSide side, string path )
-    {
-        State.ActiveResources[ side ] = path;
-        if ( State.ActiveSide != side )
-            return false;
-
-        State.ActivePath = path;
-        return true;
-    }
-
     internal void ActivateBookSource( BookSide side, string path )
     {
         var book = Session.BookFor( side );

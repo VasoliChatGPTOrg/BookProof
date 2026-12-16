@@ -415,9 +415,6 @@
   <data name="GoToSourceLineAndColumn" xml:space="preserve">
     <value>Иди на ред и колону извора</value>
   </data>
-  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
-    <value>{0}: HTML извор није доступан ({1})</value>
-  </data>
   <data name="Help" xml:space="preserve">
     <value>Помоћ</value>
   </data>
@@ -1103,9 +1100,6 @@
   <data name="SyncAllLabel" xml:space="preserve">
     <value>PDF + Оригинал + Ревизија</value>
   </data>
-  <data name="SyncApproximateMatch" xml:space="preserve">
-    <value>{0}: најближа граница поклопљеног текста</value>
-  </data>
   <data name="SyncAutomaticNavigation" xml:space="preserve">
     <value>Навигација у изабраном извору се прати аутоматски.</value>
   </data>
@@ -1171,9 +1165,6 @@
   </data>
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Синхронизовани панои одмах приказују одломак водећег паноа.</value>
-  </data>
-  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
-    <value>{0}: неисправан нацрт Кода је задржан</value>
   </data>
   <data name="SyncScrolling" xml:space="preserve">
     <value>Синхронизуј померање</value>

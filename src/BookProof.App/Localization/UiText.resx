@@ -414,9 +414,6 @@
   <data name="GoToSourceLineAndColumn" xml:space="preserve">
     <value>Go to source line and column</value>
   </data>
-  <data name="HTMLSourceIsUnavailable" xml:space="preserve">
-    <value>{0}: HTML source is unavailable ({1})</value>
-  </data>
   <data name="Help" xml:space="preserve">
     <value>Help</value>
   </data>
@@ -1102,9 +1099,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncAllLabel" xml:space="preserve">
     <value>PDF + Original + Revision</value>
   </data>
-  <data name="SyncApproximateMatch" xml:space="preserve">
-    <value>{0}: nearest matched text boundary</value>
-  </data>
   <data name="SyncAutomaticNavigation" xml:space="preserve">
     <value>Navigation in a selected source follows automatically.</value>
   </data>
@@ -1170,9 +1164,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Synchronized panes show the passage of the leading pane at once.</value>
-  </data>
-  <data name="SyncRetainedInvalidDraft" xml:space="preserve">
-    <value>{0}: invalid Code draft retained</value>
   </data>
   <data name="SyncScrolling" xml:space="preserve">
     <value>Sync scrolling</value>

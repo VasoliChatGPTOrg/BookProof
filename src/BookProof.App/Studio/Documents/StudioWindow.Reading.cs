@@ -56,7 +56,7 @@ public sealed partial class StudioWindow
             {
                 if ( !_syncReading.GetValueOrDefault( side ) || Session.BookFor( side ) is not { } book || !WorkspaceState.IsTextResource( book, path ) )
                     continue;
-                RememberSideDocument( side, path );
+                DocumentPanes.RememberDocument( State, side, path );
             }
         }
 
