@@ -212,7 +212,7 @@ internal static class StudioCommandCatalog
         new( "maximize-editor", UiText.MaximizeEditor, UiText.Workspace, Icon: "fit-width" ),
         new( "split-document-right", UiText.SplitRight, UiText.Workspace, Icon: "split" ),
         new( "split-document-down", UiText.SplitDown, UiText.Workspace, Icon: "split" ),
-        new( "close-document-split", UiText.CloseSecondView, UiText.Workspace, Icon: "close" ),
+        new( "close-document-split", DocumentSurfacesText.CloseSecondView, UiText.Workspace, Icon: "close" ),
         new( "float-document", UiText.FloatDocument, UiText.Workspace, Icon: "document" ),
         new( "redock-document", UiText.RedockDocument, UiText.Workspace, Icon: "dock" ),
         .. FeatureEntries( LayoutCommands.Comparison, UiText.Workspace ),

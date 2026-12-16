@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
                 CloseFloatingDocumentWindow();
             }
 
-            return WithDocumentSplit( views(), buffers );
+            return SplitPresenter.Compose( views(), buffers );
         }
 
         ShowFloatingDocumentWindow( buffer );

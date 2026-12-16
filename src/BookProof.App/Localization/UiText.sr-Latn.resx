@@ -4542,27 +4542,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="CleanReadingHidden" xml:space="preserve">
     <value>Radni prostor je ponovo prikazan.</value>
   </data>
-  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
-    <value>Izaberite otvoren dokument knjige koji ćete podeliti.</value>
-  </data>
-  <data name="NoDocumentIsSplit" xml:space="preserve">
-    <value>Nijedan dokument nije podeljen.</value>
-  </data>
-  <data name="DocumentSplitShown" xml:space="preserve">
-    <value>{0} je prikazan u drugom prikazu istog nacrta.</value>
-  </data>
-  <data name="DocumentSplitClosed" xml:space="preserve">
-    <value>Drugi prikaz je zatvoren.</value>
-  </data>
-  <data name="CloseSecondView" xml:space="preserve">
-    <value>Zatvori drugi prikaz</value>
-  </data>
-  <data name="SecondView" xml:space="preserve">
-    <value>Drugi prikaz</value>
-  </data>
-  <data name="SecondViewIdentity" xml:space="preserve">
-    <value>Drugi prikaz: {0} {1}, isti nacrt</value>
-  </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>
   </data>
@@ -4646,12 +4625,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
-  </data>
-  <data name="SecondViewCode" xml:space="preserve">
-    <value>Kod</value>
-  </data>
-  <data name="SecondViewDesign" xml:space="preserve">
-    <value>Dizajn</value>
   </data>
   <data name="ReferencesNotIncluded" xml:space="preserve">
     <value>Ovo izdanje ne uključuje alatke za reference.</value>

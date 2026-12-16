@@ -63,6 +63,10 @@ internal sealed partial class SourceEditingSuite
             {
                 Check( SourceSelection.FromOffsets( 8, 3, 5 ) == new SourceSelection( 3, 8 ) );
                 Check( SourceSelection.FromOffsets( 3, 3, 5 ) == new SourceSelection( 8, 3 ) );
+                // #581, #578. Both ends of a secondary editor's selection follow a shorter shared draft.
+                Check( new SourceSelection( 8, 3 ).Clamp( 5 ) == new SourceSelection( 5, 3 ) );
+                Check( new SourceSelection( 3, 8 ).Clamp( 5 ) == new SourceSelection( 3, 5 ) );
+                Check( new SourceSelection( 8, 3 ).Clamp( 0 ) == default );
                 Check( SourceSelection.FromOffsets( 6, 0, 0 ) == new SourceSelection( 6, 6 ) );
                 return Task.CompletedTask;
             } );

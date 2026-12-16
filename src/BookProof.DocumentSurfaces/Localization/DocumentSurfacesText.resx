@@ -327,4 +327,31 @@
   <data name="InkStrokeErased" xml:space="preserve">
     <value>Erased one ink stroke.</value>
   </data>
+  <data name="CloseSecondView" xml:space="preserve">
+    <value>Close second view</value>
+  </data>
+  <data name="DocumentSplitClosed" xml:space="preserve">
+    <value>The second view is closed.</value>
+  </data>
+  <data name="DocumentSplitShown" xml:space="preserve">
+    <value>{0} is shown in a second view of the same draft.</value>
+  </data>
+  <data name="NoDocumentIsSplit" xml:space="preserve">
+    <value>No document is split.</value>
+  </data>
+  <data name="SecondView" xml:space="preserve">
+    <value>Second view</value>
+  </data>
+  <data name="SecondViewCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SecondViewDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="SecondViewIdentity" xml:space="preserve">
+    <value>Second view: {0} {1}, same draft</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToSplit" xml:space="preserve">
+    <value>Select an open book document to split.</value>
+  </data>
 </root>
