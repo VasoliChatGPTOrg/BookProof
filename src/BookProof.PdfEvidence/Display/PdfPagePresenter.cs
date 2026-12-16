@@ -11,8 +11,11 @@ namespace Vipl.BookProof.PdfEvidence;
 public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private LivePdfScan Scan => host.Scan;
+
     private PdfPageCache PdfRenderer => host.PdfRenderer;
 
     private Image? _livePdfImage;
@@ -24,7 +27,9 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host ) : IDisposable
     private Button? _livePdfRetry;
 
     public Image? DisplayedImage => _livePdfImage;
+
     public TextBlock? ZoomLabel => _livePdfZoomLabel;
+
     public PdfContinuousView? Continuous => _livePdfContinuous;
 
     /// <summary>Forgets the controls of a layout without a scan column.</summary>

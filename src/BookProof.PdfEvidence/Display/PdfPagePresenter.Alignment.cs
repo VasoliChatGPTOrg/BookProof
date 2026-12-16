@@ -13,7 +13,9 @@ public sealed partial class PdfPagePresenter
     }
 
     private string? _pdfCalibrationKey;
+
     public PageCalibration? SelectedAnchor { get; set; }
+
     private Book? _pdfMarkerBook;
     private readonly SuppressionScope _updatingPdfMarkers = new();
 

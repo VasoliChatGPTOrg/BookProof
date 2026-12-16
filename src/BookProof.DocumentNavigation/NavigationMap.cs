@@ -29,7 +29,8 @@ public sealed partial class NavigationMap : IDisposable
                     var model = new DesignDocument( document.Source, book, document.Path );
                     Models[ document.Path ] = model;
                     return model.Document;
-                }, ct );
+                },
+                    ct );
             }
             catch
             {
