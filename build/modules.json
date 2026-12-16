@@ -23,6 +23,7 @@
     "Automation and preparation": ["BookProof.Module.Automation", "BookProof.Module.Preparation"],
     "Publishing": ["BookProof.Module.Publishing"]
   },
+  "desktop_only": ["BookProof.Module.Print", "BookProof.Module.Zotero.Desktop"],
   "workspaces": {
     "Edit": "BookProof.Module.Workspaces.Edit",
     "Compare": "BookProof.Module.Workspaces.Compare",

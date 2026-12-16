@@ -1,6 +1,7 @@
 """Platform restore evidence for MOD-21 #664 and the single locked composition in #675."""
 import base64
 import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -8,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from product_composition import resolved_modules
+from product_composition import resolved_modules, verify_edition
 
 
 class PlatformComposition(unittest.TestCase):
@@ -64,6 +65,33 @@ class PlatformComposition(unittest.TestCase):
         self.archive.write_bytes(b'replaced')
         with self.assertRaisesRegex(ValueError, 'archive changed'):
             self.resolve()
+
+    # #671/#675. A single-view restore must have the print controls but neither the desktop
+    # engine nor the native credential adapters. Successful restoration of another RID cannot hide gaps.
+    def test_full_runtime_modules_are_checked_for_each_platform_target(self):
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        desktop = {module['id'] for module in registry['modules']} - {'BookProof.Module.Generators'}
+        portable = desktop - {'BookProof.Module.Print', 'BookProof.Module.Zotero.Desktop'}
+        verify_edition('App', {'net11.0/win-x64': desktop | {'BookProof.Module.Generators'}}, registry)
+        for platform in ('Android', 'Browser', 'iOS'):
+            with self.subTest(platform=platform):
+                verify_edition(platform, {'portable': portable}, registry)
+                with self.assertRaisesRegex(ValueError, 'unexpected modules.*BookProof.Module.Print'):
+                    verify_edition(platform, {'portable': desktop}, registry)
+        incomplete = portable - {'BookProof.Module.PrintSetup'}
+        with self.assertRaisesRegex(ValueError, 'arm64: missing modules.*BookProof.Module.PrintSetup'):
+            verify_edition('Android', {'x64': portable, 'arm64': incomplete}, registry)
+        with self.assertRaisesRegex(ValueError, 'missing modules.*BookProof.Module.Print'):
+            verify_edition('App', {'win-x64': portable}, registry)
+
+    # #671/#672. A transitive editor package would defeat the trimmed reader even if it was verified.
+    def test_reading_restore_matches_the_declared_contract(self):
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        reader = next(item for item in registry['contracts'] if item['id'] == 'reading-edition')
+        packages = set(reader['dependencies'])
+        verify_edition('Reading.Contracts', {'linux-x64': packages}, registry)
+        with self.assertRaisesRegex(ValueError, 'unexpected modules.*EditorSurfaces'):
+            verify_edition('Reading.Contracts', {'linux-x64': packages | {'BookProof.Module.EditorSurfaces'}}, registry)
 
     # #675. All four heads retain a manifest after their real build, including the per-RID desktop matrix.
     def test_all_platforms_record_package_evidence(self):

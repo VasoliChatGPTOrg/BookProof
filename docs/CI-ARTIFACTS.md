@@ -194,6 +194,13 @@ duration includes the tests. It supplies no end-user Reading download.
 `BookProofIncludePublishing=false`, `BookProofIncludeLexicon=false` and the
 References and Zotero switches exercise omitted features in the Studio hosts.
 
+Each Full target must restore all packages listed under `functional_owners`
+and `workspaces` in `build/modules.json`. Single-view targets exclude the
+`desktop_only` packages, currently the print engine and native Zotero stores.
+They retain PrintSetup and the web provider. Reading uses the dependencies of
+the `reading-edition` contract. The analyzer package can appear in the restore
+without being part of the runtime. Verification checks each target separately.
+
 A Full release candidate has seven desktop manifests and one each for browser,
 Android and the iOS simulator. Each resolves NuGet's SHA-512 against the archive
 pinned by SHA-256 in the composition lock. The quality gate checks one source

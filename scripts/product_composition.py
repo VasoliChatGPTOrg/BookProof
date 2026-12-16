@@ -54,6 +54,24 @@ def resolved_modules(assets, lock, registry, feed, runtime):
     return targets, sorted(selected.values(), key=lambda item: item['id'])
 
 
+def verify_edition(platform, targets, registry):
+    """Check each restore target in isolation so another RID cannot mask an omitted feature."""
+    if platform == 'Reading.Contracts':
+        reader = next(item for item in registry['contracts'] if item['id'] == 'reading-edition')
+        expected = set(reader['dependencies'])
+    else:
+        expected = set(registry['workspaces'].values())
+        for packages in registry['functional_owners'].values():
+            expected.update(packages)
+        if platform != 'App':
+            expected.difference_update(registry['desktop_only'])
+    for target, names in targets.items():
+        runtime = set(names) - {'BookProof.Module.Generators'}
+        if runtime != expected:
+            raise ValueError(f'{platform} {target}: missing modules {sorted(expected - runtime)}, '
+                             f'unexpected modules {sorted(runtime - expected)}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('platform', choices=['App', 'Browser', 'Android', 'iOS', 'Reading.Contracts'])
@@ -64,9 +82,11 @@ def main():
     lock = ROOT / WORK / 'composition.lock.json'
     reading = args.platform == 'Reading.Contracts'
     assets = ROOT / ('tests' if reading else 'src') / ('BookProof.' + args.platform) / 'obj/project.assets.json'
+    registry = json.loads((ROOT / REGISTRY).read_text())
     targets, packages = resolved_modules(json.loads(assets.read_text(encoding='utf-8-sig')),
-                                         json.loads(lock.read_text()), json.loads((ROOT / REGISTRY).read_text()),
+                                         json.loads(lock.read_text()), registry,
                                          ROOT / WORK / 'feed', args.runtime)
+    verify_edition(args.platform, targets, registry)
     manifest = {
         'schema': 1,
         'edition': 'Reading' if reading else 'Full',
