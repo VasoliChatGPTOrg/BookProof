@@ -74,9 +74,9 @@ internal sealed partial class GuiSuite
         var progress = Find<TextBlock>( studio, "StudioReadingProgress" );
         var marked = studio.State.Bookmarks.Single();
         var percent = ReadingProgress.Percent( ( double ) marked.Offset / original.Length );
-        Check( marked.Book == studio.Session.Project.After!.Name && Rows().SequenceEqual( [ UiText.Format( UiText.BookmarkListDetail, "Marked sentence", "book.xhtml", UiText.Format( UiText.ProgressPercent, percent ) ) ] ),
+        Check( marked.Book == studio.Session.Project.After!.Name && Rows().SequenceEqual( [ UiText.Format( ReadingText.BookmarkListDetail, "Marked sentence", "book.xhtml", UiText.Format( ReadingText.ProgressPercent, percent ) ) ] ),
             "The bookmark does not record its book or show its progress: " + string.Join( " | ", Rows() ) );
-        Check( progress.Text == UiText.Format( UiText.ReadingProgressStatus, ReadingProgress.Percent( ( double ) ( marked.Offset + marked.Length ) / original.Length ), "book.xhtml" ),
+        Check( progress.Text == UiText.Format( ReadingText.ReadingProgressStatus, ReadingProgress.Percent( ( double ) ( marked.Offset + marked.Length ) / original.Length ), "book.xhtml" ),
             "Reading progress is not measured in the document: " + progress.Text );
 
         // Renaming keeps the place and the identity; cancelling and an unchanged name change nothing.
@@ -89,7 +89,7 @@ internal sealed partial class GuiSuite
         Check( renamed == marked with
         {
             Label = "Key passage"
-        } && studio.SelectedBookmark == renamed && studio.GlobalStatus.Text == UiText.Format( UiText.BookmarkRenamed, "Key passage" ) && code.Text == original,
+        } && studio.SelectedBookmark == renamed && studio.GlobalStatus.Text == UiText.Format( ReadingText.BookmarkRenamed, "Key passage" ) && code.Text == original,
             "Renaming changed more than the name: " + studio.GlobalStatus.Text );
 
         code.Select( code.Text.IndexOf( "Closing", StringComparison.Ordinal ), "Closing".Length );
@@ -107,24 +107,24 @@ internal sealed partial class GuiSuite
         code.Document.Insert( code.Text.IndexOf( "<p>Opening", StringComparison.Ordinal ), "<p>Marked sentence</p>" );
         code.CaretOffset = 0;
         Dispatcher.UIThread.RunJobs();
-        Check( Rows().Any( row => row.EndsWith( UiText.BookmarkAmbiguous, StringComparison.Ordinal ) ), "An ambiguous bookmark is not named: " + string.Join( " | ", Rows() ) );
+        Check( Rows().Any( row => row.EndsWith( ReadingText.BookmarkAmbiguous, StringComparison.Ordinal ) ), "An ambiguous bookmark is not named: " + string.Join( " | ", Rows() ) );
         list.SelectedIndex = 0;
         Execute( studio, "bookmark-go" );
         Dispatcher.UIThread.RunJobs();
         // Going there may rebuild the editor, so the selection is read from the one that is shown.
         code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
         Check( studio.State.Bookmarks[ 0 ].Offset == marked.Offset && code.SelectedText == "Marked sentence"
-            && studio.GlobalStatus.Text == UiText.Format( UiText.BookmarkAmbiguousTarget, "Key passage", "book.xhtml" ),
+            && studio.GlobalStatus.Text == UiText.Format( ReadingText.BookmarkAmbiguousTarget, "Key passage", "book.xhtml" ),
             "An ambiguous bookmark was rewritten or not announced: " + studio.GlobalStatus.Text );
 
         // Text that is gone is reported and the bookmark stays for the person to remove.
         code.Document.Text = code.Text.Replace( "Marked sentence", "Other" );
         code.CaretOffset = 1;
         Dispatcher.UIThread.RunJobs();
-        Check( Rows()[ 0 ].EndsWith( UiText.BookmarkMissing, StringComparison.Ordinal ), "A bookmark whose text is gone is not named: " + Rows()[ 0 ] );
+        Check( Rows()[ 0 ].EndsWith( ReadingText.BookmarkMissing, StringComparison.Ordinal ), "A bookmark whose text is gone is not named: " + Rows()[ 0 ] );
         list.SelectedIndex = 0;
         Execute( studio, "bookmark-go" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.BookmarkTargetMissing, "Key passage", "book.xhtml" ) && studio.State.Bookmarks.Count == 2, "A missing bookmark was removed or not reported" );
+        Check( studio.GlobalStatus.Text == UiText.Format( ReadingText.BookmarkTargetMissing, "Key passage", "book.xhtml" ) && studio.State.Bookmarks.Count == 2, "A missing bookmark was removed or not reported" );
 
         // Workspaces share the bookmarks and the reopened project keeps them with their names.
         Execute( studio, "workspace-reading" );

@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
                 gate.Blocked = true;
                 var opening = studio.ExecuteAsync( "annotation-go" );
                 gate.WhilePaused( opening, () => studio.Session.UpdateDraft( buffer, draft ) );
-                Check( buffer.Draft == draft && buffer.Modified && studio.GlobalStatus.Text != UiText.Format( UiText.AnnotationOpened, word ),
+                Check( buffer.Draft == draft && buffer.Modified && studio.GlobalStatus.Text != UiText.Format( ReadingText.AnnotationOpened, word ),
                     "An outdated annotation reported that it opened or changed the draft" );
                 studio.CloseTestSession();
             } );

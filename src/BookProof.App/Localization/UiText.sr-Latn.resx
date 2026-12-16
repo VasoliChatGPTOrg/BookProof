@@ -3184,32 +3184,11 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ProofingDictionaryExportFailed" xml:space="preserve">
     <value>Izvoz rečnika nije uspeo.</value>
   </data>
-  <data name="RibbonAddBookmark" xml:space="preserve">
-    <value>Dodaj obeleživač</value>
-  </data>
-  <data name="RibbonRemoveBookmark" xml:space="preserve">
-    <value>Ukloni obeleživač</value>
-  </data>
-  <data name="RibbonGoToBookmark" xml:space="preserve">
-    <value>Idi na obeleživač</value>
-  </data>
-  <data name="BookmarkAdded" xml:space="preserve">
-    <value>Obeleživač je dodat: {0}</value>
-  </data>
-  <data name="BookmarkRemoved" xml:space="preserve">
-    <value>Obeleživač je uklonjen: {0}</value>
-  </data>
-  <data name="BookmarkTargetMissing" xml:space="preserve">
-    <value>Obeleženi tekst „{0}“ više nije u {1}.</value>
-  </data>
   <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
     <value>Otvorite tekstualni resurs da biste dodali obeleživač.</value>
   </data>
   <data name="SelectABookmark" xml:space="preserve">
     <value>Izaberite obeleživač.</value>
-  </data>
-  <data name="BookmarkListEntry" xml:space="preserve">
-    <value>{0} — {1}</value>
   </data>
   <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
     <value>Uvezena lista zamena mora biti u UTF-8 kodiranju.</value>
@@ -3499,36 +3478,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ReferenceSourcesNeedComparison" xml:space="preserve">
     <value>Otvorite radni prostor Poređenje da biste izabrali vidljive referentne izvore.</value>
   </data>
-  <data name="BookmarkRenamed" xml:space="preserve">
-    <value>Obeleživač je preimenovan: {0}</value>
-  </data>
-  <data name="BookmarkListDetail" xml:space="preserve">
-    <value>{0} — {1} · {2}</value>
-  </data>
-  <data name="BookmarkMoved" xml:space="preserve">
-    <value>pomeren</value>
-  </data>
-  <data name="BookmarkAmbiguous" xml:space="preserve">
-    <value>više poklapanja</value>
-  </data>
-  <data name="BookmarkMissing" xml:space="preserve">
-    <value>tekst nedostaje</value>
-  </data>
-  <data name="BookmarkFromBook" xml:space="preserve">
-    <value>{0}, iz {1}</value>
-  </data>
-  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
-    <value>Više mesta u {1} odgovara tekstu „{0}“; izabrano je najbliže, a obeleživač nije promenjen.</value>
-  </data>
-  <data name="ReadingProgressStatus" xml:space="preserve">
-    <value>Napredak čitanja: {0}% knjige · {1}</value>
-  </data>
-  <data name="ReadingProgressUnknown" xml:space="preserve">
-    <value>Napredak čitanja: otvorite dokument iz redosleda čitanja</value>
-  </data>
-  <data name="ProgressPercent" xml:space="preserve">
-    <value>{0}%</value>
-  </data>
   <data name="ContentsBack" xml:space="preserve">
     <value>Nazad kroz sadržaj</value>
   </data>
@@ -3652,26 +3601,11 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="SourceFindingIdentity" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="RibbonAnnotations" xml:space="preserve">
-    <value>Anotacije</value>
-  </data>
   <data name="RibbonHighlightText" xml:space="preserve">
     <value>Istakni</value>
   </data>
   <data name="RibbonUnderlineText" xml:space="preserve">
     <value>Podvuci</value>
-  </data>
-  <data name="RibbonEditAnnotation" xml:space="preserve">
-    <value>Uredi anotaciju</value>
-  </data>
-  <data name="RibbonRemoveAnnotation" xml:space="preserve">
-    <value>Ukloni anotaciju</value>
-  </data>
-  <data name="RibbonGoToAnnotation" xml:space="preserve">
-    <value>Idi na anotaciju</value>
-  </data>
-  <data name="RibbonShowAnnotations" xml:space="preserve">
-    <value>Prikaži anotacije</value>
   </data>
   <data name="AnnotationMarginNone" xml:space="preserve">
     <value>Bez margine za beleške</value>
@@ -3696,27 +3630,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SelectAnAnnotation" xml:space="preserve">
     <value>Izaberite anotaciju.</value>
-  </data>
-  <data name="AnnotationAdded" xml:space="preserve">
-    <value>Anotirano „{0}“; knjiga je nepromenjena.</value>
-  </data>
-  <data name="AnnotationEdited" xml:space="preserve">
-    <value>Anotacija na „{0}“ je izmenjena.</value>
-  </data>
-  <data name="AnnotationRemoved" xml:space="preserve">
-    <value>Anotacija na „{0}“ je uklonjena.</value>
-  </data>
-  <data name="AnnotationTextMissing" xml:space="preserve">
-    <value>Anotirani tekst „{0}“ više nije u {1}.</value>
-  </data>
-  <data name="AnnotationAmbiguous" xml:space="preserve">
-    <value>Anotirani tekst se javlja više puta; izabrano je najbliže pojavljivanje.</value>
-  </data>
-  <data name="AnnotationOpened" xml:space="preserve">
-    <value>Otvorena je anotacija na „{0}“.</value>
-  </data>
-  <data name="AnnotationFilter" xml:space="preserve">
-    <value>Pretraži anotacije</value>
   </data>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>Prvo otvaranje na macOS-u: pokrenite BookProof.sh u Terminalu. Ovo izdanje nema Apple Developer ID potpis i nije notarizovano. macOS može da prikaže preuzetu nepotpisanu aplikaciju kao oštećenu. Pokretač proverava sve datoteke u paketu aplikacije, pa traži odobrenje pre uklanjanja zabrane samo sa ove aplikacije BookProof.app. Odobrite samo preuzimanje čijem izvoru verujete. Posle odobrenja možete uobičajeno da otvarate BookProof.app.</value>

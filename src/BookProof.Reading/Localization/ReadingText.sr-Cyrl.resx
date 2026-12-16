@@ -64,4 +64,91 @@
   <data name="RibbonBookmarks" xml:space="preserve">
     <value>Обележивачи</value>
   </data>
+  <data name="AnnotationAdded" xml:space="preserve">
+    <value>Анотирано „{0}“; књига је непромењена.</value>
+  </data>
+  <data name="AnnotationAmbiguous" xml:space="preserve">
+    <value>Анотирани текст се јавља више пута; изабрано је најближе појављивање.</value>
+  </data>
+  <data name="AnnotationEdited" xml:space="preserve">
+    <value>Анотација на „{0}“ је измењена.</value>
+  </data>
+  <data name="AnnotationFilter" xml:space="preserve">
+    <value>Претражи анотације</value>
+  </data>
+  <data name="AnnotationOpened" xml:space="preserve">
+    <value>Отворена је анотација на „{0}“.</value>
+  </data>
+  <data name="AnnotationRemoved" xml:space="preserve">
+    <value>Анотација на „{0}“ је уклоњена.</value>
+  </data>
+  <data name="AnnotationTextMissing" xml:space="preserve">
+    <value>Анотирани текст „{0}“ више није у {1}.</value>
+  </data>
+  <data name="BookmarkAdded" xml:space="preserve">
+    <value>Обележивач је додат: {0}</value>
+  </data>
+  <data name="BookmarkAmbiguous" xml:space="preserve">
+    <value>више поклапања</value>
+  </data>
+  <data name="BookmarkAmbiguousTarget" xml:space="preserve">
+    <value>Више места у {1} одговара тексту „{0}“; изабрано је најближе, а обележивач није промењен.</value>
+  </data>
+  <data name="BookmarkFromBook" xml:space="preserve">
+    <value>{0}, из {1}</value>
+  </data>
+  <data name="BookmarkListDetail" xml:space="preserve">
+    <value>{0} — {1} · {2}</value>
+  </data>
+  <data name="BookmarkListEntry" xml:space="preserve">
+    <value>{0} — {1}</value>
+  </data>
+  <data name="BookmarkMissing" xml:space="preserve">
+    <value>текст недостаје</value>
+  </data>
+  <data name="BookmarkMoved" xml:space="preserve">
+    <value>померен</value>
+  </data>
+  <data name="BookmarkRemoved" xml:space="preserve">
+    <value>Обележивач је уклоњен: {0}</value>
+  </data>
+  <data name="BookmarkRenamed" xml:space="preserve">
+    <value>Обележивач је преименован: {0}</value>
+  </data>
+  <data name="BookmarkTargetMissing" xml:space="preserve">
+    <value>Обележени текст „{0}“ више није у {1}.</value>
+  </data>
+  <data name="ProgressPercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="ReadingProgressStatus" xml:space="preserve">
+    <value>Напредак читања: {0}% књиге · {1}</value>
+  </data>
+  <data name="ReadingProgressUnknown" xml:space="preserve">
+    <value>Напредак читања: отворите документ из редоследа читања</value>
+  </data>
+  <data name="RibbonAddBookmark" xml:space="preserve">
+    <value>Додај обележивач</value>
+  </data>
+  <data name="RibbonAnnotations" xml:space="preserve">
+    <value>Анотације</value>
+  </data>
+  <data name="RibbonEditAnnotation" xml:space="preserve">
+    <value>Уреди анотацију</value>
+  </data>
+  <data name="RibbonGoToAnnotation" xml:space="preserve">
+    <value>Иди на анотацију</value>
+  </data>
+  <data name="RibbonGoToBookmark" xml:space="preserve">
+    <value>Иди на обележивач</value>
+  </data>
+  <data name="RibbonRemoveAnnotation" xml:space="preserve">
+    <value>Уклони анотацију</value>
+  </data>
+  <data name="RibbonRemoveBookmark" xml:space="preserve">
+    <value>Уклони обележивач</value>
+  </data>
+  <data name="RibbonShowAnnotations" xml:space="preserve">
+    <value>Прикажи анотације</value>
+  </data>
 </root>

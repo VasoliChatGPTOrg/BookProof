@@ -2,122 +2,31 @@ using System.Runtime.CompilerServices;
 
 namespace Vipl.BookProof.App;
 
-/// <summary>
-/// The reader's annotations: highlights, underlines and notes on source ranges, owned by the project and never written into the
-/// book. Each change is one Undo step; Design and Code draw them, the annotations tool lists, filters and opens them, and notes
-/// can stand in the margins beside the reading text.
-/// </summary>
 public sealed partial class StudioWindow
 {
     private const string AnnotationsPane = "annotations";
 
     private readonly ConditionalWeakTable<RenderedDesignDocument, AnnotationSpan[]> _annotationSpans = [];
-    private ListBox? _annotationList;
-    private TextBox? _annotationFilter;
-
-    private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
 
     private void RegisterAnnotationCommands()
     {
-        AnnotationCommands commands = new( () => ActiveAnnotations, () => SelectedAnnotation, () => ActiveBuffer is not null, UiText.Lookup );
-        commands.Register( _commandRouter, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedAnnotationAsync, GoToSelectedAnnotationAsync );
-        AnnotationDisplayCommands display = new( () => ActiveAnnotations, UiText.Lookup );
-        display.Register( _commandRouter, RefreshAnnotationDisplayAsync );
+        AnnotationCommands commands = new( () => Reader.ActiveAnnotations, () => Reader.SelectedAnnotation, () => ActiveBuffer is not null, UiText.Lookup );
+        commands.Register( _commandRouter, Reader.AnnotateAsync, Reader.EditSelectedAnnotationAsync, Reader.RemoveSelectedAnnotationAsync, Reader.GoToSelectedAnnotationAsync );
+        AnnotationDisplayCommands display = new( () => Reader.ActiveAnnotations, UiText.Lookup );
+        display.Register( _commandRouter, Reader.RefreshAnnotationDisplayAsync );
     }
 
-    private AnnotationSession? ActiveAnnotations => _sessionScope?.Find<AnnotationSession>();
-
-    private Task<AnnotationNoteChoice?> PromptForNoteAsync( ReadingAnnotation annotation ) =>
-        Dialogs.AnnotationNoteAsync( this, annotation.Excerpt, annotation.Note, annotation.Color );
-
-    private async Task AnnotateAsync( AnnotationKind kind )
-    {
-        if ( ActiveAnnotations is not { } view )
-            return;
-        var ( source, range, _, _ ) = Selections.Peek();
-        var added = await view.AddAsync( kind, source.Buffer, source.Text, range.Anchor, range.Active, PromptForNoteAsync );
-        if ( added is not null && view.Owns( added ) )
-        {
-            await ReportAnnotationChangeAsync( added.Id, UiText.Format( UiText.AnnotationAdded, added.Excerpt ) );
-        }
-    }
-
-    private async Task EditSelectedAnnotationAsync()
-    {
-        if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } selected )
-            return;
-        var edited = await view.EditAsync( selected, PromptForNoteAsync );
-        if ( edited is not null && view.Owns( edited ) )
-        {
-            await ReportAnnotationChangeAsync( edited.Id, UiText.Format( UiText.AnnotationEdited, edited.Excerpt ) );
-        }
-    }
-
-    private async Task RemoveSelectedAnnotationAsync()
-    {
-        if ( SelectedAnnotation is { } selected && ActiveAnnotations?.Remove( selected ) == true )
-        {
-            await ReportAnnotationChangeAsync( null, UiText.Format( UiText.AnnotationRemoved, selected.Excerpt ) );
-        }
-    }
-
-    /// <summary>Opens the annotation's resource and selects its text where it is now; text that is gone is reported, not guessed.</summary>
-    private async Task GoToSelectedAnnotationAsync()
-    {
-        if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } annotation || !view.Owns( annotation ) )
-            return;
-        var place = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) );
-        if ( place.State == BookmarkState.Missing )
-        {
-            GlobalStatus.Text = UiText.Format( UiText.AnnotationTextMissing, annotation.Excerpt, annotation.Path );
-            return;
-        }
-
-        if ( await RevealSourceRangeAsync( new DocumentLocation( annotation.Side, annotation.Path )
-        {
-            SourceOffset = place.Offset
-        }, place.Length, () => view.Owns( annotation ) ) )
-        {
-            GlobalStatus.Text = place.State == BookmarkState.Ambiguous ? UiText.AnnotationAmbiguous : UiText.Format( UiText.AnnotationOpened, annotation.Excerpt );
-        }
-    }
-
-    private async Task ReportAnnotationChangeAsync( string? select, string status )
-    {
-        if ( await ShowAnnotationsAsync( select ) )
-        {
-            GlobalStatus.Text = status;
-        }
-    }
+    private StackPanel AnnotationsPanelContent() => Reader.AnnotationsPanelContent();
 
     private Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) =>
-        ActiveAnnotations?.ChangeDisplay( change ) == true ? RefreshAnnotationDisplayAsync() : Task.CompletedTask;
+        Reader.ChangeAnnotationDisplayAsync( change );
 
-    private async Task RefreshAnnotationDisplayAsync()
+    private void RedrawSourceAnnotations()
     {
-        if ( await ShowAnnotationsAsync( SelectedAnnotation?.Id ) )
-        {
-            UpdateAnnotationToggles();
-        }
-    }
-
-    /// <summary>Redraws the annotations in the open views and refreshes the annotations tool.</summary>
-    private async Task<bool> ShowAnnotationsAsync( string? select )
-    {
-        var scope = _sessionScope;
-        var expected = State.Annotations;
-        _annotationSpans.Clear();
-        await RefreshAfterDraftEditAsync();
-        if ( _closed || !ReferenceEquals( scope, _sessionScope ) || expected != State.Annotations )
-            return false;
         foreach ( var editor in SourceAnnotations.Keys )
         {
             editor.TextArea.TextView.InvalidateLayer( SourceAnnotationMarkers.DrawLayer );
         }
-
-        ShowAnnotationList( select );
-        UpdateContentCommands();
-        return true;
     }
 
     private void UpdateAnnotationToggles()
@@ -126,67 +35,6 @@ public sealed partial class StudioWindow
         {
             control.Classes.Set( StudioClasses.PanelShown, State.AnnotationDisplay.Shown );
         }
-    }
-
-    private StackPanel AnnotationsPanelContent()
-    {
-        _annotationFilter = RegisterControl( _names, "StudioAnnotationFilter", new TextBox
-        {
-            PlaceholderText = UiText.AnnotationFilter
-        } );
-        Describe( _annotationFilter, UiText.AnnotationFilter );
-        _annotationList = RegisterControl( _names, "StudioAnnotations", new ListBox
-        {
-            MaxHeight = StudioLayout.Number( "TypographyDialog.RulesHeight" )
-        } );
-        Describe( _annotationList, UiText.RibbonAnnotations );
-        _annotationFilter.TextChanged += ( _, _ ) => ShowAnnotationList( SelectedAnnotation?.Id );
-        _annotationList.SelectionChanged += ( _, _ ) => UpdateContentCommands();
-        _annotationList.DoubleTapped += ( _, _ ) => _ = ExecuteCommandAsync( AnnotationCommands.Go );
-        ShowAnnotationList();
-        return new StackPanel
-        {
-            Classes = { StudioClasses.DialogForm },
-            Children =
-            {
-                _annotationFilter,
-                _annotationList,
-                Cmd( "annotation-go", UiText.RibbonGoToAnnotation, "next" ),
-                Cmd( "annotation-edit", UiText.RibbonEditAnnotation, "edit" ),
-                Cmd( "annotation-remove", UiText.RibbonRemoveAnnotation, "trash" ),
-                Cmd( AnnotationDisplayCommands.Show, UiText.RibbonShowAnnotations, "eye" ),
-                InkToolControls()
-            }
-        };
-    }
-
-    /// <summary>The annotations matching the filter in the order they were made, each with its state and note, keeping the selection.</summary>
-    private void ShowAnnotationList( string? select = null )
-    {
-        if ( _annotationList is null )
-            return;
-        var filter = _annotationFilter?.Text;
-        var rows = State.Annotations
-            .Where( annotation => ReadingAnnotations.Matches( annotation, filter ) )
-            .Take( ReadingAnnotations.MaximumListed )
-            .Select( annotation => new ViewChoice<ReadingAnnotation>( annotation, AnnotationCaption( annotation ) ) )
-            .ToArray();
-        var selected = select ?? SelectedAnnotation?.Id;
-        _annotationList.ItemsSource = rows;
-        _annotationList.SelectedItem = rows.FirstOrDefault( row => row.Value.Id == selected );
-    }
-
-    private string AnnotationCaption( ReadingAnnotation annotation )
-    {
-        var state = ReadingAnnotations.Resolve( annotation, CurrentResourceText( annotation.Side, annotation.Path ) ).State switch
-        {
-            BookmarkState.Missing => UiText.BookmarkMissing,
-            BookmarkState.Ambiguous => UiText.BookmarkAmbiguous,
-            BookmarkState.Moved => UiText.BookmarkMoved,
-            _ => null
-        };
-        string?[] parts = [ AnnotationNoteDialog.AnnotationColorLabel( annotation.Color ), annotation.Excerpt, annotation.Note, annotation.Path, state ];
-        return string.Join( " · ", parts.Where( part => !string.IsNullOrWhiteSpace( part ) ) );
     }
 
     private IBrush AnnotationBrush( string color ) =>
