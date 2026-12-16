@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.BlockEditing;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 

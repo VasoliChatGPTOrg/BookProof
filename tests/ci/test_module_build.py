@@ -464,7 +464,8 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         modules = {m['id']: m for m in plan(registry, files)['modules']}
         for name, source, dependents in [
-            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'Reading', 'RichContent'}),
+            # #654 and #678: paste and table import now share the headless clipboard sanitizer.
+            ('BlockEditing', 'SourceLists', {'DocumentSurfaces', 'Formatting', 'Reading', 'RichContent', 'SourceEditing'}),
             ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
         ]:
             with self.subTest(name=name):
@@ -498,7 +499,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
         # #677. Typography previews apply through the same guarded editor as the other content commands.
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography'), dependents=('BookProof.Module.Formatting',))
+                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography', 'BookProof.Module.BlockEditing'), dependents=('BookProof.Module.Formatting',))
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.

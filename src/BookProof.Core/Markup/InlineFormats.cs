@@ -24,7 +24,7 @@ public static class InlineFormats
         _ => InlineFormat.None
     };
 
-    internal static string TagFor( InlineFormat format ) => format switch
+    public static string TagFor( InlineFormat format ) => format switch
     {
         InlineFormat.Bold => HtmlTags.Bold,
         InlineFormat.Italic => HtmlTags.Italic,

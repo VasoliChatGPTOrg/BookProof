@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.SourceEditing;
 
 namespace Vipl.BookProof.Formatting;

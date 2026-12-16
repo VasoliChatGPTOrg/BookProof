@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 public sealed record ClipboardContent( string? Text, string? Html );
 

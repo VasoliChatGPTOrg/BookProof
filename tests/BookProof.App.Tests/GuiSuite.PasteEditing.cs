@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using Avalonia.Automation;
+using Vipl.BookProof.BlockEditing;
 
 namespace Vipl.BookProof.App.Tests;
 

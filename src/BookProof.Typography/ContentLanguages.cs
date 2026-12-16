@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 public sealed record ContentLanguageUse( string Path, int Offset, int Length, string? Language, bool DeclaredOnElement );
 

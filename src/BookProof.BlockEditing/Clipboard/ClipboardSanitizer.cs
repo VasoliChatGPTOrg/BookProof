@@ -1,9 +1,9 @@
-using System.Xml;
 using System.Xml.Linq;
+using System.Xml;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Parses clipboard HTML without a browsing context and emits only inert, supported inline content.</summary>
 public static class ClipboardSanitizer

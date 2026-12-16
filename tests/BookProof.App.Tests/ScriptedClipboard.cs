@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed class ScriptedClipboard : IWorkspaceClipboard

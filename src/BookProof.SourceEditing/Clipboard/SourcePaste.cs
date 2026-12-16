@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing;
+
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Replaces one paragraph's text range and splits inline wrappers without duplicating existing IDs.</summary>

@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing;
+
 namespace Vipl.BookProof.SourceEditing;
 
 public sealed class PasteDialog : DialogView
