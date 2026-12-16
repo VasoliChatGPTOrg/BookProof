@@ -7,7 +7,7 @@
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false' Or '$(BookProofIncludeZotero)' == 'false'">
     <!-- #659. A host without the provider never compiles a native store or its session-only fallback. -->
-    <Compile Remove="$(AppSources)Startup/Credentials/**/*.cs;Startup/PlatformCredentialStores.SingleView.cs" />
+    <Compile Remove="Startup/PlatformCredentialStores.SingleView.cs" />
     <Compile Remove="$(AppSources)References/Zotero*.cs" />
     <Compile Remove="$(AppSources)Studio/Structure/StudioWindow.ZoteroConnection.cs" />
   </ItemGroup>

@@ -1,6 +1,6 @@
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.App.Startup;
+namespace Vipl.BookProof.Zotero.Desktop;
 
 /// <summary>
 /// Chooses the protected credential storage of the desktop system the application runs on: Credential Manager on
@@ -8,9 +8,9 @@ namespace Vipl.BookProof.App.Startup;
 /// so a secret lasts for the session only; the single-view heads (browser, Android, iOS) supply their own factory that
 /// always does. Creating a store asks the platform nothing.
 /// </summary>
-internal static class PlatformCredentialStores
+public static class PlatformCredentialStores
 {
-    internal static ICredentialStore Create()
+    public static ICredentialStore Create()
     {
         if ( OperatingSystem.IsWindows() )
             return new WindowsCredentialStore();

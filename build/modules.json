@@ -14,7 +14,7 @@
     "Compare / OCR proofing": ["BookProof.Module.Synchronization", "BookProof.Module.Review", "BookProof.Module.ReviewEngine"],
     "Print": ["BookProof.Module.Print", "BookProof.Module.PrintModel", "BookProof.Module.PrintSetup"],
     "References": ["BookProof.Module.References"],
-    "Zotero provider": ["BookProof.Module.Zotero"],
+    "Zotero provider": ["BookProof.Module.Zotero", "BookProof.Module.Zotero.Desktop"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting", "BookProof.Module.Typography"],
     "Rich content": ["BookProof.Module.RichContent", "BookProof.Module.Notes", "BookProof.Module.BlockEditing"],
     "EPUB structure": ["BookProof.Module.EpubStructure", "BookProof.Module.EpubNavigation"],
@@ -791,6 +791,21 @@
       "tests": [
         {
           "project": "tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
+      "id": "BookProof.Module.Zotero.Desktop",
+      "version": "1.0.0",
+      "project": "src/BookProof.Zotero.Desktop/BookProof.Zotero.Desktop.csproj",
+      "assets": ["lib/net11.0/BookProof.Zotero.Desktop.dll"],
+      "dependencies": ["BookProof.Module.Core", "BookProof.Module.Zotero"],
+      "inputs": ["tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Zotero.Desktop.Tests/BookProof.Zotero.Desktop.Tests.csproj",
           "kind": "run",
           "macos": true
         }

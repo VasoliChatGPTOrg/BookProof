@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 
-namespace Vipl.BookProof.App.Startup;
+namespace Vipl.BookProof.Zotero.Desktop;
 
 /// <summary>
 /// Keeps secrets as generic passwords in the user's default macOS Keychain through the Security framework. An item's

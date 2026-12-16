@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Text;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.App.Startup;
+namespace Vipl.BookProof.Zotero.Desktop;
 
 /// <summary>
 /// Keeps secrets in the Secret Service of the Linux desktop session (GNOME Keyring, KWallet, KeePassXC and others) through

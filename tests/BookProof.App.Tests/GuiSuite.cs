@@ -158,7 +158,6 @@ internal sealed partial class GuiSuite : IDisposable
         ZoteroWebUnwritablePreference();
         ZoteroWebRememberOption();
         ZoteroWebRestartWithRememberedKey();
-        SecretServiceCredentialStoreChecks();
         LayoutDialogs();
         NotesAcrossResources();
         HomeQuickStyleGallery();

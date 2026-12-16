@@ -108,7 +108,8 @@ class ModuleBuildTests(unittest.TestCase):
         after = plan(registry, files | {fixture: ('100644', 'changed')})
         previous = {item['id']: item['fingerprint'] for item in before['modules']}
         changed = [item['id'] for item in after['modules'] if item['fingerprint'] != previous[item['id']]]
-        self.assertEqual(['BookProof.Module.Zotero'], changed)
+        # #659: only the desktop adapter consumes the optional provider's credential contract.
+        self.assertEqual(['BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop'], changed)
         self.assertEqual(before['contracts'], after['contracts'])
 
     def test_dependency_change_propagates_without_rebuilding_unrelated_module(self):
@@ -400,7 +401,7 @@ class ModuleBuildTests(unittest.TestCase):
         # Zotero own their dialogs, whose latest-request work is the contract's, so both consume it as well.
         # #700: both hosts discover PrintSetup through the composition contract, including without the Print layout.
         self.assertEqual({'BookProof.Module.Composition', 'BookProof.Module.Findings', 'BookProof.Module.Automation',
-                          'BookProof.Module.References', 'BookProof.Module.Zotero',
+                          'BookProof.Module.References', 'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop',
                           'BookProof.Module.Navigation', 'BookProof.Module.Reading', 'BookProof.Module.Formatting',
                           'BookProof.Module.Proofing', 'BookProof.Module.RichContent', 'BookProof.Module.Shell', 'BookProof.Module.Lexicon', 'BookProof.Module.SourceEditing', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.PdfEvidence', 'BookProof.Module.PrintSetup', 'BookProof.Module.Publishing', 'BookProof.Module.EpubStructure', 'BookProof.Module.Synchronization', 'BookProof.Module.Review', *layouts},
                          {m['id'] for m in after if m['version'] != before[m['id']]})
@@ -492,7 +493,7 @@ class ModuleBuildTests(unittest.TestCase):
             # #671: the reader displays a selection without bringing in any block-edit implementation.
             # #679 and #659: preparation, notes and citations share the structural XHTML operations.
             ('BlockEditing', 'SourceLists', {'Automation', 'Formatting', 'Notes', 'Preparation', 'Print',
-                                             'References', 'RichContent', 'SourceEditing', 'Zotero'}),
+                                             'References', 'RichContent', 'SourceEditing', 'Zotero', 'Zotero.Desktop'}),
             ('Notes', 'SourceIndex', {'Print', 'RichContent'}),
         ]:
             with self.subTest(name=name):
@@ -683,6 +684,19 @@ class ModuleBuildTests(unittest.TestCase):
                     after = plan(registry, changed)['modules']
                     self.assertEqual([owner], [m['id'] for m in after if m['version'] != before[m['id']]['version']])
 
+    def test_desktop_credential_stores_follow_the_optional_zotero_provider(self):
+        # #659 and #385. Only the desktop provider can ship the native adapters.
+        package = 'BookProof.Module.Zotero.Desktop'
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        self.assertEqual(['BookProof.Module.Zotero', package], registry['functional_owners']['Zotero provider'])
+        desktop = ET.parse(ROOT / 'src/BookProof.App/BookProof.App.csproj')
+        store = desktop.find(f".//BookProofModuleReference[@Include='{package}']")
+        provider = ET.parse(ROOT / 'src/BookProof.App/References/ZoteroFeature.targets').find('ItemGroup')
+        self.assertEqual(provider.get('Condition'), store.get('Condition'))
+        for path in ('src/BookProof.SingleView/BookProof.SingleView.csproj',
+                     'src/BookProof.App/Startup/StudioModules.targets', 'build/editions/Reading.targets'):
+            self.assertNotIn(package, (ROOT / path).read_text())
+
     def test_reference_edits_rebuild_only_the_owner_and_its_consumers(self):
         # MOD-16 (#659): an import or reader change invalidates the optional provider,
         # while a Zotero-only change keeps offline imports, Core and Print reusable.
@@ -693,7 +707,7 @@ class ModuleBuildTests(unittest.TestCase):
             return {m['id']: m['version'] for m in plan(registry, source)['modules']}
 
         before = versions(files)
-        provider = {'BookProof.Module.Zotero'}
+        provider = {'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop'}
         references = provider | {'BookProof.Module.References'}
         cases = {
             # #667. Shared satellite coverage belongs to the test hosts of the packages that own a catalog.
@@ -723,6 +737,8 @@ class ModuleBuildTests(unittest.TestCase):
             'src/BookProof.Zotero/ZoteroPreferenceJson.cs': provider,
             # #659 and #603. The credential contract and its isolation tests travel with the optional provider.
             'src/BookProof.Zotero/CredentialStore.cs': provider,
+            'src/BookProof.Zotero.Desktop/SecretServiceCredentialStore.cs': {'BookProof.Module.Zotero.Desktop'},
+            'tests/BookProof.Zotero.Desktop.Tests/DesktopStoreSuite.cs': {'BookProof.Module.Zotero.Desktop'},
             'tests/BookProof.Zotero.Tests/ZoteroSuite.CredentialStore.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Preferences.cs': provider,
             'tests/BookProof.Zotero.Tests/ZoteroSuite.Local.cs': provider,

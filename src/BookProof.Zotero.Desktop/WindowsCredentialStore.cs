@@ -3,7 +3,7 @@ using System.Runtime.Versioning;
 using System.Text;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.App.Startup;
+namespace Vipl.BookProof.Zotero.Desktop;
 
 /// <summary>
 /// Keeps secrets as generic credentials of the signed-in user in Windows Credential Manager, which protects them with

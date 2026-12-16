@@ -36,6 +36,7 @@
   <Project Path="src/BookProof.Workspaces.Designer/BookProof.Workspaces.Designer.csproj" />
   <Project Path="src/BookProof.References/BookProof.References.csproj" />
   <Project Path="src/BookProof.Zotero/BookProof.Zotero.csproj" />
+  <Project Path="src/BookProof.Zotero.Desktop/BookProof.Zotero.Desktop.csproj" />
   <Project Path="src/BookProof.Lexicon/BookProof.Lexicon.csproj" />
   <Project Path="src/BookProof.App/BookProof.App.csproj" />
   <Project Path="src/BookProof.Generators/BookProof.Generators.csproj" />
@@ -87,6 +88,7 @@
   <Project Path="tests/BookProof.Workspaces.Designer.Tests/BookProof.Workspaces.Designer.Tests.csproj" />
   <Project Path="tests/BookProof.References.Tests/BookProof.References.Tests.csproj" />
   <Project Path="tests/BookProof.Zotero.Tests/BookProof.Zotero.Tests.csproj" />
+  <Project Path="tests/BookProof.Zotero.Desktop.Tests/BookProof.Zotero.Desktop.Tests.csproj" />
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />
   <Project Path="tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj" />
   <Project Path="tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj" />

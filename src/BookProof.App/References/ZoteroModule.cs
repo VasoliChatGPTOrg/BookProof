@@ -1,5 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
+#if !SINGLE_VIEW
+using Vipl.BookProof.Zotero.Desktop;
+#endif
 
 namespace Vipl.BookProof.App.References;
 
