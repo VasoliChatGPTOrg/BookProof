@@ -251,7 +251,7 @@ internal static class StudioCommandCatalog
         new( "previous-note", UiText.RibbonPreviousNote, UiText.RibbonReferences, Icon: "previous", RefreshOnContentChange: true ),
         .. FeatureEntries( LinkCommands.References, ControlsText.Insert ),
         .. FeatureEntries( ApparatusCommands.Entries, ControlsText.Insert, true ),
-        new( "book-colors", UiText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
+        new( "book-colors", FormattingText.RibbonApplyBookColors, UiText.Design, Icon: "text-color" ),
         new( "use-design-colors", FormattingText.RibbonUseDesignColors, UiText.Design, Icon: "restore" ),
         new( "custom-book-colors", UiText.RibbonCustomizeBookColors, UiText.Design, Icon: "edit" ),
         new( "restore-book-design", UiText.RibbonRestoreOriginalBookDesign, UiText.Design, Icon: "restore" ),

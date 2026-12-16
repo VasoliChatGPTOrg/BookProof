@@ -1303,4 +1303,10 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="ModifyStyle" xml:space="preserve">
     <value>Izmeni stil…</value>
   </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Primeni boje</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Primeni boje knjige</value>
+  </data>
 </root>

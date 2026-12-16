@@ -1983,9 +1983,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonValidateSource" xml:space="preserve">
     <value>Validate source</value>
   </data>
-  <data name="RibbonApplyBookColors" xml:space="preserve">
-    <value>Apply book colors</value>
-  </data>
   <data name="RibbonCustomizeBookColors" xml:space="preserve">
     <value>Customize book colors</value>
   </data>
@@ -2192,9 +2189,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Cross-reference to {0} added to the draft.</value>
-  </data>
-  <data name="ApplyBookColors" xml:space="preserve">
-    <value>Apply colors</value>
   </data>
   <data name="CaptionApplied" xml:space="preserve">
     <value>Caption applied.</value>

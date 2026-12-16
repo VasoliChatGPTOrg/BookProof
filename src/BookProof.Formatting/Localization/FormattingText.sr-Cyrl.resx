@@ -1304,4 +1304,10 @@ ID: {1}
   <data name="ModifyStyle" xml:space="preserve">
     <value>Измени стил…</value>
   </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Примени боје</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Примени боје књиге</value>
+  </data>
 </root>

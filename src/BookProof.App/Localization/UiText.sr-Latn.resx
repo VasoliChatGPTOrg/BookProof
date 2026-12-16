@@ -1983,9 +1983,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonValidateSource" xml:space="preserve">
     <value>Proveri izvor</value>
   </data>
-  <data name="RibbonApplyBookColors" xml:space="preserve">
-    <value>Primeni boje knjige</value>
-  </data>
   <data name="RibbonCustomizeBookColors" xml:space="preserve">
     <value>Prilagodi boje knjige</value>
   </data>
@@ -2192,9 +2189,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Unakrsna referenca na {0} je dodata u nacrt.</value>
-  </data>
-  <data name="ApplyBookColors" xml:space="preserve">
-    <value>Primeni boje</value>
   </data>
   <data name="CaptionApplied" xml:space="preserve">
     <value>Natpis je primenjen.</value>

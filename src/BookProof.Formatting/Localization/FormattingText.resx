@@ -1303,4 +1303,10 @@ A named style keeps your book consistent.</value>
   <data name="ModifyStyle" xml:space="preserve">
     <value>Modify style…</value>
   </data>
+  <data name="ApplyBookColors" xml:space="preserve">
+    <value>Apply colors</value>
+  </data>
+  <data name="RibbonApplyBookColors" xml:space="preserve">
+    <value>Apply book colors</value>
+  </data>
 </root>
