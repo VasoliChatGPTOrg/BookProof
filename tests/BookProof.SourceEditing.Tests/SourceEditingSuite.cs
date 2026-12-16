@@ -21,8 +21,10 @@ internal sealed partial class SourceEditingSuite : BookFixtureSuite
             () =>
             {
                 const string text = "the and that this with from";
-                const string source = "<p>" + text + " сам смо</p>";
-                const int start = 3;
+                // #654 and 7706010a. Selection offsets refer to a full XHTML buffer, including its namespace.
+                const string prefix = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Book</title></head><body><p>";
+                const string source = prefix + text + " сам смо</p></body></html>";
+                var start = prefix.Length;
                 var end = start + text.Length;
                 var detected = SourceLanguageDetection.Inspect( source, end, start );
                 Check( detected == new DetectedLanguage( "en", LanguageEvidence.Strong ) );
