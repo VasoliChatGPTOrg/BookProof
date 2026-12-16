@@ -1932,9 +1932,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonIssueFilter" xml:space="preserve">
     <value>Issue filter</value>
   </data>
-  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
-    <value>Replace proofing suggestion</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Choose file…</value>
   </data>
@@ -2424,9 +2421,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>This range follows inherited proofing again.</value>
   </data>
-  <data name="ProofingReplacementsApplied" xml:space="preserve">
-    <value>Applied proofing replacements: {0}.</value>
-  </data>
   <data name="LiveProofingChangedSource" xml:space="preserve">
     <value>Live check of the changed source</value>
   </data>
@@ -2897,9 +2891,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Choose a replacement cover image</value>
-  </data>
-  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
-    <value>Accept all listed suggestions</value>
   </data>
   <data name="PrintPreviewCaption" xml:space="preserve">
     <value>Print preview</value>

@@ -1933,9 +1933,6 @@
   <data name="RibbonIssueFilter" xml:space="preserve">
     <value>Филтер налаза</value>
   </data>
-  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
-    <value>Примени предлог исправке</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Изабери датотеку…</value>
   </data>
@@ -2425,9 +2422,6 @@
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>Овај опсег поново користи наслеђену проверу.</value>
   </data>
-  <data name="ProofingReplacementsApplied" xml:space="preserve">
-    <value>Број примењених замена: {0}.</value>
-  </data>
   <data name="LiveProofingChangedSource" xml:space="preserve">
     <value>Провера измењеног извора уживо</value>
   </data>
@@ -2898,9 +2892,6 @@
   </data>
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Изаберите заменску слику корица</value>
-  </data>
-  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
-    <value>Прихвати све приказане предлоге</value>
   </data>
   <data name="PrintPreviewCaption" xml:space="preserve">
     <value>Преглед штампе</value>

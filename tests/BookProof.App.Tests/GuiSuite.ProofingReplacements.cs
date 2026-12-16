@@ -74,7 +74,7 @@ internal sealed partial class GuiSuite
 
         var ( dialog, applying ) = OpenViewDialog<ProofingReplacementSelectionDialog>( studio, "replace-listed-proof" );
         var list = Find<ListBox>( dialog, "ProofingReplacementChoices" );
-        Check( dialog.Title == UiText.RibbonAcceptListedSuggestions && list is { ItemCount: 2, SelectedItems.Count: 2 },
+        Check( dialog.Title == ProofingText.RibbonAcceptListedSuggestions && list is { ItemCount: 2, SelectedItems.Count: 2 },
             "The dialog did not list exactly the filtered suggestions" );
         InvokeTextDialogButton( dialog, ControlsText.Apply, applying );
         CheckTwoChapterSources( studio, first, second.Replace( "ﬀ", "ff", StringComparison.Ordinal ) );

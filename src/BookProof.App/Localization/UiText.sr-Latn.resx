@@ -1932,9 +1932,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonIssueFilter" xml:space="preserve">
     <value>Filter nalaza</value>
   </data>
-  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
-    <value>Primeni predlog ispravke</value>
-  </data>
   <data name="RibbonChooseFile" xml:space="preserve">
     <value>Izaberi datoteku…</value>
   </data>
@@ -2424,9 +2421,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ProofingRangeRestored" xml:space="preserve">
     <value>Ovaj opseg ponovo koristi nasleđenu proveru.</value>
   </data>
-  <data name="ProofingReplacementsApplied" xml:space="preserve">
-    <value>Broj primenjenih zamena: {0}.</value>
-  </data>
   <data name="LiveProofingChangedSource" xml:space="preserve">
     <value>Provera izmenjenog izvora uživo</value>
   </data>
@@ -2897,9 +2891,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PrintCoverFilePick" xml:space="preserve">
     <value>Izaberite zamensku sliku korica</value>
-  </data>
-  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
-    <value>Prihvati sve prikazane predloge</value>
   </data>
   <data name="PrintPreviewCaption" xml:space="preserve">
     <value>Pregled štampe</value>

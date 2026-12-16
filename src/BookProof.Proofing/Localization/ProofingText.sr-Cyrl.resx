@@ -292,4 +292,13 @@
   <data name="RibbonIssues" xml:space="preserve">
     <value>Налази</value>
   </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Број примењених замена: {0}.</value>
+  </data>
+  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
+    <value>Прихвати све приказане предлоге</value>
+  </data>
+  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
+    <value>Примени предлог исправке</value>
+  </data>
 </root>

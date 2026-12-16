@@ -291,4 +291,13 @@ Suggestion: {4}</value>
   <data name="RibbonIssues" xml:space="preserve">
     <value>Issues</value>
   </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Applied proofing replacements: {0}.</value>
+  </data>
+  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
+    <value>Accept all listed suggestions</value>
+  </data>
+  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
+    <value>Replace proofing suggestion</value>
+  </data>
 </root>

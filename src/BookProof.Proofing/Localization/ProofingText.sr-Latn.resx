@@ -291,4 +291,13 @@ Predlog: {4}</value>
   <data name="RibbonIssues" xml:space="preserve">
     <value>Nalazi</value>
   </data>
+  <data name="ProofingReplacementsApplied" xml:space="preserve">
+    <value>Broj primenjenih zamena: {0}.</value>
+  </data>
+  <data name="RibbonAcceptListedSuggestions" xml:space="preserve">
+    <value>Prihvati sve prikazane predloge</value>
+  </data>
+  <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
+    <value>Primeni predlog ispravke</value>
+  </data>
 </root>
