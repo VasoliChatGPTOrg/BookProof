@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [bba6a4f8](https://github.com/VasoliChatGPTOrg/BookProof/commit/bba6a4f8),
+Through [61ad6629](https://github.com/VasoliChatGPTOrg/BookProof/commit/61ad6629),
 all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At bba6a4f8 |
+| Tracked sources | At the handoff | At 61ad6629 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 25.2% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 12,995 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 24.1% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 11,902 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 127,791, including App 15,721 and Core 16,456.
+The latest source count is 128,151, including App 14,447 and Core 16,456.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -56,6 +56,12 @@ Preferences supplies storage to Shell, Reading, Proofing, Automation and PrintSe
 Shell applies the edition profile to the language, appearance and recent files.
 BlockEditing owns tag edits. Proofing owns the scan queue and filters. Desktop credentials ship with the optional Zotero provider
 only on desktop. Findings owns validation reports and audit navigation.
+All 32 Full module constructors now belong to packages. The host registers
+platform dialog and credential adapters. Ribbon owns contextual headers,
+standard controls, galleries and the layout picker. Shell owns the quick
+access menu, panel aliases, dock commands and placed command search. Proofing
+rejects a pending correction after a rescan, even for the same finding.
+PrintSetup registers the profile, preview and output actions.
 The window still coordinates document lifetime, parts of editing and ribbon,
 review and print.
 
@@ -82,7 +88,14 @@ The fixes for UI, Composition, BlockEditing and Typography landed in
 `45b31bc7`, `53da4d0f`, `18d2eb48` and `1a9ab842`.
 [Build 1574](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49728174618)
 tested `efdaafd1` and published the Composition cleanup in `139f0950`.
-The preferences and editor split need a later run.
+The remaining BlockEditing cleanup and Ribbon inspection fixes landed in
+`57f80f14` and `eec32253`. [Build 1588](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49733191865)
+tested `8760b03e`. The Preferences timeout fix is in `bd5a38e9`, both host
+parameter fixes in `9f19aa35`, the DocumentSurfaces and PDF changes in
+`786ce316`, the ribbon property fix in `b39c4ea8`, and synchronization in
+`1e89a988`. The reviewed XPath and locale paths follow their source packages
+in `dcf45dd3` and `e75c7554`. EpubStructure and SourceEditing cleanup landed
+in `1c111f17` and `da7d54f7`. Verify these changes on a later SHA.
 See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 

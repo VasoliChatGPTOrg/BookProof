@@ -27,6 +27,17 @@ EditorSurfaces adds linked Code and Design panes, the split preview and the
 synchronization followers. It owns the AvaloniaEdit dependency for those panes.
 Formatting uses that package. Reading omits it and SourceEditing.
 
+## Host boundary for Full and Reading (#645, #647, #651, #671)
+
+The Full edition manifest generates 17 common module registrations, 12 workspace
+layout registrations and three feature registrations. All 32 constructors
+belong to packages. Only the host adapters for live tabs, dialogs and credentials
+are wired by Studio. Modules contribute menus and tool panels through
+Ribbon.Contracts. Shell uses the installed pane IDs to construct toggle aliases
+and register docking commands. Ribbon renders standard controls from the
+catalog supplied at startup. The Reading contract fixes the allowed panels to
+history, bookmarks and annotations and checks the three available tabs.
+
 ## Block editing (#678, #650, #667)
 
 `BookProof.BlockEditing` is the headless XHTML engine shared by Design
