@@ -2253,24 +2253,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Popis klasa</value>
   </data>
-  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
-    <value>Izaberite otvoren dokument knjige koji će dobiti svoj prozor.</value>
-  </data>
-  <data name="NoDocumentIsFloating" xml:space="preserve">
-    <value>Nijedan dokument nije u svom prozoru.</value>
-  </data>
-  <data name="DocumentFloated" xml:space="preserve">
-    <value>{0} je prikazan u svom prozoru.</value>
-  </data>
-  <data name="DocumentRedocked" xml:space="preserve">
-    <value>{0} je vraćen u okno dokumenata.</value>
-  </data>
-  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
-    <value>{0} je prikazan u svom prozoru. Vrati ga ovde vraća u okno.</value>
-  </data>
-  <data name="RedockDocument" xml:space="preserve">
-    <value>Vrati u okno</value>
-  </data>
   <data name="RibbonPublishing" xml:space="preserve">
     <value>Objavljivanje</value>
   </data>

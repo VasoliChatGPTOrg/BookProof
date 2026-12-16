@@ -700,4 +700,22 @@
   <data name="PreviewChapterBoundary" xml:space="preserve">
     <value>──── {0} · Граница поглавља ────</value>
   </data>
+  <data name="DocumentFloated" xml:space="preserve">
+    <value>{0} је приказан у свом прозору.</value>
+  </data>
+  <data name="DocumentRedocked" xml:space="preserve">
+    <value>{0} је враћен у окно докумената.</value>
+  </data>
+  <data name="DocumentShownInItsOwnWindow" xml:space="preserve">
+    <value>{0} је приказан у свом прозору. Врати га овде враћа у окно.</value>
+  </data>
+  <data name="NoDocumentIsFloating" xml:space="preserve">
+    <value>Ниједан документ није у свом прозору.</value>
+  </data>
+  <data name="RedockDocument" xml:space="preserve">
+    <value>Врати у окно</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
+    <value>Изаберите отворен документ књиге који ће добити свој прозор.</value>
+  </data>
 </root>

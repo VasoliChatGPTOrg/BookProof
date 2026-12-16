@@ -269,6 +269,31 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
             void Capture() => captures ++;
         } );
 
+        // #579, #583 and #654. Floating replaces the second view. Redocking restores the same document without editing it.
+        await WithTabs( "Split and floating commands share a book tab and leave PDF focus alone", async ( view, state ) =>
+        {
+            state.ActivePath = First.Path;
+            var pdf = true;
+            var captured = 0;
+            var closed = 0;
+            List<DocumentLocation> activated = [];
+            List<string> messages = [];
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            DocumentPaneCommands panes = new( () => view, () => pdf, () => captured ++, () => closed ++,
+                ( side, path ) => activated.Add( new( side, path ) ), () => Task.CompletedTask, messages.Add );
+            panes.Register( router );
+            Check( DocumentPaneCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
+            Check( await router.ExecuteAsync( "split-document-right" ) is not null && captured == 0 );
+            pdf = false;
+            Check( await router.ExecuteAsync( "split-document-down" ) is null );
+            Check( state.SplitOf( Side, First.Path )?.Orientation == DocumentSplitOrientation.Down );
+            Check( await router.ExecuteAsync( "float-document" ) is null && captured == 2 );
+            Check( state.SplitOf( Side, First.Path ) is null && state.FloatingDocument?.Path == First.Path );
+            Check( await router.ExecuteAsync( DocumentPaneCommands.Close ) is not null );
+            Check( await router.ExecuteAsync( DocumentPaneCommands.Redock ) is null && closed == 1 );
+            Check( state.FloatingDocument is null && activated.Single() == First && messages.Count == 3 );
+        } );
+
         // #646, #632 and #604. Only the six stable IDs route. A PDF has no document to pin or close.
         await WithTabs( "The shared router dispatches document actions only to the current view",
             async ( view, state ) =>

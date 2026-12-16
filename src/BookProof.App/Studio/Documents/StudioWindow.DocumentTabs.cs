@@ -9,8 +9,6 @@ public sealed partial class StudioWindow
 
     private DocumentSurfacesSession? TabSession => SessionParticipants?.Find<DocumentSurfacesSession>();
 
-    private bool HasActiveBookTab => !PdfFocused && TabSession?.Active is not null;
-
     private void RegisterDocumentTabCommands()
     {
         DocumentTabCommands commands = new( () => TabSession, () => DocumentTabs.ItemCount, () => PdfFocused, UiText.Lookup );

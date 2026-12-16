@@ -81,6 +81,8 @@ EPUB_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Files.cs'
 TAB_COMMANDS = ROOT / 'src/BookProof.DocumentSurfaces/DocumentTabCommands.cs'
 TAB_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs'
 FLOW_COMMANDS = TAB_COMMANDS.with_name('DocumentFlowCommands.cs')
+PANE_COMMANDS = TAB_COMMANDS.with_name('DocumentPaneCommands.cs')
+PANE_HOST = TAB_PANEL.parent / 'Tabs/StudioWindow.DocumentSplit.cs'
 VIEW_COMMANDS = TAB_COMMANDS.with_name('DocumentViewCommands.cs')
 VIEW_PANEL = TAB_PANEL.with_name('StudioWindow.ViewPreferences.cs')
 TAB_PROJECTION = ('.. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,\n'
@@ -788,6 +790,7 @@ def feature_entries():
                                             (FLOW_COMMANDS, 'Layout', 'View', False),
                                             (VIEW_COMMANDS, 'Editors', 'View', False),
                                             (TAB_COMMANDS, 'Pinning', 'Workspace', False),
+                                            (PANE_COMMANDS, 'Definitions', 'Workspace', False),
                                             (BOOKMARK_COMMANDS, 'Definitions', 'View', True),
                                             (ANNOTATION_COMMANDS, 'Creation', 'RibbonAnnotations', True),
                                             (DISPLAY_COMMANDS, 'Visibility', 'RibbonAnnotations', False),
@@ -1106,6 +1109,10 @@ def rows():
         registrations.setdefault(FLOW_COMMANDS, set()).update(commands)
     if commands := bound_document_views(sources):
         registrations.setdefault(VIEW_COMMANDS, set()).update(commands)
+    if ('RegisterDocumentPaneCommands();' in without_comments(sources[EDITING_STARTUP])
+            and 'DocumentPaneCommands PaneCommands => field ??= new(' in without_comments(sources[PANE_HOST])
+            and 'PaneCommands.Register( _commandRouter );' in without_comments(sources[PANE_HOST])):
+        registrations.setdefault(PANE_COMMANDS, set()).update(exact_module_bindings(PANE_COMMANDS, sources))
     if commands := bound_tab_commands(sources):
         registrations.setdefault(TAB_COMMANDS, set()).update(commands)
     if commands := bound_list_commands(sources):
