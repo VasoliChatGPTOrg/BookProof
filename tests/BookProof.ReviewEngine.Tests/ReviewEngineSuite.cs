@@ -6,11 +6,8 @@ internal sealed partial class ReviewEngineSuite : BookFixtureSuite
 {
     internal async Task<int> RunAsync()
     {
-        await CultureIndependenceChecks();
-
         await ValidationStateChecks();
         await SemanticAnalysis();
-        await ReportChecks();
         // #598 and #656: preserve PreparationSuite.Automation's exact before/after comparison after moving it to ReviewEngine.
         await Test( "A changed source compares by its lines with both original and resulting numbers",
             () =>

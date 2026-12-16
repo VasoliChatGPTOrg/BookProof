@@ -3,14 +3,38 @@ using System.Net;
 using System.Text.Json;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Findings.Localization;
+using Vipl.BookProof.ReviewEngine;
 
-namespace Vipl.BookProof.ReviewEngine.Tests;
+namespace Vipl.BookProof.Findings.Tests;
 
-internal sealed partial class ReviewEngineSuite
+// #681: the original ReviewEngineSuite report assertions follow the exported formats.
+internal sealed partial class FindingsSuite
 {
     // #650, #667. Preserve the report snapshots, JSON compatibility and protected output cases from CoreSuite.ReportsAndPdf.
     private async Task ReportChecks()
     {
+        // #681: the native picker may return after another book has replaced the report's revision.
+        await Test( "A report destination cannot be reused for another session",
+            async () =>
+        {
+            var session = await RegistrySession();
+            using var analysis = new ReviewAnalysis( _ => [] );
+            Check( await analysis.PrepareAsync( session.Project, session.ChangeVersion, true ) );
+            var reports = new ValidationReports( analysis, () => session );
+            string? status = null;
+            await reports.ChooseAsync( "report-html",
+                async extension =>
+                {
+                    Check( extension == ValidationReportExport.HtmlExtension );
+                    session = await RegistrySession();
+                    return "report.html";
+                },
+                file => throw new CheckFailedException( file ),
+                message => status = message );
+            Check( status == FindingsText.ValidationReportSourceChanged );
+        } );
+
         await Test( "Validation reports freeze semantic findings profile scope versions and unvalidated draft metadata",
             async () =>
             {

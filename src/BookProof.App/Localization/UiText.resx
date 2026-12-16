@@ -585,9 +585,6 @@
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>No semantic location in the active document. Select text or scroll to a paragraph.</value>
   </data>
-  <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
-    <value>No validation snapshot is available. Run Validation first.</value>
-  </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Open another document to switch tabs.</value>
   </data>
@@ -843,17 +840,11 @@
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Replace source PDF</value>
   </data>
-  <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
-    <value> · drafts excluded</value>
-  </data>
   <data name="ReportExportHelp" xml:space="preserve">
     <value>Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.</value>
   </data>
   <data name="ReportExportRetryHelp" xml:space="preserve">
     <value>Report export failed: {0} Retry when ready.</value>
-  </data>
-  <data name="ReportStaleResultsSuffix" xml:space="preserve">
-    <value> · stale committed results identified</value>
   </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Reset anchors</value>
@@ -1382,9 +1373,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Validation failed. Run Validation after correcting the profile/input: {0}</value>
-  </data>
-  <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
-    <value>Validation JSON report exported · {0} · captured project version {1}{2}{3}</value>
   </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
@@ -2460,14 +2448,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ExportValidationHtmlReport" xml:space="preserve">
     <value>Export HTML validation report</value>
   </data>
-  <data name="ValidationHtmlReportExported" xml:space="preserve">
-    <value>Validation report exported as HTML</value>
-  </data>
   <data name="ExportValidationTextReport" xml:space="preserve">
     <value>Export text validation report</value>
-  </data>
-  <data name="ValidationTextReportExported" xml:space="preserve">
-    <value>Validation report exported as text</value>
   </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Wait for the style library export to finish.</value>
@@ -2537,9 +2519,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Open both books and let the comparison finish before exporting the review report.</value>
-  </data>
-  <data name="ValidationReportSourceChanged" xml:space="preserve">
-    <value>The validation source or result changed while choosing the destination. Export the report again.</value>
   </data>
   <data name="ReviewReportComparisonChanged" xml:space="preserve">
     <value>The comparison changed while choosing the destination; export the review report again.</value>

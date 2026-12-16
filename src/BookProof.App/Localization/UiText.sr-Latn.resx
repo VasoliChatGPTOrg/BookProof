@@ -585,9 +585,6 @@
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>U aktivnom dokumentu nema semantičke lokacije. Izaberite tekst ili pomerite prikaz do pasusa.</value>
   </data>
-  <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
-    <value>Snimak validacije nije dostupan. Prvo pokrenite Validaciju.</value>
-  </data>
   <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
     <value>Otvorite još jedan dokument da biste prelazili između kartica.</value>
   </data>
@@ -843,17 +840,11 @@
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Zameni izvorni PDF</value>
   </data>
-  <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
-    <value> · nacrti su isključeni</value>
-  </data>
   <data name="ReportExportHelp" xml:space="preserve">
     <value>Izvozi snimljeni snimak validacije kao JSON; opseg, verzija, lokacije, zastarelo stanje i isključeni nacrti su eksplicitni. Ovo ne primenjuje nacrte i ne čuva projekat.</value>
   </data>
   <data name="ReportExportRetryHelp" xml:space="preserve">
     <value>Izvoz izveštaja nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
-  </data>
-  <data name="ReportStaleResultsSuffix" xml:space="preserve">
-    <value> · zastareli potvrđeni rezultati su označeni</value>
   </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Vrati sidra na početno</value>
@@ -1382,9 +1373,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ValidationExportRetryRequired" xml:space="preserve">
     <value>Validacija nije uspela. Pokrenite Validaciju posle ispravke profila ili ulaza: {0}</value>
-  </data>
-  <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
-    <value>JSON izveštaj validacije je izvezen · {0} · snimljena verzija projekta {1}{2}{3}</value>
   </data>
   <data name="ValidationPanel" xml:space="preserve">
     <value>Panel validacije</value>
@@ -2460,14 +2448,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ExportValidationHtmlReport" xml:space="preserve">
     <value>Izvezi HTML izveštaj o validaciji</value>
   </data>
-  <data name="ValidationHtmlReportExported" xml:space="preserve">
-    <value>Izveštaj o validaciji je izvezen kao HTML</value>
-  </data>
   <data name="ExportValidationTextReport" xml:space="preserve">
     <value>Izvezi tekstualni izveštaj o validaciji</value>
-  </data>
-  <data name="ValidationTextReportExported" xml:space="preserve">
-    <value>Izveštaj o validaciji je izvezen kao tekst</value>
   </data>
   <data name="WaitForTheStyleLibraryExportToFinish" xml:space="preserve">
     <value>Sačekajte da se izvoz biblioteke stilova završi.</value>
@@ -2537,9 +2519,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CompareBothBooksBeforeExportingTheReviewReport" xml:space="preserve">
     <value>Otvorite obe knjige i sačekajte da se poređenje završi pre izvoza izveštaja o pregledu.</value>
-  </data>
-  <data name="ValidationReportSourceChanged" xml:space="preserve">
-    <value>Izvor ili rezultat provere promenio se tokom izbora odredišta. Ponovo izvezite izveštaj.</value>
   </data>
   <data name="ReviewReportComparisonChanged" xml:space="preserve">
     <value>Poređenje se promenilo tokom izbora odredišta; ponovo izvezite izveštaj o pregledu.</value>

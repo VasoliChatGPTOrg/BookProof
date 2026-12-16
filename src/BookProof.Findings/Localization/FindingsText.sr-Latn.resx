@@ -279,4 +279,25 @@
   <data name="ValidationSourceChangedRunValidationBeforeNavigatingThisFinding" xml:space="preserve">
     <value>Izvor validacije se promenio; pokrenite Validaciju pre prelaska na ovaj nalaz.</value>
   </data>
+  <data name="NoValidationSnapshotIsAvailableRunValidationFirst" xml:space="preserve">
+    <value>Snimak validacije nije dostupan. Prvo pokrenite Validaciju.</value>
+  </data>
+  <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
+    <value> · nacrti su isključeni</value>
+  </data>
+  <data name="ReportStaleResultsSuffix" xml:space="preserve">
+    <value> · zastareli potvrđeni rezultati su označeni</value>
+  </data>
+  <data name="ValidationHtmlReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao HTML</value>
+  </data>
+  <data name="ValidationJSONReportExportedCapturedProjectVersion" xml:space="preserve">
+    <value>JSON izveštaj validacije je izvezen · {0} · snimljena verzija projekta {1}{2}{3}</value>
+  </data>
+  <data name="ValidationReportSourceChanged" xml:space="preserve">
+    <value>Izvor ili rezultat provere promenio se tokom izbora odredišta. Ponovo izvezite izveštaj.</value>
+  </data>
+  <data name="ValidationTextReportExported" xml:space="preserve">
+    <value>Izveštaj o validaciji je izvezen kao tekst</value>
+  </data>
 </root>

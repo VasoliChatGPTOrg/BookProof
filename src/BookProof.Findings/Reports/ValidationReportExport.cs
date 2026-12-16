@@ -2,8 +2,9 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.ReviewEngine;
+namespace Vipl.BookProof.Findings;
 
 public static class ValidationReportExport
 {

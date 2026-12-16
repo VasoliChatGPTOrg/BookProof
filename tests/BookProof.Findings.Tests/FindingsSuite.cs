@@ -12,6 +12,8 @@ internal sealed partial class FindingsSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await CultureIndependenceChecks();
+        await ReportChecks();
         await AccessibilityAuditChecks();
         await Test( "Audit navigation stops when a different session takes over the selected document", FollowAudit );
 

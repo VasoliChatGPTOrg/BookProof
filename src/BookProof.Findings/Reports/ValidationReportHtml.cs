@@ -1,8 +1,9 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
+using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.ReviewEngine;
+namespace Vipl.BookProof.Findings;
 
 internal static class ValidationReportHtml
 {

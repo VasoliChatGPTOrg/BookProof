@@ -452,42 +452,20 @@ public sealed partial class StudioWindow
 
     private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );
 
+    private ValidationReports Reports => field ??= new( _analysis, () => _closed ? null : Session );
+
     internal ValidationReportDocument CreateValidationReport()
     {
-        if ( _analysis.Validation.Report is null )
-        {
-            throw new BookOperationRefusedException( UiText.NoValidationSnapshotIsAvailableRunValidationFirst );
-        }
-
         var version = typeof( App ).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? typeof( App ).Assembly.GetName().Version?.ToString() ?? "unknown";
-        var state = _analysis.StateFor( Session );
-        return _analysis.Validation.Report.Export( version, Session.ChangeVersion, state.ContentChanged, state.ProfileChanged, Session.Buffers );
+        return Reports.Create( Session, version );
     }
 
-    private async Task ExportValidationReportAsync( string id )
-    {
-        if ( Refused( ReportUnavailable() ) )
-            return;
-        var session = Session;
-        var ( original, revision ) = ( session.Project.Before, session.Project.After );
-        var report = _analysis.Validation.Report;
-        var extension = id switch
-        {
-            "report-html" => ValidationReportExport.HtmlExtension,
-            "report-text" => ValidationReportExport.TextExtension,
-            _ => ValidationReportExport.FileExtension
-        };
-        var path = await SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) );
-        if ( path is null || _closed )
-            return;
-        if ( !ReferenceEquals( session, Session ) || !ReferenceEquals( original, session.Project.Before ) ||
-             !ReferenceEquals( revision, session.Project.After ) || !ReferenceEquals( report, _analysis.Validation.Report ) )
-        {
-            GlobalStatus.Text = UiText.ValidationReportSourceChanged;
-            return;
-        }
-        await ExportValidationReportToAsync( path );
-    }
+    private Task ExportValidationReportAsync( string id ) => Refused( ReportUnavailable() )
+        ? Task.CompletedTask
+        : Reports.ChooseAsync( id,
+            extension => SaveLivePathAsync( FilePatterns.ReportFileName( extension ), FilePatterns.Report( extension ) ),
+            ExportValidationReportToAsync,
+            message => GlobalStatus.Text = message );
 
     internal async Task ExportValidationReportToAsync( string path )
     {
@@ -495,7 +473,6 @@ public sealed partial class StudioWindow
         {
             throw new BookOperationRefusedException( reason );
         }
-
         var report = CreateValidationReport();
         var inputs = ProtectedFileInputs();
         ValidationReportExport.ValidateDestination( path, inputs );
@@ -503,14 +480,7 @@ public sealed partial class StudioWindow
             async () =>
             {
                 await Storage.WriteReportAsync( report, path, inputs );
-                GlobalStatus.Text = Path.GetExtension( path ).ToLowerInvariant() switch
-                {
-                    ValidationReportExport.HtmlExtension => UiText.ValidationHtmlReportExported,
-                    ValidationReportExport.TextExtension => UiText.ValidationTextReportExported,
-                    _ => UiText.Format( UiText.ValidationJSONReportExportedCapturedProjectVersion, report.Scope, report.CapturedProjectVersion,
-                        report.AtExport.HasUnvalidatedDrafts ? UiText.ReportExcludedDraftsSuffix : "",
-                        report.AtExport.CommittedResultsStale ? UiText.ReportStaleResultsSuffix : "" )
-                };
+                GlobalStatus.Text = ValidationReports.Confirmation( path, report );
             } );
     }
 

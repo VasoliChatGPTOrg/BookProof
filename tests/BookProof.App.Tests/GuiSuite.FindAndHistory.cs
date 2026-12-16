@@ -668,7 +668,7 @@ internal sealed partial class GuiSuite
                     return destination;
                 };
                 Execute( studio, "report" );
-                Check( File.ReadAllText( destination ) == existing && studio.GlobalStatus.Text == UiText.ValidationReportSourceChanged,
+                Check( File.ReadAllText( destination ) == existing && studio.GlobalStatus.Text == FindingsText.ValidationReportSourceChanged,
                     "The export wrote a different validation result into the selected file" );
                 studio.Files.SavePath = ( _, _ ) => Task.FromResult<string?>( destination );
                 Execute( studio, "report" );
