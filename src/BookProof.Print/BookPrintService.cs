@@ -58,7 +58,7 @@ public static class BookPrintService
         var styles = PrintStyles.Read( profile );
         var output = PrintOutputMetadata.Read( profile, book.Metadata, book.Name );
         var matter = PrintFrontMatter.Read( profile, output );
-        var contents = PrintContentsSettings.Read( profile );
+        var contents = PrintMatterHeadings.Localize( PrintContentsSettings.Read( profile ), profile, output.Language );
         var running = PrintRunningSettings.Read( profile );
 
         // A running text that names the section of a page needs the entries of the contents even where the output shows none.
@@ -66,14 +66,14 @@ public static class BookPrintService
         {
             PdfOutline = contents.PdfOutline || running.UsesSections
         }, cancellationToken );
-        var bookIndex = PrintIndex.Read( book, profile, cancellationToken );
+        var bookIndex = PrintMatterHeadings.Localize( PrintIndex.Read( book, profile, cancellationToken ), profile, output.Language );
         findings.AddRange( bookIndex.Problems.Select( problem => new PrintFinding( problem.Kind switch
         {
             PrintIndexProblemKind.Unresolved => PrintFindingKind.IndexEntryUnresolved,
             PrintIndexProblemKind.Duplicated => PrintFindingKind.IndexEntryDuplicated,
             _ => PrintFindingKind.IndexNotPlaced
         }, problem.Message ) ) );
-        var additions = new PrintFlow.Additions( matter, PrintNoteSettings.Read( profile ), entries, contents )
+        var additions = new PrintFlow.Additions( matter, PrintMatterHeadings.Localize( PrintNoteSettings.Read( profile ), profile, output.Language ), entries, contents )
         {
             Index = bookIndex,
             OuterColumns = PrintColumnStyle.OuterDeclaration( profile ),

@@ -45,7 +45,10 @@ public sealed record PrintIndexProblem( PrintIndexProblemKind Kind, string Messa
 /// </summary>
 public sealed record PrintIndex( string? SectionPath, ImmutableArray<PrintIndexEntry> Entries, ImmutableArray<PrintIndexProblem> Problems )
 {
-    private const string PrintIndexKey = "printIndex", TitleKey = "indexTitle";
+    /// <summary>The setting that heads a printed index standing behind the last document.</summary>
+    public const string TitleKey = "indexTitle";
+
+    private const string PrintIndexKey = "printIndex";
 
     private const char FragmentStart = '#';
 

@@ -154,4 +154,13 @@
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Померање непарних и парних страна помера текст {0:0.#} pt преко ивице странице; та маргина се штампа као нула.</value>
   </data>
+  <data name="PrintGeneratedContentsHeading" xml:space="preserve">
+    <value>Садржај</value>
+  </data>
+  <data name="PrintGeneratedIndexHeading" xml:space="preserve">
+    <value>Регистар</value>
+  </data>
+  <data name="PrintGeneratedNotesHeading" xml:space="preserve">
+    <value>Напомене</value>
+  </data>
 </root>

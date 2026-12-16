@@ -44,7 +44,10 @@ public sealed record PrintContentsLinks( int Threshold, int MaxLinks, bool Allow
 public sealed record PrintContentsSettings( PrintContentsSource Source, ImmutableArray<string> LevelXPaths, string Filter, bool ListsDetectedChapters, string ChapterXPath,
     PrintContentsPlacement Placement, string Title, bool PdfOutline )
 {
-    private const string ModeKey = "tocMode", FilterKey = "tocFilter", ChaptersKey = "tocAutoChapters", ChapterXPathKey = "chapterXpath", PlacementKey = "tocPlacement", TitleKey = "tocTitle",
+    /// <summary>The setting that names the printed contents.</summary>
+    public const string TitleKey = "tocTitle";
+
+    private const string ModeKey = "tocMode", FilterKey = "tocFilter", ChaptersKey = "tocAutoChapters", ChapterXPathKey = "chapterXpath", PlacementKey = "tocPlacement",
         OutlineKey = "pdfOutline", DuplicateKey = "tocDuplicate", MaxLinksKey = "tocMaxLinks", ThresholdKey = "tocThreshold";
 
     /// <summary>The fallback links of the profile (#589): how few generated entries call for them, how many are added at most, and whether a label may repeat.</summary>

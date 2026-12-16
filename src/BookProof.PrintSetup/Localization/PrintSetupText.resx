@@ -1090,7 +1090,7 @@
     <value>Index heading</value>
   </data>
   <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
-    <value>The heading of a printed index that has no index section of its own in the book and stands behind the last document. An index in the book's section keeps that section's heading. Empty prints no heading.</value>
+    <value>The heading of a printed index that has no index section of its own in the book and stands behind the last document. An index in the book's section keeps that section's heading. Left unset, the heading is the word for index in the output language. Empty prints no heading.</value>
   </data>
   <data name="PrintSettingInheritedBookCss" xml:space="preserve">
     <value>{0} from the book's CSS</value>

@@ -1090,7 +1090,7 @@
     <value>Naslov indeksa</value>
   </data>
   <data name="PrintSettingIndexTitleHelp" xml:space="preserve">
-    <value>Naslov štampanog indeksa koji u knjizi nema svoj odeljak indeksa i stoji iza poslednjeg dokumenta. Indeks u odeljku knjige zadržava naslov tog odeljka. Prazno polje ne štampa naslov.</value>
+    <value>Naslov štampanog indeksa koji u knjizi nema svoj odeljak indeksa i stoji iza poslednjeg dokumenta. Indeks u odeljku knjige zadržava naslov tog odeljka. Ako nije zadat, naslov je reč za registar na jeziku izlaza. Prazno polje ne štampa naslov.</value>
   </data>
   <data name="PrintSettingInheritedBookCss" xml:space="preserve">
     <value>{0} iz CSS-a knjige</value>

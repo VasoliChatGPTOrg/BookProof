@@ -50,12 +50,51 @@ internal sealed partial class CoreSuite
                 return Task.CompletedTask;
             } );
 
+        // Issue #689 ("localized headings", transferred from the #594 open point "the Notes heading default is not
+        // localized"; "Unicode/Serbian labels"): the contents, index and notes headings a profile leaves unstated are those of
+        // the output language, not of the interface, so a print reads the same in every interface language. A Serbian tag
+        // without a script takes CLDR's likely script, a language the catalog lacks or no tag keeps the registry's English,
+        // and a stated title, an empty one included, is kept as stated.
+        await Test( "The headings of generated contents, index and notes follow the output language unless the profile states them",
+            () =>
+            {
+                ( string? Language, string Contents, string Index, string Notes )[] languages =
+                [
+                    ( "sr-Latn", "Sadržaj", "Registar", "Napomene" ),
+                    ( "sr-Latn-RS", "Sadržaj", "Registar", "Napomene" ),
+                    ( "sr-Cyrl", "Садржај", "Регистар", "Напомене" ),
+                    ( "sr", "Садржај", "Регистар", "Напомене" ),
+                    ( "sr-RS", "Садржај", "Регистар", "Напомене" ),
+                    ( "sr-ME", "Sadržaj", "Registar", "Napomene" ),
+                    ( "en-GB", "Contents", "Index", "Notes" ),
+                    ( "de", "Contents", "Index", "Notes" ),
+                    ( null, "Contents", "Index", "Notes" ),
+                    ( "not a tag!", "Contents", "Index", "Notes" )
+                ];
+                var unstated = PrintProfileStating();
+                foreach ( var ( language, contents, index, notes ) in languages )
+                {
+                    var read = ( PrintMatterHeadings.Localize( PrintContentsSettings.Read( unstated ), unstated, language ).Title,
+                        PrintMatterHeadings.Localize( PrintIndex.None, unstated, language ).Title, PrintMatterHeadings.Localize( PrintNoteSettings.Read( unstated ), unstated, language ).Title );
+                    Check( read == ( contents, index, notes ), $"The headings of {language ?? "(no language)"} are {read}" );
+                }
+
+                var stated = PrintProfileStating( ( "tocTitle", "Pregled" ), ( "indexTitle", "" ), ( "footnoteTitle", "Beleške" ) );
+                Check( PrintMatterHeadings.Localize( PrintContentsSettings.Read( stated ), stated, "sr-Cyrl" ).Title == "Pregled"
+                       && PrintMatterHeadings.Localize( PrintIndex.None, stated, "sr-Cyrl" ).Title == ""
+                       && PrintMatterHeadings.Localize( PrintNoteSettings.Read( stated ), stated, "sr-Cyrl" ).Title == "Beleške",
+                    "A stated heading did not stay as the profile states it" );
+                return Task.CompletedTask;
+            } );
+
         // Issue #460 ("preserve source anchors and footnote/endnote links, print placement at page/section/end according
         // to profile"; "reuse semantic references and notes; no canonical modifications"; "test ... moved notes"): the
         // footnotes stand where the profile says, in the order of their first calls; an endnote and the text never move;
         // a moved note keeps the source anchors of its text; the book keeps every byte. Issue #594 ("collected-note
         // headings, backlinks"; "endnotes semantics"): collected notes stand under the notes heading, behind the book also
         // under the title of their chapter, and each starts with a link back to its call showing the call's label.
+        // Issue #689 (transferred #594 open point "the Notes heading default is not localized"): the heading a profile
+        // leaves unstated is the output language's, so this sr-Latn book prints "Napomene" where it printed "Notes".
         await Test( "Footnotes are printed where the book has them, at the foot of the page, behind their chapter or behind the book, in the order of their calls and with their source anchors",
             async () =>
             {
@@ -70,11 +109,11 @@ internal sealed partial class CoreSuite
                     "Footnotes at the foot of the page did not leave the text with the endnote in place, or an unstated profile did otherwise: " + PrintFlowText( bottom ) );
 
                 var chapter = ( await Print( book, "end-of-chapter" ) ).Layout;
-                Check( PrintFlowText( chapter ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. Notes 1 Prva napomena. 2 Druga napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. Notes 3 Трећа напомена.",
+                Check( PrintFlowText( chapter ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. Napomene 1 Prva napomena. 2 Druga napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. Napomene 3 Трећа напомена.",
                     "The footnotes do not follow the text of their chapter in the order of their calls: " + PrintFlowText( chapter ) );
 
                 var end = ( await Print( book, "end-of-book" ) ).Layout;
-                Check( PrintFlowText( end ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. | Notes Prva glava 1 Prva napomena. 2 Druga napomena. Druga glava 3 Трећа напомена.",
+                Check( PrintFlowText( end ) == "Prva glava Tekst prve 1 i dalje 2 . Kraj prve glave a . Završna napomena. | Druga glava Tekst druge 3 i opet 3 . Kraj druge glave. | Napomene Prva glava 1 Prva napomena. 2 Druga napomena. Druga glava 3 Трећа напомена.",
                     "The footnotes of the book do not follow its last chapter on a page of their own: " + PrintFlowText( end ) );
 
                 foreach ( var word in new[] { "Prva napomena", "Druga napomena", "Трећа" } )
@@ -289,7 +328,8 @@ internal sealed partial class CoreSuite
         // one, a note called twice keeps one number, the author's backlink shows the same number and a symbol stays; the
         // notes stand behind the book under the stated heading and the title of each chapter. In the PDF every call links to
         // its own chapter's note although both chapters use one ID, every backlink returns to the page of its call, and the
-        // moved text keeps its source anchor. Numbered on through the book, the second chapter counts on.
+        // moved text keeps its source anchor. Numbered on through the book, the second chapter counts on. Issue #689: the
+        // unstated heading of this sr-Latn book is "Napomene".
         await Test( "Notes collected behind the book are numbered per chapter under the title of each chapter, and in the PDF each call links to its note and each backlink to its call",
             async () =>
             {
@@ -311,7 +351,7 @@ internal sealed partial class CoreSuite
                 Check( PrintPageTexts( continuous ) is [ "Prva glava Tekst [1] i [2] . 1 Prva napomena. 2. Druga napomena.", "Druga glava Opet [3] i [3] i [4] i * i [9] . Dvojnik. 3 Treća napomena. * Zvezdica.", .. ],
                     "Numbered on through the book, the second chapter did not count on, or an empty heading was printed: " + string.Join( " | ", PrintPageTexts( continuous ) ) );
                 var source = ( await Print( book, ( "footnotePlacement", "end-of-chapter" ) ) ).Layout;
-                Check( PrintPageTexts( source )[ 0 ] == "Prva glava Tekst [2] i [7] . Notes 2 Prva napomena. 7. Druga napomena.", "The book's own labels did not stay: " + PrintPageTexts( source )[ 0 ] );
+                Check( PrintPageTexts( source )[ 0 ] == "Prva glava Tekst [2] i [7] . Napomene 2 Prva napomena. 7. Druga napomena.", "The book's own labels did not stay: " + PrintPageTexts( source )[ 0 ] );
                 Check( PrintLeftBook( book, before ), "Numbering and collecting notes changed the book" );
             } );
 

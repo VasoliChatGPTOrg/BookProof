@@ -153,4 +153,13 @@
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>The odd/even shift moves the text {0:0.#} pt past the trim; that margin prints as zero.</value>
   </data>
+  <data name="PrintGeneratedContentsHeading" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="PrintGeneratedIndexHeading" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="PrintGeneratedNotesHeading" xml:space="preserve">
+    <value>Notes</value>
+  </data>
 </root>

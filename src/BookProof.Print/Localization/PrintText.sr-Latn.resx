@@ -153,4 +153,13 @@
   <data name="ThePrintPageShiftPassesTheTrim" xml:space="preserve">
     <value>Pomeranje neparnih i parnih strana pomera tekst {0:0.#} pt preko ivice stranice; ta margina se štampa kao nula.</value>
   </data>
+  <data name="PrintGeneratedContentsHeading" xml:space="preserve">
+    <value>Sadržaj</value>
+  </data>
+  <data name="PrintGeneratedIndexHeading" xml:space="preserve">
+    <value>Registar</value>
+  </data>
+  <data name="PrintGeneratedNotesHeading" xml:space="preserve">
+    <value>Napomene</value>
+  </data>
 </root>

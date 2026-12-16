@@ -106,7 +106,9 @@ internal sealed partial class CoreSuite
         // gets none, each with its finding. Issue #595 open points "heading for an index without a section of its own"
         // (owner decision 2026-12-09: the rule of the notes heading, footnoteTitle of #594), "doc-index role" and "PDF
         // outline": that index stands under indexTitle, default "Index" and none where it is empty, in a section with
-        // epub:type="index" and role="doc-index", and its heading is an outline entry that leads to its page.
+        // epub:type="index" and role="doc-index", and its heading is an outline entry that leads to its page. Issue #689
+        // ("localized headings"): the unstated heading is the output language's, so this sr-Latn book's index stands under
+        // "Registar" where it stood under "Index"; the setting itself still reads its registry default.
         await Test( "A printed index that moves the pages of its terms still names their final labels, and a book without an index section or terms is reported",
             async () =>
             {
@@ -125,13 +127,13 @@ internal sealed partial class CoreSuite
                 var sectionlessBook = await PrintContentsBook( null, "<h1>Glava</h1><p>A <span id='a' epub:type='index-term'>Zeta</span>.</p>" );
                 var sectionlessOutput = await PrintOnA6( sectionlessBook, PrintProfileStating( ( "printIndex", true ), ( "debugStages", true ) ) );
                 var sectionless = sectionlessOutput.Layout;
-                Check( PrintPageTexts( sectionless ) is [ "Glava A Zeta.", "Index Z Zeta, 1" ] && sectionless.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } finding ]
+                Check( PrintPageTexts( sectionless ) is [ "Glava A Zeta.", "Registar Z Zeta, 1" ] && sectionless.Findings is [ { Kind: PrintFindingKind.IndexNotPlaced } finding ]
                        && finding.Message == PrintText.PrintIndexSectionMissing && PrintIndex.Read( BookSnapshot.Capture( sectionlessBook ), PrintProfileStating( ( "printIndex", true ) ) ).Title == "Index",
                     "A book without an index section did not get the printed index under its heading behind its last document: " + string.Join( " | ", PrintPageTexts( sectionless ) ) );
-                Check( Regex.IsMatch( sectionlessOutput.Stages!.PreparedMarkup, "<section epub:type=\"index\" role=\"doc-index\"><h1>Index</h1>" ),
+                Check( Regex.IsMatch( sectionlessOutput.Stages!.PreparedMarkup, "<section epub:type=\"index\" role=\"doc-index\"><h1>Registar</h1>" ),
                     "The index without a section of its own is not a doc-index section under its heading" );
                 Check( string.Join( " | ",
-                    PdfPageSource.Open( [ .. sectionlessOutput.Pdf ] ).GetOutline().Select( entry => $"{entry.Level} {entry.Title} {entry.PageIndex}" ) ) == "1 Glava 0 | 1 Index 1",
+                    PdfPageSource.Open( [ .. sectionlessOutput.Pdf ] ).GetOutline().Select( entry => $"{entry.Level} {entry.Title} {entry.PageIndex}" ) ) == "1 Glava 0 | 1 Registar 1",
                     "The PDF outline does not lead to the index without a section of its own" );
                 var untitled = await PrintOnA6( sectionlessBook, PrintProfileStating( ( "printIndex", true ), ( "indexTitle", "" ) ) );
                 var titled = ( await PrintOnA6( sectionlessBook, PrintProfileStating( ( "printIndex", true ), ( "indexTitle", " Registar " ) ) ) ).Layout;
