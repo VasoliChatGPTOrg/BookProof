@@ -693,4 +693,10 @@
   <data name="WhitespaceShown" xml:space="preserve">
     <value>Beline su prikazane; sadržaj knjige nije promenjen.</value>
   </data>
+  <data name="PreviewBookDataIsMissing" xml:space="preserve">
+    <value>Nedostaju podaci knjige za pregled.</value>
+  </data>
+  <data name="PreviewChapterBoundary" xml:space="preserve">
+    <value>──── {0} · Granica poglavlja ────</value>
+  </data>
 </root>

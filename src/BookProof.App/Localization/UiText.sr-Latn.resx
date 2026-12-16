@@ -432,12 +432,6 @@
   <data name="Presentation" xml:space="preserve">
     <value>Prezentacija</value>
   </data>
-  <data name="PreviewBookDataIsMissing" xml:space="preserve">
-    <value>Nedostaju podaci knjige za pregled.</value>
-  </data>
-  <data name="PreviewChapterBoundary" xml:space="preserve">
-    <value>──── {0} · Granica poglavlja ────</value>
-  </data>
   <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
     <value>Pregled transformacija čišćenja HTML-a</value>
   </data>

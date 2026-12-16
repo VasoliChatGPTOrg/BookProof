@@ -432,12 +432,6 @@
   <data name="Presentation" xml:space="preserve">
     <value>Presentation</value>
   </data>
-  <data name="PreviewBookDataIsMissing" xml:space="preserve">
-    <value>Preview book data is missing.</value>
-  </data>
-  <data name="PreviewChapterBoundary" xml:space="preserve">
-    <value>──── {0} · Chapter boundary ────</value>
-  </data>
   <data name="PreviewCleanHTMLTransformations" xml:space="preserve">
     <value>Preview Clean HTML transformations</value>
   </data>

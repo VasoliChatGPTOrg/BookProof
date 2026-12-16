@@ -693,4 +693,10 @@
   <data name="WhitespaceShown" xml:space="preserve">
     <value>Whitespace shown; book content unchanged.</value>
   </data>
+  <data name="PreviewBookDataIsMissing" xml:space="preserve">
+    <value>Preview book data is missing.</value>
+  </data>
+  <data name="PreviewChapterBoundary" xml:space="preserve">
+    <value>──── {0} · Chapter boundary ────</value>
+  </data>
 </root>

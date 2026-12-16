@@ -1,8 +1,5 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
-using Avalonia.Platform;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
@@ -79,20 +76,7 @@ public sealed partial class StudioWindow : Window
 
     internal InterfaceLanguageSetting UiLanguage => _runtime.UiLanguage;
 
-    private sealed record PreviewBook( string Title, string Heading, string Subtitle, string NextHeading, string OriginalWord, string RevisedWord, string OriginalSnippet, string RevisionSnippet, string[] Excerpts, string[] Paragraphs, string Source );
-
-    [ JsonSerializable( typeof( PreviewBook ) ) ]
-    private sealed partial class PreviewJson : JsonSerializerContext;
-
-    private static readonly Lazy<PreviewBook> PreviewAsset = new( ReadPreviewBook );
-
-    private static PreviewBook Preview => PreviewAsset.Value;
-
-    private static PreviewBook ReadPreviewBook()
-    {
-        using var stream = AssetLoader.Open( new Uri( "avares://BookProof/Assets/Preview/book.json" ) );
-        return JsonSerializer.Deserialize( stream, PreviewJson.Default.PreviewBook ) ?? throw new InvalidDataException( UiText.PreviewBookDataIsMissing );
-    }
+    private static DocumentPreview Preview => DocumentPreview.Sample;
 
     internal IExternalLinks ExternalLinks => _runtime.ExternalLinks;
 
@@ -285,14 +269,14 @@ public sealed partial class StudioWindow : Window
 
     private Control PreviewDocument( string screen ) => screen switch
     {
-        "edit" => Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, true ) ),
-        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", CodePreview() ), Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Paper( false, false ) ) ),
-        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", CodePreview( true ) ), Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", CodePreview() ) ),
+        "edit" => Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Paper( false, true ) ),
+        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", Preview.Code() ), Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Preview.Paper( false, false ) ) ),
+        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Code( true ) ), Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Code() ) ),
         "pdf" => Columns( Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
-            Panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, "Kant_original.epub", Paper( true, false ) ),
-            Panes.Frame( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Paper( false, false ) ) ),
-        _ => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Paper( true, false ) ),
-            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Paper( false, false ) ) )
+            Panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, "Kant_original.epub", Preview.Paper( true, false ) ),
+            Panes.Frame( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Preview.Paper( false, false ) ) ),
+        _ => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Paper( true, false ) ),
+            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Paper( false, false ) ) )
     };
 
     private InspectorPanel BuildInspector() => new( _names,
@@ -361,81 +345,6 @@ public sealed partial class StudioWindow : Window
         return tabs;
     }
 
-    private static ScrollViewer Paper( bool original, bool entire )
-    {
-        var text = new StackPanel
-        {
-            Classes = { StudioClasses.PreviewText }
-        };
-        text.Children.Add( new TextBlock
-        {
-            Text = Preview.Heading,
-            Classes = { StudioClasses.PreviewHeading },
-            FontWeight = FontWeight.Bold,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            FontFamily = Serif
-        } );
-        text.Children.Add( new TextBlock
-        {
-            Text = Preview.Subtitle,
-            Classes = { StudioClasses.PreviewSubtitle },
-            FontStyle = FontStyle.Italic,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            FontFamily = Serif
-        } );
-        foreach ( var paragraph in Preview.Paragraphs )
-        {
-            text.Children.Add( PreviewParagraph( original ? paragraph.Replace( Preview.RevisedWord, Preview.OriginalWord ) : paragraph ) );
-        }
-        if ( entire )
-        {
-            AddNextChapterPreview( text );
-        }
-        return new ScrollViewer
-        {
-            Content = new Border
-            {
-                Classes = { StudioClasses.Paper, StudioClasses.PreviewPaper },
-                Child = text
-            }
-        };
-    }
-
-    private static void AddNextChapterPreview( StackPanel text )
-    {
-        text.Children.Add( Text( UiText.Format( UiText.PreviewChapterBoundary, "Text/Uvod.xhtml" ), StudioClasses.Muted ) );
-        text.Children.Add( new TextBlock
-        {
-            Text = Preview.NextHeading,
-            FontFamily = Serif,
-            Classes = { StudioClasses.PreviewHeading },
-            FontWeight = FontWeight.Bold
-        } );
-        foreach ( var paragraph in Preview.Paragraphs.Take( 3 ) )
-        {
-            text.Children.Add( PreviewParagraph( paragraph ) );
-        }
-    }
-
-    private static SelectableTextBlock PreviewParagraph( string paragraph ) => new()
-    {
-        Text = paragraph,
-        TextWrapping = TextWrapping.Wrap,
-        Classes = { StudioClasses.PreviewParagraph },
-        FontFamily = Serif
-    };
-
-    private static TextBox CodePreview( bool original = false ) => new()
-    {
-        Text = original ? Preview.Source.Replace( Preview.RevisedWord, Preview.OriginalWord ) : Preview.Source,
-        IsReadOnly = true,
-        AcceptsReturn = true,
-        AcceptsTab = true,
-        FontFamily = Mono,
-        Classes = { StudioClasses.PreviewCode },
-        TextWrapping = TextWrapping.NoWrap
-    };
-
     private Grid PdfPreview() => new()
     {
         RowDefinitions = StudioLayout.Rows( "Preview.Pdf.Rows" ),
@@ -448,7 +357,7 @@ public sealed partial class StudioWindow : Window
             At( new Border
             {
                 Classes = { StudioClasses.Scan, StudioClasses.PreviewScan },
-                Child = Paper( false, false )
+                Child = Preview.Paper( false, false )
             }, 1 )
         }
     };

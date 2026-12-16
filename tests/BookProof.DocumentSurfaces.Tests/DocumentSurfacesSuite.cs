@@ -17,6 +17,16 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #581 and #656. A packaged document surface supplies both demo sides without an application resource loader.
+        await Test( "The sample book keeps the original and revised source distinct", () =>
+        {
+            var sample = DocumentPreview.Sample;
+            Check( !string.IsNullOrWhiteSpace( sample.Title ) && !sample.Excerpts.IsDefaultOrEmpty );
+            Check( sample.OriginalSnippet != sample.RevisionSnippet );
+            Check( sample.Source( true ) != sample.Source( false ) );
+            return Task.CompletedTask;
+        } );
+
         // #655, #656 and TD-67. Reflow must not move the synchronized caret. A split can retain distinct chapters.
         await Test( "Reading resumes across chapters without overwriting the independent source viewport",
             async () =>
