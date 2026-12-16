@@ -43,6 +43,7 @@ internal sealed partial class ZoteroSuite : BookFixtureSuite
         await Test( "A Zotero library choice cannot change another revision of the same session", SupersededLibrary );
         // #659 and #646. The optional provider owns exactly five bindings and reads the current revision on each query.
         await Test( "Zotero binds its actions without borrowing a revision for connection management", ProviderBindings );
+        await Test( "A Desktop connection choice applies only while the provider host is open", ConnectionLifetime );
         await Test( "Zotero command availability follows the current platform, sources and language without opening a connection", CommandAvailability );
         await Test( "The Zotero commands track connected, offline, refused and disconnected states", CommandTransitions );
         // #659, #384, #385 and #603. Provider feedback must follow the current dialog and its edited input.

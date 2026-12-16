@@ -32,7 +32,7 @@ public sealed partial class StudioWindow : IDisposable
         _sourceEdits.Dispose();
         _sourceCompletion.Dispose();
 #if BOOKPROOF_ZOTERO
-        _zoteroWebWork.Dispose();
+        _zoteroWorkflow?.Dispose();
 #endif
         _sourceWork.Dispose();
         _syncWork.Dispose();

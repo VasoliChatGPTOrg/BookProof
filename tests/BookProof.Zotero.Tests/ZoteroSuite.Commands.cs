@@ -7,6 +7,32 @@ namespace Vipl.BookProof.Zotero.Tests;
 
 internal sealed partial class ZoteroSuite
 {
+    // #659 and #384. A delayed Desktop choice must not change the connection after its workspace closed.
+    private static async Task ConnectionLifetime()
+    {
+        using var store = new PendingCredentialStore();
+        var connected = false;
+        var closed = false;
+        var changes = 0;
+        List<string> messages = [];
+        using var desktop = new ZoteroConnection( () => connected, value => connected = value );
+        TaskCompletionSource<bool?> choice = new( TaskCreationOptions.RunContinuationsAsynchronously );
+        using var workflow = new ZoteroConnectionWorkflow( new( desktop, store.Web ),
+            new( () => choice.Task, _ => throw new InvalidOperationException(), () => closed, () => changes ++, messages.Add ), isBrowser: false );
+        Dictionary<string, Func<Task>> bindings = [];
+        workflow.Register( ( id, run, _ ) => bindings.Add( id, run ), () => null, () => Task.CompletedTask );
+        var pending = bindings[ "zotero-connect" ]();
+        closed = true;
+        choice.SetResult( true );
+        await pending;
+        Check( !connected );
+        Check( changes == 0 && messages.Count == 0 );
+        closed = false;
+        await bindings[ "zotero-connect" ]();
+        Check( connected );
+        Check( changes == 1 && messages.Single() == ZoteroUiText.ZoteroConnected );
+    }
+
     // #659, #385 and #646. Preserve provider refusal priority, live revision state and the original asynchronous actions.
     private static async Task ProviderBindings()
     {
