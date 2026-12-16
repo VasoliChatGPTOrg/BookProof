@@ -25,6 +25,14 @@ internal sealed partial class NavigationSuite
         return session;
     }
 
+    // #684. Keep the original book identity and raw offsets together when the target changes.
+    private static async Task<( EditingSession Session, SearchSnapshot Snapshot, SourceSearchMatch Hit )> FirstSourceHitAsync()
+    {
+        var session = await OpenRevisionAsync();
+        var snapshot = Snapshot( session, "judgement" );
+        return ( session, snapshot, snapshot.Result.Matches.First() );
+    }
+
     private static SessionScope<EditingSession> OpenView( IServiceScopeFactory factory, EditingSession session, out FindSession participant )
     {
         SessionScope<EditingSession> scope = new( factory, session );
@@ -38,9 +46,7 @@ internal sealed partial class NavigationSuite
         await Test( "Raw search results belong to the book that supplied the source",
             async () =>
         {
-            var session = await OpenRevisionAsync();
-            var snapshot = Snapshot( session, "judgement" );
-            var hit = snapshot.Result.Matches.First();
+            var ( session, snapshot, hit ) = await FirstSourceHitAsync();
             session.SetBook( Revision, await Load( "revision.epub" ) );
             var view = session.Workspace.ViewFor( Revision, Chapter );
             view.Editor = EditorView.Design;
@@ -54,9 +60,7 @@ internal sealed partial class NavigationSuite
         await Test( "Find refuses a stale source after opening it and keeps the active pane of a rendered result",
             async () =>
         {
-            var session = await OpenRevisionAsync();
-            var snapshot = Snapshot( session, "judgement" );
-            var hit = snapshot.Result.Matches.First();
+            var ( session, snapshot, hit ) = await FirstSourceHitAsync();
             var buffer = session.Open( Revision, Chapter );
             var view = session.Workspace.ViewFor( Revision, Chapter );
             view.Editor = EditorView.Split;

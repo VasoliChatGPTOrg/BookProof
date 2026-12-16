@@ -753,10 +753,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             async () =>
         {
             var session = new EditingSession();
-            session.SetBook( BookSide.Revision, await BookAsync() );
-            var draft = session.Open( BookSide.Revision, "first.xhtml" );
-            var pending = draft.Draft + "\n";
-            session.UpdateDraft( draft, pending );
+            var ( draft, pending ) = await AddPendingDraftAsync( session );
             Check( draft is { Modified: true, Error: null } );
             // #651 and #671. File operations must explain a busy project even when the App catalog is absent.
             Check( new FileCommandRules().Unavailable( FileCommandRules.Save, FileWrite.Project, session, new() ) == ShellText.WaitForTheProjectSaveToFinish );
@@ -922,6 +919,16 @@ internal sealed partial class ShellSuite : BookFixtureSuite
     private static string Translate( string key ) => "sr " + key;
 
     private static Task Done() => Task.CompletedTask;
+
+    // #651. Both replacement and file locking preserve the exact pending edit during confirmation.
+    private static async Task<( SourceBuffer Buffer, string Pending )> AddPendingDraftAsync( EditingSession session )
+    {
+        session.SetBook( BookSide.Revision, await BookAsync() );
+        var draft = session.Open( BookSide.Revision, "first.xhtml" );
+        var pending = draft.Draft + "\n";
+        session.UpdateDraft( draft, pending );
+        return ( draft, pending );
+    }
 
     private static Task<Book> BookAsync() => ChapterBook( ( "first.xhtml", "<p>Text</p>" ) );
 }

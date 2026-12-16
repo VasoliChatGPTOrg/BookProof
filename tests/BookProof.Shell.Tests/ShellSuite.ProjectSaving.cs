@@ -33,8 +33,7 @@ internal sealed partial class ShellSuite
         await Test( "Repeated saves wait for the same snapshot and leave subsequent edits unsaved",
             async () =>
             {
-                var host = new SaveHost();
-                host.Session.SetBook( BookSide.Revision, await BookAsync() );
+                var host = await OpenSaveHostAsync();
                 var writes = host.Writes;
                 var first = writes.SaveProjectToAsync( "snapshot.bookproof" );
                 var second = writes.SaveProjectToAsync( "snapshot.bookproof" );
@@ -51,12 +50,8 @@ internal sealed partial class ShellSuite
         await Test( "Replacing the session during reading capture aborts the save before locking input",
             async () =>
             {
-                var host = new SaveHost
-                {
-                    ReplaceOnCapture = true
-                };
+                var host = await OpenSaveHostAsync( replaceOnCapture: true );
                 var original = host.Session;
-                original.SetBook( BookSide.Revision, await BookAsync() );
                 host.Finished.SetResult();
                 await host.Writes.SaveProjectToAsync( "retired.bookproof" );
                 Check( !ReferenceEquals( original, host.Session ) );
@@ -67,8 +62,7 @@ internal sealed partial class ShellSuite
         await Test( "A previous project cannot publish a saved path or a success message in its replacement",
             async () =>
             {
-                var host = new SaveHost();
-                host.Session.SetBook( BookSide.Revision, await BookAsync() );
+                var host = await OpenSaveHostAsync();
                 var save = host.Writes.SaveProjectToAsync( "previous.bookproof" );
                 host.Session = new();
                 host.Finished.SetResult();
@@ -76,6 +70,17 @@ internal sealed partial class ShellSuite
                 Check( !host.Remembered && !host.Cleared && host.Reported is null );
                 Check( host.State.Pending is null && host.InputChanges == 2 && host.Resumed );
             } );
+    }
+
+    // #651 and #648. Each writer starts with its own session and an unsaved revision.
+    private static async Task<SaveHost> OpenSaveHostAsync( bool replaceOnCapture = false )
+    {
+        var host = new SaveHost
+        {
+            ReplaceOnCapture = replaceOnCapture
+        };
+        host.Session.SetBook( BookSide.Revision, await BookAsync() );
+        return host;
     }
 
     private sealed class SaveHost : IProjectWriteHost

@@ -69,10 +69,7 @@ internal sealed partial class ShellSuite
                 var host = new InputHost();
                 var reader = new ProjectInputs<string>( host, new FileWriteState() );
                 var session = host.Session;
-                session.SetBook( BookSide.Revision, await BookAsync() );
-                var draft = session.Open( BookSide.Revision, "first.xhtml" );
-                var pending = draft.Draft + "\n";
-                session.UpdateDraft( draft, pending );
+                var ( draft, pending ) = await AddPendingDraftAsync( session );
                 using var operation = new LatestOperation();
                 using var first = operation.Begin();
                 var waiting = reader.ConfirmReplacementAsync( first );
