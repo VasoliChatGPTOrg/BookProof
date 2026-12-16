@@ -222,13 +222,7 @@ public sealed partial class StudioWindow
         ActiveSourceCompletion?.Close();
     }
 
-    private async Task ChangeWorkspaceLayoutAsync( string command )
-    {
-        if ( await Layouts.ChangeAsync( command ) is { } message )
-        {
-            GlobalStatus.Text = message;
-        }
-    }
+    private Task ChangeWorkspaceLayoutAsync( string command ) => ShowLayoutResultAsync( Layouts.ChangeAsync( command ) );
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch
     {

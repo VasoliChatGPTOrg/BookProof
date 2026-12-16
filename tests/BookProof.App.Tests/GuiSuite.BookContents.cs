@@ -309,7 +309,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "layout-manage" );
         Check( Saved().SequenceEqual( [ "Evening", "Quiet desk (2)" ] ), "Managed layouts: " + string.Join( ", ", Saved() ) );
         Execute( studio, "layout-named:Quiet desk" );
-        Check( studio.GlobalStatus.Text == UiText.Format( UiText.LayoutNoLongerSaved, "Quiet desk" ), "A renamed layout was still applied by its old name" );
+        Check( studio.GlobalStatus.Text == UiText.Format( ShellText.LayoutNoLongerSaved, "Quiet desk" ), "A renamed layout was still applied by its old name" );
 
         // A damaged preferences file reads as no layouts and the next save repairs it.
         File.WriteAllText( store, "{ not json" );

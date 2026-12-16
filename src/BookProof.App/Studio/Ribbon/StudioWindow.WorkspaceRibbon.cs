@@ -31,7 +31,7 @@ public sealed partial class StudioWindow
 
         public IEnumerable<Button> SavedLayouts( Flyout flyout )
         {
-            foreach ( var saved in window.SavedLayouts() )
+            foreach ( var saved in window.LayoutsByName.Read() )
             {
                 var row = window.GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
                 row.IsEnabled = window.WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;

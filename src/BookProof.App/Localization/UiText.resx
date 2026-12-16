@@ -2118,18 +2118,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="NoteTargetMissing" xml:space="preserve">
     <value>its note is not in the book</value>
   </data>
-  <data name="LayoutSavedAs" xml:space="preserve">
-    <value>Layout "{0}" saved with your preferences</value>
-  </data>
-  <data name="LayoutCouldNotBeStored" xml:space="preserve">
-    <value>The layouts could not be written to your preferences; nothing was changed</value>
-  </data>
-  <data name="LayoutNoLongerSaved" xml:space="preserve">
-    <value>Layout "{0}" is no longer saved</value>
-  </data>
-  <data name="SavedLayoutsUpdated" xml:space="preserve">
-    <value>Saved layouts updated: {0}</value>
-  </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>

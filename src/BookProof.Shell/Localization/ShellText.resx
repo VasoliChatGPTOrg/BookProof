@@ -828,4 +828,16 @@
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> saved</value>
   </data>
+  <data name="LayoutCouldNotBeStored" xml:space="preserve">
+    <value>The layouts could not be written to your preferences; nothing was changed</value>
+  </data>
+  <data name="LayoutNoLongerSaved" xml:space="preserve">
+    <value>Layout "{0}" is no longer saved</value>
+  </data>
+  <data name="LayoutSavedAs" xml:space="preserve">
+    <value>Layout "{0}" saved with your preferences</value>
+  </data>
+  <data name="SavedLayoutsUpdated" xml:space="preserve">
+    <value>Saved layouts updated: {0}</value>
+  </data>
 </root>

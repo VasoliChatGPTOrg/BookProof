@@ -21,6 +21,14 @@ public sealed class NamedLayoutStore( string settingsPath )
 
     public ImmutableArray<NamedWorkspaceLayout> Read( IEnumerable<string> reserved ) => NamedLayouts.Normalize( _store.Read(), reserved );
 
+    internal long Revision { get; private set; }
+
     /// <summary>Replaces the stored list; returns whether it was written.</summary>
-    public bool Write( IReadOnlyList<NamedWorkspaceLayout> layouts ) => _store.TryWrite( [ .. layouts ] );
+    public bool Write( IReadOnlyList<NamedWorkspaceLayout> layouts )
+    {
+        if ( !_store.TryWrite( [ .. layouts ] ) )
+            return false;
+        Revision ++;
+        return true;
+    }
 }

@@ -2118,18 +2118,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="NoteTargetMissing" xml:space="preserve">
     <value>njena napomena nije u knjizi</value>
   </data>
-  <data name="LayoutSavedAs" xml:space="preserve">
-    <value>Raspored „{0}“ je sačuvan u vašim podešavanjima</value>
-  </data>
-  <data name="LayoutCouldNotBeStored" xml:space="preserve">
-    <value>Rasporedi nisu mogli da se upišu u podešavanja; ništa nije promenjeno</value>
-  </data>
-  <data name="LayoutNoLongerSaved" xml:space="preserve">
-    <value>Raspored „{0}“ više nije sačuvan</value>
-  </data>
-  <data name="SavedLayoutsUpdated" xml:space="preserve">
-    <value>Sačuvani rasporedi ažurirani: {0}</value>
-  </data>
   <data name="CommandTipWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
   </data>

@@ -829,4 +829,16 @@
   <data name="SavedLayoutSuffix" xml:space="preserve">
     <value> сачувано</value>
   </data>
+  <data name="LayoutCouldNotBeStored" xml:space="preserve">
+    <value>Распореди нису могли да се упишу у подешавања; ништа није промењено</value>
+  </data>
+  <data name="LayoutNoLongerSaved" xml:space="preserve">
+    <value>Распоред „{0}“ више није сачуван</value>
+  </data>
+  <data name="LayoutSavedAs" xml:space="preserve">
+    <value>Распоред „{0}“ је сачуван у вашим подешавањима</value>
+  </data>
+  <data name="SavedLayoutsUpdated" xml:space="preserve">
+    <value>Сачувани распореди ажурирани: {0}</value>
+  </data>
 </root>

@@ -9,6 +9,7 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Localization;
+using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
@@ -351,6 +352,33 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( session.ChangeVersion == version && !session.CanUndo );
             second.Dispose();
             Check( !change.IsCurrent && view.Prepare( EditLayout ) is null );
+        } );
+        // #651. Every window uses the same preferences while a project can change during a dialog.
+        await Test( "An older layout dialog cannot save another project or undo a second window's save", async () =>
+        {
+            var folder = Directory.CreateTempSubdirectory();
+            try
+            {
+                NamedLayoutStore store = new( Path.Combine( folder.FullName, "layouts.json" ) );
+                InputHost host = new();
+                LayoutLibrary library = new( store, () => host.Session, key => key );
+                TaskCompletionSource<string?> name = new( TaskCreationOptions.RunContinuationsAsynchronously );
+                var saving = library.SaveAsAsync( _ => name.Task, () => throw new InvalidOperationException() );
+                host.Session = new();
+                name.SetResult( "Old project" );
+                Check( await saving is null && library.Read().IsEmpty );
+
+                TaskCompletionSource<ImmutableArray<NamedWorkspaceLayout>?> changes = new( TaskCreationOptions.RunContinuationsAsynchronously );
+                var editing = library.ManageAsync( _ => changes.Task );
+                Check( await library.SaveAsAsync( _ => Task.FromResult<string?>( "Second window" ), () => new() ) is not null );
+                changes.SetResult( [] );
+                Check( await editing == ShellText.LayoutCouldNotBeStored );
+                Check( library.Read() is [ { Name: "Second window" } ] );
+            }
+            finally
+            {
+                folder.Delete( true );
+            }
         } );
         // #651. A layout can finish after its window has already opened a different project.
         await Test( "A named layout cannot replace the status or slots of a later session", async () =>
