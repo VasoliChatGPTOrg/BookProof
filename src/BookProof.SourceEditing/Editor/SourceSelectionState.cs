@@ -25,9 +25,13 @@ public interface ISourceSelectionHost
     EditingSession Session { get; }
     bool CanApply { get; }
     bool PdfFocused { get; }
+
     void BeginCodeEdit();
+
     NativeCodeEditor EditorFor( SourceBuffer buffer );
+
     bool IsCurrent( SourceBuffer buffer, NativeCodeEditor editor );
+
     int Offset( SourceBuffer buffer, DocumentLocation location );
 }
 
@@ -35,6 +39,7 @@ public interface ISourceSelectionHost
 public sealed class SourceSelectionState( ISourceSelectionHost host )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     public bool UsesCode => State.Editor == EditorView.Code ||

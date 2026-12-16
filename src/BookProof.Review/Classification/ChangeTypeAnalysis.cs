@@ -3,8 +3,11 @@ using Vipl.BookProof.Modules;
 namespace Vipl.BookProof.Review;
 
 /// <summary>Offers the evidence only while the selected comparison and its project version remain current.</summary>
-public sealed class ChangeTypeAnalysis( Func<EditingSession> sessionForView, Func<Comparison?> comparisonForView, Func<bool> closed,
-    Func<ComparisonDetails, Task<InspectionSource?>> review, Func<InspectionSource, Func<bool>, string, Task> open ) : IDisposable
+public sealed class ChangeTypeAnalysis( Func<EditingSession> sessionForView,
+    Func<Comparison?> comparisonForView,
+    Func<bool> closed,
+    Func<ComparisonDetails, Task<InspectionSource?>> review,
+    Func<InspectionSource, Func<bool>, string, Task> open ) : IDisposable
 {
     private readonly LatestOperation _work = new();
 

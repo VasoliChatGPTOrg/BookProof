@@ -13,13 +13,21 @@ public interface IReviewWorkspaceHost
     bool Closed { get; }
     ChangesPanel Changes { get; }
     CorrectionPanel Correction { get; }
+
     Task<bool> ConfirmAsync( ReviewBatchRequest request );
+
     IDisposable LockInput();
+
     void Report( string message );
+
     void UpdateAvailability();
+
     void Refilter();
+
     void RefreshDecisions();
+
     Task RefreshDocumentAsync();
+
     Task RevealAsync( bool reselect );
 }
 
