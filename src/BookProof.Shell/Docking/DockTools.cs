@@ -33,7 +33,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
     where TWindow : ContentControl, IFloatingTool
 {
     private readonly SuppressionScope _restoringDockLayout = new();
-    private DockLayout<TWindow>? ToolDock { get; set; }
+    internal DockLayout<TWindow>? Layout { get; private set; }
     private WorkspaceState State => host.State;
     private TabControl? _rightDockTabs;
     private bool _dockBottomCollapsed;
@@ -41,18 +41,18 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
     private BottomTool _lastBottomTool;
 
     public bool Restoring => _restoringDockLayout.Suppressed;
-    public NavigatorTool Navigator => ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( navigation ) ) ?? _lastNavigatorTool : _lastNavigatorTool;
-    public BottomTool Bottom => ToolDock is null ? WorkspaceTabs.BottomFor( SelectedPane( document.Tools ) ) ?? _lastBottomTool : _lastBottomTool;
+    public NavigatorTool Navigator => Layout is null ? WorkspaceTabs.NavigatorFor( SelectedPane( navigation ) ) ?? _lastNavigatorTool : _lastNavigatorTool;
+    public BottomTool Bottom => Layout is null ? WorkspaceTabs.BottomFor( SelectedPane( document.Tools ) ) ?? _lastBottomTool : _lastBottomTool;
 
     public void Attach( DockLayout<TWindow> dock, TabControl right )
     {
-        ToolDock = dock;
+        Layout = dock;
         _rightDockTabs = right;
         _lastNavigatorTool = WorkspaceTabs.DefaultNavigator( State.Mode );
         _lastBottomTool = WorkspaceTabs.DefaultBottom( State.Mode );
-        ToolDock.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
-        ToolDock.Show( InspectorPane, false );
-        ToolDock.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
+        Layout.Show( WorkspaceTabs.PaneId( _lastNavigatorTool ), false );
+        Layout.Show( InspectorPane, false );
+        Layout.Show( WorkspaceTabs.PaneId( _lastBottomTool ), false );
         dock.LayoutChanged += UpdateDockRegions;
         dock.PinChanged += ( id, _ ) => RememberDockPins( id );
     }
@@ -60,8 +60,8 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
     /// <summary>A region counts as pinned while any of its panes is pinned; pinning the Inspector also shows it.</summary>
     private void RememberDockPins( string id )
     {
-        var region = ToolDock!.RegionFor( id );
-        var pinned = ToolDock.PaneIds.Any( pane => ToolDock.RegionFor( pane ) == region && ToolDock.IsPinned( pane ) );
+        var region = Layout!.RegionFor( id );
+        var pinned = Layout.PaneIds.Any( pane => Layout.RegionFor( pane ) == region && Layout.IsPinned( pane ) );
         switch ( region )
         {
             case DockRegion.Left:
@@ -84,16 +84,16 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public void Select( string id, bool activate = true )
     {
-        if ( ToolDock is null )
+        if ( Layout is null )
         {
             SelectTab( WorkspaceTabs.NavigatorFor( id ) is null ? document.Tools : navigation, id );
 
             return;
         }
-        using var mutation = ToolDock.BeginLayoutChange();
-        ToolDock.Show( id, activate );
-        var region = ToolDock.RegionFor( id );
-        if ( activate && !ToolDock.IsFloating( id ) )
+        using var mutation = Layout.BeginLayoutChange();
+        Layout.Show( id, activate );
+        var region = Layout.RegionFor( id );
+        if ( activate && !Layout.IsFloating( id ) )
         {
             switch ( region )
             {
@@ -116,10 +116,10 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public void UpdateDockRegions()
     {
-        if ( ToolDock is null || Restoring )
+        if ( Layout is null || Restoring )
             return;
         UpdateDockHeaders();
-        var selected = ToolDock.LastSelectedId;
+        var selected = Layout.LastSelectedId;
         if ( WorkspaceTabs.NavigatorFor( selected ) is { } navigator )
         {
             _lastNavigatorTool = navigator;
@@ -131,10 +131,10 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         }
 
         // A region with one panel is named by its header alone.
-        navigation.Classes.Set( StudioClasses.InspectorOnlyDock, ToolDock.Count( DockRegion.Left ) == 1 );
+        navigation.Classes.Set( StudioClasses.InspectorOnlyDock, Layout.Count( DockRegion.Left ) == 1 );
         _rightDockTabs?.Classes.Set( StudioClasses.InspectorOnlyDock,
-            ToolDock.Count( DockRegion.Right ) == 1 && ToolDock.RegionFor( InspectorPane ) == DockRegion.Right && !ToolDock.IsHidden( "inspector" ) && !ToolDock.IsFloating( "inspector" ) );
-        var hasBottom = ToolDock.Count( DockRegion.Bottom ) > 0;
+            Layout.Count( DockRegion.Right ) == 1 && Layout.RegionFor( InspectorPane ) == DockRegion.Right && !Layout.IsHidden( "inspector" ) && !Layout.IsFloating( "inspector" ) );
+        var hasBottom = Layout.Count( DockRegion.Bottom ) > 0;
         switch ( hasBottom )
         {
             case false when document.Bottom.IsVisible:
@@ -148,9 +148,9 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
                 host.ShowBottomTools();
                 break;
         }
-        foreach ( var id in ToolDock.PaneIds )
+        foreach ( var id in Layout.PaneIds )
         {
-            if ( ToolDock.FloatingWindow( id ) is { } window )
+            if ( Layout.FloatingWindow( id ) is { } window )
             {
                 window.IsEnabled = !host.FileWriteInProgress;
             }
@@ -161,11 +161,11 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public async Task ChangeAsync( string action, string id )
     {
-        if ( ToolDock is null || host.FileWriteInProgress || !ToolDock.PaneIds.Contains( id ) )
+        if ( Layout is null || host.FileWriteInProgress || !Layout.PaneIds.Contains( id ) )
             return;
         if ( DockAction.All.FirstOrDefault( entry => entry.Id == action ) is not { } operation )
             return;
-        var caption = operation.Caption( ToolDock.IsPinned( id ) );
+        var caption = operation.Caption( Layout.IsPinned( id ) );
         if ( id == CorrectionPane && action != "hide" && State.Mode != WorkMode.Compare )
         {
             await host.OpenComparisonAsync();
@@ -174,28 +174,28 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
         switch ( action )
         {
             case "left":
-                ToolDock.Dock( id, DockRegion.Left );
+                Layout.Dock( id, DockRegion.Left );
                 break;
             case "right":
-                ToolDock.Dock( id, DockRegion.Right );
+                Layout.Dock( id, DockRegion.Right );
                 break;
             case "bottom":
-                ToolDock.Dock( id, DockRegion.Bottom );
+                Layout.Dock( id, DockRegion.Bottom );
                 break;
             case "float":
-                ToolDock.Float( id );
+                Layout.Float( id );
                 break;
             case "hide":
-                ToolDock.Hide( id );
+                Layout.Hide( id );
                 break;
             case "pin":
-                ToolDock.Pin( id, !ToolDock.IsPinned( id ) );
+                Layout.Pin( id, !Layout.IsPinned( id ) );
                 break;
             case "show":
                 Select( id );
                 break;
         }
-        if ( id == InspectorPane && action == "hide" && ToolDock.RegionFor( id ) == DockRegion.Right && ToolDock.Count( DockRegion.Right ) == 0 )
+        if ( id == InspectorPane && action == "hide" && Layout.RegionFor( id ) == DockRegion.Right && Layout.Count( DockRegion.Right ) == 0 )
         {
             State.InspectorHidden = true;
             State.InspectorPinned = false;
@@ -206,11 +206,11 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public void OpenOptions( IEnumerable<Control> commands, Control fallback )
     {
-        if ( ToolDock is null )
+        if ( Layout is null )
             return;
         var menu = new ContextMenu();
         var actions = DockAction.All;
-        foreach ( var id in ToolDock.PaneIds )
+        foreach ( var id in Layout.PaneIds )
         {
             var parent = new MenuItem
             {
@@ -220,7 +220,7 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
             {
                 var item = new MenuItem
                 {
-                    Header = action.Caption( ToolDock.IsPinned( id ) ),
+                    Header = action.Caption( Layout.IsPinned( id ) ),
                     Icon = Glyph( action.Icon ),
                     Tag = action.Command( id )
                 };
@@ -238,11 +238,11 @@ public sealed partial class DockTools<TWindow>( IDockToolHost host, INameScope n
 
     public void Restore( WorkspaceDockingState? saved )
     {
-        if ( ToolDock is null )
+        if ( Layout is null )
             return;
         using ( _restoringDockLayout.Enter() )
         {
-            ToolDock.RestoreProjectState( saved );
+            Layout.RestoreProjectState( saved );
         }
         UpdateDockRegions();
     }

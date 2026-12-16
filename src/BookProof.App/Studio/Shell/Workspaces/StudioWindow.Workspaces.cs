@@ -88,14 +88,14 @@ public sealed partial class StudioWindow
             RibbonTab = SelectedRibbonTab,
             Layout = WorkspaceLayouts.Current( State ),
             Arrangement = State.EditingArrangement,
-            Preset = CaptureLayoutPreset()
+            Preset = Arrangement.Capture()
         };
         if ( !change.TryEnter( current, outgoing, out var saved ) )
             return;
         if ( WorkspaceCatalog.Restorable( descriptor, saved ) && WorkspaceLayoutUnavailable( LayoutCommand( saved!.Layout ) ) is null )
         {
             State.EditingArrangement = saved.Arrangement;
-            await ApplyLayoutPresetAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) );
+            await Arrangement.ApplyAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) );
         }
         else
         {

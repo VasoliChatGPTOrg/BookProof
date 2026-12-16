@@ -426,7 +426,7 @@ public sealed partial class StudioWindow
 
                 SelectRibbonTab( ribbon );
                 SetRibbonCollapsed( collapsed );
-                ApplyToolLayout( savedTools );
+                Arrangement.ApplyToolLayout( savedTools );
                 ToolDock?.RestoreProjectSelections( savedDocking );
                 RestoreDockReading();
                 inputs.Dispose();

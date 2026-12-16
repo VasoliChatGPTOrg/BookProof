@@ -2,12 +2,40 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private DockTools<FloatingToolWindow> ToolsDocking => field ??= new( new DockHost( this ), _names, Events, _navigation.Tabs, _document );
+    private DockHost PanelHost => field ??= new( this );
 
-    private sealed class DockHost( StudioWindow window ) : IDockToolHost
+    private DockTools<FloatingToolWindow> ToolsDocking => field ??= new( PanelHost, _names, Events, _navigation.Tabs, _document );
+
+    private sealed class DockHost( StudioWindow window ) : IDockToolHost, IArrangementHost
     {
+        public EditingSession Session => window.Session;
+        public StudioRibbonTab RibbonTab => window.SelectedRibbonTab;
+        public bool Closed => window._closed;
         public WorkspaceState State => window.State;
         public bool FileWriteInProgress => window.FileWriteInProgress;
+
+        public void Arrange() => window.ApplyResponsiveWorkspace();
+
+        public void MeasureLayout() => window.UpdateLayout();
+
+        public void SetMode( WorkMode mode )
+        {
+            window.PdfFocused = false;
+            window.SetWorkMode( mode );
+        }
+
+        public Task RefreshLayoutAsync()
+        {
+            window._focusRestoredDocument = true;
+            return window.RefreshAfterDraftEditAsync();
+        }
+
+        public void RestoreReadingAndRibbon( StudioRibbonTab tab, bool collapsed )
+        {
+            window.RestoreDockReading();
+            window.SelectRibbonTab( tab );
+            window.SetRibbonCollapsed( collapsed );
+        }
 
         public void Track( string id, Control control ) => window.Track( id, control );
 

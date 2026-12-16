@@ -184,77 +184,16 @@ public sealed partial class StudioWindow
         Closed += ( _, _ ) => _dockScreenTimer.Stop();
     }
 
-    /// <summary>Height of the divider between the document panes and the bottom tools.</summary>
     private readonly SuppressionScope _restoringToolLayout = new();
 
-    /// <summary>The tool layout to return to while the editor is maximized; null when it is not.</summary>
-    private WorkspaceToolLayout? _layoutBeforeMaximize;
+    private WorkspaceArrangement<FloatingToolWindow>? _arrangement;
 
-    internal bool EditorMaximized => _layoutBeforeMaximize is not null;
+    private WorkspaceArrangement<FloatingToolWindow> Arrangement => _arrangement ??=
+        new( PanelHost, ToolsDocking, _panels, _document, _inspector.Tabs, _restoringToolLayout );
 
-    /// <summary>
-    /// Gives the whole workspace to the document panes and, on the second use, restores exactly the tool layout that was
-    /// there before. No tab is closed and no document, draft or selection changes.
-    /// </summary>
-    private void ToggleEditorMaximized()
-    {
-        if ( _layoutBeforeMaximize is { } previous )
-        {
-            _layoutBeforeMaximize = null;
-            using ( _restoringToolLayout.Enter() )
-            {
-                ApplyToolLayout( previous );
-            }
-            ApplyResponsiveWorkspace();
-            return;
-        }
+    internal bool EditorMaximized => _arrangement?.EditorMaximized == true;
 
-        using ( _restoringToolLayout.Enter() )
-        {
-            _layoutBeforeMaximize = CaptureToolLayout();
-        }
-        _panels.SetBottom( false, 0 );
-        ApplyResponsiveWorkspace();
-    }
-
-    private WorkspaceToolLayout CaptureToolLayout()
-    {
-        var editor = ( Grid ) DocumentHost.Content!;
-        var result = WorkspaceToolLayout.Normalize( new()
-        {
-            NavigatorWidth = _panels.NavigatorWidth,
-            InspectorWidth = _panels.InspectorWidth,
-            BottomHeight = editor.RowDefinitions[ DocumentToolRow ].Height.Value > 0 ? editor.RowDefinitions[ DocumentToolRow ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
-            BottomVisible = BottomHost.IsVisible,
-            NavigatorTab = ToolsDocking.Navigator,
-            InspectorTab = SelectedTab( _inspector.Tabs, InspectorTab.Text ),
-            ToolTab = ToolsDocking.Bottom
-        } );
-        if ( !_restoringToolLayout.Suppressed && _layoutBeforeMaximize is null )
-        {
-            State.ToolLayout = result;
-        }
-
-        return result;
-    }
-
-    private void ApplyToolLayout( WorkspaceToolLayout? saved )
-    {
-        var tools = WorkspaceToolLayout.Normalize( saved ?? new()
-        {
-            NavigatorTab = WorkspaceTabs.DefaultNavigator( State.Mode ),
-            ToolTab = WorkspaceTabs.DefaultBottom( State.Mode )
-        } );
-        State.ToolLayout = tools;
-        _panels.RestoreWidths( tools );
-        SelectNavigatorTool( tools.NavigatorTab );
-        SelectTab( _inspector.Tabs, tools.InspectorTab );
-        SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
-        _panels.SetBottom( tools.BottomVisible, tools.BottomHeight );
-
-        ApplyResponsiveWorkspace();
-        UpdateLayout();
-    }
+    private void ToggleEditorMaximized() => Arrangement.ToggleEditorMaximized();
 
     private void EnsureBottomToolSpace( string pane, string minimumHeight )
     {
@@ -274,36 +213,6 @@ public sealed partial class StudioWindow
 
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 
-    private WorkspaceLayoutPreset CaptureLayoutPreset()
-    {
-        var preset = new WorkspaceLayoutPreset
-        {
-            Docking = ToolDock?.CaptureProjectState(),
-            NavigatorPinned = State.NavigatorPinned,
-            InspectorPinned = State.InspectorPinned,
-            InspectorHidden = State.InspectorHidden,
-            RibbonCollapsed = State.RibbonCollapsed,
-            RibbonTab = SelectedRibbonTab,
-            TwoWayWeights = [ .. State.SourcePaneWeights( 2 ) ],
-            ThreeWayWeights = [ .. State.SourcePaneWeights( 3 ) ],
-            Tools = CaptureToolLayout()
-        };
-        foreach ( var side in Enum.GetValues<BookSide>() )
-        {
-            if ( CurrentSourceView( side ) is var ( _, _, view ) )
-            {
-                preset.Sources[ side ] = new()
-                {
-                    Editor = view.Editor ?? EditorView.Design,
-                    Stacked = State.StackedSplits.GetValueOrDefault( side ),
-                    SplitRatio = view.SplitRatio
-                };
-            }
-        }
-
-        return WorkspaceLayouts.Normalize( preset, WorkspaceLayouts.Current( State ) );
-    }
-
     private async Task ChangeWorkspaceLayoutAsync( string command )
     {
         if ( Refused( WorkspaceLayoutUnavailable( command ) ) )
@@ -319,7 +228,7 @@ public sealed partial class StudioWindow
         var current = WorkspaceLayouts.Current( State );
         if ( command == LayoutCommands.Save )
         {
-            LayoutCommands.Store( Session, current, CaptureLayoutPreset() );
+            LayoutCommands.Store( Session, current, Arrangement.Capture() );
             GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
             return;
         }
@@ -329,66 +238,10 @@ public sealed partial class StudioWindow
             : WorkspaceLayoutChoice.Target( command, current );
         var ( preset, custom ) = LayoutCommands.Select( State, kind, reset );
         var session = Session;
-        await ApplyLayoutPresetAsync( kind, preset );
+        await Arrangement.ApplyAsync( kind, preset );
         if ( _closed || !ReferenceEquals( Session, session ) )
             return;
         GlobalStatus.Text = reset ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
-    }
-
-    /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
-    private async Task ApplyLayoutPresetAsync( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
-    {
-        var session = Session;
-        using ( _restoringToolLayout.Enter() )
-        {
-            ApplyLayoutPanels( kind, preset );
-            ApplyLayoutSources( preset );
-            _focusRestoredDocument = true;
-            await RefreshAfterDraftEditAsync();
-            if ( _closed || !ReferenceEquals( Session, session ) )
-                return;
-            ApplyToolLayout( preset.Tools );
-            ToolDock?.RestoreProjectSelections( preset.Docking );
-            RestoreDockReading();
-            SelectRibbonTab( preset.RibbonTab );
-            SetRibbonCollapsed( preset.RibbonCollapsed );
-        }
-    }
-
-    /// <summary>Applies the preset's work mode, pins, Inspector visibility, pane weights and docking.</summary>
-    private void ApplyLayoutPanels( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
-    {
-        PdfFocused = false;
-        State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
-        SetWorkMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
-        State.NavigatorPinned = preset.NavigatorPinned;
-        State.InspectorPinned = preset.InspectorPinned;
-        State.InspectorHidden = preset.InspectorHidden;
-        State.TwoWayPaneWeights = [ .. preset.TwoWayWeights ];
-        State.ThreeWayPaneWeights = [ .. preset.ThreeWayWeights ];
-        RestoreToolDockState( preset.Docking );
-    }
-
-    /// <summary>The loaded book of a side, its current resource and that resource's view state.</summary>
-    private ( Book Book, string Path, DocumentViewState View )? CurrentSourceView( BookSide side ) =>
-        Session.BookFor( side ) is { } book && State.PeekResourceFor( side, book ) is { } path ? ( book, path, State.ViewFor( side, path ) ) : null;
-
-    /// <summary>Applies each source's editor and split geometry to its current resource; resources without a document open in Code.</summary>
-    private void ApplyLayoutSources( WorkspaceLayoutPreset preset )
-    {
-        foreach ( var ( side, source ) in preset.Sources )
-        {
-            if ( CurrentSourceView( side ) is not var ( book, path, view ) )
-                continue;
-            view.Editor = book.FindDocument( path ) is not null ? source.Editor : EditorView.Code;
-            view.SplitRatio = source.SplitRatio;
-            State.StackedSplits[ side ] = source.Stacked;
-        }
-
-        if ( State.ActivePath is { } active )
-        {
-            State.Editor = State.ViewFor( State.ActiveSide, active ).Editor ?? EditorView.Design;
-        }
     }
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch

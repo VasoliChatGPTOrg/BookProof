@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
     private WorkspaceLibrary Library => field ??= new( KeptWorkspaces, _runtime.CustomWorkspaces.Write, _commandRouter.IsKnown, () => _closed );
 
     private CustomWorkspace CaptureWorkspaceDefinition() => WorkspaceLibrary.Capture( ActiveWorkspace, State, CustomTabs.Workspace,
-        SelectedRibbonTab, StudioWorkspaces.Title( ActiveWorkspace.Kind ), CaptureLayoutPreset() );
+        SelectedRibbonTab, StudioWorkspaces.Title( ActiveWorkspace.Kind ), Arrangement.Capture() );
 
     /// <summary>Writes the open workspace as a portable versioned file. Neither the project nor a book changes.</summary>
     private async Task ExportWorkspaceAsync()
@@ -78,7 +78,7 @@ public sealed partial class StudioWindow
             CancelSynchronization();
             ActiveSourceCompletion?.Close();
             State.EditingArrangement = workspace.Arrangement;
-            await ApplyLayoutPresetAsync( workspace.Layout, WorkspaceLayouts.Normalize( preset, workspace.Layout ) );
+            await Arrangement.ApplyAsync( workspace.Layout, WorkspaceLayouts.Normalize( preset, workspace.Layout ) );
         }
 
         ShowCustomWorkspace( workspace );

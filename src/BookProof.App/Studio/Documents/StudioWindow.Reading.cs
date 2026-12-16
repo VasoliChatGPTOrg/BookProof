@@ -40,7 +40,7 @@ public sealed partial class StudioWindow
         {
             if ( !window._restoringToolLayout.Suppressed )
             {
-                window.CaptureToolLayout();
+                window.Arrangement.CaptureToolLayout();
             }
 
             window.CaptureToolDockState();

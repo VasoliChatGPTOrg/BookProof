@@ -66,14 +66,14 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
         {
             if ( Selected() is { } id )
             {
-                ToolDock!.Pin( id, !ToolDock.IsPinned( id ) );
+                Layout!.Pin( id, !Layout.IsPinned( id ) );
             }
         };
         options.Click += ( _, _ ) =>
         {
             if ( Selected() is { } id )
             {
-                ToolDock!.OpenPaneMenu( id, options );
+                Layout!.OpenPaneMenu( id, options );
             }
         };
         hide.Click += ( _, _ ) => events.Start( async () =>
@@ -85,7 +85,7 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
                 await host.ExecuteAsync( "hide-inspector" );
                 return;
             }
-            ToolDock!.Hide( id );
+            Layout!.Hide( id );
         } );
 
         _dockHeaderUpdates.Add( Update );
@@ -99,7 +99,7 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
         Place( frame, tabs, 1 );
         return frame;
 
-        string? Selected() => ToolDock?.SelectedId( region );
+        string? Selected() => Layout?.SelectedId( region );
 
         void Update()
         {
@@ -109,7 +109,7 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
                 return;
             icon.Content = Glyph( ToolIcon( id ) );
             title.Text = host.ToolTitle( id );
-            pin.IsChecked = ToolDock!.IsPinned( id );
+            pin.IsChecked = Layout!.IsPinned( id );
         }
     }
 

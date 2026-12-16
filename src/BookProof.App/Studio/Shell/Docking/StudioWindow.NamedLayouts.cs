@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
             return;
         }
 
-        var stored = _runtime.NamedLayouts.Write( NamedLayouts.Save( layouts, name, WorkspaceLayouts.Current( State ), CaptureLayoutPreset() ) );
+        var stored = _runtime.NamedLayouts.Write( NamedLayouts.Save( layouts, name, WorkspaceLayouts.Current( State ), Arrangement.Capture() ) );
         GlobalStatus.Text = stored ? UiText.Format( UiText.LayoutSavedAs, name.Trim() ) : UiText.LayoutCouldNotBeStored;
     }
 
@@ -55,7 +55,7 @@ public sealed partial class StudioWindow
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
-        await ApplyLayoutPresetAsync( layout.Kind, WorkspaceLayouts.Normalize( layout.Preset, layout.Kind ) );
+        await Arrangement.ApplyAsync( layout.Kind, WorkspaceLayouts.Normalize( layout.Preset, layout.Kind ) );
         GlobalStatus.Text = UiText.Format( UiText.NamedLayoutLoaded, layout.Name );
     }
 
