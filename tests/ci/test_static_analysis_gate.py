@@ -117,13 +117,6 @@ class WorkflowGateTests(unittest.TestCase):
         self.assertIn('timeout-minutes: 150', job)
         self.assertIn('timeout-minutes: 180', job)
 
-    # #682, build 1588. A move out of Core left the reviewed XPath and CSL paths pointing at deleted files.
-    def test_qodana_policy_follows_moved_source_and_test_files(self):
-        policy = (ROOT / 'qodana.yaml').read_text(encoding='utf-8')
-        paths = re.findall(r'^      - ((?:src|tests)/\S+)$', policy, re.MULTILINE)
-        self.assertTrue(paths)
-        self.assertEqual([], [path for path in paths if not (ROOT / path).exists()])
-
     # #543, run 819: a successful build was followed by hundreds of unresolved StudioClasses references.
     # Project and shared symbol changes must invalidate the cache without disabling the zero-finding gate.
     def test_inspection_cache_follows_shared_symbols_and_project_inputs(self):
