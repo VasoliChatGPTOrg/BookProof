@@ -844,6 +844,28 @@
         "tests/BookProof.PrintModel.TestFixtures",
         "tests/BookProof.TestFixtures"
       ]
+    },
+    {
+      "id": "reading-edition",
+      "project": "tests/BookProof.Reading.Contracts/BookProof.Reading.Contracts.csproj",
+      "kind": "run",
+      "dependencies": [
+        "BookProof.Module.Core",
+        "BookProof.Module.Composition",
+        "BookProof.Module.UI",
+        "BookProof.Module.Ribbon.Contracts",
+        "BookProof.Module.Ribbon",
+        "BookProof.Module.DocumentNavigation",
+        "BookProof.Module.EpubNavigation",
+        "BookProof.Module.DocumentSurfaces",
+        "BookProof.Module.Shell",
+        "BookProof.Module.Reading",
+        "BookProof.Module.Workspaces.Reading"
+      ],
+      "inputs": [
+        "build/editions",
+        "tests/BookProof.TestFixtures"
+      ]
     }
   ]
 }

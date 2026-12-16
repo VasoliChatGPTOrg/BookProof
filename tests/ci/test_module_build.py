@@ -345,6 +345,30 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertEqual([owner, 'BookProof.Module.Proofing'],
                                  [m['id'] for m in updated if m['version'] != modules[m['id']]['version']])
 
+    def test_reading_edition_uses_only_the_reader_graph(self):
+        # #671 and #672. Check the packaged closure, including any dependency added below a reader component.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        manifest = ET.parse(ROOT / 'build/editions/Reading.targets')
+        declared = {item.get('Include'): item for item in manifest.iter('BookProofModuleReference')}
+        contract = next(test for test in registry['contracts'] if test['id'] == 'reading-edition')
+        self.assertEqual(set(contract['dependencies']), set(declared))
+        modules = {item['id']: item for item in registry['modules']}
+        permitted = {'BookProof.Module.' + name for name in (
+            'Core', 'Composition', 'UI', 'Ribbon.Contracts', 'Ribbon', 'DocumentNavigation',
+            'EpubNavigation', 'DocumentSurfaces', 'Shell', 'Reading', 'Workspaces.Reading')}
+        self.assertEqual(permitted, set(declared))
+        for name, item in declared.items():
+            with self.subTest(module=name):
+                self.assertEqual('$(MSBuildThisFileDirectory)../../' + modules[name]['project'], item.get('ProjectPath'))
+                self.assertLessEqual(set(modules[name].get('dependencies', [])), permitted | {'BookProof.Module.Generators'})
+        # The feature and the workspace must both be present and registered by direct constructor calls.
+        full = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
+        registrations = {item.get('Include'): item.get('StudioModule') for item in full.iter('BookProofModuleReference')}
+        for name in ('Reading', 'Workspaces.Reading', 'Shell', 'DocumentSurfaces'):
+            package = 'BookProof.Module.' + name
+            self.assertTrue(registrations[package])
+            self.assertEqual(registrations[package], declared[package].get('StudioModule'))
+
     def test_findings_registration_belongs_to_the_shared_studio_manifest(self):
         # #645: both hosts must get the same typed descriptor even in a build without optional feature imports.
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')

@@ -1,0 +1,77 @@
+using System.Collections.Immutable;
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.App.Startup;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.DocumentNavigation;
+using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.Modules;
+using Vipl.BookProof.Shell;
+using Vipl.BookProof.TestFixtures;
+
+namespace Vipl.BookProof.Reading.Contracts;
+
+internal sealed class ReadingContractSuite : BookFixtureSuite
+{
+    internal async Task<int> RunAsync()
+    {
+        // #671 and #672: use the generated static composition, including its real scoped registrations.
+        await Test( "The Reading edition opens a book, finds rendered text and bookmarks it without an editor", ReadAsync );
+        // #671: hiding a workspace does not remove its assemblies or the native libraries delivered with it.
+        await Test( "The reader output omits authoring, review, print and PDF implementations", CheckOutput );
+        return Complete();
+    }
+
+    private static async Task ReadAsync()
+    {
+        await using var services = ModuleComposition.Build( new ServiceCollection(), ReadingStudioModules.Modules );
+        var layout = services.GetServices<WorkspaceDescriptor>().Single();
+        Check( layout.Kind == WorkspaceKind.Reading && layout.First == StudioRibbonTab.Reading );
+        Check( layout.Arrangement == EditingArrangement.Reading && layout.Offers( StudioRibbonTab.Annotations ) );
+
+        const string chapter = "chapter.xhtml";
+        const BookSide side = BookSide.Revision;
+        var book = await ChapterBook( ( chapter, "<p>One <em>passage</em> to mark.</p>" ) );
+        var session = new EditingSession();
+        session.SetBook( side, book );
+        using var view = new SessionScope<EditingSession>( services.GetRequiredService<IServiceScopeFactory>(), session );
+        var shell = view.Find<ShellSession>()!;
+        Check( shell.Unavailable( layout.Kind, key => key ) is null );
+        var transition = shell.Prepare( layout )!;
+        Check( transition.TryEnter( session.Workspace.ActiveWorkspace, new(), out _ ) );
+        Check( session.Workspace.ActiveWorkspace == WorkspaceKind.Reading );
+        Check( view.Find<DocumentSurfacesSession>()?.Active?.Path == chapter );
+        Check( view.Find<AnnotationSession>() is not null );
+        var buffer = session.Open( side, chapter );
+        var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
+        {
+            [ side ] = book.Resources
+        };
+        var document = new SourceSearchInput( side, chapter, buffer.Draft, true )
+        {
+            RequireXhtml = true
+        };
+        var match = SourceSearch.FindRendered( [ document ], "One passage", resources ).Matches.Single();
+        Check( match.Document.ReadOnly && match.Selection is not null );
+        var bookmarks = view.Find<BookmarkSession>()!;
+        var mark = bookmarks.Add( buffer, buffer.Draft, match.Offset, match.Offset + match.Length );
+        Check( mark is not null && session.Workspace.Bookmarks.Single() == mark );
+        Check( !buffer.Modified && session.Project.After == book );
+    }
+
+    private static Task CheckOutput()
+    {
+        var files = Directory.EnumerateFiles( AppContext.BaseDirectory, "*", SearchOption.AllDirectories )
+            .Select( Path.GetFileName ).ToHashSet( StringComparer.OrdinalIgnoreCase );
+        Check( files.Contains( "BookProof.Reading.dll" ) && files.Contains( "BookProof.Workspaces.Reading.dll" ) );
+        foreach ( var excluded in new[]
+            {
+                "BookProof.App", "BookProof.SourceEditing", "BookProof.BlockEditing", "BookProof.Review", "BookProof.ReviewEngine",
+                "BookProof.Print", "BookProof.PrintModel", "BookProof.PrintSetup", "BookProof.PdfEvidence", "AvaloniaEdit"
+            } )
+        {
+            Check( !files.Contains( excluded + ".dll" ), excluded );
+        }
+        Check( !files.Any( file => file?.Contains( "pdfium", StringComparison.OrdinalIgnoreCase ) == true ) );
+        return Task.CompletedTask;
+    }
+}
