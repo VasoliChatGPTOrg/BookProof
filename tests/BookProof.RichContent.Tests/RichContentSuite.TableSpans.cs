@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.RichContent.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.TableSpanChecks cases and assertions with their owner.
+internal sealed partial class RichContentSuite
 {
     private const string SpanTable = "<table id='t'><tbody><tr><td id='a'>A<em>1</em></td><td id='b'>B</td><td>C</td></tr>"
         + "<tr><td id='d'>D</td><td id='e'>E</td><td>F</td></tr><tr><th scope='row'>G</th><td>H</td><td>I</td></tr></tbody></table>";

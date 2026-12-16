@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.RichContent.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.ClipboardTableChecks cases and assertions with their owner.
+internal sealed partial class RichContentSuite
 {
     private async Task ClipboardTableChecks()
     {

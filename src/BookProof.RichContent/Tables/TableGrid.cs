@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 internal sealed record TableCell( XElement Element, int Row, int Column, int Height, int Width, int GroupEnd )
 {

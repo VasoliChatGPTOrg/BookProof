@@ -13,9 +13,12 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
-        await CrossReferenceChecks();
-
         await LinkEditing();
+        await CrossReferenceChecks();
+        await TableEditing();
+        await TableRemoval();
+        await TableSpanChecks();
+        await ClipboardTableChecks();
 
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();

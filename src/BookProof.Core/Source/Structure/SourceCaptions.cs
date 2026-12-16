@@ -28,7 +28,7 @@ public static class SourceCaptions
         return tree.Complete( container, bounds.Start, bounds.End, new( pointer, pointer, false ), ct );
     }
 
-    internal static XElement? Update( XhtmlSourceEdit tree, XElement container, string text, ValidationProfile profile, CancellationToken ct )
+    public static XElement? Update( XhtmlSourceEdit tree, XElement container, string text, ValidationProfile profile, CancellationToken ct )
     {
         var name = CaptionName( container );
         if ( !profile.AllowedElements.Contains( name.LocalName ) )

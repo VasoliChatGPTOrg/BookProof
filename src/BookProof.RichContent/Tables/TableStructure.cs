@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 /// <summary>Changes row and column owners while retaining merged-cell content and explicit header associations.</summary>
 internal static class TableStructure

@@ -4,20 +4,20 @@ using AngleSharp.Dom;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Edits a private XML tree, replaces only the affected source fragment and follows the selected text.</summary>
-internal sealed class XhtmlSourceEdit : IDisposable
+public sealed class XhtmlSourceEdit : IDisposable
 {
     internal sealed record Fragment( XElement Element, int Start, int End );
 
-    internal sealed record Pointer( XElement Owner, int TextOffset );
+    public sealed record Pointer( XElement Owner, int TextOffset );
 
-    internal sealed record Selection( Pointer Anchor, Pointer Active, bool Backward );
+    public sealed record Selection( Pointer Anchor, Pointer Active, bool Backward );
 
     private readonly string _source;
     private readonly DesignDocument _model;
 
-    internal XDocument Document { get; }
+    public XDocument Document { get; }
 
-    internal XhtmlSourceEdit( string source, CancellationToken ct )
+    public XhtmlSourceEdit( string source, CancellationToken ct )
     {
         SourceBuffer.ValidateXhtml( source );
         _source = source;
@@ -30,7 +30,7 @@ internal sealed class XhtmlSourceEdit : IDisposable
         _model = new( source );
     }
 
-    internal int TextOffset( XElement element, int sourceOffset ) => _model.TextOffsetInElement( Span( element ).Start, sourceOffset );
+    public int TextOffset( XElement element, int sourceOffset ) => _model.TextOffsetInElement( Span( element ).Start, sourceOffset );
 
     internal void ReplaceText( XElement element, string value, CancellationToken ct ) => ReplaceText( element, value, null, ct );
 
@@ -51,7 +51,7 @@ internal sealed class XhtmlSourceEdit : IDisposable
 
     public void Dispose() => _model.Dispose();
 
-    internal static SourceElement Span( XElement element ) => element.Annotation<SourceElement>()
+    public static SourceElement Span( XElement element ) => element.Annotation<SourceElement>()
         ?? throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
 
     private Dictionary<XElement, SourceElement> Bind( string source, CancellationToken ct )
@@ -66,7 +66,7 @@ internal sealed class XhtmlSourceEdit : IDisposable
         return elements.Zip( spans ).ToDictionary( pair => pair.First, pair => pair.Second );
     }
 
-    internal Selection Capture( IReadOnlyList<XElement> selected, int anchor, int active )
+    public Selection Capture( IReadOnlyList<XElement> selected, int anchor, int active )
     {
         return new( CapturePointer( anchor ), CapturePointer( active ), anchor > active );
 
@@ -91,7 +91,7 @@ internal sealed class XhtmlSourceEdit : IDisposable
         }
     }
 
-    internal SourceStructureResult Complete( XElement replacement, int start, int end, Selection selection, CancellationToken ct )
+    public SourceStructureResult Complete( XElement replacement, int start, int end, Selection selection, CancellationToken ct )
         => Complete( [ new( replacement, start, end ) ], selection, ct );
 
     internal SourceStructureResult Complete( IEnumerable<Fragment> fragments, Selection selection, CancellationToken ct )

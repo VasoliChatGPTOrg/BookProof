@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 /// <summary>Merges a rectangle of cells into one spanning cell and splits a spanning cell back into single cells on the same grid.</summary>
 internal static class TableSpans
