@@ -1288,4 +1288,16 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
   </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>nadjačano: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, izračunato {1}, zadato {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Otvori pravilo: {0}</value>
+  </data>
 </root>

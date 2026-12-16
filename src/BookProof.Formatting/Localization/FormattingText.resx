@@ -1288,4 +1288,16 @@ A named style keeps your book consistent.</value>
   <data name="TypographyContextChanged" xml:space="preserve">
     <value>The source, selection or profile changed while corrections were open. Your newer edits were preserved.</value>
   </data>
+  <data name="CssDeclarationApplied" xml:space="preserve">
+    <value>applied: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssDeclarationOverridden" xml:space="preserve">
+    <value>overridden: {0} {{ {1} }} · {2}:{3}</value>
+  </data>
+  <data name="CssPropertyAccessibleName" xml:space="preserve">
+    <value>{0}, computed {1}, specified {2} {3}</value>
+  </data>
+  <data name="OpenCssRule" xml:space="preserve">
+    <value>Open the rule: {0}</value>
+  </data>
 </root>

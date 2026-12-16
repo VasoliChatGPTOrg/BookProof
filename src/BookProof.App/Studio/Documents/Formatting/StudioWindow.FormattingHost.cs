@@ -1,4 +1,5 @@
 using System.Text;
+using AngleSharp.Dom;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Shell;
@@ -27,8 +28,55 @@ public sealed partial class StudioWindow
         FormattingGallery.StyleActions( style ).Select( action => new CommandDefinition( action.Id, action.Title, FormattingText.Styles ) );
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost
+    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost, IParagraphInspectorHost
     {
+        public LinkedEditors Linked => window.Linked;
+        public IParagraphFields Fields => window._inspector;
+        public bool Rendering => window._rendering.Suppressed;
+        public bool PdfFocused => window.PdfFocused;
+        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+        public IEnumerable<Control> AlignmentControls => window.AlignmentControls;
+        public string FormattingHelp => ShellText.ParagraphFormattingValuesHelp;
+        public string RevisionParagraphRequired => UiText.SelectARevisionParagraphInDesignOrCodeFirst;
+
+        public void ActivateBookSource( BookSide side, string path ) => window.ActivateBookSource( side, path );
+
+        public void NavigationChanged( BookSide side ) => window.NavigationChanged( side, false );
+
+        public void StartCommand( string id ) => window.StartCommand( id );
+
+        public void UpdateSelectionCommands() => window.UpdateCommandAvailability( window._styleSelectionCommands );
+
+        public void ShowParagraphIdentity( IElement paragraph, IElement inspected, bool editable ) => window.ShowParagraphIdentity( paragraph, inspected, editable );
+
+        public void ShowStructure( BookSide side, string path, DesignDocument model, IElement inspected ) => window.StructureInspector.Show( side, path, model, inspected );
+
+        public void ShowCharacters( IReadOnlyDictionary<string, string>? characters, Book? book, string? family, string? size )
+        {
+            window._inspectedCharacters = characters;
+            window.ShowSelectionCharacters( book, family, size );
+        }
+
+        public void ClearSelection()
+        {
+            window._inspectedCharacters = null;
+            window.ShowSelectionCharacters( window._fontChoicesBook, null, null );
+            window.ClearParagraphIdentity();
+            window.StructureInspector.Clear();
+        }
+
+        public async Task OpenCssRuleAsync( DocumentLocation location )
+        {
+            try
+            {
+                await window.OpenExplorerLocationAsync( location );
+            }
+            catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+            {
+                window.ShowOperationFailure( error, FormattingText.Stylesheet );
+            }
+        }
+
         public EditingSession Session => window.Session;
         public bool DesignFocused => !window.Selections.UsesCode && window._activeText?.IsKeyboardFocusWithin == true;
         public void ResumeParagraph( SourceBuffer buffer ) => window.ResumeContentParagraph( buffer );

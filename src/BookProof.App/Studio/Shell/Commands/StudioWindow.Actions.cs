@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
 
         RegisterCommands();
         _actionsAttached = true;
-        AttachStyleActions();
+        StyleInspector.Attach();
         AttachFindActions();
         AttachZoomActions();
         AttachPdfAlignmentActions();

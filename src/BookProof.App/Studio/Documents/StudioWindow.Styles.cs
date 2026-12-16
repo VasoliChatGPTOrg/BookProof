@@ -1,4 +1,3 @@
-using AngleSharp.Dom;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
 
@@ -9,8 +8,6 @@ public sealed partial class StudioWindow
     private string _selectedStyleId = BookStyles.BodyId;
 
     internal ParagraphSelection? StyleSelection { get; private set; }
-
-    private readonly SuppressionScope _updatingStyleControls = new();
 
     internal StackPanel StylesPanelList => Galleries.StylesPanelList;
 
@@ -23,204 +20,24 @@ public sealed partial class StudioWindow
         Galleries.ReplacePanel( styles );
     }
 
-    private static string SelectStyleCommand( string styleId ) => StyleCommands.SelectPrefix + styleId;
-
-    private IReadOnlyList<NamedStyle> CurrentStyleCatalog() => Session.Project.After is { } book ? BookStyles.Catalog( book ) : BookStyles.Defaults;
-
-    private IEnumerable<( string Id, Control Control )> StyleSelectionControls() => Commands
-        .Where( pair => pair.Key.StartsWith( StyleCommands.SelectPrefix, StringComparison.Ordinal ) )
-        .SelectMany( pair => pair.Value.Select( control => ( pair.Key, control ) ) );
+    private ParagraphInspector StyleInspector => field ??= new( FormattingAdapter );
 
     private void UpdateStyleCatalog()
     {
-        var catalog = CurrentStyleCatalog();
-        UpdateStyleInspector();
+        var catalog = StyleInspector.CurrentStyleCatalog();
+        StyleInspector.Refresh();
         ReplaceStyleGallery( catalog );
     }
 
-    private void AttachStyleActions()
-    {
-        _inspector.Style.SelectionChanged += ( _, _ ) =>
-        {
-            if ( _rendering.Suppressed || _updatingStyleControls.Suppressed || _inspector.Style.SelectedItem is not NamedStyle style )
-                return;
-            _inspector.Style.AfterDropDownCloses( () => StartCommand( SelectStyleCommand( style.Id ) ) );
-        };
-    }
+    internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false ) => StyleInspector.SelectParagraph( buffer, index, preserveSelection );
 
-    internal void SelectParagraph( SourceBuffer buffer, int index, bool preserveSelection = false )
-    {
-        var selection = new ParagraphSelection( buffer.Side, buffer.Path, index, buffer.Revision );
-        if ( StyleSelection == selection && State.ActiveSide == buffer.Side && State.ActivePath == buffer.Path && !PdfFocused )
-        {
-            UpdateStyleInspector();
-            return;
-        }
-        StyleSelection = selection;
-        ActivateBookSource( buffer.Side, buffer.Path );
-        var view = State.ViewFor( buffer.Side, buffer.Path );
-        if ( preserveSelection || view.Position?.BlockIndex == index || !Views[ buffer.Side ].TryGetDesignBlock( ( buffer.Path, index ), out var target ) || target.Tag is not DocumentLocation location )
-            return;
-        view.Position = location with
-        {
-            BlockIndex = index
-        };
-        view.Selection = new( view.Position, view.Position );
-        NavigationChanged( buffer.Side, false );
-    }
+    private void SelectCodeParagraph( SourceBuffer buffer, int offset ) => StyleInspector.SelectCodeParagraph( buffer, offset );
 
-    private void SelectCodeParagraph( SourceBuffer buffer, int offset )
-    {
-        if ( Session.BookFor( buffer.Side )?.FindDocument( buffer.Path ) is null
-            || buffer.Error is not null )
-        {
-            StyleSelection = null;
-            UpdateStyleInspector();
-            return;
-        }
-        var model = Linked.SourceLocationModel( buffer );
-        var selection = State.ViewFor( buffer.Side, buffer.Path ).Selection;
-        var indices = model.SelectedBlockIndices( selection );
-        var index = model.BlockAtSourceOffset( offset );
-        if ( indices.Length > 0 )
-        {
-            index = selection?.Direction == SelectionDirection.Backward ? indices[ 0 ] : indices[ ^ 1 ];
-        }
-        if ( index is { } selected )
-        {
-            SelectParagraph( buffer, selected, preserveSelection: true );
-        }
-        else
-        {
-            StyleSelection = null;
-            UpdateStyleInspector();
-        }
-    }
+    private void UpdateStyleInspector() => StyleInspector.Refresh();
 
-    private void UpdateStyleInspector()
-    {
-        using ( _updatingStyleControls.Enter() )
-        {
-            var canApply = CanApplyNamedStyle();
-            UpdateCommandAvailability( _styleSelectionCommands );
-            foreach ( var control in StyleSelectionControls().Select( entry => entry.Control ).Concat( AlignmentControls ) )
-            {
-                control.IsEnabled = canApply;
-            }
+    private bool CanApplyNamedStyle() => StyleInspector.CanApplyNamedStyle();
 
-            var choice = _inspector.Style;
-            var catalog = CurrentStyleCatalog();
-            choice.ItemsSource = catalog;
-            choice.SelectedItem = null;
-            choice.IsEnabled = false;
-            var selection = StyleSelection;
-            var buffer = selection is null ? null : Session.FindBuffer( selection.Side, selection.Path );
-            if ( selection is null || buffer is null || buffer.Revision != selection.Revision || PdfFocused || State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
-            {
-                ClearParagraphInspector();
-                return;
-            }
-            var model = Linked.SourceLocationModel( buffer );
-            if ( selection.Index >= model.Blocks.Count )
-                return;
-            var element = model.Blocks[ selection.Index ];
-            var inspected = InspectedElement( model, selection, element );
-            var style = catalog.FirstOrDefault( s => element.ClassList.Contains( s.ClassName ) );
-            SelectParagraphStyle( catalog, style?.Id ?? BookStyles.DefaultIdFor( element.LocalName ) );
-            choice.IsEnabled = selection.Side == BookSide.Revision && buffer.Error is null;
-            ShowParagraphDetails( model, selection, element, inspected, style is not null );
-            ShowParagraphIdentity( element, inspected, choice.IsEnabled );
-        }
-    }
-
-    private void ClearParagraphInspector()
-    {
-        _inspector.Selection.Text = FormattingText.SelectAParagraphInDesignOrPlaceTheCode;
-        foreach ( var value in _inspector.Formatting.Values )
-        {
-            value.Text = StudioControls.NoValue;
-            ShowValueSource( value, null, false );
-        }
-        _inspector.Tag.Text = StudioControls.NoValue;
-        ShowSelectionCharacters( _fontChoicesBook, null, null );
-        ClearParagraphIdentity();
-
-        _inspector.Structure.Text = FormattingText.NoParagraphSelected;
-        StructureInspector.Clear();
-        _inspector.Css.Text = "";
-        _inspector.Cascade.Children.Clear();
-    }
-
-    /// <summary>The element at the selection's source position when it lies inside the paragraph; otherwise the paragraph.</summary>
-    private IElement InspectedElement( DesignDocument model, ParagraphSelection selection, IElement element )
-    {
-        var view = State.ViewFor( selection.Side, selection.Path );
-        var location = view.Position;
-        var inspectedOffset = location is null ? null : location.SourceOffset ?? model.SourceOffsetAtLocation( location, view.Selection?.Direction == SelectionDirection.Forward );
-        if ( view.Selection is { } range && range.Anchor != range.Active &&
-            model.SourceOffsetAtLocation( range.Anchor ) is { } anchor && model.SourceOffsetAtLocation( range.Active ) is { } active )
-        {
-            inspectedOffset = Math.Min( anchor, active );
-        }
-        var inspected = inspectedOffset is { } offset ? model.ElementAtSourceOffset( offset ) : null;
-        return inspected is null || inspected != element && !inspected.Ancestors<IElement>().Contains( element ) ? element : inspected;
-    }
-
-    /// <summary>Shows the paragraph's named style in the ribbon galleries, the Inspector choice and the style commands.</summary>
-    private void SelectParagraphStyle( IReadOnlyList<NamedStyle> catalog, string styleId )
-    {
-        _selectedStyleId = styleId;
-        _inspector.Style.SelectedItem = catalog.FirstOrDefault( s => s.Id == styleId );
-        var selectedCommand = SelectStyleCommand( styleId );
-        foreach ( var ( id, control ) in StyleSelectionControls() )
-        {
-            control.Classes.Set( StudioClasses.Selected, id == selectedCommand );
-        }
-    }
-
-    /// <summary>Summarizes the paragraph's formatting and the inspected element's path, identity and computed CSS.</summary>
-    private void ShowParagraphDetails( DesignDocument model, ParagraphSelection selection, IElement element, IElement inspected, bool named )
-    {
-        var paragraphCount = UpdateParagraphFormatting( model, selection, inspected );
-        _inspector.Selection.Text = paragraphCount > 1 ? UiText.Format( FormattingText.SelectedParagraphsSummary, selection.Side, paragraphCount ) : UiText.Format( FormattingText.SelectedParagraphSummary,
-            selection.Side,
-            selection.Index + 1,
-            named ? "" : FormattingText.NoNamedClassSuffix,
-            inspected != element ? UiText.Format( FormattingText.InspectedElementSuffix, inspected.LocalName ) : "" );
-        _inspector.Tag.Text = element.LocalName;
-        _inspector.Structure.Text = UiText.Format( FormattingText.IDClass,
-            string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
-            inspected.Id ?? StudioControls.NoValue,
-            inspected.ClassName );
-        _inspector.Css.Text = string.Join( "\n", DesignDocument.Formatting( inspected ).OrderBy( p => p.Key, StringComparer.Ordinal ).Select( p => p.Key + ": " + p.Value + ";" ) );
-        StructureInspector.Show( selection.Side, selection.Path, model, inspected );
-        ShowCssCascade( selection.Side, selection.Path, model, inspected );
-    }
-
-    private bool CanApplyNamedStyle() => !PdfFocused && StyleSelection is { Side: BookSide.Revision } selection && State.ActiveSide == selection.Side && State.ActivePath == selection.Path && Session.Buffers.Any( b => b.Side == selection.Side && b.Path == selection.Path && b.Revision == selection.Revision && b.Error is null );
-
-    private async Task ApplySelectedStyleAsync( string id )
-    {
-        if ( StyleSelection is null || PdfFocused )
-        {
-            throw new BookOperationRefusedException( UiText.SelectARevisionParagraphInDesignOrCodeFirst );
-        }
-
-        var selection = StyleSelection;
-        if ( State.ActiveSide != selection.Side || State.ActivePath != selection.Path )
-        {
-            throw new BookOperationRefusedException( FormattingText.SelectAParagraphInTheActiveSourceFirst );
-        }
-
-        await Session.ApplyStyleAsync( selection, id );
-        _selectedStyleId = id;
-        StyleSelection = selection with
-        {
-            Revision = Session.Open( selection.Side, selection.Path ).Revision
-        };
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = FormattingText.ParagraphStyleAppliedReusableCSSUndoAvailable;
-    }
+    internal Task CssSourceTask => StyleInspector.CssSourceTask;
 
     private ImmutableArray<string> _styleManagementCommands = [];
     private ImmutableArray<string> _styleSelectionCommands = [];
@@ -245,7 +62,7 @@ public sealed partial class StudioWindow
                 StyleWorkflows.ExportAsync,
                 StyleWorkflows.ThemesAsync,
                 OptimizeStylesAsync ),
-            new( ApplySelectedStyleAsync, ParagraphWorkflows.UpdateStyleAsync, ParagraphWorkflows.CreateStyleAsync ) );
+            new( StyleInspector.ApplySelectedStyleAsync, ParagraphWorkflows.UpdateStyleAsync, ParagraphWorkflows.CreateStyleAsync ) );
         _styleManagementCommands = styles.LibraryCommands;
         _styleSelectionCommands = styles.SelectionCommands;
     }

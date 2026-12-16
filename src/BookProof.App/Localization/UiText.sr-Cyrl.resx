@@ -1750,18 +1750,6 @@
   <data name="FileOperationFailed" xml:space="preserve">
     <value>Операција над датотеком није примењена: {0}</value>
   </data>
-  <data name="CssDeclarationApplied" xml:space="preserve">
-    <value>примењено: {0} {{ {1} }} · {2}:{3}</value>
-  </data>
-  <data name="CssDeclarationOverridden" xml:space="preserve">
-    <value>надјачано: {0} {{ {1} }} · {2}:{3}</value>
-  </data>
-  <data name="CssPropertyAccessibleName" xml:space="preserve">
-    <value>{0}, израчунато {1}, задато {2} {3}</value>
-  </data>
-  <data name="OpenCssRule" xml:space="preserve">
-    <value>Отвори правило: {0}</value>
-  </data>
   <data name="CompareXhtmlAndCssSources" xml:space="preserve">
     <value>Упореди XHTML и CSS изворни код</value>
   </data>

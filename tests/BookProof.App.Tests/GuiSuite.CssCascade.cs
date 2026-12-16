@@ -1,9 +1,12 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App.Tests;
 
 internal sealed partial class GuiSuite
 {
     private void CssCascadeChecks()
     {
+        // #677: the Formatting inspector explains the active selection and delegates source navigation to the host.
         Test( "The CSS tab explains the inspected paragraph's cascade with each rule's location, and a rule link opens the rule in its source",
             () =>
         {
@@ -21,7 +24,7 @@ internal sealed partial class GuiSuite
             var row = cascade.Children.OfType<StackPanel>().Single( property => property.Children.OfType<TextBlock>().First().Text!.StartsWith( "line-height:", StringComparison.Ordinal ) );
             var link = row.Children.OfType<Button>().Single();
             var label = ( ( TextBlock ) link.Content! ).Text!;
-            Check( label == UiText.Format( UiText.CssDeclarationApplied, "p", "line-height: 1.5", "book.xhtml", 1 ), "The applied rule and its location were not shown: " + label );
+            Check( label == UiText.Format( FormattingText.CssDeclarationApplied, "p", "line-height: 1.5", "book.xhtml", 1 ), "The applied rule and its location were not shown: " + label );
 
             // The rule is in the document head, which only Code shows.
             Execute( studio, "view-code" );

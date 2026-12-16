@@ -1749,18 +1749,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FileOperationFailed" xml:space="preserve">
     <value>Operacija nad datotekom nije primenjena: {0}</value>
   </data>
-  <data name="CssDeclarationApplied" xml:space="preserve">
-    <value>primenjeno: {0} {{ {1} }} · {2}:{3}</value>
-  </data>
-  <data name="CssDeclarationOverridden" xml:space="preserve">
-    <value>nadjačano: {0} {{ {1} }} · {2}:{3}</value>
-  </data>
-  <data name="CssPropertyAccessibleName" xml:space="preserve">
-    <value>{0}, izračunato {1}, zadato {2} {3}</value>
-  </data>
-  <data name="OpenCssRule" xml:space="preserve">
-    <value>Otvori pravilo: {0}</value>
-  </data>
   <data name="CompareXhtmlAndCssSources" xml:space="preserve">
     <value>Uporedi XHTML i CSS izvorni kod</value>
   </data>

@@ -4,7 +4,7 @@ using Vipl.BookProof.Core.Markup;
 namespace Vipl.BookProof.Shell.Panels;
 
 /// <summary>Owns the inspector's permanent controls before any document or selection handler can use them.</summary>
-public sealed class InspectorPanel
+public sealed class InspectorPanel : IParagraphFields
 {
     public ComboBox Style { get; }
     public TextBlock Selection { get; }
