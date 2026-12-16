@@ -26,7 +26,7 @@ internal static class DockCommands
             var name = title( pane ).ToLower( CultureInfo.CurrentUICulture );
             foreach ( var action in actions )
             {
-                yield return new( action.Command( pane ), UiText.Format( UiText.ToolPanelAction, action.Label, name ), UiText.Panels, Icon: action.Icon );
+                yield return new( action.Command( pane ), UiText.Format( ShellText.ToolPanelAction, action.Label, name ), UiText.Panels, Icon: action.Icon );
             }
         }
     }

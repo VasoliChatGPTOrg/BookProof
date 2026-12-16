@@ -543,4 +543,7 @@
   <data name="RecentProjects" xml:space="preserve">
     <value>Nedavni projekti</value>
   </data>
+  <data name="ToolPanelAction" xml:space="preserve">
+    <value>{0} panel {1}</value>
+  </data>
 </root>

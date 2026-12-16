@@ -105,7 +105,7 @@ public sealed partial class StudioWindow : Window
     internal StudioWindow( StudioRuntime runtime, string? screen = null, bool mockup = false )
     {
         _runtime = runtime;
-        _absentPanelCommands = AbsentPanelCommands( runtime.Panels );
+        _panelToggles = new( runtime.Panels.Panes.Select( pane => pane.Id ) );
         _analysis = runtime.Analysis;
         _search = runtime.Search;
         _files = runtime.Files;
@@ -533,7 +533,7 @@ public sealed partial class StudioWindow : Window
         }
 
         list.Add( control );
-        if ( _absentPanelCommands.Contains( id ) )
+        if ( _panelToggles.Absent.Contains( id ) )
         {
             control.IsEnabled = false;
             ToolTip.SetTip( control, UiText.PanelNotInstalled );

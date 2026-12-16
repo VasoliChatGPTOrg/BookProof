@@ -1158,9 +1158,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Toggle reviewed status</value>
   </data>
-  <data name="ToolPanelAction" xml:space="preserve">
-    <value>{0} {1} panel</value>
-  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Two-way comparison</value>
   </data>

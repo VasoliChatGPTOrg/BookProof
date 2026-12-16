@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
     {
         // Listed once, because both the known identifiers and the search read them.
         List<CommandDefinition> extra = [ .. DockCommands.Definitions( ToolDock?.PaneIds ?? [], ToolTitle ),
-            .. PanelAliasDefinitions(),
+            .. _panelToggles.Aliases( ToolTitle, UiText.View ),
             .. _ribbonGaps.Values.Select( gap => new CommandDefinition( gap.Id, gap.Title, gap.Category ) ),
             .. _printCommands.Values.Select( command => new CommandDefinition( command.Id, command.Title, UiText.PrintCategory, Icon: command.Icon ) ) ];
         if ( Session.Project.After is { } book )

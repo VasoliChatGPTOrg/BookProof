@@ -1159,9 +1159,6 @@
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Укључи или искључи статус прегледано</value>
   </data>
-  <data name="ToolPanelAction" xml:space="preserve">
-    <value>{0} панел {1}</value>
-  </data>
   <data name="TwoWayComparison" xml:space="preserve">
     <value>Двосмерно поређење</value>
   </data>

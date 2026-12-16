@@ -375,6 +375,27 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( await view.ComparisonReadyAsync( () => throw new InvalidOperationException(), () => cancelled ++ ) );
             Check( cancelled == 1 );
         } );
+        // #647 and #651. A Reading composition contributes only its own panels to the palette.
+        await Test( "Panel aliases, unavailable controls and direct toggles share one pane identity",
+            async () =>
+        {
+            var toggles = new PanelToggles( [ "history", "bookmarks", WorkspaceDockingState.AnnotationsPane ] );
+            var aliases = toggles.Aliases( pane => pane, "View" ).Select( command => command.Id );
+            Check( aliases.SequenceEqual( [ "panel-history", "panel-bookmarks", "panel-annotations" ] ) );
+            Check( toggles.Absent.Contains( "panel-issues" ) && toggles.Absent.Contains( "layout-proofreading" ) );
+            Check( toggles.Absent.Contains( "toggle-panel:issues" ) && !toggles.Absent.Contains( "toggle-panel:history" ) );
+            CommandRouter router = new( () => null, () => [] );
+            List<string> selected = [];
+            PanelToggles.Register( router, pane =>
+            {
+                selected.Add( pane );
+                return Task.CompletedTask;
+            }, pane => pane == "issues" ? "absent" : null );
+            Check( await router.ExecuteAsync( "panel-history" ) is null );
+            Check( await router.ExecuteAsync( "toggle-panel:history" ) is null );
+            Check( await router.ExecuteAsync( "panel-issues" ) == "absent" );
+            Check( selected is [ "history", "history" ] );
+        } );
         // #646 and #632 (31a8580e). A pane name needs an explicit focus command in one of the two original groups.
         await Test( "Focus dispatch awaits exactly the seven default panes and ignores hidden panels",
             async () =>

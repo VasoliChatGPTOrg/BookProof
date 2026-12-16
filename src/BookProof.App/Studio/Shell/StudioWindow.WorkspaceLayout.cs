@@ -349,7 +349,7 @@ public sealed partial class StudioWindow
         DockCommands.Register( _commandRouter, _runtime.Panels, ChangeToolDockAsync,
             () => ToolDock is null || _closingDocument.Suppressed ? UiText.WaitForTheCurrentToolOrDocumentOperation : null );
         PanelFocusCommands.Register( _commandRouter, FocusToolAsync );
-        RegisterPanelToggleCommands();
+        PanelToggles.Register( _commandRouter, TogglePanelAsync, PanelUnavailable );
     }
 
     private Task HideInspectorAsync()
