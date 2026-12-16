@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.DocumentNavigation;
 
 namespace Vipl.BookProof.SourceEditing;
 

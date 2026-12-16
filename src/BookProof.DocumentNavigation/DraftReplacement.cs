@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentNavigation;
 
 public sealed record DraftReplacementEdit( string Path, string Before, string After, int Matches );
 
@@ -22,11 +22,11 @@ public sealed class DraftReplacementPlan
     }
 }
 
-public sealed partial class EditingSession
+public static class DraftReplacement
 {
-    public DraftReplacementPlan PreviewReplacement( IReadOnlyList<SourceSearchMatch> matches, string replacement )
+    public static DraftReplacementPlan PreviewReplacement( this EditingSession session, IReadOnlyList<SourceSearchMatch> matches, string replacement )
     {
-        var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenAnEditableRevisionEPUBFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenAnEditableRevisionEPUBFirst );
         if ( matches.Count == 0 )
         {
             throw new BookOperationRefusedException( ErrorText.SelectARevisionSearchResultFirst );
@@ -34,20 +34,20 @@ public sealed partial class EditingSession
 
         var edits = matches
             .GroupBy( hit => hit.Document.Path, StringComparer.Ordinal )
-            .Select( group => PreviewDocumentReplacement( group, replacement ) )
+            .Select( group => PreviewDocumentReplacement( session, group, replacement ) )
             .ToList();
-        return new( this, book, edits );
+        return new( session, book, edits );
     }
 
     /// <summary>Replaces every match in one editable revision document whose draft still equals the searched source.</summary>
-    private DraftReplacementEdit PreviewDocumentReplacement( IGrouping<string, SourceSearchMatch> group, string replacement )
+    private static DraftReplacementEdit PreviewDocumentReplacement( EditingSession session, IGrouping<string, SourceSearchMatch> group, string replacement )
     {
         if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
         {
             throw new BookOperationRefusedException( ErrorText.ReplacementIsAvailableOnlyForEditableRevisionContent );
         }
 
-        var buffer = Open( BookSide.Revision, group.Key );
+        var buffer = session.Open( BookSide.Revision, group.Key );
         if ( buffer.ReadOnly )
         {
             throw new BookOperationRefusedException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, group.Key ) );
@@ -160,14 +160,14 @@ public sealed partial class EditingSession
         return false;
     }
 
-    public DraftReplacementPlan ApplyReplacement( DraftReplacementPlan plan )
+    public static DraftReplacementPlan ApplyReplacement( this EditingSession session, DraftReplacementPlan plan )
     {
-        if ( !ReferenceEquals( plan.Owner, this ) || !ReferenceEquals( plan.Book, Project.After ) )
+        if ( !ReferenceEquals( plan.Owner, session ) || !ReferenceEquals( plan.Book, session.Project.After ) )
         {
             throw new BookOperationRefusedException( ErrorText.TheRevisionChangedPreviewReplacementAgain );
         }
 
-        var buffers = plan.Edits.Select( edit => ( Edit: edit, Buffer: Open( BookSide.Revision, edit.Path ) ) ).ToArray();
+        var buffers = plan.Edits.Select( edit => ( Edit: edit, Buffer: session.Open( BookSide.Revision, edit.Path ) ) ).ToArray();
         foreach ( var ( edit, buffer ) in buffers )
         {
             if ( buffer.ReadOnly || buffer.Draft != edit.Before )
@@ -177,10 +177,10 @@ public sealed partial class EditingSession
         }
         foreach ( var ( edit, buffer ) in buffers )
         {
-            UpdateDraft( buffer, edit.After );
+            session.UpdateDraft( buffer, edit.After );
         }
 
-        return new( this, plan.Book, plan.Edits.Select( edit => edit with
+        return new( session, plan.Book, plan.Edits.Select( edit => edit with
         {
             Before = edit.After,
             After = edit.Before

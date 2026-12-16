@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Navigation.Tests;

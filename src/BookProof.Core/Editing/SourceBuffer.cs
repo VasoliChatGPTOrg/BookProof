@@ -60,7 +60,8 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         ValidateCurrent();
     }
 
-    internal void RequireValidSource( string source )
+    /// <summary>Validates a proposed draft against this resource's syntax without changing the session.</summary>
+    public void RequireValidSource( string source )
     {
         if ( ResourceSyntax is { } syntax )
         {

@@ -1,3 +1,5 @@
+using Vipl.BookProof.DocumentNavigation;
+
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>The results of one search and the row selected from that same search.</summary>

@@ -234,6 +234,17 @@ internal sealed partial class DocumentNavigationSuite
                 var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
                 var plan = session.PreviewReplacement( Hits(), "Čć" );
                 Check( plan is { Matches: 4, Edits.Count: 2 } && a.Draft == body && b.Draft == body );
+                // #650 and #684. Even two sessions sharing one book cannot exchange replacement plans.
+                var other = RevisionSession( book );
+                try
+                {
+                    other.ApplyReplacement( plan );
+                    throw new CheckFailedException( "Replacement crossed sessions" );
+                }
+                catch ( BookOperationRefusedException )
+                {
+                    Check( !other.HasDrafts && a.Draft == body && b.Draft == body );
+                }
                 var undo = session.ApplyReplacement( plan );
                 Check( a.Draft.Contains( "ČćČć čć" ) && b.Draft == a.Draft && session.HasDrafts );
                 session.ApplyReplacement( undo );
