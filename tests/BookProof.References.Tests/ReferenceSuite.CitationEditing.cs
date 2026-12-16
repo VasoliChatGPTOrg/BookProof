@@ -19,11 +19,13 @@ internal sealed partial class ReferenceSuite
                 var current = true;
                 CitationEditWorkflow edit = new( () => current ? session : null );
                 var version = session.ChangeVersion;
-                var refused = await edit.LinkAsync( range, ( _, records ) =>
+                var refused = await edit.LinkAsync( range,
+                    ( _, records ) =>
                 {
                     current = false;
                     return Task.FromResult<CitationItem[]?>( [ new( records[ 0 ].Key ) ] );
-                }, CancellationToken.None );
+                },
+                    CancellationToken.None );
                 Check( refused is { Changed: false } && refused.Message == ReferenceUiText.CitationLinkContextChanged );
                 Check( session.ChangeVersion == version && buffer.Draft == source );
                 current = true;
