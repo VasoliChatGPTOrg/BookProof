@@ -31,7 +31,7 @@ exclude:
       - external
       - samples
       - docs/design
-      - src/BookProof.Core/References/Csl/Locales
+      - src/BookProof.References/Csl/Locales
   # The Windows application manifest uses the urn:schemas-microsoft-com:asm.v1 vocabulary, for which the linter
   # has no schema, so each of its elements is unresolved; the SDK and Windows read it as written.
   - name: XmlHighlighting
@@ -42,8 +42,7 @@ exclude:
   # reaches it.
   - name: csharp_injection_rule-XPathInjection
     paths:
-      - src/BookProof.Core/Preparation/Structure/StructureXPath.cs
-      - src/BookProof.Core/Preparation/Structure/StructureDocument.cs
+      - src/BookProof.Preparation/Structure/StructureXPath.cs
   # The GUI suite starts its own crash probe (the test executable with fixed arguments and temporary paths it
   # created) and scripts dialog answers in memory; no command line is built from outside data.
   - name: csharp_injection_rule-CommandInjection
