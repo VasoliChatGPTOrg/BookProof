@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.References;
 
 public static partial class BibliographyGeneration
@@ -44,12 +46,12 @@ public static partial class BibliographyGeneration
             case BibliographyPlacement.OwnDocument:
                 var name = FreeDocumentName( book, BookFiles.Folder( last ) );
                 var path = BookFiles.AddDocument( book, name, bibliography.Heading, last, Markup( bibliography, new( StringComparer.Ordinal ), legacy ) );
-                if ( TableOfContents.NavigationPath( book ) is { } navigation )
+                if ( EpubNavigationFiles.NavigationPath( book ) is { } navigation )
                 {
                     await TableOfContents.AppendDocumentAsync( book, navigation, path, bibliography.Heading, ct ).ConfigureAwait( false );
                     book = await BookSnapshot.Capture( book, ct ).RestoreAsync( ct ).ConfigureAwait( false );
                 }
-                if ( TableOfContents.NcxPath( book ) is { } ncx )
+                if ( EpubNavigationFiles.NcxPath( book ) is { } ncx )
                 {
                     book = await NcxContents.AppendDocumentAsync( book, ncx, path, bibliography.Heading, ct ).ConfigureAwait( false );
                 }

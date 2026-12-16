@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Editors and choices for the revision's package and navigation documents.</summary>

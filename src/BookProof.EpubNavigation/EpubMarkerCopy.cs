@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>Stages markers at committed XHTML offsets in an export copy, leaving the book and its source buffers alone.</summary>
 public sealed class EpubMarkerCopy

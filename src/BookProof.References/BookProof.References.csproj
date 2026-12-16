@@ -8,6 +8,7 @@
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />

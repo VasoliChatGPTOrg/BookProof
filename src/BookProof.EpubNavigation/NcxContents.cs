@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Security;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>Appends a spine entry to the legacy EPUB navigation file without rebuilding its existing lists.</summary>
 public static class NcxContents

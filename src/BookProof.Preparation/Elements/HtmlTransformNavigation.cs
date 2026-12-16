@@ -6,9 +6,9 @@ internal sealed record HtmlTransformNavigation( IReadOnlyList<TransformSource> D
     internal void RequireCurrent( Book staged, ImmutableArray<SourceFileTransformation> files, CancellationToken ct )
     {
         var navigation = Documents.FirstOrDefault( source => source.IsNavigationDocument );
-        var path = TableOfContents.NavigationPath( staged );
+        var path = EpubNavigationFiles.NavigationPath( staged );
         if ( path != navigation?.Path || ( path is not null && staged.GetDocumentSource( path ) != navigation?.Source ) ||
-            !Ncx.SequenceEqual( HtmlTransformPipeline.NavigationSources( staged.Resources, TableOfContents.NcxPath( staged ) ) ) )
+            !Ncx.SequenceEqual( HtmlTransformPipeline.NavigationSources( staged.Resources, EpubNavigationFiles.NcxPath( staged ) ) ) )
         {
             throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
         }

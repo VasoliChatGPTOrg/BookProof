@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 public sealed partial class EpubStructureEditor<TOwner>
@@ -125,7 +127,7 @@ public sealed partial class EpubStructureEditor<TOwner>
         var version = revision?.Resources.Revision ?? 0;
         if ( !ReferenceEquals( _navigationTarget.Book, revision ) || _navigationTarget.Version != version )
         {
-            _navigationTarget = ( revision, version, revision is null ? null : TableOfContents.NavigationPath( revision ) );
+            _navigationTarget = ( revision, version, revision is null ? null : EpubNavigationFiles.NavigationPath( revision ) );
         }
         if ( _navigationTarget.Path is not { } path )
             return EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument;

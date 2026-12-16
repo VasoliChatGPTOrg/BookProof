@@ -225,7 +225,7 @@ public static partial class BookFiles
     {
         var package = Package( book );
         RequireChangeable( book, path );
-        if ( TableOfContents.NavigationPath( book ) == path )
+        if ( EpubNavigationFiles.NavigationPath( book ) == path )
         {
             throw new InvalidDataException( ErrorText.Format( ErrorText.TheNavigationDocumentCannotBeRemoved, path ) );
         }

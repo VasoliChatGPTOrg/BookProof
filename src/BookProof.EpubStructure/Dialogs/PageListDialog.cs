@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>The page list as read, the entries the book's page markers propose and the problems of a candidate list.</summary>

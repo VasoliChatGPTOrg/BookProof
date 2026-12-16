@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>
 /// One place a reader can go to: its label, the document it is in, the element it names when it has one, and its

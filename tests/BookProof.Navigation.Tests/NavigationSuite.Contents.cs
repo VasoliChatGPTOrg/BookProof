@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.EpubNavigation;
 using NavigationRules = Vipl.BookProof.Navigation.ContentsNavigation;
 
 namespace Vipl.BookProof.Navigation.Tests;

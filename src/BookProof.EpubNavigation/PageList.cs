@@ -3,7 +3,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>One page-list entry: the printed page label and its link to a page marker.</summary>
 public sealed record PageListEntry( string Label, string Href );
@@ -32,7 +32,7 @@ public static partial class PageList
 
     public static PageListForm Read( Book book )
     {
-        var path = TableOfContents.NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
+        var path = EpubNavigationFiles.NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
         var source = book.GetDocumentSource( path );
         var ( nav, _, items ) = Parse( source );
         return new( path, source, nav is not null, [ .. items.Select( item => Entry( source, item ) ) ] );
@@ -62,7 +62,7 @@ public static partial class PageList
     /// <summary>Writes the entries into the page-list nav, creating it after the toc nav or removing it when no entry remains.</summary>
     internal static async Task ApplyAsync( Book book, PageListForm form, IReadOnlyList<PageListEntry> entries, CancellationToken ct )
     {
-        if ( TableOfContents.NavigationPath( book ) != form.NavigationPath || book.GetDocumentSource( form.NavigationPath ) != form.Source )
+        if ( EpubNavigationFiles.NavigationPath( book ) != form.NavigationPath || book.GetDocumentSource( form.NavigationPath ) != form.Source )
         {
             throw new BookOperationRefusedException( ErrorText.ThePageListChangedBeforeItWasApplied );
         }

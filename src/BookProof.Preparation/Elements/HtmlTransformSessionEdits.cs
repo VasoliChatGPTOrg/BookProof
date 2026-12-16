@@ -15,8 +15,8 @@ public static class HtmlTransformSessionEdits
             ArgumentNullException.ThrowIfNull( rules );
             return await session.PreviewRevisionAsync( staged =>
             {
-                var sources = RevisionTransforms.ContentSources( staged, TableOfContents.NavigationPath( staged ) );
-                var ncx = HtmlTransformPipeline.NavigationSources( staged.Resources, TableOfContents.NcxPath( staged ) );
+                var sources = RevisionTransforms.ContentSources( staged, EpubNavigationFiles.NavigationPath( staged ) );
+                var ncx = HtmlTransformPipeline.NavigationSources( staged.Resources, EpubNavigationFiles.NcxPath( staged ) );
                 return HtmlTransformPipeline.Run( rules, sources, ncx, session, ct );
             },
                 ct );

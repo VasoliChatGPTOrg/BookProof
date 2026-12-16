@@ -29,9 +29,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ReadingInkChecks();
         await CitationEqualityChecks();
         await ProfileChanges();
-        await TableOfContentsEditing();
         await AttributeEditing();
-        await FileOperations();
         await CssCascade();
         await RelativeCssUnits();
         await FontFamilyChecks();
@@ -45,7 +43,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await LargeBookChecks();
         await ChangeLocations();
         await DiffGranularityChecks();
-        await PageListChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await StyleUsageChecks();

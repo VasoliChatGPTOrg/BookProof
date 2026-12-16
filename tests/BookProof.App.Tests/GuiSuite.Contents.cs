@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.App.Tests;
 

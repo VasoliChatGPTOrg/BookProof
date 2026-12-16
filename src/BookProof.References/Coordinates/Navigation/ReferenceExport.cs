@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.References;
 

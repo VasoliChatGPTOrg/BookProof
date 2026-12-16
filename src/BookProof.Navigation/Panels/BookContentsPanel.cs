@@ -3,6 +3,7 @@ using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.EpubNavigation;
 using UiDispatcher = Avalonia.Threading.Dispatcher;
 
 namespace Vipl.BookProof.Navigation;

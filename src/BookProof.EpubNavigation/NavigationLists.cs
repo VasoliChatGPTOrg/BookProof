@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>Finds a typed nav of an EPUB 3 navigation document and its top-level ordered list.</summary>
 internal static class NavigationLists

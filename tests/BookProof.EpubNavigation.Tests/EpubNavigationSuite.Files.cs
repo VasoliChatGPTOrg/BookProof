@@ -1,8 +1,10 @@
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.EpubNavigation.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.FileOperations cases and assertions with their owner.
+internal sealed partial class EpubNavigationSuite
 {
     private async Task FileOperations()
     {

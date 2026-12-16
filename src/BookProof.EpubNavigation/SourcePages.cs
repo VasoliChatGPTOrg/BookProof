@@ -1,7 +1,7 @@
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>Where the pages of the printed source come from: the book's page list, its page markers alone, or nowhere.</summary>
 public enum SourcePageOrigin
@@ -72,7 +72,7 @@ public static class SourcePages
     private static Dictionary<( string Path, string Id ), string> Listed( Book book )
     {
         var targets = new Dictionary<( string Path, string Id ), string>();
-        if ( TableOfContents.NavigationPath( book ) is null )
+        if ( EpubNavigationFiles.NavigationPath( book ) is null )
             return targets;
         PageListForm form;
         try

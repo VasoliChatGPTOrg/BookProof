@@ -67,8 +67,8 @@ public sealed class BookSnapshot
         ReadingOrder = [ .. book.Documents.Select( document => document.Path ) ];
         _resources = resources;
         Metadata = book.Metadata;
-        NavigationPath = TableOfContents.NavigationPath( book );
-        NcxPath = TableOfContents.NcxPath( book );
+        NavigationPath = EpubNavigationFiles.NavigationPath( book );
+        NcxPath = EpubNavigationFiles.NcxPath( book );
         _warnings = [ .. book.ImportWarnings ];
         _classReferences = book.CaptureClassReferences( resources, ct );
     }
@@ -102,7 +102,7 @@ public sealed class BookSnapshot
         return new( book, book.CaptureSourceResources( ct ), ct );
     }
 
-    internal Task<byte[]> ExportAsync( CancellationToken ct = default ) => Task.Run( async () =>
+    public Task<byte[]> ExportAsync( CancellationToken ct = default ) => Task.Run( async () =>
     {
         ct.ThrowIfCancellationRequested();
         if ( !_epub )

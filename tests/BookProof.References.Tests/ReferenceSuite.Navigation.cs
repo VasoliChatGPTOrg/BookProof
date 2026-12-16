@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.References.Tests;
 

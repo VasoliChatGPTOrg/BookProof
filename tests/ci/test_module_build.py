@@ -392,7 +392,7 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         # #649: Navigation owns the Find panel and its text, so it consumes the accessor generator and the shared UI
         # package as well.
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Ribbon.Contracts',
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.EpubNavigation', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Ribbon.Contracts',
                           'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj'],
@@ -420,7 +420,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: Reading owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts'))
+                                   uses=('BookProof.Module.EpubNavigation', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts'))
 
     def test_typography_is_a_headless_domain_shared_by_text_consumers(self):
         # #677 and #667. Editing a text transformation rebuilds its actual consumers without rebuilding Core or UI.
@@ -515,7 +515,7 @@ class ModuleBuildTests(unittest.TestCase):
                           if item.get('Include') == owner])
         files = tracked(ROOT)
         before = {m['id']: m for m in plan(registry, files)['modules']}
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Generators',
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.EpubNavigation', 'BookProof.Module.Generators',
                           'BookProof.Module.UI'], before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Publishing.Tests/BookProof.Publishing.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])
@@ -562,7 +562,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #667. Changing the spine command policy leaves both Edit and Structure layouts unchanged.
         # #649: EpubStructure owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.check_session_package('EpubStructure', 'EpubStructureSession', 'EPUB structure', owns_catalog=True, owns_dialogs=True)
+        self.check_session_package('EpubStructure', 'EpubStructureSession', 'EPUB structure', owns_catalog=True, owns_dialogs=True,
+                                   domain=('BookProof.Module.EpubNavigation',))
 
     def test_synchronization_does_not_rebuild_the_compare_workspace(self):
         # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.

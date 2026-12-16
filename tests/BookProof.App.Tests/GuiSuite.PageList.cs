@@ -1,4 +1,5 @@
 using System.Text;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.App.Tests;
 

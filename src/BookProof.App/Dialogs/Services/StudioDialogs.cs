@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
 
