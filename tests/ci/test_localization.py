@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # #653 and #659: also check the generated UI accessors of the optional feature packages.
 CATALOGS = (ROOT / 'src/BookProof.App/Localization/UiText', ROOT / 'src/BookProof.Core/Localization/ErrorText',
             ROOT / 'src/BookProof.Modules/Localization/ModuleText', ROOT / 'src/BookProof.Lexicon/Localization/DictionaryUiText',
+            ROOT / 'src/BookProof.Lexicon/Localization/StarDictText',
             ROOT / 'src/BookProof.References/ReferenceUiText', ROOT / 'src/BookProof.Zotero/ZoteroUiText',
             ROOT / 'src/BookProof.Formatting/Localization/FormattingText', ROOT / 'src/BookProof.UI/Localization/ControlsText',
             ROOT / 'src/BookProof.Print/Localization/PrintText', ROOT / 'src/BookProof.SourceEditing/Localization/SourceEditingText',
@@ -81,6 +82,12 @@ def accessor_references(catalog):
             if path.suffix in CODE_SUFFIXES and path not in catalogs and not BUILD_OUTPUT & set(path.parts):
                 names.update(qualified.findall(path.read_text(encoding='utf-8', errors='replace')))
     return names
+
+
+def dictionary_error_keys():
+    """#653. The dictionary loader resolves its file errors directly by name."""
+    source = ROOT / 'src/BookProof.Lexicon/StarDictDictionary.cs'
+    return set(re.findall(r'\bStarDictText\.Message\( "(\w+)"', source.read_text(encoding='utf-8')))
 
 
 def inspection_rule_keys():
@@ -402,6 +409,7 @@ INTERFACE_RULES = (
 )
 DYNAMIC_KEY_RULES = {
     'ErrorText': (inspection_rule_keys,),
+    'StarDictText': (dictionary_error_keys,),
     'PrintSetupText': (print_setting_keys,),
     'UiText': (launcher_placeholder_keys, packaged_message_keys),
 }
@@ -850,6 +858,16 @@ class SerbianCatalogTests(unittest.TestCase):
                 owners.setdefault(key, []).append(catalog.name)
         self.assertEqual({}, {key: names for key, names in owners.items() if len(names) > 1})
         self.assertTrue(set(MODULE_CATALOGS) < set(CATALOGS))
+
+    def test_every_transliterated_catalog_has_translation_and_key_coverage(self):
+        # #521 and #649. Moving a catalog to another assembly must not drop its placeholder or usage checks.
+        source = ROOT / 'src'
+        suffix = f'.{SERBIAN_LATIN}.resx'
+        actual = {path.with_name(path.name.removesuffix(suffix)) for path in source.rglob(f'*{suffix}')
+                  if not BUILD_OUTPUT.intersection(path.relative_to(source).parts)}
+        self.assertEqual(set(CATALOGS), actual)
+        dictionary = source / 'BookProof.Lexicon/Localization/StarDictText.resx'
+        self.assertEqual(set(entries(dictionary)), dictionary_error_keys())
 
     def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):
         for catalog in CATALOGS:

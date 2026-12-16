@@ -46,6 +46,7 @@ internal sealed partial class CoreSuite
         // #649: Review owns the text of its dialogs, so its catalog (ReviewText) joins the set.
         // #649: Findings owns the text of its dialogs, so its catalog (FindingsText) joins the set.
         // #649: Navigation owns the text of its dialogs, so its catalog (NavigationText) joins the set.
+        // #521. Include the catalogs extracted into PrintSetup (ae2bbb07), Publishing (23b831d7) and Shell (2a449996).
         string[] expected =
         [
             "AutomationText.sr-Cyrl.resx",
@@ -61,12 +62,15 @@ internal sealed partial class CoreSuite
             "PdfEvidenceText.sr-Cyrl.resx",
             "PreparationText.sr-Cyrl.resx",
             "PrintModelText.sr-Cyrl.resx",
+            "PrintSetupText.sr-Cyrl.resx",
             "PrintText.sr-Cyrl.resx",
             "ProofingText.sr-Cyrl.resx",
+            "PublishingText.sr-Cyrl.resx",
             "ReadingText.sr-Cyrl.resx",
             "ReferenceUiText.sr-Cyrl.resx",
             "ReviewText.sr-Cyrl.resx",
             "RichContentText.sr-Cyrl.resx",
+            "ShellText.sr-Cyrl.resx",
             "SourceEditingText.sr-Cyrl.resx",
             "StarDictText.sr-Cyrl.resx",
             "UiText.sr-Cyrl.resx",
