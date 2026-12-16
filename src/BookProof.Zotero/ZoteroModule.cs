@@ -1,34 +1,28 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Modules;
-#if !SINGLE_VIEW
-using Vipl.BookProof.Zotero.Desktop;
-#endif
+using Vipl.BookProof.Preferences;
 
-namespace Vipl.BookProof.App.References;
+namespace Vipl.BookProof.Zotero;
 
 /// <summary>Owns the optional local and web connections and their per-workspace lifetime (#659).</summary>
-internal sealed class ZoteroModule : IBookProofModule
+public sealed class ZoteroModule : IBookProofModule
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "zotero" ), Required: [ ReferencesModule.Id ] );
 
     public void Register( IServiceCollection services )
     {
         services.AddSingleton( provider => Desktop( SettingsFile( provider, ZoteroPreferenceJson.DesktopSettingsFile ) ) );
-        // The platform's protected credential storage, or a store that keeps nothing where there is none; creating it asks nothing.
-        services.AddSingleton( _ => PlatformCredentialStores.Create() );
         services.AddSingleton( provider => Web( provider.GetRequiredService<ICredentialStore>(), SettingsFile( provider, ZoteroPreferenceJson.WebSettingsFile ) ) );
         services.AddSingleton<ReferenceProviders>();
-        services.AddSingleton<IZoteroDialogs, ZoteroDialogs>();
     }
 
-    internal static ZoteroConnection Desktop( string path, Func<HttpMessageInvoker>? openTransport = null )
+    public static ZoteroConnection Desktop( string path, Func<HttpMessageInvoker>? openTransport = null )
     {
         var setting = PreferenceStore.Choice( path, ZoteroLink.Disconnected, ZoteroPreferenceJson.Default.ZoteroLink );
         return new( () => setting.Current == ZoteroLink.Connected,
             connected => setting.Write( connected ? ZoteroLink.Connected : ZoteroLink.Disconnected ), openTransport );
     }
 
-    internal static ZoteroWebConnection Web( ICredentialStore credentials, string path, Func<HttpMessageInvoker>? openTransport = null )
+    public static ZoteroWebConnection Web( ICredentialStore credentials, string path, Func<HttpMessageInvoker>? openTransport = null )
     {
         var setting = PreferenceStore.Choice( path, ZoteroWebKeyStorage.Session, ZoteroPreferenceJson.Default.ZoteroWebKeyStorage );
         return new( credentials, () => setting.Current == ZoteroWebKeyStorage.Device,
@@ -36,5 +30,5 @@ internal sealed class ZoteroModule : IBookProofModule
     }
 
     private static string SettingsFile( IServiceProvider services, string name ) =>
-        Path.Combine( Path.GetDirectoryName( services.GetRequiredService<StudioAppearance>().SettingsPath )!, name );
+        services.GetRequiredService<IWorkspacePreferences>().PathFor( name );
 }

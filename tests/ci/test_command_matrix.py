@@ -822,7 +822,7 @@ class CommandMatrixTests(unittest.TestCase):
             offline = Path(directory) / 'References.targets'
             feature = ROOT / 'src/BookProof.App/References/ReferencesFeature.targets'
             offline.write_text(feature.read_text(encoding='utf-8').replace('<Import Project="ZoteroFeature.targets" />', ''), encoding='utf-8')
-            self.assertIn('Vipl.BookProof.App.References.ReferencesModule', command_matrix.studio_modules(offline))
+            self.assertIn('Vipl.BookProof.References.ReferencesModule', command_matrix.studio_modules(offline))
             self.assertEqual(set(), bound(sources, offline))
         for path, old, new in ((startup, 'RegisterReferenceCommands();', ''),
                                (panel, 'RegisterZoteroCommands();', '// RegisterZoteroCommands();'),

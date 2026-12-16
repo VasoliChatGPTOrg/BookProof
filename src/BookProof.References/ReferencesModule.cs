@@ -1,14 +1,14 @@
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Modules;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.References.Themes;
 
-namespace Vipl.BookProof.App.References;
+namespace Vipl.BookProof.References;
 
-/// <summary>Registers offline reference storage and the workspace's citation and coordinate editors.</summary>
-internal sealed class ReferencesModule : IBookProofModule, IStyledModule
+/// <summary>Provides the offline library and the styles for citation and coordinate editors.</summary>
+public sealed class ReferencesModule : IBookProofModule, IStyledModule
 {
-    internal static readonly ModuleId Id = new( "references" );
+    public static ModuleId Id { get; } = new( "references" );
 
     public ModuleDescriptor Descriptor { get; } = new( Id );
 
@@ -16,9 +16,8 @@ internal sealed class ReferencesModule : IBookProofModule, IStyledModule
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton<IReferenceDialogs, ReferenceDialogs>();
         services.AddSingleton<ILocalReferenceStore>( provider => new ReferencePreferenceFile(
-            Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!,
+            Path.GetDirectoryName( provider.GetRequiredService<IWorkspacePreferences>().SettingsPath )!,
             PreferenceFile.LockForUpdate, PreferenceFile.WriteJson ) );
         services.AddSingleton<LocalReferenceLibrary>();
     }

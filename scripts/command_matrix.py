@@ -230,7 +230,7 @@ def module_catalog(sources, manifest=COMPOSITION):
 
 def installed_references(sources, manifest):
     """The optional provider is reachable only through the offline reference contribution."""
-    return ('Vipl.BookProof.App.References.ReferencesModule' in studio_modules(manifest)
+    return ('Vipl.BookProof.References.ReferencesModule' in studio_modules(manifest)
             and re.search(r'^\s*RegisterReferenceCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE))
 
 
@@ -259,7 +259,7 @@ def bound_reference_commands(sources, manifest=COMPOSITION):
 
 def bound_zotero_commands(sources, manifest=COMPOSITION):
     """A provider's place in the ribbon is independent of the optional provider installation."""
-    if not installed_references(sources, manifest) or 'Vipl.BookProof.App.References.ZoteroModule' not in studio_modules(manifest):
+    if not installed_references(sources, manifest) or 'Vipl.BookProof.Zotero.ZoteroModule' not in studio_modules(manifest):
         return set()
     panel = without_comments(sources[REFERENCE_PANEL])
     if not re.search(r'^\s*RegisterZoteroCommands\(\);', panel, re.MULTILINE):

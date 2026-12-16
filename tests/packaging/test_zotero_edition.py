@@ -26,7 +26,8 @@ class ZoteroEditionTests(unittest.TestCase):
         # #659: removing only the provider keeps the local import and citation dialogs in both desktop compositions.
         full, included = self.desktop_items()
         offline, omitted = self.desktop_items('-p:BookProofIncludeZotero=false')
-        self.assertEqual({'BookProof.Module.Zotero'}, full - offline)
+        # #659 (769eec3c). Only the full desktop host carries the native credential provider.
+        self.assertEqual({'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop'}, full - offline)
         self.assertIn('BookProof.Module.References', offline)
         self.assertIn('References/ReferenceDialogs.cs', included & omitted)
         # #659 with the owner direction of 2026-12-15 under #644 (a module owns its dialogs): the local import and
@@ -36,7 +37,11 @@ class ZoteroEditionTests(unittest.TestCase):
         self.assertIn('References/ZoteroDialogs.cs', included - omitted)
         # #659: provider enumeration ships in the Zotero binary and must not be compiled again by either host.
         self.assertNotIn('References/ReferenceProviders.cs', included | omitted)
-        self.assertIn('References/ZoteroModule.cs', included - omitted)
+        # #645 and #659. Both feature registrations ship with their packages. Only the platform adapters remain here.
+        self.assertNotIn('References/ZoteroModule.cs', included | omitted)
+        self.assertNotIn('References/ReferencesModule.cs', included | omitted)
+        self.assertTrue((ROOT / 'src/BookProof.Zotero/ZoteroModule.cs').is_file())
+        self.assertTrue((ROOT / 'src/BookProof.References/ReferencesModule.cs').is_file())
         # The provider's dialogs ship in the Zotero binary, so they leave with the package that the offline host omits.
         self.assertTrue((ROOT / 'src/BookProof.Zotero/Dialogs/ZoteroLibraryDialog.cs').is_file())
         self.assertFalse(any('Zotero' in path for path in omitted))
@@ -45,7 +50,7 @@ class ZoteroEditionTests(unittest.TestCase):
         # #659: an explicit provider switch cannot reintroduce code, catalogs or packages into a reduced desktop.
         modules, files = self.desktop_items('-p:BookProofIncludeReferences=false', '-p:BookProofIncludeZotero=true')
         self.assertIn('BookProof.Module.Core', modules)
-        self.assertTrue(modules.isdisjoint({'BookProof.Module.Zotero', 'BookProof.Module.References'}))
+        self.assertTrue(modules.isdisjoint({'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop', 'BookProof.Module.References'}))
         # #647 and #659 (bf8cd0d6, 9a429d0c, 020c6c0d). The required Ribbon package owns the
         # shared page. A reduced host still installs it without compiling a second copy.
         self.assertIn('BookProof.Module.Ribbon', modules)

@@ -3,7 +3,7 @@
     <DefineConstants>$(DefineConstants);BOOKPROOF_ZOTERO</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' != 'false' And '$(BookProofIncludeZotero)' != 'false'">
-    <BookProofModuleReference Include="BookProof.Module.Zotero" StudioModule="Vipl.BookProof.App.References.ZoteroModule" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Zotero" StudioModule="Vipl.BookProof.Zotero.ZoteroModule" StudioHost="Vipl.BookProof.App.References.ZoteroDialogs" ProjectPath="../BookProof.Zotero/BookProof.Zotero.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(BookProofIncludeReferences)' == 'false' Or '$(BookProofIncludeZotero)' == 'false'">
     <!-- #659. A host without the provider never compiles a native store or its session-only fallback. -->

@@ -3,6 +3,7 @@
   <Target Name="GenerateStudioModules" BeforeTargets="BeforeCompile">
     <ItemGroup>
       <_StudioModule Include="@(BookProofModuleReference->HasMetadata('StudioModule'))" />
+      <_StudioHost Include="@(BookProofModuleReference->HasMetadata('StudioHost'))" />
       <_StudioPackage Include="@(BookProofModuleReference)" Condition="'%(BookProofModuleReference.ReferenceOutputAssembly)' != 'false'" />
     </ItemGroup>
     <PropertyGroup>
@@ -19,6 +20,9 @@ internal static class $(BookProofEdition)StudioModules
     internal static global::Vipl.BookProof.Shell.EditionManifest Manifest { get%3B } =
         new( "$(BookProofProduct)", "$(Version)", "$(TargetFramework)", "$(RuntimeIdentifier)", $(_StudioStart),
             [ @(_StudioPackage->'("%(Identity)", "%(Version)")', ', ') ] )%3B
+
+    internal static global::System.Collections.Immutable.ImmutableArray<global::System.Action<global::Microsoft.Extensions.DependencyInjection.IServiceCollection>> HostRegistrations { get%3B } =
+        [ @(_StudioHost->'global::%(StudioHost).Register', ', ') ]%3B
 
     internal static global::System.Collections.Immutable.ImmutableArray<IBookProofModule> Modules { get%3B } =
         [ @(_StudioModule->'new global::%(StudioModule)()', ', ') ]%3B

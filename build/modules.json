@@ -798,7 +798,7 @@
         "lib/net11.0/sr-Latn/BookProof.References.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.References.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Preferences", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -817,7 +817,7 @@
         "lib/net11.0/sr-Latn/BookProof.Zotero.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Zotero.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.References", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.References", "BookProof.Module.Preferences", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.Zotero.TestFixtures"],
       "tests": [
         {

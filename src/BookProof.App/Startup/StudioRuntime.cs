@@ -154,6 +154,10 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IExternalLinks, ExternalLinks>();
         FullStudioModules.Manifest.RegisterPreferences( services, Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData ) );
         services.AddSingleton( _ => new RecoveryLocation( RecoveryLocation.DefaultRoot ) );
+        foreach ( var register in FullStudioModules.HostRegistrations )
+        {
+            register( services );
+        }
         return ModuleComposition.Build( services, FullStudioModules.Modules, configure );
     }
 

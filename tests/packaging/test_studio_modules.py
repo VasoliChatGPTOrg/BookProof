@@ -12,15 +12,19 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from command_matrix import studio_modules
 
 RIBBON = 'Vipl.BookProof.App.Shell.Ribbon.RibbonModule'
-FINDINGS = 'Vipl.BookProof.Findings.FindingsModule'
+# #645, #647 and #648. Keep the exact required session order independent of the MSBuild implementation.
+SERVICES = ('Automation', 'Navigation', 'Proofing', 'RichContent', 'Review', 'Synchronization', 'EpubStructure',
+            'PdfEvidence', 'PrintSetup', 'Publishing', 'DocumentSurfaces', 'SourceEditing', 'Shell', 'Formatting',
+            'Reading', 'Findings')
+REQUIRED = [RIBBON, *(f'Vipl.BookProof.{name}.{name}Module' for name in SERVICES)]
 WORKSPACES = ('Edit', 'Compare', 'Reading', 'Print', 'Structure', 'Review', 'Publishing', 'Styles',
               'References', 'Accessibility', 'Automation', 'Designer')
 # #647: Structure is a reserved namespace in Visual Basic (CA1716). Keep the stable workspace ID.
 NAMESPACES = {'Structure': 'BookStructure'}
 LAYOUTS = [f'Vipl.BookProof.Workspaces.{NAMESPACES.get(name, name)}.{name}WorkspaceModule' for name in WORKSPACES]
 LEXICON = 'Vipl.BookProof.Lexicon.DictionaryModule'
-REFERENCES = 'Vipl.BookProof.App.References.ReferencesModule'
-ZOTERO = 'Vipl.BookProof.App.References.ZoteroModule'
+REFERENCES = 'Vipl.BookProof.References.ReferencesModule'
+ZOTERO = 'Vipl.BookProof.Zotero.ZoteroModule'
 
 
 class StudioModuleTests(unittest.TestCase):
@@ -40,14 +44,14 @@ class StudioModuleTests(unittest.TestCase):
         for host in ('BookProof.App', 'BookProof.SingleView'):
             with self.subTest(host=host), tempfile.TemporaryDirectory() as directory:
                 full = self.manifest(host, directory)
-                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON, REFERENCES, ZOTERO], full)
+                self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON, REFERENCES, ZOTERO], full)
                 # #646: the offline matrix must see the exact same registrations in the same order as MSBuild.
                 self.assertEqual(full, list(studio_modules()))
-                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON, REFERENCES], self.manifest(host, directory, 'Zotero'))
-                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
-                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
+                self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON, REFERENCES], self.manifest(host, directory, 'Zotero'))
+                self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
+                self.assertEqual([*REQUIRED, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
                 switches = [name + 'Workspace' for name in WORKSPACES]
-                self.assertEqual([RIBBON, FINDINGS, *LAYOUTS[:2]], self.manifest(host, directory, 'References', 'Lexicon', *switches))
+                self.assertEqual([*REQUIRED, *LAYOUTS[:2]], self.manifest(host, directory, 'References', 'Lexicon', *switches))
                 for switch, excluded in zip(switches, LAYOUTS, strict=True):
                     with self.subTest(disabled=switch):
                         expected = full if excluded in LAYOUTS[:2] else [name for name in full if name != excluded]
@@ -65,4 +69,11 @@ class StudioModuleTests(unittest.TestCase):
         self.assertEqual(1, sum(Path(item['FullPath']) == manifest for item in items['Compile']))
         types = re.findall(r'new global::([\w.]+)\(\)', manifest.read_text(encoding='utf-8-sig'))
         self.assertEqual([item['StudioModule'] for item in items['BookProofModuleReference'] if 'StudioModule' in item], types)
+        # #659. The same switches exclude both the native adapters and the feature constructors on either host.
+        expected = []
+        if REFERENCES in types:
+            expected.append('Vipl.BookProof.App.References.ReferenceDialogs')
+        if ZOTERO in types:
+            expected.append('Vipl.BookProof.App.References.ZoteroDialogs')
+        self.assertEqual(expected, re.findall(r'global::([\w.]+)\.Register', manifest.read_text(encoding='utf-8-sig')))
         return types

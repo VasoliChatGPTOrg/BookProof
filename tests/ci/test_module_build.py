@@ -533,10 +533,11 @@ class ModuleBuildTests(unittest.TestCase):
         path = 'src/BookProof.Preferences/PreferenceStore.cs'
         changed = {**files, path: (files[path][0], 'b' * 40)}
         after = plan(registry, changed)['modules']
-        # #680 and #682. Each domain registers its own file in the active profile.
+        # #659, #680 and #682. Each domain registers its own file in the active profile.
         self.assertEqual({owner, 'BookProof.Module.Lexicon', 'BookProof.Module.Shell',
                           'BookProof.Module.Proofing', 'BookProof.Module.Automation',
-                          'BookProof.Module.PrintSetup', 'BookProof.Module.Reading'},
+                          'BookProof.Module.PrintSetup', 'BookProof.Module.Reading',
+                          'BookProof.Module.References', 'BookProof.Module.Zotero', 'BookProof.Module.Zotero.Desktop'},
                          {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):

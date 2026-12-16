@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Vipl.BookProof.App.References;
 
 internal interface IReferenceDialogs
@@ -35,6 +37,11 @@ internal interface IReferenceDialogs
 
 internal sealed class ReferenceDialogs( IWorkspaceStorage storage ) : IReferenceDialogs
 {
+    internal static void Register( IServiceCollection services )
+    {
+        services.AddSingleton<IReferenceDialogs, ReferenceDialogs>();
+    }
+
     private const string CitationStylePattern = "*.csl";
 
     public Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
