@@ -184,6 +184,8 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
             case AutomationStageKind.Move:
                 TransformRules = TransformRuleFile.Parse( rulesFile );
                 break;
+            default:
+                throw new ArgumentOutOfRangeException( nameof( shown ), shown, null );
         }
     }
 
