@@ -27,7 +27,8 @@ internal sealed partial class FindingsSuite
         host.BeforeChoice = () => host.AvailableSession = other;
         host.Revealed = null;
         await navigation.AuditAsync( () => true, CancellationToken.None );
-        Check( host.Presentations == 2 && host.Revealed is null && host.Message == FindingsText.AccessibilityFindingsStale );
+        Check( host is { Presentations: 2, Revealed: null } );
+        Check( host.Message == FindingsText.AccessibilityFindingsStale );
         Check( host.Current?.Invoke() == false );
     }
 
