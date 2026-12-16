@@ -3,7 +3,7 @@ namespace Vipl.BookProof.Proofing;
 public sealed record SuppressedProofingOccurrence( ProofingDiagnostic Finding, string Context );
 
 /// <summary>One view's published check and temporary ignores. Late scans cannot change the active results or their ignore list.</summary>
-public sealed class ProofingResults( FindingsRegistry registry )
+public sealed class ProofingResults( FindingsRegistry registry, Action? published = null )
 {
     private ProofingQueue? _queue;
     private const int ProofingContextCharacters = 16;
@@ -81,6 +81,7 @@ public sealed class ProofingResults( FindingsRegistry registry )
         _ignoredOccurrences = retainedIgnores;
         _ignoredOccurrenceSession = request.Session;
         _queue = new( request, settings, results, live, providers );
+        published?.Invoke();
         return true;
     }
 

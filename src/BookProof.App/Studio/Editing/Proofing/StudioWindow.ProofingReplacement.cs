@@ -51,7 +51,7 @@ public sealed partial class StudioWindow
 
         public void Publish( FindingsRun run, ProofingScope scope, ProofingQueue previous, ProofingDiagnostic[] findings,
             IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )> resolved ) =>
-            window.SetProofingResults( run, scope, previous.Settings, findings, providers: previous.Providers, resolved: resolved );
+            window.ProofingChecks.Publish( run, scope, previous.Settings, findings, providers: previous.Providers, resolved: resolved );
 
         public Task RefreshAsync() => window.RefreshAfterDraftEditAsync();
     }

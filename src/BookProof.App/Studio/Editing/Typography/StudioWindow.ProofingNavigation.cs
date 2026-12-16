@@ -9,7 +9,7 @@ public sealed partial class StudioWindow
     private ProofingCommands ProofingTools => _proofingCommands ??= new( () => ActiveProofing, () => CustomTabs.Workspace?.Id,
         () => CurrentProofingQueue is not null, HasListedProofingIssue, UiText.Lookup );
 
-    private ProofingResults ProofingChecks => field ??= new( Findings );
+    private ProofingResults ProofingChecks => field ??= new( Findings, ProofingPublished );
     private ProofingDiagnostic? ActiveProofingIssue => ActiveProofing?.ActiveFinding;
     private readonly TextBlock _proofingCounter = Text( "", StudioClasses.Muted );
 
@@ -60,14 +60,10 @@ public sealed partial class StudioWindow
         _status.ShowIssues( count );
     }
 
-    private bool SetProofingResults( FindingsRun run, ProofingScope request, ProofingSettings settings, IReadOnlyList<ProofingDiagnostic> findings, bool live = false,
-        ProofingProviders? providers = null, IEnumerable<( ProofingDiagnostic Diagnostic, FindingResolution Resolution )>? resolved = null )
+    private void ProofingPublished()
     {
-        if ( !ProofingChecks.Publish( run, request, settings, findings, live, providers, resolved ) )
-            return false;
         ActiveProofing?.SelectFinding( null );
         UpdateContentCommands();
-        return true;
     }
 
     /// <summary>Forgets the proofing queue and withdraws its registry result.</summary>

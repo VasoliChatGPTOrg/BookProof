@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
                 {
                     var request = new ProofingScope( session, book, version, ProofingScopeKind.Section, buffer.Path, null,
                         [ scanned.Source ], UiText.LiveProofingChangedSource );
-                    SetProofingResults( run, request, settings, scanned.Findings, live: true, providers: scanned.Providers );
+                    ProofingChecks.Publish( run, request, settings, scanned.Findings, live: true, providers: scanned.Providers );
                 }
             }
             finally

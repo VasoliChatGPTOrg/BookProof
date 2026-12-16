@@ -59,7 +59,8 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
             {
                 var session = await Open();
                 var registry = new FindingsRegistry();
-                var results = new ProofingResults( registry );
+                var published = 0;
+                var results = new ProofingResults( registry, () => published ++ );
                 ProofingDiagnostic issue = new( Chapter, new( 2, 1 ), "x" );
                 ProofingScope scope = new( session, session.Project.After!, session.ChangeVersion, ProofingScopeKind.Section, Chapter, null,
                     [ new( Chapter, "abx", 0, 3, [] ) ], "Section" );
@@ -82,8 +83,12 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
                 Check( results.Current( session )!.Open.IsEmpty );
                 var late = Begin();
                 var latest = Begin();
+                // #648 and #654. Only a published queue may clear the active finding and refresh the host commands.
+                var before = published;
                 Check( !results.Publish( late, changed, new(), [ issue ] ) );
+                Check( published == before );
                 Check( results.Publish( latest, scope, new(), [ issue ] ) );
+                Check( published == before + 1 );
                 Check( !results.Current( session )!.Findings.Any() && results.Ignored( session ).Single().Finding == issue );
                 Check( results.Publish( Begin(), changed, new(), [ issue ] ) );
                 Check( results.Current( session )!.Open.Single() == issue && !results.Ignored( session ).Any() );

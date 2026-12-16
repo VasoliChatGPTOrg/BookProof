@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
             if ( result is not { } completed || !work.IsCurrent || !CurrentProofingScope( request ) )
                 return;
 
-            if ( SetProofingResults( run, request, settings, completed.Findings, providers: completed.Providers ) )
+            if ( ProofingChecks.Publish( run, request, settings, completed.Findings, providers: completed.Providers ) )
             {
                 await ShowProofingIssuesAsync();
             }
