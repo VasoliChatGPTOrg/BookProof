@@ -1204,6 +1204,29 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertEqual('/data/project/' + baseline.relative_to(root).as_posix(), scan[scan.index('--baseline') + 1])
             self.assertEqual(('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json')), gate)
 
+    # #666, build 1781. A Docker startup failure can retry the public pull once.
+    # A scanner failure must still block promotion without retrying or skipping the SARIF gate.
+    def test_module_qodana_recovers_only_from_docker_startup_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config_path = root / 'scope.yaml'
+            with patch('scoped_quality.ROOT', root), patch.dict('os.environ', {'GITHUB_ACTIONS': 'true'}), \
+                    patch('scoped_quality.run') as run:
+                run.side_effect = [subprocess.CalledProcessError(125, 'docker'), None, None, None, None]
+                run_qodana(config_path, root)
+                scan, pull, retry, cleanup, gate = [call.args for call in run.call_args_list]
+                self.assertEqual(('docker', '--config'), pull[:2])
+                self.assertEqual(('pull', 'jetbrains/qodana-dotnet:2026.3'), pull[3:])
+                self.assertIn(pull[-1], scan)
+                self.assertEqual(scan, retry)
+                self.assertEqual(('sudo', 'chown'), cleanup[:2])
+                self.assertIn('scripts/check_sarif.py', gate)
+                run.reset_mock()
+                run.side_effect = [subprocess.CalledProcessError(1, 'docker'), None]
+                with self.assertRaises(subprocess.CalledProcessError):
+                    run_qodana(config_path, root)
+                self.assertEqual([scan, cleanup], [call.args for call in run.call_args_list])
+
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
         # #663 and #667: a failure cannot publish a composition or start its
         # dependents, but a verified independent package can serve the retry.
