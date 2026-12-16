@@ -4,9 +4,9 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private SelectionHost SourceHost => field ??= new( this );
-    private SourceSelectionState Selections => field ??= new( SourceHost );
-    private SourceContentEdits ContentEdits => field ??= new( SourceHost, _sourceEdits, _sourceWork );
+    private SelectionHost SourceSelectionHost => field ??= new( this );
+    private SourceSelectionState Selections => field ??= new( SourceSelectionHost );
+    private SourceContentEdits ContentEdits => field ??= new( SourceSelectionHost, _sourceEdits, _sourceWork );
 
     private sealed class SelectionHost( StudioWindow window ) : ISourceSelectionHost, ISourceEditHost
     {
