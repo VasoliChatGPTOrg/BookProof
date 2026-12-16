@@ -243,4 +243,37 @@
   <data name="RemoveLink" xml:space="preserve">
     <value>Remove link</value>
   </data>
+  <data name="EndnoteInserted" xml:space="preserve">
+    <value>Endnote inserted; its body is in {0}.</value>
+  </data>
+  <data name="FootnoteEditContextChanged" xml:space="preserve">
+    <value>The footnote context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="FootnoteUpdated" xml:space="preserve">
+    <value>Footnote reference, body and backlinks updated.</value>
+  </data>
+  <data name="IndexEntryAdded" xml:space="preserve">
+    <value>“{0}” added to the index in {1}.</value>
+  </data>
+  <data name="IndexGenerated" xml:space="preserve">
+    <value>Index regenerated: {0} entries in {1}.</value>
+  </data>
+  <data name="IndexPreview" xml:space="preserve">
+    <value>The index in {1} will hold {0} entries. {2} marked occurrences are added and {3} locators without an occurrence are removed.</value>
+  </data>
+  <data name="IndexPreviewLine" xml:space="preserve">
+    <value>{0}  ({1})</value>
+  </data>
+  <data name="NoIndexTerms" xml:space="preserve">
+    <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
+  </data>
+  <data name="RemoveFootnoteAndBody" xml:space="preserve">
+    <value>Remove reference {0}? It is the last reference to its note, so the note body in {1} is deleted too: “{2}”. Undo restores both.</value>
+  </data>
+  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
+    <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
+  </data>
+  <data name="RibbonInsertIndex" xml:space="preserve">
+    <value>Insert index</value>
+  </data>
 </root>

@@ -1285,12 +1285,6 @@
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>Извор, избор или профил валидације је промењен. Поново отворите уређивач табеле за тренутни садржај.</value>
   </data>
-  <data name="FootnoteEditContextChanged" xml:space="preserve">
-    <value>Контекст фусноте се променио док је уређивач био отворен. Новије измене су сачуване.</value>
-  </data>
-  <data name="FootnoteUpdated" xml:space="preserve">
-    <value>Референца, текст фусноте и повратне везе су ажурирани.</value>
-  </data>
   <data name="PageMarkerEditContextChanged" xml:space="preserve">
     <value>Контекст ознаке странице се променио док је уређивач био отворен. Новије измене су сачуване.</value>
   </data>
@@ -2302,12 +2296,6 @@
   <data name="FootnoteRemoved" xml:space="preserve">
     <value>Референца фусноте је уклоњена.</value>
   </data>
-  <data name="RemoveFootnoteAndBody" xml:space="preserve">
-    <value>Уклонити референцу {0}? То је последња референца на напомену, па се брише и тело напомене у {1}: „{2}”. Опозив враћа обоје.</value>
-  </data>
-  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
-    <value>Уклонити референцу {0} и њену повратну везу? Тело напомене остаје због осталих референци ({1}).</value>
-  </data>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
   </data>
@@ -2320,14 +2308,8 @@
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Фусноте су пренумерисане у документима: {0}.</value>
   </data>
-  <data name="EndnoteInserted" xml:space="preserve">
-    <value>Енднота је уметнута; њено тело је у {0}.</value>
-  </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Унакрсна референца на {0} је додата у нацрт.</value>
-  </data>
-  <data name="IndexEntryAdded" xml:space="preserve">
-    <value>„{0}” је додат у индекс у {1}.</value>
   </data>
   <data name="ApplyBookColors" xml:space="preserve">
     <value>Примени боје</value>
@@ -2458,9 +2440,6 @@
   <data name="RibbonMarkIndexEntry" xml:space="preserve">
     <value>Означи одредницу индекса</value>
   </data>
-  <data name="RibbonInsertIndex" xml:space="preserve">
-    <value>Уметни индекс</value>
-  </data>
   <data name="RibbonZotero" xml:space="preserve">
     <value>Zotero</value>
   </data>
@@ -2520,18 +2499,6 @@
   </data>
   <data name="PinTab" xml:space="preserve">
     <value>Закачи картицу</value>
-  </data>
-  <data name="NoIndexTerms" xml:space="preserve">
-    <value>Књига нема означених одредница индекса. Најпре означите појмове командом „Означи одредницу индекса”.</value>
-  </data>
-  <data name="IndexPreview" xml:space="preserve">
-    <value>Индекс у {1} имаће {0} одредница. Додаје се {2} означених појављивања, а уклања {3} локатора без појављивања.</value>
-  </data>
-  <data name="IndexPreviewLine" xml:space="preserve">
-    <value>{0}  ({1})</value>
-  </data>
-  <data name="IndexGenerated" xml:space="preserve">
-    <value>Индекс је поново направљен: {0} одредница у {1}.</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Распореди радног простора</value>

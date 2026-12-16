@@ -2,6 +2,8 @@ using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
+using Vipl.BookProof.Notes;
+using Vipl.BookProof.RichContent.Localization;
 using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.RichContent.Tests;
@@ -13,6 +15,27 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        // #678 and #654, caf1dd50. A note dialog must not apply after the editor selection changes.
+        await Test( "Moving the selection during footnote confirmation preserves the original source", async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, "<p>First passage</p>" ) ) );
+            var buffer = session.Open( BookSide.Revision, Chapter );
+            var before = buffer.Draft;
+            var offset = before.IndexOf( "passage", StringComparison.Ordinal );
+            var current = true;
+            string? status = null;
+            ApparatusEdits edit = new( session, buffer, offset, offset, () => current, message => status = message,
+                ( _, _ ) => throw new CheckFailedException( "A stale note was applied" ), CancellationToken.None );
+            await edit.EditNoteAsync( false, ( target, _ ) =>
+            {
+                Check( !target.Existing && target.ReferencePath == Chapter );
+                current = false;
+                return Task.FromResult<FootnoteEdit?>( new( "1", "Note" ) );
+            } );
+            Check( status == RichContentText.FootnoteEditContextChanged );
+            Check( buffer.Draft == before && !buffer.Modified && !session.CanUndo );
+        } );
         await PageMarkerEditing();
         await TransactionalHistory();
         await ImageEditing();

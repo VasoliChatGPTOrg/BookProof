@@ -1284,12 +1284,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>The source, selection or validation profile changed. Reopen the table editor for the current content.</value>
   </data>
-  <data name="FootnoteEditContextChanged" xml:space="preserve">
-    <value>The footnote context changed while the editor was open. Your newer edits were preserved.</value>
-  </data>
-  <data name="FootnoteUpdated" xml:space="preserve">
-    <value>Footnote reference, body and backlinks updated.</value>
-  </data>
   <data name="PageMarkerEditContextChanged" xml:space="preserve">
     <value>The page marker context changed while the editor was open. Your newer edits were preserved.</value>
   </data>
@@ -2301,12 +2295,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FootnoteRemoved" xml:space="preserve">
     <value>Footnote reference removed.</value>
   </data>
-  <data name="RemoveFootnoteAndBody" xml:space="preserve">
-    <value>Remove reference {0}? It is the last reference to its note, so the note body in {1} is deleted too: “{2}”. Undo restores both.</value>
-  </data>
-  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
-    <value>Remove reference {0} and its backlink? The note body stays for its {1} other references.</value>
-  </data>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>The book changed. Reopen the language inventory to navigate.</value>
   </data>
@@ -2319,14 +2307,8 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Footnotes renumbered in {0} documents.</value>
   </data>
-  <data name="EndnoteInserted" xml:space="preserve">
-    <value>Endnote inserted; its body is in {0}.</value>
-  </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Cross-reference to {0} added to the draft.</value>
-  </data>
-  <data name="IndexEntryAdded" xml:space="preserve">
-    <value>“{0}” added to the index in {1}.</value>
   </data>
   <data name="ApplyBookColors" xml:space="preserve">
     <value>Apply colors</value>
@@ -2457,9 +2439,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="RibbonMarkIndexEntry" xml:space="preserve">
     <value>Mark index entry</value>
   </data>
-  <data name="RibbonInsertIndex" xml:space="preserve">
-    <value>Insert index</value>
-  </data>
   <data name="RibbonZotero" xml:space="preserve">
     <value>Zotero</value>
   </data>
@@ -2519,18 +2498,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="PinTab" xml:space="preserve">
     <value>Pin tab</value>
-  </data>
-  <data name="NoIndexTerms" xml:space="preserve">
-    <value>The book has no marked index term. Mark terms with Mark index entry first.</value>
-  </data>
-  <data name="IndexPreview" xml:space="preserve">
-    <value>The index in {1} will hold {0} entries. {2} marked occurrences are added and {3} locators without an occurrence are removed.</value>
-  </data>
-  <data name="IndexPreviewLine" xml:space="preserve">
-    <value>{0}  ({1})</value>
-  </data>
-  <data name="IndexGenerated" xml:space="preserve">
-    <value>Index regenerated: {0} entries in {1}.</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Workspace layouts</value>

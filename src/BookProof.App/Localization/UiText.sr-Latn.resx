@@ -1284,12 +1284,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TableEditContextChanged" xml:space="preserve">
     <value>Izvor, izbor ili profil validacije je promenjen. Ponovo otvorite uređivač tabele za trenutni sadržaj.</value>
   </data>
-  <data name="FootnoteEditContextChanged" xml:space="preserve">
-    <value>Kontekst fusnote se promenio dok je uređivač bio otvoren. Novije izmene su sačuvane.</value>
-  </data>
-  <data name="FootnoteUpdated" xml:space="preserve">
-    <value>Referenca, tekst fusnote i povratne veze su ažurirani.</value>
-  </data>
   <data name="PageMarkerEditContextChanged" xml:space="preserve">
     <value>Kontekst oznake stranice se promenio dok je uređivač bio otvoren. Novije izmene su sačuvane.</value>
   </data>
@@ -2301,12 +2295,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FootnoteRemoved" xml:space="preserve">
     <value>Referenca fusnote je uklonjena.</value>
   </data>
-  <data name="RemoveFootnoteAndBody" xml:space="preserve">
-    <value>Ukloniti referencu {0}? To je poslednja referenca na napomenu, pa se briše i telo napomene u {1}: „{2}”. Opoziv vraća oboje.</value>
-  </data>
-  <data name="RemoveFootnoteReferenceOnly" xml:space="preserve">
-    <value>Ukloniti referencu {0} i njenu povratnu vezu? Telo napomene ostaje zbog ostalih referenci ({1}).</value>
-  </data>
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Knjiga je izmenjena. Ponovo otvorite popis jezika za navigaciju.</value>
   </data>
@@ -2319,14 +2307,8 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Fusnote su prenumerisane u dokumentima: {0}.</value>
   </data>
-  <data name="EndnoteInserted" xml:space="preserve">
-    <value>Endnota je umetnuta; njeno telo je u {0}.</value>
-  </data>
   <data name="CrossReferenceInserted" xml:space="preserve">
     <value>Unakrsna referenca na {0} je dodata u nacrt.</value>
-  </data>
-  <data name="IndexEntryAdded" xml:space="preserve">
-    <value>„{0}” je dodat u indeks u {1}.</value>
   </data>
   <data name="ApplyBookColors" xml:space="preserve">
     <value>Primeni boje</value>
@@ -2457,9 +2439,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonMarkIndexEntry" xml:space="preserve">
     <value>Označi odrednicu indeksa</value>
   </data>
-  <data name="RibbonInsertIndex" xml:space="preserve">
-    <value>Umetni indeks</value>
-  </data>
   <data name="RibbonZotero" xml:space="preserve">
     <value>Zotero</value>
   </data>
@@ -2519,18 +2498,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PinTab" xml:space="preserve">
     <value>Zakači karticu</value>
-  </data>
-  <data name="NoIndexTerms" xml:space="preserve">
-    <value>Knjiga nema označenih odrednica indeksa. Najpre označite pojmove komandom „Označi odrednicu indeksa”.</value>
-  </data>
-  <data name="IndexPreview" xml:space="preserve">
-    <value>Indeks u {1} imaće {0} odrednica. Dodaje se {2} označenih pojavljivanja, a uklanja {3} lokatora bez pojavljivanja.</value>
-  </data>
-  <data name="IndexPreviewLine" xml:space="preserve">
-    <value>{0}  ({1})</value>
-  </data>
-  <data name="IndexGenerated" xml:space="preserve">
-    <value>Indeks je ponovo napravljen: {0} odrednica u {1}.</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Rasporedi radnog prostora</value>
