@@ -47,6 +47,11 @@ class StudioModuleTests(unittest.TestCase):
                 self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON, REFERENCES, ZOTERO], full)
                 # #646: the offline matrix must see the exact same registrations in the same order as MSBuild.
                 self.assertEqual(full, list(studio_modules()))
+                # #662/#683. Removing the dashboard also removes its layout on either host.
+                publishing = {'Vipl.BookProof.Publishing.PublishingModule',
+                              'Vipl.BookProof.Workspaces.Publishing.PublishingWorkspaceModule'}
+                self.assertEqual([name for name in full if name not in publishing],
+                                 self.manifest(host, directory, 'Publishing'))
                 self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON, REFERENCES], self.manifest(host, directory, 'Zotero'))
                 self.assertEqual([*REQUIRED, *LAYOUTS, LEXICON], self.manifest(host, directory, 'References'))
                 self.assertEqual([*REQUIRED, *LAYOUTS], self.manifest(host, directory, 'References', 'Lexicon'))
