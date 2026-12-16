@@ -71,6 +71,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
                 Check( !group.Items.IsEmpty && !string.IsNullOrWhiteSpace( group.Caption ), section.Id );
             }
         }
+        // #647 and #671. The standalone View tab shares Full's section order while supplying its own controls.
+        Check( ribbon.Sections( StudioRibbonTab.View ).Select( section => section.Id ).SequenceEqual( [ "document", "appearance", "display", "panels" ] ) );
         Check( ribbon.Sections( StudioRibbonTab.Reading ).All( section => section.Id != "dictionaries" ) );
         var settings = services.GetRequiredService<ApplicationMenuLayout>().Commands( ApplicationMenuLayout.Settings );
         Check( settings.Single().Command == "document-view-preferences" );
@@ -189,13 +191,21 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         }
     }
 
+    private static CommandRouter ReaderRouter( EditionText text, ImmutableArray<( string Id, string TitleKey, string Icon )> entries,
+        Action<CommandRouter> register )
+    {
+        var definitions = entries.Select( entry =>
+            new CommandDefinition( entry.Id, text.Lookup( entry.TitleKey ), ReadingText.RibbonReading, Icon: entry.Icon ) ).ToArray();
+        var router = new CommandRouter( () => null, () => definitions );
+        router.RegisterContentGroup( () => register( router ) );
+        router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+        return router;
+    }
+
     // #646, #649 and #671. The standalone reader must resolve both captions and end-of-book messages without App.
     private static async Task CheckNavigationAsync( EditingSession session, EditionText text )
     {
-        var definitions = ReadingNavigationCommands.Definitions.Select( entry =>
-            new CommandDefinition( entry.Id, text.Lookup( entry.TitleKey ), ReadingText.RibbonReading, Icon: entry.Icon ) ).ToArray();
         var commands = new ReadingNavigationCommands( () => session, text.Lookup );
-        var router = new CommandRouter( () => null, () => definitions );
         string? status = null;
         var clean = false;
         ReadingActions actions = new( () => throw new InvalidOperationException(),
@@ -204,8 +214,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
             ( _, _ ) => false,
             message => status = message,
             () => clean = !clean );
-        router.RegisterContentGroup( () => commands.Register( router, actions ) );
-        router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+        var router = ReaderRouter( text, ReadingNavigationCommands.Definitions, registry => commands.Register( registry, actions ) );
         // #434 and #655. An independent reader can enter clean view without installing the editor.
         Check( await router.ExecuteAsync( "reading-clean" ) is null && clean );
         Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == ReadingText.ReadAtFirstChapter );
@@ -253,14 +262,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         session.Open( BookSide.Original, chapter );
         var version = session.ChangeVersion;
         var text = new EditionText( () => ReadingStudioModules.Modules );
-        var definitions = SourcePageCommands.Definitions.Select( entry =>
-            new CommandDefinition( entry.Id, text.Lookup( entry.TitleKey ), ReadingText.RibbonReading, Icon: entry.Icon ) ).ToArray();
-        var router = new CommandRouter( () => null, () => definitions );
         string? status = null;
         List<DocumentLocation> opened = [];
         var pages = new SourcePageCommands( () => session, () => 0, _ => Task.FromResult<int?>( 0 ), OpenAsync, message => status = message );
-        router.RegisterContentGroup( () => pages.Register( router, () => null ) );
-        router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+        var router = ReaderRouter( text, SourcePageCommands.Definitions, registry => pages.Register( registry, () => null ) );
 
         // #435. A shared viewport offset and identical labels must not lose the exact marker or wrap at the end.
         Check( await router.ExecuteAsync( "source-page-go" ) is null && opened is [ { Path: chapter, ElementId: "first" } ] );

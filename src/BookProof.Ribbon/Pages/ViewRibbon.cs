@@ -12,38 +12,38 @@ public static class ViewRibbon
     /// <summary>A standalone reader has neither source editors nor comparison, PDF or proofing panels.</summary>
     internal static WorkspaceRibbon Reader( Func<string, string> text )
     {
-        const StudioRibbonTab tab = StudioRibbonTab.View;
         var tools = new RibbonTools( text );
-        return new( new( tab, 110, () => text( "View" ) ),
-            new RibbonSection( tab, "document", 10, () => tools.Group( "Document", 0,
-                tools.Pair( ( "focus-find", "FindInEPUB", "search" ), ( "reading-fit-width", "FitWidth", "fit-width" ) ) ) ),
-            new RibbonSection( tab, "appearance", 20, () => Appearance( tools ) ),
-            new RibbonSection( tab,
-                "display",
-                30,
-                () => tools.Group( "RibbonDisplay", 2,
-                    new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
-                        tools.Small( "document-view-preferences", "DocumentViewPreferences", "settings" ) ) ) ),
-            new RibbonSection( tab,
-                "panels",
-                40,
-                () => tools.Group( "Panels", 0,
-                    tools.Pair( ( "toggle-panel:bookmarks", "RibbonBookmarks", "bookmark" ), ( "panel-annotations", "RibbonAnnotations", "list" ) ),
-                    tools.Small( "toggle-panel:history", "History", "history" ) ) ) );
+        return Compose( text, tools,
+            () => tools.Group( "Document", 0, tools.Pair( ( "focus-find", "FindInEPUB", "search" ), ( "reading-fit-width", "FitWidth", "fit-width" ) ) ),
+            Display, Panels );
+
+        RibbonGroupContent Display() => tools.Group( "RibbonDisplay", 2,
+            new RibbonColumn( new RibbonCheckBox( "toggle-page-markers", text( "RibbonPageMarkers" ) ),
+                tools.Small( "document-view-preferences", "DocumentViewPreferences", "settings" ) ) );
+
+        RibbonGroupContent Panels() => tools.Group( "Panels", 0,
+            tools.Pair( ( "toggle-panel:bookmarks", "RibbonBookmarks", "bookmark" ), ( "panel-annotations", "RibbonAnnotations", "list" ) ),
+            tools.Small( "toggle-panel:history", "History", "history" ) );
     }
 
-    private static RibbonGroupContent Appearance( RibbonTools tools ) => tools.Group( "Appearance", 1,
-        new RibbonColumn( new RibbonControl<ViewRibbonField>( ViewRibbonField.Appearance ), new RibbonField( RibbonFieldKind.ReadingGallery ) ) );
+    private static WorkspaceRibbon Compose( Func<string, string> text, RibbonTools tools,
+        Func<RibbonGroupContent> document, Func<RibbonGroupContent> display, Func<RibbonGroupContent> panels )
+    {
+        const StudioRibbonTab tab = StudioRibbonTab.View;
+        return new( new( tab, 110, () => text( "View" ) ),
+            new RibbonSection( tab, "document", 10, document ),
+            new RibbonSection( tab, "appearance", 20, Appearance ),
+            new RibbonSection( tab, "display", 30, display ),
+            new RibbonSection( tab, "panels", 40, panels ) );
+
+        RibbonGroupContent Appearance() => tools.Group( "Appearance", 1,
+            new RibbonColumn( new RibbonControl<ViewRibbonField>( ViewRibbonField.Appearance ), new RibbonField( RibbonFieldKind.ReadingGallery ) ) );
+    }
 
     public static WorkspaceRibbon Create( Func<string, string> text )
     {
-        const StudioRibbonTab tab = StudioRibbonTab.View;
         var tools = new RibbonTools( text );
-        return new( new( tab, 110, () => text( "View" ) ),
-            new RibbonSection( tab, "document", 10, Document ),
-            new RibbonSection( tab, "appearance", 20, () => Appearance( tools ) ),
-            new RibbonSection( tab, "display", 30, Display ),
-            new RibbonSection( tab, "panels", 40, Panels ) );
+        return Compose( text, tools, Document, Display, Panels );
 
         RibbonGroupContent Document() => tools.Group( "Document",
             0,
