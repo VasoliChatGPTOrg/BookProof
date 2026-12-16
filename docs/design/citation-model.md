@@ -334,7 +334,9 @@ never refreshes.
 `CitationRefresh.Prepare` reads the book off the UI thread and changes nothing. It renders every citation of the reading order,
 linked or generated, so numbering counts them all. Each citation renders in the language Add citation gives it: the saved
 locale, or without one the language inherited at its element; the book renders once per such language, always with all its
-citations, and the bibliography renders in the saved locale or the style's default. Then it:
+citations, and the bibliography renders in the saved locale or, without one (#687, consistent with its citations), in the language
+of the body of the document that holds it, else the book's, else the style's default; insertion uses the same rule, so a refresh
+right after it finds the language current, and a bibliography written in the style's default earlier moves to that language. Then it:
 
 - rewrites the content of a generated citation's element when its rendering changed, records the new text in its anchor and
   shifts the anchor of a citation whose element encloses it and whose text follows it;

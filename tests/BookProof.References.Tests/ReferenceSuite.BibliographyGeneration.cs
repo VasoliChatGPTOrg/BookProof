@@ -8,6 +8,9 @@ internal sealed partial class ReferenceSuite
     private const string BibliographyHeading = "Literatura <i>&</i>";
     private const string InlineStyleFinding = "Inline style";
     private const string UnapprovedClassFinding = "Unapproved class";
+
+    /// <summary>The document of <see cref="BibliographySession"/> that holds the citations and receives the bibliography.</summary>
+    private const string BibliographyDocument = "b.xhtml";
     private const string UnapprovedAttributeFinding = "Unapproved attribute";
 
     private static void BibliographyRefused( Action operation, string expectedMessage )
@@ -51,6 +54,19 @@ internal sealed partial class ReferenceSuite
         };
         session.ChangeCitations( library, escaped );
         return ( session, session.Project.Citations, [ .. original.OriginalContent ] );
+    }
+
+    /// <summary>
+    /// The bibliography session with the bundled APA style as the project style and no saved locale, its style, its revision and the
+    /// source of <see cref="BibliographyDocument"/>.
+    /// </summary>
+    private static async Task<( EditingSession Session, CitationStyleChoice Style, Book Book, string Source )> ApaBibliographySession()
+    {
+        var ( session, _, _ ) = await BibliographySession();
+        var style = BundledStyle( ApaStyleId );
+        UseProjectStyle( session, style );
+        var book = session.Project.After!;
+        return ( session, style, book, book.GetDocumentSource( BibliographyDocument ) );
     }
 
     private async Task BibliographyGenerationChecks()
@@ -165,17 +181,51 @@ internal sealed partial class ReferenceSuite
                     "The exported EPUB did not keep the generated bibliography" );
             } );
 
+        // Issue #687 ("verify ... locale consistency"), transferred from the #388 open point "without a saved locale, the bibliography
+        // uses the style default while citations follow the inherited language": without a saved locale the bibliography renders in the
+        // language of the body of its document, else the book's, as a citation takes the language at its place, so a Serbian document
+        // gets Serbian bibliography terms from an en-US style. A refresh right after insertion plans no change, one inserted under the
+        // old rule (the style default) is moved to that language, and a saved locale still decides both.
+        await Test( "Without a saved locale a bibliography renders in the language of its document, as its citations do, and a saved locale still decides",
+            async () =>
+            {
+                var ( session, style, book, written ) = await ApaBibliographySession();
+                const string path = BibliographyDocument;
+                var source = written.Replace( "<html ", "<html lang=\"sr-Latn-RS\" xml:lang=\"sr-Latn-RS\" ", StringComparison.Ordinal );
+                await book.ReplaceDocumentSourceAsync( path, source );
+                var holder = SourceXml.Read( source ).ToArray();
+                var language = BibliographyGeneration.Language( style, book, holder );
+                var citation = style.LanguageAt( holder.First( element => element.Local == "p" ).Effective );
+                Check( language == "sr-Latn-RS" && citation == language && style.LanguageAt( null ) != language,
+                    $"The bibliography language {language} is not its citations' {citation}" );
+
+                var scope = CitationScope.Collect( session.Project.Citations, book );
+                var serbian = BibliographyGeneration.Prepare( scope, style, "Literatura", language: language );
+                var english = BibliographyGeneration.Prepare( scope, style, "Literatura" );
+                Check( serbian.Language == "sr-Latn-RS" && english.Language == style.LanguageAt( null ),
+                    $"The bibliography did not take the document's language: {serbian.Language} / {english.Language}" );
+                await book.ReplaceDocumentSourceAsync( path, BibliographyGeneration.InsertAtEnd( source, serbian ).Text );
+                Check( CitationRefresh.Prepare( session.Project.Citations, book ).Changes.IsEmpty, "A refresh right after insertion changed the bibliography" );
+
+                await book.ReplaceDocumentSourceAsync( path, BibliographyGeneration.InsertAtEnd( source, english ).Text );
+                var moved = CitationRefresh.Prepare( session.Project.Citations, book ).Changes;
+                Check( moved.Any( change => change is { Target: CitationRefreshTarget.BibliographyLanguage, After: "sr-Latn-RS" } ),
+                    "A bibliography in the style's default language was not moved to its document's language" );
+
+                var saved = BundledStyle( ApaStyleId, "en-US" );
+                UseProjectStyle( session, saved );
+                Check( BibliographyGeneration.Language( saved, book, holder ) == "en-US" && CitationRefresh.Prepare( session.Project.Citations, book ).Changes
+                           .All( change => change.Target != CitationRefreshTarget.BibliographyLanguage ),
+                    "A saved locale did not decide the bibliography language" );
+            } );
+
         // Issue #393 (valid XHTML and stable entry IDs): actual IDs, including character references, are reserved; comments
         // never reserve IDs. Repeated generation keeps those assignments, and a malformed generated body is not overwritten.
         await Test( "Bibliography reserves decoded XHTML IDs and keeps its IDs on refresh",
             async () =>
             {
-                var ( session, _, _ ) = await BibliographySession();
-                var style = BundledStyle( ApaStyleId );
-                UseProjectStyle( session, style );
-                var book = session.Project.After!;
-                const string path = "b.xhtml";
-                var source = book.GetDocumentSource( path );
+                var ( session, style, book, source ) = await ApaBibliographySession();
+                const string path = BibliographyDocument;
                 var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( session.Project.Citations, book ), style, "Literatura" );
                 var ids = EntryIds( BibliographyGeneration.InsertAtEnd( source, bibliography ).Text );
                 var declared = $"<p id='&#98;{ids[ 0 ][ 1 .. ]}'>Existing anchor</p><!-- id='{ids[ 1 ]}' -->";

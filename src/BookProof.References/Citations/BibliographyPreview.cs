@@ -36,7 +36,10 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
             }
 
             var choice = CitationStyles.Choice( library, ct );
-            var bibliography = BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, ct );
+            // A bibliography in a document of its own goes into a new document, which takes the book's language.
+            var holder = settings.Placement == BibliographyPlacement.OwnDocument ? null : SourceXml.Read( revision.GetDocumentSource( destination ), ct );
+            var language = BibliographyGeneration.Language( choice, revision, holder );
+            var bibliography = BibliographyGeneration.Prepare( scope, choice, settings.Heading, settings.HeadingLevel, language, ct );
             var intro = settings.Placement switch
             {
                 BibliographyPlacement.EndOfBook => ReferenceUiText.BibliographyIntroEndOfBook,
