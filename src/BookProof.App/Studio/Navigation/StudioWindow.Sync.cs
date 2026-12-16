@@ -272,23 +272,21 @@ public sealed partial class StudioWindow
         : UiText.ShowAndLoadAtLeastTwoSelectedSourcesTo;
 
     // Session: reset by CancelSynchronization.
-    private readonly LatestOperation _syncWork = new();
+    private SyncCoordinator? _coordinator;
+    private SyncCoordinator Synchronizer => _coordinator ??= new( new SyncHost( this ), Maps );
     private readonly SyncScrollAnimator _syncScroll = new();
     private readonly SuppressionScope _synchronizing = new();
 
-    /// <summary>A locked synchronization is waiting for its interval; later scrolls let it take their reading instead of restarting it.</summary>
-    private bool _syncWaiting;
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
     private NavigationMapCache? _maps;
     private NavigationMapCache Maps => _maps ??= new( () => Session, () => _pdfText, () => _closed );
 
-    internal Task SynchronizationTask = Task.CompletedTask;
+    internal Task SynchronizationTask => _coordinator?.Completion ?? Task.CompletedTask;
 
     private void CancelSynchronization()
     {
-        _syncWaiting = false;
-        _syncWork.Cancel();
+        _coordinator?.Cancel();
         CancelChangeNavigation();
     }
 
@@ -335,20 +333,16 @@ public sealed partial class StudioWindow
 
     private void SynchronizeIfLocked()
     {
-        if ( State is not { EffectiveSyncMode: SynchronizationMode.Locked, SyncScrolling: true } || SyncUnavailable() is not null )
-            return;
-        // While the reader keeps scrolling, the waiting synchronization takes the latest reading when its interval ends,
-        // so followers move at that pace during the scroll instead of only after it stops.
-        if ( _syncWaiting && !SynchronizationTask.IsCompleted )
-            return;
-        StartSynchronization( false );
+        if ( Synchronizer.ShouldFollow )
+        {
+            StartSynchronization( false );
+        }
     }
 
     private Task StartSynchronization( bool manual )
     {
-        CancelSynchronization();
-        SynchronizationTask = SynchronizeAsync( manual, _syncWork.Begin() );
-        return SynchronizationTask;
+        CancelChangeNavigation();
+        return Synchronizer.Start( manual );
     }
 
     private Task<NavigationMap> GetNavigationMapAsync( CancellationToken ct, Action? waiting = null ) => Maps.GetAsync( ct, waiting );
@@ -357,91 +351,52 @@ public sealed partial class StudioWindow
 
     private void RetireNavigationMap() => _maps?.Retire();
 
-    private async Task SynchronizeAsync( bool manual, LatestOperation.Ticket operation )
+    private sealed class SyncHost( StudioWindow window ) : ISyncHost
     {
-        using var lifetime = operation;
-        var ct = operation.Token;
-        try
+        public EditingSession Session => window.Session;
+        public SyncPanes Active => window.ActiveSyncPane;
+        public SyncPanes Visible => window.VisibleSyncPanes;
+        public int PageCount => window._scan.PageCount;
+        public int Interval => window.Options.Timing.SynchronizationMilliseconds;
+
+        public bool Reading( BookSide side ) => window._syncReading.GetValueOrDefault( side );
+
+        public string? Unavailable() => window.SyncUnavailable();
+
+        public ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading ) =>
+            window.NavigationPosition( side, path, reading );
+
+        public string Describe( SyncStatus status ) => status switch
         {
-            if ( !manual )
-            {
-                _syncWaiting = true;
-                try
-                {
-                    await Task.Delay( Options.Timing.SynchronizationMilliseconds, ct );
-                }
-                finally
-                {
-                    _syncWaiting = false;
-                }
-            }
+            SyncStatus.NoLocation => UiText.NoSemanticLocationInTheActiveDocumentSelectText,
+            SyncStatus.InvalidDraft => UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning,
+            SyncStatus.Preparing => UiText.SyncPreparing,
+            _ => throw new ArgumentOutOfRangeException( nameof( status ) )
+        };
 
-            if ( SyncUnavailable() is { } unavailable )
-            {
-                if ( manual )
-                {
-                    SetSyncResult( unavailable, manual );
-                }
+        public void Report( string message, bool manual ) => window.SetSyncResult( message, manual );
 
-                return;
-            }
-            var leader = ActiveSyncPane;
-            var side = State.ActiveSide;
-            var group = State.EffectiveSyncGroup & VisibleSyncPanes;
-            var path = leader == SyncPanes.Pdf ? null : State.ResourceFor( side, Session.BookFor( side )! );
-            var reading = leader != SyncPanes.Pdf && _syncReading.GetValueOrDefault( side );
-            if ( reading && State.ReadingResources.TryGetValue( side, out var readingPath ) )
-            {
-                path = readingPath;
-            }
+        public string? Failure( Exception error ) => window.OperationFailure( error, UiText.SyncScrolling, UiText.SynchronizationFailed );
 
-            var ( location, fraction ) = NavigationPosition( side, path, reading );
-            if ( leader != SyncPanes.Pdf && location is null )
-            {
-                SetSyncResult( UiText.NoSemanticLocationInTheActiveDocumentSelectText, manual );
-                return;
-            }
-            if ( leader != SyncPanes.Pdf && Session.FindBuffer( side, location!.Path ) is { Error: not null } && ( !reading || path is not null && State.ViewFor( side, path ).ActiveSubview == EditorView.Code ) )
-            {
-                SetSyncResult( UiText.ActiveSourceDraftIsInvalidFixItBeforeAligning, manual );
-                return;
-            }
-            var map = await GetNavigationMapAsync( ct, () => SetSyncResult( UiText.SyncPreparing, manual ) );
-            ct.ThrowIfCancellationRequested();
-            if ( !operation.IsCurrent || ActiveSyncPane != leader || group != ( State.EffectiveSyncGroup & VisibleSyncPanes ) )
-                return;
-            var plan = SyncPlanner.Plan( map, leader, group, location, Session.Project.PdfPage, Session.Project.PageMapping, _scan.PageCount );
+        public async Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct )
+        {
             var messages = plan.Messages.Select( DescribeNotice ).ToList();
-            var motions = ApplySyncTargets( plan.Targets, fraction, reading, messages, ct );
+            var motions = window.ApplySyncTargets( plan.Targets, fraction, reading, messages, ct );
             if ( plan.PdfPage is { } page && page != Session.Project.PdfPage )
             {
                 Session.ShowPdfPage( page );
-                if ( State.SmoothSync && _livePdfContinuous is { } continuous )
+                if ( Session.Workspace.SmoothSync && window._livePdfContinuous is { } continuous )
                 {
-                    motions.Add( MoveContinuousPdfAsync( continuous, page, ct ) );
+                    motions.Add( window.MoveContinuousPdfAsync( continuous, page, ct ) );
                 }
                 else
                 {
-                    await RenderLivePdfAsync();
+                    await window.RenderLivePdfAsync();
                 }
             }
 
             await Task.WhenAll( motions ).WaitAsync( ct );
-            if ( ct.IsCancellationRequested || !operation.IsCurrent )
-                return;
-            SetSyncResult( messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages ), manual );
-        }
-        catch ( OperationCanceledException )
-        {
-        }
-        catch ( Exception ex )
-        {
-            var failure = OperationFailure( ex, UiText.SyncScrolling, UiText.SynchronizationFailed );
-            if ( !ct.IsCancellationRequested && failure is not null )
-            {
-                // A failure is reported in the global status even after automatic synchronization, so it is never hidden.
-                SetSyncResult( failure, manual: true );
-            }
+            return messages.Count == 0 ? UiText.SelectedSourcesAlignedPDFLinkageUsesPageAnchors : string.Join( " · ", messages );
         }
     }
 

@@ -12,6 +12,24 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SynchronizationModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #656 and #523. A manual request takes precedence over a waiting scroll without losing the next locked update.
+        await Test( "A manual alignment supersedes the locked interval and reports the current refusal",
+            async () =>
+        {
+            WaitingView view = new();
+            using NavigationMapCache maps = new( () => view.Session, () => null, () => false );
+            using SyncCoordinator coordinator = new( view, maps );
+            Check( coordinator.ShouldFollow );
+            var automatic = coordinator.Start( false );
+            Check( !automatic.IsCompleted && !coordinator.ShouldFollow );
+            view.Reason = "unavailable";
+            await coordinator.Start( true );
+            await automatic;
+            Check( view.Last == ( view.Reason, true ) && maps.Build is null );
+            view.Reason = null;
+            Check( coordinator.ShouldFollow );
+        } );
+
         // #656 and #523. A second consumer shares the build, while changed PDF text or an explicit retirement replaces it.
         await Test( "Navigation reuses the map until its book or PDF inputs change",
             async () =>
@@ -136,5 +154,30 @@ internal sealed class SynchronizationSuite : BookFixtureSuite
             Check( pair.Targets.Count == 0 && pair.Messages is [ SyncNotice.NoRevisionAnchor ] );
         } );
         return Complete();
+    }
+
+    private sealed class WaitingView : ISyncHost
+    {
+        public EditingSession Session { get; } = new();
+        public SyncPanes Active => SyncPanes.Revision;
+        public SyncPanes Visible => SyncPanes.Books;
+        public int PageCount => 0;
+        public int Interval => Timeout.Infinite;
+        public string? Reason { get; set; }
+        public ( string? Message, bool Manual ) Last { get; private set; }
+
+        public bool Reading( BookSide side ) => true;
+
+        public string? Unavailable() => Reason;
+
+        public ( DocumentLocation? Location, double Fraction ) Position( BookSide side, string? path, bool reading ) => throw new InvalidOperationException();
+
+        public string Describe( SyncStatus status ) => status.ToString();
+
+        public void Report( string message, bool manual ) => Last = ( message, manual );
+
+        public string? Failure( Exception error ) => error.Message;
+
+        public Task<string> ApplyAsync( SyncPlan plan, double fraction, bool reading, CancellationToken ct ) => throw new InvalidOperationException();
     }
 }

@@ -32,7 +32,7 @@ public sealed partial class StudioWindow : IDisposable
         _zoteroWorkflow?.Dispose();
 #endif
         _sourceWork.Dispose();
-        _syncWork.Dispose();
+        _coordinator?.Dispose();
         _uniformLayout?.Dispose();
         _maps?.Dispose();
         _dockReading?.Dispose();
