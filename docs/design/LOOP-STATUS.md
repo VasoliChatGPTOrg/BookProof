@@ -1,5 +1,30 @@
 # Verification and architecture checkpoint
 
+## Functional redistribution on main — 2026-12-16
+
+Through [2720a16a](https://github.com/VasoliChatGPTOrg/BookProof/commit/2720a16a),
+all 21 functional areas have registered owners across 43 packages, including
+the generator and 12 workspace layouts. Registration alone does not establish
+completion. Count a finished area only after its scope and GitHub job are
+confirmed. The four platform entry points remain outside the denominator.
+
+| Tracked sources | At the handoff | At 2720a16a |
+| --- | ---: | ---: |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 41.9% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 21,530 |
+| StudioWindow files under App/Studio | 172 | 169 |
+
+The latest source count is 125,269, including App 28,544 and Core 23,900.
+The package graph now includes Publishing (#683), PrintSetup (#700),
+Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
+the resource tree and the notes browser. SourceEditing owns selection snapshots
+and the checks before a command applies its result. The window still coordinates
+document lifetime, large parts of the editor and ribbon, review and print.
+
+[Core passed at 23b831d7](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49681622227/job/153034415443).
+Later moves need their own evidence. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
+and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
+
 ## Resumed modularization — 2026-12-15
 
 [Opus handoff and work queue](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
