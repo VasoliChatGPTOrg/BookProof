@@ -30,7 +30,7 @@ public sealed partial class Book
 
     public string GetResourceSource( string path ) => FindDocument( path )?.Serialize() ?? Decode( Resources[ path ] );
 
-    internal async Task<Book> ApplyTextSourcesAsync( IEnumerable<TextResourceEdit> edits, CancellationToken ct )
+    public async Task<Book> ApplyTextSourcesAsync( IEnumerable<TextResourceEdit> edits, CancellationToken ct )
     {
         var reload = false;
         var reloadMetadata = false;

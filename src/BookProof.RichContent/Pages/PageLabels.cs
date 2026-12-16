@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 /// <summary>The printed label of the marker before the caret and the label that follows it, when one can be derived.</summary>
 public sealed record PageLabelSuggestion( string? Previous, string? Next );

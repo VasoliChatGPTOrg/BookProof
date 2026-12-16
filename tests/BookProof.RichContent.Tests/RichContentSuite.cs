@@ -13,6 +13,8 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await PageMarkerEditing();
+        await TransactionalHistory();
         await ImageEditing();
         await BookCoverChecks();
 

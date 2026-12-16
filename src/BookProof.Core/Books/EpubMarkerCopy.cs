@@ -42,7 +42,7 @@ public sealed class EpubMarkerCopy
             {
                 throw new BookOperationRefusedException( ErrorText.PageListCreationUnavailable );
             }
-            element.Add( SourcePageMarkers.PageBreakSemantics(), new XAttribute( MarkupAttributes.AriaLabel, pageLabel ) );
+            element.Add( PageSemantics.Attributes(), new XAttribute( MarkupAttributes.AriaLabel, pageLabel ) );
             _entries.Add( new( pageLabel, SourceNavigation.Relative( navigation, path ) + "#" + id ) );
         }
 
