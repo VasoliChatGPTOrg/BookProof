@@ -280,7 +280,7 @@ public sealed partial class StudioWindow
     private string? _syncDetail;
     private readonly Dictionary<BookSide, bool> _syncReading = [];
     private NavigationMapCache? _maps;
-    private NavigationMapCache Maps => _maps ??= new( () => Session, () => _pdfText, () => _closed );
+    private NavigationMapCache Maps => _maps ??= new( () => Session, () => ScanText.Text, () => _closed );
 
     internal Task SynchronizationTask => _coordinator?.Completion ?? Task.CompletedTask;
 

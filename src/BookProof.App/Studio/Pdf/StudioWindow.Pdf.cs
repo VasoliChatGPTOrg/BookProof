@@ -49,7 +49,7 @@ public sealed partial class StudioWindow
         Session.ReplacePdf( bytes, name, count, preserveMapping, markDirty );
         // The read keeps its text layer only for the scan the session holds, and a short read can finish before its
         // continuation is awaited, so it starts once the session holds these bytes.
-        ReadPdfText( bytes );
+        ScanText.ReadPdfText( bytes );
 
         using ( _restoringPdf.Enter() )
         {
@@ -187,7 +187,7 @@ public sealed partial class StudioWindow
     private void ClearLivePdfData()
     {
         _scan.Clear();
-        ForgetPdfText();
+        ScanText.ForgetPdfText();
         _pdfDisplayOperation.Cancel();
         PdfRenderer.Bind( default );
         PdfPages.DisplayedImage?.Source = null;
@@ -221,11 +221,11 @@ public sealed partial class StudioWindow
         PdfCommands commands = new( () => ScanSession, () => FileWriteInProgress, UiText.Lookup );
         commands.Register( _commandRouter,
             new( PdfPages.MoveLivePdfAsync, PdfPages.ApplyLivePdfZoom, zoomIn => SetManualPdfZoom( PdfZoom.Stepped( State.PdfView.Zoom, zoomIn ) ),
-                RenderLivePdfAsync, TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
+                RenderLivePdfAsync, PdfPages.TogglePdfNightColorsAsync, PdfPages.TogglePdfContinuousAsync ),
             new( SelectedLiveSourceMarker, () => _pdfSelectedAnchor, () => _pdfSelectedAnchor = null, CancelSynchronization, ShowChangedMappingAsync ),
             new( ConfirmPdfRemovalAsync, ClearLivePdfData, RefreshRemovedPdfAsync ),
-            new( PdfPageReady, () => _liveChange is not null, () => CurrentPdfVerification() is not null,
-                () => VerificationContext( Session.Project.PdfPage ) is not null, EditPdfRegionAsync, VerifySelectedChange ) );
+            new( PdfPages.PdfPageReady, () => _liveChange is not null, () => CurrentPdfVerification() is not null,
+                () => PdfPages.VerificationContext( Session.Project.PdfPage ) is not null, PdfPages.EditPdfRegionAsync, PdfPages.VerifySelectedChange ) );
     }
 
     /// <summary>Marks the project unsaved and follows the PDF to the page the changed mapping selects.</summary>

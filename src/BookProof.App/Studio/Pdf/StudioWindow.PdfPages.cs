@@ -16,6 +16,12 @@ public sealed partial class StudioWindow
         public EditingSession Session => window.Session;
         public LivePdfScan Scan => window._scan;
         public PdfPageCache PdfRenderer => window.PdfRenderer;
+        public PdfInspectorPanel Inspector => window._pdfInspection;
+        public PdfEvidenceSession? Evidence => window.ScanSession;
+        public TextChange? Change => window._liveChange;
+        public Comparison? Comparison => window.LiveComparison;
+        public bool ComparisonCurrent => window._analysis.IsComparisonCurrent( window.Session.Project );
+        public IReadOnlyList<PageMarker> BaselinePages => window._liveBaselinePages;
         public Control Theme => window;
         public int PreviewDpi => window.Options.Pdf.PreviewDpi;
         public bool Closed => window._closed;
@@ -44,9 +50,8 @@ public sealed partial class StudioWindow
         public void ReportFailure( Exception failure ) => window.ShowOperationFailure( failure, PdfEvidenceText.PDFSource );
         public void CancelChangeNavigation() => window.CancelChangeNavigation();
         public void ActivatePdfSource() => window.ActivatePdfSource();
-        public void UpdatePdfAppearanceControls() => window.UpdatePdfAppearanceControls();
-        public void UpdatePdfReferenceRegion() => window.UpdatePdfReferenceRegion();
-        public void UpdatePdfInspector() => window.UpdatePdfInspector();
+        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
+        public Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages ) => window.Dialogs.PdfRegionAsync( window, current, pages );
         public void UpdateLayout() => window.UpdateLayout();
         public void QueuePositionStatus() => window.QueuePositionStatus();
         public void UpdateSelectedChangeDetails() => window.UpdateSelectedChangeDetails();

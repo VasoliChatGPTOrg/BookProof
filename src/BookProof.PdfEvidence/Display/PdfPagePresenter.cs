@@ -130,8 +130,8 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
         regionMenu.Items.Add( host.PdfMenuItem( "pdf-night-colors", PdfEvidenceText.PdfNightColors, true ) );
         image.ContextMenu = regionMenu;
         _livePdfImage = image;
-        host.UpdatePdfReferenceRegion();
-        host.UpdatePdfAppearanceControls();
+        UpdatePdfReferenceRegion();
+        UpdatePdfAppearanceControls();
         return image;
     }
 
@@ -270,7 +270,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
             var old = Scan.Show( page, image );
             _livePdfImage?.Source = image;
 
-            host.UpdatePdfInspector();
+            UpdatePdfInspector();
             old?.Dispose();
             _livePdfPageInput?.Value = page;
 
@@ -278,7 +278,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
             UpdatePdfRenderStatus();
             ApplyLivePdfZoom();
             host.UpdateLivePdfControls();
-            host.UpdatePdfReferenceRegion();
+            UpdatePdfReferenceRegion();
             host.UpdateLayout();
             RestorePdfReading();
             host.UpdateLayout();
@@ -293,7 +293,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
 
     private void UpdatePdfRenderStatus()
     {
-        host.UpdatePdfInspector();
+        UpdatePdfInspector();
         _livePdfImage?.IsVisible = Scan is { Rendering: false, RenderError: null };
 
         _livePdfRetry?.IsVisible = Scan.RenderError is not null;
@@ -324,7 +324,7 @@ public sealed partial class PdfPagePresenter( IPdfPageHost host )
 
         _livePdfImage.Width = Scan.Raster.Size.Width * view.Zoom;
         _livePdfImage.Height = Scan.Raster.Size.Height * view.Zoom;
-        host.UpdatePdfAppearanceControls();
+        UpdatePdfAppearanceControls();
         host.UpdateZoomStatus();
     }
 

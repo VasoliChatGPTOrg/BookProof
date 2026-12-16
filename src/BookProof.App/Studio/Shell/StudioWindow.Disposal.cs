@@ -20,7 +20,7 @@ public sealed partial class StudioWindow : IDisposable
         _inputReplacement.Dispose();
         _liveProofing.Dispose();
         _pdfDisplayOperation.Dispose();
-        _pdfTextWork.Dispose();
+        ScanText.Dispose();
         _positionWork.Dispose();
         _recoveryWork.Dispose();
         _resourcePreview?.Dispose();

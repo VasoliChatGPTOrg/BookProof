@@ -109,7 +109,7 @@ public sealed partial class PdfPagePresenter
         }
 
         view.SetZoom( state.Zoom );
-        host.UpdatePdfAppearanceControls();
+        UpdatePdfAppearanceControls();
         host.UpdateZoomStatus();
     }
 

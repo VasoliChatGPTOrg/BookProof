@@ -142,4 +142,79 @@
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Zoom out PDF</value>
   </data>
+  <data name="ClearPdfVerificationCaption" xml:space="preserve">
+    <value>Clear PDF verification</value>
+  </data>
+  <data name="ClearPdfVerificationHelp" xml:space="preserve">
+    <value>Remove the manual verification against PDF page {0}.</value>
+  </data>
+  <data name="CreatePdfVerificationHelp" xml:space="preserve">
+    <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
+  </data>
+  <data name="FitPage" xml:space="preserve">
+    <value>Fit page</value>
+  </data>
+  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
+    <value>Manual PDF reference rectangle set · no review verification recorded</value>
+  </data>
+  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
+    <value>Manual PDF verification recorded for change {0} · physical PDF page {1}</value>
+  </data>
+  <data name="NoPdfRegionHelp" xml:space="preserve">
+    <value>No coordinate-backed reference region.</value>
+  </data>
+  <data name="OpenAPDFFirst" xml:space="preserve">
+    <value>Open a PDF first.</value>
+  </data>
+  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
+    <value>PDF night colors · display only · original PDF unchanged</value>
+  </data>
+  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
+    <value>PDF original colors restored · original PDF unchanged</value>
+  </data>
+  <data name="PDFVerificationCleared" xml:space="preserve">
+    <value>PDF verification cleared</value>
+  </data>
+  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
+    <value> {0}.</value>
+  </data>
+  <data name="PdfInspectorEmpty" xml:space="preserve">
+    <value>No PDF loaded. Open the source scan for a read-only reference.</value>
+  </data>
+  <data name="PdfInspectorHelp" xml:space="preserve">
+    <value>Read-only PDF preview · physical page {0} of {1}. {2}. </value>
+  </data>
+  <data name="PdfInspectorNoRegion" xml:space="preserve">
+    <value>No reference rectangle.</value>
+  </data>
+  <data name="PdfInspectorRegion" xml:space="preserve">
+    <value>Manual reference rectangle; no review verification recorded.</value>
+  </data>
+  <data name="PdfInspectorStatus" xml:space="preserve">
+    <value>{0} · PDF page {1} of {2} · {3}</value>
+  </data>
+  <data name="PdfInspectorUnavailable" xml:space="preserve">
+    <value>No PDF preview available.</value>
+  </data>
+  <data name="PdfNightColorsHelp" xml:space="preserve">
+    <value>Night colors (display only; turn off to inspect original scan colors)</value>
+  </data>
+  <data name="PdfOriginalColors" xml:space="preserve">
+    <value>Original scan colors</value>
+  </data>
+  <data name="PdfRegionHelp" xml:space="preserve">
+    <value>Manual reference rectangle. This does not mark any change verified.</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
+  </data>
+  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
+    <value>Read-only PDF page {0}. </value>
+  </data>
+  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
+    <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
+  </data>
+  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
+    <value>Verify selected change against PDF</value>
+  </data>
 </root>

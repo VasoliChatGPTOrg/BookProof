@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "pdf-reference-region" );
             Check( first != project.PdfContent && page == project.PdfPage );
             Check( project.PdfRegions.Count == 0 && project.PdfVerifications.Count == 0 );
-            Check( studio.GlobalStatus.Text == UiText.ThePDFChangedOrTheRectangleIsInvalidSelect );
+            Check( studio.GlobalStatus.Text == PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect );
         } );
 
         Test( "Remove original source detaches the original and its decisions, switches to editing the revision and keeps the revision and files",

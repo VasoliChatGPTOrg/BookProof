@@ -127,12 +127,6 @@
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Уклони референтни правоугаоник PDF-а</value>
   </data>
-  <data name="ClearPdfVerificationCaption" xml:space="preserve">
-    <value>Уклони PDF проверу</value>
-  </data>
-  <data name="ClearPdfVerificationHelp" xml:space="preserve">
-    <value>Уклања ручну проверу према PDF страни {0}.</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Остава</value>
   </data>
@@ -228,9 +222,6 @@
   </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Проблем валидације није могуће отворити: {0}</value>
-  </data>
-  <data name="CreatePdfVerificationHelp" xml:space="preserve">
-    <value>Изричито забележите ручно поређење ове потврђене измене са видљивом страном скена. Ово не прихвата ревизију.</value>
   </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -436,9 +427,6 @@
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Уклопи ширину PDF-а</value>
   </data>
-  <data name="FitPage" xml:space="preserve">
-    <value>Уклопи страну</value>
-  </data>
   <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
     <value>Исправите или одбаците неисправан нацрт у {0} пре {1}</value>
   </data>
@@ -586,12 +574,6 @@
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Закључана синхронизација: прати навигацију</value>
   </data>
-  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
-    <value>Ручни референтни правоугаоник PDF-а је постављен · провера прегледа није забележена</value>
-  </data>
-  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
-    <value>Ручна PDF провера је забележена за измену {0} · физичка PDF страна {1}</value>
-  </data>
   <data name="ManualPhysicalPageDetail" xml:space="preserve">
     <value>Изабрана физичка PDF страна: {0} од {1}; у ручном режиму може остати независна.</value>
   </data>
@@ -682,9 +664,6 @@
   <data name="NoPdf" xml:space="preserve">
     <value>Нема PDF-а</value>
   </data>
-  <data name="NoPdfRegionHelp" xml:space="preserve">
-    <value>Нема референтне области засноване на координатама.</value>
-  </data>
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>У активном документу нема семантичке локације. Изаберите текст или померите приказ до пасуса.</value>
   </data>
@@ -708,9 +687,6 @@
   </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Отворите документ у сваком изабраном извору књиге пре синхронизације.</value>
-  </data>
-  <data name="OpenAPDFFirst" xml:space="preserve">
-    <value>Прво отворите PDF.</value>
   </data>
   <data name="OpenAPDFReference" xml:space="preserve">
     <value>Отворите PDF референцу.</value>
@@ -790,20 +766,11 @@
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF нема читљивих страна.</value>
   </data>
-  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
-    <value>Ноћне боје PDF-а · само приказ · оригинални PDF је непромењен</value>
-  </data>
-  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
-    <value>Оригиналне боје PDF-а су враћене · оригинални PDF је непромењен</value>
-  </data>
   <data name="PDFRenderingFailedMessage" xml:space="preserve">
     <value>Исцртавање PDF-а није успело: {0}</value>
   </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF је замењен · калибрација је враћена за нови скен</value>
-  </data>
-  <data name="PDFVerificationCleared" xml:space="preserve">
-    <value>PDF провера је уклоњена</value>
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>Увећање PDF-а</value>
@@ -862,29 +829,8 @@
   <data name="PdfAnchorSetHelp" xml:space="preserve">
     <value>Повезује изабрану EPUB ознаку са тренутном физичком PDF страном.</value>
   </data>
-  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
-    <value> {0}.</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Само за читање · PDF страна {1} од {2} · {3}</value>
-  </data>
-  <data name="PdfInspectorEmpty" xml:space="preserve">
-    <value>Ниједан PDF није учитан. Отворите изворни скен као референцу само за читање.</value>
-  </data>
-  <data name="PdfInspectorHelp" xml:space="preserve">
-    <value>PDF преглед само за читање · физичка страна {0} од {1}. {2}. </value>
-  </data>
-  <data name="PdfInspectorNoRegion" xml:space="preserve">
-    <value>Нема референтног правоугаоника.</value>
-  </data>
-  <data name="PdfInspectorRegion" xml:space="preserve">
-    <value>Ручни референтни правоугаоник; провера прегледа није забележена.</value>
-  </data>
-  <data name="PdfInspectorStatus" xml:space="preserve">
-    <value>{0} · PDF страна {1} од {2} · {3}</value>
-  </data>
-  <data name="PdfInspectorUnavailable" xml:space="preserve">
-    <value>PDF преглед није доступан.</value>
   </data>
   <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
     <value>На основу EPUB стр. {0} · {1} → PDF {2}.</value>
@@ -919,12 +865,6 @@
   <data name="PdfMarkerMissing" xml:space="preserve">
     <value>Ознака недостаје · {0}</value>
   </data>
-  <data name="PdfNightColorsHelp" xml:space="preserve">
-    <value>Ноћне боје (само приказ; искључите их да прегледате оригиналне боје скена)</value>
-  </data>
-  <data name="PdfOriginalColors" xml:space="preserve">
-    <value>Оригиналне боје скена</value>
-  </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB стр. вишезначна</value>
   </data>
@@ -933,9 +873,6 @@
   </data>
   <data name="PdfPositionUnmapped" xml:space="preserve">
     <value>EPUB стр. није мапирана</value>
-  </data>
-  <data name="PdfRegionHelp" xml:space="preserve">
-    <value>Ручни референтни правоугаоник. Ово не означава ниједну измену као проверену.</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF тросмерно</value>
@@ -1017,9 +954,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Оригинал само за читање</value>
-  </data>
-  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
-    <value>PDF страна {0} само за читање. </value>
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · метаподаци ресурса само за читање</value>
@@ -1520,9 +1454,6 @@
   <data name="SyncPdfTextUnmatched" xml:space="preserve">
     <value>PDF: ниједна страна текста скена не одговара овом одломку</value>
   </data>
-  <data name="PdfTextUnreadable" xml:space="preserve">
-    <value>Текстуални слој PDF-а није могао да се прочита; скен се синхронизује само преко калибрисаних ознака страна.</value>
-  </data>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Пребаците PDF на приказ једне стране да бисте поставили или уклонили референтни правоугаоник.</value>
   </data>
@@ -1579,9 +1510,6 @@
   </data>
   <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
     <value>Оригинал је само за читање; нема историју нацрта која се може уређивати.</value>
-  </data>
-  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
-    <value>PDF се променио или правоугаоник није исправан. Поново изаберите референтну област.</value>
   </data>
   <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
     <value>Ревизија мора бити EPUB. Тренутна сесија није промењена.</value>
@@ -1761,9 +1689,6 @@
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Валидација: {0}</value>
-  </data>
-  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
-    <value>Провери изабрану измену према PDF-у</value>
   </data>
   <data name="VerifySelectedChange" xml:space="preserve">
     <value>Провери изабрану измену</value>

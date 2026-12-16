@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App.Status;
 internal static class DocumentStatusText
 {
     internal static string Pdf( ReviewProject project, int count, bool nightColors ) => UiText.Format( UiText.PdfDocumentStatus,
-        project.PdfName ?? UiText.NoPdf, project.PdfPage, count, nightColors ? PdfEvidenceText.PdfNightColors : UiText.PdfOriginalColors );
+        project.PdfName ?? UiText.NoPdf, project.PdfPage, count, nightColors ? PdfEvidenceText.PdfNightColors : PdfEvidenceText.PdfOriginalColors );
 
     internal static string Book( BookSide side, string path, SourceBuffer? buffer, EditorView editor, BookViewScope scope )
     {

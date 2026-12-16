@@ -1,0 +1,204 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Avalonia.Automation;
+
+namespace Vipl.BookProof.PdfEvidence;
+
+public sealed partial class PdfPagePresenter
+{
+    public bool PdfPageReady() => Scan is { Rendering: false, RenderError: null, Raster: not null, Identity: not null }
+        && Scan.RenderedPage == Session.Project.PdfPage;
+
+    private PdfReferenceRegion? DisplayedPdfRegion => Session.Project.PdfRegions.LastOrDefault( region =>
+        region.Page == Session.Project.PdfPage && region.IsValid( Scan.PageCount ) && string.Equals( region.SourceHash, Scan.Identity, StringComparison.OrdinalIgnoreCase ) );
+
+    private void UpdatePdfReferenceRegion()
+    {
+        UpdatePdfInspector();
+        if ( DisplayedImage is not PdfReferenceImage image )
+            return;
+        image.Region = DisplayedPdfRegion;
+        var help = ControlsText.Format( PdfEvidenceText.ReadOnlyPdfPageHelp, Session.Project.PdfPage ) + ( image.Region is null ? PdfEvidenceText.NoPdfRegionHelp : PdfEvidenceText.PdfRegionHelp );
+        help += ControlsText.Format( PdfEvidenceText.PdfAppearanceHelpSuffix, State.PdfView.NightColors ? PdfEvidenceText.PdfNightColorsHelp : PdfEvidenceText.PdfOriginalColors );
+        Describe( image, help, help );
+    }
+
+    public async Task EditPdfRegionAsync( bool clear )
+    {
+        host.ActivatePdfSource();
+        var session = host.Evidence;
+        var bytes = Session.Project.PdfContent;
+        var hash = Scan.Identity!;
+        var page = Session.Project.PdfPage;
+        if ( clear )
+        {
+            Session.ClearPdfRegion( hash, page );
+            UpdatePdfReferenceRegion();
+            return;
+        }
+        var current = Session.Project.PdfRegions.LastOrDefault( r => r.Page == page && r.SourceHash == hash && r.IsValid( Scan.PageCount ) ) ?? PdfReferenceRegion.Default( hash, page );
+        var candidate = await host.EditRegionAsync( current, Scan.PageCount );
+        if ( candidate is null || host.Closed )
+            return;
+        if ( !ReferenceEquals( session, host.Evidence ) || bytes != Session.Project.PdfContent || Scan.Identity != hash ||
+            Session.Project.PdfPage != page || candidate.SourceHash != hash || candidate.Page != page || !candidate.IsValid( Scan.PageCount )
+            || host.CommandUnavailable( "pdf-reference-region" ) is not null )
+        {
+            host.ShowStatus( PdfEvidenceText.ThePDFChangedOrTheRectangleIsInvalidSelect );
+            return;
+        }
+        Session.SetPdfRegion( candidate );
+        UpdatePdfReferenceRegion();
+        host.ShowStatus( PdfEvidenceText.ManualPDFReferenceRectangleSetNoReviewVerificationRecorded );
+    }
+
+    public PdfVerification? VerificationContext( int page )
+    {
+        var change = host.Change;
+        var comparison = host.Comparison;
+        if ( change is null || comparison is null || Scan.Identity is null || page < 1 || page > Scan.PageCount || !host.ComparisonCurrent )
+            return null;
+        var marker = comparison.Before.PageAt( change.BeforeStart );
+        var mapping = marker is null ? null : Session.Project.PageMapping.Describe( marker, host.BaselinePages );
+        if ( mapping?.PdfPage is { } resolved && resolved != page )
+            return null;
+        var signature = JsonSerializer.Serialize( new VerificationSignature( marker?.Key, marker?.Label, marker?.Order, mapping?.Basis, mapping?.Anchor, Session.Project.PageMapping.Offset ),
+            SignatureJson.Default.VerificationSignature );
+        var region = Session.Project.PdfRegions.LastOrDefault( r => r.IsValid( Scan.PageCount ) && r.SourceHash == Scan.Identity && r.Page == page );
+        return new( change.Fingerprint,
+            Scan.Identity,
+            page,
+            change.BeforeStart,
+            change.BeforeLength,
+            change.AfterStart,
+            change.AfterLength,
+            comparison.Before.BlockAt( change.BeforeStart )?.Document,
+            comparison.After.BlockAt( change.AfterStart )?.Document,
+            signature,
+            region,
+            DateTimeOffset.UtcNow,
+            comparison.Options.Scope );
+    }
+
+    public PdfVerification? CurrentPdfVerification()
+    {
+        return host.Change is null
+            ? null
+            : Session.Project.PdfVerifications.LastOrDefault( v => v.Fingerprint == host.Change.Fingerprint && VerificationContext( v.Page ) is { } context && v.Matches( context ) );
+    }
+
+    public bool HasStalePdfVerification()
+    {
+        if ( host.Change is null || host.Comparison is null || CurrentPdfVerification() is not null )
+            return false;
+        var path = host.Comparison.Before.BlockAt( host.Change.BeforeStart )?.Document;
+        return Session.Project.PdfVerifications.Any( v => v.Fingerprint == host.Change.Fingerprint || v.Scope == host.Comparison.Options.Scope && v.BeforeStart == host.Change.BeforeStart && v.BeforeLength == host.Change.BeforeLength && v.BeforePath == path );
+    }
+
+    public void UpdatePdfVerificationControls()
+    {
+        var proof = CurrentPdfVerification();
+        var label = proof is null ? PdfEvidenceText.VerifyAgainstPdfCaption : PdfEvidenceText.ClearPdfVerificationCaption;
+        var reason = host.CommandUnavailable( "verify-pdf" );
+        foreach ( var control in host.Commands.GetValueOrDefault( "verify-pdf" ) ?? [] )
+        {
+            control.IsEnabled = reason is null;
+            if ( control is Button button )
+            {
+                button.Content = Row( Glyph( "reviewed" ), Text( label ) );
+            }
+
+            AutomationProperties.SetName( control, label );
+            ToolTip.SetTip( control, reason ?? ( proof is null ? PdfEvidenceText.CreatePdfVerificationHelp : ControlsText.Format( PdfEvidenceText.ClearPdfVerificationHelp, proof.Page ) ) );
+        }
+    }
+
+    public void VerifySelectedChange()
+    {
+        TogglePdfVerification();
+        host.UpdateSelectedChangeDetails();
+    }
+
+    private void TogglePdfVerification()
+    {
+        if ( CurrentPdfVerification() is { } existing )
+        {
+            Session.ClearPdfVerification( existing.Fingerprint );
+            host.ShowStatus( PdfEvidenceText.PDFVerificationCleared );
+            return;
+        }
+        var context = VerificationContext( Session.Project.PdfPage )!;
+        Session.RecordPdfVerification( context );
+        host.ShowStatus( ControlsText.Format( PdfEvidenceText.ManualPDFVerificationRecordedForChangePhysicalPDFPage, host.Change!.Number, context.Page ) );
+    }
+
+    public void UpdatePdfInspector()
+    {
+        var loaded = !host.Retired && !Session.Project.PdfContent.IsDefault && Scan.PageCount > 0;
+        var ready = loaded && Scan is { Rendering: false, RenderError: null, Raster: not null } && Scan.RenderedPage == Session.Project.PdfPage;
+        // Both views borrow one owned display bitmap. Collapse releases the binding, not the cache.
+        var visible = ready && host.Inspector.Root.IsExpanded;
+        host.Inspector.Image.Source = visible ? Scan.Raster : null;
+        host.Inspector.Image.IsVisible = visible;
+        host.Inspector.Preview.IsVisible = visible;
+        if ( visible )
+        {
+            host.Inspector.Image.Width = Scan.Raster!.Size.Width;
+            host.Inspector.Image.Height = Scan.Raster.Size.Height;
+        }
+        host.Inspector.Image.Region = visible ? DisplayedPdfRegion : null;
+        var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColors : PdfEvidenceText.PdfOriginalColors;
+        var status = !loaded ? PdfEvidenceText.PdfInspectorEmpty :
+            Scan.Rendering ? ControlsText.Format( PdfEvidenceText.RenderingPDFPage, Session.Project.PdfPage ) : Scan.RenderError ?? ControlsText.Format( PdfEvidenceText.PdfInspectorStatus, Session.Project.PdfName, Session.Project.PdfPage, Scan.PageCount, appearance );
+        host.Inspector.Status.Text = status;
+        Describe( host.Inspector.Status, status );
+        var help = loaded ? ControlsText.Format( PdfEvidenceText.PdfInspectorHelp, Session.Project.PdfPage, Scan.PageCount, appearance ) + ( host.Inspector.Image.Region is null ? PdfEvidenceText.PdfInspectorNoRegion : PdfEvidenceText.PdfInspectorRegion ) : PdfEvidenceText.PdfInspectorUnavailable;
+        Describe( host.Inspector.Image, help, help );
+        host.Inspector.Previous.IsEnabled = loaded && Session.Project.PdfPage > 1;
+        host.Inspector.Next.IsEnabled = loaded && Session.Project.PdfPage < Scan.PageCount;
+        host.Inspector.Retry.IsVisible = loaded && Scan.RenderError is not null;
+    }
+
+    public async Task TogglePdfNightColorsAsync()
+    {
+        if ( Session.Project.PdfContent.IsDefault )
+        {
+            host.ShowStatus( PdfEvidenceText.OpenAPDFFirst );
+            return;
+        }
+        CapturePdfReading();
+        State.PdfView.NightColors = !State.PdfView.NightColors;
+        Session.Touch();
+        UpdatePdfAppearanceControls();
+        Continuous?.RenderAgain();
+        await RenderLivePdfAsync();
+        host.ShowStatus( State.PdfView.NightColors ? PdfEvidenceText.PDFNightColorsDisplayOnlyOriginalPDFUnchanged : PdfEvidenceText.PDFOriginalColorsRestoredOriginalPDFUnchanged );
+    }
+
+    public void UpdatePdfAppearanceControls()
+    {
+        foreach ( var item in ( host.Commands.GetValueOrDefault( "pdf-night-colors" ) ?? [] ).OfType<MenuItem>() )
+        {
+            item.IsChecked = State.PdfView.NightColors;
+        }
+
+        var appearance = State.PdfView.NightColors ? PdfEvidenceText.PdfNightColorsHelp : PdfEvidenceText.PdfOriginalColors;
+        if ( ZoomLabel is not null )
+        {
+            var zoom = State.PdfView.FitPage ? PdfEvidenceText.FitPage : State.PdfView.FitWidth ? PdfEvidenceText.FitWidth : $"{State.PdfView.Zoom:P0}";
+            ZoomLabel.Text = State.PdfView.NightColors ? ControlsText.Format( ControlsText.CombinedPositions, zoom, PdfEvidenceText.PdfNightColors ) : zoom;
+            Explain( ZoomLabel, appearance );
+        }
+        UpdatePdfReferenceRegion();
+    }
+
+    /// <summary>
+    /// The page mapping a PDF verification was made under, written as indented JSON with these members in this order; a
+    /// saved verification is current only while the signature is the same text.
+    /// </summary>
+    private sealed record VerificationSignature( string? Key, string? Label, int? Order, PageMappingBasis? Basis, PageCalibration? Anchor, int Offset );
+
+    [ JsonSourceGenerationOptions( WriteIndented = true ) ]
+    [ JsonSerializable( typeof( VerificationSignature ) ) ]
+    private sealed partial class SignatureJson : JsonSerializerContext;
+}

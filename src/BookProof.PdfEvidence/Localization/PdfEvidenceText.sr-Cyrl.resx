@@ -143,4 +143,79 @@
   <data name="ZoomOutPDF" xml:space="preserve">
     <value>Умањи PDF</value>
   </data>
+  <data name="ClearPdfVerificationCaption" xml:space="preserve">
+    <value>Уклони PDF проверу</value>
+  </data>
+  <data name="ClearPdfVerificationHelp" xml:space="preserve">
+    <value>Уклања ручну проверу према PDF страни {0}.</value>
+  </data>
+  <data name="CreatePdfVerificationHelp" xml:space="preserve">
+    <value>Изричито забележите ручно поређење ове потврђене измене са видљивом страном скена. Ово не прихвата ревизију.</value>
+  </data>
+  <data name="FitPage" xml:space="preserve">
+    <value>Уклопи страну</value>
+  </data>
+  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
+    <value>Ручни референтни правоугаоник PDF-а је постављен · провера прегледа није забележена</value>
+  </data>
+  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
+    <value>Ручна PDF провера је забележена за измену {0} · физичка PDF страна {1}</value>
+  </data>
+  <data name="NoPdfRegionHelp" xml:space="preserve">
+    <value>Нема референтне области засноване на координатама.</value>
+  </data>
+  <data name="OpenAPDFFirst" xml:space="preserve">
+    <value>Прво отворите PDF.</value>
+  </data>
+  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
+    <value>Ноћне боје PDF-а · само приказ · оригинални PDF је непромењен</value>
+  </data>
+  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
+    <value>Оригиналне боје PDF-а су враћене · оригинални PDF је непромењен</value>
+  </data>
+  <data name="PDFVerificationCleared" xml:space="preserve">
+    <value>PDF провера је уклоњена</value>
+  </data>
+  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
+    <value> {0}.</value>
+  </data>
+  <data name="PdfInspectorEmpty" xml:space="preserve">
+    <value>Ниједан PDF није учитан. Отворите изворни скен као референцу само за читање.</value>
+  </data>
+  <data name="PdfInspectorHelp" xml:space="preserve">
+    <value>PDF преглед само за читање · физичка страна {0} од {1}. {2}. </value>
+  </data>
+  <data name="PdfInspectorNoRegion" xml:space="preserve">
+    <value>Нема референтног правоугаоника.</value>
+  </data>
+  <data name="PdfInspectorRegion" xml:space="preserve">
+    <value>Ручни референтни правоугаоник; провера прегледа није забележена.</value>
+  </data>
+  <data name="PdfInspectorStatus" xml:space="preserve">
+    <value>{0} · PDF страна {1} од {2} · {3}</value>
+  </data>
+  <data name="PdfInspectorUnavailable" xml:space="preserve">
+    <value>PDF преглед није доступан.</value>
+  </data>
+  <data name="PdfNightColorsHelp" xml:space="preserve">
+    <value>Ноћне боје (само приказ; искључите их да прегледате оригиналне боје скена)</value>
+  </data>
+  <data name="PdfOriginalColors" xml:space="preserve">
+    <value>Оригиналне боје скена</value>
+  </data>
+  <data name="PdfRegionHelp" xml:space="preserve">
+    <value>Ручни референтни правоугаоник. Ово не означава ниједну измену као проверену.</value>
+  </data>
+  <data name="PdfTextUnreadable" xml:space="preserve">
+    <value>Текстуални слој PDF-а није могао да се прочита; скен се синхронизује само преко калибрисаних ознака страна.</value>
+  </data>
+  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
+    <value>PDF страна {0} само за читање. </value>
+  </data>
+  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
+    <value>PDF се променио или правоугаоник није исправан. Поново изаберите референтну област.</value>
+  </data>
+  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
+    <value>Провери изабрану измену према PDF-у</value>
+  </data>
 </root>

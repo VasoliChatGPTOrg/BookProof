@@ -288,7 +288,7 @@ internal sealed partial class GuiSuite
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( culture );
                 Check( UiText.NoDocumentSelected == noDocument && ControlsText.CurrentHtml == currentHtml );
-                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, UiText.PdfOriginalColors ) == pdfStatus );
+                Check( UiText.Format( UiText.PdfDocumentStatus, "scan.pdf", 7, 286, PdfEvidenceText.PdfOriginalColors ) == pdfStatus );
             }
         } );
 

@@ -8,6 +8,12 @@ public interface IPdfPageHost
     EditingSession Session { get; }
     LivePdfScan Scan { get; }
     PdfPageCache PdfRenderer { get; }
+    PdfInspectorPanel Inspector { get; }
+    PdfEvidenceSession? Evidence { get; }
+    TextChange? Change { get; }
+    Comparison? Comparison { get; }
+    bool ComparisonCurrent { get; }
+    IReadOnlyList<PageMarker> BaselinePages { get; }
     Control Theme { get; }
     int PreviewDpi { get; }
     bool Closed { get; }
@@ -34,11 +40,10 @@ public interface IPdfPageHost
     IDisposable BeginRender( Action cancel );
     void ShowStatus( string message );
     void ReportFailure( Exception failure );
+    string? CommandUnavailable( string id );
+    Task<PdfReferenceRegion?> EditRegionAsync( PdfReferenceRegion current, int pages );
     void CancelChangeNavigation();
     void ActivatePdfSource();
-    void UpdatePdfAppearanceControls();
-    void UpdatePdfReferenceRegion();
-    void UpdatePdfInspector();
     void UpdateLayout();
     void QueuePositionStatus();
     void UpdateSelectedChangeDetails();

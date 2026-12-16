@@ -126,12 +126,6 @@
   <data name="ClearPDFReferenceRectangle" xml:space="preserve">
     <value>Clear PDF reference rectangle</value>
   </data>
-  <data name="ClearPdfVerificationCaption" xml:space="preserve">
-    <value>Clear PDF verification</value>
-  </data>
-  <data name="ClearPdfVerificationHelp" xml:space="preserve">
-    <value>Remove the manual verification against PDF page {0}.</value>
-  </data>
   <data name="Clipboard" xml:space="preserve">
     <value>Clipboard</value>
   </data>
@@ -227,9 +221,6 @@
   </data>
   <data name="CouldNotOpenValidationProblemMessage" xml:space="preserve">
     <value>Could not open validation problem: {0}</value>
-  </data>
-  <data name="CreatePdfVerificationHelp" xml:space="preserve">
-    <value>Explicitly record your manual comparison of this committed change with the visible scan page. This does not accept the revision.</value>
   </data>
   <data name="CommandWithShortcut" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -435,9 +426,6 @@
   <data name="FitPDFWidth" xml:space="preserve">
     <value>Fit PDF width</value>
   </data>
-  <data name="FitPage" xml:space="preserve">
-    <value>Fit page</value>
-  </data>
   <data name="FixOrDiscardTheInvalidDraftInBefore" xml:space="preserve">
     <value>Fix or discard the invalid draft in {0} before {1}</value>
   </data>
@@ -585,12 +573,6 @@
   <data name="LockedSynchronizationFollowNavigation" xml:space="preserve">
     <value>Locked synchronization: follow navigation</value>
   </data>
-  <data name="ManualPDFReferenceRectangleSetNoReviewVerificationRecorded" xml:space="preserve">
-    <value>Manual PDF reference rectangle set · no review verification recorded</value>
-  </data>
-  <data name="ManualPDFVerificationRecordedForChangePhysicalPDFPage" xml:space="preserve">
-    <value>Manual PDF verification recorded for change {0} · physical PDF page {1}</value>
-  </data>
   <data name="ManualPhysicalPageDetail" xml:space="preserve">
     <value>Selected physical PDF page: {0} of {1}; it can remain independent in Manual mode.</value>
   </data>
@@ -681,9 +663,6 @@
   <data name="NoPdf" xml:space="preserve">
     <value>No PDF</value>
   </data>
-  <data name="NoPdfRegionHelp" xml:space="preserve">
-    <value>No coordinate-backed reference region.</value>
-  </data>
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>No semantic location in the active document. Select text or scroll to a paragraph.</value>
   </data>
@@ -707,9 +686,6 @@
   </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Open a document in each selected book source before synchronizing.</value>
-  </data>
-  <data name="OpenAPDFFirst" xml:space="preserve">
-    <value>Open a PDF first.</value>
   </data>
   <data name="OpenAPDFReference" xml:space="preserve">
     <value>Open a PDF reference.</value>
@@ -789,20 +765,11 @@
   <data name="PDFHasNoReadablePages" xml:space="preserve">
     <value>PDF has no readable pages.</value>
   </data>
-  <data name="PDFNightColorsDisplayOnlyOriginalPDFUnchanged" xml:space="preserve">
-    <value>PDF night colors · display only · original PDF unchanged</value>
-  </data>
-  <data name="PDFOriginalColorsRestoredOriginalPDFUnchanged" xml:space="preserve">
-    <value>PDF original colors restored · original PDF unchanged</value>
-  </data>
   <data name="PDFRenderingFailedMessage" xml:space="preserve">
     <value>PDF rendering failed: {0}</value>
   </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF replaced · calibration reset for the new scan</value>
-  </data>
-  <data name="PDFVerificationCleared" xml:space="preserve">
-    <value>PDF verification cleared</value>
   </data>
   <data name="PDFZoom" xml:space="preserve">
     <value>PDF zoom</value>
@@ -861,29 +828,8 @@
   <data name="PdfAnchorSetHelp" xml:space="preserve">
     <value>Link the selected EPUB marker to the current physical PDF page.</value>
   </data>
-  <data name="PdfAppearanceHelpSuffix" xml:space="preserve">
-    <value> {0}.</value>
-  </data>
   <data name="PdfDocumentStatus" xml:space="preserve">
     <value>PDF · {0} · Read-only · PDF page {1} of {2} · {3}</value>
-  </data>
-  <data name="PdfInspectorEmpty" xml:space="preserve">
-    <value>No PDF loaded. Open the source scan for a read-only reference.</value>
-  </data>
-  <data name="PdfInspectorHelp" xml:space="preserve">
-    <value>Read-only PDF preview · physical page {0} of {1}. {2}. </value>
-  </data>
-  <data name="PdfInspectorNoRegion" xml:space="preserve">
-    <value>No reference rectangle.</value>
-  </data>
-  <data name="PdfInspectorRegion" xml:space="preserve">
-    <value>Manual reference rectangle; no review verification recorded.</value>
-  </data>
-  <data name="PdfInspectorStatus" xml:space="preserve">
-    <value>{0} · PDF page {1} of {2} · {3}</value>
-  </data>
-  <data name="PdfInspectorUnavailable" xml:space="preserve">
-    <value>No PDF preview available.</value>
   </data>
   <data name="PdfMappingBasedOnAnchor" xml:space="preserve">
     <value>Based on EPUB p. {0} · {1} → PDF {2}.</value>
@@ -918,12 +864,6 @@
   <data name="PdfMarkerMissing" xml:space="preserve">
     <value>Missing marker · {0}</value>
   </data>
-  <data name="PdfNightColorsHelp" xml:space="preserve">
-    <value>Night colors (display only; turn off to inspect original scan colors)</value>
-  </data>
-  <data name="PdfOriginalColors" xml:space="preserve">
-    <value>Original scan colors</value>
-  </data>
   <data name="PdfPositionAmbiguous" xml:space="preserve">
     <value>EPUB p. ambiguous</value>
   </data>
@@ -932,9 +872,6 @@
   </data>
   <data name="PdfPositionUnmapped" xml:space="preserve">
     <value>EPUB p. unmapped</value>
-  </data>
-  <data name="PdfRegionHelp" xml:space="preserve">
-    <value>Manual reference rectangle. This does not mark any change verified.</value>
   </data>
   <data name="PdfThreeWayLayout" xml:space="preserve">
     <value>PDF 3-way</value>
@@ -1016,9 +953,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
-  </data>
-  <data name="ReadOnlyPdfPageHelp" xml:space="preserve">
-    <value>Read-only PDF page {0}. </value>
   </data>
   <data name="ReadOnlyResourceMetadata" xml:space="preserve">
     <value>{0} · {1} · read-only resource metadata</value>
@@ -1519,9 +1453,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncPdfTextUnmatched" xml:space="preserve">
     <value>PDF: no page of the scan&apos;s text matches this passage</value>
   </data>
-  <data name="PdfTextUnreadable" xml:space="preserve">
-    <value>The PDF text layer could not be read; the scan synchronizes only by calibrated page markers.</value>
-  </data>
   <data name="PdfRegionNeedsSinglePage" xml:space="preserve">
     <value>Switch the PDF to the single-page view to set or clear a reference rectangle.</value>
   </data>
@@ -1578,9 +1509,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="TheOriginalIsReadOnlyItHasNoEditable" xml:space="preserve">
     <value>The original is read only; it has no editable draft history.</value>
-  </data>
-  <data name="ThePDFChangedOrTheRectangleIsInvalidSelect" xml:space="preserve">
-    <value>The PDF changed or the rectangle is invalid. Select the reference region again.</value>
   </data>
   <data name="TheRevisionMustBeAnEPUBTheCurrentSession" xml:space="preserve">
     <value>The revision must be an EPUB. The current session has not been changed.</value>
@@ -1760,9 +1688,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Validation: {0}</value>
-  </data>
-  <data name="VerifyAgainstPdfCaption" xml:space="preserve">
-    <value>Verify selected change against PDF</value>
   </data>
   <data name="VerifySelectedChange" xml:space="preserve">
     <value>Verify selected change</value>
