@@ -11,6 +11,7 @@
     <BookProofModuleReference Include="BookProof.Module.Preparation" ProjectPath="../BookProof.Preparation/BookProof.Preparation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

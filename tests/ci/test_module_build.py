@@ -415,7 +415,7 @@ class ModuleBuildTests(unittest.TestCase):
         # rules, heuristics and plans that Automation runs left Core for the headless Preparation package, so the functional
         # area lists both packages and Automation consumes that domain. Preparation is neither a layout nor the editor.
         self.check_session_package('Automation', 'AutomationSession', 'Automation and preparation', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography'))
+                                   domain=('BookProof.Module.Preparation',), uses=('BookProof.Module.PrintModel', 'BookProof.Module.Typography', 'BookProof.Module.ReviewEngine'))
 
     def test_bookmark_session_is_independent_of_the_reading_layout(self):
         # #648 (58d71cb6) and #667. Both Studio hosts provide bookmarks even with the Reading layout removed.
@@ -484,7 +484,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: RichContent owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'), uses=('BookProof.Module.DocumentNavigation',))
+                                   domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'), uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.EpubNavigation'))
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.

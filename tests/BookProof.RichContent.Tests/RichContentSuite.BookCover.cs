@@ -1,5 +1,6 @@
 using System.Text;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.RichContent.Tests;
 

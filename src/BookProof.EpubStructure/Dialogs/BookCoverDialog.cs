@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>The image chosen as the cover, or a request to import a new image file for it.</summary>

@@ -177,9 +177,9 @@ internal sealed partial class PreparationSuite
             } );
 
         // Issue #598 (plan files UI; before/after exact diff): the Automation panel writes the plan as a .bpautomation file that
-        // reads back to the same plan, never over a protected input or under another extension, and compares a changed
-        // document line by line with the numbers of each removed and added line.
-        await Test( "An automation plan file is written atomically, reads back, refuses a protected or misnamed destination, and a changed source compares by its lines",
+        // reads back to the same plan, never over a protected input or under another extension.
+        // The accompanying line comparison assertion now runs in ReviewEngineSuite.
+        await Test( "An automation plan file is written atomically, reads back and refuses a protected or misnamed destination",
             async () =>
             {
                 var plan = AutomationHeadingPlan();
@@ -200,11 +200,6 @@ internal sealed partial class PreparationSuite
                 {
                     Directory.Delete( directory, true );
                 }
-
-                var comparison = SourceComparison.CompareSource( "a.xhtml", "<p>One</p>\n<p>Two</p>\n<p>Three</p>", "<p>One</p>\n<p>2</p>\n<p>Three</p>\n<p>Four</p>" );
-                Check( comparison.Lines.Where( line => line.Kind != SourceLineKind.Same ).Select( line => ( line.Kind, line.BeforeLine, line.AfterLine, line.Text ) )
-                        .SequenceEqual( [ ( SourceLineKind.Removed, 2, null, "<p>Two</p>" ), ( SourceLineKind.Added, null, 2, "<p>2</p>" ), ( SourceLineKind.Added, null, 4, "<p>Four</p>" ) ] ),
-                    "The changed source did not compare by its lines" );
             } );
 
         // Issues #598 (structural operations as stages) and #601 (scoped automation of the move): a move stage runs on what the

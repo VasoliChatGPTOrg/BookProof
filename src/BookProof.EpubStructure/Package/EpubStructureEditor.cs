@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Applies the edited package and navigation forms to the session from which they were opened.</summary>

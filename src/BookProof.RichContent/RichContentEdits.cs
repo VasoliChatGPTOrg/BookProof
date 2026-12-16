@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation;
+
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Applies image, caption, figure list and table changes through the shared editing transactions.</summary>
