@@ -58,7 +58,7 @@ public sealed partial class StudioWindow
         AnnotationsPane => [ AnnotationsPanelContent() ],
         NotesPane => [ NotesPanelContent() ],
         PublicationPane => [ PublicationPanelContent() ],
-        AutomationPane => [ AutomationPanelContent() ],
+        AutomationPane => [ PlanPanel.Build() ],
         "history" => [ HistoryPanelContent() ],
         _ => []
     };
@@ -77,16 +77,5 @@ public sealed partial class StudioWindow
             _proofingIssuesPanel.Content ];
     }
 
-    /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>
-    private Button PanelButton( string name, string label, Action run )
-    {
-        var button = RegisterControl( _names, name, new Button
-        {
-            Content = label,
-            Classes = { StudioClasses.Command }
-        } );
-        Describe( button, label );
-        button.Click += ( _, _ ) => run();
-        return button;
-    }
+    private Button PanelButton( string name, string label, Action run ) => PanelAction( _names, name, label, run );
 }

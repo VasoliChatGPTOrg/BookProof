@@ -4386,9 +4386,6 @@
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Прихваћене измене трансформације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
   </data>
-  <data name="TransformRulesNothingWritten" xml:space="preserve">
-    <value>Прихваћене измене остављају све документе какви су били, па ништа није уписано.</value>
-  </data>
   <data name="NormalizationApplied" xml:space="preserve">
     <value>Прихваћене измене нормализације ({0}) примењене су на документе ревизије ({1}) као један корак; „Опозови“ га поништава.</value>
   </data>
@@ -4782,60 +4779,6 @@
   <data name="AutomationPanel" xml:space="preserve">
     <value>План аутоматизације</value>
   </data>
-  <data name="AutomationStages" xml:space="preserve">
-    <value>Фазе плана</value>
-  </data>
-  <data name="AutomationAddTextStage" xml:space="preserve">
-    <value>Додај текстуалну фазу</value>
-  </data>
-  <data name="AutomationAddCssStage" xml:space="preserve">
-    <value>Додај CSS фазу</value>
-  </data>
-  <data name="AutomationAddHtmlStage" xml:space="preserve">
-    <value>Додај HTML фазу</value>
-  </data>
-  <data name="AutomationEditStage" xml:space="preserve">
-    <value>Уреди правила</value>
-  </data>
-  <data name="AutomationToggleStage" xml:space="preserve">
-    <value>Укључи или искључи</value>
-  </data>
-  <data name="AutomationDryRun" xml:space="preserve">
-    <value>Пробно покрени план</value>
-  </data>
-  <data name="AutomationApply" xml:space="preserve">
-    <value>Примени изабране фазе</value>
-  </data>
-  <data name="AutomationImport" xml:space="preserve">
-    <value>Увези план</value>
-  </data>
-  <data name="AutomationExport" xml:space="preserve">
-    <value>Извези план</value>
-  </data>
-  <data name="AutomationStageResults" xml:space="preserve">
-    <value>Шта је свака фаза урадила; примењују се изабране фазе</value>
-  </data>
-  <data name="AutomationChangedDocuments" xml:space="preserve">
-    <value>Документи које план мења</value>
-  </data>
-  <data name="AutomationComparison" xml:space="preserve">
-    <value>Промењени редови изабраног документа</value>
-  </data>
-  <data name="AutomationStageRow" xml:space="preserve">
-    <value>{0}. {1} · {2} · правила: {3}</value>
-  </data>
-  <data name="AutomationStageRowOff" xml:space="preserve">
-    <value>{0}. {1} · {2} · правила: {3} · искључена</value>
-  </data>
-  <data name="AutomationResultRan" xml:space="preserve">
-    <value>{0}. {1}: промена {2}, докумената {3}</value>
-  </data>
-  <data name="AutomationResultSkipped" xml:space="preserve">
-    <value>{0}. {1}: није покренута</value>
-  </data>
-  <data name="AutomationResultRefused" xml:space="preserve">
-    <value>{0}. {1}: одбијена — {2}</value>
-  </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>План аутоматизације још нема фаза.</value>
   </data>
@@ -4848,42 +4791,6 @@
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Изаберите бар једну фазу која је покренута.</value>
   </data>
-  <data name="AutomationDryRunRequired" xml:space="preserve">
-    <value>План је промењен; пробно га покрените пре примене.</value>
-  </data>
-  <data name="AutomationDryRunStarting" xml:space="preserve">
-    <value>Покретање пробног извршавања…</value>
-  </data>
-  <data name="AutomationDryRunStage" xml:space="preserve">
-    <value>Фаза {0} од {1}: {2}</value>
-  </data>
-  <data name="AutomationDryRunSummary" xml:space="preserve">
-    <value>Пробно покретање: покренуто фаза {0}, промена {1} у докумената: {2}. Још ништа није примењено.</value>
-  </data>
-  <data name="AutomationDryRunRefused" xml:space="preserve">
-    <value>План не може да се примени: {0}</value>
-  </data>
-  <data name="AutomationDryRunCanceled" xml:space="preserve">
-    <value>Пробно покретање је отказано; ништа није промењено.</value>
-  </data>
-  <data name="AutomationApplied" xml:space="preserve">
-    <value>Примењено фаза плана: {0} на докумената: {1} као један корак.</value>
-  </data>
-  <data name="AutomationStageKept" xml:space="preserve">
-    <value>Правила фазе {0} су задржана; поново покрените план.</value>
-  </data>
-  <data name="AutomationStageMoved" xml:space="preserve">
-    <value>Фаза {0} се сада извршава као фаза {1}.</value>
-  </data>
-  <data name="AutomationStageOn" xml:space="preserve">
-    <value>Фаза {0} се поново извршава.</value>
-  </data>
-  <data name="AutomationStageOff" xml:space="preserve">
-    <value>Фаза {0} је искључена.</value>
-  </data>
-  <data name="AutomationStageRemoved" xml:space="preserve">
-    <value>Фаза {0} је уклоњена из плана.</value>
-  </data>
   <data name="AutomationImported" xml:space="preserve">
     <value>Увезено фаза: {0} из {1}.</value>
   </data>
@@ -4892,12 +4799,6 @@
   </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Извезено фаза: {0} у {1}.</value>
-  </data>
-  <data name="AutomationResultsHeading" xml:space="preserve">
-    <value>Пробно покретање по фазама</value>
-  </data>
-  <data name="AutomationRemoveStage" xml:space="preserve">
-    <value>Уклони фазу</value>
   </data>
   <data name="PrintDiagnosticsExported" xml:space="preserve">
     <value>Дијагностика штампе сачувана је у {0}.</value>
@@ -4910,21 +4811,6 @@
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Канонске референце овде (независно од изворних и штампаних страница): {0}</value>
-  </data>
-  <data name="AutomationAddMoveStage" xml:space="preserve">
-    <value>Додај фазу премештања</value>
-  </data>
-  <data name="AutomationKindMove" xml:space="preserve">
-    <value>Премештање</value>
-  </data>
-  <data name="AutomationStageScope" xml:space="preserve">
-    <value>Документи на којима се изабрана фаза извршава (без избора: сви документи садржаја)</value>
-  </data>
-  <data name="AutomationStageEveryDocument" xml:space="preserve">
-    <value>Фаза {0} се извршава на свим документима садржаја.</value>
-  </data>
-  <data name="AutomationStageScoped" xml:space="preserve">
-    <value>Фаза {0} се извршава на изабраним документима: {1}.</value>
   </data>
   <data name="SecondViewCode" xml:space="preserve">
     <value>Код</value>
@@ -4943,27 +4829,6 @@
   </data>
   <data name="PanelNotInstalled" xml:space="preserve">
     <value>Овај панел није инсталиран у овом издању.</value>
-  </data>
-  <data name="AutomationChangesHeading" xml:space="preserve">
-    <value>Предложене измене</value>
-  </data>
-  <data name="AutomationChangeRow" xml:space="preserve">
-    <value>{0}. {1} · {2}: „{3}” → „{4}”</value>
-  </data>
-  <data name="AutomationChangeNew" xml:space="preserve">
-    <value>{0} (ново)</value>
-  </data>
-  <data name="AutomationChangeBuildsOnRejected" xml:space="preserve">
-    <value>{0} (зависи од одбијене измене)</value>
-  </data>
-  <data name="AutomationChangeSeparator" xml:space="preserve">
-    <value>; </value>
-  </data>
-  <data name="AutomationChangesNoLongerProposed" xml:space="preserve">
-    <value>Више се не предлаже после ранијег одбијања: {0}</value>
-  </data>
-  <data name="AutomationChangesReconsidered" xml:space="preserve">
-    <value>План је поново покренут: уписује се {0} измена, одбијено {1}, више се не предлаже {2}.</value>
   </data>
   <data name="EditionComparisonTitle" xml:space="preserve">
     <value>Поређење издања</value>

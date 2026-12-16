@@ -1,11 +1,11 @@
 using Avalonia.Controls.Templates;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.Automation;
 
 // #598 (per-change staged selection), owner decision of 2026-12-10: the dry run lists every change its text, CSS and HTML stages
 // propose. A checked change is written; unchecking rejects it, the Automation module runs the plan again so each later stage
 // reads the text the accepted changes leave, and the reconsidered run becomes the shown one that Apply writes.
-public sealed partial class StudioWindow
+public sealed partial class AutomationPanel
 {
     private ListBox? _automationChanges;
     private TextBlock? _automationNoLongerProposed;
@@ -14,7 +14,7 @@ public sealed partial class StudioWindow
 
     private ( Control Heading, ListBox Changes, TextBlock NoLongerProposed ) AutomationChangeControls()
     {
-        _automationChanges = RegisterControl( _names,
+        _automationChanges = RegisterControl( names,
             "StudioAutomationChanges",
             new ListBox
             {
@@ -25,14 +25,14 @@ public sealed partial class StudioWindow
                     TextWrapping = TextWrapping.Wrap
                 } )
             } );
-        Describe( _automationChanges, UiText.AutomationChangesHeading );
-        _automationChanges.SelectionChanged += ( _, _ ) => Events.Start( ChooseAutomationChangeAsync );
-        _automationNoLongerProposed = RegisterControl( _names, "StudioAutomationNoLongerProposed", new TextBlock
+        Describe( _automationChanges, AutomationText.AutomationChangesHeading );
+        _automationChanges.SelectionChanged += ( _, _ ) => events.Start( ChooseAutomationChangeAsync );
+        _automationNoLongerProposed = RegisterControl( names, "StudioAutomationNoLongerProposed", new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             Classes = { StudioClasses.Muted }
         } );
-        return ( Heading( UiText.AutomationChangesHeading ), _automationChanges, _automationNoLongerProposed );
+        return ( Heading( AutomationText.AutomationChangesHeading ), _automationChanges, _automationNoLongerProposed );
     }
 
     /// <summary>Lists the shown run's changes, checking those it writes, and what it no longer proposes after a rejection.</summary>
@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
         }
 
         _automationNoLongerProposed.Text = preview?.NoLongerProposed is { IsEmpty: false } gone
-            ? UiText.Format( UiText.AutomationChangesNoLongerProposed, string.Join( UiText.AutomationChangeSeparator, gone.Select( change => AutomationChangeRow( preview, change ) ) ) )
+            ? ControlsText.Format( AutomationText.AutomationChangesNoLongerProposed, string.Join( AutomationText.AutomationChangeSeparator, gone.Select( change => AutomationChangeRow( preview, change ) ) ) )
             : "";
         _automationNoLongerProposed.IsVisible = _automationNoLongerProposed.Text.Length > 0;
         ShowAutomationFiles( preview );
@@ -68,9 +68,9 @@ public sealed partial class StudioWindow
 
     private static string AutomationChangeRow( AutomationPreview preview, AutomationChange change )
     {
-        var row = UiText.Format( UiText.AutomationChangeRow, change.Stage, preview.Stages[ change.Stage - 1 ].Name, change.Path, change.Before, change.After );
-        return preview.New.Contains( change ) ? UiText.Format( UiText.AutomationChangeNew, row )
-            : preview.LeftOut.Contains( change ) && !preview.Rejected.Contains( change ) ? UiText.Format( UiText.AutomationChangeBuildsOnRejected, row )
+        var row = ControlsText.Format( AutomationText.AutomationChangeRow, change.Stage, preview.Stages[ change.Stage - 1 ].Name, change.Path, change.Before, change.After );
+        return preview.New.Contains( change ) ? ControlsText.Format( AutomationText.AutomationChangeNew, row )
+            : preview.LeftOut.Contains( change ) && !preview.Rejected.Contains( change ) ? ControlsText.Format( AutomationText.AutomationChangeBuildsOnRejected, row )
             : row;
     }
 
@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
             return;
         if ( await automation.ChooseChangeAsync( toggled, chosen.Contains( toggled ) ) is not { } reconsidered || !ReferenceEquals( automation, Automation ) )
             return;
-        ShowAutomationOutcome( UiText.Format( UiText.AutomationChangesReconsidered, reconsidered.Changes.Count( reconsidered.Writes ), reconsidered.Rejected.Count,
+        ShowAutomationOutcome( ControlsText.Format( AutomationText.AutomationChangesReconsidered, reconsidered.Changes.Count( reconsidered.Writes ), reconsidered.Rejected.Count,
             reconsidered.NoLongerProposed.Length ) );
     }
 }

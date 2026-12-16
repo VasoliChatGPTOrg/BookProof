@@ -264,7 +264,7 @@ public sealed partial class StudioWindow
             var written = await outcome.Apply( work.Token );
             if ( written.IsEmpty )
             {
-                GlobalStatus.Text = UiText.TransformRulesNothingWritten;
+                GlobalStatus.Text = AutomationText.TransformRulesNothingWritten;
                 return;
             }
 

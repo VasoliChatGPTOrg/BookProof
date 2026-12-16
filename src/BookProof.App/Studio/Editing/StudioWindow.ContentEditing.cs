@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
 
         if ( PanelVisible( AutomationPane ) )
         {
-            ShowAutomationPanel();
+            PlanPanel.Refresh();
         }
         else
         {

@@ -329,4 +329,17 @@ public static class StudioControls
             i => StreamGeometry.Parse( string.Join( " ", i.GetProperty( "paths" ).EnumerateArray().Select( p => p.GetString() ) ) ) );
         return new( geometries, root.GetProperty( "grid" ).GetDouble(), root.GetProperty( "strokeWidth" ).GetDouble() );
     }
+
+    /// <summary>A named, described command button of a docked panel that runs a panel action rather than a routed command.</summary>
+    public static Button PanelAction( INameScope names, string name, string label, Action run )
+    {
+        var button = RegisterControl( names, name, new Button
+        {
+            Content = label,
+            Classes = { StudioClasses.Command }
+        } );
+        Describe( button, label );
+        button.Click += ( _, _ ) => run();
+        return button;
+    }
 }

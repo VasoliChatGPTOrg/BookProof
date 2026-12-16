@@ -4385,9 +4385,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TransformRulesApplied" xml:space="preserve">
     <value>Prihvaćene izmene transformacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
-  <data name="TransformRulesNothingWritten" xml:space="preserve">
-    <value>Prihvaćene izmene ostavljaju sve dokumente kakvi su bili, pa ništa nije upisano.</value>
-  </data>
   <data name="NormalizationApplied" xml:space="preserve">
     <value>Prihvaćene izmene normalizacije ({0}) primenjene su na dokumente revizije ({1}) kao jedan korak; „Opozovi“ ga poništava.</value>
   </data>
@@ -4781,60 +4778,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="AutomationPanel" xml:space="preserve">
     <value>Plan automatizacije</value>
   </data>
-  <data name="AutomationStages" xml:space="preserve">
-    <value>Faze plana</value>
-  </data>
-  <data name="AutomationAddTextStage" xml:space="preserve">
-    <value>Dodaj tekstualnu fazu</value>
-  </data>
-  <data name="AutomationAddCssStage" xml:space="preserve">
-    <value>Dodaj CSS fazu</value>
-  </data>
-  <data name="AutomationAddHtmlStage" xml:space="preserve">
-    <value>Dodaj HTML fazu</value>
-  </data>
-  <data name="AutomationEditStage" xml:space="preserve">
-    <value>Uredi pravila</value>
-  </data>
-  <data name="AutomationToggleStage" xml:space="preserve">
-    <value>Uključi ili isključi</value>
-  </data>
-  <data name="AutomationDryRun" xml:space="preserve">
-    <value>Probno pokreni plan</value>
-  </data>
-  <data name="AutomationApply" xml:space="preserve">
-    <value>Primeni izabrane faze</value>
-  </data>
-  <data name="AutomationImport" xml:space="preserve">
-    <value>Uvezi plan</value>
-  </data>
-  <data name="AutomationExport" xml:space="preserve">
-    <value>Izvezi plan</value>
-  </data>
-  <data name="AutomationStageResults" xml:space="preserve">
-    <value>Šta je svaka faza uradila; primenjuju se izabrane faze</value>
-  </data>
-  <data name="AutomationChangedDocuments" xml:space="preserve">
-    <value>Dokumenti koje plan menja</value>
-  </data>
-  <data name="AutomationComparison" xml:space="preserve">
-    <value>Promenjeni redovi izabranog dokumenta</value>
-  </data>
-  <data name="AutomationStageRow" xml:space="preserve">
-    <value>{0}. {1} · {2} · pravila: {3}</value>
-  </data>
-  <data name="AutomationStageRowOff" xml:space="preserve">
-    <value>{0}. {1} · {2} · pravila: {3} · isključena</value>
-  </data>
-  <data name="AutomationResultRan" xml:space="preserve">
-    <value>{0}. {1}: promena {2}, dokumenata {3}</value>
-  </data>
-  <data name="AutomationResultSkipped" xml:space="preserve">
-    <value>{0}. {1}: nije pokrenuta</value>
-  </data>
-  <data name="AutomationResultRefused" xml:space="preserve">
-    <value>{0}. {1}: odbijena — {2}</value>
-  </data>
   <data name="AutomationPlanEmpty" xml:space="preserve">
     <value>Plan automatizacije još nema faza.</value>
   </data>
@@ -4847,42 +4790,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="AutomationNoStageChosen" xml:space="preserve">
     <value>Izaberite bar jednu fazu koja je pokrenuta.</value>
   </data>
-  <data name="AutomationDryRunRequired" xml:space="preserve">
-    <value>Plan je promenjen; probno ga pokrenite pre primene.</value>
-  </data>
-  <data name="AutomationDryRunStarting" xml:space="preserve">
-    <value>Pokretanje probnog izvršavanja…</value>
-  </data>
-  <data name="AutomationDryRunStage" xml:space="preserve">
-    <value>Faza {0} od {1}: {2}</value>
-  </data>
-  <data name="AutomationDryRunSummary" xml:space="preserve">
-    <value>Probno pokretanje: pokrenuto faza {0}, promena {1} u dokumenata: {2}. Još ništa nije primenjeno.</value>
-  </data>
-  <data name="AutomationDryRunRefused" xml:space="preserve">
-    <value>Plan ne može da se primeni: {0}</value>
-  </data>
-  <data name="AutomationDryRunCanceled" xml:space="preserve">
-    <value>Probno pokretanje je otkazano; ništa nije promenjeno.</value>
-  </data>
-  <data name="AutomationApplied" xml:space="preserve">
-    <value>Primenjeno faza plana: {0} na dokumenata: {1} kao jedan korak.</value>
-  </data>
-  <data name="AutomationStageKept" xml:space="preserve">
-    <value>Pravila faze {0} su zadržana; ponovo pokrenite plan.</value>
-  </data>
-  <data name="AutomationStageMoved" xml:space="preserve">
-    <value>Faza {0} se sada izvršava kao faza {1}.</value>
-  </data>
-  <data name="AutomationStageOn" xml:space="preserve">
-    <value>Faza {0} se ponovo izvršava.</value>
-  </data>
-  <data name="AutomationStageOff" xml:space="preserve">
-    <value>Faza {0} je isključena.</value>
-  </data>
-  <data name="AutomationStageRemoved" xml:space="preserve">
-    <value>Faza {0} je uklonjena iz plana.</value>
-  </data>
   <data name="AutomationImported" xml:space="preserve">
     <value>Uvezeno faza: {0} iz {1}.</value>
   </data>
@@ -4891,12 +4798,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="AutomationExported" xml:space="preserve">
     <value>Izvezeno faza: {0} u {1}.</value>
-  </data>
-  <data name="AutomationResultsHeading" xml:space="preserve">
-    <value>Probno pokretanje po fazama</value>
-  </data>
-  <data name="AutomationRemoveStage" xml:space="preserve">
-    <value>Ukloni fazu</value>
   </data>
   <data name="PrintDiagnosticsExported" xml:space="preserve">
     <value>Dijagnostika štampe sačuvana je u {0}.</value>
@@ -4909,21 +4810,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CanonicalReferencePositionDetail" xml:space="preserve">
     <value>Kanonske reference ovde (nezavisno od izvornih i štampanih stranica): {0}</value>
-  </data>
-  <data name="AutomationAddMoveStage" xml:space="preserve">
-    <value>Dodaj fazu premeštanja</value>
-  </data>
-  <data name="AutomationKindMove" xml:space="preserve">
-    <value>Premeštanje</value>
-  </data>
-  <data name="AutomationStageScope" xml:space="preserve">
-    <value>Dokumenti na kojima se izabrana faza izvršava (bez izbora: svi dokumenti sadržaja)</value>
-  </data>
-  <data name="AutomationStageEveryDocument" xml:space="preserve">
-    <value>Faza {0} se izvršava na svim dokumentima sadržaja.</value>
-  </data>
-  <data name="AutomationStageScoped" xml:space="preserve">
-    <value>Faza {0} se izvršava na izabranim dokumentima: {1}.</value>
   </data>
   <data name="SecondViewCode" xml:space="preserve">
     <value>Kod</value>
@@ -4942,27 +4828,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="PanelNotInstalled" xml:space="preserve">
     <value>Ovaj panel nije instaliran u ovom izdanju.</value>
-  </data>
-  <data name="AutomationChangesHeading" xml:space="preserve">
-    <value>Predložene izmene</value>
-  </data>
-  <data name="AutomationChangeRow" xml:space="preserve">
-    <value>{0}. {1} · {2}: „{3}” → „{4}”</value>
-  </data>
-  <data name="AutomationChangeNew" xml:space="preserve">
-    <value>{0} (novo)</value>
-  </data>
-  <data name="AutomationChangeBuildsOnRejected" xml:space="preserve">
-    <value>{0} (zavisi od odbijene izmene)</value>
-  </data>
-  <data name="AutomationChangeSeparator" xml:space="preserve">
-    <value>; </value>
-  </data>
-  <data name="AutomationChangesNoLongerProposed" xml:space="preserve">
-    <value>Više se ne predlaže posle ranijeg odbijanja: {0}</value>
-  </data>
-  <data name="AutomationChangesReconsidered" xml:space="preserve">
-    <value>Plan je ponovo pokrenut: upisuje se {0} izmena, odbijeno {1}, više se ne predlaže {2}.</value>
   </data>
   <data name="EditionComparisonTitle" xml:space="preserve">
     <value>Poređenje izdanja</value>
