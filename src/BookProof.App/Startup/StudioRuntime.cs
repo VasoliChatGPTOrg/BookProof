@@ -153,6 +153,7 @@ internal sealed class StudioRuntime : IDisposable
         services.AddSingleton<IWorkspaceClipboard, WorkspaceClipboard>();
         services.AddSingleton<IExternalLinks, ExternalLinks>();
         services.AddSingleton( _ => new StudioAppearance( StudioAppearance.DefaultSettingsPath ) );
+        services.AddSingleton<IWorkspacePreferences>( provider => provider.GetRequiredService<StudioAppearance>() );
         services.AddSingleton( _ => new InterfaceLanguageSetting( InterfaceLanguageSetting.DefaultSettingsPath ) );
         services.AddSingleton( provider => new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "reading.json" ) ) );
         services.AddSingleton( provider => new RecentWorkspaceFiles( Path.Combine( Path.GetDirectoryName( provider.GetRequiredService<StudioAppearance>().SettingsPath )!, "recent-files.json" ) ) );

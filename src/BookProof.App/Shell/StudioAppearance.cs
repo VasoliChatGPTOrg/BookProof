@@ -14,7 +14,7 @@ public enum AppearancePreference
 /// tracks OS appearance changes, an OS high-contrast request selects a high-contrast variant of the preference,
 /// and paths never need recoloring.
 /// </summary>
-internal sealed class StudioAppearance( string settingsPath )
+internal sealed class StudioAppearance( string settingsPath ) : IWorkspacePreferences
 {
     // A high-contrast variant can stand for System or an explicit choice, so the shown preference is kept with it.
     private static AppearancePreference _shownWithHighContrast;
@@ -38,7 +38,7 @@ internal sealed class StudioAppearance( string settingsPath )
 
     private readonly PreferenceStore<AppearancePreference> _store = PreferenceStore.Choice( settingsPath, AppearancePreference.System, PreferenceJson.Default.AppearancePreference );
 
-    internal string SettingsPath => _store.FilePath;
+    public string SettingsPath => _store.FilePath;
 
     /// <summary>The saved preference, or System when none is saved or it cannot be read.</summary>
     internal AppearancePreference Saved => _store.Current;

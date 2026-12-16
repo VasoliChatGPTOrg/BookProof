@@ -3,10 +3,10 @@ using Vipl.BookProof.Lexicon;
 namespace Vipl.BookProof.App.Lexicon;
 
 /// <summary>Persists the library's source list as a user preference with the established path and JSON shape.</summary>
-internal sealed class DictionaryPreferenceFile( StudioAppearance appearance ) : ILexicalDictionarySourceStore
+internal sealed class DictionaryPreferenceFile( IWorkspacePreferences preferences ) : ILexicalDictionarySourceStore
 {
     private readonly PreferenceStore<LexicalDictionarySource[]> _store = new(
-        Path.Combine( Path.GetDirectoryName( appearance.SettingsPath )!, DictionaryPreferenceJson.SettingsFile ), [],
+        Path.Combine( Path.GetDirectoryName( preferences.SettingsPath )!, DictionaryPreferenceJson.SettingsFile ), [],
         DictionaryPreferenceJson.Default.LexicalDictionarySourceArray, normalize: LexicalDictionaryLibrary.NormalizeSources );
 
     internal string SettingsPath => _store.FilePath;
