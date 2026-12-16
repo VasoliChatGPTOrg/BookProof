@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `e61c1fea`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `769eec3c`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -70,8 +70,12 @@ helper in `3b96aaaa` and the workflow applied SourceText cleanup in `87c46da6`.
 passed Core and reported five failures. Fixes are in `e2376c0c`, `e484fba8`,
 `d13815b3` and `b9ea1831`. The last is newer than build 1532. Check Lexicon
 (`810cd542`) with the package both present and omitted, Shell routing, Navigation
-and DocumentSurfaces on a descendant of `e61c1fea`. Build 1532 found a public UI member name
-corrected in `5b1f3545`. Recheck the shared theme resources and view fixtures
+and DocumentSurfaces on a descendant of `e61c1fea`. [Build 1532](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49717406135)
+reported five failures addressed in `5b1f3545`, `ec4b9236`, `e3c7285b`, `4831f535`
+and `eaf20454`. [Build 1557](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49723183635)
+flagged UI links and Composition test setup, addressed by `45b31bc7` and
+`53da4d0f`. Recheck the remaining jobs and newer commits including the Reading
+contract and desktop credential package on a descendant of `769eec3c`. Recheck the shared theme resources and view fixtures
 introduced in `a337b68e`, `f0b7f770`, `01d5e023` and `e61c1fea`.
 The catalog comparison suite uses the same
 generator as the command-line tool in tools/BookProof.Catalogs.

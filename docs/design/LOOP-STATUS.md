@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [e61c1fea](https://github.com/VasoliChatGPTOrg/BookProof/commit/e61c1fea),
-all 21 functional areas have registered owners across 46 packages, including
+Through [769eec3c](https://github.com/VasoliChatGPTOrg/BookProof/commit/769eec3c),
+all 21 functional areas have registered owners across 47 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At e61c1fea |
+| Tracked sources | At the handoff | At 769eec3c |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 27.0% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,418 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 26.1% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,293 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 127,548, including App 17,225 and Core 17,155.
+The latest source count is 127,650, including App 16,509 and Core 16,772.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -50,6 +50,9 @@ owns both Code views, source lint and XHTML and CSS formatting. Typography owns
 author text groups, Unicode scripts and Serbian transliteration. The catalog
 generator runs from tools, outside the application. Proofing captures dictionary
 terms and applies corrections at typed boundaries (#650, #654, #677, #680).
+The Reading contract composes eleven packages with separate settings and checks
+the excluded features. Desktop credentials ship with the optional Zotero provider
+only on desktop. Findings owns validation reports and audit navigation.
 The window still coordinates document lifetime, parts of editing and ribbon,
 review and print.
 
