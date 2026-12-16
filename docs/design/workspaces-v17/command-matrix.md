@@ -367,7 +367,7 @@ None.
 | `focus-changes` | Panels | `PanelFocusCommands.cs` | — | `GuiSuite.Docking.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`ShellSuite.cs` | workspaces-v17 |
 | `focus-book` | Panels | `PanelFocusCommands.cs` | `ValidationRibbons.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `book-contents` | Panels | `StudioWindow.Explorer.cs` | — | `GuiSuite.BibliographySettings.cs`<br>`GuiSuite.BookContents.cs` | workspaces-v17 |
-| `show-notes` | RibbonReferences | `StudioWindow.Explorer.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs` | ribbon-v8.2 |
+| `show-notes` | RibbonReferences | `StudioWindow.Explorer.cs` | `ReferencesRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |
 | `pin-document-tab` | Workspace | `DocumentTabCommands.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.DocumentTabCommands.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`DocumentSurfacesSuite.cs` | ribbon-v8.2 |
 | `layout-save-as` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
 | `layout-manage` | Workspace | `StudioWindow.NamedLayouts.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.ReferencesRibbon.cs` | workspaces-v17 |
