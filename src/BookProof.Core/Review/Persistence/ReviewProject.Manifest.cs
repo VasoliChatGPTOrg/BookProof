@@ -116,6 +116,7 @@ public sealed partial class ReviewProject
 [ JsonSerializable( typeof( ValidationProfile ) ) ]
 [ JsonSerializable( typeof( WorkspaceState ) ) ]
 [ JsonSerializable( typeof( ReviewProject.ProjectManifest ) ) ]
+[ JsonSerializable( typeof( ProjectModuleSection ) ) ]
 [ JsonSerializable( typeof( string[] ) ) ]
 [ JsonSerializable( typeof( ProofingIgnoreRule ) ) ]
 [ JsonSerializable( typeof( ProofingExclusion ) ) ]

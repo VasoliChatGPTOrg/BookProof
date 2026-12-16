@@ -24,6 +24,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await CharacterFormatting();
         await PendingChangeStates();
         await Persistence();
+        await ProjectModules();
         await CitationChecks();
         await ReferenceCoordinateChecks();
         await CitationLinkChecks();
