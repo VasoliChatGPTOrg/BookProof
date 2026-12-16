@@ -50,7 +50,7 @@ internal sealed partial class FindingsSuite
             return Task.FromResult<string?>( diagnostic.Message );
         }
 
-        public void Select( InspectionRow problem ) => throw new CheckFailedException( problem.Name );
+        public void SelectProblem( InspectionRow problem ) => throw new CheckFailedException( problem.Name );
 
         public Task<string?> OpenProblemAsync( InspectionRow problem ) => throw new CheckFailedException( problem.Name );
     }

@@ -10,7 +10,7 @@ public interface IFileBlockHost
 
     Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic );
 
-    void Select( InspectionRow problem );
+    void SelectProblem( InspectionRow problem );
 
     Task<string?> OpenProblemAsync( InspectionRow problem );
 }
@@ -44,7 +44,7 @@ public sealed class FileBlockNavigator( IFileBlockHost host )
         }
         if ( !ReferenceEquals( check, host.Validation ) || check.FirstError is not { } problem )
             return null;
-        host.Select( problem );
+        host.SelectProblem( problem );
         if ( problem.Source is null )
             return ControlsText.Format( FindingsText.ReviewTheSelectedBookWideValidationProblemNoFiles, reason );
         var status = await host.OpenProblemAsync( problem );

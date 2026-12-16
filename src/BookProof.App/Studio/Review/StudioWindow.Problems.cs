@@ -23,7 +23,7 @@ public sealed partial class StudioWindow
             return window.GlobalStatus.Text;
         }
 
-        public void Select( InspectionRow problem ) => window._problems.SelectError( problem );
+        public void SelectProblem( InspectionRow problem ) => window._problems.SelectError( problem );
 
         public async Task<string?> OpenProblemAsync( InspectionRow problem )
         {
