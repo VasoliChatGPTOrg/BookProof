@@ -18,23 +18,40 @@ internal sealed partial class SourceEditingSuite
             var hits = SourceSearch.Find( [ new( buffer.Side, buffer.Path, buffer.Draft, false ) ], "After" ).Matches;
             using var scope = new SessionScope<EditingSession>( factory, session );
             var replacements = scope.Find<ReplacementSession>()!;
-            var refused = false;
-            try
-            {
-                await replacements.PreviewAsync( hits, "Before", true, false, _ => throw new InvalidOperationException() );
-            }
-            catch ( BookOperationRefusedException error )
-            {
-                refused = error.Message == SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources;
-            }
-            Check( refused );
-            var message = await replacements.PreviewAsync( hits, "Before", false, false, plan =>
+            // #684. A single match may still be replaced in an incomplete result, but only from this search.
+            ReplacementQuery query = new( hits, false, hits.Single() );
+            Check( await RefusalAsync( replacements, query, true ) == SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+            var message = await replacements.PreviewAsync( query, "Before", false, plan =>
             {
                 Check( plan.Matches == 1 );
                 scope.Dispose();
                 return Task.FromResult( true );
             } );
             Check( message is null && !session.HasDrafts && !replacements.CanUndo );
+        } );
+
+        // #684/#159. A selection from a previous search must not edit the draft, even with identical
+        // offsets and text. A complete batch uses the current results and ignores the stale selection.
+        await Test( "Replace rejects an old row while Replace All previews the current complete result",
+            async () =>
+        {
+            var session = await CodeSession();
+            var buffer = session.Open( BookSide.Revision, Path );
+            SourceSearchInput input = new( buffer.Side, buffer.Path, buffer.Draft, false );
+            var hits = SourceSearch.Find( [ input ], "After" ).Matches;
+            var old = SourceSearch.Find( [ input ], "After" ).Matches.Single();
+            ReplacementQuery query = new( hits, true, old );
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var replacements = scope.Find<ReplacementSession>()!;
+            Check( await RefusalAsync( replacements, query, false ) == SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
+            Check( !session.HasDrafts );
+            var count = 0;
+            var message = await replacements.PreviewAsync( query, "Before", true, plan =>
+            {
+                count = plan.Matches;
+                return Task.FromResult( false );
+            } );
+            Check( count == hits.Count && message is null && !session.HasDrafts && !replacements.CanUndo );
         } );
 
         // #159 (44c49c41) and #648. A revision replacement invalidates the inverse permanently. Unrelated edits do not.
@@ -79,5 +96,18 @@ internal sealed partial class SourceEditingSuite
             second.Dispose();
             Check( !peer.ApplyReplacement( plan ) && !session.HasDrafts );
         } );
+    }
+
+    private static async Task<string?> RefusalAsync( ReplacementSession replacements, ReplacementQuery query, bool all )
+    {
+        try
+        {
+            await replacements.PreviewAsync( query, "Before", all, _ => throw new InvalidOperationException() );
+            return null;
+        }
+        catch ( BookOperationRefusedException error )
+        {
+            return error.Message;
+        }
     }
 }

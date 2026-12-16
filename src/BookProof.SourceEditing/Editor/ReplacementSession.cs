@@ -1,5 +1,31 @@
 namespace Vipl.BookProof.SourceEditing;
 
+/// <summary>The results of one search and the row selected from that same search.</summary>
+public sealed record ReplacementQuery( IReadOnlyList<SourceSearchMatch> Matches, bool Complete, SourceSearchMatch? Selected )
+{
+    internal IReadOnlyList<SourceSearchMatch> Targets( bool all )
+    {
+        if ( all )
+        {
+            if ( !Complete )
+            {
+                throw new BookOperationRefusedException( SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+            }
+
+            return Matches;
+        }
+
+        if ( Selected is not { } hit )
+            return [];
+        if ( !Matches.Any( match => ReferenceEquals( match, hit ) ) )
+        {
+            throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
+        }
+
+        return [ hit ];
+    }
+}
+
 /// <summary>Owns the inverse replacement batch for one editable view. A new revision invalidates it permanently.</summary>
 public sealed class ReplacementSession : ISessionParticipant<EditingSession>
 {
@@ -29,20 +55,16 @@ public sealed class ReplacementSession : ISessionParticipant<EditingSession>
     }
 
     /// <summary>Preview a literal replacement and apply it only to the original view and revision.</summary>
-    public async Task<string?> PreviewAsync( IReadOnlyList<SourceSearchMatch> hits, string replacement, bool all, bool complete,
+    public async Task<string?> PreviewAsync( ReplacementQuery query, string replacement, bool all,
         Func<DraftReplacementPlan, Task<bool>> confirm )
     {
         if ( _session is not { } session )
         {
             throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         }
-        if ( all && !complete )
-        {
-            throw new BookOperationRefusedException( SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
-        }
 
         var revision = session.Project.After;
-        var plan = session.PreviewReplacement( hits, replacement );
+        var plan = session.PreviewReplacement( query.Targets( all ), replacement );
         if ( !await confirm( plan ) || !ReferenceEquals( revision, session.Project.After ) || !ApplyReplacement( plan ) )
             return null;
         return ControlsText.Format( SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );

@@ -167,10 +167,8 @@ public sealed partial class StudioWindow
             throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         }
 
-        var list = _findPanel.Results;
-        IEnumerable<FindPanelResult> targets = all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>();
-        var hits = targets.Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
-        var message = await replacements.PreviewAsync( hits, _findPanel.Replacement, all, snapshot.Complete,
+        ReplacementQuery query = new( snapshot.Result.Matches, snapshot.Complete, _findPanel.Selected?.Target as SourceSearchMatch );
+        var message = await replacements.PreviewAsync( query, _findPanel.Replacement, all,
             plan => DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) );
         if ( message is null )
             return;
