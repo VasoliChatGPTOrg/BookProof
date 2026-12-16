@@ -1,4 +1,4 @@
-using Vipl.BookProof.App.Print;
+using Vipl.BookProof.Print;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.PrintModel.Localization;
 

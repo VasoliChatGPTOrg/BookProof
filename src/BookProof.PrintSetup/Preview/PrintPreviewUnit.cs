@@ -77,7 +77,7 @@ public sealed partial class PrintPreviewUnit : Panel
     }
 
     /// <summary>Gives the unit its size on screen; the image and the guides follow.</summary>
-    internal void Scale( Size points, double pixelsPerPoint )
+    internal void Scale( ( double Width, double Height ) points, double pixelsPerPoint )
     {
         Width = points.Width * pixelsPerPoint;
         Height = points.Height * pixelsPerPoint;

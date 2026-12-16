@@ -165,6 +165,18 @@ internal sealed partial class CoreSuite
         // the book itself keeps every byte. Each expectation is the layout of a book written that way by hand.
         var book = await PrintStyleBook( "p { font-size: 9pt; margin: 0 } h1 { color: #333 }", "h1 { margin-top: 40pt; font-size: 14pt }", " style='font-size: 22pt; margin-left: 30pt'" );
 
+        // #658, #446 and #591. Preview and output share the engine's PDFs, dimensions and page text without loading a window.
+        await Test( "Print artifacts expose the rendered pages for preview and comparison",
+            async () =>
+            {
+                var artifacts = await PrintEngine.RenderAsync( BookSnapshot.Capture( book ), PrintStyleProfile(), CancellationToken.None );
+                var page = artifacts.UnitSize( PrintPreviewSurface.Pages );
+                Check( artifacts.PageCount > 0 && artifacts.PageTexts.Length == artifacts.PageCount, "Missing comparison pages" );
+                Check( page.Width > 0 && page.Height > 0, "Missing preview dimensions" );
+                Check( !artifacts.PagesPdf.IsEmpty && artifacts.Pdf( PrintPreviewSurface.Pages ) == artifacts.PagesPdf, "Preview did not use the rendered pages" );
+                Check( artifacts.Pdf( PrintPreviewSurface.Sheets ) == artifacts.SheetsPdf, "Preview did not use the imposed sheets" );
+            } );
+
         await Test( "A print lays the book out with the filtered style attributes, style elements and linked stylesheets, and leaves the book's bytes unchanged",
             async () =>
             {

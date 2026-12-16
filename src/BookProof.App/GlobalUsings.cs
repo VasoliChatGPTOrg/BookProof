@@ -36,7 +36,11 @@ global using Vipl.BookProof.App.Editing;
 global using Vipl.BookProof.SourceEditing;
 global using Vipl.BookProof.App.Editing.Clipboard;
 global using Vipl.BookProof.App.Dialogs;
+#if SINGLE_VIEW
 global using Vipl.BookProof.App.Print;
+#else
+global using PrintEngine = Vipl.BookProof.Print.PrintEngine;
+#endif
 global using Vipl.BookProof.App.Shell;
 global using Vipl.BookProof.UI.Controls;
 global using Vipl.BookProof.UI.Diagnostics;

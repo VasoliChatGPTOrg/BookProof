@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.PrintSetup;
+namespace Vipl.BookProof.PrintModel;
 
 /// <summary>
 /// One print of a revision with a profile (#446): the PDF of its pages, the PDF of its sheets, the plan those sheets were
@@ -15,7 +15,7 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     ImmutableArray<string> Findings,
     ImmutableArray<string> PageTexts )
 {
-    internal const double MicrometersPerPoint = 25_400.0 / 72;
+    public const double MicrometersPerPoint = 25_400.0 / 72;
 
     /// <summary>The findings with their kinds and places, which the diagnostics keep without their explanations unless the book's text is included (#596).</summary>
     public ImmutableArray<PrintDiagnosticFinding> FindingRecords { get; init; } = [];
@@ -35,8 +35,8 @@ public sealed record PrintArtifacts( ImmutableArray<byte> PagesPdf,
     public ImmutableArray<byte> Pdf( PrintPreviewSurface surface ) => surface == PrintPreviewSurface.Sheets ? SheetsPdf : PagesPdf;
 
     /// <summary>The size of one unit of a surface, in points.</summary>
-    public Size UnitSize( PrintPreviewSurface surface ) =>
-        surface == PrintPreviewSurface.Sheets ? new( SheetWidthPoints, SheetHeightPoints ) : new( PageWidthPoints, PageHeightPoints );
+    public ( double Width, double Height ) UnitSize( PrintPreviewSurface surface ) =>
+        surface == PrintPreviewSurface.Sheets ? ( SheetWidthPoints, SheetHeightPoints ) : ( PageWidthPoints, PageHeightPoints );
 }
 
 /// <summary>
