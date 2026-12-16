@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `78839c25`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `df47e206`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -59,8 +59,13 @@ inspection and cleanup changes include `058d6aa4`, `e510b6e1`, `c2e355a6`,
 `254222bf`, `054d11bb`, `ffc7d0e5`, `b9659921`, `50af3daa` and `d8620d15`.
 Run 1485 flagged a nested branch in Core, corrected in `eae6662a`.
 [Run 1490](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343)
-only covers `0d324418`. The next run needs to include ReviewEngine
-(`76dace8e`) and EpubNavigation (`78839c25`). GitHub coalesces subsequent
+covers `0d324418`. Core passed 283 checks. Later commits fix the PDF presenter
+lifetime, Findings imports, legacy workspace metadata, publishing patterns
+and CSL locale resource names. The four cleanup commits are `ffe00947`,
+`7254210c`, `c5006a71` and `df47e206`. Check ReviewEngine (`76dace8e`),
+EpubNavigation (`78839c25`), DocumentNavigation (`f0ffd954`) and the new
+preparation and docking workflows on a descendant of `df47e206`.
+GitHub coalesces subsequent
 pushes. Check the tested SHA for all later work, particularly the headless
 packages and the integrated adapters. Keep the module-only mode during extraction,
 then resume the integration work and tests tracked by #675. No ticket closes

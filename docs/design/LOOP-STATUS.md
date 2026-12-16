@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [78839c25](https://github.com/VasoliChatGPTOrg/BookProof/commit/78839c25),
-all 21 functional areas have registered owners across 45 packages, including
+Through [df47e206](https://github.com/VasoliChatGPTOrg/BookProof/commit/df47e206),
+all 21 functional areas have registered owners across 46 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 78839c25 |
+| Tracked sources | At the handoff | At df47e206 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 33.7% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 15,662 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 32.0% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 14,682 |
 | StudioWindow files under App/Studio | 172 | 163 |
 
-The latest source count is 126,945, including App 22,678 and Core 20,139.
+The latest source count is 127,212, including App 21,660 and Core 19,087.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -24,7 +24,7 @@ resource and package edits (#679). Zotero owns account access, References
 owns citation actions (#659), and Shell owns responsive panel layout (#651).
 PrintSetup owns the shared settings, preview and output selection (#700).
 Review owns comparison evidence, source pairing, the report, correction labels
-and their tests. Synchronization owns shared navigation maps and scheduling.
+and their tests. Synchronization owns map caching and scheduling.
 DocumentSurfaces owns navigation to a change, scan follow and linked Code and
 Design selections (#656). DocumentSurfaces and SourceEditing own editor tabs,
 Design surface lifetime, language commands and draft completion (#654).
@@ -35,16 +35,20 @@ and design. Ribbon.Contracts owns portable workspace definitions and
 Ribbon shares one renderer between preview and live tabs (#647, #651).
 ReviewEngine owns analysis, draft validation and semantic comparison
 without UI dependencies (#656). EpubNavigation owns table of contents,
-NCX, page lists, source pages and marker export (#679). Both new packages
-have their own test executables and matrix jobs. Core locates protected
-navigation files and preserves optional module data across editions (#650).
-The window still coordinates document lifetime,
-parts of editing and ribbon, review and print.
+NCX, page lists, source pages and marker export (#679). DocumentNavigation
+owns source and rendered search, location maps and scan alignment (#684).
+These three packages have their own test executables and matrix jobs. Core
+locates protected navigation files and preserves optional module data
+across editions (#650). BlockEditing owns XHTML joins, anchors and breaks.
+SourceEditing applies edits to the original selection, Formatting owns typography
+previews, and Automation owns preparation reviews and rule tab switches.
+Shell now owns docking headers, region actions, presets and maximization.
+The window still coordinates document lifetime, parts of editing and ribbon,
+review and print.
 
-The last observed Core pass at `bf7a253d` predates these moves. GitHub
-retention has since removed that run. [Run 1490](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343)
-covers `0d324418`. Check the two new jobs on a descendant of `78839c25`.
-See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
+[Core passed 283 checks](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343/job/153108014672)
+at `0d324418`. Check the three newer headless jobs and the fixes for build
+1490 on a descendant of `df47e206`. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 
 ## Resumed modularization — 2026-12-15
