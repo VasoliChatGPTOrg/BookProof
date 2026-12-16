@@ -1743,9 +1743,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Slika ne može da se dekodira.</value>
   </data>
-  <data name="TypographyContextChanged" xml:space="preserve">
-    <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
-  </data>
   <data name="FormattingMarks" xml:space="preserve">
     <value>Oznake formatiranja</value>
   </data>
@@ -2118,12 +2115,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Aktivni stil</value>
   </data>
-  <data name="RibbonQuotes" xml:space="preserve">
-    <value>Navodnici</value>
-  </data>
-  <data name="RibbonLigatures" xml:space="preserve">
-    <value>Ligature</value>
-  </data>
   <data name="RibbonStyleGallery" xml:space="preserve">
     <value>Galerija stilova</value>
   </data>
@@ -2304,35 +2295,14 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="RibbonFixOcrErrors" xml:space="preserve">
     <value>Ispravi OCR greške</value>
   </data>
-  <data name="RibbonDehyphenate" xml:space="preserve">
-    <value>Ukloni prelomne crtice</value>
-  </data>
   <data name="RibbonNormalizeTypography" xml:space="preserve">
     <value>Ujednači tipografiju</value>
-  </data>
-  <data name="RibbonUnicodeNormalization" xml:space="preserve">
-    <value>Unikod normalizacija</value>
-  </data>
-  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
-    <value>Sređivanje razmaka</value>
-  </data>
-  <data name="RibbonConfusableCharacters" xml:space="preserve">
-    <value>Zamenljivi znakovi</value>
   </data>
   <data name="RibbonCleanup" xml:space="preserve">
     <value>Čišćenje</value>
   </data>
-  <data name="RibbonLatinCyrillic" xml:space="preserve">
-    <value>Latinica → ćirilica</value>
-  </data>
-  <data name="RibbonCyrillicLatin" xml:space="preserve">
-    <value>Ćirilica → latinica</value>
-  </data>
   <data name="RibbonOptions" xml:space="preserve">
     <value>Opcije…</value>
-  </data>
-  <data name="RibbonTransliterate" xml:space="preserve">
-    <value>Preslovi</value>
   </data>
   <data name="RibbonTextCleanup" xml:space="preserve">
     <value>Čišćenje teksta</value>

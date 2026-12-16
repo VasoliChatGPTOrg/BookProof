@@ -35,9 +35,14 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Gives the Formatting module's workflows the window's session, selection, status line and files.</summary>
-    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost
+    private sealed class FormattingHost( StudioWindow window ) : IStyleLibraryHost, IBookDesignHost, IParagraphPropertyHost, IFormattingGalleryHost, ITypographyHost
     {
         public EditingSession Session => window.Session;
+        public bool DesignFocused => !window.Selections.UsesCode && window._activeText?.IsKeyboardFocusWithin == true;
+        public void ResumeParagraph( SourceBuffer buffer ) => window.ResumeContentParagraph( buffer );
+        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
+        public Task<TypographyPreview?> ReviewAsync( TypographyDialogRequest request ) => window.Dialogs.TypographyAsync( window, request );
+        public Task NavigateAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
         public DocumentViews Views => window.Views;
         public bool CanChangeDesign => window.RevisionUnavailable() is null;
         public bool Available( string command ) => window.CommandUnavailable( command ) is null;

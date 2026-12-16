@@ -18,7 +18,7 @@ public sealed partial class StudioWindow
             return;
         if ( !Current() )
         {
-            GlobalStatus.Text = UiText.TypographyContextChanged;
+            GlobalStatus.Text = FormattingText.TypographyContextChanged;
             return;
         }
         await request.Session.ApplySourceTransformationsAsync( accepted, work.Token );

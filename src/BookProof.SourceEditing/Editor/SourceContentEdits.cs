@@ -20,14 +20,18 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
 {
     private SourceSelectionState Selections => host.Selections;
 
+    public bool OwnsSource( SourceSnapshot source ) => Selections.OwnsSource( source );
+
+    public ContentSelection? Capture( string command ) => host.CommandRefused( command ) ? null : Selections.Capture();
+
     public bool IsCurrent( ContentSelection input )
         => host.CanEdit && Selections.IsCurrent( input );
 
     public Task RunDialogAsync( string command, Func<ContentDialogContext, LatestOperation.Ticket, Task> edit ) => commands.RunAsync( async work =>
     {
-        if ( host.CommandRefused( command ) )
+        if ( Capture( command ) is not { } input )
             return;
-        var context = new ContentDialogContext( Selections.Capture(), host.Session.ChangeVersion, host.Session.Project.Profile );
+        var context = new ContentDialogContext( input, host.Session.ChangeVersion, host.Session.Project.Profile );
         await edit( context, work );
     } );
 

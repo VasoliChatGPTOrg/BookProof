@@ -10,6 +10,7 @@
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceEditing" ProjectPath="../BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
     <!-- The document views own how a style value presents (StylePresentation, FontCatalog); the style dialogs preview with it. -->
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" ProjectPath="../BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />

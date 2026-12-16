@@ -1259,4 +1259,34 @@ ID: {1}
   <data name="RibbonUseDesignColors" xml:space="preserve">
     <value>Користи боје дизајна</value>
   </data>
+  <data name="RibbonConfusableCharacters" xml:space="preserve">
+    <value>Заменљиви знакови</value>
+  </data>
+  <data name="RibbonCyrillicLatin" xml:space="preserve">
+    <value>Ћирилица → латиница</value>
+  </data>
+  <data name="RibbonDehyphenate" xml:space="preserve">
+    <value>Уклони преломне цртице</value>
+  </data>
+  <data name="RibbonLatinCyrillic" xml:space="preserve">
+    <value>Латиница → ћирилица</value>
+  </data>
+  <data name="RibbonLigatures" xml:space="preserve">
+    <value>Лигатуре</value>
+  </data>
+  <data name="RibbonQuotes" xml:space="preserve">
+    <value>Наводници</value>
+  </data>
+  <data name="RibbonTransliterate" xml:space="preserve">
+    <value>Преслови</value>
+  </data>
+  <data name="RibbonUnicodeNormalization" xml:space="preserve">
+    <value>Уникод нормализација</value>
+  </data>
+  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
+    <value>Сређивање размака</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>Извор, избор или профил се променио док су корекције биле отворене. Новије измене су сачуване.</value>
+  </data>
 </root>

@@ -446,7 +446,7 @@ class ModuleBuildTests(unittest.TestCase):
         # check protects is unchanged, and the exact dependency list still refuses any other package.
         # #649: the style dialogs preview with the presentation rules the document views own.
         self.check_session_package('Formatting', 'DraftStyleOptimizer', 'Formatting, typography and styles', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces',))
+                                   domain=('BookProof.Module.Typography',), uses=('BookProof.Module.DocumentSurfaces', 'BookProof.Module.SourceEditing'))
 
     def test_proofing_commands_and_filters_are_independent_of_the_review_layout(self):
         # #646 and #602 (827e427b). The findings registry and the toolbar remain reusable when filters change.
@@ -494,8 +494,9 @@ class ModuleBuildTests(unittest.TestCase):
         # #644 with the owner direction of 2026-12-15 (a module owns its localization): the package owns the captions of
         # source completion and folding, so it builds its catalog accessors with the generator package.
         # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
+        # #677. Typography previews apply through the same guarded editor as the other content commands.
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation',))
+                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.Formatting',))
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.

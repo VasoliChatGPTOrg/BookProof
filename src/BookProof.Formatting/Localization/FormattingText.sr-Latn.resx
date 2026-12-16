@@ -1258,4 +1258,34 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonUseDesignColors" xml:space="preserve">
     <value>Koristi boje dizajna</value>
   </data>
+  <data name="RibbonConfusableCharacters" xml:space="preserve">
+    <value>Zamenljivi znakovi</value>
+  </data>
+  <data name="RibbonCyrillicLatin" xml:space="preserve">
+    <value>Ćirilica → latinica</value>
+  </data>
+  <data name="RibbonDehyphenate" xml:space="preserve">
+    <value>Ukloni prelomne crtice</value>
+  </data>
+  <data name="RibbonLatinCyrillic" xml:space="preserve">
+    <value>Latinica → ćirilica</value>
+  </data>
+  <data name="RibbonLigatures" xml:space="preserve">
+    <value>Ligature</value>
+  </data>
+  <data name="RibbonQuotes" xml:space="preserve">
+    <value>Navodnici</value>
+  </data>
+  <data name="RibbonTransliterate" xml:space="preserve">
+    <value>Preslovi</value>
+  </data>
+  <data name="RibbonUnicodeNormalization" xml:space="preserve">
+    <value>Unikod normalizacija</value>
+  </data>
+  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
+    <value>Sređivanje razmaka</value>
+  </data>
+  <data name="TypographyContextChanged" xml:space="preserve">
+    <value>Izvor, izbor ili profil se promenio dok su korekcije bile otvorene. Novije izmene su sačuvane.</value>
+  </data>
 </root>

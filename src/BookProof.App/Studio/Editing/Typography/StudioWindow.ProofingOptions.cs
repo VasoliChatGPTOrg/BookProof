@@ -1,3 +1,5 @@
+using Vipl.BookProof.Formatting.Localization;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -43,7 +45,7 @@ public sealed partial class StudioWindow
             return;
         if ( _closed || !project.IsCurrent() || State.Proofing != current )
         {
-            GlobalStatus.Text = UiText.TypographyContextChanged;
+            GlobalStatus.Text = FormattingText.TypographyContextChanged;
             return;
         }
         State.Proofing = answer;

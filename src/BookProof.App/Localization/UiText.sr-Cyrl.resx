@@ -1744,9 +1744,6 @@
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Слика не може да се декодира.</value>
   </data>
-  <data name="TypographyContextChanged" xml:space="preserve">
-    <value>Извор, избор или профил се променио док су корекције биле отворене. Новије измене су сачуване.</value>
-  </data>
   <data name="FormattingMarks" xml:space="preserve">
     <value>Ознаке форматирања</value>
   </data>
@@ -2119,12 +2116,6 @@
   <data name="RibbonActiveStyle" xml:space="preserve">
     <value>Активни стил</value>
   </data>
-  <data name="RibbonQuotes" xml:space="preserve">
-    <value>Наводници</value>
-  </data>
-  <data name="RibbonLigatures" xml:space="preserve">
-    <value>Лигатуре</value>
-  </data>
   <data name="RibbonStyleGallery" xml:space="preserve">
     <value>Галерија стилова</value>
   </data>
@@ -2305,35 +2296,14 @@
   <data name="RibbonFixOcrErrors" xml:space="preserve">
     <value>Исправи OCR грешке</value>
   </data>
-  <data name="RibbonDehyphenate" xml:space="preserve">
-    <value>Уклони преломне цртице</value>
-  </data>
   <data name="RibbonNormalizeTypography" xml:space="preserve">
     <value>Уједначи типографију</value>
-  </data>
-  <data name="RibbonUnicodeNormalization" xml:space="preserve">
-    <value>Уникод нормализација</value>
-  </data>
-  <data name="RibbonWhitespaceCleanup" xml:space="preserve">
-    <value>Сређивање размака</value>
-  </data>
-  <data name="RibbonConfusableCharacters" xml:space="preserve">
-    <value>Заменљиви знакови</value>
   </data>
   <data name="RibbonCleanup" xml:space="preserve">
     <value>Чишћење</value>
   </data>
-  <data name="RibbonLatinCyrillic" xml:space="preserve">
-    <value>Латиница → ћирилица</value>
-  </data>
-  <data name="RibbonCyrillicLatin" xml:space="preserve">
-    <value>Ћирилица → латиница</value>
-  </data>
   <data name="RibbonOptions" xml:space="preserve">
     <value>Опције…</value>
-  </data>
-  <data name="RibbonTransliterate" xml:space="preserve">
-    <value>Преслови</value>
   </data>
   <data name="RibbonTextCleanup" xml:space="preserve">
     <value>Чишћење текста</value>
