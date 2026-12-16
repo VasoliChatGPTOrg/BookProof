@@ -94,6 +94,12 @@ jobs:
         run: |
           python3 scripts/module_matrix.py workflow
           python3 scripts/module_build.py plan
+      - name: Restore the last complete package plan for comparison
+        uses: actions/cache/restore@v5
+        with:
+          path: .bookproof/last-composition.json
+          key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bookproof-plan-v1-
       - name: Record the immutable batch
         env:
           BUILD_VERSION: ${{ steps.version.outputs.version }}
@@ -102,6 +108,7 @@ jobs:
           echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "New pushes wait for this run and are combined in the newest pending run." >> "$GITHUB_STEP_SUMMARY"
           python3 scripts/module_report.py scope >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/module_impact.py compare >> "$GITHUB_STEP_SUMMARY"
 
   # Generated module jobs (scripts/module_matrix.py workflow --write).
   build-bookproof-module-automation:
@@ -731,6 +738,15 @@ jobs:
           path: .bookproof/modules/
           include-hidden-files: true
           if-no-files-found: error
+      - name: Record the complete verified module plan
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python3 scripts/module_impact.py record
+      - name: Retain the comparison baseline for the next batch
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v5
+        with:
+          path: .bookproof/last-composition.json
+          key: bookproof-plan-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
