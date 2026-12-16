@@ -447,7 +447,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: Reading owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('Reading', 'BookmarkSession', 'Reading and annotations', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.EpubNavigation', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Shell'))
+                                   uses=('BookProof.Module.EpubNavigation', 'BookProof.Module.DocumentSurfaces', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.Preferences'))
 
     def test_typography_is_a_headless_domain_shared_by_text_consumers(self):
         # #677 and #667. Editing a text transformation rebuilds its actual consumers without rebuilding Core or UI.
@@ -519,12 +519,28 @@ class ModuleBuildTests(unittest.TestCase):
         self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True,
                                    domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'), uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.EpubNavigation'))
 
+    def test_preferences_have_no_window_dependency(self):
+        # #651, #667 and #671. A store change affects its consumers, independently of the docking implementation.
+        registry = json.loads((ROOT / 'build/modules.json').read_text())
+        files = tracked(ROOT)
+        owner = 'BookProof.Module.Preferences'
+        modules = {m['id']: m for m in plan(registry, files)['modules']}
+        self.assertEqual(['BookProof.Module.Core'], modules[owner]['dependencies'])
+        self.assertEqual(['tests/BookProof.Preferences.Tests/BookProof.Preferences.Tests.csproj'],
+                         [test['project'] for test in modules[owner]['tests']])
+        path = 'src/BookProof.Preferences/PreferenceStore.cs'
+        changed = {**files, path: (files[path][0], 'b' * 40)}
+        after = plan(registry, changed)['modules']
+        self.assertEqual({owner, 'BookProof.Module.Lexicon', 'BookProof.Module.Shell',
+                          'BookProof.Module.PrintSetup', 'BookProof.Module.Reading'},
+                         {m['id'] for m in after if m['version'] != modules[m['id']]['version']})
+
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
         # #651: the shell hosts its own panels and status fields, still without concrete feature dependencies.
-        # #671: Reading and Lexicon consume the workspace preference location and persistence policy.
+        # #651 and #671. Only Lexicon needs shell routing. Storage has its own headless owner.
         self.check_session_package('Shell', 'ShellSession', 'Shell', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon', 'BookProof.Module.Reading'))
+                                   domain=('BookProof.Module.Preferences',), uses=('BookProof.Module.Ribbon.Contracts',), dependents=('BookProof.Module.Lexicon',))
 
     def test_source_navigation_does_not_rebuild_the_edit_layout(self):
         # #646 and #667. Source commands are shared by every workspace that opens a Code editor.
@@ -578,7 +594,7 @@ class ModuleBuildTests(unittest.TestCase):
         files = tracked(ROOT)
         before = {m['id']: m for m in plan(registry, files)['modules']}
         self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.PrintModel',
-                          'BookProof.Module.PdfEvidence', 'BookProof.Module.Shell', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
+                          'BookProof.Module.PdfEvidence', 'BookProof.Module.Preferences', 'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj'],
                          [test['project'] for test in before[owner]['tests']])

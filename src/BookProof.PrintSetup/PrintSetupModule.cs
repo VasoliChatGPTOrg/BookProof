@@ -3,7 +3,7 @@ using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.PrintSetup.Themes;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.PrintSetup;
 
@@ -25,6 +25,6 @@ public sealed class PrintSetupModule : IBookProofModule, ILocalizedModule, IStyl
     private static string PreferencePath( IServiceProvider provider, string fileName )
     {
         var settings = provider.GetRequiredService<IWorkspacePreferences>();
-        return Path.Combine( Path.GetDirectoryName( settings.SettingsPath )!, fileName );
+        return settings.PathFor( fileName );
     }
 }

@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.Shell.Preferences;
+namespace Vipl.BookProof.Preferences;
 
 /// <summary>The preference store policy shared by every store, and stores for single enum choices.</summary>
 public static class PreferenceStore

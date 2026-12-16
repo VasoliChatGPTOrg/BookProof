@@ -1,4 +1,4 @@
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.PrintSetup;
 

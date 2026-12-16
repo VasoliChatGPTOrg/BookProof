@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 
-namespace Vipl.BookProof.Shell.Preferences;
+namespace Vipl.BookProof.Preferences;
 
 /// <summary>
 /// The file operations preference stores share: an atomic JSON replacement, the cross-process edit lock and the check

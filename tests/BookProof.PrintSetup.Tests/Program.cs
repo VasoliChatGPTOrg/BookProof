@@ -11,7 +11,7 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.PrintModel;
 using Vipl.BookProof.PrintSetup;
 using Vipl.BookProof.PrintSetup.Localization;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 using Vipl.BookProof.UI.Controls;
 
 // #700 and #521: both hosts can change language without the optional Print workspace or the desktop engine.

@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Text.Json.Serialization;
 using System.Text;
 using Avalonia.Input;
 using Avalonia;
@@ -8,7 +7,6 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Docking;
-using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
@@ -37,27 +35,6 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             Check( WorkspaceFormFactors.Classify( new( 599, 900 ), false ) == WorkspaceFormFactor.Phone );
             Check( WorkspaceFormFactors.Classify( new( 900, 599 ), false ) == WorkspaceFormFactor.Desktop );
             return Task.CompletedTask;
-        } );
-
-        // #651 and #653: a second module instance must merge a preference update with the newest file, even after a cached read.
-        await Test( "Preference updates preserve changes from another window",
-            () =>
-        {
-            var folder = Directory.CreateTempSubdirectory( "bookproof-preferences" );
-            try
-            {
-                var path = Path.Combine( folder.FullName, "sources.json" );
-                var first = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray );
-                var second = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray );
-                Check( first.Current.Length == 0 );
-                second.Write( [ "Serbian" ] );
-                Check( first.TryUpdate( sources => [ .. sources, "English" ] ) );
-                Check( second.Read().SequenceEqual( [ "Serbian", "English" ] ) );
-            }
-            finally
-            {
-                folder.Delete( true );
-            }
         } );
 
         // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.
@@ -663,6 +640,3 @@ internal sealed partial class ShellSuite : BookFixtureSuite
 
     private static Task<Book> BookAsync() => ChapterBook( ( "first.xhtml", "<p>Text</p>" ) );
 }
-
-[ JsonSerializable( typeof( string[] ) ) ]
-internal sealed partial class TestPreferences : JsonSerializerContext;

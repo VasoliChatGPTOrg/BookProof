@@ -23,6 +23,7 @@
     <BookProofModuleReference Include="BookProof.Module.Publishing" StudioModule="Vipl.BookProof.Publishing.PublishingModule" ProjectPath="../BookProof.Publishing/BookProof.Publishing.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" StudioModule="Vipl.BookProof.DocumentSurfaces.DocumentSurfacesModule" ProjectPath="../BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceEditing" StudioModule="Vipl.BookProof.SourceEditing.SourceEditingModule" ProjectPath="../BookProof.SourceEditing/BookProof.SourceEditing.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="../BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Shell" StudioModule="Vipl.BookProof.Shell.ShellModule" ProjectPath="../BookProof.Shell/BookProof.Shell.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Formatting" StudioModule="Vipl.BookProof.Formatting.FormattingModule" ProjectPath="../BookProof.Formatting/BookProof.Formatting.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Reading" StudioModule="Vipl.BookProof.Reading.ReadingModule" ProjectPath="../BookProof.Reading/BookProof.Reading.csproj" />

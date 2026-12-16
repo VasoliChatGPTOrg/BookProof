@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.PrintSetup;
 

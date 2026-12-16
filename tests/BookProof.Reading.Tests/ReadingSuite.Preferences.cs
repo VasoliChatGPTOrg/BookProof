@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentSurfaces;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Reading.Tests;
 

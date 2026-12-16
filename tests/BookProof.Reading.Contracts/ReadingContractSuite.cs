@@ -27,7 +27,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var manifest = ReadingStudioModules.Manifest;
         Check( manifest.StartWorkspace == WorkspaceKind.Reading && !string.IsNullOrEmpty( manifest.Version ) );
         Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
-        Check( manifest.Packages.Length == 11 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 11 );
+        // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.
+        Check( manifest.Packages.Length == 12 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 12 );
         var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
         Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
         var saved = new WorkspaceState

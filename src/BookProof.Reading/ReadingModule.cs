@@ -1,6 +1,6 @@
 using System.Resources;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Reading;
 
@@ -16,7 +16,7 @@ public sealed class ReadingModule : IBookProofModule, ILocalizedModule
         services.AddSingleton( provider =>
         {
             var preferences = provider.GetRequiredService<IWorkspacePreferences>();
-            return new ReadingPreferenceStore( Path.Combine( Path.GetDirectoryName( preferences.SettingsPath )!, "reading.json" ) );
+            return new ReadingPreferenceStore( preferences.PathFor( "reading.json" ) );
         } );
         services.AddScoped<ISessionParticipant<EditingSession>, BookmarkSession>();
         services.AddScoped<ISessionParticipant<EditingSession>, AnnotationSession>();

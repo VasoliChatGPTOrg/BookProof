@@ -1,4 +1,4 @@
-using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Preferences;
 
 namespace Vipl.BookProof.Lexicon;
 
@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Lexicon;
 public sealed class DictionaryPreferenceFile( IWorkspacePreferences preferences ) : ILexicalDictionarySourceStore
 {
     private readonly PreferenceStore<LexicalDictionarySource[]> _store = new(
-        Path.Combine( Path.GetDirectoryName( preferences.SettingsPath )!, DictionaryPreferenceJson.SettingsFile ), [],
+        preferences.PathFor( DictionaryPreferenceJson.SettingsFile ), [],
         DictionaryPreferenceJson.Default.LexicalDictionarySourceArray, normalize: LexicalDictionaryLibrary.NormalizeSources );
 
     public string SettingsPath => _store.FilePath;

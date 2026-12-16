@@ -14,6 +14,7 @@
     <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" StudioModule="Vipl.BookProof.DocumentSurfaces.DocumentSurfacesModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Preferences" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Preferences/BookProof.Preferences.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Shell" StudioModule="Vipl.BookProof.Shell.ShellModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Shell/BookProof.Shell.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Reading" StudioModule="Vipl.BookProof.Reading.ReadingModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Reading/BookProof.Reading.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Reading" StudioModule="Vipl.BookProof.Workspaces.Reading.ReadingWorkspaceModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Workspaces.Reading/BookProof.Workspaces.Reading.csproj" />

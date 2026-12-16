@@ -9,7 +9,6 @@ namespace Vipl.BookProof.App.Infrastructure;
 /// </summary>
 [ JsonSerializable( typeof( InterfaceLanguage ) ) ]
 [ JsonSerializable( typeof( AppearancePreference ) ) ]
-[ JsonSerializable( typeof( string[] ) ) ]
 [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
 [ JsonSerializable( typeof( CustomWorkspace[] ) ) ]
 [ JsonSerializable( typeof( ImmutableArray<ProofingTerm> ) ) ]
