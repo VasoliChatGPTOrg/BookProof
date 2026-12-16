@@ -92,6 +92,7 @@ jobs:
       - name: Plan immutable module composition
         id: module-plan
         run: |
+          python3 scripts/module_boundaries.py
           python3 scripts/module_matrix.py workflow
           python3 scripts/module_build.py plan
       - name: Restore the last complete package plan for comparison
@@ -668,7 +669,7 @@ jobs:
 
   build-bookproof-module-workspaces-print:
     name: ${{ matrix.module }}
-    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-printmodel, build-bookproof-module-ribbon-contracts, build-bookproof-module-ui]
+    needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-printmodel, build-bookproof-module-ribbon-contracts]
     strategy:
       fail-fast: false
       matrix:
@@ -676,7 +677,7 @@ jobs:
     uses: ./.github/workflows/module.yml
     with:
       module: ${{ matrix.module }}
-      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.PrintModel,BookProof.Module.Ribbon.Contracts,BookProof.Module.UI}'
+      upstream_pattern: 'module-package-{BookProof.Module.Composition,BookProof.Module.Core,BookProof.Module.Generators,BookProof.Module.PrintModel,BookProof.Module.Ribbon.Contracts}'
     secrets:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
