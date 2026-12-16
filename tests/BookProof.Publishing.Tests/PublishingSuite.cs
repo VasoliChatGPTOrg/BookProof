@@ -20,15 +20,15 @@ internal sealed class PublishingSuite : BookFixtureSuite
             var validation = report[ PublicationCheckKind.Validation ];
             HashSet<string> installed = [ "export" ];
             PublicationTargets targets = new( installed.Contains );
-            Check( targets.Epub == "export" && targets.Print is null && targets.Settle( validation ) is null );
+            Check( targets is { Epub: "export", Print: null } && targets.Settle( validation ) is null );
             Check( validation.Finding == PublicationFinding.ValidationNotRun && report.CanExport );
             installed.Remove( "export" );
             installed.Add( "workspace-print" );
             installed.Add( "validation" );
-            Check( targets.Epub is null && targets.Print == "workspace-print" && targets.Settle( validation ) == "validation" );
+            Check( targets is { Epub: null, Print: "workspace-print" } && targets.Settle( validation ) == "validation" );
             Check( targets.Settle( report[ PublicationCheckKind.Format ] ) is null );
             installed.Clear();
-            Check( targets.Epub is null && targets.Print is null && report.Checks.All( check => targets.Settle( check ) is null ) );
+            Check( targets is { Epub: null, Print: null } && report.Checks.All( check => targets.Settle( check ) is null ) );
             Check( SameResources( book, before ) );
         } );
 

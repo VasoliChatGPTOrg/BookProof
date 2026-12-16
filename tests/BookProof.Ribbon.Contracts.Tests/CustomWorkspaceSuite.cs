@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.TestFixtures;
@@ -7,8 +8,12 @@ using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed class CustomWorkspaceSuite : BookFixtureSuite
+internal sealed partial class CustomWorkspaceSuite : BookFixtureSuite
 {
+    // #647, #621. The legacy layout fixture needs the same default serializer options in the standalone suite.
+    [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
+    private sealed partial class FixtureJson : JsonSerializerContext;
+
     internal async Task<int> Run()
     {
         await CustomWorkspaceChecks();
