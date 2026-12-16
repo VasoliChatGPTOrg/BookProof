@@ -14,7 +14,8 @@
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <!-- Unmodified CSL locale files (CC BY-SA 3.0, https://citationstyles.org/); see THIRD-PARTY-NOTICES.md. -->
-    <EmbeddedResource Include="Csl/Locales/locales-*.xml" LogicalName="BookProof.Csl.%(Filename)%(Extension)" />
+    <!-- Store locale data as CSL alongside the styles. Preserve the original .xml names in the assembly. -->
+    <EmbeddedResource Include="Csl/Locales/locales-*.csl" LogicalName="BookProof.Csl.%(Filename).xml" />
     <!-- CSL styles offered by the citation style settings: unmodified CSL styles (CC BY-SA 3.0, https://citationstyles.org/) and the
          BookProof author-date default; see THIRD-PARTY-NOTICES.md. -->
     <EmbeddedResource Include="Csl/Styles/*.csl" LogicalName="BookProof.Csl.Styles.%(Filename)%(Extension)" />
