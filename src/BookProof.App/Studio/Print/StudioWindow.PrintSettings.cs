@@ -118,17 +118,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    /// <summary>Whether a print command that mirrors the profile is on: its toggle is on, or the profile resolves to its choice.</summary>
-    private bool? PrintCommandState( string id )
-    {
-        if ( !_printCommands.TryGetValue( id, out var command ) || !command.Checkable )
-            return null;
-        var profile = PrintSettings.Profile;
-        var binding = command.Binding;
-        if ( binding.Preview is { } preview )
-            return Printing.PrintPreviewCommandState( preview );
-        return binding.Action == PrintRibbonAction.Toggle ? PrintProfiles.Value( profile, binding.Key! ).Flag : PrintProfiles.Value( profile, binding.Key! ).Text == binding.Choice;
-    }
+    private bool? PrintCommandState( string id ) => _printCommands.TryGetValue( id, out var command ) ? Printing.CommandState( command ) : null;
 
     private void RevealPrintSettings( PrintSettingCategory category, string? key )
     {
@@ -170,43 +160,8 @@ public sealed partial class StudioWindow
 
     private void RegisterPrintCommands()
     {
-        foreach ( var command in _printCommands.Values )
-        {
-            switch ( command.Binding.Action )
-            {
-                case PrintRibbonAction.Profile or PrintRibbonAction.Rules or PrintRibbonAction.Review:
-                    continue;
-                case PrintRibbonAction.Preview:
-                    RegisterPrintPreviewCommand( command.Id, command.Binding.Preview!.Value );
-                    break;
-                case PrintRibbonAction.Output:
-                    RegisterPrintOutputCommand( command.Id, command.Binding.Output!.Value );
-                    break;
-                case PrintRibbonAction.Unavailable:
-                    // Nothing runs: the router refuses the command with the reason, which the status line shows.
-                    _commandRouter.Register( command.Id, () => Refused( command.Waiting ), () => command.Waiting );
-                    break;
-                default:
-                    _commandRouter.Register( command.Id, () => ProfileEditor.Run( command, RevealPrintSettings ), RevisionUnavailable );
-                    break;
-            }
-        }
-
-        _commandRouter.Register( "print-font-grow", () => ProfileEditor.StepFontSize( true ), RevisionUnavailable );
-        _commandRouter.Register( "print-font-shrink", () => ProfileEditor.StepFontSize( false ), RevisionUnavailable );
-        _commandRouter.Register( "print-reset-preparation", () => ProfileEditor.ResetPreparation(), RevisionUnavailable );
-        _commandRouter.Register( "print-profile", ShowPrintProfileChoices, RevisionUnavailable );
-        _commandRouter.Register( "print-profile-save", () => ProfileEditor.KeepPreset( KeptPrintProfiles(), _runtime.PrintProfiles.Write ), RevisionUnavailable );
-        _commandRouter.Register( "print-profile-new", () => ProfileEditor.StartProfile( false, KeptPrintProfiles() ), RevisionUnavailable );
-        _commandRouter.Register( "print-profile-duplicate", () => ProfileEditor.StartProfile( true, KeptPrintProfiles() ), RevisionUnavailable );
-        _commandRouter.Register( "print-profile-export", () => Printing.ExportPrintProfileAsync(), RevisionUnavailable );
+        Printing.RegisterCommands( _commandRouter, _printCommands.Values, () => ProfileEditor, _runtime.PrintProfiles, RevealPrintSettings, ShowPrintProfileChoices );
         RegisterTransformRuleCommands();
         RegisterPreparationReviewCommands();
     }
-
-    private void RegisterPrintPreviewCommand( string id, PrintPreviewCommand preview ) =>
-        _commandRouter.Register( id, () => Printing.RunPrintPreviewCommand( preview ), preview == PrintPreviewCommand.Compare ? Printing.PrintCompareUnavailable : Printing.PrintPreviewUnavailable );
-
-    private void RegisterPrintOutputCommand( string id, PrintOutputCommand output ) =>
-        _commandRouter.Register( id, () => Printing.RunPrintOutputCommandAsync( output ), Printing.PrintPreviewUnavailable );
 }

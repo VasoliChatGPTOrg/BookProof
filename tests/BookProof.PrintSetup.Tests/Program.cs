@@ -133,6 +133,19 @@ PreviewHost unsupported = new( second );
 
 using var workspace = new PrintWorkspace( unsupported );
 
+// #442, #658 and #700. PrintSetup owns the bindings on both hosts. No inspector or native file picker is needed to query them.
+var bindings = PrintRibbonCommands.Create();
+var router = new CommandRegistry<PrintDeclaration>( () => null, () => [ .. bindings.Select( command => new PrintDeclaration( command.Id ) ) ] );
+workspace.RegisterCommands( router, bindings, () => throw new InvalidOperationException(), new PrintProfileStore( Path.Combine( directory.FullName, PrintProfileStore.SettingsFileName ) ),
+    ( _, _ ) => throw new InvalidOperationException(), () => throw new InvalidOperationException() );
+string[] profileActions = [ "print-profile", "print-profile-save", "print-profile-new", "print-profile-duplicate", "print-profile-export" ];
+Check( "Every profile action is routed", profileActions.All( router.HasHandler ) );
+Check( "Unrelated settings stay available without the desktop engine", router.Unavailable( "print-gutter" ) is null );
+Check( "All output commands explain the missing engine", bindings.Where( command => command.Binding.Action == PrintRibbonAction.Output )
+    .All( command => router.HasHandler( command.Id ) && router.Unavailable( command.Id ) == PrintSetupText.PrintPreviewNeedsDesktop ) );
+Check( "The separate preparation editors retain their commands", bindings.Where( command => command.Binding.Action is PrintRibbonAction.Rules or PrintRibbonAction.Review )
+    .All( command => !router.HasHandler( command.Id ) ) );
+
 workspace.QueuePrintPreview();
 
 Check( "Preview explains a missing print engine", workspace.PrintPreview.Message == PrintSetupText.PrintPreviewNeedsDesktop );
@@ -194,6 +207,8 @@ void Check( string name, bool passed )
         failures ++;
     }
 }
+
+internal sealed record PrintDeclaration( string Id, string? MissingHandlerReason = null, ContentCommandScope? RequiredContentScope = null ) : ICommandDeclaration;
 
 internal sealed record Preferences( string SettingsPath ) : IWorkspacePreferences;
 
