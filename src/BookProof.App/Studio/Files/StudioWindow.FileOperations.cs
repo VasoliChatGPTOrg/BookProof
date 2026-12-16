@@ -249,49 +249,13 @@ public sealed partial class StudioWindow
     /// </summary>
     private async Task PresentWorkspaceAsync( Action adopt, Func<Task> show, Action finish )
     {
-        // The inputs open before the focus moves into the restored workspace; the finally block covers a failure before that.
-        var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
-        try
+        // The lease also covers failure before the Shell has restored input and focus.
+        using var inputs = _inputGate.Lock( DocumentHost, LeftHost, InspectorHost );
+        RetireLiveWorkspace();
+        using ( _restoringToolLayout.Enter() )
         {
-            RetireLiveWorkspace();
-            using ( _restoringToolLayout.Enter() )
-            {
-                adopt();
-                var savedTools = State.ToolLayout;
-                var savedDocking = State.Docking;
-                var ribbon = State.RibbonTab;
-                var collapsed = State.RibbonCollapsed;
-                var pdfFocus = State.PdfFocused;
-                var follow = State.FollowPdf;
-                State.FollowPdf = false;
-                SetWorkMode( State.Mode );
-                RestoreToolDockState( savedDocking );
-                await show();
-                State.FollowPdf = follow;
-                UpdateLivePdfControls();
-                State.PdfFocused = pdfFocus;
-                if ( pdfFocus )
-                {
-                    ActivatePdfSource();
-                }
-
-                SelectRibbonTab( ribbon );
-                SetRibbonCollapsed( collapsed );
-                Arrangement.ApplyToolLayout( savedTools );
-                ToolDock?.RestoreProjectSelections( savedDocking );
-                RestoreDockReading();
-                inputs.Dispose();
-                if ( !pdfFocus )
-                {
-                    FocusActiveCode();
-                }
-
-                finish();
-            }
-        }
-        finally
-        {
-            inputs.Dispose();
+            adopt();
+            await Arrangement.PresentAsync( show, inputs.Dispose, finish );
         }
     }
 

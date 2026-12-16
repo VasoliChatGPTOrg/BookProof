@@ -424,8 +424,12 @@ internal sealed partial class GuiSuite
             RunFind( studio, "first-project-needle", 0 );
             var list = Find<ListBox>( studio, "StudioFindResults" );
             Check( list.ItemCount > 0 );
+            // #651. A maximized editor must not keep the first project's panel sizes in the next one.
+            Execute( studio, "maximize-editor" );
+            Check( studio.EditorMaximized );
             var version = studio.Session.ChangeVersion;
             Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement: true ) );
+            Check( !studio.EditorMaximized );
             Pump( studio.FindTask );
             Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
         } );

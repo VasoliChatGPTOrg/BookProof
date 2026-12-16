@@ -18,11 +18,15 @@ public sealed partial class StudioWindow
 
         public void MeasureLayout() => window.UpdateLayout();
 
-        public void SetMode( WorkMode mode )
-        {
-            window.PdfFocused = false;
-            window.SetWorkMode( mode );
-        }
+        public void SetMode( WorkMode mode ) => window.SetWorkMode( mode );
+
+        public void UpdatePdfControls() => window.UpdateLivePdfControls();
+
+        public void ActivatePdf() => window.ActivatePdfSource();
+
+        public void FocusCode() => window.FocusActiveCode();
+
+        public void RestoreReading() => window.RestoreDockReading();
 
         public Task RefreshLayoutAsync()
         {
@@ -30,9 +34,8 @@ public sealed partial class StudioWindow
             return window.RefreshAfterDraftEditAsync();
         }
 
-        public void RestoreReadingAndRibbon( StudioRibbonTab tab, bool collapsed )
+        public void RestoreRibbon( StudioRibbonTab tab, bool collapsed )
         {
-            window.RestoreDockReading();
             window.SelectRibbonTab( tab );
             window.SetRibbonCollapsed( collapsed );
         }

@@ -18,7 +18,15 @@ public interface IArrangementHost
 
     Task RefreshLayoutAsync();
 
-    void RestoreReadingAndRibbon( StudioRibbonTab tab, bool collapsed );
+    void RestoreRibbon( StudioRibbonTab tab, bool collapsed );
+
+    void RestoreReading();
+
+    void UpdatePdfControls();
+
+    void ActivatePdf();
+
+    void FocusCode();
 }
 
 /// <summary>Captures and restores the panel and document arrangements of presets, saved layouts and custom workspaces.</summary>
@@ -128,6 +136,49 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
         return WorkspaceLayouts.Normalize( preset, WorkspaceLayouts.Current( State ) );
     }
 
+    /// <summary>Rebuild the adopted project before restoring its ribbon, tool selections and reading positions.</summary>
+    public async Task PresentAsync( Func<Task> show, Action releaseInputs, Action finish )
+    {
+        var session = Session;
+        var state = session.Workspace;
+        var savedTools = state.ToolLayout;
+        var savedDocking = state.Docking;
+        var ribbon = state.RibbonTab;
+        var collapsed = state.RibbonCollapsed;
+        var pdfFocus = state.PdfFocused;
+        var follow = state.FollowPdf;
+        _layoutBeforeMaximize = null;
+        state.FollowPdf = false;
+        try
+        {
+            host.SetMode( state.Mode );
+            dock.Restore( savedDocking );
+            await show();
+        }
+        finally
+        {
+            state.FollowPdf = follow;
+        }
+        if ( host.Closed || !ReferenceEquals( Session, session ) )
+            return;
+        host.UpdatePdfControls();
+        state.PdfFocused = pdfFocus;
+        if ( pdfFocus )
+        {
+            host.ActivatePdf();
+        }
+        host.RestoreRibbon( ribbon, collapsed );
+        ApplyToolLayout( savedTools );
+        dock.Layout?.RestoreProjectSelections( savedDocking );
+        host.RestoreReading();
+        releaseInputs();
+        if ( !pdfFocus )
+        {
+            host.FocusCode();
+        }
+        finish();
+    }
+
     /// <summary>Arranges the workspace as a preset describes: panels, source views, tool sizes, docking and the ribbon.</summary>
     public async Task ApplyAsync( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
     {
@@ -141,7 +192,8 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
                 return;
             ApplyToolLayout( preset.Tools );
             dock.Layout?.RestoreProjectSelections( preset.Docking );
-            host.RestoreReadingAndRibbon( preset.RibbonTab, preset.RibbonCollapsed );
+            host.RestoreReading();
+            host.RestoreRibbon( preset.RibbonTab, preset.RibbonCollapsed );
         }
     }
 
@@ -149,6 +201,7 @@ public sealed class WorkspaceArrangement<TWindow>( IArrangementHost host, DockTo
     private void ApplyLayoutPanels( WorkspaceLayoutKind kind, WorkspaceLayoutPreset preset )
     {
         State.ThreeWay = kind == WorkspaceLayoutKind.PdfCompare;
+        State.PdfFocused = false;
         host.SetMode( kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );
         State.NavigatorPinned = preset.NavigatorPinned;
         State.InspectorPinned = preset.InspectorPinned;

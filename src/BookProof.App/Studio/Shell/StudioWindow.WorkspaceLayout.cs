@@ -152,8 +152,6 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void RestoreToolDockState( WorkspaceDockingState? saved ) => ToolsDocking.Restore( saved );
-
     private void RestoreDockReading()
     {
         using ( _restoringLocations.Enter() )
