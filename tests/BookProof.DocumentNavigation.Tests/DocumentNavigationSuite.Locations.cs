@@ -112,11 +112,10 @@ internal sealed partial class DocumentNavigationSuite
         await Test( "Navigation aligns matched tokens across different wrapping inline markup and resource splits",
             async () =>
             {
-                var original = await Html( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>", name: "original.html" );
-                var revision = await MultiDocumentFixture(
+                var ( original, revision ) = await SplitRevisionAsync( "<h1>Title</h1><p id='first'>Alpha <em>unchanged</em> text with old ending.</p><p id='last'>Gamma end.</p>",
                     ( "one.html", "<h1>Title</h1>" ),
                     ( "two.html", "<p id='different'>Alpha&#160;  \n<strong>unchanged</strong> text with new ending.</p><p>Gamma end.</p>" ) );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                using var map = MapBooks( original, revision );
                 var target = map.Map( new( BookSide.Original, "original.html", "first", 8 ), BookSide.Revision );
                 Check( target is { Location: { Path: "two.html", ElementId: "different" }, Approximate: false } );
                 using var model = new DesignDocument( revision.Documents[ 1 ].OriginalHtml );
@@ -155,7 +154,7 @@ internal sealed partial class DocumentNavigationSuite
             {
                 var original = await Html( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", name: "original.html" );
                 var revision = await Html( "<p>Start Alpha.</p><p id='beta'>Beta.</p>", name: "revision.html" );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                using var map = MapBooks( original, revision );
                 var mapping = new PageMapping();
                 Check( map.FromPdf( 2, mapping, BookSide.Revision ) is null );
                 mapping.Calibrate( map.OriginalPages[ 0 ], 1 );
@@ -172,7 +171,7 @@ internal sealed partial class DocumentNavigationSuite
             {
                 var original = await Html( "<p id='p'>Alpha <em>changed</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup, name: "a.html" );
                 var revision = await Html( "<p id='p'>Alpha <em>corrected</em> text.</p><p>With" + NoteReferenceMarkup + "</p>" + FootnoteMarkup.Replace( "Tekst", "Changed" ), name: "b.html" );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                using var map = MapBooks( original, revision );
                 var comparison = Compare( original, revision );
                 var change = comparison.Changes.Single();
                 var range = map.RangeAt( comparison.After, BookSide.Revision, change.AfterStart, change.AfterLength )!;
@@ -190,9 +189,9 @@ internal sealed partial class DocumentNavigationSuite
         await Test( "Navigation ranges stop at source boundaries instead of selecting an unrelated file",
             async () =>
             {
-                var original = await Html( "<p>First old text</p><p>Second old text</p>", name: "original.html" );
-                var revision = await MultiDocumentFixture( ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                var ( original, revision ) = await SplitRevisionAsync( "<p>First old text</p><p>Second old text</p>",
+                    ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
+                using var map = MapBooks( original, revision );
                 var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
                 Check( range is { Start.Path: "first.html", End.Path: "first.html", Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
             } );
@@ -203,7 +202,7 @@ internal sealed partial class DocumentNavigationSuite
             {
                 var original = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>", name: "original.html" );
                 var revision = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>", name: "revision.html" );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                using var map = MapBooks( original, revision );
                 var location = new DocumentLocation( BookSide.Revision, "revision.html", "text", 3 )
                 {
                     BlockIndex = 0
@@ -220,7 +219,7 @@ internal sealed partial class DocumentNavigationSuite
                     [ .. "<html><body><p>Alpha beta gamma.</p>Loose delta epsilon zeta.<p>Eta theta iota.</p></body></html>"u8 ] );
                 var revision = await ChapterBook( ( "one.xhtml",
                     "<p>Alpha beta gamma.</p><aside id='n1' role='doc-footnote'><p>A shown note.</p></aside><p>Delta epsilon zeta.</p><p>Eta theta iota.</p>" ) );
-                using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+                using var map = MapBooks( original, revision );
                 var loose = map.ProjectionText( BookSide.Original )!.IndexOf( "epsilon", StringComparison.Ordinal );
                 Check( map.LocationAt( BookSide.Original, loose )?.Location is { BlockIndex: 1, Path: "loose.html" },
                     "Loose text did not resolve to the nearest Design block" );
@@ -251,6 +250,13 @@ internal sealed partial class DocumentNavigationSuite
                 return Task.CompletedTask;
             } );
     }
+
+    // #684 and #667. Capture the actual documents without draft overlays, preserving fixture paths.
+    private static NavigationMap MapBooks( Book original, Book revision ) =>
+        new( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+
+    private static async Task<( Book Original, Book Revision )> SplitRevisionAsync( string original, params ( string Path, string Body )[] chapters ) =>
+        ( await Html( original, name: "original.html" ), await MultiDocumentFixture( chapters ) );
 
     private static Task<Book> MultiDocumentFixture( params ( string Path, string Body )[] chapters )
     {

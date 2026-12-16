@@ -2,6 +2,13 @@ namespace Vipl.BookProof.Tests;
 
 internal sealed partial class CoreSuite
 {
+    // #667. Both projection regressions compare the main text and footnote scopes independently.
+    private static void CheckFootnoteChanges( Book original, Book revision, int expected )
+    {
+        Check( Compare( original, revision ).Changes.Count == 0 );
+        Check( Compare( original, revision, TextScope.Footnotes ).Changes.Count == expected );
+    }
+
     private async Task Projections()
     {
         // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
@@ -82,8 +89,7 @@ internal sealed partial class CoreSuite
             {
                 var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}<p>Drugo.</p>" );
                 var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p><p>Drugo.</p>{FootnoteMarkup}" );
-                Check( Compare( a, b ).Changes.Count == 0 );
-                Check( Compare( a, b, TextScope.Footnotes ).Changes.Count == 0 );
+                CheckFootnoteChanges( a, b, 0 );
                 Check( Compare( a, b, TextScope.All ).Changes.Count == 0 );
             } );
         await Test( "Footnote body correction is isolated from main text",
@@ -91,8 +97,7 @@ internal sealed partial class CoreSuite
             {
                 var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}" );
                 var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup.Replace( "Tekst", "Sadržaj" )}" );
-                Check( Compare( a, b ).Changes.Count == 0 );
-                Check( Compare( a, b, TextScope.Footnotes ).Changes.Count == 1 );
+                CheckFootnoteChanges( a, b, 1 );
             } );
         await Test( "Broken references, missing backlinks and orphan notes are reported",
             async () =>

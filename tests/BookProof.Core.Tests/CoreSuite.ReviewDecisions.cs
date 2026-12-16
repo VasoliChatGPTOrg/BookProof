@@ -44,6 +44,8 @@ internal sealed partial class CoreSuite
                 await session.ApplyDraftsAsync();
                 Check( !buffer.Modified && session.Project.Reviewed.SetEquals( retained ), "Apply cleared an unrelated file or retained obsolete decisions" );
                 await session.UndoAsync();
+                // afe3b707. Undo must restore the original identities, including decisions invalidated by Apply.
+                Check( session.Project.Reviewed.SetEquals( comparison.Changes.Select( change => change.Fingerprint ) ) );
                 Check( session.Project.Reviewed.Count == comparison.Changes.Count, "Undo of Apply lost the preceding review state" );
             } );
 
