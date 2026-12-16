@@ -51,32 +51,14 @@ public sealed partial class StudioWindow
         return annotations.Length == 0 ? [] : [ .. ReadingAnnotations.Spans( rendered.Model, buffer.Side, buffer.Path, annotations ) ];
     } );
 
-    /// <summary>Gives a Design block the marks of the annotations on its text, in display offsets.</summary>
     private void ApplyAnnotationMarks( RenderedDesignDocument document, int index, SelectableTextBlock display )
     {
-        if ( display is not DesignTextBlock block )
-            return;
-        block.Annotations = [ .. AnnotationSpansOf( document )
-            .Where( span => span.BlockIndex == index )
-            .Select( span =>
-            {
-                var start = DesignTextSelection.DisplayOffset( display, span.Start );
-                return new AnnotationMark( start, DesignTextSelection.DisplayOffset( display, span.End ) - start, span.Annotation.Kind, AnnotationBrush( span.Annotation.Color ) );
-            } ) ];
-    }
-
-    /// <summary>Places each note of a rendered document beside the first block of its text and sizes the note margins.</summary>
-    private void AddAnnotationNotes( DocumentFlowPanel flow, RenderedDesignDocument document )
-    {
-        var display = State.AnnotationDisplay;
-        foreach ( var span in AnnotationSpansOf( document ).Where( span => !string.IsNullOrWhiteSpace( span.Annotation.Note ) ).DistinctBy( span => span.Annotation.Id ) )
+        if ( display is DesignTextBlock block )
         {
-            if ( document.Blocks.GetValueOrDefault( span.BlockIndex ) is { } block )
-            {
-                flow.MarginNotes.Add( new( block, span.Annotation.Note!, AnnotationBrush( span.Annotation.Color ) ) );
-            }
+            block.ShowAnnotations( index, AnnotationSpansOf( document ), AnnotationBrush );
         }
-
-        flow.NoteMargin = ( display.Shown ? display.Margin : AnnotationMargin.None, display.MarginWidth );
     }
+
+    private void AddAnnotationNotes( DocumentFlowPanel flow, RenderedDesignDocument document ) =>
+        flow.AddNotes( document, AnnotationSpansOf( document ), State.AnnotationDisplay, AnnotationBrush );
 }

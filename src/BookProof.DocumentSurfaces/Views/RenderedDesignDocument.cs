@@ -98,6 +98,18 @@ public sealed class EditableDesignParagraph : Grid
         }
     }
 
+    /// <summary>The display and the in-place editor share the same guides when the user changes a view option.</summary>
+    public static void ShowGuides( Control block, bool whitespace, bool formatting )
+    {
+        if ( DisplayOf( block ) is not DesignTextBlock display )
+            return;
+        display.Guides = new( whitespace, formatting, display.Guides?.Ink ?? display.Foreground ?? Brushes.Black );
+        if ( block is EditableDesignParagraph { Editor: DesignParagraphTextBox editor } )
+        {
+            editor.Guides = display.Guides;
+        }
+    }
+
     public static SelectableTextBlock? DisplayOf( Control? target ) => target is EditableDesignParagraph editable ? editable.Display : target as SelectableTextBlock;
 
     public void OpenEditor( int anchor, int caret, int? anchorSource = null, int? caretSource = null ) =>

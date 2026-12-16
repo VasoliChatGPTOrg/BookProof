@@ -22,6 +22,18 @@ public sealed partial class DesignTextBlock : SelectableTextBlock
         }
     } = [];
 
+    /// <summary>Gives a Design block the marks of the annotations on its text, in display offsets.</summary>
+    public void ShowAnnotations( int index, IEnumerable<AnnotationSpan> spans, Func<string, IBrush> brush )
+    {
+        Annotations = [ .. spans
+            .Where( span => span.BlockIndex == index )
+            .Select( span =>
+            {
+                var start = DesignTextSelection.DisplayOffset( this, span.Start );
+                return new AnnotationMark( start, DesignTextSelection.DisplayOffset( this, span.End ) - start, span.Annotation.Kind, brush( span.Annotation.Color ) );
+            } ) ];
+    }
+
     public int AnnotationsDrawn { get; private set; }
 
     /// <summary>The reader's ink on this block, in the order it was drawn; drawing it never changes the text or its layout.</summary>

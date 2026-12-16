@@ -34,6 +34,14 @@ public sealed partial class DesignParagraphTextBox : TextBox
         IsUndoEnabled = false;
         ClearSelectionOnLostFocus = false;
         Text = DesignDocument.EditingText( element );
+        CopyPresentation( display );
+        AcceptsReturn = element.LocalName == HtmlTags.Preformatted;
+        IsVisible = false;
+        RefreshInlineStyles( element );
+    }
+
+    private void CopyPresentation( SelectableTextBlock display )
+    {
         FontFamily = display.FontFamily;
         FontSize = display.FontSize;
         FontWeight = display.FontWeight;
@@ -47,9 +55,6 @@ public sealed partial class DesignParagraphTextBox : TextBox
         TextWrapping = display.TextWrapping;
         LineHeight = display.LineHeight;
         Guides = ( display as DesignTextBlock )?.Guides;
-        AcceptsReturn = element.LocalName == HtmlTags.Preformatted;
-        IsVisible = false;
-        RefreshInlineStyles( element );
     }
 
     public void RefreshInlineStyles( IElement element )
