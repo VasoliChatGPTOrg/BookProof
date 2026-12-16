@@ -11,7 +11,7 @@ public sealed class CitationEditWorkflow( Func<EditingSession?> current )
 {
     public async Task<CitationEditResult?> InsertAsync( CitationSourceRange input, Func<CitationInsertionContext, Task<CitationInsertChoice?>> choose, CancellationToken ct )
     {
-        if ( CitationEditTarget.Capture( current() ) is not { } target )
+        if ( Capture() is not { } target )
             return null;
         var path = input.Buffer.Path;
         var context = await Task.Run( () => CitationInsertion.Describe( target.Library, target.Revision, path, input.Text, input.Anchor, input.Active, ct ), ct );
@@ -29,7 +29,7 @@ public sealed class CitationEditWorkflow( Func<EditingSession?> current )
         Func<CitationLinkTarget, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>> choose,
         CancellationToken ct )
     {
-        if ( CitationEditTarget.Capture( current() ) is not { } target )
+        if ( Capture() is not { } target )
             return null;
         var path = input.Buffer.Path;
         var link = await Task.Run( () => CitationLinks.Describe( target.Revision, path, input.Text, input.Anchor, input.Active, ct ), ct );
@@ -52,7 +52,7 @@ public sealed class CitationEditWorkflow( Func<EditingSession?> current )
         Func<CitationOccurrence, IReadOnlyList<BibliographicItem>, Task<CitationItem[]?>> choose,
         CancellationToken ct )
     {
-        if ( CitationEditTarget.Capture( current() ) is not { } target )
+        if ( Capture() is not { } target )
             return null;
         var occurrence = await Task.Run( () => CitationEditing.At( target.Library, target.Revision, input.Buffer.Path, input.Text, input.Anchor, input.Active, ct ), ct );
         if ( !Current( target ) )
@@ -69,7 +69,7 @@ public sealed class CitationEditWorkflow( Func<EditingSession?> current )
         Func<IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>>, CitationUnlinkScope, Task<CitationUnlinkScope?>> choose,
         CancellationToken ct )
     {
-        if ( CitationEditTarget.Capture( current() ) is not { } target )
+        if ( Capture() is not { } target )
             return null;
         var scopes = await Task.Run( () => ( input is null ? [ CitationUnlinkScope.Book ] : Enum.GetValues<CitationUnlinkScope>() )
                 .ToDictionary( scope => scope,
@@ -91,6 +91,8 @@ public sealed class CitationEditWorkflow( Func<EditingSession?> current )
         target.Session.ChangeCitations( target.Library, CitationUnlinking.Without( target.Library, removed ) );
         return new( ControlsText.Format( ReferenceUiText.CitationsUnlinked, removed.Length ) );
     }
+
+    private CitationEditTarget? Capture() => CitationEditTarget.Capture( current() );
 
     private bool Current( CitationEditTarget target ) => ReferenceEquals( current(), target.Session ) && target.IsCurrent && ReferenceEquals( target.Session.Project.Citations, target.Library );
 }
