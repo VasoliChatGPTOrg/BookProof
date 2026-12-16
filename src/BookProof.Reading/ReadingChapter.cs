@@ -22,7 +22,7 @@ public sealed class ReadingChapter : IDisposable
     public static ReadingChapter? Open( EditingSession session, DocumentLocation location )
     {
         var book = session.BookFor( location.Side );
-        if ( book is null || book.FindDocument( location.Path ) is null )
+        if ( book?.FindDocument( location.Path ) is null )
             return null;
         return new( session, book, session.Open( location.Side, location.Path ) );
     }

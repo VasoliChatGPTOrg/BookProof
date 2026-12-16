@@ -101,11 +101,10 @@ public sealed class ProofingSession : ISessionParticipant<EditingSession>
 
     void ISessionParticipant<EditingSession>.OnChanged()
     {
-        if ( !ReferenceEquals( _context?.State, _session?.Workspace ) )
-        {
-            _context = null;
-            ActiveFinding = null;
-        }
+        if ( ReferenceEquals( _context?.State, _session?.Workspace ) )
+            return;
+        _context = null;
+        ActiveFinding = null;
     }
 
     public void Dispose()

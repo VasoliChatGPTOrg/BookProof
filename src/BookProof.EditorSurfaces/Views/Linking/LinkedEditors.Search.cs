@@ -28,11 +28,10 @@ public sealed partial class LinkedEditors
                 }
             }
             HighlightDesignSelection( buffer, true, expandCaretElement: false );
-            if ( renderer == EditorView.Design && selection.Active.BlockIndex is { } active && host.Views[ side ].TryGetDesignBlock( ( path, active ), out var target ) )
-            {
-                var display = EditableDesignParagraph.DisplayOf( target );
-                display?.Focus();
-            }
+            if ( renderer != EditorView.Design || selection.Active.BlockIndex is not { } active || !host.Views[ side ].TryGetDesignBlock( ( path, active ), out var target ) )
+                return;
+            var display = EditableDesignParagraph.DisplayOf( target );
+            display?.Focus();
         }
     }
 }

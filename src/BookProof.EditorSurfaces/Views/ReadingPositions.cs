@@ -55,7 +55,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
         if ( !host.Closed )
         {
             host.UpdateLayout();
-            if ( !host.Rendering && !host.Restoring && ReadCodeViewport( side ) is { } revealed )
+            if ( host is { Rendering: false, Restoring: false } && ReadCodeViewport( side ) is { } revealed )
             {
                 DocumentViewport.Store( State, revealed, EditorView.Code, Linked.ReadingInput( side ) == EditorView.Code );
             }
@@ -128,7 +128,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureDesignReading( BookSide side )
     {
-        if ( !host.Rendering && !host.Restoring && ReadDesignViewport( side ) is { } reading )
+        if ( host is { Rendering: false, Restoring: false } && ReadDesignViewport( side ) is { } reading )
         {
             PublishReading( reading, EditorView.Design );
         }
@@ -158,7 +158,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
 
     private void CaptureCodeReading( BookSide side )
     {
-        if ( !host.Rendering && !host.Restoring && ReadCodeViewport( side ) is { } reading )
+        if ( host is { Rendering: false, Restoring: false } && ReadCodeViewport( side ) is { } reading )
         {
             PublishReading( reading, EditorView.Code );
         }

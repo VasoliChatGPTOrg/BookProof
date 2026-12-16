@@ -32,12 +32,12 @@ try
 
     var profile = PrintProfiles.Create( PrintProfiles.NewId(), "Proof copy" );
     var paper = PaperCatalog.All.First( format => !format.IsCustom ).Id;
-    using ( var first = OpenHost() )
+    await using ( var first = OpenHost() )
     {
         Check( "Keep a portable print profile", first.GetRequiredService<PrintProfileStore>().Write( [ profile ] ) );
         first.GetRequiredService<PaperFavorites>().SetFavorite( paper, true );
     }
-    using var reopened = OpenHost();
+    await using var reopened = OpenHost();
     Check( "Reload the print profile in another host", reopened.GetRequiredService<PrintProfileStore>().Read().Single().Id == profile.Id );
     Check( "Reload the favorite paper in another host", reopened.GetRequiredService<PaperFavorites>().Contains( paper ) );
 }

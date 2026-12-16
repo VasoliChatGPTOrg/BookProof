@@ -82,12 +82,23 @@ def run_qodana(config_path, out):
     baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
     baseline.write_text(json.dumps({'version': '2.1.0',
                                     'runs': [{'tool': {'driver': {'name': 'QDNET'}}, 'results': []}]}))
-    try:
-        run('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
+    image = 'jetbrains/qodana-dotnet:2026.3'
+    scan = ('docker', 'run', '--rm', '-v', str(ROOT) + ':/data/project',
             '-v', str(out) + ':/data/results', '-e', 'QODANA_TOKEN',
-            'jetbrains/qodana-dotnet:2026.3', '--config', str(config_path.relative_to(ROOT)),
+            image, '--config', str(config_path.relative_to(ROOT)),
             '--baseline', '/data/project/' + baseline.relative_to(ROOT).as_posix(),
             '--results-dir', '/data/results')
+    try:
+        try:
+            run(*scan)
+        except subprocess.CalledProcessError as error:
+            # #666. Docker returns 125 on startup failure. Pull the public image without
+            # the runner's registry credentials, then keep the original scan and SARIF gate.
+            if error.returncode != 125 or os.environ.get('GITHUB_ACTIONS') != 'true':
+                raise
+            with tempfile.TemporaryDirectory() as clean_config:
+                run('docker', '--config', clean_config, 'pull', image)
+            run(*scan)
     finally:
         if os.environ.get('GITHUB_ACTIONS') == 'true':
             run('sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(ROOT), str(out))
