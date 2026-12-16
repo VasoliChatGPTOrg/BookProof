@@ -60,7 +60,7 @@ public sealed partial class EditingSession
             return book;
         }, staleMessage, ct );
 
-    private async Task<SourceStructureResult> EditSelectedStructureAsync( SourceBuffer buffer,
+    public async Task<SourceStructureResult> EditSelectedStructureAsync( SourceBuffer buffer,
         Func<Book, string, ValidationProfile, CancellationToken, Task<SourceStructureResult>> edit, string staleMessage, CancellationToken ct )
     {
         RequireRevisionContent( buffer );
@@ -80,7 +80,7 @@ public sealed partial class EditingSession
         return result ?? throw new InvalidOperationException( staleMessage );
     }
 
-    private Task<SourceStructureResult> EditSelectedXhtmlAsync( SourceBuffer buffer,
+    public Task<SourceStructureResult> EditSelectedXhtmlAsync( SourceBuffer buffer,
         Func<string, ValidationProfile, CancellationToken, SourceStructureResult> edit, CancellationToken ct )
         => EditSelectedStructureAsync( buffer,
             async ( book, source, profile, token ) =>

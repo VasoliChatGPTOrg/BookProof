@@ -9,7 +9,7 @@ namespace Vipl.BookProof.Core;
 /// </summary>
 public static class BookAssets
 {
-    internal static bool IsRegistered( Book book, string path ) => ManifestPaths( book ).Contains( path, StringComparer.Ordinal );
+    public static bool IsRegistered( Book book, string path ) => ManifestPaths( book ).Contains( path, StringComparer.Ordinal );
 
     /// <summary>Resolved local paths reserved by the manifest, including resources missing from the archive.</summary>
     public static IEnumerable<string> ManifestPaths( Book book ) => Items( book ).Select( item => Target( book, item ) ).OfType<string>();

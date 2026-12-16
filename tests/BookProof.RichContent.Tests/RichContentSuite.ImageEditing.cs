@@ -1,8 +1,12 @@
+using System.Text;
+using System.Xml.Linq;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.RichContent.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.ImageEditing cases and assertions with their owner.
+internal sealed partial class RichContentSuite
 {
     private const string ImagePng = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
 

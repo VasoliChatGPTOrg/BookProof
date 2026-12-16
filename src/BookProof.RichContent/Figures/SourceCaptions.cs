@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 public sealed record CaptionTarget( string Kind, string Text );
 

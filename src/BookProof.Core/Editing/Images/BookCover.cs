@@ -37,7 +37,7 @@ public static class BookCover
     }
 
     /// <summary>Makes the image at <paramref name="path"/> the cover, refusing a resource that is not an image of a cover media type.</summary>
-    internal static void Apply( Book book, string path )
+    public static void Apply( Book book, string path )
     {
         if ( !book.IsEpub || book.PackagePath is null )
         {

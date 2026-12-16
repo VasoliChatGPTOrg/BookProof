@@ -27,14 +27,17 @@ public static class DirectFormatting
         _ => false
     };
 
-    internal static async Task<SourceStructureResult> ImageAsync( Book book, string path, string source, int anchor, int active,
+    public static SourceElement? ImageTarget( string source, int anchor, int active, CancellationToken ct ) =>
+        SourceStructure.FindBodyElement( source, anchor, active, element => element.Local is HtmlTags.Image or HtmlTags.Figure, ct );
+
+    public static async Task<SourceStructureResult> ImageAsync( Book book, string path, string source, int anchor, int active,
         string alignment, ValidationProfile profile, CancellationToken ct )
     {
         if ( book.GetDocumentSource( path ) != source )
         {
             throw new BookOperationRefusedException( ErrorText.ImageContextChanged );
         }
-        var target = SourceImages.AlignmentTarget( source, anchor, active, ct )
+        var target = ImageTarget( source, anchor, active, ct )
                     ?? throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
         if ( alignment is not ( "left" or "center" or "right" ) )
         {

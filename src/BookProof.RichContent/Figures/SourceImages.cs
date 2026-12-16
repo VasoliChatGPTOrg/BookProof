@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.RichContent;
 
 public sealed record ImageEdit( string Path, string AlternativeText, int? Width = null, int? Height = null, string Description = "" );
 
@@ -9,10 +9,7 @@ public sealed record SourceImageTarget( bool Existing, string Reference, string 
 /// <summary>Image source commands preserve author attributes, inline structure and exact surrounding XHTML.</summary>
 public static class SourceImages
 {
-    public static bool CanAlign( string source, int anchor, int active, CancellationToken ct = default ) => AlignmentTarget( source, anchor, active, ct ) is not null;
-
-    internal static SourceElement? AlignmentTarget( string source, int anchor, int active, CancellationToken ct ) =>
-        SourceStructure.FindBodyElement( source, anchor, active, element => element.Local is HtmlTags.Image or HtmlTags.Figure, ct );
+    public static bool CanAlign( string source, int anchor, int active, CancellationToken ct = default ) => DirectFormatting.ImageTarget( source, anchor, active, ct ) is not null;
 
     public static SourceImageTarget Describe( string source, int anchor, int active, CancellationToken ct = default )
     {

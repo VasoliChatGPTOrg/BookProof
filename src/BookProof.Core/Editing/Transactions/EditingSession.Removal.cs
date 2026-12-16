@@ -2,10 +2,7 @@ namespace Vipl.BookProof.Core;
 
 public sealed partial class EditingSession
 {
-    public Task<SourceStructureResult> DeleteTableAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
-        => RemoveElementAsync( buffer, anchor, active, HtmlTags.Table, ErrorText.SelectTableCellFirst, ErrorText.SelectTableCellFirst, ct );
-
-    private async Task<SourceStructureResult> RemoveElementAsync( SourceBuffer buffer, int anchor, int active, string tag, string selectTarget, string staleContext, CancellationToken ct )
+    public async Task<SourceStructureResult> RemoveElementAsync( SourceBuffer buffer, int anchor, int active, string tag, string selectTarget, string staleContext, CancellationToken ct )
     {
         RequireRevisionContent( buffer );
         var profile = Project.Profile;
