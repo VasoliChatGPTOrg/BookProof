@@ -186,6 +186,7 @@ internal static partial class ModuleChecks
         LifetimeChecks( Test );
         SessionChecks( Test );
         CommandChecks( Test );
+        DocumentChecks( Test );
         SearchChecks( Test );
         return failed == 0 ? 0 : 1;
 
