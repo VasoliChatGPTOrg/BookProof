@@ -1,4 +1,5 @@
 using Avalonia.VisualTree;
+using Vipl.BookProof.DocumentNavigation;
 
 namespace Vipl.BookProof.DocumentSurfaces;
 

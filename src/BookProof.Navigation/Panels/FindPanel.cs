@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;

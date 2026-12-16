@@ -1,24 +1,6 @@
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
-
-public sealed record NavigationDocument( string Path, string Source, bool InSpine );
-
-public sealed record NavigationInput( string Name, ImmutableArray<NavigationDocument> Documents, ImmutableDictionary<string, ImmutableArray<byte>> Resources )
-{
-    public NavigationInput( string name, IReadOnlyList<NavigationDocument> documents, IReadOnlyDictionary<string, ImmutableArray<byte>> resources )
-        : this( name, [ .. documents ], resources.ToImmutableDictionary( StringComparer.Ordinal ) )
-    {
-    }
-
-    public static NavigationInput Capture( Book book, IEnumerable<SourceBuffer> buffers )
-    {
-        var drafts = buffers.ToDictionary( b => b.Path, b => b.ValidPreview, StringComparer.Ordinal );
-        return new( book.Name,
-            [ .. book.AllDocuments.Select( document => new NavigationDocument( document.Path, drafts.GetValueOrDefault( document.Path ) ?? document.Serialize(), book.Documents.Contains( document ) ) ) ],
-            book.Resources.Snapshot() );
-    }
-}
+namespace Vipl.BookProof.DocumentNavigation;
 
 public sealed record NavigationTarget( DocumentLocation Location, bool Approximate );
 
@@ -40,30 +22,14 @@ public sealed partial class NavigationMap : IDisposable
 
         public Source( NavigationInput input, CancellationToken ct )
         {
-            Book = new()
-            {
-                Name = input.Name
-            };
-            foreach ( var pair in input.Resources )
-            {
-                Book.Resources[ pair.Key ] = pair.Value;
-            }
-
             try
             {
-                foreach ( var document in input.Documents )
+                Book = input.Render( ( book, document ) =>
                 {
-                    ct.ThrowIfCancellationRequested();
-                    var model = new DesignDocument( document.Source, Book, document.Path );
+                    var model = new DesignDocument( document.Source, book, document.Path );
                     Models[ document.Path ] = model;
-                    var content = new ContentDocument
-                    {
-                        Path = document.Path,
-                        OriginalHtml = document.Source,
-                        Dom = model.Document
-                    };
-                    Book.AddParsedDocument( content, document.InSpine );
-                }
+                    return model.Document;
+                }, ct );
             }
             catch
             {

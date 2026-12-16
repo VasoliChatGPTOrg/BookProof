@@ -176,4 +176,12 @@ public abstract partial class BookFixtureSuite
             return true;
         }
     }
+
+    protected static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> RevisionDocumentSession()
+    {
+        var book = await LoadSourceSample( "revision.epub" );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        return ( book, session, session.Open( BookSide.Revision, "book.xhtml" ) );
+    }
 }

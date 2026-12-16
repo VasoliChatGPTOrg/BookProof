@@ -88,27 +88,5 @@ internal sealed partial class CoreSuite
                 await session.UndoAsync();
                 Check( session.Project.After!.Title == book.Title && css.Draft == baseline );
             } );
-
-        await Test( "Raw CSS replacement validates resource syntax and originals and binary assets remain read only",
-            async () =>
-            {
-                var book = await ResourceBook();
-                var session = new EditingSession();
-                session.SetBook( BookSide.Revision, book );
-                session.SetBook( BookSide.Original, await ResourceBook() );
-                var css = session.Open( BookSide.Revision, "theme.css" );
-                var input = new SourceSearchInput( BookSide.Revision, css.Path, css.Draft, css.ReadOnly )
-                {
-                    RequireXhtml = false
-                };
-                var matches = SourceSearch.Find( [ input ], "18px" ).Matches;
-                var plan = session.PreviewReplacement( matches, "24px" );
-                session.ApplyReplacement( plan );
-                Check( css.Draft.Contains( "24px", StringComparison.Ordinal ) && css.Error is null );
-                Check( session.UndoDraft( css ) && css.Draft == css.Baseline );
-                Check( session.Open( BookSide.Original, css.Path ).ReadOnly );
-                Check( session.Open( BookSide.Original, "book.opf" ).ReadOnly );
-                Check( !session.CanEditSource( BookSide.Revision, "asset.bin" ) );
-            } );
     }
 }

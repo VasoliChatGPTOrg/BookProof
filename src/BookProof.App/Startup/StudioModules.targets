@@ -5,6 +5,7 @@
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Notes" ProjectPath="../BookProof.Notes/BookProof.Notes.csproj" />
     <BookProofModuleReference Include="BookProof.Module.BlockEditing" ProjectPath="../BookProof.BlockEditing/BookProof.BlockEditing.csproj" />
     <!-- The headless print model: both hosts read profiles, settings and paper; only the desktop host carries the print engine. -->

@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Review.Localization;
 using Path = Avalonia.Controls.Shapes.Path;

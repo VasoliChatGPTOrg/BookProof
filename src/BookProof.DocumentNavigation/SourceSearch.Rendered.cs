@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentNavigation;
 
 public static partial class SourceSearch
 {

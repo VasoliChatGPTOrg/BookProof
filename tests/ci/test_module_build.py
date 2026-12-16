@@ -384,7 +384,7 @@ class ModuleBuildTests(unittest.TestCase):
         registry = json.loads((ROOT / 'build/modules.json').read_text())
         files = tracked(ROOT)
         owner = 'BookProof.Module.Navigation'
-        self.assertEqual([owner], registry['functional_owners']['Navigation and search providers'])
+        self.assertEqual([owner, 'BookProof.Module.DocumentNavigation'], registry['functional_owners']['Navigation and search providers'])
         manifest = ET.parse(ROOT / 'src/BookProof.App/Startup/StudioModules.targets')
         self.assertEqual(['Vipl.BookProof.Navigation.NavigationModule'],
                          [item.get('StudioModule') for item in manifest.iter('BookProofModuleReference')
@@ -392,7 +392,7 @@ class ModuleBuildTests(unittest.TestCase):
         before = {m['id']: m for m in plan(registry, files)['modules']}
         # #649: Navigation owns the Find panel and its text, so it consumes the accessor generator and the shared UI
         # package as well.
-        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.EpubNavigation', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Ribbon.Contracts',
+        self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.DocumentNavigation', 'BookProof.Module.EpubNavigation', 'BookProof.Module.ReviewEngine', 'BookProof.Module.Ribbon.Contracts',
                           'BookProof.Module.Generators', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         self.assertEqual(['tests/BookProof.Navigation.Tests/BookProof.Navigation.Tests.csproj'],
@@ -481,7 +481,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: RichContent owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'))
+                                   domain=('BookProof.Module.Notes', 'BookProof.Module.BlockEditing'), uses=('BookProof.Module.DocumentNavigation',))
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.
@@ -494,7 +494,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #644 with the owner direction of 2026-12-15 (a module owns its localization): the package owns the captions of
         # source completion and folding, so it builds its catalog accessors with the generator package.
         # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
-        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True)
+        self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
+                                   uses=('BookProof.Module.DocumentNavigation',))
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.
@@ -502,7 +503,7 @@ class ModuleBuildTests(unittest.TestCase):
         # generator and the shared UI package as well.
         # #655. Formatting and Reading both consume presentation types owned by the surface.
         self.check_session_package('DocumentSurfaces', 'DocumentSurfacesSession', 'Book document surfaces', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.BlockEditing',), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
+                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.BlockEditing'), dependents=('BookProof.Module.Formatting', 'BookProof.Module.Reading'))
 
     def test_publishing_has_no_dependency_on_a_layout_or_output_engine(self):
         # #683, #600 and #667. The dashboard and the workspace layout change independently.
@@ -567,7 +568,8 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_synchronization_does_not_rebuild_the_compare_workspace(self):
         # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.
-        self.check_session_package('Synchronization', 'SynchronizationSession', 'Compare / OCR proofing')
+        self.check_session_package('Synchronization', 'SynchronizationSession', 'Compare / OCR proofing',
+                                   uses=('BookProof.Module.DocumentNavigation',))
 
     def test_review_decisions_do_not_rebuild_synchronization_or_the_compare_workspace(self):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.

@@ -1,3 +1,5 @@
+using Vipl.BookProof.DocumentNavigation;
+
 namespace Vipl.BookProof.Navigation;
 
 /// <summary>The rows and status lines the Find panel shows for source matches and for matching comparison changes.</summary>

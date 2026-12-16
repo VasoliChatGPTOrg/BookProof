@@ -1,12 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
-
-/// <summary>The text layer of a scanned PDF, one entry per physical page in page order; a page without text is empty.</summary>
-public sealed record PdfTextLayer( ImmutableArray<string> Pages )
-{
-    public bool HasText => Pages.Any( page => !string.IsNullOrWhiteSpace( page ) );
-}
+namespace Vipl.BookProof.DocumentNavigation;
 
 /// <summary>
 /// Where the physical pages of a PDF text layer fall in a book's text projection. The page words are matched to the book's
@@ -52,12 +46,10 @@ public sealed partial class PdfTextAlignment
         }
 
         string[] bookKeys = [ .. book.Tokens.Select( token => token.Key ) ];
-        var hunks = AnchoredTokenDiff.Hunks( pdfKeys, bookKeys, TokenRegion.Whole( pdfKeys.Count, bookKeys.Length ),
-            region => AnchoredTokenDiff.ExactKeys( pdfKeys, bookKeys, region ), ct );
         var matches = new int[ pdf.Pages.Length ];
         var firstMatch = Enumerable.Repeat( - 1, pdf.Pages.Length ).ToArray();
         var pairs = new List<( int Token, int Page )>();
-        foreach ( var run in AnchoredTokenDiff.MatchedRuns( hunks, pdfKeys.Count ) )
+        foreach ( var run in ComparisonEngine.MatchedKeys( pdfKeys, bookKeys, ct ) )
         {
             for ( var index = 0; index < run.Count; index ++ )
             {

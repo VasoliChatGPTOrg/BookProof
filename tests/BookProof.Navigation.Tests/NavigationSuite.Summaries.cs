@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.UI.Localization;
 

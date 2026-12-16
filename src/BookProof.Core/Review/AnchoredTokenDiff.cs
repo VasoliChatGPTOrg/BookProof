@@ -196,3 +196,14 @@ internal static class AnchoredTokenDiff
         yield return new( before, region.Before + region.BeforeCount - before, after, region.After + region.AfterCount - after );
     }
 }
+
+public static partial class ComparisonEngine
+{
+    /// <summary>Matched token runs for independent readers aligning a second text projection.</summary>
+    public static IEnumerable<TokenMatchRun> MatchedKeys( IReadOnlyList<string> before, IReadOnlyList<string> after, CancellationToken ct )
+    {
+        var hunks = AnchoredTokenDiff.Hunks( before, after, TokenRegion.Whole( before.Count, after.Count ),
+            region => AnchoredTokenDiff.ExactKeys( before, after, region ), ct );
+        return AnchoredTokenDiff.MatchedRuns( hunks, before.Count );
+    }
+}

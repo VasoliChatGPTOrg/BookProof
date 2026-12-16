@@ -3,6 +3,7 @@ using Avalonia.Media.Imaging;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.Rendering;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App.Tests;

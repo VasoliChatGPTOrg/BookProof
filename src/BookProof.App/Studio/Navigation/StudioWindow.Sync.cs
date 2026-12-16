@@ -1,5 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Input;
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Synchronization;
 
 namespace Vipl.BookProof.App;
