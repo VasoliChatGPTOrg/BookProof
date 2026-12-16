@@ -78,6 +78,14 @@ Console.WriteLine( "PASS The shared controls translate every interface template 
 // #667: the package uses the same isolated host as each feature view.
 ViewTestHost.Start( () => new StudioPalette(), () => new StudioMetrics() );
 
+// #655 and #649. The annotation swatches use two rows in a ribbon column without importing the ribbon renderer.
+var top = StudioControls.Row();
+var bottom = StudioControls.Row();
+var swatches = StudioControls.Column( top, bottom );
+
+Check( "Annotation rows retain their order and ribbon spacing", swatches.Classes.Contains( StudioClasses.RibbonStack ) &&
+    swatches.Children.SequenceEqual( [ top, bottom ] ) );
+
 // #649: loading the packaged UI alone provides palette variants, the source header and touch layout contracts.
 Check( "The shared package supplies Studio themes and source layout without the application",
     StudioThemes.IsDark( StudioThemes.Graphite ) && !StudioThemes.IsDark( StudioThemes.WarmLight ) &&

@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
-using static Vipl.BookProof.Ribbon.Rendering.RibbonControls;
 using static Vipl.BookProof.UI.Controls.StudioControls;
 
 namespace Vipl.BookProof.Ribbon.Rendering;

@@ -33,7 +33,7 @@ public sealed partial class StudioWindow
 
         public Border CodePane( string path, Control content ) => window.Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, path, content );
 
-        public Border DesignPane( bool readOnly, Control content ) => window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, readOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
+        public Border DesignPane( bool isReadOnly, Control content ) => window.Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, isReadOnly ? UiText.ReadOnlyOriginal : UiText.EditableSharedDraft, content );
 
         public void UpdateLayout() => window.UpdateLayout();
 

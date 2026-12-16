@@ -271,6 +271,17 @@ public static class StudioControls
         return s;
     }
 
+    /// <summary>Stack ribbon controls vertically using the same spacing in the renderer and feature fields.</summary>
+    public static StackPanel Column( params Control[] controls )
+    {
+        var panel = new StackPanel
+        {
+            Classes = { StudioClasses.RibbonStack }
+        };
+        panel.Children.AddRange( controls );
+        return panel;
+    }
+
     public static Border Surface( Control control ) => new()
     {
         Classes = { StudioClasses.Surface },

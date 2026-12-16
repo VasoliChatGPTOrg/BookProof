@@ -17,7 +17,7 @@ public interface ISplitSurfaceHost
 
     Border CodePane( string path, Control content );
 
-    Border DesignPane( bool readOnly, Control content );
+    Border DesignPane( bool isReadOnly, Control content );
 
     void QueueViewportReading( BookSide side, EditorView renderer );
 
