@@ -172,7 +172,7 @@ internal sealed partial class CoreSuite
                 var artifacts = await PrintEngine.RenderAsync( BookSnapshot.Capture( book ), PrintStyleProfile(), CancellationToken.None );
                 var page = artifacts.UnitSize( PrintPreviewSurface.Pages );
                 Check( artifacts.PageCount > 0 && artifacts.PageTexts.Length == artifacts.PageCount, "Missing comparison pages" );
-                Check( page.Width > 0 && page.Height > 0, "Missing preview dimensions" );
+                Check( page is { Width: > 0, Height: > 0 }, "Missing preview dimensions" );
                 Check( !artifacts.PagesPdf.IsEmpty && artifacts.Pdf( PrintPreviewSurface.Pages ) == artifacts.PagesPdf, "Preview did not use the rendered pages" );
                 Check( artifacts.Pdf( PrintPreviewSurface.Sheets ) == artifacts.SheetsPdf, "Preview did not use the imposed sheets" );
             } );

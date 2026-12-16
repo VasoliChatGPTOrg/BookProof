@@ -109,8 +109,8 @@ internal sealed partial class CoreSuite
         await Test( "Images are resampled to the stated resolution and JPEG quality, kept with zero, and one with too few pixels is reported",
             async () =>
             {
-                var photo = await PrintBodyBook( "img { width: 40mm }", "", $"<h1>Slike</h1><p><img alt='Fotografija' src='data:image/jpeg;base64,{Jpeg( 1200, 900 )}'/></p>"
-                                                                            + $"<p><img alt='Sitna' src='data:image/jpeg;base64,{Jpeg( 60, 45 )}'/></p>" );
+                var photo = await PrintBodyBook( "img { width: 40mm }", "", $"<h1>Slike</h1><p><img alt='Fotografija' src='data:image/jpeg;base64,{SampleJpegBase64( 1200, 900 )}'/></p>"
+                                                                            + $"<p><img alt='Sitna' src='data:image/jpeg;base64,{SampleJpegBase64( 60, 45 )}'/></p>" );
                 var standard = await PrintOnA6( photo, PrintProfileStating( ( "sourceCss", true ) ) );
                 var coarse = await PrintOnA6( photo, PrintProfileStating( ( "sourceCss", true ), ( "pdfImageDpi", 150m ) ) );
                 var original = await PrintOnA6( photo, PrintProfileStating( ( "sourceCss", true ), ( "pdfImageDpi", 0m ) ) );
@@ -214,7 +214,7 @@ internal sealed partial class CoreSuite
         return;
 
         // A JPEG of the given size whose pixels vary, so that resampling and quality change its bytes.
-        static string Jpeg( int width, int height )
+        static string SampleJpegBase64( int width, int height )
         {
             using var image = Image.Create( width, height, PixelFormat.Rgb24 );
             for ( var y = 0; y < height; y ++ )
