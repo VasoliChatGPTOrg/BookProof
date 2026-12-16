@@ -435,8 +435,9 @@ def shared_router(sources, owner, panel):
     return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', without_comments(sources[panel])))
 
 
-def bound_list_commands(sources):
-    return exact_module_bindings(LIST_COMMANDS, sources) if editing_adapter(sources, LIST_COMMANDS, LIST_PANEL) else set()
+def bound_editing_commands(sources, owner, panel):
+    """Count exact handlers only when the module uses the live editing router."""
+    return exact_module_bindings(owner, sources) if editing_adapter(sources, owner, panel) else set()
 
 
 def bound_table_commands(sources):
@@ -569,10 +570,6 @@ def bound_typography_commands(sources):
     if not editing_adapter(sources, TYPOGRAPHY_COMMANDS, TYPOGRAPHY, (EDITING_PANEL, 'RegisterTypographyCommands();')):
         return set()
     return exact_module_bindings(TYPOGRAPHY_COMMANDS, sources)
-
-
-def bound_inline_formatting(sources):
-    return exact_module_bindings(INLINE_COMMANDS, sources) if editing_adapter(sources, INLINE_COMMANDS, INLINE_PANEL) else set()
 
 
 def startup_adapter(sources, owner, panel, method):
@@ -1074,12 +1071,10 @@ def rows():
         registrations.setdefault(owner, set()).update(commands)
     if commands := bound_style_commands(sources):
         registrations.setdefault(STYLE_COMMANDS, set()).update(commands)
-    if editing_adapter(sources, INK_COMMANDS, INK_PANEL):
-        registrations.setdefault(INK_COMMANDS, set()).update(exact_module_bindings(INK_COMMANDS, sources))
-    if editing_adapter(sources, FONT_COMMANDS, FONT_PANEL):
-        registrations.setdefault(FONT_COMMANDS, set()).update(exact_module_bindings(FONT_COMMANDS, sources))
-    if commands := bound_inline_formatting(sources):
-        registrations.setdefault(INLINE_COMMANDS, set()).update(commands)
+    for owner, panel in ((INK_COMMANDS, INK_PANEL), (FONT_COMMANDS, FONT_PANEL),
+                         (INLINE_COMMANDS, INLINE_PANEL), (LIST_COMMANDS, LIST_PANEL)):
+        if commands := bound_editing_commands(sources, owner, panel):
+            registrations.setdefault(owner, set()).update(commands)
     if commands := bound_typography_commands(sources):
         registrations.setdefault(TYPOGRAPHY_COMMANDS, set()).update(commands)
     if commands := bound_proofing_commands(sources):
@@ -1125,8 +1120,6 @@ def rows():
         registrations.setdefault(PANE_COMMANDS, set()).update(exact_module_bindings(PANE_COMMANDS, sources))
     if commands := bound_tab_commands(sources):
         registrations.setdefault(TAB_COMMANDS, set()).update(commands)
-    if commands := bound_list_commands(sources):
-        registrations.setdefault(LIST_COMMANDS, set()).update(commands)
     if commands := bound_validation_runs(sources):
         registrations.setdefault(VALIDATION_RUNS, set()).update(commands)
     if groups := bound_filter_commands(sources):

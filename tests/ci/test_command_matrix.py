@@ -261,7 +261,7 @@ class CommandMatrixTests(unittest.TestCase):
         start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
         sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
         expected = {'ListCommands.' + name for name in ('Bulleted', 'Numbered', 'Indent', 'Outdent')}
-        self.assertEqual(expected, command_matrix.bound_list_commands(sources))
+        self.assertEqual(expected, command_matrix.bound_editing_commands(sources, owner, panel))
         self.assertEqual(['list', 'ordered-list', 'indent-list', 'outdent-list'], command_matrix.portable_commands(owner, 'Definitions'))
         for path, old, new, remaining in (
                 (start, 'RegisterContentGroup( RegisterEditingCommands', 'RegisterContentGroup( RegisterOther', set()),
@@ -271,7 +271,7 @@ class CommandMatrixTests(unittest.TestCase):
                 (owner, 'router.Register( Indent,', 'router.RegisterPrefix( Indent,', expected - {'ListCommands.Indent'})):
             with self.subTest(change=new):
                 edited = {**sources, path: sources[path].replace(old, new)}
-                self.assertEqual(remaining, command_matrix.bound_list_commands(edited))
+                self.assertEqual(remaining, command_matrix.bound_editing_commands(edited, owner, panel))
 
     def test_scan_actions_have_exact_handlers_without_the_compare_layout(self):
         # #646, #471 and #632. Removing one registration must never pass through a namespace fallback.
@@ -909,25 +909,30 @@ class CommandMatrixTests(unittest.TestCase):
                 changed = sources[path].replace(call, '// ' + call)
                 self.assertEqual(set(), command_matrix.bound_typography_commands({**sources, path: changed}))
 
-    def test_inline_formatting_requires_exact_bindings_and_the_content_subscription(self):
-        # #646, #471 and #632. Each of the nine handlers is a direct Formatting registration in the editing group.
-        owner, panel = command_matrix.INLINE_COMMANDS, command_matrix.INLINE_PANEL
+    def test_formatting_and_ink_require_exact_bindings_and_the_content_subscription(self):
+        # #646, #471, #439 and #632. Formatting and ink share a router but own their registrations independently.
         start, editing = command_matrix.EDITING_STARTUP, command_matrix.EDITING_PANEL
-        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
-        names = ('Bold', 'Italic', 'Underline', 'Strikethrough', 'Superscript', 'Subscript', 'Clear', 'Copy', 'Apply')
-        expected = {'InlineFormattingCommands.' + name for name in names}
-        self.assertEqual(expected, command_matrix.bound_inline_formatting(sources))
-        for name in names:
-            with self.subTest(handler=name):
-                call = 'router.Register( ' + name + ','
-                changed = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
-                self.assertEqual(expected - {'InlineFormattingCommands.' + name},
-                                 command_matrix.bound_inline_formatting({**sources, owner: changed}))
-        for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
-                           (editing, 'RegisterInlineFormattingCommands();'), (panel, 'formatting.Register( _commandRouter,')):
-            with self.subTest(call=call):
-                changed = sources[path].replace(call, '// ' + call)
-                self.assertEqual(set(), command_matrix.bound_inline_formatting({**sources, path: changed}))
+        cases = (
+            (command_matrix.INLINE_COMMANDS, command_matrix.INLINE_PANEL, 'formatting',
+             ('Bold', 'Italic', 'Underline', 'Strikethrough', 'Superscript', 'Subscript', 'Clear', 'Copy', 'Apply')),
+            (command_matrix.FONT_COMMANDS, command_matrix.FONT_PANEL, 'commands', ('Increase', 'Decrease', 'SmallCaps')),
+            (command_matrix.INK_COMMANDS, command_matrix.INK_PANEL, 'commands', ('Pen', 'Pencil', 'Marker', 'Eraser')),
+        )
+        for owner, panel, instance, names in cases:
+            sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start, editing)}
+            expected = {f'{owner.stem}.{name}' for name in names}
+            self.assertEqual(expected, command_matrix.bound_editing_commands(sources, owner, panel))
+            for name in names:
+                with self.subTest(owner=owner, handler=name):
+                    call = f'router.Register( {name},'
+                    changed = sources[owner].replace(call, f'router.RegisterPrefix( {name},')
+                    self.assertEqual(expected - {f'{owner.stem}.{name}'},
+                                     command_matrix.bound_editing_commands({**sources, owner: changed}, owner, panel))
+            for path, call in ((start, '_commandRouter.RegisterContentGroup( RegisterEditingCommands );'),
+                               (editing, f'Register{owner.stem}();'), (panel, f'{instance}.Register( _commandRouter,')):
+                with self.subTest(owner=owner, call=call):
+                    changed = sources[path].replace(call, '// ' + call)
+                    self.assertEqual(set(), command_matrix.bound_editing_commands({**sources, path: changed}, owner, panel))
 
     def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.
