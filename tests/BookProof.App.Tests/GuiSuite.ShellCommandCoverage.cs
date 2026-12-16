@@ -36,7 +36,7 @@ internal sealed partial class GuiSuite
         docking!.Close();
 
         Execute( studio, "refresh-outline" );
-        Check( studio.GlobalStatus.Text == UiText.BookOutlineRefreshedFromCurrentDrafts, "Refresh outline did not report the refresh" );
+        Check( studio.GlobalStatus.Text == ShellText.BookOutlineRefreshedFromCurrentDrafts, "Refresh outline did not report the refresh" );
 
         Execute( studio, "workspace-designer" );
         Check( studio.State.ActiveWorkspace == WorkspaceKind.Designer, "The Workspace Designer did not open" );

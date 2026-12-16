@@ -31,17 +31,8 @@
   <data name="ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" xml:space="preserve">
     <value>Примените или одбаците нацрте ревизије пре бележења PDF провере.</value>
   </data>
-  <data name="AutomaticPanelLayout" xml:space="preserve">
-    <value>Аутоматски распоред панела</value>
-  </data>
-  <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
-    <value>Аутоматски распоред панела је враћен · алат отварате командама Панели или Претрага</value>
-  </data>
   <data name="AvailableInDesignOrSplitViewSourceCodeIs" xml:space="preserve">
     <value>Доступно у приказу Дизајн или Подељено; изворни код је непрекидан.</value>
-  </data>
-  <data name="BalanceSourceColumns" xml:space="preserve">
-    <value>Уравнотежи колоне извора</value>
   </data>
   <data name="Book" xml:space="preserve">
     <value>Књига</value>
@@ -51,12 +42,6 @@
   </data>
   <data name="BookDocumentStatus" xml:space="preserve">
     <value>{0} · {1} · {2} · {3} · {4}</value>
-  </data>
-  <data name="BookExplorerPanel" xml:space="preserve">
-    <value>Панел прегледача књиге</value>
-  </data>
-  <data name="BookOutlineRefreshedFromCurrentDrafts" xml:space="preserve">
-    <value>Преглед структуре књиге је освежен из тренутних нацрта</value>
   </data>
   <data name="BookProof" xml:space="preserve">
     <value>{0} · BookProof</value>
@@ -82,9 +67,6 @@
   <data name="ChangesLocalProcessing" xml:space="preserve">
     <value>{0} измена · локална обрада</value>
   </data>
-  <data name="ChangesPanel" xml:space="preserve">
-    <value>Панел измена</value>
-  </data>
   <data name="CheckedSourceSelectedSuffix" xml:space="preserve">
     <value> · изабран је проверени извор</value>
   </data>
@@ -97,9 +79,6 @@
   <data name="Clipboard" xml:space="preserve">
     <value>Остава</value>
   </data>
-  <data name="CloseCurrentDocumentTab" xml:space="preserve">
-    <value>Затвори картицу тренутног документа</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>Код</value>
   </data>
@@ -109,17 +88,8 @@
   <data name="CodeAndDesignScrollingLinkedForThisSource" xml:space="preserve">
     <value>Померање Кода и Дизајна је повезано за овај извор</value>
   </data>
-  <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
-    <value>Подешавања приказа Код и Подељено су ажурирана</value>
-  </data>
   <data name="CodeComparisonHelp" xml:space="preserve">
     <value>Приказ сировог извора. Семантичке измене су наведене у Изменама; за визуелне ознаке разлика користите Дизајн или Подељено.</value>
-  </data>
-  <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
-    <value>Приказ кода: HTML XML CSS</value>
-  </data>
-  <data name="CollapseOrExpandRibbon" xml:space="preserve">
-    <value>Скупи или прошири траку</value>
   </data>
   <data name="CollapseRibbon" xml:space="preserve">
     <value>Скупи траку</value>
@@ -136,9 +106,6 @@
   <data name="CompareMainTextAndFootnotes" xml:space="preserve">
     <value>Упореди главни текст и фусноте</value>
   </data>
-  <data name="CompareMode" xml:space="preserve">
-    <value>Режим поређења</value>
-  </data>
   <data name="Comparison" xml:space="preserve">
     <value>Поређење</value>
   </data>
@@ -151,17 +118,11 @@
   <data name="Continuous" xml:space="preserve">
     <value>Непрекидно</value>
   </data>
-  <data name="ContinuousLayout" xml:space="preserve">
-    <value>Непрекидан распоред</value>
-  </data>
   <data name="ContinuousPositionDetail" xml:space="preserve">
     <value>Непрекидни ток уређивача нема број исцртаног листа.</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Копирај</value>
-  </data>
-  <data name="CorrectionPanel" xml:space="preserve">
-    <value>Панел исправки</value>
   </data>
   <data name="CouldNotOpenResourceMessage" xml:space="preserve">
     <value>Ресурс није могуће отворити: {0}</value>
@@ -174,9 +135,6 @@
   </data>
   <data name="CurrentDocumentSelectAnOriginalRevisionBookSourceFirst" xml:space="preserve">
     <value>Тренутни документ · прво изаберите извор оригиналне или ревидиране књиге. PDF није циљ претраге текста.</value>
-  </data>
-  <data name="CurrentHTMLFile" xml:space="preserve">
-    <value>Тренутна HTML датотека</value>
   </data>
   <data name="Cut" xml:space="preserve">
     <value>Исеци</value>
@@ -211,14 +169,8 @@
   <data name="DesignComparisonHelp" xml:space="preserve">
     <value>У Дизајну је уклоњени текст Оригинала прецртан, а уметнути текст Ревизије подвучен. Боја је додатни знак. Измене такође наводе Додат, Уклоњен или Измењен текст.</value>
   </data>
-  <data name="DesignView" xml:space="preserve">
-    <value>Приказ Дизајн · XHTML преглед</value>
-  </data>
   <data name="Discard" xml:space="preserve">
     <value>Одбаци</value>
-  </data>
-  <data name="DiscardActiveDraft" xml:space="preserve">
-    <value>Одбаци активни нацрт</value>
   </data>
   <data name="DiscardDraft" xml:space="preserve">
     <value>Одбаци нацрт</value>
@@ -229,17 +181,8 @@
   <data name="DisplayDarkDocumentPaperWithoutChangingBookColorsOr" xml:space="preserve">
     <value>Приказује тамни папир документа без мењања боја књиге или PDF скена.</value>
   </data>
-  <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
-    <value>Усидри, одвоји, закачи или сакриј алате радног простора</value>
-  </data>
-  <data name="DocumentPaperAndZoomReset" xml:space="preserve">
-    <value>Папир и увећање документа су враћени на почетно</value>
-  </data>
   <data name="DocumentStatusWithError" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
-    <value>Подешавања приказа документа су ажурирана · EPUB садржај је непромењен</value>
   </data>
   <data name="Documents" xml:space="preserve">
     <value>Документи</value>
@@ -256,9 +199,6 @@
   <data name="Edit" xml:space="preserve">
     <value>Уређивање</value>
   </data>
-  <data name="EditMode" xml:space="preserve">
-    <value>Режим уређивања</value>
-  </data>
   <data name="EditableSharedDraft" xml:space="preserve">
     <value>Може се уређивати · заједнички нацрт</value>
   </data>
@@ -271,9 +211,6 @@
   <data name="EnglishInterfaceLanguage" xml:space="preserve">
     <value>Језик интерфејса: English</value>
   </data>
-  <data name="EntireEPUBView" xml:space="preserve">
-    <value>Приказ целог EPUB-а</value>
-  </data>
   <data name="EntireEpub" xml:space="preserve">
     <value>Цео EPUB</value>
   </data>
@@ -283,9 +220,6 @@
   <data name="ReturnToEditor" xml:space="preserve">
     <value>Назад у уређивач</value>
   </data>
-  <data name="ExportValidationJSONReport" xml:space="preserve">
-    <value>Извези JSON извештај валидације</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>Датотека</value>
   </data>
@@ -294,9 +228,6 @@
   </data>
   <data name="FindInCurrentRawSource" xml:space="preserve">
     <value>Пронађи у тренутном сировом извору</value>
-  </data>
-  <data name="FindInEPUBPanel" xml:space="preserve">
-    <value>Панел Пронађи у EPUB-у</value>
   </data>
   <data name="FindRevisionTarget" xml:space="preserve">
     <value>EPUB ревизије · {0}</value>
@@ -340,9 +271,6 @@
   <data name="FormatXHTMLAttributesWithoutChangingText" xml:space="preserve">
     <value>Форматирај XHTML атрибуте без мењања текста</value>
   </data>
-  <data name="GoToBlockingSaveOrExportError" xml:space="preserve">
-    <value>Иди на блокирајућу грешку чувања или извоза</value>
-  </data>
   <data name="GoToMatchingXMLTagOrCSSBracket" xml:space="preserve">
     <value>Иди на одговарајућу XML ознаку или CSS заграду</value>
   </data>
@@ -351,9 +279,6 @@
   </data>
   <data name="Help" xml:space="preserve">
     <value>Помоћ</value>
-  </data>
-  <data name="HideInspector" xml:space="preserve">
-    <value>Сакриј Инспектор</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Почетна</value>
@@ -375,9 +300,6 @@
   </data>
   <data name="InspectorHiddenPanelsOrSearchCommandsCanShowIt" xml:space="preserve">
     <value>Инспектор је сакривен · команде Панели или Претрага га поново приказују</value>
-  </data>
-  <data name="InspectorPanel" xml:space="preserve">
-    <value>Панел инспектора</value>
   </data>
   <data name="InterfaceLanguageAppliesAtNextStart" xml:space="preserve">
     <value>Језик интерфејса: {0} · примењује се при следећем покретању BookProof-а · језик књиге је непромењен</value>
@@ -418,15 +340,6 @@
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Повезани преглед · може се уређивати</value>
   </data>
-  <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
-    <value>Учитај сачувани распоред радног простора Поређење</value>
-  </data>
-  <data name="LoadSavedEditWorkspaceLayout" xml:space="preserve">
-    <value>Учитај сачувани распоред радног простора Уређивање</value>
-  </data>
-  <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
-    <value>Учитај сачувани распоред радног простора PDF тросмерно</value>
-  </data>
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · локална референца је отворена</value>
   </data>
@@ -448,12 +361,6 @@
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Недостаје боја синтаксе извора: {0}</value>
   </data>
-  <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
-    <value>Помери картицу тренутног документа улево</value>
-  </data>
-  <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
-    <value>Помери картицу тренутног документа удесно</value>
-  </data>
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Провера изворног PDF-а, слика и фонтова није успела.</value>
   </data>
@@ -462,15 +369,6 @@
   </data>
   <data name="NativeTextShapingVerificationFailed" xml:space="preserve">
     <value>Провера обликовања текста помоћу нативне библиотеке није успела.</value>
-  </data>
-  <data name="NextDocumentTab" xml:space="preserve">
-    <value>Следећа картица документа</value>
-  </data>
-  <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
-    <value>Нема активне измене нацрта за понављање; примените или одбаците нацрте пре понављања потврђене трансакције.</value>
-  </data>
-  <data name="NoActiveDraftEditToUndoApplyDiscardDrafts" xml:space="preserve">
-    <value>Нема активне измене нацрта за опозив; примените или одбаците нацрте пре опозива потврђене трансакције.</value>
   </data>
   <data name="NoChangesMatchTheCurrentFilters" xml:space="preserve">
     <value>Ниједна измена не одговара тренутним филтерима.</value>
@@ -493,17 +391,8 @@
   <data name="NoSemanticLocationInTheActiveDocumentSelectText" xml:space="preserve">
     <value>У активном документу нема семантичке локације. Изаберите текст или померите приказ до пасуса.</value>
   </data>
-  <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
-    <value>Отворите још један документ да бисте прелазили између картица.</value>
-  </data>
-  <data name="OpenABookSourceBeforeUsingOrSavingA" xml:space="preserve">
-    <value>Отворите извор књиге пре коришћења или чувања распореда радног простора.</value>
-  </data>
   <data name="OpenADocumentInEachSelectedBookSourceBefore" xml:space="preserve">
     <value>Отворите документ у сваком изабраном извору књиге пре синхронизације.</value>
-  </data>
-  <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
-    <value>Отворите EPUB да користите распоред Уређивање.</value>
   </data>
   <data name="EpubEditor" xml:space="preserve">
     <value>EPUB уређивач</value>
@@ -516,9 +405,6 @@
   </data>
   <data name="OpenLocalSourceReference" xml:space="preserve">
     <value>Отвори локалну референцу извора</value>
-  </data>
-  <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
-    <value>За распоред PDF тросмерно отворите оригинал, ревизију и PDF извор.</value>
   </data>
   <data name="OpenPDF" xml:space="preserve">
     <value>Отвори PDF</value>
@@ -541,9 +427,6 @@
   <data name="PDFAlignment" xml:space="preserve">
     <value>PDF поравнање</value>
   </data>
-  <data name="PDFAlignmentPanel" xml:space="preserve">
-    <value>Панел PDF поравнања</value>
-  </data>
   <data name="PDFReplacedCalibrationResetForTheNewScan" xml:space="preserve">
     <value>PDF је замењен · калибрација је враћена за нови скен</value>
   </data>
@@ -555,12 +438,6 @@
   </data>
   <data name="PageMarker" xml:space="preserve">
     <value>Ознака стране</value>
-  </data>
-  <data name="Pages" xml:space="preserve">
-    <value>Стране</value>
-  </data>
-  <data name="PagesAreAvailableInDesignOrSplitViewCode" xml:space="preserve">
-    <value>Стране су доступне у приказу Дизајн или Подељено. Код користи непрекидне редове извора.</value>
   </data>
   <data name="PairedCSSBracket" xml:space="preserve">
     <value>Упарена CSS заграда</value>
@@ -592,9 +469,6 @@
   <data name="PreviewWindowTitle" xml:space="preserve">
     <value>BookProof · преглед Дизајна</value>
   </data>
-  <data name="PreviousDocumentTab" xml:space="preserve">
-    <value>Претходна картица документа</value>
-  </data>
   <data name="ProjectSnapshotSavedNewerChangesRemainUnsaved" xml:space="preserve">
     <value>Снимак пројекта је сачуван; новије измене остају несачуване</value>
   </data>
@@ -615,12 +489,6 @@
   </data>
   <data name="RecoveryCouldNotBeRestored" xml:space="preserve">
     <value>Верзију за опоравак није могуће вратити: {0}</value>
-  </data>
-  <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
-    <value>Понови активни нацрт или потврђену трансакцију</value>
-  </data>
-  <data name="RefreshBookOutline" xml:space="preserve">
-    <value>Освежи структуру књиге</value>
   </data>
   <data name="RefreshOutline" xml:space="preserve">
     <value>Освежи структуру</value>
@@ -667,20 +535,11 @@
   <data name="ResetAnchors" xml:space="preserve">
     <value>Врати сидра на почетно</value>
   </data>
-  <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
-    <value>Врати тренутни распоред радног простора на подразумевани</value>
-  </data>
-  <data name="ResetDocumentPaperAndZoom" xml:space="preserve">
-    <value>Врати папир и увећање документа</value>
-  </data>
   <data name="ResetPDFPageAnchors" xml:space="preserve">
     <value>Врати сидра PDF страна на почетно</value>
   </data>
   <data name="ResizeSourceColumns" xml:space="preserve">
     <value>Промени величину колона извора…</value>
-  </data>
-  <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
-    <value>Промени величину колона извора тастатуром</value>
   </data>
   <data name="ResizeVisibleSourcesHelp" xml:space="preserve">
     <value>Мења величину видљивих извора без замене њихових уређивача.</value>
@@ -706,9 +565,6 @@
   <data name="Ruler" xml:space="preserve">
     <value>Лењир</value>
   </data>
-  <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
-    <value>Сачувај тренутни распоред радног простора у овом пројекту</value>
-  </data>
   <data name="SaveProjectThenClose" xml:space="preserve">
     <value>Сачувај пројекат, па затвори</value>
   </data>
@@ -724,9 +580,6 @@
   <data name="SearchFailed" xml:space="preserve">
     <value>Претрага није успела: {0}</value>
   </data>
-  <data name="SelectABookSourceFirst" xml:space="preserve">
-    <value>Прво изаберите извор књиге.</value>
-  </data>
   <data name="SelectACommittedChangeFirst" xml:space="preserve">
     <value>Прво изаберите потврђену измену.</value>
   </data>
@@ -736,9 +589,6 @@
   <data name="SelectARevisionParagraphInDesignOrPlaceThe" xml:space="preserve">
     <value>Изаберите пасус ревизије у Дизајну или поставите курсор Кода у елемент.</value>
   </data>
-  <data name="SelectATextualBookResourceFirst" xml:space="preserve">
-    <value>Прво изаберите текстуални ресурс књиге.</value>
-  </data>
   <data name="SelectAVisibleChangeFirst" xml:space="preserve">
     <value>Прво изаберите видљиву измену.</value>
   </data>
@@ -747,24 +597,6 @@
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Изабери све</value>
-  </data>
-  <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
-    <value>Изаберите EPUB извор да промените његов уређивач или приказ документа. PDF има сопствене контроле страна.</value>
-  </data>
-  <data name="SelectAnHTMLXHTMLBookDocumentFirst" xml:space="preserve">
-    <value>Прво изаберите HTML/XHTML документ књиге.</value>
-  </data>
-  <data name="SelectAnHTMLXHTMLBookSourceFirst" xml:space="preserve">
-    <value>Прво изаберите HTML/XHTML извор књиге.</value>
-  </data>
-  <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
-    <value>Изаберите отворени документ књиге који желите да затворите.</value>
-  </data>
-  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
-    <value>Картицу можете преместити само између незакачених картица.</value>
-  </data>
-  <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
-    <value>Изаберите отворени документ књиге чији редослед мењате.</value>
   </data>
   <data name="SelectAnOriginalPageMarkerOrAChangeWith" xml:space="preserve">
     <value>Прво изаберите оригиналну ознаку стране или измену са познатом страном извора.</value>
@@ -801,9 +633,6 @@
   </data>
   <data name="ShowAndLoadAtLeastTwoSelectedSourcesTo" xml:space="preserve">
     <value>Прикажите и учитајте најмање два изабрана извора за синхронизацију.</value>
-  </data>
-  <data name="ShowAtLeastTwoSourceColumnsFirst" xml:space="preserve">
-    <value>Прво прикажите најмање две колоне извора.</value>
   </data>
   <data name="ShowDocumentPages" xml:space="preserve">
     <value>Подели књигу на штампане стране према њеним маркерима страна; књига без маркера остаје један лист</value>
@@ -880,9 +709,6 @@
   </data>
   <data name="Split" xml:space="preserve">
     <value>Подељено</value>
-  </data>
-  <data name="SplitViewCodeAndDesign" xml:space="preserve">
-    <value>Подељени приказ: Код и Дизајн</value>
   </data>
   <data name="StartOpenBook" xml:space="preserve">
     <value>Отворите EPUB да започнете</value>
@@ -983,9 +809,6 @@
   <data name="TheActivePaneIsOutsideTheVisibleSynchronizationGroup" xml:space="preserve">
     <value>Активно окно је ван видљиве групе синхронизације.</value>
   </data>
-  <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
-    <value>Активни ресурс нема нацрт за одбацивање.</value>
-  </data>
   <data name="TheBookProofMarkHasNoVectorPath" xml:space="preserve">
     <value>Знак BookProof-а нема векторску путању.</value>
   </data>
@@ -994,9 +817,6 @@
   </data>
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>Нацрт се променио током отварања његове грешке. Поновите чување или извоз са тренутним извором.</value>
-  </data>
-  <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
-    <value>Лењир је доступан у Дизајну или Подељеном приказу.</value>
   </data>
   <data name="TheSelectedChangeNoLongerHasAUniqueOriginal" xml:space="preserve">
     <value>Изабрана измена више нема јединствено оригинално сидро. Изаберите тренутну измену.</value>
@@ -1033,9 +853,6 @@
   <data name="ThisSourceIsReadOnlyUseFindToInspect" xml:space="preserve">
     <value>Овај извор је само за читање. Користите Пронађи за преглед; замена захтева XHTML ревизије у који се може писати.</value>
   </data>
-  <data name="ThreeWayPDFComparison" xml:space="preserve">
-    <value>Тросмерно поређење са PDF-ом</value>
-  </data>
   <data name="ToggleChangesGroupingByFile" xml:space="preserve">
     <value>Укључи или искључи груписање Измена по датотеци</value>
   </data>
@@ -1047,9 +864,6 @@
   </data>
   <data name="ToggleDarkDocumentPaper" xml:space="preserve">
     <value>Укључи или искључи тамни папир документа</value>
-  </data>
-  <data name="ToggleDocumentRuler" xml:space="preserve">
-    <value>Укључи или искључи лењир документа</value>
   </data>
   <data name="ToggleIgnoringSoftHyphensInComparison" xml:space="preserve">
     <value>Укључи или искључи занемаривање меких цртица у поређењу</value>
@@ -1069,14 +883,8 @@
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Укључи или искључи статус прегледано</value>
   </data>
-  <data name="TwoWayComparison" xml:space="preserve">
-    <value>Двосмерно поређење</value>
-  </data>
   <data name="Undid" xml:space="preserve">
     <value>Опозвано</value>
-  </data>
-  <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
-    <value>Опозови активни нацрт или потврђену трансакцију</value>
   </data>
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>У овом приказу нема замене коју можете да поништите.</value>
@@ -1089,9 +897,6 @@
   </data>
   <data name="UseCodeOrSplitInATextualBookResource" xml:space="preserve">
     <value>Прво користите Код или Подељено у текстуалном ресурсу књиге.</value>
-  </data>
-  <data name="UseDesignOrSplitInABookSource" xml:space="preserve">
-    <value>Користите Дизајн или Подељено у извору књиге.</value>
   </data>
   <data name="UseSplitInABookSourceToLinkIts" xml:space="preserve">
     <value>Користите Подељено у извору књиге да повежете приказе Кода и Дизајна.</value>
@@ -1113,9 +918,6 @@
   </data>
   <data name="ValidationProfileChanged" xml:space="preserve">
     <value>Профил валидације је промењен · валидација и извоз га користе · сачувајте пројекат да би остао</value>
-  </data>
-  <data name="ValidationPanel" xml:space="preserve">
-    <value>Панел валидације</value>
   </data>
   <data name="ValidationStatusName" xml:space="preserve">
     <value>Валидација: {0}</value>
@@ -1140,9 +942,6 @@
   </data>
   <data name="Workspace" xml:space="preserve">
     <value>Радни простор</value>
-  </data>
-  <data name="SourceWordWrapCommand" xml:space="preserve">
-    <value>Преламање редова</value>
   </data>
   <data name="WrapSourceSelectionInAnInlineTag" xml:space="preserve">
     <value>Обухвати избор у извору inline ознаком</value>
@@ -1215,24 +1014,6 @@
   </data>
   <data name="TheImageCannotBeDecoded" xml:space="preserve">
     <value>Слика не може да се декодира.</value>
-  </data>
-  <data name="FormattingMarks" xml:space="preserve">
-    <value>Ознаке форматирања</value>
-  </data>
-  <data name="Whitespace" xml:space="preserve">
-    <value>Белине</value>
-  </data>
-  <data name="FormattingMarksShown" xml:space="preserve">
-    <value>Ознаке форматирања су приказане; садржај књиге није промењен.</value>
-  </data>
-  <data name="FormattingMarksHidden" xml:space="preserve">
-    <value>Ознаке форматирања су сакривене; садржај књиге није промењен.</value>
-  </data>
-  <data name="WhitespaceShown" xml:space="preserve">
-    <value>Белине су приказане; садржај књиге није промењен.</value>
-  </data>
-  <data name="WhitespaceHidden" xml:space="preserve">
-    <value>Белине су сакривене; садржај књиге није промењен.</value>
   </data>
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>Ознаке само за приказ: · размак, → табулатор, ° нерастављиви размак, ¬ меки прелом речи, ↵ прелом реда, ¶ крај пасуса. Копирање и извоз задржавају изворни текст.</value>
@@ -1393,9 +1174,6 @@
   <data name="WorkSearching" xml:space="preserve">
     <value>Претрага…</value>
   </data>
-  <data name="CompareReadsWholeBooks" xml:space="preserve">
-    <value>Поређење приказује целе књиге преко граница XHTML датотека. Пређите у Уређивање за приказ само тренутног HTML ресурса.</value>
-  </data>
   <data name="CommandFailedMessage" xml:space="preserve">
     <value>Није могуће извршити „{0}”: {1}</value>
   </data>
@@ -1437,15 +1215,6 @@
   </data>
   <data name="SearchEverywhereChangeHidden" xml:space="preserve">
     <value>Измена више није на листи измена; претражите поново.</value>
-  </data>
-  <data name="PageBreaksZigzag" xml:space="preserve">
-    <value>Преломи страна као цик-цак линије</value>
-  </data>
-  <data name="PageBreaksLine" xml:space="preserve">
-    <value>Преломи страна као обичне линије</value>
-  </data>
-  <data name="PageBreaksHidden" xml:space="preserve">
-    <value>Сакриј преломе страна</value>
   </data>
   <data name="PageBreaksHelp" xml:space="preserve">
     <value>Црта сопствене маркере штампаних страна књиге (doc-pagebreak) са ознакама страна. BookProof никада не измишља преломе страна: књига без маркера их нема.</value>
@@ -2011,12 +1780,6 @@
   <data name="RibbonNavigateProofingIssues" xml:space="preserve">
     <value>Кретање кроз језичке налазе</value>
   </data>
-  <data name="RibbonRemoveOriginalOcrSource" xml:space="preserve">
-    <value>Уклони изворни OCR</value>
-  </data>
-  <data name="RibbonRemoveCurrentEpubSource" xml:space="preserve">
-    <value>Уклони текући EPUB</value>
-  </data>
   <data name="RibbonRemoveScannedPdf" xml:space="preserve">
     <value>Уклони скенирани PDF</value>
   </data>
@@ -2065,20 +1828,8 @@
   <data name="ToolSelection" xml:space="preserve">
     <value>Изабрани текст</value>
   </data>
-  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
-    <value>Пређите на Дизајн или Подељено да бисте приказали границе блокова.</value>
-  </data>
-  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
-    <value>Пређите на Дизајн или Подељено да бисте приказали директно форматирање.</value>
-  </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Подвлачи текст форматиран директно, атрибутом style или генерисаном класом форматирања, за разлику од текста који само наслеђује именоване стилове. Ознаке никада не улазе у књигу.</value>
-  </data>
-  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
-    <value>Ознаке OCR разлика приказују поређење; пређите на Поређење.</value>
-  </data>
-  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
-    <value>Пређите на Дизајн или Подељено да бисте приказали ознаке OCR разлика.</value>
   </data>
   <data name="OcrDifferencesHelp" xml:space="preserve">
     <value>Означава текст који се разликује између упоређених књига. Искључивање ознака задржава поређење, његове филтере и изабрану промену; ознаке никада не улазе у књигу.</value>
@@ -2263,12 +2014,6 @@
   <data name="ProofingDictionaryExported" xml:space="preserve">
     <value>Речник је извезен у {0}.</value>
   </data>
-  <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
-    <value>Отворите текстуални ресурс да бисте додали обележивач.</value>
-  </data>
-  <data name="SelectABookmark" xml:space="preserve">
-    <value>Изаберите обележивач.</value>
-  </data>
   <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
     <value>Увезена листа замена мора бити у UTF-8 кодирању.</value>
   </data>
@@ -2370,9 +2115,6 @@
   </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Замени места текстуалним панелима</value>
-  </data>
-  <data name="PinTab" xml:space="preserve">
-    <value>Закачи картицу</value>
   </data>
   <data name="WorkspaceLayouts" xml:space="preserve">
     <value>Распореди радног простора</value>
@@ -2590,18 +2332,6 @@
   <data name="CompletionOnRequestOnly" xml:space="preserve">
     <value>Допуњавање се нуди само на захтев.</value>
   </data>
-  <data name="AnnotationMarginWider" xml:space="preserve">
-    <value>Шира маргина за белешке</value>
-  </data>
-  <data name="AnnotationMarginNarrower" xml:space="preserve">
-    <value>Ужа маргина за белешке</value>
-  </data>
-  <data name="SelectTextToAnnotate" xml:space="preserve">
-    <value>Најпре изаберите текст за анотацију.</value>
-  </data>
-  <data name="SelectAnAnnotation" xml:space="preserve">
-    <value>Изаберите анотацију.</value>
-  </data>
   <data name="MacLaunchReadme" xml:space="preserve">
     <value>Прво отварање на macOS-у: покрените BookProof.sh у Терминалу. Ово издање нема Apple Developer ID потпис и није нотаризовано. macOS може да прикаже преузету непотписану апликацију као оштећену. Покретач проверава све датотеке у пакету апликације, па тражи одобрење пре уклањања забране само са ове апликације BookProof.app. Одобрите само преузимање чијем извору верујете. После одобрења можете уобичајено да отварате BookProof.app.</value>
   </data>
@@ -2685,15 +2415,6 @@
   </data>
   <data name="StyleInventoryCommandTitle" xml:space="preserve">
     <value>Попис класа</value>
-  </data>
-  <data name="ReadAtFirstChapter" xml:space="preserve">
-    <value>Ово је прво поглавље књиге.</value>
-  </data>
-  <data name="ReadAtLastChapter" xml:space="preserve">
-    <value>Ово је последње поглавље књиге.</value>
-  </data>
-  <data name="ReadOpenDesignFirst" xml:space="preserve">
-    <value>Најпре отворите приказ за читање неког документа.</value>
   </data>
   <data name="SelectAnOpenBookDocumentToFloat" xml:space="preserve">
     <value>Изаберите отворен документ књиге који ће добити свој прозор.</value>

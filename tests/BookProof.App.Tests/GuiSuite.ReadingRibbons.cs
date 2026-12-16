@@ -65,11 +65,11 @@ internal sealed partial class GuiSuite
         Execute( studio, "read-last" );
         Check( studio.State.ActivePath == spine[ ^ 1 ], "End of book did not open the last spine document: " + studio.State.ActivePath );
         Execute( studio, "read-next-chapter" );
-        Check( studio.State.ActivePath == spine[ ^ 1 ] && studio.GlobalStatus.Text == UiText.ReadAtLastChapter, "Next chapter at the end did not say so" );
+        Check( studio.State.ActivePath == spine[ ^ 1 ] && studio.GlobalStatus.Text == ReadingText.ReadAtLastChapter, "Next chapter at the end did not say so" );
         Execute( studio, "read-previous-chapter" );
         Check( studio.State.ActivePath == spine[ ^ 2 ], "Previous chapter did not open the one before: " + studio.State.ActivePath );
         Execute( studio, "read-first", "read-previous-chapter" );
-        Check( studio.State.ActivePath == spine[ 0 ] && studio.GlobalStatus.Text == UiText.ReadAtFirstChapter, "Previous chapter at the start did not say so" );
+        Check( studio.State.ActivePath == spine[ 0 ] && studio.GlobalStatus.Text == ReadingText.ReadAtFirstChapter, "Previous chapter at the start did not say so" );
 
         // A screen is one page of the reading view's scroll, which the reading position then follows.
         var scroll = studio.Views[ BookSide.Revision ].DesignScroll!;

@@ -264,4 +264,31 @@
   <data name="RibbonUnderlineText" xml:space="preserve">
     <value>Podvuci</value>
   </data>
+  <data name="AnnotationMarginNarrower" xml:space="preserve">
+    <value>Uža margina za beleške</value>
+  </data>
+  <data name="AnnotationMarginWider" xml:space="preserve">
+    <value>Šira margina za beleške</value>
+  </data>
+  <data name="OpenATextResourceToAddABookmark" xml:space="preserve">
+    <value>Otvorite tekstualni resurs da biste dodali obeleživač.</value>
+  </data>
+  <data name="ReadAtFirstChapter" xml:space="preserve">
+    <value>Ovo je prvo poglavlje knjige.</value>
+  </data>
+  <data name="ReadAtLastChapter" xml:space="preserve">
+    <value>Ovo je poslednje poglavlje knjige.</value>
+  </data>
+  <data name="ReadOpenDesignFirst" xml:space="preserve">
+    <value>Najpre otvorite prikaz za čitanje nekog dokumenta.</value>
+  </data>
+  <data name="SelectABookmark" xml:space="preserve">
+    <value>Izaberite obeleživač.</value>
+  </data>
+  <data name="SelectAnAnnotation" xml:space="preserve">
+    <value>Izaberite anotaciju.</value>
+  </data>
+  <data name="SelectTextToAnnotate" xml:space="preserve">
+    <value>Najpre izaberite tekst za anotaciju.</value>
+  </data>
 </root>

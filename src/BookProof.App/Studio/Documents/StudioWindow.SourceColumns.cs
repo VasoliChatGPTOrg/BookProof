@@ -54,7 +54,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveSourceColumns is null )
         {
-            GlobalStatus.Text = UiText.ShowAtLeastTwoSourceColumnsFirst;
+            GlobalStatus.Text = ShellText.ShowAtLeastTwoSourceColumnsFirst;
             return;
         }
         _balanceSourceColumns?.Invoke();
@@ -65,7 +65,7 @@ public sealed partial class StudioWindow
     {
         if ( ActiveSourceColumns is null )
         {
-            GlobalStatus.Text = UiText.ShowAtLeastTwoSourceColumnsFirst;
+            GlobalStatus.Text = ShellText.ShowAtLeastTwoSourceColumnsFirst;
             return;
         }
         ActiveSourceColumns.Children.OfType<GridSplitter>().FirstOrDefault()?.Focus();

@@ -555,4 +555,139 @@
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: invalid Code draft retained</value>
   </data>
+  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show block boundaries.</value>
+  </data>
+  <data name="CloseCurrentDocumentTab" xml:space="preserve">
+    <value>Close current document tab</value>
+  </data>
+  <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
+    <value>Code and Split view preferences updated</value>
+  </data>
+  <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
+    <value>Code view: HTML XML CSS</value>
+  </data>
+  <data name="CompareReadsWholeBooks" xml:space="preserve">
+    <value>Compare reads whole books across XHTML file boundaries. Switch to Edit to view only the current HTML resource.</value>
+  </data>
+  <data name="ContinuousLayout" xml:space="preserve">
+    <value>Continuous layout</value>
+  </data>
+  <data name="CurrentHTMLFile" xml:space="preserve">
+    <value>Current HTML file</value>
+  </data>
+  <data name="DesignView" xml:space="preserve">
+    <value>Design view · XHTML preview</value>
+  </data>
+  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show direct formatting.</value>
+  </data>
+  <data name="DocumentPaperAndZoomReset" xml:space="preserve">
+    <value>Document paper and zoom reset</value>
+  </data>
+  <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
+    <value>Document view preferences updated · EPUB content unchanged</value>
+  </data>
+  <data name="EntireEPUBView" xml:space="preserve">
+    <value>Entire EPUB view</value>
+  </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Formatting marks</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Formatting marks hidden; book content unchanged.</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Formatting marks shown; book content unchanged.</value>
+  </data>
+  <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
+    <value>Move current document tab left</value>
+  </data>
+  <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
+    <value>Move current document tab right</value>
+  </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Move a tab only between unpinned positions.</value>
+  </data>
+  <data name="NextDocumentTab" xml:space="preserve">
+    <value>Next document tab</value>
+  </data>
+  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
+    <value>OCR difference marks show the comparison; switch to Compare.</value>
+  </data>
+  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
+    <value>Switch to Design or Split to show OCR difference marks.</value>
+  </data>
+  <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
+    <value>Open another document to switch tabs.</value>
+  </data>
+  <data name="PageBreaksHidden" xml:space="preserve">
+    <value>Hide page breaks</value>
+  </data>
+  <data name="PageBreaksLine" xml:space="preserve">
+    <value>Page breaks as plain lines</value>
+  </data>
+  <data name="PageBreaksZigzag" xml:space="preserve">
+    <value>Page breaks as zigzag lines</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="PagesAreAvailableInDesignOrSplitViewCode" xml:space="preserve">
+    <value>Pages are available in Design or Split view. Code uses continuous source lines.</value>
+  </data>
+  <data name="PinTab" xml:space="preserve">
+    <value>Pin tab</value>
+  </data>
+  <data name="PreviousDocumentTab" xml:space="preserve">
+    <value>Previous document tab</value>
+  </data>
+  <data name="ResetDocumentPaperAndZoom" xml:space="preserve">
+    <value>Reset document paper and zoom</value>
+  </data>
+  <data name="SelectABookSourceFirst" xml:space="preserve">
+    <value>Select a book source first.</value>
+  </data>
+  <data name="SelectATextualBookResourceFirst" xml:space="preserve">
+    <value>Select a textual book resource first.</value>
+  </data>
+  <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
+    <value>Select an EPUB source to change its editor or document presentation. PDF has its own page controls.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookDocumentFirst" xml:space="preserve">
+    <value>Select an HTML/XHTML book document first.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookSourceFirst" xml:space="preserve">
+    <value>Select an HTML/XHTML book source first.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
+    <value>Select an open book document to close.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
+    <value>Select an open book document to reorder.</value>
+  </data>
+  <data name="SourceWordWrapCommand" xml:space="preserve">
+    <value>Word Wrap</value>
+  </data>
+  <data name="SplitViewCodeAndDesign" xml:space="preserve">
+    <value>Split view: Code and Design</value>
+  </data>
+  <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
+    <value>The ruler is available in Design or Split.</value>
+  </data>
+  <data name="ToggleDocumentRuler" xml:space="preserve">
+    <value>Toggle document ruler</value>
+  </data>
+  <data name="UseDesignOrSplitInABookSource" xml:space="preserve">
+    <value>Use Design or Split in a book source.</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Whitespace</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Whitespace hidden; book content unchanged.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Whitespace shown; book content unchanged.</value>
+  </data>
 </root>

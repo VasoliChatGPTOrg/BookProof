@@ -12,6 +12,7 @@ using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Preferences;
+using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Localization;
 
@@ -72,7 +73,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         // #647 and #671. The shared settings survive without Code and Compare. Absent owners contribute no actions.
         var menu = services.GetServices<MenuPlacement>().Select( entry => entry.Command ).ToArray();
         Check( menu.Contains( "document-view-preferences" ) && !menu.Contains( "source-view-preferences" ) );
-        Check( !services.GetServices<MenuPlacementFactory>().Select( create => create( key => key ) ).Any( entry => entry.Command == "mode-compare" ) );
+        Check( !services.GetServices<MenuPlacementFactory>().Select( create => create( text.Lookup ) ).Any( entry => entry.Command == "mode-compare" ) );
         var registry = new WorkspaceRegistry( services.GetServices<WorkspaceDescriptor>(), kind => kind.ToString(), manifest.StartWorkspace );
         Check( registry.Choices.Single().Kind == WorkspaceKind.Reading );
         var saved = new WorkspaceState
@@ -101,6 +102,7 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var reading = new ReadingPosition( new( side, chapter, TextOffset: 4 ), 0.25 );
         Check( DocumentViewport.Store( session.Workspace, reading, EditorView.Design, true ) );
         Check( DocumentViewport.Restore( session.Workspace, side, book, chapter, EditorView.Design ) == reading );
+        await CheckNavigationAsync( session, text );
         var buffer = session.Open( side, chapter );
         var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
         {
@@ -116,6 +118,36 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var mark = bookmarks.Add( buffer, buffer.Draft, match.Offset, match.Offset + match.Length );
         Check( mark is not null && session.Workspace.Bookmarks.Single() == mark );
         Check( !buffer.Modified && session.Project.After == book );
+    }
+
+    // #646, #649 and #671. The standalone reader must resolve both captions and end-of-book messages without App.
+    private static async Task CheckNavigationAsync( EditingSession session, EditionText text )
+    {
+        var definitions = ReadingNavigationCommands.Definitions.Select( entry =>
+            new CommandDefinition( entry.Id, text.Lookup( entry.TitleKey ), ReadingText.RibbonReading, Icon: entry.Icon ) ).ToArray();
+        var commands = new ReadingNavigationCommands( () => session, text.Lookup );
+        var router = new CommandRouter( () => null, () => definitions );
+        string? status = null;
+        ReadingActions actions = new( () => throw new InvalidOperationException(),
+            _ => throw new InvalidOperationException(),
+            ( _, _ ) => throw new InvalidOperationException(),
+            ( _, _ ) => false,
+            message => status = message );
+        router.RegisterContentGroup( () => commands.Register( router, actions ) );
+        router.VerifyCatalog( definitions.Select( command => command.Id ).ToArray() );
+        Check( await router.ExecuteAsync( "read-previous-chapter" ) is null && status == ReadingText.ReadAtFirstChapter );
+        Check( await router.ExecuteAsync( "read-next-chapter" ) is null && status == ReadingText.ReadAtLastChapter );
+        Check( await router.ExecuteAsync( "read-next-screen" ) is null && status == ReadingText.ReadOpenDesignFirst );
+        var titles = BookmarkCommands.Definitions.Select( command => command.TitleKey )
+            .Concat( AnnotationCommands.Creation.Select( command => command.TitleKey ) )
+            .Concat( AnnotationCommands.Selection.Select( command => command.TitleKey ) )
+            .Concat( AnnotationDisplayCommands.Margins.Select( command => command.TitleKey ) )
+            .Concat( AnnotationDisplayCommands.Visibility.Select( command => command.TitleKey ) )
+            .Concat( DocumentFlowCommands.Layout.Select( command => command.TitleKey ) );
+        foreach ( var key in titles )
+        {
+            Check( !string.IsNullOrWhiteSpace( text.Lookup( key ) ), key );
+        }
     }
 
     private static async Task FollowNoteAsync()

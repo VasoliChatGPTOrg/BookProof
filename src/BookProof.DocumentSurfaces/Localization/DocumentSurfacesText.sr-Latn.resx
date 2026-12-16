@@ -555,4 +555,139 @@
   <data name="SyncRetainedInvalidDraft" xml:space="preserve">
     <value>{0}: neispravan nacrt Koda je zadržan</value>
   </data>
+  <data name="BlockBoundariesRequireDesign" xml:space="preserve">
+    <value>Pređite na Dizajn ili Podeljeno da biste prikazali granice blokova.</value>
+  </data>
+  <data name="CloseCurrentDocumentTab" xml:space="preserve">
+    <value>Zatvori karticu trenutnog dokumenta</value>
+  </data>
+  <data name="CodeAndSplitViewPreferencesUpdated" xml:space="preserve">
+    <value>Podešavanja prikaza Kod i Podeljeno su ažurirana</value>
+  </data>
+  <data name="CodeViewHTMLXMLCSS" xml:space="preserve">
+    <value>Prikaz koda: HTML XML CSS</value>
+  </data>
+  <data name="CompareReadsWholeBooks" xml:space="preserve">
+    <value>Poređenje prikazuje cele knjige preko granica XHTML datoteka. Pređite u Uređivanje za prikaz samo trenutnog HTML resursa.</value>
+  </data>
+  <data name="ContinuousLayout" xml:space="preserve">
+    <value>Neprekidan raspored</value>
+  </data>
+  <data name="CurrentHTMLFile" xml:space="preserve">
+    <value>Trenutna HTML datoteka</value>
+  </data>
+  <data name="DesignView" xml:space="preserve">
+    <value>Prikaz Dizajn · XHTML pregled</value>
+  </data>
+  <data name="DirectFormattingRequiresDesign" xml:space="preserve">
+    <value>Pređite na Dizajn ili Podeljeno da biste prikazali direktno formatiranje.</value>
+  </data>
+  <data name="DocumentPaperAndZoomReset" xml:space="preserve">
+    <value>Papir i uvećanje dokumenta su vraćeni na početno</value>
+  </data>
+  <data name="DocumentViewPreferencesUpdatedEPUBContentUnchanged" xml:space="preserve">
+    <value>Podešavanja prikaza dokumenta su ažurirana · EPUB sadržaj je nepromenjen</value>
+  </data>
+  <data name="EntireEPUBView" xml:space="preserve">
+    <value>Prikaz celog EPUB-a</value>
+  </data>
+  <data name="FormattingMarks" xml:space="preserve">
+    <value>Oznake formatiranja</value>
+  </data>
+  <data name="FormattingMarksHidden" xml:space="preserve">
+    <value>Oznake formatiranja su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="FormattingMarksShown" xml:space="preserve">
+    <value>Oznake formatiranja su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="MoveCurrentDocumentTabLeft" xml:space="preserve">
+    <value>Pomeri karticu trenutnog dokumenta ulevo</value>
+  </data>
+  <data name="MoveCurrentDocumentTabRight" xml:space="preserve">
+    <value>Pomeri karticu trenutnog dokumenta udesno</value>
+  </data>
+  <data name="MoveOnlyBetweenUnpinnedTabs" xml:space="preserve">
+    <value>Karticu možete premestiti samo između nezakačenih kartica.</value>
+  </data>
+  <data name="NextDocumentTab" xml:space="preserve">
+    <value>Sledeća kartica dokumenta</value>
+  </data>
+  <data name="OcrDifferencesRequireCompare" xml:space="preserve">
+    <value>Oznake OCR razlika prikazuju poređenje; pređite na Poređenje.</value>
+  </data>
+  <data name="OcrDifferencesRequireDesign" xml:space="preserve">
+    <value>Pređite na Dizajn ili Podeljeno da biste prikazali oznake OCR razlika.</value>
+  </data>
+  <data name="OpenAnotherDocumentToSwitchTabs" xml:space="preserve">
+    <value>Otvorite još jedan dokument da biste prelazili između kartica.</value>
+  </data>
+  <data name="PageBreaksHidden" xml:space="preserve">
+    <value>Sakrij prelome strana</value>
+  </data>
+  <data name="PageBreaksLine" xml:space="preserve">
+    <value>Prelomi strana kao obične linije</value>
+  </data>
+  <data name="PageBreaksZigzag" xml:space="preserve">
+    <value>Prelomi strana kao cik-cak linije</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Strane</value>
+  </data>
+  <data name="PagesAreAvailableInDesignOrSplitViewCode" xml:space="preserve">
+    <value>Strane su dostupne u prikazu Dizajn ili Podeljeno. Kod koristi neprekidne redove izvora.</value>
+  </data>
+  <data name="PinTab" xml:space="preserve">
+    <value>Zakači karticu</value>
+  </data>
+  <data name="PreviousDocumentTab" xml:space="preserve">
+    <value>Prethodna kartica dokumenta</value>
+  </data>
+  <data name="ResetDocumentPaperAndZoom" xml:space="preserve">
+    <value>Vrati papir i uvećanje dokumenta</value>
+  </data>
+  <data name="SelectABookSourceFirst" xml:space="preserve">
+    <value>Prvo izaberite izvor knjige.</value>
+  </data>
+  <data name="SelectATextualBookResourceFirst" xml:space="preserve">
+    <value>Prvo izaberite tekstualni resurs knjige.</value>
+  </data>
+  <data name="SelectAnEPUBSourceToChangeItsEditorOr" xml:space="preserve">
+    <value>Izaberite EPUB izvor da promenite njegov uređivač ili prikaz dokumenta. PDF ima sopstvene kontrole strana.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookDocumentFirst" xml:space="preserve">
+    <value>Prvo izaberite HTML/XHTML dokument knjige.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLBookSourceFirst" xml:space="preserve">
+    <value>Prvo izaberite HTML/XHTML izvor knjige.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToClose" xml:space="preserve">
+    <value>Izaberite otvoreni dokument knjige koji želite da zatvorite.</value>
+  </data>
+  <data name="SelectAnOpenBookDocumentToReorder" xml:space="preserve">
+    <value>Izaberite otvoreni dokument knjige čiji redosled menjate.</value>
+  </data>
+  <data name="SourceWordWrapCommand" xml:space="preserve">
+    <value>Prelamanje redova</value>
+  </data>
+  <data name="SplitViewCodeAndDesign" xml:space="preserve">
+    <value>Podeljeni prikaz: Kod i Dizajn</value>
+  </data>
+  <data name="TheRulerIsAvailableInDesignOrSplit" xml:space="preserve">
+    <value>Lenjir je dostupan u Dizajnu ili Podeljenom prikazu.</value>
+  </data>
+  <data name="ToggleDocumentRuler" xml:space="preserve">
+    <value>Uključi ili isključi lenjir dokumenta</value>
+  </data>
+  <data name="UseDesignOrSplitInABookSource" xml:space="preserve">
+    <value>Koristite Dizajn ili Podeljeno u izvoru knjige.</value>
+  </data>
+  <data name="Whitespace" xml:space="preserve">
+    <value>Beline</value>
+  </data>
+  <data name="WhitespaceHidden" xml:space="preserve">
+    <value>Beline su sakrivene; sadržaj knjige nije promenjen.</value>
+  </data>
+  <data name="WhitespaceShown" xml:space="preserve">
+    <value>Beline su prikazane; sadržaj knjige nije promenjen.</value>
+  </data>
 </root>

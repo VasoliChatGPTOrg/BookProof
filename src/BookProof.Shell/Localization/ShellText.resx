@@ -693,4 +693,121 @@
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Project changed while the confirmation was open. Repeat the operation.</value>
   </data>
+  <data name="AutomaticPanelLayout" xml:space="preserve">
+    <value>Automatic panel layout</value>
+  </data>
+  <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
+    <value>Automatic panel layout restored · use Panels or Search commands to reveal a tool</value>
+  </data>
+  <data name="BalanceSourceColumns" xml:space="preserve">
+    <value>Balance source columns</value>
+  </data>
+  <data name="BookExplorerPanel" xml:space="preserve">
+    <value>Book explorer panel</value>
+  </data>
+  <data name="BookOutlineRefreshedFromCurrentDrafts" xml:space="preserve">
+    <value>Book outline refreshed from current drafts</value>
+  </data>
+  <data name="ChangesPanel" xml:space="preserve">
+    <value>Changes panel</value>
+  </data>
+  <data name="CollapseOrExpandRibbon" xml:space="preserve">
+    <value>Collapse or expand ribbon</value>
+  </data>
+  <data name="CompareMode" xml:space="preserve">
+    <value>Compare mode</value>
+  </data>
+  <data name="CorrectionPanel" xml:space="preserve">
+    <value>Correction panel</value>
+  </data>
+  <data name="DiscardActiveDraft" xml:space="preserve">
+    <value>Discard active draft</value>
+  </data>
+  <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
+    <value>Dock float pin or hide workspace tools</value>
+  </data>
+  <data name="EditMode" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Export validation JSON report</value>
+  </data>
+  <data name="FindInEPUBPanel" xml:space="preserve">
+    <value>Find in EPUB panel</value>
+  </data>
+  <data name="GoToBlockingSaveOrExportError" xml:space="preserve">
+    <value>Go to blocking Save or Export error</value>
+  </data>
+  <data name="HideInspector" xml:space="preserve">
+    <value>Hide Inspector</value>
+  </data>
+  <data name="InspectorPanel" xml:space="preserve">
+    <value>Inspector panel</value>
+  </data>
+  <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Compare workspace layout</value>
+  </data>
+  <data name="LoadSavedEditWorkspaceLayout" xml:space="preserve">
+    <value>Load saved Edit workspace layout</value>
+  </data>
+  <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
+    <value>Load saved PDF 3-way workspace layout</value>
+  </data>
+  <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
+    <value>No active draft edit to redo; apply/discard drafts before redoing a committed transaction.</value>
+  </data>
+  <data name="NoActiveDraftEditToUndoApplyDiscardDrafts" xml:space="preserve">
+    <value>No active draft edit to undo; apply/discard drafts before undoing a committed transaction.</value>
+  </data>
+  <data name="OpenABookSourceBeforeUsingOrSavingA" xml:space="preserve">
+    <value>Open a book source before using or saving a workspace layout.</value>
+  </data>
+  <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
+    <value>Open an EPUB to use the Edit layout.</value>
+  </data>
+  <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
+    <value>Open original, revision and PDF sources for the PDF 3-way layout.</value>
+  </data>
+  <data name="PDFAlignmentPanel" xml:space="preserve">
+    <value>PDF alignment panel</value>
+  </data>
+  <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Redo active draft or committed transaction</value>
+  </data>
+  <data name="RefreshBookOutline" xml:space="preserve">
+    <value>Refresh Book outline</value>
+  </data>
+  <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
+    <value>Reset current workspace layout to defaults</value>
+  </data>
+  <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
+    <value>Resize source columns with keyboard</value>
+  </data>
+  <data name="RibbonRemoveCurrentEpubSource" xml:space="preserve">
+    <value>Remove current EPUB source</value>
+  </data>
+  <data name="RibbonRemoveOriginalOcrSource" xml:space="preserve">
+    <value>Remove original OCR source</value>
+  </data>
+  <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
+    <value>Save current workspace layout in this project</value>
+  </data>
+  <data name="ShowAtLeastTwoSourceColumnsFirst" xml:space="preserve">
+    <value>Show at least two source columns first.</value>
+  </data>
+  <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
+    <value>The active resource has no draft to discard.</value>
+  </data>
+  <data name="ThreeWayPDFComparison" xml:space="preserve">
+    <value>Three-way PDF comparison</value>
+  </data>
+  <data name="TwoWayComparison" xml:space="preserve">
+    <value>Two-way comparison</value>
+  </data>
+  <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Undo active draft or committed transaction</value>
+  </data>
+  <data name="ValidationPanel" xml:space="preserve">
+    <value>Validation panel</value>
+  </data>
 </root>

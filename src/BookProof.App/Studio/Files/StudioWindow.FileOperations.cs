@@ -436,7 +436,7 @@ public sealed partial class StudioWindow
         var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
         foreach ( var ( id, title ) in new[]
         {
-            ( "report", UiText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport ), ( "report-text", UiText.ExportValidationTextReport )
+            ( "report", ShellText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport ), ( "report-text", UiText.ExportValidationTextReport )
         } )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )

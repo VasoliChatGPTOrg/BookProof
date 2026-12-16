@@ -694,4 +694,121 @@
   <data name="ProjectChangedWhileTheConfirmationWasOpenRepeatThe" xml:space="preserve">
     <value>Пројекат се променио док је потврда била отворена. Поновите операцију.</value>
   </data>
+  <data name="AutomaticPanelLayout" xml:space="preserve">
+    <value>Аутоматски распоред панела</value>
+  </data>
+  <data name="AutomaticPanelLayoutRestoredUsePanelsOrSearchCommands" xml:space="preserve">
+    <value>Аутоматски распоред панела је враћен · алат отварате командама Панели или Претрага</value>
+  </data>
+  <data name="BalanceSourceColumns" xml:space="preserve">
+    <value>Уравнотежи колоне извора</value>
+  </data>
+  <data name="BookExplorerPanel" xml:space="preserve">
+    <value>Панел прегледача књиге</value>
+  </data>
+  <data name="BookOutlineRefreshedFromCurrentDrafts" xml:space="preserve">
+    <value>Преглед структуре књиге је освежен из тренутних нацрта</value>
+  </data>
+  <data name="ChangesPanel" xml:space="preserve">
+    <value>Панел измена</value>
+  </data>
+  <data name="CollapseOrExpandRibbon" xml:space="preserve">
+    <value>Скупи или прошири траку</value>
+  </data>
+  <data name="CompareMode" xml:space="preserve">
+    <value>Режим поређења</value>
+  </data>
+  <data name="CorrectionPanel" xml:space="preserve">
+    <value>Панел исправки</value>
+  </data>
+  <data name="DiscardActiveDraft" xml:space="preserve">
+    <value>Одбаци активни нацрт</value>
+  </data>
+  <data name="DockFloatPinOrHideWorkspaceTools" xml:space="preserve">
+    <value>Усидри, одвоји, закачи или сакриј алате радног простора</value>
+  </data>
+  <data name="EditMode" xml:space="preserve">
+    <value>Режим уређивања</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Извези JSON извештај валидације</value>
+  </data>
+  <data name="FindInEPUBPanel" xml:space="preserve">
+    <value>Панел Пронађи у EPUB-у</value>
+  </data>
+  <data name="GoToBlockingSaveOrExportError" xml:space="preserve">
+    <value>Иди на блокирајућу грешку чувања или извоза</value>
+  </data>
+  <data name="HideInspector" xml:space="preserve">
+    <value>Сакриј Инспектор</value>
+  </data>
+  <data name="InspectorPanel" xml:space="preserve">
+    <value>Панел инспектора</value>
+  </data>
+  <data name="LoadSavedCompareWorkspaceLayout" xml:space="preserve">
+    <value>Учитај сачувани распоред радног простора Поређење</value>
+  </data>
+  <data name="LoadSavedEditWorkspaceLayout" xml:space="preserve">
+    <value>Учитај сачувани распоред радног простора Уређивање</value>
+  </data>
+  <data name="LoadSavedPDF3WayWorkspaceLayout" xml:space="preserve">
+    <value>Учитај сачувани распоред радног простора PDF тросмерно</value>
+  </data>
+  <data name="NoActiveDraftEditToRedoApplyDiscardDrafts" xml:space="preserve">
+    <value>Нема активне измене нацрта за понављање; примените или одбаците нацрте пре понављања потврђене трансакције.</value>
+  </data>
+  <data name="NoActiveDraftEditToUndoApplyDiscardDrafts" xml:space="preserve">
+    <value>Нема активне измене нацрта за опозив; примените или одбаците нацрте пре опозива потврђене трансакције.</value>
+  </data>
+  <data name="OpenABookSourceBeforeUsingOrSavingA" xml:space="preserve">
+    <value>Отворите извор књиге пре коришћења или чувања распореда радног простора.</value>
+  </data>
+  <data name="OpenARevisionEPUBForTheEditLayout" xml:space="preserve">
+    <value>Отворите EPUB да користите распоред Уређивање.</value>
+  </data>
+  <data name="OpenOriginalRevisionAndPDFSourcesForThePDF" xml:space="preserve">
+    <value>За распоред PDF тросмерно отворите оригинал, ревизију и PDF извор.</value>
+  </data>
+  <data name="PDFAlignmentPanel" xml:space="preserve">
+    <value>Панел PDF поравнања</value>
+  </data>
+  <data name="RedoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Понови активни нацрт или потврђену трансакцију</value>
+  </data>
+  <data name="RefreshBookOutline" xml:space="preserve">
+    <value>Освежи структуру књиге</value>
+  </data>
+  <data name="ResetCurrentWorkspaceLayoutToDefaults" xml:space="preserve">
+    <value>Врати тренутни распоред радног простора на подразумевани</value>
+  </data>
+  <data name="ResizeSourceColumnsWithKeyboard" xml:space="preserve">
+    <value>Промени величину колона извора тастатуром</value>
+  </data>
+  <data name="RibbonRemoveCurrentEpubSource" xml:space="preserve">
+    <value>Уклони текући EPUB</value>
+  </data>
+  <data name="RibbonRemoveOriginalOcrSource" xml:space="preserve">
+    <value>Уклони изворни OCR</value>
+  </data>
+  <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
+    <value>Сачувај тренутни распоред радног простора у овом пројекту</value>
+  </data>
+  <data name="ShowAtLeastTwoSourceColumnsFirst" xml:space="preserve">
+    <value>Прво прикажите најмање две колоне извора.</value>
+  </data>
+  <data name="TheActiveResourceHasNoDraftToDiscard" xml:space="preserve">
+    <value>Активни ресурс нема нацрт за одбацивање.</value>
+  </data>
+  <data name="ThreeWayPDFComparison" xml:space="preserve">
+    <value>Тросмерно поређење са PDF-ом</value>
+  </data>
+  <data name="TwoWayComparison" xml:space="preserve">
+    <value>Двосмерно поређење</value>
+  </data>
+  <data name="UndoActiveDraftOrCommittedTransaction" xml:space="preserve">
+    <value>Опозови активни нацрт или потврђену трансакцију</value>
+  </data>
+  <data name="ValidationPanel" xml:space="preserve">
+    <value>Панел валидације</value>
+  </data>
 </root>

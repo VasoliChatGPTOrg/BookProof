@@ -428,7 +428,7 @@ internal sealed partial class GuiSuite
         Check( studio.State.PdfFocused && studio.State.ActivePath == buffer.Path );
         Execute( studio, discard );
         Check( buffer.Modified && buffer.Draft == pending && studio.State.PdfFocused );
-        Check( studio.CommandUnavailable( discard ) == UiText.TheActiveResourceHasNoDraftToDiscard );
+        Check( studio.CommandUnavailable( discard ) == ShellText.TheActiveResourceHasNoDraftToDiscard );
         studio.ActivateBookSource( BookSide.Revision, buffer.Path );
         Check( studio.CommandUnavailable( discard ) is null );
         Execute( studio, discard );
@@ -450,12 +450,12 @@ internal sealed partial class GuiSuite
         foreach ( var id in presentationCommands )
         {
             var title = StudioCommandCatalog.Definitions.Single( definition => definition.Id == id ).Title;
-            Check( studio.CommandUnavailable( id ) == UiText.SelectAnEPUBSourceToChangeItsEditorOr
-                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == UiText.SelectAnEPUBSourceToChangeItsEditorOr,
+            Check( studio.CommandUnavailable( id ) == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr
+                && studio.SearchCommandsFor( title ).Single( match => match.Id == id ).DisabledReason == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr,
                 $"{id} gave another reason while the PDF had focus: " + studio.CommandUnavailable( id ) );
             studio.GlobalStatus.Text = "";
             Execute( studio, id );
-            Check( studio.GlobalStatus.Text == UiText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
+            Check( studio.GlobalStatus.Text == DocumentSurfacesText.SelectAnEPUBSourceToChangeItsEditorOr && studio.State.PdfFocused
                 && studio.State.Editor == editor && studio.State.Flow == flow && studio.State.Scope == scope && studio.State.ShowRuler == ruler,
                 $"{id} ran or reported another reason while the PDF had focus: " + studio.GlobalStatus.Text );
         }

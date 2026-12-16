@@ -78,9 +78,9 @@ public sealed partial class StudioWindow
 
     private bool HtmlSourceSelected => SelectedSourceBook?.FindDocument( State.ActivePath ) is not null;
 
-    private string? BookViewUnavailable() => BookSourceSelected ? null : UiText.SelectABookSourceFirst;
+    private string? BookViewUnavailable() => BookSourceSelected ? null : DocumentSurfacesText.SelectABookSourceFirst;
 
-    private string? DesignViewUnavailable() => HtmlSourceSelected ? null : UiText.SelectAnHTMLXHTMLBookDocumentFirst;
+    private string? DesignViewUnavailable() => HtmlSourceSelected ? null : DocumentSurfacesText.SelectAnHTMLXHTMLBookDocumentFirst;
 
     private void ApplyWrap( BookSide side, string path, bool wrap )
     {

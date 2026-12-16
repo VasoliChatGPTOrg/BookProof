@@ -207,9 +207,9 @@ None.
 | `read-first` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-last` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `read-previous-screen` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `read-next-screen` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `read-previous-chapter` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
-| `read-next-chapter` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `read-next-screen` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `read-previous-chapter` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
+| `read-next-chapter` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingContractSuite.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `reading-justify` | RibbonReading | `ReadingNavigationCommands.cs` | `ReadingRibbon.cs` | `GuiSuite.ReadingRibbons.cs`<br>`ReadingSuite.Commands.cs` | workspaces-v17 |
 | `hide-inspector` | Panels | `PanelLayoutCommands.cs` | — | `GuiSuite.BookContents.cs`<br>`GuiSuite.PdfNavigation.cs`<br>`ShellSuite.cs` | workspaces-v17 |
 | `balance-source-columns` | Workspace | `PanelLayoutCommands.cs` | `ViewRibbon.cs` | `GuiSuite.PdfNavigation.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |

@@ -137,7 +137,7 @@ internal sealed partial class GuiSuite
             var tab = studio.DocumentTabs.Items.OfType<TabItem>().Single( item => item.Tag is DocumentLocation { Path: "second.xhtml" } );
             var headers = tab.ContextMenu!.Items.OfType<MenuItem>().Select( item => item.Header as string ).ToArray();
             // #654. The tab controller owns the context menu and its localized labels.
-            string[] expected = [ DocumentSurfacesText.CloseOtherTabs, UiText.PinTab, DocumentSurfacesText.SplitRight, DocumentSurfacesText.SplitDown, DocumentSurfacesText.FloatDocument, DocumentSurfacesText.MaximizeEditor, DocumentSurfacesText.RevealInResources ];
+            string[] expected = [ DocumentSurfacesText.CloseOtherTabs, DocumentSurfacesText.PinTab, DocumentSurfacesText.SplitRight, DocumentSurfacesText.SplitDown, DocumentSurfacesText.FloatDocument, DocumentSurfacesText.MaximizeEditor, DocumentSurfacesText.RevealInResources ];
             Check( expected.All( headers.Contains ), "The tab menu lacks: " + string.Join( ", ", expected.Except( headers ) ) );
 
             var open = studio.State.OpenDocumentPathsFor( BookSide.Revision, studio.Session.Project.After! ).ToArray();

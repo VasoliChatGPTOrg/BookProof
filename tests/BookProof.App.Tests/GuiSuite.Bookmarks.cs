@@ -25,7 +25,7 @@ internal sealed partial class GuiSuite
         {
         };
         Check( ReferenceEquals( studio.SelectedBookmark, mark ) );
-        Check( commands.All( id => studio.CommandUnavailable( id ) == UiText.SelectABookmark ) );
+        Check( commands.All( id => studio.CommandUnavailable( id ) == ReadingText.SelectABookmark ) );
         Check( studio.CommandUnavailable( "bookmark-add" ) is null );
         studio.CloseTestSession();
     } );

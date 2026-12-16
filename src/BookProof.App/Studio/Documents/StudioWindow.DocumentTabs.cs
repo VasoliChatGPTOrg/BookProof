@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         public SuppressionScope Rendering => window._rendering;
         public bool Closed => window._closed;
         public bool FileWriteInProgress => window.FileWriteInProgress;
-        public string PinLabel => UiText.PinTab;
+        public string PinLabel => DocumentSurfacesText.PinTab;
 
         public void UpdateBookTabs() => window.UpdateBookTabs();
         public void UpdateBookTabStates() => window.UpdateBookTabStates();
