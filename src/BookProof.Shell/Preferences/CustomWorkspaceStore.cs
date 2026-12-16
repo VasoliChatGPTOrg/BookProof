@@ -37,7 +37,7 @@ public sealed class CustomWorkspaceStore( string settingsPath )
         {
             try
             {
-                PreferenceFile.WriteJson( settingsPath, workspaces.ToArray(), LayoutPreferenceJson.Default.CustomWorkspaceArray );
+                PreferenceFile.WriteJson( settingsPath, [ .. workspaces ], LayoutPreferenceJson.Default.CustomWorkspaceArray );
                 return true;
             }
             catch ( Exception ex ) when ( ex is IOException or UnauthorizedAccessException )

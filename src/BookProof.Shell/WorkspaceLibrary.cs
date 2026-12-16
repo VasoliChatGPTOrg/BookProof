@@ -19,9 +19,9 @@ public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> read
         StudioRibbonTab selectedTab, string title, WorkspaceLayoutPreset preset )
     {
         var layout = WorkspaceLayouts.Current( state );
-        if ( selected is { } open )
+        if ( selected is not null )
         {
-            return open with
+            return selected with
             {
                 Arrangement = state.EditingArrangement,
                 Layout = layout,

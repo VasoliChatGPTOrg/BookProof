@@ -96,10 +96,8 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
                 Bounds = saved.Bounds
             };
         }
-        foreach ( var pane in _panes.Values )
+        foreach ( var pane in _panes.Values.Where( pane => WorkspaceDockingState.KnownPane( pane.Id ) ) )
         {
-            if ( !WorkspaceDockingState.KnownPane( pane.Id ) )
-                continue;
             state.Panes[ pane.Id ] = new()
             {
                 Region = ( ToolDockRegion ) pane.Region,

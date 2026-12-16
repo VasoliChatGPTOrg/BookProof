@@ -477,7 +477,7 @@ public abstract partial class DockLayout<TWindow> where TWindow : ContentControl
 
     private bool CanClose( Pane pane, TWindow window )
     {
-        if ( _shuttingDown || pane.Floating != window )
+        if ( _shuttingDown || !ReferenceEquals( pane.Floating, window ) )
             return true;
         if ( CanModifyLayout?.Invoke() == false )
             return false;

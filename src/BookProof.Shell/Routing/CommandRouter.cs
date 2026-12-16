@@ -108,20 +108,18 @@ public sealed class CommandRouter( Func<string?> unavailable, Func<IReadOnlyList
 
     public string? Shortcut( KeyEventArgs key, bool source = false )
     {
-        var command = ShortcutConvention.Current.IsCommand( key.KeyModifiers );
-        if ( command && !key.KeyModifiers.HasFlag( KeyModifiers.Alt ) && !source )
+        if ( source )
+            return Match( key, ShortcutScope.Source );
+        if ( !ShortcutConvention.Current.IsCommand( key.KeyModifiers ) || key.KeyModifiers.HasFlag( KeyModifiers.Alt ) )
+            return Match( key, ShortcutScope.Workspace );
+        return key.Key switch
         {
-            switch ( key )
-            {
-                case { Key: Key.Y }:
-                    return "redo";
-                case { Key: Key.K } when key.KeyModifiers == ShortcutConvention.Current.CommandKey:
-                case { Key: Key.Q } when !ShortcutConvention.Current.MacOS:
-                case { Key: Key.P } when key.KeyModifiers.HasFlag( KeyModifiers.Shift ):
-                    return "command-search";
-            }
-        }
-        return Match( key, source ? ShortcutScope.Source : ShortcutScope.Workspace );
+            Key.Y => "redo",
+            Key.K when key.KeyModifiers == ShortcutConvention.Current.CommandKey => "command-search",
+            Key.Q when !ShortcutConvention.Current.MacOS => "command-search",
+            Key.P when key.KeyModifiers.HasFlag( KeyModifiers.Shift ) => "command-search",
+            _ => Match( key, ShortcutScope.Workspace )
+        };
     }
 
     public string? ExplorerShortcut( KeyEventArgs key ) => Match( key, ShortcutScope.Explorer );

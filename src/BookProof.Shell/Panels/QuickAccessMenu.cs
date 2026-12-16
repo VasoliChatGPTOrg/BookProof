@@ -100,11 +100,10 @@ public sealed class QuickAccessMenu( IQuickAccessHost host, RecentWorkspaceFiles
 
     private void OnKeyDown( object? sender, KeyEventArgs e )
     {
-        if ( e is { Key: Key.F, KeyModifiers: KeyModifiers.Alt } )
-        {
-            e.Handled = true;
-            host.Start( "application-menu" );
-        }
+        if ( e is not { Key: Key.F, KeyModifiers: KeyModifiers.Alt } )
+            return;
+        e.Handled = true;
+        host.Start( "application-menu" );
     }
 
     /// <summary>A menu row: the command's icon and name, and its shortcut at the right edge when it has one.</summary>

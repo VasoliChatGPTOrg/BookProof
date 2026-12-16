@@ -43,7 +43,7 @@ public sealed class PanelToggles
 
     public PanelToggles( IEnumerable<string> installed )
     {
-        _installed = new( installed, StringComparer.Ordinal );
+        _installed = [ .. installed ];
         Absent = AbsentPanelCommands( _installed.Contains );
     }
 

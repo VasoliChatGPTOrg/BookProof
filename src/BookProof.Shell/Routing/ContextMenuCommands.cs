@@ -7,7 +7,7 @@ public sealed record ContextCommandGroup( string? Caption, Func<bool>? HasTarget
 {
     /// <summary>Keep placement order and omit actions with no definition in this edition.</summary>
     public CommandDefinition[] Installed( IReadOnlyDictionary<string, CommandDefinition> catalog ) =>
-        [ .. Commands.Select( id => catalog.GetValueOrDefault( id ) ).OfType<CommandDefinition>() ];
+        [ .. Commands.Select( catalog.GetValueOrDefault ).OfType<CommandDefinition>() ];
 }
 
 /// <summary>Present the router's captions and workspace shortcuts. The host activates the clicked surface before dispatch.</summary>
