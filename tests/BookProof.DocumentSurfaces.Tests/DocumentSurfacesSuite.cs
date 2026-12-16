@@ -298,8 +298,13 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
             List<DocumentLocation> activated = [];
             List<string> messages = [];
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
-            DocumentPaneCommands panes = new( () => view, () => pdf, () => captured ++, () => closed ++,
-                ( side, path ) => activated.Add( new( side, path ) ), () => Task.CompletedTask, messages.Add );
+            DocumentPaneCommands panes = new( () => view,
+                () => pdf,
+                () => captured ++,
+                () => closed ++,
+                ( side, path ) => activated.Add( new( side, path ) ),
+                () => Task.CompletedTask,
+                messages.Add );
             panes.Register( router );
             Check( DocumentPaneCommands.Definitions.All( entry => router.HasHandler( entry.Id ) ) );
             Check( await router.ExecuteAsync( "split-document-right" ) is not null && captured == 0 );
