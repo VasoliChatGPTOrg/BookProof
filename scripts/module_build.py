@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Plan and materialize a single, immutable package composition for platform builds."""
 import argparse
+from bisect import bisect_left
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from fnmatch import fnmatchcase
@@ -61,16 +62,41 @@ def safe_path(value):
     return path.as_posix()
 
 
-def matches(path, pattern):
-    return path == pattern or path.startswith(pattern.rstrip('/') + '/') or fnmatchcase(path, pattern)
+class InputIndex:
+    """Index one Git snapshot. Reuse shared pattern matches only within this plan."""
 
+    def __init__(self, files):
+        self.files = files
+        self.paths = sorted(files)
+        self.submodules = submodules_of(files)
+        self.matches = {}
 
-def source_inputs(files, patterns):
-    # Git tracks a submodule as one entry, even when the module declares a
-    # specific subtree inside it as an input.
-    return {p: files[p] for p in sorted(files) if any(
-        matches(p, pattern) or (files[p][0] == '160000' and pattern.startswith(p + '/'))
-        for pattern in patterns)}
+    def select(self, patterns):
+        selected = set()
+        for pattern in patterns:
+            if pattern not in self.matches:
+                self.matches[pattern] = tuple(self._matching_paths(pattern))
+            selected.update(self.matches[pattern])
+        return {path: self.files[path] for path in sorted(selected)}
+
+    def _matching_paths(self, pattern):
+        # A declared subtree inside a Git submodule is represented by its gitlink.
+        for path in self.submodules:
+            if pattern.startswith(path + '/'):
+                yield path
+        prefix = pattern.rstrip('/') + '/'
+        if any(char in pattern for char in '*?['):
+            for path in self.paths:
+                if path.startswith(prefix) or fnmatchcase(path, pattern):
+                    yield path
+            return
+        if pattern in self.files:
+            yield pattern
+        for index in range(bisect_left(self.paths, prefix), len(self.paths)):
+            path = self.paths[index]
+            if not path.startswith(prefix):
+                break
+            yield path
 
 
 def submodules_of(source):
@@ -98,6 +124,7 @@ def plan(registry, files):
     projects = set()
     test_projects = set()
     owned_roots = []
+    index = InputIndex(files)
 
     def claim(project):
         directory = PurePosixPath(project).parent
@@ -148,7 +175,7 @@ def plan(registry, files):
         inputs = [str(PurePosixPath(m['project']).parent),
                   *(str(PurePosixPath(t['project']).parent) for t in m['tests']),
                   *(safe_path(pattern) for pattern in m.get('inputs', [])), *GLOBAL_INPUTS]
-        source = source_inputs(files, inputs)
+        source = index.select(inputs)
         deps = {result[d]['id']: result[d]['version'] for d in dependencies}
         fingerprint = digest({'module': m, 'files': source, 'dependencies': deps})
         result[key] = {**m, 'fingerprint': fingerprint,
@@ -177,7 +204,7 @@ def plan(registry, files):
         test_projects.add(project)
         versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
         scope = [str(PurePosixPath(project).parent), *(safe_path(pattern) for pattern in test.get('inputs', [])), *GLOBAL_INPUTS]
-        source = source_inputs(files, scope)
+        source = index.select(scope)
         contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions}),
                           'submodules': submodules_of(source)})
     return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts,
