@@ -1,4 +1,3 @@
-using Vipl.BookProof.EpubNavigation;
 using ContentsEntry = ( string Id, string TitleKey, string Icon );
 
 namespace Vipl.BookProof.EpubStructure;
