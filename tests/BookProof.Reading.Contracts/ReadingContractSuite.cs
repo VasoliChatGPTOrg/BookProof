@@ -103,6 +103,9 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( DocumentViewport.Store( session.Workspace, reading, EditorView.Design, true ) );
         Check( DocumentViewport.Restore( session.Workspace, side, book, chapter, EditorView.Design ) == reading );
         await CheckNavigationAsync( session, text );
+        // #655 and #671. Parse the chapter through the same read-only view used for reflow without EditorSurfaces.
+        using var content = ReadingChapter.Open( session, new( side, chapter ) );
+        Check( content is { IsCurrent: true, BlockCount: 1 } );
         var buffer = session.Open( side, chapter );
         var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
         {

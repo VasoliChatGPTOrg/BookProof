@@ -36,6 +36,29 @@ internal sealed partial class ReadingSuite : BookFixtureSuite
         await ReadingToolsWithoutEditor( factory );
         await ReadingSettings();
 
+        // #655 and #671. The standalone reader accepts only book chapters and releases stale previews.
+        await Test( "Reading a chapter preserves the draft and invalidates the view when its source changes", async () =>
+        {
+            var session = await Open();
+            var version = session.ChangeVersion;
+            Check( ReadingChapter.Open( session, new( Revision, "missing.xhtml" ) ) is null );
+            Check( session.Buffers.Count == 0 );
+            using var chapter = ReadingChapter.Open( session, new( Revision, Start ) );
+            Check( chapter is { IsCurrent: true, BlockCount: 1 } );
+            var source = session.Buffers.Single();
+            Check( !source.Modified && session.ChangeVersion == version );
+            session.UpdateDraft( source, source.Draft.Replace( "Opening words", "Revised words", StringComparison.Ordinal ) );
+            Check( !chapter!.IsCurrent );
+            using var revised = ReadingChapter.Open( session, new( Revision, Start ) );
+            Check( revised is { IsCurrent: true } && source.Modified );
+            source.Discard();
+            Check( !revised!.IsCurrent );
+            using var restored = ReadingChapter.Open( session, new( Revision, Start ) );
+            Check( restored is { IsCurrent: true } );
+            session.RemoveBook( Revision );
+            Check( !restored!.IsCurrent );
+        } );
+
         // #648 (58d71cb6). A shared editing session can be viewed with or without a reading participant.
         await Test( "Reading is optional and does not require a layout or renderer",
             async () =>

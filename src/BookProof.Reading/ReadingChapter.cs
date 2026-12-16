@@ -1,0 +1,63 @@
+using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.UI.Diagnostics;
+
+namespace Vipl.BookProof.Reading;
+
+/// <summary>A book chapter in a reading-only view. The source and the project remain owned by the session.</summary>
+public sealed class ReadingChapter : IDisposable
+{
+    private readonly EditingSession _session;
+    private readonly Book _book;
+    private readonly RenderedDesignDocument _document;
+    private DesignViewport? _viewport;
+    private ScrollViewer? _scroll;
+
+    private ReadingChapter( EditingSession session, Book book, SourceBuffer buffer )
+    {
+        _session = session;
+        _book = book;
+        _document = new( buffer, book );
+    }
+
+    public static ReadingChapter? Open( EditingSession session, DocumentLocation location )
+    {
+        var book = session.BookFor( location.Side );
+        if ( book is null || book.FindDocument( location.Path ) is null )
+            return null;
+        return new( session, book, session.Open( location.Side, location.Path ) );
+    }
+
+    public bool IsCurrent => _document.IsCurrent && ReferenceEquals( _session.BookFor( _document.Buffer.Side ), _book )
+        && ReferenceEquals( _session.FindBuffer( _document.Buffer.Side, _document.Buffer.Path ), _document.Buffer );
+
+    public int BlockCount => _document.Model.Blocks.Count;
+
+    /// <summary>Reopen after a text change. Never mount the chapter's controls in two viewports.</summary>
+    public ScrollViewer? Render( Control theme, EventWork events, ReadingPreferences preferences, int virtualizationThreshold, double overscan )
+    {
+        if ( !IsCurrent )
+            return null;
+        if ( _scroll is not null )
+            return _scroll;
+        var state = _session.Workspace;
+        var buffer = _document.Buffer;
+        var paper = preferences.ApplyTo( state.PresentationFor( buffer.Side ) );
+        DesignTextRenderer renderer = new( theme, buffer.Side, state.DarkPaper, null, paper, state, BookFontFaces.For( _book ), preferences );
+        var panel = DocumentFlowRenderer.CreatePanel( state, _book, paper, renderer, theme );
+        DocumentFlowRenderer pages = new( panel, renderer, events );
+        var zoom = state.ViewFor( buffer.Side, buffer.Path ).Zoom;
+        pages.Append( _document, zoom, BlockCount >= virtualizationThreshold );
+        _scroll = pages.CreateScrollViewer();
+        if ( panel.DeferredBlocks.Count > 0 )
+        {
+            _viewport = new( panel, _scroll, overscan );
+        }
+        return _scroll;
+    }
+
+    public void Dispose()
+    {
+        _viewport?.Dispose();
+        _document.Dispose();
+    }
+}
