@@ -400,4 +400,35 @@
   <data name="XHTMLTag" xml:space="preserve">
     <value>XHTML ознака</value>
   </data>
+  <data name="After" xml:space="preserve">
+    <value>После</value>
+  </data>
+  <data name="After2" xml:space="preserve">
+    <value>После · {0}</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Пре</value>
+  </data>
+  <data name="Before2" xml:space="preserve">
+    <value>Пре · {0}</value>
+  </data>
+  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
+    <value>{0} поклапања · {1} датотека · Пре / После · дословни текст замене (без замене регуларним изразом)
+Измене остају нацрти извора. Поништавање замене враћа целу групу; Примени нацрте је потврђује.</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Преглед замене</value>
+  </data>
+  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
+    <value>Замена свега захтева потпуне резултате без скраћивања, прескочених ресурса и поклапања преко датотека или без мапирања. Сузите претрагу и покушајте поново.</value>
+  </data>
+  <data name="ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores" xml:space="preserve">
+    <value>Замењено је {0} поклапања у {1} датотека нацрта ревизије · Поништи замену враћа групу</value>
+  </data>
+  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
+    <value>Група замена је поништена · остали нацрти су задржани</value>
+  </data>
+  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
+    <value>Покрените Пронађи у тренутној сесији пре замене.</value>
+  </data>
 </root>

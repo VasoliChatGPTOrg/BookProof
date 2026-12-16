@@ -1349,9 +1349,6 @@
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Исцртавање PDF стране {0}…</value>
   </data>
-  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
-    <value>Замена свега захтева потпуне резултате без скраћивања, прескочених ресурса и поклапања преко датотека или без мапирања. Сузите претрагу и покушајте поново.</value>
-  </data>
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Замени у тренутном сировом извору</value>
   </data>
@@ -1360,12 +1357,6 @@
   </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Замени изворни PDF</value>
-  </data>
-  <data name="ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores" xml:space="preserve">
-    <value>Замењено је {0} поклапања у {1} датотека нацрта ревизије · Поништи замену враћа групу</value>
-  </data>
-  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
-    <value>Група замена је поништена · остали нацрти су задржани</value>
   </data>
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · нацрти су искључени</value>
@@ -1459,9 +1450,6 @@
   </data>
   <data name="Ruler" xml:space="preserve">
     <value>Лењир</value>
-  </data>
-  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
-    <value>Покрените Пронађи у тренутној сесији пре замене.</value>
   </data>
   <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
     <value>Сачувај тренутни распоред радног простора у овом пројекту</value>

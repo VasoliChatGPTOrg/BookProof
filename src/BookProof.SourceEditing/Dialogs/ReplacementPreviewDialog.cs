@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 
-namespace Vipl.BookProof.Navigation;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Shows each document's draft before and after a planned replacement; closing with true applies the plan.</summary>
 public sealed class ReplacementPreviewDialog : DialogView
@@ -9,7 +9,7 @@ public sealed class ReplacementPreviewDialog : DialogView
     {
         CanResize = true;
         Name = "StudioReplacementPreview";
-        Title = NavigationText.PreviewReplacement;
+        Title = SourceEditingText.PreviewReplacement;
         Classes.Add( StudioClasses.ReplacePreviewDialog );
         var pages = new TabControl();
         foreach ( var edit in plan.Edits )
@@ -28,7 +28,7 @@ public sealed class ReplacementPreviewDialog : DialogView
         cancel.IsCancel = true;
         var summary = new TextBlock
         {
-            Text = ControlsText.Format( NavigationText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
+            Text = ControlsText.Format( SourceEditingText.MatchesFilesBeforeAfterLiteralReplacementTextNoRegex, plan.Matches, plan.Edits.Count ),
             TextWrapping = TextWrapping.Wrap
         };
         Content = ChoiceForm( [ summary ], pages, cancel, apply );
@@ -58,8 +58,8 @@ public sealed class ReplacementPreviewDialog : DialogView
             ColumnDefinitions = new( "*,*" ),
             Classes = { StudioClasses.ReplacePreviewPage }
         };
-        Place( grid, Draft( edit.Before, NavigationText.Before, ControlsText.Format( NavigationText.Before2, edit.Path ), StudioClasses.ReplacePreviewBefore, first ), 0 );
-        Place( grid, Draft( edit.After, NavigationText.After, ControlsText.Format( NavigationText.After2, edit.Path ), StudioClasses.ReplacePreviewAfter, first ), 0, 1 );
+        Place( grid, Draft( edit.Before, SourceEditingText.Before, ControlsText.Format( SourceEditingText.Before2, edit.Path ), StudioClasses.ReplacePreviewBefore, first ), 0 );
+        Place( grid, Draft( edit.After, SourceEditingText.After, ControlsText.Format( SourceEditingText.After2, edit.Path ), StudioClasses.ReplacePreviewAfter, first ), 0, 1 );
         return grid;
     }
 

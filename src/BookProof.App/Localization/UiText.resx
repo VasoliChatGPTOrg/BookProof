@@ -1348,9 +1348,6 @@
   <data name="RenderingPDFPage" xml:space="preserve">
     <value>Rendering PDF page {0}…</value>
   </data>
-  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
-    <value>Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.</value>
-  </data>
   <data name="ReplaceInCurrentRawSource" xml:space="preserve">
     <value>Replace in current raw source</value>
   </data>
@@ -1359,12 +1356,6 @@
   </data>
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Replace source PDF</value>
-  </data>
-  <data name="ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores" xml:space="preserve">
-    <value>Replaced {0} matches in {1} revision draft files · Undo replacement restores the batch</value>
-  </data>
-  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
-    <value>Replacement batch undone · other drafts retained</value>
   </data>
   <data name="ReportExcludedDraftsSuffix" xml:space="preserve">
     <value> · drafts excluded</value>
@@ -1458,9 +1449,6 @@
   </data>
   <data name="Ruler" xml:space="preserve">
     <value>Ruler</value>
-  </data>
-  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
-    <value>Run Find in the current session before replacing.</value>
   </data>
   <data name="SaveCurrentWorkspaceLayoutInThisProject" xml:space="preserve">
     <value>Save current workspace layout in this project</value>

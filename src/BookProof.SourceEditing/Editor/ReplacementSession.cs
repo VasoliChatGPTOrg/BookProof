@@ -28,6 +28,26 @@ public sealed class ReplacementSession : ISessionParticipant<EditingSession>
         UndoChanged?.Invoke();
     }
 
+    /// <summary>Preview a literal replacement and apply it only to the original view and revision.</summary>
+    public async Task<string?> PreviewAsync( IReadOnlyList<SourceSearchMatch> hits, string replacement, bool all, bool complete,
+        Func<DraftReplacementPlan, Task<bool>> confirm )
+    {
+        if ( _session is not { } session )
+        {
+            throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
+        }
+        if ( all && !complete )
+        {
+            throw new BookOperationRefusedException( SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+        }
+
+        var revision = session.Project.After;
+        var plan = session.PreviewReplacement( hits, replacement );
+        if ( !await confirm( plan ) || !ReferenceEquals( revision, session.Project.After ) || !ApplyReplacement( plan ) )
+            return null;
+        return ControlsText.Format( SourceEditingText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
+    }
+
     public bool ApplyReplacement( DraftReplacementPlan plan )
     {
         if ( _session is not { } session || _revision is not { } book || !ReferenceEquals( book, session.Project.After ) )

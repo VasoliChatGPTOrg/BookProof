@@ -310,31 +310,26 @@ public sealed partial class StudioWindow
         await FindTask;
         if ( ActiveFind?.Current is not { } snapshot || Replacements is not { } replacements )
         {
-            throw new BookOperationRefusedException( UiText.RunFindInTheCurrentSessionBeforeReplacing );
-        }
-
-        if ( all && !snapshot.Complete )
-        {
-            throw new BookOperationRefusedException( UiText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
+            throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         }
 
         var list = _findPanel.Results;
-        var hits = ( all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>() ).Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
-        var plan = Session.PreviewReplacement( hits, _findPanel.Replacement );
-        if ( !await DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) )
-            return;
-        if ( !ReferenceEquals( Replacements, replacements ) || !replacements.ApplyReplacement( plan ) )
+        IEnumerable<FindPanelResult> targets = all ? list.Items.OfType<FindPanelResult>() : list.SelectedItem is FindPanelResult selected ? [ selected ] : Array.Empty<FindPanelResult>();
+        var hits = targets.Select( row => row.Target ).OfType<SourceSearchMatch>().ToArray();
+        var message = await replacements.PreviewAsync( hits, _findPanel.Replacement, all, snapshot.Complete,
+            plan => DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) );
+        if ( message is null )
             return;
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
-        GlobalStatus.Text = UiText.Format( UiText.ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores, plan.Matches, plan.Edits.Count );
+        GlobalStatus.Text = message;
     }
 
     private async Task RefreshAfterReplacementUndoAsync()
     {
         await RefreshAfterStructureChangeAsync();
         QueueFind( true );
-        GlobalStatus.Text = UiText.ReplacementBatchUndoneOtherDraftsRetained;
+        GlobalStatus.Text = SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained;
     }
 
     private void UpdateReplacementUndo()

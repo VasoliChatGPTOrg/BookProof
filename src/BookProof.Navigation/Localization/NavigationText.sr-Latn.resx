@@ -138,18 +138,6 @@
   <data name="WholeWord" xml:space="preserve">
     <value>Cela reč</value>
   </data>
-  <data name="After" xml:space="preserve">
-    <value>Posle</value>
-  </data>
-  <data name="After2" xml:space="preserve">
-    <value>Posle · {0}</value>
-  </data>
-  <data name="Before" xml:space="preserve">
-    <value>Pre</value>
-  </data>
-  <data name="Before2" xml:space="preserve">
-    <value>Pre · {0}</value>
-  </data>
   <data name="Column" xml:space="preserve">
     <value>Kolona</value>
   </data>
@@ -161,13 +149,6 @@
   </data>
   <data name="Line" xml:space="preserve">
     <value>Red</value>
-  </data>
-  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
-    <value>{0} poklapanja · {1} datoteka · Pre / Posle · doslovni tekst zamene (bez zamene regularnim izrazom)
-Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nacrte je potvrđuje.</value>
-  </data>
-  <data name="PreviewReplacement" xml:space="preserve">
-    <value>Pregled zamene</value>
   </data>
   <data name="SourceColumn" xml:space="preserve">
     <value>Kolona izvora</value>

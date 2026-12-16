@@ -399,4 +399,35 @@
   <data name="XHTMLTag" xml:space="preserve">
     <value>XHTML tag</value>
   </data>
+  <data name="After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="After2" xml:space="preserve">
+    <value>After · {0}</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Before2" xml:space="preserve">
+    <value>Before · {0}</value>
+  </data>
+  <data name="MatchesFilesBeforeAfterLiteralReplacementTextNoRegex" xml:space="preserve">
+    <value>{0} matches · {1} files · Before / After · literal replacement text (no regex substitution)
+Changes remain source drafts. Undo replacement restores this entire batch; Apply drafts commits it.</value>
+  </data>
+  <data name="PreviewReplacement" xml:space="preserve">
+    <value>Preview replacement</value>
+  </data>
+  <data name="ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources" xml:space="preserve">
+    <value>Replace all requires complete results without truncation, skipped resources or cross-file/unmapped matches. Narrow the search and retry.</value>
+  </data>
+  <data name="ReplacedMatchesInRevisionDraftFilesUndoReplacementRestores" xml:space="preserve">
+    <value>Replaced {0} matches in {1} revision draft files · Undo replacement restores the batch</value>
+  </data>
+  <data name="ReplacementBatchUndoneOtherDraftsRetained" xml:space="preserve">
+    <value>Replacement batch undone · other drafts retained</value>
+  </data>
+  <data name="RunFindInTheCurrentSessionBeforeReplacing" xml:space="preserve">
+    <value>Run Find in the current session before replacing.</value>
+  </data>
 </root>

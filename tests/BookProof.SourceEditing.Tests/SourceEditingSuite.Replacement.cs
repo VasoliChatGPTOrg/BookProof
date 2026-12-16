@@ -8,6 +8,34 @@ internal sealed partial class SourceEditingSuite
     // #684. Keep the original NavigationSuite checks with the per-view owner of replacement history.
     private async Task ReplacementChecks( IServiceScopeFactory factory )
     {
+        // #684 and #159. A truncated result cannot replace all. A closed view cannot commit a delayed confirmation.
+        await Test( "Replacement checks completeness before confirmation and rechecks the view afterwards",
+            async () =>
+        {
+            var session = await CodeSession();
+            var buffer = session.Open( BookSide.Revision, Path );
+            var hits = SourceSearch.Find( [ new( buffer.Side, buffer.Path, buffer.Draft, false ) ], "After" ).Matches;
+            using var scope = new SessionScope<EditingSession>( factory, session );
+            var replacements = scope.Find<ReplacementSession>()!;
+            var refused = false;
+            try
+            {
+                await replacements.PreviewAsync( hits, "Before", true, false, _ => throw new InvalidOperationException() );
+            }
+            catch ( BookOperationRefusedException error )
+            {
+                refused = error.Message == SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources;
+            }
+            Check( refused );
+            var message = await replacements.PreviewAsync( hits, "Before", false, false, plan =>
+            {
+                Check( plan.Matches == 1 );
+                scope.Dispose();
+                return Task.FromResult( true );
+            } );
+            Check( message is null && !session.HasDrafts && !replacements.CanUndo );
+        } );
+
         // #159 (44c49c41) and #648. A revision replacement invalidates the inverse permanently. Unrelated edits do not.
         await Test( "Undo belongs to one view and one revision and retains subsequent typing",
             async () =>
