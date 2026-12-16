@@ -330,4 +330,10 @@
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Ribbon preview of the selected tab</value>
   </data>
+  <data name="RecoveredVersionNotSaved" xml:space="preserve">
+    <value>Recovered the version from {0:g} · unsaved · Save writes the project when you choose</value>
+  </data>
+  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
+    <value>Recovery versions discarded</value>
+  </data>
 </root>

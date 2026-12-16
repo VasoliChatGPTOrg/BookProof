@@ -330,4 +330,10 @@
   <data name="WorkspaceRibbonPreview" xml:space="preserve">
     <value>Pregled trake za izabranu karticu</value>
   </data>
+  <data name="RecoveredVersionNotSaved" xml:space="preserve">
+    <value>Vraćena je verzija od {0:g} · nesačuvano · Sačuvaj upisuje projekat kada to izaberete</value>
+  </data>
+  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
+    <value>Verzije za oporavak su odbačene</value>
+  </data>
 </root>

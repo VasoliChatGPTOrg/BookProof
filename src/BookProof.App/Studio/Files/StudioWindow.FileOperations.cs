@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
         UpdateComparisonFreshness();
         UpdateValidationStatus();
         UpdateFileCommands();
-        ScheduleRecovery();
+        _recovery?.Schedule();
         QueuePositionStatus();
         QueueLiveProofing();
         QueuePrintPreview();
@@ -278,9 +278,9 @@ public sealed partial class StudioWindow
                     _runtime.RecentFiles.Remember( RecentFileKind.Project, path );
                 }
 
-                if ( current )
+                if ( current && _recovery is not null )
                 {
-                    await ClearRecoveryAfterSaveAsync();
+                    await _recovery.ClearAfterSaveAsync();
                 }
 
                 if ( _closed )
@@ -374,7 +374,8 @@ public sealed partial class StudioWindow
                 }
                 else
                 {
-                    RestoreRecoveredDrafts( recovery );
+                    _liveProjectPath = recovery.Version.ProjectPath;
+                    recovery.ApplyTo( Session );
                 }
 
                 UpdateFileCommands();

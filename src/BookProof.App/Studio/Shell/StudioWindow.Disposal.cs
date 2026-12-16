@@ -22,7 +22,6 @@ public sealed partial class StudioWindow : IDisposable
         _pdfDisplayOperation.Dispose();
         ScanText.Dispose();
         _positionWork.Dispose();
-        _recoveryWork.Dispose();
         _resourcePreview?.Dispose();
         _reviewWorkflow?.Dispose();
         _reviewRefresh.Dispose();

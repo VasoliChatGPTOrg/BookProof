@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Shell.Dialogs;
 
 namespace Vipl.BookProof.Shell.Tests;
 
@@ -71,6 +72,51 @@ internal sealed partial class ShellSuite
                         Directory.Delete( root, true );
                     }
                 }
+            } );
+
+        // #651: repeated writes coalesce and a failed opening must leave the abandoned copy available.
+        await Test( "Workspace recovery keeps a refused restore and clears snapshots only after saving",
+            async () =>
+            {
+                var folder = Directory.CreateTempSubdirectory( "bookproof-recover-open" );
+                try
+                {
+                    var session = await GeneratedProjectSession();
+                    var source = session.Open( BookSide.Revision, "book.xhtml" );
+                    session.UpdateDraft( source, "<invalid" );
+                    using var abandoned = RecoverySession.Start( folder.FullName );
+                    await abandoned.SaveAsync( session, null );
+                    abandoned.Abandon();
+
+                    var messages = new List<string>();
+                    var failures = new List<Exception>();
+                    using var recovery = new WorkspaceRecovery( folder.FullName, () => session, () => null, () => 1000, failures.Add );
+                    await recovery.WriteAsync();
+                    await recovery.WriteAsync();
+                    Check( failures.Count == 0 && Directory.GetDirectories( recovery.Directory ).Length == 1 );
+                    await recovery.ClearAfterSaveAsync();
+                    Check( !Directory.EnumerateDirectories( recovery.Directory ).Any() );
+
+                    await recovery.OfferAsync( Restore, _ => Task.FromResult( false ), messages.Add );
+                    Check( messages.Count == 0 && RecoverySession.FindAbandoned( folder.FullName ).Count == 1 );
+                    var restored = await GeneratedProjectSession();
+                    await recovery.OfferAsync( Restore, snapshot =>
+                    {
+                        snapshot.ApplyTo( restored );
+                        return Task.FromResult( true );
+                    }, messages.Add );
+                    Check( restored.Dirty && restored.Open( BookSide.Revision, "book.xhtml" ).Draft == "<invalid" );
+                    Check( messages.Count == 1 && RecoverySession.FindAbandoned( folder.FullName ).Count == 0 );
+                }
+                finally
+                {
+                    folder.Delete( true );
+                }
+
+                return;
+
+                static Task<RecoveryDecision> Restore( IReadOnlyList<RecoveryVersion> versions ) =>
+                    Task.FromResult( new RecoveryDecision( RecoveryAction.Restore, versions.Single() ) );
             } );
 
         // TD-75 (#621) and #651: keep the original byte comparison with the recovery writer.

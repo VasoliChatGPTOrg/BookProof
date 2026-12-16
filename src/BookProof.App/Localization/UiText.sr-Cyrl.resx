@@ -886,12 +886,6 @@
   <data name="Redid" xml:space="preserve">
     <value>Поновљено</value>
   </data>
-  <data name="RecoveredVersionNotSaved" xml:space="preserve">
-    <value>Враћена је верзија од {0:g} · несачувано · Сачувај уписује пројекат када то изаберете</value>
-  </data>
-  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
-    <value>Верзије за опоравак су одбачене</value>
-  </data>
   <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
     <value>Верзију за опоравак није могуће уписати: {0}</value>
   </data>

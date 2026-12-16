@@ -885,12 +885,6 @@
   <data name="Redid" xml:space="preserve">
     <value>Redid</value>
   </data>
-  <data name="RecoveredVersionNotSaved" xml:space="preserve">
-    <value>Recovered the version from {0:g} · unsaved · Save writes the project when you choose</value>
-  </data>
-  <data name="RecoveryVersionsDiscarded" xml:space="preserve">
-    <value>Recovery versions discarded</value>
-  </data>
   <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
     <value>The recovery version could not be written: {0}</value>
   </data>

@@ -58,7 +58,7 @@ internal sealed partial class GuiSuite
             Pump( third.OfferRecoveryAsync() );
             Check( third.DialogAnswers.RecoveryOffers.Single().Count == 1 && RecoverySession.FindAbandoned( root ).Count == 0 && !Directory.Exists( Path.Combine( root, "crashed-again" ) ),
                 "Discarding kept recovery versions" );
-            Check( third.Session.Project.After is null && third.GlobalStatus.Text == UiText.RecoveryVersionsDiscarded );
+            Check( third.Session.Project.After is null && third.GlobalStatus.Text == ShellText.RecoveryVersionsDiscarded );
             third.CloseTestSession();
         } );
     }
