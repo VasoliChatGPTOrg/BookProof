@@ -54,7 +54,9 @@ public sealed class FileCommandRules( Func<string, string> text, Func<string, ob
         }
         if ( session.Buffers.FirstOrDefault( b => b is { Modified: true, Error: not null } ) is { } invalid )
         {
-            return format( text( nameof( ShellText.FixOrDiscardTheInvalidDraftInBefore ) ), [ invalid.Path, command switch
+            return format( text( nameof( ShellText.FixOrDiscardTheInvalidDraftInBefore ) ),
+                [ invalid.Path,
+                    command switch
             {
                 Save => text( nameof( ShellText.BeforeSavingFragment ) ),
                 Export => text( nameof( ShellText.BeforeExportingFragment ) ),

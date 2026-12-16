@@ -4,8 +4,12 @@ using Vipl.BookProof.Ribbon.Workspaces;
 namespace Vipl.BookProof.Shell.Docking;
 
 /// <summary>Save or restore the active project's slots and user layouts through one live workspace.</summary>
-public sealed class LayoutController( Func<EditingSession?> current, Action prepare, Func<WorkspaceLayoutPreset> capture,
-    Func<WorkspaceLayoutKind, WorkspaceLayoutPreset, Task> apply, Func<WorkspaceLayoutKind, string> title, Func<string, string> text )
+public sealed class LayoutController( Func<EditingSession?> current,
+    Action prepare,
+    Func<WorkspaceLayoutPreset> capture,
+    Func<WorkspaceLayoutKind, WorkspaceLayoutPreset, Task> apply,
+    Func<WorkspaceLayoutKind, string> title,
+    Func<string, string> text )
 {
     /// <summary>A saved layout never replaces the document or becomes a project slot just by being applied.</summary>
     public Task<string?> ApplyNamedAsync( NamedWorkspaceLayout layout ) => ChangeAsync( WorkspaceLayoutChoice.CommandFor( layout.Kind ), layout );
