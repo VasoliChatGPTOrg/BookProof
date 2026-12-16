@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using System.Text;
 using System.Text.Json.Serialization;
-using Avalonia;
+using System.Text;
 using Avalonia.Input;
+using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
@@ -11,6 +11,7 @@ using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Routing;
 using Vipl.BookProof.Shell.Status;
+using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 
@@ -26,6 +27,17 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await Recovery();
         await ProjectSaving();
         await ProjectOpening();
+
+        // #573 and #651: both single-view orientations use the smaller dimension for touch at the 600 dp boundary.
+        await Test( "Workspace form factors use the touch breakpoint and preserve wide desktop layouts",
+            () =>
+        {
+            Check( WorkspaceFormFactors.Classify( new( 600, 900 ), true ) == WorkspaceFormFactor.Tablet );
+            Check( WorkspaceFormFactors.Classify( new( 900, 599 ), true ) == WorkspaceFormFactor.Phone );
+            Check( WorkspaceFormFactors.Classify( new( 599, 900 ), false ) == WorkspaceFormFactor.Phone );
+            Check( WorkspaceFormFactors.Classify( new( 900, 599 ), false ) == WorkspaceFormFactor.Desktop );
+            return Task.CompletedTask;
+        } );
 
         // #651 and #653: a second module instance must merge a preference update with the newest file, even after a cached read.
         await Test( "Preference updates preserve changes from another window",

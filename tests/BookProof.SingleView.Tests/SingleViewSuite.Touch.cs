@@ -1,18 +1,18 @@
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using Avalonia.Input;
 using Avalonia.Input.GestureRecognizers;
 using Avalonia.Input.TextInput;
+using Avalonia.Input;
 using Avalonia.Threading;
-using Vipl.BookProof.App;
 using Vipl.BookProof.App.Localization;
-using Vipl.BookProof.App.Shell;
-using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.App.Tests;
+using Vipl.BookProof.App;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.Shell.Docking;
+using Vipl.BookProof.Shell.Themes;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Themes;
-using Vipl.BookProof.Shell.Docking;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.SingleView.Tests;
 

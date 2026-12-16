@@ -1,4 +1,5 @@
 using Vipl.BookProof.Ribbon.Rendering;
+using Vipl.BookProof.Shell.Themes;
 
 namespace Vipl.BookProof.App;
 
