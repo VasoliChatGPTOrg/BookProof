@@ -18,6 +18,18 @@ internal sealed class ShellSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 
+        // #651 and #573. A phone keeps the selected visible tool and falls back in navigator, inspector, bottom order.
+        await Test( "A compact workspace shows one available tool region without changing the saved layout",
+            () =>
+        {
+            Check( WorkspacePanelLayout.SinglePanel( false, false, true, DockRegion.Right ) == ( true, false, true ) );
+            Check( WorkspacePanelLayout.SinglePanel( false, false, true, DockRegion.Bottom ) == ( true, true, false ) );
+            Check( WorkspacePanelLayout.SinglePanel( false, false, false, DockRegion.Bottom ) == ( false, true, true ) );
+            Check( WorkspacePanelLayout.SinglePanel( true, false, true, DockRegion.Left ) == ( true, false, true ) );
+            Check( WorkspacePanelLayout.SinglePanel( true, true, true, null ) == ( true, true, false ) );
+            return Task.CompletedTask;
+        } );
+
         // #651 moves the tab-strip, hidden-region and insertion checks from GuiSuite.Docking (850b1229)
         // unchanged to the package that now chooses the destination. The desktop suite still exercises real drags.
         await Test( "Dock drops choose the tab strip under the pointer or the nearest workspace edge and insert before the next header center",

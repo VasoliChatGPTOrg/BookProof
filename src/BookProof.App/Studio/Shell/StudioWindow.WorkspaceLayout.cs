@@ -387,17 +387,6 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Height of the divider between the document panes and the bottom tools.</summary>
-    private const double BottomDividerHeight = 5;
-
-    private static void ShowBottomDivider( Grid editor, bool visible )
-    {
-        editor.RowDefinitions[ DocumentToolDividerRow ].Height = new( visible ? BottomDividerHeight : 0 );
-        foreach ( var splitter in editor.Children.OfType<GridSplitter>().Where( splitter => Grid.GetRow( splitter ) == DocumentToolDividerRow ) )
-        {
-            splitter.IsVisible = visible;
-        }
-    }
-
     private readonly SuppressionScope _restoringToolLayout = new();
 
     /// <summary>The tool layout to return to while the editor is maximized; null when it is not.</summary>
@@ -426,10 +415,7 @@ public sealed partial class StudioWindow
         {
             _layoutBeforeMaximize = CaptureToolLayout();
         }
-        var editor = ( Grid ) DocumentHost.Content!;
-        BottomHost.IsVisible = false;
-        editor.RowDefinitions[ DocumentToolRow ].Height = new( 0 );
-        ShowBottomDivider( editor, false );
+        _panels.SetBottom( false, 0 );
         ApplyResponsiveWorkspace();
     }
 
@@ -438,8 +424,8 @@ public sealed partial class StudioWindow
         var editor = ( Grid ) DocumentHost.Content!;
         var result = WorkspaceToolLayout.Normalize( new()
         {
-            NavigatorWidth = Width( 0, _navigatorPanelWidth, WorkspaceToolLayout.DefaultNavigatorWidth ),
-            InspectorWidth = Width( 4, _inspectorPanelWidth, WorkspaceToolLayout.DefaultInspectorWidth ),
+            NavigatorWidth = _panels.NavigatorWidth,
+            InspectorWidth = _panels.InspectorWidth,
             BottomHeight = editor.RowDefinitions[ DocumentToolRow ].Height.Value > 0 ? editor.RowDefinitions[ DocumentToolRow ].Height.Value : State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight,
             BottomVisible = BottomHost.IsVisible,
             NavigatorTab = ToolDock is null ? WorkspaceTabs.NavigatorFor( SelectedPane( _navigation.Tabs ) ) ?? _lastNavigatorTool : _lastNavigatorTool,
@@ -452,7 +438,6 @@ public sealed partial class StudioWindow
         }
 
         return result;
-        double Width( int column, GridLength remembered, double fallback ) => Body.ColumnDefinitions[ column ].Width.Value > 0 ? Body.ColumnDefinitions[ column ].Width.Value : remembered.IsAbsolute ? remembered.Value : fallback;
     }
 
     private void ApplyToolLayout( WorkspaceToolLayout? saved )
@@ -463,17 +448,11 @@ public sealed partial class StudioWindow
             ToolTab = WorkspaceTabs.DefaultBottom( State.Mode )
         } );
         State.ToolLayout = tools;
-        _navigatorPanelWidth = new( tools.NavigatorWidth );
-        _inspectorPanelWidth = new( tools.InspectorWidth );
-        Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
-        Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
+        _panels.RestoreWidths( tools );
         SelectNavigatorTool( tools.NavigatorTab );
         SelectTab( _inspector.Tabs, tools.InspectorTab );
         SelectBottomTool( WorkspaceTabs.Available( tools.ToolTab, State.Mode ) );
-        var editor = ( Grid ) DocumentHost.Content!;
-        BottomHost.IsVisible = tools.BottomVisible;
-        editor.RowDefinitions[ DocumentToolRow ].Height = new( tools.BottomVisible ? tools.BottomHeight : 0 );
-        ShowBottomDivider( editor, tools.BottomVisible );
+        _panels.SetBottom( tools.BottomVisible, tools.BottomHeight );
 
         ApplyResponsiveWorkspace();
         UpdateLayout();
@@ -491,17 +470,7 @@ public sealed partial class StudioWindow
         }
     }
 
-    private void ShowBottomTools()
-    {
-        var editor = ( Grid ) DocumentHost.Content!;
-        BottomHost.IsVisible = true;
-        if ( editor.RowDefinitions[ DocumentToolRow ].Height.Value < WorkspaceToolLayout.MinimumBottomHeight )
-        {
-            editor.RowDefinitions[ DocumentToolRow ].Height = new( State.ToolLayout?.BottomHeight ?? WorkspaceToolLayout.DefaultBottomHeight );
-        }
-
-        ShowBottomDivider( editor, true );
-    }
+    private void ShowBottomTools() => _panels.ShowBottom( State.ToolLayout );
 
     private bool CanUsePdfLayout => LayoutCommands.HasPdfLayout( Session.Project );
 
@@ -631,7 +600,7 @@ public sealed partial class StudioWindow
         _ => UiText.Compare
     };
 
-    private GridLength _navigatorPanelWidth, _inspectorPanelWidth;
+    private readonly WorkspacePanelLayout _panels;
 
     private void ApplyResponsiveWorkspace()
     {
@@ -654,101 +623,8 @@ public sealed partial class StudioWindow
 
         FitRibbonHeader();
         ArrangeGlobalStatus( width );
-        var triple = State is { Mode: WorkMode.Compare, ThreeWay: true };
-        var hideNavigator = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Left ) == 0 || width < StudioLayout.Number( "Shell.NavigatorHideBelow" ) && !State.NavigatorPinned;
-        var hideInspector = _layoutBeforeMaximize is not null || ToolDock?.Count( DockRegion.Right ) == 0 || State.InspectorHidden || ( width < StudioLayout.Number( "Shell.InspectorHideBelow" ) || triple ) && !State.InspectorPinned;
-        var hideBottom = false;
-        if ( StudioLayout.Metric<bool>( "Shell.SingleToolPanel", this ) )
-        {
-            ( hideNavigator, hideInspector, hideBottom ) = OneToolPanel( hideNavigator, hideInspector );
-        }
-
-        SuppressBottomTools( hideBottom );
-        ConstrainPanelWidths( width, hideNavigator, hideInspector );
-        ApplyPanel( LeftHost, 0, 1, hideNavigator, ref _navigatorPanelWidth );
-        ApplyPanel( InspectorHost, 4, 3, hideInspector, ref _inspectorPanelWidth );
+        _panels.Arrange( width, State, ToolDock, EditorMaximized );
         UpdatePanelToggles();
-    }
-
-    /// <summary>
-    /// Issue #573: a phone shows one tool panel at a time. The region of the most recently selected panel keeps its place;
-    /// without one, the navigator comes before the inspector and both before the bottom tools.
-    /// </summary>
-    private ( bool HideNavigator, bool HideInspector, bool HideBottom ) OneToolPanel( bool hideNavigator, bool hideInspector )
-    {
-        var bottomShown = BottomHost.IsVisible && ToolDock?.Count( DockRegion.Bottom ) != 0;
-        var preferred = ToolDock?.LastSelectedId is { } selected && !ToolDock.IsFloating( selected ) ? ToolDock.RegionFor( selected ) : ( DockRegion? ) null;
-        var shown = preferred switch
-        {
-            DockRegion.Left when !hideNavigator => DockRegion.Left,
-            DockRegion.Right when !hideInspector => DockRegion.Right,
-            DockRegion.Bottom when bottomShown => DockRegion.Bottom,
-            _ => !hideNavigator ? DockRegion.Left : !hideInspector ? DockRegion.Right : DockRegion.Bottom
-        };
-        return ( shown != DockRegion.Left, shown != DockRegion.Right, shown != DockRegion.Bottom );
-    }
-
-    /// <summary>
-    /// Folds the bottom tools away without changing whether they are open or how tall they are, so that the saved tool
-    /// layout and the other form factors keep them as the reader left them.
-    /// </summary>
-    private void SuppressBottomTools( bool suppress )
-    {
-        if ( DocumentHost.Content is not Grid editor )
-            return;
-        var limit = suppress ? 0 : double.PositiveInfinity;
-        editor.RowDefinitions[ DocumentToolRow ].MaxHeight = limit;
-        editor.RowDefinitions[ DocumentToolDividerRow ].MaxHeight = limit;
-    }
-
-    private void ConstrainPanelWidths( double width, bool hideNavigator, bool hideInspector )
-    {
-        var left = hideNavigator ? 0 : Body.ColumnDefinitions[ 0 ].Width.Value > 0 ? Body.ColumnDefinitions[ 0 ].Width.Value : _navigatorPanelWidth.Value;
-        var right = hideInspector ? 0 : Body.ColumnDefinitions[ 4 ].Width.Value > 0 ? Body.ColumnDefinitions[ 4 ].Width.Value : _inspectorPanelWidth.Value;
-        var leftMinimum = StudioLayout.Number( "Shell.NavigatorMinimum" );
-        var rightMinimum = StudioLayout.Number( "Shell.InspectorMinimum" );
-        var minimumBudget = leftMinimum + rightMinimum;
-        var budget = Math.Max( minimumBudget, width - StudioLayout.Number( "Shell.MinimumDocumentWidth" ) );
-        if ( left + right <= budget )
-            return;
-        var minimum = ( left > 0 ? leftMinimum : 0 ) + ( right > 0 ? rightMinimum : 0 );
-        var extra = Math.Max( 0, budget - minimum );
-        var requested = Math.Max( 0, left - leftMinimum ) + Math.Max( 0, right - rightMinimum );
-        if ( left > 0 )
-        {
-            _navigatorPanelWidth = new( Fit( left, leftMinimum ) );
-            Body.ColumnDefinitions[ 0 ].Width = _navigatorPanelWidth;
-        }
-        if ( !( right > 0 ) )
-            return;
-        _inspectorPanelWidth = new( Fit( right, rightMinimum ) );
-        Body.ColumnDefinitions[ 4 ].Width = _inspectorPanelWidth;
-
-        return;
-
-        double Fit( double value, double min ) => min + ( requested > 0 ? extra * Math.Max( 0, value - min ) / requested : 0 );
-    }
-
-    private void ApplyPanel( Control panel, int column, int gutter, bool hide, ref GridLength remembered )
-    {
-        var definition = Body.ColumnDefinitions[ column ];
-        switch ( hide )
-        {
-            case true when definition.Width.Value > 0:
-                remembered = definition.Width;
-                definition.Width = new( 0 );
-                break;
-            case false when definition.Width.Value == 0:
-                definition.Width = remembered;
-                break;
-        }
-
-        panel.IsVisible = !hide && definition.Width.Value > 0;
-        Body.ColumnDefinitions[ gutter ].Width = new( panel.IsVisible ? StudioLayout.Number( "Shell.Divider" ) : 0 );
-        foreach ( var divider in Body.Children.OfType<GridSplitter>().Where( s => Grid.GetColumn( s ) == gutter ) )
-        {
-            divider.IsVisible = panel.IsVisible;
-        }
     }
 
     private void RegisterWorkspaceActivation()

@@ -146,8 +146,6 @@ public sealed partial class StudioWindow : Window
             ColumnDefinitions = StudioLayout.Columns( "Shell.WorkspaceColumns", this ),
             Classes = { StudioClasses.WorkspaceBody }
         };
-        _navigatorPanelWidth = Body.ColumnDefinitions[ 0 ].Width;
-        _inspectorPanelWidth = Body.ColumnDefinitions[ 4 ].Width;
         LeftHost = Named( "StudioLeft", new ContentControl
         {
             Content = BuildNavigation(),
@@ -183,6 +181,7 @@ public sealed partial class StudioWindow : Window
             Content = _inspector.Root,
             Classes = { StudioClasses.SidePanel }
         } );
+        _panels = new( Body, _document, LeftHost, InspectorHost, this );
         Place( Body, LeftHost, 0 );
         Place( Body, Splitter(), 0, 1 );
         Place( Body, DocumentHost, 0, 2 );
