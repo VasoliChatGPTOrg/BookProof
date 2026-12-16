@@ -152,9 +152,8 @@ internal sealed partial class DocumentNavigationSuite
         await Test( "PDF inverse navigation requires one calibrated physical page and preserves printed labels",
             async () =>
             {
-                var original = await Html( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>", name: "original.html" );
-                var revision = await Html( "<p>Start Alpha.</p><p id='beta'>Beta.</p>", name: "revision.html" );
-                using var map = MapBooks( original, revision );
+                using var map = await MapPagesAsync( "<p>Start <span id='i' role='doc-pagebreak' aria-label='i'></span>Alpha.</p><p><span id='ii' role='doc-pagebreak' aria-label='ii'></span>Beta.</p>",
+                    "<p>Start Alpha.</p><p id='beta'>Beta.</p>" );
                 var mapping = new PageMapping();
                 Check( map.FromPdf( 2, mapping, BookSide.Revision ) is null );
                 mapping.Calibrate( map.OriginalPages[ 0 ], 1 );
@@ -189,9 +188,9 @@ internal sealed partial class DocumentNavigationSuite
         await Test( "Navigation ranges stop at source boundaries instead of selecting an unrelated file",
             async () =>
             {
-                var ( original, revision ) = await SplitRevisionAsync( "<p>First old text</p><p>Second old text</p>",
+                var split = await SplitRevisionAsync( "<p>First old text</p><p>Second old text</p>",
                     ( "first.html", "<p>First new text</p>" ), ( "second.html", "<p>Second new text</p>" ) );
-                using var map = MapBooks( original, revision );
+                using var map = MapBooks( split.Original, split.Revision );
                 var range = map.RangeAt( BookSide.Revision, 0, map.Comparison!.After.Text.Length )!;
                 Check( range is { Start.Path: "first.html", End.Path: "first.html", Truncated: true } && range.End.SourceOffset > range.Start.SourceOffset );
             } );
@@ -200,9 +199,8 @@ internal sealed partial class DocumentNavigationSuite
         await Test( "Printed source labels remain separate from original PDF mapping labels",
             async () =>
             {
-                var original = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>", name: "original.html" );
-                var revision = await Html( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>", name: "revision.html" );
-                using var map = MapBooks( original, revision );
+                using var map = await MapPagesAsync( "<p id='text'><span id='page' role='doc-pagebreak' aria-label='12'></span>Same text.</p>",
+                    "<p id='text'><span id='page' role='doc-pagebreak' aria-label='xii'></span>Same text.</p>" );
                 var location = new DocumentLocation( BookSide.Revision, "revision.html", "text", 3 )
                 {
                     BlockIndex = 0
@@ -254,6 +252,10 @@ internal sealed partial class DocumentNavigationSuite
     // #684 and #667. Capture the actual documents without draft overlays, preserving fixture paths.
     private static NavigationMap MapBooks( Book original, Book revision ) =>
         new( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [] ) );
+
+    // #684. Both calibrated PDF pages and printed marker labels use the same named HTML inputs.
+    private static async Task<NavigationMap> MapPagesAsync( string original, string revision ) =>
+        MapBooks( await Html( original, name: "original.html" ), await Html( revision, name: "revision.html" ) );
 
     private static async Task<( Book Original, Book Revision )> SplitRevisionAsync( string original, params ( string Path, string Body )[] chapters ) =>
         ( await Html( original, name: "original.html" ), await MultiDocumentFixture( chapters ) );

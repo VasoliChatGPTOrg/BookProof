@@ -1430,11 +1430,6 @@
     "code": "} ) ; await Test ( L , async ( ) => { var a = await Html ( L ) ; var b = await Html ( L ) ; Check ( Compare ( a , b ) . Changes . Count == L ) ;"
   },
   {
-    "path": "tests/BookProof.DocumentNavigation.Tests/DocumentNavigationSuite.Locations.cs",
-    "tokens": 41,
-    "code": ") ; } ) ; await Test ( L , async ( ) => { var original = await Html ( L , name : L ) ; var revision = await Html ( L , name : L ) ;"
-  },
-  {
     "path": "tests/BookProof.DocumentNavigation.Tests/DocumentNavigationSuite.Search.cs",
     "tokens": 41,
     "code": "; } ) ; await Test ( L , async ( ) => { var book = await ResourceBook ( ) ; var session = new EditingSession ( ) ; session . SetBook ( BookSide . Revision , book ) ;"

@@ -3,10 +3,16 @@ namespace Vipl.BookProof.Tests;
 internal sealed partial class CoreSuite
 {
     // #667. Both projection regressions compare the main text and footnote scopes independently.
-    private static void CheckFootnoteChanges( Book original, Book revision, int expected )
+    private static async Task CheckFootnoteChangesAsync( string source, string revised, int expected, bool checkAll = false )
     {
+        var original = await Html( source );
+        var revision = await Html( revised );
         Check( Compare( original, revision ).Changes.Count == 0 );
         Check( Compare( original, revision, TextScope.Footnotes ).Changes.Count == expected );
+        if ( checkAll )
+        {
+            Check( Compare( original, revision, TextScope.All ).Changes.Count == 0 );
+        }
     }
 
     private async Task Projections()
@@ -85,20 +91,11 @@ internal sealed partial class CoreSuite
                 Check( ComparisonEngine.Compare( a, b, new CompareOptions( IgnoreSoftHyphens: false ) ).Changes.Count > 0 );
             } );
         await Test( "Moving footnote bodies leaves main and note text unchanged",
-            async () =>
-            {
-                var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}<p>Drugo.</p>" );
-                var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p><p>Drugo.</p>{FootnoteMarkup}" );
-                CheckFootnoteChanges( a, b, 0 );
-                Check( Compare( a, b, TextScope.All ).Changes.Count == 0 );
-            } );
+            () => CheckFootnoteChangesAsync( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}<p>Drugo.</p>",
+                $"<p>Prvo{NoteReferenceMarkup}.</p><p>Drugo.</p>{FootnoteMarkup}", 0, checkAll: true ) );
         await Test( "Footnote body correction is isolated from main text",
-            async () =>
-            {
-                var a = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}" );
-                var b = await Html( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup.Replace( "Tekst", "Sadržaj" )}" );
-                CheckFootnoteChanges( a, b, 1 );
-            } );
+            () => CheckFootnoteChangesAsync( $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup}",
+                $"<p>Prvo{NoteReferenceMarkup}.</p>{FootnoteMarkup.Replace( "Tekst", "Sadržaj" )}", 1 ) );
         await Test( "Broken references, missing backlinks and orphan notes are reported",
             async () =>
             {
