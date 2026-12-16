@@ -6,6 +6,30 @@ namespace Vipl.BookProof.Shell.Routing;
 /// <summary>Applies the current command state to the live placements of one workspace.</summary>
 public sealed class CommandPlacements( CommandRouter router, IReadOnlyDictionary<string, List<Control>> placements, Func<string, string, bool, string> describeToggle )
 {
+    public void Attach( Action<string> execute )
+    {
+        foreach ( var ( id, controls ) in placements )
+        {
+            foreach ( var control in controls )
+            {
+                Attach( id, control, execute );
+            }
+        }
+    }
+
+    public static void Attach( string id, Control control, Action<string> execute )
+    {
+        switch ( control )
+        {
+            case Button button:
+                button.Click += ( _, _ ) => execute( id );
+                break;
+            case MenuItem menu:
+                menu.Click += ( _, _ ) => execute( id );
+                break;
+        }
+    }
+
     /// <summary>Evaluate each action once for all of its current placements, including controls outside the ribbon.</summary>
     public void Refresh( IEnumerable<string> ids, Func<string, string>? help = null )
     {

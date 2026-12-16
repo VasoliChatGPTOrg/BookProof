@@ -36,6 +36,24 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        // #646 and #651. The initial catalog and controls created for a live view use the same dispatch path.
+        await Test( "Menu, ribbon and later buttons dispatch their own placed IDs once", () =>
+        {
+            List<string> dispatched = [];
+            Button ribbon = new();
+            MenuItem menu = new();
+            Button later = new();
+            Dictionary<string, List<Control>> controls = new() { [ "read" ] = [ ribbon, menu ] };
+            CommandPlacements placements = new( new( () => null, () => [] ), controls, ( _, _, _ ) => throw new InvalidOperationException() );
+            placements.Attach( dispatched.Add );
+            CommandPlacements.Attach( "bookmark", later, dispatched.Add );
+            ribbon.RaiseEvent( new( Button.ClickEvent ) );
+            menu.RaiseEvent( new( MenuItem.ClickEvent ) );
+            later.RaiseEvent( new( Button.ClickEvent ) );
+            Check( dispatched is [ "read", "read", "bookmark" ] );
+            return Task.CompletedTask;
+        } );
+
         // #646 and TD-82 (#635). A command can appear on multiple pages and in a menu. Re-evaluate
         // its predicate once and honor the controls installed at refresh time, including late placements.
         await Test( "One availability read updates every current placement and skips unplaced commands",

@@ -15,6 +15,32 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
 
     private WorkspaceState State => Session.Workspace;
 
+    public void Attach( TreeView tree, IBookNavigationHost host, Action<ExplorerResource> inspect, Func<string> title )
+    {
+        tree.SelectionChanged += ( _, _ ) => host.Events.Start( async () =>
+        {
+            if ( host.IsClosed || host.IsRendering || tree.SelectedItem is not TreeViewItem { Tag: { } target } )
+                return;
+            if ( target is ExplorerResource resource )
+            {
+                inspect( resource );
+                return;
+            }
+            var session = Session;
+            try
+            {
+                await host.OpenAsync( target );
+            }
+            catch ( Exception ex )
+            {
+                if ( !host.IsClosed && ReferenceEquals( session, Session ) )
+                {
+                    host.Report( ex, title() );
+                }
+            }
+        } );
+    }
+
     private static FuncDataTemplate<string?> TreeChromeHeader( TreeView tree, int depth ) => new( ( value, _ ) =>
     {
         var label = ChromeText( value ?? "" );

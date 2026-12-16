@@ -514,7 +514,7 @@ public sealed partial class StudioWindow : Window
         Track( id, button );
         if ( !_actionsAttached )
             return button;
-        button.Click += ( _, _ ) => StartCommand( id );
+        CommandPlacements.Attach( id, button, StartCommand );
         Views.Register( () => Commands[ id ].Remove( button ) );
         return button;
     }

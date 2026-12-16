@@ -35,22 +35,7 @@ public sealed partial class StudioWindow
         ObserveFileSession();
         _inputGate.Changed += UpdateFileCommands;
         Appearance.Load();
-        foreach ( var ( id, controls ) in Commands )
-        {
-            foreach ( var control in controls )
-            {
-                switch ( control )
-                {
-                    case Button button:
-                        button.Click += ( _, _ ) => StartCommand( id );
-                        break;
-                    case MenuItem menu:
-                        menu.Click += ( _, _ ) => StartCommand( id );
-                        break;
-                }
-            }
-        }
-
+        PlacedCommands.Attach( StartCommand );
         RegisterCommands();
         _actionsAttached = true;
         StyleInspector.Attach();
@@ -72,68 +57,12 @@ public sealed partial class StudioWindow
 
     private void AttachDocumentAndReviewEvents()
     {
-        DocumentTabs.SelectionChanged += ( _, _ ) => Events.Start( async () =>
+        Explorer.Attach( _navigation.Tree, NavigationHost, resource => ShowResourceInspection( resource ), () => UiText.Book );
+        _navigation.Changes.Attach( () => _rendering.Suppressed, change =>
         {
-            if ( _rendering.Suppressed )
-                return;
-            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
-            {
-                if ( State.ResourceFor( side, book ) is { } path )
-                {
-                    ActivateBookSource( side, path );
-                }
-
-                return;
-            }
-
-            if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
-                return;
-            if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
-                return;
-            ActivateBookSource( location.Side, location.Path );
-            await RefreshAfterStructureChangeAsync();
-        } );
-        _navigation.Tree.SelectionChanged += ( _, _ ) => Events.Start( async () =>
-        {
-            if ( _rendering.Suppressed )
-                return;
-            if ( _navigation.Tree.SelectedItem is TreeViewItem { Tag: ExplorerResource resource } )
-            {
-                ShowResourceInspection( resource );
-                return;
-            }
-            try
-            {
-                await OpenExplorerLocationAsync( ( _navigation.Tree.SelectedItem as TreeViewItem )?.Tag );
-            }
-            catch ( Exception ex )
-            {
-                ShowOperationFailure( ex, UiText.Book, UiText.CouldNotOpenResourceMessage );
-            }
-        } );
-        _navigation.Changes.Results.SelectionChanged += ( _, _ ) =>
-        {
-            if ( _rendering.Suppressed )
-                return;
-            _liveChange = _navigation.Changes.Results.SelectedItem as TextChange;
+            _liveChange = change;
             UpdateLiveCorrection();
-            QueueSelectedChange();
-        };
-        _navigation.Changes.OverviewInvoked += QueueSelectedChange;
-        _navigation.Changes.Query.TextChanged += ( _, _ ) =>
-        {
-            if ( !_rendering.Suppressed )
-            {
-                FilterLiveChanges();
-            }
-        };
-        _navigation.Changes.Filter.SelectionChanged += ( _, _ ) =>
-        {
-            if ( !_rendering.Suppressed )
-            {
-                _navigation.Changes.Filter.AfterDropDownCloses( () => FilterLiveChanges() );
-            }
-        };
+        }, QueueSelectedChange, () => FilterLiveChanges() );
     }
 
     private void AttachWorkspaceShortcuts()

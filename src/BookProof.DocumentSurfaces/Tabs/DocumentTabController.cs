@@ -71,8 +71,29 @@ public sealed class DocumentTabController( IDocumentTabHost host )
         await host.RefreshAfterStructureChangeAsync();
     }
 
-    public void AttachShortcuts( Control root, Func<KeyEventArgs, string?> shortcut )
+    public void Attach( Control root, Func<KeyEventArgs, string?> shortcut )
     {
+        DocumentTabs.SelectionChanged += ( _, _ ) => Events.Start( async () =>
+        {
+            if ( host.Closed || host.Rendering.Suppressed )
+                return;
+            if ( DocumentTabs.SelectedItem is TabItem { Tag: BookSide side } && Session.BookFor( side ) is { } book )
+            {
+                if ( State.ResourceFor( side, book ) is { } path )
+                {
+                    host.ActivateBookSource( side, path );
+                }
+
+                return;
+            }
+
+            if ( DocumentTabs.SelectedItem is not TabItem { Tag: DocumentLocation location } )
+                return;
+            if ( location.Side == State.ActiveSide && location.Path == State.ActivePath )
+                return;
+            host.ActivateBookSource( location.Side, location.Path );
+            await host.RefreshAfterStructureChangeAsync();
+        } );
         root.AddHandler( InputElement.KeyDownEvent,
             ( _, e ) => Events.Start( async () =>
         {
