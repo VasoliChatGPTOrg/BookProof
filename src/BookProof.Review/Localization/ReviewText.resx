@@ -548,4 +548,37 @@ Revision: {5}</value>
   <data name="Reviewed" xml:space="preserve">
     <value>Reviewed</value>
   </data>
+  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
+    <value>Link Code and Design scrolling</value>
+  </data>
+  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
+    <value>Link viewports inside this source. Changing this preference retains both positions.</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="SyncGroupHelp" xml:space="preserve">
+    <value>{0} · {1}. {2}</value>
+  </data>
+  <data name="SyncIndependenceHelp" xml:space="preserve">
+    <value>Sync now aligns from the active pane. Excluded panes stay independent.</value>
+  </data>
+  <data name="SyncLocked" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="SyncManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="SyncNowHelp" xml:space="preserve">
+    <value>Align the selected sources from the active pane.</value>
+  </data>
+  <data name="SynchronizationOptions" xml:space="preserve">
+    <value>Synchronization options</value>
+  </data>
+  <data name="UniformTypographyMark" xml:space="preserve">
+    <value>A=A</value>
+  </data>
 </root>

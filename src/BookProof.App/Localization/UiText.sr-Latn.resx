@@ -528,12 +528,6 @@
   <data name="Link" xml:space="preserve">
     <value>Veza</value>
   </data>
-  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
-    <value>Poveži pomeranje Koda i Dizajna</value>
-  </data>
-  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
-    <value>Povezuje prikaze unutar ovog izvora. Promena ovog podešavanja zadržava obe pozicije.</value>
-  </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Povezani pregled · može se uređivati</value>
   </data>
@@ -1246,9 +1240,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="Structure" xml:space="preserve">
     <value>Struktura</value>
   </data>
-  <data name="Sync" xml:space="preserve">
-    <value>Sinhronizacija</value>
-  </data>
   <data name="Sync2" xml:space="preserve">
     <value>Sinhronizacija {0} · {1}</value>
   </data>
@@ -1267,9 +1258,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
     <value>Grupa sinhronizacije: {0} · isključena okna ostaju nezavisna</value>
   </data>
-  <data name="SyncGroupHelp" xml:space="preserve">
-    <value>{0} · {1}. {2}</value>
-  </data>
   <data name="SyncGroupOriginalRevision" xml:space="preserve">
     <value>Grupa sinhronizacije: Original + Revizija</value>
   </data>
@@ -1282,20 +1270,11 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncGroupPDFRevision" xml:space="preserve">
     <value>Grupa sinhronizacije: PDF + Revizija</value>
   </data>
-  <data name="SyncIndependenceHelp" xml:space="preserve">
-    <value>Sinhronizuj sada poravnava iz aktivnog okna. Isključena okna ostaju nezavisna.</value>
-  </data>
   <data name="SyncIndependentPositions" xml:space="preserve">
     <value>Pozicije ostaju nezavisne do komande Sinhronizuj sada.</value>
   </data>
-  <data name="SyncLocked" xml:space="preserve">
-    <value>Zaključano</value>
-  </data>
   <data name="SyncLockedMenu" xml:space="preserve">
     <value>Zaključano — prati navigaciju</value>
-  </data>
-  <data name="SyncManual" xml:space="preserve">
-    <value>Ručno</value>
   </data>
   <data name="SyncManualMenu" xml:space="preserve">
     <value>Ručno — poravnaj na zahtev</value>
@@ -1309,14 +1288,8 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   <data name="SyncNoTargetAnchor" xml:space="preserve">
     <value>{0}: nema jednoznačnog sidra teksta/strane</value>
   </data>
-  <data name="SyncNow" xml:space="preserve">
-    <value>Sinhronizuj sada</value>
-  </data>
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Sinhronizuj sada iz aktivnog izvora</value>
-  </data>
-  <data name="SyncNowHelp" xml:space="preserve">
-    <value>Poravnava izabrane izvore iz aktivnog okna.</value>
   </data>
   <data name="SyncPdfOriginalLabel" xml:space="preserve">
     <value>PDF + Original</value>
@@ -1353,9 +1326,6 @@ Indeksira se do {0} oblasti sklapanja i parova oznaka/zagrada.</value>
   </data>
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Sinhronizacija nije uspela: {0}</value>
-  </data>
-  <data name="SynchronizationOptions" xml:space="preserve">
-    <value>Opcije sinhronizacije</value>
   </data>
   <data name="System" xml:space="preserve">
     <value>Sistem</value>
@@ -3074,9 +3044,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="CommandStateOff" xml:space="preserve">
     <value>Isključeno</value>
-  </data>
-  <data name="UniformTypographyMark" xml:space="preserve">
-    <value>A=A</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Uređivanje</value>

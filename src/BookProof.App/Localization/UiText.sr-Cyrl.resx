@@ -529,12 +529,6 @@
   <data name="Link" xml:space="preserve">
     <value>Веза</value>
   </data>
-  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
-    <value>Повежи померање Кода и Дизајна</value>
-  </data>
-  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
-    <value>Повезује приказе унутар овог извора. Промена овог подешавања задржава обе позиције.</value>
-  </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Повезани преглед · може се уређивати</value>
   </data>
@@ -1247,9 +1241,6 @@
   <data name="Structure" xml:space="preserve">
     <value>Структура</value>
   </data>
-  <data name="Sync" xml:space="preserve">
-    <value>Синхронизација</value>
-  </data>
   <data name="Sync2" xml:space="preserve">
     <value>Синхронизација {0} · {1}</value>
   </data>
@@ -1268,9 +1259,6 @@
   <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
     <value>Група синхронизације: {0} · искључена окна остају независна</value>
   </data>
-  <data name="SyncGroupHelp" xml:space="preserve">
-    <value>{0} · {1}. {2}</value>
-  </data>
   <data name="SyncGroupOriginalRevision" xml:space="preserve">
     <value>Група синхронизације: Оригинал + Ревизија</value>
   </data>
@@ -1283,20 +1271,11 @@
   <data name="SyncGroupPDFRevision" xml:space="preserve">
     <value>Група синхронизације: PDF + Ревизија</value>
   </data>
-  <data name="SyncIndependenceHelp" xml:space="preserve">
-    <value>Синхронизуј сада поравнава из активног окна. Искључена окна остају независна.</value>
-  </data>
   <data name="SyncIndependentPositions" xml:space="preserve">
     <value>Позиције остају независне до команде Синхронизуј сада.</value>
   </data>
-  <data name="SyncLocked" xml:space="preserve">
-    <value>Закључано</value>
-  </data>
   <data name="SyncLockedMenu" xml:space="preserve">
     <value>Закључано — прати навигацију</value>
-  </data>
-  <data name="SyncManual" xml:space="preserve">
-    <value>Ручно</value>
   </data>
   <data name="SyncManualMenu" xml:space="preserve">
     <value>Ручно — поравнај на захтев</value>
@@ -1310,14 +1289,8 @@
   <data name="SyncNoTargetAnchor" xml:space="preserve">
     <value>{0}: нема једнозначног сидра текста/стране</value>
   </data>
-  <data name="SyncNow" xml:space="preserve">
-    <value>Синхронизуј сада</value>
-  </data>
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Синхронизуј сада из активног извора</value>
-  </data>
-  <data name="SyncNowHelp" xml:space="preserve">
-    <value>Поравнава изабране изворе из активног окна.</value>
   </data>
   <data name="SyncPdfOriginalLabel" xml:space="preserve">
     <value>PDF + Оригинал</value>
@@ -1354,9 +1327,6 @@
   </data>
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Синхронизација није успела: {0}</value>
-  </data>
-  <data name="SynchronizationOptions" xml:space="preserve">
-    <value>Опције синхронизације</value>
   </data>
   <data name="System" xml:space="preserve">
     <value>Систем</value>
@@ -3075,9 +3045,6 @@
   </data>
   <data name="CommandStateOff" xml:space="preserve">
     <value>Искључено</value>
-  </data>
-  <data name="UniformTypographyMark" xml:space="preserve">
-    <value>A=A</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Уређивање</value>

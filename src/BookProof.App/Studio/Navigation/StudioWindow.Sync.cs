@@ -1,5 +1,3 @@
-using Avalonia.Automation;
-using Avalonia.Input;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Synchronization;
 
@@ -8,8 +6,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private SynchronizationSession? SyncSession => _sessionScope?.Find<SynchronizationSession>();
-
-    private static string GroupCaption( SyncPanes group ) => UiText.Lookup( SyncCommands.Groups.Single( choice => choice.Value == group ).LabelKey );
 
     private static string DescribeNotice( SyncNotice notice ) => notice switch
     {
@@ -23,177 +19,28 @@ public sealed partial class StudioWindow
 
     private static SyncPanes PaneFor( BookSide side ) => SyncPlanner.PaneFor( side );
 
-    /// <summary>A synchronization menu item for a command; items made after the actions are attached also run it and leave with their view.</summary>
-    private MenuItem SyncMenuItem( string id, string label, MenuItemToggleType toggle = MenuItemToggleType.None )
+    private SyncControls AlignmentMenu => field ??= new( new SyncControlsHost( this ), UiText.Lookup );
+
+    private sealed class SyncControlsHost( StudioWindow window ) : ISyncControlsHost
     {
-        var item = new MenuItem
-        {
-            Header = label,
-            Tag = id,
-            ToggleType = toggle
-        };
-        Track( id, item );
-        if ( !_actionsAttached )
-            return item;
-        item.Click += ( _, _ ) => StartCommand( id );
-        Views.Register( () => Commands[ id ].Remove( item ) );
-        return item;
-    }
+        public WorkspaceState State => window.State;
+        public IReadOnlyDictionary<string, List<Control>> Commands => window.Commands;
+        public bool ActionsAttached => window._actionsAttached;
+        public bool UniformComparison => window.ActiveUniformComparison is not null;
+        public bool HasSplit => window.SplitScrollingUnavailable() is null;
+        public string? Detail => window._syncDetail;
 
-    /// <summary>The synchronization modes, pane groups, Sync now and the Code and Design scrolling link, as one menu.</summary>
-    private void FillSyncMenu( ItemCollection items )
-    {
-        foreach ( var ( id, labelKey, _ ) in SyncCommands.Modes )
-        {
-            items.Add( SyncMenuItem( id, UiText.Lookup( labelKey ), MenuItemToggleType.Radio ) );
-        }
+        public string? SyncUnavailable() => window.SyncUnavailable();
 
-        items.Add( new Separator() );
-        foreach ( var ( id, labelKey, _ ) in SyncCommands.Groups )
-        {
-            items.Add( SyncMenuItem( id, UiText.Lookup( labelKey ), MenuItemToggleType.Radio ) );
-        }
+        public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
 
-        items.Add( new Separator() );
-        var now = SyncMenuItem( SyncCommands.Now, UiText.SyncNow );
-        now.InputGesture = new KeyGesture( Key.J, ShortcutConvention.Current.CommandKey | KeyModifiers.Shift );
-        items.Add( now );
-        items.Add( SyncMenuItem( "split-scroll-link", UiText.LinkCodeAndDesignScrolling, MenuItemToggleType.CheckBox ) );
-        items.Add( SyncMenuItem( SyncCommands.Smooth, UiText.SmoothSynchronizedScrolling, MenuItemToggleType.CheckBox ) );
-    }
+        public void Track( string id, Control control ) => window.Track( id, control );
 
-    private void UpdateSyncChoices<T>( ImmutableArray<SyncOption<T>> choices, T current ) where T : Enum
-    {
-        foreach ( var ( id, _, value ) in choices )
-        {
-            foreach ( var item in ( Commands.GetValueOrDefault( id ) ?? [] ).OfType<MenuItem>() )
-            {
-                item.IsChecked = EqualityComparer<T>.Default.Equals( value, current );
-            }
-        }
-    }
+        public void StartCommand( string id ) => window.StartCommand( id );
 
-    private Button SyncControl()
-    {
-        var button = EditorModeButton( "sync", UiText.Sync );
-        var menu = new ContextMenu
-        {
-            Placement = PlacementMode.TopEdgeAlignedRight
-        };
-        FillSyncMenu( menu.Items );
-        button.ContextMenu = menu;
-        return button;
-    }
+        public void OnDetach( Action cleanup ) => window.Views.Register( cleanup );
 
-    private readonly List<( Button Sync, Button Lock )> _dividerSyncControls = [];
-
-    /// <summary>
-    /// The synchronization control in the middle of a divider between compared panes, where the panes it aligns meet. The sync
-    /// button aligns the other panes with the active one now; the lock switches between locked and manual synchronization and
-    /// is highlighted while synchronization is locked; the options button opens the synchronization menu. The divider stays
-    /// draggable above and below the control.
-    /// </summary>
-    private Border DividerSyncControl( bool textPair )
-    {
-        var sync = DividerSyncButton( "sync", UiText.SyncNow, StudioClasses.Markers.DividerSyncNow );
-        sync.Click += ( _, _ ) => StartCommand( SyncCommands.Now );
-        var locked = DividerSyncButton( "lock", UiText.SyncLocked, StudioClasses.DividerSyncLock );
-        locked.Click += ( _, _ ) => StartCommand( State.EffectiveSyncMode == SynchronizationMode.Locked ? SyncCommands.Manual : SyncCommands.Locked );
-        var options = DividerSyncButton( "more", UiText.SynchronizationOptions, StudioClasses.Markers.DividerSyncOptions );
-        var menu = new MenuFlyout
-        {
-            Placement = PlacementMode.RightEdgeAlignedTop
-        };
-        FillSyncMenu( menu.Items );
-        options.Flyout = menu;
-        ToolTip.SetTip( options, UiText.SynchronizationOptions );
-        _dividerSyncControls.Add( ( sync, locked ) );
-        ShowDividerSync( sync, locked );
-        UpdateSyncControls();
-        var controls = new StackPanel
-        {
-            Children = { sync, locked }
-        };
-        if ( textPair )
-        {
-            controls.Children.Add( DividerUniformTypography( menu ) );
-        }
-
-        controls.Children.Add( options );
-        return new Border
-        {
-            Classes = { StudioClasses.DividerSync },
-            Child = controls
-        };
-    }
-
-    /// <summary>
-    /// The A=A switch of a divider between two text panes: it turns uniform comparison typography on and off directly and
-    /// stays marked while it is on. Its settings join the divider's options menu. Only the comparison view changes; no
-    /// CSS and no draft is touched.
-    /// </summary>
-    private Button DividerUniformTypography( MenuFlyout options )
-    {
-        var uniform = new Button
-        {
-            Content = Text( UiText.UniformTypographyMark ),
-            Classes = { StudioClasses.DividerUniform }
-        };
-        AutomationProperties.SetName( uniform, UiText.UniformTypography );
-        uniform.Click += ( _, _ ) => StartCommand( UniformTypographyCommand );
-        var settings = new MenuItem
-        {
-            Header = DocumentSurfacesText.UniformTypographySettings,
-            Tag = UniformTypographySettingsCommand
-        };
-        settings.Click += ( _, _ ) => StartCommand( UniformTypographySettingsCommand );
-        options.Items.Add( new Separator() );
-        options.Items.Add( settings );
-        options.Opening += ( _, _ ) => settings.IsEnabled = CommandUnavailable( UniformTypographySettingsCommand ) is null;
-
-        _dividerUniformUpdates.Add( UpdateUniformToggle );
-        Views.Register( () => _dividerUniformUpdates.Remove( UpdateUniformToggle ) );
-        UpdateUniformToggle();
-        return uniform;
-
-        void UpdateUniformToggle()
-        {
-            var on = ActiveUniformComparison is not null;
-            uniform.Classes.Set( StudioClasses.Locked, on );
-            uniform.IsEnabled = CommandUnavailable( UniformTypographyCommand ) is null;
-            ToolTip.SetTip( uniform, UiText.Format( ControlsText.TwoPartDetail, UiText.UniformTypography, on ? UiText.CommandStateOn : UiText.CommandStateOff ) );
-        }
-    }
-
-    private readonly List<Action> _dividerUniformUpdates = [];
-
-    private void ShowDividerUniformTypography()
-    {
-        foreach ( var show in _dividerUniformUpdates.ToArray() )
-        {
-            show();
-        }
-    }
-
-    private static Button DividerSyncButton( string icon, string name, string role )
-    {
-        var button = new Button
-        {
-            Content = Glyph( icon ),
-            Classes = { role }
-        };
-        AutomationProperties.SetName( button, name );
-        return button;
-    }
-
-    private void ShowDividerSync( Button sync, Button locked )
-    {
-        var unavailable = SyncUnavailable();
-        sync.IsEnabled = unavailable is null;
-        ToolTip.SetTip( sync, unavailable ?? UiText.SyncNowHelp );
-        var isLocked = State.EffectiveSyncMode == SynchronizationMode.Locked;
-        locked.Classes.Set( StudioClasses.Locked, isLocked );
-        ToolTip.SetTip( locked, isLocked ? UiText.LockedSynchronizationFollowNavigation : UiText.ManualSynchronizationKeepIndependentPositions );
+        public Button EditorModeButton( string id, string label ) => window.EditorModeButton( id, label );
     }
 
     private SyncPanes ActiveSyncPane => PdfFocused ? SyncPanes.Pdf : PaneFor( State.ActiveSide );
@@ -202,43 +49,9 @@ public sealed partial class StudioWindow
     {
         CancelSynchronization();
         SyncSession?.SelectGroup( group );
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
         UpdateLivePdfControls();
-        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, GroupCaption( group ) );
-    }
-
-    private void UpdateSyncControls()
-    {
-        var group = State.EffectiveSyncGroup;
-        foreach ( var item in ( Commands.GetValueOrDefault( "split-scroll-link" ) ?? [] ).OfType<MenuItem>() )
-        {
-            item.IsVisible = SplitScrollingUnavailable() is null;
-            item.IsChecked = State.IsSplitScrollLinked( State.ActiveSide );
-            ToolTip.SetTip( item, UiText.LinkViewportsInsideThisSourceChangingThisPreferenceRetains );
-        }
-        UpdateSyncChoices( SyncCommands.Groups, group );
-        UpdateSyncChoices( SyncCommands.Modes, State.EffectiveSyncMode );
-        foreach ( var item in ( Commands.GetValueOrDefault( SyncCommands.Smooth ) ?? [] ).OfType<MenuItem>() )
-        {
-            item.IsChecked = State.SmoothSync;
-        }
-
-        foreach ( var ( sync, locked ) in _dividerSyncControls )
-        {
-            ShowDividerSync( sync, locked );
-        }
-
-        var unavailable = SyncUnavailable();
-        foreach ( var control in Commands.GetValueOrDefault( SyncCommands.Now ) ?? [] )
-        {
-            control.IsEnabled = unavailable is null;
-            ToolTip.SetTip( control, unavailable ?? UiText.SyncNowHelp );
-        }
-        var text = UiText.Format( UiText.SyncGroupHelp, SyncModeCaption( State.EffectiveSyncMode ), GroupCaption( group ), _syncDetail ?? unavailable ?? UiText.SyncIndependenceHelp );
-        foreach ( var control in Commands.GetValueOrDefault( "sync" ) ?? [] )
-        {
-            Describe( control, UiText.SynchronizationOptions, text );
-        }
+        GlobalStatus.Text = UiText.Format( UiText.SyncGroupExcludedPanesRemainIndependent, AlignmentMenu.GroupCaption( group ) );
     }
 
     private void ToggleSmoothSync()
@@ -249,19 +62,17 @@ public sealed partial class StudioWindow
             _syncScroll.StopAll();
         }
 
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
         GlobalStatus.Text = State.SmoothSync ? UiText.SmoothSyncOn : UiText.SmoothSyncOff;
     }
-
-    private static string SyncModeCaption( SynchronizationMode mode ) => mode == SynchronizationMode.Locked ? UiText.SyncLocked : UiText.SyncManual;
 
     private void SetSyncMode( SynchronizationMode mode )
     {
         CancelSynchronization();
         SyncSession?.SelectMode( mode );
         _syncDetail = mode == SynchronizationMode.Locked ? UiText.SyncAutomaticNavigation : UiText.SyncIndependentPositions;
-        UpdateSyncControls();
-        GlobalStatus.Text = UiText.Format( UiText.Sync2, SyncModeCaption( mode ), _syncDetail );
+        AlignmentMenu.Refresh();
+        GlobalStatus.Text = UiText.Format( UiText.Sync2, SyncControls.SyncModeCaption( mode ), _syncDetail );
     }
 
     private SyncPanes VisibleSyncPanes =>
@@ -452,7 +263,7 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = text;
         }
 
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
     }
 
     private string? SynchronizedLocationUnavailable( DocumentLocation location ) =>

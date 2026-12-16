@@ -26,7 +26,7 @@ public sealed partial class StudioWindow
             return;
         }
         State.SplitScrollLinks[ State.ActiveSide ] = !State.IsSplitScrollLinked( State.ActiveSide );
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
         GlobalStatus.Text = State.IsSplitScrollLinked( State.ActiveSide ) ? UiText.CodeAndDesignScrollingLinkedForThisSource : UiText.CodeAndDesignScrollIndependentlyForThisSource;
     }
 

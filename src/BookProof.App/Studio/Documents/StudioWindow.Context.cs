@@ -59,7 +59,7 @@ public sealed partial class StudioWindow
         UpdateContentCommands();
         QueueFind();
         UpdateZoomStatus();
-        UpdateSyncControls();
+        AlignmentMenu.Refresh();
         UpdateSourceColumnCommands();
         QueuePositionStatus();
     }

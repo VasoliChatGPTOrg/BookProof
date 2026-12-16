@@ -34,13 +34,13 @@ public sealed partial class StudioWindow
         },
             // With a scan the first pane is the PDF; uniform typography applies only where two text panes meet.
             // Nor does it apply beside the print preview, which is no text pane.
-            before => DividerSyncControl( !_printPreviewPaneShown && ( panes.Count < 3 || before > 0 ) ) );
+            before => AlignmentMenu.Divider( !_printPreviewPaneShown && ( panes.Count < 3 || before > 0 ) ) );
         _balanceSourceColumns = panes.Count > 1 ? layout.Balance : null;
         Views.Own( layout );
         Views.Register( () =>
         {
             _balanceSourceColumns = null;
-            _dividerSyncControls.Clear();
+            AlignmentMenu.ClearDividers();
         } );
         return layout.Grid;
     }

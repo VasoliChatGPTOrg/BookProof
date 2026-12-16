@@ -548,4 +548,37 @@ Revizija: {5}</value>
   <data name="Reviewed" xml:space="preserve">
     <value>Pregledano</value>
   </data>
+  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
+    <value>Poveži pomeranje Koda i Dizajna</value>
+  </data>
+  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
+    <value>Povezuje prikaze unutar ovog izvora. Promena ovog podešavanja zadržava obe pozicije.</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Sinhronizacija</value>
+  </data>
+  <data name="SyncGroupHelp" xml:space="preserve">
+    <value>{0} · {1}. {2}</value>
+  </data>
+  <data name="SyncIndependenceHelp" xml:space="preserve">
+    <value>Sinhronizuj sada poravnava iz aktivnog okna. Isključena okna ostaju nezavisna.</value>
+  </data>
+  <data name="SyncLocked" xml:space="preserve">
+    <value>Zaključano</value>
+  </data>
+  <data name="SyncManual" xml:space="preserve">
+    <value>Ručno</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sinhronizuj sada</value>
+  </data>
+  <data name="SyncNowHelp" xml:space="preserve">
+    <value>Poravnava izabrane izvore iz aktivnog okna.</value>
+  </data>
+  <data name="SynchronizationOptions" xml:space="preserve">
+    <value>Opcije sinhronizacije</value>
+  </data>
+  <data name="UniformTypographyMark" xml:space="preserve">
+    <value>A=A</value>
+  </data>
 </root>

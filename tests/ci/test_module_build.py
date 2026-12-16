@@ -570,14 +570,14 @@ class ModuleBuildTests(unittest.TestCase):
     def test_synchronization_does_not_rebuild_the_compare_workspace(self):
         # #646 and #667. Cross-source alignment is independent of the Compare layout and PDF rendering.
         self.check_session_package('Synchronization', 'SynchronizationSession', 'Compare / OCR proofing',
-                                   uses=('BookProof.Module.DocumentNavigation',))
+                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.Review',))
 
     def test_review_decisions_do_not_rebuild_synchronization_or_the_compare_workspace(self):
         # #646 and #667. Approving decisions has no effect on the Compare layout or cross-source alignment.
         # #649: Review owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
         self.check_session_package('Review', 'ReviewSession', 'Compare / OCR proofing', owns_catalog=True, owns_dialogs=True,
-                                   domain=('BookProof.Module.ReviewEngine',))
+                                   domain=('BookProof.Module.ReviewEngine', 'BookProof.Module.Synchronization'))
 
     def check_session_package(self, module, participant, function, owns_catalog=False, owns_dialogs=False, domain=(), uses=(), dependents=()):
         registry = json.loads((ROOT / 'build/modules.json').read_text())

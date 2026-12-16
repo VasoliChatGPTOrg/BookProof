@@ -302,7 +302,7 @@ internal static class StudioCommandCatalog
         new( "interface-language-serbian-cyrillic", UiText.SerbianCyrillicInterfaceLanguage, UiText.InterfaceLanguageTitle ),
         .. PanelEntries( PanelLayoutCommands.Ribbon, UiText.View ),
         .. FeatureEntries( PdfCommands.Pages, UiText.PDF ),
-        .. FeatureEntries( SyncCommands.Scrolling, UiText.Sync ),
+        .. FeatureEntries( SyncCommands.Scrolling, ReviewText.Sync ),
         .. FeatureEntries( PdfCommands.Tools, UiText.PDF ),
         .. FeatureEntries( PdfCommands.RemoveAnchors, UiText.PDF ),
     ];

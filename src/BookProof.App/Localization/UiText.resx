@@ -528,12 +528,6 @@
   <data name="Link" xml:space="preserve">
     <value>Link</value>
   </data>
-  <data name="LinkCodeAndDesignScrolling" xml:space="preserve">
-    <value>Link Code and Design scrolling</value>
-  </data>
-  <data name="LinkViewportsInsideThisSourceChangingThisPreferenceRetains" xml:space="preserve">
-    <value>Link viewports inside this source. Changing this preference retains both positions.</value>
-  </data>
   <data name="LinkedPreviewEditable" xml:space="preserve">
     <value>Linked preview · editable</value>
   </data>
@@ -1246,9 +1240,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="Structure" xml:space="preserve">
     <value>Structure</value>
   </data>
-  <data name="Sync" xml:space="preserve">
-    <value>Sync</value>
-  </data>
   <data name="Sync2" xml:space="preserve">
     <value>{0} sync · {1}</value>
   </data>
@@ -1267,9 +1258,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncGroupExcludedPanesRemainIndependent" xml:space="preserve">
     <value>Sync group: {0} · excluded panes remain independent</value>
   </data>
-  <data name="SyncGroupHelp" xml:space="preserve">
-    <value>{0} · {1}. {2}</value>
-  </data>
   <data name="SyncGroupOriginalRevision" xml:space="preserve">
     <value>Sync group: Original + Revision</value>
   </data>
@@ -1282,20 +1270,11 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncGroupPDFRevision" xml:space="preserve">
     <value>Sync group: PDF + Revision</value>
   </data>
-  <data name="SyncIndependenceHelp" xml:space="preserve">
-    <value>Sync now aligns from the active pane. Excluded panes stay independent.</value>
-  </data>
   <data name="SyncIndependentPositions" xml:space="preserve">
     <value>Positions remain independent until Sync now.</value>
   </data>
-  <data name="SyncLocked" xml:space="preserve">
-    <value>Locked</value>
-  </data>
   <data name="SyncLockedMenu" xml:space="preserve">
     <value>Locked — follow navigation</value>
-  </data>
-  <data name="SyncManual" xml:space="preserve">
-    <value>Manual</value>
   </data>
   <data name="SyncManualMenu" xml:space="preserve">
     <value>Manual — align on demand</value>
@@ -1309,14 +1288,8 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   <data name="SyncNoTargetAnchor" xml:space="preserve">
     <value>{0}: no unambiguous text/page anchor</value>
   </data>
-  <data name="SyncNow" xml:space="preserve">
-    <value>Sync now</value>
-  </data>
   <data name="SyncNowFromTheActiveSource" xml:space="preserve">
     <value>Sync now from the active source</value>
-  </data>
-  <data name="SyncNowHelp" xml:space="preserve">
-    <value>Align the selected sources from the active pane.</value>
   </data>
   <data name="SyncPdfOriginalLabel" xml:space="preserve">
     <value>PDF + Original</value>
@@ -1353,9 +1326,6 @@ Up to {0} fold regions and tag/bracket pairs are indexed.</value>
   </data>
   <data name="SynchronizationFailed" xml:space="preserve">
     <value>Synchronization failed: {0}</value>
-  </data>
-  <data name="SynchronizationOptions" xml:space="preserve">
-    <value>Synchronization options</value>
   </data>
   <data name="System" xml:space="preserve">
     <value>System</value>
@@ -3074,9 +3044,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="CommandStateOff" xml:space="preserve">
     <value>Off</value>
-  </data>
-  <data name="UniformTypographyMark" xml:space="preserve">
-    <value>A=A</value>
   </data>
   <data name="WorkspaceEditTitle" xml:space="preserve">
     <value>Edit</value>

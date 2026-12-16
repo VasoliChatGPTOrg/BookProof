@@ -93,7 +93,7 @@ public sealed partial class StudioWindow
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
         ShowCommandToggle( "show-ocr-diffs", State.ShowOcrDifferences, UiText.OcrDifferencesHelp );
         ShowCommandToggle( UniformTypographyCommand, ActiveUniformComparison is not null, DocumentSurfacesText.UniformTypographyHelp );
-        ShowDividerUniformTypography();
+        AlignmentMenu.RefreshTypography();
         ShowCommandToggle( "ruler", State.ShowRuler );
         ShowCommandToggle( "formatting-marks", State.ShowFormattingMarks, UiText.EditingGuidesHelp );
         ShowCommandToggle( "whitespace", State.ShowWhitespace, UiText.EditingGuidesHelp );

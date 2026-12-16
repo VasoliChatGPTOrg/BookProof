@@ -30,8 +30,12 @@ internal sealed partial class GuiSuite
                     CheckCaption( "sync-pdf-revision", UiText.SyncPdfRevisionLabel );
                     CheckCaption( "sync-all", UiText.SyncAllLabel );
 
-                    void CheckCaption( string id, string caption ) =>
-                        Check( CommandMenuItems( studio, id ).All( item => Equals( item.Header, caption ) ), id + " " + language );
+                    // #656: the menu contributed by Review must register its choices even before the first divider opens.
+                    void CheckCaption( string id, string caption )
+                    {
+                        var items = CommandMenuItems( studio, id );
+                        Check( items.Length > 0 && items.All( item => Equals( item.Header, caption ) ), id + " " + language );
+                    }
                 }
             }
             finally
