@@ -8,6 +8,12 @@ var passed = 0;
 
 var failed = 0;
 
+// #647 and #617. At compact widths the active caption must fit beside the real actions and the overflow button.
+Check( RibbonLayout.ActiveTabLimit( 340, 80, 160, null, 32 ) == 100, "No overflow button needs space when all tabs fit" );
+Check( RibbonLayout.ActiveTabLimit( 340, 80, 160, 0, 32 ) == 68, "Unmeasured overflow reserves the caption width" );
+Check( RibbonLayout.ActiveTabLimit( 340, 80, 160, 44, 32 ) == 56, "Measured overflow can exceed the caption width" );
+Check( RibbonLayout.ActiveTabLimit( 250, 80, 160, 44, 32 ) == 0, "The selected caption limit cannot be negative" );
+
 // #647 and #573 (3022b5cc): a wide strip must not probe compact controls or create a More groups button.
 var wide = RibbonLayout.Fit( [ new FullGroup(), new FullGroup() ], 204, 4, UnexpectedOverflow );
 

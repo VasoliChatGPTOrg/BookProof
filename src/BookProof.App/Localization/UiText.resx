@@ -1776,9 +1776,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="NoSavedProject" xml:space="preserve">
     <value>Save or open a project first.</value>
   </data>
-  <data name="MoreTabs" xml:space="preserve">
-    <value>More tabs</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Paste as plain text</value>
   </data>

@@ -1,5 +1,4 @@
 using Avalonia.Automation;
-using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -10,8 +9,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private Button[] _compactingActions = [];
-    private Control? _ribbonIdentity;
-    private Control? _ribbonActions;
 
     private TabControl BuildRibbon()
     {
@@ -22,49 +19,11 @@ public sealed partial class StudioWindow
             Ribbon.Items.Add( RibbonTab( page.Tab, page.Title() ) );
         }
 
-        _contextTabs = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonTab( entry.Tab, entry.Title() ) ) ];
-        var identity = HeaderQuickAccess();
-        var actions = RibbonActions();
-        _ribbonIdentity = identity;
-        _ribbonActions = actions;
-        ( string Part, Control Content )[] chrome = [
-            ( "PART_RibbonIdentity", identity ),
-            ( "PART_RibbonDocument", _ribbon.DocumentTitle ),
-            ( "PART_RibbonOverflow", RibbonOverflow() ),
-            ( "PART_RibbonActions", actions ) ];
-        identity.SizeChanged += RibbonChromeSizeChanged;
-        actions.SizeChanged += RibbonChromeSizeChanged;
-        _ribbon.Save.SizeChanged += RibbonChromeSizeChanged;
-        Ribbon.TemplateApplied += ( _, e ) => PlaceRibbonChrome( e.NameScope, chrome );
-        // An items control remembers its last focused descendant as the place where Tab enters it again; Tab would then skip
-        // the ribbon tabs, the window chrome and every command before that one. Tab always enters at the selected ribbon tab.
-        Ribbon.AddHandler( GotFocusEvent,
-            ( _, _ ) => KeyboardNavigation.SetTabOnceActiveElement( Ribbon, Ribbon.ContainerFromIndex( Ribbon.SelectedIndex ) ),
-            RoutingStrategies.Bubble,
-            true );
+        TabItem[] contextual = [ .. _runtime.Ribbons.ContextTabs.Select( entry => RibbonTab( entry.Tab, entry.Title() ) ) ];
+        TabHeader.Attach( contextual, HeaderQuickAccess(), RibbonActions() );
         SelectRibbonTab( State.RibbonTab );
         SetRibbonCollapsed( State.RibbonCollapsed );
         return Ribbon;
-    }
-
-    /// <summary>
-    /// The ribbon's tab row carries the window's chrome: the application identity before the tabs, then the book title and save
-    /// state, then the command actions. A re-applied template takes the same controls from the presenters of the previous one.
-    /// </summary>
-    private static void PlaceRibbonChrome( INameScope parts, IEnumerable<( string Part, Control Content )> chrome )
-    {
-        foreach ( var ( part, content ) in chrome )
-        {
-            if ( content.Parent is ContentPresenter previous )
-            {
-                previous.Content = null;
-            }
-
-            if ( parts.Find<ContentPresenter>( part ) is { } presenter )
-            {
-                presenter.Content = content;
-            }
-        }
     }
 
     /// <summary>Command search, settings, ribbon collapse, Save and Export stay reachable at the end of the tab row.</summary>
@@ -115,7 +74,7 @@ public sealed partial class StudioWindow
         return;
 
         TabItem? FindAvailableTab( StudioRibbonTab id ) =>
-            Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, id ) && RibbonTabAvailable( item ) );
+            Ribbon.Items.OfType<TabItem>().FirstOrDefault( item => Equals( item.Tag, id ) && TabHeader.Available( item ) );
     }
 
     private void AttachRibbonActions()
@@ -126,7 +85,7 @@ public sealed partial class StudioWindow
                 return;
             State.RibbonTab = SelectedRibbonTab;
             FollowPrintRibbon();
-            FitRibbonHeader();
+            TabHeader.Fit();
             if ( State.RibbonCollapsed && Ribbon.IsKeyboardFocusWithin )
             {
                 PeekRibbon( true );

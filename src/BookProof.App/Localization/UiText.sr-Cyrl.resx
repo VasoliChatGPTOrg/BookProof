@@ -1777,9 +1777,6 @@
   <data name="NoSavedProject" xml:space="preserve">
     <value>Прво сачувајте или отворите пројекат.</value>
   </data>
-  <data name="MoreTabs" xml:space="preserve">
-    <value>Још картица</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Налепи као обичан текст</value>
   </data>

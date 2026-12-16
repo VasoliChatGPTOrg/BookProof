@@ -106,7 +106,7 @@ public sealed partial class StudioWindow
             return;
         _problems.SetContext( State, null );
         SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );
-        FitRibbonHeader();
+        TabHeader.Fit();
         ShowActiveLayoutName();
         UpdateRibbonAvailability();
         GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );

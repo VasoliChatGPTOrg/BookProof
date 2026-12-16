@@ -18,6 +18,17 @@ public readonly record struct RibbonGroupPlacement( RibbonGroupSize Size, bool I
 /// <summary>Sizes and overflow membership in original ribbon order, independent of the UI toolkit.</summary>
 public sealed record RibbonLayout( double Width, IReadOnlyList<RibbonGroupPlacement> Groups )
 {
+    /// <summary>The active tab remains visible next to the caption buttons, even before More tabs has a measured width.</summary>
+    public static double ActiveTabLimit( double width, double identity, double actions, double? overflow, double captionWidth )
+    {
+        var reserved = identity + actions;
+        if ( overflow is { } measured )
+        {
+            reserved += Math.Max( measured, captionWidth );
+        }
+        return Math.Max( 0, width - reserved );
+    }
+
     /// <summary>Reduce lower priority groups first, breaking ties from the right. Measure overflow only if needed.</summary>
     public static RibbonLayout Fit( IReadOnlyList<IRibbonGroupMetrics> groups, double availableWidth, double gap, Func<double> overflowWidth )
     {

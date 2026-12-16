@@ -45,7 +45,7 @@ public sealed partial class StudioWindow
 
     private void RefreshRibbonMetrics()
     {
-        foreach ( var strip in Ribbon.Items.Concat( _contextTabs ).OfType<TabItem>().Select( tab => tab.Content ).OfType<RibbonStrip>() )
+        foreach ( var strip in Ribbon.Items.Concat( TabHeader.ContextTabs ).OfType<TabItem>().Select( tab => tab.Content ).OfType<RibbonStrip>() )
         {
             strip.RefreshMetrics();
         }

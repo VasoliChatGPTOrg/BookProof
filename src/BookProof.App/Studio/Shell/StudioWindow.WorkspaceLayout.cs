@@ -272,7 +272,7 @@ public sealed partial class StudioWindow
         // The book and save state stay in the document tab, the source header and the status bar.
         _ribbon.DocumentTitle.IsVisible = !phoneChrome;
 
-        FitRibbonHeader();
+        TabHeader.Fit();
         ArrangeGlobalStatus( width );
         _panels.Arrange( width, State, ToolDock, EditorMaximized );
         UpdatePanelToggles();

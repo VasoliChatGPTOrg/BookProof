@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
     private void UpdateWorkModeControls()
     {
         _problems.SetContext( State, CustomTabs.Workspace?.Id );
-        FitRibbonHeader();
+        TabHeader.Fit();
         _correction.Tab.IsVisible = State.Mode == WorkMode.Compare;
         var tools = _document.Tools;
         if ( State.Mode == WorkMode.Edit && ( ToolDock?.IsSelected( WorkspaceDockingState.CorrectionPane ) ?? SelectedPane( tools ) == WorkspaceDockingState.CorrectionPane ) )

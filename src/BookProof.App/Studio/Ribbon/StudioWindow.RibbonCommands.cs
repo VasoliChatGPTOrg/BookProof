@@ -129,7 +129,7 @@ public sealed partial class StudioWindow
     private Task ShowRibbonGapAsync( RibbonGap gap ) => new DialogViewWindow( new RibbonNoticeDialog( UiText.FeatureNotImplemented,
         UiText.Format( UiText.FeatureNotImplementedDetail, gap.Title, gap.Issue ) ) ).ShowDialog( this );
 
-    private string? ContextUnavailable( StudioRibbonTab tab ) => _availableContexts.Contains( tab ) ? null : UiText.SelectMatchingDocumentObject;
+    private string? ContextUnavailable( StudioRibbonTab tab ) => TabHeader.ContextAvailable( tab ) ? null : UiText.SelectMatchingDocumentObject;
 
     private string? RibbonGapUnavailable( RibbonGap gap )
     {

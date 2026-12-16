@@ -1776,9 +1776,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="NoSavedProject" xml:space="preserve">
     <value>Prvo sačuvajte ili otvorite projekat.</value>
   </data>
-  <data name="MoreTabs" xml:space="preserve">
-    <value>Još kartica</value>
-  </data>
   <data name="RibbonPasteAsPlainText" xml:space="preserve">
     <value>Nalepi kao običan tekst</value>
   </data>

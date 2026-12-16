@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
 
     private CustomRibbonTabs CustomTabs => field ??= new( CreatePlacedCommand,
         ( id, control ) => Commands.GetValueOrDefault( id )?.Remove( control ),
-        tab => _tabWidths.Remove( tab ),
+        tab => TabHeader.ForgetWidth( tab ),
         id => UiText.Format( ShellText.UnresolvedWorkspaceCommand, id ) );
 
     private Control? CreatePlacedCommand( CustomCommandPlacement placement )
@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
         _problems.SetContext( State, workspace?.Id );
         if ( workspace is not null )
         {
-            FitRibbonHeader();
+            TabHeader.Fit();
         }
 
         ShowActiveLayoutName();

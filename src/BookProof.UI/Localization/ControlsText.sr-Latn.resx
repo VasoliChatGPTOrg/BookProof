@@ -225,4 +225,7 @@
   <data name="ResourceEditingHelp" xml:space="preserve">
     <value>Svaki HTML resurs ima sopstveni uređivač i nacrt. Izbor, kucanje, lepljenje i izmene pasusa ostaju u toj datoteci. Spajanje ili deljenje EPUB datoteka zahteva zasebnu strukturnu komandu i ovde nije dostupno.</value>
   </data>
+  <data name="MoreTabs" xml:space="preserve">
+    <value>Još kartica</value>
+  </data>
 </root>
