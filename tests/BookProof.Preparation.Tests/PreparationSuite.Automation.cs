@@ -180,12 +180,10 @@ internal sealed partial class PreparationSuite
         // reads back to the same plan, never over a protected input or under another extension.
         // The accompanying line comparison assertion now runs in ReviewEngineSuite.
         await Test( "An automation plan file is written atomically, reads back and refuses a protected or misnamed destination",
-            async () =>
-            {
-                var plan = AutomationHeadingPlan();
-                var directory = Directory.CreateTempSubdirectory( "bookproof-automation-" ).FullName;
-                try
+            () => WithExportDirectoryAsync( "bookproof-automation-",
+                async directory =>
                 {
+                    var plan = AutomationHeadingPlan();
                     var path = Path.Combine( directory, "plan" + AutomationPlanFile.FileExtension );
                     await AutomationPlanFile.WriteAsync( plan, path, [] );
                     Check( AutomationPlanFile.Serialize( AutomationPlanFile.Parse( await File.ReadAllTextAsync( path ) ) ) == AutomationPlanFile.Serialize( plan ), "The written plan did not read back" );
@@ -195,12 +193,7 @@ internal sealed partial class PreparationSuite
                            && await OutputRefusal( () => AutomationPlanFile.WriteAsync( other, Path.Combine( directory, "plan.json" ), [] ) ) == PreparationText.ChooseAutomationPlanDestination
                            && ( await File.ReadAllBytesAsync( path ) ).SequenceEqual( written ) && !File.Exists( Path.Combine( directory, "plan.json" ) ),
                         "A protected or misnamed destination was written" );
-                }
-                finally
-                {
-                    Directory.Delete( directory, true );
-                }
-            } );
+                } ) );
 
         // Issues #598 (structural operations as stages) and #601 (scoped automation of the move): a move stage runs on what the
         // stages before it wrote, a move that a document refuses stops the plan naming the stage and the document, and a plan file

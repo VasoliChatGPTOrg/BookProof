@@ -7,8 +7,6 @@ internal sealed partial class EditorSurfacesSuite : BookFixtureSuite
 {
     private const BookSide Side = BookSide.Revision;
     private static readonly DocumentLocation First = new( Side, "first.xhtml" );
-    private static readonly DocumentLocation Second = new( Side, "second.xhtml" );
-    private static readonly DocumentLocation Third = new( Side, "third.xhtml" );
 
     internal async Task<int> RunAsync()
     {

@@ -85,9 +85,7 @@ internal sealed partial class RichContentSuite
         await Test( "A prepared list edit keeps inline text and loses ownership after a concurrent draft change",
             async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, "<p>First</p><p><em>Second</em></p>" ) ) );
-            var buffer = session.Open( BookSide.Revision, Chapter );
+            var ( session, buffer ) = await OpenChapterAsync( "<p>First</p><p><em>Second</em></p>" );
             using var scope = new SessionScope<EditingSession>( factory, session );
             ListCommands commands = new( scope.Find<RichContentSession>, () => null, () => false, _ => null, key => key );
             CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );

@@ -348,10 +348,8 @@ internal sealed partial class PreparationSuite
         // for every kind of rules file, which writes the .bprules file atomically and never over a protected input or under
         // another extension.
         await Test( "A rules file of any kind is written atomically as .bprules and never over a protected input or under another extension",
-            async () =>
-            {
-                var directory = Directory.CreateTempSubdirectory( "bookproof-rules-" ).FullName;
-                try
+            () => WithExportDirectoryAsync( "bookproof-rules-",
+                async directory =>
                 {
                     var path = Path.Combine( directory, "rules" + TransformRuleFile.FileExtension );
                     var rules = new TransformRuleSet( [ TextTransformRule.Create( "Dashes", TextMatchKind.Literal, "--", "—" ) ] );
@@ -362,12 +360,7 @@ internal sealed partial class PreparationSuite
                            && await OutputRefusal( () => TransformRuleFile.WriteAsync( "{}", Path.Combine( directory, "rules.json" ), [] ) ) == PreparationText.ChooseTransformRulesDestination
                            && await File.ReadAllTextAsync( path ) == written && !File.Exists( Path.Combine( directory, "rules.json" ) ),
                         "A protected or misnamed destination was written" );
-                }
-                finally
-                {
-                    Directory.Delete( directory, true );
-                }
-            } );
+                } ) );
 
         // Issue #454 (import/export, round-trip): a rules file holds every field of every rule in order, reads back to an equal
         // set and writes the same text again; a newer, foreign, malformed or unusable file is refused with its reason.

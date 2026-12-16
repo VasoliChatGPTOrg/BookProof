@@ -9,34 +9,34 @@ internal sealed partial class EditorSurfacesSuite
     private Task SynchronizedPositions() => Test( "Following a scroll preserves the peer caret, buffer and active side",
         async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+            DocumentLocation peer = new( Side, "second.xhtml" );
+            var session = RevisionSession( await ChapterBook( ( First.Path, "<p>A</p>" ), ( peer.Path, "<p>B</p>" ) ) );
             var state = session.Workspace;
             state.ActiveSide = BookSide.Original;
             state.ActiveResources[ Side ] = First.Path;
             state.ViewFor( Side, First.Path ).Editor = EditorView.Code;
-            var buffer = session.Open( Side, Second.Path );
-            state.ViewFor( Side, Second.Path ).Editor = null;
+            var buffer = session.Open( Side, peer.Path );
+            state.ViewFor( Side, peer.Path ).Editor = null;
             var host = new FollowerHost( session );
             var sync = new SynchronizedBooks( host, new(), new(), host.Following, host.Restoring );
-            var caret = Second with
+            var caret = peer with
             {
                 SourceOffset = 12
             };
             List<string> messages = [];
             Check( sync.Apply( [ new NavigationTarget( caret, false ) ], .25, false, messages, CancellationToken.None ).Count == 0 );
-            var view = state.ViewFor( Side, Second.Path );
-            Check( messages.Count == 0 && state.ActiveSide == BookSide.Original && state.ActiveResources[ Side ] == Second.Path );
+            var view = state.ViewFor( Side, peer.Path );
+            Check( messages.Count == 0 && state.ActiveSide == BookSide.Original && state.ActiveResources[ Side ] == peer.Path );
             Check( view.Editor == EditorView.Code && view.Position == caret && view.SelectionStart == 12 && view.SelectionEnd == 12 );
-            var reading = Second with
+            var reading = peer with
             {
                 SourceOffset = 20
             };
             Check( sync.Apply( [ new NavigationTarget( reading, false ) ], .75, true, messages, CancellationToken.None ).Count == 0 );
             Check( view.Position == caret && view.SelectionStart == 12 && host.Reading == new ReadingPosition( reading, .75 ) );
-            Check( ReferenceEquals( buffer, session.Open( Side, Second.Path ) ) );
+            Check( ReferenceEquals( buffer, session.Open( Side, peer.Path ) ) );
             Check( host.Layouts == 2 && !host.Following.Suppressed && !host.Restoring.Suppressed );
-            Check( sync.Unavailable( Third ) is { Length: > 0 } );
+            Check( sync.Unavailable( new( Side, "third.xhtml" ) ) is { Length: > 0 } );
         } );
 
     private sealed class FollowerHost( EditingSession session ) : ISynchronizedBookHost

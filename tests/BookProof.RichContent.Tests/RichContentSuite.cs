@@ -13,15 +13,20 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
     private const string Chapter = "chapter.xhtml";
     private const string Cells = "<table id='data'><tbody><tr><td id='cell'>Alpha</td><td>Beta</td></tr></tbody></table>";
 
+    // #654 and #678. Each command captures a live draft belonging to its own revision.
+    private static async Task<( EditingSession Session, SourceBuffer Buffer )> OpenChapterAsync( string markup )
+    {
+        var session = RevisionSession( await ChapterBook( ( Chapter, markup ) ) );
+        return ( session, session.Open( BookSide.Revision, Chapter ) );
+    }
+
     internal async Task<int> RunAsync()
     {
         // #678 and #654, caf1dd50. A note dialog must not apply after the editor selection changes.
         await Test( "Moving the selection during footnote confirmation preserves the original source",
             async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, "<p>First passage</p>" ) ) );
-            var buffer = session.Open( BookSide.Revision, Chapter );
+            var ( session, buffer ) = await OpenChapterAsync( "<p>First passage</p>" );
             var before = buffer.Draft;
             var offset = before.IndexOf( "passage", StringComparison.Ordinal );
             var current = true;
@@ -118,9 +123,7 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
         await Test( "An edit belongs to the captured revision and cannot be adopted by a successor window",
             async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, Cells ) ) );
-            var buffer = session.Open( BookSide.Revision, Chapter );
+            var ( session, buffer ) = await OpenChapterAsync( Cells );
             var source = buffer.Draft;
             var caret = OffsetOf( source, "Alpha" ) + 2;
             using var first = new SessionScope<EditingSession>( factory, session );

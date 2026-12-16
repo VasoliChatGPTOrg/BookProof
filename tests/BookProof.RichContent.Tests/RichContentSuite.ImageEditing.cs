@@ -10,6 +10,9 @@ internal sealed partial class RichContentSuite
 {
     private const string ImagePng = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAIAAAA2iEnWAAAAEElEQVR4nGMwDi0HIgYUCgA9PgX7e7qCYAAAAABJRU5ErkJggg==";
 
+    // #667. Read the actual manifest both before seeding the collision and after importing the images.
+    private static XDocument ImagePackage( Book book ) => XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+
     private async Task ImageEditing()
     {
         await Test( "Image import registers one safe resource and unique manifest identity with separate draft and image Undo checkpoints",
@@ -17,7 +20,7 @@ internal sealed partial class RichContentSuite
             {
                 var session = await SourceSession();
                 var book = session.Project.After!;
-                var package = XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+                var package = ImagePackage( book );
                 package.Descendants().First( element => element.Name.LocalName == "title" ).SetAttributeValue( "id", "bookproof-image" );
                 book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
                 var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
@@ -68,7 +71,7 @@ internal sealed partial class RichContentSuite
                 }
                 var book = session.Project.After!;
                 Check( book.Resources[ "images/photo.png" ].SequenceEqual( asset.Bytes ) && book.Resources[ "images/photo-2.png" ].SequenceEqual( asset.Bytes ) );
-                var package = XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+                var package = ImagePackage( book );
                 var ids = package.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
                 Check( ids.Distinct().Count() == ids.Length );
                 Check( XDocument.Parse( buffer.Draft ).Descendants().Count( element => element.Name.LocalName == "img" ) == 2 );
