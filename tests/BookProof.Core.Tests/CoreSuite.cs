@@ -46,7 +46,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await ReviewBatches();
         await ReviewDecisions();
         await DocumentSplitChecks();
-        await TextDirectionChecks();
         await NavigationAndValidation();
         await SourceTransforms();
         await SearchAndHistory();

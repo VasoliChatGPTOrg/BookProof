@@ -1,10 +1,11 @@
 using System.Globalization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.DocumentSurfaces.Tests;
 
-internal sealed partial class CoreSuite
+internal sealed partial class DocumentSurfacesSuite
 {
     // Issue #618 (base direction from dir on the element, inherited, html/body, and the language): dir on the element or its
     // nearest ancestor decides, auto takes the first strong character, and without dir a right-to-left language decides.

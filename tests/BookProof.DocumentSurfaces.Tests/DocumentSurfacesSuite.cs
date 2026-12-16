@@ -5,7 +5,7 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
 
-internal sealed class DocumentSurfacesSuite : BookFixtureSuite
+internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
 {
     private const BookSide Side = BookSide.Revision;
     private static readonly DocumentLocation First = new( Side, "first.xhtml" );
@@ -16,6 +16,7 @@ internal sealed class DocumentSurfacesSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
+        await TextDirectionChecks();
 
         // #654 and #650. Keep CoreSuite.Fonts discovery coverage with the display module.
         await Test( "Declared font families collect local sources across stylesheets and inline rules",

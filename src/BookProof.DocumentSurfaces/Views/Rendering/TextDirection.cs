@@ -1,7 +1,7 @@
 using System.Xml;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.DocumentSurfaces;
 
 /// <summary>
 /// The base direction of an element's text (#618), as HTML states it: the <c>dir</c> of the element or of its nearest ancestor
