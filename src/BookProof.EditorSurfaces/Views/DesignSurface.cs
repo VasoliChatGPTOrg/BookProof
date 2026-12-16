@@ -128,8 +128,8 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
 
         var zoom = host.ActiveUniformComparison?.Zoom ?? State.ViewFor( buffer.Side, buffer.Path ).Zoom;
         if ( pages.Append( document, zoom, virtualize, Decorate,
-                element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
-                element => SelectDesignImage( document, element ) ) )
+            element => host.Events.Start( () => OpenDesignSourceAsync( document, element ) ),
+            element => SelectDesignImage( document, element ) ) )
         {
             host.AddAnnotationNotes( flow, document );
         }

@@ -9,9 +9,13 @@ public interface ISynchronizedBookHost
     bool PdfFocused { get; }
 
     void UpdateLayout();
+
     void UpdateTabs();
+
     void Rebuild( BookSide side );
+
     void StoreReading( ReadingPosition reading );
+
     int SourceOffset( SourceBuffer buffer, DocumentLocation location );
 }
 
@@ -20,6 +24,7 @@ public sealed class SynchronizedBooks( ISynchronizedBookHost host, DocumentViews
     SuppressionScope synchronizing, SuppressionScope restoring )
 {
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
 
     private static string Caption( BookSide side ) => side == BookSide.Original ? ControlsText.Original : ControlsText.Revision;

@@ -19,13 +19,21 @@ public interface IDocumentPaneHost
     bool PdfFocused { get; }
     bool Closed { get; }
     EventWork Events { get; }
+
     string Caption( string key );
+
     bool Enabled( string id );
+
     Task ExecuteAsync( string id );
+
     Button Command( string id, string label, string icon );
+
     Control WithFloatingDocument( SourceBuffer[] buffers, Func<Control> views );
+
     void CancelChangeNavigation();
+
     void EndReveal( BookSide side );
+
     void ActivateBookSource( BookSide side, string path );
 }
 
@@ -47,7 +55,9 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
     }
 
     private EditingSession Session => host.Session;
+
     private WorkspaceState State => Session.Workspace;
+
     private DocumentViews Views => host.Views;
 
     /// <summary>Book panes in visual order, excluding the optional scan and print preview.</summary>
@@ -86,7 +96,9 @@ public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface 
             return Views.Render( side, () => BuildBookPane( side, title ) );
         var original = side == BookSide.Original;
         var source = original ? DocumentSurfacesText.OriginalSourceName : DocumentSurfacesText.RevisionSourceName;
-        return Frame( BookSourceKind( side ), title, ControlsText.Format( DocumentSurfacesText.NoLoaded, source ),
+        return Frame( BookSourceKind( side ),
+            title,
+            ControlsText.Format( DocumentSurfacesText.NoLoaded, source ),
             host.Command( original ? "open-original" : "open-revision", ControlsText.Format( DocumentSurfacesText.Open, source ), "document" ) );
     }
 
