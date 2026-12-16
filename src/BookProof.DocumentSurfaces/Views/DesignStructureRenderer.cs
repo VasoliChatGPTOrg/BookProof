@@ -208,7 +208,10 @@ public sealed class DesignStructureRenderer( RenderedDesignDocument document, De
         }
         else
         {
-            var button = new Button { Classes = { StudioClasses.DesignImageTarget } };
+            var button = new Button
+            {
+                Classes = { StudioClasses.DesignImageTarget }
+            };
             button.Click += ( _, args ) =>
             {
                 if ( ReferenceEquals( args.Source, button ) )
