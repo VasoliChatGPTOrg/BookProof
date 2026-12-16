@@ -10,6 +10,7 @@ using AvaloniaEdit.Editing;
 using AvaloniaEdit.Folding;
 using TextEditor = AvaloniaEdit.TextEditor;
 using Vipl.BookProof.DocumentSurfaces;
+using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Navigation.Localization;
 using Vipl.BookProof.Review.Localization;
 
@@ -35,6 +36,7 @@ internal sealed partial class GuiSuite
 
     private void LanguageAndSource()
     {
+        // #654, #677 and #646. Full Studio places formatting actions between paste and Code completion.
         Test( "Code context menu orders history, copy, navigation, folding and transforms and runs commands on the activated surface",
             () =>
         {
@@ -45,12 +47,15 @@ internal sealed partial class GuiSuite
             var executed = new List<string>();
             var activations = 0;
 
-            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution );
+            var menu = SourceContextMenu.Create( editor, SourceGrammar.Css, History, () => activations ++, _ => null, RecordExecution, SourceFormattingMenu.Entries( UiText.Lookup ) );
             var items = menu.Items.OfType<MenuItem>().ToArray();
             Check( items[ 0 ].Header as string == "Undo" && items[ 1 ].Header as string == SourceEditingText.CopySelectedSource && items[ 2 ].Header as string == SourceEditingText.SelectResourceSource );
             items.Single( item => item.Header as string == SourceEditingText.SourceMatchCssBracketMenu ).RaiseEvent( new RoutedEventArgs( MenuItem.ClickEvent ) );
             Dispatcher.UIThread.RunJobs();
             Check( executed.SequenceEqual( [ "source-match-bracket" ] ) && activations == 1 );
+            var paste = Array.FindIndex( items, item => item.Header as string == ControlsText.PasteWithOptions );
+            Check( paste >= 0 && items[ paste + 1 ].Header as string == FormattingText.ClearInlineFormatting &&
+                items[ paste + 6 ].Header as string == FormattingText.InsertSoftHyphen && items[ paste + 7 ].Header as string == SourceEditingText.SourceCompleteXhtmlMenu );
             var folding = items.Single( item => item.Header as string == SourceEditingText.Folding );
             Check( folding.Items.OfType<MenuItem>().Count() == 3 && items.Any( item => item.Header as string == SourceEditingText.SourceRenameMenu ) && items.All( item => item.Header as string != SourceEditingText.GoToMatchingXMLTag ) );
             return;

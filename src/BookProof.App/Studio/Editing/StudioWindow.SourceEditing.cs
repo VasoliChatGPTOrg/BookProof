@@ -42,7 +42,8 @@ public sealed partial class StudioWindow
             menu => DraftHistory.AddMenu( menu, buffer, EditorView.Code ),
             () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code ),
             CommandUnavailable,
-            StartCommand );
+            StartCommand,
+            SourceFormattingMenu.Entries( UiText.Lookup ) );
 
     private void CompletionPreferenceChanged( string status )
     {

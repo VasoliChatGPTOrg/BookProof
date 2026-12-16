@@ -1150,6 +1150,12 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertCountEqual(['RibbonModule.cs', 'StudioWindow.WorkspaceRibbon.cs',
                                'StudioWindow.DesignContextMenu.cs'], [Path(path).name for path in row['placements']])
 
+    def test_source_menu_tracks_the_installed_formatting_tables(self):
+        # #654 and #677. Code supplies paste and completion itself. Formatting contributes six commands by table.
+        placed = {row['id'] for row in self.rows if 'src/BookProof.Formatting/SourceFormattingMenu.cs' in row['placements']}
+        self.assertEqual({'clear-formatting', 'copy-formatting', 'apply-formatting', 'typography',
+                          'insert-nbsp', 'insert-soft-hyphen'}, placed)
+
     def test_module_definition_alone_does_not_prove_registration(self):
         # #646: a handler's constant may still be referenced by metadata after its registration disappears.
         directory = ROOT / 'src/BookProof.Lexicon'

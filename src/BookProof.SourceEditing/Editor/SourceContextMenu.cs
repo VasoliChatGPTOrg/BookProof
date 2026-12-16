@@ -1,16 +1,15 @@
-using Vipl.BookProof.Formatting.Localization;
-
 using TextEditor = AvaloniaEdit.TextEditor;
 
-namespace Vipl.BookProof.App.Editing;
+namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>
 /// The Code surface's context menu: shared document history, copy and select-all, then navigation, folding and transform
 /// commands. Opening the menu activates the surface and enables only the commands that are available now.
 /// </summary>
-internal static class SourceContextMenu
+public static class SourceContextMenu
 {
-    internal static ContextMenu Create( TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate, Func<string, string?> unavailable, Action<string> execute )
+    public static ContextMenu Create( TextEditor editor, SourceGrammar grammar, Action<ContextMenu> addHistory, Action activate,
+        Func<string, string?> unavailable, Action<string> execute, IEnumerable<( string Title, string Id )> formatting )
     {
         var menu = new ContextMenu();
         addHistory( menu );
@@ -45,7 +44,7 @@ internal static class SourceContextMenu
         menu.Items.Add( folding );
         AddCommands( folding, FoldingCommands );
         menu.Items.Add( new Separator() );
-        AddCommands( menu, TransformCommands );
+        AddCommands( menu, TransformCommands( formatting ) );
         return menu;
 
         void AddCommands( ItemsControl parent, ( string Title, string Id )[] entries )
@@ -85,15 +84,10 @@ internal static class SourceContextMenu
     ];
 
     /// <summary>Completion, formatting, cleanup, language, wrapping and rename commands that change the source draft.</summary>
-    private static ( string Title, string Id )[] TransformCommands =>
+    private static ( string Title, string Id )[] TransformCommands( IEnumerable<( string Title, string Id )> formatting ) =>
     [
         ( ControlsText.PasteWithOptions, "paste" ),
-        ( FormattingText.ClearInlineFormatting, "clear-formatting" ),
-        ( FormattingText.CopyInlineFormatting, "copy-formatting" ),
-        ( FormattingText.ApplyCopiedInlineFormatting, "apply-formatting" ),
-        ( FormattingText.TypographyCorrections, "typography" ),
-        ( FormattingText.InsertNonbreakingSpace, "insert-nbsp" ),
-        ( FormattingText.InsertSoftHyphen, "insert-soft-hyphen" ),
+        .. formatting,
         ( SourceEditingText.SourceCompleteXhtmlMenu, "source-complete" ),
         ( SourceEditingText.SourceFormatAttributesMenu, "format-source" ),
         ( SourceEditingText.SourceCleanHtmlMenu, "clean-html" ),

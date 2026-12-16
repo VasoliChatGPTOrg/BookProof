@@ -151,6 +151,7 @@ ZOTERO_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.ZoteroCon
 REFERENCE_PANEL = ROOT / 'src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs'
 TYPOGRAPHY_COMMANDS = ROOT / 'src/BookProof.Formatting/TypographyCommands.cs'
 INLINE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('InlineFormattingCommands.cs')
+SOURCE_FORMATTING_MENU = TYPOGRAPHY_COMMANDS.with_name('SourceFormattingMenu.cs')
 INLINE_PANEL = EDITING_PANEL.with_name('StudioWindow.InlineFormatting.cs')
 STYLE_COMMANDS = TYPOGRAPHY_COMMANDS.with_name('StyleCommands.cs')
 STYLE_PANEL = ROOT / 'src/BookProof.App/Studio/Documents/StudioWindow.Styles.cs'
@@ -1107,6 +1108,10 @@ def rows():
         registrations.setdefault(PANEL_FOCUS, set()).update(groups)
     definitions, module_handlers, surfaces = module_catalog(sources)
     typed_placements = {path: keys for path, text in sources.items() if (keys := ribbon_targets(text) | placement_targets(text))}
+    # #654 and #677. The editor can omit formatting. Only count groups actually supplied by its host.
+    if 'SourceFormattingMenu.Entries( UiText.Lookup )' in without_comments(sources.get(SOURCE_PANEL, '')):
+        entries = without_comments(sources.get(SOURCE_FORMATTING_MENU, ''))
+        typed_placements[SOURCE_FORMATTING_MENU] = set(re.findall(r'\.\. ((?:InlineFormatting|Typography)Commands\.\w+)', entries))
     if workspace_picker_bound(sources):
         typed_placements.setdefault(WORKSPACE_PICKER, set()).add(WORKSPACE_IDS)
     # A project such as BookProof.Workspaces.Compare also holds command logic. Only its UI files place commands.

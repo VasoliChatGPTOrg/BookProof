@@ -1,6 +1,8 @@
 using Avalonia.Controls;
 using Vipl.BookProof.BlockEditing;
+using Vipl.BookProof.SourceEditing.Localization;
 using Vipl.BookProof.UI.Controls;
+using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
@@ -28,6 +30,17 @@ internal sealed partial class SourceEditingSuite
             dialog.FindControl<TextBox>( "AttributeNewValue" )!.Text = "Opening";
             Check( view.Candidate().SequenceEqual( new ElementAttribute[] { new( "id", "second" ), new( "title", "Opening" ) } ), "The dialog did not return the edited, removed and added attributes" );
             dialog.Close();
+            return Task.CompletedTask;
+        } );
+
+        // #654 and #677. The Code surface works without Formatting. The Full menu stays in GuiSuite.LanguageAndSource.
+        await Test( "Code keeps its own actions when the host omits formatting", () =>
+        {
+            var menu = SourceContextMenu.Create( new AvaloniaEdit.TextEditor(), SourceGrammar.Xml, _ => { }, () => { }, _ => null, _ => { }, [] );
+            var labels = menu.Items.OfType<MenuItem>().Select( item => item.Header as string ).ToList();
+            var paste = labels.IndexOf( ControlsText.PasteWithOptions );
+            Check( paste >= 0 && labels[ paste + 1 ] == SourceEditingText.SourceCompleteXhtmlMenu );
+            Check( labels.Contains( SourceEditingText.GoToMatchingXMLTag ) && !labels.Contains( SourceEditingText.SourceMatchCssBracketMenu ) );
             return Task.CompletedTask;
         } );
 

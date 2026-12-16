@@ -75,13 +75,13 @@ None.
 | `page-auto-increment` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `page-from-pdf` | Insert | `MarkerCommands.cs` | `EditRibbon.cs` | `GuiSuite.Breaks.cs`<br>`RichContentSuite.Markers.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `paste` | Edit | `StudioWindow.Paste.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CustomWorkspaces.cs`<br>`GuiSuite.PasteEditing.cs`<br>`GuiSuite.RibbonMigration.cs`<br>`CustomWorkspaceSuite.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `clear-formatting` | Edit | `InlineFormattingCommands.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `clear-formatting` | Edit | `InlineFormattingCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs` | `GuiSuite.BookThemes.cs`<br>`GuiSuite.CharacterFormatting.cs`<br>`GuiSuite.ContextMenus.cs`<br>`GuiSuite.DirectFormatting.cs`<br>`GuiSuite.DividerSync.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `font-size-increase` | Font | `StudioWindow.Fonts.cs` | `PrintRibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `font-size-decrease` | Font | `StudioWindow.Fonts.cs` | `PrintRibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.HomeTypography.cs` | ribbon-v8.2 |
 | `small-caps` | Font | `StudioWindow.Fonts.cs` | `StudioWindow.RibbonCommands.cs`<br>`EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`FormattingSuite.Dialogs.cs`<br>`ReferenceSuite.BibliographyGeneration.cs`<br>`Program.cs` | ribbon-v8.2 |
-| `copy-formatting` | Edit | `InlineFormattingCommands.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `apply-formatting` | Edit | `InlineFormattingCommands.cs` | `SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.CharacterFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `typography` | Edit | `TypographyCommands.cs` | `SourceContextMenu.cs`<br>`PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`CompareRibbon.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs` | `GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs`<br>`Program.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `copy-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `GuiSuite.CharacterFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `apply-formatting` | Edit | `InlineFormattingCommands.cs` | `EditRibbon.cs`<br>`SourceFormattingMenu.cs` | `GuiSuite.CharacterFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `typography` | Edit | `TypographyCommands.cs` | `PrintRibbonCommands.cs`<br>`ProofingRibbon.cs`<br>`CompareRibbon.cs`<br>`EditRibbon.cs`<br>`ReadingRibbon.cs`<br>`SourceFormattingMenu.cs` | `GuiSuite.SkinMetrics.cs`<br>`GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs`<br>`Program.cs`<br>`Program.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `cleanup-ligatures` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-sub` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `script-super` | Font | `InlineFormattingCommands.cs` | `EditRibbon.cs` | `GuiSuite.InlineFormatting.cs`<br>`FormattingSuite.InlineFormatting.cs` | ribbon-v7.1, ribbon-v8.2 |
@@ -90,8 +90,8 @@ None.
 | `insert-dash` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `dash-variants` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v8.2 |
 | `quote-pairs` | TypographyGroup | `TypographyCommands.cs` | `EditRibbon.cs` | `GuiSuite.HomeTypography.cs`<br>`FormattingSuite.Typography.cs` | ribbon-v8.2 |
-| `insert-nbsp` | Edit | `TypographyCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
-| `insert-soft-hyphen` | Edit | `TypographyCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
+| `insert-nbsp` | Edit | `TypographyCommands.cs` | `SourceFormattingMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
+| `insert-soft-hyphen` | Edit | `TypographyCommands.cs` | `SourceFormattingMenu.cs` | `GuiSuite.Typography.cs`<br>`FormattingSuite.Typography.cs` | workspaces-v17 |
 | `insert-table` | Table | `TableCommands.cs` | `ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs`<br>`Program.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `table-row-above` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs` | `GuiSuite.TableEditing.cs` | ribbon-v7.1 |
 | `table-row-below` | Table | `TableCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.TableEditing.cs`<br>`RichContentSuite.cs` | ribbon-v7.1 |
@@ -108,12 +108,12 @@ None.
 | `source-collapse-folds` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-expand-folds` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-match-bracket` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
-| `source-go-line` | Source | `SourceCommands.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `source-go-line` | Source | `SourceCommands.cs` | `ContextRibbons.cs`<br>`SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `source-match-tag` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-open-reference` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.InertPreview.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
-| `source-find` | Source | `SourceCommands.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`Program.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `source-find` | Source | `SourceCommands.cs` | `ContextRibbons.cs`<br>`SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.ShellAndSources.cs`<br>`Program.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `source-replace` | Source | `SourceCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
-| `element-language` | Language | `SourceLanguageCommands.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ProofingRibbon.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.TextInspector.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `element-language` | Language | `SourceLanguageCommands.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ProofingRibbon.cs`<br>`SourceContextMenu.cs` | `GuiSuite.ContextMenus.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.TextInspector.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `detect-language` | Review | `SourceLanguageCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `proof-no-language` | Review | `ProofingCorrectionCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Corrections.cs` | ribbon-v7.1 |
 | `proof-ocr` | Review | `ProofingScanCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Scans.cs` | ribbon-v7.1 |
@@ -142,7 +142,7 @@ None.
 | `manage-ignore` | Review | `ProofingSettingsCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.Settings.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `proof-issue-previous` | Review | `ProofingCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.TextTransforms.cs`<br>`ProofingSuite.cs` | ribbon-v7.1 |
 | `proof-issue-next` | Review | `ProofingCommands.cs` | `ProofingRibbon.cs` | `GuiSuite.FindingsRegistry.cs`<br>`GuiSuite.LanguageProofing.cs`<br>`GuiSuite.ProofingIssuesPanel.cs`<br>`GuiSuite.ProofingReplacements.cs`<br>`GuiSuite.TextTransforms.cs`<br>`GuiSuite.TypographyProofing.cs`<br>`ProofingSuite.cs` | ribbon-v7.1 |
-| `document-language` | Language | `SourceLanguageCommands.cs` | `SourceContextMenu.cs`<br>`ProofingRibbon.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `document-language` | Language | `SourceLanguageCommands.cs` | `ProofingRibbon.cs`<br>`SourceContextMenu.cs` | `GuiSuite.LanguageAndSource.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `layout-edit` | Workspace | `LayoutCommands.cs` | `WorkspaceLayoutChoice.cs` | `GuiSuite.BookContents.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `layout-compare` | Workspace | `LayoutCommands.cs` | `StudioWindow.Workspaces.cs`<br>`WorkspaceLayoutChoice.cs` | `GuiSuite.Docking.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `layout-pdf` | Workspace | `LayoutCommands.cs` | `StudioWindow.Workspaces.cs`<br>`WorkspaceLayoutChoice.cs` | `GuiSuite.Contrast.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`Program.cs`<br>`ShellSuite.cs` | ribbon-v8.2 |
@@ -158,9 +158,9 @@ None.
 | `show-blocking-error` | Validation | `ProjectFileCommands.cs` | — | `GuiSuite.FileCommands.cs`<br>`ShellSuite.cs` | workspaces-v17 |
 | `pdf-night-colors` | PDF | `PdfCommands.cs` | — | `GuiSuite.ThemeAndPdf.cs`<br>`WorkspaceCapture.cs`<br>`PdfEvidenceSuite.cs` | workspaces-v17 |
 | `licenses` | Help | `StudioWindow.Actions.cs` | — | `GuiSuite.ShellCommandCoverage.cs` | workspaces-v17 |
-| `format-source` | EPUB | `SourceTransformCommands.cs` | `SourceContextMenu.cs`<br>`ContextRibbons.cs`<br>`ValidationRibbons.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.SourceScope.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `format-source` | EPUB | `SourceTransformCommands.cs` | `ContextRibbons.cs`<br>`ValidationRibbons.cs`<br>`SourceContextMenu.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.IdentityAndLayouts.cs`<br>`GuiSuite.SourceScope.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `source-scope` | EPUB | `SourceTransformCommands.cs` | — | `GuiSuite.SourceScope.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
-| `clean-html` | EPUB | `SourceTransformCommands.cs` | `SourceContextMenu.cs`<br>`ValidationRibbons.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.SourceScope.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
+| `clean-html` | EPUB | `SourceTransformCommands.cs` | `ValidationRibbons.cs`<br>`SourceContextMenu.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.SourceScope.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `source-complete` | EPUB | `SourceCompletionCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.FindAndHistory.cs`<br>`GuiSuite.LanguageAndSource.cs`<br>`GuiSuite.TypingCompletion.cs`<br>`SourceEditingSuite.cs` | ribbon-v7.1 |
 | `source-wrap` | EPUB | `SourceTransformCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Editing.cs`<br>`GuiSuite.ValidationProfile.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
 | `source-unwrap` | EPUB | `SourceTransformCommands.cs` | `SourceContextMenu.cs` | `GuiSuite.Editing.cs`<br>`SourceEditingSuite.cs` | workspaces-v17 |
@@ -348,7 +348,7 @@ None.
 | `toc` | EPUB | `ContentsCommands.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.PublicationReadiness.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`CoreSuite.ReportsAndPdf.cs`<br>`EpubNavigationSuite.Contents.cs`<br>`EpubStructureSuite.cs`<br>`ReferenceSuite.BibliographySettings.cs`<br>`ReferenceSuite.Navigation.cs`<br>`BookFixtureSuite.Contents.cs` | ribbon-v7.1, ribbon-v8.2, workspaces-v17 |
 | `structure-overview` | EPUB | `ContentsCommands.cs` | — | `GuiSuite.StructureOverview.cs`<br>`EpubStructureSuite.cs` | workspaces-v17 |
 | `generate-toc` | EPUB | `ContentsCommands.cs` | `ReferencesRibbon.cs`<br>`ValidationRibbons.cs` | `GuiSuite.CommandMatrix.cs`<br>`GuiSuite.Contents.cs`<br>`GuiSuite.ReferencesRibbon.cs`<br>`EpubStructureSuite.cs` | ribbon-v7.1, ribbon-v8.2 |
-| `element-attributes` | EPUB | `StudioWindow.Attributes.cs` | `SourceContextMenu.cs`<br>`StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`EditRibbon.cs` | `GuiSuite.Attributes.cs` | ribbon-v7.1, ribbon-v8.2 |
+| `element-attributes` | EPUB | `StudioWindow.Attributes.cs` | `StudioWindow.DesignContextMenu.cs`<br>`ContextRibbons.cs`<br>`SourceContextMenu.cs`<br>`EditRibbon.cs` | `GuiSuite.Attributes.cs` | ribbon-v7.1, ribbon-v8.2 |
 | `file-add-document` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`GuiSuite.PinnedTabAcceptance.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
 | `file-rename` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
 | `file-references` | EPUB | `EpubFileCommands.cs` | — | `GuiSuite.Files.cs`<br>`EpubStructureSuite.cs` | ribbon-v8.2 |
