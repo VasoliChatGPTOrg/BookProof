@@ -435,7 +435,7 @@ class ModuleBuildTests(unittest.TestCase):
         changed = {**files, path: (files[path][0], 'c' * 40)}
         after = plan(registry, changed)['modules']
         self.assertEqual({owner, 'BookProof.Module.Preparation', 'BookProof.Module.Automation', 'BookProof.Module.Proofing',
-                          'BookProof.Module.Formatting', 'BookProof.Module.Print'},
+                          'BookProof.Module.SourceEditing', 'BookProof.Module.Formatting', 'BookProof.Module.Print'},
                          {m['id'] for m in after if m['version'] != before[m['id']]['version']})
 
     def test_style_worker_is_independent_of_layout_and_editor(self):
@@ -496,7 +496,7 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: SourceEditing owns its dialogs as well, so it consumes the shared UI package.
         # #677. Typography previews apply through the same guarded editor as the other content commands.
         self.check_session_package('SourceEditing', 'SourceEditingSession', 'Edit workspace and source editor', owns_catalog=True, owns_dialogs=True,
-                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.Formatting',))
+                                   uses=('BookProof.Module.DocumentNavigation', 'BookProof.Module.Typography'), dependents=('BookProof.Module.Formatting',))
 
     def test_document_tabs_do_not_rebuild_editors_or_layouts(self):
         # #646 and #667. A tab change needs neither the Edit layout nor the source editor.

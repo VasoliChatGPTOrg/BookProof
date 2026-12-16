@@ -23,6 +23,22 @@ internal sealed partial class ProofingSuite : BookFixtureSuite
     {
         await TypographyFindingChecks();
 
+        // #650 and #677: source corrections and dictionary selection must use the same inherited language.
+        await Test( "Proofing uses the language of the selected text and escapes XHTML corrections",
+            () =>
+        {
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><body><p lang='en'>teh</p></body></html>";
+            var start = source.IndexOf( "teh", StringComparison.Ordinal );
+            var end = start + 3;
+            var term = ProofingSelection.CaptureSelection( source, start, end, "sr" );
+            Check( term == ( "teh", "en" ) );
+            AutocorrectOptions options = new( Enabled: true );
+            AutocorrectRule[] rules = [ new( "en", "teh", "the &" ) ];
+            Check( options.ForXhtmlBoundary( source, end, " ", "sr", rules )?.After == "the &amp; " );
+            Check( options.ForTypedBoundary( term.Text, term.Text.Length, " ", "sr", rules ) is null );
+            return Task.CompletedTask;
+        } );
+
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

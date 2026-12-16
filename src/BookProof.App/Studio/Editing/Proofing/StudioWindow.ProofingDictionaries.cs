@@ -32,7 +32,7 @@ public sealed partial class StudioWindow
     {
         var input = context.Selection;
         var fallback = input.Source.Book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
-        var selected = await Task.Run( () => ProofingTerm.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token );
+        var selected = await Task.Run( () => ProofingSelection.CaptureSelection( input.Source.Text, input.Range.Anchor, input.Range.Active, fallback, work.Token ), work.Token );
         if ( !Current() )
             return;
         var personal = command == ProofingSettingsCommands.PersonalWord;

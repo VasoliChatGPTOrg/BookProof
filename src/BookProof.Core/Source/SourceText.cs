@@ -8,6 +8,29 @@ public static class SourceText
 {
     private const int CancellationPollMask = 4095;
 
+    /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
+    public static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
+    {
+        for ( var offset = start; offset < end; )
+        {
+            ct.ThrowIfCancellationRequested();
+            var unit = SourceCharacterUnits.At( source, offset, end );
+            if ( unit.Decoded is { } decoded )
+            {
+                text.Append( decoded );
+            }
+            else
+            {
+                text.Append( source[ offset ] );
+            }
+            for ( var index = 0; index < unit.Characters; index ++ )
+            {
+                origins.Add( new( offset, unit.Length ) );
+            }
+            offset += unit.Length;
+        }
+    }
+
     public static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
         && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
 

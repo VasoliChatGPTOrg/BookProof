@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>Author-text groups with one source range per decoded UTF-16 character; inline markup counts nothing.</summary>
 public sealed partial record TypographyText( string Text, ImmutableArray<SourceTextRange> Origins, string Language )
@@ -22,7 +22,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
 
         internal void Append( string source, int start, int end, CancellationToken ct )
         {
-            Decode( source, start, end, _text, _origins, ct );
+            SourceText.Decode( source, start, end, _text, _origins, ct );
             End = end;
         }
 
@@ -33,29 +33,6 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
     {
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         return SourceXml.At( elements, anchor, active )?.Effective;
-    }
-
-    /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
-    public static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
-    {
-        for ( var offset = start; offset < end; )
-        {
-            ct.ThrowIfCancellationRequested();
-            var unit = SourceCharacterUnits.At( source, offset, end );
-            if ( unit.Decoded is { } decoded )
-            {
-                text.Append( decoded );
-            }
-            else
-            {
-                text.Append( source[ offset ] );
-            }
-            for ( var index = 0; index < unit.Characters; index ++ )
-            {
-                origins.Add( new( offset, unit.Length ) );
-            }
-            offset += unit.Length;
-        }
     }
 
     /// <summary>Words of author text: runs of letters, combining marks, digits and underscores.</summary>

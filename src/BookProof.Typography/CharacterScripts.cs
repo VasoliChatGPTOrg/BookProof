@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Typography;
 
 /// <summary>The script classification shared by language detection and mixed-script diagnostics.</summary>
 public static class CharacterScripts
