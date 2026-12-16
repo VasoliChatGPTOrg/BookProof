@@ -6,7 +6,7 @@ public sealed partial class StudioWindow
 {
     private void RegisterComparisonTools()
     {
-        ComparisonTools commands = new( () => Decisions, CurrentReviewQueue, UiText.Lookup );
+        ComparisonTools commands = new( () => Decisions, ReviewActions.CurrentReviewQueue, UiText.Lookup );
         commands.Register( _commandRouter,
             ShowSourceComparisonAsync,
             ShowChangeTypesAsync,

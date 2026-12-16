@@ -2326,9 +2326,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="MergeCommandWithDirection" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="ChangeTypesUnavailable" xml:space="preserve">
-    <value>Otvorite Original i Reviziju da pregledate vrste promena.</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -2337,24 +2334,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="AcceptSelectedRevision" xml:space="preserve">
     <value>Prihvati Reviziju za izabranu promenu</value>
-  </data>
-  <data name="ProcessingReviewAction" xml:space="preserve">
-    <value>Obrada izabrane radnje pregleda…</value>
-  </data>
-  <data name="RevisionAccepted" xml:space="preserve">
-    <value>Revizija je zadržana; odluka pregleda je zabeležena.</value>
-  </data>
-  <data name="RevisionAlreadyReviewed" xml:space="preserve">
-    <value>Ova promena Revizije je već pregledana.</value>
-  </data>
-  <data name="OriginalTextRestored" xml:space="preserve">
-    <value>Tekst promene iz Originala je vraćen u Reviziju.</value>
-  </data>
-  <data name="CorrectionApplied" xml:space="preserve">
-    <value>Ispravka je primenjena na Reviziju.</value>
-  </data>
-  <data name="CorrectionUnchanged" xml:space="preserve">
-    <value>Ispravka je jednaka Reviziji; knjiga nije promenjena.</value>
   </data>
   <data name="BatchReview" xml:space="preserve">
     <value>Grupni pregled</value>
@@ -2365,12 +2344,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="AcceptVisibleQueue" xml:space="preserve">
     <value>Prihvati vidljive promene iz liste…</value>
   </data>
-  <data name="ReviewBatchFilters" xml:space="preserve">
-    <value>Filter pregleda: {0}; pretraga: {1}; opseg teksta: {2}.</value>
-  </data>
-  <data name="ReviewBatchNoSearch" xml:space="preserve">
-    <value>bez pretrage</value>
-  </data>
   <data name="ReviewBatchSelectFile" xml:space="preserve">
     <value>Izaberite vidljivu promenu sa izvornom datotekom pre pregleda ovog opsega.</value>
   </data>
@@ -2379,12 +2352,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ReviewBatchChanged" xml:space="preserve">
     <value>Poređenje ili opseg grupe se promenio. Ponovo otvorite pregled grupe.</value>
-  </data>
-  <data name="ReviewBatchAccepted" xml:space="preserve">
-    <value>Zabeležene odluke o Reviziji: {0}; već pregledane: {1}. Jedno poništavanje vraća odluke grupe.</value>
-  </data>
-  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
-    <value>Promene iz pregleda su već pregledane. Nije dodat novi korak poništavanja.</value>
   </data>
   <data name="InterfaceLanguageApplied" xml:space="preserve">
     <value>Jezik interfejsa: {0} · otvoreni radni prostor ga sada koristi · jezik knjige je nepromenjen</value>
@@ -3243,9 +3210,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Izveštaj o validaciji je izvezen kao tekst</value>
-  </data>
-  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
-    <value>Sadržaj poređenja: {0}. Trenutni red prikazuje {1} izmena. Grupa uključuje i izmene skrivene filterima reda.</value>
   </data>
   <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
     <value>Biblioteka stilova nije upisana; odredište i knjiga su nepromenjeni.</value>

@@ -24,8 +24,7 @@ public sealed partial class StudioWindow : IDisposable
         _positionWork.Dispose();
         _recoveryWork.Dispose();
         _resourcePreview?.Dispose();
-        _reviewActions.Dispose();
-        _reviewBatches.Dispose();
+        _reviewWorkflow?.Dispose();
         _reviewRefresh.Dispose();
         _sourceEdits.Dispose();
         _sourceCompletion.Dispose();

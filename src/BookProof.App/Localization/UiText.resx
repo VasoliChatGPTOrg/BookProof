@@ -2326,9 +2326,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="MergeCommandWithDirection" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
-  <data name="ChangeTypesUnavailable" xml:space="preserve">
-    <value>Open an Original and Revision to inspect change types.</value>
-  </data>
   <data name="AnalyzedSourcePosition" xml:space="preserve">
     <value>{0} · {1} · {2}:{3}</value>
   </data>
@@ -2337,24 +2334,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="AcceptSelectedRevision" xml:space="preserve">
     <value>Accept Revision for the selected change</value>
-  </data>
-  <data name="ProcessingReviewAction" xml:space="preserve">
-    <value>Processing the selected review action…</value>
-  </data>
-  <data name="RevisionAccepted" xml:space="preserve">
-    <value>Revision retained; the review decision is recorded.</value>
-  </data>
-  <data name="RevisionAlreadyReviewed" xml:space="preserve">
-    <value>This Revision change is already reviewed.</value>
-  </data>
-  <data name="OriginalTextRestored" xml:space="preserve">
-    <value>The Original hunk text was restored to Revision.</value>
-  </data>
-  <data name="CorrectionApplied" xml:space="preserve">
-    <value>The correction was applied to Revision.</value>
-  </data>
-  <data name="CorrectionUnchanged" xml:space="preserve">
-    <value>The correction matches Revision; the book is unchanged.</value>
   </data>
   <data name="BatchReview" xml:space="preserve">
     <value>Batch review</value>
@@ -2365,12 +2344,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="AcceptVisibleQueue" xml:space="preserve">
     <value>Accept visible Changes queue…</value>
   </data>
-  <data name="ReviewBatchFilters" xml:space="preserve">
-    <value>Review filter: {0}; search: {1}; text scope: {2}.</value>
-  </data>
-  <data name="ReviewBatchNoSearch" xml:space="preserve">
-    <value>none</value>
-  </data>
   <data name="ReviewBatchSelectFile" xml:space="preserve">
     <value>Select a visible change with a source file before previewing this scope.</value>
   </data>
@@ -2379,12 +2352,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ReviewBatchChanged" xml:space="preserve">
     <value>The comparison or batch scope changed. Reopen the batch preview.</value>
-  </data>
-  <data name="ReviewBatchAccepted" xml:space="preserve">
-    <value>Revision decisions recorded: {0}; already reviewed: {1}. One Undo restores the batch decisions.</value>
-  </data>
-  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
-    <value>The previewed hunks are already reviewed. No new Undo step was added.</value>
   </data>
   <data name="InterfaceLanguageApplied" xml:space="preserve">
     <value>Interface language: {0} · the open workspace now uses it · the book language is unchanged</value>
@@ -3243,9 +3210,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ValidationTextReportExported" xml:space="preserve">
     <value>Validation report exported as text</value>
-  </data>
-  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
-    <value>Comparison content: {0}. The current queue shows {1} changes. This batch includes changes hidden by queue filters.</value>
   </data>
   <data name="StyleLibraryExportFailedMessage" xml:space="preserve">
     <value>The style library was not written; the destination and the book are unchanged.</value>

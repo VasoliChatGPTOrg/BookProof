@@ -275,7 +275,7 @@ public sealed partial class StudioWindow
 
     private void RegisterChangeNavigation()
     {
-        ChangeQueueCommands commands = new( () => Decisions, CurrentReviewQueue, UiText.Lookup );
+        ChangeQueueCommands commands = new( () => Decisions, ReviewActions.CurrentReviewQueue, UiText.Lookup );
         _changeNavigationCommands = commands.Register( _commandRouter, SelectAsync, Status, () => FilterLiveChanges(), RefreshAsync );
         return;
 
@@ -292,7 +292,7 @@ public sealed partial class StudioWindow
         {
             FilterLiveChanges( cursor is null );
             UpdateFileCommands();
-            return cursor is null ? Task.CompletedTask : FollowQueueAsync( cursor );
+            return cursor is null ? Task.CompletedTask : ReviewActions.FollowQueueAsync( cursor );
         }
     }
 

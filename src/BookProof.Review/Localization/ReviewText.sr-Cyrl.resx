@@ -453,4 +453,40 @@
   <data name="TextContent" xml:space="preserve">
     <value>Текстуални садржај</value>
   </data>
+  <data name="ChangeTypesUnavailable" xml:space="preserve">
+    <value>Отворите Оригинал и Ревизију да прегледате врсте промена.</value>
+  </data>
+  <data name="CorrectionApplied" xml:space="preserve">
+    <value>Исправка је примењена на Ревизију.</value>
+  </data>
+  <data name="CorrectionUnchanged" xml:space="preserve">
+    <value>Исправка је једнака Ревизији; књига није промењена.</value>
+  </data>
+  <data name="OriginalTextRestored" xml:space="preserve">
+    <value>Текст промене из Оригинала је враћен у Ревизију.</value>
+  </data>
+  <data name="ProcessingReviewAction" xml:space="preserve">
+    <value>Обрада изабране радње прегледа…</value>
+  </data>
+  <data name="ReviewBatchAccepted" xml:space="preserve">
+    <value>Забележене одлуке о Ревизији: {0}; већ прегледане: {1}. Једно поништавање враћа одлуке групе.</value>
+  </data>
+  <data name="ReviewBatchAlreadyReviewed" xml:space="preserve">
+    <value>Промене из прегледа су већ прегледане. Није додат нови корак поништавања.</value>
+  </data>
+  <data name="ReviewBatchFilters" xml:space="preserve">
+    <value>Филтер прегледа: {0}; претрага: {1}; опсег текста: {2}.</value>
+  </data>
+  <data name="ReviewBatchNoSearch" xml:space="preserve">
+    <value>без претраге</value>
+  </data>
+  <data name="ReviewBatchWholeBookFilters" xml:space="preserve">
+    <value>Садржај поређења: {0}. Тренутни ред приказује {1} измена. Група укључује и измене скривене филтерима реда.</value>
+  </data>
+  <data name="RevisionAccepted" xml:space="preserve">
+    <value>Ревизија је задржана; одлука прегледа је забележена.</value>
+  </data>
+  <data name="RevisionAlreadyReviewed" xml:space="preserve">
+    <value>Ова промена Ревизије је већ прегледана.</value>
+  </data>
 </root>

@@ -1,71 +1,51 @@
-using Vipl.BookProof.Review;
-
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    // Session: kept, a command run that reads the comparison and the session when it starts.
-    private readonly LatestOperation _reviewActions = new();
+    private ReviewWorkflow? _reviewWorkflow;
+    private ReviewWorkflow ReviewActions => _reviewWorkflow ??= new( new ReviewHost( this ), UiText.Lookup );
 
-    private Task ApplyReviewActionAsync( ChangeReviewAction action ) => _reviewActions.RunAsync( async work =>
+    private sealed class ReviewHost( StudioWindow window ) : IReviewWorkspaceHost
     {
-        if ( LiveComparison is not { } comparison || _liveChange is not { } change )
-            return;
-        var session = Session;
-        var correction = _correction.After.Text ?? "";
-        GlobalStatus.Text = UiText.ProcessingReviewAction;
-        var result = await session.ReviewChangeAsync( comparison, change, action, correction, work.Token );
-        if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
-            return;
-        var advance = _liveChange?.Fingerprint == change.Fingerprint;
-        var cursor = ReviewQueueCursor.Capture( _navigation.Changes.Results.Items.OfType<TextChange>(), change );
-        var version = session.ChangeVersion;
-        if ( result.ContentChanged )
-        {
-            await RefreshAfterStructureChangeAsync();
-        }
-        else
-        {
-            FilterLiveChanges();
-            UpdateLiveCorrection();
-            UpdateFileCommands();
-        }
+        public EditingSession Session => window.Session;
+        public ReviewSession? Decisions => window.Decisions;
+        public Comparison? Comparison => window.LiveComparison;
+        public TextChange? Focus => window._liveChange;
+        public bool Current => window._analysis.IsComparisonCurrent( Session.Project );
+        public bool Closed => window._closed;
+        public ChangesPanel Changes => window._navigation.Changes;
+        public CorrectionPanel Correction => window._correction;
 
-        if ( !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
-            return;
+        public Task<bool> ConfirmAsync( ReviewBatchRequest request ) => window.Dialogs.ReviewBatchAsync( window, request );
 
-        switch ( action )
+        public IDisposable LockInput() => window._inputGate.Lock( Correction.After, Changes );
+
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+
+        public void UpdateAvailability()
         {
-            case ChangeReviewAction.AcceptRevision:
-                GlobalStatus.Text = result.DecisionChanged ? UiText.RevisionAccepted : UiText.RevisionAlreadyReviewed;
-                if ( _liveChange?.Fingerprint == change.Fingerprint )
-                    return;
-                QueueSelectedChange();
-                await SelectedChangeTask;
-                return;
-            case ChangeReviewAction.RestoreOriginal when result.ContentChanged && !State.RestoredChanges.Contains( change.Fingerprint ):
-                State.RestoredChanges.Add( change.Fingerprint );
-                FilterLiveChanges();
-                break;
-            case ChangeReviewAction.RestoreOriginal:
-            case ChangeReviewAction.ApplyCorrection:
-            default:
-                break;
+            window.UpdateFileCommands();
+            window.UpdateReviewCommandAvailability();
         }
 
-        GlobalStatus.Text = action == ChangeReviewAction.RestoreOriginal ? UiText.OriginalTextRestored :
-            result.ContentChanged ? UiText.CorrectionApplied : UiText.CorrectionUnchanged;
-        if ( advance )
-        {
-            await FollowQueueAsync( cursor );
-        }
-    } );
+        public void Refilter() => window.FilterLiveChanges();
 
-    private Task FollowQueueAsync( ReviewQueueCursor cursor )
-    {
-        var queue = _navigation.Changes.Results;
-        queue.SelectedItem = cursor.After( queue.Items.OfType<TextChange>().ToArray(), _liveChange );
-        return RevealQueueSelectionAsync();
+        public void RefreshDecisions()
+        {
+            window.FilterLiveChanges();
+            window.UpdateLiveCorrection();
+            window.UpdateFileCommands();
+        }
+
+        public Task RefreshDocumentAsync() => window.RefreshAfterStructureChangeAsync();
+
+        public Task RevealAsync( bool reselect )
+        {
+            if ( !reselect )
+                return window.RevealQueueSelectionAsync();
+            window.QueueSelectedChange();
+            return window.SelectedChangeTask;
+        }
     }
 
     private Task RevealQueueSelectionAsync()
