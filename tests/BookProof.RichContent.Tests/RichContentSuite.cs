@@ -16,7 +16,8 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
     internal async Task<int> RunAsync()
     {
         // #678 and #654, caf1dd50. A note dialog must not apply after the editor selection changes.
-        await Test( "Moving the selection during footnote confirmation preserves the original source", async () =>
+        await Test( "Moving the selection during footnote confirmation preserves the original source",
+            async () =>
         {
             var session = new EditingSession();
             session.SetBook( BookSide.Revision, await ChapterBook( ( Chapter, "<p>First passage</p>" ) ) );
@@ -27,7 +28,8 @@ internal sealed partial class RichContentSuite : BookFixtureSuite
             string? status = null;
             ApparatusEdits edit = new( session, buffer, offset, offset, () => current, message => status = message,
                 ( _, _ ) => throw new CheckFailedException( "A stale note was applied" ), CancellationToken.None );
-            await edit.EditNoteAsync( false, ( target, _ ) =>
+            await edit.EditNoteAsync( false,
+                ( target, _ ) =>
             {
                 Check( !target.Existing && target.ReferencePath == Chapter );
                 current = false;
