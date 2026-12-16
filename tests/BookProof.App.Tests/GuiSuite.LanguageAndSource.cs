@@ -295,7 +295,7 @@ internal sealed partial class GuiSuite
             Pump( owner.LoadBookAsync( BookSide.Revision, book ) );
             var status = Find<TextBlock>( owner, "StudioFindStatus" );
             RunFind( owner, "", 1 );
-            Check( status.Text == UiText.Format( UiText.FindEnterTextStatus, UiText.RevisionEpubTarget, UiText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
+            Check( status.Text == UiText.Format( NavigationText.FindEnterTextStatus, NavigationText.RevisionEpubTarget, NavigationText.FindRawRepresentation, FindPanel.DescribeSettings( new SourceSearchOptions() ) ), "Empty Find status was " + status.Text );
             RunFind( owner, "judgement", 1 );
             Check( status.Text!.StartsWith( UiText.Format( UiText.FindRevisionTarget, book.Name ), StringComparison.Ordinal )
                 && status.Text.Contains( NavigationText.FindRawResultMode, StringComparison.Ordinal )

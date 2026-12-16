@@ -1,0 +1,182 @@
+using Vipl.BookProof.Ribbon;
+
+namespace Vipl.BookProof.Navigation;
+
+/// <summary>The active document, comparison panel and navigation operations shared by search hosts.</summary>
+public interface IFindPanelHost
+{
+    EditingSession Session { get; }
+    ReviewAnalysis Analysis { get; }
+    FindSession? ActiveFind { get; }
+    bool Closed { get; }
+    bool Writing { get; }
+    bool PanelSelected { get; }
+    int DelayMilliseconds { get; }
+    IDisposable ReportSearch( Action cancel );
+    string? Failure( Exception error );
+    void FilterChanges( string query );
+    IEnumerable<TextChange> Changes { get; }
+    object? ChangeFilter { get; }
+    ( string Title, string Detail ) Describe( TextChange change );
+    Task FocusChangesAsync();
+    void SelectChange( TextChange change );
+    void Report( string message );
+    Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books );
+}
+
+/// <summary>Coordinates query changes, cancellation and navigation for one Find panel.</summary>
+public sealed class FindPanelController( IFindPanelHost host, DocumentSearch search, FindPanel panel )
+{
+    private readonly SuppressionScope _navigatingFind = new();
+    private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
+    private SearchContext? _findContext;
+    private EditingSession Session => host.Session;
+    private WorkspaceState State => Session.Workspace;
+    private FindSession? ActiveFind => host.ActiveFind;
+    private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, panel.Scope, panel.Rendered, panel.Settings );
+
+    public Task Pending => ActiveFind?.Pending ?? Task.CompletedTask;
+
+    public void Reset()
+    {
+        _findContext = null;
+        panel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
+    }
+
+    public void Queue( bool force = false )
+    {
+        if ( host.Closed || _navigatingFind.Suppressed || ActiveFind is not { } find )
+            return;
+        if ( !force && ( _findContext == FindContext || !host.PanelSelected ) )
+            return;
+        panel.UpdateOptions();
+        _findContext = FindContext;
+        var request = new SearchRequest( State.ActiveSide, State.ActivePath, State.PdfFocused, panel.Scope, panel.Rendered, panel.Settings, panel.Query );
+        find.Queue( ct => RunFindAsync( find, request, ct ), snapshot => ShowFindResults( snapshot, request ) );
+    }
+
+    private async Task<SearchSnapshot?> RunFindAsync( FindSession find, SearchRequest request, CancellationToken ct )
+    {
+        using var report = host.ReportSearch( find.Cancel );
+        try
+        {
+            panel.ShowResults( [], NavigationText.SearchingLocalProcessing );
+            if ( request.Query.Length == 0 )
+            {
+                if ( request.Scope == FindScope.Changes )
+                {
+                    host.FilterChanges( "" );
+                }
+
+                panel.ShowResults( [], EmptyFindStatus() );
+                return null;
+            }
+
+            await Task.Delay( host.DelayMilliseconds, ct );
+            ct.ThrowIfCancellationRequested();
+            if ( request.Scope != FindScope.Changes )
+                return await search.FindAsync( Session, request, ct );
+            if ( SearchSnapshot.ForChanges( Session, host.Analysis, ControlsText.Changes ) is not { } snapshot )
+            {
+                panel.ShowResults( [], host.Analysis.Comparison is null ? NavigationText.FindChangesNeedComparison : NavigationText.SearchResultsChangedRunFindAgain );
+                return null;
+            }
+            host.FilterChanges( request.Query );
+            return snapshot;
+        }
+        catch ( OperationCanceledException )
+        {
+            return null;
+        }
+        catch ( Exception ex )
+        {
+            var failure = host.Failure( ex );
+            if ( !ct.IsCancellationRequested && !host.Closed && failure is not null )
+            {
+                panel.ShowResults( [], failure );
+            }
+            return null;
+        }
+    }
+
+    private void ShowFindResults( SearchSnapshot snapshot, SearchRequest request )
+    {
+        if ( request.Scope == FindScope.Changes )
+        {
+            var changes = FindResults.Rows( host.Changes, host.Describe );
+            var filter = host.ChangeFilter;
+            panel.ShowResults( changes, ControlsText.Format( NavigationText.FindChangesStatus, filter, changes.Length ) );
+            return;
+        }
+
+        var rows = FindResults.SourceRows( snapshot.Result );
+        var ( status, details ) = FindResults.Summary( snapshot, rows.Length, request.Rendered, request.Settings );
+        panel.ShowResults( rows, status, details );
+    }
+
+    public async Task MoveAsync( int direction )
+    {
+        await Pending;
+        if ( ActiveFind?.Current is null || !panel.MoveSelection( direction ) )
+        {
+            Queue( true );
+            await Pending;
+            if ( !panel.MoveSelection( direction ) )
+                return;
+        }
+        await NavigateAsync();
+    }
+
+    public async Task NavigateAsync()
+    {
+        if ( host.Writing || panel.Selected is not { } result )
+            return;
+        if ( ActiveFind?.Current is not { } snapshot )
+        {
+            Queue( true );
+            return;
+        }
+        var navigating = _navigatingFind.Enter();
+        try
+        {
+            switch ( result.Target )
+            {
+                case SourceSearchMatch hit:
+                    await host.OpenMatchAsync( hit, snapshot.Books );
+                    return;
+                case TextChange change:
+                    var current = host.Changes.FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
+                    if ( current is null )
+                    {
+                        Queue( true );
+                        host.Report( NavigationText.SearchResultsChangedRunFindAgain );
+                        return;
+                    }
+                    await host.FocusChangesAsync();
+                    if ( ReferenceEquals( ActiveFind?.Current, snapshot ) )
+                    {
+                        host.SelectChange( current );
+                    }
+                    break;
+            }
+        }
+        finally
+        {
+            navigating.Dispose();
+            _findContext = FindContext;
+        }
+    }
+
+    private string EmptyFindStatus()
+    {
+        var target = panel.Scope switch
+        {
+            FindScope.Changes => ControlsText.Changes,
+            FindScope.Revision => NavigationText.RevisionEpubTarget,
+            _ => ControlsText.Format( NavigationText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? NavigationText.NoBookSelected )
+        };
+        var changes = panel.Scope == FindScope.Changes;
+        var representation = changes ? NavigationText.FindChangeExcerptRepresentation : panel.Rendered ? NavigationText.FindRenderedRepresentation : NavigationText.FindRawRepresentation;
+        return ControlsText.Format( NavigationText.FindEnterTextStatus, target, representation, changes ? NavigationText.IgnoreCase : FindPanel.DescribeSettings( panel.Settings ) );
+    }
+}

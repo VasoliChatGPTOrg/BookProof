@@ -11,19 +11,15 @@ public sealed partial class StudioWindow
 {
     private readonly DocumentSearch _search;
     private readonly FindPanel _findPanel;
-    private readonly SuppressionScope _navigatingFind = new();
     private readonly SuppressionScope _syncingChangeSearch = new();
 
-    private readonly record struct SearchContext( long Version, BookSide Side, string? Path, bool Pdf, FindScope Scope, bool Rendered, SourceSearchOptions Settings );
-
-    private SearchContext? _findContext;
     private string? _findAppliedChangeQuery;
 
     private FindSession? ActiveFind => _sessionScope?.Find<FindSession>();
 
     private ReplacementSession? Replacements => _sessionScope?.Find<ReplacementSession>();
 
-    internal Task FindTask => ActiveFind?.Pending ?? Task.CompletedTask;
+    internal Task FindTask => FindController.Pending;
 
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
@@ -65,13 +61,10 @@ public sealed partial class StudioWindow
             true );
     }
 
-    private SearchContext FindContext => new( Session.ChangeVersion, State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings );
-
     private void ResetFindForSession()
     {
-        _findContext = null;
         _findAppliedChangeQuery = null;
-        _findPanel.ShowResults( [], NavigationText.SelectASearchTargetAndEnterText );
+        FindController.Reset();
         if ( Replacements is { } replacements )
         {
             replacements.UndoChanged += UpdateReplacementUndo;
@@ -79,60 +72,29 @@ public sealed partial class StudioWindow
         UpdateReplacementUndo();
     }
 
-    private void QueueFind( bool force = false )
+    private FindPanelController FindController => field ??= new( new FindHost( this ), _search, _findPanel );
+
+    private void QueueFind( bool force = false ) => FindController.Queue( force );
+
+    private sealed class FindHost( StudioWindow window ) : IFindPanelHost
     {
-        if ( _closed || _navigatingFind.Suppressed || ActiveFind is not { } find )
-            return;
-        if ( !force && ( _findContext == FindContext || !ToolPaneSelected( "find" ) ) )
-            return;
-        _findPanel.UpdateOptions();
-        _findContext = FindContext;
-        var request = new SearchRequest( State.ActiveSide, State.ActivePath, State.PdfFocused, _findPanel.Scope, _findPanel.Rendered, _findPanel.Settings, _findPanel.Query );
-        find.Queue( ct => RunFindAsync( find, request, ct ), snapshot => ShowFindResults( snapshot, request ) );
-    }
-
-    private async Task<SearchSnapshot?> RunFindAsync( FindSession find, SearchRequest request, CancellationToken ct )
-    {
-        using var report = Work.Begin( WorkKind.Searching, UiText.WorkSearching, find.Cancel );
-        try
-        {
-            _findPanel.ShowResults( [], UiText.SearchingLocalProcessing );
-            if ( request.Query.Length == 0 )
-            {
-                if ( request.Scope == FindScope.Changes )
-                {
-                    ApplyFindChangeQuery( "" );
-                }
-
-                _findPanel.ShowResults( [], EmptyFindStatus() );
-                return null;
-            }
-
-            await Task.Delay( Options.Timing.FindMilliseconds, ct );
-            ct.ThrowIfCancellationRequested();
-            if ( request.Scope != FindScope.Changes )
-                return await _search.FindAsync( Session, request, ct );
-            if ( SearchSnapshot.ForChanges( Session, _analysis, ControlsText.Changes ) is not { } snapshot )
-            {
-                _findPanel.ShowResults( [], LiveComparison is null ? UiText.FindChangesNeedComparison : UiText.SearchResultsChangedRunFindAgain );
-                return null;
-            }
-            ApplyFindChangeQuery( request.Query );
-            return snapshot;
-        }
-        catch ( OperationCanceledException )
-        {
-            return null;
-        }
-        catch ( Exception ex )
-        {
-            var failure = OperationFailure( ex, NavigationText.Find, UiText.SearchFailed );
-            if ( !ct.IsCancellationRequested && !_closed && failure is not null )
-            {
-                _findPanel.ShowResults( [], failure );
-            }
-            return null;
-        }
+        public EditingSession Session => window.Session;
+        public ReviewAnalysis Analysis => window._analysis;
+        public FindSession? ActiveFind => window.ActiveFind;
+        public bool Closed => window._closed;
+        public bool Writing => window.FileWriteInProgress;
+        public bool PanelSelected => window.ToolPaneSelected( "find" );
+        public int DelayMilliseconds => window.Options.Timing.FindMilliseconds;
+        public IDisposable ReportSearch( Action cancel ) => window.Work.Begin( WorkKind.Searching, UiText.WorkSearching, cancel );
+        public string? Failure( Exception error ) => window.OperationFailure( error, NavigationText.Find, UiText.SearchFailed );
+        public void FilterChanges( string query ) => window.ApplyFindChangeQuery( query );
+        public IEnumerable<TextChange> Changes => window._navigation.Changes.Results.Items.OfType<TextChange>();
+        public object? ChangeFilter => window._navigation.Changes.Filter.SelectedItem;
+        public ( string Title, string Detail ) Describe( TextChange change ) => ChangeDescriptions.SearchLabel( change, window.Session.Project.Options.Scope );
+        public Task FocusChangesAsync() => window.FocusToolAsync( WorkspaceDockingState.ChangesPane );
+        public void SelectChange( TextChange change ) => window._navigation.Changes.Results.SelectedItem = change;
+        public void Report( string message ) => window.GlobalStatus.Text = message;
+        public Task OpenMatchAsync( SourceSearchMatch hit, IReadOnlyDictionary<BookSide, Book> books ) => window.NavigateSourceMatchAsync( hit, books );
     }
 
     /// <summary>Find in Changes drives the Changes panel filter without echoing that edit back into Find.</summary>
@@ -143,74 +105,6 @@ public sealed partial class StudioWindow
         {
             _navigation.Changes.Query.Text = query;
             FilterLiveChanges();
-        }
-    }
-
-    private void ShowFindResults( SearchSnapshot snapshot, SearchRequest request )
-    {
-        if ( request.Scope == FindScope.Changes )
-        {
-            var changes = FindResults.Rows( _navigation.Changes.Results.Items.OfType<TextChange>(), change => ChangeDescriptions.SearchLabel( change, Session.Project.Options.Scope ) );
-            var filter = _navigation.Changes.Filter.SelectedItem;
-            _findPanel.ShowResults( changes, UiText.Format( UiText.FindChangesStatus, filter, changes.Length ) );
-            return;
-        }
-
-        var rows = FindResults.SourceRows( snapshot.Result );
-        var ( status, details ) = FindResults.Summary( snapshot, rows.Length, request.Rendered, request.Settings );
-        _findPanel.ShowResults( rows, status, details );
-    }
-
-    private async Task MoveFindAsync( int direction )
-    {
-        await FindTask;
-        if ( ActiveFind?.Current is null || !_findPanel.MoveSelection( direction ) )
-        {
-            QueueFind( true );
-            await FindTask;
-            if ( !_findPanel.MoveSelection( direction ) )
-                return;
-        }
-        await NavigateFindResultAsync();
-    }
-
-    private async Task NavigateFindResultAsync()
-    {
-        if ( FileWriteInProgress || _findPanel.Selected is not { } result )
-            return;
-        if ( ActiveFind?.Current is not { } snapshot )
-        {
-            QueueFind( true );
-            return;
-        }
-        var navigating = _navigatingFind.Enter();
-        try
-        {
-            switch ( result.Target )
-            {
-                case SourceSearchMatch hit:
-                    await NavigateSourceMatchAsync( hit, snapshot.Books );
-                    return;
-                case TextChange change:
-                    var current = _navigation.Changes.Results.Items.OfType<TextChange>().FirstOrDefault( c => c.Fingerprint == change.Fingerprint );
-                    if ( current is null )
-                    {
-                        QueueFind( true );
-                        GlobalStatus.Text = UiText.SearchResultsChangedRunFindAgain;
-                        return;
-                    }
-                    await FocusToolAsync( WorkspaceDockingState.ChangesPane );
-                    if ( ReferenceEquals( ActiveFind?.Current, snapshot ) )
-                    {
-                        _navigation.Changes.Results.SelectedItem = current;
-                    }
-                    break;
-            }
-        }
-        finally
-        {
-            navigating.Dispose();
-            _findContext = FindContext;
         }
     }
 
@@ -346,8 +240,8 @@ public sealed partial class StudioWindow
         commands.Register( _commandRouter,
             () => FocusToolAsync( WorkspaceDockingState.FindPane ),
             RunPanelSearch,
-            MoveFindAsync,
-            NavigateFindResultAsync,
+            FindController.MoveAsync,
+            FindController.NavigateAsync,
             new( PreviewFindReplacementAsync, () => Replacements?.CanUndo == true,
                 () => Replacements?.UndoReplacement() == true, RefreshAfterReplacementUndoAsync ) );
         return;
@@ -357,18 +251,5 @@ public sealed partial class StudioWindow
             QueueFind( true );
             return FindTask;
         }
-    }
-
-    private string EmptyFindStatus()
-    {
-        var target = _findPanel.Scope switch
-        {
-            FindScope.Changes => ControlsText.Changes,
-            FindScope.Revision => UiText.RevisionEpubTarget,
-            _ => UiText.Format( UiText.FindCurrentDocumentTarget, State.ActiveSide, State.ActivePath ?? NavigationText.NoBookSelected )
-        };
-        var changes = _findPanel.Scope == FindScope.Changes;
-        var representation = changes ? UiText.FindChangeExcerptRepresentation : _findPanel.Rendered ? UiText.FindRenderedRepresentation : UiText.FindRawRepresentation;
-        return UiText.Format( UiText.FindEnterTextStatus, target, representation, changes ? NavigationText.IgnoreCase : FindPanel.DescribeSettings( _findPanel.Settings ) );
     }
 }

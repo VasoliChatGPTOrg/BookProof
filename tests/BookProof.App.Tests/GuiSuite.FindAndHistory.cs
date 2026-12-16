@@ -357,7 +357,7 @@ internal sealed partial class GuiSuite
             Pump( studio.CommandTask );
             Pump( studio.FindTask );
             Check( ReferenceEquals( selected, changes.SelectedItem ), "Find selected a change from obsolete comparison settings" );
-            Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == UiText.SearchResultsChangedRunFindAgain );
+            Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == NavigationText.SearchResultsChangedRunFindAgain );
             Check( Find<TextBox>( studio, "StudioChangeSearch" ).Text == "error" && !studio.Session.HasDrafts );
             Check( studio.Session.ChangeComparisonOptions( settings ) );
             Execute( studio, "find-run" );

@@ -272,4 +272,34 @@
   <data name="TextResources" xml:space="preserve">
     <value>Tekst</value>
   </data>
+  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
+    <value>Isečak potvrđene izmene</value>
+  </data>
+  <data name="FindChangesNeedComparison" xml:space="preserve">
+    <value>Izmene · prvo otvorite original i reviziju za poređenje.</value>
+  </data>
+  <data name="FindChangesStatus" xml:space="preserve">
+    <value>Izmene · filter {0} · {1} rezultata · isečci iz potvrđenog poređenja</value>
+  </data>
+  <data name="FindCurrentDocumentTarget" xml:space="preserve">
+    <value>Trenutni dokument · {0} · {1}</value>
+  </data>
+  <data name="FindEnterTextStatus" xml:space="preserve">
+    <value>{0} · unesite tekst. Pretraga {1} · {2}</value>
+  </data>
+  <data name="FindRawRepresentation" xml:space="preserve">
+    <value>Sirovi izvor</value>
+  </data>
+  <data name="FindRenderedRepresentation" xml:space="preserve">
+    <value>Iscrtani tekst za korekturu</value>
+  </data>
+  <data name="RevisionEpubTarget" xml:space="preserve">
+    <value>EPUB revizije</value>
+  </data>
+  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
+    <value>Rezultati pretrage su se promenili; ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="SearchingLocalProcessing" xml:space="preserve">
+    <value>Pretraga je u toku… · lokalna obrada</value>
+  </data>
 </root>

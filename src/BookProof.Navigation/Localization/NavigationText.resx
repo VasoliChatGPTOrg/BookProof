@@ -272,4 +272,34 @@
   <data name="TextResources" xml:space="preserve">
     <value>Text</value>
   </data>
+  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
+    <value>Committed change excerpt</value>
+  </data>
+  <data name="FindChangesNeedComparison" xml:space="preserve">
+    <value>Changes · open an original and revision to compare first.</value>
+  </data>
+  <data name="FindChangesStatus" xml:space="preserve">
+    <value>Changes · {0} filter · {1} results · excerpts from committed comparison</value>
+  </data>
+  <data name="FindCurrentDocumentTarget" xml:space="preserve">
+    <value>Current document · {0} · {1}</value>
+  </data>
+  <data name="FindEnterTextStatus" xml:space="preserve">
+    <value>{0} · enter text. {1} search · {2}</value>
+  </data>
+  <data name="FindRawRepresentation" xml:space="preserve">
+    <value>Raw-source</value>
+  </data>
+  <data name="FindRenderedRepresentation" xml:space="preserve">
+    <value>Rendered proofreading text</value>
+  </data>
+  <data name="RevisionEpubTarget" xml:space="preserve">
+    <value>Revision EPUB</value>
+  </data>
+  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
+    <value>Search results changed; run Find again.</value>
+  </data>
+  <data name="SearchingLocalProcessing" xml:space="preserve">
+    <value>Searching… · local processing</value>
+  </data>
 </root>

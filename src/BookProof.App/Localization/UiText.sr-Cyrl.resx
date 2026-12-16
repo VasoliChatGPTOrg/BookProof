@@ -508,21 +508,6 @@
   <data name="FindNotIncluded" xml:space="preserve">
     <value>Ово издање не укључује претрагу.</value>
   </data>
-  <data name="FindChangeExcerptRepresentation" xml:space="preserve">
-    <value>Исечак потврђене измене</value>
-  </data>
-  <data name="FindChangesNeedComparison" xml:space="preserve">
-    <value>Измене · прво отворите оригинал и ревизију за поређење.</value>
-  </data>
-  <data name="FindChangesStatus" xml:space="preserve">
-    <value>Измене · филтер {0} · {1} резултата · исечци из потврђеног поређења</value>
-  </data>
-  <data name="FindCurrentDocumentTarget" xml:space="preserve">
-    <value>Тренутни документ · {0} · {1}</value>
-  </data>
-  <data name="FindEnterTextStatus" xml:space="preserve">
-    <value>{0} · унесите текст. Претрага {1} · {2}</value>
-  </data>
   <data name="FindInCurrentRawSource" xml:space="preserve">
     <value>Пронађи у тренутном сировом извору</value>
   </data>
@@ -531,12 +516,6 @@
   </data>
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Панел Пронађи у EPUB-у</value>
-  </data>
-  <data name="FindRawRepresentation" xml:space="preserve">
-    <value>Сирови извор</value>
-  </data>
-  <data name="FindRenderedRepresentation" xml:space="preserve">
-    <value>Исцртани текст за коректуру</value>
   </data>
   <data name="FindRevisionTarget" xml:space="preserve">
     <value>EPUB ревизије · {0}</value>
@@ -1442,9 +1421,6 @@
   <data name="RevisionEPUBOpenARevisionFirst" xml:space="preserve">
     <value>EPUB ревизије · прво отворите ревизију.</value>
   </data>
-  <data name="RevisionEpubTarget" xml:space="preserve">
-    <value>EPUB ревизије</value>
-  </data>
   <data name="RevisionSourceName" xml:space="preserve">
     <value>ревизија</value>
   </data>
@@ -1483,12 +1459,6 @@
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Претрага није успела: {0}</value>
-  </data>
-  <data name="SearchResultsChangedRunFindAgain" xml:space="preserve">
-    <value>Резултати претраге су се променили; поново покрените Пронађи.</value>
-  </data>
-  <data name="SearchingLocalProcessing" xml:space="preserve">
-    <value>Претрага је у току… · локална обрада</value>
   </data>
   <data name="SelectABookSourceFirst" xml:space="preserve">
     <value>Прво изаберите извор књиге.</value>
