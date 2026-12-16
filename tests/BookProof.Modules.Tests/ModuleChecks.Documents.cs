@@ -14,7 +14,7 @@ internal static partial class ModuleChecks
             {
                 ModuleCapability book = new( "book" );
                 ModuleCapability scan = new( "scan" );
-                Focus? focus = new( book, "chapter.xhtml" );
+                Focus focus = new( book, "chapter.xhtml" );
                 var command = new DocumentCommand<Focus, int>( () => focus, target => target.Kind, () => "missing" );
                 var result = 0;
                 DocumentAction<Focus, int> edit = new( ( _, value, _ ) =>
@@ -60,16 +60,22 @@ internal static partial class ModuleChecks
                 Check( command.Unavailable() == "missing" );
                 focus = new( book, "first.xhtml" );
                 var ready = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
-                command.Register( book, new( async ( _, _, current ) =>
+                command.Register( book, new( async ( target, _, current ) =>
                 {
                     await ready.Task;
+                    Check( target.Path == "first.xhtml" );
                     applied = current();
                 }, target => target.ReadOnly ? "locked" : null ) );
                 var work = command.ExecuteAsync( 1 );
-                focus = new( book, "second.xhtml", true );
+                // #652: changing only the path must invalidate the earlier result, independently of write access.
+                focus = new( book, "second.xhtml" );
                 ready.SetResult();
                 work.GetAwaiter().GetResult();
                 Check( !applied );
+                focus = focus with
+                {
+                    ReadOnly = true
+                };
                 command.ExecuteAsync( 2 ).GetAwaiter().GetResult();
                 Check( !applied && command.Unavailable() == "locked" );
                 focus = new( new( "other" ), "text.txt" );
