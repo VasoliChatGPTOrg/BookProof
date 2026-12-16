@@ -170,7 +170,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         host.Fields.Tag.Text = StudioControls.NoValue;
         host.ClearSelection();
 
-        host.Fields.Structure.Text = FormattingText.NoParagraphSelected;
+        host.Fields.ParagraphStructure.Text = FormattingText.NoParagraphSelected;
         host.Fields.Css.Text = "";
         host.Fields.Cascade.Children.Clear();
     }
@@ -213,7 +213,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
             named ? "" : FormattingText.NoNamedClassSuffix,
             inspected != element ? ControlsText.Format( FormattingText.InspectedElementSuffix, inspected.LocalName ) : "" );
         host.Fields.Tag.Text = element.LocalName;
-        host.Fields.Structure.Text = ControlsText.Format( FormattingText.IDClass,
+        host.Fields.ParagraphStructure.Text = ControlsText.Format( FormattingText.IDClass,
             string.Join( " › ", inspected.Ancestors<IElement>().Reverse().Select( e => e.LocalName ).Append( inspected.LocalName ) ),
             inspected.Id ?? StudioControls.NoValue,
             inspected.ClassName );

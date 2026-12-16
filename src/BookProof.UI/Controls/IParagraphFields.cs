@@ -6,7 +6,7 @@ public interface IParagraphFields
     ComboBox Style { get; }
     TextBlock Selection { get; }
     TextBlock Tag { get; }
-    TextBlock Structure { get; }
+    TextBlock ParagraphStructure { get; }
     TextBox Css { get; }
     StackPanel Cascade { get; }
     IReadOnlyDictionary<string, TextBlock> Formatting { get; }

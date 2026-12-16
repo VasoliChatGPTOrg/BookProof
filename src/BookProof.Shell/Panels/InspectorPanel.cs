@@ -10,7 +10,7 @@ public sealed class InspectorPanel : IParagraphFields
     public TextBlock Selection { get; }
     public TextBlock Tag { get; }
     public StackPanel StructurePanel { get; }
-    public TextBlock Structure { get; }
+    public TextBlock ParagraphStructure { get; }
     public WrapPanel Breadcrumb { get; }
     public TreeView DomTree { get; }
     public TextBox Css { get; }
@@ -52,7 +52,7 @@ public sealed class InspectorPanel : IParagraphFields
             Classes = { StudioClasses.Muted }
         } );
         Tag = RegisterControl( names, "StudioParagraphTag", Text( NoValue ) );
-        Structure = RegisterControl( names, "StudioParagraphStructure", WrappedText( ShellText.SelectAParagraphToInspectItsStructure ) );
+        ParagraphStructure = RegisterControl( names, "StudioParagraphStructure", WrappedText( ShellText.SelectAParagraphToInspectItsStructure ) );
         Breadcrumb = RegisterControl( names, "StudioBreadcrumb", new WrapPanel() );
         DomTree = RegisterControl( names, "StudioDomTree", new TreeView
         {
@@ -61,7 +61,7 @@ public sealed class InspectorPanel : IParagraphFields
         StructurePanel = RegisterControl( names, "StudioParagraphStructurePanel", new StackPanel
         {
             Classes = { StudioClasses.DomStructure },
-            Children = { Structure, Breadcrumb, DomTree }
+            Children = { ParagraphStructure, Breadcrumb, DomTree }
         } );
         ResourceDetails = RegisterControl( names, "StudioResourceDetails", new SelectableTextBlock
         {
