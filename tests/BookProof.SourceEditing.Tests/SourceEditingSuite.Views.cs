@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
@@ -12,6 +13,8 @@ internal sealed partial class SourceEditingSuite
             () =>
         {
             ViewTestHost.Start( new SourceEditingModule().CreateStyles );
+            // #649: The dialog must find its sizing resources even when Studio is absent.
+            Check( StudioLayout.Number( "SourceTagDialog.Width" ) > 0 );
             var target = new AttributeTarget( "book.xhtml", 0, "p", [ new( "id", "first" ), new( "class", "body-text" ) ] );
             using var view = new AttributesDialog( new( target, [ "id", "class", "title", "lang" ] ) );
             var dialog = ViewTestHost.Show( view, view.Names );

@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.View.TestFixtures;
 
 namespace Vipl.BookProof.Navigation.Tests;
@@ -12,6 +13,8 @@ internal sealed partial class NavigationSuite
             () =>
         {
             ViewTestHost.Start( new NavigationModule().CreateStyles );
+            // #649: The dialog must find its sizing resources even when Studio is absent.
+            Check( StudioLayout.Number( "SourceLineDialog.Width" ) > 0 );
             using var view = new SourceLineDialog( "book.xhtml", [ 10, 3 ], new( 1, 8 ) );
             var dialog = ViewTestHost.Show( view, view.Names );
             view.ReportOpened();
