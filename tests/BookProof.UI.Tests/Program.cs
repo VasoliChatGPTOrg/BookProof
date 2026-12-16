@@ -80,7 +80,9 @@ ViewTestHost.Start( () => new StudioPalette(), () => new StudioMetrics() );
 
 // #655 and #649. The annotation swatches use two rows in a ribbon column without importing the ribbon renderer.
 var top = StudioControls.Row();
+
 var bottom = StudioControls.Row();
+
 var swatches = StudioControls.Column( top, bottom );
 
 Check( "Annotation rows retain their order and ribbon spacing", swatches.Classes.Contains( StudioClasses.RibbonStack ) &&
