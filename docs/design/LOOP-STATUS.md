@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [769eec3c](https://github.com/VasoliChatGPTOrg/BookProof/commit/769eec3c),
-all 21 functional areas have registered owners across 47 packages, including
+Through [bba6a4f8](https://github.com/VasoliChatGPTOrg/BookProof/commit/bba6a4f8),
+all 21 functional areas have registered owners across 49 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 769eec3c |
+| Tracked sources | At the handoff | At bba6a4f8 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 26.1% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,293 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 25.2% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 12,995 |
 | StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 127,650, including App 16,509 and Core 16,772.
+The latest source count is 127,791, including App 15,721 and Core 16,456.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -25,9 +25,9 @@ owns citation actions (#659), and Shell owns responsive panel layout (#651).
 PrintSetup owns the shared settings, preview and output selection (#700).
 Review owns comparison evidence, source pairing, the report, correction labels
 and their tests. Synchronization owns map caching and scheduling.
-DocumentSurfaces owns navigation to a change, scan follow and linked Code and
-Design selections (#656). DocumentSurfaces and SourceEditing own editor tabs,
-Design surface lifetime, language commands and draft completion (#654).
+EditorSurfaces owns linked Code and Design selections and synchronized
+followers (#656). DocumentSurfaces owns common view state and tabs.
+SourceEditing owns language commands and draft completion (#654).
 Reading owns positions, clean view and its read-only actions (#655).
 PdfEvidence owns presentation, alignment, calibration, scan text and marker
 selection (#657). Shell owns recovery, draft restoration, workspace import
@@ -45,13 +45,16 @@ previews, and Automation owns preparation reviews and rule tab switches.
 Shell now owns docking headers, region actions, presets and maximization.
 Project saves and revision exports share the Shell write gate (#651). PdfEvidence
 bounds scan input even without a stream length. Review owns the sync menu and
-divider controls. DocumentSurfaces owns split preview refresh. SourceEditing
+divider controls. EditorSurfaces owns split preview refresh. SourceEditing
 owns both Code views, source lint and XHTML and CSS formatting. Typography owns
 author text groups, Unicode scripts and Serbian transliteration. The catalog
 generator runs from tools, outside the application. Proofing captures dictionary
 terms and applies corrections at typed boundaries (#650, #654, #677, #680).
-The Reading contract composes eleven packages with separate settings and checks
-the excluded features. Desktop credentials ship with the optional Zotero provider
+The Reading contract composes twelve packages with separate settings and checks
+the excluded features. EditorSurfaces keeps AvaloniaEdit out of the reader.
+Preferences supplies storage to Shell, Reading, Proofing, Automation and PrintSetup.
+Shell applies the edition profile to the language, appearance and recent files.
+BlockEditing owns tag edits. Proofing owns the scan queue and filters. Desktop credentials ship with the optional Zotero provider
 only on desktop. Findings owns validation reports and audit navigation.
 The window still coordinates document lifetime, parts of editing and ribbon,
 review and print.
@@ -73,6 +76,13 @@ fixes (`e2376c0c`, `b9ea1831`). The DocumentNavigation, PdfEvidence and
 Ribbon.Contracts cleanup patches landed in `e484fba8` and `d13815b3`.
 [Build 1532](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49717406135)
 covers `21e5490e`, before the Proofing fix and latest pane commands.
+[Build 1557](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49723183635)
+passed Core, ReviewEngine, EpubNavigation, DocumentNavigation and Ribbon.Contracts.
+The fixes for UI, Composition, BlockEditing and Typography landed in
+`45b31bc7`, `53da4d0f`, `18d2eb48` and `1a9ab842`.
+[Build 1574](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49728174618)
+tested `efdaafd1` and published the Composition cleanup in `139f0950`.
+The preferences and editor split need a later run.
 See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 

@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `769eec3c`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `bba6a4f8`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -74,8 +74,12 @@ and DocumentSurfaces on a descendant of `e61c1fea`. [Build 1532](https://github.
 reported five failures addressed in `5b1f3545`, `ec4b9236`, `e3c7285b`, `4831f535`
 and `eaf20454`. [Build 1557](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49723183635)
 flagged UI links and Composition test setup, addressed by `45b31bc7` and
-`53da4d0f`. Recheck the remaining jobs and newer commits including the Reading
-contract and desktop credential package on a descendant of `769eec3c`. Recheck the shared theme resources and view fixtures
+`53da4d0f`. The BlockEditing and Typography cleanup patches landed in
+`18d2eb48` and `1a9ab842`. [Build 1574](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49728174618)
+passed UI at `efdaafd1` and published the Composition cleanup in `139f0950`.
+Check a descendant of `bba6a4f8` for Preferences, EditorSurfaces, the edition
+profile and the shared theme. Reading should now contain twelve packages
+and omit AvaloniaEdit. Check the shared theme resources and view fixtures
 introduced in `a337b68e`, `f0b7f770`, `01d5e023` and `e61c1fea`.
 The catalog comparison suite uses the same
 generator as the command-line tool in tools/BookProof.Catalogs.

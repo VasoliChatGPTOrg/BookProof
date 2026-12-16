@@ -12,12 +12,27 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Edition and editor dependencies (#651, #654, #656, #671)
+
+The generated Reading composition includes Core, Composition, UI, Preferences,
+Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts,
+Ribbon, Reading and Workspaces.Reading. Its contract checks the package list,
+output assemblies, profile paths, opening, search and bookmarks. The edition
+manifest selects the profile directory. Shell applies that directory to
+appearance, language and recent files. Feature packages use IWorkspacePreferences
+to locate their own files without depending on the Shell implementation.
+
+DocumentSurfaces supplies book tabs, shared view state and flowing text.
+EditorSurfaces adds linked Code and Design panes, the split preview and the
+synchronization followers. It owns the AvaloniaEdit dependency for those panes.
+Formatting uses that package. Reading omits it and SourceEditing.
+
 ## Block editing (#678, #650, #667)
 
 `BookProof.BlockEditing` is the headless XHTML engine shared by Design
 and the rich content commands. Both a break in an empty nested list item
 and the Outdent command use the same list implementation. The block and
-list tests run with it. DocumentSurfaces keeps the live range controller
+list tests run with it. EditorSurfaces keeps the live range controller
 and RichContent owns the list command bindings. Neither needs the other
 package's user interface.
 
