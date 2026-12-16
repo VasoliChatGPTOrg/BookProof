@@ -107,6 +107,7 @@
   <Project Path="tests/BookProof.PrintModel.Tests/BookProof.PrintModel.Tests.csproj" />
   <Project Path="tests/BookProof.PrintSetup.Tests/BookProof.PrintSetup.Tests.csproj" />
   <Project Path="tests/BookProof.PrintModel.TestFixtures/BookProof.PrintModel.TestFixtures.csproj" />
+  <Project Path="tests/BookProof.Command.Contracts/BookProof.Command.Contracts.csproj" />
   <Project Path="tests/BookProof.Reading.Contracts/BookProof.Reading.Contracts.csproj" />
   <Project Path="tests/BookProof.Print.Contracts/BookProof.Print.Contracts.csproj" />
   <Project Path="tests/BookProof.Tests/BookProof.Tests.csproj" />

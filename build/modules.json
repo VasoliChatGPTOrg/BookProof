@@ -877,6 +877,21 @@
   ],
   "contracts": [
     {
+      "id": "command-routing",
+      "project": "tests/BookProof.Command.Contracts/BookProof.Command.Contracts.csproj",
+      "kind": "run",
+      "dependencies": [
+        "BookProof.Module.Composition",
+        "BookProof.Module.Core",
+        "BookProof.Module.Lexicon",
+        "BookProof.Module.Preferences",
+        "BookProof.Module.Ribbon.Contracts",
+        "BookProof.Module.Shell",
+        "BookProof.Module.UI"
+      ],
+      "inputs": ["tests/BookProof.TestFixtures"]
+    },
+    {
       "id": "core-print",
       "project": "tests/BookProof.Print.Contracts/BookProof.Print.Contracts.csproj",
       "kind": "run",
