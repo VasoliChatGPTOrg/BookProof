@@ -26,13 +26,8 @@ public sealed class WorkspaceRegistry
 
     private readonly WorkspaceKind? _start;
 
-    public WorkspaceRegistry( IEnumerable<WorkspaceDescriptor> contributions, Func<WorkspaceKind, string> invalid )
-        : this( contributions, invalid, null )
-    {
-    }
-
     /// <summary>A dedicated edition names its starting layout. Full retains both legacy work modes.</summary>
-    public WorkspaceRegistry( IEnumerable<WorkspaceDescriptor> contributions, Func<WorkspaceKind, string> invalid, WorkspaceKind? start )
+    public WorkspaceRegistry( IEnumerable<WorkspaceDescriptor> contributions, Func<WorkspaceKind, string> invalid, WorkspaceKind? start = null )
     {
         _start = start;
         foreach ( var workspace in contributions )

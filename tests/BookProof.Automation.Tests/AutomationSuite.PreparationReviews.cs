@@ -18,14 +18,14 @@ internal sealed partial class AutomationSuite
             var rules = ReviewRules( "flavour" );
             host.Edit = async request =>
             {
-                Check( request.ForStage && request.AddRule && request.Files is not null && request.Tabs is null );
+                Check( request is { ForStage: true, AddRule: true, Files: not null, Tabs: null } );
                 Check( request.Documents.Contains( "book.xhtml" ) );
                 var preview = await request.Preview( rules, CancellationToken.None );
                 Check( !preview.Findings.IsEmpty );
                 return new( rules, TextTransformSelection.All( preview ) );
             };
             var stage = await host.Reviews().ChooseStageRulesAsync( AutomationStageKind.Text, null, 0 );
-            Check( stage?.TextRules == rules );
+            Check( ReferenceEquals( stage?.TextRules, rules ) );
             Check( host.Library.Text is null && host.Session.Workspace.TextTransformRules is null && host.Session.HistoryCount == 0 );
         } );
 
@@ -68,7 +68,7 @@ internal sealed partial class AutomationSuite
             };
             var reviews = host.Reviews();
             await reviews.EditTextAsync();
-            Check( host.CssVisits == 1 && host.Session.HistoryCount == 0 );
+            Check( host is { CssVisits: 1, Session.HistoryCount: 0 } );
             Check( reviews.TransformRules.Equals( rules ) );
             Check( host.Library.Text == host.Session.Workspace.TextTransformRules );
         } );
