@@ -2,19 +2,19 @@
 
 ## Functional redistribution on main — 2026-12-16
 
-Through [4c01dc1c](https://github.com/VasoliChatGPTOrg/BookProof/commit/4c01dc1c),
+Through [524da813](https://github.com/VasoliChatGPTOrg/BookProof/commit/524da813),
 all 21 functional areas have registered owners across 46 packages, including
 the generator and 12 workspace layouts. Registration alone does not establish
 completion. Count a finished area only after its scope and GitHub job are
 confirmed. The four platform entry points remain outside the denominator.
 
-| Tracked sources | At the handoff | At 4c01dc1c |
+| Tracked sources | At the handoff | At 524da813 |
 | --- | ---: | ---: |
-| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 30.4% |
-| StudioWindow nonblank C# lines under App/Studio | 23,299 | 14,163 |
-| StudioWindow files under App/Studio | 172 | 162 |
+| App and Core share of nonblank C# and AXAML lines under src | 52.9% | 29.2% |
+| StudioWindow nonblank C# lines under App/Studio | 23,299 | 13,520 |
+| StudioWindow files under App/Studio | 172 | 161 |
 
-The latest source count is 127,146, including App 21,043 and Core 17,549.
+The latest source count is 127,356, including App 19,677 and Core 17,549.
 The package graph now includes Publishing (#683), PrintSetup (#700),
 Typography (#677), Notes and BlockEditing (#678). Navigation owns contents,
 the resource tree and the notes browser. SourceEditing owns selection snapshots
@@ -53,10 +53,19 @@ terms and applies corrections at typed boundaries (#650, #654, #677, #680).
 The window still coordinates document lifetime, parts of editing and ribbon,
 review and print.
 
-[Core passed 283 checks](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49703868343/job/153108014672)
-at `0d324418`. The later Core compile and cleanup fixes are `3b96aaaa` and
-`87c46da6`. Check the three newer headless jobs, the fixes for build 1490
-and the redistributed tests on a descendant of `4c01dc1c`. See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
+The dictionary now ships its commands, editor and reading placements, dialog
+and source list in Lexicon (#653). Shell provides preferences and routes
+the active catalog's commands (#646). Navigation owns Search Everywhere (#684).
+Formatting owns galleries and paragraph inspection (#677). DocumentSurfaces
+owns the role, order, buffers, source header and mode commands of a book pane.
+
+[Core passed](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830/job/153134985621)
+in build 1514 at `87c46da6`. EpubNavigation and Proofing needed compiler
+fixes (`e2376c0c`, `b9ea1831`). The DocumentNavigation, PdfEvidence and
+Ribbon.Contracts cleanup patches landed in `e484fba8` and `d13815b3`.
+[Build 1532](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49717406135)
+covers `21e5490e`, before the Proofing fix and latest pane commands.
+See [#643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643)
 and the [handoff](../RUNNER-HANDOFF.md) before attributing a result to a commit.
 
 ## Resumed modularization — 2026-12-15

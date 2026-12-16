@@ -45,7 +45,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 
 ## 2026-12-16 — Redistribution in progress on main
 
-[Checkpoint](design/LOOP-STATUS.md) through `4c01dc1c`. The Opus handoff is indexed
+[Checkpoint](design/LOOP-STATUS.md) through `524da813`. The Opus handoff is indexed
 [on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7753127000).
 The shell, ribbon and dialog moves have landed. Continue extracting StudioWindow
 behavior (#581), feature edits out of the kernel (#650), and window-independent
@@ -66,9 +66,11 @@ and CSL locale resource names. The four cleanup commits are `ffe00947`,
 EpubNavigation (`78839c25`), DocumentNavigation (`f0ffd954`) and the new
 preparation and docking workflows. The Core inspector retained its excerpt
 helper in `3b96aaaa` and the workflow applied SourceText cleanup in `87c46da6`.
-Check the subsequent save, scan and split-view adapters, the source lint
-and formatting cases and the new Typography and Proofing boundaries on a
-descendant of `4c01dc1c`. The catalog comparison suite uses the same
+[Build 1514](https://github.com/VasoliChatGPTOrg/BookProof/actions/runs/49712066830)
+passed Core and reported five failures. Fixes are in `e2376c0c`, `e484fba8`,
+`d13815b3` and `b9ea1831`. The last is newer than build 1532. Check Lexicon
+(`810cd542`) with the package both present and omitted, Shell routing, Navigation
+and DocumentSurfaces on a descendant of `524da813`. The catalog comparison suite uses the same
 generator as the command-line tool in tools/BookProof.Catalogs.
 GitHub coalesces subsequent
 pushes. Check the tested SHA for all later work, particularly the headless
