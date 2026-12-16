@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Notes.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.IndexEntryChecks cases and assertions with their owner.
+internal sealed partial class NotesSuite
 {
     private async Task IndexEntryChecks()
     {

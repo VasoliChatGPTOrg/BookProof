@@ -10,7 +10,7 @@ internal sealed record CitationNote( SourceElement Reference, SourceElement Note
 
 /// <summary>
 /// The one owner of how a generated citation lives in a footnote when the project style is a note style (#394), shared by Add citation
-/// (#388) and Refresh. It follows the note markup that Insert footnote writes (<see cref="SourceFootnotes"/>): a note reference
+/// (#388) and Refresh. It follows the note markup that Insert footnote writes (<c>SourceFootnotes</c>): a note reference
 /// <c>a</c> with <c>epub:type="noteref"</c> and <c>role="doc-noteref"</c> at the citation's place in the text, and an <c>aside</c> with
 /// <c>epub:type="footnote"</c> and <c>role="doc-footnote"</c> in the same document holding a paragraph with the citation's element and a
 /// backlink. The note carries no marker of its own: it is generated because the library records the element it holds as a generated

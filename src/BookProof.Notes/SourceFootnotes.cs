@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Xml.Linq;
 using AngleSharp.Dom;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Notes;
 
 public sealed record FootnoteEdit( string Label, string Text, string Backlink = NoteSemantics.BacklinkLabel );
 

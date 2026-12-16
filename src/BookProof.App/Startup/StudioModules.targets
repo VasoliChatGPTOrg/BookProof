@@ -3,6 +3,7 @@
     <!-- The headless preparation domain: both hosts read its rules, previews and saved files; its dialogs come with Automation. -->
     <BookProofModuleReference Include="BookProof.Module.Preparation" ProjectPath="../BookProof.Preparation/BookProof.Preparation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Typography" ProjectPath="../BookProof.Typography/BookProof.Typography.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Notes" ProjectPath="../BookProof.Notes/BookProof.Notes.csproj" />
     <!-- The headless print model: both hosts read profiles, settings and paper; only the desktop host carries the print engine. -->
     <BookProofModuleReference Include="BookProof.Module.PrintModel" ProjectPath="../BookProof.PrintModel/BookProof.PrintModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon" StudioModule="Vipl.BookProof.App.Shell.Ribbon.RibbonModule" ProjectPath="../BookProof.Ribbon/BookProof.Ribbon.csproj" />

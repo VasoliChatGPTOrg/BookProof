@@ -12,6 +12,16 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Notes and indexes (#678, #650, #667)
+
+Rich content has a headless `BookProof.Notes` package for editing reciprocal
+footnotes, endnotes and indexes. It uses Core's revision transactions and
+XHTML selection mapping. Print reads the same index targets, dropped locators
+and collation without bringing in the RichContent dialogs. The note editor,
+removal, numbering, endnote and index suites belong to `BookProof.Notes.Tests`.
+Navigation lists notes and broken references from the committed book. It also
+owns the resource tree, contents filter, breadcrumbs and history (#581).
+
 ## Typography domain (#677, #650, #667)
 
 The Formatting area has a headless package, `BookProof.Typography`, and a

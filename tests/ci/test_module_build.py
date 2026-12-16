@@ -457,7 +457,8 @@ class ModuleBuildTests(unittest.TestCase):
         # #646 and #471 (3b1c0de4). Table actions leave the editor layout and the shared router reusable.
         # #649: RichContent owns its dialogs and their text, so it consumes the accessor
         # generator and the shared UI package as well.
-        self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True)
+        self.check_session_package('RichContent', 'RichContentSession', 'Rich content', owns_catalog=True, owns_dialogs=True,
+                                   domain=('BookProof.Module.Notes',))
 
     def test_workspace_picker_does_not_rebuild_any_individual_workspace(self):
         # #646, #647 and #667. The shell chooses from the installed layouts and consumes none of their packages.

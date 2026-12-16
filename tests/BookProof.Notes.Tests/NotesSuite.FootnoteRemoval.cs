@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Notes.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.FootnoteRemovalChecks cases and assertions with their owner.
+internal sealed partial class NotesSuite
 {
     private const string RemovalReferences = "<p xmlns:epub='http://www.idpf.org/2007/ops'>One<a id='r1' epub:type='noteref' href='notes.xhtml#n'>1</a> two<a id='r2' epub:type='noteref' href='notes.xhtml#n'>1</a> end.</p>";
     private const string RemovalNote = "<aside xmlns:epub='http://www.idpf.org/2007/ops' id='n' epub:type='footnote'><p>Shared note</p>" +

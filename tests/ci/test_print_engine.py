@@ -78,13 +78,15 @@ class PrintEngineTests(unittest.TestCase):
     # names that package beside Core. The invariant is unchanged: no user interface and nothing else is referenced.
     # #649 with the same direction: the print model (profiles, settings, paper, sheets, preview data) left Core for the
     # headless PrintModel package, so the engine names that package too. It is still headless and has no user interface.
-    def test_the_print_project_references_only_core_and_the_fork_libraries(self):
+    def test_the_print_project_references_only_headless_domains_and_the_fork_libraries(self):
+        # #678. The print index consumes the same locator resolution and collation as the editor.
         project = ET.parse(PRINT_PROJECT).getroot()
         modules = [(item.get('Include'), item.get('ProjectPath')) for item in project.iter('BookProofModuleReference')
                    if item.get('OutputItemType') != 'Analyzer']
         self.assertEqual([('BookProof.Module.Core', '../BookProof.Core/BookProof.Core.csproj'),
                           ('BookProof.Module.PrintModel', '../BookProof.PrintModel/BookProof.PrintModel.csproj'),
-                          ('BookProof.Module.Preparation', '../BookProof.Preparation/BookProof.Preparation.csproj')], modules)
+                          ('BookProof.Module.Preparation', '../BookProof.Preparation/BookProof.Preparation.csproj'),
+                          ('BookProof.Module.Notes', '../BookProof.Notes/BookProof.Notes.csproj')], modules)
         analyzers = [item for item in project.iter('BookProofModuleReference') if item.get('OutputItemType') == 'Analyzer']
         self.assertEqual(['BookProof.Module.Generators'], [item.get('Include') for item in analyzers])
         self.assertEqual(('analyzers', 'all', 'false'), tuple(analyzers[0].get(name) for name in

@@ -16,7 +16,7 @@
     "References": ["BookProof.Module.References"],
     "Zotero provider": ["BookProof.Module.Zotero"],
     "Formatting, typography and styles": ["BookProof.Module.Formatting", "BookProof.Module.Typography"],
-    "Rich content": ["BookProof.Module.RichContent"],
+    "Rich content": ["BookProof.Module.RichContent", "BookProof.Module.Notes"],
     "EPUB structure": ["BookProof.Module.EpubStructure"],
     "Spelling and live proofing": ["BookProof.Module.Proofing"],
     "Findings": ["BookProof.Module.Findings"],
@@ -343,6 +343,21 @@
       ]
     },
     {
+      "id": "BookProof.Module.Notes",
+      "version": "1.0.0",
+      "project": "src/BookProof.Notes/BookProof.Notes.csproj",
+      "assets": ["lib/net11.0/BookProof.Notes.dll"],
+      "dependencies": ["BookProof.Module.Core"],
+      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "tests": [
+        {
+          "project": "tests/BookProof.Notes.Tests/BookProof.Notes.Tests.csproj",
+          "kind": "run",
+          "macos": true
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Typography",
       "version": "1.0.0",
       "project": "src/BookProof.Typography/BookProof.Typography.csproj",
@@ -571,7 +586,7 @@
         "lib/net11.0/sr-Latn/BookProof.RichContent.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.RichContent.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Notes", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -729,6 +744,7 @@
         "BookProof.Module.Core",
         "BookProof.Module.PrintModel",
         "BookProof.Module.Preparation",
+        "BookProof.Module.Notes",
         "BookProof.Module.Generators"
       ],
       "inputs": [

@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Core;
 /// <summary>Edits a private XML tree, replaces only the affected source fragment and follows the selected text.</summary>
 public sealed class XhtmlSourceEdit : IDisposable
 {
-    internal sealed record Fragment( XElement Element, int Start, int End );
+    public sealed record Fragment( XElement Element, int Start, int End );
 
     public sealed record Pointer( XElement Owner, int TextOffset );
 
@@ -32,9 +32,9 @@ public sealed class XhtmlSourceEdit : IDisposable
 
     public int TextOffset( XElement element, int sourceOffset ) => _model.TextOffsetInElement( Span( element ).Start, sourceOffset );
 
-    internal void ReplaceText( XElement element, string value, CancellationToken ct ) => ReplaceText( element, value, null, ct );
+    public void ReplaceText( XElement element, string value, CancellationToken ct ) => ReplaceText( element, value, null, ct );
 
-    internal void ReplaceText( XElement element, string value, Func<IText, bool>? include, CancellationToken ct )
+    public void ReplaceText( XElement element, string value, Func<IText, bool>? include, CancellationToken ct )
     {
         var opening = Span( element ).Start;
         var target = _model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == opening )
@@ -94,7 +94,7 @@ public sealed class XhtmlSourceEdit : IDisposable
     public SourceStructureResult Complete( XElement replacement, int start, int end, Selection selection, CancellationToken ct )
         => Complete( [ new( replacement, start, end ) ], selection, ct );
 
-    internal SourceStructureResult Complete( IEnumerable<Fragment> fragments, Selection selection, CancellationToken ct )
+    public SourceStructureResult Complete( IEnumerable<Fragment> fragments, Selection selection, CancellationToken ct )
     {
         var edits = fragments.OrderBy( fragment => fragment.Start ).Select( fragment =>
             ( fragment.Start, fragment.End - fragment.Start, fragment.Element.ToString( SaveOptions.DisableFormatting ) ) );

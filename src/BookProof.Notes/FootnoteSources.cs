@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Notes;
 
 internal sealed record NoteLocation( string Path, SourceElement Span );
 

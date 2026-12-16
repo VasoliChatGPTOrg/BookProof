@@ -10,7 +10,7 @@ public enum ResourceSyntax
     PlainText, Xml, Css
 }
 
-internal sealed record TextResourceEdit( string Path, string Source );
+public sealed record TextResourceEdit( string Path, string Source );
 
 /// <summary>Validates editable non-content resources while retaining their exact source.</summary>
 public static class ResourceSource

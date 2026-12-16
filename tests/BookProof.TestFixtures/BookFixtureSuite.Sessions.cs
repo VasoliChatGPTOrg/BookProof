@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using System.Xml.Linq;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;
@@ -22,6 +23,25 @@ public abstract partial class BookFixtureSuite
         await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'>Alpha</p>" ) );
         book.Resources[ "chapters/next.xhtml" ] = [ .. Encoding.UTF8.GetBytes( XhtmlSource( "<p id='other'>Other</p>" ) ) ];
         return RevisionSession( book );
+    }
+
+    // #678. Notes, history and page markers share a registered second document.
+    protected static async Task<EditingSession> NoteSession( string? markup = null )
+    {
+        var session = await SourceSession();
+        var book = session.Project.After!;
+        var package = XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
+        var manifest = package.Descendants().Single( element => element.Name.LocalName == "manifest" );
+        manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", "note-fixture" ),
+            new XAttribute( "href", "chapters/next.xhtml" ), new XAttribute( "media-type", "application/xhtml+xml" ) ) );
+        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
+        var registered = await Book.LoadBytesAsync( "notes.epub", await book.ExportBytesAsync() );
+        session.SetBook( BookSide.Revision, registered );
+        if ( markup is not null )
+        {
+            await registered.ReplaceDocumentSourceAsync( "book.xhtml", NoteSource( markup ) );
+        }
+        return session;
     }
 
     /// <summary>A session over a chapter and a notes document with both sources open as buffers.</summary>

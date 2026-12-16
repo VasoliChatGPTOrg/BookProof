@@ -1,6 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using System.Xml.Linq;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Notes.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.FootnoteEditing cases and assertions with their owner.
+internal sealed partial class NotesSuite
 {
     private const string ExistingNote = "<p id='paragraph'>Text <a id='ref' epub:type='noteref' href='#note'>[<em id='label'>1</em>]</a> continues.</p>" +
         "<!-- exact boundary --><aside id='note' epub:type='footnote' class='author'><p id='note-text'>Old <em id='word'>word</em></p><a id='back' epub:type='backlink' href='#ref'>back</a></aside>";
@@ -11,7 +15,7 @@ internal sealed partial class CoreSuite
             async () =>
             {
                 var session = await NoteSession();
-                var original = await Sample( "original.html" );
+                var original = await LoadSourceSample( "original.html" );
                 session.SetBook( BookSide.Original, original );
                 var originalBytes = original.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
                 var book = session.Project.After!;
@@ -203,24 +207,6 @@ internal sealed partial class CoreSuite
                     Check( buffer.Draft == before && session.HistoryCount == 0 );
                 }
             } );
-    }
-
-    private static async Task<EditingSession> NoteSession( string? markup = null )
-    {
-        var session = await SourceSession();
-        var book = session.Project.After!;
-        var package = XDocument.Parse( Book.Decode( book.Resources[ book.PackagePath! ] ) );
-        var manifest = package.Descendants().Single( element => element.Name.LocalName == "manifest" );
-        manifest.Add( new XElement( manifest.Name.Namespace + "item", new XAttribute( "id", "note-fixture" ),
-            new XAttribute( "href", "chapters/next.xhtml" ), new XAttribute( "media-type", "application/xhtml+xml" ) ) );
-        book.Resources[ book.PackagePath! ] = [ .. Encoding.UTF8.GetBytes( package.ToString() ) ];
-        var registered = await Book.LoadBytesAsync( "notes.epub", await book.ExportBytesAsync() );
-        session.SetBook( BookSide.Revision, registered );
-        if ( markup is not null )
-        {
-            await registered.ReplaceDocumentSourceAsync( "book.xhtml", NoteSource( markup ) );
-        }
-        return session;
     }
 
     private static IEnumerable<XElement> NoteElements( XDocument document, string type ) => document.Descendants().Where( element =>

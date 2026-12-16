@@ -1,6 +1,9 @@
-namespace Vipl.BookProof.Tests;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.Notes.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.FootnoteNumberingChecks cases and assertions with their owner.
+internal sealed partial class NotesSuite
 {
     private const string NumberingChapter = "<p xmlns:epub='http://www.idpf.org/2007/ops'>A<a id='a' epub:type='noteref' href='notes.xhtml#n1'>[<em>3</em>]</a> "
         + "B<a id='s' epub:type='noteref' href='notes.xhtml#n2'>*</a> C<a id='c' epub:type='noteref' href='notes.xhtml#n1'>7</a></p>";

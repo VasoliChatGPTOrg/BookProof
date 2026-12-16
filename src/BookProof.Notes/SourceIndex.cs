@@ -4,7 +4,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Notes;
 
 /// <summary>Where an index entry goes: the index document, whether the term already has an entry and how many locators it has.</summary>
 public sealed record SourceIndexTarget( string IndexPath, string Term, bool ExistingEntry, int Locators );
