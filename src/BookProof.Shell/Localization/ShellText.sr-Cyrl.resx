@@ -730,9 +730,6 @@
   <data name="EditMode" xml:space="preserve">
     <value>Режим уређивања</value>
   </data>
-  <data name="ExportValidationJSONReport" xml:space="preserve">
-    <value>Извези JSON извештај валидације</value>
-  </data>
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Панел Пронађи у EPUB-у</value>
   </data>

@@ -162,7 +162,7 @@ internal static class StudioCommandCatalog
         .. DocumentTabCommands.Navigation.Select( command => new CommandDefinition( command.Id,
             UiText.Lookup( command.TitleKey ), UiText.Documents, TabShortcut( command.Id ), Icon: command.Icon ) ),
         .. PanelEntries( PanelLayoutCommands.Docking, ShellText.Panels ),
-        .. FileEntries( ProjectFileCommands.Reports, UiText.EPUB ),
+        .. FeatureEntries( ValidationReportCommands.Definitions, UiText.EPUB ),
         .. FileEntries( ProjectFileCommands.Errors, ControlsText.Validation ),
         .. FeatureEntries( PdfCommands.Appearance, UiText.PDF ),
         new( "licenses", UiText.LicensesAndThirdPartyNotices, UiText.Help, Icon: "help" ),

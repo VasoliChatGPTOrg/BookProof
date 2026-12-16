@@ -12,7 +12,6 @@ public sealed record ProjectFileActions( Func<BookSide, Task> OpenBook,
     Func<Task> Save,
     Func<Task> Export,
     Func<Task>? ShowReadiness,
-    Func<string, Task> ExportReport,
     Func<string, Task> ShowBlock,
     Action<string> Notify );
 
@@ -29,12 +28,7 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
     private const string Pdf = "open-pdf";
     private const string RemoveOriginal = "remove-original-source";
     private const string RemoveRevision = "remove-revision-source";
-    private const string Report = "report";
     private const string ShowBlock = "show-blocking-error";
-
-    public static ImmutableArray<FileEntry> Reports { get; } = [
-        ( Report, "ExportValidationJSONReport", "report" )
-    ];
 
     public static ImmutableArray<FileEntry> Errors { get; } = [
         ( ShowBlock, "GoToBlockingSaveOrExportError", "error" )
@@ -85,8 +79,6 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
         {
             router.Register( Readiness, actions.ShowReadiness, Unavailable );
         }
-        router.Register( Report, () => actions.ExportReport( Report ), ReportUnavailable );
-        router.Register( [ "report-html", "report-text" ], actions.ExportReport, _ => ReportUnavailable() );
         router.Register( ShowBlock, () => RevealAsync( actions ), () => Unavailable() ?? ( BlockingIssue() is null ? rules.NoBlock : null ) );
     }
 
@@ -94,8 +86,6 @@ public sealed class ProjectFileCommands( Func<ShellSession?> current, FileWriteS
 
     private string? WriteUnavailable( string id ) => current()?.Editing is { } session
         ? rules.Unavailable( id, writes.Active, session, validation() ) : rules.Absent;
-
-    private string? ReportUnavailable() => Unavailable() ?? rules.ReportUnavailable( writes.Active, validation() );
 
     private string? RemovalUnavailable( BookSide side ) => current()?.Editing is { } session
         ? rules.RemovalUnavailable( side, writes.Active, session ) : rules.Absent;

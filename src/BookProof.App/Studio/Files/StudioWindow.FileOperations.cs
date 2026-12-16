@@ -366,11 +366,8 @@ public sealed partial class StudioWindow
     {
         var reason = ReportUnavailable();
         var failure = _fileWrites.FailureFor( FileWrite.Report );
-        var help = reason ?? ( failure is null ? UiText.ReportExportHelp : UiText.Format( UiText.ReportExportRetryHelp, failure ) );
-        foreach ( var ( id, title ) in new[]
-        {
-            ( "report", ShellText.ExportValidationJSONReport ), ( "report-html", UiText.ExportValidationHtmlReport ), ( "report-text", UiText.ExportValidationTextReport )
-        } )
+        var help = ValidationReportCommands.Help( reason, failure );
+        foreach ( var ( id, title ) in ValidationReportCommands.Formats() )
         {
             foreach ( var control in Commands.GetValueOrDefault( id ) ?? [] )
             {
@@ -403,7 +400,9 @@ public sealed partial class StudioWindow
     {
         ProjectFileCommands files = new( () => _closed ? null : WorkspaceSession, _fileWrites, () => _analysis.Validation, FileRules );
         files.Register( _commandRouter, new( ChooseBookSourceAsync, RemoveBookAsync, ChoosePdfAsync, ChooseProjectAsync,
-            SaveLiveAsync, ExportLiveAsync, AttachPublishing(), ExportValidationReportAsync, ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
+            SaveLiveAsync, ExportLiveAsync, AttachPublishing(), ShowFileBlockAsync, status => GlobalStatus.Text = status ) );
+        ValidationReportCommands reports = new( () => _closed || WorkspaceSession is null ? ShellText.WorkspaceNotIncluded : ReportUnavailable() );
+        reports.Register( _commandRouter, ExportValidationReportAsync );
     }
 
     private Task ChoosePdfAsync() => OperatingSystem.IsBrowser()

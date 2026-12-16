@@ -55,6 +55,7 @@ class CommandMatrixTests(unittest.TestCase):
                              ('BookProof.Formatting/InlineFormattingCommands', '('),
                              ('BookProof.Shell/DraftCommands', '('),
                              ('BookProof.Shell/ProjectFileCommands', '('),
+                             ('BookProof.Findings/Reports/ValidationReportCommands', '('),
                              ('BookProof.SourceEditing/SourceTransformCommands', '('),
                              ('BookProof.SourceEditing/SourceLanguageCommands', '('),
                              ('BookProof.SourceEditing/SourceCompletionCommands', '('),
@@ -166,7 +167,7 @@ class CommandMatrixTests(unittest.TestCase):
                 ('EPUB', 'apply-drafts', 'discard-draft', 2, 'BookProof.Shell/DraftCommands.cs'),
                 ('EPUB', 'apply-selected-drafts', 'apply-selected-drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
                 ('Source', 'drafts', 'drafts', 1, 'BookProof.Shell/DraftCommands.cs'),
-                ('EPUB', 'report', 'report', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
+                ('EPUB', 'report', 'report', 1, 'BookProof.Findings/Reports/ValidationReportCommands.cs'),
                 ('Compare', 'open-original', 'open-original', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
                 ('File', 'open-revision', 'open-revision', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
                 ('Compare', 'open-pdf', 'open-pdf', 1, 'BookProof.Shell/ProjectFileCommands.cs'),
@@ -942,7 +943,7 @@ class CommandMatrixTests(unittest.TestCase):
         owner, panel, start = command_matrix.PROJECT_FILES, command_matrix.FILE_PANEL, command_matrix.EDITING_STARTUP
         sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
         names = ('Save', 'Export', 'Readiness', 'OpenProject', 'Original', 'Revision', 'Pdf',
-                 'RemoveOriginal', 'RemoveRevision', 'Report', 'ShowBlock')
+                 'RemoveOriginal', 'RemoveRevision', 'ShowBlock')
         expected = {'ProjectFileCommands.' + name for name in names}
         self.assertEqual(expected, command_matrix.bound_project_files(sources))
         for name in names:
@@ -954,6 +955,21 @@ class CommandMatrixTests(unittest.TestCase):
         for path, call in ((start, 'RegisterFileCommands();'), (panel, 'files.Register( _commandRouter,')):
             with self.subTest(adapter=call):
                 self.assertFalse(command_matrix.bound_project_files({**sources, path: sources[path].replace(call, '// ' + call)}))
+
+    def test_report_formats_require_individual_findings_handlers(self):
+        # #646 and #681. A project file action cannot substitute for any of the three export handlers.
+        owner, panel, start = command_matrix.REPORT_COMMANDS, command_matrix.FILE_PANEL, command_matrix.EDITING_STARTUP
+        sources = {path: path.read_text(encoding='utf-8') for path in (owner, panel, start)}
+        names = ('Report', 'Html', 'Text')
+        expected = {'ValidationReportCommands.' + name for name in names}
+        self.assertEqual(expected, command_matrix.bound_project_files(sources, owner))
+        for name in names:
+            call = 'router.Register( ' + name + ','
+            broken = sources[owner].replace(call, call.replace('Register(', 'RegisterPrefix('))
+            self.assertEqual(expected - {'ValidationReportCommands.' + name},
+                             command_matrix.bound_project_files({**sources, owner: broken}, owner))
+        for path, call in ((start, 'RegisterFileCommands();'), (panel, 'reports.Register( _commandRouter,')):
+            self.assertFalse(command_matrix.bound_project_files({**sources, path: sources[path].replace(call, '// ' + call)}, owner))
 
     def test_notes_and_index_require_exact_bindings_and_the_startup_adapter(self):
         # #646, #471 and #632. The six handlers are direct RichContent registrations made once at window startup.

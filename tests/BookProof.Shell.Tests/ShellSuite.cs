@@ -681,13 +681,13 @@ internal sealed partial class ShellSuite : BookFixtureSuite
                     () => Track( "export" ),
                     () => Track( "ready" ),
                     Track,
-                    Track,
                     calls.Add ) );
             Check( ProjectFileCommands.Shortcut( "open-revision" ) == ConsoleKey.O && ProjectFileCommands.Shortcut( "save" ) == ConsoleKey.S );
             Check( !router.HasHandler( "open-pdf-more" ) && ProjectFileCommands.Shortcut( "save-as" ) is null );
             Check( await router.ExecuteAsync( "remove-original-source" ) == "NoBookSelected" );
             Check( await router.ExecuteAsync( "save" ) == "OpenABookOrSourcePDFBeforeSavingA" );
-            Check( router.Unavailable( "report-html" ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
+            // #681. Shell supplies the write refusal. The Findings suite covers the three format bindings.
+            Check( !router.HasHandler( "report-html" ) && rules.ReportUnavailable( writes.Active, validation ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
             var opening = router.ExecuteAsync( "open-original" );
             Check( !opening.IsCompleted && calls is [ "open Original" ] );
             picker.SetResult();

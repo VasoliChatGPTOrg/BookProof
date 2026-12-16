@@ -312,4 +312,19 @@
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>Nacrt se promenio tokom otvaranja njegove greške. Ponovite čuvanje ili izvoz sa trenutnim izvorom.</value>
   </data>
+  <data name="ExportValidationHtmlReport" xml:space="preserve">
+    <value>Izvezi HTML izveštaj o validaciji</value>
+  </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Izvezi tekstualni izveštaj o validaciji</value>
+  </data>
+  <data name="ReportExportHelp" xml:space="preserve">
+    <value>Izvozi snimljeni snimak validacije kao JSON; opseg, verzija, lokacije, zastarelo stanje i isključeni nacrti su eksplicitni. Ovo ne primenjuje nacrte i ne čuva projekat.</value>
+  </data>
+  <data name="ReportExportRetryHelp" xml:space="preserve">
+    <value>Izvoz izveštaja nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Izvezi JSON izveštaj validacije</value>
+  </data>
 </root>

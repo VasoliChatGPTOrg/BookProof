@@ -4,6 +4,7 @@ using System.Text.Json;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Findings.Localization;
+using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Findings.Tests;
@@ -14,6 +15,32 @@ internal sealed partial class FindingsSuite
     // #650, #667. Preserve the report snapshots, JSON compatibility and protected output cases from CoreSuite.ReportsAndPdf.
     private async Task ReportChecks()
     {
+        // #646 and #681. Move the report-html binding check from ShellSuite and cover every export format.
+        await Test( "Report formats share the same refusal and dispatch only their exact IDs", async () =>
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            List<string> calls = [];
+            TaskCompletionSource ready = new();
+            ValidationReportCommands commands = new( () => ready.Task.IsCompleted ? null : "OpenARevisionAndRunValidationBeforeExportingIts" );
+            commands.Register( router, id =>
+            {
+                calls.Add( id );
+                return Task.CompletedTask;
+            } );
+            Check( !router.HasHandler( "report-html-more" ) );
+            foreach ( var id in new[] { "report", "report-html", "report-text" } )
+            {
+                Check( await router.ExecuteAsync( id ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
+            }
+            Check( calls.Count == 0 );
+            ready.SetResult();
+            foreach ( var ( id, title ) in ValidationReportCommands.Formats() )
+            {
+                Check( !string.IsNullOrWhiteSpace( title ) && await router.ExecuteAsync( id ) is null );
+            }
+            Check( calls is [ "report", "report-html", "report-text" ] );
+        } );
+
         // #681: the native picker may return after another book has replaced the report's revision.
         await Test( "A report destination cannot be reused for another session",
             async () =>

@@ -508,12 +508,6 @@
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Замени изворни PDF</value>
   </data>
-  <data name="ReportExportHelp" xml:space="preserve">
-    <value>Извози снимљени снимак валидације као JSON; опсег, верзија, локације, застарело стање и искључени нацрти су експлицитни. Ово не примењује нацрте и не чува пројекат.</value>
-  </data>
-  <data name="ReportExportRetryHelp" xml:space="preserve">
-    <value>Извоз извештаја није успео: {0} Покушајте поново када будете спремни.</value>
-  </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Врати сидра на почетно</value>
   </data>
@@ -1818,12 +1812,6 @@
   </data>
   <data name="SelectedTableDeleted" xml:space="preserve">
     <value>Изабрана табела је обрисана</value>
-  </data>
-  <data name="ExportValidationHtmlReport" xml:space="preserve">
-    <value>Извези HTML извештај о валидацији</value>
-  </data>
-  <data name="ExportValidationTextReport" xml:space="preserve">
-    <value>Извези текстуални извештај о валидацији</value>
   </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Тематски прелом је уметнут у нацрт; Опозови га уклања заједно са поделом пасуса.</value>

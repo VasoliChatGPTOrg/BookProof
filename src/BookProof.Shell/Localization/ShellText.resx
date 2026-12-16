@@ -729,9 +729,6 @@
   <data name="EditMode" xml:space="preserve">
     <value>Edit mode</value>
   </data>
-  <data name="ExportValidationJSONReport" xml:space="preserve">
-    <value>Export validation JSON report</value>
-  </data>
   <data name="FindInEPUBPanel" xml:space="preserve">
     <value>Find in EPUB panel</value>
   </data>

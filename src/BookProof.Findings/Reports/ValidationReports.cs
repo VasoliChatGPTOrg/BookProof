@@ -20,8 +20,8 @@ public sealed class ValidationReports( ReviewAnalysis analysis, Func<EditingSess
         var report = analysis.Validation.Report;
         var extension = id switch
         {
-            "report-html" => ValidationReportExport.HtmlExtension,
-            "report-text" => ValidationReportExport.TextExtension,
+            ValidationReportCommands.Html => ValidationReportExport.HtmlExtension,
+            ValidationReportCommands.Text => ValidationReportExport.TextExtension,
             _ => ValidationReportExport.FileExtension
         };
         var path = await choose( extension );

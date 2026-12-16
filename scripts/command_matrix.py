@@ -170,6 +170,7 @@ PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
 PACKAGE_PANEL = CONTENTS_PANEL.with_name('EpubStructureEditor.cs')
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
+REPORT_COMMANDS = ROOT / 'src/BookProof.Findings/Reports/ValidationReportCommands.cs'
 PROJECT_FILES = LAYOUT_COMMANDS.with_name('ProjectFileCommands.cs')
 FILE_PANEL = ROOT / 'src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs'
 PANEL_FOCUS = LAYOUT_COMMANDS.with_name('PanelFocusCommands.cs')
@@ -301,7 +302,7 @@ def draft_entries():
 
 def file_entries():
     """Project sources occupy different palette slots and keep their original tone."""
-    for table, category, tone in (('Reports', 'EPUB', ''), ('Errors', 'Validation', ''), ('Before', 'Compare', ''),
+    for table, category, tone in (('Errors', 'Validation', ''), ('Before', 'Compare', ''),
                                   ('After', 'File', ', CommandTone.Accent'), ('Reference', 'Compare', ', CommandTone.Danger'),
                                   ('Project', 'File', ''), ('Remove', 'Compare', '')):
         group = f'ProjectFileCommands.{table}'
@@ -316,11 +317,11 @@ def format_entries():
                                                                    for identifier in portable_commands(INLINE_COMMANDS, 'Toggles')])
 
 
-def bound_project_files(sources):
+def bound_project_files(sources, owner=PROJECT_FILES):
     """The file adapter must run at window startup, independent of the session switch group."""
     if not re.search(r'^\s*RegisterFileCommands\(\);', without_comments(sources[EDITING_STARTUP]), re.MULTILINE):
         return set()
-    return exact_module_bindings(PROJECT_FILES, sources) if shared_router(sources, PROJECT_FILES, FILE_PANEL) else set()
+    return exact_module_bindings(owner, sources) if shared_router(sources, owner, FILE_PANEL) else set()
 
 
 def panel_entries():
@@ -707,6 +708,7 @@ def portable_commands(path, table=None):
 def feature_entries():
     """Resolve each group at its palette position, preserving its content refresh policy."""
     for owner, table, category, refresh in ((LIST_COMMANDS, 'Definitions', 'Paragraph', False),
+                                            (REPORT_COMMANDS, 'Definitions', 'EPUB', False),
                                             (PDF_COMMANDS, 'Appearance', 'PDF', False),
                                             (PDF_COMMANDS, 'Verification', 'Compare', False),
                                             (PDF_COMMANDS, 'Reference', 'PDF', False),
@@ -1100,8 +1102,9 @@ def rows():
         registrations.setdefault(ZOTERO_STATE, set()).update(commands)
     if commands := bound_draft_commands(sources):
         registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
-    if commands := bound_project_files(sources):
-        registrations.setdefault(PROJECT_FILES, set()).update(commands)
+    for owner in (PROJECT_FILES, REPORT_COMMANDS):
+        if commands := bound_project_files(sources, owner):
+            registrations.setdefault(owner, set()).update(commands)
     if commands := bound_panel_layout(sources):
         registrations.setdefault(PANEL_LAYOUT, set()).update(commands)
     if groups := bound_focus_groups(sources):

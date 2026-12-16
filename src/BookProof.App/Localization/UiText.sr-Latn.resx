@@ -507,12 +507,6 @@
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Zameni izvorni PDF</value>
   </data>
-  <data name="ReportExportHelp" xml:space="preserve">
-    <value>Izvozi snimljeni snimak validacije kao JSON; opseg, verzija, lokacije, zastarelo stanje i isključeni nacrti su eksplicitni. Ovo ne primenjuje nacrte i ne čuva projekat.</value>
-  </data>
-  <data name="ReportExportRetryHelp" xml:space="preserve">
-    <value>Izvoz izveštaja nije uspeo: {0} Pokušajte ponovo kada budete spremni.</value>
-  </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Vrati sidra na početno</value>
   </data>
@@ -1817,12 +1811,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="SelectedTableDeleted" xml:space="preserve">
     <value>Izabrana tabela je obrisana</value>
-  </data>
-  <data name="ExportValidationHtmlReport" xml:space="preserve">
-    <value>Izvezi HTML izveštaj o validaciji</value>
-  </data>
-  <data name="ExportValidationTextReport" xml:space="preserve">
-    <value>Izvezi tekstualni izveštaj o validaciji</value>
   </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Tematski prelom je umetnut u nacrt; Opozovi ga uklanja zajedno sa podelom pasusa.</value>

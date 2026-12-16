@@ -507,12 +507,6 @@
   <data name="ReplaceSourcePDF" xml:space="preserve">
     <value>Replace source PDF</value>
   </data>
-  <data name="ReportExportHelp" xml:space="preserve">
-    <value>Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.</value>
-  </data>
-  <data name="ReportExportRetryHelp" xml:space="preserve">
-    <value>Report export failed: {0} Retry when ready.</value>
-  </data>
   <data name="ResetAnchors" xml:space="preserve">
     <value>Reset anchors</value>
   </data>
@@ -1817,12 +1811,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="SelectedTableDeleted" xml:space="preserve">
     <value>Selected table deleted</value>
-  </data>
-  <data name="ExportValidationHtmlReport" xml:space="preserve">
-    <value>Export HTML validation report</value>
-  </data>
-  <data name="ExportValidationTextReport" xml:space="preserve">
-    <value>Export text validation report</value>
   </data>
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Inserted a thematic break in the draft; Undo removes it with any paragraph split.</value>

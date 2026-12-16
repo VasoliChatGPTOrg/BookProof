@@ -200,7 +200,9 @@ def draft_command_keys():
 
 def project_file_keys():
     """#646 and #477. Project actions and file busy states are resolved by the active language."""
-    return module_command_keys('BookProof.Shell/ProjectFileCommands.cs') | module_command_keys('BookProof.Shell/FileCommandRules.cs')
+    # #681. The palette report entry follows the format commands into Findings.
+    return (module_command_keys('BookProof.Shell/ProjectFileCommands.cs') | module_command_keys('BookProof.Shell/FileCommandRules.cs')
+            | module_command_keys('BookProof.Findings/Reports/ValidationReportCommands.cs'))
 
 
 def panel_command_keys():

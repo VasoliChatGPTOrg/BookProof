@@ -312,4 +312,19 @@
   <data name="TheDraftChangedWhileOpeningItsErrorRetrySave" xml:space="preserve">
     <value>The draft changed while opening its error. Retry Save or Export with the current source.</value>
   </data>
+  <data name="ExportValidationHtmlReport" xml:space="preserve">
+    <value>Export HTML validation report</value>
+  </data>
+  <data name="ExportValidationTextReport" xml:space="preserve">
+    <value>Export text validation report</value>
+  </data>
+  <data name="ReportExportHelp" xml:space="preserve">
+    <value>Export the captured validation snapshot as JSON; scope, version, locations, stale state and excluded drafts are explicit. This does not apply drafts or save the project.</value>
+  </data>
+  <data name="ReportExportRetryHelp" xml:space="preserve">
+    <value>Report export failed: {0} Retry when ready.</value>
+  </data>
+  <data name="ExportValidationJSONReport" xml:space="preserve">
+    <value>Export validation JSON report</value>
+  </data>
 </root>
