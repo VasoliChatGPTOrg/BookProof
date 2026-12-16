@@ -8,13 +8,14 @@ using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Shell.Tests;
 
-internal sealed class ShellSuite : BookFixtureSuite
+internal sealed partial class ShellSuite : BookFixtureSuite
 {
     private static readonly WorkspaceDescriptor EditLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
     private static readonly WorkspaceDescriptor CompareLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Compare );
 
     internal async Task<int> RunAsync()
     {
+        await Recovery();
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
 

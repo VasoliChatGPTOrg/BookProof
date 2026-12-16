@@ -1,9 +1,10 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Text.Json.Serialization.Metadata;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Shell;
 
 /// <summary>One recovery version: when it was written, which project it belongs to and how many drafts it holds.</summary>
 public sealed record RecoveryVersion( string Directory, DateTimeOffset Created, string? ProjectPath, string? RevisionName, int Drafts, int InvalidDrafts );
@@ -73,8 +74,8 @@ public sealed partial class RecoverySession : IDisposable
         System.IO.Directory.CreateDirectory( version.Directory );
         var project = session.Project.SaveAsync( Path.Combine( version.Directory, ProjectFile ), cancellationToken );
         await project.ConfigureAwait( false );
-        await WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false );
-        await WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), version with
+        await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, DraftsFile ), drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false );
+        await OutputFile.WriteJsonAsync( Path.Combine( version.Directory, VersionFile ), version with
         {
             Directory = ""
         }, RecoveryJson.Default.RecoveryVersion, cancellationToken ).ConfigureAwait( false );
@@ -212,11 +213,6 @@ public sealed partial class RecoverySession : IDisposable
             }
         }
     }
-
-    private static Task WriteJsonAsync<T>( string path, T value, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken ) =>
-        OutputFile.WriteAsync( path, output => JsonSerializer.SerializeAsync( output, value, typeInfo, cancellationToken ), () =>
-        {
-        }, cancellationToken );
 
     /// <summary>The drafts and version files, written with default options.</summary>
     [ JsonSerializable( typeof( RecoveredDraft[] ) ) ]

@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Shell.Dialogs;
 
 /// <summary>What the user decided about the recovery versions of workspaces that ended without closing.</summary>

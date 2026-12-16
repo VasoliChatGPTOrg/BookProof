@@ -145,12 +145,12 @@ internal sealed partial class CoreSuite
                     File.Delete( path );
                 }
             } );
-        // TD-75 (#621): the project manifest, its workspace settings, the validation profile and the recovery files are
+        // TD-75 (#621): the project manifest, workspace settings and validation profile (recovery now in Shell, #651) are
         // serialized with generated metadata so trimmed and AOT builds keep them; the issue requires existing formats to stay
         // byte for byte and readable. Reflection with the previous options is the reference for each public type, the saved
         // manifest embeds exactly that profile and workspace, every saved entry type has generated metadata, and the saved
         // entry lists read back.
-        await Test( "Generated project workspace profile and recovery JSON matches the reflection serializer",
+        await Test( "Generated project workspace and profile JSON matches the reflection serializer",
             async () =>
             {
                 var reflection = new JsonSerializerOptions
@@ -158,29 +158,9 @@ internal sealed partial class CoreSuite
                     WriteIndented = true,
                     PropertyNameCaseInsensitive = true
                 };
-                var profile = new ValidationProfile
-                {
-                    AllowedClasses = ValidationProfile.Set( [ "zeta", "alpha", "čitanje \"quoted\"" ] ),
-                    AllowInlineStyles = true
-                };
-                var state = new WorkspaceState
-                {
-                    ActiveSide = BookSide.Revision,
-                    ActivePath = "book.xhtml",
-                    Bookmarks =
-                    {
-                        new( "b1", BookSide.Revision, "book.xhtml", 3, 4, "Mark", "text" )
-                    },
-                    ProofingIgnoreRules = { new( OcrArtifact.LineWrap, "teh", "en", ProofingScopeKind.Book ) },
-                    ProofingExclusions =
-                    {
-                        new( "book.xhtml", 1, 2, new( 'f', 64 ) )
-                    },
-                    DisabledProofingRules = { new( ProofingRuleKind.OcrLookalike, null ) },
-                    Annotations = [ new( "a1", AnnotationKind.Note, "yellow", BookSide.Revision, "book.xhtml", 3, 4, "text", "čitanje" ) ],
-                    Ink = [ new( "i1", InkTool.Pen, "#000000", 2, BookSide.Revision, "book.xhtml", 3, 4, "text", [ new( 0.25, 0.5 ), new( 0.75, 0.5, 0.4 ) ] ) ]
-                };
-                state.Split( BookSide.Revision, "book.xhtml", DocumentSplitOrientation.Down );
+                var project = ( await GeneratedProjectSession() ).Project;
+                var profile = project.Profile;
+                var state = project.Workspace;
                 // Each saved entry list reads and writes its entries with metadata the generated context must declare.
                 var entryTypes = typeof( WorkspaceState ).GetProperties()
                     .Select( property => property.GetCustomAttributes( typeof( JsonConverterAttribute ), false ) )
@@ -196,13 +176,6 @@ internal sealed partial class CoreSuite
                     "The generated workspace JSON differs from the reflection output" );
                 Check( ValidationProfile.FromJson( profile.ToJson() ).AllowedClasses.SequenceEqual( profile.AllowedClasses ), "The profile name set lost its listed order" );
 
-                var project = new ReviewProject
-                {
-                    Before = await Sample( "original.html" ),
-                    After = await Sample( "revision.epub" ),
-                    Profile = profile
-                };
-                var session = new EditingSession( project, state );
                 var root = Directory.CreateTempSubdirectory( "bookproof-generated-json" ).FullName;
                 try
                 {
@@ -221,18 +194,6 @@ internal sealed partial class CoreSuite
                     Check( loaded.Workspace is { Bookmarks: [ { Id: "b1" } ], ProofingIgnoreRules: [ { Text: "teh" } ], ProofingExclusions: [ { Start: 1, Length: 2 } ], DisabledProofingRules: [ { Rule: ProofingRuleKind.OcrLookalike } ] }
                            && loaded.Workspace.SplitOf( BookSide.Revision, "book.xhtml" ) is { Orientation: DocumentSplitOrientation.Down } && loaded.Workspace.Annotations is [ { Note: "čitanje" } ] && loaded.Workspace.Ink is [ { Points: [ _, { Pressure: 0.4 } ] } ],
                         "The saved entry lists did not read back" );
-
-                    using var recording = RecoverySession.Start( Path.Combine( root, "recovery" ) );
-                    var book = session.Open( BookSide.Revision, "book.xhtml" );
-                    session.UpdateDraft( book, book.Draft.Replace( "</body>", "<p>Čitanje</p></body>", StringComparison.Ordinal ) );
-                    var version = await recording.SaveAsync( session, path );
-                    var drafts = await RecoverySession.LoadDraftsAsync( version );
-                    Check( ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "drafts.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( drafts.ToArray() ) )
-                           && ( await File.ReadAllBytesAsync( Path.Combine( version.Directory, "version.json" ) ) ).AsSpan().SequenceEqual( ReflectionReference.SerializeToUtf8Bytes( version with
-                           {
-                               Directory = ""
-                           } ) ),
-                        "The generated recovery files differ from the reflection output" );
                 }
                 finally
                 {

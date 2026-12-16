@@ -1,4 +1,5 @@
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App.Dialogs;
 

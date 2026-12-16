@@ -1,4 +1,6 @@
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Vipl.BookProof.Core;
 
@@ -78,6 +80,12 @@ public static class OutputFile
             }
         }
     }
+
+    /// <summary>Atomically replaces a module's own state file using its generated JSON metadata.</summary>
+    public static Task WriteJsonAsync<T>( string path, T value, JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken ) =>
+        WriteAsync( path, output => JsonSerializer.SerializeAsync( output, value, typeInfo, cancellationToken ), () =>
+        {
+        }, cancellationToken );
 
     /// <summary>Writes UTF-8 text to a destination with the required extension that names none of the protected inputs, checked again before replacing it.</summary>
     public static Task WriteTextAsync( string destination, string extension, string text, IEnumerable<string?> protectedPaths,
