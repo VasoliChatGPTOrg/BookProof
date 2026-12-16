@@ -145,12 +145,6 @@
   <data name="DarkTheme" xml:space="preserve">
     <value>Тамна тема</value>
   </data>
-  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
-    <value>Подразумевани распоред за {0} је враћен · сачувана места су задржана</value>
-  </data>
-  <data name="DefaultLayoutSuffix" xml:space="preserve">
-    <value> подразумевано</value>
-  </data>
   <data name="Demo" xml:space="preserve">
     <value>Демонстрација</value>
   </data>
@@ -318,12 +312,6 @@
   </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Последња видљива измена</value>
-  </data>
-  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
-    <value>Распоред {0}{1} је учитан · нацрти и позиције читања су задржани</value>
-  </data>
-  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
-    <value>Распоред {0} је сачуван у овом пројекту · сачувајте пројекат да би остао</value>
   </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Лиценце и напомене трећих страна</value>
@@ -564,9 +552,6 @@
   </data>
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Сачувати тренутни пројекат пре замене PDF-а? Замена без чувања задржава све нацрте књиге, али враћа калибрацију и PDF проверу на почетно за нови скен.</value>
-  </data>
-  <data name="SavedLayoutSuffix" xml:space="preserve">
-    <value> сачувано</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Претрага није успела: {0}</value>
@@ -2142,9 +2127,6 @@
   </data>
   <data name="LayoutNoLongerSaved" xml:space="preserve">
     <value>Распоред „{0}“ више није сачуван</value>
-  </data>
-  <data name="NamedLayoutLoaded" xml:space="preserve">
-    <value>Распоред „{0}“ је учитан; нацрти и позиције читања су задржани</value>
   </data>
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Сачувани распореди ажурирани: {0}</value>

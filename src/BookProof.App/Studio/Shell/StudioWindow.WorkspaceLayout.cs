@@ -2,7 +2,6 @@ using static Vipl.BookProof.Core.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Vipl.BookProof.Review.Localization;
-using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -213,35 +212,22 @@ public sealed partial class StudioWindow
 
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 
-    private async Task ChangeWorkspaceLayoutAsync( string command )
-    {
-        if ( Refused( WorkspaceLayoutUnavailable( command ) ) )
-            return;
-        if ( command == WorkspaceLayoutChoice.Edit )
-        {
-            RememberEditingArrangement( command );
-        }
+    private LayoutController Layouts => field ??= new( () => _closed ? null : Session, PrepareLayoutChange,
+        () => Arrangement.Capture(), ( kind, preset ) => Arrangement.ApplyAsync( kind, preset ), LayoutTitle, UiText.Lookup );
 
+    private void PrepareLayoutChange()
+    {
         CaptureWorkspaceReading();
         CancelSynchronization();
         ActiveSourceCompletion?.Close();
-        var current = WorkspaceLayouts.Current( State );
-        if ( command == LayoutCommands.Save )
+    }
+
+    private async Task ChangeWorkspaceLayoutAsync( string command )
+    {
+        if ( await Layouts.ChangeAsync( command ) is { } message )
         {
-            LayoutCommands.Store( Session, current, Arrangement.Capture() );
-            GlobalStatus.Text = UiText.Format( UiText.LayoutStoredInThisProjectSaveProjectToPersist, LayoutTitle( current ) );
-            return;
+            GlobalStatus.Text = message;
         }
-        var reset = command == LayoutCommands.Reset;
-        var kind = reset
-            ? WorkspaceLayoutChoice.ResetTarget( current, Session.Project.After is not null, CanUsePdfLayout )
-            : WorkspaceLayoutChoice.Target( command, current );
-        var ( preset, custom ) = LayoutCommands.Select( State, kind, reset );
-        var session = Session;
-        await Arrangement.ApplyAsync( kind, preset );
-        if ( _closed || !ReferenceEquals( Session, session ) )
-            return;
-        GlobalStatus.Text = reset ? UiText.Format( UiText.DefaultLayoutRestoredSavedSlotsRetained, LayoutTitle( kind ) ) : UiText.Format( UiText.LayoutLoadedDraftsAndReadingPositionsRetained, LayoutTitle( kind ), custom ? UiText.SavedLayoutSuffix : UiText.DefaultLayoutSuffix );
     }
 
     private static string LayoutTitle( WorkspaceLayoutKind kind ) => kind switch

@@ -810,4 +810,22 @@
   <data name="ValidationPanel" xml:space="preserve">
     <value>Panel validacije</value>
   </data>
+  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
+    <value>Podrazumevani raspored za {0} je vraćen · sačuvana mesta su zadržana</value>
+  </data>
+  <data name="DefaultLayoutSuffix" xml:space="preserve">
+    <value> podrazumevano</value>
+  </data>
+  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
+    <value>Raspored {0}{1} je učitan · nacrti i pozicije čitanja su zadržani</value>
+  </data>
+  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
+    <value>Raspored {0} je sačuvan u ovom projektu · sačuvajte projekat da bi ostao</value>
+  </data>
+  <data name="NamedLayoutLoaded" xml:space="preserve">
+    <value>Raspored „{0}“ je učitan; nacrti i pozicije čitanja su zadržani</value>
+  </data>
+  <data name="SavedLayoutSuffix" xml:space="preserve">
+    <value> sačuvano</value>
+  </data>
 </root>

@@ -123,7 +123,8 @@ def print_setting_keys():
 def workspace_ribbon_keys():
     """#647 and #477. Workspace factories use the host catalog, resolved when the current view is built."""
     # #647 (a7a19cfd). The layout picker and the active header resolve the same ordered table.
-    layout = (ROOT / 'src/BookProof.Ribbon/Workspaces/WorkspaceLayoutChoice.cs').read_text(encoding='utf-8')
+    # #647 and #651. The picker and Shell use one definition from Ribbon.Contracts.
+    layout = (ROOT / 'src/BookProof.Ribbon.Contracts/Workspaces/WorkspaceLayoutChoice.cs').read_text(encoding='utf-8')
     keys = set(re.findall(r'new\( (?:Edit|"layout-[a-z-]+"), "(\w+)"', layout))
     # #647 and #477. RibbonTools reads the group key first and the button caption
     # second. Pairs are two (command, caption key, glyph) tuples.

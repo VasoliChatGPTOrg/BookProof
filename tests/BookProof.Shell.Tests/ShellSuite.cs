@@ -352,6 +352,19 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             second.Dispose();
             Check( !change.IsCurrent && view.Prepare( EditLayout ) is null );
         } );
+        // #651. A layout can finish after its window has already opened a different project.
+        await Test( "A named layout cannot replace the status or slots of a later session", async () =>
+        {
+            InputHost host = new();
+            host.Session.SetBook( BookSide.Revision, await BookAsync() );
+            TaskCompletionSource pending = new( TaskCreationOptions.RunContinuationsAsynchronously );
+            LayoutController layouts = new( () => host.Session, () => { }, () => new(), ( _, _ ) => pending.Task, kind => kind.ToString(), key => key );
+            var loading = layouts.ApplyNamedAsync( new() { Name = "reader", Kind = WorkspaceLayoutKind.Edit } );
+            Check( !loading.IsCompleted );
+            host.Session = new();
+            pending.SetResult();
+            Check( await loading is null && host.Session.Workspace.LayoutPresets.Count == 0 );
+        } );
         // #646 and #357. Saving and resetting are separate operations, even in a revision-only session.
         await Test( "A saved preset survives reset and mode shortcuts restore the complete source arrangement",
             async () =>

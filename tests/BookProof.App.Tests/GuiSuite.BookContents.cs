@@ -292,7 +292,7 @@ internal sealed partial class GuiSuite
         Execute( studio, "layout-reset" );
         Check( !studio.State.InspectorHidden, "Reset did not show the Inspector again" );
         Execute( studio, "layout-named:Quiet desk" );
-        Check( studio.State is { InspectorHidden: true, Mode: WorkMode.Edit } && studio.GlobalStatus.Text == UiText.Format( UiText.NamedLayoutLoaded, "Quiet desk" ), "The saved layout was not applied: " + studio.GlobalStatus.Text );
+        Check( studio.State is { InspectorHidden: true, Mode: WorkMode.Edit } && studio.GlobalStatus.Text == UiText.Format( ShellText.NamedLayoutLoaded, "Quiet desk" ), "The saved layout was not applied: " + studio.GlobalStatus.Text );
         Check( studio.Session.Open( BookSide.Revision, "book.xhtml" ).Draft == draft && booksPreserved(), "Applying a layout touched a draft or a book" );
 
         // Another window of the same person reads the same preferences: the layout is not part of the project.

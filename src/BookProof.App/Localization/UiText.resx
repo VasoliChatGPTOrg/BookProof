@@ -144,12 +144,6 @@
   <data name="DarkTheme" xml:space="preserve">
     <value>Dark theme</value>
   </data>
-  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
-    <value>{0} default layout restored · saved slots retained</value>
-  </data>
-  <data name="DefaultLayoutSuffix" xml:space="preserve">
-    <value> default</value>
-  </data>
   <data name="Demo" xml:space="preserve">
     <value>Demo</value>
   </data>
@@ -317,12 +311,6 @@
   </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Last visible change</value>
-  </data>
-  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
-    <value>{0}{1} layout loaded · drafts and reading positions retained</value>
-  </data>
-  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
-    <value>{0} layout stored in this project · Save project to persist it</value>
   </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Licenses and third-party notices</value>
@@ -563,9 +551,6 @@
   </data>
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Save the current project before replacing the PDF? Replace without saving retains all book drafts, but resets calibration and PDF verification for the new scan.</value>
-  </data>
-  <data name="SavedLayoutSuffix" xml:space="preserve">
-    <value> saved</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Search failed: {0}</value>
@@ -2141,9 +2126,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="LayoutNoLongerSaved" xml:space="preserve">
     <value>Layout "{0}" is no longer saved</value>
-  </data>
-  <data name="NamedLayoutLoaded" xml:space="preserve">
-    <value>Layout "{0}" loaded; drafts and reading positions retained</value>
   </data>
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Saved layouts updated: {0}</value>

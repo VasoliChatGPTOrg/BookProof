@@ -810,4 +810,22 @@
   <data name="ValidationPanel" xml:space="preserve">
     <value>Validation panel</value>
   </data>
+  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
+    <value>{0} default layout restored · saved slots retained</value>
+  </data>
+  <data name="DefaultLayoutSuffix" xml:space="preserve">
+    <value> default</value>
+  </data>
+  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
+    <value>{0}{1} layout loaded · drafts and reading positions retained</value>
+  </data>
+  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
+    <value>{0} layout stored in this project · Save project to persist it</value>
+  </data>
+  <data name="NamedLayoutLoaded" xml:space="preserve">
+    <value>Layout "{0}" loaded; drafts and reading positions retained</value>
+  </data>
+  <data name="SavedLayoutSuffix" xml:space="preserve">
+    <value> saved</value>
+  </data>
 </root>

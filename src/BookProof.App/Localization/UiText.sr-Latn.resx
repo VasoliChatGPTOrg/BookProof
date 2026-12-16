@@ -144,12 +144,6 @@
   <data name="DarkTheme" xml:space="preserve">
     <value>Tamna tema</value>
   </data>
-  <data name="DefaultLayoutRestoredSavedSlotsRetained" xml:space="preserve">
-    <value>Podrazumevani raspored za {0} je vraćen · sačuvana mesta su zadržana</value>
-  </data>
-  <data name="DefaultLayoutSuffix" xml:space="preserve">
-    <value> podrazumevano</value>
-  </data>
   <data name="Demo" xml:space="preserve">
     <value>Demonstracija</value>
   </data>
@@ -317,12 +311,6 @@
   </data>
   <data name="LastVisibleChange" xml:space="preserve">
     <value>Poslednja vidljiva izmena</value>
-  </data>
-  <data name="LayoutLoadedDraftsAndReadingPositionsRetained" xml:space="preserve">
-    <value>Raspored {0}{1} je učitan · nacrti i pozicije čitanja su zadržani</value>
-  </data>
-  <data name="LayoutStoredInThisProjectSaveProjectToPersist" xml:space="preserve">
-    <value>Raspored {0} je sačuvan u ovom projektu · sačuvajte projekat da bi ostao</value>
   </data>
   <data name="LicensesAndThirdPartyNotices" xml:space="preserve">
     <value>Licence i napomene trećih strana</value>
@@ -563,9 +551,6 @@
   </data>
   <data name="SaveTheCurrentProjectBeforeReplacingThePDFReplace" xml:space="preserve">
     <value>Sačuvati trenutni projekat pre zamene PDF-a? Zamena bez čuvanja zadržava sve nacrte knjige, ali vraća kalibraciju i PDF proveru na početno za novi sken.</value>
-  </data>
-  <data name="SavedLayoutSuffix" xml:space="preserve">
-    <value> sačuvano</value>
   </data>
   <data name="SearchFailed" xml:space="preserve">
     <value>Pretraga nije uspela: {0}</value>
@@ -2141,9 +2126,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="LayoutNoLongerSaved" xml:space="preserve">
     <value>Raspored „{0}“ više nije sačuvan</value>
-  </data>
-  <data name="NamedLayoutLoaded" xml:space="preserve">
-    <value>Raspored „{0}“ je učitan; nacrti i pozicije čitanja su zadržani</value>
   </data>
   <data name="SavedLayoutsUpdated" xml:space="preserve">
     <value>Sačuvani rasporedi ažurirani: {0}</value>

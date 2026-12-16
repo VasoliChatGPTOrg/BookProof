@@ -15,8 +15,7 @@ public sealed partial class StudioWindow
 
     internal IEnumerable<string> SavedLayoutNames() => SavedLayouts().Select( layout => layout.Name );
 
-    private static string LayoutCommand( WorkspaceLayoutKind kind ) =>
-        WorkspaceLayoutChoice.Active( Enum.IsDefined( kind ) ? kind : WorkspaceLayoutKind.Compare ).Id;
+    private static string LayoutCommand( WorkspaceLayoutKind kind ) => WorkspaceLayoutChoice.CommandFor( kind );
 
     /// <summary>
     /// Saves the current arrangement under a name the person gives. The layout is a preference: it holds panels, sizes and
@@ -45,18 +44,10 @@ public sealed partial class StudioWindow
             GlobalStatus.Text = UiText.Format( UiText.LayoutNoLongerSaved, name );
             return;
         }
-        if ( Refused( WorkspaceLayoutUnavailable( LayoutCommand( layout.Kind ) ) ) )
-            return;
-        if ( layout.Kind == WorkspaceLayoutKind.Edit )
+        if ( await Layouts.ApplyNamedAsync( layout ) is { } message )
         {
-            RememberEditingArrangement( WorkspaceLayoutChoice.Edit );
+            GlobalStatus.Text = message;
         }
-
-        CaptureWorkspaceReading();
-        CancelSynchronization();
-        ActiveSourceCompletion?.Close();
-        await Arrangement.ApplyAsync( layout.Kind, WorkspaceLayouts.Normalize( layout.Preset, layout.Kind ) );
-        GlobalStatus.Text = UiText.Format( UiText.NamedLayoutLoaded, layout.Name );
     }
 
     private async Task ManageLayoutsAsync()

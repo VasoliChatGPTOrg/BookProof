@@ -752,7 +752,8 @@ class CommandMatrixTests(unittest.TestCase):
         # #471, #647. The #357 picker (1a50e28a) offers saved slots in the shared
         # package. #646 moves the exact handler assertion from the window to Shell.
         # Reset still belongs to the same group as the three preset commands.
-        slots = 'src/BookProof.Ribbon/Workspaces/WorkspaceLayoutChoice.cs'
+        # #647 and #651. The picker and Shell use one definition from Ribbon.Contracts.
+        slots = 'src/BookProof.Ribbon.Contracts/Workspaces/WorkspaceLayoutChoice.cs'
         handler = 'src/BookProof.Shell/LayoutCommands.cs'
         for name in ('layout-edit', 'layout-compare', 'layout-pdf', 'layout-reset'):
             row = next(row for row in self.rows if row['id'] == name)
