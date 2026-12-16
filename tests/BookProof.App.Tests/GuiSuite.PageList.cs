@@ -49,7 +49,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.PageList = request => Task.FromResult<ImmutableArray<PageListEntry>?>( request.Markers );
             Execute( studio, "page-list" );
             Check( NavigationSource( studio ).Contains( "<li><a href=\"book.xhtml#page3\">3</a></li>" ) && NavigationSource( studio ).Contains( "epub:type='toc'" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.PageListChanged, 3 ),
+                && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.PageListChanged, 3 ),
                 "The page list was not applied: " + studio.GlobalStatus.Text );
             Execute( studio, "undo" );
             Check( NavigationSource( studio ) == original, "Undo did not remove the page list" );
@@ -71,7 +71,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.BookCover = _ => Task.FromResult<BookCoverChoice?>( new( "shared.png", false ) );
             Execute( studio, "book-cover" );
-            Check( BookCover.Read( studio.Session.Project.After! ).Path == "shared.png" && studio.GlobalStatus.Text == UiText.Format( UiText.BookCoverChanged, "shared.png" ),
+            Check( BookCover.Read( studio.Session.Project.After! ).Path == "shared.png" && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.BookCoverChanged, "shared.png" ),
                 "The existing image did not become the cover: " + studio.GlobalStatus.Text );
 
             var file = Path.Combine( TempDirectory, "new-cover.png" );
@@ -100,7 +100,7 @@ internal sealed partial class GuiSuite
             } : item ) ] );
             Execute( studio, "edit-manifest" );
             var opf = Encoding.UTF8.GetString( [ .. studio.Session.Project.After!.Resources[ package ] ] );
-            Check( opf.Contains( "\"renamed-first\"" ) && !opf.Contains( "idref=\"" + first.Id + "\"" ) && studio.GlobalStatus.Text == UiText.Format( UiText.ManifestChanged, 1 ),
+            Check( opf.Contains( "\"renamed-first\"" ) && !opf.Contains( "idref=\"" + first.Id + "\"" ) && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.ManifestChanged, 1 ),
                 "The renamed ID or its references were not written: " + studio.GlobalStatus.Text );
             UndoRestoresPackage( studio, package, original, 1 );
         } );

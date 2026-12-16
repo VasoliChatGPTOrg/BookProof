@@ -1,11 +1,11 @@
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.EpubStructure;
 
-public sealed partial class StudioWindow
+public sealed partial class EpubStructureEditor
 {
-    private void RegisterContentsCommands()
+    public void RegisterContents<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
-        ContentsCommands contents = new( ContentsUnavailable, MetadataUnavailable );
-        contents.Register( _commandRouter, new( () => EditTableOfContentsAsync( null ), GenerateTableOfContentsAsync, EditPageListAsync, ShowStructureOverviewAsync ) );
+        ContentsCommands contents = new( ContentsUnavailable, package.Unavailable );
+        contents.Register( router, new( () => EditTableOfContentsAsync( null ), GenerateTableOfContentsAsync, EditPageListAsync, ShowStructureOverviewAsync ) );
     }
 
     /// <summary>
@@ -18,22 +18,22 @@ public sealed partial class StudioWindow
         var session = Session;
         var book = session.Project.After!;
         var documents = book.Documents.Concat( book.AuxiliaryDocuments ).Select( document => document.Path ).ToHashSet( StringComparer.Ordinal );
-        var active = State.ActiveSide == BookSide.Revision ? State.ActivePath : null;
-        if ( await Dialogs.StructureOverviewAsync( this, new( BookStructure.Read( book ), documents, active ) ) is not { } choice || _closed )
+        var active = session.Workspace.ActiveSide == BookSide.Revision ? session.Workspace.ActivePath : null;
+        if ( await host.Dialogs.StructureOverviewAsync( host.Owner, new( BookStructure.Read( book ), documents, active ) ) is not { } choice || host.Closed )
             return;
         if ( choice.Command is { } command )
         {
-            FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
+            host.FollowUp( command );
             return;
         }
         if ( choice.Node is not { Path: { } path } node || !ReferenceEquals( session, Session ) || !ReferenceEquals( book, session.Project.After ) || !documents.Contains( path ) )
         {
-            GlobalStatus.Text = UiText.StructureOverviewContextChanged;
+            host.Status = EpubStructureText.StructureOverviewContextChanged;
             return;
         }
 
-        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) );
-        GlobalStatus.Text = UiText.Format( UiText.StructureOverviewOpened, path );
+        await host.OpenAsync( new DocumentLocation( BookSide.Revision, path, node.Problem is null ? node.ElementId : null ) );
+        host.Status = ControlsText.Format( EpubStructureText.StructureOverviewOpened, path );
     }
 
     /// <summary>
@@ -44,11 +44,11 @@ public sealed partial class StudioWindow
     {
         if ( ContentsUnavailable() is { } reason )
         {
-            GlobalStatus.Text = reason;
+            host.Status = reason;
             return;
         }
 
-        if ( await Dialogs.TocLevelAsync( this ) is not { } level )
+        if ( await host.Dialogs.TocLevelAsync( host.Owner ) is not { } level )
             return;
         ImmutableArray<string> skipped = [];
         await EditTableOfContentsAsync( current =>
@@ -62,7 +62,7 @@ public sealed partial class StudioWindow
         } );
         if ( !skipped.IsEmpty )
         {
-            GlobalStatus.Text = UiText.Format( UiText.TocHeadingsSkipped, GlobalStatus.Text, string.Join( "; ", skipped ) );
+            host.Status = ControlsText.Format( EpubStructureText.TocHeadingsSkipped, host.Status, string.Join( "; ", skipped ) );
         }
     }
 
@@ -74,7 +74,7 @@ public sealed partial class StudioWindow
     {
         if ( ContentsUnavailable() is { } reason )
         {
-            GlobalStatus.Text = reason;
+            host.Status = reason;
             return;
         }
 
@@ -85,19 +85,19 @@ public sealed partial class StudioWindow
         {
             current = PageList.Read( revision );
         }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            ShowOperationFailure( error, EpubStructureText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            host.Report( error, EpubStructureText.RibbonPageList, EpubStructureText.PageListCouldNotBeChanged );
             return;
         }
 
         var request = new PageListDialogRequest( current.Entries, PageList.Markers( revision, current.NavigationPath ),
             entries => PageList.Rows( revision, current.NavigationPath, entries ) );
-        if ( await Dialogs.PageListAsync( this, request ) is not { } changed || !ReferenceEquals( session, Session ) )
+        if ( await host.Dialogs.PageListAsync( host.Owner, request ) is not { } changed || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.SequenceEqual( current.Entries ) )
         {
-            GlobalStatus.Text = UiText.PageListUnchanged;
+            host.Status = EpubStructureText.PageListUnchanged;
             return;
         }
 
@@ -105,14 +105,14 @@ public sealed partial class StudioWindow
         {
             await session.EditPageListAsync( current, changed );
         }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            ShowOperationFailure( error, EpubStructureText.RibbonPageList, UiText.PageListCouldNotBeChanged );
+            host.Report( error, EpubStructureText.RibbonPageList, EpubStructureText.PageListCouldNotBeChanged );
             return;
         }
 
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.PageListChanged, changed.Length );
+        await host.RefreshAsync();
+        host.Status = ControlsText.Format( EpubStructureText.PageListChanged, changed.Length );
     }
 
     // The three navigation commands share one manifest lookup across caret moves.
@@ -128,8 +128,8 @@ public sealed partial class StudioWindow
             _navigationTarget = ( revision, version, revision is null ? null : TableOfContents.NavigationPath( revision ) );
         }
         if ( _navigationTarget.Path is not { } path )
-            return UiText.OpenAnEPUBRevisionWithANavigationDocument;
-        return Session.FindBuffer( BookSide.Revision, path ) is { Modified: true } ? UiText.ApplyOrDiscardTheNavigationDraftFirst : null;
+            return EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument;
+        return Session.FindBuffer( BookSide.Revision, path ) is { Modified: true } ? EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst : null;
     }
 
     /// <summary>
@@ -140,7 +140,7 @@ public sealed partial class StudioWindow
     {
         if ( ContentsUnavailable() is { } reason )
         {
-            GlobalStatus.Text = reason;
+            host.Status = reason;
             return;
         }
 
@@ -151,20 +151,20 @@ public sealed partial class StudioWindow
         {
             current = TableOfContents.Read( revision );
         }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            ShowOperationFailure( error, NavigationText.Contents, UiText.TableOfContentsCouldNotBeChanged );
+            host.Report( error, host.ContentsTitle, EpubStructureText.TableOfContentsCouldNotBeChanged );
             return;
         }
 
         var shown = propose?.Invoke( current ) ?? current;
         var request = new TocDialogRequest( shown, entries => TableOfContents.Rows( revision, current, entries ), TableOfContents.Targets( revision, current.NavigationPath ) );
-        var changed = await Dialogs.TableOfContentsAsync( this, request );
+        var changed = await host.Dialogs.TableOfContentsAsync( host.Owner, request );
         if ( changed is null || !ReferenceEquals( session, Session ) )
             return;
         if ( changed.Entries.SequenceEqual( current.Entries ) )
         {
-            GlobalStatus.Text = UiText.TableOfContentsUnchanged;
+            host.Status = EpubStructureText.TableOfContentsUnchanged;
             return;
         }
 
@@ -172,13 +172,13 @@ public sealed partial class StudioWindow
         {
             await session.EditTableOfContentsAsync( changed );
         }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+        catch ( Exception error ) when ( host.IsExpected( error ) )
         {
-            ShowOperationFailure( error, NavigationText.Contents, UiText.TableOfContentsCouldNotBeChanged );
+            host.Report( error, host.ContentsTitle, EpubStructureText.TableOfContentsCouldNotBeChanged );
             return;
         }
 
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.TableOfContentsChanged;
+        await host.RefreshAsync();
+        host.Status = EpubStructureText.TableOfContentsChanged;
     }
 }

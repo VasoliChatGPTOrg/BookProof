@@ -231,4 +231,67 @@
   <data name="SelectElement" xml:space="preserve">
     <value>Izaberi {0}</value>
   </data>
+  <data name="ApplyOrDiscardTheNavigationDraftFirst" xml:space="preserve">
+    <value>Primenite ili odbacite nacrt navigacionog dokumenta pre uređivanja sadržaja.</value>
+  </data>
+  <data name="BookCoverChanged" xml:space="preserve">
+    <value>Naslovna strana je postavljena na {0}.</value>
+  </data>
+  <data name="BookCoverContextChanged" xml:space="preserve">
+    <value>Revizija se promenila tokom izbora naslovne strane; izaberite je ponovo.</value>
+  </data>
+  <data name="BookCoverCouldNotBeChanged" xml:space="preserve">
+    <value>Naslovna strana nije mogla da se promeni.</value>
+  </data>
+  <data name="ManifestChanged" xml:space="preserve">
+    <value>Manifest je ažuriran, promenjenih stavki: {0}.</value>
+  </data>
+  <data name="ManifestCouldNotBeChanged" xml:space="preserve">
+    <value>Manifest nije mogao da se promeni.</value>
+  </data>
+  <data name="ManifestUnchanged" xml:space="preserve">
+    <value>Manifest je nepromenjen.</value>
+  </data>
+  <data name="Metadata" xml:space="preserve">
+    <value>Metapodaci</value>
+  </data>
+  <data name="MetadataChanged" xml:space="preserve">
+    <value>Metapodaci su promenjeni. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
+  <data name="MetadataCouldNotBeChanged" xml:space="preserve">
+    <value>Metapodaci nisu mogli da se promene: {0}</value>
+  </data>
+  <data name="MetadataUnchanged" xml:space="preserve">
+    <value>Metapodaci nisu promenjeni.</value>
+  </data>
+  <data name="OpenAnEPUBRevisionWithANavigationDocument" xml:space="preserve">
+    <value>Otvorite EPUB reviziju sa navigacionim dokumentom da biste uredili sadržaj.</value>
+  </data>
+  <data name="PageListChanged" xml:space="preserve">
+    <value>Lista strana je primenjena, strana: {0}.</value>
+  </data>
+  <data name="PageListCouldNotBeChanged" xml:space="preserve">
+    <value>Lista strana nije mogla da se promeni.</value>
+  </data>
+  <data name="PageListUnchanged" xml:space="preserve">
+    <value>Lista strana je nepromenjena.</value>
+  </data>
+  <data name="StructureOverviewContextChanged" xml:space="preserve">
+    <value>Knjiga je promenjena dok je pregled strukture bio otvoren; ništa nije otvoreno.</value>
+  </data>
+  <data name="StructureOverviewOpened" xml:space="preserve">
+    <value>Otvoreno {0} iz pregleda strukture.</value>
+  </data>
+  <data name="TableOfContentsChanged" xml:space="preserve">
+    <value>Sadržaj je promenjen. Opozovi poništava izmenu, a Sačuvaj je zadržava u projektu.</value>
+  </data>
+  <data name="TableOfContentsCouldNotBeChanged" xml:space="preserve">
+    <value>Sadržaj nije mogao da se promeni: {0}</value>
+  </data>
+  <data name="TableOfContentsUnchanged" xml:space="preserve">
+    <value>Sadržaj nije promenjen.</value>
+  </data>
+  <data name="TocHeadingsSkipped" xml:space="preserve">
+    <value>{0} Preskočeni naslovi bez ID-a: {1}</value>
+  </data>
 </root>

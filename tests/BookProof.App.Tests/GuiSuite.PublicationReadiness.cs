@@ -52,7 +52,7 @@ internal sealed partial class GuiSuite
         } );
         var history = studio.Session.HistoryCount;
         Show( PublicationCheckCommands.For( missing ) );
-        Check( studio.GlobalStatus.Text == UiText.MetadataChanged && studio.Session.HistoryCount == history + 1
+        Check( studio.GlobalStatus.Text == EpubStructureText.MetadataChanged && studio.Session.HistoryCount == history + 1
             && studio.ReadPublicationReadiness()[ PublicationCheckKind.Creator ] is { Level: PublicationCheckLevel.Ready, Value: "Ana Autor" },
             "The dashboard did not settle the author through the Metadata command: " + studio.GlobalStatus.Text );
 

@@ -88,13 +88,13 @@ internal sealed partial class GuiSuite
         VerifyReason( null );
         EditPackage( book,
             ( package, ns ) => package.Descendants( ns + "item" ).Single( item => ( string? ) item.Attribute( "properties" ) == "nav" ).Attribute( "properties" )!.Remove() );
-        VerifyReason( UiText.OpenAnEPUBRevisionWithANavigationDocument );
+        VerifyReason( EpubStructureText.OpenAnEPUBRevisionWithANavigationDocument );
         book.Resources[ book.PackagePath! ] = original;
         VerifyReason( null );
 
         var buffer = studio.Session.Open( BookSide.Revision, "nav.xhtml" );
         studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- pending -->" );
-        VerifyReason( UiText.ApplyOrDiscardTheNavigationDraftFirst );
+        VerifyReason( EpubStructureText.ApplyOrDiscardTheNavigationDraftFirst );
         buffer.Discard();
         VerifyReason( null );
         studio.CloseTestSession();

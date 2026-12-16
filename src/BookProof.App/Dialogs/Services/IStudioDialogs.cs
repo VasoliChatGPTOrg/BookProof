@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.App.Dialogs;
 
 /// <summary>Modal editors whose result a source, view, style or PDF command applies after its target is checked again.</summary>
-internal interface IStudioDialogs
+internal interface IStudioDialogs : IEpubStructureDialogs
 {
     Task<SourceCleanupPreview?> CleanupAsync( Window owner, string source );
 
@@ -50,14 +50,6 @@ internal interface IStudioDialogs
 
     Task<UnusedStyleRemoval?> UnusedStylesAsync( Window owner, UnusedStyles unused );
 
-    Task<BookCoverChoice?> BookCoverAsync( Window owner, BookCoverState state );
-
-    /// <summary>The edited manifest items, or null when cancelled.</summary>
-    Task<ImmutableArray<ManifestItem>?> ManifestAsync( Window owner, ManifestForm form );
-
-    /// <summary>The edited page list, or null when cancelled.</summary>
-    Task<ImmutableArray<PageListEntry>?> PageListAsync( Window owner, PageListDialogRequest request );
-
     /// <summary>The reference keys excluded from renumbering, or null when cancelled.</summary>
     Task<ImmutableHashSet<string>?> FootnoteNumberingAsync( Window owner, Func<IReadOnlySet<string>, FootnoteNumberingPreview> preview );
 
@@ -100,8 +92,6 @@ internal interface IStudioDialogs
 
     /// <summary>Whether the previewed design import was confirmed.</summary>
     Task<bool> ImportBookDesignAsync( Window owner, BookDesignImport import );
-
-    Task<int?> TocLevelAsync( Window owner );
 
     Task<string?> AnchorAsync( Window owner, string path, ImmutableHashSet<string> usedIds, string suggested );
 
@@ -148,10 +138,6 @@ internal interface IStudioDialogs
     /// <summary>Edits the active validation profile; null leaves it unchanged.</summary>
     Task<ValidationProfile?> ValidationProfileAsync( Window owner, ValidationProfile current );
 
-    Task<MetadataForm?> MetadataAsync( Window owner, MetadataForm current );
-
-    Task<TocForm?> TableOfContentsAsync( Window owner, TocDialogRequest request );
-
     Task<ImmutableArray<ElementAttribute>?> AttributesAsync( Window owner, AttributeDialogRequest request );
 
     Task<FileNameChoice?> FileNameAsync( Window owner, FileNameRequest request );
@@ -162,9 +148,6 @@ internal interface IStudioDialogs
 
     /// <summary>Shows the preflight of a print; true when its report should be saved.</summary>
     Task<PrintPreflightChoice> PrintPreflightAsync( Window owner, PrintPreflightReport report );
-
-    /// <summary>Shows the contents, spine and manifest as linked lists; the node to open or the command to run, or null.</summary>
-    Task<StructureOverviewChoice?> StructureOverviewAsync( Window owner, StructureOverviewRequest request );
 
     /// <summary>Shows the publication dashboard; the identifier of the command to run next, or null.</summary>
     Task<string?> PublicationReadinessAsync( Window owner, PublicationReadiness readiness );

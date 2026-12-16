@@ -41,7 +41,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.Metadata = ScriptedDialogs.Unchanged;
             Execute( studio, "metadata" );
-            Check( studio.GlobalStatus.Text == UiText.MetadataUnchanged && studio.Session.ChangeVersion == version, "An unchanged form was applied" );
+            Check( studio.GlobalStatus.Text == EpubStructureText.MetadataUnchanged && studio.Session.ChangeVersion == version, "An unchanged form was applied" );
 
             studio.DialogAnswers.Metadata = current => Task.FromResult<MetadataForm?>( current with
             {
@@ -54,7 +54,7 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "metadata" );
             var written = Written();
-            Check( studio.GlobalStatus.Text == UiText.MetadataChanged && studio.Session.Project.After!.Title == "Revised title" && studio.Session.Dirty
+            Check( studio.GlobalStatus.Text == EpubStructureText.MetadataChanged && studio.Session.Project.After!.Title == "Revised title" && studio.Session.Dirty
                 && written.Contains( "<dc:creator>Ana Autor</dc:creator>", StringComparison.Ordinal ) && written.Contains( "<dc:publisher>New House</dc:publisher>", StringComparison.Ordinal )
                 && written.Contains( "<x:custom xmlns:x=\"urn:example\">Unknown field</x:custom>", StringComparison.Ordinal ),
                 "The metadata was not written into the package: " + studio.GlobalStatus.Text );
@@ -64,7 +64,7 @@ internal sealed partial class GuiSuite
                 Language = "not a language"
             } );
             Execute( studio, "metadata" );
-            Check( studio.GlobalStatus.Text?.StartsWith( UiText.Format( UiText.MetadataCouldNotBeChanged, "" ), StringComparison.Ordinal ) == true && Written() == written,
+            Check( studio.GlobalStatus.Text?.StartsWith( UiText.Format( EpubStructureText.MetadataCouldNotBeChanged, "" ), StringComparison.Ordinal ) == true && Written() == written,
                 "An invalid language tag was written: " + studio.GlobalStatus.Text );
 
             var packageDraft = studio.Session.Open( BookSide.Revision, path );

@@ -2,137 +2,44 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private PackageCommands PackageRules => field ??= new( () => Session, UiText.Lookup );
+    private EpubStructureEditor StructureEditor => field ??= new( new StructureHost( this ), new PackageCommands( () => Session, UiText.Lookup ) );
 
-    private void RegisterMetadataCommands()
+    private void RegisterMetadataCommands() => StructureEditor.RegisterPackage( _commandRouter );
+
+    private void RegisterContentsCommands() => StructureEditor.RegisterContents( _commandRouter );
+
+    private sealed class StructureHost( StudioWindow window ) : IEpubStructureHost
     {
-        PackageCommands package = new( () => Session, UiText.Lookup );
-        package.Register( _commandRouter, new( EditMetadataAsync, ChooseBookCoverAsync, EditManifestAsync ) );
-    }
+        public EditingSession Session => window.Session;
+        public Window Owner => window;
+        public IEpubStructureDialogs Dialogs => window.Dialogs;
+        public bool Closed => window._closed;
+        public string ContentsTitle => NavigationText.Contents;
 
-    /// <summary>Edits manifest IDs, media types and properties; a renamed ID moves its package references in the same undoable transaction.</summary>
-    private async Task EditManifestAsync()
-    {
-        if ( MetadataUnavailable() is { } reason )
+        public string? Status
         {
-            GlobalStatus.Text = reason;
-            return;
+            get => window.GlobalStatus.Text;
+            set => window.GlobalStatus.Text = value;
         }
 
-        var session = Session;
-        var form = PackageManifest.Read( session.Project.After! );
-        if ( await Dialogs.ManifestAsync( this, form ) is not { } items || !ReferenceEquals( session, Session ) )
-            return;
-        if ( items.SequenceEqual( form.Items ) )
-        {
-            GlobalStatus.Text = UiText.ManifestUnchanged;
-            return;
-        }
+        public bool IsExpected( Exception error ) => CommandFailurePolicy.IsExpected( error );
+        public void Report( Exception error, string operation, string context ) => window.ShowOperationFailure( error, operation, context );
+        public void FollowUp( string command ) => window.FollowUpCommandTask = window.RunAfterCurrentCommandAsync( command );
+        public Task OpenAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+        public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
 
-        try
+        public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )
         {
-            await session.EditManifestAsync( form, items );
-        }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
-        {
-            ShowOperationFailure( error, EpubStructureText.RibbonManifest, UiText.ManifestCouldNotBeChanged );
-            return;
-        }
+            ImageAsset? asset = null;
+            if ( choice.Import )
+            {
+                var file = await window.Storage.PickAsync( window.StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] );
+                if ( file is null )
+                    return null;
+                asset = await window.Storage.ReadImageAsync( file, CancellationToken.None );
+            }
 
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.ManifestChanged, items.Zip( form.Items ).Count( pair => pair.First != pair.Second ) );
-    }
-
-    /// <summary>
-    /// Makes one of the book's images, or an imported image file, the EPUB cover in one undoable transaction. Content references and
-    /// image bytes stay as they are.
-    /// </summary>
-    private async Task ChooseBookCoverAsync()
-    {
-        if ( MetadataUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
-            return;
+            return () => session.SetCoverAsync( choice.Path, asset );
         }
-
-        var session = Session;
-        var version = session.ChangeVersion;
-        if ( await Dialogs.BookCoverAsync( this, BookCover.Read( session.Project.After! ) ) is not { } choice )
-            return;
-        ImageAsset? asset = null;
-        if ( choice.Import )
-        {
-            if ( await Storage.PickAsync( StorageProvider, EpubStructureText.ImportCoverImage, [ .. ImageAsset.FilePatterns ] ) is not { } file )
-                return;
-            asset = await Storage.ReadImageAsync( file, CancellationToken.None );
-        }
-
-        if ( !ReferenceEquals( session, Session ) || session.ChangeVersion != version )
-        {
-            GlobalStatus.Text = UiText.BookCoverContextChanged;
-            return;
-        }
-
-        try
-        {
-            await session.SetCoverAsync( choice.Path, asset );
-        }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
-        {
-            ShowOperationFailure( error, EpubStructureText.RibbonBookCover, UiText.BookCoverCouldNotBeChanged );
-            return;
-        }
-
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.Format( UiText.BookCoverChanged, BookCover.Read( session.Project.After! ).Path );
-    }
-
-    private string? MetadataUnavailable() => PackageRules.Unavailable();
-
-    /// <summary>
-    /// Edits the revision's package metadata. Only the values the user changed are written, as one undoable
-    /// transaction; every other element, attribute and refinement stays in the package.
-    /// </summary>
-    private async Task EditMetadataAsync()
-    {
-        if ( MetadataUnavailable() is { } reason )
-        {
-            GlobalStatus.Text = reason;
-            return;
-        }
-
-        var session = Session;
-        MetadataForm current;
-        try
-        {
-            current = PackageMetadata.Read( session.Project.After! );
-        }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
-        {
-            ShowOperationFailure( error, UiText.Metadata, UiText.MetadataCouldNotBeChanged );
-            return;
-        }
-
-        var changed = await Dialogs.MetadataAsync( this, current );
-        if ( changed is null || !ReferenceEquals( session, Session ) )
-            return;
-        if ( changed.SameValues( current ) )
-        {
-            GlobalStatus.Text = UiText.MetadataUnchanged;
-            return;
-        }
-
-        try
-        {
-            await session.EditMetadataAsync( changed );
-        }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
-        {
-            ShowOperationFailure( error, UiText.Metadata, UiText.MetadataCouldNotBeChanged );
-            return;
-        }
-
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = UiText.MetadataChanged;
     }
 }
