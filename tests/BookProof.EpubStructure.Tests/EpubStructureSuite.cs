@@ -14,6 +14,12 @@ internal sealed partial class EpubStructureSuite : BookFixtureSuite
 
     internal async Task<int> RunAsync()
     {
+        await MetadataEditing();
+
+        await ManifestChecks();
+
+        await BookStructureChecks();
+
         await DomStructure();
 
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new EpubStructureModule() ] );

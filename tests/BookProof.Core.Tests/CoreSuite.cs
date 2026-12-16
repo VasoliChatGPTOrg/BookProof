@@ -35,7 +35,6 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await Recovery();
         await ProfileChanges();
         await ResourceReplacements();
-        await MetadataEditing();
         await TableOfContentsEditing();
         await ImageDescriptionChecks();
         await AttributeEditing();
@@ -57,9 +56,7 @@ internal sealed partial class CoreSuite : BookFixtureSuite
         await DiffGranularityChecks();
         await ReviewReportChecks();
         await PageListChecks();
-        await ManifestChecks();
         await CustomWorkspaceChecks();
-        await BookStructureChecks();
         await BookmarkChecks();
         await WorkspaceCatalogChecks();
         await FootnoteComparison();

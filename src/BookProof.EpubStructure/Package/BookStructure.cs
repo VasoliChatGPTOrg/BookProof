@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>Which of the book's structures a node belongs to.</summary>
 public enum StructureNodeKind

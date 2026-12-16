@@ -1,15 +1,18 @@
+using System.Text;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.EpubStructure.Tests;
 
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.MetadataEditing cases and assertions with their owner.
+internal sealed partial class EpubStructureSuite
 {
     private async Task MetadataEditing()
     {
         await Test( "Metadata editing writes changed title, author, language, identifier and existing values into the package, keeps unknown fields, refuses invalid values and undoes as one step",
             async () =>
             {
-                var book = await Sample( "revision.epub" );
+                var book = await LoadSourceSample( "revision.epub" );
                 var path = book.PackagePath!;
                 var package = Book.Decode( book.Resources[ path ] )
                     .Replace( "<dc:language>en</dc:language>", "<dc:language>EN</dc:language>", StringComparison.Ordinal )

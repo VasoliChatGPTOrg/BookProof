@@ -2,7 +2,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubStructure;
 
 /// <summary>One manifest item: its ID, href, the book path it resolves to, media type and properties.</summary>
 public sealed record ManifestItem( string Id, string Href, string? Path, string MediaType, string Properties );

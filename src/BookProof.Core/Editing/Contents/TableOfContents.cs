@@ -98,7 +98,7 @@ public static partial class TableOfContents
     }
 
     /// <summary>The table of contents, or null when the book has no navigation document or that document has no toc list.</summary>
-    internal static TocForm? TryRead( Book book )
+    public static TocForm? TryRead( Book book )
     {
         if ( NavigationPath( book ) is null )
             return null;

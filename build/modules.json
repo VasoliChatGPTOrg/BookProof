@@ -549,7 +549,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.EpubStructure.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.EpubStructure.Tests/BookProof.EpubStructure.Tests.csproj",

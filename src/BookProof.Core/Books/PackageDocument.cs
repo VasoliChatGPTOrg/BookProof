@@ -9,7 +9,7 @@ public static class PackageDocument
     public static XDocument Read( Book book ) => Book.ReadXml( book.Resources[ book.PackagePath ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) ] );
 
     /// <summary>Writes the package as UTF-8 with its declaration and derives the book's metadata from it.</summary>
-    internal static void Write( Book book, XDocument package )
+    public static void Write( Book book, XDocument package )
     {
         var text = package.ToString( SaveOptions.DisableFormatting );
         if ( package.Declaration is { } declaration )

@@ -1,9 +1,12 @@
+using System.Collections.Immutable;
+using System.Text;
+using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.EpubStructure.Tests;
 
-// The table of contents, spine and manifest of a revision as linked, distinct structures (#463).
-internal sealed partial class CoreSuite
+// #650 and #667. Preserve the original CoreSuite.BookStructureChecks cases and assertions with their owner.
+internal sealed partial class EpubStructureSuite
 {
     private async Task BookStructureChecks()
     {

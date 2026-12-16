@@ -1,6 +1,10 @@
-namespace Vipl.BookProof.Tests;
+using System.Text;
+using Vipl.BookProof.Core;
 
-internal sealed partial class CoreSuite
+namespace Vipl.BookProof.EpubStructure.Tests;
+
+// #650 and #667. Preserve the original CoreSuite.ManifestChecks cases and assertions with their owner.
+internal sealed partial class EpubStructureSuite
 {
     private async Task ManifestChecks()
     {

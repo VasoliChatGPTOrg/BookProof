@@ -68,6 +68,6 @@ public static class EpubFormat
         || media.EndsWith( XmlMediaSuffix, StringComparison.OrdinalIgnoreCase )
         || media == Xml;
 
-    internal static IEnumerable<XElement> PackageChildren( XDocument package, string section )
+    public static IEnumerable<XElement> PackageChildren( XDocument package, string section )
         => package.Descendants().Where( element => element.Name.LocalName == section ).Elements();
 }
