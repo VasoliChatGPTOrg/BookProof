@@ -11,8 +11,8 @@ public sealed class AlignmentTests
     public async Task CompareWithoutEditingSession()
     {
         var token = TestContext.Current.CancellationToken;
-        var original = await Book.LoadBytesAsync( "before.html", "<p>One two three</p>"u8.ToArray(), ct: token );
-        var revision = await Book.LoadBytesAsync( "after.html", "<p>One new three</p>"u8.ToArray(), ct: token );
+        var original = await Book.LoadBytesAsync( "before.html", [ .. "<p>One two three</p>"u8 ], ct: token );
+        var revision = await Book.LoadBytesAsync( "after.html", [ .. "<p>One new three</p>"u8 ], ct: token );
         var comparison = ComparisonEngine.Compare( original, revision, new CompareOptions(), token );
         var change = Assert.Single( comparison.Changes );
         Assert.Equal( "two", change.BeforeText.Trim() );
