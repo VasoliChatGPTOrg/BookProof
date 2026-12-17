@@ -23,7 +23,7 @@ async function summary(jobs, results, schedule) {
   };
   const github = {rest: {actions: {}}, paginate: async () => jobs};
   const context = {repo: {owner: 'owner', repo: 'repo'}, runId: 1848, serverUrl: 'https://github.com'};
-  await report({github, core, context}, ['A', 'B'], results, undefined, schedule);
+  record.evidence = await report({github, core, context}, ['A', 'B'], results, undefined, schedule);
   return record;
 }
 
@@ -79,4 +79,13 @@ test('only planned waves can satisfy the composition gate', async () => {
   assert.ok((await summary([], ['success', 'failure', 'skipped'], schedule)).failure);
   const cached = await summary([], ['success', 'skipped', 'skipped'], {cached: ['A', 'B'], count: 0});
   assert.equal(cached.failure, undefined);
+});
+
+// #675. Keep partial evidence for post-mortems without including unrelated jobs.
+test('the archived summary includes only the preparation job and the package checks', async () => {
+  const prepare = {name: 'prepare', conclusion: 'success'};
+  const failed = job('A', 'failure', 'failure');
+  const record = await summary([prepare, failed, {name: 'unrelated'}], ['success', 'failure'], {cached: ['B'], count: 1});
+  assert.ok(record.failure);
+  assert.deepEqual(record.evidence, {jobs: [prepare, failed], total_count: 2, prepared: ['B']});
 });

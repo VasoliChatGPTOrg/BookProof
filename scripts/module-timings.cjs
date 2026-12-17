@@ -46,25 +46,46 @@ function measure(intervals) {
   return {active: active / 1000, minutes: work / 60000};
 }
 
-function matrix(pages) {
+// #675. A preparation hit must be backed by the successful verifier and
+// upstream archive upload of the same run attempt. Never infer hits from gaps.
+function preparation(pages) {
+  if (!pages.some(page => Object.hasOwn(page, 'prepared'))) return new Set();
+  const [{jobs, prepared}] = pages;
+  if (pages.length !== 1 || !Array.isArray(prepared) || new Set(prepared).size !== prepared.length)
+    throw new Error('Expected one self-contained preparation record');
+  if (!prepared.length) return new Set();
+  const [job, duplicate] = jobs.filter(item => item.name === 'prepare');
+  const passed = name => job?.steps?.some(step => step.name === name && step.conclusion === 'success');
+  if (duplicate || job?.conclusion !== 'success' || !passed('Select modules requiring verification') ||
+      !passed('Share verified packages and isolated retest candidates') ||
+      jobs.some(item => item.head_sha !== job.head_sha || item.run_attempt !== job.run_attempt || item.run_id !== job.run_id))
+    throw new Error('Missing or inconsistent preparation evidence');
+  return new Set(prepared);
+}
+
+function matrix(pages, cached = preparation(pages)) {
   const jobs = pages.flatMap(page => page.jobs);
   if (pages.some(page => page.total_count !== jobs.length) || new Set(jobs.map(job => job.id)).size !== jobs.length)
     throw new Error('Provide each jobs page exactly once');
   const selected = jobs.filter(job => job.name.endsWith(suffix) && /^BookProof\.Module\.[\w.-]+$/.test(job.name.slice(0, -suffix.length)));
-  if (!selected.length) throw new Error('No module verification jobs');
+  if (!selected.length) {
+    if (cached.size) return new Map();
+    throw new Error('No module verification jobs');
+  }
   const byId = new Map(selected.map(job => [job.name.slice(0, -suffix.length), job]));
   if (byId.size !== selected.length || new Set(selected.map(job => [job.run_id, job.run_attempt, job.head_sha].join('/'))).size !== 1)
     throw new Error('Expected one matrix from a single run attempt');
+  for (const id of cached) if (byId.has(id)) throw new Error('Duplicate preparation and worker evidence for ' + id);
   return byId;
 }
 
-function inventory(jobs, sha, load) {
+function inventory(jobs, sha, load, cached) {
   if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) throw new Error('Expected a full commit ID');
   const registry = load(sha);
   const ids = new Set(registry.modules.map(m => m.id));
-  for (const id of jobs.keys()) if (!ids.has(id)) throw new Error('Unregistered module job ' + id);
-  const {summary, covered} = verifiedOwners(registry, jobs);
-  const missing = [...ids].filter(id => !jobs.has(id));
+  for (const id of [...jobs.keys(), ...cached]) if (!ids.has(id)) throw new Error('Unregistered module job ' + id);
+  const {summary, covered} = verifiedOwners(registry, jobs, cached);
+  const missing = [...ids].filter(id => !jobs.has(id) && !cached.has(id));
   return [summary, covered.length && 'All listed packages passed for ' + covered.join(', ') + '.',
     missing.length && 'No verification job reported for ' + missing.sort().join(', ') + '.'].filter(Boolean);
 }
@@ -72,9 +93,11 @@ function inventory(jobs, sha, load) {
 const historical = sha => JSON.parse(execFileSync('git', ['show', sha + ':build/modules.json'], {encoding: 'utf8'}));
 const states = {Passed: 'built', 'Verified cache': 'reused', 'No fresh evidence': 'unknown'};
 function report(pages, options = {}, load = historical) {
-  const jobs = matrix(pages);
-  const first = jobs.values().next().value;
+  const cached = preparation(pages);
+  const jobs = matrix(pages, cached);
+  const first = jobs.values().next().value ?? pages[0].jobs.find(job => job.name === 'prepare');
   const counts = new Map(), activity = new Map();
+  if (cached.size) counts.set('verified in preparation', cached.size);
   const missing = [], incomplete = [], problems = [], modules = [];
   for (const [owner, job] of jobs) {
     const state = job.conclusion ? states[outcome(job)] ?? job.conclusion : 'unfinished';
@@ -111,7 +134,8 @@ function report(pages, options = {}, load = historical) {
     const span = Math.max(...modules.map(m => m.end)) - Math.min(...modules.map(m => m.start));
     lines.push(`Completed jobs spanned ${(span / 1000).toFixed(1)} seconds and used ${measure(modules).minutes.toFixed(2)} runner minutes.`);
   }
-  if (options.owners) lines.push('', ...inventory(jobs, first.head_sha, load));
+  if (cached.size) lines.push('Verified during preparation: ' + [...cached].sort().join(', ') + '.');
+  if (options.owners) lines.push('', ...inventory(jobs, first.head_sha, load, cached));
   if (missing.length) lines.push('No job duration for ' + missing.sort().join(', ') + '.');
   if (problems.length) lines.push('', ...problems);
   if (incomplete.length) lines.push('', 'Missing or partial phase data for ' + incomplete.sort().join(', ') + '.');

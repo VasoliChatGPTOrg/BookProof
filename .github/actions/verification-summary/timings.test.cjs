@@ -103,3 +103,30 @@ test('invalid pages and durations fail, while unmeasured jobs have no fabricated
   assert.ok(!summary.includes('runner minutes'));
   assert.ok(report(page(job(3))).includes('| built | 20.0 | — | — |'));
 });
+
+// #675. Preparation verifies archived receipts before shrinking the matrix.
+// The resulting owner counts must match the GitHub summary even with no workers.
+test('verified preparation has no synthetic worker time and never covers blocked consumers', () => {
+  const prepare = {...job(9), name: 'prepare', steps: [
+    {name: 'Select modules requiring verification', conclusion: 'success'},
+    {name: 'Share verified packages and isolated retest candidates', conclusion: 'success'}
+  ]};
+  const registry = () => ({modules: [1, 2, 3].map(id => ({id: owner(id)})),
+    functional_owners: {Editing: [owner(1), owner(2)], Publishing: [owner(3)]}});
+  const evidence = (prepared, ...jobs) => [{...page(...jobs)[0], prepared}];
+  const show = data => report(data, {owners: true}, registry);
+  const partial = show(evidence([owner(1)], prepare, job(2)));
+  assert.match(partial, /1 built, 1 verified in preparation/);
+  assert.match(partial, /Verified packages 2\/3.*green 1\/2/);
+  assert.match(partial, /No verification job reported for BookProof.Module.M3\./);
+  assert.match(partial, /0.33 runner minutes/);
+  const all = show(evidence([owner(1), owner(2), owner(3)], prepare));
+  assert.match(all, /Verified packages 3\/3.*green 2\/2/);
+  assert.doesNotMatch(all, /runner minutes|No verification job/);
+  assert.throws(() => show(evidence([owner(1)], prepare, job(1))), /Duplicate/);
+  assert.throws(() => show(evidence([owner(1)], prepare, {...job(2), run_attempt: 2})), /inconsistent/);
+  assert.throws(() => show(evidence([owner(1)], {...prepare, steps: prepare.steps.slice(0, 1)})), /Missing/);
+  assert.throws(() => show(evidence([owner(1)], {...prepare, conclusion: 'failure'})), /Missing/);
+  assert.throws(() => show(evidence([owner(4)], prepare)), /Unregistered/);
+  assert.throws(() => show(evidence([owner(1), owner(1)], prepare)), /self-contained/);
+});

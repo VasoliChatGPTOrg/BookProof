@@ -44,7 +44,8 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
   const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
     ...context.repo, run_id: context.runId, attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT), per_page: 100
   });
-  const byId = new Map(jobs.filter(job => job.name.endsWith(suffix))
+  const workers = jobs.filter(job => job.name.endsWith(suffix));
+  const byId = new Map(workers
     .map(job => [job.name.slice(0, -suffix.length), job]));
   const entries = ids.map(id => {
     const job = byId.get(id);
@@ -69,6 +70,11 @@ module.exports = async ({github, context, core}, ids, results, registry, schedul
       `${minutes.toFixed(1)} runner-minutes · Longest job ${entries[0].label} (${elapsed(times[0].seconds)})`, true);
   }
   await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();
+  // #675. Preserve preparation evidence even if a later worker failed. A
+  // package verified here has no individual job, duration or analysis log.
+  const evidence = [...jobs.filter(job => job.name === 'prepare'), ...workers];
+  return {total_count: evidence.length, jobs: evidence, prepared: [...cached]};
+
 };
 
 Object.assign(module.exports, {outcome, suffix, timing, verifiedOwners});

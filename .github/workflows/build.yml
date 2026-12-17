@@ -412,8 +412,16 @@ jobs:
         with:
           script: |
             const registry = require('./build/modules.json');
-            await require('./.github/actions/verification-summary/modules.cjs')(
+            const evidence = await require('./.github/actions/verification-summary/modules.cjs')(
               {github, context, core}, registry.modules.map(item => item.id), JSON.parse(process.env.RESULTS), registry, JSON.parse(process.env.SCHEDULE));
+            require('node:fs').writeFileSync('module-evidence.json', JSON.stringify(evidence));
+      - name: Retain module evidence for this attempt
+        if: ${{ !cancelled() && hashFiles('module-evidence.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-evidence-${{ github.run_attempt }}
+          path: module-evidence.json
+          if-no-files-found: error
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'

@@ -197,6 +197,12 @@ node scripts/module-timings.cjs jobs.json --logs timings --split-scopes
 node scripts/module-timings.cjs jobs.json --owners
 ```
 
+For a compact matrix, download the `module-evidence-<attempt>` artifact from the
+composition job, including after partial failure. Run `node scripts/module-timings.cjs module-evidence.json --owners`.
+This self-contained file includes preparation and worker jobs from one attempt.
+The report credits preparation only when verification and archive upload passed.
+A raw jobs page alone cannot identify the packages verified in preparation.
+
 The optional `--owners` view reads the manifest from the tested Git commit.
 Fetch that revision if it is absent. The report flags missing package jobs
 and counts a functional area only when each listed package has a passing
