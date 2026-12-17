@@ -36,7 +36,7 @@ public sealed partial class StudioWindow
 
         public void Report( Exception failure, string operation, string context ) => window.ShowOperationFailure( failure, operation, context );
 
-        public void FollowUp( string command ) => window.Track( window.RunAfterCurrentCommandAsync( command ) );
+        public void FollowUp( string command ) => window.TrackStarted( window.RunAfterCurrentCommandAsync( command ) );
 
         public Task OpenAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
 

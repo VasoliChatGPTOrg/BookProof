@@ -115,7 +115,7 @@ public sealed partial class StudioWindow : Window
         _document = new( _names, this );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), Galleries.BuildStyles( BookStyles.Defaults ) );
         _validation = new( _names );
-        _sourceDiagnostics = new( _names, row => Track( NavigateSourceDiagnosticAsync( row ) ) );
+        _sourceDiagnostics = new( _names, row => TrackStarted( NavigateSourceDiagnosticAsync( row ) ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
             finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );

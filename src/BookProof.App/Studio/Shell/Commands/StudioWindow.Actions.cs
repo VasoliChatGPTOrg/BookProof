@@ -134,7 +134,7 @@ public sealed partial class StudioWindow
     internal Task ExecuteAsync( string id )
     {
         var dispatch = DispatchCommandAsync( id );
-        Track( dispatch );
+        TrackStarted( dispatch );
         return dispatch;
     }
 

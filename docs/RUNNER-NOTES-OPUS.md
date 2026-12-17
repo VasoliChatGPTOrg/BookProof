@@ -30,7 +30,7 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
 - **Load run.** The full GUI suite (885 checks, four shards) beside two busy processes on four CPUs passed 885/885
   with the typing clock, the `Execute` handler guard and the `mode-edit` repair. No further load-sensitive check
   appeared.
-- **TD-87: the idle wait covers every command and navigation the interface starts.** `StudioWindow.Track` remembers
+- **TD-87: the idle wait covers every command and navigation the interface starts.** `StudioWindow.TrackStarted` remembers
   work until it returns, and `WhenIdleAsync` waits for it as well as for the router's `LastExecution` and `Work`.
   `ExecuteAsync` tracks every dispatch, so commands a shortcut, a floating tool window or the file block reveal
   starts are covered; follow-up commands of the publication dashboard and the structure overview and the source
@@ -41,8 +41,10 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   navigation or proofing run started; `AdoptionTask` belongs to a successor window; `FormFactorRefreshTask` is read
   by the single-view suite. Verification: App.Tests build, the full GUI suite 885/885 in four shards for both
   steps, style and clone checks clean for the changed files.
-- **Pushed:** 72100235 (TD-87 idle wait). CI: no main build has covered it yet; builds 2131 and 2138 failed in
-  module jobs owned by other work (cleanup patches, Qodana findings in PrintModel), so their `test` jobs never ran.
+- **Pushed:** 72100235 (TD-87 idle wait). CI: builds 2177 and 2182 contain it, but they failed in the Markup and
+  PortableStorage module jobs (InspectCode findings in other work), so `test` and `test-macos` were skipped. No CI
+  GUI evidence yet. `Track( Task )` was later renamed `TrackStarted`, because `Track( id, control )` already names
+  command-control tracking in the same window.
 - **Next TD-87 slices are blocked by ownership, not by design.** `DocumentTabActionTask` lives in DocumentSurfaces
   (#650/#654/#655 are changing it). `BackgroundStyleTask`, `CssSourceTask` (Formatting, #677), `PrintPreviewTask`
   (Print, #415–#419/#689) and `DomStructureTask` wait for those areas to settle. The remaining preview, PDF,

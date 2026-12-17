@@ -76,7 +76,7 @@ public sealed partial class StudioWindow
     /// for it: a shortcut, a floating tool window, a file block, a follow-up command or a diagnostic row starts work outside the
     /// router's own last execution.
     /// </summary>
-    private void Track( Task work )
+    private void TrackStarted( Task work )
     {
         _started.RemoveAll( started => started.IsCompleted );
         if ( !work.IsCompleted )
