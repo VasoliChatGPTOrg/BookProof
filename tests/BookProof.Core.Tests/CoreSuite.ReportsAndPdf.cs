@@ -17,19 +17,13 @@ public sealed partial class CoreSuite
         };
         project.Workspace.PdfView.NightColors = true;
         var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
-        var path = Path.Combine( Path.GetTempPath(), "pdf-night-" + Guid.NewGuid() + ".bookproof" );
-        try
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( loaded.Workspace.PdfView.NightColors
                 && loaded.PdfContent.SequenceEqual( bytes )
                 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        } );
 
         Assert.False( WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
         var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );

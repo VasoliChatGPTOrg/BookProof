@@ -250,8 +250,7 @@ public sealed partial class CoreSuite
         await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
         Assert.True( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
         asset[ 0 ] ^= 255;
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await UndoTwoEditsAsync( session );
         Assert.True( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
     }
 
@@ -263,8 +262,7 @@ public sealed partial class CoreSuite
         var buffer = await CommitThreeChanges( session, "round" );
 
         Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await UndoTwoEditsAsync( session );
         Assert.True( session is { CanUndo: false, CanRedo: true } && buffer.Draft.Contains( "round0" ) && !buffer.Draft.Contains( "round1" ) );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
@@ -494,11 +492,10 @@ public sealed partial class CoreSuite
         };
         await WithTemporaryProjectAsync( async path =>
         {
-            await new ReviewProject
+            var loaded = await ReopenAtAsync( new ReviewProject
             {
                 Workspace = state
-            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            }, path );
             Assert.True( loaded.LoadWarnings.Count == 0
                 && loaded.Workspace.Docking is { } reopened
                 && reopened.Panes[ WorkspaceDockingState.FindPane ] is { Region: ToolDockRegion.Left, Order: 3, Hidden: false, Pinned: true, Bounds: { HasPosition: true, X: 120, Width: 600, Height: 400, Scale: 1.5 } }
@@ -642,9 +639,8 @@ public sealed partial class CoreSuite
                 }
             }
 
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 }
-                && loaded.Reviewed.SetEquals( project.Reviewed )
+            var loaded = await LoadCompatibleProjectAsync( path );
+            Assert.True( loaded.Reviewed.SetEquals( project.Reviewed )
                 && loaded.PdfVerifications.Single() == proof
                 && loaded.PdfRegions.Single() == region
                 && loaded.PageMapping.Offset == 3
@@ -785,12 +781,11 @@ public sealed partial class CoreSuite
         state.LayoutPresets = WorkspaceLayouts.NormalizePresets( state.LayoutPresets );
         try
         {
-            await new ReviewProject
+            var loaded = await ReopenAtAsync( new ReviewProject
             {
                 After = book,
                 Workspace = state
-            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            }, path );
             Assert.True( !loaded.RequiresCompatibilityCopy
                 && loaded.Workspace.ToolLayout!.NavigatorWidth == 310
                 && loaded.Workspace.ToolLayout.ToolTab == BottomTool.Find
@@ -973,8 +968,8 @@ public sealed partial class CoreSuite
             {
                 var path = Path.Combine( moved, name + ".bookproof" );
                 File.Move( Path.Combine( packages, name + ".bookproof" ), path );
-                var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-                Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } && loaded.Reviewed.Contains( "proof-state" ), name );
+                var loaded = await LoadCompatibleProjectAsync( path );
+                Assert.True( loaded.Reviewed.Contains( "proof-state" ), name );
                 foreach ( var pair in new[]
                 {
                     ( project.Before, loaded.Before ),
@@ -1139,8 +1134,7 @@ public sealed partial class CoreSuite
         {
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             await RewriteProjectJson( path, node => node[ "FutureOptionalData" ] = JsonNode.Parse( "{\"nested\":[1,\"Unicode čćж\",null]}" ), changeEntries: zip => AddEntry( zip, "extensions/future.bin", attachment ) );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded is { RequiresCompatibilityCopy: false, LoadWarnings.Count: 0 } );
+            var loaded = await LoadCompatibleProjectAsync( path );
             await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
             loaded = await ReviewProject.LoadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
             await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
@@ -1148,10 +1142,7 @@ public sealed partial class CoreSuite
             using var document = await JsonDocument.ParseAsync( await saved.GetEntry( "project.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken ), cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( document.RootElement.GetProperty( "Version" ).GetInt32() == ReviewProject.CurrentVersion
                 && document.RootElement.GetProperty( "FutureOptionalData" ).GetProperty( "nested" )[ 1 ].GetString() == "Unicode čćж" );
-            await using var stream = await saved.GetEntry( "extensions/future.bin" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken );
-            using var memory = new MemoryStream();
-            await stream.CopyToAsync( memory, TestContext.Current.CancellationToken );
-            Assert.True( memory.ToArray().SequenceEqual( attachment ) );
+            Assert.Equal( attachment, await ReadEntryAsync( saved, "extensions/future.bin" ) );
             Assert.True( loaded.Reviewed.Contains( "reviewed" )
                 && loaded.PageMapping.Offset == 4
                 && loaded.After!.Resources.All( r => project.After.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
@@ -1214,8 +1205,7 @@ public sealed partial class CoreSuite
                     && !Directory.GetFiles( directory, "*.tmp" ).Any() );
             }
 
-            await loaded.SaveAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
-            var restored = await ReviewProject.LoadAsync( copy, cancellationToken: TestContext.Current.CancellationToken );
+            var restored = await ReopenAtAsync( loaded, copy );
             Assert.True( !restored.RequiresCompatibilityCopy
                 && restored.Reviewed.Contains( "retained" )
                 && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ) );
@@ -1413,18 +1403,28 @@ public sealed partial class CoreSuite
         return buffer;
     }
 
+    // #650 and #667. A compatible archive must open directly and produce no warnings.
+    private static async Task<ReviewProject> LoadCompatibleProjectAsync( string path )
+    {
+        var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+        Assert.False( loaded.RequiresCompatibilityCopy );
+        Assert.Empty( loaded.LoadWarnings );
+        return loaded;
+    }
+
     // #512, #667. Loading a newer workspace must preserve the original bytes even after an attempted overwrite.
     private static async Task<ReviewProject> ReopenFutureWorkspace( ReviewProject project, Action<JsonObject> upgrade )
     {
+        var token = TestContext.Current.CancellationToken;
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
         try
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            await project.SaveAsync( path, cancellationToken: token );
             var original = await RewriteWorkspace( path, upgrade );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: token );
             Assert.True( loaded.RequiresCompatibilityCopy );
-            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => loaded.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
-            Assert.Equal( original, await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => loaded.SaveAsync( path, cancellationToken: token ) );
+            Assert.Equal( original, await File.ReadAllBytesAsync( path, cancellationToken: token ) );
             return loaded;
         }
         finally

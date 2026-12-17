@@ -7,6 +7,16 @@ namespace Vipl.BookProof.Tests;
 // manifest a test rewrites. Each awaits the asynchronous archive and entry streams, so no scenario blocks on archive I/O (#512).
 public sealed partial class CoreSuite
 {
+    // #650. Compare the original entry bytes independently of the project serializer.
+    private static async Task<byte[]> ReadEntryAsync( ZipArchive archive, string name )
+    {
+        var token = TestContext.Current.CancellationToken;
+        await using var stream = await archive.GetEntry( name )!.OpenAsync( cancellationToken: token );
+        using var memory = new MemoryStream();
+        await stream.CopyToAsync( memory, token );
+        return memory.ToArray();
+    }
+
     /// <summary>
     /// Rewrites the manifest of the project saved at <paramref name="path"/> as an older, newer or damaged file holds it and returns
     /// the bytes of the rewritten file: <paramref name="edit"/> changes its JSON, <paramref name="damage"/> then changes its text and

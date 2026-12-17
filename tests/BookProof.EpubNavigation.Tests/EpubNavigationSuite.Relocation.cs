@@ -22,15 +22,7 @@ public sealed partial class EpubNavigationSuite
     [ Fact( DisplayName = "A transaction's draft checkpoint contains only decisions matching that intermediate content" ) ]
     public async Task RestrictsDraftCheckpoint()
     {
-        var ( session, comparison ) = await BatchFixture();
-        foreach ( var change in comparison.Changes )
-        {
-            session.MarkReviewed( change, true );
-        }
-
-        var retained = comparison.Changes.Where( change => comparison.FileOf( change )?.Path == "b.xhtml" ).Select( change => change.Fingerprint ).ToArray();
-        var buffer = session.Open( BookSide.Revision, "a.xhtml" );
-        session.UpdateDraft( buffer, buffer.Draft.Replace( "new", "drafted", StringComparison.Ordinal ) );
+        var ( session, comparison, _, retained ) = await ReviewedDraftAsync( "drafted" );
         await session.RenameResourceAsync( "b.xhtml", "renamed.xhtml", ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Reviewed.SetEquals( retained ), "The structure transaction lost unrelated decisions" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );

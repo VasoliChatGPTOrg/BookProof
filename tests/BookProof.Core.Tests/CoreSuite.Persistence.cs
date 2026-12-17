@@ -7,6 +7,13 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #650. The first project format predates workspace state.
+    private static void UseLegacyManifest( JsonObject json )
+    {
+        json[ "Version" ] = 1;
+        json.Remove( "Workspace" );
+    }
+
     // Introduced by 2c3d0677 "Make project archive and PDF input operations cancellable" (no issue cited): a project
     // archive owns its source bytes and saves the captured version despite later replacement, and a cancelled save or
     // load leaves the file unchanged. Issue #512 (TD-65): the pre-cancelled token source is scoped to the calls that
@@ -117,8 +124,7 @@ public sealed partial class CoreSuite
         Assert.True( ReferenceEquals( project.Workspace, state ) && ReferenceEquals( session.Workspace, state ) );
         await WithTemporaryProjectAsync( async path =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var loaded = await ReopenAtAsync( project, path );
             var restored = loaded.Workspace;
             Assert.True( restored is { Mode: WorkMode.Compare, Editor: EditorView.Code, Flow: DocumentFlow.Continuous, PageBreaks: PageBreakDisplay.Line, Scope: BookViewScope.EntireEpub } );
             Assert.True( restored is { ActiveSide: BookSide.Original, ActivePath: "original.html", ThreeWay: true, PdfFocused: true } );
@@ -362,11 +368,10 @@ public sealed partial class CoreSuite
             Assert.True( ( await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) );
             await WithTemporaryProjectAsync( async path =>
             {
-                await new ReviewProject
+                var loaded = await ReopenAtAsync( new ReviewProject
                 {
                     Before = book
-                }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-                var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                }, path );
                 Assert.True( loaded.Before!.GetDocumentSource( "legacy.html" ) == book.GetDocumentSource( "legacy.html" ) );
                 Assert.True( ( await loaded.Before.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) && loaded.Before.Resources[ "legacy.html" ].SequenceEqual( bytes ) );
             } );
@@ -394,11 +399,7 @@ public sealed partial class CoreSuite
             {
                 After = book
             }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            await RewriteProjectJson( path, json =>
-            {
-                json[ "Version" ] = 1;
-                json.Remove( "Workspace" );
-            }, changeEntries: zip => AddEntry( zip, "after-assets/legacy.html", bytes ) );
+            await RewriteProjectJson( path, UseLegacyManifest, changeEntries: zip => AddEntry( zip, "after-assets/legacy.html", bytes ) );
             var restored = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.Contains( "Edited text.", restored.After!.Documents[ 0 ].Dom.Body!.TextContent );
             Assert.True( ( await restored.After.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( edited ) );
@@ -426,11 +427,7 @@ public sealed partial class CoreSuite
             {
                 await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 await RewriteProjectJson( path,
-                    json =>
-                {
-                    json[ "Version" ] = 1;
-                    json.Remove( "Workspace" );
-                },
+                    UseLegacyManifest,
                     changeEntries: async zip =>
                 {
                     zip.GetEntry( "before.bin" )!.Delete();

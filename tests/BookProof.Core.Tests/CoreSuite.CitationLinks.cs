@@ -27,8 +27,7 @@ public sealed partial class CoreSuite
         Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same text could not also cite a second record" );
         await Assert.ThrowsAnyAsync<BookOperationRefusedException>( () => session.LinkExistingCitationAsync( buffer, start, end, [ new( records[ 0 ].Key ) ], ct: TestContext.Current.CancellationToken ) );
         Assert.True( session.Project.Citations.Occurrences.Length == 2, "The same records were linked to the same text twice" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        await UndoTwoEditsAsync( session );
         Assert.True( session.Project.Citations.Occurrences.IsEmpty
             && session.Project.Citations.Items.Length == 2
             && session.Project.After!.GetDocumentSource( CitationChapter ) == source, "Undo did not remove exactly the links" );
@@ -50,8 +49,7 @@ public sealed partial class CoreSuite
         Assert.True( resolved is { Status: CitationAnchorStatus.Resolved, Start: 11, Length: 12 }, "The new anchor does not resolve to the citation: " + resolved );
         await WithTemporaryProjectAsync( async path =>
         {
-            await session.Project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var saved = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var saved = await ReopenAtAsync( session.Project, path );
             var exported = await ReloadExportAsync( "linked.epub", saved.After!, TestContext.Current.CancellationToken );
             var ( restored, current ) = ( saved.Citations.Occurrences.Single(), session.Project.Citations.Occurrences.Single() );
             Assert.True( restored.Id == current.Id

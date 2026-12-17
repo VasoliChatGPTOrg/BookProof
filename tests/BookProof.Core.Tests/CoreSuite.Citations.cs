@@ -59,8 +59,7 @@ public sealed partial class CoreSuite
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         await WithTemporaryProjectAsync( async path =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var saved = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var saved = await ReopenAtAsync( project, path );
             var restored = saved.Citations;
             session.MarkSaved();
             var savedVersion = session.ChangeVersion;

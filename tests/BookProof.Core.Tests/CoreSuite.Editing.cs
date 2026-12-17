@@ -7,6 +7,32 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #654. Both editors start with the supplied XHTML as the committed revision.
+    private static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> EditingSampleAsync( string path, string source )
+    {
+        var book = await Sample( "revision.epub" );
+        await book.ReplaceDocumentSourceAsync( path, source, ct: TestContext.Current.CancellationToken );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, book );
+        var buffer = session.Open( BookSide.Revision, path );
+        return ( book, session, buffer );
+    }
+
+    private static string BodyFontSize( EditingSession session ) =>
+        BookStyles.Catalog( session.Project.After! ).Single( style => style.Id == "body" ).Properties[ "font-size" ];
+
+    // #667 and #677. Load the same sample while keeping the stylesheet under test in each case.
+    private static async Task<( Book Book, EditingSession Session )> StyleSampleAsync( string source )
+    {
+        var book = await Sample( "revision.epub" );
+        await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
+        var session = new EditingSession( new ReviewProject
+        {
+            After = book
+        } );
+        return ( book, session );
+    }
+
     // Added with the tabbed EPUB source workspace (7f799be3), without an issue: source edits refresh projections, text
     // corrections go through the replacement DOM and the corrected source remains a well-formed document. Issue #500
     // (TD-53): the last step parsed the source and dropped the result; the parsed root is checked now, so the intent is stated.
@@ -70,18 +96,12 @@ public sealed partial class CoreSuite
         {
             After = book
         };
-        var temp = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithReopenedProjectAsync( project, loaded =>
         {
-            await project.SaveAsync( temp, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( temp, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded.After!.GetDocumentSource( "nav.xhtml" ) == source );
-            Assert.Single( loaded.After.AuxiliaryDocuments );
-        }
-        finally
-        {
-            File.Delete( temp );
-        }
+            var revision = loaded.After!;
+            Assert.Equal( source, revision.GetDocumentSource( "nav.xhtml" ) );
+            Assert.Single( revision.AuxiliaryDocuments );
+        } );
     }
 
     [ Fact( DisplayName = "HTML source edits normalize legacy encoding declarations for UTF-8 export" ) ]
@@ -125,11 +145,7 @@ public sealed partial class CoreSuite
                                       </html>
                                       <!-- Keep everything outside the edited text. -->
                                       """;
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( path, source, ct: TestContext.Current.CancellationToken );
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        var buffer = session.Open( BookSide.Revision, path );
+        var ( book, session, buffer ) = await EditingSampleAsync( path, source );
         using var design = new DesignDocument( buffer.ValidPreview, book, path );
         var paragraph = design.Blocks.Single( block => block.Id == "p1" );
         var blank = design.Blocks.Single( block => block.Id == "blank" );
@@ -159,8 +175,7 @@ public sealed partial class CoreSuite
         session.UpdateDraft( buffer, original.Replace( "OCR error", "Edited text" ) );
         session.UpdateDraft( nav, "<html><broken>" );
         Assert.True( nav.Error is not null && nav.ValidPreview == nav.Baseline );
-        await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken ) );
-        Assert.Same( book, session.Project.After );
+        await AssertApplyRefusedAsync( session, book );
         Assert.Contains( "Edited text", buffer.Draft );
         nav.Discard();
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
@@ -253,10 +268,10 @@ public sealed partial class CoreSuite
         Assert.Equal( 1, manifest.Descendants().Count( e => ( string? ) e.Attribute( "href" ) == "Styles/bookproof-1.css" ) );
         Assert.Contains( BookStyles.Catalog( reloaded ), s => s.Id == "class:prose" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal( "1em", BookStyles.Catalog( session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] );
+        Assert.Equal( "1em", BodyFontSize( session ) );
         Assert.Contains( "font-size: 1em;", cssBuffer.Draft );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal( "1.1em", BookStyles.Catalog( session.Project.After! ).Single( s => s.Id == "body" ).Properties[ "font-size" ] );
+        Assert.Equal( "1.1em", BodyFontSize( session ) );
     }
 
     [ Fact( DisplayName = "Style transactions preserve drafts, reject invalid values atomically and retain text on Undo" ) ]
@@ -342,12 +357,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Paragraph styles preserve inline semantics and generate each named rule once" ) ]
     public async Task ParagraphStyles()
     {
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>.prose { color:#234567; }</style></head><body><p id='target' class='prose keep' xml:lang='en'>Lead <em>text</em> <a href='#target'>reference</a><span role='doc-pagebreak' id='page7' aria-label='7'></span>.</p><ul><li id='item'>List content</li></ul><table><tbody><tr><td id='cell'>Cell content</td></tr></tbody></table></body></html>", ct: TestContext.Current.CancellationToken );
-        var session = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
+        var ( book, session ) = await StyleSampleAsync( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Styles</title><style>.prose { color:#234567; }</style></head><body><p id='target' class='prose keep' xml:lang='en'>Lead <em>text</em> <a href='#target'>reference</a><span role='doc-pagebreak' id='page7' aria-label='7'></span>.</p><ul><li id='item'>List content</li></ul><table><tbody><tr><td id='cell'>Cell content</td></tr></tbody></table></body></html>" );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var text = DefaultProjection( book ).Text;
         foreach ( var style in BookStyles.Defaults )
@@ -373,8 +383,8 @@ public sealed partial class CoreSuite
         await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 1, buffer.Revision ), "heading-2", ct: TestContext.Current.CancellationToken );
         await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 2, buffer.Revision ), "quote", ct: TestContext.Current.CancellationToken );
         var result = XDocument.Parse( buffer.Draft );
-        Assert.Equal( "h2", result.Descendants().Single( e => ( string? ) e.Attribute( "id" ) == "item" ).Elements().Single().Name.LocalName );
-        Assert.Equal( "blockquote", result.Descendants().Single( e => ( string? ) e.Attribute( "id" ) == "cell" ).Elements().Single().Name.LocalName );
+        Assert.Equal( "h2", ListElement( result, "item" ).Elements().Single().Name.LocalName );
+        Assert.Equal( "blockquote", ListElement( result, "cell" ).Elements().Single().Name.LocalName );
         using var design = new DesignDocument( buffer.Draft, session.Project.After, buffer.Path );
         Assert.True( design.Blocks.Count == 3, "List/table containers were rendered twice" );
         Assert.True( DesignDocument.Formatting( design.Blocks[ 1 ] ).GetValueOrDefault( "font-weight" ) is "bold" or "700" );
@@ -474,12 +484,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Imported paragraph styles keep common CSS specificity and legacy catalogs migrate safely" ) ]
     public async Task ImportedStyles()
     {
-        var book = await Sample( "revision.epub" );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Style specificity</title><style>p.prose { font-size: 12px; color: #123456; }</style></head><body><p class='prose'>Imported paragraph</p></body></html>", ct: TestContext.Current.CancellationToken );
-        var session = new EditingSession( new ReviewProject
-        {
-            After = book
-        } );
+        var ( book, session ) = await StyleSampleAsync( "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Style specificity</title><style>p.prose { font-size: 12px; color: #123456; }</style></head><body><p class='prose'>Imported paragraph</p></body></html>" );
         var imported = BookStyles.Catalog( book ).Single( s => s.Id == "class:prose" );
         Assert.True( imported.Tag == "p" && imported.Properties[ "font-size" ] == "12px" );
         imported.Properties[ "font-size" ] = "18pt";

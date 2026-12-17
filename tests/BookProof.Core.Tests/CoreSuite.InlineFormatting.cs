@@ -67,23 +67,16 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Inline formatting crosses paragraph text preserves namespace prefixes and stays in draft history" ) ]
     public async Task InlineFormatHistory()
     {
-        var book = await Sample( "revision.epub" );
         const string source = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head><h:title>Test</h:title></h:head><h:body><h:p id='a'>First</h:p><!-- exact --><h:p id='b'>Second</h:p></h:body></h:html>";
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        var ( book, session, buffer ) = await EditingSampleAsync( "book.xhtml", source );
         var result = SourceInlineFormatting.Toggle( source, source.IndexOf( "First", StringComparison.Ordinal ), source.IndexOf( "Second", StringComparison.Ordinal ) + 6, InlineFormat.Bold, ct: TestContext.Current.CancellationToken );
         session.UpdateDraft( buffer, result.Text );
         Assert.True( buffer.Error is null && buffer.Modified && book.GetDocumentSource( buffer.Path ) == source );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         Assert.Equal( 2, xml.Descendants( XName.Get( "b", "http://www.w3.org/1999/xhtml" ) ).Count() );
         Assert.Contains( "<!-- exact -->", result.Text, StringComparison.Ordinal );
-        Assert.True( session.UndoDraft( buffer ) && buffer.Draft == source );
-        Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "formatted.epub", session.Project.After!, TestContext.Current.CancellationToken );
-        Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
+        AssertDraftHistory( session, buffer, source, result.Text );
+        var reloaded = await ApplyAndCheckExportAsync( session, buffer, result.Text, "formatted.epub" );
         Assert.True( Inspector.Inspect( reloaded, session.Project.Profile, cancellationToken: TestContext.Current.CancellationToken ).All( row => row.Name != "Unapproved element" ), "An XHTML namespace prefix changed the allowed element name" );
         var foreign = result.Text.Replace( "<h:b>", "<h:b xmlns:h='urn:foreign'>", StringComparison.Ordinal );
         await reloaded.ReplaceDocumentSourceAsync( buffer.Path, foreign, ct: TestContext.Current.CancellationToken );

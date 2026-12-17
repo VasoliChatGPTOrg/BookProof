@@ -70,22 +70,16 @@ public sealed partial class CoreSuite
         }
     }
 
-    [ Fact( DisplayName = "Negation, punctuation, case and numbers remain significant" ) ]
-    public async Task NegationAndPunctuation()
+    // #667. Each significant change is discoverable and reports the actual text pair.
+    [ Theory( DisplayName = "Negation, punctuation, case and numbers remain significant" ) ]
+    [ InlineData( "nije tačno", "jeste tačno" ) ]
+    [ InlineData( "A, B", "A B" ) ]
+    [ InlineData( "Kant", "kant" ) ]
+    [ InlineData( "1790", "1791" ) ]
+    [ InlineData( "č", "ć" ) ]
+    public async Task NegationAndPunctuation( string original, string revision )
     {
-        foreach ( var pair in new[]
-        {
-            ( "nije tačno", "jeste tačno" ),
-            ( "A, B", "A B" ),
-            ( "Kant", "kant" ),
-            ( "1790", "1791" ),
-            ( "č", "ć" )
-        }
-
-        )
-        {
-            Assert.True( Compare( await Html( "<p>" + pair.Item1 + "</p>" ), await Html( "<p>" + pair.Item2 + "</p>" ) ).Changes.Count > 0, pair.ToString() );
-        }
+        Assert.NotEmpty( Compare( await Html( $"<p>{original}</p>" ), await Html( $"<p>{revision}</p>" ) ).Changes );
     }
 
     [ Fact( DisplayName = "Soft hyphens are configurable" ) ]
@@ -139,14 +133,21 @@ public sealed partial class CoreSuite
     // Imported with the original source (f19c93bd), without an issue: replacing a change keeps the inline element around it
     // and leaves a well-formed document. Issue #500 (TD-53): the serialized document was parsed and the result dropped; the
     // parsed root is checked now.
+    // #656. Restore the same single difference operation for inline markup and whitespace regressions.
+    private static async Task<( Book Original, Book Revision )> RestoreSingleChangeAsync( string original, string revision )
+    {
+        var a = await Html( original );
+        var b = await Html( revision );
+        var comparison = Compare( a, b );
+        var change = comparison.Changes.Single();
+        TextEditor.Replace( comparison.After, change.AfterStart, change.AfterLength, change.BeforeText );
+        return ( a, b );
+    }
+
     [ Fact( DisplayName = "Replacing a diff preserves inline elements" ) ]
     public async Task ReplaceDifference()
     {
-        var a = await Html( "<p>Ovo je <i>dobar</i> tekst.</p>" );
-        var b = await Html( "<p>Ovo je <i>loš</i> tekst.</p>" );
-        var c = Compare( a, b );
-        var change = c.Changes.Single();
-        TextEditor.Replace( c.After, change.AfterStart, change.AfterLength, change.BeforeText );
+        var ( a, b ) = await RestoreSingleChangeAsync( "<p>Ovo je <i>dobar</i> tekst.</p>", "<p>Ovo je <i>loš</i> tekst.</p>" );
         Assert.Empty( Compare( a, b ).Changes );
         Assert.Equal( "dobar", b.Documents[ 0 ].Dom.QuerySelector( "i" )?.TextContent );
         CheckXhtmlDocument( b.Documents[ 0 ].Serialize() );
@@ -155,11 +156,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Restoring deleted words retains spaces" ) ]
     public async Task RestoreDeletion()
     {
-        var a = await Html( "<p>We have two books.</p>" );
-        var b = await Html( "<p>We have books.</p>" );
-        var c = Compare( a, b );
-        var change = c.Changes.Single();
-        TextEditor.Replace( c.After, change.AfterStart, change.AfterLength, change.BeforeText );
+        var ( a, b ) = await RestoreSingleChangeAsync( "<p>We have two books.</p>", "<p>We have books.</p>" );
         Assert.True( Compare( a, b ).Changes.Count == 0, b.Documents[ 0 ].Dom.Body!.TextContent );
     }
 
@@ -223,19 +220,13 @@ public sealed partial class CoreSuite
                 Offset = 4
             }
         };
-        var temp = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
+        await WithReopenedProjectAsync( p,
+            loaded =>
         {
-            await p.SaveAsync( temp, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( temp, cancellationToken: TestContext.Current.CancellationToken );
             Assert.Contains( "test", loaded.Reviewed );
             Assert.Equal( 4, loaded.PageMapping.Offset );
             Assert.Single( Compare( loaded.Before!, loaded.After! ).Changes );
-        }
-        finally
-        {
-            File.Delete( temp );
-        }
+        } );
     }
 
     [ Fact( DisplayName = "Randomized word edits preserve the unchanged-book invariant" ) ]
@@ -310,8 +301,7 @@ public sealed partial class CoreSuite
                 Before = b
             };
             var path = Path.Combine( dir, "test.bookproof" );
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var restored = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var restored = await ReopenAtAsync( project, path );
             Assert.True( restored.Before!.Resources.ContainsKey( "style.css" ) );
             Assert.DoesNotContain( "hidden", DefaultProjection( restored.Before ).Text );
         }

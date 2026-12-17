@@ -473,10 +473,7 @@ public sealed partial class CoreSuite
         static async Task<byte[]> EntryBytes( string path )
         {
             await using var archive = await ZipFile.OpenReadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            await using var stream = await archive.GetEntry( "references.json" )!.OpenAsync( cancellationToken: TestContext.Current.CancellationToken );
-            using var memory = new MemoryStream();
-            await stream.CopyToAsync( memory, TestContext.Current.CancellationToken );
-            return memory.ToArray();
+            return await ReadEntryAsync( archive, "references.json" );
         }
     }
 

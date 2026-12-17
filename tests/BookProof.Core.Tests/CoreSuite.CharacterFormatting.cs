@@ -53,8 +53,10 @@ public sealed partial class CoreSuite
         var text = xml.DescendantNodes().OfType<XText>().ToArray();
         Assert.True( text.Where( node => node.Value is "one " or "1" or " two" ).All( node => DirectMarks( node ) == InlineFormat.None ) );
         Assert.True( text.Where( node => node.Value is "Left " or " Right" ).All( node => DirectMarks( node ).HasFlag( InlineFormat.Bold ) ) );
-        Assert.True( ListElement( xml, "ref" ).Name.LocalName == "a" && ListElement( xml, "ref" ).Attribute( "href" )?.Value == "#note" );
-        Assert.Equal( "noteref", ListElement( xml, "ref" ).Attribute( XName.Get( "type", NoteNamespace ) )?.Value );
+        var reference = ListElement( xml, "ref" );
+        Assert.Equal( "a", reference.Name.LocalName );
+        Assert.Equal( "#note", reference.Attribute( "href" )?.Value );
+        Assert.Equal( "noteref", reference.Attribute( XName.Get( "type", NoteNamespace ) )?.Value );
         Assert.True( ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" && ListElement( xml, "page" ).Attribute( "aria-label" )?.Value == "3" );
         var ids = xml.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
         Assert.True( ids.Distinct( StringComparer.Ordinal ).Count() == ids.Length
@@ -88,19 +90,16 @@ public sealed partial class CoreSuite
         var session = await SourceSession();
         var book = session.Project.After!;
         await book.ReplaceDocumentSourceAsync( "book.xhtml", XhtmlSource( "<p id='target'><b id='word'>Alpha</b></p>" ), ct: TestContext.Current.CancellationToken );
-        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
+        var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value.ToArray() );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var source = buffer.Draft;
         var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
         var result = SourceInlineFormatting.Clear( source, start, start + 5, ct: TestContext.Current.CancellationToken );
         session.UpdateDraft( buffer, result.Text );
-        Assert.True( session.UndoDraft( buffer ) && buffer.Draft == source );
-        Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
+        AssertDraftHistory( session, buffer, source, result.Text );
         result = SourceInlineFormatting.Paint( result.Text, result.Anchor, result.Active, InlineFormat.Italic | InlineFormat.Strikethrough, new(), ct: TestContext.Current.CancellationToken );
         session.UpdateDraft( buffer, result.Text );
-        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "paint.epub", session.Project.After!, TestContext.Current.CancellationToken );
-        Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
+        var reloaded = await ApplyAndCheckExportAsync( session, buffer, result.Text, "paint.epub" );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
     }
 

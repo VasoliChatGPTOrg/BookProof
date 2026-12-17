@@ -23,11 +23,9 @@ public sealed partial class CoreSuite
             var attachments = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "source.bin", bytes );
             Assert.True( full.TryReadModule( "sample", 1, out var absent ) && absent is null );
             Assert.True( full.TryWriteModule( "sample", 0, original, attachments ) );
-            await full.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var reading = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var reading = await ReopenAtAsync( full, path );
             reading.Workspace.ShowFormattingMarks = true;
-            await reading.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var reopened = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var reopened = await ReopenAtAsync( reading, path );
             Assert.True( reopened.Workspace.ShowFormattingMarks );
             Assert.True( reopened.TryReadModule( "sample", 2, out var restored ) );
             Assert.True( restored is { Version: 1 } && JsonElement.DeepEquals( restored.Data, original.Data ) );
@@ -35,8 +33,7 @@ public sealed partial class CoreSuite
             var migrated = new ProjectModuleSection( 2, JsonElement.Parse( """{"edition":2}""" ) );
             Assert.False( reopened.TryWriteModule( "sample", 0, migrated ) );
             Assert.True( reopened.TryWriteModule( "sample", 1, migrated ) );
-            await reopened.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var older = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var older = await ReopenAtAsync( reopened, path );
             Assert.False( older.TryReadModule( "sample", 1, out _ ) );
             Assert.False( older.TryWriteModule( "sample", 2, original ) );
             Assert.True( older.TryReadModule( "sample", 2, out var current ) );

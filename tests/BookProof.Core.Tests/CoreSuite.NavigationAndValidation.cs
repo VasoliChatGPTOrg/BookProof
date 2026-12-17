@@ -34,8 +34,7 @@ public sealed partial class CoreSuite
         var bytes = after.Resources.ToDictionary( item => item.Key, item => item.Value.ToArray() );
         try
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var loaded = await ReopenAtAsync( project, path );
             Assert.True( loaded.Workspace.ViewFor( BookSide.Original, before.Documents[ 0 ].Path ).ShowSourceOverview
                 && loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ).ShowSourceOverview );
             Assert.True( bytes.All( item => loaded.After!.Resources[ item.Key ].SequenceEqual( item.Value ) )
@@ -221,8 +220,7 @@ public sealed partial class CoreSuite
                         SyncGroup = group
                     }
                 };
-                await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-                var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+                var loaded = await ReopenAtAsync( project, path );
                 Assert.True( loaded.Workspace.EffectiveSyncGroup == group );
                 Assert.True( WorkspaceState.Restore( loaded.Workspace, null, book, false ).EffectiveSyncGroup == group );
             }
@@ -398,19 +396,21 @@ public sealed partial class CoreSuite
         await WithReopenedProjectAsync( project,
             loaded =>
         {
-            Assert.True( loaded.Workspace.EditingArrangement == EditingArrangement.Proofreading, "The editing arrangement did not survive the project file" );
-            Assert.True( loaded.Workspace.InspectorHidden
-                && loaded.Workspace.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights )
-                && loaded.Workspace.ThreeWayPaneWeights.SequenceEqual( clean.ThreeWayPaneWeights ) );
-            saved.TwoWayPaneWeights = [ double.NaN, 1 ];
-            saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];
-            clean = WorkspaceState.Restore( saved, null, book, false );
-            Assert.True( clean.TwoWayPaneWeights.SequenceEqual( new[] { .5, .5 } ) && clean.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) );
-            saved.TwoWayPaneWeights = null!;
-            saved.ThreeWayPaneWeights = [ 1 ];
-            clean = WorkspaceState.Restore( saved, null, book, false );
-            Assert.True( clean.SourcePaneWeights( 2 ).All( v => v == .5 ) && clean.SourcePaneWeights( 1 ).Single() == 1 );
+            var persisted = loaded.Workspace;
+            Assert.Equal( EditingArrangement.Proofreading, persisted.EditingArrangement );
+            Assert.True( persisted.InspectorHidden );
+            Assert.True( persisted.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights ) );
+            Assert.True( persisted.ThreeWayPaneWeights.SequenceEqual( clean.ThreeWayPaneWeights ) );
         } );
+
+        saved.TwoWayPaneWeights = [ double.NaN, 1 ];
+        saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];
+        var invalid = WorkspaceState.Restore( saved, null, book, false );
+        Assert.True( invalid.TwoWayPaneWeights.SequenceEqual( new[] { .5, .5 } ) && invalid.ThreeWayPaneWeights.All( v => Math.Abs( v - 1d / 3 ) < 1e-9 ) );
+        saved.TwoWayPaneWeights = null!;
+        saved.ThreeWayPaneWeights = [ 1 ];
+        var missing = WorkspaceState.Restore( saved, null, book, false );
+        Assert.True( missing.SourcePaneWeights( 2 ).All( v => v == .5 ) && missing.SourcePaneWeights( 1 ).Single() == 1 );
     }
 
     [ Fact( DisplayName = "Document reading geometry normalizes and persists independently for each source" ) ]

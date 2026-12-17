@@ -107,17 +107,10 @@ public sealed partial class CoreSuite
 
         )
         {
-            try
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => session.AcceptBatchAsync( preview with
             {
-                await session.AcceptBatchAsync( preview with
-                {
-                    Targets = [ preview.Targets[ 0 ], invalid ]
-                }, ct: TestContext.Current.CancellationToken );
-                Assert.Fail( "An invalid scope was accepted" );
-            }
-            catch ( InvalidOperationException )
-            {
-            }
+                Targets = [ preview.Targets[ 0 ], invalid ]
+            }, ct: TestContext.Current.CancellationToken ) );
 
             Assert.True( session.Project.Reviewed.Count == 0 && !session.CanUndo, "Validation applied only the valid part of a batch" );
         }
@@ -134,25 +127,11 @@ public sealed partial class CoreSuite
         using ( var cancelled = new CancellationTokenSource() )
         {
             await cancelled.CancelAsync();
-            try
-            {
-                await session.AcceptBatchAsync( preview, cancelled.Token );
-                Assert.Fail( "A cancelled batch completed" );
-            }
-            catch ( OperationCanceledException )
-            {
-            }
+            await Assert.ThrowsAnyAsync<OperationCanceledException>( () => session.AcceptBatchAsync( preview, cancelled.Token ) );
         }
 
         session.MarkReviewed( comparison.Changes.Last(), true );
-        try
-        {
-            await session.AcceptBatchAsync( preview, ct: TestContext.Current.CancellationToken );
-            Assert.Fail( "A stale preview completed" );
-        }
-        catch ( InvalidOperationException )
-        {
-        }
+        await Assert.ThrowsAnyAsync<InvalidOperationException>( () => session.AcceptBatchAsync( preview, ct: TestContext.Current.CancellationToken ) );
 
         Assert.True( session.Project.Reviewed.Count == 1 && !session.CanUndo, "A refused batch changed newer decisions or history" );
     }
