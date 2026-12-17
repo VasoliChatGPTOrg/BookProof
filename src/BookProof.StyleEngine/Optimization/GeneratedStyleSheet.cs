@@ -1,4 +1,5 @@
 using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.StyleEngine;
 
 /// <summary>Access to the generated rules of a single staged book, preserving author classes and appearance.</summary>

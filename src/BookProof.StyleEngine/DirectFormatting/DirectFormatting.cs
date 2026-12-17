@@ -1,6 +1,7 @@
 using Vipl.BookProof.DocumentModel.Localization;
 using Vipl.BookProof.SourceModel.Localization;
 using Vipl.BookProof.StyleEngine.Localization;
+
 namespace Vipl.BookProof.StyleEngine;
 
 public static class DirectFormatting

@@ -1,5 +1,5 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using System.Security;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.StyleEngine;
 

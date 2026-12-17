@@ -1,7 +1,7 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.StyleEngine;
 

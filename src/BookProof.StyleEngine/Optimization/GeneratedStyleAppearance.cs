@@ -1,6 +1,6 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using System.Text;
 using AngleSharp.Dom;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.StyleEngine;
 

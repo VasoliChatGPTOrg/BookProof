@@ -1,4 +1,3 @@
-using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -7,6 +6,7 @@ using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
+using Vipl.BookProof.StyleEngine.Localization;
 
 namespace Vipl.BookProof.StyleEngine;
 
@@ -551,7 +551,11 @@ public static partial class BookStyles
                 [ CssProperties.FontSize ] = "1em",
                 [ CssProperties.FontWeight ] = "normal",
                 [ CssProperties.FontStyle ] = "normal"
-            }, "justify", "1.4", "1.25em", "0" ) )
+            },
+                    "justify",
+                    "1.4",
+                    "1.25em",
+                    "0" ) )
         };
         var sizes = new[]
         {
