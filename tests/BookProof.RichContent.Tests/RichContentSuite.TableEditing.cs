@@ -133,14 +133,8 @@ public sealed partial class RichContentSuite
         var baseline = book.Resources.ToDictionary( entry => entry.Key, entry => entry.Value );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         var result = TableAt( valid, "Alpha", TableOperation.ColumnAfter );
-        session.UpdateDraft( buffer, result.Text );
-        Assert.True( buffer.Error is null && book.GetDocumentSource( buffer.Path ) == valid );
-        Assert.True( session.UndoDraft( buffer ) && buffer.Draft == valid );
-        Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "tables.epub", session.Project.After!, TestContext.Current.CancellationToken );
+        var reloaded = await RoundTripDraftAsync( session, buffer, valid, result.Text, baseline, "tables.epub" );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
-        Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
     }
 
     // Issue #337: Delete table removes the selected table after confirmation and reference validation; this

@@ -187,15 +187,9 @@ public sealed partial class RichContentSuite
         var source = buffer.Draft;
         var start = source.IndexOf( "Alpha", StringComparison.Ordinal );
         var result = SourceLinks.Apply( source, start, start + 5, new( "#target" ), session.Project.Profile, LinkTargets.Capture( session ), buffer.Path, ct: TestContext.Current.CancellationToken );
-        session.UpdateDraft( buffer, result.Text );
-        Assert.True( buffer.Error is null && book.GetDocumentSource( buffer.Path ) == source );
-        Assert.True( session.UndoDraft( buffer ) && buffer.Draft == source );
-        Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
-        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await ReloadExportAsync( "links.epub", session.Project.After!, TestContext.Current.CancellationToken );
+        var reloaded = await RoundTripDraftAsync( session, buffer, source, result.Text, baseline, "links.epub" );
         var xml = XDocument.Parse( reloaded.GetDocumentSource( buffer.Path ) );
         Assert.Equal( "#target", xml.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
-        Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         Assert.True( original.OriginalContent == originalBytes && ReferenceEquals( session.Project.Before, original ) );
     }
 }

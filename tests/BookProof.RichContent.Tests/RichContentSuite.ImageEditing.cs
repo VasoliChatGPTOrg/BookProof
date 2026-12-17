@@ -118,35 +118,27 @@ public sealed partial class RichContentSuite
         session.UpdateDraft( other, "<html" );
         var asset = ImageAsset.Create( "photo.png", Convert.FromBase64String( ImagePng ) );
         var caret = buffer.Draft.IndexOf( "Alpha", StringComparison.Ordinal );
-        var rejected = false;
-        try
-        {
-            await session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
-        }
-        catch ( BookOperationRefusedException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected && other.Draft == "<html" && session.HistoryCount == 0 );
-        Assert.True( ReferenceEquals( book, session.Project.After ) && baseline.All( entry => book.Resources[ entry.Key ] == entry.Value ) );
+        await Assert.ThrowsAsync<BookOperationRefusedException>( ImportAsync );
+        Assert.Equal( "<html", other.Draft );
+        AssertUnchanged();
         session.UpdateDraft( other, other.Baseline );
         session.ChangeValidationProfile( session.Project.Profile with
         {
             AllowedElements = ValidationProfile.Set( [] )
         } );
-        rejected = false;
-        try
-        {
-            await session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
+        await Assert.ThrowsAsync<InvalidDataException>( ImportAsync );
+        Assert.Equal( baseline.Count, book.Resources.Count );
+        AssertUnchanged();
+        return;
 
-        Assert.True( rejected && session.HistoryCount == 0 && book.Resources.Count == baseline.Count );
-        Assert.True( ReferenceEquals( book, session.Project.After ) && baseline.All( entry => book.Resources[ entry.Key ] == entry.Value ) );
+        Task ImportAsync() => session.ImportImageAsync( buffer, caret, caret, new( "", "Image" ), asset, ct: TestContext.Current.CancellationToken );
+
+        void AssertUnchanged()
+        {
+            Assert.Equal( 0, session.HistoryCount );
+            Assert.Same( book, session.Project.After );
+            Assert.All( baseline, entry => Assert.True( entry.Value == book.Resources[ entry.Key ], entry.Key ) );
+        }
     }
 
     [ Fact( DisplayName = "Image removal refuses linked IDs and preserves shared resources and captions" ) ]

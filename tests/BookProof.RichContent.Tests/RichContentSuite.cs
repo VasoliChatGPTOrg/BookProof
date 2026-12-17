@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
@@ -12,6 +13,30 @@ namespace Vipl.BookProof.RichContent.Tests;
 public sealed partial class RichContentSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] ) )
 {
     private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
+    // #654, #678. A link or table edit has its own draft history and leaves all other EPUB resources intact.
+    private static async Task<Book> RoundTripDraftAsync( EditingSession session, SourceBuffer buffer, string source, string edited,
+        IReadOnlyDictionary<string, ImmutableArray<byte>> baseline, string name )
+    {
+        var book = session.Project.After!;
+        session.UpdateDraft( buffer, edited );
+        Assert.Null( buffer.Error );
+        Assert.Equal( source, book.GetDocumentSource( buffer.Path ) );
+        Assert.True( session.UndoDraft( buffer ) );
+        Assert.Equal( source, buffer.Draft );
+        Assert.True( session.RedoDraft( buffer ) );
+        Assert.Equal( edited, buffer.Draft );
+        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( name, session.Project.After!, TestContext.Current.CancellationToken );
+        foreach ( var ( path, bytes ) in baseline )
+        {
+            if ( path != buffer.Path )
+            {
+                Assert.Equal<byte>( bytes, reloaded.Resources[ path ] );
+            }
+        }
+        return reloaded;
+    }
 
     private const string Chapter = "chapter.xhtml";
     private const string Cells = "<table id='data'><tbody><tr><td id='cell'>Alpha</td><td>Beta</td></tr></tbody></table>";

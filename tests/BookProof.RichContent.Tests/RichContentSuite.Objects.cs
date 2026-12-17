@@ -20,12 +20,19 @@ public sealed partial class RichContentSuite
         editing = null;
         Assert.True( router.Unavailable( "image-align" ) == context && router.Unavailable( "image-remove" ) == "srSelectMatchingDocumentObject" );
         Assert.True( await router.ExecuteAsync( "image-remove" ) == "srSelectMatchingDocumentObject" && last() is null );
-        Assert.True( await router.ExecuteAsync( "insert-link" ) is null && last() == "link" );
-        Assert.True( await router.ExecuteAsync( "insert-cross-reference" ) is null && last() == "cross" );
-        Assert.True( await router.ExecuteAsync( "insert-image" ) is null && last() == "image" );
+        await AssertHandlerAsync( "insert-link", "link" );
+        await AssertHandlerAsync( "insert-cross-reference", "cross" );
+        await AssertHandlerAsync( "insert-image", "image" );
         context = null;
         image = true;
-        Assert.True( await router.ExecuteAsync( "image-align" ) is null && last() == "align" );
-        Assert.True( await router.ExecuteAsync( "image-remove" ) is null && last() == "remove" );
+        await AssertHandlerAsync( "image-align", "align" );
+        await AssertHandlerAsync( "image-remove", "remove" );
+        return;
+
+        async Task AssertHandlerAsync( string command, string expected )
+        {
+            Assert.Null( await router.ExecuteAsync( command ) );
+            Assert.Equal( expected, last() );
+        }
     }
 }
