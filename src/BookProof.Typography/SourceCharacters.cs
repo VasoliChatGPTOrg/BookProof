@@ -1,4 +1,5 @@
 using Vipl.BookProof.Typography.Localization;
+
 namespace Vipl.BookProof.Typography;
 
 public static class SourceCharacters

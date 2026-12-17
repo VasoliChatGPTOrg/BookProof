@@ -1,6 +1,6 @@
-using Vipl.BookProof.Typography.Localization;
 using System.Globalization;
 using System.Text;
+using Vipl.BookProof.Typography.Localization;
 
 namespace Vipl.BookProof.Typography;
 

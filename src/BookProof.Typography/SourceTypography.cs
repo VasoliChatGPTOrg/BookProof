@@ -1,5 +1,6 @@
-using Vipl.BookProof.WorkspaceModel.Localization;
 using Vipl.BookProof.Typography.Localization;
+using Vipl.BookProof.WorkspaceModel.Localization;
+
 namespace Vipl.BookProof.Typography;
 
 /// <summary>Previews explicit, language-scoped author-text corrections without rewriting markup or attributes.</summary>

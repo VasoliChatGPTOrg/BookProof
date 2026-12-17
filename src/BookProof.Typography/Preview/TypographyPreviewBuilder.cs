@@ -1,4 +1,5 @@
 using Vipl.BookProof.Typography.Localization;
+
 namespace Vipl.BookProof.Typography;
 
 /// <summary>Owns sequential correction passes and their source maps for one immutable preview request.</summary>

@@ -1,5 +1,5 @@
-using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.Typography.Localization;
 using static Vipl.BookProof.Typography.CharacterScripts;
 
 namespace Vipl.BookProof.Typography;

@@ -1,9 +1,9 @@
-using Vipl.BookProof.Typography.Localization;
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.Typography.Localization;
 
 namespace Vipl.BookProof.Typography;
 
