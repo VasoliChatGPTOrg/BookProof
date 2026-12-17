@@ -1,7 +1,7 @@
-using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Ribbon.Localization;
 
 namespace Vipl.BookProof.Ribbon;
 

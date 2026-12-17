@@ -1,9 +1,8 @@
-using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Ribbon.Localization;
 
 namespace Vipl.BookProof.Ribbon;
 

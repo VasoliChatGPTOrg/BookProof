@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.Ribbon.Workspaces;
 
