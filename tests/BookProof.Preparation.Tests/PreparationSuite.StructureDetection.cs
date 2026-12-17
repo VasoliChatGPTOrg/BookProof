@@ -68,7 +68,7 @@ public sealed partial class PreparationSuite
     {
         var source = StructureXhtml( "<h1 id='a'>One <em>two</em><!-- hidden --> <![CDATA[three]]></h1><p id='a'>Four</p>" );
         var match = StructureDetection.Preview( [ new StructureSource( "chapter.xhtml", source ) ], "//h1", ct: TestContext.Current.CancellationToken ).Matches.Single();
-        Assert.True( match.Excerpt == "One two three" );
+        Assert.Equal( "One two three", match.Excerpt );
         Assert.True( match.Anchor.ElementId is null );
     }
 
@@ -94,7 +94,7 @@ public sealed partial class PreparationSuite
             Assert.True( preview.Unreadable is [ var general, var injected ] && Reported( general, "general.xhtml" ) && Reported( injected, "injected.xhtml" ) && preview.Documents.Select( count => count.Path ).SequenceEqual( [ "a.xhtml", "parameter.xhtml" ] ),
                 "A document with an entity reference was searched or not reported: " + string.Join( " | ", preview.Unreadable ) );
             Assert.True( output.Chapters.Count() == 2 && output.Unreadable.Select( problem => problem.Path ).SequenceEqual( [ "general.xhtml", "injected.xhtml" ] ), "Output detection read a document with an entity reference" );
-            Assert.True( !$"{Listed( preview.Matches )} {string.Join( " ", preview.Unreadable )} {Listed( output.Marks.Select( mark => mark.Element ) )}".Contains( "SECRET-453", StringComparison.Ordinal ),
+            Assert.False( $"{Listed( preview.Matches )} {string.Join( " ", preview.Unreadable )} {Listed( output.Marks.Select( mark => mark.Element ) )}".Contains( "SECRET-453", StringComparison.Ordinal ),
                 "The content of an external resource reached the results" );
         }
         finally

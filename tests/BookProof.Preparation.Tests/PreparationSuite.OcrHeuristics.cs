@@ -123,7 +123,7 @@ public sealed partial class PreparationSuite
             "The heuristic and the OCR line-wrap review found different split words" );
         var repaired = AcceptAll( DehyphenationBody, words );
         Assert.True( Holds( repaired, "This example splits a word, a well-known phrase splits a compound and a zorgnak splits", "Učiteljica je otišla", "Учитељица је отишла", "exam<span epub:type='pagebreak' role='doc-pagebreak' id='page9'/>ple text", "split-<a epub:type='noteref' href='#n2'>2</a>\nting", "pasu<span id='nastavak'></span>su nastavlja" ) && Markers( repaired ).SequenceEqual( Markers( source ) ), "The repaired words lost a marker, a note reference or an ID" );
-        Assert.True( !Replaces( Proposals( DehyphenationBody, Only( HeuristicRule.Unwrap ) ), "nastavak" ), "Unwrap joined a paragraph that ends inside a word with a space" );
+        Assert.False( Replaces( Proposals( DehyphenationBody, Only( HeuristicRule.Unwrap ) ), "nastavak" ), "Unwrap joined a paragraph that ends inside a word with a space" );
     }
 
     // Issue #452 (blank paragraphs ... preserve meaningful empty markers): only empty paragraphs that carry nothing are removed,
