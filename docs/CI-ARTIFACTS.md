@@ -45,6 +45,34 @@ An invalid ID stops cleanup before it can delete anything.
 For a preview, select **Actions → Clean build history and old releases → Run workflow**
 and uncheck deletion. A normal manual run applies the policy immediately.
 
+## Test and analysis results
+
+The prepare job runs the GitHub reporting tests with Node's test runner.
+The module summary links each package to its job and distinguishes freshly
+tested packages, verified cache hits and work that never started.
+
+The twelve workspace test projects and the repository build policy tests
+use xUnit and VSTest. Run a single project with
+`dotnet test tests/BookProof.Build.Tests -c Release` or
+`dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
+Use `--list-tests` to discover cases or `--filter` to select them. A filter
+that selects no tests fails. Shared settings live in `build/test-host`.
+Include that directory in the registered inputs of each package using them.
+
+In Actions, these tests report passed, failed and skipped cases through
+GitHubActionsTestLogger. The integration source checks retain their TRX in
+`build-policy-tests`. A fresh workspace package job retains TRX and Cobertura
+files in `module-inspections-<module ID>`. ReportGenerator filters the coverage
+summary to the tested package's assemblies. Interpret percentages together
+with coverable line counts. Other package hosts still use their existing
+console runners until migrated.
+
+InspectCode, Qodana and CodeQL report source and test findings separately.
+An absent report means the job lacks evidence for that phase. An invalid
+report or unsuccessful invocation also blocks promotion. Every finding,
+including a hint, fails the module gate. The separate full-source Qodana
+review retains its decreasing threshold.
+
 ## Prebuilt modules (MOD-22 / MOD-23)
 
 The one Build BookProof workflow plans the dependency graph in `prepare`. The registry

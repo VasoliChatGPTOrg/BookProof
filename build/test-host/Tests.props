@@ -6,7 +6,7 @@
     <VSTestLogger Condition="'$(GITHUB_ACTIONS)' == 'true'">trx;GitHubActions</VSTestLogger>
     <VSTestCollect Condition="'$(BookProofModulePackageTest)' == 'true'">Code Coverage%3BFormat=cobertura</VSTestCollect>
     <VSTestResultsDirectory Condition="'$(BookProofModulePackageTest)' == 'true'">$(MSBuildThisFileDirectory)../../.bookproof/module-reports/$(BookProofBuildingModule)/tests</VSTestResultsDirectory>
-    <RunSettingsFilePath>$(MSBuildThisFileDirectory)WorkspaceTests.runsettings</RunSettingsFilePath>
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)Tests.runsettings</RunSettingsFilePath>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" PrivateAssets="all" />

@@ -45,7 +45,7 @@
       "project": "src/BookProof.Workspaces.Edit/BookProof.Workspaces.Edit.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Edit.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Edit.Tests/BookProof.Workspaces.Edit.Tests.csproj",
@@ -59,7 +59,7 @@
       "project": "src/BookProof.Workspaces.Compare/BookProof.Workspaces.Compare.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Compare.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Compare.Tests/BookProof.Workspaces.Compare.Tests.csproj",
@@ -73,7 +73,7 @@
       "project": "src/BookProof.Workspaces.Reading/BookProof.Workspaces.Reading.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Reading.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Reading.Tests/BookProof.Workspaces.Reading.Tests.csproj",
@@ -87,7 +87,7 @@
       "project": "src/BookProof.Workspaces.Print/BookProof.Workspaces.Print.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Print.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.PrintModel", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Print.Tests/BookProof.Workspaces.Print.Tests.csproj",
@@ -101,7 +101,7 @@
       "project": "src/BookProof.Workspaces.Structure/BookProof.Workspaces.Structure.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Structure.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Structure.Tests/BookProof.Workspaces.Structure.Tests.csproj",
@@ -115,7 +115,7 @@
       "project": "src/BookProof.Workspaces.Review/BookProof.Workspaces.Review.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Review.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Review.Tests/BookProof.Workspaces.Review.Tests.csproj",
@@ -129,7 +129,7 @@
       "project": "src/BookProof.Workspaces.Publishing/BookProof.Workspaces.Publishing.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Publishing.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Publishing.Tests/BookProof.Workspaces.Publishing.Tests.csproj",
@@ -143,7 +143,7 @@
       "project": "src/BookProof.Workspaces.Styles/BookProof.Workspaces.Styles.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Styles.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Styles.Tests/BookProof.Workspaces.Styles.Tests.csproj",
@@ -157,7 +157,7 @@
       "project": "src/BookProof.Workspaces.References/BookProof.Workspaces.References.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.References.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.References.Tests/BookProof.Workspaces.References.Tests.csproj",
@@ -171,7 +171,7 @@
       "project": "src/BookProof.Workspaces.Accessibility/BookProof.Workspaces.Accessibility.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Accessibility.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Accessibility.Tests/BookProof.Workspaces.Accessibility.Tests.csproj",
@@ -185,7 +185,7 @@
       "project": "src/BookProof.Workspaces.Automation/BookProof.Workspaces.Automation.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Automation.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Automation.Tests/BookProof.Workspaces.Automation.Tests.csproj",
@@ -199,7 +199,7 @@
       "project": "src/BookProof.Workspaces.Designer/BookProof.Workspaces.Designer.csproj",
       "assets": ["lib/net11.0/BookProof.Workspaces.Designer.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.Workspaces.TestFixtures"],
+      "inputs": ["tests/BookProof.Workspaces.TestFixtures", "build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Designer.Tests/BookProof.Workspaces.Designer.Tests.csproj",

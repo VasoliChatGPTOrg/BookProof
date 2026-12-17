@@ -788,7 +788,17 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.100'
-      - name: Run CI policy tests
+      - name: Run .NET build policy tests
+        if: ${{ !cancelled() }}
+        run: dotnet test tests/BookProof.Build.Tests -c Release --results-directory artifacts/build-policy
+      - name: Retain build policy test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-policy-tests
+          path: artifacts/build-policy/*.trx
+          if-no-files-found: error
+      - name: Run remaining CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v
       # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
