@@ -544,4 +544,7 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="CodeAndSplitPreferences" xml:space="preserve">
     <value>Podešavanja Koda i Podeljenog prikaza…</value>
   </data>
+  <data name="MissingSourceSyntaxColor" xml:space="preserve">
+    <value>Nedostaje boja sintakse izvora: {0}</value>
+  </data>
 </root>

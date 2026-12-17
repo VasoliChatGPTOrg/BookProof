@@ -1,5 +1,3 @@
-using AvaloniaEdit.Editing;
-using AvaloniaEdit.Rendering;
 using TextEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.App;
@@ -72,9 +70,13 @@ public sealed partial class StudioWindow
     private sealed class CodeSurfaceHost( StudioWindow window ) : ICodeSurfaceHost
     {
         public EditingSession Session => window.Session;
+
         public bool Closed => window._closed;
+
         public bool Writing => window.FileWriteInProgress;
+
         public bool Rendering => window._rendering.Suppressed;
+
         public bool Restoring => window._restoringLocations.Suppressed;
 
         public bool IsCurrent( SourceBuffer buffer, TextEditor editor ) => window.Views.IsCurrent( buffer, editor );
@@ -83,7 +85,7 @@ public sealed partial class StudioWindow
 
         public void Configure( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
         {
-            window.ApplySourceTheme( editor, syntax );
+            SourceEditorTheme.Attach( window, editor, syntax, window.Views.Register );
             window.ApplyCodeGuides( editor );
             window.AttachSourceFeatures( editor, buffer, syntax );
         }
@@ -171,50 +173,5 @@ public sealed partial class StudioWindow
         {
             ShowOperationFailure( ex, UiText.Source, UiText.CouldNotOpenSourceDiagnosticMessage );
         }
-    }
-
-    private void ApplySourceTheme( TextEditor editor, SourceGrammar language )
-    {
-        var bindings = new[]
-        {
-            editor.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
-            editor.Bind( TextEditor.LineNumbersForegroundProperty, this.GetResourceObservable( "Studio.Muted" ) ),
-            editor.Bind( TextEditor.SearchResultsBrushProperty, this.GetResourceObservable( "Studio.Editor.Search" ) ),
-            editor.TextArea.TextView.Bind( TextView.LinkTextForegroundBrushProperty, this.GetResourceObservable( "Studio.Syntax.Keyword" ) ),
-            editor.TextArea.TextView.Bind( TextView.NonPrintableCharacterBrushProperty, this.GetResourceObservable( "Studio.Muted" ) ),
-            editor.TextArea.Bind( BackgroundProperty, this.GetResourceObservable( "Studio.Editor.Background" ) ),
-            editor.TextArea.Bind( ForegroundProperty, this.GetResourceObservable( "Studio.Editor.Foreground" ) ),
-            editor.TextArea.Bind( TextArea.CaretBrushProperty, this.GetResourceObservable( "Studio.Editor.Caret" ) ),
-            editor.TextArea.Bind( TextArea.SelectionBrushProperty, this.GetResourceObservable( "Studio.Editor.Selection" ) ),
-            editor.TextArea.Bind( TextArea.SelectionForegroundProperty, this.GetResourceObservable( "Studio.Editor.SelectionInk" ) ),
-            editor.TextArea.Bind( TextArea.SelectionBorderProperty, this.GetResourceObservable( "Studio.Editor.SelectionBorder" ) )
-        };
-
-        UpdateSyntax();
-        ActualThemeVariantChanged += ThemeChanged;
-        Views.Register( () =>
-        {
-            ActualThemeVariantChanged -= ThemeChanged;
-            foreach ( var binding in bindings )
-            {
-                binding.Dispose();
-            }
-        } );
-        return;
-
-        void UpdateSyntax()
-        {
-            if ( language == SourceGrammar.PlainText )
-            {
-                editor.SyntaxHighlighting = null;
-                return;
-            }
-            var palette = SourceSyntax.Roles.ToDictionary( role => role, role =>
-                this.FindResource( ActualThemeVariant, "Studio.Syntax." + role ) is ISolidColorBrush brush ? brush.Color : throw new InvalidDataException( UiText.Format( UiText.MissingSourceSyntaxColor, role ) ) );
-            editor.SyntaxHighlighting = SourceSyntax.Get( language, palette );
-        }
-
-        void ThemeChanged( object? sender, EventArgs args ) => UpdateSyntax();
     }
 }

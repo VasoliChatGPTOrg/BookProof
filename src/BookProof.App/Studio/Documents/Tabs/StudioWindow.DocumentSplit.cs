@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
 
         void Configure( NativeCodeEditor view, SourceGrammar syntax )
         {
-            ApplySourceTheme( view, syntax );
+            SourceEditorTheme.Attach( this, view, syntax, releaseWith );
             ApplyCodeGuides( view );
             DraftHistory.Attach( view, buffer, EditorView.Code );
         }

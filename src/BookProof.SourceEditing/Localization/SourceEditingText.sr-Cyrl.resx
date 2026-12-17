@@ -545,4 +545,7 @@
   <data name="CodeAndSplitPreferences" xml:space="preserve">
     <value>Подешавања Кода и Подељеног приказа…</value>
   </data>
+  <data name="MissingSourceSyntaxColor" xml:space="preserve">
+    <value>Недостаје боја синтаксе извора: {0}</value>
+  </data>
 </root>

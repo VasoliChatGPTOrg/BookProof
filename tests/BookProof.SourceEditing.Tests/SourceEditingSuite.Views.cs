@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Media;
+using Avalonia.Styling;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
@@ -12,6 +14,37 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
+    // #654, #578 and #579. A split or floating Code view can close before its owner changes theme.
+    [ Fact( DisplayName = "Source colors follow the theme only while the Code view is attached" ) ]
+    public Task ReleasesSourceThemeWithEditor()
+    {
+        return RunViewAsync( () =>
+        {
+            var owner = new Window
+            {
+                RequestedThemeVariant = ThemeVariant.Light
+            };
+            foreach ( var role in SourceSyntax.Roles )
+            {
+                owner.Resources[ "Studio.Syntax." + role ] = Brushes.Black;
+            }
+            var editor = new TextEditor();
+            var releases = new List<Action>();
+            SourceEditorTheme.Attach( owner, editor, SourceGrammar.Xml, releases.Add );
+            var light = editor.SyntaxHighlighting;
+            Assert.NotNull( light );
+            owner.Resources[ "Studio.Syntax.Keyword" ] = Brushes.Red;
+            owner.RequestedThemeVariant = ThemeVariant.Dark;
+            var dark = editor.SyntaxHighlighting;
+            Assert.NotSame( light, dark );
+            Assert.Single( releases )();
+            owner.Resources[ "Studio.Syntax.Keyword" ] = Brushes.Black;
+            owner.RequestedThemeVariant = ThemeVariant.Light;
+            Assert.Same( dark, editor.SyntaxHighlighting );
+            owner.Close();
+        } );
+    }
+
     // #667. Every independently selected case installs the module styles on the Avalonia dispatcher.
     private static Task RunViewAsync( Action verify )
     {

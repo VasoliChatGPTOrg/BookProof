@@ -333,9 +333,6 @@
   <data name="MissingBundledResource" xml:space="preserve">
     <value>Missing bundled resource: {0}</value>
   </data>
-  <data name="MissingSourceSyntaxColor" xml:space="preserve">
-    <value>Missing source syntax color: {0}</value>
-  </data>
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Native PDF/image/font verification failed.</value>
   </data>

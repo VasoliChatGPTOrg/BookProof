@@ -333,9 +333,6 @@
   <data name="MissingBundledResource" xml:space="preserve">
     <value>Nedostaje priloženi resurs: {0}</value>
   </data>
-  <data name="MissingSourceSyntaxColor" xml:space="preserve">
-    <value>Nedostaje boja sintakse izvora: {0}</value>
-  </data>
   <data name="NativePDFImageFontVerificationFailed" xml:space="preserve">
     <value>Provera izvornog PDF-a, slika i fontova nije uspela.</value>
   </data>
