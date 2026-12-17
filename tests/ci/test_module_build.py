@@ -1173,14 +1173,6 @@ class ModuleBuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan({'schema': 1, 'modules': [a]}, inputs([a]))
 
-    def test_platforms_consume_same_composition_and_zero_modules_skip_build(self):
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        self.assertIn("if: needs.prepare.outputs.has_modules == 'true'", workflow)
-        self.assertGreaterEqual(workflow.count('uses: ./.github/actions/restore-module-composition'), 12)
-        self.assertIn('python3 scripts/module_build.py build', workflow)
-        self.assertIn('name: bookproof-module-composition', workflow)
-        self.assertEqual(1, json.loads((ROOT / 'build/modules.json').read_text())['schema'])
-
     def test_module_job_checks_receipts_before_deciding_whether_to_start_scanners(self):
         # #670: cache service hits alone do not authorize skipping verification.
         job = (ROOT / '.github/workflows/module.yml').read_text()

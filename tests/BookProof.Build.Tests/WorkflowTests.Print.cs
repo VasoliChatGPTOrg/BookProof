@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using System.Text.RegularExpressions;
 using Xunit;
 using YamlDotNet.RepresentationModel;
@@ -47,6 +48,14 @@ public sealed partial class WorkflowTests
                 var build = Array.FindIndex( commands, command => BuildCommand().IsMatch( command ) );
                 switch ( workflow == "build.yml" ? key.ToString() : "" )
                 {
+                    case "module-builds":
+                        // #666. Only the standalone archive verifier can run before the locked composition exists.
+                        Assert.Equal( 1, count );
+                        Assert.Equal( "node scripts/module-plan.cjs | dotnet run --project tools/BookProof.ModuleBuild -c Release -- lock", commands[ build ] );
+                        var verifier = XElement.Load( Path.Combine( Repository.Root, "tools/BookProof.ModuleBuild/BookProof.ModuleBuild.csproj" ) );
+                        Assert.Empty( verifier.Descendants( "ProjectReference" ) );
+                        Assert.Empty( verifier.Descendants( "BookProofModuleReference" ) );
+                        break;
                     case "prepare":
                         Assert.Equal( 1, count );
                         Assert.StartsWith( "dotnet test tests/BookProof.Architecture.Tests ", commands[ build ] );

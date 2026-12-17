@@ -44,6 +44,10 @@ jobs:
           fetch-depth: 0
           # Source-mode Print compiles external/PeachPDF. Packaged Print ships its binaries and notices.
           submodules: ${{ !inputs.has_prebuilt_print }}
+      - uses: actions/setup-dotnet@v6
+        if: inputs.has_modules
+        with:
+          dotnet-version: '11.0.100'
       - name: Restore verified prebuilt modules for integrated Qodana
         if: inputs.has_modules
         uses: ./.github/actions/restore-module-composition

@@ -69,6 +69,23 @@ public sealed partial class WorkflowTests
         Assert.Equal( "error", Field( results[ "with" ], "if-no-files-found" ) );
     }
 
+    // #666. The verifier uses the pinned SDK before a consumer can import package references.
+    [ Fact ]
+    public void ConsumersInstallTheSdkBeforeVerifyingPackages()
+    {
+        var consumers = Jobs.Values
+            .Where( job => Field( job, "uses" ) is null )
+            .Select( job => Steps( job ).ToList() )
+            .Where( steps => steps.Any( step => Field( step, "uses" ) == RestoreComposition ) )
+            .ToArray();
+        Assert.True( consumers.Length >= 12 );
+        foreach ( var steps in consumers )
+        {
+            var sdk = steps.FindIndex( step => Field( step, "uses" )?.StartsWith( "actions/setup-dotnet@", StringComparison.Ordinal ) == true );
+            Assert.True( sdk >= 0 && sdk < steps.FindIndex( step => Field( step, "uses" ) == RestoreComposition ) );
+        }
+    }
+
     // MOD-23, #666. A prepared plan alone cannot prove that the package tests ran.
     [ Fact ]
     public void OnlyVerifiedCompositionReportsPackageProvenance()
@@ -76,7 +93,7 @@ public sealed partial class WorkflowTests
         Assert.Contains( Steps( Jobs[ "prepare" ] ), step => Field( step, "uses" ) == "actions/github-script@v9"
             && Field( step[ "with" ], "script" )?.Contains( "verification-summary/ownership.cjs" ) == true );
         var steps = Steps( Jobs[ "module-builds" ] ).ToList();
-        var verify = steps.FindIndex( step => Field( step, "run" )?.Contains( "module_build.py build --cache-only" ) == true );
+        var verify = steps.FindIndex( step => Field( step, "run" )?.Contains( "tools/BookProof.ModuleBuild -c Release -- lock" ) == true );
         var report = Assert.Single( steps, step => Field( step, "uses" ) == "actions/github-script@v9"
             && Field( step[ "with" ], "script" )?.Contains( "verification-summary/packages.cjs" ) == true );
         Assert.True( verify >= 0 && steps.IndexOf( report ) > verify );
