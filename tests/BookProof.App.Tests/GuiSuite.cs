@@ -427,11 +427,14 @@ internal sealed partial class GuiSuite : IDisposable
     /// <summary>
     /// Runs each command and waits until the window is idle (TD-87, #640): the command returned and every operation the status
     /// bar reports has ended. A check of an intermediate state starts the command with <c>ExecuteAsync</c> instead.
+    /// An identifier without a handler fails at once: "Content commands follow both books, PDF focus and the return to
+    /// editing" ran the unregistered "edit" as a silent no-op instead of returning to editing.
     /// </summary>
     private static void Execute( StudioWindow studio, params string[] commands )
     {
         foreach ( var command in commands )
         {
+            Check( studio.HandlesCommand( command ), $"No handler is registered for the command {command}" );
             Pump( studio.ExecuteAsync( command ) );
             Pump( studio.WhenIdleAsync() );
         }

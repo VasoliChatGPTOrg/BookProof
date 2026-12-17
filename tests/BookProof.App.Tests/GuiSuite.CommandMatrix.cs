@@ -86,7 +86,8 @@ internal sealed partial class GuiSuite
     } );
 
     // #646 and TD-82 (#635, fc7acf2f). Every subscribed placement follows the router immediately
-    // across book and PDF focus changes, including actions outside the searchable catalog.
+    // across book and PDF focus changes, including actions outside the searchable catalog. The return to editing is the
+    // Edit mode command ("Return to editor"); the original "edit" was never a registered identifier and did nothing.
     private void ContentPlacementAvailability() => Test( "Content commands follow both books, PDF focus and the return to editing",
         () =>
     {
@@ -97,7 +98,7 @@ internal sealed partial class GuiSuite
         var demo = PdfFocusedDemo();
         Check( demo.State.PdfFocused );
         CheckContentPlacements( demo );
-        Execute( demo, "edit" );
+        Execute( demo, "mode-edit" );
         Check( !demo.State.PdfFocused && demo.State.ActiveSide == BookSide.Revision );
         CheckContentPlacements( demo );
         demo.CloseTestSession();

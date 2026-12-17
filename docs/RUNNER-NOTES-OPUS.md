@@ -25,7 +25,33 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
-## 2026-12-17 — TD-87 (#640): load races reproduced and fixed, one idle wait for GUI tests
+## 2026-12-17 (later) — #567 locl golden check, typing completion load race, the unregistered `edit` command
+
+- **TD-87 hook retirement.** `LanguageTask` had no reader in any test and is gone (04ceaadf); 31 language GUI checks
+  pass. `FileBlockNavigationTask` stays: the reveal runs in `CommandRouter.DispatchAsync` after `ExecuteAsync`
+  returns, so the router's `LastExecution` does not contain it. `FindTask` stays: Find reports through `Work`, but
+  its search starts after a queued delay that the idle wait does not see.
+- **#567 open point 2 (af3223b5).** New Print check "Italic Serbian Cyrillic reaches the PDF in its Serbian letter
+  forms while its text layer keeps the letters of the book". DejaVu Serif Italic (the application's bundled font,
+  now a test resource) has SRB `locl` for б г д п т and maps those forms to U+F6C4–U+F6C8. The check prints the
+  five letters in italic as sr-Cyrl, as Russian and as the U+F6xx code points, uncompressed: the sr-Cyrl text
+  content equals the drawn forms, Russian differs, and the text layer of both reads "бгдпт". Print suite 122/122.
+  Open points 3 (no fixed page count; the sample uses the platform's default serif, so a fixed count would differ
+  between Linux and macOS) and 4 (A6 footnote placement is engine behavior in the pinned fork) are unchanged;
+  point 1 still needs the owner's decision 6.
+- **Typing completion load race (9236ff2b).** "Manual completion cancels an already queued typing popup…" failed
+  10 of 20 runs beside six busy processes. Diagnosis: the typing task had run to completion and the popup was open
+  ("Element name · 47 local suggestions") right after `KeyTextInput`, because the headless input pumped the
+  dispatcher past the real 120 ms pause. The pause now uses a `TimeProvider` from the source host
+  (`TimeProvider.System` in the application); the test holds it, switches to manual-only completion, then
+  releases it. Assertions unchanged; 20 of 20 under the same load.
+- **"Content commands follow both books, PDF focus and the return to editing" (#646, TD-82).** It ran
+  `Execute( demo, "edit" )`. No version since the test's commit 1c634b58 registers `edit` (the layout presets are
+  `layout-edit`, the Edit mode is `mode-edit`, captioned "Return to editor" in Compare), so the command was a
+  silent no-op and PDF focus stayed. The check now runs `mode-edit` and passes; its assertions are unchanged. The
+  GUI `Execute` helper fails at once on an identifier without a handler.
+- **Verification.** With these changes (main at 9236ff2b) the full four-shard GUI suite passed 885 of 885 top-level
+  checks, so no other check executes an unregistered command.
 
 The owner resumed this runner on issues after the modularization handoff. TD-87 was unassigned and not `active`.
 VasoliChatGPT asked on 2026-12-15 to reproduce each of the three load-sensitive checks before changing mechanics.
