@@ -27,6 +27,10 @@ public sealed partial class NamespaceTests
     [ InlineData( "References" ) ]
     [ InlineData( "Reading" ) ]
     [ InlineData( "SourceEditing" ) ]
+    // #675, build 2256. Keep the three other regrouped packages under the same namespace check.
+    [ InlineData( "EditorSurfaces" ) ]
+    [ InlineData( "Proofing" ) ]
+    [ InlineData( "RichContent" ) ]
     public void RootTypesKeepTheirNamespaceInResponsibilityFolders( string module )
     {
         var project = "BookProof." + module;
