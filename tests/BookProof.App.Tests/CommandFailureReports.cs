@@ -5,7 +5,7 @@ internal sealed class CommandFailureReports : ICrashReports, IDisposable
 {
     private readonly string _application = CrashReporting.ApplicationDirectory;
     private readonly string _fallback = CrashReporting.FallbackDirectory;
-    private readonly LocalCrashReports _local = new();
+    private readonly ICrashReports _local = CrashReporting.Reports;
 
     internal List<( Exception Error, string Origin, string? Path )> Items { get; } = [];
 

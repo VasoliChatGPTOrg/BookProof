@@ -29,6 +29,7 @@ global using Vipl.BookProof.App.Infrastructure;
 global using LatestOperation = Vipl.BookProof.Modules.LatestOperation;
 global using SourceViewCommands = Vipl.BookProof.Ribbon.SourceViewCommands;
 global using Vipl.BookProof.App.Diagnostics;
+global using Vipl.BookProof.Shell.Diagnostics;
 global using Vipl.BookProof.App.Workspace;
 global using Vipl.BookProof.Shell.Dialogs;
 global using Vipl.BookProof.Shell.Docking;

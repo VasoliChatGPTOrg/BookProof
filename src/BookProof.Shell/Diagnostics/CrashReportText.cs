@@ -1,12 +1,12 @@
 using System.Runtime.InteropServices;
 
-namespace Vipl.BookProof.App.Diagnostics;
+namespace Vipl.BookProof.Shell.Diagnostics;
 
 /// <summary>How often a recovered error recurred: its count and the times of its first and latest occurrence.</summary>
 internal sealed record ReportOccurrences( int Count, DateTimeOffset First, DateTimeOffset Last );
 
 /// <summary>Stable English diagnostic field names, independent of UI localization.</summary>
-internal static class CrashReportText
+public static class CrashReportText
 {
     private const string CrashTitle = "BookProof crash report";
     private const string RecoveredErrorTitle = "BookProof error report";
@@ -29,7 +29,10 @@ internal static class CrashReportText
     /// <summary>A crash report records a terminating failure; an error report records one the application recovered from.</summary>
     internal static string Title( bool terminating ) => terminating ? CrashTitle : RecoveredErrorTitle;
 
-    internal static string Create( Exception exception, string origin, bool terminating, DateTimeOffset now, string version, ReportOccurrences? occurrences = null ) => $"""
+    public static string Create( Exception exception, string origin, bool terminating, DateTimeOffset now, string version ) =>
+        Create( exception, origin, terminating, now, version, null );
+
+    internal static string Create( Exception exception, string origin, bool terminating, DateTimeOffset now, string version, ReportOccurrences? occurrences ) => $"""
         {Title( terminating )}
         {Utc}: {now:O}
         {Version}: {version}

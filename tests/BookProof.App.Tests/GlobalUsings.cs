@@ -32,6 +32,7 @@ global using Vipl.BookProof.Shell.Routing;
 global using CommandMatch = Vipl.BookProof.Modules.CommandMatch;
 global using Vipl.BookProof.App.Infrastructure;
 global using Vipl.BookProof.App.Diagnostics;
+global using Vipl.BookProof.Shell.Diagnostics;
 global using Vipl.BookProof.App.Workspace;
 global using Vipl.BookProof.Shell.Dialogs;
 global using Vipl.BookProof.Shell.Docking;

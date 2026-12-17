@@ -924,4 +924,13 @@
   <data name="ExpandRibbon" xml:space="preserve">
     <value>Proširi traku</value>
   </data>
+  <data name="CommandFailedMessage" xml:space="preserve">
+    <value>Nije moguće izvršiti „{0}”: {1}</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithReport" xml:space="preserve">
+    <value>Neočekivana greška prekinula je „{0}”. Dijagnostički izveštaj sačuvan je u {1}.</value>
+  </data>
+  <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
+    <value>Neočekivana greška prekinula je „{0}”. Dijagnostički izveštaj nije mogao da bude sačuvan.</value>
+  </data>
 </root>

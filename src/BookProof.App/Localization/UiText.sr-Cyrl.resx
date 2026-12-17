@@ -952,15 +952,6 @@
   <data name="WorkSearching" xml:space="preserve">
     <value>Претрага…</value>
   </data>
-  <data name="CommandFailedMessage" xml:space="preserve">
-    <value>Није могуће извршити „{0}”: {1}</value>
-  </data>
-  <data name="UnexpectedCommandFailureWithReport" xml:space="preserve">
-    <value>Неочекивана грешка прекинула је „{0}”. Дијагностички извештај сачуван је у {1}.</value>
-  </data>
-  <data name="UnexpectedCommandFailureWithoutReport" xml:space="preserve">
-    <value>Неочекивана грешка прекинула је „{0}”. Дијагностички извештај није могао да буде сачуван.</value>
-  </data>
   <data name="InterfaceEventOperation" xml:space="preserve">
     <value>радња у интерфејсу</value>
   </data>

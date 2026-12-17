@@ -149,7 +149,7 @@ internal sealed class StudioRuntime : IDisposable
         }
         services.AddSingleton<DocumentSearch>();
         DocumentPlaceSearch.Register( services );
-        services.AddSingleton<ICrashReports, LocalCrashReports>();
+        services.AddSingleton<ICrashReports>( CrashReporting.Reports );
         services.AddSingleton<CommandFailurePolicy>();
         services.AddSingleton<IDraftStyleScheduler, StudioDraftStyleScheduler>();
         services.AddSingleton( provider => new PdfPageCache( provider.GetRequiredService<IOptions<StudioOptions>>().Value.Pdf ) );
