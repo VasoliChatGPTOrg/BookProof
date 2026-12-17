@@ -3775,7 +3775,8 @@ records ownership. Issue completion still requires the applicable GitHub checks.
 
 ```sh
 # Commands (#471 matrix rows) and print ribbon IDs
-python3 scripts/command_matrix.py --check
+dotnet run --project tests/BookProof.App.Tests -c Release -- --command-catalog artifacts/commands.json
+dotnet run --project tools/BookProof.CodeMetrics -c Release -- command-matrix artifacts/commands.json --check
 sed -n '/Commands { get; } =/,/ById =/p' src/BookProof.Core/Print/PrintRibbons.cs | grep -oE '\( "[a-z0-9-]+"' | sort -u | wc -l
 
 # Projects and packages

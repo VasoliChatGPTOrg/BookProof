@@ -13,6 +13,7 @@ internal sealed partial class GuiSuite
         var studio = OpenStudio( "edit" );
         try
         {
+            Directory.CreateDirectory( Path.GetDirectoryName( Path.GetFullPath( path ) )! );
             using var file = File.Create( path );
             using var writer = new Utf8JsonWriter( file );
             writer.WriteStartArray();

@@ -43,7 +43,7 @@ function tools(files) {
       used.get(key).files.add(file);
     }
     for (const [, name, version] of text.matchAll(/^\s*(?:-\s*)?uses:\s*([\w.-]+\/[\w.-]+)(?:\/[\w./-]+)?@([\w.-]+)/gm)) add(name, version);
-    for (const [, tool, version] of text.matchAll(/^\s*(node|java|python)-version:\s*['"]?([^'"\s]+)/gm)) add(tool + ' toolchain', version);
+    for (const [, tool, version] of text.matchAll(/^\s*(node|java)-version:\s*['"]?([^'"\s]+)/gm)) add(tool + ' toolchain', version);
   }
   return [...used.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

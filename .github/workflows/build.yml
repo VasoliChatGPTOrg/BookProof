@@ -836,9 +836,6 @@ jobs:
           name: build-policy-tests
           path: artifacts/build-policy/*.trx
           if-no-files-found: error
-      - name: Run remaining CI policy tests
-        if: ${{ !cancelled() }}
-        run: python3 -m unittest discover -s tests/ci -v
       # Fails for a new duplicated block in src or tests and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
       - name: Check duplicated code blocks
         if: ${{ !cancelled() }}

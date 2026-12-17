@@ -25,7 +25,7 @@ The test job also measures application syntax tokens; read that report as a
 signal for repetition, not a size target, as the
 [repetition-measurement skill](../.agents/skills/repetition-measurement/SKILL.md)
 explains. Its clone check rejects new duplicated blocks independently in `src` and `tests`; give the
-behavior one owner, and run `python3 scripts/check_clones.py --write` when a
+behavior one owner, and run `dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones --write` when a
 listed clone disappears or shrinks.
 
 Track each release through publication and check its download page. Use the

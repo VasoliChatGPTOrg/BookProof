@@ -161,7 +161,6 @@ public sealed partial class WorkflowTests
 
     // #675 and #667. Keep repository policy checks independent of package reuse.
     [ Theory ]
-    [ InlineData( "python3 -m unittest discover -s tests/ci -v" ) ]
     [ InlineData( "dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones" ) ]
     [ InlineData( "dotnet test tests/BookProof.Build.Tests" ) ]
     public void PolicyRunsOnceEvenAfterFailure( string command )

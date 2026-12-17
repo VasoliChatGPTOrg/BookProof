@@ -13,6 +13,8 @@ if ( args.FirstOrDefault() == "clones" ) return CloneCheck.Run( args[ 1 .. ] );
 
 if ( args.FirstOrDefault() == "move-catalog" ) return CatalogMove.Run( args[ 1 .. ] );
 
+if ( args.FirstOrDefault() == "command-matrix" ) return CommandMatrix.Run( args[ 1 .. ] );
+
 var report = args.FirstOrDefault() == "report";
 
 var options = args.Skip( report ? 1 : 0 ).Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ] );
