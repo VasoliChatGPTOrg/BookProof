@@ -1,4 +1,5 @@
 using Xunit;
+
 namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite

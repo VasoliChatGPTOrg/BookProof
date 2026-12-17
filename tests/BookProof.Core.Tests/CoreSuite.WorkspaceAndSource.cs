@@ -3,8 +3,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
 using Vipl.BookProof.Core.Localization;
-using CultureInfo = System.Globalization.CultureInfo;
 using Xunit;
+using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.Tests;
 

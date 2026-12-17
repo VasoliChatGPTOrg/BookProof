@@ -1,5 +1,5 @@
-using CompareOptions = Vipl.BookProof.Core.CompareOptions;
 using Xunit;
+using CompareOptions = Vipl.BookProof.Core.CompareOptions;
 
 namespace Vipl.BookProof.Tests;
 
