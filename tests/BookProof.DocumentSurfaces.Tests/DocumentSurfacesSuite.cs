@@ -165,13 +165,14 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             var reflows = 0;
             var available = false;
             var commands = host.GetServices<IPresentationCommands>().Single();
-            commands.Register( router, new( () => active, () => available ? null : "closed",
-                () =>
+            commands.Register( router,
+                new( () => active, () => available ? null : "closed",
+                    () =>
                 {
                     reflows ++;
                     return Task.CompletedTask;
                 },
-                ( _, _ ) => throw new InvalidOperationException() ) );
+                    ( _, _ ) => throw new InvalidOperationException() ) );
             const string fit = "reading-fit-width";
             Check( !router.HasHandler( "reading-settings" ) && router.ContentChangeCommands.Contains( fit ) );
             Check( await router.ExecuteAsync( fit ) == "closed" && !first.FitToPane && reflows == 0 );
