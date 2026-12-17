@@ -12,6 +12,21 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Proofing settings and source exclusions (#680)
+
+Proofing owns the ten settings editors, their dialog workflows and the
+matching rules for dictionary terms, ignored diagnostics and disabled
+checks. It merges and splits source exclusions and checks fingerprints
+before using them. Core retains the persisted records and recovery
+validation so an edition without Proofing can still reopen the project.
+
+The window provides live source snapshots, the cancellable edit queue,
+dialog presentation and protected file access through IProofingSettingsHost.
+Proofing checks the project again after an editor or file picker returns.
+The personal dictionary stays independent of the project dictionary.
+Changing the active revision must discard a pending project edit.
+Live checks, typed input and result navigation still have host callbacks.
+
 ## Full and Reading ownership decisions (#644, #671, #699)
 
 At `76caf97c` the edition selects the dependency set. Both Full hosts import

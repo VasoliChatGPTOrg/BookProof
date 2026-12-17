@@ -1783,24 +1783,6 @@
   <data name="ProofingIgnoreRuleSaved" xml:space="preserve">
     <value>Правило занемаривања је сачувано у пројекту.</value>
   </data>
-  <data name="ProofingTemporaryIgnore" xml:space="preserve">
-    <value>Сесија · {0} · {1} на позицији {2}</value>
-  </data>
-  <data name="ProofingSavedIgnore" xml:space="preserve">
-    <value>{0} · {1} · {2} · {3}</value>
-  </data>
-  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
-    <value>Уклонити сва приказана занемаривања?</value>
-  </data>
-  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
-    <value>Уклонити ово занемаривање? {0}</value>
-  </data>
-  <data name="ProofingIgnoresRemoved" xml:space="preserve">
-    <value>Уклоњени налази се могу поново приказати при следећој провери.</value>
-  </data>
-  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
-    <value>Није пронађена тренутна локација извора за ово занемаривање.</value>
-  </data>
   <data name="ProofingExcludeRange" xml:space="preserve">
     <value>Изузми овај опсег из провера</value>
   </data>
@@ -1821,18 +1803,6 @@
   </data>
   <data name="LiveProofingWaiting" xml:space="preserve">
     <value>Чека се исправан текст ревизије за проверу.</value>
-  </data>
-  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
-    <value>Термин је додат у речник.</value>
-  </data>
-  <data name="ProofingDictionaryImported" xml:space="preserve">
-    <value>Број увезених уноса: {0}.</value>
-  </data>
-  <data name="ProofingDictionaryExported" xml:space="preserve">
-    <value>Речник је извезен у {0}.</value>
-  </data>
-  <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
-    <value>Увезена листа замена мора бити у UTF-8 кодирању.</value>
   </data>
   <data name="DesignParagraphBreakInserted" xml:space="preserve">
     <value>Уметнут је прелом пасуса.</value>

@@ -6,6 +6,24 @@ namespace Vipl.BookProof.Proofing.Tests;
 
 public sealed partial class ProofingSuite
 {
+    // #680. The module owns range edits while Core preserves their stored coordinates and fingerprint.
+    [ Fact ]
+    public void ReverseSelectionCanRestorePartOfMergedExclusion()
+    {
+        const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Book</title></head><body><p>abcdefgh</p></body></html>";
+        var start = source.IndexOf( "abcdefgh", StringComparison.Ordinal );
+        var first = ProofingRanges.Change( [], Chapter, source, start, start + 4, true );
+        var merged = ProofingRanges.Change( first, Chapter, source, start + 8, start + 4, true );
+        Assert.Equal( 8, Assert.Single( merged ).Length );
+        var restored = ProofingRanges.Change( merged, Chapter, source, start + 6, start + 2, false );
+        Assert.Equal( [ start, start + 6 ], restored.Select( range => range.Start ) );
+        Assert.All( restored, range =>
+        {
+            Assert.Equal( 2, range.Length );
+            Assert.True( range.MatchesSource( source ) );
+        } );
+    }
+
     // #646 and #285–287. Direct checks choose a single provider without rewriting the next combined run.
     [ Fact( DisplayName = "Provider checks retain the project defaults and recheck the active scope before dispatch" ) ]
     public async Task RechecksDefaults()
@@ -61,7 +79,7 @@ public sealed partial class ProofingSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>Other</title></head><body><p>An exam-\nple of a split word.</p></body></html>";
         const string second = "second.xhtml";
         var offset = source.IndexOf( '-', StringComparison.Ordinal );
-        var exclusions = ProofingExclusion.Change( [], Chapter, source, offset, offset + 2, true );
+        var exclusions = ProofingRanges.Change( [], Chapter, source, offset, offset + 2, true );
         ScopedProofingSource first = new( Chapter, source, 0, source.Length, exclusions );
         var next = first with
         {

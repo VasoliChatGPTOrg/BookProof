@@ -8,17 +8,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditAutocorrectOptionsAsync() => RunProofingProjectDialogAsync( "autocorrect-options",
-        async ( _, _, isCurrent, _ ) =>
-    {
-        var before = State.Autocorrect;
-        var dialog = new AutocorrectOptionsDialog( before );
-        if ( await DialogViewWindow.ShowAsync<AutocorrectOptions?>( this, dialog ) is { } choice && isCurrent() && choice != before )
-        {
-            ChangeProofingSettings( () => State.Autocorrect = choice );
-        }
-    } );
-
     private void AttachCodeAutocorrect( NativeCodeEditor editor, SourceBuffer buffer ) => AttachTypedAutocorrect( editor.TextArea,
         () => false,
         boundary =>

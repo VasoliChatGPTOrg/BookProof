@@ -22,7 +22,7 @@ public sealed partial class StudioWindow
         }
         var ranges = State.ProofingExclusions;
         var excluded = choice == ExcludeProofing;
-        var updated = ProofingExclusion.Change( ranges, input.Source.Buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active, excluded );
+        var updated = ProofingRanges.Change( ranges, input.Source.Buffer.Path, input.Source.Text, input.Range.Anchor, input.Range.Active, excluded );
         if ( !ranges.SequenceEqual( updated ) )
         {
             State.ProofingExclusions = updated;

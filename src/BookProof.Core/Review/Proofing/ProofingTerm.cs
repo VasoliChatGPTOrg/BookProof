@@ -19,10 +19,6 @@ public sealed record ProofingTerm( string Language, string Text )
     public bool SameAs( ProofingTerm other ) => string.Equals( Language, other.Language, StringComparison.OrdinalIgnoreCase ) &&
         string.Equals( Text, other.Text, StringComparison.OrdinalIgnoreCase );
 
-    public bool Accepts( ProofingDiagnostic finding ) => ( finding.OcrArtifact == OcrArtifact.MixedScript || finding.Category == ProofingDiagnosticKind.Spelling ) &&
-        string.Equals( Language, finding.Language, StringComparison.OrdinalIgnoreCase ) &&
-        string.Equals( Text, finding.MatchText, StringComparison.OrdinalIgnoreCase );
-
     public static List<ProofingTerm> Restore( IEnumerable<ProofingTerm>? terms )
     {
         var valid = new List<ProofingTerm>();

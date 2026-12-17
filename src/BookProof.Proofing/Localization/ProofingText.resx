@@ -306,4 +306,34 @@ Suggestion: {4}</value>
   <data name="ToolSelection" xml:space="preserve">
     <value>Selected text</value>
   </data>
+  <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
+    <value>The imported replacement list must be UTF-8.</value>
+  </data>
+  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
+    <value>Remove all listed proofing ignores?</value>
+  </data>
+  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
+    <value>Remove this proofing ignore? {0}</value>
+  </data>
+  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
+    <value>A current source location could not be found for this ignore.</value>
+  </data>
+  <data name="ProofingDictionaryExported" xml:space="preserve">
+    <value>Dictionary exported to {0}.</value>
+  </data>
+  <data name="ProofingDictionaryImported" xml:space="preserve">
+    <value>Dictionary entries imported: {0}.</value>
+  </data>
+  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
+    <value>Term added to the dictionary.</value>
+  </data>
+  <data name="ProofingIgnoresRemoved" xml:space="preserve">
+    <value>The removed findings can reappear on the next check.</value>
+  </data>
+  <data name="ProofingSavedIgnore" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="ProofingTemporaryIgnore" xml:space="preserve">
+    <value>Session · {0} · {1} at {2}</value>
+  </data>
 </root>

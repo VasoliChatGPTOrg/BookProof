@@ -1,9 +1,6 @@
-using Vipl.BookProof.Formatting.Localization;
-using Vipl.BookProof.Proofing.Localization;
+namespace Vipl.BookProof.Proofing;
 
-namespace Vipl.BookProof.App;
-
-public sealed partial class StudioWindow
+public sealed partial class ProofingSettingsWorkflow
 {
     private sealed record IgnoreEntry( string Caption, ProofingIgnoreRule? Rule = null, SuppressedProofingOccurrence? Occurrence = null );
 
@@ -13,11 +10,11 @@ public sealed partial class StudioWindow
         var entries = State.ProofingIgnoreRules
             .Select( rule => new IgnoreEntry( RuleCaption( rule ), Rule: rule ) )
             .Concat(
-                ProofingChecks.Ignored( session ).Select( item => new IgnoreEntry(
-                    UiText.Format( UiText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) )
+                host.Results.Ignored( session ).Select( item => new IgnoreEntry(
+                    ControlsText.Format( ProofingText.ProofingTemporaryIgnore, item.Finding.Evidence, item.Finding.Path, item.Finding.Range.Offset ), Occurrence: item ) ) )
             .ToArray();
         var dialog = new ProofingIgnoreDialog( [ .. entries.Select( entry => entry.Caption ) ] );
-        if ( await DialogViewWindow.ShowAsync<ProofingIgnoreChoice?>( this, dialog ) is not { } choice || !isCurrent() )
+        if ( await host.ShowAsync<ProofingIgnoreChoice?>( dialog ) is not { } choice || !isCurrent() )
             return;
         var selected = choice.Index >= 0 && choice.Index < entries.Length ? entries[ choice.Index ] : null;
         if ( choice.Action == ProofingIgnoreAction.Reveal )
@@ -32,10 +29,10 @@ public sealed partial class StudioWindow
             return;
         var all = choice.Action == ProofingIgnoreAction.RemoveAll;
         var title = all ? ProofingText.RemoveAllProofingIgnores : ProofingText.RemoveProofingIgnore;
-        var confirmation = new DialogViewWindow( new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
-            all ? UiText.ConfirmRemoveAllProofingIgnores : UiText.Format( UiText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
-            ( title, ConfirmationChoice.Discard ) ) );
-        if ( await confirmation.ShowDialog<ConfirmationChoice>( this ) != ConfirmationChoice.Discard || !isCurrent() )
+        var confirmation = new ConfirmationDialog( "StudioConfirmRemoveProofingIgnores", StudioClasses.ConfirmChangesDialog, title,
+            all ? ProofingText.ConfirmRemoveAllProofingIgnores : ControlsText.Format( ProofingText.ConfirmRemoveOneProofingIgnore, selected!.Caption ),
+            ( title, ConfirmationChoice.Discard ) );
+        if ( await host.ShowAsync<ConfirmationChoice>( confirmation ) != ConfirmationChoice.Discard || !isCurrent() )
             return;
         RemoveProofingIgnores( all ? entries : [ selected! ] );
     } );
@@ -51,31 +48,31 @@ public sealed partial class StudioWindow
             }
             if ( entry.Occurrence is { } occurrence )
             {
-                ProofingChecks.Restore( occurrence );
+                host.Results.Restore( occurrence );
             }
         }
         if ( savedChanged )
         {
-            Session.Touch();
+            host.Session.Touch();
         }
-        ClearProofingQueue();
-        GlobalStatus.Text = UiText.ProofingIgnoresRemoved;
-        UpdateContentCommands();
+        host.ClearQueue();
+        host.Report( ProofingText.ProofingIgnoresRemoved );
+        host.Refresh();
     }
 
     private async Task RevealIgnoredProofingSourceAsync( Book book, IgnoreEntry entry, Func<bool> current, CancellationToken ct )
     {
-        var sources = Selections.ReadRevision( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
+        var sources = host.ReadRevision( book, entry.Occurrence?.Finding.Path ?? entry.Rule?.Path );
         var defaultLanguage = book.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
         var found = await Task.Run( Find, ct );
         if ( !current() )
             return;
         if ( found is null )
         {
-            GlobalStatus.Text = UiText.IgnoredProofingSourceUnavailable;
+            host.Report( ProofingText.IgnoredProofingSourceUnavailable );
             return;
         }
-        await OpenExplorerLocationAsync( new DocumentLocation( BookSide.Revision, found.Path )
+        await host.RevealAsync( new DocumentLocation( BookSide.Revision, found.Path )
         {
             SourceOffset = found.Range.Offset
         } );
@@ -101,6 +98,6 @@ public sealed partial class StudioWindow
             ProofingScopeKind.Section => ControlsText.RibbonCurrentSection,
             _ => ControlsText.RibbonEntireBook
         };
-        return UiText.Format( UiText.ProofingSavedIgnore, rule.Text, rule.Language ?? ControlsText.NotSpecified, scope, rule.Path ?? ControlsText.RibbonEntireBook );
+        return ControlsText.Format( ProofingText.ProofingSavedIgnore, rule.Text, rule.Language ?? ControlsText.NotSpecified, scope, rule.Path ?? ControlsText.RibbonEntireBook );
     }
 }

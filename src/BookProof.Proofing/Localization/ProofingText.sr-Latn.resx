@@ -306,4 +306,34 @@ Predlog: {4}</value>
   <data name="ToolSelection" xml:space="preserve">
     <value>Izabrani tekst</value>
   </data>
+  <data name="AutocorrectListInvalidEncoding" xml:space="preserve">
+    <value>Uvezena lista zamena mora biti u UTF-8 kodiranju.</value>
+  </data>
+  <data name="ConfirmRemoveAllProofingIgnores" xml:space="preserve">
+    <value>Ukloniti sva prikazana zanemarivanja?</value>
+  </data>
+  <data name="ConfirmRemoveOneProofingIgnore" xml:space="preserve">
+    <value>Ukloniti ovo zanemarivanje? {0}</value>
+  </data>
+  <data name="IgnoredProofingSourceUnavailable" xml:space="preserve">
+    <value>Nije pronađena trenutna lokacija izvora za ovo zanemarivanje.</value>
+  </data>
+  <data name="ProofingDictionaryExported" xml:space="preserve">
+    <value>Rečnik je izvezen u {0}.</value>
+  </data>
+  <data name="ProofingDictionaryImported" xml:space="preserve">
+    <value>Broj uvezenih unosa: {0}.</value>
+  </data>
+  <data name="ProofingDictionaryTermAdded" xml:space="preserve">
+    <value>Termin je dodat u rečnik.</value>
+  </data>
+  <data name="ProofingIgnoresRemoved" xml:space="preserve">
+    <value>Uklonjeni nalazi se mogu ponovo prikazati pri sledećoj proveri.</value>
+  </data>
+  <data name="ProofingSavedIgnore" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3}</value>
+  </data>
+  <data name="ProofingTemporaryIgnore" xml:space="preserve">
+    <value>Sesija · {0} · {1} na poziciji {2}</value>
+  </data>
 </root>

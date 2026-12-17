@@ -1,9 +1,20 @@
 using System.Text;
 
-namespace Vipl.BookProof.App;
+namespace Vipl.BookProof.Proofing;
 
-public sealed partial class StudioWindow
+public sealed partial class ProofingSettingsWorkflow
 {
+    private Task EditAutocorrectOptionsAsync() => RunProofingProjectDialogAsync( "autocorrect-options",
+        async ( _, _, isCurrent, _ ) =>
+    {
+        var before = State.Autocorrect;
+        var dialog = new AutocorrectOptionsDialog( before );
+        if ( await host.ShowAsync<AutocorrectOptions?>( dialog ) is { } choice && isCurrent() && choice != before )
+        {
+            ChangeProofingSettings( () => State.Autocorrect = choice );
+        }
+    } );
+
     private Task EditAutocorrectListAsync() => RunProofingProjectDialogAsync( "autocorrect-list",
         async ( _, _, isCurrent, token ) =>
     {
@@ -13,7 +24,7 @@ public sealed partial class StudioWindow
         while ( isCurrent() )
         {
             var dialog = new AutocorrectListDialog( draft, error );
-            if ( await DialogViewWindow.ShowAsync<AutocorrectListChoice?>( this, dialog ) is not { } choice || !isCurrent() )
+            if ( await host.ShowAsync<AutocorrectListChoice?>( dialog ) is not { } choice || !isCurrent() )
                 return;
             draft = choice.Rules;
             if ( !choice.Import )
@@ -26,9 +37,9 @@ public sealed partial class StudioWindow
             }
 
             error = null;
-            if ( await PickLiveAsync( ControlsText.RibbonImport, [ FilePatterns.AutocorrectListPattern ] ) is not { } path || !isCurrent() )
+            if ( await host.PickImportAsync( true ) is not { } path || !isCurrent() )
                 continue;
-            var bytes = await Storage.ReadResourceAsync( path, token );
+            var bytes = await host.ReadAsync( path, token );
             try
             {
                 var text = new UTF8Encoding( false, true ).GetString( bytes.AsSpan() ).TrimStart( '\ufeff' );
@@ -36,7 +47,7 @@ public sealed partial class StudioWindow
             }
             catch ( Exception failure ) when ( failure is DecoderFallbackException or InvalidDataException )
             {
-                error = failure is InvalidDataException ? failure.Message : UiText.AutocorrectListInvalidEncoding;
+                error = failure is InvalidDataException ? failure.Message : ProofingText.AutocorrectListInvalidEncoding;
             }
         }
     } );
