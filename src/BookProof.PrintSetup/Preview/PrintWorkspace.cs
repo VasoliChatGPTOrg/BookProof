@@ -65,8 +65,8 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
             case Decorator decorator:
                 decorator.Child = null;
                 break;
-            case ContentControl host:
-                host.Content = null;
+            case ContentControl container:
+                container.Content = null;
                 break;
         }
 

@@ -19,14 +19,17 @@ public sealed class DocumentColumns( WorkspaceState state, bool hasRevision, boo
         if ( Preview )
         {
             state.PrintPreviewPaneWeights = [ .. weights ];
+            return;
         }
-        else if ( Count == 3 )
+
+        switch ( Count )
         {
-            state.ThreeWayPaneWeights = [ .. weights ];
-        }
-        else if ( Count == 2 )
-        {
-            state.TwoWayPaneWeights = [ .. weights ];
+            case 3:
+                state.ThreeWayPaneWeights = [ .. weights ];
+                break;
+            case 2:
+                state.TwoWayPaneWeights = [ .. weights ];
+                break;
         }
     }
 }

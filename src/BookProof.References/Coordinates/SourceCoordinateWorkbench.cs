@@ -10,7 +10,7 @@ public sealed record SourceCoordinateRow( ReferenceCoordinateState State, string
 
 /// <summary>
 /// The capture and verification operations of the source coordinates dialog (#607) on one session and one loaded scan. Every change is
-/// one <see cref="EditingSession.ChangeReferences"/> transaction against the library it was prepared from, so it is one Undo step and a
+/// one <see cref="ReferenceProject.ChangeReferences"/> transaction against the library it was prepared from, so it is one Undo step and a
 /// stale library is refused; the scan bytes and its text layer are only read. Each operation answers with the status to show.
 /// </summary>
 public sealed class SourceCoordinateWorkbench( EditingSession session, string scan, string scanName, PdfTextLayer? text, int pdfPage )

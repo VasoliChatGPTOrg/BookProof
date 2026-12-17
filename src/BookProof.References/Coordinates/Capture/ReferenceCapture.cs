@@ -30,7 +30,7 @@ public sealed record ReferenceCaptureResult( ReferenceSystemLibrary Library, Imm
 
 /// <summary>
 /// Capture and verification of reference coordinates against a scan (#607, docs/design/reference-coordinates.md). Each operation returns
-/// a new library for <see cref="EditingSession.ChangeReferences"/>, which commits it as one Undo step; the scan itself is only read.
+/// a new library for <see cref="ReferenceProject.ChangeReferences"/>, which commits it as one Undo step; the scan itself is only read.
 /// Imported labels are observed or inferred and keep their evidence; only an explicit verification or correction makes them verified,
 /// and an existing coordinate is never overwritten by a reading.
 /// </summary>

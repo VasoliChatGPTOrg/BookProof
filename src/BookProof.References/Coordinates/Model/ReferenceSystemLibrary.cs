@@ -14,7 +14,7 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
     static string IProjectSection<ReferenceSystemLibrary>.Entry => ReferenceSystemFile.ArchiveEntry;
 
     static ReferenceSystemLibrary IProjectSection<ReferenceSystemLibrary>.Read( ImmutableArray<byte> content ) =>
-        content.IsDefault ? new() : ReferenceSystemFile.Read( content.ToArray() );
+        content.IsDefault ? new() : ReferenceSystemFile.Read( [ .. content ] );
 
     byte[]? IProjectSection.Write() => IsEmpty ? null : ReferenceSystemFile.Write( this );
 

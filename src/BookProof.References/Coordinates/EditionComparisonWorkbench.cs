@@ -15,7 +15,7 @@ public sealed record EditionComparisonChoice( ImmutableArray<ReferenceWitnessMat
 /// The operations of the edition comparison dialog (#609) on one session: comparing a locator across the committed revision, the
 /// read-only original and the loaded scan, and confirming or removing a correspondence. Comparisons read the books and the reference
 /// systems as they are when asked, off the UI thread, and change nothing; each confirmation or removal is one
-/// <see cref="EditingSession.ChangeReferences"/> transaction, so one Undo step. Each operation answers with the status to show.
+/// <see cref="ReferenceProject.ChangeReferences"/> transaction, so one Undo step. Each operation answers with the status to show.
 /// </summary>
 public sealed class EditionComparisonWorkbench( EditingSession session, string? scan )
 {
