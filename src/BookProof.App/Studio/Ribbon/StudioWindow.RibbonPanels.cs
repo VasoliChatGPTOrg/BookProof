@@ -10,26 +10,39 @@ public sealed partial class StudioWindow
     private readonly TextBlock _proofLanguage = ChromeText( string.Empty );
     private readonly TextBlock _proofSelection = ChromeText( string.Empty );
 
-    private ( string Id, string Title, TabItem Tab, DockRegion Region )[] BuildRibbonToolPanes() =>
-        [ .. _runtime.Panels.Panes.Select( pane => ( pane.Id, ToolTitle( pane.Id ), new TabItem
+    private ( string Id, string Title, TabItem Tab, DockRegion Region )[] BuildRibbonToolPanes()
+    {
+        var views = _runtime.Panels.Views<Control>();
+        views.Bind<PanelHost<INameScope, Button>>( () => new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer ) );
+        views.Bind( () => Reader );
+        views.Bind( () => Notes );
+        views.Bind( () => PlanPanel );
+
+        return [ .. _runtime.Panels.Panes.Select( pane => ( pane.Id, ToolTitle( pane.Id ), new TabItem
         {
             Tag = pane.Id,
             Header = ToolTitle( pane.Id ),
-            Content = RibbonToolContent( pane.Id )
+            Content = RibbonToolContent( pane.Id, views.Create( pane.Id ) )
         }, ( DockRegion ) pane.Region ) ) ];
+    }
 
     /// <summary>What a proofing finding offers where it is listed: go to it, correct or ignore it, then the dictionaries.</summary>
     private static readonly string?[] ProofingIssueMenuCommands =
         [ "proof-issue-reveal", "replace-proof-issue", "ignore-once", "ignore-all", null, "add-project-word", "add-personal-word" ];
 
-    private ScrollViewer RibbonToolContent( string pane )
+    private ScrollViewer RibbonToolContent( string pane, PanelView<Control>? view )
     {
         var gap = _ribbonGaps.GetValueOrDefault( "panel-" + pane );
         var actions = new StackPanel
         {
             Classes = { StudioClasses.DialogForm }
         };
-        foreach ( var control in CreatePanelControls( pane ) )
+        if ( view?.OnRefresh is { } refresh )
+        {
+            ContentControlsChanged += () => refresh( State );
+        }
+        Control[] controls = view is null ? PanelControls( pane ) : [ view.Content ];
+        foreach ( var control in controls )
         {
             actions.Children.Add( control );
         }
@@ -48,28 +61,15 @@ public sealed partial class StudioWindow
         };
     }
 
-    private Control[] CreatePanelControls( string pane )
-    {
-        PanelHost<INameScope, Button> host = new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer );
-        var view = _runtime.Panels.CreateView<PanelHost<INameScope, Button>, Control>( pane, host )
-            ?? _runtime.Panels.CreateView<ReadingTools, Control>( pane, Reader );
-        if ( view is null )
-            return PanelControls( pane );
-        ContentControlsChanged += () => view.Refresh( State );
-        return [ view.Content ];
-    }
-
     // Panels that still need window-specific editing services use their adapters here.
     private Control[] PanelControls( string pane ) => pane switch
     {
         "styles" => [ StylesPanelList ],
         "issues" => ProofingPanelControls(),
         PanelToggles.SourceToolPane => [ SourcePanelEditor ],
-        PanelToggles.NotesPane => [ Notes.Build() ],
 #if BOOKPROOF_PUBLISHING
         PanelToggles.PublicationPane => [ PublicationPanelContent() ],
 #endif
-        PanelToggles.AutomationPane => [ PlanPanel.Build() ],
         _ => []
     };
 

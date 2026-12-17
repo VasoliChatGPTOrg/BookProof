@@ -17,7 +17,10 @@ public sealed record PanelHost<TNames, TButton>( TNames Names, Func<string, stri
 public sealed record PanelDefinition<TContext, TControl>( string Id, Func<string> Title, Func<TContext, PanelView<TControl>> Create )
     : PanelDefinition( Id, Title );
 
-public sealed record PanelView<TControl>( TControl Content, Action<WorkspaceState> Refresh );
+public sealed record PanelView<TControl>( TControl Content, Action<WorkspaceState>? OnRefresh = null )
+{
+    public void Refresh( WorkspaceState workspace ) => OnRefresh?.Invoke( workspace );
+}
 
 /// <summary>A routed action placed below the panel's document controls. Omit the label to use the catalog title.</summary>
 public sealed record PanelPlacement( string Pane, string Command, int Order, Func<string>? Label = null, string? Icon = null );
