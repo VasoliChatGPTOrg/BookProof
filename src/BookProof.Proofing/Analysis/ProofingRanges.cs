@@ -7,10 +7,13 @@ public static class ProofingRanges
 {
     private const int ContextCharacters = 16;
 
-    public static bool MatchesSource( this ProofingExclusion entry, string source ) => entry.Start >= 0 && entry.Length > 0 && entry.Start <= source.Length - entry.Length &&
-        entry.Fingerprint == FingerprintOf( source, entry.Start, entry.Length );
+    extension( ProofingExclusion entry )
+    {
+        public bool MatchesSource( string source ) => entry is { Start: >= 0, Length: > 0 } && entry.Start <= source.Length - entry.Length &&
+            entry.Fingerprint == FingerprintOf( source, entry.Start, entry.Length );
 
-    public static bool Intersects( this ProofingExclusion entry, SourceTextRange range ) => entry.Start < range.Offset + range.Length && range.Offset < entry.Start + entry.Length;
+        public bool Intersects( SourceTextRange range ) => entry.Start < range.Offset + range.Length && range.Offset < entry.Start + entry.Length;
+    }
 
     public static List<ProofingExclusion> Change( IReadOnlyList<ProofingExclusion> current, string path, string source,
         int anchor, int active, bool exclude )

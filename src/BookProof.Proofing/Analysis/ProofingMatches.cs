@@ -7,7 +7,7 @@ public static class ProofingMatches
         rule.Artifact == finding.OcrArtifact && ( rule.Artifact is not null || rule.Kind == finding.Category ) && string.Equals( rule.Text, finding.MatchText, StringComparison.OrdinalIgnoreCase ) &&
         string.Equals( rule.Language, finding.Language, StringComparison.OrdinalIgnoreCase ) &&
         ( rule.Scope == ProofingScopeKind.Book || string.Equals( rule.Path, finding.Path, StringComparison.Ordinal ) ) &&
-        ( rule.Scope != ProofingScopeKind.Selection || rule.Start is { } start && rule.End is { } end &&
+        ( rule.Scope != ProofingScopeKind.Selection || rule is { Start: { } start, End: { } end } &&
             finding.Range.Offset >= start && finding.Range.Offset <= end - finding.Range.Length );
 
     public static bool Accepts( this ProofingTerm term, ProofingDiagnostic finding ) => ( finding.OcrArtifact == OcrArtifact.MixedScript || finding.Category == ProofingDiagnosticKind.Spelling ) &&
