@@ -1,9 +1,9 @@
-using Vipl.BookProof.StyleEngine.Localization;
-using CultureInfo = System.Globalization.CultureInfo;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
+using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.StyleEngine.Tests;
 

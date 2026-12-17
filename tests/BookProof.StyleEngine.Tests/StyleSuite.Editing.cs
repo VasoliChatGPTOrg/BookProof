@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Xml;
 using AngleSharp.Css.Parser;
 using Xunit;
 

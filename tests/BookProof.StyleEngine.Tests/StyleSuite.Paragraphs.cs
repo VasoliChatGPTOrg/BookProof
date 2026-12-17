@@ -1,7 +1,6 @@
 using Vipl.BookProof.DocumentModel.Localization;
-using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.Projects.Localization;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.StyleEngine.Tests;
