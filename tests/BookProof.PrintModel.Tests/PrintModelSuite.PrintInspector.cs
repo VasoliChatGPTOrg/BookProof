@@ -1,6 +1,6 @@
 using System.Globalization;
-using static Vipl.BookProof.PrintModel.PrintSettingValue;
 using Xunit;
+using static Vipl.BookProof.PrintModel.PrintSettingValue;
 
 namespace Vipl.BookProof.PrintModel.Tests;
 
