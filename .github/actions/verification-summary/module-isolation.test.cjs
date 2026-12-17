@@ -51,13 +51,13 @@ define('ReviewEngine', 'BookModel Core Generators Markup Projection Projects Tex
 define('Ribbon', 'Composition Core Markup Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
 define('Ribbon.Contracts', 'Core Generators PortableStorage WorkspaceModel');
 define('Ribbon.Session', 'BookModel Core Projects SourceModel');
-define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Notes Projection Projects ReviewEngine SourceModel StyleEngine TextComparison UI Validation WorkspaceModel');
+define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel EpubNavigation Generators Markup Notes Projection Projects SourceModel StyleEngine UI Validation WorkspaceModel');
 define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
 define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('SourceModel', 'BookModel Core Generators Markup');
 define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projection Projects SourceModel Validation WorkspaceModel');
 define('Synchronization', 'BookModel Composition Core DocumentNavigation Markup Projection Projects Validation WorkspaceModel');
-define('Typography', 'BookModel Core DocumentModel Generators Markup Projects SourceModel Validation WorkspaceModel');
+define('Typography', 'BookModel Core DocumentModel Generators Markup SourceModel WorkspaceModel');
 define('UI', 'Generators');
 define('Validation', 'BookModel Core Generators Markup Projection SourceModel');
 define('WorkspaceModel', 'BookModel Core Generators Markup PortableStorage SourceModel');
@@ -132,15 +132,15 @@ test('fixtures, shared notices and submodule pins have separate scopes', () => {
   assert.deepEqual(print.modules.filter(entry => entry.submodules.length).map(entry => entry.id), [id('Print')]);
 });
 
-// #643 and #667. Revision history crosses package boundaries without making either producer depend on ReviewEngine.
-test('review transactions track both producers and shared fixtures without rebuilding unrelated packages', () => {
+// #668 and #678. Shared undo crosses search, page markers, style and review without coupling their builds.
+test('review transactions track participating producers and shared fixtures without rebuilding unrelated packages', () => {
   const contract = snapshot => snapshot.contracts.find(item => item.id === 'review-transactions').key;
-  for (const name of ['EpubNavigation', 'StyleEngine', 'ReviewEngine']) {
+  for (const name of ['EpubNavigation', 'StyleEngine', 'ReviewEngine', 'DocumentNavigation', 'RichContent', 'TextComparison']) {
     const path = 'src/BookProof.' + name + '/Change.cs';
     const after = plan(registry, {...files, [path]: ['100644', 'changed']});
     assert.notEqual(contract(after), contract(original));
     if (name === 'ReviewEngine') {
-      for (const producer of ['EpubNavigation', 'StyleEngine', 'DocumentNavigation', 'DocumentSurfaces']) {
+      for (const producer of ['EpubNavigation', 'StyleEngine', 'DocumentNavigation', 'DocumentSurfaces', 'RichContent']) {
         const key = snapshot => snapshot.modules.find(item => item.id === id(producer)).fingerprint;
         assert.equal(key(after), key(original), producer);
       }
@@ -172,5 +172,16 @@ test('editing sessions leave portable ribbon layouts reusable', () => {
   for (const name of ['Ribbon.Contracts', 'Workspaces.Edit', 'Workspaces.Compare', 'Workspaces.Reading',
     'Workspaces.Publishing', 'Workspaces.Automation', 'Workspaces.Print']) {
     assert.equal(version(after, name), version(original, name), name);
+  }
+});
+
+// #677. Session and persistence scenarios run with Formatting. Both suites use document inputs.
+test('typography only follows document fixtures while formatting also follows sessions', () => {
+  const fingerprint = (result, name) => result.modules.find(entry => entry.id === id(name)).fingerprint;
+  for (const file of ['BookFixtureSuite.Sessions.cs', 'DocumentFixtures.cs']) {
+    const path = 'tests/BookProof.TestFixtures/' + file;
+    const after = plan(registry, {...files, [path]: ['100644', 'edited']});
+    assert.notEqual(fingerprint(after, 'Formatting'), fingerprint(original, 'Formatting'), path);
+    assert.equal(fingerprint(after, 'Typography') !== fingerprint(original, 'Typography'), file === 'DocumentFixtures.cs', path);
   }
 });
