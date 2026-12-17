@@ -81,45 +81,17 @@ public sealed partial class StudioWindow
         }
     }
 
-    private Task OptimizeStylesAsync() => _sourceEdits.RunAsync( async work =>
+    private async Task OptimizeStylesAsync()
     {
-        var context = StyleTargets.Capture();
-        var path = State.ActiveSide == BookSide.Revision && context.Book.FindDocument( State.ActivePath ) is not null ? State.ActivePath : null;
-        var content = path is not null && ContentEditingUnavailable() is null ? Selections.Capture() : null;
-        var selected = content is not null && content.Range.Anchor != content.Range.Active;
+        var content = FormattingAdapter.ActiveRevisionPath is not null && ContentEditingUnavailable() is null ? Selections.Capture() : null;
+        var selection = content is null ? null : new CharacterTarget( content.Source.Buffer.Path, content.Source.Text, content.Range.Anchor, content.Range.Active );
         StyleOptimizer?.Reset();
-        using ( _optimizingStyles.Enter() )
-        {
-            var settings = await Dialogs.StyleOptimizationOptionsAsync( this, path is not null, selected );
-            if ( settings is null || !work.IsCurrent || !StyleTargets.IsCurrent( context ) )
-                return;
-            if ( settings.Scope == StyleOptimizationScope.Selection && ( !selected || content is null || !Selections.IsCurrent( content ) ) )
-            {
-                GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
-                return;
-            }
-            var target = selected && content is not null ? new CharacterTarget( content.Source.Buffer.Path, content.Source.Text, content.Range.Anchor, content.Range.Active ) : null;
-            var request = new StyleOptimizationRequest( settings.Scope, settings.Mode, path, target );
-            StyleOptimizationPreview preview;
-            using ( Work.Begin( WorkKind.OptimizingStyles, FormattingText.OptimizationPreparing, _sourceEdits.Cancel ) )
-            {
-                preview = await Session.PreviewStyleOptimizationAsync( request, work.Token );
-            }
-            if ( !work.IsCurrent || !StyleTargets.IsCurrent( context ) )
-                return;
-            var choice = await Dialogs.StyleOptimizationPreviewAsync( this, preview );
-            if ( choice is null || !work.IsCurrent )
-                return;
-            if ( !StyleTargets.IsCurrent( context ) || settings.Scope == StyleOptimizationScope.Selection && ( content is null || !Selections.IsCurrent( content ) ) )
-            {
-                GlobalStatus.Text = FormattingText.BookStyleTargetChanged;
-                return;
-            }
-            CaptureWorkspaceReading();
-            var files = await Session.ApplyStyleOptimizationAsync( preview, choice.SuggestionId, choice.Name, work.Token );
-            if ( !work.IsCurrent || _closed || !ReferenceEquals( Session, context.Session ) )
-                return;
-            await StyleTargets.CompleteAsync( context, UiText.Format( FormattingText.OptimizationApplied, files.Length ), structureChanged: false );
-        }
-    } );
+        using var pause = _optimizingStyles.Enter();
+        StyleOptimizationWorkflow workflow = new( FormattingAdapter,
+            ( document, selected ) => Dialogs.StyleOptimizationOptionsAsync( this, document, selected ),
+            preview => Dialogs.StyleOptimizationPreviewAsync( this, preview ),
+            () => Work.Begin( WorkKind.OptimizingStyles, FormattingText.OptimizationPreparing, _sourceEdits.Cancel ),
+            CaptureWorkspaceReading );
+        await workflow.RunAsync( selection, () => content is not null && Selections.IsCurrent( content ) );
+    }
 }

@@ -12,9 +12,6 @@ public sealed partial class StudioWindow
 
     private FormattingDialogs FormattingQuestions => field ??= new( this );
 
-    /// <summary>Captures and completes the style operations the window still runs itself.</summary>
-    private BookStyleTargets StyleTargets => field ??= new( FormattingAdapter );
-
     /// <summary>The style library's workflows, which the Formatting module owns. The window hosts them and shows their dialogs.</summary>
     private StyleLibraryWorkflows StyleWorkflows => field ??= new( FormattingAdapter, FormattingQuestions );
 
