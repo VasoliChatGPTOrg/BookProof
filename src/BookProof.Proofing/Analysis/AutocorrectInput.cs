@@ -7,7 +7,9 @@ namespace Vipl.BookProof.Proofing;
 public sealed class AutocorrectInput( Func<EditingSession> current, Func<bool> suppressed )
 {
     public void AttachCode( Control editor, SourceBuffer buffer, Func<bool> ready, Func<string> text, Func<int> caret, Action<SourceCleanupChange> apply ) =>
-        Attach( editor, () => false, boundary =>
+        Attach( editor,
+            () => false,
+            boundary =>
     {
         if ( !CanEdit( buffer ) || !ready() )
             return false;
@@ -28,7 +30,9 @@ public sealed class AutocorrectInput( Func<EditingSession> current, Func<bool> s
         session.BookFor( buffer.Side )?.Metadata.FirstOrDefault( item => item.Name == "language" )?.Value;
 
     public void AttachDesign( TextBox editor, SourceBuffer buffer, Func<string?> language, Func<bool> composing ) =>
-        Attach( editor, composing, boundary =>
+        Attach( editor,
+            composing,
+            boundary =>
         {
             if ( !CanEdit( buffer ) || editor.IsReadOnly || editor.SelectionStart != editor.SelectionEnd )
                 return false;

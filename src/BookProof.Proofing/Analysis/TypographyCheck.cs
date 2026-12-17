@@ -1,7 +1,6 @@
-using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
-using Vipl.BookProof.Markup;
+using Vipl.BookProof.Typography.Localization;
 
 namespace Vipl.BookProof.Proofing;
 

@@ -1,6 +1,5 @@
-using Vipl.BookProof.Projects.Localization;
 using System.Text;
-using Vipl.BookProof.Markup;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.Proofing;
 
