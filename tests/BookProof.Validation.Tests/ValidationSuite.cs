@@ -19,10 +19,10 @@ public sealed class ValidationSuite
     public async Task RejectBrokenDocumentLinks()
     {
         var token = TestContext.Current.CancellationToken;
-        var book = await Book.LoadBytesAsync( "example.html", "<p>Start</p>"u8.ToArray(), ct: token );
+        var book = await Book.LoadBytesAsync( "example.html", [ .. "<p>Start</p>"u8 ], ct: token );
         var profile = new ValidationProfile();
         var initial = EditConformance.Findings( book, profile, token );
-        var broken = await Book.LoadBytesAsync( "example.html", "<p><a href=\"#missing\">Missing</a></p>"u8.ToArray(), ct: token );
+        var broken = await Book.LoadBytesAsync( "example.html", [ .. "<p><a href=\"#missing\">Missing</a></p>"u8 ], ct: token );
         Assert.Throws<BookOperationRefusedException>( () => EditConformance.ThrowIfIntroduced( initial, broken, profile, token ) );
     }
 
@@ -31,7 +31,7 @@ public sealed class ValidationSuite
     public async Task ScriptRemainsAnInspectionError()
     {
         var token = TestContext.Current.CancellationToken;
-        var book = await Book.LoadBytesAsync( "script.html", "<p>Text</p><script>alert('junk')</script>"u8.ToArray(), ct: token );
+        var book = await Book.LoadBytesAsync( "script.html", [ .. "<p>Text</p><script>alert('junk')</script>"u8 ], ct: token );
         Assert.Contains( Inspector.Inspect( book, new ValidationProfile(), cancellationToken: token ), row => row is { Severity: "Error", Name: "Unapproved element" } );
     }
 }
