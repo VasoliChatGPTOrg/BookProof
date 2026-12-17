@@ -1,9 +1,9 @@
 using System.Diagnostics;
-using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Zotero.Desktop.Tests;
 
-internal sealed class DesktopStoreSuite : BookFixtureSuite
+public sealed class DesktopStoreSuite : IDisposable
 {
     /// <summary>
     /// A stand-in for libsecret's <c>secret-tool</c> that keeps fake items in files beside it, so the Secret Service store's
@@ -45,112 +45,113 @@ internal sealed class DesktopStoreSuite : BookFixtureSuite
     // request, and stops a request that is cancelled. This specifies the Linux store without a desktop keyring; the real
     // Secret Service could not be reached in the development container (docs/PLATFORMS.md records the evidence).
     // #659 and #385: preserve GuiSuite.CredentialStores and its fake process, with task awaits instead of pumping Studio.
-    internal async Task<int> RunAsync()
+    private const string Secret = "FakeSecret-Ključ-ž-0001";
+    private const string Replacement = "FakeSecret-Replacement-02";
+    private static readonly CredentialIdentity Key = ZoteroWebConnection.KeyIdentity;
+    private readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory( "bookproof-secret-tool" );
+
+    public void Dispose() => _folder.Delete( true );
+
+    private void Mode( string value ) => File.WriteAllText( Path.Combine( _folder.FullName, "mode" ), value );
+
+    private SecretServiceCredentialStore CreateStore( string mode )
     {
-        await Test( "The Secret Service credential store finds secret-tool, reports a missing service, keeps secrets per identity only on standard streams, reports denial and stops cancelled requests",
-            async () =>
+        var tool = Path.Combine( _folder.FullName, SecretServiceCredentialStore.ToolName );
+        if ( OperatingSystem.IsWindows() )
         {
-            var folder = Directory.CreateTempSubdirectory( "bookproof-secret-tool" );
-            try
-            {
-                await CheckStoreAsync( folder.FullName );
-            }
-            finally
-            {
-                folder.Delete( true );
-            }
-        } );
-        return Complete();
+            Assert.Skip( "The fake secret-tool client requires a POSIX shell." );
+        }
+        else
+        {
+            File.WriteAllText( tool, FakeSecretTool.ReplaceLineEndings( "\n" ) + "\n" );
+            File.SetUnixFileMode( tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute );
+        }
+        Mode( mode );
+        return new( () => new( tool ) );
     }
 
-    private static async Task CheckStoreAsync( string directory )
+    // #659. Only trusted system paths may supply a client. Every request gets fresh arguments.
+    [ Fact ]
+    public void ResolvesTrustedClients()
     {
         if ( OperatingSystem.IsWindows() )
-            return;
-        var tool = Path.Combine( directory, SecretServiceCredentialStore.ToolName );
-        File.WriteAllText( tool, FakeSecretTool.ReplaceLineEndings( "\n" ) + "\n" );
-        File.SetUnixFileMode( tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute );
-        var log = Path.Combine( directory, "arguments.log" );
-        var key = ZoteroWebConnection.KeyIdentity;
-        var otherAccount = new CredentialIdentity( key.Service, "other-account" );
-        const string Secret = "FakeSecret-Ključ-ž-0001";
-        const string Replacement = "FakeSecret-Replacement-02";
-
-        // #659. A user-writable directory containing a client must never intercept the Zotero key.
-        Check( SecretServiceCredentialStore.FindTool( path => path == tool ) is null,
-            "An untrusted secret-tool was selected" );
-        Check( SecretServiceCredentialStore.FindTool( _ => true )?.Invoke().FileName == "/usr/bin/secret-tool",
-            "The system secret-tool lost priority" );
-        Check( SecretServiceCredentialStore.FindTool( path => path == "/bin/secret-tool" )?.Invoke().FileName == "/bin/secret-tool",
-            "The system fallback was ignored" );
-        // #659. Probes and requests must never share a mutable argument list.
+        {
+            Assert.Skip( "Secret Service client lookup requires Unix paths." );
+        }
+        var tool = Path.Combine( _folder.FullName, SecretServiceCredentialStore.ToolName );
+        Assert.Null( SecretServiceCredentialStore.FindTool( path => path == tool ) );
+        Assert.Equal( "/usr/bin/secret-tool", SecretServiceCredentialStore.FindTool( _ => true )?.Invoke().FileName );
+        Assert.Equal( "/bin/secret-tool", SecretServiceCredentialStore.FindTool( path => path == "/bin/secret-tool" )?.Invoke().FileName );
         var client = SecretServiceCredentialStore.FindTool( path => path == "/usr/local/bin/secret-tool" )!;
-        var probe = client();
-        probe.ArgumentList.Add( "lookup" );
+        client().ArgumentList.Add( "lookup" );
         var request = client();
-        Check( request is { FileName: "/usr/local/bin/secret-tool", ArgumentList.Count: 0 } );
-        var withoutTool = new SecretServiceCredentialStore( null );
-        Check( await withoutTool.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.SecretServiceMissing, "A store without secret-tool reports itself available" );
-        Check( await RefusedAsync( withoutTool.WriteAsync( key, Secret, CancellationToken.None ) ), "A store without secret-tool accepted a secret" );
-
-        // A session without a Secret Service is reported as such and keeps nothing.
-        File.WriteAllText( Path.Combine( directory, "mode" ), "no-service" );
-        var noService = new SecretServiceCredentialStore( () => new( tool ) );
-        Check( await noService.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.SecretServiceMissing && await RefusedAsync( noService.WriteAsync( key, Secret, CancellationToken.None ) )
-               && !Directory.EnumerateFiles( directory, "item-*" ).Any(),
-            "A session without a Secret Service reported itself available or kept a secret" );
-
-        // With a service, secrets round-trip per identity, a write replaces, and removal leaves other identities alone.
-        File.WriteAllText( Path.Combine( directory, "mode" ), "ok" );
-        var store = new SecretServiceCredentialStore( () => new( tool ) );
-        Check( await store.AvailabilityAsync( CancellationToken.None ) == CredentialStoreAvailability.Available, "A running Secret Service is not available" );
-        Check( await store.ReadAsync( key, CancellationToken.None ) is null, "A missing item was read" );
-        await store.WriteAsync( key, Secret, CancellationToken.None );
-        await store.WriteAsync( otherAccount, "OtherAccountSecret000001", CancellationToken.None );
-        Check( await store.ReadAsync( key, CancellationToken.None ) == Secret, "A stored secret did not round-trip unchanged" );
-        await store.WriteAsync( key, Replacement, CancellationToken.None );
-        Check( await store.ReadAsync( key, CancellationToken.None ) == Replacement, "A write did not replace the secret" );
-        await store.DeleteAsync( key, CancellationToken.None );
-        await store.DeleteAsync( key, CancellationToken.None );
-        Check( await store.ReadAsync( key, CancellationToken.None ) is null && await store.ReadAsync( otherAccount, CancellationToken.None ) == "OtherAccountSecret000001",
-            "Removal did not remove the secret, failed on a missing item or removed another identity's secret" );
-        var arguments = File.ReadAllText( log );
-        Check( !arguments.Contains( Secret, StringComparison.Ordinal ) && !arguments.Contains( Replacement, StringComparison.Ordinal )
-               && arguments.Contains( "store --label=" + key.QualifiedName + " application BookProof service zotero-web-api account api-key", StringComparison.Ordinal ),
-            "A secret was passed as an argument, or an item lacks BookProof's attributes: " + arguments );
-
-        // A denied request is reported, never treated as a missing item.
-        await store.WriteAsync( key, Secret, CancellationToken.None );
-        File.WriteAllText( Path.Combine( directory, "mode" ), "deny" );
-        Check( await RefusedAsync( store.ReadAsync( key, CancellationToken.None ) ) && await RefusedAsync( store.WriteAsync( key, Replacement, CancellationToken.None ) ) && await RefusedAsync( store.DeleteAsync( key, CancellationToken.None ) ),
-            "A denied request was not reported" );
-
-        // A request nobody answers is stopped when it is cancelled.
-        File.WriteAllText( Path.Combine( directory, "mode" ), "hang" );
-        using var cancel = new CancellationTokenSource( TimeSpan.FromMilliseconds( 300 ) );
-        var watch = Stopwatch.StartNew();
-        var hanging = store.ReadAsync( key, cancel.Token );
-        try
-        {
-            await hanging;
-        }
-        catch ( OperationCanceledException ) when ( cancel.IsCancellationRequested )
-        {
-            // The original cancellation and time-bound assertions below distinguish cancellation from a normal response.
-        }
-        Check( hanging.IsCanceled && watch.Elapsed < TimeSpan.FromSeconds( 15 ), "A cancelled request was not stopped" );
+        Assert.Equal( "/usr/local/bin/secret-tool", request.FileName );
+        Assert.Empty( request.ArgumentList );
     }
 
-    private static async Task<bool> RefusedAsync( Task request )
+    // #603. Neither a missing client nor an absent bus service may accept credentials.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public async Task RejectsUnavailableStore( bool clientInstalled )
     {
-        try
-        {
-            await request;
-            return false;
-        }
-        catch ( CredentialStoreException )
-        {
-            return true;
-        }
+        var token = TestContext.Current.CancellationToken;
+        var store = clientInstalled ? CreateStore( "no-service" ) : new SecretServiceCredentialStore( null );
+        Assert.Equal( CredentialStoreAvailability.SecretServiceMissing, await store.AvailabilityAsync( token ) );
+        await Assert.ThrowsAnyAsync<CredentialStoreException>( () => store.WriteAsync( Key, Secret, token ) );
+        Assert.Empty( _folder.EnumerateFiles( "item-*" ) );
+    }
+
+    // #603 and #385. Round trips and idempotent deletion must isolate accounts without logging secrets.
+    [ Fact ]
+    public async Task IsolatesAccounts()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var store = CreateStore( "ok" );
+        var other = new CredentialIdentity( Key.Service, "other-account" );
+        const string OtherSecret = "OtherAccountSecret000001";
+        Assert.Equal( CredentialStoreAvailability.Available, await store.AvailabilityAsync( token ) );
+        Assert.Null( await store.ReadAsync( Key, token ) );
+        await store.WriteAsync( Key, Secret, token );
+        await store.WriteAsync( other, OtherSecret, token );
+        Assert.Equal( Secret, await store.ReadAsync( Key, token ) );
+        await store.WriteAsync( Key, Replacement, token );
+        Assert.Equal( Replacement, await store.ReadAsync( Key, token ) );
+        await store.DeleteAsync( Key, token );
+        await store.DeleteAsync( Key, token );
+        Assert.Null( await store.ReadAsync( Key, token ) );
+        Assert.Equal( OtherSecret, await store.ReadAsync( other, token ) );
+        var arguments = File.ReadAllText( Path.Combine( _folder.FullName, "arguments.log" ) );
+        Assert.DoesNotContain( Secret, arguments );
+        Assert.DoesNotContain( Replacement, arguments );
+        Assert.DoesNotContain( OtherSecret, arguments );
+        Assert.Contains( "store --label=" + Key.QualifiedName + " application BookProof service zotero-web-api account api-key", arguments );
+    }
+
+    // #603. An access denial must be distinguishable from a missing item.
+    [ Fact ]
+    public async Task ReportsDenials()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var store = CreateStore( "ok" );
+        await store.WriteAsync( Key, Secret, token );
+        Mode( "deny" );
+        await Assert.ThrowsAnyAsync<CredentialStoreException>( () => store.ReadAsync( Key, token ) );
+        await Assert.ThrowsAnyAsync<CredentialStoreException>( () => store.WriteAsync( Key, Replacement, token ) );
+        await Assert.ThrowsAnyAsync<CredentialStoreException>( () => store.DeleteAsync( Key, token ) );
+    }
+
+    // #603. A prompt left unanswered must stop promptly when the caller cancels.
+    [ Fact ]
+    public async Task CancelsUnansweredPrompt()
+    {
+        var store = CreateStore( "ok" );
+        await store.WriteAsync( Key, Secret, TestContext.Current.CancellationToken );
+        Mode( "hang" );
+        using var cancel = new CancellationTokenSource( TimeSpan.FromMilliseconds( 300 ) );
+        var watch = Stopwatch.StartNew();
+        var hanging = store.ReadAsync( Key, cancel.Token );
+        await Assert.ThrowsAnyAsync<OperationCanceledException>( () => hanging );
+        Assert.True( hanging.IsCanceled && watch.Elapsed < TimeSpan.FromSeconds( 15 ) );
     }
 }

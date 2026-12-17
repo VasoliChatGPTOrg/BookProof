@@ -3,8 +3,8 @@
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
-    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Zotero" ProjectPath="../../src/BookProof.Zotero/BookProof.Zotero.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Zotero.Desktop" ProjectPath="../../src/BookProof.Zotero.Desktop/BookProof.Zotero.Desktop.csproj" />

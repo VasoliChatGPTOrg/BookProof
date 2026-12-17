@@ -838,11 +838,11 @@
       "project": "src/BookProof.Zotero.Desktop/BookProof.Zotero.Desktop.csproj",
       "assets": ["lib/net11.0/BookProof.Zotero.Desktop.dll"],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.Zotero"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Zotero.Desktop.Tests/BookProof.Zotero.Desktop.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
