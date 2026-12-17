@@ -29,7 +29,8 @@ public sealed class ReferenceSourceTests
             new( false, true, "sr-PdfReferenceShownStatus" ),
             new( true, true, "sr-OriginalReferenceHiddenStatus" ),
             new( false, true, "sr-OriginalReferenceShownStatus" )
-        ], _changes );
+        ],
+            _changes );
     }
 
     // #433. An omitted source must not stay checked after a project or mode change.

@@ -8,7 +8,9 @@ namespace Vipl.BookProof.Workspaces.Compare.Tests;
 
 // #647, #430 and #470 preserve the comparison layout and its optional validation and editing tabs.
 public sealed class CompareTests() : WorkspaceTests( new CompareWorkspaceModule(),
-    new( WorkspaceKind.Compare, WorkMode.Compare, StudioRibbonTab.Compare,
+    new( WorkspaceKind.Compare,
+        WorkMode.Compare,
+        StudioRibbonTab.Compare,
         [ StudioRibbonTab.Home, StudioRibbonTab.Proofing, StudioRibbonTab.Compare, StudioRibbonTab.View ],
         [ StudioRibbonTab.Styles, StudioRibbonTab.Design, StudioRibbonTab.Insert, StudioRibbonTab.References, StudioRibbonTab.Epub, StudioRibbonTab.Validation ] ) )
 {
