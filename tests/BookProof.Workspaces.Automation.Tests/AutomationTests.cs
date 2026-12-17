@@ -1,0 +1,53 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
+
+namespace Vipl.BookProof.Workspaces.Automation.Tests;
+
+// #647, #430 and #470 preserve the automation entry tab, shared validation and optional EPUB tools (#598).
+public sealed class AutomationTests() : WorkspaceTests( new AutomationWorkspaceModule(),
+    new( WorkspaceKind.Automation, WorkMode.Edit, StudioRibbonTab.Automation,
+        [ StudioRibbonTab.Automation, StudioRibbonTab.Validation, StudioRibbonTab.View ], [ StudioRibbonTab.Epub ] ) )
+{
+    // #647 and #598. GuiSuite.AutomationWorkspace still checks actual editing and Undo.
+    [ Fact ]
+    public void PlanPrecedesRun()
+    {
+        var ribbon = CreateRibbon();
+        const StudioRibbonTab tab = StudioRibbonTab.Automation;
+        Assert.Equal( tab, ribbon.Page.Tab );
+        Assert.Equal( 150, ribbon.Page.Order );
+        Assert.Equal( "RibbonAutomation", ribbon.Page.Title() );
+        Assert.True( ribbon.Sections is [ { Tab: tab, Id: "plan", Order: 10 }, { Tab: tab, Id: "run", Order: 20 } ] );
+    }
+
+    [ Fact ]
+    public void PlanOffersImportAndExportBesideThePanel()
+    {
+        Assert.True( CreateRibbon().Sections[ 0 ].Create() is
+        {
+            Caption: "RibbonAutomationPlan", Priority: 0, Items: [
+                RibbonButton { Id: "panel-automation", Size: RibbonCommandSize.Large },
+                RibbonColumn { Items: [ RibbonButton { Id: "automation-import", Icon: "download" }, RibbonButton { Id: "automation-export", Icon: "upload" } ] } ]
+        } );
+    }
+
+    [ Fact ]
+    public void DryRunIsPrimaryAndApplyIsSeparate()
+    {
+        Assert.True( CreateRibbon().Sections[ 1 ].Create() is
+        {
+            Caption: "RibbonAutomationRun", Priority: 0, Items: [
+                RibbonButton { Id: "automation-dry-run", Size: RibbonCommandSize.Large, Primary: true },
+                RibbonColumn { Items: [ RibbonButton { Id: "automation-apply", Size: RibbonCommandSize.Small, Primary: false } ] } ]
+        } );
+    }
+
+    private WorkspaceRibbon CreateRibbon()
+    {
+        using var provider = Compose();
+        return provider.GetRequiredService<WorkspaceRibbonFactory>()( key => key );
+    }
+}

@@ -1,0 +1,67 @@
+using Microsoft.Extensions.DependencyInjection;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
+
+namespace Vipl.BookProof.Workspaces.Reading.Tests;
+
+// #647, #430 and #470 preserve the Reading arrangement and annotation tools (#441).
+public sealed class ReadingTests() : WorkspaceTests( new ReadingWorkspaceModule(),
+    new( WorkspaceKind.Reading, WorkMode.Edit, StudioRibbonTab.Reading,
+        [ StudioRibbonTab.Reading, StudioRibbonTab.Annotations, StudioRibbonTab.View ], [], EditingArrangement.Reading ) )
+{
+    // #647 and #441. GuiSuite.ReadingRibbons still exercises the real controls and narrow layouts.
+    [ Fact ]
+    public void ReadingAndAnnotationsKeepTheirOrderedGroups()
+    {
+        var pages = Pages();
+        Assert.True( pages is [ { Page: { Tab: StudioRibbonTab.Reading, Order: 120 } },
+            { Page: { Tab: StudioRibbonTab.Annotations, Order: 130 } } ] );
+        Assert.Equal( "RibbonReading", pages[ 0 ].Page.Title() );
+        Assert.Equal( "RibbonAnnotations", pages[ 1 ].Page.Title() );
+        Ordered( pages[ 0 ], "navigation", "chapters", "typography", "flow", "source-pages" );
+        Ordered( pages[ 1 ], "text-marks", "draw", "colors", "margins", "review-marks" );
+    }
+
+    // #671 and #441. Standalone Reading omits the dictionary group and retains its fields.
+    [ Fact ]
+    public void PageMarkersAndReadingFieldsKeepTheirPositions()
+    {
+        var reading = Pages()[ 0 ];
+        Assert.True( reading.Sections[ 4 ].Create().Items is [ RibbonColumn { Items: [ RibbonCheckBox { Id: "toggle-page-markers" }, RibbonRow ] } ] );
+        Assert.True( reading.Sections[ 2 ].Create().Items is [ RibbonColumn, RibbonColumn
+        {
+            Items: [ RibbonField { Kind: RibbonFieldKind.ReadingScale }, RibbonField { Kind: RibbonFieldKind.ReadingLeading } ]
+        }, RibbonColumn ] );
+    }
+
+    // #441. All ink tools are toggles and the two margin controls remain paired.
+    [ Fact ]
+    public void AnnotationToolsKeepToggleAndMarginPairs()
+    {
+        var marks = Pages()[ 1 ];
+        Assert.True( marks.Sections[ 1 ].Create().Items is [ RibbonColumn
+        {
+            Items: [
+                RibbonRow { Items: [ RibbonButton { Id: "ink-pen", Checkable: true }, RibbonButton { Id: "ink-pencil", Checkable: true } ] },
+                RibbonRow { Items: [ RibbonButton { Id: "ink-marker", Checkable: true }, RibbonButton { Id: "ink-eraser", Checkable: true } ] } ]
+        } ] );
+        Assert.True( marks.Sections[ 3 ].Create().Items is [ RibbonColumn
+        {
+            Items: [ RibbonField { Kind: RibbonFieldKind.AnnotationMarginSide }, RibbonField { Kind: RibbonFieldKind.AnnotationMarginWidth } ]
+        } ] );
+    }
+
+    private WorkspaceRibbon[] Pages()
+    {
+        using var provider = Compose();
+        return [ .. provider.GetServices<WorkspaceRibbonFactory>().Select( create => create( key => key ) ) ];
+    }
+
+    private static void Ordered( WorkspaceRibbon ribbon, params string[] ids )
+    {
+        Assert.All( ribbon.Sections, section => Assert.Equal( ribbon.Page.Tab, section.Tab ) );
+        Assert.Equal( ids, ribbon.Sections.OrderBy( section => section.Order ).Select( section => section.Id ) );
+    }
+}

@@ -77,7 +77,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Reading.Tests/BookProof.Workspaces.Reading.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
@@ -91,7 +91,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Print.Tests/BookProof.Workspaces.Print.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
@@ -189,7 +189,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Automation.Tests/BookProof.Workspaces.Automation.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
