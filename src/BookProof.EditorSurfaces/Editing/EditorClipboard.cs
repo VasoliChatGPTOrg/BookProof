@@ -5,8 +5,12 @@ using NativeCodeEditor = AvaloniaEdit.TextEditor;
 namespace Vipl.BookProof.EditorSurfaces;
 
 /// <summary>Resolve clipboard commands against the workspace selection even when a ribbon button owns focus.</summary>
-public sealed class EditorClipboard( IDesignRangeHost host, DocumentViews views, DesignRangeController ranges,
-    Func<string, bool> refused, Func<string?> unavailable, Func<string, string> text,
+public sealed class EditorClipboard( IDesignRangeHost host,
+    DocumentViews views,
+    DesignRangeController ranges,
+    Func<string, bool> refused,
+    Func<string?> unavailable,
+    Func<string, string> text,
     Func<SourceBuffer, string, int?, int?, Task> write )
 {
     private SourceBuffer? ActiveBuffer => host.Session.FindBuffer( host.Session.Workspace.ActiveSide, host.Session.Workspace.ActivePath );

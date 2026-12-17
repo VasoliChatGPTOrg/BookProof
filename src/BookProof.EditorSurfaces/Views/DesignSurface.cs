@@ -1,10 +1,10 @@
-using Vipl.BookProof.DocumentModel.Localization;
 using System.Runtime.CompilerServices;
 using AngleSharp.Dom;
 using Avalonia.Automation;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Vipl.BookProof.DocumentModel.Localization;
 
 namespace Vipl.BookProof.EditorSurfaces;
 
