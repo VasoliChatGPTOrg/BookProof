@@ -1035,9 +1035,6 @@ public sealed partial class CoreSuite
                 "string",
                 "null-state",
                 "unknown-state",
-                "null-citations",
-                "missing-citation-schema",
-                "future-citation-schema",
                 "malformed",
                 "duplicate-field",
                 "duplicate-nested",
@@ -1070,15 +1067,6 @@ public sealed partial class CoreSuite
                             break;
                         case "unknown-state":
                             node[ "Profile" ]![ "FutureRule" ] = true;
-                            break;
-                        case "null-citations":
-                            node[ "Citations" ] = null;
-                            break;
-                        case "missing-citation-schema":
-                            node[ "Citations" ]!.AsObject().Remove( "SchemaVersion" );
-                            break;
-                        case "future-citation-schema":
-                            node[ "Citations" ]![ "SchemaVersion" ] = CitationLibrary.CurrentVersion + 1;
                             break;
                     }
                 },

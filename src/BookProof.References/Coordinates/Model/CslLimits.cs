@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// The bounds of the citation processor. Styles, locales and bibliographic data come from outside the project, so every input and

@@ -249,7 +249,6 @@ public sealed partial class CoreSuite
                 Assert.True( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" )
                     && loaded.Reviewed.Contains( "retained" ) );
                 Assert.True( loaded.Workspace is { Mode: WorkMode.Edit, ActiveSide: BookSide.Revision, ActivePath: "book.xhtml" } );
-                Assert.True( loaded.Citations.Items.IsEmpty && loaded.Citations.Occurrences.IsEmpty );
                 Assert.True( loaded.LoadWarnings.Count == ( kind == "legacy" ? 0 : 2 ) && loaded.RequiresCompatibilityCopy == ( kind != "legacy" ) );
             } );
         }

@@ -6,6 +6,50 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #650, #659. Exercise history and round trips without installing a feature assembly in Core tests.
+    [ Fact ]
+    public async Task ManifestSectionFollowsHistoryAndSurvivesAnAbsentOwner()
+    {
+        var session = new EditingSession( new()
+        {
+            After = await Html( "<p>Book</p>" )
+        } );
+        var project = session.Project;
+        var initial = project.Section<SampleSection>();
+        var edited = new SampleSection( 7 );
+        session.ChangeSection( initial, edited, "Stale section" );
+        await session.UndoAsync( TestContext.Current.CancellationToken );
+        Assert.Same( initial, project.Section<SampleSection>() );
+        await session.RedoAsync( TestContext.Current.CancellationToken );
+        Assert.Same( edited, project.Section<SampleSection>() );
+        await WithTemporaryProjectAsync( async path =>
+        {
+            var reduced = await ReopenAtAsync( project, path );
+            var full = await ReopenAtAsync( reduced, path );
+            Assert.Equal( edited, full.Section<SampleSection>() );
+        } );
+    }
+
+    private sealed record SampleSection( byte Value ) : IProjectSection<SampleSection>
+    {
+        public static string Entry => "Sample";
+
+        public static bool Manifest => true;
+
+        public long HistoryBytes => 1;
+
+        public static SampleSection Read( ImmutableArray<byte> content ) =>
+            new( content.IsDefault ? ( byte ) 0 : JsonElement.Parse( content.AsSpan() ).GetByte() );
+
+        public byte[] Write() => Encoding.UTF8.GetBytes( Value.ToString( System.Globalization.CultureInfo.InvariantCulture ) );
+
+        public void Validate() => ArgumentOutOfRangeException.ThrowIfGreaterThan( Value, ( byte ) 9 );
+
+        public IProjectSection Unplaced( BookSide side ) => this;
+
+        public IProjectSection? Relocate( Func<CitationAnchor, CitationAnchor?> move ) => null;
+    }
+
     // #650, #659. A project opened without the coordinates module must preserve even a future format.
     [ Fact ]
     public async Task UnknownSectionSurvivesSaveWithoutItsOwner()

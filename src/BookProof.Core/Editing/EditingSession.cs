@@ -85,14 +85,6 @@ public sealed partial class EditingSession
         else
         {
             _history.Clear();
-            if ( !Project.Citations.Occurrences.IsEmpty )
-            {
-                Project.ReplaceCitations( Project.Citations with
-                {
-                    Occurrences = []
-                } );
-            }
-
             Project.Sections = Project.Sections.Update( section => section.Unplaced( BookSide.Revision ) ) ?? Project.Sections;
         }
     }

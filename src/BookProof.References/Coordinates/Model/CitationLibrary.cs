@@ -1,14 +1,65 @@
+using System.Text.Json;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// Project-owned references and citation clusters, independent of an account or an online provider. Two libraries are equal
 /// when they hold equal references and citation clusters in the same order.
 /// </summary>
-public sealed record CitationLibrary
+public sealed record CitationLibrary : IProjectSection<CitationLibrary>
 {
+    static string IProjectSection<CitationLibrary>.Entry => "Citations";
+
+    static bool IProjectSection<CitationLibrary>.Manifest => true;
+
+    static CitationLibrary IProjectSection<CitationLibrary>.Read( ImmutableArray<byte> content )
+    {
+        if ( content.IsDefault )
+            return new();
+        try
+        {
+            return JsonSerializer.Deserialize( content.AsSpan(), CitationProjectJson.Default.CitationLibrary )
+                ?? throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+        }
+        catch ( JsonException error )
+        {
+            throw new InvalidDataException( ErrorText.InvalidCitationLibrary, error );
+        }
+    }
+
+    byte[] IProjectSection.Write() => JsonSerializer.SerializeToUtf8Bytes( this, CitationProjectJson.Default.CitationLibrary );
+
+    IProjectSection IProjectSection.Unplaced( BookSide side ) =>
+        side == BookSide.Revision && !Occurrences.IsEmpty ? this with
+        {
+            Occurrences = []
+        } : this;
+
+    IProjectSection? IProjectSection.Relocate( Func<CitationAnchor, CitationAnchor?> move )
+    {
+        if ( Occurrences.IsEmpty )
+            return null;
+        var occurrences = Occurrences.ToBuilder();
+        var changed = false;
+        for ( var index = 0; index < occurrences.Count; index ++ )
+        {
+            if ( move( occurrences[ index ].Anchor ) is not { } anchor )
+                continue;
+
+            occurrences[ index ] = occurrences[ index ] with
+            {
+                Anchor = anchor
+            };
+            changed = true;
+        }
+        return changed ? this with
+        {
+            Occurrences = occurrences.ToImmutable()
+        } : null;
+    }
+
     public const int CurrentVersion = 1;
 
     [ JsonRequired ] public int SchemaVersion { get; init; } = CurrentVersion;
@@ -86,13 +137,13 @@ public sealed record CitationLibrary
     }
 
     /// <summary>Logical retained payload, including offline snapshots, item identities and captured citation text.</summary>
-    internal long HistoryBytes => TextBytes( Style, StyleVersion, StyleLocale, CustomStyle ) + ( Bibliography?.HistoryBytes ?? 0 ) +
+    long IProjectSection.HistoryBytes => TextBytes( Style, StyleVersion, StyleLocale, CustomStyle ) + ( Bibliography?.HistoryBytes ?? 0 ) +
         Items.Sum( item => item.Key.HistoryBytes + item.Metadata.HistoryBytes + TextBytes( item.Version ) ) +
         Occurrences.Sum( citation => Unsafe.SizeOf<Guid>() + Unsafe.SizeOf<CitationOwnership>() + sizeof( int ) +
             TextBytes( citation.Anchor.Path, citation.Anchor.ElementId, citation.Anchor.Text ) +
             citation.Items.Sum( item => item.HistoryBytes ) );
 
-    public static long TextBytes( params ReadOnlySpan<string?> fields )
+    internal static long TextBytes( params ReadOnlySpan<string?> fields )
     {
         long bytes = 0;
         foreach ( var text in fields )
@@ -102,3 +153,7 @@ public sealed record CitationLibrary
         return bytes;
     }
 }
+
+[ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true ) ]
+[ JsonSerializable( typeof( CitationLibrary ) ) ]
+internal sealed partial class CitationProjectJson : JsonSerializerContext;

@@ -1,9 +1,36 @@
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReferenceSuite
 {
+    // #650 and #659. Only the installed owner validates the citation schema.
+    [ Theory ]
+    [ InlineData( "null" ) ]
+    [ InlineData( "{}" ) ]
+    [ InlineData( "{\"SchemaVersion\":999}" ) ]
+    public async Task RejectInvalidCitationSection( string json )
+    {
+        await WithTemporaryProjectAsync( async path =>
+        {
+            var project = new ReviewProject
+            {
+                After = await CitationBook()
+            };
+            var token = TestContext.Current.CancellationToken;
+            await project.SaveAsync( path, cancellationToken: token );
+            RewriteProjectManifest( path, manifest => manifest[ "Citations" ] = System.Text.Json.Nodes.JsonNode.Parse( json ) );
+            await Assert.ThrowsAsync<InvalidDataException>( () => ReferenceProject.LoadAsync( path, token ) );
+        } );
+    }
+
+    private static async Task<ReviewProject> ReopenAtAsync( ReviewProject project, string path )
+    {
+        var token = TestContext.Current.CancellationToken;
+        await project.SaveAsync( path, cancellationToken: token );
+        return await ReferenceProject.LoadAsync( path, token );
+    }
+
     [ Fact( DisplayName = "An exported EPUB carries the readable citation text but no provider identity, record version or uncited library record" ) ]
     public async Task OfflineCitations()
     {

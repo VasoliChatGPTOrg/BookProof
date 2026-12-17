@@ -59,48 +59,4 @@ public sealed partial class EpubNavigationSuite
             Assert.True( session.Project.Reviewed.Count == 0, "Redo resurrected decisions with another baseline or scope" );
         }
     }
-
-    [ Fact( DisplayName = "Citation ranges follow revision splits, renames, merged content and undo" ) ]
-    public async Task CitationStructuralEdits()
-    {
-        var session = new EditingSession( new()
-        {
-            After = await CitationBook()
-        } );
-        session.ChangeCitations( session.Project.Citations, CitedWorks() );
-        var source = session.Project.After!.GetDocumentSource( CitationChapter );
-        var split = await session.SplitDocumentAsync( CitationChapter, source, source.IndexOf( "<p ", StringComparison.Ordinal ), "part.xhtml", ct: TestContext.Current.CancellationToken );
-        CheckRange( split );
-        var renamed = await session.RenameResourceAsync( split, "renamed.xhtml", ct: TestContext.Current.CancellationToken );
-        CheckRange( renamed );
-        var moved = session.Open( BookSide.Revision, renamed );
-        var appendix = session.Open( BookSide.Revision, "appendix.xhtml" );
-        var movedXml = XDocument.Parse( moved.Draft );
-        var appendixXml = XDocument.Parse( appendix.Draft );
-        var citation = movedXml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "ref" );
-        var chapterBody = citation.Parent!;
-        citation.Remove();
-        chapterBody.Add( new XElement( chapterBody.Name.Namespace + "p", "See appendix" ) );
-        appendixXml.Descendants( chapterBody.Name ).Single().Add( citation );
-        session.UpdateDraft( moved, movedXml.ToString() );
-        session.UpdateDraft( appendix, appendixXml.ToString() );
-        await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        CheckRange( appendix.Path );
-        foreach ( var path in new[] { renamed, split, CitationChapter }
-
-        )
-        {
-            await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-            CheckRange( path );
-        }
-
-        return;
-        void CheckRange( string path )
-        {
-            var anchor = session.Project.Citations.Occurrences.Single().Anchor;
-            var result = CitationAnchors.Resolve( session.Project.After!, anchor );
-            Assert.True( result.Status == CitationAnchorStatus.Resolved && result.Path == path && result.ElementId == anchor.ElementId, $"Expected the citation in {path}, got {result}" );
-            Assert.True( result.Start == CitationLead.Length && result.Length == CitationQuote.Length );
-        }
-    }
 }

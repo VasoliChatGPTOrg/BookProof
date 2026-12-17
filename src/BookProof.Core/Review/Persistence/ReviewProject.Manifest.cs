@@ -100,8 +100,6 @@ public sealed partial class ReviewProject
         List<PdfReferenceRegion>? PdfRegions = null,
         List<PdfVerification>? PdfVerifications = null )
     {
-        public CitationLibrary Citations { get; init; } = new();
-
         [ JsonExtensionData ]
         public Dictionary<string, JsonElement>? AdditionalSettings { get; init; }
     }

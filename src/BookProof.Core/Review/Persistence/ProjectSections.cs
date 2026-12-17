@@ -1,9 +1,13 @@
+using System.Text;
+using System.Text.Json;
+
 namespace Vipl.BookProof.Core;
 
 /// <summary>Immutable feature data that participates in document history and source relocation.</summary>
 public interface IProjectSection
 {
     long HistoryBytes { get; }
+    bool InManifest { get; }
 
     byte[]? Write();
 
@@ -15,6 +19,10 @@ public interface IProjectSection
 public interface IProjectSection<T> : IProjectSection where T : class, IProjectSection<T>
 {
     static abstract string Entry { get; }
+
+    static virtual bool Manifest => false;
+
+    bool IProjectSection.InManifest => T.Manifest;
 
     static abstract T Read( ImmutableArray<byte> content );
 
@@ -43,18 +51,53 @@ public sealed partial class ReviewProject
 {
     internal ProjectSections Sections { get; set; } = new( ImmutableDictionary<string, IProjectSection>.Empty );
 
+    private Dictionary<string, JsonElement>? SectionSettings()
+    {
+        var settings = _additionalSettings;
+        foreach ( var ( key, section ) in Sections.Items )
+        {
+            if ( !section.InManifest )
+                continue;
+            if ( ReferenceEquals( settings, _additionalSettings ) )
+            {
+                settings = new( _additionalSettings ?? [], StringComparer.OrdinalIgnoreCase );
+            }
+            if ( section.Write() is { } content )
+            {
+                settings![ key ] = JsonElement.Parse( content );
+            }
+            else
+            {
+                settings!.Remove( key );
+            }
+        }
+        return settings;
+    }
+
+    private ImmutableArray<byte> ManifestContent( string key )
+    {
+        foreach ( var ( name, value ) in _additionalSettings ?? [] )
+        {
+            if ( name.Equals( key, StringComparison.OrdinalIgnoreCase ) )
+                return [ .. Encoding.UTF8.GetBytes( value.GetRawText() ) ];
+        }
+        return default;
+    }
+
+
     /// <summary>Only an installed owner interprets its entry. Other editions keep the original bytes.</summary>
     public T Section<T>() where T : class, IProjectSection<T>
     {
         var key = T.Entry;
         if ( Sections.Items.TryGetValue( key, out var current ) )
             return ( T ) current;
-        if ( !ValidModuleName( key ) || !key.EndsWith( ".json", StringComparison.Ordinal ) ||
+        if ( !ValidModuleName( key ) || !T.Manifest && !key.EndsWith( ".json", StringComparison.Ordinal ) ||
+             T.Manifest && ProjectJson.Default.ProjectManifest.Properties.Any( property => property.Name.Equals( key, StringComparison.OrdinalIgnoreCase ) ) ||
              key.Equals( ManifestEntry, StringComparison.OrdinalIgnoreCase ) )
         {
             throw new ArgumentException( nameof( T.Entry ) );
         }
-        var value = T.Read( _additionalEntries.GetValueOrDefault( key ) );
+        var value = T.Read( T.Manifest ? ManifestContent( key ) : _additionalEntries.GetValueOrDefault( key ) );
         value.Validate();
         Sections = new( Sections.Items.Add( key, value ) );
         return value;

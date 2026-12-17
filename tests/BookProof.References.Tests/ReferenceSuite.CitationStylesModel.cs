@@ -1,19 +1,18 @@
-using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.TestFixtures;
+namespace Vipl.BookProof.References.Tests;
 
-public abstract partial class BookFixtureSuite
+public sealed partial class ReferenceSuite
 {
     // #659: the #392 fixtures from 38679ab6 are shared by the style dialog and Core rendering and persistence checks.
-    protected const string ApaStyleId = "http://www.zotero.org/styles/apa";
-    protected const string ChicagoNotesStyleId = "http://www.zotero.org/styles/chicago-notes-bibliography";
-    protected const string IeeeStyleId = "http://www.zotero.org/styles/ieee";
+    private const string ApaStyleId = "http://www.zotero.org/styles/apa";
+    private const string ChicagoNotesStyleId = "http://www.zotero.org/styles/chicago-notes-bibliography";
+    private const string IeeeStyleId = "http://www.zotero.org/styles/ieee";
 
-    protected static readonly BibliographicKey ZicRecord = new( "zotero", "personal", "ZIC" );
-    protected static readonly BibliographicKey NikolicRecord = new( "zotero", "personal", "NIKOLIC" );
+    private static readonly BibliographicKey ZicRecord = new( "zotero", "personal", "ZIC" );
+    private static readonly BibliographicKey NikolicRecord = new( "zotero", "personal", "NIKOLIC" );
 
     /// <summary>Two chapters whose citations the library lists out of reading order, with one citation whose anchor is gone.</summary>
-    protected static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession( Book? original = null )
+    private static async Task<( EditingSession Session, CitationLibrary Library )> StyledCitationSession( Book? original = null )
     {
         var book = await ChapterBook( ( "a.xhtml", "<p id='a1'>Prvo (Žić 2024)</p><p id='a2'>Drugo (Nikolić 2020)</p>" ),
             ( "b.xhtml", "<p id='b1'>Треће (Жић 2024)</p>" ) );
@@ -57,7 +56,7 @@ public abstract partial class BookFixtureSuite
     }
 
     /// <summary>The library with one more citation whose anchor element was removed from the book after it was linked.</summary>
-    protected static CitationLibrary WithRemovedAnchor( CitationLibrary library ) => library with
+    private static CitationLibrary WithRemovedAnchor( CitationLibrary library ) => library with
     {
         Occurrences = library.Occurrences.Add( library.Occurrences[ 1 ] with
         {
@@ -67,7 +66,7 @@ public abstract partial class BookFixtureSuite
     };
 
     /// <summary>The project saved to a temporary file, optionally rewritten there, and loaded again; the file is removed afterwards.</summary>
-    protected static async Task<ReviewProject> SavedAndReopened( ReviewProject project, Action<string>? rewrite = null )
+    private static async Task<ReviewProject> SavedAndReopened( ReviewProject project, Action<string>? rewrite = null )
     {
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
         try

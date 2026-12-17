@@ -29,15 +29,6 @@ public sealed partial class EditingSession
             return;
         var previous = _history.Peek( redo );
         var after = Project.After;
-        if ( previous.CitationOnly )
-        {
-            ct.ThrowIfCancellationRequested();
-            _history.Move( CaptureCitations( after, ct ), redo );
-            Project.ReplaceCitations( previous.Citations! );
-            Touch( SessionChangeKind.HistoryChanged );
-            return;
-        }
-
         if ( previous.SectionsOnly )
         {
             ct.ThrowIfCancellationRequested();
@@ -86,17 +77,12 @@ public sealed partial class EditingSession
 
         _history.Move( Capture( after, ct ) with
         {
-            Citations = previous.Citations is null ? null : Project.Citations,
             Sections = previous.Sections is null ? null : Project.Sections,
             PreserveUnselectedDrafts = previous.PreserveUnselectedDrafts
         },
             redo );
         Project.ReplaceBook( BookSide.Revision, staged.Book );
         Project.ReplaceReviewed( staged.Reviewed );
-        if ( previous.Citations is { } citations )
-        {
-            Project.ReplaceCitations( citations );
-        }
         if ( previous.Sections is { } sections )
         {
             Project.Sections = sections;
@@ -108,7 +94,7 @@ public sealed partial class EditingSession
 
     private Snapshot Capture( Book book, CancellationToken ct ) => new( BookSnapshot.Capture( book, ct ), [ .. Project.Reviewed ] );
 
-    private bool PreservesDrafts( Snapshot previous ) => previous.CitationOnly || previous.SectionsOnly || previous.Annotations is not null || previous.Ink is not null || previous.PreserveUnselectedDrafts && Project.After is { } book &&
+    private bool PreservesDrafts( Snapshot previous ) => previous.SectionsOnly || previous.Annotations is not null || previous.Ink is not null || previous.PreserveUnselectedDrafts && Project.After is { } book &&
         Buffers.Where( buffer => buffer.Modified ).All( buffer => book.FindResource( buffer.Path ) is { IsText: true } &&
             book.GetResourceSource( buffer.Path ) == buffer.Baseline && previous.Book.HasSource( buffer.Path, buffer.Baseline ) );
 
@@ -116,8 +102,6 @@ public sealed partial class EditingSession
 
     private sealed record Snapshot( BookSnapshot Book, string[] Reviewed )
     {
-        internal CitationLibrary? Citations { get; init; }
-        internal bool CitationOnly { get; init; }
 
         /// <summary>The feature sections before a change (#606); with SectionsOnly the snapshot restores nothing else.</summary>
         internal ProjectSections? Sections { get; init; }
@@ -182,7 +166,7 @@ public sealed partial class EditingSession
     }
 
     /// <summary>Logical UTF-16 decision payloads also consume the retained-history budget.</summary>
-    private static long ReviewMetadataBytes( Snapshot snapshot ) => ( snapshot.Citations?.HistoryBytes ?? 0 ) + ( snapshot.Sections?.HistoryBytes ?? 0 ) +
+    private static long ReviewMetadataBytes( Snapshot snapshot ) => ( snapshot.Sections?.HistoryBytes ?? 0 ) +
         ( snapshot.Annotations?.Sum( annotation => ( long ) ( annotation.Excerpt.Length + ( annotation.Note?.Length ?? 0 ) + annotation.Path.Length ) * sizeof( char ) ) ?? 0 ) +
         ( snapshot.Ink is { } ink ? ReadingInk.HistoryBytes( ink ) : 0 ) + snapshot.Reviewed.Sum( fingerprint => ( long ) fingerprint.Length * sizeof( char ) ) +
         snapshot.ReviewFlags.Sum( flag => ( long ) flag.Fingerprint.Length * sizeof( char ) + sizeof( bool ) );

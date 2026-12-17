@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>An opaque, case-sensitive identity within a provider's library.</summary>
 public sealed record BibliographicKey( string Provider, string Library, string Item )

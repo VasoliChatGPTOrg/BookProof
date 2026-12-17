@@ -109,16 +109,8 @@ public sealed partial class EditingSession
 
     /// <summary>Adopts the staged content and its matching review decisions as one history transaction.</summary>
     private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null,
-        ImmutableArray<SourceFileTransformation> transformations = default, CitationLibrary? citations = null, ProjectSections? sections = null )
+        ImmutableArray<SourceFileTransformation> transformations = default, ProjectSections? sections = null )
     {
-        if ( citations is not null )
-        {
-            snapshot = snapshot with
-            {
-                Citations = Project.Citations
-            };
-            Project.ReplaceCitations( citations );
-        }
         if ( sections is not null )
         {
             snapshot = snapshot with

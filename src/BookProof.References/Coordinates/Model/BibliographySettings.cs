@@ -1,6 +1,6 @@
 using System.Xml;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>Where Insert bibliography places the generated bibliography.</summary>
 public enum BibliographyPlacement

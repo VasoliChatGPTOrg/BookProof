@@ -37,12 +37,11 @@ public sealed partial class ReviewProject
             [ .. PdfRegions ],
             [ .. PdfVerifications ] )
         {
-            Citations = Citations,
-            AdditionalSettings = _additionalSettings
+            AdditionalSettings = SectionSettings()
         };
         var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ProjectJson.Default.ProjectManifest );
         var sections = Sections.Items;
-        var encoded = sections.Select( entry => ( entry.Key, Bytes: entry.Value.Write() ) ).ToArray();
+        var encoded = sections.Where( entry => !entry.Value.InManifest ).Select( entry => ( entry.Key, Bytes: entry.Value.Write() ) ).ToArray();
         var attachments = _additionalEntries.Where( entry => !sections.ContainsKey( entry.Key ) ).ToArray();
 
         return OutputFile.WriteAsync( path,
@@ -97,7 +96,6 @@ public sealed partial class ReviewProject
             After = await reader.ReadBookAsync( manifest.AfterName, RevisionEntries, manifest.Version ).ConfigureAwait( false ),
             PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
         };
-        project.ReplaceCitations( manifest.Citations );
         RestoreWorkspace( project, path, manifest.Workspace );
         await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
         cancellationToken.ThrowIfCancellationRequested();

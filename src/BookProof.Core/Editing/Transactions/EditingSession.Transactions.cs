@@ -21,7 +21,7 @@ public sealed partial class EditingSession
     }
 
     private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
-        ( string From, string To )? ResourceMove = null, CitationLibrary? Citations = null );
+        ( string From, string To )? ResourceMove = null, Func<ProjectSections, Book, ProjectSections>? Update = null );
 
     /// <summary>
     /// Refuses an edit of content that is not an open, writable document of the revision, or whose draft is invalid.
@@ -63,13 +63,26 @@ public sealed partial class EditingSession
     public Task ReplaceRevisionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct = default )
         => RevisionTransactionAsync( edit, staleMessage, ct );
 
-    /// <summary>
-    /// Runs an edit of the revision that also replaces the citation library, as one undoable transaction under the same
-    /// contract. The edit returns the library to commit with the book, or null to keep the current one; every new or
-    /// moved anchor of the returned library must resolve in the committed book exactly where it was saved.
-    /// </summary>
-    public Task EditRevisionWithCitationsAsync( Func<Book, CancellationToken, Task<CitationLibrary?>> edit, string staleMessage, CancellationToken ct = default )
-        => RevisionTransactionAsync( async ( book, token ) => new RevisionEdit( book, [], Citations: await edit( book, token ).ConfigureAwait( false ) ), staleMessage, ct );
+    /// <summary>Commit a document edit and its validated module state as one undo step.</summary>
+    public Task EditRevisionWithSectionAsync<T>( Func<Book, CancellationToken, Task<T?>> edit,
+        Func<T, T, Book, T> validate, string staleMessage, CancellationToken ct = default ) where T : class, IProjectSection<T>
+    {
+        var expected = Project.Section<T>();
+        return RevisionTransactionAsync( async ( book, token ) =>
+        {
+            var updated = await edit( book, token ).ConfigureAwait( false );
+            return new RevisionEdit( book,
+                [],
+                Update: updated is null ? null : ( sections, committed ) =>
+            {
+                var value = validate( expected, updated, committed );
+                value.Validate();
+                return new ProjectSections( sections.Items.SetItem( T.Entry, value ) );
+            } );
+        },
+            staleMessage,
+            ct );
+    }
 
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task> edit, string staleMessage, CancellationToken ct )
         => RevisionTransactionAsync( async ( book, token ) =>
@@ -128,7 +141,6 @@ public sealed partial class EditingSession
         var reviewInputs = decisions.Inputs;
         var modified = buffered.Where( b => b.Modified ).ToArray();
         var profile = Project.Profile;
-        var citations = Project.Citations;
         var sections = Project.Sections;
         var prepared = await Task.Run( async () =>
             {
@@ -148,13 +160,11 @@ public sealed partial class EditingSession
                 }
 
                 var committed = await BookSnapshot.Capture( staged, ct ).RestoreAsync( ct ).ConfigureAwait( false );
-                var relocated = edited.Citations is { } library ? ValidateCitations( citations, library, committed )
-                    : edited.ResourceMove is { } move ? CitationAnchors.Relocate( citations, committed, move.From, move.To ) : null;
-                var relocatedSections = edited.ResourceMove is { } moved && CitationAnchors.Relocation( committed, moved.From, moved.To ) is { } relocation
+                var relocatedSections = edited.Update is not null ? edited.Update( sections, committed ) : edited.ResourceMove is { } moved && CitationAnchors.Relocation( committed, moved.From, moved.To ) is { } relocation
                     ? sections.Update( section => section.Relocate( relocation ) )
                     : null;
                 return ( Revision: await reviewInputs.PrepareAsync( committed, ct ).ConfigureAwait( false ),
-                    Checkpoint: checkpoint, Transformations: transformations, Citations: relocated, Sections: relocatedSections );
+                    Checkpoint: checkpoint, Transformations: transformations, Sections: relocatedSections );
             },
             ct );
         ct.ThrowIfCancellationRequested();
@@ -182,7 +192,6 @@ public sealed partial class EditingSession
             }
         },
             prepared.Transformations,
-            prepared.Citations,
             prepared.Sections );
     }
 }

@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReferenceSuite
 {
     private const string UnmarkedCitationChapter = "kant.xhtml";
     private const string UnmarkedCitation = "(Kant, 1790)";

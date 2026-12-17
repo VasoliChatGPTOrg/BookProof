@@ -1,56 +1,62 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
-public sealed partial class EditingSession
+public static class CitationProject
 {
+    extension( ReviewProject project )
+    {
+        public CitationLibrary Citations => project.Section<CitationLibrary>();
+    }
+
+    public static Task EditRevisionWithCitationsAsync( this EditingSession session, Func<Book, CancellationToken, Task<CitationLibrary?>> edit, string staleMessage, CancellationToken ct = default ) =>
+        session.EditRevisionWithSectionAsync( edit, ValidateCitations, staleMessage, ct );
+
     /// <summary>Commits a library edit against the snapshot from which the caller prepared it.</summary>
-    public void ChangeCitations( CitationLibrary expected, CitationLibrary updated )
+    public static void ChangeCitations( this EditingSession session, CitationLibrary expected, CitationLibrary updated )
     {
         ArgumentNullException.ThrowIfNull( updated );
-        if ( !ReferenceEquals( expected, Project.Citations ) )
+        if ( !ReferenceEquals( expected, session.Project.Citations ) )
         {
             throw new BookOperationRefusedException( ErrorText.CitationLibraryChanged );
         }
         updated.Validate();
         if ( expected.HasSameContent( updated ) )
             return;
-        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
-        if ( ChangedAnchors( expected, updated ).Any( anchor => FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
+        var revision = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        if ( ChangedAnchors( expected, updated ).Any( anchor => session.FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
         {
             throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
         }
 
         ValidateCitations( expected, updated, revision );
-        _history.Push( CaptureCitations( revision, CancellationToken.None ) );
-        Project.ReplaceCitations( updated );
-        Touch();
+        session.ChangeSection( expected, updated, ErrorText.CitationLibraryChanged );
     }
 
     /// <summary>
     /// Links the selected printed or OCR citation text to library records as one Undo step without changing its visible text. A block
     /// without an ID receives a new one in the same step; a pending draft of the resource is refused so the anchor matches the book.
     /// </summary>
-    public async Task<CitationLinkTarget> LinkExistingCitationAsync( SourceBuffer buffer, int anchor, int active, ImmutableArray<CitationItem> items,
+    public static async Task<CitationLinkTarget> LinkExistingCitationAsync( this EditingSession session, SourceBuffer buffer, int anchor, int active, ImmutableArray<CitationItem> items,
         CancellationToken ct = default )
     {
-        RequireRevisionContent( buffer );
+        session.RequireRevisionContent( buffer );
         if ( buffer.Modified )
         {
             throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
         }
 
-        var library = Project.Citations;
-        var target = CitationLinks.Describe( Project.After!, buffer.Path, buffer.Draft, anchor, active, ct );
+        var library = session.Project.Citations;
+        var target = CitationLinks.Describe( session.Project.After!, buffer.Path, buffer.Draft, anchor, active, ct );
         var linked = CitationLinks.Link( library, target, items );
         if ( target.NewId is null )
         {
-            ChangeCitations( library, linked );
+            session.ChangeCitations( library, linked );
             return target;
         }
 
-        await RevisionTransactionAsync( async ( book, token ) =>
+        await session.EditRevisionWithCitationsAsync( async ( book, token ) =>
             {
                 await book.ReplaceDocumentSourceAsync( buffer.Path, CitationLinks.GiveId( book.GetDocumentSource( buffer.Path ), target, token ), token ).ConfigureAwait( false );
-                return new RevisionEdit( book, [], Citations: linked );
+                return linked;
             },
             ErrorText.CitationAnchorChanged,
             ct );
@@ -72,11 +78,4 @@ public sealed partial class EditingSession
             .Where( occurrence => !previous.TryGetValue( occurrence.Id, out var existing ) || existing.Anchor != occurrence.Anchor )
             .Select( occurrence => occurrence.Anchor );
     }
-
-    private Snapshot CaptureCitations( Book revision, CancellationToken ct ) =>
-        Capture( revision, ct ) with
-        {
-            Citations = Project.Citations,
-            CitationOnly = true
-        };
 }

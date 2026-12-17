@@ -1,13 +1,12 @@
-using Vipl.BookProof.Core;
 
-namespace Vipl.BookProof.TestFixtures;
+namespace Vipl.BookProof.References.Tests;
 
-public abstract partial class BookFixtureSuite
+public sealed partial class ReferenceSuite
 {
     // #659: the original #390 records and source session exercise both Core transactions and References commands.
-    protected const string CitationQuote = "(Жић, 2024)";
+    private const string CitationQuote = "(Жић, 2024)";
 
-    protected static CitationLibrary CitedWorks()
+    private static CitationLibrary CitedWorks()
     {
         var first = new BibliographicKey( "zotero", "personal", "A" );
         var second = first with
@@ -42,13 +41,13 @@ public abstract partial class BookFixtureSuite
     }
 
     /// <summary>The cited works without occurrences, as a project holds them right after an import.</summary>
-    protected static CitationLibrary CitationRecords() => CitedWorks() with
+    private static CitationLibrary CitationRecords() => CitedWorks() with
     {
         Occurrences = []
     };
 
     /// <summary>A citation session whose library holds the records and whose chapter source is open for selection.</summary>
-    protected static ( EditingSession Session, SourceBuffer Buffer, string Source ) CitationLinkSession( string path, Book book )
+    private static ( EditingSession Session, SourceBuffer Buffer, string Source ) CitationLinkSession( string path, Book book )
     {
         var session = new EditingSession( new()
         {

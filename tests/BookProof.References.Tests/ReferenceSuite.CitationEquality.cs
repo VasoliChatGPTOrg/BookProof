@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReferenceSuite
 {
     // Issue #500 (TD-53): citation records keep creators, cited items, references and clusters in immutable arrays, whose own
     // equality compares array identity. The records compare and hash those arrays by content, so a record built again from

@@ -112,30 +112,6 @@ public static class CitationAnchors
     public static bool ResolvesAsSaved( Book revision, CitationAnchor anchor ) =>
         Resolve( revision, anchor ) is { Status: CitationAnchorStatus.Resolved } resolved && resolved.Path == anchor.Path && resolved.Start == anchor.Start;
 
-    internal static CitationLibrary? Relocate( CitationLibrary library, Book revision, string from, string to )
-    {
-        if ( library.Occurrences.IsEmpty || Relocation( revision, from, to ) is not { } move )
-            return null;
-
-        var occurrences = library.Occurrences.ToBuilder();
-        var changed = false;
-        for ( var index = 0; index < occurrences.Count; index ++ )
-        {
-            if ( move( occurrences[ index ].Anchor ) is not { } anchor )
-                continue;
-
-            occurrences[ index ] = occurrences[ index ] with
-            {
-                Anchor = anchor
-            };
-            changed = true;
-        }
-        return changed ? library with
-        {
-            Occurrences = occurrences.ToImmutable()
-        } : null;
-    }
-
     /// <summary>
     /// After a rename or split from <paramref name="from"/> to <paramref name="to"/>, moves an anchor whose element left its saved
     /// document and resolves in the target; null for an anchor that stays. The citation library and the reference systems (#606) share it.

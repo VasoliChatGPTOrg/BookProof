@@ -11,6 +11,7 @@ public static class ReferenceProject
     {
         var project = await ReviewProject.LoadAsync( path, cancellationToken ).ConfigureAwait( false );
         _ = project.References;
+        _ = project.Citations;
         return project;
     }
 
