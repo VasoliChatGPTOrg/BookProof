@@ -11,7 +11,6 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.PrintModel;
-using Vipl.BookProof.PrintSetup;
 using Vipl.BookProof.PrintSetup.Localization;
 using Vipl.BookProof.UI.Controls;
 using Xunit;
