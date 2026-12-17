@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.PdfEvidence.Tests;
