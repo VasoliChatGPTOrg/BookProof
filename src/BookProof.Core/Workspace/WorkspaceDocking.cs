@@ -100,10 +100,11 @@ public sealed class WorkspaceDockingState
 
         var result = new WorkspaceDockingState();
         var counts = new Dictionary<ToolDockRegion, int>();
-        var extensions = saved?.Panes?.Keys.Where( IsModulePane ).Order( StringComparer.Ordinal ) ?? Enumerable.Empty<string>();
+        var panes = saved?.Panes;
+        var extensions = panes?.Keys.Where( IsModulePane ).Order( StringComparer.Ordinal ) ?? Enumerable.Empty<string>();
         foreach ( var ( id, region ) in Defaults.Concat( extensions.Select( id => ( id, ToolDockRegion.Right ) ) ) )
         {
-            var source = saved?.Panes?.GetValueOrDefault( id );
+            var source = panes?.GetValueOrDefault( id );
             var order = counts.GetValueOrDefault( region );
             counts[ region ] = order + 1;
             result.Panes[ id ] = new()
