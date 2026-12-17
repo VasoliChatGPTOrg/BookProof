@@ -81,10 +81,7 @@ public sealed class PrintEngineTests
         Assert.DoesNotContain( desktop.Descendants( "Import" ), item => item.Attribute( "Project" )?.Value == import );
         Assert.Contains( Project( "SingleView" ).Descendants( "Import" ), item => item.Attribute( "Project" )?.Value == import );
         Assert.Contains( Project( "Print" ).Descendants( "Import" ), item => item.Attribute( "Project" )?.Value == "PeachPDF.Notices.props" && item.Attribute( "Condition" ) is null );
-        foreach ( var tool in new[] { "package.py", "publish_browser.py" } )
-        {
-            Assert.Contains( "bundled_notices.write(", File.ReadAllText( Path.Combine( Root, "scripts", tool ) ) );
-        }
+        Assert.Contains( "bundled_notices.write(", File.ReadAllText( Path.Combine( Root, "scripts", "package.py" ) ) );
         var names = Assert.Single( Parse( "App", "Startup/BundledAssets.cs" ).DescendantNodes().OfType<VariableDeclaratorSyntax>(),
             variable => variable.Identifier.ValueText == "LicenseNames" );
         var declared = names.Initializer!.DescendantNodes().OfType<LiteralExpressionSyntax>().Select( literal => literal.Token.ValueText );

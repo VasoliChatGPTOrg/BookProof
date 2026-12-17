@@ -167,8 +167,8 @@ in `AssemblyInfo.cs`. Every head, the browser included, reads and renders PDF sc
 
 ```sh
 dotnet workload install wasm-tools
-python3 scripts/publish_browser.py --output artifacts/browser      # static site and versioned ZIP
-python3 -m http.server --directory artifacts/browser/site          # then open http://localhost:8000/?demo
+dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish
+dotnet msbuild build/Browser.proj                                 # static site and versioned ZIP
 npm ci --prefix tests/browser                                      # the pinned Playwright and fflate
 node tests/browser/smoke.mjs artifacts/browser/site
 dotnet test tests/BookProof.SingleView.Tests -c Release   # headless single-view checks
@@ -309,7 +309,7 @@ by hand; every choice below is the SDK default unless the table names the projec
 | Head | Runtime | Code generation | Trimming | Packaging |
 |---|---|---|---|---|
 | Desktop (`src/BookProof.App`) | CoreCLR | JIT with tiered compilation; no ReadyToRun or Native AOT | None | `dotnet publish -r <rid> --self-contained true` (build.yml, `scripts/publish.sh`); Windows is one compressed single-file executable that extracts its native libraries, Linux and macOS a folder |
-| Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `scripts/publish_browser.py`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
+| Browser (`src/BookProof.Browser`) | Mono WebAssembly (`UseMonoRuntime=true`, `browser-wasm`) | Interpreter; no WebAssembly AOT (`RunAOTCompilation` unset). SIMD and WebAssembly exceptions on, one thread | `TrimMode=full`, any trim warning fails the publish | Static site from `build/Browser.proj`; `dotnet.native.wasm` is relinked with Emscripten because PDFium is linked into it |
 | Android (`src/BookProof.Android`) | CoreCLR (`_AndroidRuntime=CoreCLR`), the .NET 11 Android default | Composite partial ReadyToRun (`PublishReadyToRun=true` because the Release publish is trimmed); the JIT compiles the rest | `TrimMode=partial` (project setting) | APK (`AndroidPackageFormat=apk`), `android-arm64` and `android-x64`, zip alignment 16 KB |
 | iOS (`src/BookProof.iOS`) | CoreCLR, per the .NET 11 documentation: Mono is no longer supported for `net11.0-ios` | Per the same documentation, composite ReadyToRun plus the CoreCLR interpreter, since Apple platforms forbid a JIT. **Unverified** for this app: the build log does not name the runtime or code generation | Simulator build not linked (`MtouchLink=None`, project setting); device build unknown | Unsigned `iossimulator-arm64` app only; no device build |
 

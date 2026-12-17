@@ -1422,7 +1422,9 @@ jobs:
         id: browser-package
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
-        run: python3 scripts/publish_browser.py --version "$BUILD_VERSION" --output artifacts/browser
+        run: |
+          dotnet publish src/BookProof.Browser -c Release -o artifacts/browser/publish -p:BuildVersion="$BUILD_VERSION"
+          dotnet msbuild build/Browser.proj -p:BuildVersion="$BUILD_VERSION"
       - name: Verify restored platform packages
         if: needs.prepare.outputs.has_modules == 'true'
         uses: ./.github/actions/product-composition
