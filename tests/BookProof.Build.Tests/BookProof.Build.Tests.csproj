@@ -11,6 +11,7 @@
     <ProjectReference Include="../../tools/BookProof.Packaging/BookProof.Packaging.csproj" />
     <ProjectReference Include="../../tools/BookProof.CodeMetrics/BookProof.CodeMetrics.csproj" ReferenceOutputAssembly="false" />
     <AssemblyMetadata Include="MetricsTool" Value="$(MSBuildThisFileDirectory)../../tools/BookProof.CodeMetrics/bin/$(Configuration)/net11.0/BookProof.CodeMetrics.dll" />
+    <Compile Include="../../tools/BookProof.CodeMetrics/EditionSyntax.cs" Link="EditionSyntax.cs" />
     <PackageReference Include="YamlDotNet" Version="18.1.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>
