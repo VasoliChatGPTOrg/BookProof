@@ -13,6 +13,13 @@ namespace Vipl.BookProof.Review.Tests;
 
 public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] ) )
 {
+    /// <summary>The chapter pair and its comparison with default options.</summary>
+    private static async Task<( Book Before, Book After, Comparison Comparison )> ComparedChapters( string before, string after )
+    {
+        var ( original, revision ) = await ChapterPair( before, after );
+        return ( original, revision, ComparisonEngine.Compare( original, revision, new() ) );
+    }
+
     // #656. The differences menu keeps the batch separate and resolves localized labels when it is built.
     [ Fact ]
     public void ChangeMenuUsesCurrentLabels()

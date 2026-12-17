@@ -7,13 +7,6 @@ public abstract class ComparisonFixtures : BookFixtureSuite
 {
     public static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
 
-    /// <summary>The chapter pair and its comparison with default options.</summary>
-    public static async Task<( Book Before, Book After, Comparison Comparison )> ComparedChapters( string before, string after )
-    {
-        var ( original, revision ) = await ChapterPair( before, after );
-        return ( original, revision, ComparisonEngine.Compare( original, revision, new() ) );
-    }
-
     // #656 and #667. Start corrections and draft application with every occurrence reviewed.
     public static async Task<( EditingSession Session, Comparison Comparison )> ReviewedFixtureAsync()
     {
