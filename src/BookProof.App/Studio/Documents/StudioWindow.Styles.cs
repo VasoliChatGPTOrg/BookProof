@@ -34,8 +34,6 @@ public sealed partial class StudioWindow
 
     private bool CanApplyNamedStyle() => StyleInspector.CanApplyNamedStyle();
 
-    internal Task CssSourceTask => StyleInspector.CssSourceTask;
-
     private ImmutableArray<string> _styleManagementCommands = [];
     private ImmutableArray<string> _styleSelectionCommands = [];
 

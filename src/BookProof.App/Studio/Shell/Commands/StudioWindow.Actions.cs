@@ -131,12 +131,7 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>Dispatches a command; <see cref="WhenIdleAsync"/> waits for it wherever it was started (TD-87, #640).</summary>
-    internal Task ExecuteAsync( string id )
-    {
-        var dispatch = DispatchCommandAsync( id );
-        TrackStarted( dispatch );
-        return dispatch;
-    }
+    internal Task ExecuteAsync( string id ) => TrackStarted( DispatchCommandAsync( id ) );
 
     private async Task DispatchCommandAsync( string id )
     {

@@ -74,16 +74,18 @@ public sealed partial class StudioWindow
 
     /// <summary>
     /// Remembers a command or navigation that the interface started until it returns, so that <see cref="WhenIdleAsync"/> waits
-    /// for it: a shortcut, a floating tool window, a file block, a follow-up command or a diagnostic row starts work outside the
+    /// for it: a shortcut, a floating tool window, a file block, a follow-up command, a diagnostic row, a DOM inspector item or a CSS rule link starts work outside the
     /// router's own last execution.
     /// </summary>
-    private void TrackStarted( Task work )
+    private Task TrackStarted( Task work )
     {
         _started.RemoveAll( started => started.IsCompleted );
         if ( !work.IsCompleted )
         {
             _started.Add( work );
         }
+
+        return work;
     }
 
     /// <summary>Cancels every running operation; each stops without applying its results, so the workspace keeps what it shows.</summary>

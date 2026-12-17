@@ -65,7 +65,9 @@ public sealed partial class StudioWindow
             window.StructureInspector.Clear();
         }
 
-        public async Task OpenCssRuleAsync( DocumentLocation location )
+        public Task OpenCssRuleAsync( DocumentLocation location ) => window.TrackStarted( OpenStylesheetRuleAsync( location ) );
+
+        private async Task OpenStylesheetRuleAsync( DocumentLocation location )
         {
             try
             {

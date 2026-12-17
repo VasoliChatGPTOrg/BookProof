@@ -31,7 +31,7 @@ internal sealed partial class GuiSuite
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             code.Select( 0, 0 );
             link.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            Pump( studio.CssSourceTask );
+            Pump( studio.WhenIdleAsync() );
             Dispatcher.UIThread.RunJobs();
             code = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( code.CaretOffset == code.Text.IndexOf( "p{line-height", StringComparison.Ordinal ), $"The rule link did not open the rule in its source: caret {code.CaretOffset}" );

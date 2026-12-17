@@ -58,7 +58,7 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
                 // Selecting the inspected element again, also when the tree is rebuilt, never navigates.
                 if ( !_showingDom.Suppressed && tree.SelectedItem is TreeViewItem { Tag: DomNode node } && _domInspected is { } latest && node != latest.Node )
                 {
-                    Navigation = SelectDomNodeAsync( latest.Side, latest.Path, node );
+                    _ = SelectDomNodeAsync( latest.Side, latest.Path, node );
                 }
             };
         }
@@ -80,7 +80,7 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
                     Classes = { StudioClasses.BreadcrumbItem }
                 };
                 Describe( crumb, ControlsText.Format( EpubStructureText.SelectElement, DomLabel( node ) ) );
-                crumb.Click += ( _, _ ) => Navigation = SelectDomNodeAsync( side, path, node );
+                crumb.Click += ( _, _ ) => _ = SelectDomNodeAsync( side, path, node );
                 breadcrumb.Children.Add( crumb );
             }
 
@@ -88,9 +88,6 @@ public sealed class DomInspector( TreeView tree, WrapPanel breadcrumb, Func<Docu
             tree.Items.Add( DomItem( outline.Nodes, trail, 0 ) );
         }
     }
-
-    /// <summary>The navigation that a breadcrumb item or DOM tree node started; tests wait for it.</summary>
-    public Task Navigation { get; private set; } = Task.CompletedTask;
 
     /// <summary>The tree item for the path element at <paramref name="level"/>, expanded with its children down to the inspected element.</summary>
     private static TreeViewItem DomItem( ImmutableArray<DomNode> nodes, ImmutableArray<DomNode> trail, int level )

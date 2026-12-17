@@ -25,6 +25,22 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-17 (late night) — TD-87: DOM inspector and CSS rule links
+
+- **Two more hooks retire.** `DomStructureTask` (EpubStructure's `DomInspector.Navigation`) and `CssSourceTask`
+  (Formatting's `ParagraphInspector.CssSourceTask`) were set from breadcrumb, tree and cascade link events without
+  `EventWork`. The window now tracks the navigation it hands to each inspector (`TrackStarted` returns the task), so
+  the module properties are gone and their two test waits call `WhenIdleAsync`. No assertion changed.
+- **Verification:** Formatting.Tests 99/99, EpubStructure.Tests 11/11, DOM, cascade, readiness and overview GUI
+  checks, style clean. Full GUI suite 885/886 in four shards: the one failure, "Locked synchronization moves the
+  follower while the leader keeps scrolling", is a wall-clock check (16 leader steps of 40 ms, no idle wait inside the
+  loop) that passed alone 5 of 5 times on the same build; it is load-sensitive and does not touch the changed code.
+- **Main does not build the App at the moment** (not this change): b26a76e8 (#675) moved `Title` and `ShowAsync`
+  into `ReferenceDialogPresenter`, a base class that implements no interface, so CA1822 asks for static members.
+  Local verification used a temporary, uncommitted workaround (the base implements `IDialogPresenter<Window>` and
+  `Title` is virtual); the owner of #675 should pick the real fix.
+- **CI:** builds 2256–2273 that contain 42f38744 were cancelled or skipped their GUI shards; 2282/2283 were running.
+
 ## 2026-12-17 (night) — TD-87: the idle wait covers event handlers
 
 - **`EventWork.WhenIdle()`.** The one place that starts work from void event handlers now counts the work it started

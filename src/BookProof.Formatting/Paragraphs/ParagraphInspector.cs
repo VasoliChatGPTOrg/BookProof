@@ -308,9 +308,6 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
         };
     }
 
-    /// <summary>The stylesheet navigation a cascade source link started; tests wait for it.</summary>
-    public Task CssSourceTask { get; private set; } = Task.CompletedTask;
-
     /// <summary>
     /// Lists each property of the inspected element with its computed value, the value the cascade specifies and its
     /// rule, the ancestor an inherited value comes from, and the declarations it overrides. A rule's location opens
@@ -356,7 +353,7 @@ public sealed class ParagraphInspector( IParagraphInspectorHost host )
             Classes = { StudioClasses.CssSource }
         };
         Describe( link, ControlsText.Format( FormattingText.OpenCssRule, text ) );
-        link.Click += ( _, _ ) => CssSourceTask = host.OpenCssRuleAsync( new DocumentLocation( side, declaration.Origin )
+        link.Click += ( _, _ ) => _ = host.OpenCssRuleAsync( new DocumentLocation( side, declaration.Origin )
         {
             SourceOffset = declaration.Offset
         } );
