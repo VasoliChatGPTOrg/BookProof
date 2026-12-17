@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace Vipl.BookProof.DocumentModel.Tests;
+namespace Vipl.BookProof.DocumentModel.Contracts;
 
-public sealed partial class DocumentSuite
+public sealed partial class DocumentContractSuite
 {
     // Issue #42 (EPUB-06): CSS inspection distinguishes specified and inherited values with their selector and source rule
     // location. Issue #498 (TD-51): a rule whose selector does not parse is skipped instead of failing the inspection.

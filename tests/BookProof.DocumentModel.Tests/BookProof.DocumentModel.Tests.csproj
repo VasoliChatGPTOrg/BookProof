@@ -5,13 +5,8 @@
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
-    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../../src/BookProof.Markup/BookProof.Markup.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../../src/BookProof.Projection/BookProof.Projection.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
-    <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="../../src/BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
-    <None Include="../../samples/revision.epub" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -125,6 +125,7 @@
   <Project Path="tests/BookProof.DocumentNavigation.Tests/BookProof.DocumentNavigation.Tests.csproj" />
   <Project Path="tests/BookProof.EpubNavigation.Tests/BookProof.EpubNavigation.Tests.csproj" />
   <Project Path="tests/BookProof.StyleEngine.Tests/BookProof.StyleEngine.Tests.csproj" />
+  <Project Path="tests/BookProof.DocumentModel.Contracts/BookProof.DocumentModel.Contracts.csproj" />
   <Project Path="tests/BookProof.DocumentModel.Tests/BookProof.DocumentModel.Tests.csproj" />
   <Project Path="tests/BookProof.BlockEditing.Tests/BookProof.BlockEditing.Tests.csproj" />
   <Project Path="tests/BookProof.Notes.Tests/BookProof.Notes.Tests.csproj" />

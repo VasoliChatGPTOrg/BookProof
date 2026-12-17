@@ -498,8 +498,8 @@
       "version": "1.0.0",
       "project": "src/BookProof.DocumentModel/BookProof.DocumentModel.csproj",
       "assets": ["lib/net11.0/BookProof.DocumentModel.dll"],
-      "dependencies": ["BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Core", "BookProof.Module.Projection", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel"],
-      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "dependencies": ["BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Core"],
+      "inputs": ["build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.DocumentModel.Tests/BookProof.DocumentModel.Tests.csproj",
@@ -1056,6 +1056,26 @@
         "BookProof.Module.UI"
       ],
       "inputs": ["build/test-host"]
+    },
+    {
+      "id": "document-design",
+      "project": "tests/BookProof.DocumentModel.Contracts/BookProof.DocumentModel.Contracts.csproj",
+      "kind": "test",
+      "dependencies": [
+        "BookProof.Module.BookModel",
+        "BookProof.Module.Core",
+        "BookProof.Module.DocumentModel",
+        "BookProof.Module.Markup",
+        "BookProof.Module.Projection",
+        "BookProof.Module.Projects",
+        "BookProof.Module.Validation",
+        "BookProof.Module.WorkspaceModel"
+      ],
+      "inputs": [
+        "build/test-host",
+        "samples/revision.epub",
+        "tests/BookProof.TestFixtures"
+      ]
     },
     {
       "id": "review-transactions",

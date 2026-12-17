@@ -19,7 +19,7 @@ define('BlockEditing', 'BookModel Core DocumentModel Generators Markup Projects 
 define('BookModel', 'Core Generators Markup PortableStorage');
 define('Composition', 'Generators');
 define('Core', '');
-define('DocumentModel', 'BookModel Core Generators Markup Projection Projects SourceModel Validation WorkspaceModel');
+define('DocumentModel', 'BookModel Core Generators Markup SourceModel');
 define('DocumentNavigation', 'BookModel Core DocumentModel Generators Markup Projection Projects SourceModel TextComparison Validation WorkspaceModel');
 define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
 define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects SourceModel TextComparison UI Validation WorkspaceModel');
@@ -149,4 +149,16 @@ test('review transactions track both producers and shared fixtures without rebui
   const after = plan(registry, {...files, [path]: ['100644', 'changed']});
   assert.notEqual(contract(after), contract(original));
   assert.deepEqual(after.modules.map(item => item.version), original.modules.map(item => item.version));
+});
+
+// #667. A session change must recheck draft application without rebuilding the document model.
+test('document design follows project edits independently of document-only tests', () => {
+  const contract = result => result.contracts.find(entry => entry.id === 'document-design').key;
+  const model = result => result.modules.find(entry => entry.id === id('DocumentModel')).fingerprint;
+  for (const path of ['src/BookProof.Projects/Session.cs', 'src/BookProof.Projection/Projection.cs',
+    'tests/BookProof.TestFixtures/BookFixtureSuite.cs']) {
+    const after = plan(registry, {...files, [path]: ['100644', 'edited']});
+    assert.equal(model(after), model(original), path);
+    assert.notEqual(contract(after), contract(original), path);
+  }
 });

@@ -1,10 +1,10 @@
 using Xunit;
 using Vipl.BookProof.TestFixtures;
 
-namespace Vipl.BookProof.DocumentModel.Tests;
+namespace Vipl.BookProof.DocumentModel.Contracts;
 
 // #643. Design source mapping and CSS inspection cases moved from Core with their owner.
-public sealed partial class DocumentSuite : BookFixtureSuite
+public sealed partial class DocumentContractSuite : BookFixtureSuite
 {
     private static TextProjection DefaultProjection( Book book ) =>
         TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );

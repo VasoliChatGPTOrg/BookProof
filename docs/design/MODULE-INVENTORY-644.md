@@ -114,6 +114,12 @@ leaving the EPUB navigation and style engine builds reusable.
 These counts describe the potential impact of a change. Cache hits and
 parallel scheduling determine the actual elapsed time.
 
+The document-design contract owns four Design scenarios using shared EPUB
+fixtures, draft application, projection and export. Seven document-only cases
+run in DocumentModel. Both sets retain Linux and macOS coverage. With a cold
+cache DocumentModel can start in wave 5 instead of 7. The longest dependency
+chain spans 10 packages instead of 11 (#667).
+
 ## Edition and editor dependencies (#651, #654, #656, #671)
 
 The generated Reading composition includes Core, Composition, UI, Preferences,

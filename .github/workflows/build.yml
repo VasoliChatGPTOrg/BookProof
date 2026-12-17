@@ -559,49 +559,9 @@ jobs:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
 
-  independent-11:
-    name: Find independent packages in wave 11
-    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 10 && needs.module-wave-10.result != 'skipped' && contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      workers: ${{ steps.select.outputs.workers }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - id: select
-        uses: actions/github-script@v9
-        env:
-          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[10]) }}
-        with:
-          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
-
-  module-wave-11:
-    name: ${{ matrix.module }}
-    needs: [prepare, module-wave-10, independent-11]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 10 && ((needs.independent-11.result == 'skipped' && needs.module-wave-10.result == 'success') || (needs.independent-11.result == 'success' && needs.independent-11.outputs.workers != '')) }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.independent-11.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[10])) }}
-    concurrency:
-      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
-      cancel-in-progress: false
-    uses: ./.github/workflows/module.yml
-    with:
-      module: ${{ matrix.module }}
-      upstream_pattern: ${{ matrix.pattern }}
-    secrets:
-      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
-      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
-
   module-builds:
     name: Verified module composition
-    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10, module-wave-11]
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10]
   # End generated module jobs.
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_modules == 'true' }}
     runs-on: ubuntu-latest
@@ -1217,6 +1177,19 @@ jobs:
         uses: ./.github/actions/integration-tests
         with:
           project: BookProof.Tests
+      - name: Test document design against the locked packages
+        id: document-design
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          dotnet test tests/BookProof.DocumentModel.Contracts -c Release -m:1 \
+            -p:BookProofBuildingModule=contract.document-design --results-directory artifacts/document-design
+      - name: Retain native document design results
+        if: ${{ !cancelled() && (steps.document-design.outcome == 'success' || steps.document-design.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: document-design-macos
+          path: artifacts/document-design/*.trx
+          if-no-files-found: error
 
   gui-macos:
     name: GUI tests (macOS ${{ matrix.shard }})
