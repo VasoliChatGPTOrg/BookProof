@@ -11,8 +11,8 @@ const sarif = require('../.github/actions/verification-summary/sarif.cjs');
 const downstream = [
   'AutoPropertyCanBeMadeGetOnly.Global', 'ClassNeverInstantiated.Global', 'CollectionNeverQueried.Global',
   'CollectionNeverUpdated.Global', 'EventNeverSubscribedTo.Global', 'MemberCanBePrivate.Global',
-  'MemberCanBeProtected.Global', 'NotAccessedPositionalProperty.Global', 'UnusedAutoPropertyAccessor.Global',
-  'UnusedMember.Global', 'UnusedMemberInSuper.Global', 'UnusedMethodReturnValue.Global',
+  'MemberCanBeProtected.Global', 'NotAccessedPositionalProperty.Global', 'PropertyCanBeMadeInitOnly.Global',
+  'UnusedAutoPropertyAccessor.Global', 'UnusedMember.Global', 'UnusedMemberInSuper.Global', 'UnusedMethodReturnValue.Global',
   'UnusedParameter.Global', 'UnusedType.Global'
 ];
 const configPath = '.bookproof/modules/qodana-scope.yaml';

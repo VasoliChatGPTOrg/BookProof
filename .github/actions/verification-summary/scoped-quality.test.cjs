@@ -43,6 +43,17 @@ test('each package and its tests have disjoint Qodana scopes, distinct from inte
   }
 });
 
+// #643, #670. Run 2220 could not see the setters used by DocumentSurfaces in an isolated WorkspaceModel scan.
+test('init-only suggestions require consumers and remain enabled in whole-solution Qodana', () => {
+  const data = inputs('.');
+  const owner = 'BookProof.Module.WorkspaceModel';
+  const rule = '  - name: PropertyCanBeMadeInitOnly.Global';
+  assert.ok(config(data, {...source, owner}).includes(rule + '\n    paths:\n      - "src/BookProof.WorkspaceModel"'));
+  assert.ok(!config(data, {...tests, owner}).includes(rule));
+  assert.ok(!config(data, integrated).includes(rule));
+  assert.ok(!data.policy.includes(rule));
+});
+
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'analysis-'));
   t.after(() => rmSync(root, {recursive: true, force: true}));
