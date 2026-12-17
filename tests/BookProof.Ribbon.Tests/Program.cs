@@ -551,18 +551,25 @@ var views = ToolLayout( [ glossaryView ] );
 
 // #647. A missing adapter must not silently turn an installed view into an empty pane.
 Check( panelLayout.Views<List<string>>().Create( sourcePane.Id ) is null, "Actions alone need no view adapter" );
+
 Check( InvalidPanelBinding( glossary.Id, () => views.Views<List<string>>().Create( glossary.Id ) ), "A view requires its declared context" );
 
 var firstWindow = views.Views<List<string>>();
+
 var secondWindow = views.Views<List<string>>();
+
 var contexts = 0;
+
 firstWindow.Bind( () =>
 {
-    contexts++;
+    contexts ++;
     return "First";
 } );
+
 secondWindow.Bind( () => "Second" );
+
 Check( InvalidPanelBinding( glossary.Id, () => secondWindow.Bind( () => "Duplicate" ) ), "One window provides each context once" );
+
 Check( firstWindow.Create( indexPane.Id ) is null && contexts == 0, "An omitted panel never requests a window service" );
 
 var firstPanel = firstWindow.Create( glossary.Id )!;
