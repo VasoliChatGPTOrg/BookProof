@@ -25,6 +25,53 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-17 — TD-87 (#640): load races reproduced and fixed, one idle wait for GUI tests
+
+The owner resumed this runner on issues after the modularization handoff. TD-87 was unassigned and not `active`.
+VasoliChatGPT asked on 2026-12-15 to reproduce each of the three load-sensitive checks before changing mechanics.
+
+- **Automation partial Apply (reproduced, fixed).** "Automation discards a pending partial Apply when another view
+  replaces the plan" protects #648 and #598: a plan saved before the partial Apply's worker returns retires the
+  transaction. The check replaces the plan right after `ExecuteAsync` returns. When the main thread is preempted
+  between `Task.Run` and its `await`, the worker in `RevisionTransforms.ApplyAcceptedAsync` (and the one in the Core
+  transaction) can finish first; the continuations then run synchronously inside `ExecuteAsync` and commit before
+  the test replaces the plan. Reproduction: a temporary spin until each worker completed, placed before both awaits,
+  made the check fail every time with the CI message "The replaced plan wrote its chosen stages into the book".
+  Fix: the accept worker's result returns in a later dispatcher turn
+  (`ConfigureAwaitOptions.ContinueOnCapturedContext | ForceYielding`, as `EditingSession.Drafts` already does), so a
+  plan replaced or a request cancelled after the command started always reaches `ct.ThrowIfCancellationRequested()`
+  first. With the injection still present the check passed.
+- **Status bar Cancel (reproduced, fixed).** "The status bar reports a running operation and its Cancel stops it…"
+  protects the status bar contract: Cancel stops an opening without replacing the book. The 1.7 KB sample reads so fast
+  that the same preemption lets `ProjectInputs.OpenBookAsync` continue synchronously, replace the book and start
+  presenting it before Cancel. The same injection reproduced "UI task did not complete" every time. Fix: the project,
+  book and scan reads in `ProjectInputs` return in a later turn (`ReadReturnsInLaterTurn`); the injected check passed.
+- **Reading columns (not reproduced, unchanged).** "Reading columns follow the pane width…" passed 30 of 30 runs
+  beside a concurrent three-shard GUI run, and with a 1.5 s delay injected into the review analysis worker. Its one
+  failure (offset 1335, block at 2055, partial run at 1a6fb912) stays an observation; no mechanics were changed.
+- **One idle wait.** `WorkProgress.WhenIdle()` completes when the last reported run ends or is cancelled (Shell test
+  "The idle wait completes only after the last reported run ends or is cancelled"). `StudioWindow.WhenIdleAsync()`
+  waits for the router's last command and that idle state until neither runs. The GUI helpers `Execute` and `Settle`
+  wait on it; `Settle` previously pumped `CommandTask`, which the idle wait includes. No assertion changed. The 29 feature
+  hooks stay; they retire one by one as later slices show that the idle wait covers each use.
+- **Verification.** A full four-shard GUI run with the idle wait (885 top-level checks at 8a457236 plus these changes)
+  passed 881. Two of the four failures were regressions on main, fixed in this batch (below). The other two also fail
+  without the idle wait. Findings, Shell, Preparation and Automation tests pass; the style check is clean; the clone check
+  reports no clone in a changed file (its 182 new entries elsewhere predate this work).
+- **Regressions on main fixed here.** "Blocked semantic Export navigates committed errors…" failed alone: 5b0f2cf3 (#681)
+  moved blocked-write navigation into Findings and dropped the branch that restored the refusal when nothing could be
+  selected, so "Opened Validation" replaced "Validation failed". `FileBlockNavigator.OpenAsync` returns the refusal again
+  (new Findings test). "Every supplied icon geometry represents a command…" reported `float`: 1f621c62 (#651) gave the
+  dock actions ShellText captions, which the check's source pattern did not recognize; the pattern accepts any catalog.
+- **Still failing, not caused here, left to their owners.** "Content commands follow both books, PDF focus and the return
+  to editing" fails alone with and without these changes, also at f42d6d02, at its check after `Execute( demo, "edit" )`:
+  no source registers a command with the ID `edit`, and PDF focus stays (#646, TD-82, an area under active change).
+  "Manual completion cancels an already queued typing popup…" fails under load at its first check, before the test runs a
+  command: 3 of 15 loaded runs without the idle wait, 1 of 15 with it. The typing request was not pending right after the
+  keystroke; it is not yet reproduced deterministically.
+- **Commits.** e04d307f (load races), ce50b5be (blocked write refusal), f42d6d02 (dock icon pattern) and 5a17855a (idle
+  wait), pushed to main. Next TD-87 slices: retire feature hooks whose uses the idle wait covers.
+
 ## 2026-12-15 — Handoff: modularization stopped at the owner's request (#649, #677, epic #643)
 
 The owner asked for a full stop and a complete handoff, and then for everything to be merged to main and the
