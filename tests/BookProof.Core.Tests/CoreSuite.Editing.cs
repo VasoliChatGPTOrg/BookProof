@@ -14,8 +14,7 @@ internal sealed partial class CoreSuite
         await Test( "HTML source edits refresh projections and preserve all other EPUB resources",
             async () =>
             {
-                var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-                var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
+                var book = await Sample( "revision.epub" );
                 var original = book.Resources.ToDictionary( x => x.Key, x => x.Value.ToArray() );
                 var source = book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR correction" );
                 await book.ReplaceDocumentSourceAsync( "book.xhtml", source );
@@ -32,8 +31,7 @@ internal sealed partial class CoreSuite
         await Test( "Malformed XHTML and non-content source edits are rejected atomically",
             async () =>
             {
-                var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-                var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
+                var book = await Sample( "revision.epub" );
                 var source = book.GetDocumentSource( "book.xhtml" );
                 var dom = book.Documents[ 0 ].Dom;
                 foreach ( var invalid in new[]
@@ -69,8 +67,7 @@ internal sealed partial class CoreSuite
         await Test( "Auxiliary XHTML source edits survive project save and export",
             async () =>
             {
-                var dir = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
-                var book = await Book.LoadAsync( Path.Combine( dir, "revision.epub" ) );
+                var book = await Sample( "revision.epub" );
                 var source = book.GetDocumentSource( "nav.xhtml" ).Replace( "A small editorial test", "Navigation title" );
                 await book.ReplaceDocumentSourceAsync( "nav.xhtml", source );
                 var project = new ReviewProject

@@ -1186,21 +1186,6 @@
   },
   {
     "path": "tests/BookProof.Core.Tests/CoreSuite.Editing.cs",
-    "tokens": 48,
-    "code": "await Test ( L , async ( ) => { var dir = Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ; var book = await Book . LoadAsync ( Path . Combine ( dir , L ) ) ; var"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.Editing.cs",
-    "tokens": 60,
-    "code": "; } ) ; await Test ( L , async ( ) => { var dir = Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ; var book = await Book . LoadAsync ( Path . Combine ( dir , L ) ) ; var source = book . GetDocumentSource ( L )"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.Editing.cs",
-    "tokens": 60,
-    "code": "; } ) ; await Test ( L , async ( ) => { var dir = Path . GetFullPath ( Path . Combine ( AppContext . BaseDirectory , L ) ) ; var book = await Book . LoadAsync ( Path . Combine ( dir , L ) ) ; var source = book . GetDocumentSource ( L )"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.Editing.cs",
     "tokens": 41,
     "code": ") ; var rejected = false ; try { await session . ApplyDraftsAsync ( ) ; } catch ( InvalidDataException ) { rejected = true ; } Check ( rejected && ReferenceEquals ( session . Project . After , book )"
   },
