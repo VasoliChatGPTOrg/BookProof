@@ -112,6 +112,35 @@
   Prefer evidence-backed, incremental improvements over perfection or blanket
   rewrites. Audit this principle in periodic quality reviews (initial audit #527).
 
+## Semantic C# investigation and refactoring
+
+- Prefer symbol-aware IDE/LSP tools and Roslyn-based queries to reading large
+  sets of C# files into agent context. Start from the owning module/project and
+  relevant specification, then obtain declarations, references, implementations,
+  callers, overrides, type/dependency relationships and diagnostics as needed.
+  Use concise results with symbol names, paths and line ranges; read the relevant
+  bodies and surrounding contracts rather than dumping unrelated files. Text search
+  is useful for discovery, but is not a substitute for symbol resolution.
+- When a supported semantic rename, reference update, move or code fix is
+  available, use it instead of manually replacing text across files. Prefer
+  existing IDE/LSP refactoring, standard compiler analyzers and code fixes;
+  use Roslyn's syntax and semantic models for otherwise unsupported mechanical
+  transformations. Verify the diff, resolved symbols, affected project/target
+  configurations, diagnostics and relevant tests. Preserve unrelated source,
+  trivia, comments, formatting, behavior and test provenance.
+- Reuse version-compatible, free, existing tooling. If no semantic tool is
+  available, continue with focused source reads/edits and record the limitation;
+  implement only the missing reusable capabilities under #670, not a new
+  general-purpose framework, regex C# parser or Python script. A repository tool
+  must support project/module-scoped queries, bounded output and reviewable
+  changes, and must not silently modify generated or external sources.
+- Semantic results guide, but do not replace, reasoning about domain behavior,
+  reflection, DI, XAML bindings, generated code, conditional configurations,
+  external consumers and runtime contracts. Inspect the relevant non-C# sources
+  where static C# references cannot establish correctness. No full-solution load
+  or compilation per trivial query when a narrower, reusable workspace suffices.
+  Measure the effect on agent context, tool latency and correctness.
+
 ## Module changes
 
 - Use [the module inventory](docs/design/MODULE-INVENTORY-644.md) and
