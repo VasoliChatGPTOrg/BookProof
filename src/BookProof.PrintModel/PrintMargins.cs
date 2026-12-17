@@ -98,7 +98,7 @@ public static class PrintMargins
             return null;
 
         var parts = value[ CustomPrefix.Length .. ].Split( CustomSeparator );
-        var mirrored = parts.Length == 5 && parts[ 4 ] == MirroredSuffix;
+        var mirrored = parts is [ _, _, _, _, MirroredSuffix ];
         if ( parts.Length != 4 && !mirrored )
             return null;
 

@@ -27,20 +27,20 @@ public static class PaperCatalog
     /// <summary>The most formats a compact paper menu lists before it leads to the whole catalog (#415).</summary>
     public const int ShortListLimit = 12;
 
-    private sealed record Table( int Version, ImmutableArray<PaperFormatGroup> Groups, ImmutableArray<PaperFormat> Formats, ImmutableArray<string> Common );
+    private sealed record Table( int SchemaVersion, ImmutableArray<PaperFormatGroup> FormatGroups, ImmutableArray<PaperFormat> Formats, ImmutableArray<string> CommonIds );
 
     private static readonly Table Loaded = Load();
 
     /// <summary>The version of the bundled table; it grows when a format is added or corrected.</summary>
-    public static int Version => Loaded.Version;
+    public static int Version => Loaded.SchemaVersion;
 
     /// <summary>The groups of the table in table order, each with the source its dimensions come from.</summary>
-    public static ImmutableArray<PaperFormatGroup> Groups => Loaded.Groups;
+    public static ImmutableArray<PaperFormatGroup> Groups => Loaded.FormatGroups;
 
     public static ImmutableArray<PaperFormat> All { get; } = Loaded.Formats;
 
     /// <summary>The few formats a compact paper menu offers besides a person's favorites and recent sizes, in catalog order.</summary>
-    public static ImmutableArray<PaperFormat> Common { get; } = [ .. Loaded.Formats.Where( format => Loaded.Common.Contains( format.Id ) ) ];
+    public static ImmutableArray<PaperFormat> Common { get; } = [ .. Loaded.Formats.Where( format => Loaded.CommonIds.Contains( format.Id ) ) ];
 
     private static readonly FrozenDictionary<string, PaperFormat> ByName = All
         .SelectMany( format => format.Aliases.Prepend( format.Name ).Prepend( format.Id ).Select( name => ( name, format ) ) )
