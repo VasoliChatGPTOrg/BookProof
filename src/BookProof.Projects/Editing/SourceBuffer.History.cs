@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class SourceBuffer
@@ -27,7 +28,7 @@ public sealed partial class SourceBuffer
         var source = transformation.After;
         if ( ReadOnly || Error is not null || LatestDraftChange is null )
         {
-            throw new BookOperationRefusedException( ErrorText.OptimizationTargetChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.OptimizationTargetChanged );
         }
         var edit = _history[ ^ 1 ];
         var before = Draft.Remove( edit.Offset, edit.Inserted.Length ).Insert( edit.Offset, edit.Removed );
@@ -87,7 +88,7 @@ public sealed partial class SourceBuffer
     {
         if ( ReadOnly )
         {
-            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ProjectsErrors.TheOriginalIsReadOnly );
         }
 
         if ( redo ? !CanRedo : !CanUndo )
@@ -97,7 +98,7 @@ public sealed partial class SourceBuffer
         var replacement = redo ? edit.Inserted : edit.Removed;
         if ( edit.Offset > Draft.Length - expected.Length || !Draft.AsSpan( edit.Offset, expected.Length ).SequenceEqual( expected ) )
         {
-            throw new BookOperationRefusedException( ErrorText.DraftHistoryNoLongerMatchesTheSource );
+            throw new BookOperationRefusedException( ProjectsErrors.DraftHistoryNoLongerMatchesTheSource );
         }
 
         Draft = Draft.Remove( edit.Offset, expected.Length ).Insert( edit.Offset, replacement );
@@ -132,6 +133,6 @@ public sealed partial class EditingSession
 
     private bool RestoreDraft( SourceBuffer buffer, bool redo )
     {
-        return Buffers.Contains( buffer ) ? buffer.RestoreDraftHistory( redo ) : throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
+        return Buffers.Contains( buffer ) ? buffer.RestoreDraftHistory( redo ) : throw new InvalidOperationException( ProjectsErrors.BufferBelongsToAnotherSession );
     }
 }

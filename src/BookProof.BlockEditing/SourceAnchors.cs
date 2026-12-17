@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.BlockEditing;
@@ -22,15 +23,15 @@ public static class SourceAnchors
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.AnchorIdInvalid, error );
+            throw new InvalidDataException( BlockEditingErrors.AnchorIdInvalid, error );
         }
 
         if ( elements.Any( element => element.Id == id ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.AnchorIdAlreadyUsed, id ) );
+            throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.AnchorIdAlreadyUsed, id ) );
         }
 
-        var parent = SourceStructure.PhrasingParent( elements, caret, caret, ErrorText.PlaceTheCaretInTextForAnAnchor );
+        var parent = SourceStructure.PhrasingParent( elements, caret, caret, BlockEditingErrors.PlaceTheCaretInTextForAnAnchor );
         var prefix = parent.Name[ .. ( parent.Name.IndexOf( ':' ) + 1 ) ];
         var markup = $"<{prefix}{HtmlTags.Span} {MarkupAttributes.Id}=\"{id}\"></{prefix}{HtmlTags.Span}>";
         var result = source[ .. caret ] + markup + source[ caret .. ];

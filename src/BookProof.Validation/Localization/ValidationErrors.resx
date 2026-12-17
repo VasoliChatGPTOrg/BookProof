@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 requires the spine to point to a manifest NCX item.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>The EPUB 2 NCX must contain a navigation map with at least one entry.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 does not support these XHTML elements: {0}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 requires exactly one manifest item with the nav property.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>The EPUB 3 navigation document must contain a toc navigation element.</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>A valid OPF package is required for these EPUB rules.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>The selected rules require package version {0}. Found {1}.</value>
+  </data>
+  <data name="InspectionCssImportHelp" xml:space="preserve">
+    <value>Imported stylesheets need explicit review; nested resources are not fetched.</value>
+  </data>
+  <data name="InspectionExternalCssResourceHelp" xml:space="preserve">
+    <value>A CSS URL points outside the book.</value>
+  </data>
+  <data name="InspectionGeneratedCssHelp" xml:space="preserve">
+    <value>{0}: inspect content/counter rules separately from the lexical diff.</value>
+  </data>
+  <data name="InspectionMetadataChangedName" xml:space="preserve">
+    <value>Metadata: {0}</value>
+  </data>
+  <data name="InspectionMetadataChangedValue" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="InspectionMissingFootnoteBacklinkHelp" xml:space="preserve">
+    <value>No link back to this reference.</value>
+  </data>
+  <data name="InspectionMissingHref" xml:space="preserve">
+    <value>Missing href</value>
+  </data>
+  <data name="InspectionMissingId" xml:space="preserve">
+    <value>(no ID)</value>
+  </data>
+  <data name="InspectionMissingPageIdHelp" xml:space="preserve">
+    <value>The page cannot be linked by ID.</value>
+  </data>
+  <data name="InspectionMissingPageLabelHelp" xml:space="preserve">
+    <value>Add aria-label or title to the page marker.</value>
+  </data>
+  <data name="InspectionNoteContext" xml:space="preserve">
+    <value>ORIGINAL NOTE
+{0}
+
+REVISION NOTE
+{1}</value>
+  </data>
+  <data name="InspectionPackageMetadataLocation" xml:space="preserve">
+    <value>Package metadata</value>
+  </data>
+  <data name="InspectionPageContextHelp" xml:space="preserve">
+    <value>{0} · verify marker position</value>
+  </data>
+  <data name="InspectionRepeatedPageLabelHelp" xml:space="preserve">
+    <value>{0}: {1} markers. Disambiguated by document and ID.</value>
+  </data>
+  <data name="InspectionRuleBrokenFootnoteReference" xml:space="preserve">
+    <value>Broken footnote reference</value>
+  </data>
+  <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
+    <value>Broken internal link</value>
+  </data>
+  <data name="InspectionRuleCssHidesContent" xml:space="preserve">
+    <value>CSS hides content</value>
+  </data>
+  <data name="InspectionRuleCssImport" xml:space="preserve">
+    <value>CSS import</value>
+  </data>
+  <data name="InspectionRuleCssParse" xml:space="preserve">
+    <value>CSS parse</value>
+  </data>
+  <data name="InspectionRuleDuplicateId" xml:space="preserve">
+    <value>Duplicate ID</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>EPUB content compatibility</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB navigation</value>
+  </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>EPUB package version</value>
+  </data>
+  <data name="InspectionRuleEventHandler" xml:space="preserve">
+    <value>Event handler</value>
+  </data>
+  <data name="InspectionRuleExecutableUrl" xml:space="preserve">
+    <value>Executable URL</value>
+  </data>
+  <data name="InspectionRuleExternalCssResource" xml:space="preserve">
+    <value>External CSS resource</value>
+  </data>
+  <data name="InspectionRuleExternalResource" xml:space="preserve">
+    <value>External resource</value>
+  </data>
+  <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
+    <value>Footnote added</value>
+  </data>
+  <data name="InspectionRuleFootnoteAnchorContextChanged" xml:space="preserve">
+    <value>Footnote anchor context changed</value>
+  </data>
+  <data name="InspectionRuleFootnoteBodies" xml:space="preserve">
+    <value>Footnote bodies</value>
+  </data>
+  <data name="InspectionRuleFootnoteLabelChanged" xml:space="preserve">
+    <value>Footnote label changed</value>
+  </data>
+  <data name="InspectionRuleFootnoteMoved" xml:space="preserve">
+    <value>Footnote moved</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedIntoText" xml:space="preserve">
+    <value>Footnote moved into the running text</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Footnote moved out of the running text</value>
+  </data>
+  <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
+    <value>Footnote references</value>
+  </data>
+  <data name="InspectionRuleFootnoteRemoved" xml:space="preserve">
+    <value>Footnote removed</value>
+  </data>
+  <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
+    <value>Footnote text changed</value>
+  </data>
+  <data name="InspectionRuleGeneratedCssContent" xml:space="preserve">
+    <value>Generated CSS content</value>
+  </data>
+  <data name="InspectionRuleHiddenContent" xml:space="preserve">
+    <value>Hidden content</value>
+  </data>
+  <data name="InspectionRuleImport" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="InspectionRuleInlineStyle" xml:space="preserve">
+    <value>Inline style</value>
+  </data>
+  <data name="InspectionRuleMissingFootnoteBacklink" xml:space="preserve">
+    <value>Missing footnote backlink</value>
+  </data>
+  <data name="InspectionRuleMissingStylesheet" xml:space="preserve">
+    <value>Missing stylesheet</value>
+  </data>
+  <data name="InspectionRulePageContextChanged" xml:space="preserve">
+    <value>Page context changed</value>
+  </data>
+  <data name="InspectionRulePageIdMissing" xml:space="preserve">
+    <value>Page ID missing</value>
+  </data>
+  <data name="InspectionRulePageLabelChanged" xml:space="preserve">
+    <value>Page label changed</value>
+  </data>
+  <data name="InspectionRulePageLabelMissing" xml:space="preserve">
+    <value>Page label missing</value>
+  </data>
+  <data name="InspectionRulePageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>Page-list target is not a page marker</value>
+  </data>
+  <data name="InspectionRulePageMarkerAdded" xml:space="preserve">
+    <value>Page marker added</value>
+  </data>
+  <data name="InspectionRulePageMarkerRemoved" xml:space="preserve">
+    <value>Page marker removed</value>
+  </data>
+  <data name="InspectionRuleRepeatedPageLabel" xml:space="preserve">
+    <value>Repeated page label</value>
+  </data>
+  <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
+    <value>Unapproved attribute</value>
+  </data>
+  <data name="InspectionRuleUnapprovedClass" xml:space="preserve">
+    <value>Unapproved class</value>
+  </data>
+  <data name="InspectionRuleUnapprovedCssProperty" xml:space="preserve">
+    <value>Unapproved CSS property</value>
+  </data>
+  <data name="InspectionRuleUnapprovedElement" xml:space="preserve">
+    <value>Unapproved element</value>
+  </data>
+  <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
+    <value>Unapproved metadata</value>
+  </data>
+  <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
+    <value>Unreferenced footnote</value>
+  </data>
+  <data name="InspectionSideBySideContext" xml:space="preserve">
+    <value>BEFORE
+{0}
+
+AFTER
+{1}</value>
+  </data>
+  <data name="InspectionWholeBookLocation" xml:space="preserve">
+    <value>Whole book</value>
+  </data>
+  <data name="InvalidProfile" xml:space="preserve">
+    <value>Invalid profile.</value>
+  </data>
+  <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
+    <value>The active validation profile does not allow the copied inline marks.</value>
+  </data>
+  <data name="ProfileFindingsAndMore" xml:space="preserve">
+    <value>{0} and {1} more</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitTheseDraftChanges" xml:space="preserve">
+    <value>The active validation profile does not permit {0}. Edit the drafts or change the profile explicitly; the drafts are retained.</value>
+  </data>
+  <data name="TheDraftsWouldBreakTheBook" xml:space="preserve">
+    <value>Applying these drafts would introduce {0}. Fix the drafts; they are retained and the book is unchanged.</value>
+  </data>
+  <data name="TheValidationProfileIsMissing" xml:space="preserve">
+    <value>The validation profile is missing {0}.</value>
+  </data>
+  <data name="UnknownInlineFormatting" xml:space="preserve">
+    <value>The copied inline formatting contains an unsupported mark.</value>
+  </data>
+</root>

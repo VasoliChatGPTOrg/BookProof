@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -26,17 +27,17 @@ public sealed partial class EpubNavigationSuite
         Assert.True( Source( "style.css" ).Contains( "url(\"picture.png\")", StringComparison.Ordinal ) && Source( "style.css" ).StartsWith( "@import 'base.css';", StringComparison.Ordinal ), "Renaming an image did not rewrite its CSS URL" );
         foreach ( var ( operation, message ) in new ( Func<Task>, string )[]
         {
-            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.AFileWithThatNameExists, "a.xhtml" ) ),
-            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "texts/two.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.EnterAFileName ),
-            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "two.html",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.KeepTheFileExtension, ".xhtml" ) ),
-            ( () => session.RenameResourceAsync( "package.opf", "book.opf",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.TheFileBelongsToTheContainer, "package.opf" ) ),
-            ( () => session.RemoveResourceAsync( "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.TheFileIsStillReferenced, "a.xhtml", 3, "nav.xhtml" ) ),
-            ( () => session.RemoveResourceAsync( "nav.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.TheNavigationDocumentCannotBeRemoved, "nav.xhtml" ) ),
-            ( () => session.MoveInSpineAsync( "a.xhtml", - 1,ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.TheDocumentCannotMoveFurther, "a.xhtml" ) ),
-            ( () => session.MoveInSpineAsync( "extra.xhtml", 1,ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.TheDocumentIsNotInTheSpine, "extra.xhtml" ) ),
-            ( () => session.AddDocumentAsync( "notes.css", "Notes", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.ANewDocumentMustBeXhtml ),
-            ( () => session.AddDocumentAsync( "a.xhtml", "Again", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.AFileWithThatNameExists, "a.xhtml" ) ),
-            ( () => session.AddDocumentAsync( "notes.xhtml", " ", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.EnterADocumentTitle )
+            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.AFileWithThatNameExists, "a.xhtml" ) ),
+            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "texts/two.xhtml",ct:TestContext.Current.CancellationToken ), EpubNavigationErrors.EnterAFileName ),
+            ( () => session.RenameResourceAsync( "chapter-two.xhtml", "two.html",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.KeepTheFileExtension, ".xhtml" ) ),
+            ( () => session.RenameResourceAsync( "package.opf", "book.opf",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.TheFileBelongsToTheContainer, "package.opf" ) ),
+            ( () => session.RemoveResourceAsync( "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, "a.xhtml", 3, "nav.xhtml" ) ),
+            ( () => session.RemoveResourceAsync( "nav.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved, "nav.xhtml" ) ),
+            ( () => session.MoveInSpineAsync( "a.xhtml", - 1,ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.TheDocumentCannotMoveFurther, "a.xhtml" ) ),
+            ( () => session.MoveInSpineAsync( "extra.xhtml", 1,ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.TheDocumentIsNotInTheSpine, "extra.xhtml" ) ),
+            ( () => session.AddDocumentAsync( "notes.css", "Notes", "a.xhtml",ct:TestContext.Current.CancellationToken ), EpubNavigationErrors.ANewDocumentMustBeXhtml ),
+            ( () => session.AddDocumentAsync( "a.xhtml", "Again", "a.xhtml",ct:TestContext.Current.CancellationToken ), ErrorText.Format( EpubNavigationErrors.AFileWithThatNameExists, "a.xhtml" ) ),
+            ( () => session.AddDocumentAsync( "notes.xhtml", " ", "a.xhtml",ct:TestContext.Current.CancellationToken ), EpubNavigationErrors.EnterADocumentTitle )
         }
 
         )

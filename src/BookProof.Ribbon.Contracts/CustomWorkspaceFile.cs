@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -34,7 +35,7 @@ public static partial class CustomWorkspaceFile
     {
         if ( json.Length > MaximumCharacters )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheWorkspaceFileIsTooLarge, MaximumCharacters ) );
+            throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.TheWorkspaceFileIsTooLarge, MaximumCharacters ) );
         }
 
         try
@@ -43,7 +44,7 @@ public static partial class CustomWorkspaceFile
             var root = parsed.RootElement;
             if ( root.ValueKind != JsonValueKind.Object )
             {
-                throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
+                throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
             }
 
             if ( !Has( root, nameof( CustomWorkspaceDocument.Format ) ) )
@@ -51,12 +52,12 @@ public static partial class CustomWorkspaceFile
             var document = root.Deserialize( WorkspaceFileJson.Default.CustomWorkspaceDocument );
             if ( document is null || document.Format != FormatName )
             {
-                throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
+                throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
             }
 
             if ( document.Version != CurrentVersion )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedWorkspaceVersion, document.Version ) );
+                throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.UnsupportedWorkspaceVersion, document.Version ) );
             }
 
             var check = CustomWorkspaces.Validate( document.Workspace, knownCommand );
@@ -64,13 +65,13 @@ public static partial class CustomWorkspaceFile
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead, error );
+            throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead, error );
         }
     }
 
     public static Task WriteAsync( CustomWorkspace workspace, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( workspace ), protectedPaths,
-            ErrorText.ChooseWorkspaceDestination, ErrorText.TheWorkspaceFileMustUseADifferentPath, ct );
+            RibbonContractsErrors.ChooseWorkspaceDestination, RibbonContractsErrors.TheWorkspaceFileMustUseADifferentPath, ct );
 
     private static bool Has( JsonElement element, string property ) =>
         element.EnumerateObject().Any( member => string.Equals( member.Name, property, StringComparison.OrdinalIgnoreCase ) );
@@ -84,7 +85,7 @@ public static partial class CustomWorkspaceFile
         var layout = root.Deserialize( WorkspaceFileJson.Default.NamedWorkspaceLayout );
         if ( layout is null || !Has( root, nameof( NamedWorkspaceLayout.Kind ) ) || !Enum.IsDefined( layout.Kind ) )
         {
-            throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
+            throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
         }
 
         var descriptor = WorkspaceCatalog.LegacyLayout( layout.Kind == WorkspaceLayoutKind.Edit ? WorkMode.Edit : WorkMode.Compare );

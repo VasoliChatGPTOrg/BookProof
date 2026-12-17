@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.References;
@@ -47,7 +48,7 @@ public sealed record BibliographySettings( string Heading, int HeadingLevel = Bi
     public static string? HeadingProblem( string? heading )
     {
         if ( heading?.Trim() is not { Length: > 0 and <= MaximumHeadingLength } trimmed )
-            return ErrorText.Format( ErrorText.BibliographyHeadingInvalid, MaximumHeadingLength );
+            return ErrorText.Format( ReferencesErrors.BibliographyHeadingInvalid, MaximumHeadingLength );
         try
         {
             XmlConvert.VerifyXmlChars( trimmed );
@@ -55,7 +56,7 @@ public sealed record BibliographySettings( string Heading, int HeadingLevel = Bi
         }
         catch ( XmlException )
         {
-            return ErrorText.BibliographyHeadingInvalidCharacters;
+            return ReferencesErrors.BibliographyHeadingInvalidCharacters;
         }
     }
 

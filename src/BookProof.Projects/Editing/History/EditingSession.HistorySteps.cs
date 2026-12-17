@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -7,7 +8,7 @@ public sealed partial class EditingSession
     {
         if ( active is not null && !Buffers.Contains( active ) )
         {
-            throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
+            throw new InvalidOperationException( ProjectsErrors.BufferBelongsToAnotherSession );
         }
         if ( active is not null && ( redo ? active.CanRedo : active.CanUndo ) )
             return new( HistoryScope.Draft, active.Path );

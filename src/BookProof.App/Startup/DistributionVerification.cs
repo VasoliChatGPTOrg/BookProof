@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
@@ -66,7 +67,7 @@ internal static partial class DistributionVerification
         var serbian = CultureInfo.GetCultureInfo( InterfaceLanguageSetting.SerbianLatinTag );
         if ( UiText.Resources.GetString( nameof( UiText.Home ), serbian ) == UiText.Resources.GetString( nameof( UiText.Home ), CultureInfo.InvariantCulture )
             || ShellText.Resources.GetString( nameof( ShellText.Saved ), serbian ) == ShellText.Resources.GetString( nameof( ShellText.Saved ), CultureInfo.InvariantCulture )
-            || ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), serbian ) == ErrorText.Resources.GetString( nameof( ErrorText.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
+            || BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), serbian ) == BookModelErrors.Resources.GetString( nameof( BookModelErrors.AnXMLTagIsIncomplete ), CultureInfo.InvariantCulture ) )
         {
             throw new InvalidDataException( UiText.TheSerbianInterfaceCatalogIsMissing );
         }

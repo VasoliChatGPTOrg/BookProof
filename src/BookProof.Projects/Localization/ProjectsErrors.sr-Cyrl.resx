@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ProjectsErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ARetainedProjectAttachmentConflictsWithACurrentEntry" xml:space="preserve">
+    <value>Задржани прилог пројекта је у сукобу са тренутном ставком: {0}</value>
+  </data>
+  <data name="AnnotationsChanged" xml:space="preserve">
+    <value>Анотације су се у међувремену промениле; покушајте поново.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
+    <value>Примените или одбаците нацрте пре замене књиге.</value>
+  </data>
+  <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
+    <value>Примените или одбаците нацрте за {0} пре поништавања или понављања потврђених измена.</value>
+  </data>
+  <data name="BufferBelongsToAnotherSession" xml:space="preserve">
+    <value>Бафер припада другој сесији.</value>
+  </data>
+  <data name="CompatibilityCopyRequired" xml:space="preserve">
+    <value>Сачувајте компатибилну копију под другим именом датотеке. Оригинални пројекат је заштићен од преписивања.</value>
+  </data>
+  <data name="ContentRequiresValidDrafts" xml:space="preserve">
+    <value>Исправите неважеће нацрте извора пре уређивања овог садржаја.</value>
+  </data>
+  <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
+    <value>Сукоб нацрта у {0}; поново учитајте или одбаците нацрт.</value>
+  </data>
+  <data name="DraftHistoryNoLongerMatchesTheSource" xml:space="preserve">
+    <value>Историја нацрта више не одговара извору.</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftOf" xml:space="preserve">
+    <value>{0} има невалидан нацрт. Исправите га или одбаците пре измене Ревизије; валидни нацрти се потврђују заједно са изменом.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>Мастило је у међувремену промењено; покушајте поново.</value>
+  </data>
+  <data name="InvalidProjectManifest" xml:space="preserve">
+    <value>Неисправан манифест пројекта.</value>
+  </data>
+  <data name="InvalidWorkspaceSettings" xml:space="preserve">
+    <value>Неисправна подешавања радног простора; враћени су подразумевани прикази.</value>
+  </data>
+  <data name="MissingBook" xml:space="preserve">
+    <value>Недостаје књига: {0}</value>
+  </data>
+  <data name="NoBookToRemove" xml:space="preserve">
+    <value>На тој страни нема књиге за уклањање.</value>
+  </data>
+  <data name="NotABookProofProject" xml:space="preserve">
+    <value>Ово није BookProof пројекат.</value>
+  </data>
+  <data name="OpenABookFirst" xml:space="preserve">
+    <value>Прво отворите књигу.</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Прво отворите EPUB ревизије.</value>
+  </data>
+  <data name="OpenARevisionFirst" xml:space="preserve">
+    <value>Прво отворите ревизију.</value>
+  </data>
+  <data name="OptimizationTargetChanged" xml:space="preserve">
+    <value>Ревизија, нацрти или профил су промењени. Поново прегледајте оптимизацију.</value>
+  </data>
+  <data name="ProjectComparisonScopeIsUnsupportedTheProjectHasNot" xml:space="preserve">
+    <value>Опсег поређења пројекта није подржан. Пројекат није отворен нити промењен.</value>
+  </data>
+  <data name="ProjectContainsADuplicateArchiveEntry" xml:space="preserve">
+    <value>Пројекат садржи дуплу ставку архиве: {0}</value>
+  </data>
+  <data name="ProjectContainsANoncanonicalArchivePath" xml:space="preserve">
+    <value>Пројекат садржи неканонску путању архиве: {0}</value>
+  </data>
+  <data name="ProjectExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>Пројекат премашује ограничење величине после распакивања.</value>
+  </data>
+  <data name="ProjectManifestContainsADuplicateField" xml:space="preserve">
+    <value>Манифест пројекта садржи дупло поље: {0}</value>
+  </data>
+  <data name="ProjectManifestIsIncompatibleOrMalformedAtTheProject" xml:space="preserve">
+    <value>Манифест пројекта је некомпатибилан или неисправно обликован на {0}. Пројекат није отворен нити промењен.</value>
+  </data>
+  <data name="ProjectPageMappingContainsANullCalibrationAnchorThe" xml:space="preserve">
+    <value>Мапирање страна пројекта садржи празно калибрационо сидро. Пројекат није отворен нити промењен.</value>
+  </data>
+  <data name="ProjectReviewStateIsMissingOrInvalidOptionsProfile" xml:space="preserve">
+    <value>Стање прегледа пројекта недостаје или није исправно (Options, Profile, Mapping или Reviewed). Пројекат није отворен нити промењен.</value>
+  </data>
+  <data name="ProjectValidationProfileIsInvalidTheProjectHasNot" xml:space="preserve">
+    <value>Профил валидације пројекта није исправан: {0} Пројекат није отворен нити промењен.</value>
+  </data>
+  <data name="ProjectVersionIsMissingOrInvalidBookProofSupportsProject" xml:space="preserve">
+    <value>Верзија пројекта недостаје или није исправна. BookProof подржава верзије пројекта 1 и 2.</value>
+  </data>
+  <data name="ProjectVersionIsUnsupportedThisBookProofSupportsVersions1" xml:space="preserve">
+    <value>Верзија пројекта {0} није подржана. Овај BookProof подржава верзије 1 и 2. Отворите га компатибилном верзијом BookProof-а; датотека и тренутни радни простор су непромењени.</value>
+  </data>
+  <data name="SourceTransformationChanged" xml:space="preserve">
+    <value>Извор је промењен после прегледа. Отворите нови преглед пре примене измена.</value>
+  </data>
+  <data name="TheOriginalIsReadOnly" xml:space="preserve">
+    <value>Оригинал је само за читање.</value>
+  </data>
+  <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
+    <value>Манифест пројекта мора бити JSON објекат.</value>
+  </data>
+  <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
+    <value>Ревизија се променила током примене нацрта; покушајте поново са тренутном књигом.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
+    <value>Ревизија мора бити EPUB.</value>
+  </data>
+  <data name="TheSessionChangedWhileRestoringHistoryYourCurrentWork" xml:space="preserve">
+    <value>Сесија се променила током враћања историје. Ваш тренутни рад је задржан.</value>
+  </data>
+  <data name="UnsupportedDockingSettings" xml:space="preserve">
+    <value>Неподржана подешавања усидравања; враћене су безбедне подразумеване вредности алата. Сачувајте компатибилну копију.</value>
+  </data>
+  <data name="UnsupportedSavedLayout" xml:space="preserve">
+    <value>Неподржан сачувани распоред радног простора; за тај распоред су враћене безбедне подразумеване вредности.</value>
+  </data>
+  <data name="UnsupportedWorkspaceSettings" xml:space="preserve">
+    <value>Неподржана верзија подешавања радног простора; враћени су подразумевани прикази.</value>
+  </data>
+  <data name="WorkspaceSettingsCouldNotBeFullyRestoredSaveA" xml:space="preserve">
+    <value>Подешавања радног простора није могуће у потпуности вратити. Сачувајте компатибилну копију под другим именом датотеке; оригинални пројекат мора остати непромењен.</value>
+  </data>
+</root>

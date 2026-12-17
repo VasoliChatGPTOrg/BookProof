@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
@@ -303,12 +304,12 @@ public sealed partial class ReferenceSuite
             && gap.Uncovered.Single() == KantB, "An A-only passage after an explicit B range was given a B locator" );
         var heading = Quote( LocatorChapterOne, one, OffsetOf( one, "Ästhetik" ), OffsetOf( one, "Ästhetik" ) + 8, [ KantA.Id ] );
         Assert.True( heading.Citations.IsEmpty && heading.Uncovered.Single() == KantA, "Text before the first coordinate was cited" );
-        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "id='a'" ), OffsetOf( one, "Erster" ), all ), ErrorText.SelectQuotationText );
-        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "</p>" ), OffsetOf( one, "</p>" ), all ), ErrorText.SelectQuotationText );
-        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorNavigation, book.GetDocumentSource( LocatorNavigation ), 0, 10, all ), ErrorText.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "id='a'" ), OffsetOf( one, "Erster" ), all ), ReferencesErrors.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorChapterOne, one, OffsetOf( one, "</p>" ), OffsetOf( one, "</p>" ), all ), ReferencesErrors.SelectQuotationText );
+        CheckQuotationRefusal<InvalidDataException>( () => Quote( LocatorNavigation, book.GetDocumentSource( LocatorNavigation ), 0, 10, all ), ReferencesErrors.SelectQuotationText );
         var draft = one.Replace( "Erster", "Erstes", StringComparison.Ordinal );
-        CheckQuotationRefusal<BookOperationRefusedException>( () => Quote( LocatorChapterOne, draft, OffsetOf( draft, "Erstes" ), OffsetOf( draft, "Raum" ), all ), ErrorText.ReferenceQuotationDraftPending );
-        CheckQuotationRefusal<BookOperationRefusedException>( () => ReferenceMap.Build( book, library, "unknown", ct: TestContext.Current.CancellationToken ), ErrorText.ReferenceSchemeUnavailable );
+        CheckQuotationRefusal<BookOperationRefusedException>( () => Quote( LocatorChapterOne, draft, OffsetOf( draft, "Erstes" ), OffsetOf( draft, "Raum" ), all ), ReferencesErrors.ReferenceQuotationDraftPending );
+        CheckQuotationRefusal<BookOperationRefusedException>( () => ReferenceMap.Build( book, library, "unknown", ct: TestContext.Current.CancellationToken ), ReferencesErrors.ReferenceSchemeUnavailable );
         return;
         ReferenceQuotation Quote( string path, string source, int start, int end, string[] schemes ) => ReferenceNavigation.Quote( book, library, schemes, path, source, end, start, ct: TestContext.Current.CancellationToken );
         static string[] Cited( ReferenceQuotation quotation ) => [ .. quotation.Citations.Select( citation => citation.Text ) ];

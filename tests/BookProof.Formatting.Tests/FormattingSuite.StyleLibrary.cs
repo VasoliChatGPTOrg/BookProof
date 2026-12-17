@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.Modules;
 using Xunit;
 
@@ -193,7 +194,7 @@ public sealed partial class FormattingSuite
         Assert.True( library.Host.Reports.SequenceEqual( [ ControlsText.Format( FormattingText.StyleRenamed, "Opening", library.Lead.Selector ) ] )
             && library.Host.Refreshes == 1,
             "The rename was not reported once: " + string.Join( "; ", library.Host.Reports ) );
-        await RefusedAsync( () => library.Workflows.RenameAsync( "user:missing" ), ErrorText.TheNamedStyleNoLongerExists );
+        await RefusedAsync( () => library.Workflows.RenameAsync( "user:missing" ), StyleEngineErrors.TheNamedStyleNoLongerExists );
     }
 
     // #217 (df476783): an approval given for a book that changed meanwhile changes nothing and says why; without a

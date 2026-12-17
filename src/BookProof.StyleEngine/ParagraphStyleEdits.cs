@@ -1,3 +1,5 @@
+using Vipl.BookProof.StyleEngine.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.StyleEngine;
 
 public sealed record ParagraphSelection( BookSide Side, string Path, int Index, int Revision );
@@ -7,7 +9,7 @@ public static class ParagraphStyleEdits
     public static Task ApplyStyleAsync( this EditingSession session, ParagraphSelection selection, string styleId, CancellationToken ct = default )
     {
         session.CheckParagraphSelection( selection );
-        var style = BookStyles.Catalog( session.Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( ErrorText.TheNamedStyleNoLongerExists );
+        var style = BookStyles.Catalog( session.Project.After! ).FirstOrDefault( s => s.Id == styleId ) ?? throw new InvalidDataException( StyleEngineErrors.TheNamedStyleNoLongerExists );
         return session.StyleTransactionAsync( book => BookStyles.Apply( book, selection.Path, selection.Index, style ), ct );
     }
 
@@ -26,7 +28,7 @@ public static class ParagraphStyleEdits
         var inputs = DirectFormatting.ValidateProperties( properties );
         var profile = session.Project.Profile;
         return session.EditRevisionAsync( ( book, token ) => DirectFormatting.ParagraphsAsync( book, selection.Path, indices, inputs, profile, token ),
-            ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+            StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
     }
 
     /// <summary>Gives the selected paragraphs another paragraph tag as one undoable transaction.</summary>
@@ -41,18 +43,18 @@ public static class ParagraphStyleEdits
     {
         if ( selection.Side != BookSide.Revision )
         {
-            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ProjectsErrors.TheOriginalIsReadOnly );
         }
 
         var buffer = session.Open( selection.Side, selection.Path );
         if ( buffer.Revision != selection.Revision )
         {
-            throw new BookOperationRefusedException( ErrorText.TheParagraphSelectionIsStaleSelectItAgain );
+            throw new BookOperationRefusedException( StyleEngineErrors.TheParagraphSelectionIsStaleSelectItAgain );
         }
 
         if ( buffer.Error is not null )
         {
-            throw new InvalidDataException( ErrorText.FixTheXHTMLDraftBeforeApplyingAParagraphStyle );
+            throw new InvalidDataException( StyleEngineErrors.FixTheXHTMLDraftBeforeApplyingAParagraphStyle );
         }
     }
 
@@ -63,5 +65,5 @@ public static class ParagraphStyleEdits
     }
 
     private static Task StyleTransactionAsync( this EditingSession session, Action<Book> edit, CancellationToken ct )
-        => session.EditRevisionAsync( edit, ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+        => session.EditRevisionAsync( edit, StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
 }

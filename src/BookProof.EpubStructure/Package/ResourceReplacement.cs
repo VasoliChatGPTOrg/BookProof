@@ -37,7 +37,7 @@ public static class ResourceReplacement
                 Validate( book.GetResource( path ), book.Resources[ path ].AsSpan(), bytes.AsSpan() );
                 book.Resources[ path ] = bytes;
             },
-                ErrorText.Format( ErrorText.TheRevisionChangedBeforeWasReplaced, path ),
+                ErrorText.Format( EpubStructureErrors.TheRevisionChangedBeforeWasReplaced, path ),
                 ct );
     }
 
@@ -47,22 +47,22 @@ public static class ResourceReplacement
         var required = RequiredMediaType( resource ) ?? throw new InvalidDataException( NotReplaceable( resource ) );
         if ( replacement.Length > Book.MaximumResourceBytes )
         {
-            throw new InvalidDataException( ErrorText.TheReplacementExceedsTheResourceLimit );
+            throw new InvalidDataException( EpubStructureErrors.TheReplacementExceedsTheResourceLimit );
         }
 
         if ( replacement.SequenceEqual( current ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheReplacementHasTheSameBytesAs, resource.Path ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.TheReplacementHasTheSameBytesAs, resource.Path ) );
         }
 
-        var media = BinaryFormat.MediaType( replacement ) ?? throw new InvalidDataException( ErrorText.TheReplacementIsNotARecognizedImageOrFont );
+        var media = BinaryFormat.MediaType( replacement ) ?? throw new InvalidDataException( EpubStructureErrors.TheReplacementIsNotARecognizedImageOrFont );
         if ( media != required )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, media, resource.Path, required ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.TheReplacementFormatDiffersFromTheResource, media, resource.Path, required ) );
         }
     }
 
     private static bool Recognized( string media ) => RecognizedExtensions.Any( extension => EpubFormat.MediaTypeFor( extension ) == media );
 
-    private static string NotReplaceable( BookResource resource ) => ErrorText.Format( ErrorText.OnlyBinaryImagesAndFontsCanBeReplaced, resource.Path, resource.MediaType );
+    private static string NotReplaceable( BookResource resource ) => ErrorText.Format( EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced, resource.Path, resource.MediaType );
 }

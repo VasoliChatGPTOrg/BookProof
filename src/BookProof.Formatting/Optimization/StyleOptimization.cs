@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Explicit style optimization is applied only to the revision that produced the preview.</summary>
@@ -21,7 +22,7 @@ public static partial class StyleOptimization
             if ( preview.Files.IsEmpty )
                 return [];
             return await session.TransformRevisionAsync( async ( _, token ) => ( await preview.Prepared.RestoreAsync( token ).ConfigureAwait( false ), preview.Files ),
-                ErrorText.OptimizationTargetChanged, ct );
+                ProjectsErrors.OptimizationTargetChanged, ct );
         }
         var suggestion = preview.Suggestions.FirstOrDefault( candidate => candidate.Style.Id == suggestionId );
         if ( suggestion is null || string.IsNullOrWhiteSpace( approvedName ) )
@@ -38,7 +39,7 @@ public static partial class StyleOptimization
                 var files = suggestion.Files.AddRange( SourceOffsetMapping.MetadataChanges( before, book, token ) );
                 return ( book, files );
             },
-            ErrorText.OptimizationTargetChanged,
+            ProjectsErrors.OptimizationTargetChanged,
             ct );
     }
 
@@ -46,7 +47,7 @@ public static partial class StyleOptimization
     {
         if ( !stamp.IsCurrent( session ) )
         {
-            throw new BookOperationRefusedException( ErrorText.OptimizationTargetChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.OptimizationTargetChanged );
         }
     }
 }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Text.Json;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
@@ -21,11 +22,11 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
         try
         {
             return JsonSerializer.Deserialize( content.AsSpan(), CitationProjectJson.Default.CitationLibrary )
-                ?? throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+                ?? throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary );
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.InvalidCitationLibrary, error );
+            throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary, error );
         }
     }
 
@@ -99,14 +100,14 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
     {
         if ( SchemaVersion != CurrentVersion || Items.IsDefault || Occurrences.IsDefault || !HasValidStyleSettings || Bibliography is { IsValid: false } )
         {
-            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+            throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary );
         }
 
         var records = new HashSet<BibliographicKey>();
         if ( Items.Any( item => item is not { Key.IsValid: true, Metadata.IsValid: true } || !records.Add( item.Key ) ) ||
             Bibliography?.AdditionalItems.Any( key => !records.Contains( key ) ) == true )
         {
-            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+            throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary );
         }
 
         var clusterIds = new HashSet<Guid>();
@@ -115,7 +116,7 @@ public sealed record CitationLibrary : IProjectSection<CitationLibrary>
             citation.Items.Any( item => item is not { HasValidLocator: true } || !records.Contains( item.Key ) ) );
         if ( invalid )
         {
-            throw new InvalidDataException( ErrorText.InvalidCitationLibrary );
+            throw new InvalidDataException( ReferencesErrors.InvalidCitationLibrary );
         }
     }
 

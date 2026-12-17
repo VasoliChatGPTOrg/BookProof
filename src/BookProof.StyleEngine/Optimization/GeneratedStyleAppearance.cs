@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Text;
 using AngleSharp.Dom;
 
@@ -21,7 +22,7 @@ internal static class GeneratedStyleAppearance
 
     internal static Snapshot Capture( DesignDocument model, IReadOnlySet<int>? blocks, IReadOnlySet<int>? excluded, CancellationToken ct )
     {
-        var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var body = model.Body ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         IElement[] roots = blocks is null ? [ body ] : [ .. blocks.Order().Select( index => model.Blocks[ index ] ) ];
         var elements = roots.SelectMany( root => root.QuerySelectorAll( "*" ).Prepend( root ) ).Distinct();
         var appearance = ImmutableArray.CreateBuilder<string>();
@@ -34,7 +35,7 @@ internal static class GeneratedStyleAppearance
             var computed = Formatting( element );
             if ( computed.Count == 0 )
             {
-                throw new InvalidDataException( ErrorText.StyleUpdateAppearanceUnavailable );
+                throw new InvalidDataException( StyleEngineErrors.StyleUpdateAppearanceUnavailable );
             }
             appearance.Add( CssRules.PropertyIdentity( computed ) );
         }

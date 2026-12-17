@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ReviewBatchIsStale" xml:space="preserve">
+    <value>The approved review batch changed. Preview its current scope again.</value>
+  </data>
+  <data name="ReviewBatchNeedsFile" xml:space="preserve">
+    <value>Select a source file for this review batch.</value>
+  </data>
+  <data name="ReviewNeedsBothBooks" xml:space="preserve">
+    <value>Open an Original and Revision before reviewing a change.</value>
+  </data>
+  <data name="TheSessionChangedWhileCorrectingTheDifferenceYourCurrent" xml:space="preserve">
+    <value>The session changed while correcting the difference. Your current work is retained; compare again.</value>
+  </data>
+  <data name="ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected" xml:space="preserve">
+    <value>This change crosses XHTML document boundaries. Edit the affected documents separately.</value>
+  </data>
+  <data name="ThisChangeIsStaleCompareAgain" xml:space="preserve">
+    <value>This change is stale; compare again.</value>
+  </data>
+  <data name="ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe" xml:space="preserve">
+    <value>This change only affects generated block separators. Edit the surrounding text instead.</value>
+  </data>
+</root>

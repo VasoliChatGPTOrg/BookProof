@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -27,11 +28,11 @@ public sealed partial class BlockEditingSuite
             "The selected element's attributes were not described as written" );
         foreach ( var ( desired, message ) in new ( ElementAttribute[], string )[]
         {
-            ( [ new( "id", "top" ), new( "class", "body-text" ) ], ErrorText.Format( ErrorText.TheIDIsAlreadyUsedInThisDocument, "top" ) ),
-            ( [ new( "id", "two words" ) ], ErrorText.Format( ErrorText.TheIDIsNotValid, "two words" ) ),
-            ( [ new( "class", "body-text" ), new( "title", "Old" ) ], ErrorText.Format( ErrorText.TheIDIsStillReferenced, "detail", 3 ) ),
-            ( [ new( "id", "detail" ), new( "id", "again" ) ], ErrorText.Format( ErrorText.TheAttributeIsListedTwice, "id" ) ),
-            ( [ new( "id", "detail" ), new( "on click", "run()" ) ], ErrorText.Format( ErrorText.TheAttributeIsNotValidXml, "on click" ) )
+            ( [ new( "id", "top" ), new( "class", "body-text" ) ], ErrorText.Format( BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument, "top" ) ),
+            ( [ new( "id", "two words" ) ], ErrorText.Format( BlockEditingErrors.TheIDIsNotValid, "two words" ) ),
+            ( [ new( "class", "body-text" ), new( "title", "Old" ) ], ErrorText.Format( BlockEditingErrors.TheIDIsStillReferenced, "detail", 3 ) ),
+            ( [ new( "id", "detail" ), new( "id", "again" ) ], ErrorText.Format( BlockEditingErrors.TheAttributeIsListedTwice, "id" ) ),
+            ( [ new( "id", "detail" ), new( "on click", "run()" ) ], ErrorText.Format( BlockEditingErrors.TheAttributeIsNotValidXml, "on click" ) )
         }
 
         )
@@ -44,7 +45,7 @@ public sealed partial class BlockEditingSuite
         Assert.True( await AttributeEditRefusal( target with
         {
             Start = target.Start + 1
-        }, [ new( "id", "details" ) ] ) == ErrorText.TheElementChangedBeforeItsAttributesWereApplied, "An attribute edit for a changed element was applied" );
+        }, [ new( "id", "details" ) ] ) == BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied, "An attribute edit for a changed element was applied" );
         await session.EditElementAttributesAsync( target, [ new( "id", "details" ), new( "class", "body-text first-paragraph" ), new( "lang", "en" ) ], ct: TestContext.Current.CancellationToken );
         var written = session.Project.After!.GetDocumentSource( "a.xhtml" );
         var linked = session.Project.After!.GetDocumentSource( "nav.xhtml" );

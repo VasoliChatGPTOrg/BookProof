@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
 using Vipl.BookProof.Markup;
@@ -56,13 +57,13 @@ public static partial class TypographyCheck
 
     private static string RuleText( TypographyFindingRule rule ) => rule switch
     {
-        TypographyFindingRule.StraightDoubleQuote => ErrorText.TypographyStraightQuote,
-        TypographyFindingRule.StraightApostrophe => ErrorText.TypographyStraightApostrophe,
-        TypographyFindingRule.ThreeDots => ErrorText.TypographyThreeDots,
-        TypographyFindingRule.HyphenAsDash => ErrorText.TypographyHyphenAsDash,
-        TypographyFindingRule.SpaceBeforePunctuation => ErrorText.TypographySpaceBeforePunctuation,
-        TypographyFindingRule.MissingHardSpace => ErrorText.TypographyMissingHardSpace,
-        _ => ErrorText.TypographyDoubleSpace
+        TypographyFindingRule.StraightDoubleQuote => TypographyErrors.TypographyStraightQuote,
+        TypographyFindingRule.StraightApostrophe => TypographyErrors.TypographyStraightApostrophe,
+        TypographyFindingRule.ThreeDots => TypographyErrors.TypographyThreeDots,
+        TypographyFindingRule.HyphenAsDash => TypographyErrors.TypographyHyphenAsDash,
+        TypographyFindingRule.SpaceBeforePunctuation => ProofingText.TypographySpaceBeforePunctuation,
+        TypographyFindingRule.MissingHardSpace => ProofingText.TypographyMissingHardSpace,
+        _ => ProofingText.TypographyDoubleSpace
     };
 
     private static ( TypographyFindingRule Rule, string Suggestion )? Suggest( string text, Match match, string language )

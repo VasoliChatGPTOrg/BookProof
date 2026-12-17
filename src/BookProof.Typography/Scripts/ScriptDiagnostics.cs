@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
 using static Vipl.BookProof.Typography.CharacterScripts;
 
@@ -34,7 +35,7 @@ public static class ScriptDiagnostics
                 if ( suggestion[ index ] == word.Value[ index ] )
                     continue;
                 var ranges = group.Ranges( word.Index + index, 1 );
-                var description = ErrorText.Format( ErrorText.ConfusableScriptChange, word.Value, Tag( Of( word.Value[ index ] ) ), Tag( preferred ) );
+                var description = ErrorText.Format( TypographyErrors.ConfusableScriptChange, word.Value, Tag( Of( word.Value[ index ] ) ), Tag( preferred ) );
                 SourceTextTransform.Replace( source, ranges, suggestion[ index ].ToString(), description, changes );
             }
         }

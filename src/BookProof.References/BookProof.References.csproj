@@ -4,6 +4,7 @@
     <Description>Offline bibliographic import, library previews, cited locations and reference provider contracts.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <AdditionalFiles Include="Localization/ReferencesErrors.resx" CatalogNamespace="Vipl.BookProof.References.Localization" CatalogAccess="public" CatalogResourceManager="true" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />

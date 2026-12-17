@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentModel.Localization;
 using System.Net;
 using AngleSharp.Dom;
 
@@ -34,7 +35,7 @@ internal sealed class DesignXhtmlSource( string source, IEnumerable<SourceElemen
 
     internal void SetText( IElement element, IText node, string value, int? insert = null )
     {
-        var block = RangesFor( element ) ?? throw new BookOperationRefusedException( ErrorText.DesignMarkupRequiresCodeEditing );
+        var block = RangesFor( element ) ?? throw new BookOperationRefusedException( DocumentModelErrors.DesignMarkupRequiresCodeEditing );
         if ( !block.Text.TryGetValue( node, out var range ) )
         {
             range = insert is { } offset ? new TextRange( offset, 0, "" ) : block.Insertion;

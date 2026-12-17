@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -42,7 +43,7 @@ public static partial class BookPalette
         var valid = BookDesignFile.ValidatePalette( palette ) ?? throw new InvalidDataException( FormattingText.TheBookDesignPaletteIsInvalid );
         if ( !book.IsEpub || book.PackagePath is null )
         {
-            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+            throw new BookOperationRefusedException( StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB );
         }
 
         var path = StylesheetPath( book ) ?? BookAssets.AvailablePath( book, Stem, EpubFormat.CssExtension );

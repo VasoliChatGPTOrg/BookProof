@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubStructure.Localization;
 using System.Text;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -33,7 +34,7 @@ public sealed partial class EpubStructureSuite
         Assert.True( await MetadataEditRefusal( form with
         {
             Creator = "Ana Autor"
-        } ) == ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitMetadata, "creator" ), "An author the profile does not permit was added" );
+        } ) == ErrorText.Format( EpubStructureErrors.TheActiveProfileDoesNotPermitMetadata, "creator" ), "An author the profile does not permit was added" );
         session.ChangeValidationProfile( profile );
         await session.EditMetadataAsync( form with
         {
@@ -63,29 +64,29 @@ public sealed partial class EpubStructureSuite
             ( reread with
             {
                 Title = " "
-            }, ErrorText.EnterABookTitle ),
+            }, EpubStructureErrors.EnterABookTitle ),
             ( reread with
             {
                 Identifier = ""
-            }, ErrorText.EnterABookIdentifier ),
+            }, EpubStructureErrors.EnterABookIdentifier ),
             ( reread with
             {
                 Creator = ""
-            }, ErrorText.Format( ErrorText.MetadataValueCannotBeEmpty, "dc:creator" ) ),
+            }, ErrorText.Format( EpubStructureErrors.MetadataValueCannotBeEmpty, "dc:creator" ) ),
             ( reread with
             {
                 Others = [ .. reread.Others.Select( entry => entry.Name == "x:custom" ? entry with
             {
                 Value = "Bad \u0001"
             } : entry ) ]
-            }, ErrorText.Format( ErrorText.MetadataValueHasCharactersXmlCannotHold, "x:custom" ) ),
+            }, ErrorText.Format( EpubStructureErrors.MetadataValueHasCharactersXmlCannotHold, "x:custom" ) ),
             ( reread with
             {
                 Others = [ reread.Others[ 0 ] with
             {
                 Name = "dc:rights"
             } ]
-            }, ErrorText.TheMetadataChangedBeforeItWasApplied )
+            }, EpubStructureErrors.TheMetadataChangedBeforeItWasApplied )
         }
 
         )

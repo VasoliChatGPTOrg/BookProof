@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ApplyTypographyCorrection" xml:space="preserve">
+    <value>Apply reviewed typography correction</value>
+  </data>
+  <data name="AsciiFoldingChange" xml:space="preserve">
+    <value>ASCII spelling</value>
+  </data>
+  <data name="AsciiFoldingLossy" xml:space="preserve">
+    <value>Lossy: the ASCII spelling drops marks or letters that cannot be restored from it.</value>
+  </data>
+  <data name="AsciiFoldingNoSpelling" xml:space="preserve">
+    <value>Left as written: the word has letters without an ASCII spelling.</value>
+  </data>
+  <data name="CanonicalNormalizationChange" xml:space="preserve">
+    <value>Canonical Unicode normalization</value>
+  </data>
+  <data name="ConfusableScriptChange" xml:space="preserve">
+    <value>{0} · {1} to {2}</value>
+  </data>
+  <data name="ExpandPresentationLigature" xml:space="preserve">
+    <value>Expand presentation ligature</value>
+  </data>
+  <data name="JoinOcrLineWrap" xml:space="preserve">
+    <value>Join likely OCR line wrap</value>
+  </data>
+  <data name="PlaceCaretForAuthorCharacter" xml:space="preserve">
+    <value>Place a single caret in XHTML body text to insert this character.</value>
+  </data>
+  <data name="PlainPunctuationChange" xml:space="preserve">
+    <value>Plain punctuation</value>
+  </data>
+  <data name="PunctuationUnknownQuoteConvention" xml:space="preserve">
+    <value>Left as written: the quotation marks of this text's language are not known. Declare the language or choose plain punctuation.</value>
+  </data>
+  <data name="PunctuationUnpairedQuote" xml:space="preserve">
+    <value>Left as written: this quotation mark has no partner, or it could either open or close a quotation.</value>
+  </data>
+  <data name="RemoveDiscretionaryHyphen" xml:space="preserve">
+    <value>Remove discretionary hyphen</value>
+  </data>
+  <data name="SelectQuoteConvention" xml:space="preserve">
+    <value>Choose an explicit quote convention for this language.</value>
+  </data>
+  <data name="SelectTypographyTextOrCurrentHtml" xml:space="preserve">
+    <value>Select author text or choose the current HTML resource as the correction scope.</value>
+  </data>
+  <data name="SerbianTransliterationChange" xml:space="preserve">
+    <value>Serbian transliteration</value>
+  </data>
+  <data name="TextCaseChange" xml:space="preserve">
+    <value>Text case change</value>
+  </data>
+  <data name="TextChangeNeedsWellFormedXhtml" xml:space="preserve">
+    <value>The text cannot be changed because the XHTML is not well-formed at line {0}, column {1}. Nothing was changed.</value>
+  </data>
+  <data name="TextChangeSplitByMarkup" xml:space="preserve">
+    <value>Left as written: the change would have to move markup inside this text.</value>
+  </data>
+  <data name="TransliterationAmbiguousDigraph" xml:space="preserve">
+    <value>Check this word: a prefix may end inside its lj, nj or dž, which was read as one letter.</value>
+  </data>
+  <data name="TransliterationOutsideAlphabet" xml:space="preserve">
+    <value>Left as written: the word has characters outside the Serbian alphabet, such as a foreign word, a formula or a name with digits.</value>
+  </data>
+  <data name="TransliterationPossibleRomanNumeral" xml:space="preserve">
+    <value>Check this word: it may be a Roman numeral, which stays in Latin letters.</value>
+  </data>
+  <data name="TypographyChangeLimit" xml:space="preserve">
+    <value>The preview exceeds the correction limit. Select a smaller range.</value>
+  </data>
+  <data name="TypographyHyphenAsDash" xml:space="preserve">
+    <value>Hyphen used as a dash</value>
+  </data>
+  <data name="TypographyStraightApostrophe" xml:space="preserve">
+    <value>Straight apostrophe</value>
+  </data>
+  <data name="TypographyStraightQuote" xml:space="preserve">
+    <value>Straight quotation mark</value>
+  </data>
+  <data name="TypographyThreeDots" xml:space="preserve">
+    <value>Three dots</value>
+  </data>
+  <data name="UnsupportedAuthorCharacter" xml:space="preserve">
+    <value>Choose a nonbreaking space or discretionary soft hyphen.</value>
+  </data>
+  <data name="WhitespaceNormalizationChange" xml:space="preserve">
+    <value>Normalize whitespace</value>
+  </data>
+</root>

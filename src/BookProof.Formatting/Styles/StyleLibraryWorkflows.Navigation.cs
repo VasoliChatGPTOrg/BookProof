@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.Formatting;
 
 public sealed partial class StyleLibraryWorkflows
@@ -16,7 +17,7 @@ public sealed partial class StyleLibraryWorkflows
         if ( selectedOnly )
         {
             var selected = usage.FirstOrDefault( entry => entry.Style.Id == selectedId )
-                ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+                ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
             usage = [ selected ];
             title = ControlsText.Format( FormattingText.StyleInstancesTitle, BookStyles.DisplayName( selected.Style ) );
         }

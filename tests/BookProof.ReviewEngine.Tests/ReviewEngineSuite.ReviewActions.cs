@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine.Localization;
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -137,7 +139,7 @@ public sealed partial class ReviewEngineSuite
         }
         catch ( InvalidOperationException error )
         {
-            Assert.True( error.Message == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "chapter.xhtml" ), "The refusal did not name the invalid draft: " + error.Message );
+            Assert.True( error.Message == ErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "chapter.xhtml" ), "The refusal did not name the invalid draft: " + error.Message );
         }
 
         Assert.True( ReferenceEquals( revision, session.Project.After )
@@ -153,7 +155,7 @@ public sealed partial class ReviewEngineSuite
         var revisionSource = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
         var buffer = ReplaceRevisionDraftText( session, "chapter.xhtml", "omega</p>", "omega</p><p>Draft paragraph</p>" );
         Assert.True( session.DescribeHistory( null, false ).Scope == HistoryScope.PendingDrafts
-            && DraftPolicy.HistoryBlocked( session.Buffers ) == ErrorText.Format( ErrorText.ApplyOrDiscardTheDraftsOfBeforeUndoRedo, "chapter.xhtml" ), "Pending drafts did not hold Undo with the files named" );
+            && DraftPolicy.HistoryBlocked( session.Buffers ) == ErrorText.Format( ProjectsErrors.ApplyOrDiscardTheDraftsOfBeforeUndoRedo, "chapter.xhtml" ), "Pending drafts did not hold Undo with the files named" );
         var result = await session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, "corrected", ct: TestContext.Current.CancellationToken );
         var written = session.Project.After!.GetDocumentSource( "chapter.xhtml" );
         Assert.True( result.ContentChanged
@@ -176,7 +178,7 @@ public sealed partial class ReviewEngineSuite
         }
         catch ( InvalidOperationException error )
         {
-            Assert.True( error.Message == ErrorText.ThisChangeIsStaleCompareAgain, "The changed hunk was not refused as stale: " + error.Message );
+            Assert.True( error.Message == ReviewEngineErrors.ThisChangeIsStaleCompareAgain, "The changed hunk was not refused as stale: " + error.Message );
         }
 
         Assert.True( buffer.Draft == pending

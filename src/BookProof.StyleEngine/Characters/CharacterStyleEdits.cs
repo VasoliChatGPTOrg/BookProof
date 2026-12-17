@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.StyleEngine;
 
 public static class CharacterStyleEdits
@@ -21,7 +22,7 @@ public static class CharacterStyleEdits
         await session.EditRevisionAsync( async ( book, token ) =>
         {
             result = await DirectFormatting.TextAsync( book, target, inputs, profile, token ).ConfigureAwait( false );
-        }, ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied, ct ).ConfigureAwait( false );
-        return result ?? throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
+        }, StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied, ct ).ConfigureAwait( false );
+        return result ?? throw new InvalidOperationException( StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied );
     }
 }

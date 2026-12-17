@@ -11,11 +11,11 @@ internal sealed class WorkspaceStorage : IWorkspaceStorage
 {
     public async Task<ImageAsset> ReadImageAsync( string path, CancellationToken ct )
     {
-        var bytes = await ReadWithinLimitAsync( path, ErrorText.ImageExceedsResourceLimit, ct );
+        var bytes = await ReadWithinLimitAsync( path, RichContentText.ImageExceedsResourceLimit, ct );
         return ImageAsset.Create( path, bytes.AsSpan() );
     }
 
-    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadWithinLimitAsync( path, ErrorText.TheReplacementExceedsTheResourceLimit, ct );
+    public Task<ImmutableArray<byte>> ReadResourceAsync( string path, CancellationToken ct ) => ReadWithinLimitAsync( path, EpubStructureErrors.TheReplacementExceedsTheResourceLimit, ct );
 
     /// <summary>Reads a file within the resource limit off the UI thread; bytes that are an image must also decode.</summary>
     private static Task<ImmutableArray<byte>> ReadWithinLimitAsync( string path, string tooLarge, CancellationToken ct ) => Task.Run( async () =>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 using DiffPlex;
 
 namespace Vipl.BookProof.SourceModel;
@@ -57,7 +58,7 @@ public static class SourceOffsetMapping
             var newText = after[ updated.Offsets[ block.InsertStartB ] .. updated.Offsets[ block.InsertStartB + block.InsertCountB ] ];
             if ( oldText.Length + newText.Length > MaximumCharacterDiffLength )
             {
-                changes.Add( new( start, oldText.Length, oldText, newText, ErrorText.OptimizationNormalizeClasses ) );
+                changes.Add( new( start, oldText.Length, oldText, newText, SourceModelErrors.OptimizationNormalizeClasses ) );
                 continue;
             }
             changes.AddRange( Refine( start, oldText, newText ) );
@@ -70,7 +71,7 @@ public static class SourceOffsetMapping
             ct.ThrowIfCancellationRequested();
             return refined.DiffBlocks.Select( part => new SourceCleanupChange(
                 start + part.DeleteStartA, part.DeleteCountA, oldText.Substring( part.DeleteStartA, part.DeleteCountA ),
-                newText.Substring( part.InsertStartB, part.InsertCountB ), ErrorText.OptimizationNormalizeClasses ) );
+                newText.Substring( part.InsertStartB, part.InsertCountB ), SourceModelErrors.OptimizationNormalizeClasses ) );
         }
 
         string[] Characters( string text )

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="DesignMarkupRequiresCodeEditing" xml:space="preserve">
+    <value>Edit this paragraph in Code to preserve its XHTML markup.</value>
+  </data>
+  <data name="TheSelectedParagraphNoLongerExists" xml:space="preserve">
+    <value>The selected paragraph no longer exists.</value>
+  </data>
+</root>

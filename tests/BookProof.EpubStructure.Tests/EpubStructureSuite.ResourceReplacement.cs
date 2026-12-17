@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubStructure.Localization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -46,11 +47,11 @@ public sealed partial class EpubStructureSuite
             "Replacement was not limited to binary images and fonts of a recognized format" );
         foreach ( var ( path, replacement, refusal ) in new[]
         {
-            ( "images/cover.png", jpeg, ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, "image/jpeg", "images/cover.png", "image/png" ) ),
-            ( "images/cover.png", [ 1, 2, 3 ], ErrorText.TheReplacementIsNotARecognizedImageOrFont ),
-            ( "images/cover.png", png, ErrorText.Format( ErrorText.TheReplacementHasTheSameBytesAs, "images/cover.png" ) ),
-            ( "fonts/body.ttf", woff2, ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" ) ),
-            ( "images/logo.svg", png, ErrorText.Format( ErrorText.OnlyBinaryImagesAndFontsCanBeReplaced, "images/logo.svg", "image/svg+xml" ) )
+            ( "images/cover.png", jpeg, ErrorText.Format( EpubStructureErrors.TheReplacementFormatDiffersFromTheResource, "image/jpeg", "images/cover.png", "image/png" ) ),
+            ( "images/cover.png", [ 1, 2, 3 ], EpubStructureErrors.TheReplacementIsNotARecognizedImageOrFont ),
+            ( "images/cover.png", png, ErrorText.Format( EpubStructureErrors.TheReplacementHasTheSameBytesAs, "images/cover.png" ) ),
+            ( "fonts/body.ttf", woff2, ErrorText.Format( EpubStructureErrors.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" ) ),
+            ( "images/logo.svg", png, ErrorText.Format( EpubStructureErrors.OnlyBinaryImagesAndFontsCanBeReplaced, "images/logo.svg", "image/svg+xml" ) )
         }
 
         )

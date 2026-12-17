@@ -1,3 +1,5 @@
+using Vipl.BookProof.Notes.Localization;
+using Vipl.BookProof.SourceModel.Localization;
 using System.Globalization;
 using System.Xml.Linq;
 using AngleSharp.Dom;
@@ -97,7 +99,7 @@ public static class SourceFootnotes
         return use( sources, Context( sources, path, anchor, active ) );
     }
 
-    private static NoteContext Required( NoteContext? context ) => context ?? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+    private static NoteContext Required( NoteContext? context ) => context ?? throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid );
 
     private static NoteContext? Context( FootnoteSources sources, string path, int anchor, int active )
     {
@@ -110,7 +112,7 @@ public static class SourceFootnotes
         {
             body = location;
             reference = sources.Incoming( body ).OrderBy( item => item.Path, StringComparer.Ordinal ).ThenBy( item => item.Span.Start ).FirstOrDefault()
-                ?? throw new InvalidDataException( ErrorText.FootnoteReferenceRequired );
+                ?? throw new InvalidDataException( NotesErrors.FootnoteReferenceRequired );
         }
         else
         {
@@ -121,7 +123,7 @@ public static class SourceFootnotes
             !HtmlGrammar.CanCompleteChild( body.Span.Local, HtmlTags.Anchor ) ||
             reference.Path == body.Path && reference.Span.Start >= body.Span.Start && reference.Span.End <= body.Span.End )
         {
-            throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+            throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid );
         }
         return new( reference, body, sources.Incoming( body ) );
     }
@@ -139,14 +141,14 @@ public static class SourceFootnotes
                 return path;
         }
 
-        return catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+        return catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid );
     }
 
     /// <summary>Inserts a reference at the caret and a new endnote with its backlink in <paramref name="notesPath"/>, possibly another spine document.</summary>
     internal static FootnoteChanges CreateEndnote( FootnoteCatalog catalog, string path, int anchor, int active, FootnoteEdit edit, string notesPath, ValidationProfile profile, CancellationToken ct )
     {
         return !catalog.Spine.Contains( notesPath )
-            ? throw new InvalidDataException( ErrorText.FootnoteTargetInvalid )
+            ? throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid )
             : Write( catalog, path, anchor, active, edit, profile, notesPath, ct );
     }
 
@@ -160,7 +162,7 @@ public static class SourceFootnotes
         profile.ValidateConfiguration();
         if ( string.IsNullOrWhiteSpace( edit.Label ) || string.IsNullOrWhiteSpace( edit.Text ) || string.IsNullOrWhiteSpace( edit.Backlink ) )
         {
-            throw new InvalidDataException( ErrorText.FootnoteTextRequired );
+            throw new InvalidDataException( NotesErrors.FootnoteTextRequired );
         }
 
         return InContext( catalog,
@@ -169,7 +171,7 @@ public static class SourceFootnotes
             active,
             ( sources, context ) => context is null ? Create( sources, path, anchor, active, edit, profile, ct, endnotes )
             : endnotes is null ? Update( sources, context, path, anchor, active, edit, profile, ct )
-            : throw new InvalidDataException( ErrorText.FootnoteCaretRequired ),
+            : throw new InvalidDataException( NotesErrors.FootnoteCaretRequired ),
             ct );
     }
 
@@ -182,14 +184,14 @@ public static class SourceFootnotes
     {
         var source = sources.Source( path );
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
-        SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.FootnoteCaretRequired );
+        SourceStructure.PhrasingParent( elements, anchor, active, NotesErrors.FootnoteCaretRequired );
         if ( elements.Any( element => element.Local == HtmlTags.Anchor && element.Start <= anchor && element.End > anchor ) )
         {
-            throw new InvalidDataException( ErrorText.FootnoteCaretRequired );
+            throw new InvalidDataException( NotesErrors.FootnoteCaretRequired );
         }
         if ( elements.Any( SourceNavigation.DeclaresBase ) )
         {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+            throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo );
         }
         Require( profile, [ HtmlTags.Anchor, HtmlTags.Aside, HtmlTags.Paragraph ], [ MarkupAttributes.Id, MarkupAttributes.Href, MarkupAttributes.EpubType, MarkupAttributes.Role, MarkupAttributes.XmlnsEpub ] );
         var notesPath = endnotes ?? path;
@@ -283,7 +285,7 @@ public static class SourceFootnotes
             if ( reference.Span.Local != HtmlTags.Anchor || reference.Path == context.Body.Path &&
                 reference.Span.Start >= context.Body.Span.Start && reference.Span.End <= context.Body.Span.End )
             {
-                throw new InvalidDataException( ErrorText.FootnoteTargetInvalid );
+                throw new InvalidDataException( NotesErrors.FootnoteTargetInvalid );
             }
             var element = sources.Element( reference );
             var id = ( string? ) element.Attribute( MarkupAttributes.Id );
@@ -329,7 +331,7 @@ public static class SourceFootnotes
     {
         if ( elements.Any( tag => !profile.AllowedElements.Contains( tag ) ) || attributes.Any( attribute => !profile.AllowedAttributes.Contains( attribute ) ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsFootnote );
+            throw new InvalidDataException( NotesErrors.ActiveProfileDisallowsFootnote );
         }
     }
 }

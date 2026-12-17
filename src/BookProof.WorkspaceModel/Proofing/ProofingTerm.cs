@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Text;
 
 namespace Vipl.BookProof.WorkspaceModel;
@@ -11,7 +12,7 @@ public sealed record ProofingTerm( string Language, string Text )
         var term = text.Trim().Normalize( NormalizationForm.FormC );
         if ( term.Length == 0 || term.Length > MaximumTermCharacters || term.Any( char.IsControl ) || !term.Any( char.IsLetter ) )
         {
-            throw new InvalidDataException( ErrorText.InvalidProofingTerm );
+            throw new InvalidDataException( WorkspaceModelErrors.InvalidProofingTerm );
         }
         return new( LanguageTag.Normalize( language.Trim() ), term );
     }

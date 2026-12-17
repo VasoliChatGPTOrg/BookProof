@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Automation.Localization;
 
 
@@ -228,7 +229,7 @@ internal sealed partial class GuiSuite
             var broken = draft + "<broken>";
             studio.Session.UpdateDraft( buffer, broken );
             RunTransformDryRun( dialog );
-            Check( status.Text == Refused( CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) ) && !apply.IsEnabled && buffer.Draft == broken && buffer.Error is not null,
+            Check( status.Text == Refused( CoreErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ) ) && !apply.IsEnabled && buffer.Draft == broken && buffer.Error is not null,
                 "An invalid draft did not refuse the dry run, or was changed: " + status.Text );
 
             InvokeTextDialogButton( dialog, ControlsText.Cancel, command );
@@ -382,7 +383,7 @@ internal sealed partial class GuiSuite
         var broken = buffer.Draft + "<broken>";
         studio.Session.UpdateDraft( buffer, broken );
         RunTransformDryRun( dialog );
-        Check( PreviewRefusedWith( dialog, CoreErrorText.Format( CoreErrorText.FixOrDiscardTheInvalidDraftOf, path ) ) && buffer.Draft == broken && buffer.Error is not null,
+        Check( PreviewRefusedWith( dialog, CoreErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, path ) ) && buffer.Draft == broken && buffer.Error is not null,
             "An invalid draft did not refuse the preview, or was changed: " + Find<TextBlock>( dialog, "TransformStatus" ).Text );
         return buffer;
     }
@@ -406,7 +407,7 @@ internal sealed partial class GuiSuite
     {
         var ( buffer, draft ) = EditTransformDraft( studio, edit.Before, edit.After );
         InvokeTextDialogButton( dialog, AutomationText.TransformApply, command );
-        Check( studio.GlobalStatus.Text == CoreErrorText.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
+        Check( studio.GlobalStatus.Text == ProjectsErrors.SourceTransformationChanged && studio.Session.HistoryCount == baseline.History && buffer.Draft == draft
             && Preserved( studio.Session.Project.After!, baseline.Revision ) && Preserved( studio.Session.Project.Before!, baseline.Original ),
             "Apply over a document changed since the preview was not refused unwritten: " + studio.GlobalStatus.Text );
     }

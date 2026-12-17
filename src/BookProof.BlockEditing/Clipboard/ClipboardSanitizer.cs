@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml;
 using System.Xml.Linq;
 using AngleSharp.Dom;
@@ -19,11 +20,11 @@ public static class ClipboardSanitizer
         profile.ValidateConfiguration();
         if ( !Enum.IsDefined( mode ) )
         {
-            throw new InvalidDataException( ErrorText.ChoosePasteMode );
+            throw new InvalidDataException( BlockEditingErrors.ChoosePasteMode );
         }
         if ( content.Text?.Length > MaximumCharacters || content.Html?.Length > MaximumCharacters )
         {
-            throw new InvalidDataException( ErrorText.ClipboardContentTooLarge );
+            throw new InvalidDataException( BlockEditingErrors.ClipboardContentTooLarge );
         }
         var root = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ) );
         if ( content.Text is not null && ( mode != PasteMode.SupportedFormatting || content.Html is null ) )
@@ -52,7 +53,7 @@ public static class ClipboardSanitizer
         }
         if ( value.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.ClipboardHasNoSupportedText );
+            throw new InvalidDataException( BlockEditingErrors.ClipboardHasNoSupportedText );
         }
         if ( mode != PasteMode.SupportedFormatting && root.Descendants().Any( element => element.Name.LocalName != HtmlTags.LineBreak ) )
         {
@@ -61,7 +62,7 @@ public static class ClipboardSanitizer
         }
         var formatted = root.Descendants().Any( element => element.Name.LocalName != HtmlTags.LineBreak );
         return root.Descendants().Any( element => !profile.AllowedElements.Contains( element.Name.LocalName ) )
-            ? throw new InvalidDataException( ErrorText.ProfileDisallowsPaste )
+            ? throw new InvalidDataException( BlockEditingErrors.ProfileDisallowsPaste )
             : new( value, string.Concat( root.Nodes().Select( node => node.ToString( SaveOptions.DisableFormatting ) ) ), formatted );
     }
 
@@ -86,7 +87,7 @@ public static class ClipboardSanitizer
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.ClipboardContainsInvalidCharacters, error );
+            throw new InvalidDataException( BlockEditingErrors.ClipboardContainsInvalidCharacters, error );
         }
     }
 
@@ -95,7 +96,7 @@ public static class ClipboardSanitizer
         ct.ThrowIfCancellationRequested();
         if ( depth > MaximumDepth )
         {
-            throw new InvalidDataException( ErrorText.ClipboardMarkupTooDeep );
+            throw new InvalidDataException( BlockEditingErrors.ClipboardMarkupTooDeep );
         }
         if ( node is IText text )
         {

@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 public static class ReferenceProject
@@ -26,7 +28,7 @@ public static class ReferenceProject
         ArgumentNullException.ThrowIfNull( updated );
         if ( !ReferenceEquals( expected, session.Project.References ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSystemsChanged );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSystemsChanged );
         }
 
         updated.Validate();
@@ -35,18 +37,18 @@ public static class ReferenceProject
 
         if ( session.Project.After is null )
         {
-            throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+            throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         }
         var anchors = updated.ChangedAnchors( expected ).ToArray();
         if ( anchors.Any( entry => session.FindBuffer( entry.Side, entry.Anchor.Path )?.Modified == true ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceAnchorDraftPending );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceAnchorDraftPending );
         }
         if ( !anchors.All( entry => session.BookFor( entry.Side ) is { } text && CitationAnchors.ResolvesAsSaved( text, entry.Anchor ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceAnchorChanged );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceAnchorChanged );
         }
 
-        session.ChangeSection( expected, updated, ErrorText.ReferenceSystemsChanged );
+        session.ChangeSection( expected, updated, ReferencesErrors.ReferenceSystemsChanged );
     }
 }

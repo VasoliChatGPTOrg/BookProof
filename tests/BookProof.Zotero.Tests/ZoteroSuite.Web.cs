@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Localization;
 using System.Globalization;
 using System.IO.Compression;
 using System.Net;
@@ -172,7 +173,7 @@ public sealed partial class ZoteroSuite
         Assert.True( await provider.CheckAsync( ct: TestContext.Current.CancellationToken ) == new ReferenceProviderState( ReferenceProviderStatus.Connected, "user:7001" )
             && provider.AccountName == "reader", "A valid key is not connected to its account" );
         var libraries = await provider.LibrariesAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", ErrorText.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
+        Assert.True( libraries.Select( library => ( library.Id, library.Name, library.Group ) ).SequenceEqual( [ ( "user:7001", ZoteroErrors.ReferenceProviderOwnLibrary, false ), ( "group:88", "Seminar", true ) ] ),
             "The libraries are not the owner's and the one authorized group: " + string.Join( ", ", libraries ) );
         Assert.True( api.Requests.Count( request => request.Address.AbsolutePath == "/users/7001/groups" ) == 2, "The group listing was not followed to its second page" );
         using var everyGroup = new ZoteroWebFixture( SimulatedZoteroWeb.AllGroupsKey );

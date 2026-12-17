@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>One content document a reviewed preparation read, with its source before any change.</summary>
@@ -83,7 +84,7 @@ public sealed class PreparationPreview<TOptions, TFinding> : ITransformPreview
             .ToArray();
         if ( sorted.Length > TextReview.MaximumEntries )
         {
-            throw new BookOperationRefusedException( ErrorText.TypographyChangeLimit );
+            throw new BookOperationRefusedException( TypographyErrors.TypographyChangeLimit );
         }
 
         var changes = sorted.Select( ( change, index ) => Numbered( index + 1, read[ order[ change.Path ] ].Before, change.Path, change.Edits, change.Finding ) );

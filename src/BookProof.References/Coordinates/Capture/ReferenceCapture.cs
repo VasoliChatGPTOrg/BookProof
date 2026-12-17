@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.References;
@@ -55,7 +56,7 @@ public static class ReferenceCapture
             ct.ThrowIfCancellationRequested();
             if ( library.FindScheme( marker.Scheme ) is null )
             {
-                throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+                throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
             }
 
             var recorded = coordinates.FirstOrDefault( coordinate => coordinate.Side == BookSide.Revision && coordinate.Scheme == marker.Scheme &&
@@ -114,7 +115,7 @@ public static class ReferenceCapture
     {
         if ( !library.FindScheme( existing.Scheme )!.Accepts( label ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
 
         return existing with
@@ -135,11 +136,11 @@ public static class ReferenceCapture
     {
         if ( library.FindScheme( scheme ) is not { } definition )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
         }
         if ( !definition.Accepts( label ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
 
         ReferenceCoordinate assigned = new( Guid.NewGuid(), scheme, label, anchor )
@@ -201,7 +202,7 @@ public static class ReferenceCapture
         }
         catch ( InvalidDataException )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotDefinable );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotDefinable );
         }
 
         return ( defined, id );
@@ -212,7 +213,7 @@ public static class ReferenceCapture
 
     private static ReferenceSystemLibrary Change( ReferenceSystemLibrary library, Guid coordinate, Func<ReferenceCoordinate, ReferenceCoordinate> change )
     {
-        var existing = library.Coordinates.FirstOrDefault( candidate => candidate.Id == coordinate ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSystemsChanged );
+        var existing = library.Coordinates.FirstOrDefault( candidate => candidate.Id == coordinate ) ?? throw new BookOperationRefusedException( ReferencesErrors.ReferenceSystemsChanged );
         return library with
         {
             Coordinates = library.Coordinates.Replace( existing, change( existing ) )

@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 using System.Security;
 
 namespace Vipl.BookProof.SourceModel;
@@ -110,7 +111,7 @@ public static class SourceInlineFormatting
         var end = Math.Max( anchor, active );
         if ( start == end && !allowCaret )
         {
-            throw new InvalidDataException( ErrorText.SelectTextForInlineFormatting );
+            throw new InvalidDataException( SourceModelErrors.SelectTextForInlineFormatting );
         }
         var runs = SourceTextRuns.Read( source, start, end, ct )
             .Where( run => !string.IsNullOrWhiteSpace( source[ run.Start .. run.End ] ) )
@@ -118,7 +119,7 @@ public static class SourceInlineFormatting
         var selected = runs.Where( run => start == end ? run.Start <= start && run.End >= start : run.Start < end && run.End > start ).ToArray();
         if ( selected.Length == 0 || selected.Any( run => !run.Supported ) )
         {
-            throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
+            throw new InvalidDataException( SourceModelErrors.InlineFormattingRequiresBodyText );
         }
         SourceTextRuns.CheckBoundary( source, start );
         SourceTextRuns.CheckBoundary( source, end );
@@ -144,7 +145,7 @@ public static class SourceInlineFormatting
                 continue;
             if ( !run.Supported )
             {
-                throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
+                throw new InvalidDataException( SourceModelErrors.InlineFormattingRequiresBodyText );
             }
             Wrap( run, run.Start, Math.Min( start, run.End ), InlineFormats.TagFor( format ), changes );
             Wrap( run, Math.Max( end, run.Start ), run.End, InlineFormats.TagFor( format ), changes );
@@ -155,14 +156,14 @@ public static class SourceInlineFormatting
     {
         if ( element.AttributeCount == 0 )
         {
-            changes.Add( new( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", ErrorText.RemoveOpeningTag ) );
-            changes.Add( new( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", ErrorText.RemoveClosingTag ) );
+            changes.Add( new( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", SourceModelErrors.RemoveOpeningTag ) );
+            changes.Add( new( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", SourceModelErrors.RemoveClosingTag ) );
             return;
         }
         // A span keeps anchors, language, classes and other author attributes exactly once.
         var name = Qualified( element.Name, HtmlTags.Span );
-        changes.Add( new( element.NameStart, element.Name.Length, element.Name, name, ErrorText.InlineFormattingChange ) );
-        changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, ErrorText.InlineFormattingChange ) );
+        changes.Add( new( element.NameStart, element.Name.Length, element.Name, name, SourceModelErrors.InlineFormattingChange ) );
+        changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, SourceModelErrors.InlineFormattingChange ) );
     }
 
     /// <summary>The innermost XHTML span around the whole selection whose every nonblank text run lies inside the selection.</summary>
@@ -176,7 +177,7 @@ public static class SourceInlineFormatting
     {
         var written = span.Attribute( MarkupAttributes.Class, "" );
         var tokens = written is null ? classes : rewrite( written.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ) );
-        if ( SourceClassEditing.Replace( source, span, tokens, ErrorText.InlineFormattingChange ) is { } change )
+        if ( SourceClassEditing.Replace( source, span, tokens, SourceModelErrors.InlineFormattingChange ) is { } change )
         {
             changes.Add( change );
         }
@@ -187,8 +188,8 @@ public static class SourceInlineFormatting
         if ( start >= end )
             return;
         var name = Qualified( run.Ancestors[ ^ 1 ].Name, tag );
-        changes.Add( new( start, 0, "", "<" + name + attributes + ">", ErrorText.InlineFormattingChange ) );
-        changes.Add( new( end, 0, "", "</" + name + ">", ErrorText.InlineFormattingChange ) );
+        changes.Add( new( start, 0, "", "<" + name + attributes + ">", SourceModelErrors.InlineFormattingChange ) );
+        changes.Add( new( end, 0, "", "</" + name + ">", SourceModelErrors.InlineFormattingChange ) );
     }
 
     private static string Qualified( string name, string local ) => name[ .. ( name.IndexOf( ':' ) + 1 ) ] + local;

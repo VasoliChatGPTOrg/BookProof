@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation;
 using Xunit;
@@ -99,7 +101,7 @@ public sealed partial class ReferenceSuite
         ];
         foreach ( var setting in invalid )
         {
-            BibliographyRefused( () => SaveBibliographySettings( session, setting ), ErrorText.InvalidCitationLibrary );
+            BibliographyRefused( () => SaveBibliographySettings( session, setting ), ReferencesErrors.InvalidCitationLibrary );
         }
 
         Assert.True( session.Project.Citations.Bibliography == settings, "Refused settings replaced the saved ones" );
@@ -229,7 +231,7 @@ public sealed partial class ReferenceSuite
             && restored.GetDocumentSource( navPath ) == oldSource, "Undo did not remove the generated document and its link together" );
         var noToc = oldSource.Replace( "epub:type=\"toc\"", "epub:type=\"page-list\"", StringComparison.Ordinal );
         await restored.ReplaceDocumentSourceAsync( navPath, noToc, ct: TestContext.Current.CancellationToken );
-        await RefreshRefused( () => session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument, ct: TestContext.Current.CancellationToken ), ErrorText.TheNavigationDocumentHasNoTableOfContents );
+        await RefreshRefused( () => session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument, ct: TestContext.Current.CancellationToken ), EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
         Assert.True( !restored.Resources.ContainsKey( path )
             && restored.GetDocumentSource( navPath ) == noToc, "A book without a usable TOC was partly changed" );
     }
@@ -263,7 +265,7 @@ public sealed partial class ReferenceSuite
             && !restored.Resources.ContainsKey( path ), "Undo did not remove both navigation links along with the bibliography" );
         const string unavailable = """<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"/>""";
         var ( refused, preview ) = StandaloneBibliography( await WithNcx( unavailable ) );
-        await RefreshRefused( () => refused.PlaceBibliographyAsync( preview, BibliographyPlacement.OwnDocument, ct: TestContext.Current.CancellationToken ), ErrorText.BibliographyNeedsNcxNavigationMap );
+        await RefreshRefused( () => refused.PlaceBibliographyAsync( preview, BibliographyPlacement.OwnDocument, ct: TestContext.Current.CancellationToken ), EpubNavigationErrors.BibliographyNeedsNcxNavigationMap );
         var untouched = refused.Project.After!;
         Assert.True( !untouched.Resources.ContainsKey( path )
             && untouched.GetDocumentSource( navPath ) == nav

@@ -54,7 +54,7 @@ public static partial class SourceFormatting
         }
         var formatted = WrapBoundaries( source, boundaries.Where( item => item.Start >= start && item.Start + item.Length <= end ), options, ct );
         return !Equivalent( source, formatted.Text, safeWhitespace )
-            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained )
+            ? throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained )
             : formatted;
     }
 
@@ -100,7 +100,7 @@ public static partial class SourceFormatting
         var formatted = WrapBoundaries( source, boundaries, options, ct );
         var parser = new CssParser();
         return RuleText( source ) != RuleText( formatted.Text )
-            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent )
+            ? throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeCssContent )
             : formatted;
 
         string RuleText( string css ) => string.Concat( parser.ParseStyleSheet( css ).Rules.Select( rule => rule.CssText ) );
@@ -133,7 +133,7 @@ public static partial class SourceFormatting
                     index = source.IndexOf( "*/", index + 2, StringComparison.Ordinal ) + 1;
                     if ( index == 0 )
                     {
-                        throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent );
+                        throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeCssContent );
                     }
                     break;
                 case '\'' or '"':
@@ -151,7 +151,7 @@ public static partial class SourceFormatting
                     };
                     if ( !open.TryPop( out var actual ) || actual != opening )
                     {
-                        throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent );
+                        throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeCssContent );
                     }
                     break;
                 case ';' when open.Count == 1 && open.Peek() == '{':
@@ -169,7 +169,7 @@ public static partial class SourceFormatting
         }
         if ( open.Count > 0 || quote != '\0' || source.EndsWith( '\\' ) )
         {
-            throw new InvalidDataException( ErrorText.FormattingWouldChangeCssContent );
+            throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeCssContent );
         }
     }
 

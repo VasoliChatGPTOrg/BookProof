@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -31,7 +32,7 @@ public sealed partial class ReviewProject
             var root = document.RootElement;
             if ( root.ValueKind != JsonValueKind.Object )
             {
-                throw new InvalidDataException( ErrorText.TheProjectManifestMustBeAJSONObject );
+                throw new InvalidDataException( ProjectsErrors.TheProjectManifestMustBeAJSONObject );
             }
 
             var members = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
@@ -40,7 +41,7 @@ public sealed partial class ReviewProject
             {
                 if ( !members.Add( member.Name ) )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestContainsADuplicateField, member.Name ) );
+                    throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectManifestContainsADuplicateField, member.Name ) );
                 }
 
                 if ( member.Name.Equals( nameof( ProjectManifest.Version ), StringComparison.OrdinalIgnoreCase ) )
@@ -50,33 +51,33 @@ public sealed partial class ReviewProject
             }
             if ( version.ValueKind != JsonValueKind.Number || !version.TryGetInt32( out var number ) )
             {
-                throw new InvalidDataException( ErrorText.ProjectVersionIsMissingOrInvalidBookProofSupportsProject );
+                throw new InvalidDataException( ProjectsErrors.ProjectVersionIsMissingOrInvalidBookProofSupportsProject );
             }
 
             if ( number is not ( LegacyVersion or CurrentVersion ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1, number ) );
+                throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectVersionIsUnsupportedThisBookProofSupportsVersions1, number ) );
             }
 
-            manifest = JsonSerializer.Deserialize( json, ProjectReadOptions.GetTypeInfo<ProjectManifest>() ) ?? throw new InvalidDataException( ErrorText.InvalidProjectManifest );
+            manifest = JsonSerializer.Deserialize( json, ProjectReadOptions.GetTypeInfo<ProjectManifest>() ) ?? throw new InvalidDataException( ProjectsErrors.InvalidProjectManifest );
         }
         catch ( JsonException ex )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ex.Path ?? "$" ), ex );
+            throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectManifestIsIncompatibleOrMalformedAtTheProject, ex.Path ?? "$" ), ex );
         }
         if ( SavedEntries.HasNullEntry( manifest.Reviewed ) )
         {
-            throw new InvalidDataException( ErrorText.ProjectReviewStateIsMissingOrInvalidOptionsProfile );
+            throw new InvalidDataException( ProjectsErrors.ProjectReviewStateIsMissingOrInvalidOptionsProfile );
         }
 
         if ( !Enum.IsDefined( manifest.Options.Scope ) || !Enum.IsDefined( manifest.Options.Granularity ) )
         {
-            throw new InvalidDataException( ErrorText.ProjectComparisonScopeIsUnsupportedTheProjectHasNot );
+            throw new InvalidDataException( ProjectsErrors.ProjectComparisonScopeIsUnsupportedTheProjectHasNot );
         }
 
         if ( SavedEntries.HasNullEntry( manifest.Mapping.Anchors ) )
         {
-            throw new InvalidDataException( ErrorText.ProjectPageMappingContainsANullCalibrationAnchorThe );
+            throw new InvalidDataException( ProjectsErrors.ProjectPageMappingContainsANullCalibrationAnchorThe );
         }
 
         try
@@ -85,7 +86,7 @@ public sealed partial class ReviewProject
         }
         catch ( InvalidDataException ex )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectValidationProfileIsInvalidTheProjectHasNot, ex.Message ), ex );
+            throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectValidationProfileIsInvalidTheProjectHasNot, ex.Message ), ex );
         }
         return manifest;
     }

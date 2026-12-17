@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Typography;
@@ -91,12 +92,12 @@ public static partial class SerbianTransliteration
         var letters = toCyrillic ? SerbianScript.LatinToCyrillic( text, start, end, out ambiguous ) : SerbianScript.CyrillicToLatin( text, start, end );
         if ( letters is null )
         {
-            review.Keep( group, start, end - start, ErrorText.SerbianTransliterationChange, ErrorText.TransliterationOutsideAlphabet );
+            review.Keep( group, start, end - start, TypographyErrors.SerbianTransliterationChange, TypographyErrors.TransliterationOutsideAlphabet );
             return;
         }
-        var warning = ambiguous ? ErrorText.TransliterationAmbiguousDigraph
-            : reading == NumeralReading.UncertainWord ? ErrorText.TransliterationPossibleRomanNumeral : null;
-        review.Change( group, start, end - start, letters, ErrorText.SerbianTransliterationChange, warning );
+        var warning = ambiguous ? TypographyErrors.TransliterationAmbiguousDigraph
+            : reading == NumeralReading.UncertainWord ? TypographyErrors.TransliterationPossibleRomanNumeral : null;
+        review.Change( group, start, end - start, letters, TypographyErrors.SerbianTransliterationChange, warning );
     }
 
     /// <summary>

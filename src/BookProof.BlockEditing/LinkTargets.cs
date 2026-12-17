@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.Projects.Localization;
 using System.Net;
 using System.Text.RegularExpressions;
 using System.Xml;
@@ -26,7 +28,7 @@ public sealed partial class LinkTargets
 
     private LinkTargets( EditingSession session )
     {
-        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         _resources = book.Resources.Snapshot();
         _sources = session.CaptureRevisionSources();
         _documents = [ .. book.Documents.Select( document => document.Path ) ];
@@ -123,13 +125,13 @@ public sealed partial class LinkTargets
         ct.ThrowIfCancellationRequested();
         if ( string.IsNullOrWhiteSpace( reference ) || reference != reference.Trim() || reference.Any( char.IsControl ) )
         {
-            throw new InvalidDataException( ErrorText.LinkReferenceRequired );
+            throw new InvalidDataException( BlockEditingErrors.LinkReferenceRequired );
         }
         if ( reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ ) )
         {
             if ( !LinkUris.IsAllowedExternal( reference ) || LinkUris.IsExecutable( reference ) || !Uri.IsWellFormedUriString( reference, UriKind.Absolute ) )
             {
-                throw new InvalidDataException( ErrorText.LinkProtocolNotAllowed );
+                throw new InvalidDataException( BlockEditingErrors.LinkProtocolNotAllowed );
             }
             return;
         }
@@ -138,7 +140,7 @@ public sealed partial class LinkTargets
             return;
         if ( !_xmlPaths.Contains( target.Path ) )
         {
-            throw new InvalidDataException( ErrorText.LinkFragmentRequiresXml );
+            throw new InvalidDataException( BlockEditingErrors.LinkFragmentRequiresXml );
         }
         SourceNavigation.FindId( target.Path == from && currentSource is not null ? currentSource : Source( target.Path ), fragment, ct: ct );
     }

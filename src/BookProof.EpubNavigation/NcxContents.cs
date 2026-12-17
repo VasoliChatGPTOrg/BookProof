@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Globalization;
 using System.Numerics;
 using System.Security;
@@ -16,7 +17,7 @@ public static class NcxContents
         var source = book.GetResourceSource( ncxPath );
         var elements = SourceXml.Read( source, ct ).ToArray();
         var map = elements.FirstOrDefault( element => element is { Namespace: XmlNamespaces.Ncx, Local: NavigationMap, Depth: 1, Empty: false } )
-            ?? throw new BookOperationRefusedException( ErrorText.BibliographyNeedsNcxNavigationMap );
+            ?? throw new BookOperationRefusedException( EpubNavigationErrors.BibliographyNeedsNcxNavigationMap );
         var prefix = map.Name[ .. ^ map.Local.Length ];
         var id = FreeId( elements );
         var order = LargestPlayOrder( elements );

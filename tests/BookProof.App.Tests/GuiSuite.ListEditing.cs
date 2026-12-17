@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml.Linq;
 using Vipl.BookProof.Core.Localization;
 
@@ -40,8 +41,8 @@ internal sealed partial class GuiSuite
             // #646 and c6cc7615. On 6eec3d85 the palette still offered nesting in plain paragraphs.
             Settle( studio );
             Check( studio.CommandUnavailable( "list" ) is null && studio.CommandUnavailable( "ordered-list" ) is null );
-            Check( studio.CommandUnavailable( "indent-list" ) == ErrorText.SelectListItemsToChangeNesting );
-            Check( studio.CommandUnavailable( "outdent-list" ) == ErrorText.SelectListItemsToChangeNesting );
+            Check( studio.CommandUnavailable( "indent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting );
+            Check( studio.CommandUnavailable( "outdent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting );
             Execute( studio, "indent-list" );
             Check( buffer.Draft == before && !buffer.Modified );
         } );

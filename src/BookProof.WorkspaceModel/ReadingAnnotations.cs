@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 namespace Vipl.BookProof.WorkspaceModel;
 
 /// <summary>How an annotation marks its text: a background color, an underline, or a highlight with a note.</summary>
@@ -56,7 +57,7 @@ public static class ReadingAnnotations
         var length = Math.Min( Math.Abs( end - start ), source.Length - offset );
         if ( length == 0 || !Enum.IsDefined( kind ) || !Colors.Contains( color ) )
         {
-            throw new InvalidDataException( ErrorText.SelectTextToAnnotate );
+            throw new InvalidDataException( WorkspaceModelErrors.SelectTextToAnnotate );
         }
 
         return new( Guid.NewGuid().ToString( "N" ), kind, color, side, path, offset, length, source.Substring( offset, length ), Normalize( note ) )

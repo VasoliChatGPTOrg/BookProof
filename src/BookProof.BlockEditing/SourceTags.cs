@@ -1,3 +1,5 @@
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.BlockEditing.Localization;
 namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Preserves selection direction, markup and ID references while rewriting XHTML tags.</summary>
@@ -28,14 +30,14 @@ public static class SourceTags
         SourceStructure.CheckRange( source, anchor, active );
         if ( !InlineTags.Contains( tag ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseASupportedInlineWrapper );
+            throw new InvalidDataException( BlockEditingErrors.ChooseASupportedInlineWrapper );
         }
 
         var start = Math.Min( anchor, active );
         var end = Math.Max( anchor, active );
         if ( start == end )
         {
-            throw new InvalidDataException( ErrorText.SelectSourceContentToWrapFirst );
+            throw new InvalidDataException( BlockEditingErrors.SelectSourceContentToWrapFirst );
         }
 
         var parent = SourceXml.At( Elements( source ), anchor, active );
@@ -47,7 +49,7 @@ public static class SourceTags
         var wrapper = elements.SingleOrDefault( e => e.Start == start && e.Local == tag && e.Namespace == XmlNamespaces.Xhtml );
         if ( wrapper is null || !wrapper.InBody || !AllowsPhrasingParent( elements, wrapper ) || HasUnsupportedDescendant( elements, wrapper ) )
         {
-            throw new InvalidDataException( ErrorText.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody );
+            throw new InvalidDataException( BlockEditingErrors.WrapOnlyCompletePhrasingContentInsideTheXHTMLBody );
         }
 
         return new( result, anchor + opening.Length, active + opening.Length );
@@ -60,23 +62,23 @@ public static class SourceTags
         var element = At( elements, anchor, active );
         if ( !element.InBody || element.Namespace != XmlNamespaces.Xhtml || !InlineTags.Contains( element.Local ) || element.Empty )
         {
-            throw new InvalidDataException( ErrorText.ChooseANonemptySupportedInlineElementToUnwrap );
+            throw new InvalidDataException( BlockEditingErrors.ChooseANonemptySupportedInlineElementToUnwrap );
         }
 
         if ( !AllowsPhrasingParent( elements, element ) || HasUnsupportedDescendant( elements, element ) )
         {
-            throw new InvalidDataException( ErrorText.UnwrapOnlySupportedPhrasingContentInACompatibleParent );
+            throw new InvalidDataException( BlockEditingErrors.UnwrapOnlySupportedPhrasingContentInACompatibleParent );
         }
 
         if ( element.AttributeCount != 0 )
         {
-            throw new InvalidDataException( ErrorText.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses );
+            throw new InvalidDataException( BlockEditingErrors.UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses );
         }
 
         var changes = new[]
         {
-            new SourceCleanupChange( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", ErrorText.RemoveOpeningTag ),
-            new SourceCleanupChange( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", ErrorText.RemoveClosingTag )
+            new SourceCleanupChange( element.Start, element.OpenEnd - element.Start, source[ element.Start .. element.OpenEnd ], "", SourceModelErrors.RemoveOpeningTag ),
+            new SourceCleanupChange( element.CloseStart, element.End - element.CloseStart, source[ element.CloseStart .. element.End ], "", SourceModelErrors.RemoveClosingTag )
         };
         return Apply( source, anchor, active, changes );
     }
@@ -90,23 +92,23 @@ public static class SourceTags
         var paragraph = ParagraphTags.Contains( element.Local ) && ParagraphTags.Contains( tag );
         if ( !element.InBody || element.Namespace != XmlNamespaces.Xhtml || ( !inline && !paragraph ) )
         {
-            throw new InvalidDataException( ErrorText.RenameWithinSupportedInlineTagsOrWithinParagraphHeading );
+            throw new InvalidDataException( BlockEditingErrors.RenameWithinSupportedInlineTagsOrWithinParagraphHeading );
         }
 
         if ( HasUnsupportedDescendant( elements, element ) )
         {
-            throw new InvalidDataException( ErrorText.ThisElementContainsBlockOrUnsupportedContentRenameIt );
+            throw new InvalidDataException( BlockEditingErrors.ThisElementContainsBlockOrUnsupportedContentRenameIt );
         }
 
         var prefix = element.Name.Contains( ':' ) ? element.Name[ .. ( element.Name.IndexOf( ':' ) + 1 ) ] : "";
         var name = prefix + tag;
         var changes = new List<SourceCleanupChange>
         {
-            new( element.NameStart, element.Name.Length, element.Name, name, ErrorText.RenameOpeningTag )
+            new( element.NameStart, element.Name.Length, element.Name, name, BlockEditingErrors.RenameOpeningTag )
         };
         if ( !element.Empty )
         {
-            changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, ErrorText.RenameClosingTag ) );
+            changes.Add( new( element.CloseStart + 2, element.Name.Length, element.Name, name, BlockEditingErrors.RenameClosingTag ) );
         }
 
         return Apply( source, anchor, active, changes );
@@ -129,7 +131,7 @@ public static class SourceTags
     }
 
     private static SourceElement At( List<SourceElement> elements, int anchor, int active ) => SourceXml.At( elements, anchor, active )
-        ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
+        ?? throw new InvalidDataException( BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect );
 
     private static List<SourceElement> Elements( string source ) => [ .. SourceXml.Read( source ) ];
 }

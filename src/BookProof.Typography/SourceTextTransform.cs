@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Collections.Frozen;
 using System.Globalization;
 using System.Security;
@@ -50,9 +51,9 @@ public static class SourceTextTransform
         var groups = TypographyText.Read( source, start, end, proofingLanguage ?? "", ct );
         var description = transform switch
         {
-            TextTransform.Compose or TextTransform.Decompose => ErrorText.CanonicalNormalizationChange,
-            TextTransform.ExpandLigatures => ErrorText.ExpandPresentationLigature,
-            _ => ErrorText.TextCaseChange
+            TextTransform.Compose or TextTransform.Decompose => TypographyErrors.CanonicalNormalizationChange,
+            TextTransform.ExpandLigatures => TypographyErrors.ExpandPresentationLigature,
+            _ => TypographyErrors.TextCaseChange
         };
         var edits = new List<SourceCleanupChange>();
         foreach ( var group in groups )
@@ -104,11 +105,11 @@ public static class SourceTextTransform
                     continue;
                 if ( TypographyText.SpellGraphemes( group.Text, word.Index, word.Index + word.Length, ( index, length ) => AsciiSpelling( group.Text, index, length ) ) is { } graphemes )
                 {
-                    review.Change( group, word.Index, word.Length, graphemes, ErrorText.AsciiFoldingChange, ErrorText.AsciiFoldingLossy );
+                    review.Change( group, word.Index, word.Length, graphemes, TypographyErrors.AsciiFoldingChange, TypographyErrors.AsciiFoldingLossy );
                 }
                 else
                 {
-                    review.Keep( group, word.Index, word.Length, ErrorText.AsciiFoldingChange, ErrorText.AsciiFoldingNoSpelling );
+                    review.Keep( group, word.Index, word.Length, TypographyErrors.AsciiFoldingChange, TypographyErrors.AsciiFoldingNoSpelling );
                 }
             }
         }
@@ -165,7 +166,7 @@ public static class SourceTextTransform
                 var ranges = group.Ranges( first, index - first );
                 if ( AnyPreservesWhitespace( model, ranges ) )
                     continue;
-                Replace( source, ranges, " ", ErrorText.WhitespaceNormalizationChange, edits );
+                Replace( source, ranges, " ", TypographyErrors.WhitespaceNormalizationChange, edits );
             }
         }
         return SourceCleanupPreview.Apply( source, edits, ct );

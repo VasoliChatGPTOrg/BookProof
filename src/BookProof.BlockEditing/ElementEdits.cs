@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 namespace Vipl.BookProof.BlockEditing;
 
 public static class ElementEdits
@@ -8,7 +9,7 @@ public static class ElementEdits
         public Task EditElementAttributesAsync( AttributeTarget target, ImmutableArray<ElementAttribute> desired, CancellationToken ct = default )
         {
             var profile = session.Project.Profile;
-            return session.ReplaceRevisionAsync( ( book, token ) => ElementAttributes.ApplyAsync( book, target, desired, profile, token ), ErrorText.TheElementChangedBeforeItsAttributesWereApplied, ct );
+            return session.ReplaceRevisionAsync( ( book, token ) => ElementAttributes.ApplyAsync( book, target, desired, profile, token ), BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied, ct );
         }
 
         public async Task<SourceStructureResult> RemoveElementAsync( SourceBuffer buffer, int anchor, int active, string tag, string selectTarget, string staleContext, CancellationToken ct )

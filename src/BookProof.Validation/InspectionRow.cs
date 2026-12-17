@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
 using System.Text.Json.Serialization;
 
@@ -126,7 +127,7 @@ public enum InspectionRule
 
 public readonly record struct InspectionMessage( string Key, params object?[] Values )
 {
-    internal string Invariant() => string.Format( CultureInfo.InvariantCulture, ErrorText.Lookup( Key, CultureInfo.InvariantCulture ), Values );
+    internal string Invariant() => string.Format( CultureInfo.InvariantCulture, ErrorText.Lookup( ValidationErrors.Resources, Key, CultureInfo.InvariantCulture ), Values );
 
-    internal string Localized() => ErrorText.Format( ErrorText.Lookup( Key, CultureInfo.CurrentUICulture ), Values );
+    internal string Localized() => ErrorText.Format( ErrorText.Lookup( ValidationErrors.Resources, Key, CultureInfo.CurrentUICulture ), Values );
 }

@@ -1,3 +1,5 @@
+using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Collections;
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
@@ -33,11 +35,11 @@ public sealed partial class ProjectSuite
             }
             catch ( InvalidDataException error )
             {
-                Assert.True( error.Message == ErrorText.ChooseALineWithinTheCurrentSource );
+                Assert.True( error.Message == BookModelErrors.ChooseALineWithinTheCurrentSource );
             }
 
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "de-DE" );
-            Assert.True( ErrorText.ChooseASupportedInlineWrapper == ErrorText.Resources.GetString( nameof( ErrorText.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
+            Assert.True( BlockEditingErrors.ChooseASupportedInlineWrapper == BlockEditingErrors.Resources.GetString( nameof( BlockEditingErrors.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
         }
         finally
         {

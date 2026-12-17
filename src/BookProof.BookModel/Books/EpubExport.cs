@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 namespace Vipl.BookProof.BookModel;
 
 /// <summary>Writes a reviewed EPUB copy without replacing a known input or project.</summary>
@@ -7,17 +8,17 @@ public static class EpubExport
     {
         if ( !revision.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.ExportEPUBRequiresARevisionEPUB );
+            throw new BookOperationRefusedException( BookModelErrors.ExportEPUBRequiresARevisionEPUB );
         }
 
         var full = Path.GetFullPath( destination );
         if ( !Path.GetExtension( full ).Equals( EpubFormat.Extension, StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseAnEpubDestinationForTheReviewedCopy );
+            throw new InvalidDataException( BookModelErrors.ChooseAnEpubDestinationForTheReviewedCopy );
         }
 
         OutputFile.ProtectInputs( full, protectedPaths.Append( revision.SourcePath ),
-            ErrorText.ExportMustCreateASeparateReviewedCopyChooseA );
+            BookModelErrors.ExportMustCreateASeparateReviewedCopyChooseA );
         return full;
     }
 

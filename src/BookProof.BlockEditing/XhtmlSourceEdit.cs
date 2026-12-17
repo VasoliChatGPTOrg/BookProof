@@ -1,3 +1,5 @@
+using Vipl.BookProof.DocumentModel.Localization;
+using Vipl.BookProof.SourceModel.Localization;
 using System.Xml.Linq;
 using AngleSharp.Dom;
 
@@ -38,7 +40,7 @@ public sealed class XhtmlSourceEdit : IDisposable
     {
         var opening = Span( element ).Start;
         var target = _model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == opening )
-            ?? throw new InvalidDataException( ErrorText.DesignMarkupRequiresCodeEditing );
+            ?? throw new InvalidDataException( DocumentModelErrors.DesignMarkupRequiresCodeEditing );
         _model.ReplaceBlockText( target, value, include );
         var currentOpening = _model.CurrentSourceOffset( target ) ?? opening;
         var source = _model.Source;
@@ -52,7 +54,7 @@ public sealed class XhtmlSourceEdit : IDisposable
     public void Dispose() => _model.Dispose();
 
     public static SourceElement Span( XElement element ) => element.Annotation<SourceElement>()
-        ?? throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+        ?? throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
 
     private Dictionary<XElement, SourceElement> Bind( string source, CancellationToken ct )
     {
@@ -61,7 +63,7 @@ public sealed class XhtmlSourceEdit : IDisposable
         if ( elements.Length != spans.Length || elements.Where( ( element, index ) =>
             element.Name.LocalName != spans[ index ].Local || element.Name.NamespaceName != spans[ index ].Namespace ).Any() )
         {
-            throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+            throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
         }
         return elements.Zip( spans ).ToDictionary( pair => pair.First, pair => pair.Second );
     }
@@ -107,7 +109,7 @@ public sealed class XhtmlSourceEdit : IDisposable
         {
             if ( !positions.TryGetValue( pointer.Owner, out var span ) )
             {
-                throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+                throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
             }
             if ( pointer.Owner.Value.Length == 0 )
                 return span.Empty ? span.Start : span.OpenEnd;

@@ -40,7 +40,7 @@ public static class SourceTables
             return Insert( tree, InsertionCaret( anchor, active ), edit, null, profile, ct );
         if ( context is null )
         {
-            throw new InvalidDataException( ErrorText.SelectTableCellFirst );
+            throw new InvalidDataException( RichContentText.SelectTableCellFirst );
         }
         var table = context.Grid.Table;
         var span = XhtmlSourceEdit.Span( table );
@@ -76,11 +76,11 @@ public static class SourceTables
     private static SourceStructureResult Merge( XhtmlSourceEdit tree, int anchor, int active, ValidationProfile profile, CancellationToken ct )
     {
         var ( start, end, found ) = Locate( tree, anchor, active );
-        var table = found ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+        var table = found ?? throw new InvalidDataException( RichContentText.SelectTableCellsToMerge );
         var span = XhtmlSourceEdit.Span( table );
         var grid = new TableGrid( table, ct );
-        var first = Corner( start ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
-        var last = Corner( Math.Max( start, end - 1 ) ) ?? throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+        var first = Corner( start ) ?? throw new InvalidDataException( RichContentText.SelectTableCellsToMerge );
+        var last = Corner( Math.Max( start, end - 1 ) ) ?? throw new InvalidDataException( RichContentText.SelectTableCellsToMerge );
         var target = TableSpans.Merge( grid, first == last ? [ first ] : [ first, last ], profile, ct );
         _ = new TableGrid( table, ct );
         var pointer = new XhtmlSourceEdit.Pointer( target, 0 );
@@ -113,7 +113,7 @@ public static class SourceTables
         if ( cell is null && start != end && !table.Elements().Any( element => TableGrid.Is( element, HtmlTags.Caption ) &&
             XhtmlSourceEdit.Span( element ) is { } span && span.Start <= start && span.End >= end ) )
         {
-            throw new InvalidDataException( ErrorText.SelectTableCellFirst );
+            throw new InvalidDataException( RichContentText.SelectTableCellFirst );
         }
         return new( grid, cell ?? grid.At( 0, 0 ) );
     }
@@ -134,14 +134,14 @@ public static class SourceTables
     }
 
     /// <summary>The caret a new table follows; a table is never inserted over a selection.</summary>
-    private static int InsertionCaret( int anchor, int active ) => anchor == active ? anchor : throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+    private static int InsertionCaret( int anchor, int active ) => anchor == active ? anchor : throw new InvalidDataException( RichContentText.TableCreationRangeInvalid );
 
     private static SourceStructureResult Insert( XhtmlSourceEdit tree, int caret, TableEdit edit, ClipboardTable? contents, ValidationProfile profile, CancellationToken ct )
     {
         if ( edit.Rows < 1 || edit.Columns < 1 || edit.Rows > TableGeometry.MaximumRows || edit.Columns > TableGeometry.MaximumColumnSpan ||
             ( long ) edit.Rows * edit.Columns > TableGeometry.MaximumGridSlots )
         {
-            throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+            throw new InvalidDataException( RichContentText.TableCreationRangeInvalid );
         }
         var block = tree.Document.Descendants().Where( element => XhtmlSourceEdit.Span( element ) is { InBody: true } span && span.Start <= caret && span.End > caret &&
             ( HtmlGrammar.StyleBlocks.Contains( element.Name.LocalName ) || TableGrid.Is( element, HtmlTags.Table ) ) )
@@ -149,7 +149,7 @@ public static class SourceTables
         if ( block?.Parent is not { } parent || parent.Name.NamespaceName != XmlNamespaces.Xhtml ||
             !( HtmlGrammar.FlowContainers.Contains( parent.Name.LocalName ) || parent.Name.LocalName is HtmlTags.Body or HtmlTags.Main or HtmlTags.TableCell or HtmlTags.TableHeader ) )
         {
-            throw new InvalidDataException( ErrorText.InsertTableAfterParagraph );
+            throw new InvalidDataException( RichContentText.InsertTableAfterParagraph );
         }
         TableStructure.Require( profile, HtmlTags.Table, HtmlTags.TableBody, HtmlTags.TableRow );
         var table = new XElement( parent.Name.Namespace + HtmlTags.Table );

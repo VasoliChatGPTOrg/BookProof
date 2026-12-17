@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.Zotero;
@@ -75,7 +76,7 @@ internal static class ZoteroHttp
             {
                 if ( buffer.Length + read > MaximumResponseBytes )
                 {
-                    throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse );
+                    throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse );
                 }
 
                 await buffer.WriteAsync( chunk.AsMemory( 0, read ), limit.Token ).ConfigureAwait( false );

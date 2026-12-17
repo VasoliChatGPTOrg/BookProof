@@ -1,3 +1,5 @@
+using Vipl.BookProof.StyleEngine.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Formatting;
 
 internal static class StyleOptimizationPlan
@@ -9,7 +11,7 @@ internal static class StyleOptimizationPlan
     {
         if ( !book.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.DirectFormattingRequiresRevision );
+            throw new BookOperationRefusedException( StyleEngineErrors.DirectFormattingRequiresRevision );
         }
         var paths = Paths( book, request );
         var range = request is { Scope: StyleOptimizationScope.Selection, Selection: { } selection }
@@ -35,13 +37,13 @@ internal static class StyleOptimizationPlan
             return [ .. book.AllDocuments.Select( document => document.Path ) ];
         if ( request.Path is not { } path || book.FindDocument( path ) is null )
         {
-            throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+            throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         }
         if ( request.Scope == StyleOptimizationScope.Selection && ( request.Selection is not { } selection
             || selection.Path != path || selection.Source != book.GetDocumentSource( path ) || selection.Anchor == selection.Active
             || Math.Min( selection.Anchor, selection.Active ) < 0 || Math.Max( selection.Anchor, selection.Active ) > selection.Source.Length ) )
         {
-            throw new BookOperationRefusedException( ErrorText.OptimizationTargetChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.OptimizationTargetChanged );
         }
         return [ path ];
     }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
@@ -97,7 +98,7 @@ public sealed partial class PreparationSuite
         var foreign = await ( await ChapterSession( ( "a.xhtml", "<p>Original</p>" ), ( "a.xhtml", MoveChapter ) ) ).PreviewHtmlMoveAsync( rule, ct: TestContext.Current.CancellationToken );
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
-        Assert.True( await TransformRefusal( () => session.ApplyHtmlMoveAsync( refused, CancellationToken.None ) ) == PreparationText.HtmlMoveRefused && await TransformRefusal( () => session.ApplyHtmlMoveAsync( foreign, CancellationToken.None ) ) == ErrorText.SourceTransformationChanged && await TransformCanceled( () => session.PreviewHtmlMoveAsync( rule, cancellation.Token ) ) && SameBooks( session, original, revision ) && !session.CanUndo,
+        Assert.True( await TransformRefusal( () => session.ApplyHtmlMoveAsync( refused, CancellationToken.None ) ) == PreparationText.HtmlMoveRefused && await TransformRefusal( () => session.ApplyHtmlMoveAsync( foreign, CancellationToken.None ) ) == ProjectsErrors.SourceTransformationChanged && await TransformCanceled( () => session.PreviewHtmlMoveAsync( rule, cancellation.Token ) ) && SameBooks( session, original, revision ) && !session.CanUndo,
             "A refused, foreign or cancelled plan wrote something" );
         await session.ApplyHtmlMoveAsync( preview, CancellationToken.None );
         Assert.True( RevisionHolds( session, "a.xhtml", "<section id='s1'><p id='a'>Alpha</p><p id='b'>Beta <a href='#t'>back</a></p><h2 id='t'>Title</h2></section>" ) && RevisionHolds( session, "b.xhtml", "href='a.xhtml#b'" ) && OriginalKeptAfter( session, original, 1 ), "The move was not written as one step that keeps the other document's link and the Original" );

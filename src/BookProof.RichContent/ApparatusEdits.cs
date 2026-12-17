@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>One note or index request, bound to the original selection until the user confirms or cancels.</summary>
@@ -15,7 +16,7 @@ public sealed class ApparatusEdits( EditingSession session, SourceBuffer buffer,
             return;
         if ( endnote && target.Existing )
         {
-            report( ErrorText.FootnoteCaretRequired );
+            report( NotesErrors.FootnoteCaretRequired );
             return;
         }
 

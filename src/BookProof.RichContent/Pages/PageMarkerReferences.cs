@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 namespace Vipl.BookProof.RichContent;
 
 /// <summary>Renames links to a marker in XML resources while retaining the original path, query and surrounding bytes.</summary>
@@ -21,7 +22,7 @@ internal static class PageMarkerReferences
                     continue;
                 if ( elements.Any( SourceNavigation.DeclaresBase ) )
                 {
-                    throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+                    throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo );
                 }
                 var target = SourceNavigation.Resolve( book, resource.Path, attribute.Value );
                 if ( target.Path != path )

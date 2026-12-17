@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Edits legal XHTML text units without serializing untouched source.</summary>
@@ -55,7 +56,7 @@ public static partial class SourceParagraphKeys
 
     private static bool IsIdentityElement( SourceElement element ) => element.Attributes.Any( ParagraphJoin.IsIdentity );
 
-    private static InvalidDataException Refused() => new( ErrorText.DesignParagraphBreakUnavailable );
+    private static InvalidDataException Refused() => new( BlockEditingErrors.DesignParagraphBreakUnavailable );
 
     private static bool ProtectedInline( SourceElement element ) => element.Namespace != XmlNamespaces.Xhtml || element.IsSemanticReference ||
         !HtmlGrammar.EditableInline.Contains( element.Local ) && element.Local != HtmlTags.Anchor ||

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Text;
 using System.Xml.Linq;
 using Vipl.BookProof.Core;
@@ -163,7 +164,7 @@ public sealed partial class RichContentSuite
         }
         catch ( InvalidDataException error )
         {
-            refused = error.Message == ErrorText.Format( ErrorText.TheIDIsStillReferenced, "target", 1 );
+            refused = error.Message == ErrorText.Format( BlockEditingErrors.TheIDIsStillReferenced, "target", 1 );
         }
 
         Assert.True( refused && buffer.Draft == linked && session.HistoryCount == history );

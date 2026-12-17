@@ -137,6 +137,6 @@ public sealed class SourceImageDialog : OperationDialogView<LatestOperation>
             return null;
         if ( int.TryParse( field.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var value ) && value > 0 )
             return value;
-        throw new InvalidDataException( ErrorText.ImageDimensionsMustBePositive );
+        throw new InvalidDataException( RichContentText.ImageDimensionsMustBePositive );
     }
 }

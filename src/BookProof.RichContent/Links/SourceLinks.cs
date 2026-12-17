@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 namespace Vipl.BookProof.RichContent;
 
 public sealed record SourceLinkTarget( bool Existing, string Href );
@@ -13,7 +14,7 @@ public static class SourceLinks
         var link = ContainingLink( elements, anchor, active );
         if ( link is not null )
             return new( true, link.Attribute( MarkupAttributes.Href, "" ) ?? "" );
-        return anchor == active ? throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor ) : new( false, "" );
+        return anchor == active ? throw new InvalidDataException( RichContentText.SelectLinkTextOrExistingAnchor ) : new( false, "" );
     }
 
     public static SourceStructureResult Apply( string source, int anchor, int active, LinkEdit edit, ValidationProfile profile, LinkTargets targets, string path, CancellationToken ct = default )
@@ -22,22 +23,22 @@ public static class SourceLinks
         var link = ContainingLink( elements, anchor, active );
         if ( edit.Remove )
         {
-            return Remove( source, anchor, active, link ?? throw new InvalidDataException( ErrorText.SelectLinkTextOrExistingAnchor ), ct );
+            return Remove( source, anchor, active, link ?? throw new InvalidDataException( RichContentText.SelectLinkTextOrExistingAnchor ), ct );
         }
         profile.ValidateConfiguration();
         if ( elements.Any( SourceNavigation.DeclaresBase ) )
         {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+            throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo );
         }
         if ( !profile.AllowedElements.Contains( HtmlTags.Anchor ) || !profile.AllowedAttributes.Contains( MarkupAttributes.Href ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsLinks );
+            throw new InvalidDataException( RichContentText.ActiveProfileDisallowsLinks );
         }
         targets.Validate( path, edit.Href, source, ct );
         var value = SourceAttributes.Assignment( MarkupAttributes.Href, edit.Href );
         if ( link is null )
             return Insert( source, anchor, active, value, ct );
-        var change = SourceAttributes.Set( source, link, MarkupAttributes.Href, edit.Href, ErrorText.UpdateSourceLink );
+        var change = SourceAttributes.Set( source, link, MarkupAttributes.Href, edit.Href, RichContentText.UpdateSourceLink );
         return ApplyChanges( source, anchor, active, change is null ? [] : [ change ], ct );
     }
 
@@ -51,7 +52,7 @@ public static class SourceLinks
         if ( elements.Any( element => element is { Namespace: XmlNamespaces.Xhtml, Local: HtmlTags.Anchor } &&
                                       ( element.Start < parent.Start && element.End > parent.End || element.Start > parent.Start && element.End < parent.End ) ) )
         {
-            throw new InvalidDataException( ErrorText.LinkSelectionOverlapsAnchor );
+            throw new InvalidDataException( RichContentText.LinkSelectionOverlapsAnchor );
         }
         var prefix = parent.Name[ .. ( parent.Name.IndexOf( ':' ) + 1 ) ];
         var opening = "<" + prefix + HtmlTags.Anchor + " " + attribute + ">";
@@ -84,7 +85,7 @@ public static class SourceLinks
         return ApplyChanges( source, anchor, active, changes, ct );
     }
 
-    private static SourceCleanupChange Change( string source, int start, int length, string text ) => new( start, length, source.Substring( start, length ), text, ErrorText.UpdateSourceLink );
+    private static SourceCleanupChange Change( string source, int start, int length, string text ) => new( start, length, source.Substring( start, length ), text, RichContentText.UpdateSourceLink );
 
     private static SourceStructureResult ApplyChanges( string source, int anchor, int active, IEnumerable<SourceCleanupChange> changes, CancellationToken ct )
     {

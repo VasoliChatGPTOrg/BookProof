@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -42,11 +44,11 @@ public static partial class BookFiles
         var package = Package( book );
         if ( !name.EndsWith( DocumentExtension, StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.ANewDocumentMustBeXhtml );
+            throw new InvalidDataException( EpubNavigationErrors.ANewDocumentMustBeXhtml );
         }
 
         var path = NewPath( book, Folder( after ?? book.PackagePath! ), name );
-        title = title.Trim().Length > 0 ? title.Trim() : throw new InvalidDataException( ErrorText.EnterADocumentTitle );
+        title = title.Trim().Length > 0 ? title.Trim() : throw new InvalidDataException( EpubNavigationErrors.EnterADocumentTitle );
         var stylesheets = after is null ? [] : References( book, after ).Where( reference => !reference.Css && IsStylesheet( book, reference.Target ) ).Select( reference => reference.Target ).Distinct();
         var links = string.Concat( stylesheets.Select( stylesheet => $"<link rel=\"{StylesheetRelation}\" type=\"{EpubFormat.Css}\" href=\"{SecurityElement.Escape( Link( path, stylesheet ) )}\"/>" ) );
         var language = book.Metadata.FirstOrDefault( item => item.Name == EpubElements.Language )?.Value is { Length: > 0 } tag ? $" xml:lang=\"{SecurityElement.Escape( tag )}\" lang=\"{SecurityElement.Escape( tag )}\"" : "";
@@ -96,16 +98,16 @@ public static partial class BookFiles
     {
         var package = Package( book );
         RequireChangeable( book, path );
-        _ = SpineEntry( book, package, path ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.TheDocumentIsNotInTheSpine, path ) );
+        _ = SpineEntry( book, package, path ) ?? throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheDocumentIsNotInTheSpine, path ) );
         var source = book.GetDocumentSource( path );
         if ( source != expectedSource )
         {
-            throw new BookOperationRefusedException( ErrorText.TheFilesChangedBeforeTheOperationWasApplied );
+            throw new BookOperationRefusedException( EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied );
         }
 
         if ( !name.EndsWith( DocumentExtension, StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.ANewDocumentMustBeXhtml );
+            throw new InvalidDataException( EpubNavigationErrors.ANewDocumentMustBeXhtml );
         }
 
         var split = SectionBoundary( source, offset );
@@ -167,7 +169,7 @@ public static partial class BookFiles
     {
         var elements = SourceXml.Read( source ).ToArray();
         var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
-            ?? throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
+            ?? throw new InvalidDataException( EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks );
         var blocks = elements.Where( element => element.Depth == body.Depth + 1 && element.Start >= body.OpenEnd && element.End <= body.CloseStart ).ToArray();
         var holder = blocks.FirstOrDefault( block => block.Start < offset && offset < block.End );
         var split = holder switch
@@ -175,11 +177,11 @@ public static partial class BookFiles
             null => offset,
             { Empty: false } when offset == holder.OpenEnd => holder.Start,
             { Empty: false } when offset == holder.CloseStart => holder.End,
-            _ => throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks )
+            _ => throw new InvalidDataException( EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks )
         };
         if ( split < body.OpenEnd || split > body.CloseStart || !blocks.Any( block => block.End <= split ) || !blocks.Any( block => block.Start >= split ) )
         {
-            throw new InvalidDataException( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks );
+            throw new InvalidDataException( EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks );
         }
 
         return split;
@@ -197,7 +199,7 @@ public static partial class BookFiles
         RequireChangeable( book, path );
         if ( !string.Equals( Path.GetExtension( name ), Path.GetExtension( path ), StringComparison.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.KeepTheFileExtension, Path.GetExtension( path ) ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.KeepTheFileExtension, Path.GetExtension( path ) ) );
         }
 
         var target = NewPath( book, Folder( path ), name );
@@ -227,18 +229,18 @@ public static partial class BookFiles
         RequireChangeable( book, path );
         if ( EpubNavigationFiles.NavigationPath( book ) == path )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheNavigationDocumentCannotBeRemoved, path ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheNavigationDocumentCannotBeRemoved, path ) );
         }
 
         if ( book.Documents.Count == 1 && book.Documents[ 0 ].Path == path )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheOnlyDocumentCannotBeRemoved, path ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheOnlyDocumentCannotBeRemoved, path ) );
         }
 
         var references = References( book ).Where( reference => reference.Target == path && reference.From != path && reference.From != book.PackagePath ).ToArray();
         if ( references.Length > 0 )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheFileIsStillReferenced, path, references.Length, references[ 0 ].From ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheFileIsStillReferenced, path, references.Length, references[ 0 ].From ) );
         }
 
         var items = ManifestItems( book, package, path ).ToArray();
@@ -268,12 +270,12 @@ public static partial class BookFiles
     internal static void Move( Book book, string path, int offset )
     {
         var package = Package( book );
-        var entry = SpineEntry( book, package, path ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.TheDocumentIsNotInTheSpine, path ) );
+        var entry = SpineEntry( book, package, path ) ?? throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheDocumentIsNotInTheSpine, path ) );
         var spine = Section( package, EpubElements.Spine ).Elements( entry.Name ).ToList();
         var index = spine.IndexOf( entry ) + offset;
         if ( offset == 0 || index < 0 || index >= spine.Count )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheDocumentCannotMoveFurther, path ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheDocumentCannotMoveFurther, path ) );
         }
 
         var neighbor = spine[ index ];
@@ -290,21 +292,21 @@ public static partial class BookFiles
         PackageDocument.Write( book, package );
     }
 
-    private static XDocument Package( Book book ) => book is { IsEpub: true, PackagePath: not null } ? PackageDocument.Read( book ) : throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToChangeItsFiles );
+    private static XDocument Package( Book book ) => book is { IsEpub: true, PackagePath: not null } ? PackageDocument.Read( book ) : throw new InvalidDataException( EpubNavigationErrors.OpenAnEPUBRevisionToChangeItsFiles );
 
     private static XElement Section( XDocument package, string name ) => package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == name )
-        ?? throw new InvalidDataException( ErrorText.Format( ErrorText.ThePackageHasNoSection, name ) );
+        ?? throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.ThePackageHasNoSection, name ) );
 
     private static void RequireChangeable( Book book, string path )
     {
         if ( !book.Resources.ContainsKey( path ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.ResourceNoLongerExists, path ) );
         }
 
         if ( path == book.PackagePath || path == EpubFormat.MimetypePath || path.StartsWith( EpubFormat.ContainerDirectory, StringComparison.Ordinal ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheFileBelongsToTheContainer, path ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TheFileBelongsToTheContainer, path ) );
         }
     }
 
@@ -314,12 +316,12 @@ public static partial class BookFiles
         name = name.Trim();
         if ( !FileName().IsMatch( name ) )
         {
-            throw new InvalidDataException( ErrorText.EnterAFileName );
+            throw new InvalidDataException( EpubNavigationErrors.EnterAFileName );
         }
 
         var path = folder + name;
         return book.Resources.Keys.Any( existing => existing.Equals( path, StringComparison.OrdinalIgnoreCase ) )
-            ? throw new InvalidDataException( ErrorText.Format( ErrorText.AFileWithThatNameExists, path ) )
+            ? throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.AFileWithThatNameExists, path ) )
             : path;
     }
 

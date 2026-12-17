@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 using Vipl.BookProof.TestFixtures;
 
@@ -19,14 +20,14 @@ public sealed partial class PreparationSuite : BookFixtureSuite
     private static async Task AssertInvalidDraftRefusedAsync( Func<Task> operation, SourceBuffer invalid, string broken )
     {
         var refusal = await Assert.ThrowsAsync<BookOperationRefusedException>( operation );
-        Assert.Equal( ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, invalid.Path ), refusal.Message );
+        Assert.Equal( ErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, invalid.Path ), refusal.Message );
         Assert.Equal( broken, invalid.Draft );
     }
 
     private static async Task AssertStalePreviewAsync<TOptions, TFinding>( EditingSession session, PreparationPreview<TOptions, TFinding> preview )
     {
         var refusal = await Assert.ThrowsAsync<BookOperationRefusedException>( () => preview.ApplyAsync( session, [ 1 ], ct: TestContext.Current.CancellationToken ) );
-        Assert.Equal( ErrorText.SourceTransformationChanged, refusal.Message );
+        Assert.Equal( ProjectsErrors.SourceTransformationChanged, refusal.Message );
     }
 
     // #585 and #598. Both formats exercise the real writer in a fresh directory, including refused writes.

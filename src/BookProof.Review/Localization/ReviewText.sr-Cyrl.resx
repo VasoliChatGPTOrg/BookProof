@@ -609,4 +609,10 @@
   <data name="StatusReviewedOfTotal" xml:space="preserve">
     <value>Прегледано {0} / {1}</value>
   </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Изаберите .json одредиште за извештај о прегледу поређења.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>Извештај о прегледу поређења мора користити другу путању од оригинала, ревизије, PDF-а или пројекта.</value>
+  </data>
 </root>

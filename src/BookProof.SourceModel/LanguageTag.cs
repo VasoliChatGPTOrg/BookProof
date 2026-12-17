@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 namespace Vipl.BookProof.SourceModel;
 
 /// <summary>Offline RFC 5646 well-formedness and conventional casing; no registry lookup or culture mutation.</summary>
@@ -41,7 +42,7 @@ public static class LanguageTag
     {
         if ( value.Length > MaximumLength )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.LanguageTagLengthLimit, MaximumLength ) );
+            throw new InvalidDataException( ErrorText.Format( SourceModelErrors.LanguageTagLengthLimit, MaximumLength ) );
         }
 
         if ( value.Length < 1 || value != value.Trim() )
@@ -197,5 +198,5 @@ public static class LanguageTag
 
     private static bool AsciiAlphanumeric( char value ) => AsciiLetter( value ) || char.IsAsciiDigit( value );
 
-    private static InvalidDataException Invalid() => new( ErrorText.InvalidLanguageTag );
+    private static InvalidDataException Invalid() => new( SourceModelErrors.InvalidLanguageTag );
 }

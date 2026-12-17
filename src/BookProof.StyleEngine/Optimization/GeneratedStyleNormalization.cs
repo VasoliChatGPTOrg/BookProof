@@ -1,3 +1,5 @@
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.StyleEngine;
@@ -25,7 +27,7 @@ internal static class GeneratedStyleNormalization
     {
         using var model = DesignDocument.WithResources( inputs.Source, inputs.Path, inputs.Resources );
         if ( !StyleOptimizationSafety.CanNormalize( inputs.Source, model, layer, inputs.Blocks, inputs.Local, ct ) )
-            return new( new( inputs.Source, [], new( Skipped: 1 ), [ new( inputs.Path, ErrorText.OptimizationUnsupportedCss ) ] ), layer );
+            return new( new( inputs.Source, [], new( Skipped: 1 ), [ new( inputs.Path, StyleEngineErrors.OptimizationUnsupportedCss ) ] ), layer );
 
         var targets = Targets( inputs.Source, inputs.Range, ct );
         if ( inputs.Blocks is { } blocks )
@@ -84,7 +86,7 @@ internal static class GeneratedStyleNormalization
             summary = summary.Add( emphasis.Summary );
         }
         return new( new( text, stages.ToImmutable(), summary,
-            summary.Skipped == 0 ? [] : [ new( inputs.Path, ErrorText.OptimizationAppearanceChanged ) ] ), layer );
+            summary.Skipped == 0 ? [] : [ new( inputs.Path, StyleEngineErrors.OptimizationAppearanceChanged ) ] ), layer );
 
         void Accept( SourceCleanupPreview stage, StyleOptimizationSummary counts )
         {
@@ -150,7 +152,7 @@ internal static class GeneratedStyleNormalization
                     replacement = [ .. replacement.Where( token => !layer.IsOwnedClass( token ) ), canonical.ClassName ];
                 }
             }
-            if ( SourceClassEditing.Replace( inputs.Source, written, replacement, ErrorText.OptimizationNormalizeClasses ) is not { } change )
+            if ( SourceClassEditing.Replace( inputs.Source, written, replacement, SourceModelErrors.OptimizationNormalizeClasses ) is not { } change )
                 continue;
             changes.Add( change );
             removed += redundant.Count;

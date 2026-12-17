@@ -327,4 +327,34 @@
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Export validation JSON report</value>
   </data>
+  <data name="ChooseReportDestination" xml:space="preserve">
+    <value>Choose a JSON, HTML or text destination for the validation report.</value>
+  </data>
+  <data name="TheReportMustUseADifferentPathFromThe" xml:space="preserve">
+    <value>The report must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
+  <data name="ValidationHtmlColumns" xml:space="preserve">
+    <value>Severity|Rule|Location|Message|Details</value>
+  </data>
+  <data name="ValidationHtmlFindings" xml:space="preserve">
+    <value>Validation findings</value>
+  </data>
+  <data name="ValidationReportDrafts" xml:space="preserve">
+    <value>Unvalidated drafts excluded from the report</value>
+  </data>
+  <data name="ValidationReportNoFindings" xml:space="preserve">
+    <value>No validation findings.</value>
+  </data>
+  <data name="ValidationReportSnapshot" xml:space="preserve">
+    <value>Validated at {0:u} · Checked project version {1} · Exported from version {2}</value>
+  </data>
+  <data name="ValidationReportStale" xml:space="preserve">
+    <value>The committed validation results are stale.</value>
+  </data>
+  <data name="ValidationReportSummary" xml:space="preserve">
+    <value>Errors: {0} · Warnings: {1}</value>
+  </data>
+  <data name="ValidationReportTitle" xml:space="preserve">
+    <value>BookProof validation report</value>
+  </data>
 </root>

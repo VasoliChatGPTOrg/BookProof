@@ -1,3 +1,5 @@
+using Vipl.BookProof.Typography.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using System.Xml;
 using Xunit;
@@ -29,7 +31,7 @@ public sealed partial class PreparationSuite
             ( "b.xhtml", "чита", "čita" ),
             ( "b.xhtml", "књигу", "knjigu" ) ] ),
             "The preview did not list each word of both documents and the valid draft once: " + string.Join( " | ", preview.Changes.Select( change => change.Before + " → " + change.After ) ) );
-        Assert.True( preview.Changes[ 2 ].Edits.Length == 2 && preview.Notes.Single() is { Path: "a.xhtml", Text: "мысль" } note && note.Reason == ErrorText.TransliterationOutsideAlphabet && preview.Documents[ 1 ].Before == draft && preview.ChangedDocuments == 2,
+        Assert.True( preview.Changes[ 2 ].Edits.Length == 2 && preview.Notes.Single() is { Path: "a.xhtml", Text: "мысль" } note && note.Reason == TypographyErrors.TransliterationOutsideAlphabet && preview.Documents[ 1 ].Before == draft && preview.ChangedDocuments == 2,
             "The split word was not one change, or the foreign word was not listed with its reason" );
         Assert.True( drafted.Unchanged, "The preview changed a book, a draft or the history" );
         var selection = PreparationSelection.All( preview ).Reject( 2 );
@@ -82,7 +84,7 @@ public sealed partial class PreparationSuite
             }
             catch ( InvalidDataException refused )
             {
-                Assert.True( refused.Message == ErrorText.Format( ErrorText.UnknownDeclaredEncoding, "x-bookproof-unknown" ) && refused.Message.Contains( "kodnu stranu", StringComparison.Ordinal ), "The unknown encoding was refused with: " + refused.Message );
+                Assert.True( refused.Message == ErrorText.Format( BookModelErrors.UnknownDeclaredEncoding, "x-bookproof-unknown" ) && refused.Message.Contains( "kodnu stranu", StringComparison.Ordinal ), "The unknown encoding was refused with: " + refused.Message );
             }
         }
         finally
@@ -128,8 +130,8 @@ public sealed partial class PreparationSuite
         var preview = SerbianTransliteration.Preview( source, 0, source.Length, true, false, ct: TestContext.Current.CancellationToken );
         Assert.True( preview.After.Contains( "надживети одживети поджанр инјекција конјугација конјункција Танјуг ванјезички коњ пањ иње оџак наџак вањски наџњети Вања љубав", StringComparison.Ordinal ), "The digraph exceptions were not applied: " + preview.After );
         var reported = preview.Changes.Where( change => change.Warning is not null ).ToArray();
-        Assert.True( reported.Select( change => change.Before ).SequenceEqual( [ "nadžnjeti", "Vanja" ] ) && reported.All( change => change.Warning == ErrorText.TransliterationAmbiguousDigraph ), "Undecided digraphs were not reported" );
-        Assert.True( preview.Unchanged.IsEmpty && preview.Changes.All( change => change.Description == ErrorText.SerbianTransliterationChange ) );
+        Assert.True( reported.Select( change => change.Before ).SequenceEqual( [ "nadžnjeti", "Vanja" ] ) && reported.All( change => change.Warning == TypographyErrors.TransliterationAmbiguousDigraph ), "Undecided digraphs were not reported" );
+        Assert.True( preview.Unchanged.IsEmpty && preview.Changes.All( change => change.Description == TypographyErrors.SerbianTransliterationChange ) );
     }
 
     // Issue #451 (handle quotes, Unicode and markup): code, keyboard input, sample output, variables, preformatted text, addresses and
@@ -141,8 +143,8 @@ public sealed partial class PreparationSuite
         var source = XhtmlSource( "<p lang='sr'>Luj XIV, Petar I je, Jovan M. Jovanović, I tada RAT I MIR. Reč<sup>1</sup>" + protectedText + " i pera@primer.rs</p><pre lang='sr'>ljubav</pre>" );
         var preview = SerbianTransliteration.Preview( source, 0, source.Length, true, false, ct: TestContext.Current.CancellationToken );
         Assert.True( preview.After == XhtmlSource( "<p lang='sr'>Луј XIV, Петар I је, Јован М. Јовановић, И тада РАТ И МИР. Реч<sup>1</sup>" + protectedText + " и pera@primer.rs</p><pre lang='sr'>ljubav</pre>" ), "Protected text was transliterated: " + preview.After );
-        Assert.True( preview.Changes.Where( change => change.Warning == ErrorText.TransliterationPossibleRomanNumeral ).Select( change => change.Before ).SequenceEqual( [ "M", "I" ] ), "Words that may be Roman numerals were not reported" );
-        Assert.True( preview.Unchanged.Select( place => place.Before ).SequenceEqual( [ "B92", "Washington" ] ) && preview.Unchanged.All( place => place.Warning == ErrorText.TransliterationOutsideAlphabet && place.After == place.Before && source.Substring( place.Start, place.Length ) == place.Before ),
+        Assert.True( preview.Changes.Where( change => change.Warning == TypographyErrors.TransliterationPossibleRomanNumeral ).Select( change => change.Before ).SequenceEqual( [ "M", "I" ] ), "Words that may be Roman numerals were not reported" );
+        Assert.True( preview.Unchanged.Select( place => place.Before ).SequenceEqual( [ "B92", "Washington" ] ) && preview.Unchanged.All( place => place.Warning == TypographyErrors.TransliterationOutsideAlphabet && place.After == place.Before && source.Substring( place.Start, place.Length ) == place.Before ),
             "Foreign words were not listed as unchanged" );
         Assert.True( SerbianTransliteration.Preview( preview.After, 0, preview.After.Length, false, false, ct: TestContext.Current.CancellationToken ).After == source, "The Cyrillic text did not convert back" );
     }
@@ -171,7 +173,7 @@ public sealed partial class PreparationSuite
         var preview = SourceTypography.PreviewPunctuation( source, 0, source.Length, PunctuationStyle.Smart, "sr", ct: TestContext.Current.CancellationToken );
         Assert.True( preview.After == head + "<p lang='sr-Latn' title='\"atribut\"'>„Rekao je ‚zdravo‘ i otišao“ – rekao je… O’Nil</p>" + "<p lang='en'>“Don’t say <em>‘no’</em>,” she said… The ’90s—gone.</p>" + "<p lang='sr'>„Već je „ovde“ bio“ <!-- \"komentar\" --> <code>\"kod\"</code></p>" + tail.Replace( "it's", "it’s", StringComparison.Ordinal ) + "<p>„Da“</p></body></html>", "Smart punctuation was wrong: " + preview.After );
         Assert.True( preview.Changes.Any( change => change is { Before: "&quot;", After: "“" } ) && preview.Changes.All( change => source.Substring( change.Start, change.Length ) == change.Before && change.Warning is null ) );
-        Assert.True( preview.Unchanged.Select( place => place.Warning ).SequenceEqual( [ ErrorText.PunctuationUnpairedQuote, ErrorText.PunctuationUnpairedQuote, ErrorText.PunctuationUnknownQuoteConvention, ErrorText.PunctuationUnknownQuoteConvention ] ) && preview.Unchanged.All( place => place.Before == "\"" && source.Substring( place.Start, place.Length ) == "\"" ),
+        Assert.True( preview.Unchanged.Select( place => place.Warning ).SequenceEqual( [ TypographyErrors.PunctuationUnpairedQuote, TypographyErrors.PunctuationUnpairedQuote, TypographyErrors.PunctuationUnknownQuoteConvention, TypographyErrors.PunctuationUnknownQuoteConvention ] ) && preview.Unchanged.All( place => place.Before == "\"" && source.Substring( place.Start, place.Length ) == "\"" ),
             "Unpaired marks were not listed" );
         var withoutLanguage = XhtmlSource( "<p>\"Da\"</p>" );
         Assert.True( SourceTypography.PreviewPunctuation( withoutLanguage, 0, withoutLanguage.Length, PunctuationStyle.Smart, ct: TestContext.Current.CancellationToken ) is { Changes.Count: 0, Unchanged.Length: 2 } unknown && unknown.After == withoutLanguage,
@@ -186,7 +188,7 @@ public sealed partial class PreparationSuite
         var typographic = XhtmlSource( "<p lang='sr'>„Rekao je ‚da‘“ – i… — kraj ’90. «Fin» ‹x›</p>" );
         var plain = SourceTypography.PreviewPunctuation( typographic, 0, typographic.Length, PunctuationStyle.Plain, ct: TestContext.Current.CancellationToken );
         Assert.True( plain.After == XhtmlSource( "<p lang='sr'>\"Rekao je 'da'\" - i... - kraj '90. \"Fin\" 'x'</p>" ), "Plain punctuation was wrong: " + plain.After );
-        Assert.True( plain.Changes.All( change => change.Description == ErrorText.PlainPunctuationChange ) );
+        Assert.True( plain.Changes.All( change => change.Description == TypographyErrors.PlainPunctuationChange ) );
         Assert.True( SourceTypography.PreviewPunctuation( typographic, 0, typographic.Length, PunctuationStyle.Preserve, ct: TestContext.Current.CancellationToken ) is { Changes.Count: 0 } preserved && preserved.After == typographic );
         var source = XhtmlSource( "<p lang='sr'>\"Rekao je 'da'\" -- 6\" i... O'Nil</p><p lang='en'>\"Yes,\" 'no' it's</p>" + "<p lang='sr'>Đorđe Ђорђе LJUBAV ǈubav Washington</p>" );
         foreach ( var ( name, preview ) in TextNormalizations() )
@@ -210,8 +212,8 @@ public sealed partial class PreparationSuite
         var source = XhtmlSource( "<p lang='sr'>Đorđe ĐORĐE Šćepan Ærø Straße čovek <em>Ž</em>ivot ﬁne Ђорђе <code>đak</code> https://primer.rs/đak</p>" );
         var preview = SourceTextTransform.PreviewAsciiFolding( source, 0, source.Length, ct: TestContext.Current.CancellationToken );
         Assert.True( preview.After == XhtmlSource( "<p lang='sr'>Djordje DJORDJE Scepan Aero Strasse covek <em>Z</em>ivot fine Ђорђе <code>đak</code> https://primer.rs/đak</p>" ), "ASCII folding was wrong: " + preview.After );
-        Assert.True( preview.Changes.Count == 8 && preview.Changes.All( change => change.Warning == ErrorText.AsciiFoldingLossy && change.Description == ErrorText.AsciiFoldingChange ), "A lossy change had no warning" );
-        Assert.True( preview.Unchanged.Single() is { Before: "Ђорђе" } unfoldable && unfoldable.Warning == ErrorText.AsciiFoldingNoSpelling );
+        Assert.True( preview.Changes.Count == 8 && preview.Changes.All( change => change.Warning == TypographyErrors.AsciiFoldingLossy && change.Description == TypographyErrors.AsciiFoldingChange ), "A lossy change had no warning" );
+        Assert.True( preview.Unchanged.Single() is { Before: "Ђорђе" } unfoldable && unfoldable.Warning == TypographyErrors.AsciiFoldingNoSpelling );
     }
 
     // Issue #451 (preview exact before/after; unchanged EPUB): each change names its exact source slice and nothing outside the changes
@@ -224,7 +226,7 @@ public sealed partial class PreparationSuite
         var cyrillic = SerbianTransliteration.Preview( source, 0, source.Length, true, false, ct: TestContext.Current.CancellationToken );
         Assert.True( cyrillic.After == head + "<p class='ljubav' title=\"'dž'\">шума &amp; <img alt='ljubav' src='a.png'/>њива<!-- ljubav --> \"<b>реч</b>\"\r\n" + "L<em>j</em>ubav Љу<!-- x -->бав</p></body></html>", "Transliteration changed more than text: " + cyrillic.After );
         Assert.True( cyrillic.Changes.Select( change => change.Before ).SequenceEqual( [ "&#x161;uma", "njiva", "reč", "Lju", "bav" ] ), "The changes did not name their exact source" );
-        Assert.True( cyrillic.Unchanged.Single() is { Before: "L<em>j</em>ubav" } split && split.Warning == ErrorText.TextChangeSplitByMarkup );
+        Assert.True( cyrillic.Unchanged.Single() is { Before: "L<em>j</em>ubav" } split && split.Warning == TypographyErrors.TextChangeSplitByMarkup );
         var quoted = SourceTypography.PreviewPunctuation( source, 0, source.Length, PunctuationStyle.Smart, ct: TestContext.Current.CancellationToken );
         Assert.True( quoted.After == source.Replace( "\"<b>reč</b>\"", "„<b>reč</b>“", StringComparison.Ordinal ), "Smart punctuation changed more than text: " + quoted.After );
         foreach ( var ( name, preview ) in TextNormalizations() )
@@ -271,7 +273,7 @@ public sealed partial class PreparationSuite
                 }
                 catch ( InvalidDataException error )
                 {
-                    Assert.True( error.Message == ErrorText.Format( ErrorText.TextChangeNeedsWellFormedXhtml, line, column ) && error.Message.Contains( "nije ispravno formiran", StringComparison.Ordinal ),
+                    Assert.True( error.Message == ErrorText.Format( TypographyErrors.TextChangeNeedsWellFormedXhtml, line, column ) && error.Message.Contains( "nije ispravno formiran", StringComparison.Ordinal ),
                         $"{name} refused malformed XHTML with: {error.Message}" );
                 }
             }
@@ -302,7 +304,7 @@ public sealed partial class PreparationSuite
         }
         catch ( InvalidDataException error )
         {
-            Assert.True( error.Message == ErrorText.TypographyChangeLimit );
+            Assert.True( error.Message == TypographyErrors.TypographyChangeLimit );
         }
 
         return;

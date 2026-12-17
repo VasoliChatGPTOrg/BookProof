@@ -15,7 +15,7 @@ public static class SourceCleanup
         SourceStructure.CheckRange( source, start, end, cancellationToken );
         var result = SourceCleanupPreview.Apply( source, Changes( source, options, start, end, cancellationToken ), cancellationToken );
         return !TextEvents( source ).SequenceEqual( TextEvents( result.After ) )
-            ? throw new InvalidDataException( ErrorText.CleanupWouldChangeTextContentSourceWasRetained )
+            ? throw new InvalidDataException( SourceEditingErrors.CleanupWouldChangeTextContentSourceWasRetained )
             : result;
     }
 
@@ -30,7 +30,7 @@ public static class SourceCleanup
                 var semantic = element.Local == HtmlTags.Bold ? HtmlTags.Strong : HtmlTags.Emphasis;
                 var prefixEnd = element.Name.IndexOf( ':' ) + 1;
                 var renamed = element.Name[ .. prefixEnd ] + semantic;
-                var reason = ErrorText.Format( ErrorText.SemanticEmphasisRename, element.Name, renamed );
+                var reason = ErrorText.Format( SourceEditingErrors.SemanticEmphasisRename, element.Name, renamed );
                 yield return RenameAt( element.NameStart );
                 if ( !element.Empty )
                 {
@@ -40,7 +40,7 @@ public static class SourceCleanup
                 SourceCleanupChange RenameAt( int offset )
                 {
                     return !source.AsSpan( offset ).StartsWith( element.Name, StringComparison.Ordinal )
-                        ? throw new InvalidDataException( ErrorText.CannotLocateTheExactSourceTagCleanupWasCancelled )
+                        ? throw new InvalidDataException( SourceEditingErrors.CannotLocateTheExactSourceTagCleanupWasCancelled )
                         : new( offset, element.Name.Length, element.Name, renamed, reason );
                 }
             }
@@ -58,7 +58,7 @@ public static class SourceCleanup
             var quote = source[ attribute.ValueStart - 1 ];
             var replacement = empty ? "" : $"{MarkupAttributes.Class}={quote}{string.Join( " ", unique )}{quote}";
             yield return new( attribute.Start, attribute.End - attribute.Start, source[ attribute.Start .. attribute.End ], replacement,
-                empty ? ErrorText.RemoveEmptyClass : ErrorText.RemoveRepeatedClassTokens );
+                empty ? SourceEditingErrors.RemoveEmptyClass : SourceEditingErrors.RemoveRepeatedClassTokens );
         }
     }
 

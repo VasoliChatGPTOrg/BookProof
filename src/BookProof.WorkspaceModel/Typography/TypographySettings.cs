@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.WorkspaceModel;
@@ -28,22 +29,22 @@ public static class TypographySettings
         if ( !Enum.IsDefined( options.Scope ) || !Enum.IsDefined( options.Quotes ) ||
             options.Substitutions.IsDefault || options.NonbreakingWords.IsDefault || options.Substitutions.Length > MaximumRules || options.NonbreakingWords.Length > MaximumRules )
         {
-            throw new InvalidDataException( ErrorText.InvalidTypographyOptions );
+            throw new InvalidDataException( WorkspaceModelErrors.InvalidTypographyOptions );
         }
         if ( options is { SmartQuotes: false, BindWords: false, RemoveSoftHyphens: false, NormalizeDiacritics: false, Substitutions.Length: 0 } )
         {
-            throw new InvalidDataException( ErrorText.SelectTypographyCorrections );
+            throw new InvalidDataException( WorkspaceModelErrors.SelectTypographyCorrections );
         }
         var language = options.Language.Length == 0 ? "" : LanguageTag.Normalize( options.Language );
         if ( language.Length == 0 && ( options.SmartQuotes || options.BindWords || options.Substitutions.Length > 0 ) )
         {
-            throw new InvalidDataException( ErrorText.TypographyLanguageRequired );
+            throw new InvalidDataException( WorkspaceModelErrors.TypographyLanguageRequired );
         }
         foreach ( var rule in options.Substitutions )
         {
             if ( rule is null || string.IsNullOrEmpty( rule.From ) || rule.From.Length > MaximumPatternLength || rule.To is null || rule.To.Length > MaximumReplacementLength )
             {
-                throw new InvalidDataException( ErrorText.InvalidTypographySubstitution );
+                throw new InvalidDataException( WorkspaceModelErrors.InvalidTypographySubstitution );
             }
             ValidateText( rule.From );
             ValidateText( rule.To );
@@ -52,7 +53,7 @@ public static class TypographySettings
         {
             if ( string.IsNullOrEmpty( word ) || word.Length > MaximumBindingWordLength || word.Any( char.IsWhiteSpace ) )
             {
-                throw new InvalidDataException( ErrorText.InvalidNonbreakingWord );
+                throw new InvalidDataException( WorkspaceModelErrors.InvalidNonbreakingWord );
             }
             ValidateText( word );
         }
@@ -70,7 +71,7 @@ public static class TypographySettings
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.InvalidTypographySubstitution, error );
+            throw new InvalidDataException( WorkspaceModelErrors.InvalidTypographySubstitution, error );
         }
     }
 }

@@ -1,3 +1,5 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
+using Vipl.BookProof.Typography.Localization;
 namespace Vipl.BookProof.Typography;
 
 /// <summary>Previews explicit, language-scoped author-text corrections without rewriting markup or attributes.</summary>
@@ -13,7 +15,7 @@ public static class SourceTypography
             var separator = line.IndexOf( SubstitutionSeparator, StringComparison.Ordinal );
             if ( separator <= 0 )
             {
-                throw new InvalidDataException( ErrorText.InvalidTypographySubstitution );
+                throw new InvalidDataException( WorkspaceModelErrors.InvalidTypographySubstitution );
             }
             rules.Add( new( line[ .. separator ].Trim(), line[ ( separator + SubstitutionSeparator.Length ) .. ].Trim() ) );
         }
@@ -28,7 +30,7 @@ public static class SourceTypography
         var end = options.Scope == TypographyScope.CurrentHtml ? source.Length : Math.Max( anchor, active );
         if ( start == end )
         {
-            throw new InvalidDataException( ErrorText.SelectTypographyTextOrCurrentHtml );
+            throw new InvalidDataException( TypographyErrors.SelectTypographyTextOrCurrentHtml );
         }
         SourceTextRuns.CheckBoundary( source, start );
         SourceTextRuns.CheckBoundary( source, end );
@@ -48,7 +50,7 @@ public static class SourceTypography
     {
         if ( !Enum.IsDefined( style ) )
         {
-            throw new InvalidDataException( ErrorText.InvalidTypographyOptions );
+            throw new InvalidDataException( WorkspaceModelErrors.InvalidTypographyOptions );
         }
         var review = new TextReview( source );
         foreach ( var group in TypographyText.ReadSelection( source, anchor, active, ct ) )
@@ -58,7 +60,7 @@ public static class SourceTypography
             switch ( style )
             {
                 case PunctuationStyle.Plain:
-                    ReviewEach( review, group, addresses, TypographyRules.PlainPunctuation( group.Text ), _ => ErrorText.PlainPunctuationChange );
+                    ReviewEach( review, group, addresses, TypographyRules.PlainPunctuation( group.Text ), _ => TypographyErrors.PlainPunctuationChange );
                     break;
                 case PunctuationStyle.Smart:
                     ReviewSmart( review, group, addresses, group.Language.Length > 0 ? group.Language : LanguageTag.NormalizeOrNull( fallbackLanguage ) ?? "" );
@@ -76,15 +78,15 @@ public static class SourceTypography
         var quotes = TypographyRules.LanguageQuotes( language );
         var ( replacements, unresolved ) = QuotePairing.Pair( group.Text, quotes, addresses );
         ReviewEach( review, group, addresses, replacements, replacement => replacement.Text == QuotePairing.Apostrophe.ToString()
-            ? ErrorText.TypographyStraightApostrophe
-            : ErrorText.TypographyStraightQuote );
+            ? TypographyErrors.TypographyStraightApostrophe
+            : TypographyErrors.TypographyStraightQuote );
         foreach ( var index in unresolved )
         {
-            review.Keep( group, index, 1, ErrorText.TypographyStraightQuote, quotes is null ? ErrorText.PunctuationUnknownQuoteConvention : ErrorText.PunctuationUnpairedQuote );
+            review.Keep( group, index, 1, TypographyErrors.TypographyStraightQuote, quotes is null ? TypographyErrors.PunctuationUnknownQuoteConvention : TypographyErrors.PunctuationUnpairedQuote );
         }
         ReviewEach( review, group, addresses, TypographyRules.DashesAndEllipses( group.Text ), replacement => replacement.Text == TypographyRules.Ellipsis
-            ? ErrorText.TypographyThreeDots
-            : ErrorText.TypographyHyphenAsDash );
+            ? TypographyErrors.TypographyThreeDots
+            : TypographyErrors.TypographyHyphenAsDash );
     }
 
     private static void ReviewEach( TextReview review, TypographyText group, List<( int Start, int End )> addresses, IEnumerable<TypographyReplacement> replacements,

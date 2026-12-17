@@ -337,4 +337,43 @@
   <data name="ProofingTemporaryIgnore" xml:space="preserve">
     <value>Сесија · {0} · {1} на позицији {2}</value>
   </data>
+  <data name="AutocorrectTypedWord" xml:space="preserve">
+    <value>Исправи укуцану реч</value>
+  </data>
+  <data name="ChooseProofingDictionaryFile" xml:space="preserve">
+    <value>Изаберите одредиште чији је наставак .bookproofdict.</value>
+  </data>
+  <data name="GrammarAgreement" xml:space="preserve">
+    <value>Слагање субјекта и глагола у „{0}“. Предложени глагол „{1}“.</value>
+  </data>
+  <data name="InvalidProofingDictionaryFile" xml:space="preserve">
+    <value>Изаберите подржану BookProof датотеку речника.</value>
+  </data>
+  <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
+    <value>Изаберите одредиште различито од пројекта и његових извора.</value>
+  </data>
+  <data name="ProofingDictionaryFileSize" xml:space="preserve">
+    <value>Датотека речника је празна или прелази ограничење величине.</value>
+  </data>
+  <data name="ProofingTextProposal" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="SelectOneProofingTerm" xml:space="preserve">
+    <value>Означите један термин унутар једног језика.</value>
+  </data>
+  <data name="SpellingUnknownWord" xml:space="preserve">
+    <value>„{0}“ није пронађено у инсталираном речнику за правопис.</value>
+  </data>
+  <data name="TypographyDoubleSpace" xml:space="preserve">
+    <value>Двоструки размак</value>
+  </data>
+  <data name="TypographyFinding" xml:space="preserve">
+    <value>{0}: „{1}” → „{2}”</value>
+  </data>
+  <data name="TypographyMissingHardSpace" xml:space="preserve">
+    <value>Недостаје тврди размак испред интерпункције</value>
+  </data>
+  <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
+    <value>Размак испред интерпункције</value>
+  </data>
 </root>

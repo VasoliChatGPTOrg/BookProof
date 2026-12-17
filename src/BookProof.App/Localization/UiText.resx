@@ -2229,4 +2229,7 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Zotero web API connection</value>
   </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Format source line boundary.</value>
+  </data>
 </root>

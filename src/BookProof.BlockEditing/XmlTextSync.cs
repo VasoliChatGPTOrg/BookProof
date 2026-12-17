@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentModel.Localization;
 using System.Xml.Linq;
 
 namespace Vipl.BookProof.BlockEditing;
@@ -14,7 +15,7 @@ internal static class XmlTextSync
         if ( boundaries.Length != updated.Length || boundaries.Where( ( node, index ) =>
             node.NodeType != updated[ index ].NodeType || node is XElement element && element.Name != ( ( XElement ) updated[ index ] ).Name ).Any() )
         {
-            throw new InvalidDataException( ErrorText.DesignMarkupRequiresCodeEditing );
+            throw new InvalidDataException( DocumentModelErrors.DesignMarkupRequiresCodeEditing );
         }
         var beforeIndex = 0;
         var afterIndex = 0;

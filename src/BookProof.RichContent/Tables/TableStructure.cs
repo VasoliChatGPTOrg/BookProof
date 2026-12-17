@@ -31,7 +31,7 @@ internal static class TableStructure
     {
         if ( tags.Any( tag => !profile.AllowedElements.Contains( tag ) ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsTableEdit );
+            throw new InvalidDataException( RichContentText.ActiveProfileDisallowsTableEdit );
         }
     }
 
@@ -47,7 +47,7 @@ internal static class TableStructure
         Require( profile, HtmlTags.TableRow );
         if ( grid.Rows.Length >= TableGeometry.MaximumRows || ( long ) ( grid.Rows.Length + 1 ) * grid.Columns > TableGeometry.MaximumGridSlots )
         {
-            throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+            throw new InvalidDataException( RichContentText.TableCreationRangeInvalid );
         }
         var index = below ? selected.Row + selected.Height : selected.Row;
         var reference = grid.Rows[ below ? index - 1 : index ];
@@ -86,7 +86,7 @@ internal static class TableStructure
     {
         if ( grid.Rows.Length == 1 )
         {
-            throw new InvalidDataException( ErrorText.TableMustRetainRowAndColumn );
+            throw new InvalidDataException( RichContentText.TableMustRetainRowAndColumn );
         }
         var row = grid.Rows[ selected.Row ];
         var removedIds = Ids( row );
@@ -127,7 +127,7 @@ internal static class TableStructure
     {
         if ( grid.Columns >= TableGeometry.MaximumColumnSpan || ( long ) ( grid.Columns + 1 ) * grid.Rows.Length > TableGeometry.MaximumGridSlots )
         {
-            throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+            throw new InvalidDataException( RichContentText.TableCreationRangeInvalid );
         }
         var crossing = grid.Cells.Where( cell => cell.Column < index && cell.Column + cell.Width > index ).ToArray();
         foreach ( var cell in crossing )
@@ -162,7 +162,7 @@ internal static class TableStructure
     {
         if ( grid.Columns == 1 )
         {
-            throw new InvalidDataException( ErrorText.TableMustRetainRowAndColumn );
+            throw new InvalidDataException( RichContentText.TableMustRetainRowAndColumn );
         }
         var removedIds = Ids( grid.Table );
         foreach ( var cell in grid.Cells.Where( cell => cell.Column <= selected.Column && cell.Column + cell.Width > selected.Column ) )
@@ -208,7 +208,7 @@ internal static class TableStructure
     {
         if ( !profile.AllowedAttributes.Contains( attribute ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsTableEdit );
+            throw new InvalidDataException( RichContentText.ActiveProfileDisallowsTableEdit );
         }
     }
 

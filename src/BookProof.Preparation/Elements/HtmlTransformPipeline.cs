@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using System.Xml;
 using Change = Vipl.BookProof.Preparation.ElementChange<Vipl.BookProof.Preparation.HtmlTransformFinding, Vipl.BookProof.Preparation.HtmlTransformPreview.Step>;
@@ -160,7 +161,7 @@ public static class HtmlTransformPipeline
             }
             catch ( XmlException error )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, source.Path, error.Message ), error );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, source.Path, error.Message ), error );
             }
 
             var selectors = new DocumentSelectors( source );

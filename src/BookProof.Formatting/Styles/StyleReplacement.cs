@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Formatting;
@@ -46,8 +47,8 @@ internal static class StyleReplacement
     internal static StyleReplacementPreview Preview( Book book, string sourceId, string targetId, string? path, IEnumerable<string> draftPaths, long version )
     {
         var catalog = BookStyles.Catalog( book );
-        var source = catalog.FirstOrDefault( style => style.Id == sourceId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
-        var target = catalog.FirstOrDefault( style => style.Id == targetId ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        var source = catalog.FirstOrDefault( style => style.Id == sourceId ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
+        var target = catalog.FirstOrDefault( style => style.Id == targetId ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
         if ( source.ClassName == target.ClassName )
         {
             throw new BookOperationRefusedException( FormattingText.ChooseADifferentReplacementStyle );
@@ -97,7 +98,7 @@ internal static class StyleReplacement
 
     private static IEnumerable<ContentDocument> Scope( Book book, string? path ) => path is null
         ? book.AllDocuments
-        : [ book.FindDocument( path ) ?? throw new BookOperationRefusedException( ErrorText.SelectAnXHTMLParagraph ) ];
+        : [ book.FindDocument( path ) ?? throw new BookOperationRefusedException( StyleEngineErrors.SelectAnXHTMLParagraph ) ];
 
     private static IEnumerable<StyleReplacementMatch> Matches( ContentDocument document, NamedStyle source, NamedStyle target )
     {

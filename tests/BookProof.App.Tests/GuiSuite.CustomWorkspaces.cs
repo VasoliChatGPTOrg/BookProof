@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Localization;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Ribbon;
@@ -104,8 +105,8 @@ internal sealed partial class GuiSuite
         before = File.ReadAllText( store );
 
         Refused( CustomWorkspaceFile.Serialize( desk ).Replace( "\"initialTab\": \"my-tools\"", "\"initialTab\": \"Home\"", StringComparison.Ordinal ),
-            ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, "Home" ) );
-        Refused( "{ not a workspace", ErrorText.TheWorkspaceFileCannotBeRead );
+            ErrorText.Format( RibbonContractsErrors.WorkspaceInitialTabNotOffered, "Home" ) );
+        Refused( "{ not a workspace", RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
 
         File.Delete( store );
         studio.CloseTestSession();

@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 public static class CitationProject
@@ -16,19 +18,19 @@ public static class CitationProject
         ArgumentNullException.ThrowIfNull( updated );
         if ( !ReferenceEquals( expected, session.Project.Citations ) )
         {
-            throw new BookOperationRefusedException( ErrorText.CitationLibraryChanged );
+            throw new BookOperationRefusedException( ReferencesErrors.CitationLibraryChanged );
         }
         updated.Validate();
         if ( expected.HasSameContent( updated ) )
             return;
-        var revision = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var revision = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         if ( ChangedAnchors( expected, updated ).Any( anchor => session.FindBuffer( BookSide.Revision, anchor.Path )?.Modified == true ) )
         {
-            throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
+            throw new BookOperationRefusedException( ReferencesErrors.CitationAnchorDraftPending );
         }
 
         ValidateCitations( expected, updated, revision );
-        session.ChangeSection( expected, updated, ErrorText.CitationLibraryChanged );
+        session.ChangeSection( expected, updated, ReferencesErrors.CitationLibraryChanged );
     }
 
     /// <summary>
@@ -41,7 +43,7 @@ public static class CitationProject
         session.RequireRevisionContent( buffer );
         if ( buffer.Modified )
         {
-            throw new BookOperationRefusedException( ErrorText.CitationAnchorDraftPending );
+            throw new BookOperationRefusedException( ReferencesErrors.CitationAnchorDraftPending );
         }
 
         var library = session.Project.Citations;
@@ -58,7 +60,7 @@ public static class CitationProject
                 await book.ReplaceDocumentSourceAsync( buffer.Path, CitationLinks.GiveId( book.GetDocumentSource( buffer.Path ), target, token ), token ).ConfigureAwait( false );
                 return linked;
             },
-            ErrorText.CitationAnchorChanged,
+            ReferencesErrors.CitationAnchorChanged,
             ct );
         return target;
     }
@@ -68,7 +70,7 @@ public static class CitationProject
     {
         updated.Validate();
         var moved = ChangedAnchors( expected, updated ).Any( anchor => !CitationAnchors.ResolvesAsSaved( revision, anchor ) );
-        return moved ? throw new BookOperationRefusedException( ErrorText.CitationAnchorChanged ) : updated;
+        return moved ? throw new BookOperationRefusedException( ReferencesErrors.CitationAnchorChanged ) : updated;
     }
 
     private static IEnumerable<CitationAnchor> ChangedAnchors( CitationLibrary expected, CitationLibrary updated )

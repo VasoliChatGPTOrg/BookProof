@@ -31,17 +31,17 @@ public static partial class ProofingDictionaryFile
         var text = JsonSerializer.Serialize( new Document( CurrentVersion, tag, terms ), DictionaryJson.Default.Document );
         if ( Utf8.GetByteCount( text ) > MaximumBytes )
         {
-            throw new InvalidDataException( ErrorText.ProofingDictionaryFileSize );
+            throw new InvalidDataException( ProofingText.ProofingDictionaryFileSize );
         }
         return OutputFile.WriteTextAsync( destination, FileExtension, text, protectedPaths,
-            ErrorText.ChooseProofingDictionaryFile, ErrorText.ProofingDictionaryCannotReplaceInput, ct );
+            ProofingText.ChooseProofingDictionaryFile, ProofingText.ProofingDictionaryCannotReplaceInput, ct );
     }
 
     public static ProofingDictionaryImport Parse( ReadOnlySpan<byte> bytes )
     {
         if ( bytes.Length is 0 or > MaximumBytes )
         {
-            throw new InvalidDataException( ErrorText.ProofingDictionaryFileSize );
+            throw new InvalidDataException( ProofingText.ProofingDictionaryFileSize );
         }
         try
         {
@@ -51,7 +51,7 @@ public static partial class ProofingDictionaryFile
             var dictionary = JsonSerializer.Deserialize( encoding.GetString( data ), DictionaryJson.Default.Document );
             if ( dictionary is not { Version: CurrentVersion, Language: { } language, Terms: { } entries } )
             {
-                throw new InvalidDataException( ErrorText.InvalidProofingDictionaryFile );
+                throw new InvalidDataException( ProofingText.InvalidProofingDictionaryFile );
             }
             var normalizedLanguage = LanguageTag.Normalize( language );
             var unique = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
@@ -68,7 +68,7 @@ public static partial class ProofingDictionaryFile
         }
         catch ( Exception error ) when ( error is JsonException or DecoderFallbackException )
         {
-            throw new InvalidDataException( ErrorText.InvalidProofingDictionaryFile, error );
+            throw new InvalidDataException( ProofingText.InvalidProofingDictionaryFile, error );
         }
     }
 

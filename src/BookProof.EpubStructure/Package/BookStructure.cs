@@ -61,7 +61,7 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
         var unlisted = book.Resources.Keys
             .Where( path => path != book.PackagePath && !ContainerFiles.Contains( path ) && !path.StartsWith( ContainerFolder, StringComparison.Ordinal ) && !listed.Contains( path ) )
             .Order( StringComparer.Ordinal )
-            .Select( path => new StructureNode( StructureNodeKind.Manifest, FilePrefix + path, path, "", path, Problem: ErrorText.StructureFileNotInManifest ) );
+            .Select( path => new StructureNode( StructureNodeKind.Manifest, FilePrefix + path, path, "", path, Problem: EpubStructureErrors.StructureFileNotInManifest ) );
         return [ .. items
             .Select( item => new StructureNode( StructureNodeKind.Manifest, ManifestPrefix + item.Id, item.Href, item.Id + " · " + item.MediaType, item.Path, Problem: MissingFile( book, item.Path ) ) )
             .Concat( unlisted ) ];
@@ -76,9 +76,9 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
             var idref = ( string? ) reference.Attribute( MarkupAttributes.Idref ) ?? "";
             var turn = turns[ idref ] = turns.GetValueOrDefault( idref ) + 1;
             var item = items.FirstOrDefault( candidate => candidate.Id == idref );
-            var problem = item is null ? ErrorText.Format( ErrorText.StructureSpineItemNotInManifest, idref )
-                : turn > 1 ? ErrorText.Format( ErrorText.StructureSpineItemRepeated, item.Href )
-                : MissingFile( book, item.Path ) ?? ( item.Path is { } path && book.FindDocument( path ) is null ? ErrorText.Format( ErrorText.StructureSpineItemNotADocument, item.Href ) : null );
+            var problem = item is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotInManifest, idref )
+                : turn > 1 ? ErrorText.Format( EpubStructureErrors.StructureSpineItemRepeated, item.Href )
+                : MissingFile( book, item.Path ) ?? ( item.Path is { } path && book.FindDocument( path ) is null ? ErrorText.Format( EpubStructureErrors.StructureSpineItemNotADocument, item.Href ) : null );
             nodes.Add( new( StructureNodeKind.Spine, SpinePrefix + idref + ( turn > 1 ? "#" + turn : "" ), item?.Href ?? idref, idref, item?.Path, Problem: problem ) );
         }
 
@@ -124,5 +124,5 @@ public sealed record BookStructure( ImmutableArray<StructureNode> Contents, Immu
         }
     }
 
-    private static string? MissingFile( Book book, string? path ) => path is null || book.Resources.ContainsKey( path ) ? null : ErrorText.Format( ErrorText.StructureFileMissing, path );
+    private static string? MissingFile( Book book, string? path ) => path is null || book.Resources.ContainsKey( path ) ? null : ErrorText.Format( EpubStructureErrors.StructureFileMissing, path );
 }

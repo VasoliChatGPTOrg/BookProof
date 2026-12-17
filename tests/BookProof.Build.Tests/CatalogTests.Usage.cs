@@ -19,7 +19,7 @@ public sealed partial class CatalogTests
         var keys = Entries( Catalogs[ catalog ] + ".resx" ).Keys;
         var dynamicKeys = catalog switch
         {
-            "ErrorText" => EnumKeys( "Core", "Review/Inspection/InspectionRow.cs", "InspectionRule", "InspectionRule" ),
+            "ValidationErrors" => EnumKeys( "Validation", "InspectionRow.cs", "InspectionRule", "InspectionRule" ),
             "PrintSetupText" => PrintKeys(),
             "StarDictText" => DictionaryKeys(),
             "UiText" => LauncherKeys(),

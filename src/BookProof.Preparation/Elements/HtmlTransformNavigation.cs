@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>The content and navigation sources used to decide which ids an HTML transform can remove.</summary>
@@ -10,13 +11,13 @@ internal sealed record HtmlTransformNavigation( IReadOnlyList<TransformSource> D
         if ( path != navigation?.Path || ( path is not null && staged.GetDocumentSource( path ) != navigation?.Source ) ||
             !Ncx.SequenceEqual( HtmlTransformPipeline.NavigationSources( staged.Resources, EpubNavigationFiles.NcxPath( staged ) ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
         }
 
         var targets = HtmlTransformPipeline.LinkTargets( [], ChangedDocuments( staged, ct ), ct );
         if ( targets.Count > 0 && files.Any( RemovesTarget ) )
         {
-            throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
         }
         return;
 

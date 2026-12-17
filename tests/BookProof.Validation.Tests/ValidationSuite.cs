@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -11,7 +12,7 @@ public sealed class ValidationSuite
     public void InspectionMessages()
     {
         var rules = typeof( InspectionRow ).Assembly.GetType( "Vipl.BookProof.Validation.InspectionRule", throwOnError: true )!;
-        Assert.True( Enum.GetNames( rules ).All( rule => ErrorText.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
+        Assert.True( Enum.GetNames( rules ).All( rule => ValidationErrors.Resources.GetString( "InspectionRule" + rule, CultureInfo.InvariantCulture ) is { Length: > 0 } ) );
     }
 
     // #643. Integrity validation must work without project editing or UI assemblies.

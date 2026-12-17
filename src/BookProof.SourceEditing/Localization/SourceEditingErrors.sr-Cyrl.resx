@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from SourceEditingErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="BrokenLinkMessage" xml:space="preserve">
+    <value>Веза „{0}“ упућује на ресурс или фрагмент којег нема у књизи.</value>
+  </data>
+  <data name="BrokenLinkRule" xml:space="preserve">
+    <value>Покидана веза</value>
+  </data>
+  <data name="CannotLocateTheExactSourceTagCleanupWasCancelled" xml:space="preserve">
+    <value>Тачна ознака у извору није пронађена; чишћење је отказано.</value>
+  </data>
+  <data name="ChooseAnXHTMLElementOrTheCurrentXHTMLDocument" xml:space="preserve">
+    <value>Изаберите XHTML елемент или тренутни XHTML документ.</value>
+  </data>
+  <data name="ChooseTagInheritOrUnknownLanguage" xml:space="preserve">
+    <value>Изаберите Ознаку, Наследи или Непознат језик.</value>
+  </data>
+  <data name="CleanupWouldChangeTextContentSourceWasRetained" xml:space="preserve">
+    <value>Чишћење би променило текстуални садржај; извор је задржан.</value>
+  </data>
+  <data name="CssLintRule" xml:space="preserve">
+    <value>CSS провера</value>
+  </data>
+  <data name="DuplicateIdMessage" xml:space="preserve">
+    <value>ID „{0}“ је већ употребљен у овом документу.</value>
+  </data>
+  <data name="DuplicateIdRule" xml:space="preserve">
+    <value>Поновљен ID</value>
+  </data>
+  <data name="FormattingWouldChangeCssContent" xml:space="preserve">
+    <value>CSS није могуће безбедно форматирати. Извор је сачуван.</value>
+  </data>
+  <data name="FormattingWouldChangeXMLContentSourceWasRetained" xml:space="preserve">
+    <value>Форматирање би променило XML садржај; извор је задржан.</value>
+  </data>
+  <data name="InheritSourceLanguage" xml:space="preserve">
+    <value>Наследи језик</value>
+  </data>
+  <data name="LanguageEditingRequiresOneXHTMLDocumentRoot" xml:space="preserve">
+    <value>Уређивање језика захтева један корен XHTML документа.</value>
+  </data>
+  <data name="LanguageTargetAtOffset" xml:space="preserve">
+    <value>{0} на померају извора {1}</value>
+  </data>
+  <data name="PasteRequiresParagraphText" xml:space="preserve">
+    <value>Изаберите текст у једном подржаном пасусу. Задржите постојеће ознаке страница, везе фуснота и целе елементе са ID-јем изван замењеног распона.</value>
+  </data>
+  <data name="RemoveEmptyClass" xml:space="preserve">
+    <value>Уклони празан атрибут class (селектори атрибута се могу променити)</value>
+  </data>
+  <data name="RemoveRepeatedClassTokens" xml:space="preserve">
+    <value>Уклони поновљене токене класе (селектори тачне вредности се могу променити)</value>
+  </data>
+  <data name="SemanticEmphasisRename" xml:space="preserve">
+    <value>Преименуј {0} у {1} (семантички нагласак; CSS селектори се могу променити)</value>
+  </data>
+  <data name="SetSourceLanguage" xml:space="preserve">
+    <value>Постави језик</value>
+  </data>
+  <data name="SourceTagAttributesFormatted" xml:space="preserve">
+    <value>Форматирање атрибута ознаке</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitBothLanguageAttributes" xml:space="preserve">
+    <value>Активни профил не дозвољава оба атрибута језика на овом елементу. Наследи може уклонити постојеће атрибуте језика.</value>
+  </data>
+  <data name="TheDocumentLanguageTargetIsOutOfDate" xml:space="preserve">
+    <value>Циљ језика документа је застарео.</value>
+  </data>
+  <data name="TheLanguageTargetIsNoLongerAvailable" xml:space="preserve">
+    <value>Циљ језика више није доступан.</value>
+  </data>
+  <data name="TheSourceChangedReopenTheLanguageDialogForThe" xml:space="preserve">
+    <value>Извор се променио. Поново отворите дијалог језика за тренутни циљ.</value>
+  </data>
+  <data name="UnknownCssProperty" xml:space="preserve">
+    <value>Непознато CSS својство „{0}“.</value>
+  </data>
+</root>

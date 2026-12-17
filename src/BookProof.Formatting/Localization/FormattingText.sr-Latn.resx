@@ -1336,4 +1336,7 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
   </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Izaberite tekst unutar jednog elementa ili postavite kursor u tekst tela da biste dodali navodnike.</value>
+  </data>
 </root>

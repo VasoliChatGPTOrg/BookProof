@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -43,19 +44,19 @@ public static class PackageManifest
     {
         if ( Text( book ) != form.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.TheManifestChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( EpubStructureErrors.TheManifestChangedBeforeItWasApplied );
         }
 
         var package = Package( book );
         var elements = Items( package );
         if ( items.Count != elements.Length || !items.Select( item => item.Href ).SequenceEqual( form.Items.Select( item => item.Href ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.TheManifestChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( EpubStructureErrors.TheManifestChangedBeforeItWasApplied );
         }
 
         if ( Rows( items ).FirstOrDefault( row => row.Problem is not null ) is { } blocked )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ManifestItemCannotBeApplied, blocked.Item.Href, blocked.Problem ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.ManifestItemCannotBeApplied, blocked.Item.Href, blocked.Problem ) );
         }
 
         var renamed = new Dictionary<string, string>( StringComparer.Ordinal );
@@ -103,14 +104,14 @@ public static class PackageManifest
     {
         var id = item.Id.Trim();
         if ( !IsName( id ) )
-            return ErrorText.Format( ErrorText.ManifestIdInvalid, id );
+            return ErrorText.Format( EpubStructureErrors.ManifestIdInvalid, id );
         if ( repeated.Contains( id ) )
-            return ErrorText.Format( ErrorText.ManifestIdRepeated, id );
+            return ErrorText.Format( EpubStructureErrors.ManifestIdRepeated, id );
         if ( item.MediaType.Trim().Split( '/' ) is not [ { Length: > 0 }, { Length: > 0 } ] || item.MediaType.Any( char.IsWhiteSpace ) )
-            return ErrorText.Format( ErrorText.ManifestMediaTypeInvalid, item.MediaType );
+            return ErrorText.Format( EpubStructureErrors.ManifestMediaTypeInvalid, item.MediaType );
         if ( HasNavigation( item ) && !string.Equals( item.MediaType.Trim(), XhtmlMediaType, StringComparison.OrdinalIgnoreCase ) )
-            return ErrorText.ManifestNavigationNeedsXhtml;
-        return HasNavigation( item ) && navigation > 1 ? ErrorText.ManifestNavigationRepeated : null;
+            return EpubStructureErrors.ManifestNavigationNeedsXhtml;
+        return HasNavigation( item ) && navigation > 1 ? EpubStructureErrors.ManifestNavigationRepeated : null;
     }
 
     private static bool IsName( string id )
@@ -154,7 +155,7 @@ public static class PackageManifest
 
     private static XElement[] Items( XDocument package ) => [ .. EpubFormat.PackageChildren( package, EpubElements.Manifest ) ];
 
-    private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
+    private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
 
     private static string Text( Book book ) => Encoding.UTF8.GetString( [ .. book.Resources[ book.PackagePath! ] ] );
 }

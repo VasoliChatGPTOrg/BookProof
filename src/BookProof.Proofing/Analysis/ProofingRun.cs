@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text;
 using Vipl.BookProof.Markup;
 
@@ -18,12 +19,12 @@ public static class ProofingRun
         {
             findings.AddRange( TypographyCheck.Check( source, anchor, active, ct ).Select( change => new ProofingDiagnostic( path,
                 new( change.Start, change.Length ),
-                ErrorText.Format( ErrorText.TypographyFinding, change.Description, change.Before, change.After ),
+                ErrorText.Format( ProofingText.TypographyFinding, change.Description, change.Before, change.After ),
                 MatchText: change.Before,
                 Suggestion: change ) ) );
             findings.AddRange( SourceTextTransform.PreviewProofingLigatures( source, anchor, active, language, ct ).Changes
                 .Select( change => new ProofingDiagnostic( path, new( change.Start, change.Length ),
-                    ErrorText.Format( ErrorText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );
+                    ErrorText.Format( ProofingText.ProofingTextProposal, change.Before, change.After ), MatchText: change.Before, Suggestion: change ) ) );
         }
         if ( settings.CheckGrammar || settings.CheckSpelling && providers is not null )
         {
@@ -106,7 +107,7 @@ public static class ProofingRun
         {
             if ( !sources.TryGetValue( file.Key, out var source ) )
             {
-                throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
             }
             var changes = new List<SourceCleanupChange>();
             var next = 0;
@@ -117,7 +118,7 @@ public static class ProofingRun
                     change.Start < next || change.Length <= 0 || change.Start > source.Length - change.Length ||
                     !source.AsSpan( change.Start, change.Length ).SequenceEqual( change.Before ) )
                 {
-                    throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                    throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
                 }
                 changes.Add( change );
                 next = change.Start + change.Length;

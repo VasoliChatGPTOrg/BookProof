@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml.Linq;
 using System.Globalization;
 using System.Text;
@@ -34,7 +35,7 @@ public static class SourceText
         var document = XDocument.Load( reader );
         if ( document.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
         {
-            throw new InvalidDataException( ErrorText.EPUBSourceRequiresAnHtmlRootInTheXHTML );
+            throw new InvalidDataException( BookModelErrors.EPUBSourceRequiresAnHtmlRootInTheXHTML );
         }
     }
 

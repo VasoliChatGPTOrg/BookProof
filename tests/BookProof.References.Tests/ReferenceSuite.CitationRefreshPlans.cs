@@ -1,3 +1,5 @@
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -222,7 +224,7 @@ public sealed partial class ReferenceSuite
             && Unchanged(), "A cancelled refresh changed the book" );
         var later = session.Open( BookSide.Revision, RefreshLater );
         session.UpdateDraft( later, "<html><p>" );
-        await RefreshRefused( () => session.RefreshCitationsAsync( plan, CancellationToken.None ), ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, RefreshLater ) );
+        await RefreshRefused( () => session.RefreshCitationsAsync( plan, CancellationToken.None ), ErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, RefreshLater ) );
         Assert.True( later is { Draft: "<html><p>", Error: not null } && Unchanged(), "An invalid draft was replaced or the book changed" );
         later.Discard();
         session.UpdateDraft( buffer, buffer.Draft.Replace( "Second", "Next", StringComparison.Ordinal ) );
@@ -253,7 +255,7 @@ public sealed partial class ReferenceSuite
         {
             StyleLocale = "sr-Latn-RS"
         } );
-        await RefreshRefused( () => session.RefreshCitationsAsync( current, CancellationToken.None ), ErrorText.CitationLibraryChanged );
+        await RefreshRefused( () => session.RefreshCitationsAsync( current, CancellationToken.None ), ReferencesErrors.CitationLibraryChanged );
         Assert.True( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ]
             && originalPreserved(), "A refused stale refresh changed the chapter or the original" );
         return;

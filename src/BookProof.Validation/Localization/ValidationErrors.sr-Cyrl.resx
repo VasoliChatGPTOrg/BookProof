@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ValidationErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Epub2RequiresNcxManifestItem" xml:space="preserve">
+    <value>EPUB 2 захтева да редослед читања показује на NCX ставку у манифесту.</value>
+  </data>
+  <data name="Epub2RequiresNcxNavigationMap" xml:space="preserve">
+    <value>EPUB 2 NCX мора да садржи навигациону мапу са најмање једном ставком.</value>
+  </data>
+  <data name="Epub2UnsupportedContent" xml:space="preserve">
+    <value>EPUB 2 не подржава следеће XHTML елементе: {0}.</value>
+  </data>
+  <data name="Epub3RequiresNavigationItem" xml:space="preserve">
+    <value>EPUB 3 захтева тачно једну ставку манифеста са својством nav.</value>
+  </data>
+  <data name="Epub3RequiresNavigationToc" xml:space="preserve">
+    <value>EPUB 3 навигациони документ мора да садржи елемент навигације toc.</value>
+  </data>
+  <data name="EpubRulesetPackageMissing" xml:space="preserve">
+    <value>За ова EPUB правила потребан је исправан OPF пакет.</value>
+  </data>
+  <data name="EpubRulesetVersionMismatch" xml:space="preserve">
+    <value>Изабрана правила захтевају верзију пакета {0}. Пронађена је {1}.</value>
+  </data>
+  <data name="InspectionCssImportHelp" xml:space="preserve">
+    <value>Увезени стилски листови захтевају експлицитан преглед; угнежђени ресурси се не преузимају.</value>
+  </data>
+  <data name="InspectionExternalCssResourceHelp" xml:space="preserve">
+    <value>CSS URL упућује ван књиге.</value>
+  </data>
+  <data name="InspectionGeneratedCssHelp" xml:space="preserve">
+    <value>{0}: правила content/counter прегледајте одвојено од лексичких разлика.</value>
+  </data>
+  <data name="InspectionMetadataChangedName" xml:space="preserve">
+    <value>Метаподаци: {0}</value>
+  </data>
+  <data name="InspectionMetadataChangedValue" xml:space="preserve">
+    <value>Измењено</value>
+  </data>
+  <data name="InspectionMissingFootnoteBacklinkHelp" xml:space="preserve">
+    <value>Нема повратне везе до ове референце.</value>
+  </data>
+  <data name="InspectionMissingHref" xml:space="preserve">
+    <value>Недостаје href</value>
+  </data>
+  <data name="InspectionMissingId" xml:space="preserve">
+    <value>(без ID-а)</value>
+  </data>
+  <data name="InspectionMissingPageIdHelp" xml:space="preserve">
+    <value>Страна се не може повезати преко ID-а.</value>
+  </data>
+  <data name="InspectionMissingPageLabelHelp" xml:space="preserve">
+    <value>Додајте aria-label или title ознаци стране.</value>
+  </data>
+  <data name="InspectionNoteContext" xml:space="preserve">
+    <value>ОРИГИНАЛНА НАПОМЕНА
+{0}
+
+НАПОМЕНА РЕВИЗИЈЕ
+{1}</value>
+  </data>
+  <data name="InspectionPackageMetadataLocation" xml:space="preserve">
+    <value>Метаподаци пакета</value>
+  </data>
+  <data name="InspectionPageContextHelp" xml:space="preserve">
+    <value>{0} · проверите положај ознаке</value>
+  </data>
+  <data name="InspectionRepeatedPageLabelHelp" xml:space="preserve">
+    <value>{0}: {1} ознака. Разликоване по документу и ID-у.</value>
+  </data>
+  <data name="InspectionRuleBrokenFootnoteReference" xml:space="preserve">
+    <value>Неисправна референца фусноте</value>
+  </data>
+  <data name="InspectionRuleBrokenInternalLink" xml:space="preserve">
+    <value>Неисправна интерна веза</value>
+  </data>
+  <data name="InspectionRuleCssHidesContent" xml:space="preserve">
+    <value>CSS сакрива садржај</value>
+  </data>
+  <data name="InspectionRuleCssImport" xml:space="preserve">
+    <value>CSS увоз</value>
+  </data>
+  <data name="InspectionRuleCssParse" xml:space="preserve">
+    <value>CSS рашчлањивање</value>
+  </data>
+  <data name="InspectionRuleDuplicateId" xml:space="preserve">
+    <value>Дупли ID</value>
+  </data>
+  <data name="InspectionRuleEpubContentCompatibility" xml:space="preserve">
+    <value>Компатибилност EPUB садржаја</value>
+  </data>
+  <data name="InspectionRuleEpubNavigationDocument" xml:space="preserve">
+    <value>EPUB навигација</value>
+  </data>
+  <data name="InspectionRuleEpubPackageVersion" xml:space="preserve">
+    <value>Верзија EPUB пакета</value>
+  </data>
+  <data name="InspectionRuleEventHandler" xml:space="preserve">
+    <value>Обрађивач догађаја</value>
+  </data>
+  <data name="InspectionRuleExecutableUrl" xml:space="preserve">
+    <value>Извршни URL</value>
+  </data>
+  <data name="InspectionRuleExternalCssResource" xml:space="preserve">
+    <value>Спољни CSS ресурс</value>
+  </data>
+  <data name="InspectionRuleExternalResource" xml:space="preserve">
+    <value>Спољни ресурс</value>
+  </data>
+  <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
+    <value>Фуснота је додата</value>
+  </data>
+  <data name="InspectionRuleFootnoteAnchorContextChanged" xml:space="preserve">
+    <value>Контекст сидра фусноте је измењен</value>
+  </data>
+  <data name="InspectionRuleFootnoteBodies" xml:space="preserve">
+    <value>Тела фуснота</value>
+  </data>
+  <data name="InspectionRuleFootnoteLabelChanged" xml:space="preserve">
+    <value>Ознака фусноте је измењена</value>
+  </data>
+  <data name="InspectionRuleFootnoteMoved" xml:space="preserve">
+    <value>Фуснота је премештена</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedIntoText" xml:space="preserve">
+    <value>Фуснота је премештена у текући текст</value>
+  </data>
+  <data name="InspectionRuleFootnoteMovedOutOfText" xml:space="preserve">
+    <value>Фуснота је премештена из текућег текста</value>
+  </data>
+  <data name="InspectionRuleFootnoteReferences" xml:space="preserve">
+    <value>Референце фуснота</value>
+  </data>
+  <data name="InspectionRuleFootnoteRemoved" xml:space="preserve">
+    <value>Фуснота је уклоњена</value>
+  </data>
+  <data name="InspectionRuleFootnoteTextChanged" xml:space="preserve">
+    <value>Текст фусноте је измењен</value>
+  </data>
+  <data name="InspectionRuleGeneratedCssContent" xml:space="preserve">
+    <value>Генерисани CSS садржај</value>
+  </data>
+  <data name="InspectionRuleHiddenContent" xml:space="preserve">
+    <value>Скривени садржај</value>
+  </data>
+  <data name="InspectionRuleImport" xml:space="preserve">
+    <value>Увоз</value>
+  </data>
+  <data name="InspectionRuleInlineStyle" xml:space="preserve">
+    <value>Inline стил</value>
+  </data>
+  <data name="InspectionRuleMissingFootnoteBacklink" xml:space="preserve">
+    <value>Недостаје повратна веза фусноте</value>
+  </data>
+  <data name="InspectionRuleMissingStylesheet" xml:space="preserve">
+    <value>Недостаје стилски лист</value>
+  </data>
+  <data name="InspectionRulePageContextChanged" xml:space="preserve">
+    <value>Контекст стране је измењен</value>
+  </data>
+  <data name="InspectionRulePageIdMissing" xml:space="preserve">
+    <value>Недостаје ID стране</value>
+  </data>
+  <data name="InspectionRulePageLabelChanged" xml:space="preserve">
+    <value>Ознака стране је измењена</value>
+  </data>
+  <data name="InspectionRulePageLabelMissing" xml:space="preserve">
+    <value>Недостаје ознака стране</value>
+  </data>
+  <data name="InspectionRulePageListTargetIsNotAPageMarker" xml:space="preserve">
+    <value>Циљ листе страна није ознака стране</value>
+  </data>
+  <data name="InspectionRulePageMarkerAdded" xml:space="preserve">
+    <value>Ознака стране је додата</value>
+  </data>
+  <data name="InspectionRulePageMarkerRemoved" xml:space="preserve">
+    <value>Ознака стране је уклоњена</value>
+  </data>
+  <data name="InspectionRuleRepeatedPageLabel" xml:space="preserve">
+    <value>Поновљена ознака стране</value>
+  </data>
+  <data name="InspectionRuleUnapprovedAttribute" xml:space="preserve">
+    <value>Неодобрен атрибут</value>
+  </data>
+  <data name="InspectionRuleUnapprovedClass" xml:space="preserve">
+    <value>Неодобрена класа</value>
+  </data>
+  <data name="InspectionRuleUnapprovedCssProperty" xml:space="preserve">
+    <value>Неодобрено CSS својство</value>
+  </data>
+  <data name="InspectionRuleUnapprovedElement" xml:space="preserve">
+    <value>Неодобрен елемент</value>
+  </data>
+  <data name="InspectionRuleUnapprovedMetadata" xml:space="preserve">
+    <value>Неодобрени метаподаци</value>
+  </data>
+  <data name="InspectionRuleUnreferencedFootnote" xml:space="preserve">
+    <value>Фуснота без референце</value>
+  </data>
+  <data name="InspectionSideBySideContext" xml:space="preserve">
+    <value>ПРЕ
+{0}
+
+ПОСЛЕ
+{1}</value>
+  </data>
+  <data name="InspectionWholeBookLocation" xml:space="preserve">
+    <value>Цела књига</value>
+  </data>
+  <data name="InvalidProfile" xml:space="preserve">
+    <value>Неисправан профил.</value>
+  </data>
+  <data name="ProfileDisallowsInlineFormatting" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава копиране ознаке форматирања текста.</value>
+  </data>
+  <data name="ProfileFindingsAndMore" xml:space="preserve">
+    <value>{0} и још {1}</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitTheseDraftChanges" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава {0}. Измените нацрте или изричито промените профил; нацрти су задржани.</value>
+  </data>
+  <data name="TheDraftsWouldBreakTheBook" xml:space="preserve">
+    <value>Примена ових нацрта би увела {0}. Исправите нацрте; задржани су, а књига је непромењена.</value>
+  </data>
+  <data name="TheValidationProfileIsMissing" xml:space="preserve">
+    <value>Профилу валидације недостаје {0}.</value>
+  </data>
+  <data name="UnknownInlineFormatting" xml:space="preserve">
+    <value>Копирано форматирање текста садржи неподржану ознаку.</value>
+  </data>
+</root>

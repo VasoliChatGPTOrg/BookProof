@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.EpubStructure;
@@ -40,7 +41,7 @@ public sealed class EpubStructureSession : ISessionParticipant<EditingSession>
                 if ( !ReferenceEquals( session, _session ) || !ReferenceEquals( revision, session.Project.After )
                     || version != session.ChangeVersion || path != selected() )
                 {
-                    throw new BookOperationRefusedException( ErrorText.TheFilesChangedBeforeTheOperationWasApplied );
+                    throw new BookOperationRefusedException( EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied );
                 }
                 if ( action == EpubFileAction.Rename )
                     return new( await session.RenameResourceAsync( path!, choice.Name ), path );

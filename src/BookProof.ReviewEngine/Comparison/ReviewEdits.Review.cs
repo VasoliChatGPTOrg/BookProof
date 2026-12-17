@@ -1,3 +1,4 @@
+using Vipl.BookProof.ReviewEngine.Localization;
 namespace Vipl.BookProof.ReviewEngine;
 
 public enum ChangeReviewAction
@@ -24,7 +25,7 @@ public static partial class ReviewEdits
 
         if ( comparison.Options != session.Project.Options || !comparison.Changes.Contains( change ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ThisChangeIsStaleCompareAgain );
         }
 
         if ( action == ChangeReviewAction.AcceptRevision )
@@ -44,7 +45,7 @@ public static partial class ReviewEdits
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( session ) )
         {
-            throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
+            throw new BookOperationRefusedException( ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
 
         var decisionChanged = !session.Project.Reviewed.Contains( target.Fingerprint );
@@ -59,7 +60,7 @@ public static partial class ReviewEdits
     /// <summary>Replaces the fresh hunk in the staged Revision, after any pending drafts, and reports whether its text changed.</summary>
     private static async Task<bool> CorrectChangeAsync( EditingSession session, string fingerprint, ChangeReviewAction action, string correction, CancellationToken ct )
     {
-        var original = BookSnapshot.Capture( session.Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks ), ct );
+        var original = BookSnapshot.Capture( session.Project.Before ?? throw new BookOperationRefusedException( ReviewEngineErrors.ReviewNeedsBothBooks ), ct );
         var options = session.Project.Options;
         var changed = false;
         await session.EditRevisionAsync( async ( staged, token ) =>
@@ -73,7 +74,7 @@ public static partial class ReviewEdits
             TextEditor.Replace( fresh.After, selected.AfterStart, selected.AfterLength, replacement, options.Granularity );
             changed = true;
         },
-            ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent,
+            ReviewEngineErrors.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent,
             ct ).ConfigureAwait( false );
         return changed;
     }

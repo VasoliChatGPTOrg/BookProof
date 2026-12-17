@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentNavigation.Localization;
 using System.Text.RegularExpressions;
 using AngleSharp.Html.Parser;
 using Vipl.BookProof.Markup;
@@ -36,7 +37,7 @@ public static partial class SourceOutline
                 var text = LandmarkWhitespace().Replace( e.TextContent, " " ).Trim();
                 if ( Semantics.IsPage( e ) )
                 {
-                    return new SourceLandmark( ErrorText.Format( ErrorText.EpubPageLandmark, Semantics.PageLabel( e ) ) + ( !string.IsNullOrEmpty( e.Id ) ? ErrorText.Format( ErrorText.LandmarkIdSuffix, e.Id ) : "" ),
+                    return new SourceLandmark( ErrorText.Format( DocumentNavigationErrors.EpubPageLandmark, Semantics.PageLabel( e ) ) + ( !string.IsNullOrEmpty( e.Id ) ? ErrorText.Format( DocumentNavigationErrors.LandmarkIdSuffix, e.Id ) : "" ),
                         string.IsNullOrEmpty( e.Id ) ? null : e.Id,
                         e.SourceReference!.Position.Index,
                         e.SourceReference.Position.Line )

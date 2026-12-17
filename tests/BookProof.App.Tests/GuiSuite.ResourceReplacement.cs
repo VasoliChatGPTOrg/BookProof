@@ -96,7 +96,7 @@ internal sealed partial class GuiSuite
             byte[] woff2 = [ .. "wOF2"u8, 0, 1 ];
             File.WriteAllBytes( picked = Path.Combine( TempDirectory, "body.woff2" ), woff2 );
             Execute( studio, "replace-resource" );
-            var refusal = ErrorText.Format( ErrorText.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
+            var refusal = ErrorText.Format( EpubStructureErrors.TheReplacementFormatDiffersFromTheResource, "font/woff2", "fonts/body.ttf", "font/ttf" );
             Check( offered?.SequenceEqual( new[] { "*.ttf" } ) == true && studio.Session.Project.After!.Resources[ "fonts/body.ttf" ].AsSpan().SequenceEqual( regular )
                 && studio.GlobalStatus.Text == UiText.Format( EpubStructureText.ResourceCouldNotBeReplaced, refusal ),
                 "A WOFF2 file was not refused for a TrueType resource: " + studio.GlobalStatus.Text );

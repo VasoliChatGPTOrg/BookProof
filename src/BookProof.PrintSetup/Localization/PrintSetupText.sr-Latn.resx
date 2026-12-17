@@ -1719,4 +1719,7 @@
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} nije moguće uvesti: {1}</value>
   </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>Štampa primenjuje PDF i dijagnostička podešavanja koja profil navodi: {0}.</value>
+  </data>
 </root>

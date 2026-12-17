@@ -23,17 +23,17 @@ public static class ValidationReportExport
     public static string ToText( ValidationReportDocument report )
     {
         var output = new StringBuilder();
-        output.AppendLine( ErrorText.ValidationReportTitle );
+        output.AppendLine( FindingsText.ValidationReportTitle );
         output.AppendLine( CultureInfo.InvariantCulture, $"{report.RevisionName} · {report.Scope}" );
-        output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) );
-        output.AppendLine( ErrorText.Format( ErrorText.ValidationReportSummary, report.Errors, report.Warnings ) );
+        output.AppendLine( ErrorText.Format( FindingsText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) );
+        output.AppendLine( ErrorText.Format( FindingsText.ValidationReportSummary, report.Errors, report.Warnings ) );
         if ( report.AtExport.CommittedResultsStale )
         {
-            output.AppendLine( ErrorText.ValidationReportStale );
+            output.AppendLine( FindingsText.ValidationReportStale );
         }
         if ( report.AtExport.HasUnvalidatedDrafts )
         {
-            output.AppendLine( ErrorText.ValidationReportDrafts );
+            output.AppendLine( FindingsText.ValidationReportDrafts );
             foreach ( var draft in report.AtExport.UnvalidatedDrafts )
             {
                 output.AppendLine( draft.Path );
@@ -46,7 +46,7 @@ public static class ValidationReportExport
         }
         else if ( report.Findings.Count == 0 )
         {
-            output.AppendLine( ErrorText.ValidationReportNoFindings );
+            output.AppendLine( FindingsText.ValidationReportNoFindings );
         }
         foreach ( var finding in report.Findings )
         {
@@ -66,11 +66,11 @@ public static class ValidationReportExport
         var path = Path.GetFullPath( destination );
         if ( !Extensions.Contains( Path.GetExtension( path ), StringComparer.OrdinalIgnoreCase ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseReportDestination );
+            throw new InvalidDataException( FindingsText.ChooseReportDestination );
         }
 
         OutputFile.ProtectInputs( path, protectedPaths,
-            ErrorText.TheReportMustUseADifferentPathFromThe );
+            FindingsText.TheReportMustUseADifferentPathFromThe );
         return path;
     }
 
@@ -85,7 +85,7 @@ public static class ValidationReportExport
             _ => JsonSerializer.SerializeToUtf8Bytes( report, ValidationReportJson.Default.ValidationReportDocument )
         };
         await OutputFile.WriteBytesAsync( path, Path.GetExtension( path ), bytes, inputs,
-            ErrorText.ChooseReportDestination, ErrorText.TheReportMustUseADifferentPathFromThe, ct );
+            FindingsText.ChooseReportDestination, FindingsText.TheReportMustUseADifferentPathFromThe, ct );
     }
 }
 

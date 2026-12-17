@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>
@@ -85,7 +86,7 @@ public sealed class ReferenceMap
             if ( _maps.TryGetValue( scheme, out var cached ) )
                 return cached;
 
-            var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
+            var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeUnavailable );
             _documents ??= book.Documents
                 .Select( ( document, index ) => ( document.Path, index ) )
                 .ToDictionary( entry => entry.Path, entry => entry.index, StringComparer.Ordinal );

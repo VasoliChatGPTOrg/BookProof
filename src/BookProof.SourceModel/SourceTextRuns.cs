@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 namespace Vipl.BookProof.SourceModel;
 
 public sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )
@@ -44,7 +45,7 @@ public static class SourceTextRuns
                 selection.Offset + selection.Length > offset && selection.Offset + selection.Length < finish ||
                 source.AsSpan( offset ).StartsWith( XmlSyntax.CDataStart ) && offset < selection.Offset + selection.Length && finish > selection.Offset ) )
             {
-                throw new InvalidDataException( ErrorText.InlineFormattingRequiresBodyText );
+                throw new InvalidDataException( SourceModelErrors.InlineFormattingRequiresBodyText );
             }
             if ( elements.TryGetValue( offset, out var element ) && !element.Empty )
             {
@@ -63,11 +64,11 @@ public static class SourceTextRuns
     {
         if ( SourceText.SplitsSurrogate( source, offset ) )
         {
-            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
+            throw new InvalidDataException( SourceModelErrors.TheSelectionSplitsAUnicodeCharacter );
         }
         if ( SplitsEntity( source, offset ) )
         {
-            throw new InvalidDataException( ErrorText.InlineFormattingSplitsAnEntity );
+            throw new InvalidDataException( SourceModelErrors.InlineFormattingSplitsAnEntity );
         }
     }
 

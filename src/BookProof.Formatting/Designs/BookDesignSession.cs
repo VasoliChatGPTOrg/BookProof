@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>
@@ -15,7 +16,7 @@ public static class BookDesignSession
             {
                 Theme = BookThemes.Validate( change.Theme )
             };
-            return session.EditRevisionAsync( book => BookThemes.Change( book, captured ), ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+            return session.EditRevisionAsync( book => BookThemes.Change( book, captured ), StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
         }
 
         /// <summary>Commits a book palette as its own stylesheet, linked after the design.</summary>

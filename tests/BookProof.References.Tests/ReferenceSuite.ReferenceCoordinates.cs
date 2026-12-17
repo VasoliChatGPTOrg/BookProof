@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -496,11 +497,11 @@ public sealed partial class ReferenceSuite
         try
         {
             var saved = await ReadReferenceEntry( path );
-            ( string Json, string Expected )[] damaged = [ ( saved.Replace( Version( ReferenceSystemLibrary.CurrentVersion ), Version( ReferenceSystemLibrary.CurrentVersion + 1 ), StringComparison.Ordinal ), ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
-                ( saved.Replace( "\"works\":", "\"future\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ),
-                ( saved.Replace( "\"works\":", "\"schemaVersion\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ),
-                ( saved.Replace( "\"revision\": 1", "\"revision\": 0", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ),
-                ( "[]", ErrorText.InvalidReferenceSystems ) ];
+            ( string Json, string Expected )[] damaged = [ ( saved.Replace( Version( ReferenceSystemLibrary.CurrentVersion ), Version( ReferenceSystemLibrary.CurrentVersion + 1 ), StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
+                ( saved.Replace( "\"works\":", "\"future\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, "$" ) ),
+                ( saved.Replace( "\"works\":", "\"schemaVersion\": 1, \"works\":", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, "$" ) ),
+                ( saved.Replace( "\"revision\": 1", "\"revision\": 0", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ),
+                ( "[]", ReferencesErrors.InvalidReferenceSystems ) ];
             await RefusedReferenceEntries( path, saved, damaged );
         }
         finally
@@ -529,8 +530,8 @@ public sealed partial class ReferenceSuite
         Assert.True( session is { Dirty: true, HistoryCount: 1 }
             && bible is { Draft: var kept, Modified: true }
             && kept == draft, "Defining schemes lost the draft" );
-        Refused( () => session.ChangeReferences( empty, library ), ErrorText.ReferenceSystemsChanged );
-        Refused( () => session.ChangeReferences( session.Project.References, library ), ErrorText.ReferenceAnchorDraftPending );
+        Refused( () => session.ChangeReferences( empty, library ), ReferencesErrors.ReferenceSystemsChanged );
+        Refused( () => session.ChangeReferences( session.Project.References, library ), ReferencesErrors.ReferenceAnchorDraftPending );
         var kant = library with
         {
             Coordinates = [ .. library.Coordinates.Where( coordinate => coordinate.Anchor?.Path != BibleChapter ) ]
@@ -546,7 +547,7 @@ public sealed partial class ReferenceSuite
         }
         } ]
         } ),
-            ErrorText.ReferenceAnchorChanged );
+            ReferencesErrors.ReferenceAnchorChanged );
         Assert.True( session.HistoryCount == 1 && session.Project.References == definitions );
         session.ChangeReferences( session.Project.References, kant );
         var version = session.ChangeVersion;

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Xml.Linq;
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
@@ -181,7 +182,7 @@ internal sealed partial class GuiSuite
             // #646 extends 91c24a2b. SourceStructure.PhrasingParent requires a single caret. Keep the range available to change case instead.
             var start = view == "view-code" ? 0 : 1;
             SelectCharacterText( studio, view, "type", "Reč", start, start + 3 );
-            Check( studio.CommandUnavailable( command ) == ErrorText.PlaceCaretForAuthorCharacter );
+            Check( studio.CommandUnavailable( command ) == TypographyErrors.PlaceCaretForAuthorCharacter );
             Check( studio.CommandUnavailable( "case-upper" ) is null );
             Execute( studio, command );
             Check( buffer.Draft == source && !buffer.Modified );

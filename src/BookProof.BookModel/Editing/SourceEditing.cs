@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
@@ -11,7 +12,7 @@ public sealed partial class Book
     private static partial Regex MetaCharset();
 
     public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
-        ?? throw new BookOperationRefusedException( ErrorText.SelectAnHTMLXHTMLContentDocument );
+        ?? throw new BookOperationRefusedException( BookModelErrors.SelectAnHTMLXHTMLContentDocument );
 
     public string GetResourceSource( string path ) => FindDocument( path )?.Serialize() ?? Decode( Resources[ path ] );
 
@@ -32,17 +33,17 @@ public sealed partial class Book
                 var resource = GetResource( edit.Path );
                 if ( !IsEpub || !resource.IsText )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, edit.Path ) );
+                    throw new InvalidDataException( ErrorText.Format( BookModelErrors.ThisResourceIsReadOnly, edit.Path ) );
                 }
                 var syntax = ResourceSource.SyntaxFor( resource );
                 if ( ResourceSource.Diagnose( edit.Source, syntax ) is { } diagnostic )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
+                    throw new InvalidDataException( ErrorText.Format( BookModelErrors.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
                 }
                 var source = syntax == ResourceSyntax.Xml ? XmlSyntax.NormalizeEncoding( edit.Source ) : edit.Source;
                 if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
                 {
-                    throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );
+                    throw new InvalidDataException( BookModelErrors.DocumentExceedsThe64MiBLimit );
                 }
                 Resources[ edit.Path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
                 reload = true;
@@ -50,7 +51,7 @@ public sealed partial class Book
             }
             catch ( Exception error ) when ( error is XmlException or InvalidDataException )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, edit.Path, error.Message ), error );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, edit.Path, error.Message ), error );
             }
         }
         return reload ? await BookSnapshot.Capture( this, ct ).RestoreAsync( preserveMetadata: !reloadMetadata, ct ).ConfigureAwait( false ) : this;
@@ -60,10 +61,10 @@ public sealed partial class Book
     public async Task ReplaceDocumentSourceAsync( string path, string source, CancellationToken ct = default )
     {
         var previous = FindDocument( path )
-            ?? throw new BookOperationRefusedException( ErrorText.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
+            ?? throw new BookOperationRefusedException( BookModelErrors.OnlyHTMLXHTMLContentDocumentsCanBeEdited );
         if ( Encoding.UTF8.GetByteCount( source ) > MaximumResourceBytes )
         {
-            throw new InvalidDataException( ErrorText.DocumentExceedsThe64MiBLimit );
+            throw new InvalidDataException( BookModelErrors.DocumentExceedsThe64MiBLimit );
         }
 
         if ( IsEpub )
@@ -73,7 +74,7 @@ public sealed partial class Book
             var xml = XDocument.Load( reader );
             if ( xml.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
             {
-                throw new InvalidDataException( ErrorText.AnEPUBContentDocumentMustHaveAnHtmlRoot );
+                throw new InvalidDataException( BookModelErrors.AnEPUBContentDocumentMustHaveAnHtmlRoot );
             }
         }
         // The editor buffer is Unicode; its exported bytes are always UTF-8.

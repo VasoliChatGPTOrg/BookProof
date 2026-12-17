@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>A credential name consists of 1 to 64 ASCII letters, digits, hyphens, underscores or periods.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>This system offers no secure credential storage, so the secret was not kept.</value>
+  </data>
+  <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
+    <value>The reference library answered in a form BookProof does not read.</value>
+  </data>
+  <data name="ReferenceProviderLoopbackOnly" xml:space="preserve">
+    <value>The desktop reference library is read only from this computer.</value>
+  </data>
+  <data name="ReferenceProviderNotRunning" xml:space="preserve">
+    <value>The reference library application is not answering on this computer.</value>
+  </data>
+  <data name="ReferenceProviderOwnLibrary" xml:space="preserve">
+    <value>My Library</value>
+  </data>
+  <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
+    <value>That reference library is not one this provider offers.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>The Zotero API key is not allowed to read any library.</value>
+  </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>A Zotero API key consists of letters and digits only.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero refused the API key. It is not sent again until you connect with a valid key.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero asked BookProof to wait before asking again. Try again in a few minutes.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>The Zotero web API cannot be reached. Check the internet connection.</value>
+  </data>
+</root>

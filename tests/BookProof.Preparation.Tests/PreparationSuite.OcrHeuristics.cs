@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.PrintModel;
 using Xunit;
 
@@ -272,7 +273,7 @@ public sealed partial class PreparationSuite
         Assert.True( Refusal( () => OcrHeuristics.Apply( words with
         {
             Source = "<!-- changed -->" + words.Source
-        }, accepted, ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && Throws<ArgumentException>( () => OcrHeuristics.Apply( precedence, accepted, ct: TestContext.Current.CancellationToken ) ),
+        }, accepted, ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.SourceTransformationChanged && Throws<ArgumentException>( () => OcrHeuristics.Apply( precedence, accepted, ct: TestContext.Current.CancellationToken ) ),
             "A stale source or another document's proposals were applied" );
         Assert.True( Throws<OperationCanceledException>( () => OcrHeuristics.Analyze( input, EveryHeuristic, new CancellationToken( true ) ) ), "A cancelled run went on" );
     }

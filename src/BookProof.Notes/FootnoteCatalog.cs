@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Notes;
 
 /// <summary>Immutable source and resource identities for describing a note without touching live books or drafts.</summary>
@@ -38,7 +39,7 @@ public sealed class FootnoteCatalog
         ReadingOrder = Spine;
     }
 
-    public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst ), session.CaptureRevisionSources() );
+    public static FootnoteCatalog Capture( EditingSession session ) => new( session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst ), session.CaptureRevisionSources() );
 
     /// <summary>The printed documents of an immutable snapshot, read on any thread without touching the book (#595).</summary>
     public static FootnoteCatalog Capture( BookSnapshot book ) => new( book );

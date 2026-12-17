@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Globalization;
 using System.Text;
 
@@ -102,7 +103,7 @@ internal static class TypographyRules
     };
 
     private static Quotes QuoteCharacters( string language, QuoteConvention convention ) => convention == QuoteConvention.LanguageDefault
-        ? LanguageQuotes( language ) ?? throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+        ? LanguageQuotes( language ) ?? throw new InvalidDataException( TypographyErrors.SelectQuoteConvention )
         : Marks( convention );
 
     /// <summary>The quotation marks a language uses by default: English “…”, Serbian and German „…“, French «…»; null for any other language.</summary>
@@ -119,8 +120,8 @@ internal static class TypographyRules
         QuoteConvention.English => EnglishQuotes,
         QuoteConvention.LowHigh => LowHighQuotes,
         QuoteConvention.Guillemets => GuillemetQuotes,
-        QuoteConvention.LanguageDefault => throw new InvalidDataException( ErrorText.SelectQuoteConvention ),
-        _ => throw new InvalidDataException( ErrorText.SelectQuoteConvention )
+        QuoteConvention.LanguageDefault => throw new InvalidDataException( TypographyErrors.SelectQuoteConvention ),
+        _ => throw new InvalidDataException( TypographyErrors.SelectQuoteConvention )
     };
 
     internal static IEnumerable<TypographyReplacement> NonbreakingWords( string text, ImmutableArray<string> words )

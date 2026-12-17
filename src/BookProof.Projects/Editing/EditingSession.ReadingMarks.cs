@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -10,7 +11,7 @@ public sealed partial class EditingSession
     {
         if ( expected != Workspace.Annotations )
         {
-            throw new BookOperationRefusedException( ErrorText.AnnotationsChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.AnnotationsChanged );
         }
 
         ChangeReadingMarks( expected, updated, CaptureAnnotations, static ( workspace, marks ) => workspace.Annotations = marks );
@@ -25,7 +26,7 @@ public sealed partial class EditingSession
     {
         if ( expected != Workspace.Ink )
         {
-            throw new BookOperationRefusedException( ErrorText.InkChanged );
+            throw new BookOperationRefusedException( ProjectsErrors.InkChanged );
         }
 
         ChangeReadingMarks( expected, updated, CaptureInk, static ( workspace, marks ) => workspace.Ink = marks );

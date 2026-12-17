@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml;
 using AngleSharp.Dom;
 using Change = Vipl.BookProof.Preparation.ElementChange<Vipl.BookProof.Preparation.CssTransformFinding, Vipl.BookProof.Preparation.CssTransformPreview.Step>;
@@ -77,7 +78,7 @@ public static class CssTransformPipeline
             }
             catch ( XmlException error )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.Message, source.Path, error.Message ), error );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, source.Path, error.Message ), error );
             }
 
             using var model = DesignDocument.WithResources( source.Source, source.Path, resources );

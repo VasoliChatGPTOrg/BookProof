@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EnterABookIdentifier" xml:space="preserve">
+    <value>Unesite identifikator; EPUB mora da ga ima.</value>
+  </data>
+  <data name="EnterABookTitle" xml:space="preserve">
+    <value>Unesite naslov; EPUB mora da ga ima.</value>
+  </data>
+  <data name="ManifestIdInvalid" xml:space="preserve">
+    <value>„{0}” nije ispravan XML ID.</value>
+  </data>
+  <data name="ManifestIdRepeated" xml:space="preserve">
+    <value>ID {0} koristi više od jedne stavke.</value>
+  </data>
+  <data name="ManifestItemCannotBeApplied" xml:space="preserve">
+    <value>{0} ne može da se primeni: {1}</value>
+  </data>
+  <data name="ManifestMediaTypeInvalid" xml:space="preserve">
+    <value>„{0}” nije media type.</value>
+  </data>
+  <data name="ManifestNavigationNeedsXhtml" xml:space="preserve">
+    <value>Samo XHTML stavka može biti navigacioni dokument.</value>
+  </data>
+  <data name="ManifestNavigationRepeated" xml:space="preserve">
+    <value>Samo jedna stavka može biti navigacioni dokument.</value>
+  </data>
+  <data name="MetadataEntryCannotBeEdited" xml:space="preserve">
+    <value>{0} nema jednu vrednost koja može da se uredi; ostaje nepromenjen.</value>
+  </data>
+  <data name="MetadataValueCannotBeEmpty" xml:space="preserve">
+    <value>{0} ne može da bude prazno; BookProof zadržava postojeće metapodatke umesto da ih uklanja.</value>
+  </data>
+  <data name="MetadataValueHasCharactersXmlCannotHold" xml:space="preserve">
+    <value>{0} sadrži znakove koje XML ne može da sadrži.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Mogu da se zamene samo PNG, JPEG, GIF i WebP slike i TrueType, OpenType, WOFF i WOFF2 fontovi; {0} je {1}.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>Datoteka {0} nije u knjizi.</value>
+  </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>Manifest ne navodi ovu datoteku.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>Stavka redosleda čitanja {0} nije čitljiv XHTML dokument.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>Redosled čitanja navodi stavku „{0}“ koju manifest ne sadrži.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>Redosled čitanja navodi {0} više puta.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitMetadata" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava metapodatak {0}.</value>
+  </data>
+  <data name="TheManifestChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Paket se promenio pre primene izmene manifesta; ponovo otvorite manifest.</value>
+  </data>
+  <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Metapodaci paketa su se promenili pre nego što je izmena primenjena. Ponovo otvorite Metapodatke.</value>
+  </data>
+  <data name="ThePackageHasNoMetadataElement" xml:space="preserve">
+    <value>Dokument paketa nema element metadata.</value>
+  </data>
+  <data name="TheReplacementExceedsTheResourceLimit" xml:space="preserve">
+    <value>Zamena ne sme da pređe ograničenje resursa od 64 MiB.</value>
+  </data>
+  <data name="TheReplacementFormatDiffersFromTheResource" xml:space="preserve">
+    <value>Zamena je {0}, a {1} je {2}. Izaberite datoteku istog formata da bi reference i stavka manifesta ostale tačne.</value>
+  </data>
+  <data name="TheReplacementHasTheSameBytesAs" xml:space="preserve">
+    <value>Zamena ima iste bajtove kao {0}; ništa nije promenjeno.</value>
+  </data>
+  <data name="TheReplacementIsNotARecognizedImageOrFont" xml:space="preserve">
+    <value>Kao zamenu izaberite PNG, JPEG, GIF ili WebP sliku ili TrueType, OpenType, WOFF ili WOFF2 font.</value>
+  </data>
+  <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
+    <value>Revizija se promenila pre nego što je zamenjeno {0}. Ponovo izaberite zamenu.</value>
+  </data>
+</root>

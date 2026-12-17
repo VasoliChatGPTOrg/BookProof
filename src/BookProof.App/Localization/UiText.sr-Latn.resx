@@ -2229,4 +2229,7 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Veza sa Zotero veb API-jem</value>
   </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Formatiraj granicu reda izvora.</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projection.Localization;
 using System.Collections.ObjectModel;
 using System.Text;
 using AngleSharp.Dom;
@@ -20,7 +21,7 @@ public sealed partial class TextProjection
         private ContentDocument? _document;
         private bool _readingNotes;
 
-        private ContentDocument Document => _document ?? throw new InvalidOperationException( ErrorText.ProjectionTraversalRequiresADocument );
+        private ContentDocument Document => _document ?? throw new InvalidOperationException( ProjectionErrors.ProjectionTraversalRequiresADocument );
 
         internal TextProjection Create()
         {
@@ -76,7 +77,7 @@ public sealed partial class TextProjection
             {
                 Flush();
                 _document = document;
-                _blockLabel = ErrorText.Format( ErrorText.FootnoteBlockLabel, label );
+                _blockLabel = ErrorText.Format( ProjectionErrors.FootnoteBlockLabel, label );
                 _blockKind = HtmlTags.Aside;
                 if ( page is not null )
                 {
@@ -112,7 +113,7 @@ public sealed partial class TextProjection
                 {
                     if ( seen.Add( note ) )
                     {
-                        yield return ( document, note, ErrorText.Format( ErrorText.UnreferencedNoteLabel, note.Id ), null );
+                        yield return ( document, note, ErrorText.Format( ProjectionErrors.UnreferencedNoteLabel, note.Id ), null );
                     }
                 }
             }

@@ -26,9 +26,9 @@ public static class PageMarkerSession
                     result = SourcePageMarkers.Select( changes.Single( change => change.Path == path ).Source, edit.Id, anchor > active, token );
                     return await book.ApplyTextSourcesAsync( changes, token ).ConfigureAwait( false );
                 },
-                ErrorText.PageMarkerContextChanged,
+                RichContentText.PageMarkerContextChanged,
                 ct );
-            return result ?? throw new InvalidOperationException( ErrorText.PageMarkerContextChanged );
+            return result ?? throw new InvalidOperationException( RichContentText.PageMarkerContextChanged );
         }
     }
 }

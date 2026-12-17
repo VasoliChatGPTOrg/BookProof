@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -29,12 +30,12 @@ public sealed record ReferenceImport( ImmutableArray<BibliographicItem> Items, i
                 BibTexExtension => BibTeXImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
                 RisExtension => RisImport.Parse( Utf8.GetString( bytes.Span ), library, ct ),
                 CslJsonExtension => ParseJson( bytes, library, ct ),
-                _ => throw new InvalidDataException( ErrorText.ReferenceImportFormat )
+                _ => throw new InvalidDataException( ReferencesErrors.ReferenceImportFormat )
             };
         }
         catch ( Exception error ) when ( error is DecoderFallbackException or JsonException )
         {
-            throw new InvalidDataException( ErrorText.ReferenceImportMalformed, error );
+            throw new InvalidDataException( ReferencesErrors.ReferenceImportMalformed, error );
         }
     }
 

@@ -42,6 +42,18 @@ public sealed class CatalogAccessorGenerator : IIncrementalGenerator
             .Append( "// Generated from " ).Append( name ).Append( ".resx.\n" )
             .Append( "namespace " ).Append( space ).Append( ";\n\n" )
             .Append( access ).Append( " static partial class " ).Append( name ).Append( "\n{\n" );
+        if ( options.TryGetValue( MetadataPrefix + "CatalogResourceManager", out var generate ) && bool.TryParse( generate, out var enabled ) && enabled )
+        {
+            source.Append( access ).Append( " static global::System.Resources.ResourceManager Resources { get; } = new( typeof( " )
+                .Append( name ).Append( " ) );\n" )
+                .Append( """
+                    private static string Get( [ global::System.Runtime.CompilerServices.CallerMemberName ] string key = "" ) =>
+                        Resources.GetString( key, global::System.Globalization.CultureInfo.CurrentUICulture )
+                            ?? throw new global::System.Resources.MissingManifestResourceException( key );
+
+                """ );
+        }
+
         XElement[] entries;
         try
         {

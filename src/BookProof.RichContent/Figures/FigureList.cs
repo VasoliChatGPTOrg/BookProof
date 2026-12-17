@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Security;
 using System.Text;
 
@@ -47,7 +48,7 @@ public static class FigureList
     {
         if ( figures.Count == 0 )
         {
-            throw new InvalidDataException( ErrorText.TheBookHasNoCaptionedFigures );
+            throw new InvalidDataException( RichContentText.TheBookHasNoCaptionedFigures );
         }
         var elements = SourceStructure.ReadRange( source, anchor, active, ct );
         var markup = Markup( path, heading, figures );
@@ -58,7 +59,7 @@ public static class FigureList
         }
 
         var body = elements.FirstOrDefault( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } )
-            ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXHTMLElementOrSelect );
+            ?? throw new InvalidDataException( BlockEditingErrors.PlaceTheCaretInsideAnXHTMLElementOrSelect );
         var caret = Math.Max( anchor, active );
         var block = elements.LastOrDefault( element => element.InBody && element.Depth == body.Depth + 1 && element.Start <= caret && element.End >= caret );
         var at = block?.End ?? body.CloseStart;

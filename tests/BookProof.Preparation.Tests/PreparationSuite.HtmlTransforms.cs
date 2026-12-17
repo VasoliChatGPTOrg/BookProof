@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
@@ -299,12 +300,12 @@ public sealed partial class PreparationSuite
         var editedNav = nav.Replace( "a.xhtml", "a.xhtml#first", StringComparison.Ordinal );
         await revision.ReplaceDocumentSourceAsync( navPath, editedNav, ct: TestContext.Current.CancellationToken );
         var staleHtml = await TransformRefusal( () => session.ApplyHtmlTransformsAsync( html, ct: TestContext.Current.CancellationToken ) );
-        Assert.True( staleHtml == ErrorText.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "The old HTML preview applied after the navigation document added a link" );
+        Assert.True( staleHtml == ProjectsErrors.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter, "The old HTML preview applied after the navigation document added a link" );
         var automation = await session.PreviewAutomationAsync( new( [ AutomationStage.Of( "Strip ids", rules ) ] ), ct: TestContext.Current.CancellationToken );
         Assert.True( automation.Files is [ { Path: "a.xhtml" } edited ] && BodyOf( edited.After ).Trim() == "<p id='first'>First</p><p>Second</p>", "The fresh automation preview did not honor the updated navigation link" );
         revision.Resources[ "toc.ncx" ] = [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap><navPoint id='n1'><content src='a.xhtml#second'/></navPoint></navMap></ncx>"u8 ];
         var staleAutomation = await TransformRefusal( () => session.ApplyAutomationAsync( automation, [ 1 ], ct: TestContext.Current.CancellationToken ) );
-        Assert.True( staleAutomation == ErrorText.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter && session.Project.After.GetDocumentSource( navPath ) == editedNav, "The old automation preview applied after an NCX added a link" );
+        Assert.True( staleAutomation == ProjectsErrors.SourceTransformationChanged && session.Project.After!.GetDocumentSource( "a.xhtml" ) == chapter && session.Project.After.GetDocumentSource( navPath ) == editedNav, "The old automation preview applied after an NCX added a link" );
     }
 
     // #586 extends the #456 session guard from 2563687b. An out-of-scope chapter can add a link
@@ -329,7 +330,7 @@ public sealed partial class PreparationSuite
         var before = revision.Resources.Snapshot();
         var direct = await TransformRefusal( () => session.ApplyHtmlTransformsAsync( html, ct: TestContext.Current.CancellationToken ) );
         var scoped = await TransformRefusal( () => session.ApplyAutomationAsync( automation, [ 1 ], ct: TestContext.Current.CancellationToken ) );
-        Assert.True( direct == ErrorText.SourceTransformationChanged && scoped == direct );
+        Assert.True( direct == ProjectsErrors.SourceTransformationChanged && scoped == direct );
         Assert.True( session.HistoryCount == 0 && SameResources( before, session.Project.After!.Resources.Snapshot() ) );
         var applied = await session.ApplyHtmlTransformsAsync( html, [ 2 ], ct: TestContext.Current.CancellationToken );
         Assert.True( applied is [ { Path: path } edited ] && edited.After == HtmlChapter( "<p id='keep'>First</p><p>Second</p>" ) );
@@ -433,7 +434,7 @@ public sealed partial class PreparationSuite
         Assert.True( preview.Findings.Select( finding => finding.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && SameBooks( session, original, revision ) && session.ChangeVersion == version && !session.CanUndo,
             "The session preview did not read both chapters, or changed a resource or the history" );
         var foreign = await ( await TransformSession() ).PreviewHtmlTransformsAsync( rules, ct: TestContext.Current.CancellationToken );
-        Assert.True( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( foreign, ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+        Assert.True( await TransformRefusal( () => session.ApplyHtmlTransformsAsync( foreign, ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
         Assert.True( await TransformCanceled( () => session.PreviewHtmlTransformsAsync( rules, cancellation.Token ) ) && await TransformCanceled( () => session.ApplyHtmlTransformsAsync( preview, null, cancellation.Token ) ) && SameBooks( session, original, revision ),
@@ -449,7 +450,7 @@ public sealed partial class PreparationSuite
     /// </summary>
     private static async Task CheckStaleThenUndone( EditingSession session, Func<Task> applyAgain, IReadOnlyDictionary<string, ImmutableArray<byte>> revision )
     {
-        Assert.True( await TransformRefusal( applyAgain ) == ErrorText.SourceTransformationChanged && session.HistoryCount == 1, "A stale plan was applied again" );
+        Assert.True( await TransformRefusal( applyAgain ) == ProjectsErrors.SourceTransformationChanged && session.HistoryCount == 1, "A stale plan was applied again" );
         await session.UndoAsync( CancellationToken.None );
         Assert.True( SameResources( revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
     }

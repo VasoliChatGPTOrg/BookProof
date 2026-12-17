@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation;
@@ -148,7 +149,7 @@ internal sealed partial class GuiSuite
             Check( view.Candidate().Entries[ 1 ].Depth == 1 && list.SelectedIndex == 1 && label.Text == "Second chapter", "Indent did not nest the selected entry" );
 
             Click( "ContentsAdd" );
-            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( ErrorText.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
+            Check( list is { ItemCount: 3, SelectedIndex: 2 } && !apply.IsEnabled && problem.Text?.Contains( EpubNavigationErrors.EnterATableOfContentsLabel, StringComparison.Ordinal ) == true,
                 "A new empty entry did not block Apply: " + problem.Text );
             label.Text = "Start";
             target.Text = "second.xhtml#start";

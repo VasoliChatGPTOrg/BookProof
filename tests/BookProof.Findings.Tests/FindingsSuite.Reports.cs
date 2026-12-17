@@ -203,7 +203,7 @@ public sealed partial class FindingsSuite
         Assert.True( failed is { ValidationCompleted: false, Failure: "Profile failed", Scope: "Committed revision", Findings.Count: 0 } );
         var html = ValidationReportExport.ToHtml( exported );
         Assert.True( html.Contains( "Real &lt;s&gt;content&lt;/s&gt;", StringComparison.Ordinal ) && !html.Contains( "<s>", StringComparison.Ordinal ) );
-        Assert.True( html.Contains( WebUtility.HtmlEncode( ErrorText.ValidationReportStale ), StringComparison.Ordinal )
+        Assert.True( html.Contains( WebUtility.HtmlEncode( FindingsText.ValidationReportStale ), StringComparison.Ordinal )
             && html.Contains( "book.xhtml#ref", StringComparison.Ordinal ) );
         Assert.Contains( "<tbody></tbody>", ValidationReportExport.ToHtml( failed ), StringComparison.Ordinal );
         var findings = exported.Findings.Select( finding => finding with
@@ -220,8 +220,8 @@ public sealed partial class FindingsSuite
             ValidationCompleted = true,
             Failure = null
         };
-        Assert.Contains( ErrorText.ValidationReportNoFindings, ValidationReportExport.ToText( empty ), StringComparison.Ordinal );
-        Assert.False( ValidationReportExport.ToText( failed ).Contains( ErrorText.ValidationReportNoFindings, StringComparison.Ordinal ) );
+        Assert.Contains( FindingsText.ValidationReportNoFindings, ValidationReportExport.ToText( empty ), StringComparison.Ordinal );
+        Assert.False( ValidationReportExport.ToText( failed ).Contains( FindingsText.ValidationReportNoFindings, StringComparison.Ordinal ) );
     }
 
     // Issue #499 (TD-52): validation reports are written through a generated JSON contract instead of reflection. The text

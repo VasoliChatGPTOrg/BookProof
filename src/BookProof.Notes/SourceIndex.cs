@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 using System.Globalization;
 using System.Net;
 using System.Security;
@@ -33,7 +34,7 @@ public static partial class SourceIndex
         var term = Clean( source[ Math.Min( anchor, active ) .. Math.Max( anchor, active ) ] );
         if ( term.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.SelectAnIndexTerm );
+            throw new InvalidDataException( NotesErrors.SelectAnIndexTerm );
         }
 
         var indexPath = IndexDocument( catalog, ct );
@@ -44,7 +45,7 @@ public static partial class SourceIndex
     /// <summary>The first document in reading order with an index section, otherwise the last spine document.</summary>
     private static string IndexDocument( FootnoteCatalog catalog, CancellationToken ct = default ) => catalog.ReadingOrder.FirstOrDefault( path =>
         SourceXml.Read( catalog.Sources[ path ], ct ).Any( element => element.InBody && NoteSemantics.HasType( element.Types, IndexType ) ) )
-        ?? catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( ErrorText.SelectAnIndexTerm );
+        ?? catalog.Spine.LastOrDefault() ?? throw new InvalidDataException( NotesErrors.SelectAnIndexTerm );
 
     internal static FootnoteChanges Apply( FootnoteCatalog catalog, string path, int anchor, int active, string term, ValidationProfile profile, CancellationToken ct )
     {
@@ -52,7 +53,7 @@ public static partial class SourceIndex
         term = Clean( term );
         if ( term.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.SelectAnIndexTerm );
+            throw new InvalidDataException( NotesErrors.SelectAnIndexTerm );
         }
 
         if ( new[]
@@ -60,7 +61,7 @@ public static partial class SourceIndex
             HtmlTags.Span, HtmlTags.Anchor, HtmlTags.Section, HtmlTags.UnorderedList, HtmlTags.ListItem
         }.Any( tag => !profile.AllowedElements.Contains( tag ) ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsIndexEntries );
+            throw new InvalidDataException( NotesErrors.ActiveProfileDisallowsIndexEntries );
         }
 
         var indexPath = IndexDocument( catalog, ct );

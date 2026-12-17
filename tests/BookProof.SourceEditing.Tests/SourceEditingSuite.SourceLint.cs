@@ -39,10 +39,10 @@ public sealed partial class SourceEditingSuite
         var draft = lead.Replace( "</head>", "<style>p { colr: red }</style></head>", StringComparison.Ordinal ) + "<body><p id='a'>One</p><p id='a'>Two</p><a href='#a'>ok</a><a href='#missing'>no</a><a href='theme.css'>css</a><a href='gone.xhtml'>gone</a><a href='https://example.org/x'>web</a></body></html>";
         session.UpdateDraft( page, draft );
         var findings = SourceLint.Analyze( page, session.Project.After, ct: TestContext.Current.CancellationToken );
-        Assert.True( findings.Items.Select( item => ( item.Rule, item.Severity, Text( item ) ) ).SequenceEqual( [ ( ErrorText.CssLintRule, SourceDiagnosticSeverity.Warning, "colr" ),
-            ( ErrorText.DuplicateIdRule, SourceDiagnosticSeverity.Error, "a" ),
-            ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "#missing" ),
-            ( ErrorText.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "gone.xhtml" ) ] )
+        Assert.True( findings.Items.Select( item => ( item.Rule, item.Severity, Text( item ) ) ).SequenceEqual( [ ( SourceEditingErrors.CssLintRule, SourceDiagnosticSeverity.Warning, "colr" ),
+            ( SourceEditingErrors.DuplicateIdRule, SourceDiagnosticSeverity.Error, "a" ),
+            ( SourceEditingErrors.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "#missing" ),
+            ( SourceEditingErrors.BrokenLinkRule, SourceDiagnosticSeverity.Warning, "gone.xhtml" ) ] )
             && page.Diagnostic is null,
             "The XHTML lint findings were wrong: " + string.Join( " | ", findings.Items.Select( item => $"{item.Rule} {Text( item )}" ) ) );
         session.UpdateDraft( page, draft.Replace( "</p><p id='a'>", "<p id='a'>", StringComparison.Ordinal ) );

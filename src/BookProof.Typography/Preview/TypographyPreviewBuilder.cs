@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 namespace Vipl.BookProof.Typography;
 
 /// <summary>Owns sequential correction passes and their source maps for one immutable preview request.</summary>
@@ -62,7 +63,7 @@ internal sealed class TypographyPreviewBuilder( string source, int start, int en
     {
         if ( _changes.Count == MaximumChanges )
         {
-            throw new InvalidDataException( ErrorText.TypographyChangeLimit );
+            throw new InvalidDataException( TypographyErrors.TypographyChangeLimit );
         }
         var before = group.Text.Substring( replacement.Start, replacement.Length );
         var contextStart = Math.Max( 0, replacement.Start - ContextLead );
@@ -72,7 +73,7 @@ internal sealed class TypographyPreviewBuilder( string source, int start, int en
         foreach ( var range in group.Ranges( replacement.Start, replacement.Length ) )
         {
             var after = first ? XmlSyntax.EscapeText( replacement.Text ) : "";
-            edits.Add( new( range.Offset, range.Length, _current.Substring( range.Offset, range.Length ), after, ErrorText.ApplyTypographyCorrection ) );
+            edits.Add( new( range.Offset, range.Length, _current.Substring( range.Offset, range.Length ), after, TypographyErrors.ApplyTypographyCorrection ) );
             first = false;
         }
     }

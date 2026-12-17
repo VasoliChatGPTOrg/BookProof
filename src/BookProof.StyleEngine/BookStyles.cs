@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -178,17 +179,17 @@ public static partial class BookStyles
     {
         if ( string.IsNullOrWhiteSpace( style.Id ) || style.Id.Length > MaximumIdentifierLength || string.IsNullOrWhiteSpace( style.Name ) || style.Name.Length > MaximumNameLength )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.StyleNameAndIdLimits, MaximumNameLength ) );
+            throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.StyleNameAndIdLimits, MaximumNameLength ) );
         }
 
         if ( style.Tag is not null && !HtmlGrammar.StyleBlocks.Contains( style.Tag ) )
         {
-            throw new InvalidDataException( ErrorText.UnsupportedParagraphStyleTag );
+            throw new InvalidDataException( StyleEngineErrors.UnsupportedParagraphStyleTag );
         }
 
         if ( string.IsNullOrWhiteSpace( style.ClassName ) || style.ClassName.Any( c => char.IsWhiteSpace( c ) || char.IsControl( c ) ) || style.ClassName.Length > MaximumIdentifierLength )
         {
-            throw new InvalidDataException( ErrorText.AStyleNeedsASingleValidClassToken );
+            throw new InvalidDataException( StyleEngineErrors.AStyleNeedsASingleValidClassToken );
         }
 
         var normalized = new Dictionary<string, string>( StringComparer.Ordinal );
@@ -217,7 +218,7 @@ public static partial class BookStyles
             };
             if ( !valid )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedValue, property, value ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.UnsupportedValue, property, value ) );
             }
 
             normalized[ property ] = value;
@@ -278,7 +279,7 @@ public static partial class BookStyles
         {
             if ( document.Dom.Head is not { } head )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, document.Path ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink, document.Path ) );
             }
             if ( Book.LocalStylesheetPaths( document.Dom, document.Path ).Contains( path, StringComparer.Ordinal ) )
                 continue;
@@ -331,7 +332,7 @@ public static partial class BookStyles
     {
         if ( !book.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+            throw new BookOperationRefusedException( StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB );
         }
 
         var managed = ReadManaged( book );
@@ -339,7 +340,7 @@ public static partial class BookStyles
         if ( styles.Select( s => s.Id ).Distinct( StringComparer.Ordinal ).Count() != styles.Count
             || styles.Select( s => s.ClassName ).Distinct( StringComparer.Ordinal ).Count() != styles.Count )
         {
-            throw new InvalidDataException( ErrorText.AnotherNamedStyleAlreadyOwnsThisClass );
+            throw new InvalidDataException( StyleEngineErrors.AnotherNamedStyleAlreadyOwnsThisClass );
         }
 
         var path = managed.Path ?? NewPath( book );
@@ -368,7 +369,7 @@ public static partial class BookStyles
     {
         if ( catalog.Any( other => other.Id != id && string.Equals( DisplayName( other ), name, StringComparison.OrdinalIgnoreCase ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, name ) );
+            throw new BookOperationRefusedException( ErrorText.Format( StyleEngineErrors.StyleNameAlreadyUsed, name ) );
         }
     }
 
@@ -378,7 +379,7 @@ public static partial class BookStyles
     /// <summary>The document and its Design paragraphs at <paramref name="indices"/>, which must all still exist.</summary>
     internal static ( ContentDocument Document, IElement[] Blocks ) SelectedBlocks( Book book, string path, IEnumerable<int> indices )
     {
-        var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var document = book.FindDocument( path ) ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         var blocks = DocumentBlocks.GetBlocks( document.Dom );
         return ( document, DesignDocument.RequireBlocks( blocks, indices ) );
     }
@@ -388,7 +389,7 @@ public static partial class BookStyles
     {
         if ( !HtmlGrammar.StyleBlocks.Contains( tag ) )
         {
-            throw new InvalidDataException( ErrorText.UnsupportedParagraphStyleTag );
+            throw new InvalidDataException( StyleEngineErrors.UnsupportedParagraphStyleTag );
         }
 
         var ( document, blocks ) = SelectedBlocks( book, path, indices );
@@ -501,7 +502,7 @@ public static partial class BookStyles
             var end = css.IndexOf( "\n*/", header.Length, StringComparison.Ordinal );
             if ( end < 0 )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.TheNamedStylesCatalogIsDamaged, path ) );
             }
 
             List<NamedStyle> styles;
@@ -511,12 +512,12 @@ public static partial class BookStyles
             }
             catch ( JsonException ex )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheNamedStylesCatalogIsDamaged, path ), ex );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.TheNamedStylesCatalogIsDamaged, path ), ex );
             }
             styles = [ .. styles.Select( Validate ).OrderBy( s => s.Id, StringComparer.Ordinal ) ];
             if ( styles.Select( s => s.Id ).Distinct().Count() != styles.Count || styles.Select( s => s.ClassName ).Distinct().Count() != styles.Count || requireUnchanged && css != Serialize( styles, legacy ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.TheGeneratedNamedStylesheetWasChangedOutsideTheStyle, path ) );
             }
 
             return ( path, styles );
@@ -613,10 +614,10 @@ public static partial class BookStyles
 
     private static string DefaultName( string id, CultureInfo culture ) => id switch
     {
-        BodyId => ErrorText.Lookup( nameof( ErrorText.BodyTextStyle ), culture ),
-        QuoteId => ErrorText.Lookup( nameof( ErrorText.QuoteStyle ), culture ),
-        SubtitleId => ErrorText.Lookup( nameof( ErrorText.SubtitleStyle ), culture ),
-        _ => string.Format( culture, ErrorText.Lookup( nameof( ErrorText.HeadingStyle ), culture ), id[ HeadingIdPrefix.Length .. ] )
+        BodyId => ErrorText.Lookup( StyleEngineErrors.Resources, nameof( StyleEngineErrors.BodyTextStyle ), culture ),
+        QuoteId => ErrorText.Lookup( StyleEngineErrors.Resources, nameof( StyleEngineErrors.QuoteStyle ), culture ),
+        SubtitleId => ErrorText.Lookup( StyleEngineErrors.Resources, nameof( StyleEngineErrors.SubtitleStyle ), culture ),
+        _ => string.Format( culture, ErrorText.Lookup( StyleEngineErrors.Resources, nameof( StyleEngineErrors.HeadingStyle ), culture ), id[ HeadingIdPrefix.Length .. ] )
     };
 
     [ JsonSerializable( typeof( List<NamedStyle> ) ) ]

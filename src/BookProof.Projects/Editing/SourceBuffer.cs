@@ -1,3 +1,5 @@
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.Projects.Localization;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -31,7 +33,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     {
         if ( ReadOnly )
         {
-            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ProjectsErrors.TheOriginalIsReadOnly );
         }
 
         if ( value == Draft )
@@ -67,7 +69,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         {
             if ( ResourceSource.Diagnose( source, syntax ) is { } diagnostic )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message ) );
             }
         }
         else if ( RequiresXhtml )
@@ -84,7 +86,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
             {
                 if ( ResourceSource.Diagnose( Draft, syntax ) is { } diagnostic )
                 {
-                    Error = ErrorText.Format( ErrorText.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message );
+                    Error = ErrorText.Format( BookModelErrors.LineColumn, diagnostic.Line, diagnostic.Column, diagnostic.Message );
                     Diagnostic = diagnostic;
                     return;
                 }
@@ -100,7 +102,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
         }
         catch ( XmlException ex )
         {
-            Error = ErrorText.Format( ErrorText.LineColumn, ex.LineNumber, ex.LinePosition, ex.Message );
+            Error = ErrorText.Format( BookModelErrors.LineColumn, ex.LineNumber, ex.LinePosition, ex.Message );
             Diagnostic = SourceDiagnostic.Syntax( Draft, ex );
         }
         catch ( InvalidDataException ex )

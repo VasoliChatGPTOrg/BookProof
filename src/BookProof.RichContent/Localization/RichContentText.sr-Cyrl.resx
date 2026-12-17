@@ -277,4 +277,103 @@
   <data name="RibbonInsertIndex" xml:space="preserve">
     <value>Уметни индекс</value>
   </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава тражени елемент слике или атрибуте.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе сидра и атрибуте href.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава елементе или атрибуте табеле које ова команда захтева.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава овај елемент натписа.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>Овај елемент има више натписа. Исправите његов XHTML пре уређивања натписа.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Изаберите ресурс слике у овој учитаној књизи.</value>
+  </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>Остава не садржи табелу ни текст раздвојен табулаторима.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>Копирана табела има спојене ћелије; копирајте табелу без спајања редова или колона.</value>
+  </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Измени метаподатке ознаке странице</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Димензије слике морају бити позитивни цели бројеви пиксела или празне за аутоматску величину.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>Увезена слика не сме премашити ограничење ресурса од 64 MiB.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Изаберите PNG, JPEG, GIF или WebP слику.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Поставите курсор у пасус или наслов у телу документа. Нова табела се умеће после тог блока.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Изаберите једну постојећу везу да је измените или изаберите фразни садржај без везе. Угнежђене и преклопљене везе нису подржане.</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Поставите курсор у текст садржаја или изаберите постојећу ознаку странице.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>Ревизија или њени нацрти су промењени током припреме ознаке странице. Покушајте поново са тренутним извором.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>ID ознаке мора бити јединствен у оквиру њеног XHTML документа.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Унесите важеће XML име за ID ознаке, без размака.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Унесите ознаку штампане странице.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава ову измену ознаке странице.</value>
+  </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Означите слику са описом или табелу да бисте уредили натпис.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Изаберите текст за везу или поставите курсор унутар постојеће везе.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Поставите курсор у ћелију која заузима више редова или колона да бисте је поделили.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Прво поставите курсор унутар једне ћелије табеле.</value>
+  </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Изаберите текст преко две или више ћелија исте табеле да бисте их спојили.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Унесите позитивне димензије табеле у оквиру ограничења броја редова, колона и ћелија и поставите курсор без изабраног текста.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>Изабране ћелије се разликују по врсти заглавља, опсегу или референцама заглавља; табела није промењена.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Спајање захтева правоугаоник целих ћелија унутар једне групе редова; табела није промењена.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>Табела мора задржати најмање један ред и једну колону.</value>
+  </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>Табела има неподржану или непотпуну структуру редова, колона или спојених ћелија. Уредите је у приказу кода пре употребе команди за табеле.</value>
+  </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>Књига нема ниједну слику са натписом.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Ажурирај слику у извору</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Ажурирај везу у извору</value>
+  </data>
 </root>

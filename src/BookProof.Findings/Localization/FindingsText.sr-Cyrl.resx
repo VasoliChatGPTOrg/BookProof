@@ -328,4 +328,34 @@
   <data name="ExportValidationJSONReport" xml:space="preserve">
     <value>Извези JSON извештај валидације</value>
   </data>
+  <data name="ChooseReportDestination" xml:space="preserve">
+    <value>Изаберите JSON, HTML или текстуално одредиште за извештај о валидацији.</value>
+  </data>
+  <data name="TheReportMustUseADifferentPathFromThe" xml:space="preserve">
+    <value>Извештај мора користити путању различиту од оригинала, ревизије, PDF-а и улаза пројекта.</value>
+  </data>
+  <data name="ValidationHtmlColumns" xml:space="preserve">
+    <value>Озбиљност|Правило|Локација|Порука|Детаљи</value>
+  </data>
+  <data name="ValidationHtmlFindings" xml:space="preserve">
+    <value>Налази валидације</value>
+  </data>
+  <data name="ValidationReportDrafts" xml:space="preserve">
+    <value>Нацрти изостављени из валидације</value>
+  </data>
+  <data name="ValidationReportNoFindings" xml:space="preserve">
+    <value>Нема налаза валидације.</value>
+  </data>
+  <data name="ValidationReportSnapshot" xml:space="preserve">
+    <value>Валидирано {0:u} · Проверена верзија пројекта {1} · Извезено из верзије {2}</value>
+  </data>
+  <data name="ValidationReportStale" xml:space="preserve">
+    <value>Резултати валидације сачуване верзије су застарели.</value>
+  </data>
+  <data name="ValidationReportSummary" xml:space="preserve">
+    <value>Грешке: {0} · Упозорења: {1}</value>
+  </data>
+  <data name="ValidationReportTitle" xml:space="preserve">
+    <value>BookProof извештај о валидацији</value>
+  </data>
 </root>

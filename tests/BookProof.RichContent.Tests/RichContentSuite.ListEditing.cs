@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml.Linq;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core;
@@ -64,7 +65,7 @@ public sealed partial class RichContentSuite
         Assert.True( ids.All( id => router.Unavailable( id ) == refusal ) );
         refusal = null;
         Assert.True( router.Unavailable( "list" ) is null && await router.ExecuteAsync( "ordered-list" ) == "Profile" );
-        Assert.True( await router.ExecuteAsync( "indent-list" ) == ErrorText.SelectListItemsToChangeNesting );
+        Assert.True( await router.ExecuteAsync( "indent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting );
         Assert.Empty( applied );
         items = true;
         restricted = false;
@@ -75,7 +76,7 @@ public sealed partial class RichContentSuite
 
         Assert.True( applied is [ ListEdit.Unordered, ListEdit.Ordered, ListEdit.Indent, ListEdit.Outdent ] );
         items = false;
-        Assert.True( await router.ExecuteAsync( "outdent-list" ) == ErrorText.SelectListItemsToChangeNesting && applied.Count == 4 );
+        Assert.True( await router.ExecuteAsync( "outdent-list" ) == BlockEditingErrors.SelectListItemsToChangeNesting && applied.Count == 4 );
     }
 
     // #646 and #648. The list worker shares the view and revision checks added for tables in 6eec3d85.

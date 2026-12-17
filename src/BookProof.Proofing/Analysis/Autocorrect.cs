@@ -25,7 +25,7 @@ public static class Autocorrect
             if ( rule is null )
                 return null;
             var replacement = options.PreserveCase ? MatchCase( token, rule.Replacement, tag ) : rule.Replacement;
-            return replacement == original ? null : new( start, caret - start, original, replacement + boundary, ErrorText.AutocorrectTypedWord );
+            return replacement == original ? null : new( start, caret - start, original, replacement + boundary, ProofingText.AutocorrectTypedWord );
         }
 
         public SourceCleanupChange? ForXhtmlBoundary( string source, int caret, string boundary, string? fallback,

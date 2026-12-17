@@ -30,7 +30,7 @@ public sealed partial class StudioWindow
             return;
         if ( command.Operation == TableOperation.Caption && !target.Existing )
         {
-            throw new InvalidDataException( ErrorText.SelectTableCellFirst );
+            throw new InvalidDataException( RichContentText.SelectTableCellFirst );
         }
         var choice = await Dialogs.TableAsync( this, target, command.Operation );
         if ( choice is null )

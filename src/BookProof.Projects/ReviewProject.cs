@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text.Json;
 
 namespace Vipl.BookProof.Projects;
@@ -30,7 +31,7 @@ public sealed partial class ReviewProject
         if ( CompatibilitySourcePath is not null )
         {
             OutputFile.ProtectInputs( full, [ CompatibilitySourcePath ],
-                ErrorText.WorkspaceSettingsCouldNotBeFullyRestoredSaveA );
+                ProjectsErrors.WorkspaceSettingsCouldNotBeFullyRestoredSaveA );
         }
 
         return full;

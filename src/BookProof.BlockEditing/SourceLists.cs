@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml.Linq;
 
 namespace Vipl.BookProof.BlockEditing;
@@ -34,7 +35,7 @@ public static class SourceLists
         {
             if ( edit is ListEdit.Indent or ListEdit.Outdent )
             {
-                throw new InvalidDataException( ErrorText.SelectListItemsToChangeNesting );
+                throw new InvalidDataException( BlockEditingErrors.SelectListItemsToChangeNesting );
             }
             var first = XhtmlSourceEdit.Span( selected.Items[ 0 ] ).Start;
             var last = XhtmlSourceEdit.Span( selected.Items[ ^ 1 ] ).End;
@@ -58,7 +59,7 @@ public static class SourceLists
         if ( first.Name.LocalName == HtmlTags.ListItem && last.Name.LocalName == HtmlTags.ListItem )
         {
             var list = first.Ancestors().FirstOrDefault( element => ListStructure.IsList( element ) && last.Ancestors().Contains( element ) )
-                ?? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
+                ?? throw new InvalidDataException( BlockEditingErrors.SelectAdjacentParagraphsOrListItems );
             var firstItem = first.AncestorsAndSelf().Single( element => element.Parent == list );
             var lastItem = last.AncestorsAndSelf().Single( element => element.Parent == list );
             var items = ListStructure.ItemsOf( list );
@@ -69,11 +70,11 @@ public static class SourceLists
         if ( first.Name.LocalName == HtmlTags.ListItem || last.Name.LocalName == HtmlTags.ListItem || first.Parent != last.Parent || first.Parent is not { } parent ||
             parent.Name.NamespaceName != XmlNamespaces.Xhtml || !AllowsList( parent.Name.LocalName ) )
         {
-            throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
+            throw new InvalidDataException( BlockEditingErrors.SelectAdjacentParagraphsOrListItems );
         }
         var siblings = parent.Elements().SkipWhile( element => element != first ).TakeWhile( element => element != last ).Append( last ).ToArray();
         return siblings.Any( element => !IsEditableBlock( element ) || element.Name.LocalName == HtmlTags.ListItem )
-            ? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems )
+            ? throw new InvalidDataException( BlockEditingErrors.SelectAdjacentParagraphsOrListItems )
             : new( null, siblings );
     }
 
@@ -85,7 +86,7 @@ public static class SourceLists
             .ToArray();
         return containing.FirstOrDefault( element => element.Name is { NamespaceName: XmlNamespaces.Xhtml, LocalName: HtmlTags.ListItem } )
             ?? containing.FirstOrDefault( IsEditableBlock )
-            ?? throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
+            ?? throw new InvalidDataException( BlockEditingErrors.SelectAdjacentParagraphsOrListItems );
     }
 
     private static bool IsEditableBlock( XElement element ) => element.Name.NamespaceName == XmlNamespaces.Xhtml &&

@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>
@@ -16,7 +17,7 @@ public static class StylePromotionSession
             var book = session.Project.After!;
             var source = session.Open( selection.Side, selection.Path ).Draft;
             var style = BookStyles.Catalog( book ).FirstOrDefault( candidate => candidate.Id == styleId )
-                ?? throw new InvalidDataException( ErrorText.TheNamedStyleNoLongerExists );
+                ?? throw new InvalidDataException( StyleEngineErrors.TheNamedStyleNoLongerExists );
             if ( range is not null && ( range.Anchor.Side != selection.Side || range.Active.Side != selection.Side ||
                 range.Anchor.Path != selection.Path || range.Active.Path != selection.Path ) )
             {
@@ -38,7 +39,7 @@ public static class StylePromotionSession
             if ( preview.SessionId != session.Id || preview.Version != session.ChangeVersion || !preview.Revision.MatchesCurrent( session.Project.After ) ||
                 buffer.Revision != selection.Revision || buffer.Draft != preview.Inputs.Source )
             {
-                throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+                throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
             }
 
             var changes = DirectFormatting.ValidateProperties( properties );
@@ -49,7 +50,7 @@ public static class StylePromotionSession
 
             var inputs = preview.Inputs;
             var profile = session.Project.Profile;
-            return session.EditRevisionAsync( ( book, token ) => StylePromotion.ApplyAsync( book, inputs, changes, profile, token ), ErrorText.StyleUpdateTargetChanged, ct );
+            return session.EditRevisionAsync( ( book, token ) => StylePromotion.ApplyAsync( book, inputs, changes, profile, token ), StyleEngineErrors.StyleUpdateTargetChanged, ct );
         }
 
         /// <summary>Proposes a new style from the local formatting of the selected paragraphs without changing the book.</summary>
@@ -69,12 +70,12 @@ public static class StylePromotionSession
             var buffer = session.Open( selection.Side, selection.Path );
             if ( seed.Version != session.ChangeVersion || buffer.Revision != selection.Revision || buffer.Draft != seed.Source )
             {
-                throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+                throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
             }
 
             var values = DirectFormatting.ValidateProperties( chosen );
             NamedStyle? created = null;
-            await session.EditRevisionAsync( book => created = StyleSeeds.Create( book, seed, name, values ), ErrorText.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
+            await session.EditRevisionAsync( book => created = StyleSeeds.Create( book, seed, name, values ), StyleEngineErrors.TheDocumentChangedWhileApplyingTheStyleYourDrafts, ct );
             return created!;
         }
     }

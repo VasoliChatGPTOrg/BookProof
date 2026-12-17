@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 
 namespace Vipl.BookProof.BookModel;
@@ -33,7 +34,7 @@ public sealed partial class Book
     }
 
     public BookResource GetResource( string path ) =>
-        FindResource( path ) ?? throw new KeyNotFoundException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );
+        FindResource( path ) ?? throw new KeyNotFoundException( ErrorText.Format( BookModelErrors.ResourceNoLongerExists, path ) );
 
     public IReadOnlyList<BookResource> GetResourceCatalog()
     {

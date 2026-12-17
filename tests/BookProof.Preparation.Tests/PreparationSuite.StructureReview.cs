@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.PrintModel;
 using Xunit;
 
@@ -104,6 +105,6 @@ public sealed partial class PreparationSuite
         Assert.True( await TransformCanceled( () => session.PreviewStructureAsync( ReviewedStructure, new CancellationToken( true ) ) ), "A cancelled preview ran to its end" );
         var originalOnly = new EditingSession();
         originalOnly.SetBook( BookSide.Original, session.Project.Before! );
-        Assert.True( await TransformRefusal( () => originalOnly.PreviewStructureAsync( ReviewedStructure, ct: TestContext.Current.CancellationToken ) ) == ErrorText.OpenARevisionEPUBFirst && SameBooks( session, original, revision ), "A review without a Revision read the Original" );
+        Assert.True( await TransformRefusal( () => originalOnly.PreviewStructureAsync( ReviewedStructure, ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.OpenARevisionEPUBFirst && SameBooks( session, original, revision ), "A review without a Revision read the Original" );
     }
 }

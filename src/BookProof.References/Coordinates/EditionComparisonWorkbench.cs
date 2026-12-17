@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>One locator equivalent to the compared one as one source has it, with the comparison it belongs to.</summary>
@@ -116,7 +117,7 @@ public sealed class EditionComparisonWorkbench( EditingSession session, string? 
     {
         var current = Library;
         if ( !current.Correspondences.Contains( correspondence ) )
-            return ErrorText.ReferenceSystemsChanged;
+            return ReferencesErrors.ReferenceSystemsChanged;
         return Commit( current,
             () => ReferenceCorrespondences.Remove( current, correspondence.Id ),
             ReferenceUiText.Format( ReferenceUiText.EditionComparisonRemovedStatus, Format( current, correspondence.From ), Format( current, correspondence.To ) ) );

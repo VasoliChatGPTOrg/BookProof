@@ -1,3 +1,5 @@
+using System.Globalization;
+using Vipl.BookProof.Core.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -36,4 +38,16 @@ public sealed class CoreSuite
     [ InlineData( "", false ) ]
     [ InlineData( null, false ) ]
     public void PortableNames( string? name, bool valid ) => Assert.Equal( valid, PortableIdentifier.IsValid( name ) );
+
+    // #643. Core must resolve its own localized failure even when no application module is loaded.
+    [ Theory ]
+    [ InlineData( "sr-Latn" ) ]
+    [ InlineData( "sr-Cyrl" ) ]
+    public void ExportPathError( string language )
+    {
+        var key = nameof( ErrorText.CannotResolveTheExportPath );
+        var translated = ErrorText.Lookup( key, CultureInfo.GetCultureInfo( language ) );
+        Assert.NotEqual( ErrorText.Lookup( key, CultureInfo.InvariantCulture ), translated );
+        Assert.Contains( "book.epub", ErrorText.Format( translated, "book.epub" ), StringComparison.Ordinal );
+    }
 }

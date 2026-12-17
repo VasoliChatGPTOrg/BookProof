@@ -1,3 +1,6 @@
+using Vipl.BookProof.DocumentModel.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -28,13 +31,13 @@ public sealed partial class StyleSuite
         Assert.True( Detail() is { Name.LocalName: "h2" } heading
             && ( string? ) heading.Attribute( "class" ) == justified
             && heading.Value == "Detail", "Retagging lost the paragraph's attributes or content" );
-        Assert.True( await ParagraphChangeRefusal( () => session.RetagParagraphsAsync( Selected(), [ 1 ], "div", ct: TestContext.Current.CancellationToken ) ) == ErrorText.UnsupportedParagraphStyleTag, "An unsupported tag was written" );
+        Assert.True( await ParagraphChangeRefusal( () => session.RetagParagraphsAsync( Selected(), [ 1 ], "div", ct: TestContext.Current.CancellationToken ) ) == StyleEngineErrors.UnsupportedParagraphStyleTag, "An unsupported tag was written" );
         Assert.True( await ParagraphChangeRefusal( () => session.AlignParagraphsAsync( Selected() with
         {
             Side = BookSide.Original
-        }, [ 1 ], "left", ct: TestContext.Current.CancellationToken ) ) == ErrorText.TheOriginalIsReadOnly,
+        }, [ 1 ], "left", ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.TheOriginalIsReadOnly,
             "The Original was aligned" );
-        Assert.True( await ParagraphChangeRefusal( () => session.AlignParagraphsAsync( Selected(), [ 9 ], "left", ct: TestContext.Current.CancellationToken ) ) == ErrorText.TheSelectedParagraphNoLongerExists, "A missing paragraph was aligned" );
+        Assert.True( await ParagraphChangeRefusal( () => session.AlignParagraphsAsync( Selected(), [ 9 ], "left", ct: TestContext.Current.CancellationToken ) ) == DocumentModelErrors.TheSelectedParagraphNoLongerExists, "A missing paragraph was aligned" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( Detail() is { Name.LocalName: "p" }
             && ( string? ) Detail().Attribute( "class" ) == justified, "Undo did not restore the paragraph tag alone" );

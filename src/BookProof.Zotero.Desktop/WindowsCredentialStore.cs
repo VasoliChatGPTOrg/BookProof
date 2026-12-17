@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Desktop.Localization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
@@ -49,7 +50,7 @@ internal sealed partial class WindowsCredentialStore : NativeCredentialStore
         var secretBytes = Encoding.Unicode.GetBytes( secret );
         if ( secretBytes.Length > MaximumSecretBytes )
         {
-            throw new CredentialStoreException( ErrorText.CredentialStoreRefused );
+            throw new CredentialStoreException( ZoteroDesktopErrors.CredentialStoreRefused );
         }
 
         var target = Marshal.StringToHGlobalUni( identity.QualifiedName );

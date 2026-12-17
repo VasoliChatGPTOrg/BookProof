@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 namespace Vipl.BookProof.WorkspaceModel;
 
 public enum ProofingDiagnosticKind
@@ -21,7 +22,7 @@ public sealed record ProofingDiagnostic( string Path, SourceTextRange Range, str
     {
         if ( Suggestion is null || !Replacements.Contains( replacement, StringComparer.Ordinal ) )
         {
-            throw new ArgumentException( ErrorText.ProofingReplacementNotOffered, nameof( replacement ) );
+            throw new ArgumentException( WorkspaceModelErrors.ProofingReplacementNotOffered, nameof( replacement ) );
         }
         return this with
         {

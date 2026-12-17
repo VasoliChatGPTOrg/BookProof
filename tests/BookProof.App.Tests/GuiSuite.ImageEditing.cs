@@ -113,7 +113,7 @@ internal sealed partial class GuiSuite
             var import = dialog.FindControl<Button>( "ImageImport" )!;
             var apply = dialog.GetVisualDescendants().OfType<Button>().Single( button => Equals( button.Content, RichContentText.ApplyImage ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );
-            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == ErrorText.ImageFormatNotSupported ) );
+            WaitForUi( () => import.IsEnabled && dialog.GetVisualDescendants().OfType<TextBlock>().Any( text => text.Text == RichContentText.ImageFormatNotSupported ) );
             Check( !apply.IsEnabled && dialog.IsVisible );
             File.WriteAllBytes( path, Convert.FromBase64String( GuiImagePng ) );
             import.RaiseEvent( new RoutedEventArgs( Button.ClickEvent ) );

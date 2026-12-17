@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text;
 using Vipl.BookProof.Core;
@@ -21,7 +22,7 @@ public sealed class WorkspaceLibrary( Func<ImmutableArray<CustomWorkspace>> read
         {
             if ( !ids.Add( definition.Id ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, definition.Id ) );
+                throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, definition.Id ) );
             }
             // The window checks placed commands against its live router when opening the template.
             var workspace = CustomWorkspaces.Validate( definition, _ => true ).Workspace;

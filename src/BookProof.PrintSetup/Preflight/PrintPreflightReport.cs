@@ -156,7 +156,7 @@ public sealed record PrintPreflightReport( PrintArtifacts Print, PrintProfile Pr
         // The settings that are not applied are findings above; the stated ones that are, are named once (#596).
         if ( PrintPdfSettings.StatedAndApplied( profile ) is { IsEmpty: false } applied )
         {
-            items.Add( new( PrintPreflightSeverity.Note, ErrorText.Format( ErrorText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
+            items.Add( new( PrintPreflightSeverity.Note, ErrorText.Format( PrintSetupText.PrintPdfSettingsApplied, string.Join( ", ", applied ) ) ) );
         }
 
         var ( inspection, checks ) = Inspect( print, profile, surface );

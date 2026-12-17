@@ -50,7 +50,7 @@ public sealed partial class SpellingLexicons
                 proposed = Suggest( lexicon, word, ct );
                 suggestions.Add( word, proposed );
             }
-            var evidence = ErrorText.Format( ErrorText.SpellingUnknownWord, word );
+            var evidence = ErrorText.Format( ProofingText.SpellingUnknownWord, word );
             findings.Add( group.Diagnostic( path, source, match.Index, match.Length, word, evidence, proposed, ProofingDiagnosticKind.Spelling ) );
         }
         return true;

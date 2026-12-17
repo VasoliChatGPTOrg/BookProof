@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -13,7 +14,7 @@ public sealed record ValidationProfile
     {
         if ( !Enum.IsDefined( Ruleset ) )
         {
-            throw new InvalidDataException( ErrorText.InvalidProfile );
+            throw new InvalidDataException( ValidationErrors.InvalidProfile );
         }
 
         foreach ( var ( name, values ) in new[]
@@ -28,7 +29,7 @@ public sealed record ValidationProfile
         {
             if ( values is null )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheValidationProfileIsMissing, name ) );
+                throw new InvalidDataException( ErrorText.Format( ValidationErrors.TheValidationProfileIsMissing, name ) );
             }
         }
     }
@@ -222,7 +223,7 @@ public sealed record ValidationProfile
 
     public string ToJson() => JsonSerializer.Serialize( this, ValidationJson.Default.ValidationProfile );
 
-    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize( json, ValidationJson.Default.ValidationProfile ) ?? throw new InvalidDataException( ErrorText.InvalidProfile );
+    public static ValidationProfile FromJson( string json ) => JsonSerializer.Deserialize( json, ValidationJson.Default.ValidationProfile ) ?? throw new InvalidDataException( ValidationErrors.InvalidProfile );
 
     /// <summary>
     /// The options of the profile, the workspace settings and the project manifest: indented, case-insensitive names and

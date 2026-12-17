@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>Moves of elements within documents of the Revision (#601): a dry run that changes nothing, then an explicit apply.</summary>
@@ -23,7 +24,7 @@ public static class HtmlMoveSessionEdits
             ArgumentNullException.ThrowIfNull( preview );
             if ( !ReferenceEquals( preview.Owner, session ) )
             {
-                throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
             }
             return preview.CanApply
                 ? session.ApplySourceTransformationsAsync( preview.Changes, ct )

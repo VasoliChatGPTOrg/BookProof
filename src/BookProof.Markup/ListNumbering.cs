@@ -1,3 +1,4 @@
+using Vipl.BookProof.Markup.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.Markup;
@@ -18,7 +19,7 @@ public static class ListNumbering
                 continue;
             if ( reversed ? ordinal == long.MinValue : ordinal == long.MaxValue )
             {
-                throw new InvalidDataException( ErrorText.UnsupportedListCounter );
+                throw new InvalidDataException( MarkupErrors.UnsupportedListCounter );
             }
             ordinal += reversed ? - 1 : 1;
         }

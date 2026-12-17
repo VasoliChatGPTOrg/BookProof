@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.Typography;
@@ -23,7 +24,7 @@ public static partial class OcrHyphenation
                 foreach ( var replacement in TypographyRules.SoftHyphens( group.Text ) )
                 {
                     ct.ThrowIfCancellationRequested();
-                    SourceTextTransform.Replace( source, group.Ranges( replacement.Start, replacement.Length ), "", ErrorText.RemoveDiscretionaryHyphen, changes );
+                    SourceTextTransform.Replace( source, group.Ranges( replacement.Start, replacement.Length ), "", TypographyErrors.RemoveDiscretionaryHyphen, changes );
                 }
                 continue;
             }
@@ -35,7 +36,7 @@ public static partial class OcrHyphenation
                 var ranges = group.Ranges( wrap.Start, wrap.Length );
                 if ( ranges.Length == 1 )
                 {
-                    SourceTextTransform.Replace( source, ranges, "", ErrorText.JoinOcrLineWrap, changes );
+                    SourceTextTransform.Replace( source, ranges, "", TypographyErrors.JoinOcrLineWrap, changes );
                 }
             }
         }

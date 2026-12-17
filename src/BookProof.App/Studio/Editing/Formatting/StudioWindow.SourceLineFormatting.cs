@@ -46,5 +46,5 @@ public sealed partial class StudioWindow
 
     private static SourceCleanupPreview FormatLinePreview( string source, FormattedSource formatted ) => new( source,
         formatted.Text,
-        formatted.Edits.Select( edit => new SourceCleanupChange( edit.Start, edit.Before.Length, edit.Before, edit.After, ErrorText.SourceLineFormattingChange ) ).ToArray() );
+        formatted.Edits.Select( edit => new SourceCleanupChange( edit.Start, edit.Before.Length, edit.Before, edit.After, UiText.SourceLineFormattingChange ) ).ToArray() );
 }

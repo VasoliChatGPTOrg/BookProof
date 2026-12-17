@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
@@ -403,15 +404,15 @@ public sealed partial class PreparationSuite
         var ( session, preview ) = await DashPreview();
         var ( _, foreign ) = await DashPreview();
         var loose = TransformPipeline.Preview( DashRules(), [ .. preview.Resources.Select( resource => new TransformSource( resource.Path, resource.Before ) ) ], ct: TestContext.Current.CancellationToken );
-        Assert.True( await Stale( foreign ) == ErrorText.SourceTransformationChanged && await Stale( loose ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview, or a preview of loose sources, was applied" );
+        Assert.True( await Stale( foreign ) == ProjectsErrors.SourceTransformationChanged && await Stale( loose ) == ProjectsErrors.SourceTransformationChanged && !session.CanUndo, "Another session's preview, or a preview of loose sources, was applied" );
         var buffer = ReplaceRevisionDraftText( session, "a.xhtml", "Alpha", "Alef" );
         var draft = buffer.Draft;
-        Assert.True( await Stale( preview ) == ErrorText.SourceTransformationChanged && buffer.Draft == draft && buffer.Modified && !session.CanUndo && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before,
+        Assert.True( await Stale( preview ) == ProjectsErrors.SourceTransformationChanged && buffer.Draft == draft && buffer.Modified && !session.CanUndo && session.Project.After!.GetDocumentSource( "a.xhtml" ) == preview.Resources[ 0 ].Before,
             "A preview of a document changed since was applied" );
         buffer.Discard();
         await session.ApplyTextTransformsAsync( preview, [ 1 ], ct: TestContext.Current.CancellationToken );
         var history = session.HistoryCount;
-        Assert.True( await Stale( preview ) == ErrorText.SourceTransformationChanged && session.HistoryCount == history, "A partly applied preview was applied again" );
+        Assert.True( await Stale( preview ) == ProjectsErrors.SourceTransformationChanged && session.HistoryCount == history, "A partly applied preview was applied again" );
         return;
         Task<string> Stale( TextTransformPreview stale ) => TransformRefusal( () => session.ApplyTextTransformsAsync( stale, ct: TestContext.Current.CancellationToken ) );
     }
@@ -522,7 +523,7 @@ public sealed partial class PreparationSuite
         IReadOnlyDictionary<string, ImmutableArray<byte>> revision )
     {
         var buffer = ReplaceRevisionDraftText( session, edit.Path, edit.Before, edit.After );
-        Assert.True( await TransformRefusal( () => preview.ApplyAsync( session, accepted, ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && buffer.Modified && !session.CanUndo && SameBooks( session, original, revision ),
+        Assert.True( await TransformRefusal( () => preview.ApplyAsync( session, accepted, ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.SourceTransformationChanged && buffer.Modified && !session.CanUndo && SameBooks( session, original, revision ),
             "A preview of a document changed since was applied" );
     }
 

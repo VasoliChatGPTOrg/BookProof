@@ -20,7 +20,7 @@ public static class SourceCaptions
 
     internal static SourceStructureResult Apply( string source, int anchor, int active, string text, ValidationProfile profile, CancellationToken ct )
     {
-        var bounds = Find( source, anchor, active, ct ) ?? throw new InvalidDataException( ErrorText.SelectFigureOrTableForCaption );
+        var bounds = Find( source, anchor, active, ct ) ?? throw new InvalidDataException( RichContentText.SelectFigureOrTableForCaption );
         using var tree = new XhtmlSourceEdit( source, ct );
         var container = Container( tree, bounds );
         var caption = Update( tree, container, text, profile, ct );
@@ -33,7 +33,7 @@ public static class SourceCaptions
         var name = CaptionName( container );
         if ( !profile.AllowedElements.Contains( name.LocalName ) )
         {
-            throw new InvalidDataException( ErrorText.CaptionDisallowedByProfile );
+            throw new InvalidDataException( RichContentText.CaptionDisallowedByProfile );
         }
         var caption = Caption( container );
         if ( caption is null )
@@ -58,7 +58,7 @@ public static class SourceCaptions
     private static XElement? Caption( XElement container )
     {
         var captions = container.Elements( CaptionName( container ) ).Take( 2 ).ToArray();
-        return captions.Length > 1 ? throw new InvalidDataException( ErrorText.CaptionIsAmbiguous ) : captions.FirstOrDefault();
+        return captions.Length > 1 ? throw new InvalidDataException( RichContentText.CaptionIsAmbiguous ) : captions.FirstOrDefault();
     }
 
     private static XName CaptionName( XElement container ) => container.Name.Namespace +

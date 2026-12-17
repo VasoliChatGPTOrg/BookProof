@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using Avalonia.Controls.Primitives;
 
 namespace Vipl.BookProof.Formatting;
@@ -199,7 +200,7 @@ public sealed class DesignDefinitionDialog : DialogView
                 }
                 catch ( InvalidDataException invalid )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, style, invalid.Message ) );
+                    throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, style, invalid.Message ) );
                 }
             }
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Toggle inline formatting</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Select supported XHTML body text without cutting through markup.</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>The selection splits an XML character reference. Select the complete character.</value>
+  </data>
+  <data name="InvalidLanguageTag" xml:space="preserve">
+    <value>Enter a well-formed BCP 47 language tag, such as sr-Latn, sr-Cyrl or en-GB. Use Inherit or Unknown for an empty language setting.</value>
+  </data>
+  <data name="LanguageTagLengthLimit" xml:space="preserve">
+    <value>Language tags are limited to {0} characters.</value>
+  </data>
+  <data name="OptimizationNormalizeClasses" xml:space="preserve">
+    <value>Normalize generated formatting classes</value>
+  </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Remove closing tag</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Remove opening tag</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Select text to format first.</value>
+  </data>
+  <data name="TheSelectionSplitsAUnicodeCharacter" xml:space="preserve">
+    <value>The selection splits a Unicode character.</value>
+  </data>
+  <data name="TheSourceSelectionIsOutOfDate" xml:space="preserve">
+    <value>The source selection is out of date.</value>
+  </data>
+  <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
+    <value>This source declares a base URI. Use Book to navigate its resources; relative resolution is not assumed.</value>
+  </data>
+</root>

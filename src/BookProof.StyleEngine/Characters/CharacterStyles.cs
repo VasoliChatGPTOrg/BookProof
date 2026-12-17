@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -46,7 +47,7 @@ public static partial class CharacterStyles
         CssProperties.FontFamily => FontClassPrefix,
         CssProperties.FontSize => SizeClassPrefix,
         CssProperties.TextAlign => AlignmentClassPrefix,
-        _ => throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedValue, property, "" ) )
+        _ => throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.UnsupportedValue, property, "" ) )
     };
 
     /// <summary>A readable class suffix; a value that its slug does not spell exactly adds a short hash of itself.</summary>

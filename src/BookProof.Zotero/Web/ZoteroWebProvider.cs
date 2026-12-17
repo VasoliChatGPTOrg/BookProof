@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Localization;
 using System.Globalization;
 using System.Net;
 using System.Text.Json;
@@ -72,7 +73,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
         ArgumentNullException.ThrowIfNull( transport );
         if ( !IsWellFormedKey( apiKey ) )
         {
-            throw new ArgumentException( ErrorText.ZoteroWebKeyMalformed, nameof( apiKey ) );
+            throw new ArgumentException( ZoteroErrors.ZoteroWebKeyMalformed, nameof( apiKey ) );
         }
 
         _transport = transport;
@@ -111,7 +112,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
         var libraries = ImmutableArray.CreateBuilder<ReferenceLibraryInfo>();
         if ( account.Access?.User?.Library == true )
         {
-            libraries.Add( new( ZoteroItems.LibraryId( false, account.UserId ), ErrorText.ReferenceProviderOwnLibrary, false ) );
+            libraries.Add( new( ZoteroItems.LibraryId( false, account.UserId ), ZoteroErrors.ReferenceProviderOwnLibrary, false ) );
         }
 
         if ( account.Access?.Groups is not { Count: > 0 } granted )
@@ -155,18 +156,18 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
         }
         catch ( JsonException error )
         {
-            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse, error );
+            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse, error );
         }
 
         if ( account is not { UserId: > 0 } )
         {
-            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse );
+            throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse );
         }
 
         if ( account.Access?.User?.Library != true && account.Access?.Groups?.Values.Any( access => access.Library ) != true )
         {
             Refuse();
-            throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ErrorText.ZoteroWebKeyCannotRead );
+            throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ZoteroErrors.ZoteroWebKeyCannotRead );
         }
 
         _account = account;
@@ -201,7 +202,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
         for ( var attempt = 0; ; attempt ++ )
         {
             await WaitAsync( ct ).ConfigureAwait( false );
-            using var response = await ZoteroHttp.SendAsync( _transport, address, _authorization, RequestTimeout, ErrorText.ZoteroWebUnreachable, ct ).ConfigureAwait( false );
+            using var response = await ZoteroHttp.SendAsync( _transport, address, _authorization, RequestTimeout, ZoteroErrors.ZoteroWebUnreachable, ct ).ConfigureAwait( false );
             if ( HeaderWait( response, BackoffHeader ) is { } backoff )
             {
                 Postpone( backoff );
@@ -210,24 +211,24 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
             switch ( response.StatusCode )
             {
                 case HttpStatusCode.OK when !ZoteroHttp.SpeaksApiVersion( response, false ):
-                    throw new ReferenceProviderException( ReferenceProviderStatus.Unsupported, ErrorText.ReferenceProviderInvalidResponse );
+                    throw new ReferenceProviderException( ReferenceProviderStatus.Unsupported, ZoteroErrors.ReferenceProviderInvalidResponse );
                 case HttpStatusCode.OK:
-                    var json = await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ErrorText.ZoteroWebUnreachable, ct ).ConfigureAwait( false );
+                    var json = await ZoteroHttp.ReadBodyAsync( response, RequestTimeout, ZoteroErrors.ZoteroWebUnreachable, ct ).ConfigureAwait( false );
                     return new( json, ZoteroHttp.Total( response ), NextPage( response ) );
                 case HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden:
                     Refuse();
-                    throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ErrorText.ZoteroWebKeyRefused );
+                    throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ZoteroErrors.ZoteroWebKeyRefused );
                 case HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable:
                     var wait = RetryAfter( response ) ?? _backoff.FirstWait * Math.Pow( 2, attempt );
                     Postpone( wait );
                     if ( attempt >= _backoff.MaximumRetries || wait > _backoff.MaximumWait )
                     {
-                        throw new ReferenceProviderException( ReferenceProviderStatus.Throttled, ErrorText.ZoteroWebThrottled );
+                        throw new ReferenceProviderException( ReferenceProviderStatus.Throttled, ZoteroErrors.ZoteroWebThrottled );
                     }
 
                     continue;
                 default:
-                    throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ErrorText.ReferenceProviderInvalidResponse );
+                    throw new ReferenceProviderException( ReferenceProviderStatus.InvalidResponse, ZoteroErrors.ReferenceProviderInvalidResponse );
             }
         }
     }
@@ -240,7 +241,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
         {
             if ( _refused )
             {
-                throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ErrorText.ZoteroWebKeyRefused );
+                throw new ReferenceProviderException( ReferenceProviderStatus.Unauthorized, ZoteroErrors.ZoteroWebKeyRefused );
             }
 
             remaining = _notBefore - _clock.GetUtcNow();
@@ -250,7 +251,7 @@ public sealed partial class ZoteroWebProvider : IReferenceProvider
             return;
         if ( remaining > _backoff.MaximumWait )
         {
-            throw new ReferenceProviderException( ReferenceProviderStatus.Throttled, ErrorText.ZoteroWebThrottled );
+            throw new ReferenceProviderException( ReferenceProviderStatus.Throttled, ZoteroErrors.ZoteroWebThrottled );
         }
 
         await Task.Delay( remaining, _clock, ct ).ConfigureAwait( false );

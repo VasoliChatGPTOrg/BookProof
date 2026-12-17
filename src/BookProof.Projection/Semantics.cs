@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projection.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Projection;
@@ -57,7 +58,7 @@ public sealed class PageMapping
     {
         var identities = pages.Where( p => p.Key == marker.Key ).Select( p => p.Order ).Distinct().Count();
         if ( identities != 1 )
-            return new( null, PageMappingBasis.Unresolved, null, null, identities == 0 ? ErrorText.SourceMarkerMissing : ErrorText.SourceMarkerAmbiguous );
+            return new( null, PageMappingBasis.Unresolved, null, null, identities == 0 ? ProjectionErrors.SourceMarkerMissing : ProjectionErrors.SourceMarkerAmbiguous );
         var anchor = Anchors
             .Select( a => ( a, p: pages.FirstOrDefault( p => p.Key == a.MarkerKey ) ) )
             .Where( x => x.p is not null && x.p.Order <= marker.Order )
@@ -65,11 +66,11 @@ public sealed class PageMapping
         if ( anchor.p is null )
         {
             return int.TryParse( marker.Label, out var printed ) ? Result( ( long ) printed + Offset, PageMappingBasis.Offset, null, null ) :
-                new( null, PageMappingBasis.Unresolved, null, null, ErrorText.NonnumericLabelRequiresCalibration );
+                new( null, PageMappingBasis.Unresolved, null, null, ProjectionErrors.NonnumericLabelRequiresCalibration );
         }
 
         if ( pages.Where( p => p.Key == anchor.p.Key ).Select( p => p.Order ).Distinct().Count() != 1 || Anchors.Count( a => a.MarkerKey == anchor.p.Key ) != 1 )
-            return new( null, PageMappingBasis.Unresolved, anchor.a, anchor.p, ErrorText.CalibrationAnchorAmbiguous );
+            return new( null, PageMappingBasis.Unresolved, anchor.a, anchor.p, ProjectionErrors.CalibrationAnchorAmbiguous );
         if ( marker.Key == anchor.p.Key )
             return Result( anchor.a.PdfPage, PageMappingBasis.ExplicitAnchor, anchor.a, anchor.p );
         if ( int.TryParse( marker.Label, out var current ) && int.TryParse( anchor.p.Label, out var start ) )
@@ -80,7 +81,7 @@ public sealed class PageMapping
     private static int? ValidIndex( long value ) => value is >= 1 and <= int.MaxValue ? ( int ) value : null;
 
     private static PageMappingResolution Result( long value, PageMappingBasis basis, PageCalibration? anchor, PageMarker? marker )
-        => new( ValidIndex( value ), basis, anchor, marker, ValidIndex( value ) is null ? ErrorText.PhysicalPdfIndexRequired : null );
+        => new( ValidIndex( value ), basis, anchor, marker, ValidIndex( value ) is null ? ProjectionErrors.PhysicalPdfIndexRequired : null );
 
     public void Calibrate( PageMarker marker, int pdfPage )
     {

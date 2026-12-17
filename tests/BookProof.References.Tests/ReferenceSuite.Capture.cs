@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Security.Cryptography;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -167,7 +168,7 @@ public sealed partial class ReferenceSuite
             && ScanMarkerPlacements.Place( places, "Omega psi chi", ct: TestContext.Current.CancellationToken ).Status == ScanMarkerPlacementStatus.NotFound
             && ScanMarkerPlacements.Place( places, "Alpha beta", ct: TestContext.Current.CancellationToken ).Status == ScanMarkerPlacementStatus.TooFewWords,
             "A repeated, unnamed, missing or short context was placed" );
-        Refused( () => ReferenceCapture.Import( new(), revision, markers, scan, null, ct: TestContext.Current.CancellationToken ), ErrorText.ReferenceSchemeNotFound );
+        Refused( () => ReferenceCapture.Import( new(), revision, markers, scan, null, ct: TestContext.Current.CancellationToken ), ReferencesErrors.ReferenceSchemeNotFound );
     }
 
     // Issue #686 (from #607's open point "placement scans the whole book per marker (slow on very large books)"): "efficient marker
@@ -224,7 +225,7 @@ public sealed partial class ReferenceSuite
         Assert.True( verified is { Label.Values: [ "275" ], Alternatives.IsEmpty: true, Provenance: { Certainty: ReferenceCertainty.Verified, Evidence: "B 27S", PdfPage: 4 } }, "Verification did not confirm the label while keeping its evidence" );
         Assert.True( verified.Provenance!.Misread( KantB, verified.Label ), "A verified misread no longer states that it was misread" );
         var before = project.References;
-        Refused( () => ReferenceCapture.Correct( before, verified.Id, Label( "x" ) ), ErrorText.ReferenceLabelNotInScheme );
+        Refused( () => ReferenceCapture.Correct( before, verified.Id, Label( "x" ) ), ReferencesErrors.ReferenceLabelNotInScheme );
         session.ChangeReferences( before, ReferenceCapture.Correct( before, verified.Id, Label( "278" ) ) );
         Assert.True( project.References.Coordinates[ 2 ] is { Label.Values: [ "278" ], Provenance: { Certainty: ReferenceCertainty.Verified, Evidence: "B 27S" } }, "A correction lost the evidence that was read" );
         var ( assigned, id ) = ReferenceCapture.Assign( project.References, KantB.Id, Label( "276" ), null, scan, 5, "kant-kdrv-meiner" );
@@ -236,7 +237,7 @@ public sealed partial class ReferenceSuite
             PdfPage = 5
         },
             "A manual label is not a verified label of its scan page without evidence" );
-        Refused( () => ReferenceCapture.Assign( project.References, "unknown", Label( "1" ), null, null, null, null ), ErrorText.ReferenceSchemeNotFound );
+        Refused( () => ReferenceCapture.Assign( project.References, "unknown", Label( "1" ), null, null, null, null ), ReferencesErrors.ReferenceSchemeNotFound );
         Assert.True( session.HistoryCount == 5
             && project.PdfContent.SequenceEqual( CaptureScanBytes )
             && bible is { Modified: true }
@@ -256,7 +257,7 @@ public sealed partial class ReferenceSuite
             && ReferenceCapture.DefineScanScheme( scheme, "Kant A", "A", "", "meiner.pdf" ) is { Library: var both }
             && both.Sources.Length == scheme.Sources.Length,
             "Defining a scan scheme did not reuse the work and the scan's source" );
-        Refused( () => ReferenceCapture.DefineScanScheme( scheme, " ", "A", "", "meiner.pdf" ), ErrorText.ReferenceSchemeNotDefinable );
+        Refused( () => ReferenceCapture.DefineScanScheme( scheme, " ", "A", "", "meiner.pdf" ), ReferencesErrors.ReferenceSchemeNotDefinable );
     }
 
     // Issue #607: "persistence", with the AGENTS.md rule that a format change raises the version and reads the previous one. Protects that
@@ -295,9 +296,9 @@ public sealed partial class ReferenceSuite
             var resaved = Path.Combine( directory, "resaved" + ReviewProject.FileExtension );
             await migrated.SaveAsync( resaved, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( ( await ReadReferenceEntry( resaved ) ).Contains( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", StringComparison.Ordinal ), "A migrated entry was not written in the current version" );
-            ( string Json, string Expected )[] refused = [ ( EarlierReferenceEntry( json, ReferenceSystemLibrary.FirstVersion ), ErrorText.InvalidReferenceSystems ),
-                ( json.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion + 1}", StringComparison.Ordinal ), ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
-                ( json.Replace( "\"certainty\": \"Observed\"", "\"certainty\": \"Guessed\"", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ) ];
+            ( string Json, string Expected )[] refused = [ ( EarlierReferenceEntry( json, ReferenceSystemLibrary.FirstVersion ), ReferencesErrors.InvalidReferenceSystems ),
+                ( json.Replace( $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion}", $"\"schemaVersion\": {ReferenceSystemLibrary.CurrentVersion + 1}", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.UnsupportedReferenceSystemsVersion, ReferenceSystemLibrary.CurrentVersion + 1, ReferenceSystemLibrary.CurrentVersion ) ),
+                ( json.Replace( "\"certainty\": \"Observed\"", "\"certainty\": \"Guessed\"", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, "$" ) ) ];
             await RefusedReferenceEntries( legacy, json, refused );
         }
         finally

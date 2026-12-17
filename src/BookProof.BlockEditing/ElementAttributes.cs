@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Security;
 using System.Xml;
 
@@ -27,10 +28,10 @@ public static class ElementAttributes
 
     public static AttributeTarget Describe( string path, string source, int anchor, int active, CancellationToken ct = default )
     {
-        var element = SourceXml.At( SourceXml.Read( source, ct ), anchor, active ) ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
+        var element = SourceXml.At( SourceXml.Read( source, ct ), anchor, active ) ?? throw new InvalidDataException( BlockEditingErrors.PlaceTheCaretInsideAnXMLElementOrTag );
         return element.InBody
             ? new( path, element.Start, element.Name, Written( element ) )
-            : throw new InvalidDataException( ErrorText.SelectABodyElementToEditItsAttributes );
+            : throw new InvalidDataException( BlockEditingErrors.SelectABodyElementToEditItsAttributes );
     }
 
     /// <summary>Writes <paramref name="desired"/> as the element's attributes and updates references to a renamed ID.</summary>
@@ -41,7 +42,7 @@ public static class ElementAttributes
         var element = elements.FirstOrDefault( candidate => candidate.Start == target.Start && candidate.Name == target.Element );
         if ( element is null || !Written( element ).SequenceEqual( target.Attributes ) )
         {
-            throw new BookOperationRefusedException( ErrorText.TheElementChangedBeforeItsAttributesWereApplied );
+            throw new BookOperationRefusedException( BlockEditingErrors.TheElementChangedBeforeItsAttributesWereApplied );
         }
 
         Validate( desired, element, elements );
@@ -56,7 +57,7 @@ public static class ElementAttributes
             var references = References( book, target.Path, oldId, newId ?? "", ct ).ToArray();
             if ( newId is null && references.Length > 0 )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsStillReferenced, oldId, references.Length ) );
+                throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheIDIsStillReferenced, oldId, references.Length ) );
             }
 
             foreach ( var ( path, edit ) in references )
@@ -80,7 +81,7 @@ public static class ElementAttributes
     {
         if ( desired.GroupBy( attribute => attribute.Name, StringComparer.Ordinal ).FirstOrDefault( group => group.Count() > 1 ) is { } duplicate )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheAttributeIsListedTwice, duplicate.Key ) );
+            throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheAttributeIsListedTwice, duplicate.Key ) );
         }
 
         foreach ( var attribute in desired )
@@ -92,12 +93,12 @@ public static class ElementAttributes
             }
             catch ( XmlException )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheAttributeIsNotValidXml, attribute.Name ) );
+                throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheAttributeIsNotValidXml, attribute.Name ) );
             }
 
             if ( attribute.Name == NamespaceDeclaration || attribute.Name.StartsWith( NamespaceDeclaration + ":", StringComparison.Ordinal ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.TheAttributeIsNotValidXml, attribute.Name ) );
+                throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheAttributeIsNotValidXml, attribute.Name ) );
             }
         }
 
@@ -109,12 +110,12 @@ public static class ElementAttributes
         }
         catch ( XmlException )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsNotValid, id.Value ) );
+            throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheIDIsNotValid, id.Value ) );
         }
 
         if ( elements.Any( other => other.Start != element.Start && other.Id == id.Value ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsAlreadyUsedInThisDocument, id.Value ) );
+            throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument, id.Value ) );
         }
     }
 
@@ -148,7 +149,7 @@ public static class ElementAttributes
         var count = References( book, path, id, "", ct ).Count( reference => reference.Path != path || reference.Edit.Start < removedStart || reference.Edit.Start >= removedEnd );
         if ( count > 0 )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheIDIsStillReferenced, id, count ) );
+            throw new InvalidDataException( ErrorText.Format( BlockEditingErrors.TheIDIsStillReferenced, id, count ) );
         }
     }
 

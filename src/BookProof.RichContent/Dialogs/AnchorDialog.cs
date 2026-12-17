@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.RichContent;
@@ -29,8 +30,8 @@ public sealed class AnchorDialog : DialogView
         void Update()
         {
             var id = name.Text?.Trim() ?? "";
-            status.Text = usedIds.Contains( id ) ? ErrorText.Format( ErrorText.AnchorIdAlreadyUsed, id )
-                : IsName( id ) ? "" : ErrorText.AnchorIdInvalid;
+            status.Text = usedIds.Contains( id ) ? ErrorText.Format( BlockEditingErrors.AnchorIdAlreadyUsed, id )
+                : IsName( id ) ? "" : BlockEditingErrors.AnchorIdInvalid;
             insert.IsEnabled = status.Text.Length == 0;
         }
     }

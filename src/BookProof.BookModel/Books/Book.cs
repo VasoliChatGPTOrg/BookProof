@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -139,7 +140,7 @@ public sealed partial class Book
 
     // These readers never expose or mutate immutable backing storage.
     private static byte[] Storage( ImmutableArray<byte> bytes ) => ImmutableCollectionsMarshal.AsArray( bytes )
-        ?? throw new ArgumentException( ErrorText.ResourceContentMustBeInitialized, nameof( bytes ) );
+        ?? throw new ArgumentException( BookModelErrors.ResourceContentMustBeInitialized, nameof( bytes ) );
 
     public static XDocument ReadXml( ImmutableArray<byte> bytes ) => ReadXml( Storage( bytes ) );
 
@@ -191,7 +192,7 @@ public sealed partial class Book
         {
             // Issue #451 (encoding at import, malformed encodings): an unknown declared encoding is a localized refusal of
             // the source, never an unlocalized framework error and never a guess at another encoding.
-            throw new InvalidDataException( ErrorText.Format( ErrorText.UnknownDeclaredEncoding, name ), unknown );
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.UnknownDeclaredEncoding, name ), unknown );
         }
     }
 
@@ -207,7 +208,7 @@ public sealed partial class Book
     {
         if ( path.Contains( '\\' ) || path.StartsWith( '/' ) )
         {
-            throw new InvalidDataException( ErrorText.InvalidAbsoluteEPUBPath );
+            throw new InvalidDataException( BookModelErrors.InvalidAbsoluteEPUBPath );
         }
 
         var parts = new List<string>();
@@ -221,7 +222,7 @@ public sealed partial class Book
                 case "..":
                     if ( parts.Count == 0 )
                     {
-                        throw new InvalidDataException( ErrorText.ResourcePathEscapesTheBook );
+                        throw new InvalidDataException( BookModelErrors.ResourcePathEscapesTheBook );
                     }
 
                     parts.RemoveAt( parts.Count - 1 );

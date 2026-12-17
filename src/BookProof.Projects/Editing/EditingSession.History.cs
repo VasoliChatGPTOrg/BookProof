@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Undo and redo of revision transactions through bounded book snapshots.</summary>
@@ -161,7 +162,7 @@ public sealed partial class EditingSession
     {
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || version != ChangeVersion || !preservesDrafts && HasDrafts )
         {
-            throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
+            throw new BookOperationRefusedException( ProjectsErrors.TheSessionChangedWhileRestoringHistoryYourCurrentWork );
         }
     }
 

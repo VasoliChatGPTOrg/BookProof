@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text.Json;
 
 namespace Vipl.BookProof.Projects;
@@ -17,24 +18,24 @@ public sealed partial class ReviewProject
                     saved = settings.Deserialize( ProjectReadOptions.GetTypeInfo<WorkspaceState>() );
                     if ( saved?.Version != WorkspaceState.CurrentVersion )
                     {
-                        project.LoadWarnings.Add( ErrorText.UnsupportedWorkspaceSettings );
+                        project.LoadWarnings.Add( ProjectsErrors.UnsupportedWorkspaceSettings );
                     }
                     else if ( saved.Docking is { } docking && ( docking.Version != WorkspaceDockingState.CurrentVersion || docking.Panes.Any( pane => !WorkspaceDockingState.KnownPane( pane.Key ) ) ) )
                     {
-                        project.LoadWarnings.Add( ErrorText.UnsupportedDockingSettings );
+                        project.LoadWarnings.Add( ProjectsErrors.UnsupportedDockingSettings );
                     }
                     else if ( saved.LayoutPresets.Any( item => !Enum.IsDefined( item.Key ) || item.Value is null || item.Value.Version != WorkspaceLayoutPreset.CurrentVersion || item.Value.Docking is { } layoutDocking && layoutDocking.Version != WorkspaceDockingState.CurrentVersion ) )
                     {
-                        project.LoadWarnings.Add( ErrorText.UnsupportedSavedLayout );
+                        project.LoadWarnings.Add( ProjectsErrors.UnsupportedSavedLayout );
                     }
                 }
                 catch ( JsonException )
                 {
-                    project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
+                    project.LoadWarnings.Add( ProjectsErrors.InvalidWorkspaceSettings );
                 }
                 break;
             case { ValueKind: not JsonValueKind.Null }:
-                project.LoadWarnings.Add( ErrorText.InvalidWorkspaceSettings );
+                project.LoadWarnings.Add( ProjectsErrors.InvalidWorkspaceSettings );
                 break;
         }
 
@@ -42,6 +43,6 @@ public sealed partial class ReviewProject
         if ( project.LoadWarnings.Count == 0 )
             return;
         project.CompatibilitySourcePath = OutputFile.ResolveLinks( Path.GetFullPath( path ) );
-        project.LoadWarnings.Add( ErrorText.CompatibilityCopyRequired );
+        project.LoadWarnings.Add( ProjectsErrors.CompatibilityCopyRequired );
     }
 }

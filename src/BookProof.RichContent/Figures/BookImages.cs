@@ -29,7 +29,7 @@ public static class BookImages
         var resource = book.FindResource( path );
         if ( resource is not { Group: ResourceGroup.Images } || Book.NormalizePath( path ) != path )
         {
-            throw new InvalidDataException( ErrorText.ChooseAnImageInThisBook );
+            throw new InvalidDataException( RichContentText.ChooseAnImageInThisBook );
         }
         BookAssets.Register( book, path, resource.MediaType, ManifestIdStem );
         return resource;

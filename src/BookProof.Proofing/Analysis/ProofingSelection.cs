@@ -8,7 +8,7 @@ public static class ProofingSelection
         var groups = TypographyText.ReadSelection( source, anchor, active, ct );
         if ( anchor == active || groups.Count != 1 || string.IsNullOrWhiteSpace( groups[ 0 ].Text ) )
         {
-            throw new InvalidDataException( ErrorText.SelectOneProofingTerm );
+            throw new InvalidDataException( ProofingText.SelectOneProofingTerm );
         }
         var group = groups[ 0 ];
         var language = group.Language.Length == 0 ? LanguageTag.NormalizeOrNull( fallbackLanguage ) ?? "" : group.Language;

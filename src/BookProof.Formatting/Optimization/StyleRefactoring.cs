@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>Suggestions promote complete repeated paragraph patterns only after an explicit name approval.</summary>
@@ -104,7 +105,7 @@ internal static class StyleRefactoring
         {
             if ( book.GetDocumentSource( file.Path ) != file.Before )
             {
-                throw new BookOperationRefusedException( ErrorText.OptimizationTargetChanged );
+                throw new BookOperationRefusedException( ProjectsErrors.OptimizationTargetChanged );
             }
             await book.ReplaceDocumentSourceAsync( file.Path, file.After, ct ).ConfigureAwait( false );
         }

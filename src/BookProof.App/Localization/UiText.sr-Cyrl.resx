@@ -2230,4 +2230,7 @@
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Веза са Zotero веб API-јем</value>
   </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Форматирај границу реда извора.</value>
+  </data>
 </root>

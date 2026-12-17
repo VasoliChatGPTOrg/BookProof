@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml.Linq;
 
 namespace Vipl.BookProof.EpubNavigation;
@@ -16,7 +18,7 @@ public sealed class EpubMarkerCopy
         ArgumentNullException.ThrowIfNull( revision );
         if ( !revision.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.ExportEPUBRequiresARevisionEPUB );
+            throw new BookOperationRefusedException( BookModelErrors.ExportEPUBRequiresARevisionEPUB );
         }
 
         _snapshot = BookSnapshot.Capture( revision, ct );
@@ -40,7 +42,7 @@ public sealed class EpubMarkerCopy
         {
             if ( _snapshot.NavigationPath is not { } navigation || HasPagination )
             {
-                throw new BookOperationRefusedException( ErrorText.PageListCreationUnavailable );
+                throw new BookOperationRefusedException( EpubNavigationErrors.PageListCreationUnavailable );
             }
             element.Add( PageSemantics.Attributes(), new XAttribute( MarkupAttributes.AriaLabel, pageLabel ) );
             _entries.Add( new( pageLabel, SourceNavigation.Relative( navigation, path ) + "#" + id ) );

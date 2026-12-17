@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Collections;
 
 namespace Vipl.BookProof.BookModel;
@@ -16,7 +17,7 @@ public sealed class ResourceMap : IReadOnlyDictionary<string, ImmutableArray<byt
         {
             if ( value.IsDefault )
             {
-                throw new ArgumentException( ErrorText.ResourceContentMustBeInitialized, nameof( value ) );
+                throw new ArgumentException( BookModelErrors.ResourceContentMustBeInitialized, nameof( value ) );
             }
             if ( _items.TryGetValue( key, out var current ) && current.AsSpan().SequenceEqual( value.AsSpan() ) )
                 return;
@@ -37,7 +38,7 @@ public sealed class ResourceMap : IReadOnlyDictionary<string, ImmutableArray<byt
     {
         if ( _items.ContainsKey( key ) )
         {
-            throw new ArgumentException( ErrorText.Format( ErrorText.DuplicateResource, key ), nameof( key ) );
+            throw new ArgumentException( ErrorText.Format( BookModelErrors.DuplicateResource, key ), nameof( key ) );
         }
         this[ key ] = value;
     }

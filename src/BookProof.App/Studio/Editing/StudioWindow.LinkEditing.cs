@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         var input = context.Selection;
         if ( input.Range.Anchor == input.Range.Active )
         {
-            GlobalStatus.Text = ErrorText.SelectLinkTextOrExistingAnchor;
+            GlobalStatus.Text = RichContentText.SelectLinkTextOrExistingAnchor;
             return;
         }
 

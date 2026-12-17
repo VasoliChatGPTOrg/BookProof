@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ZoteroErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="CredentialIdentityInvalid" xml:space="preserve">
+    <value>Назив акредитива садржи од 1 до 64 ASCII слова, цифара, цртица, доњих црта или тачака.</value>
+  </data>
+  <data name="CredentialStoreUnavailable" xml:space="preserve">
+    <value>Овај систем нема безбедно складиште акредитива, па тајна није сачувана.</value>
+  </data>
+  <data name="ReferenceProviderInvalidResponse" xml:space="preserve">
+    <value>Библиотека референци је одговорила у облику који BookProof не чита.</value>
+  </data>
+  <data name="ReferenceProviderLoopbackOnly" xml:space="preserve">
+    <value>Библиотека референци на рачунару чита се само са овог рачунара.</value>
+  </data>
+  <data name="ReferenceProviderNotRunning" xml:space="preserve">
+    <value>Апликација са библиотеком референци не одговара на овом рачунару.</value>
+  </data>
+  <data name="ReferenceProviderOwnLibrary" xml:space="preserve">
+    <value>Моја библиотека</value>
+  </data>
+  <data name="ReferenceProviderUnknownLibrary" xml:space="preserve">
+    <value>Овај провајдер не нуди ту библиотеку референци.</value>
+  </data>
+  <data name="ZoteroWebKeyCannotRead" xml:space="preserve">
+    <value>Овај Zotero API кључ нема право да чита ниједну библиотеку.</value>
+  </data>
+  <data name="ZoteroWebKeyMalformed" xml:space="preserve">
+    <value>Zotero API кључ се састоји само од слова и цифара.</value>
+  </data>
+  <data name="ZoteroWebKeyRefused" xml:space="preserve">
+    <value>Zotero је одбио API кључ. Неће бити поново послат док се не повежете исправним кључем.</value>
+  </data>
+  <data name="ZoteroWebThrottled" xml:space="preserve">
+    <value>Zotero је затражио од BookProof-а да сачека пре следећег захтева. Покушајте поново за неколико минута.</value>
+  </data>
+  <data name="ZoteroWebUnreachable" xml:space="preserve">
+    <value>Zotero веб API није доступан. Проверите интернет везу.</value>
+  </data>
+</root>

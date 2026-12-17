@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -58,7 +59,7 @@ public sealed partial class EditingSession
             .Select( fingerprint => new ReviewFlag( fingerprint, false ) ).ToImmutableArray();
         if ( flags.IsEmpty )
             return 0;
-        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var revision = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         _history.Push( Capture( revision, ct ) with
         {
             ReviewFlags = flags

@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.Formatting;
 
 /// <summary>What importing one library definition does to the book's catalog.</summary>
@@ -51,7 +52,7 @@ internal static class StyleLibraryImport
         {
             if ( !SameCollisions( now, entry ) )
             {
-                throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+                throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
             }
 
             switch ( action )
@@ -106,6 +107,6 @@ internal static class StyleLibraryImport
                 return candidate;
         }
 
-        throw new BookOperationRefusedException( ErrorText.Format( ErrorText.StyleNameAlreadyUsed, name ) );
+        throw new BookOperationRefusedException( ErrorText.Format( StyleEngineErrors.StyleNameAlreadyUsed, name ) );
     }
 }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -87,31 +88,31 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
         var json = CustomWorkspaceFile.Serialize( DeskWorkspace() );
         var desk = DeskWorkspace();
         var ribbon = desk.Ribbons[ 0 ];
-        Assert.True( Read( "{ not json" ) == ErrorText.TheWorkspaceFileCannotBeRead && Read( "[]" ) == ErrorText.TheWorkspaceFileCannotBeRead && Read( json.Replace( CustomWorkspaceFile.FormatName, "another-format", StringComparison.Ordinal ) ) == ErrorText.TheWorkspaceFileCannotBeRead && Read( json.Replace( "\"View\"", "\"NoSuchTab\"", StringComparison.Ordinal ) ) == ErrorText.TheWorkspaceFileCannotBeRead,
+        Assert.True( Read( "{ not json" ) == RibbonContractsErrors.TheWorkspaceFileCannotBeRead && Read( "[]" ) == RibbonContractsErrors.TheWorkspaceFileCannotBeRead && Read( json.Replace( CustomWorkspaceFile.FormatName, "another-format", StringComparison.Ordinal ) ) == RibbonContractsErrors.TheWorkspaceFileCannotBeRead && Read( json.Replace( "\"View\"", "\"NoSuchTab\"", StringComparison.Ordinal ) ) == RibbonContractsErrors.TheWorkspaceFileCannotBeRead,
             "A malformed or foreign file was not refused" );
-        Assert.True( Read( json.Replace( "\"version\": 1", "\"version\": 2", StringComparison.Ordinal ) ) == ErrorText.Format( ErrorText.UnsupportedWorkspaceVersion, 2 ), "A newer version was read" );
-        Assert.True( Read( json + new string( ' ', CustomWorkspaceFile.MaximumCharacters ) ) == ErrorText.Format( ErrorText.TheWorkspaceFileIsTooLarge, CustomWorkspaceFile.MaximumCharacters ), "An oversized file was parsed" );
+        Assert.True( Read( json.Replace( "\"version\": 1", "\"version\": 2", StringComparison.Ordinal ) ) == ErrorText.Format( RibbonContractsErrors.UnsupportedWorkspaceVersion, 2 ), "A newer version was read" );
+        Assert.True( Read( json + new string( ' ', CustomWorkspaceFile.MaximumCharacters ) ) == ErrorText.Format( RibbonContractsErrors.TheWorkspaceFileIsTooLarge, CustomWorkspaceFile.MaximumCharacters ), "An oversized file was parsed" );
         Assert.True( Checked( desk with
         {
             InitialTab = nameof( StudioRibbonTab.Epub )
-        } ) == ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, "Epub" ), "A workspace may open with a tab it only offers on request" );
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceInitialTabNotOffered, "Epub" ), "A workspace may open with a tab it only offers on request" );
         Assert.True( Checked( desk with
         {
             Ribbons = [ ribbon, ribbon with
         {
             Groups = []
         } ]
-        } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "my-tools" ) && Checked( desk with
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, "my-tools" ) && Checked( desk with
         {
             Ribbons = [ ribbon with
         {
             Id = "home"
         } ],
             InitialTab = "home"
-        } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "Home" ) && Checked( desk with
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, "Home" ) && Checked( desk with
         {
             Optional = [ StudioRibbonTab.View ]
-        } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "View" ) && Checked( desk with
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, "View" ) && Checked( desk with
         {
             Ribbons = [ ribbon with
         {
@@ -120,20 +121,20 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
             Commands = [ new( "paste", RibbonCommandSize.Large ), new( "paste", RibbonCommandSize.Icon ) ]
         } ]
         } ]
-        } ) == ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, "paste" ),
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, "paste" ),
             "A duplicate ribbon, tab or placement inside one group was accepted" );
         Assert.True( Checked( desk with
         {
             Layout = WorkspaceLayoutKind.Compare
-        } ) == ErrorText.WorkspaceLayoutDoesNotFit && Checked( desk with
+        } ) == RibbonContractsErrors.WorkspaceLayoutDoesNotFit && Checked( desk with
         {
             Name = " "
-        } ) == ErrorText.Format( ErrorText.WorkspaceNameIsInvalid, CustomWorkspaces.MaximumNameLength ) && Checked( desk with
+        } ) == ErrorText.Format( RibbonContractsErrors.WorkspaceNameIsInvalid, CustomWorkspaces.MaximumNameLength ) && Checked( desk with
         {
             Tabs = [],
             Ribbons = [],
             InitialTab = ""
-        } ) == ErrorText.WorkspaceHasNoTabs,
+        } ) == RibbonContractsErrors.WorkspaceHasNoTabs,
             "A contradictory definition was accepted" );
         return;
         string Read( string text ) => Refusal( () => CustomWorkspaceFile.Parse( text, Known ) );
@@ -233,7 +234,7 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
         {
             Id = "w" + index, Name = "Workspace " + index
         } ) ];
-        Assert.True( Refusal( () => CustomWorkspaces.Import( full, renamed, WorkspaceCollision.KeepBoth ) ) == ErrorText.Format( ErrorText.TooManyCustomWorkspaces, CustomWorkspaces.MaximumCount ) && full.Length == CustomWorkspaces.MaximumCount,
+        Assert.True( Refusal( () => CustomWorkspaces.Import( full, renamed, WorkspaceCollision.KeepBoth ) ) == ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, CustomWorkspaces.MaximumCount ) && full.Length == CustomWorkspaces.MaximumCount,
             "A full list accepted another workspace" );
         Assert.True( CustomWorkspaces.Normalize( [ desk, null, desk, desk with
         {

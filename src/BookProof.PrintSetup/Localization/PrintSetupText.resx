@@ -1719,4 +1719,7 @@
   <data name="PrintProfileNotImported" xml:space="preserve">
     <value>{0} could not be imported: {1}</value>
   </data>
+  <data name="PrintPdfSettingsApplied" xml:space="preserve">
+    <value>The print applies the PDF and diagnostics settings the profile states: {0}.</value>
+  </data>
 </root>

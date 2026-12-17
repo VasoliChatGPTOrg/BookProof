@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.StyleEngine;
@@ -8,15 +9,15 @@ public static class GeneratedStyleCleanup
     public static void RemoveRedundantProperties( Book book, string path, ImmutableArray<int> ordinals, IReadOnlySet<string> properties, CancellationToken ct )
     {
         var layer = DirectStylesheet.Open( book, ct );
-        var document = book.FindDocument( path ) ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
-        var body = document.Dom.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var document = book.FindDocument( path ) ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
+        var body = document.Dom.Body ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         var elements = body.QuerySelectorAll( "*" ).Prepend( body ).ToArray();
         foreach ( var ordinal in ordinals )
         {
             ct.ThrowIfCancellationRequested();
             if ( ordinal < 0 || ordinal >= elements.Length )
             {
-                throw new InvalidOperationException( ErrorText.StyleUpdateTargetChanged );
+                throw new InvalidOperationException( StyleEngineErrors.StyleUpdateTargetChanged );
             }
 
             var element = elements[ ordinal ];

@@ -1,3 +1,5 @@
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Shared document, draft and transaction model; rendering never owns book data.</summary>
@@ -55,12 +57,12 @@ public sealed partial class EditingSession
     {
         if ( BookFor( side ) is null )
         {
-            throw new BookOperationRefusedException( ErrorText.NoBookToRemove );
+            throw new BookOperationRefusedException( ProjectsErrors.NoBookToRemove );
         }
 
         if ( _buffers.Any( buffer => buffer.Side == side && buffer.Modified ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
+            throw new BookOperationRefusedException( ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
 
         ReplaceSide( side, null );
@@ -119,12 +121,12 @@ public sealed partial class EditingSession
     {
         if ( HasDrafts && !CanAttachWithoutReplacement( side ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ApplyOrDiscardDraftsBeforeReplacingABook );
+            throw new BookOperationRefusedException( ProjectsErrors.ApplyOrDiscardDraftsBeforeReplacingABook );
         }
 
         if ( side == BookSide.Revision && !book.IsEpub )
         {
-            throw new InvalidDataException( ErrorText.TheRevisionMustBeAnEPUB );
+            throw new InvalidDataException( ProjectsErrors.TheRevisionMustBeAnEPUB );
         }
 
         ReplaceSide( side, book );
@@ -140,10 +142,10 @@ public sealed partial class EditingSession
         var existing = FindBuffer( side, path );
         if ( existing is not null )
             return existing;
-        var book = BookFor( side ) ?? throw new BookOperationRefusedException( ErrorText.OpenABookFirst );
+        var book = BookFor( side ) ?? throw new BookOperationRefusedException( ProjectsErrors.OpenABookFirst );
         if ( !book.Resources.TryGetValue( path, out var bytes ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.ResourceNoLongerExists, path ) );
+            throw new InvalidDataException( ErrorText.Format( BookModelErrors.ResourceNoLongerExists, path ) );
         }
 
         var document = book.FindDocument( path );

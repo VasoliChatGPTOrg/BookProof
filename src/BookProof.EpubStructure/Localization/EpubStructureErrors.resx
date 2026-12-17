@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EnterABookIdentifier" xml:space="preserve">
+    <value>Enter an identifier; an EPUB needs one.</value>
+  </data>
+  <data name="EnterABookTitle" xml:space="preserve">
+    <value>Enter a title; an EPUB needs one.</value>
+  </data>
+  <data name="ManifestIdInvalid" xml:space="preserve">
+    <value>“{0}” is not a valid XML ID.</value>
+  </data>
+  <data name="ManifestIdRepeated" xml:space="preserve">
+    <value>The ID {0} is used by more than one item.</value>
+  </data>
+  <data name="ManifestItemCannotBeApplied" xml:space="preserve">
+    <value>{0} cannot be applied: {1}</value>
+  </data>
+  <data name="ManifestMediaTypeInvalid" xml:space="preserve">
+    <value>“{0}” is not a media type.</value>
+  </data>
+  <data name="ManifestNavigationNeedsXhtml" xml:space="preserve">
+    <value>Only an XHTML item can be the navigation document.</value>
+  </data>
+  <data name="ManifestNavigationRepeated" xml:space="preserve">
+    <value>Only one item can be the navigation document.</value>
+  </data>
+  <data name="MetadataEntryCannotBeEdited" xml:space="preserve">
+    <value>{0} has no single value to edit; it is kept unchanged.</value>
+  </data>
+  <data name="MetadataValueCannotBeEmpty" xml:space="preserve">
+    <value>{0} cannot be empty; BookProof keeps existing metadata rather than removing it.</value>
+  </data>
+  <data name="MetadataValueHasCharactersXmlCannotHold" xml:space="preserve">
+    <value>{0} contains characters that XML cannot hold.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Only PNG, JPEG, GIF and WebP images and TrueType, OpenType, WOFF and WOFF2 fonts can be replaced; {0} is {1}.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>The file {0} is not in the book.</value>
+  </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>The manifest does not list this file.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>The spine item {0} is not a readable XHTML document.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>The spine names the item “{0}”, which the manifest does not list.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>The spine lists {0} more than once.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitMetadata" xml:space="preserve">
+    <value>The active validation profile does not permit {0} metadata.</value>
+  </data>
+  <data name="TheManifestChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The package changed before the manifest edit was applied; open the manifest again.</value>
+  </data>
+  <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
+    <value>The package metadata changed before the edit was applied. Open Metadata again.</value>
+  </data>
+  <data name="ThePackageHasNoMetadataElement" xml:space="preserve">
+    <value>The package document has no metadata element.</value>
+  </data>
+  <data name="TheReplacementExceedsTheResourceLimit" xml:space="preserve">
+    <value>A replacement must not exceed the 64 MiB resource limit.</value>
+  </data>
+  <data name="TheReplacementFormatDiffersFromTheResource" xml:space="preserve">
+    <value>The replacement is {0}, but {1} is {2}. Choose a file in the same format so its references and manifest entry stay correct.</value>
+  </data>
+  <data name="TheReplacementHasTheSameBytesAs" xml:space="preserve">
+    <value>The replacement has the same bytes as {0}; nothing was changed.</value>
+  </data>
+  <data name="TheReplacementIsNotARecognizedImageOrFont" xml:space="preserve">
+    <value>Choose a PNG, JPEG, GIF or WebP image or a TrueType, OpenType, WOFF or WOFF2 font as the replacement.</value>
+  </data>
+  <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
+    <value>The revision changed before {0} was replaced. Choose the replacement again.</value>
+  </data>
+</root>

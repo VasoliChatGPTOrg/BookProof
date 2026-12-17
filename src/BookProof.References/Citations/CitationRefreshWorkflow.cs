@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>A dismissed or superseded preview has no status to publish to the active workspace.</summary>
@@ -13,7 +14,7 @@ public sealed class CitationRefreshWorkflow( Func<EditingSession> currentSession
         if ( unavailable() is { } blocked )
             return new( blocked );
         if ( session.Project.After is not { } revision )
-            return new( ErrorText.OpenARevisionFirst );
+            return new( ProjectsErrors.OpenARevisionFirst );
 
         var library = session.Project.Citations;
         var plan = await Task.Run( () => CitationRefresh.Prepare( library, revision, ct ), ct );

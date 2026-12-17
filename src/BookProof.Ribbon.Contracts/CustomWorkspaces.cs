@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -64,7 +65,7 @@ public static class CustomWorkspaces
     {
         if ( workspace is null || !PortableIdentifier.IsValid( workspace.Id ) || !Enum.IsDefined( workspace.Base ) || !Enum.IsDefined( workspace.Arrangement ) || !Enum.IsDefined( workspace.Layout ) )
         {
-            throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
+            throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
         }
 
         var tabs = Listed( workspace.Tabs );
@@ -73,7 +74,7 @@ public static class CustomWorkspaces
         if ( tabs.Concat( optional ).Any( tab => !Enum.IsDefined( tab ) ) || ribbons.Length > MaximumRibbons
             || SavedEntries.HasNullEntry( ribbons ) || ribbons.Any( ribbon => SavedEntries.HasNullEntry( Listed( ribbon.Groups ) ) ) )
         {
-            throw new InvalidDataException( ErrorText.TheWorkspaceFileCannotBeRead );
+            throw new InvalidDataException( RibbonContractsErrors.TheWorkspaceFileCannotBeRead );
         }
 
         RefuseDuplicates( tabs.Concat( optional ).Select( tab => tab.ToString() ) );
@@ -82,18 +83,18 @@ public static class CustomWorkspaces
         ImmutableArray<CustomRibbonTab> checkedRibbons = [ .. ribbons.Select( CheckedRibbon ) ];
         if ( tabs.Length == 0 && checkedRibbons.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.WorkspaceHasNoTabs );
+            throw new InvalidDataException( RibbonContractsErrors.WorkspaceHasNoTabs );
         }
 
         var initial = workspace.InitialTab.Trim();
         if ( !tabs.Any( tab => tab.ToString() == initial ) && !checkedRibbons.Any( ribbon => ribbon.Id == initial ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceInitialTabNotOffered, initial ) );
+            throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceInitialTabNotOffered, initial ) );
         }
 
         if ( workspace.Layout == WorkspaceLayoutKind.Edit != ( WorkspaceCatalog.ModeFor( workspace.Base ) == WorkMode.Edit ) )
         {
-            throw new InvalidDataException( ErrorText.WorkspaceLayoutDoesNotFit );
+            throw new InvalidDataException( RibbonContractsErrors.WorkspaceLayoutDoesNotFit );
         }
 
         var valid = new CustomWorkspace( workspace.Id,
@@ -155,7 +156,7 @@ public static class CustomWorkspaces
             var name = incoming.Name;
             for ( var suffix = 2; taken.Contains( name ); suffix ++ )
             {
-                name = ErrorText.Format( ErrorText.NumberedWorkspaceName, incoming.Name, suffix );
+                name = ErrorText.Format( RibbonContractsErrors.NumberedWorkspaceName, incoming.Name, suffix );
             }
 
             added = incoming with
@@ -167,14 +168,14 @@ public static class CustomWorkspaces
         }
 
         ImmutableArray<CustomWorkspace> result = [ .. kept.Where( workspace => !collided.Contains( workspace ) ), added ];
-        return result.Length <= MaximumCount ? result : throw new InvalidDataException( ErrorText.Format( ErrorText.TooManyCustomWorkspaces, MaximumCount ) );
+        return result.Length <= MaximumCount ? result : throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, MaximumCount ) );
     }
 
     private static ImmutableArray<T> Listed<T>( ImmutableArray<T> values ) => values.IsDefault ? [] : values;
 
     private static string CheckedName( string? name ) => name?.Trim() is { Length: > 0 and <= MaximumNameLength } trimmed && !trimmed.Any( char.IsControl )
         ? trimmed
-        : throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceNameIsInvalid, MaximumNameLength ) );
+        : throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceNameIsInvalid, MaximumNameLength ) );
 
     private static void RefuseDuplicates( IEnumerable<string> ids )
     {
@@ -183,7 +184,7 @@ public static class CustomWorkspaces
         {
             if ( !seen.Add( id ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceDuplicateEntry, id ) );
+                throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceDuplicateEntry, id ) );
             }
         }
     }
@@ -193,7 +194,7 @@ public static class CustomWorkspaces
         var groups = Listed( ribbon.Groups );
         if ( !PortableIdentifier.IsValid( ribbon.Id ) || groups.Length > MaximumGroups )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, ribbon.Id ) );
+            throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceEntryIsInvalid, ribbon.Id ) );
         }
 
         return new( ribbon.Id, CheckedName( ribbon.Name ), [ .. groups.Select( CheckedGroup ) ] );
@@ -205,7 +206,7 @@ public static class CustomWorkspaces
         if ( !PortableIdentifier.IsValid( group.Id ) || commands.Length > MaximumCommands || SavedEntries.HasNullEntry( commands )
             || commands.Any( placement => !Enum.IsDefined( placement.Size ) || placement.Command is not { Length: > 0 and <= MaximumCommandIdLength } ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.WorkspaceEntryIsInvalid, group.Id ) );
+            throw new InvalidDataException( ErrorText.Format( RibbonContractsErrors.WorkspaceEntryIsInvalid, group.Id ) );
         }
 
         // One group shows a command once; another group may place the same command on purpose.

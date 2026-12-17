@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Runtime.CompilerServices;
 
 namespace Vipl.BookProof.References;
@@ -62,19 +63,19 @@ public static class ReferenceCorrespondences
         ArgumentNullException.ThrowIfNull( to );
         if ( library.FindScheme( from.Scheme ) is not { } first || library.FindScheme( to.Scheme ) is not { } second )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
         }
         if ( !first.Accepts( from ) || !second.Accepts( to ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
         if ( first.Id == second.Id )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceCorrespondenceSameScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceSameScheme );
         }
         if ( first.Work != second.Work )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceCorrespondenceOtherWork );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceOtherWork );
         }
 
         ReferenceCorrespondence confirmed = new( Guid.NewGuid(),
@@ -87,7 +88,7 @@ public static class ReferenceCorrespondences
             } );
         if ( library.Correspondences.Any( existing => existing.Pair == confirmed.Pair ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceCorrespondenceExists );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceCorrespondenceExists );
         }
 
         return ( library with
@@ -129,7 +130,7 @@ public static class ReferenceCorrespondences
     {
         ArgumentNullException.ThrowIfNull( library );
         var existing = library.Correspondences.FirstOrDefault( candidate => candidate.Id == correspondence ) ??
-            throw new BookOperationRefusedException( ErrorText.ReferenceSystemsChanged );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSystemsChanged );
         return library with
         {
             Correspondences = library.Correspondences.Remove( existing )

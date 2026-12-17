@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Draft updates, draft application and change correction as revision transactions.</summary>
@@ -7,7 +8,7 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) )
         {
-            throw new InvalidOperationException( ErrorText.BufferBelongsToAnotherSession );
+            throw new InvalidOperationException( ProjectsErrors.BufferBelongsToAnotherSession );
         }
 
         buffer.Update( source, BookFor( buffer.Side )?.IsEpub == true );
@@ -25,12 +26,12 @@ public sealed partial class EditingSession
             .ToArray();
         if ( selected is not null && modified.Length != selected.Count )
         {
-            throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+            throw new BookOperationRefusedException( ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
         if ( modified.Length == 0 )
             return;
         var buffered = Buffers.Select( buffer => ( Buffer: buffer, buffer.Revision ) ).ToArray();
-        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var after = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         var revision = BookRevision.Capture( after );
         var version = ChangeVersion;
         var snapshot = Capture( after, ct ) with
@@ -85,7 +86,7 @@ public sealed partial class EditingSession
         ct.ThrowIfCancellationRequested();
         if ( !revision.MatchesCurrent( Project.After ) || !decisions.IsCurrent( Project ) || selected is not null && ChangeVersion != version )
         {
-            throw new BookOperationRefusedException( ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+            throw new BookOperationRefusedException( ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
 
         // A newer draft still commits the original captured sources, with their original rules intact.

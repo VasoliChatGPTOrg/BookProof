@@ -1,3 +1,5 @@
+using Vipl.BookProof.Notes.Localization;
+using Vipl.BookProof.SourceModel.Localization;
 using System.Globalization;
 using System.Xml.Linq;
 
@@ -60,12 +62,12 @@ internal sealed class FootnoteSources : IDisposable
     {
         if ( _elements[ path ].Any( SourceNavigation.DeclaresBase ) )
         {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+            throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo );
         }
         var target = SourceNavigation.Resolve( _catalog.Paths, path, reference );
         if ( target.Fragment is not { } id || !_elements.TryGetValue( target.Path, out var elements ) )
         {
-            throw new InvalidDataException( ErrorText.FootnoteTargetRequiresContentId );
+            throw new InvalidDataException( NotesErrors.FootnoteTargetRequiresContentId );
         }
         SourceNavigation.FindId( Source( target.Path ), id, ct: _ct );
         return new( target.Path, elements.Single( element => element.Id == id ) );

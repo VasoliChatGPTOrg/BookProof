@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.Notes;
@@ -69,7 +70,7 @@ public static class FootnoteNumbering
 
     private static FootnoteSources Open( FootnoteCatalog catalog, CancellationToken ct )
     {
-        var first = catalog.ReadingOrder.FirstOrDefault() ?? throw new BookOperationRefusedException( ErrorText.NoNumberedFootnotes );
+        var first = catalog.ReadingOrder.FirstOrDefault() ?? throw new BookOperationRefusedException( NotesErrors.NoNumberedFootnotes );
         return new FootnoteSources( catalog, first, 0, 0, ct );
     }
 

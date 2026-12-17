@@ -276,4 +276,103 @@
   <data name="RibbonInsertIndex" xml:space="preserve">
     <value>Umetni indeks</value>
   </data>
+  <data name="ActiveProfileDisallowsImage" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava traženi element slike ili atribute.</value>
+  </data>
+  <data name="ActiveProfileDisallowsLinks" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente sidra i atribute href.</value>
+  </data>
+  <data name="ActiveProfileDisallowsTableEdit" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava elemente ili atribute tabele koje ova komanda zahteva.</value>
+  </data>
+  <data name="CaptionDisallowedByProfile" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava ovaj element natpisa.</value>
+  </data>
+  <data name="CaptionIsAmbiguous" xml:space="preserve">
+    <value>Ovaj element ima više natpisa. Ispravite njegov XHTML pre uređivanja natpisa.</value>
+  </data>
+  <data name="ChooseAnImageInThisBook" xml:space="preserve">
+    <value>Izaberite resurs slike u ovoj učitanoj knjizi.</value>
+  </data>
+  <data name="ClipboardHasNoTable" xml:space="preserve">
+    <value>Ostava ne sadrži tabelu ni tekst razdvojen tabulatorima.</value>
+  </data>
+  <data name="ClipboardTableHasSpans" xml:space="preserve">
+    <value>Kopirana tabela ima spojene ćelije; kopirajte tabelu bez spajanja redova ili kolona.</value>
+  </data>
+  <data name="EditPageMarker" xml:space="preserve">
+    <value>Izmeni metapodatke oznake stranice</value>
+  </data>
+  <data name="ImageDimensionsMustBePositive" xml:space="preserve">
+    <value>Dimenzije slike moraju biti pozitivni celi brojevi piksela ili prazne za automatsku veličinu.</value>
+  </data>
+  <data name="ImageExceedsResourceLimit" xml:space="preserve">
+    <value>Uvezena slika ne sme premašiti ograničenje resursa od 64 MiB.</value>
+  </data>
+  <data name="ImageFormatNotSupported" xml:space="preserve">
+    <value>Izaberite PNG, JPEG, GIF ili WebP sliku.</value>
+  </data>
+  <data name="InsertTableAfterParagraph" xml:space="preserve">
+    <value>Postavite kursor u pasus ili naslov u telu dokumenta. Nova tabela se umeće posle tog bloka.</value>
+  </data>
+  <data name="LinkSelectionOverlapsAnchor" xml:space="preserve">
+    <value>Izaberite jednu postojeću vezu da je izmenite ili izaberite frazni sadržaj bez veze. Ugnežđene i preklopljene veze nisu podržane.</value>
+  </data>
+  <data name="PageMarkerCaretRequired" xml:space="preserve">
+    <value>Postavite kursor u tekst sadržaja ili izaberite postojeću oznaku stranice.</value>
+  </data>
+  <data name="PageMarkerContextChanged" xml:space="preserve">
+    <value>Revizija ili njeni nacrti su promenjeni tokom pripreme oznake stranice. Pokušajte ponovo sa trenutnim izvorom.</value>
+  </data>
+  <data name="PageMarkerIdDuplicate" xml:space="preserve">
+    <value>ID oznake mora biti jedinstven u okviru njenog XHTML dokumenta.</value>
+  </data>
+  <data name="PageMarkerIdInvalid" xml:space="preserve">
+    <value>Unesite važeće XML ime za ID oznake, bez razmaka.</value>
+  </data>
+  <data name="PageMarkerLabelRequired" xml:space="preserve">
+    <value>Unesite oznaku štampane stranice.</value>
+  </data>
+  <data name="ProfileDisallowsPageMarker" xml:space="preserve">
+    <value>Aktivni profil validacije ne dozvoljava ovu izmenu oznake stranice.</value>
+  </data>
+  <data name="SelectFigureOrTableForCaption" xml:space="preserve">
+    <value>Označite sliku sa opisom ili tabelu da biste uredili natpis.</value>
+  </data>
+  <data name="SelectLinkTextOrExistingAnchor" xml:space="preserve">
+    <value>Izaberite tekst za vezu ili postavite kursor unutar postojeće veze.</value>
+  </data>
+  <data name="SelectSpanningTableCell" xml:space="preserve">
+    <value>Postavite kursor u ćeliju koja zauzima više redova ili kolona da biste je podelili.</value>
+  </data>
+  <data name="SelectTableCellFirst" xml:space="preserve">
+    <value>Prvo postavite kursor unutar jedne ćelije tabele.</value>
+  </data>
+  <data name="SelectTableCellsToMerge" xml:space="preserve">
+    <value>Izaberite tekst preko dve ili više ćelija iste tabele da biste ih spojili.</value>
+  </data>
+  <data name="TableCreationRangeInvalid" xml:space="preserve">
+    <value>Unesite pozitivne dimenzije tabele u okviru ograničenja broja redova, kolona i ćelija i postavite kursor bez izabranog teksta.</value>
+  </data>
+  <data name="TableMergeHeadersConflict" xml:space="preserve">
+    <value>Izabrane ćelije se razlikuju po vrsti zaglavlja, opsegu ili referencama zaglavlja; tabela nije promenjena.</value>
+  </data>
+  <data name="TableMergeNotRectangular" xml:space="preserve">
+    <value>Spajanje zahteva pravougaonik celih ćelija unutar jedne grupe redova; tabela nije promenjena.</value>
+  </data>
+  <data name="TableMustRetainRowAndColumn" xml:space="preserve">
+    <value>Tabela mora zadržati najmanje jedan red i jednu kolonu.</value>
+  </data>
+  <data name="TableStructureNotEditable" xml:space="preserve">
+    <value>Tabela ima nepodržanu ili nepotpunu strukturu redova, kolona ili spojenih ćelija. Uredite je u prikazu koda pre upotrebe komandi za tabele.</value>
+  </data>
+  <data name="TheBookHasNoCaptionedFigures" xml:space="preserve">
+    <value>Knjiga nema nijednu sliku sa natpisom.</value>
+  </data>
+  <data name="UpdateSourceImage" xml:space="preserve">
+    <value>Ažuriraj sliku u izvoru</value>
+  </data>
+  <data name="UpdateSourceLink" xml:space="preserve">
+    <value>Ažuriraj vezu u izvoru</value>
+  </data>
 </root>

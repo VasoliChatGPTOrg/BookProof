@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="BibliographyHeadingInvalid" xml:space="preserve">
+    <value>Enter a bibliography heading of at most {0} characters.</value>
+  </data>
+  <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
+    <value>A bibliography heading cannot contain characters that are invalid in XHTML.</value>
+  </data>
+  <data name="ChooseABibliographicRecord" xml:space="preserve">
+    <value>Choose at least one record from the project's bibliographic library.</value>
+  </data>
+  <data name="CitationAlreadyLinked" xml:space="preserve">
+    <value>This text is already linked to the same records.</value>
+  </data>
+  <data name="CitationAnchorChanged" xml:space="preserve">
+    <value>The selected citation range no longer matches the revision. Select it again.</value>
+  </data>
+  <data name="CitationAnchorDraftPending" xml:space="preserve">
+    <value>Apply or discard edits to the citation’s document before changing its anchor.</value>
+  </data>
+  <data name="CitationLibraryChanged" xml:space="preserve">
+    <value>The citation library changed. Reopen it and try again.</value>
+  </data>
+  <data name="InvalidCitationLibrary" xml:space="preserve">
+    <value>The citation library contains invalid or unsupported records or anchors.</value>
+  </data>
+  <data name="InvalidReferenceSystems" xml:space="preserve">
+    <value>The reference systems contain invalid or unsupported works, sources, schemes, labels or coordinates.</value>
+  </data>
+  <data name="MalformedReferenceSystems" xml:space="preserve">
+    <value>The project's reference systems are malformed at {0}.</value>
+  </data>
+  <data name="ReferenceAnchorChanged" xml:space="preserve">
+    <value>The text of a reference coordinate no longer matches the revision. Select it again.</value>
+  </data>
+  <data name="ReferenceAnchorDraftPending" xml:space="preserve">
+    <value>Apply or discard edits to the document of a reference coordinate before changing its anchor.</value>
+  </data>
+  <data name="ReferenceComparisonWitnessCount" xml:space="preserve">
+    <value>Compare one to {0} different witnesses.</value>
+  </data>
+  <data name="ReferenceCorrespondenceExists" xml:space="preserve">
+    <value>This correspondence is already recorded.</value>
+  </data>
+  <data name="ReferenceCorrespondenceOtherWork" xml:space="preserve">
+    <value>A correspondence links editions of one work. Choose a locator of a scheme of the same work.</value>
+  </data>
+  <data name="ReferenceCorrespondenceSameScheme" xml:space="preserve">
+    <value>A correspondence links locators of two different schemes. Labels of one scheme already name the same passage when they are equal.</value>
+  </data>
+  <data name="ReferenceImportFormat" xml:space="preserve">
+    <value>Choose a BibTeX (.bib), RIS (.ris), or CSL JSON (.json) file.</value>
+  </data>
+  <data name="ReferenceImportMalformed" xml:space="preserve">
+    <value>The bibliography contains malformed data or is not encoded as UTF-8.</value>
+  </data>
+  <data name="ReferenceLabelNotInScheme" xml:space="preserve">
+    <value>The label cannot be written in this reference scheme.</value>
+  </data>
+  <data name="ReferenceQuotationDraftPending" xml:space="preserve">
+    <value>The selected document has a pending draft. Apply or discard it before quoting, so the locator describes the text that is cited.</value>
+  </data>
+  <data name="ReferenceSchemeNotDefinable" xml:space="preserve">
+    <value>The scheme cannot be defined: its name must be plain text and its prefix must keep its labels readable.</value>
+  </data>
+  <data name="ReferenceSchemeNotFound" xml:space="preserve">
+    <value>The reference scheme is no longer defined. Reopen the source coordinates and try again.</value>
+  </data>
+  <data name="ReferenceSchemeUnavailable" xml:space="preserve">
+    <value>The reference scheme is no longer defined in this project.</value>
+  </data>
+  <data name="ReferenceSystemsChanged" xml:space="preserve">
+    <value>The reference systems changed. Reopen them and try again.</value>
+  </data>
+  <data name="SelectExistingCitationText" xml:space="preserve">
+    <value>Select the citation text inside one paragraph, without splitting a tag.</value>
+  </data>
+  <data name="SelectQuotationText" xml:space="preserve">
+    <value>Select the text to quote in a revision document of the reading order, without splitting a tag.</value>
+  </data>
+  <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
+    <value>The project's reference systems use format version {0}; this BookProof reads version {1}. Open the project in a newer BookProof.</value>
+  </data>
+</root>

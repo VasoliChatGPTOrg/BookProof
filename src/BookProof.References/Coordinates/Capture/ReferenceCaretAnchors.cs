@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>Whether a place in a document's source can anchor a reference coordinate.</summary>
@@ -37,7 +38,7 @@ public static class ReferenceCaretAnchors
         if ( ReferenceMap.PlaceOf( book, path, 0 ) is null )
             return new( ReferenceCaretStatus.InsideMarkup );
         return book.GetDocumentSource( path ) != source
-            ? throw new BookOperationRefusedException( ErrorText.ReferenceAnchorDraftPending )
+            ? throw new BookOperationRefusedException( ReferencesErrors.ReferenceAnchorDraftPending )
             : At( book, path, source, caret, [ .. SourceXml.Read( source, ct ).Where( element => element.InBody ) ] );
     }
 

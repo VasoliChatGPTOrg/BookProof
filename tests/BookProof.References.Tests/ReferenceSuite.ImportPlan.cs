@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -178,7 +179,7 @@ public sealed partial class ReferenceSuite
             await plan.ApplyAsync( ReferenceImportScope.Project, CancellationToken.None );
             throw new CheckFailedException( "A stale project preview was accepted" );
         }
-        catch ( BookOperationRefusedException error ) when ( error.Message == ErrorText.CitationLibraryChanged )
+        catch ( BookOperationRefusedException error ) when ( error.Message == ReferencesErrors.CitationLibraryChanged )
         {
             Assert.True( session.Project.Citations == committed );
             Assert.Equal( 0, store.Writes );

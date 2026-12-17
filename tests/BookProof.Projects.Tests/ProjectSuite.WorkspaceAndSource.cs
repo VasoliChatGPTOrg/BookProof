@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -1154,7 +1155,7 @@ public sealed partial class ProjectSuite
     {
         var bytes = await RewriteWorkspace( path, damage );
         var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-        Assert.True( loaded.LoadWarnings.Contains( ErrorText.InvalidWorkspaceSettings )
+        Assert.True( loaded.LoadWarnings.Contains( ProjectsErrors.InvalidWorkspaceSettings )
             && loaded.RequiresCompatibilityCopy
             && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
         return loaded;

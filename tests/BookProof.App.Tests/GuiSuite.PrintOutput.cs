@@ -238,7 +238,7 @@ internal sealed partial class GuiSuite
                && !redacted.Values.Any( text => text.Contains( "quick brown fox", StringComparison.Ordinal ) || text.Contains( "First 1", StringComparison.Ordinal ) )
                && shown.Checks.Any( check => check.Message.StartsWith( PrintModelText.PrintPdfTagged[ .. 12 ], StringComparison.Ordinal ) )
                && shown.Items.Any( item => item.Severity == PrintPreflightSeverity.Note
-                                           && item.Message == ErrorText.Format( ErrorText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
+                                           && item.Message == ErrorText.Format( PrintSetupText.PrintPdfSettingsApplied, "pdfTagged, debugStages, verbose" ) )
                && shown.Lines.Count() == shown.Items.Length && studio.GlobalStatus.Text == UiText.Format( PrintSetupText.PrintDiagnosticsExported, "print-diagnostics.zip" ),
             "The diagnostics were not saved without the book's text from the preflight of the tagged print: " + studio.GlobalStatus.Text );
 

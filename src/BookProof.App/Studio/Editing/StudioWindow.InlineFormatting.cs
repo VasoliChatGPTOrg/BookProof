@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using Avalonia.Interactivity;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
@@ -25,7 +26,7 @@ public sealed partial class StudioWindow
             return;
         if ( format is InlineFormat.Superscript or InlineFormat.Subscript && !Session.Project.Profile.AllowedElements.Contains( format == InlineFormat.Superscript ? HtmlTags.Superscript : HtmlTags.Subscript ) )
         {
-            throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting );
+            throw new InvalidDataException( ValidationErrors.ProfileDisallowsInlineFormatting );
         }
         await ContentEdits.TransformAsync( ( source, anchor, active, ct ) => SourceInlineFormatting.Toggle( source, anchor, active, format, ct ), FormattingText.InlineFormattingUpdatedDraft );
     }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 /// <summary>Identifies the exact revision and set of open drafts used to prepare a proposed edit.</summary>
@@ -12,7 +13,7 @@ public sealed class RevisionDraftStamp
     {
         _session = session.Id;
         _version = session.ChangeVersion;
-        _revision = BookRevision.Capture( session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst ) );
+        _revision = BookRevision.Capture( session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst ) );
         _buffers = [ .. session.Buffers.Select( entry => ( entry, entry.Revision ) ) ];
     }
 

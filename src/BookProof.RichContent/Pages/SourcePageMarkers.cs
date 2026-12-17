@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
@@ -29,7 +30,7 @@ public static class SourcePageMarkers
         }
         using var model = new DesignDocument( source );
         var element = model.Document.All.SingleOrDefault( node => node.SourceReference?.Position.Index == marker.Start )
-            ?? throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+            ?? throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
         return new( true, Semantics.PageLabel( element ), marker.Id ?? "", marker.Local );
     }
 
@@ -43,14 +44,14 @@ public static class SourcePageMarkers
         {
             var changes = new[]
             {
-                SourceAttributes.Set( source, marker, MarkupAttributes.Id, edit.Id, ErrorText.EditPageMarker ),
-                SourceAttributes.Set( source, marker, MarkupAttributes.AriaLabel, edit.Label, ErrorText.EditPageMarker )
+                SourceAttributes.Set( source, marker, MarkupAttributes.Id, edit.Id, RichContentText.EditPageMarker ),
+                SourceAttributes.Set( source, marker, MarkupAttributes.AriaLabel, edit.Label, RichContentText.EditPageMarker )
             }.OfType<SourceCleanupChange>().OrderBy( change => change.Start );
             updated = SourceText.ApplyEdits( source, changes.Select( change => ( change.Start, change.Length, change.After ) ), ct );
         }
         else
         {
-            SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.PageMarkerCaretRequired );
+            SourceStructure.PhrasingParent( elements, anchor, active, RichContentText.PageMarkerCaretRequired );
             // Explicit closing tags keep HTML parsers from treating following letters as marker content.
             var span = new XElement( XName.Get( HtmlTags.Span, XmlNamespaces.Xhtml ),
                 PageSemantics.Attributes(),
@@ -77,7 +78,7 @@ public static class SourcePageMarkers
         profile.ValidateConfiguration();
         if ( string.IsNullOrWhiteSpace( edit.Label ) )
         {
-            throw new InvalidDataException( ErrorText.PageMarkerLabelRequired );
+            throw new InvalidDataException( RichContentText.PageMarkerLabelRequired );
         }
         try
         {
@@ -85,15 +86,15 @@ public static class SourcePageMarkers
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.PageMarkerIdInvalid, error );
+            throw new InvalidDataException( RichContentText.PageMarkerIdInvalid, error );
         }
         if ( elements.Any( element => element.Id == edit.Id && element != marker ) || marker?.Id is { Length: > 0 } current && elements.Count( element => element.Id == current ) != 1 )
         {
-            throw new InvalidDataException( ErrorText.PageMarkerIdDuplicate );
+            throw new InvalidDataException( RichContentText.PageMarkerIdDuplicate );
         }
         if ( !Allows( profile, new( marker is not null, edit.Label, edit.Id, marker?.Local ?? HtmlTags.Span ) ) )
         {
-            throw new InvalidDataException( ErrorText.ProfileDisallowsPageMarker );
+            throw new InvalidDataException( RichContentText.ProfileDisallowsPageMarker );
         }
     }
 

@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentModel.Localization;
 using static Vipl.BookProof.BookModel.DocumentBlocks;
 using System.Xml;
 using AngleSharp;
@@ -88,7 +89,7 @@ public sealed partial class DesignDocument : IDisposable
         int[] selected = [ .. indices ];
         if ( selected.Length == 0 || selected.Any( index => index < 0 || index >= blocks.Count ) )
         {
-            throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
+            throw new InvalidDataException( DocumentModelErrors.TheSelectedParagraphNoLongerExists );
         }
         return [ .. selected.Distinct().Select( index => blocks[ index ] ) ];
     }
@@ -359,7 +360,7 @@ public sealed partial class DesignDocument : IDisposable
             return;
         if ( !CanEditBlock( element ) )
         {
-            throw new BookOperationRefusedException( ErrorText.DesignMarkupRequiresCodeEditing );
+            throw new BookOperationRefusedException( DocumentModelErrors.DesignMarkupRequiresCodeEditing );
         }
         if ( nodes.Length == 0 )
         {

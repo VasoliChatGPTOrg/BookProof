@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
@@ -273,12 +274,12 @@ public static partial class Inspector
             }
             if ( string.IsNullOrWhiteSpace( label ) )
             {
-                Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
+                Issue( InspectionRule.PageLabelMissing, new InspectionMessage( nameof( ValidationErrors.InspectionMissingPageLabelHelp ) ), location, ErrorSeverity );
             }
 
             if ( string.IsNullOrEmpty( e.Id ) )
             {
-                Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ErrorText.InspectionMissingPageIdHelp ) ), location );
+                Issue( InspectionRule.PageIdMissing, new InspectionMessage( nameof( ValidationErrors.InspectionMissingPageIdHelp ) ), location );
             }
         }
 
@@ -295,7 +296,7 @@ public static partial class Inspector
                 }
                 else
                 {
-                    Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ErrorText.InspectionMissingHref ) ), location, ErrorSeverity );
+                    Issue( InspectionRule.BrokenFootnoteReference, new InspectionMessage( nameof( ValidationErrors.InspectionMissingHref ) ), location, ErrorSeverity );
                 }
             }
             else
@@ -308,7 +309,7 @@ public static partial class Inspector
                 } ).ToList();
                 if ( backlinks.Count == 0 )
                 {
-                    Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ErrorText.InspectionMissingFootnoteBacklinkHelp ) ), location );
+                    Issue( InspectionRule.MissingFootnoteBacklink, new InspectionMessage( nameof( ValidationErrors.InspectionMissingFootnoteBacklinkHelp ) ), location );
                 }
             }
             if ( includeInventory )
@@ -328,7 +329,7 @@ public static partial class Inspector
             {
                 if ( _referenceTargets.Contains( note ) )
                     continue;
-                var unnamed = new InspectionMessage( nameof( ErrorText.InspectionMissingId ) );
+                var unnamed = new InspectionMessage( nameof( ValidationErrors.InspectionMissingId ) );
                 Issue( InspectionRule.UnreferencedFootnote,
                     note.Id ?? unnamed.Invariant(),
                     doc.Path + "#" + note.Id,
@@ -338,7 +339,7 @@ public static partial class Inspector
 
             foreach ( var ( label, count ) in _pageLabels.Where( x => x.Value > 1 ) )
             {
-                Issue( InspectionRule.RepeatedPageLabel, new InspectionMessage( nameof( ErrorText.InspectionRepeatedPageLabelHelp ), label, count ), book.Name );
+                Issue( InspectionRule.RepeatedPageLabel, new InspectionMessage( nameof( ValidationErrors.InspectionRepeatedPageLabelHelp ), label, count ), book.Name );
             }
         }
 
@@ -422,12 +423,12 @@ public static partial class Inspector
                 _issueSource = issueSource;
                 if ( CssImport().IsMatch( css ) )
                 {
-                    Issue( InspectionRule.CssImport, new InspectionMessage( nameof( ErrorText.InspectionCssImportHelp ) ), source );
+                    Issue( InspectionRule.CssImport, new InspectionMessage( nameof( ValidationErrors.InspectionCssImportHelp ) ), source );
                 }
 
                 if ( ExternalCssUrl().IsMatch( css ) )
                 {
-                    Issue( InspectionRule.ExternalCssResource, new InspectionMessage( nameof( ErrorText.InspectionExternalCssResourceHelp ) ), source, ErrorSeverity );
+                    Issue( InspectionRule.ExternalCssResource, new InspectionMessage( nameof( ValidationErrors.InspectionExternalCssResourceHelp ) ), source, ErrorSeverity );
                 }
 
                 try
@@ -466,7 +467,7 @@ public static partial class Inspector
 
                     if ( CssRules.GeneratesContent( rule.SelectorText ) )
                     {
-                        Issue( InspectionRule.GeneratedCssContent, new InspectionMessage( nameof( ErrorText.InspectionGeneratedCssHelp ), rule.SelectorText ), source );
+                        Issue( InspectionRule.GeneratedCssContent, new InspectionMessage( nameof( ValidationErrors.InspectionGeneratedCssHelp ), rule.SelectorText ), source );
                     }
                 }
                 else if ( includeInventory )

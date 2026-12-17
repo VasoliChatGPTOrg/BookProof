@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.BookModel;
@@ -13,14 +14,14 @@ public sealed record SourceDiagnostic( int Offset, int Length, int Line, int Col
     /// <summary>An error blocks the source where it is the authoritative syntax diagnostic; a warning never blocks.</summary>
     public SourceDiagnosticSeverity Severity { get; init; } = SourceDiagnosticSeverity.Error;
 
-    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, ErrorText.XhtmlSyntaxRule, error.Message );
+    public static SourceDiagnostic Syntax( string source, XmlException error ) => At( source, error.LineNumber, error.LinePosition, BookModelErrors.XhtmlSyntaxRule, error.Message );
 
     public static SourceDiagnostic Root( string source, string message )
     {
         using var reader = SourceText.ReadXml( source );
         reader.MoveToContent();
         var info = ( IXmlLineInfo ) reader;
-        var diagnostic = At( source, info.LineNumber, Math.Max( 1, info.LinePosition - 1 ), ErrorText.XhtmlRootRule, message );
+        var diagnostic = At( source, info.LineNumber, Math.Max( 1, info.LinePosition - 1 ), BookModelErrors.XhtmlRootRule, message );
         return diagnostic with
         {
             Length = SourceXml.TagEnd( source, diagnostic.Offset ) - diagnostic.Offset

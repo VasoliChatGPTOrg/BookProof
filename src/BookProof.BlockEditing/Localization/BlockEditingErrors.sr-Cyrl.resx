@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from BlockEditingErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnchorIdAlreadyUsed" xml:space="preserve">
+    <value>ID {0} се већ користи у овом документу.</value>
+  </data>
+  <data name="AnchorIdInvalid" xml:space="preserve">
+    <value>Име сидра мора бити важећи XML ID: слово или доња црта, затим слова, цифре, цртице, тачке или доње црте.</value>
+  </data>
+  <data name="ChooseANonemptySupportedInlineElementToUnwrap" xml:space="preserve">
+    <value>Изаберите непразан подржани inline елемент који желите да уклоните.</value>
+  </data>
+  <data name="ChooseASupportedInlineWrapper" xml:space="preserve">
+    <value>Изаберите подржани inline омотач.</value>
+  </data>
+  <data name="ChoosePasteMode" xml:space="preserve">
+    <value>Изаберите обичан текст, подржано форматирање или усклађивање са стилом одредишта.</value>
+  </data>
+  <data name="ClipboardContainsInvalidCharacters" xml:space="preserve">
+    <value>Текст из оставе садржи знакове који не могу да се сачувају у XHTML-у.</value>
+  </data>
+  <data name="ClipboardContentTooLarge" xml:space="preserve">
+    <value>Садржај оставе премашује ограничење лепљења. Налепите мањи избор.</value>
+  </data>
+  <data name="ClipboardHasNoSupportedText" xml:space="preserve">
+    <value>Остава нема подржан текст за лепљење.</value>
+  </data>
+  <data name="ClipboardMarkupTooDeep" xml:space="preserve">
+    <value>Ознаке из оставе су превише дубоко угњеждене. Налепите обичан текст.</value>
+  </data>
+  <data name="DesignBlockRangeUnavailable" xml:space="preserve">
+    <value>Ови изабрани блокови не могу да се уреде заједно уз очување структуре и идентитета.</value>
+  </data>
+  <data name="DesignParagraphBreakUnavailable" xml:space="preserve">
+    <value>Овај избор није могуће поделити нити у њега уметнути прелом реда у приказу дизајна.</value>
+  </data>
+  <data name="DesignParagraphMergeUnavailable" xml:space="preserve">
+    <value>Ови блокови не могу да се споје уз очување њихове структуре и атрибута.</value>
+  </data>
+  <data name="FirstListItemCannotBeIndented" xml:space="preserve">
+    <value>Првој ставци је потребна претходна ставка листе да би могла да се увуче.</value>
+  </data>
+  <data name="LinkFragmentRequiresXml" xml:space="preserve">
+    <value>Циљ фрагмента мора означавати постојећи ID у XML ресурсу.</value>
+  </data>
+  <data name="LinkProtocolNotAllowed" xml:space="preserve">
+    <value>Везе могу користити локалне ресурсе књиге или експлицитне http, https, mailto и tel URL-ове. Извршне и друге URL шеме су блокиране.</value>
+  </data>
+  <data name="LinkReferenceRequired" xml:space="preserve">
+    <value>Унесите референцу везе без знакова на почетку или крају и без контролних знакова.</value>
+  </data>
+  <data name="ListContainsUnsupportedChildren" xml:space="preserve">
+    <value>Ова листа садржи децу која нису ставке листе. Прегледајте њену структуру у Коду.</value>
+  </data>
+  <data name="ListOutdentRequiresTrailingNestedList" xml:space="preserve">
+    <value>Извлачење захтева да угнежђена листа буде последњи садржај у родитељској ставци. Прегледајте садржај иза ње у Коду.</value>
+  </data>
+  <data name="PlaceTheCaretInTextForAnAnchor" xml:space="preserve">
+    <value>Поставите курсор у текст пасуса или наслова да бисте уметнули сидро.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXHTMLElementOrSelect" xml:space="preserve">
+    <value>Поставите курсор унутар XHTML елемента или изаберите његов садржај.</value>
+  </data>
+  <data name="PlaceTheCaretInsideAnXMLElementOrTag" xml:space="preserve">
+    <value>Поставите курсор унутар XML елемента или ознаке.</value>
+  </data>
+  <data name="PlaceTheCaretWhereTheThematicBreakGoes" xml:space="preserve">
+    <value>Поставите курсор где иде тематски прелом, без избора.</value>
+  </data>
+  <data name="ProfileDisallowsPaste" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава налепљену структуру.</value>
+  </data>
+  <data name="RenameClosingTag" xml:space="preserve">
+    <value>Преименуј затварајућу ознаку</value>
+  </data>
+  <data name="RenameOpeningTag" xml:space="preserve">
+    <value>Преименуј отварајућу ознаку</value>
+  </data>
+  <data name="RenameWithinSupportedInlineTagsOrWithinParagraphHeading" xml:space="preserve">
+    <value>Преименујте унутар подржаних inline ознака или унутар ознака пасуса и наслова. Структурни контејнери и страни елементи захтевају експлицитно уређивање извора.</value>
+  </data>
+  <data name="SelectABodyElementToEditItsAttributes" xml:space="preserve">
+    <value>Поставите курсор у елемент тела документа да бисте уредили његове атрибуте.</value>
+  </data>
+  <data name="SelectAdjacentParagraphsOrListItems" xml:space="preserve">
+    <value>Изаберите суседне пасусе или ставке у једној XHTML листи.</value>
+  </data>
+  <data name="SelectListItemsToChangeNesting" xml:space="preserve">
+    <value>Изаберите ставке листе за увлачење или извлачење.</value>
+  </data>
+  <data name="SelectSourceContentToWrapFirst" xml:space="preserve">
+    <value>Прво изаберите садржај извора који желите да обухватите.</value>
+  </data>
+  <data name="TheAttributeIsListedTwice" xml:space="preserve">
+    <value>{0} је наведен два пута.</value>
+  </data>
+  <data name="TheAttributeIsNotValidXml" xml:space="preserve">
+    <value>{0} није исправно име или вредност атрибута.</value>
+  </data>
+  <data name="TheElementChangedBeforeItsAttributesWereApplied" xml:space="preserve">
+    <value>Елемент се променио пре него што су атрибути примењени. Поново отворите Атрибуте.</value>
+  </data>
+  <data name="TheIDIsAlreadyUsedInThisDocument" xml:space="preserve">
+    <value>ID {0} се већ користи у овом документу.</value>
+  </data>
+  <data name="TheIDIsNotValid" xml:space="preserve">
+    <value>{0} није исправан ID; ID је XML име без размака и двотачака.</value>
+  </data>
+  <data name="TheIDIsStillReferenced" xml:space="preserve">
+    <value>На {0} и даље упућује {1} веза или ID референци; промените их или уместо тога преименујте ID.</value>
+  </data>
+  <data name="ThematicBreaksBelongBetweenBlocks" xml:space="preserve">
+    <value>Тематски прелом иде у текст пасуса или између блокова тела или одељка, не унутар наслова, листа, табела или форматирања у реду.</value>
+  </data>
+  <data name="ThisElementContainsBlockOrUnsupportedContentRenameIt" xml:space="preserve">
+    <value>Овај елемент садржи блок или неподржан садржај; преименујте га експлицитно у извору.</value>
+  </data>
+  <data name="UnwrapOnlySupportedPhrasingContentInACompatibleParent" xml:space="preserve">
+    <value>Уклањајте само подржани фразни садржај у компатибилном родитељу.</value>
+  </data>
+  <data name="UnwrapWouldRemoveAttributesSuchAsIDsLanguageClasses" xml:space="preserve">
+    <value>Уклањање омотача би уклонило атрибуте као што су ID-ови, језик, класе или референце. Прво их експлицитно уредите у извору.</value>
+  </data>
+  <data name="WrapOnlyCompletePhrasingContentInsideTheXHTMLBody" xml:space="preserve">
+    <value>Обухватајте само потпун фразни садржај унутар XHTML тела; блок или неподржани елементи захтевају експлицитно уређивање извора.</value>
+  </data>
+</root>

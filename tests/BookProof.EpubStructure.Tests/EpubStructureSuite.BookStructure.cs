@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubStructure.Localization;
 using System.Collections.Immutable;
 using System.Text;
 using Vipl.BookProof.Core;
@@ -40,14 +41,14 @@ public sealed partial class EpubStructureSuite
         Assert.True( structure.Spine.Select( node => ( node.Id, node.Path ) ).SequenceEqual( [ ( "spine:b", "text/b.xhtml" ), ( "spine:a", "text/a.xhtml" ), ( "spine:ghost", null ), ( "spine:a#2", "text/a.xhtml" ), ( "spine:gone", "text/gone.xhtml" ), ( "spine:css", "book.css" ) ] )
             && structure.Spine.Select( node => node.Problem is not null ).SequenceEqual( [ false, false, true, true, true, true ] ),
             "The spine is not listed in reading order with an unknown, repeated, missing and non-document item marked: " + ListedNodes( structure.Spine ) );
-        Assert.True( structure.Spine[ 2 ].Problem == ErrorText.Format( ErrorText.StructureSpineItemNotInManifest, "ghost" )
-            && structure.Spine[ 3 ].Problem == ErrorText.Format( ErrorText.StructureSpineItemRepeated, "text/a.xhtml" )
-            && structure.Spine[ 4 ].Problem == ErrorText.Format( ErrorText.StructureFileMissing, "text/gone.xhtml" )
-            && structure.Spine[ 5 ].Problem == ErrorText.Format( ErrorText.StructureSpineItemNotADocument, "book.css" ),
+        Assert.True( structure.Spine[ 2 ].Problem == ErrorText.Format( EpubStructureErrors.StructureSpineItemNotInManifest, "ghost" )
+            && structure.Spine[ 3 ].Problem == ErrorText.Format( EpubStructureErrors.StructureSpineItemRepeated, "text/a.xhtml" )
+            && structure.Spine[ 4 ].Problem == ErrorText.Format( EpubStructureErrors.StructureFileMissing, "text/gone.xhtml" )
+            && structure.Spine[ 5 ].Problem == ErrorText.Format( EpubStructureErrors.StructureSpineItemNotADocument, "book.css" ),
             "A spine problem does not say what is broken" );
         Assert.True( structure.Manifest.Select( node => node.Id ).SequenceEqual( [ "manifest:nav", "manifest:a", "manifest:b", "manifest:gone", "manifest:css", "file:stray.css" ] )
             && structure.Manifest.Where( node => node.Problem is not null ).Select( node => node.Id ).SequenceEqual( [ "manifest:gone", "file:stray.css" ] )
-            && structure.Manifest[ ^ 1 ].Problem == ErrorText.StructureFileNotInManifest,
+            && structure.Manifest[ ^ 1 ].Problem == EpubStructureErrors.StructureFileNotInManifest,
             "The manifest does not list its items, the missing file and the file it does not name: " + ListedNodes( structure.Manifest ) );
         Assert.True( structure.Nodes.Select( node => node.Id ).Distinct().Count() == structure.Nodes.Count()
             && structure.Problems == 8, "Node identifiers repeat, or the problems are miscounted: " + structure.Problems );

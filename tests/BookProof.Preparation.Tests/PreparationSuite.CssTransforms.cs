@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
@@ -200,7 +201,7 @@ public sealed partial class PreparationSuite
             "The session preview did not read both chapters with the linked stylesheet" );
         Assert.True( SameBooks( session, original, revision ) && session.ChangeVersion == version && !session.CanUndo, "The preview changed a resource or the history" );
         var foreign = await ( await CssSession() ).PreviewCssTransformsAsync( rules, ct: TestContext.Current.CancellationToken );
-        Assert.True( await TransformRefusal( () => session.ApplyCssTransformsAsync( foreign, ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+        Assert.True( await TransformRefusal( () => session.ApplyCssTransformsAsync( foreign, ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
         // The existing edit-conformance policy also governs rule changes: a profile without inline styles refuses the apply whole.
         Assert.True( ( await TransformRefusal( () => session.ApplyCssTransformsAsync( preview, ct: TestContext.Current.CancellationToken ) ) ).Length > 0 && !session.CanUndo && SameResources( revision, session.Project.After!.Resources.Snapshot() ),
             "A profile that forbids inline styles let the apply through or was left partly applied" );
@@ -281,7 +282,7 @@ public sealed partial class PreparationSuite
         Assert.True( files.Select( file => file.Path ).SequenceEqual( [ "a.xhtml", "b.xhtml" ] ) && session.HistoryCount == steps + 1 && session.CanUndo, "The apply was not one undoable step over both documents" );
         Assert.True( SameResources( before.Original, session.Project.Before!.Resources.Snapshot() ) && after.Resources[ CssSheet ].AsSpan().SequenceEqual( before.Revision[ CssSheet ].AsSpan() ),
             "The apply changed the Original or a stylesheet" );
-        Assert.True( await TransformRefusal( applyAgain ) == ErrorText.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
+        Assert.True( await TransformRefusal( applyAgain ) == ProjectsErrors.SourceTransformationChanged && session.HistoryCount == steps + 1, "A stale preview was applied again" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( SameResources( before.Revision, session.Project.After!.Resources.Snapshot() ), "Undo did not restore every Revision byte" );
     }

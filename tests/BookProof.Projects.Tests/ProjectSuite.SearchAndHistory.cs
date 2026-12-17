@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
@@ -114,7 +115,7 @@ public sealed partial class ProjectSuite
         }
         catch ( InvalidOperationException error )
         {
-            Assert.True( error.Message == ErrorText.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
+            Assert.True( error.Message == ProjectsErrors.TheRevisionChangedWhileApplyingDraftsRetryWithThe );
         }
 
         Assert.True( ReferenceEquals( session.Project.After, book ) && book.Resources.ContainsKey( "updated.txt" ) );

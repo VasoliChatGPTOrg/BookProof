@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.References;
@@ -59,7 +60,7 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
     {
         if ( SchemaVersion != CurrentVersion || Works.IsDefault || Sources.IsDefault || Schemes.IsDefault || Coordinates.IsDefault || Correspondences.IsDefault )
         {
-            throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+            throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
         }
 
         var works = new HashSet<string>( StringComparer.Ordinal );
@@ -75,7 +76,7 @@ public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLib
         invalid = invalid || Correspondences.Any( InvalidCorrespondence );
         if ( invalid )
         {
-            throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+            throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
         }
 
         return;

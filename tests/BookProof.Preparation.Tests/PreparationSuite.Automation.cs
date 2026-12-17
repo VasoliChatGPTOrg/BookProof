@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
@@ -97,7 +98,7 @@ public sealed partial class PreparationSuite
         Assert.True( await TransformCanceled( () => session.PreviewAutomationAsync( plan, canceling, cancellation.Token ) ) && canceling.Stages.Count == 2 && SameBooks( session, before.Original, before.Revision ) && session.ChangeVersion == version && !session.CanUndo,
             "A run canceled between stages ran on or changed the book" );
         var foreign = await ( await CssSession() ).PreviewAutomationAsync( plan, ct: CancellationToken.None );
-        Assert.True( await TransformRefusal( () => session.ApplyAutomationAsync( foreign, ct: CancellationToken.None ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
+        Assert.True( await TransformRefusal( () => session.ApplyAutomationAsync( foreign, ct: CancellationToken.None ) ) == ProjectsErrors.SourceTransformationChanged && !session.CanUndo, "Another session's preview was applied" );
         var steps = session.HistoryCount;
         var files = await session.ApplyAutomationAsync( preview, [ 1, 3 ], CancellationToken.None );
         var written = session.Project.After!;

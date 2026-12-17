@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Formatting;
@@ -50,7 +51,7 @@ internal static class StylePromotion
         SourceSpan? range = anchor is { } first && active is { } last && first != last ? new( Math.Min( first, last ), Math.Abs( last - first ) ) : null;
         var runs = allRuns.Where( run => run.Ancestors.Any( ancestor => blockStarts.Contains( ancestor.Start ) ) &&
             ( range is null || run.Start < range.Offset + range.Length && run.End > range.Offset ) ).ToArray();
-        var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var body = model.Body ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         var elements = body.QuerySelectorAll( "*" ).Prepend( body ).ToArray();
         var byOffset = new Dictionary<int, IElement>();
         foreach ( var element in elements )
@@ -96,7 +97,7 @@ internal static class StylePromotion
     {
         if ( book.GetDocumentSource( inputs.Path ) != inputs.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.StyleUpdateTargetChanged );
+            throw new BookOperationRefusedException( StyleEngineErrors.StyleUpdateTargetChanged );
         }
 
         var findings = EditConformance.Findings( book, profile, ct );

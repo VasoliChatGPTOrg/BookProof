@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>Where a new citation goes relative to the reader's selection.</summary>
@@ -182,7 +183,7 @@ public sealed class CitationInsertionContext
         if ( items.IsDefaultOrEmpty || items.Any( item => !item.HasValidLocator || !records.ContainsKey( item.Key ) ) ||
             items.DistinctBy( item => item.Key ).Count() != items.Length )
         {
-            throw new InvalidDataException( ErrorText.ChooseABibliographicRecord );
+            throw new InvalidDataException( ReferencesErrors.ChooseABibliographicRecord );
         }
 
         // Issue #388 (saved project style and locale; refresh finds nothing to change): the new cluster renders in the scope a refresh

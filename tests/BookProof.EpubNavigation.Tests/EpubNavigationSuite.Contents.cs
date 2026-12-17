@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -36,12 +38,12 @@ public sealed partial class EpubNavigationSuite
         Assert.True( !reordered[ 0 ].BeforePreviousInSpine && reordered[ 1 ].BeforePreviousInSpine && reordered.All( row => !row.Blocking ), "An entry before the previous one in reading order was not marked" );
         foreach ( var ( entries, problem ) in new ( TocEntry[], string )[]
         {
-            ( [ .. form.Entries, new( "Missing", "missing.xhtml", 0 ) ], ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, "missing.xhtml" ) ),
-            ( [ .. form.Entries, new( "Fragment", "b.xhtml#nowhere", 0 ) ], ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, "nowhere", "b.xhtml" ) ),
-            ( [ .. form.Entries, new( "Extra", "extra.xhtml", 0 ) ], ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, "extra.xhtml" ) ),
-            ( [ .. form.Entries, new( "Remote", "https://example.com/", 0 ) ], ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan ),
-            ( [ .. form.Entries, new( " ", "b.xhtml", 0 ) ], ErrorText.EnterATableOfContentsLabel ),
-            ( [ .. form.Entries, new( "Deep", "b.xhtml#section", 2 ) ], ErrorText.TableOfContentsEntrySkipsALevel )
+            ( [ .. form.Entries, new( "Missing", "missing.xhtml", 0 ) ], ErrorText.Format( BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded, "missing.xhtml" ) ),
+            ( [ .. form.Entries, new( "Fragment", "b.xhtml#nowhere", 0 ) ], ErrorText.Format( EpubNavigationErrors.TableOfContentsFragmentIsMissing, "nowhere", "b.xhtml" ) ),
+            ( [ .. form.Entries, new( "Extra", "extra.xhtml", 0 ) ], ErrorText.Format( EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine, "extra.xhtml" ) ),
+            ( [ .. form.Entries, new( "Remote", "https://example.com/", 0 ) ], BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan ),
+            ( [ .. form.Entries, new( " ", "b.xhtml", 0 ) ], EpubNavigationErrors.EnterATableOfContentsLabel ),
+            ( [ .. form.Entries, new( "Deep", "b.xhtml#section", 2 ) ], EpubNavigationErrors.TableOfContentsEntrySkipsALevel )
         }
 
         )
@@ -99,7 +101,7 @@ public sealed partial class EpubNavigationSuite
             staleRefusal = error.Message;
         }
 
-        Assert.True( staleRefusal == ErrorText.TheTableOfContentsChangedBeforeItWasApplied, "A table of contents read from another source was applied" );
+        Assert.True( staleRefusal == EpubNavigationErrors.TheTableOfContentsChangedBeforeItWasApplied, "A table of contents read from another source was applied" );
     }
 
     [ Fact( DisplayName = "A table of contents keeps problems it already had out of the way of unrelated changes" ) ]

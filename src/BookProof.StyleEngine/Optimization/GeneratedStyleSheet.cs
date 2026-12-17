@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.StyleEngine;
 
 /// <summary>Access to the generated rules of a single staged book, preserving author classes and appearance.</summary>
@@ -78,7 +79,7 @@ public sealed class GeneratedStyleSheet
         }
         var references = _book.ReadClassUsage( ct );
         summary = summary.Add( new( Rules: layer.RemoveUnused( references ) ) );
-        notices.AddRange( references.UncertainResources.Select( path => new StyleOptimizationNotice( path, ErrorText.OptimizationUncertainReferences ) ) );
+        notices.AddRange( references.UncertainResources.Select( path => new StyleOptimizationNotice( path, StyleEngineErrors.OptimizationUncertainReferences ) ) );
         layer.Save( _book );
         var beforeCss = Book.Decode( beforeResources[ layer.Path ] );
         var afterCss = Book.Decode( _book.Resources[ layer.Path ] );

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text;
 using System.Text.Json;
 
@@ -117,7 +118,7 @@ public sealed partial class EditingSession
         updated.Validate();
         if ( expected.Equals( updated ) )
             return;
-        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var revision = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         _history.Push( Capture( revision, CancellationToken.None ) with
         {
             Sections = Project.Sections,

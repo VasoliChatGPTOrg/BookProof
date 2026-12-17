@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Net;
 using System.Security;
 using System.Text;
@@ -46,7 +47,7 @@ public static partial class TableOfContents
 
     public static TocForm Read( Book book )
     {
-        var path = EpubNavigationFiles.NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
+        var path = EpubNavigationFiles.NavigationPath( book ) ?? throw new InvalidDataException( EpubNavigationErrors.ThisEPUBHasNoNavigationDocument );
         var source = book.GetDocumentSource( path );
         var ( _, entries ) = Parse( source );
         return new( path, source, [ .. entries.Select( ( entry, index ) => new TocEntry( entry.Label, entry.Href, entry.Level, index ) ) ] );
@@ -79,7 +80,7 @@ public static partial class TableOfContents
     public static Task AppendDocumentAsync( Book book, string navigationPath, string documentPath, string label, CancellationToken ct )
     {
         var source = book.GetDocumentSource( navigationPath );
-        var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
+        var list = NavigationLists.Find( source, TocType ).List ?? throw new BookOperationRefusedException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
         var prefix = list.Name[ .. ^ list.Local.Length ];
         var item = prefix + HtmlTags.ListItem;
         var anchor = prefix + HtmlTags.Anchor;
@@ -129,7 +130,7 @@ public static partial class TableOfContents
                 first = false;
                 if ( target is null || label.Length == 0 )
                 {
-                    skipped.Add( ErrorText.Format( ErrorText.TableOfContentsHeadingSkipped, document.Path, label ) );
+                    skipped.Add( ErrorText.Format( EpubNavigationErrors.TableOfContentsHeadingSkipped, document.Path, label ) );
                     continue;
                 }
 
@@ -187,7 +188,7 @@ public static partial class TableOfContents
     {
         if ( EpubNavigationFiles.NavigationPath( book ) != form.NavigationPath || book.GetDocumentSource( form.NavigationPath ) != form.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.TheTableOfContentsChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( EpubNavigationErrors.TheTableOfContentsChangedBeforeItWasApplied );
         }
 
         var original = Read( book );
@@ -195,7 +196,7 @@ public static partial class TableOfContents
         var blocked = rows.Select( ( row, index ) => ( Row: row, Index: index ) ).FirstOrDefault( entry => entry.Row.Blocking );
         if ( blocked.Row is { } blockingRow )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TableOfContentsEntryCannotBeApplied, blocked.Index + 1, blockingRow.Entry.Label, blockingRow.Problem ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.TableOfContentsEntryCannotBeApplied, blocked.Index + 1, blockingRow.Entry.Label, blockingRow.Problem ) );
         }
 
         var ( list, entries ) = Parse( form.Source );
@@ -211,8 +212,8 @@ public static partial class TableOfContents
         {
             var entry = entries[ index ];
             var ( spine, problem ) = Target( book, paths, navigationPath, entry );
-            problem = entry.Label.Trim().Length == 0 ? ErrorText.EnterATableOfContentsLabel
-                : entry.Depth < 0 || entry.Depth > ( index == 0 ? 0 : entries[ index - 1 ].Depth + 1 ) ? ErrorText.TableOfContentsEntrySkipsALevel
+            problem = entry.Label.Trim().Length == 0 ? EpubNavigationErrors.EnterATableOfContentsLabel
+                : entry.Depth < 0 || entry.Depth > ( index == 0 ? 0 : entries[ index - 1 ].Depth + 1 ) ? EpubNavigationErrors.TableOfContentsEntrySkipsALevel
                 : problem;
             yield return new( entry, spine, spine < previous, problem, false );
             previous = spine ?? previous;
@@ -222,7 +223,7 @@ public static partial class TableOfContents
     private static ( int? Spine, string? Problem ) Target( Book book, IReadOnlySet<string> paths, string navigationPath, TocEntry entry )
     {
         if ( entry.Href.Trim().Length == 0 )
-            return ( null, ErrorText.EnterATableOfContentsTarget );
+            return ( null, EpubNavigationErrors.EnterATableOfContentsTarget );
         LocalSourceTarget target;
         try
         {
@@ -235,11 +236,11 @@ public static partial class TableOfContents
 
         var spine = book.Documents.Select( document => document.Path ).ToList().IndexOf( target.Path );
         if ( book.FindDocument( target.Path ) is not { } targetDocument )
-            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotADocument, target.Path ) );
+            return ( null, ErrorText.Format( EpubNavigationErrors.TableOfContentsTargetIsNotADocument, target.Path ) );
         if ( spine < 0 )
-            return ( null, ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
+            return ( null, ErrorText.Format( EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine, target.Path ) );
         if ( target.Fragment is { } fragment && targetDocument.Dom.GetElementById( fragment ) is null )
-            return ( spine + 1, ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
+            return ( spine + 1, ErrorText.Format( EpubNavigationErrors.TableOfContentsFragmentIsMissing, fragment, target.Path ) );
         return ( spine + 1, null );
     }
 
@@ -247,7 +248,7 @@ public static partial class TableOfContents
     private static ( SourceElement List, ImmutableArray<SourceEntry> Entries ) Parse( string source )
     {
         var ( elements, _, found ) = NavigationLists.Find( source, TocType );
-        var list = found ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
+        var list = found ?? throw new InvalidDataException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
         return ( list, [ .. elements
             .Where( element => element.Local == HtmlTags.ListItem && Inside( element, list ) && ( element.Depth - list.Depth - 1 ) % 2 == 0 )
             .Select( item => Entry( source, elements, list, item ) ) ] );

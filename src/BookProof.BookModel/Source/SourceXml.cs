@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml;
 
 namespace Vipl.BookProof.BookModel;
@@ -93,7 +94,7 @@ public static class SourceXml
                     return i + 1;
             }
         }
-        throw new InvalidDataException( ErrorText.AnXMLTagIsIncomplete );
+        throw new InvalidDataException( BookModelErrors.AnXMLTagIsIncomplete );
     }
 
     public static SourceElement? At( IEnumerable<SourceElement> elements, int anchor, int active )

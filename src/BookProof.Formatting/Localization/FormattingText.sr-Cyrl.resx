@@ -1337,4 +1337,7 @@ ID: {1}
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Изаберите понуђен образац и одобрите име његовог новог стила.</value>
   </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Изаберите текст унутар једног елемента или поставите курсор у текст тела да бисте додали наводнике.</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.RichContent;
@@ -8,7 +9,7 @@ public static class RichContentEdits
     extension( EditingSession session )
     {
         public Task<SourceStructureResult> DeleteTableAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
-            => session.RemoveElementAsync( buffer, anchor, active, HtmlTags.Table, ErrorText.SelectTableCellFirst, ErrorText.SelectTableCellFirst, ct );
+            => session.RemoveElementAsync( buffer, anchor, active, HtmlTags.Table, RichContentText.SelectTableCellFirst, RichContentText.SelectTableCellFirst, ct );
 
         public Task<SourceStructureResult> ApplyCaptionAsync( SourceBuffer buffer, int anchor, int active, string caption, CancellationToken ct = default )
             => session.EditSelectedXhtmlAsync( buffer, ( source, profile, token ) => SourceCaptions.Apply( source, anchor, active, caption, profile, token ), ct );
@@ -18,12 +19,12 @@ public static class RichContentEdits
             => session.EditSelectedXhtmlAsync( buffer, ( source, _, token ) => FigureList.Apply( source, buffer.Path, anchor, active, heading, figures, token ), ct );
 
         public Task<SourceStructureResult> RemoveImageAsync( SourceBuffer buffer, int anchor, int active, CancellationToken ct = default )
-            => session.RemoveElementAsync( buffer, anchor, active, HtmlTags.Image, ErrorText.PlaceImageCaretOrSelectImage, ErrorText.ImageContextChanged, ct );
+            => session.RemoveElementAsync( buffer, anchor, active, HtmlTags.Image, StyleEngineErrors.PlaceImageCaretOrSelectImage, StyleEngineErrors.ImageContextChanged, ct );
 
         public Task<SourceStructureResult> AlignImageAsync( SourceBuffer buffer, int anchor, int active, string alignment, CancellationToken ct = default )
             => session.EditSelectedStructureAsync( buffer,
                 ( book, source, profile, token ) => DirectFormatting.ImageAsync( book, buffer.Path, source, anchor, active, alignment, profile, token ),
-                ErrorText.ImageContextChanged,
+                StyleEngineErrors.ImageContextChanged,
                 ct );
 
         /// <summary>Imports/registers the asset and edits its XHTML reference in one undoable private-book transaction.</summary>
@@ -43,16 +44,16 @@ public static class RichContentEdits
                     }, resource, sourcePath, profile, token );
                     await book.ReplaceDocumentSourceAsync( sourcePath, result.Text, token ).ConfigureAwait( false );
                 },
-                ErrorText.ImageContextChanged,
+                StyleEngineErrors.ImageContextChanged,
                 ct );
-            return result ?? throw new InvalidOperationException( ErrorText.ImageContextChanged );
+            return result ?? throw new InvalidOperationException( StyleEngineErrors.ImageContextChanged );
         }
 
         /// <summary>Makes an existing image, or an imported copy of <paramref name="asset"/>, the EPUB cover in one undoable transaction.</summary>
         public Task SetCoverAsync( string? path, ImageAsset? asset, CancellationToken ct = default )
             => session.EditRevisionAsync( book => BookCover.Apply( book,
-                asset is null ? path ?? throw new InvalidDataException( ErrorText.ChooseAnImageInThisBook ) : BookImages.Import( book, asset ) ),
-                ErrorText.ImageContextChanged,
+                asset is null ? path ?? throw new InvalidDataException( RichContentText.ChooseAnImageInThisBook ) : BookImages.Import( book, asset ) ),
+                StyleEngineErrors.ImageContextChanged,
                 ct );
     }
 }

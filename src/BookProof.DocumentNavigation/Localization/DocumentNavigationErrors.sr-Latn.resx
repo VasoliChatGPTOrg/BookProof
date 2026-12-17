@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AReplacementCannotCrossXHTMLFileBoundariesReplaceEach" xml:space="preserve">
+    <value>Zamena ne može prelaziti granice XHTML datoteka. Zamenite svaku datoteku zasebno.</value>
+  </data>
+  <data name="EpubPageLandmark" xml:space="preserve">
+    <value>EPUB strana {0}</value>
+  </data>
+  <data name="LandmarkIdSuffix" xml:space="preserve">
+    <value> · #{0}</value>
+  </data>
+  <data name="OpenAnEditableRevisionEPUBFirst" xml:space="preserve">
+    <value>Prvo otvorite EPUB revizije koji se može uređivati.</value>
+  </data>
+  <data name="OverlappingOrInvalidReplacementRangesIn" xml:space="preserve">
+    <value>Preklopljeni ili neispravni opsezi zamene u {0}</value>
+  </data>
+  <data name="OverlappingRenderedTextRangesIn" xml:space="preserve">
+    <value>Preklopljeni opsezi iscrtanog teksta u {0}</value>
+  </data>
+  <data name="RegexCaptureContextSubstitutionsAreNotSupportedInReplacement" xml:space="preserve">
+    <value>Zamene zahvaćenih grupa i konteksta regularnog izraza nisu podržane u tekstu zamene. Koristite doslovnu zamenu bez $1, ${{name}}, $&amp;, $$ ili srodne sintakse zamene.</value>
+  </data>
+  <data name="RenderedSearchSource" xml:space="preserve">
+    <value>Pretraga iscrtanog teksta</value>
+  </data>
+  <data name="ReplacementCannotSplitAUnicodeScalarAdjustTheRegex" xml:space="preserve">
+    <value>Zamena ne može podeliti Unicode skalar. Prilagodite regularni izraz tako da poklapa cele znakove.</value>
+  </data>
+  <data name="ReplacementIsAvailableOnlyForEditableRevisionContent" xml:space="preserve">
+    <value>Zamena je dostupna samo za sadržaj revizije koji se može uređivati.</value>
+  </data>
+  <data name="SelectARevisionSearchResultFirst" xml:space="preserve">
+    <value>Prvo izaberite rezultat pretrage revizije.</value>
+  </data>
+  <data name="TheRenderedTextRangeIsNotSafelyMappedRun" xml:space="preserve">
+    <value>Opseg iscrtanog teksta nije bezbedno mapiran. Ponovo pokrenite Pronađi.</value>
+  </data>
+  <data name="TheRevisionChangedPreviewReplacementAgain" xml:space="preserve">
+    <value>Revizija se promenila. Ponovo pregledajte zamenu.</value>
+  </data>
+  <data name="TheSourceChangedNothingWasReplacedPreviewAgain" xml:space="preserve">
+    <value>Izvor se promenio. Ništa nije zamenjeno; ponovo pregledajte: {0}</value>
+  </data>
+  <data name="TheSourceChangedSinceSearchRunFindAgain" xml:space="preserve">
+    <value>Izvor se promenio od pretrage. Ponovo pokrenite Pronađi: {0}</value>
+  </data>
+  <data name="ThisRenderedMatchIncludesAGeneratedSeparatorOrAn" xml:space="preserve">
+    <value>Ovo poklapanje iscrtanog teksta obuhvata generisani razdvajač ili nepodržanu ili delimičnu granicu teksta. Izaberite ceo tekst unutar jedne datoteke i pokušajte ponovo.</value>
+  </data>
+</root>

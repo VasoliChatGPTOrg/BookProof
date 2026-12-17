@@ -4,6 +4,7 @@
     <Description>EPUB file and spine operations for BookProof.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <AdditionalFiles Include="Localization/EpubStructureErrors.resx" CatalogNamespace="Vipl.BookProof.EpubStructure.Localization" CatalogAccess="public" CatalogResourceManager="true" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />

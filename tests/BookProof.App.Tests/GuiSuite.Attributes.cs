@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core.Localization;
 
@@ -26,7 +27,7 @@ internal sealed partial class GuiSuite
             };
             Execute( studio, "element-attributes" );
             Check( offered is { Target.Element: "h2" } && offered.Target.Attributes.SequenceEqual( new ElementAttribute[] { new( "id", "target-heading" ) } ) && offered.Permitted.Contains( "class" )
-                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, ErrorText.Format( ErrorText.TheIDIsAlreadyUsedInThisDocument, "start" ) )
+                && studio.GlobalStatus.Text == UiText.Format( UiText.AttributesCouldNotBeChanged, ErrorText.Format( BlockEditingErrors.TheIDIsAlreadyUsedInThisDocument, "start" ) )
                 && Chapter() == chapter,
                 "A duplicate ID was not refused: " + studio.GlobalStatus.Text );
 

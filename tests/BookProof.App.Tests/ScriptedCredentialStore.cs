@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Desktop.Localization;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App.Tests;
@@ -52,5 +53,5 @@ internal sealed class ScriptedCredentialStore : ICredentialStore
         return Task.CompletedTask;
     }
 
-    private static CredentialStoreException Refusal() => new( ErrorText.CredentialStoreRefused, - 128 );
+    private static CredentialStoreException Refusal() => new( ZoteroDesktopErrors.CredentialStoreRefused, - 128 );
 }

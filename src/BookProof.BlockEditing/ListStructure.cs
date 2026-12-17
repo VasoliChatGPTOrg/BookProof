@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Globalization;
 using System.Xml.Linq;
 
@@ -19,7 +20,7 @@ internal static class ListStructure
     {
         var items = list.Elements().ToArray();
         return items.Any( element => element.Name != Xhtml + HtmlTags.ListItem )
-            ? throw new InvalidDataException( ErrorText.ListContainsUnsupportedChildren )
+            ? throw new InvalidDataException( BlockEditingErrors.ListContainsUnsupportedChildren )
             : items;
     }
 
@@ -28,7 +29,7 @@ internal static class ListStructure
         var nodes = Between( paragraphs[ 0 ], paragraphs[ ^ 1 ] );
         if ( nodes.OfType<XText>().Any( text => !string.IsNullOrWhiteSpace( text.Value ) ) )
         {
-            throw new InvalidDataException( ErrorText.SelectAdjacentParagraphsOrListItems );
+            throw new InvalidDataException( BlockEditingErrors.SelectAdjacentParagraphsOrListItems );
         }
         var list = new XElement( Xhtml + tag );
         paragraphs[ 0 ].AddBeforeSelf( list );
@@ -224,7 +225,7 @@ internal static class ListStructure
         var previous = selected[ 0 ].ElementsBeforeSelf().LastOrDefault();
         if ( previous is null )
         {
-            throw new InvalidDataException( ErrorText.FirstListItemCannotBeIndented );
+            throw new InvalidDataException( BlockEditingErrors.FirstListItemCannotBeIndented );
         }
         var nested = previous.Elements().LastOrDefault();
         if ( nested is null || nested.Name != list.Name || !HasOnlyWhitespaceAfter( nested ) )
@@ -247,7 +248,7 @@ internal static class ListStructure
         }
         if ( parentItem.Parent is not { } outer || !IsList( outer ) || !HasOnlyWhitespaceAfter( list ) )
         {
-            throw new InvalidDataException( ErrorText.ListOutdentRequiresTrailingNestedList );
+            throw new InvalidDataException( BlockEditingErrors.ListOutdentRequiresTrailingNestedList );
         }
         var ( items, ordinals, first, last ) = CaptureRange( list, selected );
         IReadOnlyList<XNode> suffix = selected[ ^ 1 ].NodesAfterSelf().ToArray();

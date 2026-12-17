@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core;
@@ -75,7 +76,7 @@ public sealed partial class ReviewEngineSuite
         var before = await Html( "<p>A<a href='#n1' epub:type='noteref'>1</a></p><aside id='n1' epub:type='footnote'><p>Note</p></aside>" );
         var after = await Html( "<p>A</p>" );
         var wholeBook = SemanticInspector.CompareSemantics( before, after, cancellationToken: TestContext.Current.CancellationToken ).First( row => row.Location == "Whole book" );
-        Assert.True( wholeBook.DisplayLocation == ErrorText.InspectionWholeBookLocation, "Book-wide comparison locations bypassed the catalog" );
+        Assert.True( wholeBook.DisplayLocation == ValidationErrors.InspectionWholeBookLocation, "Book-wide comparison locations bypassed the catalog" );
     }
 
     // #656 transfers this analysis scenario unchanged from CoreSuite.Projections.

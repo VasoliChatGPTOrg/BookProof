@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.PrintModel;
 
 namespace Vipl.BookProof.Automation;
@@ -337,7 +338,7 @@ public sealed class PreparationReviews( IPreparationReviewHost host, RuleFiles f
                 return false;
             if ( ReferenceEquals( session, Session ) && ReferenceEquals( book, session.Project.After ) )
                 return true;
-            host.Report( ErrorText.SourceTransformationChanged );
+            host.Report( ProjectsErrors.SourceTransformationChanged );
             return false;
         }
     } );

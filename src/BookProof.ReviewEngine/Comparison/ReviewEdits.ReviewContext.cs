@@ -1,3 +1,5 @@
+using Vipl.BookProof.ReviewEngine.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.ReviewEngine;
 
 public static partial class ReviewEdits
@@ -12,8 +14,8 @@ public static partial class ReviewEdits
 
     private static ReviewContext CaptureReviewContext( EditingSession session, CancellationToken ct )
     {
-        var before = session.Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks );
-        var after = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var before = session.Project.Before ?? throw new BookOperationRefusedException( ReviewEngineErrors.ReviewNeedsBothBooks );
+        var after = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionFirst );
         var original = BookRevision.Capture( before );
         var revision = BookRevision.Capture( after );
         var inputs = new ReviewBooksSnapshot( BookSnapshot.Capture( before, ct ), BookSnapshot.Capture( after, ct ), session.Project.Options );
@@ -29,5 +31,5 @@ public static partial class ReviewEdits
 
     private static TextChange RequireReviewTarget( IReadOnlyDictionary<string, TextChange> targets, string fingerprint ) =>
         targets.GetValueOrDefault( fingerprint )
-        ?? throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
+        ?? throw new BookOperationRefusedException( ReviewEngineErrors.ThisChangeIsStaleCompareAgain );
 }

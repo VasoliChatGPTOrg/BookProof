@@ -112,11 +112,11 @@ public sealed partial class RecoverySession : IDisposable
         {
             await using var drafts = File.OpenRead( Path.Combine( version.Directory, DraftsFile ) );
             return await JsonSerializer.DeserializeAsync( drafts, RecoveryJson.Default.RecoveredDraftArray, cancellationToken ).ConfigureAwait( false )
-                   ?? throw new InvalidDataException( ErrorText.TheRecoveryVersionIsDamaged );
+                   ?? throw new InvalidDataException( ShellText.TheRecoveryVersionIsDamaged );
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.TheRecoveryVersionIsDamaged, error );
+            throw new InvalidDataException( ShellText.TheRecoveryVersionIsDamaged, error );
         }
     }
 

@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -79,7 +80,7 @@ public sealed partial class ReviewProject
         await using var archive = await ZipFile.OpenReadAsync( path, cancellationToken ).ConfigureAwait( false );
         var reader = new ProjectReader( archive, cancellationToken );
         reader.ValidateEntries();
-        var json = await reader.ReadAsync( ManifestEntry ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.NotABookProofProject );
+        var json = await reader.ReadAsync( ManifestEntry ).ConfigureAwait( false ) ?? throw new InvalidDataException( ProjectsErrors.NotABookProofProject );
         var manifest = ParseManifest( json );
         var project = new ReviewProject
         {
@@ -111,7 +112,7 @@ public sealed partial class ReviewProject
             cancellationToken.ThrowIfCancellationRequested();
             if ( !_written.Add( name ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
+                throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ARetainedProjectAttachmentConflictsWithACurrentEntry, name ) );
             }
 
             await using var stream = await archive.CreateEntry( name, compression ).OpenAsync( cancellationToken ).ConfigureAwait( false );
@@ -146,17 +147,17 @@ public sealed partial class ReviewProject
                 remaining -= entry.Length;
                 if ( remaining < 0 )
                 {
-                    throw new InvalidDataException( ErrorText.ProjectExceedsTheDecompressedSizeLimit );
+                    throw new InvalidDataException( ProjectsErrors.ProjectExceedsTheDecompressedSizeLimit );
                 }
 
                 if ( !names.Add( entry.FullName ) )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsADuplicateArchiveEntry, entry.FullName ) );
+                    throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectContainsADuplicateArchiveEntry, entry.FullName ) );
                 }
 
                 if ( Book.NormalizePath( entry.FullName ) != entry.FullName.TrimEnd( '/' ) )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.ProjectContainsANoncanonicalArchivePath, entry.FullName ) );
+                    throw new InvalidDataException( ErrorText.Format( ProjectsErrors.ProjectContainsANoncanonicalArchivePath, entry.FullName ) );
                 }
             }
         }
@@ -166,7 +167,7 @@ public sealed partial class ReviewProject
             if ( name is null )
                 return null;
 
-            var bytes = await ReadAsync( entries.Content ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.Format( ErrorText.MissingBook, name ) );
+            var bytes = await ReadAsync( entries.Content ).ConfigureAwait( false ) ?? throw new InvalidDataException( ErrorText.Format( ProjectsErrors.MissingBook, name ) );
             if ( version == LegacyVersion && !name.EndsWith( EpubFormat.Extension, StringComparison.OrdinalIgnoreCase ) &&
                 await ReadAsync( entries.Assets + Book.NormalizePath( name ) ).ConfigureAwait( false ) is { } original )
             {

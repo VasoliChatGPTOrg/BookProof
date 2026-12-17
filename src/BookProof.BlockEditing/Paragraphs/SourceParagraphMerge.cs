@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 namespace Vipl.BookProof.BlockEditing;
 
 public static partial class SourceParagraphKeys
@@ -9,7 +10,7 @@ public static partial class SourceParagraphKeys
         var block = elements.FirstOrDefault( item => item.Start == blockStart && item is { InBody: true, Namespace: XmlNamespaces.Xhtml } );
         if ( block?.Local is not ( HtmlTags.Paragraph or HtmlTags.ListItem ) || block.Empty )
         {
-            throw new InvalidDataException( ErrorText.DesignParagraphMergeUnavailable );
+            throw new InvalidDataException( BlockEditingErrors.DesignParagraphMergeUnavailable );
         }
         var parent = ParentOf( elements, block );
         if ( parent is null )
@@ -24,7 +25,7 @@ public static partial class SourceParagraphKeys
         var right = siblings[ Math.Max( index, neighbor ) ];
         if ( !ParagraphJoin.CompatibleMerge( elements, parent, left, right ) || !XmlSpaces( source.AsSpan( left.End, right.Start - left.End ) ) )
         {
-            throw new InvalidDataException( ErrorText.DesignParagraphMergeUnavailable );
+            throw new InvalidDataException( BlockEditingErrors.DesignParagraphMergeUnavailable );
         }
 
         var identity = ParagraphJoin.IdentityAnchor( source, right );

@@ -1,3 +1,5 @@
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.RichContent;
@@ -29,15 +31,15 @@ public static class SourceImages
         var attributes = Attributes( edit, resource, path, profile );
         if ( elements.Any( SourceNavigation.DeclaresBase ) )
         {
-            throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo );
+            throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo );
         }
         if ( image is not null )
         {
-            var changes = attributes.Select( attribute => SourceAttributes.Set( source, image, attribute.Key, attribute.Value, ErrorText.UpdateSourceImage ) ).OfType<SourceCleanupChange>();
+            var changes = attributes.Select( attribute => SourceAttributes.Set( source, image, attribute.Key, attribute.Value, RichContentText.UpdateSourceImage ) ).OfType<SourceCleanupChange>();
             var preview = SourceCleanupPreview.Apply( source, changes, ct );
             return new( preview.After, preview.MapOffset( anchor ), preview.MapOffset( active ) );
         }
-        var parent = SourceStructure.PhrasingParent( elements, anchor, active, ErrorText.PlaceImageCaretOrSelectImage );
+        var parent = SourceStructure.PhrasingParent( elements, anchor, active, StyleEngineErrors.PlaceImageCaretOrSelectImage );
         var prefix = parent.Name[ .. ( parent.Name.IndexOf( ':' ) + 1 ) ];
         var tag = "<" + prefix + HtmlTags.Image + " " + string.Join( " ", attributes.Where( attribute => attribute.Value is not null )
             .Select( attribute => SourceAttributes.Assignment( attribute.Key, attribute.Value! ) ) ) + "/>";
@@ -50,11 +52,11 @@ public static class SourceImages
         profile.ValidateConfiguration();
         if ( resource.Group != ResourceGroup.Images || resource.Path != edit.Path || Book.NormalizePath( edit.Path ) != edit.Path )
         {
-            throw new InvalidDataException( ErrorText.ChooseAnImageInThisBook );
+            throw new InvalidDataException( RichContentText.ChooseAnImageInThisBook );
         }
         if ( edit.Width is <= 0 || edit.Height is <= 0 )
         {
-            throw new InvalidDataException( ErrorText.ImageDimensionsMustBePositive );
+            throw new InvalidDataException( RichContentText.ImageDimensionsMustBePositive );
         }
         Dictionary<string, string?> attributes = new()
         {
@@ -66,7 +68,7 @@ public static class SourceImages
         };
         if ( !profile.AllowedElements.Contains( HtmlTags.Image ) || attributes.Any( attribute => attribute.Value is not null && !profile.AllowedAttributes.Contains( attribute.Key ) ) )
         {
-            throw new InvalidDataException( ErrorText.ActiveProfileDisallowsImage );
+            throw new InvalidDataException( RichContentText.ActiveProfileDisallowsImage );
         }
         return attributes;
     }

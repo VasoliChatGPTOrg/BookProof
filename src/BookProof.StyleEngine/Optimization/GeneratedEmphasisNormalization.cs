@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.StyleEngine;
@@ -35,7 +36,7 @@ internal static class GeneratedEmphasisNormalization
             if ( basis.Count == 0 || layer.Find( basis ) is not { } shared )
                 continue;
             var tokens = new[] { layer.Catalog.ScopeClass, shared.ClassName };
-            if ( SourceClassEditing.Replace( inputs.Source, written, tokens, ErrorText.OptimizationVisualEmphasis ) is not { } classes )
+            if ( SourceClassEditing.Replace( inputs.Source, written, tokens, StyleEngineErrors.OptimizationVisualEmphasis ) is not { } classes )
                 continue;
             var prefix = written.Name[ .. ( written.Name.IndexOf( ':' ) + 1 ) ];
             string[] tags = [ .. bold ? new[] { prefix + HtmlTags.Bold } : [], .. italic ? new[] { prefix + HtmlTags.Italic } : [] ];
@@ -49,8 +50,8 @@ internal static class GeneratedEmphasisNormalization
                 offset += tag.Length + 2;
             }
             changes.Add( classes );
-            changes.Add( new( written.OpenEnd, 0, "", opening, ErrorText.OptimizationVisualEmphasis ) );
-            changes.Add( new( written.CloseStart, 0, "", closing, ErrorText.OptimizationVisualEmphasis ) );
+            changes.Add( new( written.OpenEnd, 0, "", opening, StyleEngineErrors.OptimizationVisualEmphasis ) );
+            changes.Add( new( written.CloseStart, 0, "", closing, StyleEngineErrors.OptimizationVisualEmphasis ) );
             excludedBefore.Add( written.Start );
             inserted.Add( ( written.OpenEnd, opening.Length, [ .. offsets ] ) );
         }

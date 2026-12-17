@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using System.Net;
 using System.Text.RegularExpressions;
@@ -31,13 +32,13 @@ public static partial class CitationLinks
         var elements = SourceXml.Read( source, ct ).Where( element => element is { InBody: true, Empty: false } ).ToArray();
         if ( start < 0 || end > source.Length || elements.Any( element => InsideTag( element, start ) || InsideTag( element, end ) ) )
         {
-            throw new InvalidDataException( ErrorText.SelectExistingCitationText );
+            throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
         }
 
         var text = Visible( source, start, end );
         if ( string.IsNullOrWhiteSpace( text ) )
         {
-            throw new InvalidDataException( ErrorText.SelectExistingCitationText );
+            throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
         }
 
         var containers = elements
@@ -45,7 +46,7 @@ public static partial class CitationLinks
             .OrderByDescending( element => element.Depth )
             .ToArray();
         var block = containers.FirstOrDefault( element => element.Id is not null || HtmlGrammar.ContextTextBlocks.Contains( element.Local ) )
-            ?? throw new InvalidDataException( ErrorText.SelectExistingCitationText );
+            ?? throw new InvalidDataException( ReferencesErrors.SelectExistingCitationText );
         var offset = Visible( source, block.OpenEnd, start ).Length;
         if ( block.Id is { } id )
             return new( path, id, text, offset, null, block.Start );
@@ -94,13 +95,13 @@ public static partial class CitationLinks
     {
         if ( items.IsDefaultOrEmpty || items.Any( item => !library.Items.Any( record => record.Key == item.Key ) ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseABibliographicRecord );
+            throw new InvalidDataException( ReferencesErrors.ChooseABibliographicRecord );
         }
 
         var anchor = target.Anchor;
         if ( library.Occurrences.Any( occurrence => occurrence.Anchor == anchor && occurrence.Items.Select( item => item.Key ).SequenceEqual( items.Select( item => item.Key ) ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.CitationAlreadyLinked );
+            throw new BookOperationRefusedException( ReferencesErrors.CitationAlreadyLinked );
         }
 
         return library with

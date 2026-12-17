@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using Vipl.BookProof.Modules;
 using Xunit;
 
@@ -32,8 +33,8 @@ public sealed partial class FormattingSuite
         reason = null;
         Speak( "sr-Latn" );
         selected = true;
-        Assert.True( await router.ExecuteAsync( "insert-nbsp" ) == ErrorText.PlaceCaretForAuthorCharacter );
-        Assert.True( await router.ExecuteAsync( "insert-soft-hyphen" ) == ErrorText.PlaceCaretForAuthorCharacter && action is null );
+        Assert.True( await router.ExecuteAsync( "insert-nbsp" ) == TypographyErrors.PlaceCaretForAuthorCharacter );
+        Assert.True( await router.ExecuteAsync( "insert-soft-hyphen" ) == TypographyErrors.PlaceCaretForAuthorCharacter && action is null );
         foreach ( var id in ids.Take( 4 ) )
         {
             Assert.True( await router.ExecuteAsync( id ) is null && action == id );

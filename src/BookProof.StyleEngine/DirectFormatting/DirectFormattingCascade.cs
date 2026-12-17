@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 
@@ -36,7 +37,7 @@ internal static class DirectFormattingCascade
     {
         using var model = new DesignDocument( source, book, path );
         var target = model.Document.All.SingleOrDefault( element => element.ClassList.Contains( style.ClassName ) && model.CurrentSourceOffset( element ) == offset )
-            ?? throw new BookOperationRefusedException( ErrorText.ImageContextChanged );
+            ?? throw new BookOperationRefusedException( StyleEngineErrors.ImageContextChanged );
         Verify( model, [ target ], path, sheet.Path, style, ct );
     }
 
@@ -44,7 +45,7 @@ internal static class DirectFormattingCascade
     {
         if ( targets.Count == 0 )
         {
-            throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
+            throw new InvalidOperationException( StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied );
         }
 
         foreach ( var element in targets )
@@ -57,13 +58,13 @@ internal static class DirectFormattingCascade
                 var applied = inspected?.Declarations.FirstOrDefault( declaration => declaration.Applied );
                 if ( applied is not null && ( applied.Origin != stylesheet || applied.Selector != style.Selector ) )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.DirectFormattingCascadeConflict, property, path, applied.Origin, applied.Selector ) );
+                    throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectFormattingCascadeConflict, property, path, applied.Origin, applied.Selector ) );
                 }
 
                 var desired = DesiredValue( element, property, value );
                 if ( applied is null || inspected is null || string.IsNullOrEmpty( desired ) || string.IsNullOrEmpty( inspected.Computed ) || inspected.Computed != desired )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.DirectFormattingUnresolvedValue, property, path ) );
+                    throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectFormattingUnresolvedValue, property, path ) );
                 }
             }
         }
@@ -71,7 +72,7 @@ internal static class DirectFormattingCascade
 
     private static string? DesiredValue( IElement element, string property, string value )
     {
-        var parent = element.Parent ?? throw new InvalidOperationException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
+        var parent = element.Parent ?? throw new InvalidOperationException( StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied );
         var probe = ( IElement ) element.Clone();
         // Important belongs only to this disposable probe: it computes the requested value in the same ancestry and position.
         // Persisted override declarations always keep normal priority.

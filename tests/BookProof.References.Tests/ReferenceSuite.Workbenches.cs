@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -219,7 +220,7 @@ public sealed partial class ReferenceSuite
         Assert.Equal( 1, session.HistoryCount );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.References == original );
-        Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ErrorText.ReferenceSchemeNotFound );
+        Assert.True( await coordinates.ImportAsync( scheme, ct: TestContext.Current.CancellationToken ) == ReferencesErrors.ReferenceSchemeNotFound );
         Assert.False( session.CanUndo );
         Assert.True( session.CanRedo );
     }
@@ -316,7 +317,7 @@ public sealed partial class ReferenceSuite
             Source = selection.Source + " "
         }, Copy );
         Assert.True( stale.AtSelection() == ReferenceUiText.ReferenceLocatorAtNothing );
-        Assert.True( await stale.CopyQuotationAsync( KantA.Id ) == ErrorText.ReferenceQuotationDraftPending );
+        Assert.True( await stale.CopyQuotationAsync( KantA.Id ) == ReferencesErrors.ReferenceQuotationDraftPending );
         Assert.Single( copied );
         return;
         Task Copy( string text )

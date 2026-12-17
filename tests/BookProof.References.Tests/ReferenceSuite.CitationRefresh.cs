@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -84,7 +85,7 @@ public sealed partial class ReferenceSuite
             return Task.FromResult<bool?>( true );
         } );
         var refused = await stale.RunAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( !refused.Applied && refused.Message == ErrorText.CitationLibraryChanged && buffer.Draft == before );
+        Assert.True( !refused.Applied && refused.Message == ReferencesErrors.CitationLibraryChanged && buffer.Draft == before );
     }
 
     private static async Task<( EditingSession Session, SourceBuffer Buffer )> RefreshSession()

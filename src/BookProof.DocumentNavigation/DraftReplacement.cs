@@ -1,3 +1,5 @@
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.DocumentNavigation.Localization;
 using System.Net;
 using System.Text;
 
@@ -26,10 +28,10 @@ public static class DraftReplacement
 {
     public static DraftReplacementPlan PreviewReplacement( this EditingSession session, IReadOnlyList<SourceSearchMatch> matches, string replacement )
     {
-        var book = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenAnEditableRevisionEPUBFirst );
+        var book = session.Project.After ?? throw new BookOperationRefusedException( DocumentNavigationErrors.OpenAnEditableRevisionEPUBFirst );
         if ( matches.Count == 0 )
         {
-            throw new BookOperationRefusedException( ErrorText.SelectARevisionSearchResultFirst );
+            throw new BookOperationRefusedException( DocumentNavigationErrors.SelectARevisionSearchResultFirst );
         }
 
         var edits = matches
@@ -44,18 +46,18 @@ public static class DraftReplacement
     {
         if ( group.Any( hit => hit.Document.ReadOnly || hit.Document.Side != BookSide.Revision ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReplacementIsAvailableOnlyForEditableRevisionContent );
+            throw new BookOperationRefusedException( DocumentNavigationErrors.ReplacementIsAvailableOnlyForEditableRevisionContent );
         }
 
         var buffer = session.Open( BookSide.Revision, group.Key );
         if ( buffer.ReadOnly )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.ThisResourceIsReadOnly, group.Key ) );
+            throw new BookOperationRefusedException( ErrorText.Format( BookModelErrors.ThisResourceIsReadOnly, group.Key ) );
         }
 
         if ( group.Any( hit => hit.Document.Source != buffer.Draft ) )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheSourceChangedSinceSearchRunFindAgain, group.Key ) );
+            throw new BookOperationRefusedException( ErrorText.Format( DocumentNavigationErrors.TheSourceChangedSinceSearchRunFindAgain, group.Key ) );
         }
 
         var source = buffer.Draft;
@@ -74,12 +76,12 @@ public static class DraftReplacement
         {
             if ( hit.UsesRegex && HasRegexSubstitution( replacement ) )
             {
-                throw new BookOperationRefusedException( ErrorText.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement );
+                throw new BookOperationRefusedException( DocumentNavigationErrors.RegexCaptureContextSubstitutionsAreNotSupportedInReplacement );
             }
 
             if ( hit.Offset < 0 || hit.Length < 0 || hit.Offset > source.Length - hit.Length || hit.Offset + hit.Length > end || !seen.Add( ( hit.Offset, hit.Length ) ) )
             {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.OverlappingOrInvalidReplacementRangesIn, group.Key ) );
+                throw new BookOperationRefusedException( ErrorText.Format( DocumentNavigationErrors.OverlappingOrInvalidReplacementRangesIn, group.Key ) );
             }
 
             if ( hit.Selection is null )
@@ -102,12 +104,12 @@ public static class DraftReplacement
         var selection = hit.Selection!;
         if ( selection.Anchor.Path != path || selection.Active.Path != path )
         {
-            throw new BookOperationRefusedException( ErrorText.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach );
+            throw new BookOperationRefusedException( DocumentNavigationErrors.AReplacementCannotCrossXHTMLFileBoundariesReplaceEach );
         }
 
         if ( hit.TextRanges is not { Count: > 0 } ranges )
         {
-            throw new BookOperationRefusedException( ErrorText.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn );
+            throw new BookOperationRefusedException( DocumentNavigationErrors.ThisRenderedMatchIncludesAGeneratedSeparatorOrAn );
         }
 
         var spans = new List<( int Offset, int Length, string Text )>();
@@ -115,7 +117,7 @@ public static class DraftReplacement
         {
             if ( range.Offset < hit.Offset || range.Length < 0 || range.Offset > source.Length - range.Length || range.Offset + range.Length > hit.Offset + hit.Length || source.AsSpan( range.Offset, range.Length ).Contains( '<' ) )
             {
-                throw new BookOperationRefusedException( ErrorText.TheRenderedTextRangeIsNotSafelyMappedRun );
+                throw new BookOperationRefusedException( DocumentNavigationErrors.TheRenderedTextRangeIsNotSafelyMappedRun );
             }
 
             spans.Add( ( range.Offset, range.Length, spans.Count == 0 ? WebUtility.HtmlEncode( replacement ) : "" ) );
@@ -133,12 +135,12 @@ public static class DraftReplacement
         {
             if ( span.Offset < cursor || !seen.Add( ( span.Offset, span.Length ) ) )
             {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.OverlappingRenderedTextRangesIn, path ) );
+                throw new BookOperationRefusedException( ErrorText.Format( DocumentNavigationErrors.OverlappingRenderedTextRangesIn, path ) );
             }
 
             if ( SourceText.SplitsSurrogate( source, span.Offset ) || SourceText.SplitsSurrogate( source, span.Offset + span.Length ) )
             {
-                throw new BookOperationRefusedException( ErrorText.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
+                throw new BookOperationRefusedException( DocumentNavigationErrors.ReplacementCannotSplitAUnicodeScalarAdjustTheRegex );
             }
 
             builder.Append( source, cursor, span.Offset - cursor );
@@ -164,7 +166,7 @@ public static class DraftReplacement
     {
         if ( !ReferenceEquals( plan.Owner, session ) || !ReferenceEquals( plan.Book, session.Project.After ) )
         {
-            throw new BookOperationRefusedException( ErrorText.TheRevisionChangedPreviewReplacementAgain );
+            throw new BookOperationRefusedException( DocumentNavigationErrors.TheRevisionChangedPreviewReplacementAgain );
         }
 
         var buffers = plan.Edits.Select( edit => ( Edit: edit, Buffer: session.Open( BookSide.Revision, edit.Path ) ) ).ToArray();
@@ -172,7 +174,7 @@ public static class DraftReplacement
         {
             if ( buffer.ReadOnly || buffer.Draft != edit.Before )
             {
-                throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheSourceChangedNothingWasReplacedPreviewAgain, edit.Path ) );
+                throw new BookOperationRefusedException( ErrorText.Format( DocumentNavigationErrors.TheSourceChangedNothingWasReplacedPreviewAgain, edit.Path ) );
             }
         }
         foreach ( var ( edit, buffer ) in buffers )

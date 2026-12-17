@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Localization;
 namespace Vipl.BookProof.Zotero;
 
 /// <summary>Whether a credential store can keep a secret after the application closes, and if not, why.</summary>
@@ -46,7 +47,7 @@ public sealed record CredentialIdentity
     {
         if ( part.Length is 0 or > MaximumPartLength || !part.All( IsNameCharacter ) )
         {
-            throw new ArgumentException( ErrorText.CredentialIdentityInvalid, parameter );
+            throw new ArgumentException( ZoteroErrors.CredentialIdentityInvalid, parameter );
         }
 
         return part;
@@ -103,7 +104,7 @@ public sealed class UnavailableCredentialStore( CredentialStoreAvailability reas
     public Task<string?> ReadAsync( CredentialIdentity identity, CancellationToken ct ) => Task.FromResult<string?>( null );
 
     public Task WriteAsync( CredentialIdentity identity, string secret, CancellationToken ct ) =>
-        Task.FromException( new CredentialStoreException( ErrorText.CredentialStoreUnavailable ) );
+        Task.FromException( new CredentialStoreException( ZoteroErrors.CredentialStoreUnavailable ) );
 
     public Task DeleteAsync( CredentialIdentity identity, CancellationToken ct ) => Task.CompletedTask;
 }

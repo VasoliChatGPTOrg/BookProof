@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -25,17 +26,17 @@ internal static partial class ReferenceSystemFile
         var ( version, laterMembers ) = ReadVersion( json );
         if ( version is not ( ReferenceSystemLibrary.FirstVersion or ReferenceSystemLibrary.ProvenanceVersion or ReferenceSystemLibrary.CurrentVersion ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedReferenceSystemsVersion, version, ReferenceSystemLibrary.CurrentVersion ) );
+            throw new InvalidDataException( ErrorText.Format( ReferencesErrors.UnsupportedReferenceSystemsVersion, version, ReferenceSystemLibrary.CurrentVersion ) );
         }
 
         ReferenceSystemLibrary library;
         try
         {
-            library = JsonSerializer.Deserialize( json, ReferenceSystemJson.Default.ReferenceSystemLibrary ) ?? throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+            library = JsonSerializer.Deserialize( json, ReferenceSystemJson.Default.ReferenceSystemLibrary ) ?? throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.MalformedReferenceSystems, error.Path ?? "$" ), error );
+            throw new InvalidDataException( ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, error.Path ?? "$" ), error );
         }
 
         library = Migrate( library, laterMembers );
@@ -56,7 +57,7 @@ internal static partial class ReferenceSystemFile
         if ( laterMembers || library is { SchemaVersion: ReferenceSystemLibrary.FirstVersion, Coordinates.IsDefault: false } &&
             library.Coordinates.Any( coordinate => coordinate is { Provenance: not null } ) )
         {
-            throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+            throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
         }
 
         return library with
@@ -83,10 +84,10 @@ internal static partial class ReferenceSystemFile
         }
         catch ( JsonException error )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.MalformedReferenceSystems, error.Path ?? "$" ), error );
+            throw new InvalidDataException( ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, error.Path ?? "$" ), error );
         }
 
-        throw new InvalidDataException( ErrorText.InvalidReferenceSystems );
+        throw new InvalidDataException( ReferencesErrors.InvalidReferenceSystems );
     }
 
     private static bool HasSides( JsonElement root ) => root.TryGetProperty( CoordinatesMember, out var coordinates ) && coordinates.ValueKind == JsonValueKind.Array &&

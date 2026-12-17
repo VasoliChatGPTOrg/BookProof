@@ -1,3 +1,7 @@
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>
@@ -20,7 +24,7 @@ public static class CitationSession
             session.RequireRevisionContent( buffer );
             if ( !ReferenceEquals( expected, session.Project.Citations ) )
             {
-                throw new BookOperationRefusedException( ErrorText.CitationLibraryChanged );
+                throw new BookOperationRefusedException( ReferencesErrors.CitationLibraryChanged );
             }
 
             var ( source, path, profile ) = ( buffer.Draft, buffer.Path, session.Project.Profile );
@@ -29,7 +33,7 @@ public static class CitationSession
             {
                 if ( book.GetDocumentSource( path ) != source )
                 {
-                    throw new BookOperationRefusedException( ErrorText.TheSourceSelectionIsOutOfDate );
+                    throw new BookOperationRefusedException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
                 }
 
                 var plan = CitationInsertion.Describe( expected, book, path, source, anchor, active, token ).Apply( placement, items, profile, token );
@@ -39,9 +43,9 @@ public static class CitationSession
                 result = plan.Result;
                 return plan.Library;
             },
-                ErrorText.TheSourceSelectionIsOutOfDate,
+                SourceModelErrors.TheSourceSelectionIsOutOfDate,
                 ct ).ConfigureAwait( false );
-            return result ?? throw new InvalidOperationException( ErrorText.TheSourceSelectionIsOutOfDate );
+            return result ?? throw new InvalidOperationException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
         }
 
         /// <summary>
@@ -53,9 +57,9 @@ public static class CitationSession
         {
             ArgumentNullException.ThrowIfNull( plan );
             if ( session.Project.After is null )
-                return ErrorText.OpenARevisionFirst;
+                return ProjectsErrors.OpenARevisionFirst;
             if ( !ReferenceEquals( plan.Library, session.Project.Citations ) )
-                return ErrorText.CitationLibraryChanged;
+                return ReferencesErrors.CitationLibraryChanged;
             if ( !plan.Revision.MatchesCurrent( session.Project.After ) )
                 return ReferenceUiText.CitationRefreshOutOfDate;
             if ( DraftPolicy.RevisionChangeBlocked( session.Buffers ) is { } blocked )
@@ -123,7 +127,7 @@ public static class CitationSession
         public Task<CitationScope> CollectDraftCitationsAsync( CancellationToken ct = default )
         {
             ct.ThrowIfCancellationRequested();
-            var revision = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+            var revision = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
             var library = session.Project.Citations;
             var drafts = SpineDrafts( session, revision ).ToArray();
             foreach ( var draft in drafts )
@@ -174,7 +178,7 @@ public static class CitationSession
                     EditConformance.ThrowIfIntroduced( findings, placed.Book, profile, token );
                     return placed.Book;
                 },
-                ErrorText.TheFilesChangedBeforeTheOperationWasApplied,
+                EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied,
                 ct ).ConfigureAwait( false );
             return path!;
         }

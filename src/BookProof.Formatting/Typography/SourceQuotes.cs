@@ -35,7 +35,7 @@ public static class SourceQuotes
         if ( parent is null || parent.Namespace != XmlNamespaces.Xhtml || !HtmlGrammar.PhrasingParents.Contains( parent.Local ) ||
             !( parent.InBody || parent.Local == HtmlTags.Body ) || start < parent.OpenEnd || end > parent.CloseStart )
         {
-            throw new InvalidDataException( ErrorText.SelectTextInOneElementForQuotationMarks );
+            throw new InvalidDataException( FormattingText.SelectTextInOneElementForQuotationMarks );
         }
 
         var updated = SourceText.ApplyEdits( source, [ ( start, 0, pair.Open ), ( end, 0, pair.Close ) ], ct );

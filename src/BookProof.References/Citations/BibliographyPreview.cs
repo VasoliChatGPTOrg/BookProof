@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>The project bibliography and its destination as shown before an insertion is confirmed.</summary>
@@ -14,7 +15,7 @@ public sealed record BibliographyPreview( GeneratedBibliography Bibliography, st
     {
         ct.ThrowIfCancellationRequested();
         var library = session.Project.Citations;
-        var revision = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var revision = session.Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var settings = Settings( library );
         var atCaret = settings.Placement == BibliographyPlacement.Caret;
         var destination = atCaret ? caretDocument : revision.Documents.LastOrDefault( document => revision.CanEditSource( document.Path ) )?.Path;

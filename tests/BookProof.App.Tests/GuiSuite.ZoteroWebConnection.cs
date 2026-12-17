@@ -1,3 +1,4 @@
+using Vipl.BookProof.Zotero.Localization;
 using System.IO.Compression;
 using System.Text;
 using Avalonia.Automation;
@@ -138,7 +139,7 @@ internal sealed partial class GuiSuite
             var ( browse, library ) = OpenZoteroLibrary( studio );
             var scope = Find<ComboBox>( library, "ZoteroLibraryScope" );
             string Named( string name, string source ) => UiText.Format( ZoteroUiText.ZoteroLibrarySourceName, name, source );
-            var own = ErrorText.ReferenceProviderOwnLibrary;
+            var own = ZoteroErrors.ReferenceProviderOwnLibrary;
             Check( scope.Items.Select( item => item!.ToString() ).SequenceEqual( [ Named( own, ZoteroUiText.ZoteroDesktopSource ), Named( own, ZoteroUiText.ZoteroWebSource ), Named( "Seminar", ZoteroUiText.ZoteroWebSource ) ] ),
                 "The library does not name both sources and the authorized group only: " + string.Join( ", ", scope.Items ) );
             scope.SelectedIndex = 1;

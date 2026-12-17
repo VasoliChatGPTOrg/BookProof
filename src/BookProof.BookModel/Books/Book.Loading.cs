@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Buffers;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
@@ -70,7 +71,7 @@ public sealed partial class Book
         {
             if ( !EpubFormat.IsStandaloneDocument( Path.GetExtension( name ).ToLowerInvariant() ) )
             {
-                throw new InvalidDataException( ErrorText.ChooseAnEPUBHTMLOrXHTMLFile );
+                throw new InvalidDataException( BookModelErrors.ChooseAnEPUBHTMLOrXHTMLFile );
             }
 
             book.Resources[ name ] = bytes;
@@ -90,7 +91,7 @@ public sealed partial class Book
     {
         if ( length > MaximumBookBytes )
         {
-            throw new InvalidDataException( ErrorText.FileExceedsThe512MiBInputLimit );
+            throw new InvalidDataException( BookModelErrors.FileExceedsThe512MiBInputLimit );
         }
     }
 
@@ -105,13 +106,13 @@ public sealed partial class Book
                 continue;
             if ( entry.Length > MaximumResourceBytes || ( total += entry.Length ) > MaximumBookBytes )
             {
-                throw new InvalidDataException( ErrorText.EPUBExceedsTheDecompressedSizeLimit );
+                throw new InvalidDataException( BookModelErrors.EPUBExceedsTheDecompressedSizeLimit );
             }
 
             var key = NormalizePath( entry.FullName );
             if ( Resources.ContainsKey( key ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DuplicateEPUBResource, key ) );
+                throw new InvalidDataException( ErrorText.Format( BookModelErrors.DuplicateEPUBResource, key ) );
             }
 
             await using var input = await entry.OpenAsync( ct );
@@ -125,15 +126,15 @@ public sealed partial class Book
     {
         if ( !Resources.TryGetValue( EpubFormat.ContainerPath, out var container ) )
         {
-            throw new InvalidDataException( ErrorText.EPUBIsMissingMETAINFContainerXml );
+            throw new InvalidDataException( BookModelErrors.EPUBIsMissingMETAINFContainerXml );
         }
 
         var containerXml = ReadXml( container );
         PackagePath = NormalizePath( containerXml.Descendants().FirstOrDefault( x => x.Name.LocalName == EpubElements.Rootfile )?.Attribute( MarkupAttributes.FullPath )?.Value
-            ?? throw new InvalidDataException( ErrorText.EPUBPackagePathIsMissing ) );
+            ?? throw new InvalidDataException( BookModelErrors.EPUBPackagePathIsMissing ) );
         if ( !Resources.TryGetValue( PackagePath, out var opf ) )
         {
-            throw new InvalidDataException( ErrorText.EPUBPackageFileIsMissing );
+            throw new InvalidDataException( BookModelErrors.EPUBPackageFileIsMissing );
         }
 
         var package = ReadXml( opf );
@@ -151,7 +152,7 @@ public sealed partial class Book
                 continue;
             if ( !Resources.TryGetValue( path, out var content ) )
             {
-                _importWarnings.Add( ErrorText.Format( ErrorText.MissingSpineDocument, path ) );
+                _importWarnings.Add( ErrorText.Format( BookModelErrors.MissingSpineDocument, path ) );
                 continue;
             }
             if ( ( string? ) resource.Attribute( MarkupAttributes.MediaType ) is not ( EpubFormat.Xhtml or EpubFormat.Html ) )
@@ -160,7 +161,7 @@ public sealed partial class Book
         }
         if ( Documents.Count == 0 )
         {
-            throw new InvalidDataException( ErrorText.EPUBHasNoReadableXHTMLDocumentsInItsSpine );
+            throw new InvalidDataException( BookModelErrors.EPUBHasNoReadableXHTMLDocumentsInItsSpine );
         }
 
         foreach ( var item in manifest.Values )

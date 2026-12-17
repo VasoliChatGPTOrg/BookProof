@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -30,7 +31,7 @@ public sealed partial class EditingSession
     public Task<Book> StageRevisionAsync( CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var revision = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var profile = Project.Profile;
         var drafts = CaptureRevisionDrafts( revision );
         if ( drafts.IsEmpty )
@@ -54,7 +55,7 @@ public sealed partial class EditingSession
     public async Task<TPreview> PreviewRevisionAsync<TPreview>( Func<Book, CancellationToken, Task<TPreview>> run, CancellationToken ct = default )
     {
         ArgumentNullException.ThrowIfNull( run );
-        var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var book = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var drafts = CaptureRevisionDrafts( book );
         var snapshot = BookSnapshot.Capture( book, ct );
         var profile = Project.Profile;
@@ -71,7 +72,7 @@ public sealed partial class EditingSession
     public Task<Book> StageRevisionSourcesAsync( IReadOnlyList<( string Path, string Source )> sources, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var revision = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         if ( sources.Count == 0 )
             return Task.FromResult( revision );
         var snapshot = BookSnapshot.Capture( revision, ct );

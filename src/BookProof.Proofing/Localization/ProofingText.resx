@@ -336,4 +336,43 @@ Suggestion: {4}</value>
   <data name="ProofingTemporaryIgnore" xml:space="preserve">
     <value>Session · {0} · {1} at {2}</value>
   </data>
+  <data name="AutocorrectTypedWord" xml:space="preserve">
+    <value>Correct a typed word</value>
+  </data>
+  <data name="ChooseProofingDictionaryFile" xml:space="preserve">
+    <value>Choose a destination ending in .bookproofdict.</value>
+  </data>
+  <data name="GrammarAgreement" xml:space="preserve">
+    <value>Subject–verb agreement in “{0}”. Suggested verb “{1}”.</value>
+  </data>
+  <data name="InvalidProofingDictionaryFile" xml:space="preserve">
+    <value>Choose a supported BookProof dictionary file.</value>
+  </data>
+  <data name="ProofingDictionaryCannotReplaceInput" xml:space="preserve">
+    <value>Choose a dictionary destination different from the project and its inputs.</value>
+  </data>
+  <data name="ProofingDictionaryFileSize" xml:space="preserve">
+    <value>The dictionary file is empty or exceeds the size limit.</value>
+  </data>
+  <data name="ProofingTextProposal" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+  <data name="SelectOneProofingTerm" xml:space="preserve">
+    <value>Select one term within a single language.</value>
+  </data>
+  <data name="SpellingUnknownWord" xml:space="preserve">
+    <value>“{0}” is absent from the installed spelling dictionary.</value>
+  </data>
+  <data name="TypographyDoubleSpace" xml:space="preserve">
+    <value>Double space</value>
+  </data>
+  <data name="TypographyFinding" xml:space="preserve">
+    <value>{0}: “{1}” → “{2}”</value>
+  </data>
+  <data name="TypographyMissingHardSpace" xml:space="preserve">
+    <value>Missing hard space before punctuation</value>
+  </data>
+  <data name="TypographySpaceBeforePunctuation" xml:space="preserve">
+    <value>Space before punctuation</value>
+  </data>
 </root>

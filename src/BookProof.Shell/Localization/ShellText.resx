@@ -873,4 +873,7 @@
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>History changed while its overview was open. Reopen it before choosing a step.</value>
   </data>
+  <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
+    <value>The recovery version is damaged and cannot be restored.</value>
+  </data>
 </root>

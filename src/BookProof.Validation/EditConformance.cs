@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 namespace Vipl.BookProof.Validation;
 
 /// <summary>A book's integrity and profile findings, each the inspector rule with the ID, link, element or value it names.</summary>
@@ -52,12 +53,12 @@ public static class EditConformance
         var findings = Findings( edited, profile, cancellationToken );
         if ( Introduced( existing.Integrity, findings.Integrity ) is { Length: > 0 } broken )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheDraftsWouldBreakTheBook, Named( broken ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( ValidationErrors.TheDraftsWouldBreakTheBook, Named( broken ) ) );
         }
 
         if ( Introduced( existing.Profile, findings.Profile ) is { Length: > 0 } unpermitted )
         {
-            throw new BookOperationRefusedException( ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitTheseDraftChanges, Named( unpermitted ) ) );
+            throw new BookOperationRefusedException( ErrorText.Format( ValidationErrors.TheActiveProfileDoesNotPermitTheseDraftChanges, Named( unpermitted ) ) );
         }
     }
 
@@ -83,6 +84,6 @@ public static class EditConformance
     private static string Named( string[] findings )
     {
         var named = string.Join( ", ", findings.Take( ReportedFindings ) );
-        return findings.Length > ReportedFindings ? ErrorText.Format( ErrorText.ProfileFindingsAndMore, named, findings.Length - ReportedFindings ) : named;
+        return findings.Length > ReportedFindings ? ErrorText.Format( ValidationErrors.ProfileFindingsAndMore, named, findings.Length - ReportedFindings ) : named;
     }
 }

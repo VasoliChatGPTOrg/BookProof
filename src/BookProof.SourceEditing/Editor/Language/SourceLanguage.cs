@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 using System.Text.Json.Serialization;
 
 namespace Vipl.BookProof.SourceEditing;
@@ -22,7 +23,7 @@ public sealed record SourceLanguageTarget( [ property: JsonIgnore ] string Sourc
     int Column,
     string? Id )
 {
-    public override string ToString() => ErrorText.Format( ErrorText.LanguageTargetAtOffset, Name, Offset );
+    public override string ToString() => ErrorText.Format( SourceEditingErrors.LanguageTargetAtOffset, Name, Offset );
 }
 
 /// <summary>Patch only the chosen XHTML element's language attributes, retaining all other source bytes.</summary>
@@ -32,14 +33,14 @@ public static class SourceLanguage
     {
         if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
         {
-            throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+            throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
         }
 
         var elements = Read( source, ct );
         var target = document ? elements.Single( element => element.Depth == 0 ) : SourceXml.At( elements, anchor, active );
         if ( target is null || target.Namespace != XmlNamespaces.Xhtml )
         {
-            throw new InvalidDataException( ErrorText.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument );
+            throw new InvalidDataException( SourceEditingErrors.ChooseAnXHTMLElementOrTheCurrentXHTMLDocument );
         }
 
         return new( source,
@@ -60,13 +61,13 @@ public static class SourceLanguage
     {
         if ( source != target.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.TheSourceChangedReopenTheLanguageDialogForThe );
+            throw new BookOperationRefusedException( SourceEditingErrors.TheSourceChangedReopenTheLanguageDialogForThe );
         }
 
         profile.ValidateConfiguration();
         if ( !Enum.IsDefined( setting.Mode ) )
         {
-            throw new InvalidDataException( ErrorText.ChooseTagInheritOrUnknownLanguage );
+            throw new InvalidDataException( SourceEditingErrors.ChooseTagInheritOrUnknownLanguage );
         }
 
         var value = setting.Mode switch
@@ -74,18 +75,18 @@ public static class SourceLanguage
             LanguageMode.Inherit => null,
             LanguageMode.Unknown => "",
             LanguageMode.Tag => LanguageTag.Normalize( setting.Tag ?? "" ),
-            _ => throw new InvalidDataException( ErrorText.ChooseTagInheritOrUnknownLanguage )
+            _ => throw new InvalidDataException( SourceEditingErrors.ChooseTagInheritOrUnknownLanguage )
         };
         var elements = Read( source, ct );
-        var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == XmlNamespaces.Xhtml ) ?? throw new InvalidDataException( ErrorText.TheLanguageTargetIsNoLongerAvailable );
+        var element = elements.SingleOrDefault( element => element.Start == target.Offset && element.End == target.End && element.Name == target.Name && element.Namespace == XmlNamespaces.Xhtml ) ?? throw new InvalidDataException( SourceEditingErrors.TheLanguageTargetIsNoLongerAvailable );
         if ( target.Document && element.Start != elements.Min( item => item.Start ) )
         {
-            throw new InvalidDataException( ErrorText.TheDocumentLanguageTargetIsOutOfDate );
+            throw new InvalidDataException( SourceEditingErrors.TheDocumentLanguageTargetIsOutOfDate );
         }
 
         if ( value is not null && ( !profile.AllowedElements.Contains( element.Local ) || !AllowsAttributes( profile ) ) )
         {
-            throw new InvalidDataException( ErrorText.TheActiveProfileDoesNotPermitBothLanguageAttributes );
+            throw new InvalidDataException( SourceEditingErrors.TheActiveProfileDoesNotPermitBothLanguageAttributes );
         }
 
         var changes = new List<SourceCleanupChange>();
@@ -108,7 +109,7 @@ public static class SourceLanguage
             var after = value ?? "";
             if ( before != after )
             {
-                changes.Add( new( start, length, before, after, value is null ? ErrorText.InheritSourceLanguage : ErrorText.SetSourceLanguage ) );
+                changes.Add( new( start, length, before, after, value is null ? SourceEditingErrors.InheritSourceLanguage : SourceEditingErrors.SetSourceLanguage ) );
             }
         }
         if ( missing.Count == 0 )
@@ -120,7 +121,7 @@ public static class SourceLanguage
         }
 
         var attributes = string.Concat( missing.Select( name => " " + name + "=\"" + value + "\"" ) );
-        changes.Add( new( position, 0, "", attributes, ErrorText.SetSourceLanguage ) );
+        changes.Add( new( position, 0, "", attributes, SourceEditingErrors.SetSourceLanguage ) );
         return SourceCleanupPreview.Apply( source, changes, ct );
     }
 
@@ -131,7 +132,7 @@ public static class SourceLanguage
     {
         var elements = SourceXml.Read( source, ct ).ToList();
         return elements.Count( element => element is { Depth: 0, Local: HtmlTags.Html, Namespace: XmlNamespaces.Xhtml } ) != 1
-            ? throw new InvalidDataException( ErrorText.LanguageEditingRequiresOneXHTMLDocumentRoot )
+            ? throw new InvalidDataException( SourceEditingErrors.LanguageEditingRequiresOneXHTMLDocumentRoot )
             : elements;
     }
 }

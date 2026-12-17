@@ -608,4 +608,10 @@ Revision: {5}</value>
   <data name="StatusReviewedOfTotal" xml:space="preserve">
     <value>{0} / {1} reviewed</value>
   </data>
+  <data name="ChooseComparisonReviewReportDestination" xml:space="preserve">
+    <value>Choose a .json destination for the comparison review report.</value>
+  </data>
+  <data name="TheComparisonReviewReportMustUseADifferentPath" xml:space="preserve">
+    <value>The comparison review report must use a different path from the original, revision, PDF, or project input.</value>
+  </data>
 </root>

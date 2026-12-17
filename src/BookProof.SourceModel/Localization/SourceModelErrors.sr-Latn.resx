@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Uključi ili isključi formatiranje teksta</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Izaberite podržani tekst XHTML tela bez presecanja oznaka.</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>Izbor deli XML referencu znaka. Izaberite ceo znak.</value>
+  </data>
+  <data name="InvalidLanguageTag" xml:space="preserve">
+    <value>Unesite ispravno oblikovanu BCP 47 oznaku jezika, kao što su sr-Latn, sr-Cyrl ili en-GB. Za prazno podešavanje jezika koristite Nasledi ili Nepoznat.</value>
+  </data>
+  <data name="LanguageTagLengthLimit" xml:space="preserve">
+    <value>Oznake jezika su ograničene na {0} znakova.</value>
+  </data>
+  <data name="OptimizationNormalizeClasses" xml:space="preserve">
+    <value>Normalizuj generisane klase oblikovanja</value>
+  </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Ukloni zatvarajuću oznaku</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Ukloni otvarajuću oznaku</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Prvo izaberite tekst za formatiranje.</value>
+  </data>
+  <data name="TheSelectionSplitsAUnicodeCharacter" xml:space="preserve">
+    <value>Izbor deli Unicode znak.</value>
+  </data>
+  <data name="TheSourceSelectionIsOutOfDate" xml:space="preserve">
+    <value>Izbor u izvoru je zastareo.</value>
+  </data>
+  <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
+    <value>Ovaj izvor deklariše osnovni URI. Za navigaciju kroz njegove resurse koristite Knjigu; relativno razrešavanje se ne pretpostavlja.</value>
+  </data>
+</root>

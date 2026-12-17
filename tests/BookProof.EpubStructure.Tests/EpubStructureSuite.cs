@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -144,7 +145,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
                 }
                 catch ( BookOperationRefusedException error )
                 {
-                    Assert.True( error.Message == ErrorText.TheFilesChangedBeforeTheOperationWasApplied );
+                    Assert.True( error.Message == EpubNavigationErrors.TheFilesChangedBeforeTheOperationWasApplied );
                 }
 
                 Assert.True( session.ChangeVersion == version );

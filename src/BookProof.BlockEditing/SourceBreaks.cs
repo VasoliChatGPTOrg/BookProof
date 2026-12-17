@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.BlockEditing;
@@ -12,7 +13,7 @@ public static partial class SourceBreaks
 {
     public static SourceStructureResult InsertThematicBreak( string source, int anchor, int active, CancellationToken ct = default ) =>
         InsertBlock( source, anchor, active, prefix => "<" + prefix + HtmlTags.HorizontalRule + "/>",
-            new( ErrorText.PlaceTheCaretWhereTheThematicBreakGoes, ErrorText.ThematicBreaksBelongBetweenBlocks ), ct );
+            new( BlockEditingErrors.PlaceTheCaretWhereTheThematicBreakGoes, BlockEditingErrors.ThematicBreaksBelongBetweenBlocks ), ct );
 
     /// <summary>The refusals of a block insertion: a selection instead of a caret, and a caret where the block cannot go.</summary>
     public sealed record BlockPlacement( string CaretRequired, string Misplaced );

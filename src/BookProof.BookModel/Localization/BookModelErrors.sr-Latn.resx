@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AnEPUBContentDocumentMustHaveAnHtmlRoot" xml:space="preserve">
+    <value>Sadržajni dokument EPUB-a mora imati koren html u XHTML imenskom prostoru.</value>
+  </data>
+  <data name="AnXMLTagIsIncomplete" xml:space="preserve">
+    <value>XML oznaka je nepotpuna.</value>
+  </data>
+  <data name="ChooseAColumnWithinTheSelectedSourceLine" xml:space="preserve">
+    <value>Izaberite kolonu unutar izabranog reda izvora.</value>
+  </data>
+  <data name="ChooseALineWithinTheCurrentSource" xml:space="preserve">
+    <value>Izaberite red unutar trenutnog izvora.</value>
+  </data>
+  <data name="ChooseAnEPUBHTMLOrXHTMLFile" xml:space="preserve">
+    <value>Izaberite EPUB, HTML ili XHTML datoteku.</value>
+  </data>
+  <data name="ChooseAnEpubDestinationForTheReviewedCopy" xml:space="preserve">
+    <value>Izaberite .epub odredište za pregledanu kopiju.</value>
+  </data>
+  <data name="CssSyntaxRule" xml:space="preserve">
+    <value>CSS sintaksa</value>
+  </data>
+  <data name="DocumentExceedsThe64MiBLimit" xml:space="preserve">
+    <value>Dokument premašuje ograničenje od 64 MiB.</value>
+  </data>
+  <data name="DuplicateEPUBResource" xml:space="preserve">
+    <value>Dupli EPUB resurs: {0}</value>
+  </data>
+  <data name="DuplicateResource" xml:space="preserve">
+    <value>Dupli resurs: {0}</value>
+  </data>
+  <data name="EPUBExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>EPUB premašuje ograničenje veličine posle raspakivanja.</value>
+  </data>
+  <data name="EPUBHasNoReadableXHTMLDocumentsInItsSpine" xml:space="preserve">
+    <value>EPUB nema čitljivih XHTML dokumenata u kičmi.</value>
+  </data>
+  <data name="EPUBIsMissingMETAINFContainerXml" xml:space="preserve">
+    <value>EPUB-u nedostaje META-INF/container.xml.</value>
+  </data>
+  <data name="EPUBPackageFileIsMissing" xml:space="preserve">
+    <value>Nedostaje datoteka EPUB paketa.</value>
+  </data>
+  <data name="EPUBPackagePathIsMissing" xml:space="preserve">
+    <value>Nedostaje putanja EPUB paketa.</value>
+  </data>
+  <data name="EPUBSourceRequiresAnHtmlRootInTheXHTML" xml:space="preserve">
+    <value>EPUB izvor zahteva koren html u XHTML imenskom prostoru.</value>
+  </data>
+  <data name="ExportEPUBRequiresARevisionEPUB" xml:space="preserve">
+    <value>Izvoz EPUB-a zahteva EPUB revizije.</value>
+  </data>
+  <data name="ExportMustCreateASeparateReviewedCopyChooseA" xml:space="preserve">
+    <value>Izvoz mora napraviti zasebnu pregledanu kopiju. Izaberite putanju različitu od originala, revizije, PDF-a i ulaza projekta.</value>
+  </data>
+  <data name="FileExceedsThe512MiBInputLimit" xml:space="preserve">
+    <value>Datoteka premašuje ograničenje ulaza od 512 MiB.</value>
+  </data>
+  <data name="InvalidAbsoluteEPUBPath" xml:space="preserve">
+    <value>Neispravna apsolutna EPUB putanja.</value>
+  </data>
+  <data name="InvalidCssSyntax" xml:space="preserve">
+    <value>Neispravna CSS sintaksa.</value>
+  </data>
+  <data name="LineColumn" xml:space="preserve">
+    <value>Red {0}, kolona {1}: {2}</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MissingSpineDocument" xml:space="preserve">
+    <value>Nedostaje dokument kičme: {0}</value>
+  </data>
+  <data name="OnlyHTMLXHTMLContentDocumentsCanBeEdited" xml:space="preserve">
+    <value>Mogu se uređivati samo HTML/XHTML sadržajni dokumenti.</value>
+  </data>
+  <data name="OnlyReferencesToResourcesInThisLoadedBookCan" xml:space="preserve">
+    <value>Ovde se mogu otvoriti samo reference na resurse u ovoj učitanoj knjizi.</value>
+  </data>
+  <data name="ReferenceTargetIsNotAResourceInThisLoaded" xml:space="preserve">
+    <value>Cilj reference nije resurs u ovoj učitanoj knjizi: {0}</value>
+  </data>
+  <data name="ResourceCannotBeRegistered" xml:space="preserve">
+    <value>Ovaj resurs ne može da se registruje u manifestu EPUB-a revizije.</value>
+  </data>
+  <data name="ResourceContentMustBeInitialized" xml:space="preserve">
+    <value>Sadržaj resursa mora biti inicijalizovan.</value>
+  </data>
+  <data name="ResourceManifestConflict" xml:space="preserve">
+    <value>Manifest ima sukobljene registracije za ovaj resurs. Razrešite ih u Kodu pre uređivanja.</value>
+  </data>
+  <data name="ResourceNoLongerExists" xml:space="preserve">
+    <value>Resurs više ne postoji: {0}</value>
+  </data>
+  <data name="ResourcePathEscapesTheBook" xml:space="preserve">
+    <value>Putanja resursa izlazi van knjige.</value>
+  </data>
+  <data name="SelectAnHTMLXHTMLContentDocument" xml:space="preserve">
+    <value>Izaberite HTML/XHTML sadržajni dokument.</value>
+  </data>
+  <data name="TheFragmentIDIsAmbiguousInTheCurrentTarget" xml:space="preserve">
+    <value>ID fragmenta je višeznačan u trenutnom ciljnom izvoru: {0}</value>
+  </data>
+  <data name="TheFragmentIDIsMissingInTheCurrentTarget" xml:space="preserve">
+    <value>ID fragmenta nedostaje u trenutnom ciljnom izvoru: {0}</value>
+  </data>
+  <data name="ThisResourceIsReadOnly" xml:space="preserve">
+    <value>Ovaj resurs je samo za čitanje: {0}</value>
+  </data>
+  <data name="UnknownDeclaredEncoding" xml:space="preserve">
+    <value>Izvor navodi kodnu stranu „{0}“, koju BookProof ne može da pročita. Sačuvajte datoteku kao UTF-8 ili navedite podržanu kodnu stranu. Ništa nije uvezeno.</value>
+  </data>
+  <data name="UseAnExplicitLocalReferenceWithoutLeadingOrTrailing" xml:space="preserve">
+    <value>Koristite eksplicitnu lokalnu referencu bez belina na početku ili kraju.</value>
+  </data>
+  <data name="XhtmlRootRule" xml:space="preserve">
+    <value>XHTML koren</value>
+  </data>
+  <data name="XhtmlSyntaxRule" xml:space="preserve">
+    <value>XHTML sintaksa</value>
+  </data>
+  <data name="XmlSyntaxRule" xml:space="preserve">
+    <value>XML sintaksa</value>
+  </data>
+</root>

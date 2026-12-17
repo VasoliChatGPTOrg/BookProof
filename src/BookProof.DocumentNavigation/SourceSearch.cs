@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.DocumentNavigation;
@@ -17,7 +18,7 @@ public static partial class SourceSearch
     /// <summary>Full and Reading both search the open draft when present. Only Full can offer replacement.</summary>
     public static SourceSearchInput CaptureInput( EditingSession session, BookSide side, string path, bool readOnly )
     {
-        var book = session.BookFor( side ) ?? throw new BookOperationRefusedException( ErrorText.OpenABookFirst );
+        var book = session.BookFor( side ) ?? throw new BookOperationRefusedException( ProjectsErrors.OpenABookFirst );
         return new( side, path, session.FindBuffer( side, path )?.Draft ?? book.GetResourceSource( path ), readOnly || !session.CanEditSource( side, path ) )
         {
             RequireXhtml = book.IsEpub && book.FindDocument( path ) is not null

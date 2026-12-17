@@ -82,7 +82,7 @@ public static class ComparisonReviewReports
 
     public static Task WriteAsync( ComparisonReviewReport report, string destination, IEnumerable<string?> protectedPaths, CancellationToken ct = default )
         => OutputFile.WriteTextAsync( destination, FileExtension, Serialize( report ), protectedPaths,
-            ErrorText.ChooseComparisonReviewReportDestination, ErrorText.TheComparisonReviewReportMustUseADifferentPath, ct );
+            ReviewText.ChooseComparisonReviewReportDestination, ReviewText.TheComparisonReviewReportMustUseADifferentPath, ct );
 
     private static ChangeReviewStatus Status( string fingerprint, IReadOnlySet<string> reviewed, IReadOnlySet<string> skipped )
         => reviewed.Contains( fingerprint ) ? ChangeReviewStatus.Reviewed

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Globalization;
 using System.Xml;
 using Vipl.BookProof.Core.Localization;
@@ -90,8 +91,8 @@ public sealed partial class BlockEditingSuite
             }
             catch ( InvalidDataException error )
             {
-                Assert.True( error.Message == ErrorText.ChooseASupportedInlineWrapper );
-                Assert.True( error.Message != ErrorText.Resources.GetString( nameof( ErrorText.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
+                Assert.True( error.Message == BlockEditingErrors.ChooseASupportedInlineWrapper );
+                Assert.True( error.Message != BlockEditingErrors.Resources.GetString( nameof( BlockEditingErrors.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
             }
         }
         finally

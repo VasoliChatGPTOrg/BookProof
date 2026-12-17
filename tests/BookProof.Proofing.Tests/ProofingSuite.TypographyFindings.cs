@@ -1,3 +1,4 @@
+using Vipl.BookProof.Proofing.Localization;
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -39,7 +40,7 @@ public sealed partial class ProofingSuite
         Assert.True( changes.Take( 4 ).Select( change => change.After ).SequenceEqual( [ "„", "“", "", "…" ] ), "Serbian findings were wrong: " + ListedChanges() );
         Assert.True( changes.Skip( 4 ).Take( 5 ).Select( change => change.After ).SequenceEqual( [ "’", "“", "”", " – ", " " ] ),
             "English findings were wrong: " + ListedChanges() );
-        Assert.True( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ ErrorText.TypographyMissingHardSpace, ErrorText.TypographyMissingHardSpace ] ), "French hard spaces were not reported: " + ListedChanges() );
+        Assert.True( changes.Skip( 9 ).Select( change => change.Description ).SequenceEqual( [ ProofingText.TypographyMissingHardSpace, ProofingText.TypographyMissingHardSpace ] ), "French hard spaces were not reported: " + ListedChanges() );
         Assert.True( changes.All( change => TypographySource.Substring( change.Start, change.Length ) == change.Before ) && !changes.Any( change => change.Before.Contains( "raw" ) ),
             "A finding pointed outside its text or read preformatted text" );
         var paragraph = TypographySource.IndexOf( "<p lang='en'>", StringComparison.Ordinal );

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from ReferencesErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="BibliographyHeadingInvalid" xml:space="preserve">
+    <value>Унесите наслов библиографије од највише {0} знакова.</value>
+  </data>
+  <data name="BibliographyHeadingInvalidCharacters" xml:space="preserve">
+    <value>Наслов библиографије не може да садржи знакове који нису дозвољени у XHTML-у.</value>
+  </data>
+  <data name="ChooseABibliographicRecord" xml:space="preserve">
+    <value>Изаберите бар један запис из библиографске библиотеке пројекта.</value>
+  </data>
+  <data name="CitationAlreadyLinked" xml:space="preserve">
+    <value>Овај текст је већ повезан са истим записима.</value>
+  </data>
+  <data name="CitationAnchorChanged" xml:space="preserve">
+    <value>Изабрани опсег цитата више не одговара тексту ревизије. Изаберите га поново.</value>
+  </data>
+  <data name="CitationAnchorDraftPending" xml:space="preserve">
+    <value>Примените или одбаците измене у документу цитата пре промене његове везе са текстом.</value>
+  </data>
+  <data name="CitationLibraryChanged" xml:space="preserve">
+    <value>Библиотека цитата је измењена. Отворите је поново и покушајте опет.</value>
+  </data>
+  <data name="InvalidCitationLibrary" xml:space="preserve">
+    <value>Библиотека цитата садржи неисправне или неподржане записе или везе са текстом.</value>
+  </data>
+  <data name="InvalidReferenceSystems" xml:space="preserve">
+    <value>Референтни системи садрже неисправна или неподржана дела, изворе, схеме, ознаке или координате.</value>
+  </data>
+  <data name="MalformedReferenceSystems" xml:space="preserve">
+    <value>Референтни системи пројекта су неисправно записани на месту {0}.</value>
+  </data>
+  <data name="ReferenceAnchorChanged" xml:space="preserve">
+    <value>Текст референтне координате више не одговара тексту ревизије. Изаберите га поново.</value>
+  </data>
+  <data name="ReferenceAnchorDraftPending" xml:space="preserve">
+    <value>Примените или одбаците измене у документу референтне координате пре промене њене везе са текстом.</value>
+  </data>
+  <data name="ReferenceComparisonWitnessCount" xml:space="preserve">
+    <value>Упоредите од једног до {0} различитих сведока.</value>
+  </data>
+  <data name="ReferenceCorrespondenceExists" xml:space="preserve">
+    <value>Ова кореспонденција је већ забележена.</value>
+  </data>
+  <data name="ReferenceCorrespondenceOtherWork" xml:space="preserve">
+    <value>Кореспонденција повезује издања истог дела. Изаберите локатор шеме истог дела.</value>
+  </data>
+  <data name="ReferenceCorrespondenceSameScheme" xml:space="preserve">
+    <value>Кореспонденција повезује локаторе две различите шеме. Ознаке исте шеме већ означавају исти одломак када су једнаке.</value>
+  </data>
+  <data name="ReferenceImportFormat" xml:space="preserve">
+    <value>Изаберите датотеку BibTeX (.bib), RIS (.ris) или CSL JSON (.json).</value>
+  </data>
+  <data name="ReferenceImportMalformed" xml:space="preserve">
+    <value>Библиографија садржи неисправне податке или није кодирана као UTF-8.</value>
+  </data>
+  <data name="ReferenceLabelNotInScheme" xml:space="preserve">
+    <value>Ознака не може да се запише у овој референтној шеми.</value>
+  </data>
+  <data name="ReferenceQuotationDraftPending" xml:space="preserve">
+    <value>Изабрани документ има нацрт на чекању. Примените га или одбаците пре цитирања, да би локатор описивао цитирани текст.</value>
+  </data>
+  <data name="ReferenceSchemeNotDefinable" xml:space="preserve">
+    <value>Шема не може да се дефинише: назив мора бити обичан текст, а префикс мора да остави ознаке читљивим.</value>
+  </data>
+  <data name="ReferenceSchemeNotFound" xml:space="preserve">
+    <value>Референтна шема више није дефинисана. Поново отворите координате извора и покушајте поново.</value>
+  </data>
+  <data name="ReferenceSchemeUnavailable" xml:space="preserve">
+    <value>Референтна шема више није дефинисана у овом пројекту.</value>
+  </data>
+  <data name="ReferenceSystemsChanged" xml:space="preserve">
+    <value>Референтни системи су измењени. Отворите их поново и покушајте опет.</value>
+  </data>
+  <data name="SelectExistingCitationText" xml:space="preserve">
+    <value>Изаберите текст цитата унутар једног пасуса, без пресецања ознаке.</value>
+  </data>
+  <data name="SelectQuotationText" xml:space="preserve">
+    <value>Изаберите текст за цитирање у документу ревизије из редоследа читања, без дељења ознаке.</value>
+  </data>
+  <data name="UnsupportedReferenceSystemsVersion" xml:space="preserve">
+    <value>Референтни системи пројекта користе верзију формата {0}; овај BookProof чита верзију {1}. Отворите пројекат у новијем BookProof-у.</value>
+  </data>
+</root>

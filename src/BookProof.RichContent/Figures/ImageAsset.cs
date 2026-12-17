@@ -15,9 +15,9 @@ public sealed record ImageAsset
     {
         if ( bytes.Length > Book.MaximumResourceBytes )
         {
-            throw new InvalidDataException( ErrorText.ImageExceedsResourceLimit );
+            throw new InvalidDataException( RichContentText.ImageExceedsResourceLimit );
         }
-        var extension = BinaryFormat.ImageExtension( bytes ) ?? throw new InvalidDataException( ErrorText.ImageFormatNotSupported );
+        var extension = BinaryFormat.ImageExtension( bytes ) ?? throw new InvalidDataException( RichContentText.ImageFormatNotSupported );
         var basename = Path.GetFileNameWithoutExtension( name.Replace( '\\', '/' ) );
         basename = string.Concat( basename.Where( character => char.IsLetterOrDigit( character ) || character is '-' or '_' ) );
         return new( ( basename.Length == 0 ? "image" : basename ) + extension, EpubFormat.MediaTypeFor( extension ), [ .. bytes ] );

@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.References;
@@ -24,7 +25,7 @@ public static class ReferencePageMarkers
     {
         ArgumentNullException.ThrowIfNull( library );
         ArgumentNullException.ThrowIfNull( book );
-        var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+        var definition = library.FindScheme( scheme ) ?? throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
         var coordinates = library.Coordinates.ToBuilder();
         var results = ImmutableArray.CreateBuilder<PageMarkerResult>();
         var unreadable = ImmutableArray.CreateBuilder<SourcePage>();

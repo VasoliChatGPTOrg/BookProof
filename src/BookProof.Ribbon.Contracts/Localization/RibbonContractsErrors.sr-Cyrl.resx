@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from RibbonContractsErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ChooseWorkspaceDestination" xml:space="preserve">
+    <value>Изаберите .bpworkspace датотеку за радни простор.</value>
+  </data>
+  <data name="NumberedWorkspaceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="TheWorkspaceFileCannotBeRead" xml:space="preserve">
+    <value>Датотека радног простора не може да се прочита.</value>
+  </data>
+  <data name="TheWorkspaceFileIsTooLarge" xml:space="preserve">
+    <value>Датотека радног простора је већа од {0} знакова.</value>
+  </data>
+  <data name="TheWorkspaceFileMustUseADifferentPath" xml:space="preserve">
+    <value>Датотека радног простора мора користити путању различиту од отворених извора.</value>
+  </data>
+  <data name="TooManyCustomWorkspaces" xml:space="preserve">
+    <value>Може се чувати највише {0} прилагођених радних простора.</value>
+  </data>
+  <data name="UnsupportedWorkspaceVersion" xml:space="preserve">
+    <value>Датотеке радног простора верзије {0} нису подржане.</value>
+  </data>
+  <data name="WorkspaceDuplicateEntry" xml:space="preserve">
+    <value>Радни простор наводи {0} више пута.</value>
+  </data>
+  <data name="WorkspaceEntryIsInvalid" xml:space="preserve">
+    <value>Ставка радног простора „{0}“ није исправна.</value>
+  </data>
+  <data name="WorkspaceHasNoTabs" xml:space="preserve">
+    <value>Радни простор не приказује ниједну картицу траке.</value>
+  </data>
+  <data name="WorkspaceInitialTabNotOffered" xml:space="preserve">
+    <value>Радни простор се отвара картицом „{0}“, коју не приказује.</value>
+  </data>
+  <data name="WorkspaceLayoutDoesNotFit" xml:space="preserve">
+    <value>Распоред радног простора не припада његовој врсти рада.</value>
+  </data>
+  <data name="WorkspaceNameIsInvalid" xml:space="preserve">
+    <value>Радни простор, картица траке или група мора имати назив од највише {0} знакова.</value>
+  </data>
+</root>

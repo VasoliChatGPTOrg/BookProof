@@ -1,3 +1,5 @@
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -31,11 +33,11 @@ public sealed partial class EditingSession
     {
         if ( !Buffers.Contains( buffer ) || buffer.Side != BookSide.Revision || buffer.ReadOnly || Project.After?.FindDocument( buffer.Path ) is null )
         {
-            throw new BookOperationRefusedException( ErrorText.TheOriginalIsReadOnly );
+            throw new BookOperationRefusedException( ProjectsErrors.TheOriginalIsReadOnly );
         }
         if ( buffer.Error is not null )
         {
-            throw new InvalidDataException( ErrorText.ContentRequiresValidDrafts );
+            throw new InvalidDataException( ProjectsErrors.ContentRequiresValidDrafts );
         }
     }
 
@@ -122,7 +124,7 @@ public sealed partial class EditingSession
             EditConformance.ThrowIfIntroduced( findings, book, profile, token );
             return result;
         },
-            ErrorText.TheSourceSelectionIsOutOfDate,
+            SourceModelErrors.TheSourceSelectionIsOutOfDate,
             ct );
 
     private Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<Book>> edit, string staleMessage, CancellationToken ct )
@@ -130,7 +132,7 @@ public sealed partial class EditingSession
 
     private async Task RevisionTransactionAsync( Func<Book, CancellationToken, Task<RevisionEdit>> edit, string staleMessage, CancellationToken ct )
     {
-        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var after = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var drafts = CaptureRevisionDrafts( after );
 
         var version = ChangeVersion;

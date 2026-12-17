@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.App;
@@ -52,7 +53,7 @@ public sealed partial class StudioWindow
         var catalog = FootnoteCatalog.Capture( session );
         if ( FootnoteNumbering.Preview( catalog, ImmutableHashSet<string>.Empty ).Labels.IsEmpty )
         {
-            GlobalStatus.Text = ErrorText.NoNumberedFootnotes;
+            GlobalStatus.Text = NotesErrors.NoNumberedFootnotes;
             return;
         }
 

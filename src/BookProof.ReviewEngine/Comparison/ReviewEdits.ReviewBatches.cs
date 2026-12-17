@@ -1,3 +1,4 @@
+using Vipl.BookProof.ReviewEngine.Localization;
 namespace Vipl.BookProof.ReviewEngine;
 
 public static partial class ReviewEdits
@@ -11,14 +12,14 @@ public static partial class ReviewEdits
 
         if ( scope == ReviewBatchScope.SelectedFile && file is null )
         {
-            throw new BookOperationRefusedException( ErrorText.ReviewBatchNeedsFile );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ReviewBatchNeedsFile );
         }
 
         var candidates = ( scope == ReviewBatchScope.WholeBook ? comparison.Changes : visible ).DistinctBy( change => change.Fingerprint ).ToArray();
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
         if ( comparison.Options != session.Project.Options || candidates.Any( change => !known.TryGetValue( change.Fingerprint, out var expected ) || expected != change ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ThisChangeIsStaleCompareAgain );
         }
 
         var targets = candidates
@@ -36,7 +37,7 @@ public static partial class ReviewEdits
             preview is { Scope: ReviewBatchScope.SelectedFile, File: null } ||
             preview.Targets.Select( target => target.Change.Fingerprint ).Distinct( StringComparer.Ordinal ).Count() != preview.Targets.Length )
         {
-            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ReviewBatchIsStale );
         }
 
         var context = CaptureReviewContext( session, ct );
@@ -45,7 +46,7 @@ public static partial class ReviewEdits
         ct.ThrowIfCancellationRequested();
         if ( !context.IsCurrent( session ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ReviewBatchIsStale );
         }
 
         var count = session.AcceptReviewDecisions( preview.Targets.Select( target => target.Change.Fingerprint ), ct );
@@ -58,7 +59,7 @@ public static partial class ReviewEdits
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
         if ( preview.Scope == ReviewBatchScope.WholeBook && preview.Targets.Length != known.Count )
         {
-            throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ReviewBatchIsStale );
         }
         foreach ( var target in preview.Targets )
         {
@@ -67,7 +68,7 @@ public static partial class ReviewEdits
             var file = comparison.FileOf( current );
             if ( file != target.File || preview.Scope == ReviewBatchScope.SelectedFile && ( preview.File is null || file != preview.File ) )
             {
-                throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
+                throw new BookOperationRefusedException( ReviewEngineErrors.ReviewBatchIsStale );
             }
         }
     }

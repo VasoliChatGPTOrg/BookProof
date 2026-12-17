@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 using System.Text;
 
@@ -118,7 +119,7 @@ public static class BookThemes
     {
         if ( !book.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.NamedStylesCanOnlyChangeTheRevisionEPUB );
+            throw new BookOperationRefusedException( StyleEngineErrors.NamedStylesCanOnlyChangeTheRevisionEPUB );
         }
         var theme = Validate( change.Theme );
         switch ( change.Operation )

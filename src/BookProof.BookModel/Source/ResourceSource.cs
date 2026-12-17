@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml;
 using System.Xml.Linq;
 using AngleSharp.Css.Dom.Events;
@@ -32,7 +33,7 @@ public static class ResourceSource
                 }
                 catch ( XmlException error )
                 {
-                    return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, ErrorText.XmlSyntaxRule, error.Message );
+                    return SourceDiagnostic.At( source, error.LineNumber, error.LinePosition, BookModelErrors.XmlSyntaxRule, error.Message );
                 }
                 return null;
             case ResourceSyntax.PlainText:
@@ -56,7 +57,7 @@ public static class ResourceSource
             var code = ( CssParseError ) error.Code;
             if ( code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
                 return;
-            diagnostic = SourceDiagnostic.At( source, error.Position.Line, error.Position.Column, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax );
+            diagnostic = SourceDiagnostic.At( source, error.Position.Line, error.Position.Column, BookModelErrors.CssSyntaxRule, BookModelErrors.InvalidCssSyntax );
         };
         parser.ParseStyleSheet( source );
         return diagnostic;

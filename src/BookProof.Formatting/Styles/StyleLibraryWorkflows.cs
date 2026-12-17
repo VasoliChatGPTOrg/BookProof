@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Formatting;
@@ -14,7 +15,7 @@ public sealed partial class StyleLibraryWorkflows( IStyleLibraryHost host, IStyl
     {
         var target = _targets.Capture();
         var template = BookStyles.Catalog( target.Book ).FirstOrDefault( style => style.Id == id )
-            ?? ( command == StyleCommands.New ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists ) );
+            ?? ( command == StyleCommands.New ? BookStyles.Defaults[ 0 ] : throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists ) );
         var create = command != StyleCommands.Modify;
         var name = command == StyleCommands.Duplicate ? ControlsText.Format( FormattingText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : FormattingText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
@@ -45,7 +46,7 @@ public sealed partial class StyleLibraryWorkflows( IStyleLibraryHost host, IStyl
     public Task RenameAsync( string id ) => host.RunAsync( async work =>
     {
         var target = _targets.Capture();
-        var style = BookStyles.Catalog( target.Book ).FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( ErrorText.TheNamedStyleNoLongerExists );
+        var style = BookStyles.Catalog( target.Book ).FirstOrDefault( entry => entry.Id == id ) ?? throw new BookOperationRefusedException( StyleEngineErrors.TheNamedStyleNoLongerExists );
         var name = await dialogs.RenameAsync( style );
         if ( string.IsNullOrWhiteSpace( name ) || !StillCurrent( work, target ) )
             return;

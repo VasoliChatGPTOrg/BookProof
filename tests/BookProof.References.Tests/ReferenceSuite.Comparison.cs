@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -207,8 +208,8 @@ public sealed partial class ReferenceSuite
             && Rows( CompareKantLabel( KantB, "B274" ) ).SequenceEqual( [ "B274 Missing Exact Missing" ] ), "A passage only in one edition was matched in the other" );
         Assert.True( Rows( CompareKantLabel( KantB, "B35" ) )[ 0 ] == "B35 Missing Exact Missing", "Evidence read on another scan was used" );
         Assert.True( Rows( CompareKantLabel( KantB, "B286" ) ).SequenceEqual( [ "B286 Missing Unresolved Ambiguous" ] ), "An uncertain unplaced scan reading was not reported ambiguous" );
-        Refused( () => ReferenceComparisons.Compare( library, new( "unknown", Label( "1" ) ), witnesses, ct: TestContext.Current.CancellationToken ), ErrorText.ReferenceSchemeNotFound );
-        Refused( () => ReferenceComparisons.Compare( library, new( KantB.Id, Label( "x" ) ), witnesses, ct: TestContext.Current.CancellationToken ), ErrorText.ReferenceLabelNotInScheme );
+        Refused( () => ReferenceComparisons.Compare( library, new( "unknown", Label( "1" ) ), witnesses, ct: TestContext.Current.CancellationToken ), ReferencesErrors.ReferenceSchemeNotFound );
+        Refused( () => ReferenceComparisons.Compare( library, new( KantB.Id, Label( "x" ) ), witnesses, ct: TestContext.Current.CancellationToken ), ReferencesErrors.ReferenceLabelNotInScheme );
         return;
         ReferenceComparison CompareKantLabel( ReferenceScheme scheme, string written ) => ReferenceComparisons.Compare( library, Kant( scheme, written ), witnesses, ct: TestContext.Current.CancellationToken );
         string Format( ReferenceLocator locator ) => library.FindScheme( locator.Scheme )!.Format( locator );
@@ -360,7 +361,7 @@ public sealed partial class ReferenceSuite
         };
         session.ChangeReferences( workbench.Library, revised );
         var history = session.HistoryCount;
-        Assert.True( workbench.Remove( shown ) == ErrorText.ReferenceSystemsChanged, "The stale comparison reported a successful removal" );
+        Assert.True( workbench.Remove( shown ) == ReferencesErrors.ReferenceSystemsChanged, "The stale comparison reported a successful removal" );
         Assert.True( workbench.Library == revised && session.HistoryCount == history, "A stale removal changed the revised evidence or history" );
         workbench.Remove( updated );
         Assert.True( !workbench.Library.Correspondences.Contains( updated )
@@ -406,8 +407,8 @@ public sealed partial class ReferenceSuite
                 Evidence = ConcordanceBasis
             },
             "Confirming a correspondence was not one step with its provenance that keeps the draft" );
-        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), Kant( KantA, "A19" ) ), ErrorText.ReferenceCorrespondenceExists );
-        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), Kant( KantB, "B34" ) ), ErrorText.ReferenceCorrespondenceSameScheme );
+        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), Kant( KantA, "A19" ) ), ReferencesErrors.ReferenceCorrespondenceExists );
+        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), Kant( KantB, "B34" ) ), ReferencesErrors.ReferenceCorrespondenceSameScheme );
         Refused( () => ReferenceCorrespondences.Confirm( confirmed with
         {
             Works = [ .. confirmed.Works, new( "plato-republic", "Πολιτεία" ) ],
@@ -415,9 +416,9 @@ public sealed partial class ReferenceSuite
         },
             Kant( KantB, "B33" ),
             new( Stephanus.Id, Label( "514", "a" ) ) ),
-            ErrorText.ReferenceCorrespondenceOtherWork );
-        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), new( KantA.Id, Label( "x" ) ) ), ErrorText.ReferenceLabelNotInScheme );
-        Refused( () => ReferenceCorrespondences.Remove( defined, id ), ErrorText.ReferenceSystemsChanged );
+            ReferencesErrors.ReferenceCorrespondenceOtherWork );
+        Refused( () => ReferenceCorrespondences.Confirm( confirmed, Kant( KantB, "B33" ), new( KantA.Id, Label( "x" ) ) ), ReferencesErrors.ReferenceLabelNotInScheme );
+        Refused( () => ReferenceCorrespondences.Remove( defined, id ), ReferencesErrors.ReferenceSystemsChanged );
         Assert.True( session.HistoryCount == 2, "A refused correspondence created a transaction" );
         session.ChangeReferences( confirmed, ReferenceCorrespondences.Remove( confirmed, id ) );
         Assert.True( session.HistoryCount == 3 && session.Project.References.Correspondences.IsEmpty, "Removing a correspondence was not one step" );
@@ -436,7 +437,7 @@ public sealed partial class ReferenceSuite
             Side = BookSide.Original
         } ]
         } ),
-            ErrorText.ReferenceAnchorChanged );
+            ReferencesErrors.ReferenceAnchorChanged );
         session.RemoveBook( BookSide.Original );
         Assert.True( session.Project.References.Coordinates.Where( coordinate => coordinate.Side == BookSide.Original ).All( coordinate => coordinate.Anchor is null )
             && session.Project.References.Coordinates.Where( coordinate => coordinate.Side == BookSide.Revision ).All( coordinate => coordinate.Anchor is not null )
@@ -500,10 +501,10 @@ public sealed partial class ReferenceSuite
 
             await RefusedReferenceEntries( legacy,
                 current,
-                [ ( current.Replace( "\"schemaVersion\": 3", "\"schemaVersion\": 2", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ),
-                    ( Regex.Replace( EarlierReferenceEntry( current, ReferenceSystemLibrary.ProvenanceVersion ), "\\n}$", ",\n  \"correspondences\": []\n}" ), ErrorText.InvalidReferenceSystems ),
-                    ( current.Replace( "\"side\": \"Revision\"", "\"side\": \"Margin\"", StringComparison.Ordinal ), ErrorText.Format( ErrorText.MalformedReferenceSystems, "$" ) ),
-                    ( json.Replace( "\"certainty\": \"Verified\"", "\"certainty\": \"Observed\"", StringComparison.Ordinal ), ErrorText.InvalidReferenceSystems ) ] );
+                [ ( current.Replace( "\"schemaVersion\": 3", "\"schemaVersion\": 2", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ),
+                    ( Regex.Replace( EarlierReferenceEntry( current, ReferenceSystemLibrary.ProvenanceVersion ), "\\n}$", ",\n  \"correspondences\": []\n}" ), ReferencesErrors.InvalidReferenceSystems ),
+                    ( current.Replace( "\"side\": \"Revision\"", "\"side\": \"Margin\"", StringComparison.Ordinal ), ErrorText.Format( ReferencesErrors.MalformedReferenceSystems, "$" ) ),
+                    ( json.Replace( "\"certainty\": \"Verified\"", "\"certainty\": \"Observed\"", StringComparison.Ordinal ), ReferencesErrors.InvalidReferenceSystems ) ] );
         }
         finally
         {

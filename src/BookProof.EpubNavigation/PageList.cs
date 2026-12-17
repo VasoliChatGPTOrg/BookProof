@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Net;
 using System.Security;
 using System.Text;
@@ -32,7 +33,7 @@ public static partial class PageList
 
     public static PageListForm Read( Book book )
     {
-        var path = EpubNavigationFiles.NavigationPath( book ) ?? throw new InvalidDataException( ErrorText.ThisEPUBHasNoNavigationDocument );
+        var path = EpubNavigationFiles.NavigationPath( book ) ?? throw new InvalidDataException( EpubNavigationErrors.ThisEPUBHasNoNavigationDocument );
         var source = book.GetDocumentSource( path );
         var ( nav, _, items ) = Parse( source );
         return new( path, source, nav is not null, [ .. items.Select( item => Entry( source, item ) ) ] );
@@ -53,9 +54,9 @@ public static partial class PageList
         var labels = RepeatedKeys.Of( entries, entry => entry.Label );
         var targets = RepeatedKeys.Of( entries, entry => entry.Href );
         return [ .. entries.Select( entry => new PageListRow( entry,
-            entry.Label.Trim().Length == 0 ? ErrorText.EnterAPageListLabel
-            : labels.Contains( entry.Label.Trim() ) ? ErrorText.Format( ErrorText.PageListLabelRepeated, entry.Label.Trim() )
-            : targets.Contains( entry.Href.Trim() ) ? ErrorText.Format( ErrorText.PageListTargetRepeated, entry.Href.Trim() )
+            entry.Label.Trim().Length == 0 ? EpubNavigationErrors.EnterAPageListLabel
+            : labels.Contains( entry.Label.Trim() ) ? ErrorText.Format( EpubNavigationErrors.PageListLabelRepeated, entry.Label.Trim() )
+            : targets.Contains( entry.Href.Trim() ) ? ErrorText.Format( EpubNavigationErrors.PageListTargetRepeated, entry.Href.Trim() )
             : TargetProblem( book, paths, navigationPath, entry.Href ) ) ) ];
     }
 
@@ -64,12 +65,12 @@ public static partial class PageList
     {
         if ( EpubNavigationFiles.NavigationPath( book ) != form.NavigationPath || book.GetDocumentSource( form.NavigationPath ) != form.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.ThePageListChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( EpubNavigationErrors.ThePageListChangedBeforeItWasApplied );
         }
 
         if ( Rows( book, form.NavigationPath, entries ).FirstOrDefault( row => row.Problem is not null ) is { } blocked )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.PageListEntryCannotBeApplied, blocked.Entry.Label, blocked.Problem ) );
+            throw new InvalidDataException( ErrorText.Format( EpubNavigationErrors.PageListEntryCannotBeApplied, blocked.Entry.Label, blocked.Problem ) );
         }
 
         if ( WithEntries( form.Source, entries ) is not { } updated )
@@ -90,7 +91,7 @@ public static partial class PageList
         {
             if ( entries.Count == 0 )
                 return null;
-            var toc = NavigationLists.Find( source, TocNavigationType ).Nav ?? throw new InvalidDataException( ErrorText.TheNavigationDocumentHasNoTableOfContents );
+            var toc = NavigationLists.Find( source, TocNavigationType ).Nav ?? throw new InvalidDataException( EpubNavigationErrors.TheNavigationDocumentHasNoTableOfContents );
             var markup = $"\n<nav epub:type=\"{PageListType}\" {MarkupAttributes.Hidden}=\"{MarkupAttributes.Hidden}\"><ol>{Items( entries, "\n" + IndentUnit )}\n</ol></nav>";
             updated = source[ .. toc.End ] + markup + source[ toc.End .. ];
         }
@@ -100,7 +101,7 @@ public static partial class PageList
         }
         else
         {
-            var target = list ?? throw new InvalidDataException( ErrorText.ThePageListHasNoList );
+            var target = list ?? throw new InvalidDataException( EpubNavigationErrors.ThePageListHasNoList );
             updated = source[ .. target.OpenEnd ] + Items( entries, "\n" + IndentUnit ) + "\n" + source[ target.CloseStart .. ];
         }
 
@@ -136,12 +137,12 @@ public static partial class PageList
         }
 
         if ( book.FindDocument( target.Path ) is not { } document || book.Documents.All( item => item.Path != target.Path ) )
-            return ErrorText.Format( ErrorText.TableOfContentsTargetIsNotInTheSpine, target.Path );
+            return ErrorText.Format( EpubNavigationErrors.TableOfContentsTargetIsNotInTheSpine, target.Path );
         if ( target.Fragment is not { } fragment || document.Dom.GetElementById( fragment ) is not { } element )
-            return ErrorText.Format( ErrorText.TableOfContentsFragmentIsMissing, target.Fragment ?? "", target.Path );
+            return ErrorText.Format( EpubNavigationErrors.TableOfContentsFragmentIsMissing, target.Fragment ?? "", target.Path );
         return PageSemantics.IsMarker( element.GetAttribute( MarkupAttributes.EpubType ), element.GetAttribute( MarkupAttributes.Role ) )
             ? null
-            : ErrorText.Format( ErrorText.PageListTargetIsNotAPageMarker, fragment, target.Path );
+            : ErrorText.Format( EpubNavigationErrors.PageListTargetIsNotAPageMarker, fragment, target.Path );
     }
 
     /// <summary>The page-list nav, its list and the list's entry items in document order.</summary>

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.BookModel;
@@ -16,7 +17,7 @@ public static class SourceNavigation
         var lines = SourceText.LineStarts( source );
         if ( line < 1 || line > lines.Length )
         {
-            throw new InvalidDataException( ErrorText.ChooseALineWithinTheCurrentSource );
+            throw new InvalidDataException( BookModelErrors.ChooseALineWithinTheCurrentSource );
         }
 
         var start = lines[ line - 1 ];
@@ -24,7 +25,7 @@ public static class SourceNavigation
 
         if ( column < 1 || column > end - start + 1 )
         {
-            throw new InvalidDataException( ErrorText.ChooseAColumnWithinTheSelectedSourceLine );
+            throw new InvalidDataException( BookModelErrors.ChooseAColumnWithinTheSelectedSourceLine );
         }
 
         var offset = start + column - 1;
@@ -46,18 +47,18 @@ public static class SourceNavigation
     {
         if ( reference.Length == 0 || reference != reference.Trim() )
         {
-            throw new InvalidDataException( ErrorText.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing );
+            throw new InvalidDataException( BookModelErrors.UseAnExplicitLocalReferenceWithoutLeadingOrTrailing );
         }
 
         if ( reference.StartsWith( "//", StringComparison.Ordinal ) || Uri.TryCreate( reference, UriKind.Absolute, out _ ) )
         {
-            throw new InvalidDataException( ErrorText.OnlyReferencesToResourcesInThisLoadedBookCan );
+            throw new InvalidDataException( BookModelErrors.OnlyReferencesToResourcesInThisLoadedBookCan );
         }
 
         var target = ResolveLocal( from, reference );
         return paths.Contains( target.Path )
             ? target
-            : throw new InvalidDataException( ErrorText.Format( ErrorText.ReferenceTargetIsNotAResourceInThisLoaded, target.Path ) );
+            : throw new InvalidDataException( ErrorText.Format( BookModelErrors.ReferenceTargetIsNotAResourceInThisLoaded, target.Path ) );
     }
 
     /// <summary>Resolve a local URI before checking membership in a book or a transform's narrower document scope.</summary>
@@ -95,7 +96,7 @@ public static class SourceNavigation
         ct.ThrowIfCancellationRequested();
         if ( matches.Count != 1 )
         {
-            throw new InvalidDataException( matches.Count == 0 ? ErrorText.Format( ErrorText.TheFragmentIDIsMissingInTheCurrentTarget, id ) : ErrorText.Format( ErrorText.TheFragmentIDIsAmbiguousInTheCurrentTarget, id ) );
+            throw new InvalidDataException( matches.Count == 0 ? ErrorText.Format( BookModelErrors.TheFragmentIDIsMissingInTheCurrentTarget, id ) : ErrorText.Format( BookModelErrors.TheFragmentIDIsAmbiguousInTheCurrentTarget, id ) );
         }
 
         var start = matches[ 0 ];

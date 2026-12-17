@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentModel.Localization;
 using System.Runtime.CompilerServices;
 using AngleSharp.Dom;
 using Avalonia.Automation;
@@ -211,7 +212,7 @@ public sealed class DesignSurface( IDesignSurfaceHost host )
             return display;
         if ( !DesignTextRenderer.HasUnrenderedText( element ) && document.Model.CanEditBlock( element ) )
             return DesignParagraphEditor( document, blockIndex, element, display, renderer, positions, refreshingDisplay );
-        var help = ErrorText.DesignMarkupRequiresCodeEditing;
+        var help = DocumentModelErrors.DesignMarkupRequiresCodeEditing;
         ToolTip.SetTip( display, help );
         AutomationProperties.SetHelpText( display, help );
         return display;

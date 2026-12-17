@@ -873,4 +873,7 @@
   <data name="HistoryContextChanged" xml:space="preserve">
     <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
   </data>
+  <data name="TheRecoveryVersionIsDamaged" xml:space="preserve">
+    <value>Verzija za oporavak je oštećena i ne može da se vrati.</value>
+  </data>
 </root>

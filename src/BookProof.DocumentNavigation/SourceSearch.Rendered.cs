@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentNavigation.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
 
@@ -39,7 +40,7 @@ public static partial class SourceSearch
             }
             var byPath = valid.ToDictionary( d => d.Path, StringComparer.Ordinal );
             var lines = valid.ToDictionary( d => d.Path, d => SourceText.LineStarts( d.Source, ct ), StringComparer.Ordinal );
-            var input = new NavigationInput( ErrorText.RenderedSearchSource,
+            var input = new NavigationInput( DocumentNavigationErrors.RenderedSearchSource,
                 valid.Select( d => new NavigationDocument( d.Path, d.Source, true ) ).ToArray(),
                 resources.GetValueOrDefault( group.Key ) ?? new Dictionary<string, ImmutableArray<byte>>() );
             using var map = new NavigationMap( group.Key == BookSide.Original ? input : null, group.Key == BookSide.Revision ? input : null, ct: ct );

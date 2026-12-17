@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Modules;
@@ -47,7 +48,7 @@ public sealed partial class AutomationSuite
         Assert.True( first.Workspace.TextTransformRules is null );
         Assert.True( second.Workspace.TextTransformRules is null );
         Assert.True( host.Library.Text is null && host.CssVisits == 0 );
-        Assert.True( host.Status == ErrorText.SourceTransformationChanged );
+        Assert.True( host.Status == ProjectsErrors.SourceTransformationChanged );
         host.Edit = _ => Task.FromResult<TransformRulesChoice?>( null );
         await reviews.EditTextAsync();
         Assert.Equal( 0, host.CssVisits );

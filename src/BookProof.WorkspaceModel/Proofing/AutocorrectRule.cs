@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Text;
 using System.Xml;
 
@@ -14,7 +15,7 @@ public sealed record AutocorrectRule( string Language, string Source, string Rep
         {
             var fields = line.TrimEnd( '\r' ).Split( '\t' );
             return fields.Length != 3
-                ? throw new InvalidDataException( ErrorText.AutocorrectListNeedsThreeColumns )
+                ? throw new InvalidDataException( WorkspaceModelErrors.AutocorrectListNeedsThreeColumns )
                 : new AutocorrectRule( fields[ 0 ], fields[ 1 ], fields[ 2 ] );
         } ) );
 
@@ -28,7 +29,7 @@ public sealed record AutocorrectRule( string Language, string Source, string Rep
                 !source.Any( char.IsLetter ) || replacement.Length > MaximumReplacementLength ||
                 source.Any( char.IsControl ) || replacement.Any( char.IsControl ) )
             {
-                throw new InvalidDataException( ErrorText.InvalidAutocorrectRule );
+                throw new InvalidDataException( WorkspaceModelErrors.InvalidAutocorrectRule );
             }
             AutocorrectRule rule;
             try
@@ -38,12 +39,12 @@ public sealed record AutocorrectRule( string Language, string Source, string Rep
             }
             catch ( Exception error ) when ( error is ArgumentException or XmlException )
             {
-                throw new InvalidDataException( ErrorText.InvalidAutocorrectRule, error );
+                throw new InvalidDataException( WorkspaceModelErrors.InvalidAutocorrectRule, error );
             }
             var key = rule.Language + "\t" + rule.Source;
             if ( unique.TryGetValue( key, out var previous ) && previous.Replacement != rule.Replacement )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.ConflictingAutocorrectRule, rule.Source, rule.Language ) );
+                throw new InvalidDataException( ErrorText.Format( WorkspaceModelErrors.ConflictingAutocorrectRule, rule.Source, rule.Language ) );
             }
             unique.TryAdd( key, rule );
         }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 using Xunit;
@@ -337,18 +338,18 @@ public sealed partial class ReferenceSuite
             Occurrences = []
         }, revision, ct: TestContext.Current.CancellationToken ), apa, "Literatura", ct: TestContext.Current.CancellationToken ),
             ReferenceUiText.BibliographyHasNoCitations );
-        BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, " ", ct: TestContext.Current.CancellationToken ), ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
+        BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, " ", ct: TestContext.Current.CancellationToken ), ErrorText.Format( ReferencesErrors.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
         BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, new string( 'L', BibliographyGeneration.MaximumHeadingLength + 1 ), ct: TestContext.Current.CancellationToken ),
-            ErrorText.Format( ErrorText.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
+            ErrorText.Format( ReferencesErrors.BibliographyHeadingInvalid, BibliographyGeneration.MaximumHeadingLength ) );
         // Issue #393 (valid XHTML): refuse invalid characters before rendering, and escape plain text while keeping supplementary Unicode.
-        BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, "Sources\u0001", ct: TestContext.Current.CancellationToken ), ErrorText.BibliographyHeadingInvalidCharacters );
+        BibliographyRefused( () => BibliographyGeneration.Prepare( scope, apa, "Sources\u0001", ct: TestContext.Current.CancellationToken ), ReferencesErrors.BibliographyHeadingInvalidCharacters );
         var plainHeading = BibliographyGeneration.Prepare( scope, apa, "  Извори < & \U0001F4DA  ", ct: TestContext.Current.CancellationToken );
         var withHeading = BibliographyGeneration.InsertAtEnd( revision.GetDocumentSource( "a.xhtml" ), plainHeading, ct: TestContext.Current.CancellationToken ).Text;
         Assert.Contains( "<h2>Извори &lt; &amp; \U0001F4DA</h2>", withHeading, StringComparison.Ordinal );
         // Issue #393 (preview, heading choice and CSL order): confirming a new heading keeps the exact rendered result.
         var renamed = plainHeading.WithHeading( "  Literatura  " );
         Assert.True( renamed.Heading == "Literatura" && renamed.Entries == plainHeading.Entries && renamed.Findings == plainHeading.Findings );
-        BibliographyRefused( () => plainHeading.WithHeading( "Sources\u0001" ), ErrorText.BibliographyHeadingInvalidCharacters );
+        BibliographyRefused( () => plainHeading.WithHeading( "Sources\u0001" ), ReferencesErrors.BibliographyHeadingInvalidCharacters );
         var citationOnly = CitationStyleCatalog.Import( Encoding.UTF8.GetBytes( CslStyleSource( "<text variable='title'/>" ) ), ct: TestContext.Current.CancellationToken );
         BibliographyRefused( () => BibliographyGeneration.Prepare( scope, new( citationOnly, null ), "Literatura", ct: TestContext.Current.CancellationToken ), ErrorText.Format( ReferenceUiText.BibliographyStyleHasNone, citationOnly.Title ) );
         var documents = CitationScope.Collect( library with

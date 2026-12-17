@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text;
 using System.Xml.Linq;
 
@@ -34,19 +35,19 @@ public static class BookAssets
     {
         if ( !book.IsEpub || book.PackagePath is not { } packagePath || !book.Resources.ContainsKey( path ) || Book.NormalizePath( path ) != path )
         {
-            throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+            throw new InvalidDataException( BookModelErrors.ResourceCannotBeRegistered );
         }
         var package = Book.ReadXml( book.Resources[ packagePath ] );
-        var root = package.Root ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+        var root = package.Root ?? throw new InvalidDataException( BookModelErrors.ResourceCannotBeRegistered );
         var manifest = root.Element( root.Name.Namespace + EpubElements.Manifest )
-            ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+            ?? throw new InvalidDataException( BookModelErrors.ResourceCannotBeRegistered );
         var items = manifest.Elements().ToArray();
         var existing = items.Where( item => Target( book, item ) == path ).ToArray();
         if ( existing.Length > 0 )
         {
             if ( existing.Length != 1 || !StringComparer.OrdinalIgnoreCase.Equals( ( string? ) existing[ 0 ].Attribute( MarkupAttributes.MediaType ), mediaType ) )
             {
-                throw new InvalidDataException( ErrorText.ResourceManifestConflict );
+                throw new InvalidDataException( BookModelErrors.ResourceManifestConflict );
             }
             return;
         }

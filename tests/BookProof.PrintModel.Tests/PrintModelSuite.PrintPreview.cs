@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using System.Globalization;
 using Xunit;
 
@@ -271,7 +272,7 @@ public sealed partial class PrintModelSuite
         buffer.Update( "<html" );
         Assert.True( ( await TransformRefusal( () => session.CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ) ) ).Length > 0
             && SameBooks( session, before.Original, before.Revision ), "An invalid draft was staged into the snapshot" );
-        Assert.True( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ) ) == ErrorText.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
+        Assert.True( await TransformRefusal( () => new EditingSession( new ReviewProject() ).CaptureRevisionWithDraftsAsync( ct: TestContext.Current.CancellationToken ) ) == ProjectsErrors.OpenARevisionEPUBFirst, "A snapshot was taken without a Revision" );
         return;
         static string Source( BookSnapshot snapshot, string path ) => snapshot.TryGetResource( path, out var bytes ) ? Encoding.UTF8.GetString( bytes.AsSpan() ) : "";
     }

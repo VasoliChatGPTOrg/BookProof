@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Text;
 
 namespace Vipl.BookProof.Typography;
@@ -24,7 +25,7 @@ public sealed class TextReview( string source )
     {
         if ( Edits( group, pieces, description, warning ) is not { } edits )
         {
-            Keep( group, start, length, description, ErrorText.TextChangeSplitByMarkup );
+            Keep( group, start, length, description, TypographyErrors.TextChangeSplitByMarkup );
             return;
         }
         Count( edits.Count );
@@ -52,7 +53,7 @@ public sealed class TextReview( string source )
     {
         if ( _changes.Count + _unchanged.Count + added > MaximumEntries )
         {
-            throw new InvalidDataException( ErrorText.TypographyChangeLimit );
+            throw new InvalidDataException( TypographyErrors.TypographyChangeLimit );
         }
     }
 

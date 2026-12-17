@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using AngleSharp.Dom;
 
 namespace Vipl.BookProof.StyleEngine;
@@ -13,7 +14,7 @@ internal static class GeneratedSpanNormalization
     {
         var lexical = SourceXml.Read( source, ct ).Where( element => element is { Local: HtmlTags.Span, Namespace: XmlNamespaces.Xhtml, InBody: true } && generated.Contains( element.Start ) )
             .ToDictionary( element => element.Start );
-        var body = model.Body ?? throw new InvalidDataException( ErrorText.SelectAnXHTMLParagraph );
+        var body = model.Body ?? throw new InvalidDataException( StyleEngineErrors.SelectAnXHTMLParagraph );
         var candidates = body.QuerySelectorAll( HtmlTags.Span )
             .Where( element => element.SourceReference?.Position.Index is { } position && lexical.TryGetValue( position, out var written )
                 && OnlyOwnedAttributes( written, layer ) && StyleOptimizationSafety.NeutralInlineBox( element ) )
@@ -50,12 +51,12 @@ internal static class GeneratedSpanNormalization
             removed.Add( written.Start );
             if ( written.Empty )
             {
-                Delete( written.Start, written.End, ErrorText.OptimizationRemoveSpan );
+                Delete( written.Start, written.End, StyleEngineErrors.OptimizationRemoveSpan );
             }
             else
             {
-                Delete( written.Start, written.OpenEnd, ErrorText.OptimizationRemoveSpan );
-                Delete( written.CloseStart, written.End, ErrorText.OptimizationRemoveSpan );
+                Delete( written.Start, written.OpenEnd, StyleEngineErrors.OptimizationRemoveSpan );
+                Delete( written.CloseStart, written.End, StyleEngineErrors.OptimizationRemoveSpan );
             }
         }
         var merged = 0;
@@ -73,8 +74,8 @@ internal static class GeneratedSpanNormalization
                 || written.Name != second.Name || written.End != second.Start
                 || CssRules.PropertyIdentity( DesignDocument.Formatting( first ) ) != CssRules.PropertyIdentity( DesignDocument.Formatting( next ) ) )
                 continue;
-            Delete( written.CloseStart, written.End, ErrorText.OptimizationMergeSpans );
-            Delete( second.Start, second.OpenEnd, ErrorText.OptimizationMergeSpans );
+            Delete( written.CloseStart, written.End, StyleEngineErrors.OptimizationMergeSpans );
+            Delete( second.Start, second.OpenEnd, StyleEngineErrors.OptimizationMergeSpans );
             removed.Add( second.Start );
             merged ++;
         }

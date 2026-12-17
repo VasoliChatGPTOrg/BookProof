@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using System.Text.Json;
 using static Vipl.BookProof.References.JsonFields;
@@ -14,7 +15,7 @@ internal static class CslJsonImport
         } );
         if ( document.RootElement.ValueKind != JsonValueKind.Array )
         {
-            throw new InvalidDataException( ErrorText.ReferenceImportMalformed );
+            throw new InvalidDataException( ReferencesErrors.ReferenceImportMalformed );
         }
         var items = ImmutableArray.CreateBuilder<BibliographicItem>();
         var invalid = 0;

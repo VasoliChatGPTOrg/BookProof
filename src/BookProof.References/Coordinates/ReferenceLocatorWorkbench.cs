@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>The revision text selected when the reference locators opened: its document, the source it was read from and the range.</summary>
@@ -147,7 +148,7 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
 
     /// <summary>The prepared map of a scheme; a scheme the library does not define is refused as when a map is built for it.</summary>
     private static ReferenceMap MapOf( ImmutableArray<ReferenceMap> maps, string scheme ) =>
-        maps.FirstOrDefault( map => map.Scheme.Id == scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
+        maps.FirstOrDefault( map => map.Scheme.Id == scheme ) ?? throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeUnavailable );
 
     /// <summary>The label of each scheme's innermost coordinate at the place, written by its scheme, in the maps' order.</summary>
     public static ImmutableArray<string> LabelsAt( IEnumerable<ReferenceMap> maps, ReferencePlace place ) => [ .. maps

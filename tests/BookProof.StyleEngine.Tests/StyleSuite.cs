@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using CultureInfo = System.Globalization.CultureInfo;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
@@ -12,14 +13,14 @@ public sealed partial class StyleSuite : StyleFixtureSuite
     [ Fact ]
     public void LocalizeManagedStyleNames()
     {
-        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
-        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
+        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == StyleEngineErrors.BodyTextStyle );
+        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( StyleEngineErrors.HeadingStyle, 2 ) );
         var interfaceCulture = CultureInfo.CurrentUICulture;
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
             var body = BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId );
-            Assert.True( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), CultureInfo.InvariantCulture ) && BookStyles.DisplayName( body ) == ErrorText.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
+            Assert.True( body.Name == StyleEngineErrors.Resources.GetString( nameof( StyleEngineErrors.BodyTextStyle ), CultureInfo.InvariantCulture ) && BookStyles.DisplayName( body ) == StyleEngineErrors.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
                 "Default style names in the book depend on the interface language or are not shown translated" );
             var renamed = body with
             {

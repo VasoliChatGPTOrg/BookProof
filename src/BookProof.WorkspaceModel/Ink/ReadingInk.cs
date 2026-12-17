@@ -1,3 +1,4 @@
+using Vipl.BookProof.WorkspaceModel.Localization;
 using System.Globalization;
 
 namespace Vipl.BookProof.WorkspaceModel;
@@ -51,7 +52,7 @@ public static class ReadingInk
         var length = Math.Min( Math.Abs( blockEnd - blockStart ), source.Length - offset );
         if ( length == 0 || points.Count == 0 || !Enum.IsDefined( tool ) || !IsColor( color ) || !double.IsFinite( width ) || points.Any( point => !IsFinite( point ) ) )
         {
-            throw new InvalidDataException( ErrorText.DrawOnTextToAddInk );
+            throw new InvalidDataException( WorkspaceModelErrors.DrawOnTextToAddInk );
         }
 
         return new( Guid.NewGuid().ToString( "N" ),

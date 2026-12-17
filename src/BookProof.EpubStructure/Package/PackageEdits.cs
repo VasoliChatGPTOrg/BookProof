@@ -9,11 +9,11 @@ public static class PackageEdits
         public Task EditMetadataAsync( MetadataForm form, CancellationToken ct = default )
         {
             var profile = session.Project.Profile;
-            return session.EditRevisionAsync( book => PackageMetadata.Apply( book, form, profile ), ErrorText.TheMetadataChangedBeforeItWasApplied, ct );
+            return session.EditRevisionAsync( book => PackageMetadata.Apply( book, form, profile ), EpubStructureErrors.TheMetadataChangedBeforeItWasApplied, ct );
         }
 
         /// <summary>Updates manifest items and dependent package references together.</summary>
         public Task EditManifestAsync( ManifestForm form, IReadOnlyList<ManifestItem> items, CancellationToken ct = default )
-            => session.EditRevisionAsync( book => PackageManifest.Apply( book, form, items ), ErrorText.TheManifestChangedBeforeItWasApplied, ct );
+            => session.EditRevisionAsync( book => PackageManifest.Apply( book, form, items ), EpubStructureErrors.TheManifestChangedBeforeItWasApplied, ct );
     }
 }

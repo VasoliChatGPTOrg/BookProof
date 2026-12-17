@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Text.Json;
 using Xunit;
 
@@ -430,7 +431,7 @@ public sealed partial class FormattingSuite
         session.Project.After!.Resources[ path ] = bytes;
         var preview = await OptimizationPreview( session );
         Assert.True( preview.Notices.Any( notice => notice.Path == path
-            && notice.Message == ErrorText.OptimizationUncertainReferences ), "An unsupported resource encoding did not report uncertain class references" );
+            && notice.Message == StyleEngineErrors.OptimizationUncertainReferences ), "An unsupported resource encoding did not report uncertain class references" );
         await CheckRetainedForeignStylesAsync( session, preview, path, bytes );
     }
 

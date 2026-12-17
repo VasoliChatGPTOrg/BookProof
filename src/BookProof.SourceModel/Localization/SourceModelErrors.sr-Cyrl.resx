@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from SourceModelErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="InlineFormattingChange" xml:space="preserve">
+    <value>Укључи или искључи форматирање текста</value>
+  </data>
+  <data name="InlineFormattingRequiresBodyText" xml:space="preserve">
+    <value>Изаберите подржани текст XHTML тела без пресецања ознака.</value>
+  </data>
+  <data name="InlineFormattingSplitsAnEntity" xml:space="preserve">
+    <value>Избор дели XML референцу знака. Изаберите цео знак.</value>
+  </data>
+  <data name="InvalidLanguageTag" xml:space="preserve">
+    <value>Унесите исправно обликовану BCP 47 ознаку језика, као што су sr-Latn, sr-Cyrl или en-GB. За празно подешавање језика користите Наследи или Непознат.</value>
+  </data>
+  <data name="LanguageTagLengthLimit" xml:space="preserve">
+    <value>Ознаке језика су ограничене на {0} знакова.</value>
+  </data>
+  <data name="OptimizationNormalizeClasses" xml:space="preserve">
+    <value>Нормализуј генерисане класе обликовања</value>
+  </data>
+  <data name="RemoveClosingTag" xml:space="preserve">
+    <value>Уклони затварајућу ознаку</value>
+  </data>
+  <data name="RemoveOpeningTag" xml:space="preserve">
+    <value>Уклони отварајућу ознаку</value>
+  </data>
+  <data name="SelectTextForInlineFormatting" xml:space="preserve">
+    <value>Прво изаберите текст за форматирање.</value>
+  </data>
+  <data name="TheSelectionSplitsAUnicodeCharacter" xml:space="preserve">
+    <value>Избор дели Unicode знак.</value>
+  </data>
+  <data name="TheSourceSelectionIsOutOfDate" xml:space="preserve">
+    <value>Избор у извору је застарео.</value>
+  </data>
+  <data name="ThisSourceDeclaresABaseURIUseBookTo" xml:space="preserve">
+    <value>Овај извор декларише основни URI. За навигацију кроз његове ресурсе користите Књигу; релативно разрешавање се не претпоставља.</value>
+  </data>
+</root>

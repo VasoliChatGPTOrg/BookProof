@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ARetainedProjectAttachmentConflictsWithACurrentEntry" xml:space="preserve">
+    <value>A retained project attachment conflicts with a current entry: {0}</value>
+  </data>
+  <data name="AnnotationsChanged" xml:space="preserve">
+    <value>The annotations changed meanwhile; try again.</value>
+  </data>
+  <data name="ApplyOrDiscardDraftsBeforeReplacingABook" xml:space="preserve">
+    <value>Apply or discard drafts before replacing a book.</value>
+  </data>
+  <data name="ApplyOrDiscardTheDraftsOfBeforeUndoRedo" xml:space="preserve">
+    <value>Apply or discard the drafts of {0} before Undo or Redo of committed changes.</value>
+  </data>
+  <data name="BufferBelongsToAnotherSession" xml:space="preserve">
+    <value>Buffer belongs to another session.</value>
+  </data>
+  <data name="CompatibilityCopyRequired" xml:space="preserve">
+    <value>Save a compatibility copy with a different filename. The original project is protected from overwrite.</value>
+  </data>
+  <data name="ContentRequiresValidDrafts" xml:space="preserve">
+    <value>Fix invalid source drafts before editing this content.</value>
+  </data>
+  <data name="DraftConflictInReloadOrDiscardTheDraft" xml:space="preserve">
+    <value>Draft conflict in {0}; reload or discard the draft.</value>
+  </data>
+  <data name="DraftHistoryNoLongerMatchesTheSource" xml:space="preserve">
+    <value>Draft history no longer matches the source.</value>
+  </data>
+  <data name="FixOrDiscardTheInvalidDraftOf" xml:space="preserve">
+    <value>{0} has an invalid draft. Fix or discard it before the Revision changes; valid drafts are committed with the change.</value>
+  </data>
+  <data name="InkChanged" xml:space="preserve">
+    <value>The ink changed meanwhile; try again.</value>
+  </data>
+  <data name="InvalidProjectManifest" xml:space="preserve">
+    <value>Invalid project manifest.</value>
+  </data>
+  <data name="InvalidWorkspaceSettings" xml:space="preserve">
+    <value>Invalid workspace settings; default views were restored.</value>
+  </data>
+  <data name="MissingBook" xml:space="preserve">
+    <value>Missing book: {0}</value>
+  </data>
+  <data name="NoBookToRemove" xml:space="preserve">
+    <value>There is no book on that side to remove.</value>
+  </data>
+  <data name="NotABookProofProject" xml:space="preserve">
+    <value>Not a BookProof project.</value>
+  </data>
+  <data name="OpenABookFirst" xml:space="preserve">
+    <value>Open a book first.</value>
+  </data>
+  <data name="OpenARevisionEPUBFirst" xml:space="preserve">
+    <value>Open a revision EPUB first.</value>
+  </data>
+  <data name="OpenARevisionFirst" xml:space="preserve">
+    <value>Open a revision first.</value>
+  </data>
+  <data name="OptimizationTargetChanged" xml:space="preserve">
+    <value>The revision, drafts or profile changed. Preview optimization again.</value>
+  </data>
+  <data name="ProjectComparisonScopeIsUnsupportedTheProjectHasNot" xml:space="preserve">
+    <value>Project comparison scope is unsupported. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectContainsADuplicateArchiveEntry" xml:space="preserve">
+    <value>Project contains a duplicate archive entry: {0}</value>
+  </data>
+  <data name="ProjectContainsANoncanonicalArchivePath" xml:space="preserve">
+    <value>Project contains a noncanonical archive path: {0}</value>
+  </data>
+  <data name="ProjectExceedsTheDecompressedSizeLimit" xml:space="preserve">
+    <value>Project exceeds the decompressed size limit.</value>
+  </data>
+  <data name="ProjectManifestContainsADuplicateField" xml:space="preserve">
+    <value>Project manifest contains a duplicate field: {0}</value>
+  </data>
+  <data name="ProjectManifestIsIncompatibleOrMalformedAtTheProject" xml:space="preserve">
+    <value>Project manifest is incompatible or malformed at {0}. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectPageMappingContainsANullCalibrationAnchorThe" xml:space="preserve">
+    <value>Project page mapping contains a null calibration anchor. The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectReviewStateIsMissingOrInvalidOptionsProfile" xml:space="preserve">
+    <value>Project review state is missing or invalid (Options, Profile, Mapping or Reviewed). The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectValidationProfileIsInvalidTheProjectHasNot" xml:space="preserve">
+    <value>Project validation profile is invalid: {0} The project has not been opened or changed.</value>
+  </data>
+  <data name="ProjectVersionIsMissingOrInvalidBookProofSupportsProject" xml:space="preserve">
+    <value>Project version is missing or invalid. BookProof supports project versions 1 and 2.</value>
+  </data>
+  <data name="ProjectVersionIsUnsupportedThisBookProofSupportsVersions1" xml:space="preserve">
+    <value>Project version {0} is unsupported. This BookProof supports versions 1 and 2. Open it with a compatible BookProof version; the file and current workspace are unchanged.</value>
+  </data>
+  <data name="SourceTransformationChanged" xml:space="preserve">
+    <value>The source changed after the preview. Open a new preview before applying edits.</value>
+  </data>
+  <data name="TheOriginalIsReadOnly" xml:space="preserve">
+    <value>The original is read only.</value>
+  </data>
+  <data name="TheProjectManifestMustBeAJSONObject" xml:space="preserve">
+    <value>The project manifest must be a JSON object.</value>
+  </data>
+  <data name="TheRevisionChangedWhileApplyingDraftsRetryWithThe" xml:space="preserve">
+    <value>The revision changed while applying drafts; retry with the current book.</value>
+  </data>
+  <data name="TheRevisionMustBeAnEPUB" xml:space="preserve">
+    <value>The revision must be an EPUB.</value>
+  </data>
+  <data name="TheSessionChangedWhileRestoringHistoryYourCurrentWork" xml:space="preserve">
+    <value>The session changed while restoring history. Your current work is retained.</value>
+  </data>
+  <data name="UnsupportedDockingSettings" xml:space="preserve">
+    <value>Unsupported docking settings; safe tool defaults were restored. Save a compatibility copy.</value>
+  </data>
+  <data name="UnsupportedSavedLayout" xml:space="preserve">
+    <value>Unsupported saved workspace layout; safe defaults were restored for that layout.</value>
+  </data>
+  <data name="UnsupportedWorkspaceSettings" xml:space="preserve">
+    <value>Unsupported workspace settings version; default views were restored.</value>
+  </data>
+  <data name="WorkspaceSettingsCouldNotBeFullyRestoredSaveA" xml:space="preserve">
+    <value>Workspace settings could not be fully restored. Save a compatibility copy with a different filename; the original project must remain unchanged.</value>
+  </data>
+</root>

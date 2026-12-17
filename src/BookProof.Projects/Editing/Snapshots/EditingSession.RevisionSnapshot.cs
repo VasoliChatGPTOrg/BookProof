@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -10,7 +11,7 @@ public sealed partial class EditingSession
     /// <exception cref="BookOperationRefusedException">No Revision is open, or a draft is invalid or conflicts with its source.</exception>
     public async Task<BookSnapshot> CaptureRevisionWithDraftsAsync( CancellationToken ct = default )
     {
-        var book = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionEPUBFirst );
+        var book = Project.After ?? throw new BookOperationRefusedException( ProjectsErrors.OpenARevisionEPUBFirst );
         var drafts = CaptureRevisionDrafts( book );
         var snapshot = BookSnapshot.Capture( book, ct );
         if ( drafts.IsEmpty )

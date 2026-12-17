@@ -48,7 +48,7 @@ public static partial class SourceFormatting
         return new( source,
             formatted.Text,
             formatted.Edits.Select( edit => new SourceCleanupChange( edit.Start, edit.Before.Length,
-                edit.Before, edit.After, ErrorText.SourceTagAttributesFormatted ) ).ToArray() );
+                edit.Before, edit.After, SourceEditingErrors.SourceTagAttributesFormatted ) ).ToArray() );
     }
 
     private static FormattedSource FormatXhtml( string source, int start, int end, CancellationToken ct, SourceLineFormat? options = null )
@@ -64,7 +64,7 @@ public static partial class SourceFormatting
 
         var result = SourceText.ApplyEdits( source, edits.Select( edit => ( edit.Start, edit.Before.Length, edit.After ) ), ct );
         return !Equivalent( source, result )
-            ? throw new InvalidDataException( ErrorText.FormattingWouldChangeXMLContentSourceWasRetained )
+            ? throw new InvalidDataException( SourceEditingErrors.FormattingWouldChangeXMLContentSourceWasRetained )
             : new( result, edits.AsReadOnly() );
     }
 

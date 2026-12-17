@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.RichContent;
@@ -21,19 +22,19 @@ public static class ClipboardTables
         ct.ThrowIfCancellationRequested();
         if ( content.Text?.Length > ClipboardSanitizer.MaximumCharacters || content.Html?.Length > ClipboardSanitizer.MaximumCharacters )
         {
-            throw new InvalidDataException( ErrorText.ClipboardContentTooLarge );
+            throw new InvalidDataException( BlockEditingErrors.ClipboardContentTooLarge );
         }
 
         var rows = ( content.Html is { Length: > 0 } html ? FromHtml( html, ct ) : null ) ?? FromText( content.Text ?? "" );
         var columns = rows.Length == 0 ? 0 : rows.Max( row => row.Length );
         if ( rows.Length == 0 || columns == 0 || rows.All( row => row.All( string.IsNullOrWhiteSpace ) ) )
         {
-            throw new InvalidDataException( ErrorText.ClipboardHasNoTable );
+            throw new InvalidDataException( RichContentText.ClipboardHasNoTable );
         }
 
         if ( rows.Length > TableGeometry.MaximumRows || columns > TableGeometry.MaximumColumnSpan || ( long ) rows.Length * columns > TableGeometry.MaximumGridSlots )
         {
-            throw new InvalidDataException( ErrorText.TableCreationRangeInvalid );
+            throw new InvalidDataException( RichContentText.TableCreationRangeInvalid );
         }
 
         return new( rows, columns );
@@ -48,7 +49,7 @@ public static class ClipboardTables
         var cells = rows.Select( row => row.Children.Where( cell => cell.LocalName is HtmlTags.TableCell or HtmlTags.TableHeader ).ToArray() ).ToArray();
         ct.ThrowIfCancellationRequested();
         return cells.SelectMany( row => row ).Any( cell => Span( cell.GetAttribute( MarkupAttributes.Colspan ) ) || Span( cell.GetAttribute( MarkupAttributes.Rowspan ) ) )
-            ? throw new InvalidDataException( ErrorText.ClipboardTableHasSpans )
+            ? throw new InvalidDataException( RichContentText.ClipboardTableHasSpans )
             : [ .. cells.Select( row => row.Select( cell => Clean( cell.TextContent ) ).ToImmutableArray() ) ];
     }
 

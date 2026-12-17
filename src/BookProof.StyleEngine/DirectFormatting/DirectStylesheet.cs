@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -203,7 +204,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
             var end = css.IndexOf( "\n*/", Header.Length, StringComparison.Ordinal );
             if ( end < 0 )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectStylesheetDamaged, path ) );
             }
 
             DirectStyleCatalog parsed;
@@ -213,13 +214,13 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
             }
             catch ( JsonException error )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ), error );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectStylesheetDamaged, path ), error );
             }
 
             var normalized = Normalize( parsed, path );
             if ( requireUnchanged && css != Serialize( normalized ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetChanged, path ) );
+                throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectStylesheetChanged, path ) );
             }
 
             return new( path, normalized );
@@ -236,7 +237,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
         if ( value.Namespace is not { } classNamespace || !ClassNamespace().IsMatch( classNamespace ) || value.NextClassId < 1 || value.Styles.IsDefault ||
             SavedEntries.HasNullEntry( value.Styles ) || value.Styles.Any( style => string.IsNullOrEmpty( style.ClassName ) ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
+            throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectStylesheetDamaged, path ) );
         }
 
         var styles = value.Styles.Select( style => style with
@@ -247,7 +248,7 @@ internal sealed partial class DirectStylesheet( string path, DirectStyleCatalog 
             !style.ClassName.StartsWith( classNamespace, StringComparison.Ordinal ) || style.Properties.Count == 0 ||
             !int.TryParse( style.ClassName[ classNamespace.Length .. ], NumberStyles.None, CultureInfo.InvariantCulture, out var id ) || id < 1 || id >= value.NextClassId ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.DirectStylesheetDamaged, path ) );
+            throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.DirectStylesheetDamaged, path ) );
         }
 
         return value with

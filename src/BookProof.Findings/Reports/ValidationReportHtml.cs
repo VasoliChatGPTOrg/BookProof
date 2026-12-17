@@ -12,19 +12,19 @@ internal static class ValidationReportHtml
 
     internal static string Render( ValidationReportDocument report )
     {
-        var title = Encode( ErrorText.ValidationReportTitle );
+        var title = Encode( FindingsText.ValidationReportTitle );
         var html = new StringBuilder();
         html.Append( Markup, $"<!doctype html><html lang=\"{Encode( CultureInfo.CurrentUICulture.Name )}\"><head><meta charset=\"utf-8\"><title>{title}</title></head><body><h1>{title}</h1>" );
         html.Append( Markup, $"<p>{Encode( report.RevisionName )} · {Encode( report.OriginalName )} · {Encode( report.Scope )}</p>" );
-        html.Append( Markup, $"<p>{Encode( ErrorText.Format( ErrorText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) )}</p>" );
-        html.Append( Markup, $"<p>{Encode( ErrorText.Format( ErrorText.ValidationReportSummary, report.Errors, report.Warnings ) )}</p>" );
+        html.Append( Markup, $"<p>{Encode( ErrorText.Format( FindingsText.ValidationReportSnapshot, report.ValidatedAtUtc, report.CapturedProjectVersion, report.AtExport.CurrentProjectVersion ) )}</p>" );
+        html.Append( Markup, $"<p>{Encode( ErrorText.Format( FindingsText.ValidationReportSummary, report.Errors, report.Warnings ) )}</p>" );
         if ( report.AtExport.CommittedResultsStale )
         {
-            html.Append( Markup, $"<p><strong>{Encode( ErrorText.ValidationReportStale )}</strong></p>" );
+            html.Append( Markup, $"<p><strong>{Encode( FindingsText.ValidationReportStale )}</strong></p>" );
         }
         if ( report.AtExport.HasUnvalidatedDrafts )
         {
-            html.Append( Markup, $"<p>{Encode( ErrorText.ValidationReportDrafts )}</p><ul>" );
+            html.Append( Markup, $"<p>{Encode( FindingsText.ValidationReportDrafts )}</p><ul>" );
             foreach ( var draft in report.AtExport.UnvalidatedDrafts )
             {
                 html.Append( Markup, $"<li>{Encode( draft.Path )}</li>" );
@@ -36,8 +36,8 @@ internal static class ValidationReportHtml
             html.Append( Markup, $"<p>{Encode( failure )}</p>" );
         }
 
-        html.Append( Markup, $"<table><caption>{Encode( ErrorText.ValidationHtmlFindings )}</caption><thead><tr>" );
-        foreach ( var heading in ErrorText.ValidationHtmlColumns.Split( '|' ) )
+        html.Append( Markup, $"<table><caption>{Encode( FindingsText.ValidationHtmlFindings )}</caption><thead><tr>" );
+        foreach ( var heading in FindingsText.ValidationHtmlColumns.Split( '|' ) )
         {
             html.Append( Markup, $"<th scope=\"col\">{Encode( heading )}</th>" );
         }

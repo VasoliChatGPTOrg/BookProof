@@ -1,3 +1,4 @@
+using Vipl.BookProof.SourceModel.Localization;
 namespace Vipl.BookProof.SourceModel;
 
 public sealed record SourceStructureResult( string Text, int Anchor, int Active );
@@ -11,12 +12,12 @@ public static class SourceStructure
         SourceText.ValidateXhtml( source );
         if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
         {
-            throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );
+            throw new InvalidDataException( SourceModelErrors.TheSourceSelectionIsOutOfDate );
         }
 
         if ( new[] { anchor, active }.Any( offset => SourceText.SplitsSurrogate( source, offset ) ) )
         {
-            throw new InvalidDataException( ErrorText.TheSelectionSplitsAUnicodeCharacter );
+            throw new InvalidDataException( SourceModelErrors.TheSelectionSplitsAUnicodeCharacter );
         }
     }
 

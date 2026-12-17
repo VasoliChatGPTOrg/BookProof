@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 using System.Globalization;
 using System.Net;
 using System.Security;
@@ -56,7 +57,7 @@ public static partial class SourceIndex
         var entries = Sorted( reading.Entries, language );
         if ( entries.Count == 0 )
         {
-            throw new InvalidDataException( ErrorText.TheBookHasNoIndexTerms );
+            throw new InvalidDataException( NotesErrors.TheBookHasNoIndexTerms );
         }
 
         var markup = new StringBuilder();

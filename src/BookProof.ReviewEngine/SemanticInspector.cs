@@ -1,3 +1,4 @@
+using Vipl.BookProof.Validation.Localization;
 using AngleSharp.Dom;
 using static Vipl.BookProof.Validation.InspectionRow;
 
@@ -5,8 +6,8 @@ namespace Vipl.BookProof.ReviewEngine;
 
 public static class SemanticInspector
 {
-    private static readonly InspectionMessage WholeBook = new( nameof( ErrorText.InspectionWholeBookLocation ) );
-    private static readonly InspectionMessage PackageMetadata = new( nameof( ErrorText.InspectionPackageMetadataLocation ) );
+    private static readonly InspectionMessage WholeBook = new( nameof( ValidationErrors.InspectionWholeBookLocation ) );
+    private static readonly InspectionMessage PackageMetadata = new( nameof( ValidationErrors.InspectionPackageMetadataLocation ) );
 
     public static List<InspectionRow> CompareSemantics( Book before, Book after, CancellationToken cancellationToken = default )
         => Audit( before, after, cancellationToken ).Rows;
@@ -79,7 +80,7 @@ public static class SemanticInspector
             var afterContext = Context( _right, match.Position );
             if ( beforeContext == afterContext )
                 return;
-            var message = new InspectionMessage( nameof( ErrorText.InspectionPageContextHelp ), page.Label );
+            var message = new InspectionMessage( nameof( ValidationErrors.InspectionPageContextHelp ), page.Label );
             _rows.Add( ForRule( ChangeCategory, InspectionRule.PageContextChanged, message, page.Key,
                 WarningSeverity, ContextText( beforeContext, afterContext ) ) with
             {
@@ -129,7 +130,7 @@ public static class SemanticInspector
                 WarningSeverity,
                 pair.Revision is { Reference: { } reference, ReferenceDocument: { } document } ? _afterSource.Element( document, reference ) : revised );
             Report( FootnoteChange.TextChanged, InspectionRule.FootnoteTextChanged, pair.Label, WarningSeverity, revised,
-                new InspectionMessage( nameof( ErrorText.InspectionNoteContext ), pair.Original?.Text, pair.Revision?.Text ) );
+                new InspectionMessage( nameof( ValidationErrors.InspectionNoteContext ), pair.Original?.Text, pair.Revision?.Text ) );
             return;
 
             void Report( FootnoteChange change, InspectionRule rule, string value, string severity, InspectionSource? source, InspectionMessage? detail = null )
@@ -151,8 +152,8 @@ public static class SemanticInspector
                 var revised = MetadataText( after, key );
                 if ( original == revised )
                     continue;
-                var name = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedName ), key );
-                var value = new InspectionMessage( nameof( ErrorText.InspectionMetadataChangedValue ) );
+                var name = new InspectionMessage( nameof( ValidationErrors.InspectionMetadataChangedName ), key );
+                var value = new InspectionMessage( nameof( ValidationErrors.InspectionMetadataChangedValue ) );
                 var detail = ContextText( original, revised );
                 _rows.Add( ForChange( name, value, PackageMetadata, detail ) with
                 {
@@ -168,7 +169,7 @@ public static class SemanticInspector
         [ .. book.AllDocuments.SelectMany( document => document.Dom.All.Where( Semantics.IsNoteRef ).Select( element => ( document, element ) ) ) ];
 
     private static InspectionMessage ContextText( string before, string after ) =>
-        new( nameof( ErrorText.InspectionSideBySideContext ), before, after );
+        new( nameof( ValidationErrors.InspectionSideBySideContext ), before, after );
 
     private static string Context( TextProjection p, int position ) => p.ContextAt( position );
 }

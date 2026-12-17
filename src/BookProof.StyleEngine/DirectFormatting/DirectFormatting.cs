@@ -1,3 +1,6 @@
+using Vipl.BookProof.DocumentModel.Localization;
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.StyleEngine.Localization;
 namespace Vipl.BookProof.StyleEngine;
 
 public static class DirectFormatting
@@ -12,7 +15,7 @@ public static class DirectFormatting
     {
         if ( properties.Count == 0 || properties.Any( pair => string.IsNullOrEmpty( pair.Key ) || pair.Value is null ) )
         {
-            throw new InvalidDataException( ErrorText.SelectDirectFormattingProperties );
+            throw new InvalidDataException( StyleEngineErrors.SelectDirectFormattingProperties );
         }
 
         var ordinary = properties.Where( pair => !IsImageLayout( pair ) ).ToDictionary( StringComparer.Ordinal );
@@ -35,13 +38,13 @@ public static class DirectFormatting
     {
         if ( book.GetDocumentSource( path ) != source )
         {
-            throw new BookOperationRefusedException( ErrorText.ImageContextChanged );
+            throw new BookOperationRefusedException( StyleEngineErrors.ImageContextChanged );
         }
         var target = ImageTarget( source, anchor, active, ct )
-                    ?? throw new InvalidDataException( ErrorText.PlaceImageCaretOrSelectImage );
+                    ?? throw new InvalidDataException( StyleEngineErrors.PlaceImageCaretOrSelectImage );
         if ( alignment is not ( "left" or "center" or "right" ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.UnsupportedValue, CssProperties.TextAlign, alignment ) );
+            throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.UnsupportedValue, CssProperties.TextAlign, alignment ) );
         }
         var properties = new Dictionary<string, string>( StringComparer.Ordinal );
         if ( target.Local == HtmlTags.Figure )
@@ -56,7 +59,7 @@ public static class DirectFormatting
         }
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
         var classes = layer.RewriteClasses( GeneratedStyleNormalization.Tokens( target ), style, legacy );
-        var change = SourceClassEditing.Replace( source, target, classes, ErrorText.InlineFormattingChange );
+        var change = SourceClassEditing.Replace( source, target, classes, SourceModelErrors.InlineFormattingChange );
         var preview = SourceCleanupPreview.Apply( source, change is null ? [] : [ change ], ct );
         var link = SourceStylesheetLink.Preview( path, preview.After, layer.Path, ct );
         await book.ReplaceDocumentSourceAsync( path, link.After, ct ).ConfigureAwait( false );
@@ -72,7 +75,7 @@ public static class DirectFormatting
     {
         if ( book.GetDocumentSource( target.Path ) != target.Source )
         {
-            throw new BookOperationRefusedException( ErrorText.TheTextChangedBeforeItsCharacterFormattingWasApplied );
+            throw new BookOperationRefusedException( StyleEngineErrors.TheTextChangedBeforeItsCharacterFormattingWasApplied );
         }
 
         var ( existing, layer, style, legacy ) = Prepare( book, properties, profile, ct );
@@ -101,10 +104,10 @@ public static class DirectFormatting
             if ( DesignDocument.SourceStart( block ) is not { } start || !elements.TryGetValue( start, out var written )
                 || written.Namespace != XmlNamespaces.Xhtml || !written.InBody )
             {
-                throw new InvalidDataException( ErrorText.TheSelectedParagraphNoLongerExists );
+                throw new InvalidDataException( DocumentModelErrors.TheSelectedParagraphNoLongerExists );
             }
             var classes = layer.RewriteClasses( block.ClassList.ToArray(), style, legacy );
-            if ( SourceClassEditing.Replace( source, written, classes, ErrorText.InlineFormattingChange ) is { } change )
+            if ( SourceClassEditing.Replace( source, written, classes, SourceModelErrors.InlineFormattingChange ) is { } change )
             {
                 changes.Add( change );
             }
@@ -122,7 +125,7 @@ public static class DirectFormatting
     {
         if ( !book.IsEpub )
         {
-            throw new BookOperationRefusedException( ErrorText.DirectFormattingRequiresRevision );
+            throw new BookOperationRefusedException( StyleEngineErrors.DirectFormattingRequiresRevision );
         }
 
         var findings = EditConformance.Findings( book, profile, ct );

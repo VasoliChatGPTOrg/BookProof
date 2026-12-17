@@ -1,3 +1,5 @@
+using Vipl.BookProof.SourceModel.Localization;
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Net;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
@@ -36,7 +38,7 @@ public static class SourceCaretNavigation
                 tag ? 0 : 1,
                 element.End - element.Start );
         }
-        return result ?? throw new InvalidDataException( ErrorText.PlaceTheCaretInsideAnXMLElementOrTag );
+        return result ?? throw new InvalidDataException( BlockEditingErrors.PlaceTheCaretInsideAnXMLElementOrTag );
         void Choose( SourceTagTarget target, int candidatePriority, int candidateSize )
         {
             if ( candidatePriority >= priority && ( candidatePriority != priority || candidateSize >= size ) )
@@ -72,7 +74,7 @@ public static class SourceCaretNavigation
             throw new InvalidDataException( SourceEditingText.PlaceTheCaretInsideACompleteHrefSrcPoster );
         }
 
-        return hasBase ? throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo ) : found;
+        return hasBase ? throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo ) : found;
     }
 
     /// <summary>A raw attribute in tag source; <see cref="HasValue"/> is false for a name without an assignment.</summary>
@@ -98,7 +100,7 @@ public static class SourceCaretNavigation
             throw new InvalidDataException( SourceEditingText.PlaceTheCaretInsideACompleteLocalResourceReference );
         }
 
-        return hasBase ? throw new InvalidDataException( ErrorText.ThisSourceDeclaresABaseURIUseBookTo ) : found;
+        return hasBase ? throw new InvalidDataException( SourceModelErrors.ThisSourceDeclaresABaseURIUseBookTo ) : found;
     }
 
     /// <summary>The resource reference whose value holds the caret in this element's start tag; a duplicated attribute is ambiguous.</summary>

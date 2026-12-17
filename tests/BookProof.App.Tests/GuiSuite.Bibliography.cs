@@ -1,5 +1,5 @@
+using Vipl.BookProof.References.Localization;
 using System.Xml.Linq;
-using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -78,7 +78,7 @@ internal sealed partial class GuiSuite
             Find<TextBox>( preview, "BibliographyHeading" ).Text = "Sources\u0001";
             Dispatcher.UIThread.RunJobs();
             Check( !Find<Button>( preview, "BibliographyInsert" ).IsEnabled &&
-                DialogText( preview, "BibliographySummary" ) == CoreErrorText.BibliographyHeadingInvalidCharacters );
+                DialogText( preview, "BibliographySummary" ) == ReferencesErrors.BibliographyHeadingInvalidCharacters );
             InvokeTextDialogButton( preview, ControlsText.Cancel, cancelling );
             Check( buffer.Draft == before && studio.Session.HistoryCount == history && !studio.Session.Dirty, "Cancelling changed the draft or the project" );
 

@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
 
@@ -245,7 +246,7 @@ public static class TransformPipeline
                 }
                 catch ( XmlException error )
                 {
-                    throw new InvalidDataException( ErrorText.Format( ErrorText.Message, path, error.Message ), error );
+                    throw new InvalidDataException( ErrorText.Format( BookModelErrors.Message, path, error.Message ), error );
                 }
 
                 _sources[ document ].Apply( edits );

@@ -1,6 +1,6 @@
+using Vipl.BookProof.Typography.Localization;
 using Vipl.BookProof.Automation.Localization;
 
-using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -33,7 +33,7 @@ internal sealed partial class GuiSuite
 
             Find<ComboBox>( dialog, "NormalizationKind" ).SelectedIndex = ( int ) TextNormalizationKind.CyrillicToLatin;
             RunTransformDryRun( dialog );
-            var transliteration = CoreErrorText.SerbianTransliterationChange;
+            var transliteration = TypographyErrors.SerbianTransliterationChange;
             Check( Find<TextBlock>( dialog, "TransformStatus" ).Text == UiText.Format( AutomationText.PreparationSummary, 6, 2, 1 )
                 && ChangeRows( dialog ).SequenceEqual( [ NormalizationRow( 1, "book.xhtml", "Љубав", "Ljubav" ),
                     NormalizationRow( 2, "book.xhtml", "и", "i" ),
@@ -42,7 +42,7 @@ internal sealed partial class GuiSuite
                     NormalizationRow( 5, "second.xhtml", "Ђорђе", "Đorđe" ),
                     NormalizationRow( 6, "second.xhtml", "чита", "čita" ) ] ),
                 "The preview did not list each Cyrillic word of both chapters: " + string.Join( " | ", ChangeRows( dialog ) ) );
-            Check( NoteRows( dialog ).SequenceEqual( [ UiText.Format( AutomationText.PreparationNoteRow, "book.xhtml", "мысль", CoreErrorText.TransliterationOutsideAlphabet ) ] ),
+            Check( NoteRows( dialog ).SequenceEqual( [ UiText.Format( AutomationText.PreparationNoteRow, "book.xhtml", "мысль", TypographyErrors.TransliterationOutsideAlphabet ) ] ),
                 "The foreign word was not listed as left as written with its reason" );
             Check( PreviewLeftUnchanged( studio, baseline ), "The preview changed the Revision, a draft or the history" );
             Check( Compares( dialog, "Љубав", "Ljubav",
@@ -79,12 +79,12 @@ internal sealed partial class GuiSuite
             kind.SelectedIndex = ( int ) TextNormalizationKind.AsciiFolding;
             Check( !unspecified.IsEnabled && Find<TextBlock>( dialog, "NormalizationKindHelp" ).Text == AutomationText.NormalizationAsciiHelp, "ASCII spelling kept the script option" );
             RunTransformDryRun( dialog );
-            var ascii = CoreErrorText.AsciiFoldingChange;
+            var ascii = TypographyErrors.AsciiFoldingChange;
             Check( ChangeRows( dialog ).SequenceEqual( [ UiText.Format( AutomationText.NormalizationChangeWarned, NormalizationRow( 1, "book.xhtml", "Đorđe", "Djordje", ascii ) ),
                 UiText.Format( AutomationText.NormalizationChangeWarned, NormalizationRow( 2, "book.xhtml", "čita", "cita", ascii ) ) ] )
                 && Find<TextBlock>( dialog, "TransformCompareNote" ).Text == UiText.Format( AutomationText.PreparationCompareChange, 1, ascii, "book.xhtml",
-                    AutomationText.TransformChangeStateAccepted, CoreErrorText.AsciiFoldingLossy )
-                && NoteRows( dialog ).Length == 7 && NoteRows( dialog ).All( row => row.EndsWith( CoreErrorText.AsciiFoldingNoSpelling, StringComparison.Ordinal ) ),
+                    AutomationText.TransformChangeStateAccepted, TypographyErrors.AsciiFoldingLossy )
+                && NoteRows( dialog ).Length == 7 && NoteRows( dialog ).All( row => row.EndsWith( TypographyErrors.AsciiFoldingNoSpelling, StringComparison.Ordinal ) ),
                 "ASCII spelling did not warn on each change or list the Cyrillic words: " + string.Join( " | ", ChangeRows( dialog ) ) );
 
             kind.SelectedIndex = ( int ) TextNormalizationKind.SmartPunctuation;
@@ -134,7 +134,7 @@ internal sealed partial class GuiSuite
 
     /// <summary>The row of an accepted change of a normalization, by default the Serbian transliteration.</summary>
     private static string NormalizationRow( int number, string path, string before, string after, string? kind = null ) =>
-        UiText.Format( AutomationText.TransformChangeAccepted, number, kind ?? CoreErrorText.SerbianTransliterationChange, path, before, after );
+        UiText.Format( AutomationText.TransformChangeAccepted, number, kind ?? TypographyErrors.SerbianTransliterationChange, path, before, after );
 
     private static string[] NoteRows( Window dialog ) => [ .. Find<ListBox>( dialog, "PreparationNotes" ).Items.OfType<string>() ];
 }

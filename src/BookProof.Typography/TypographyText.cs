@@ -1,3 +1,4 @@
+using Vipl.BookProof.Typography.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -59,7 +60,7 @@ public sealed partial record TypographyText( string Text, ImmutableArray<SourceT
         }
         catch ( XmlException error )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TextChangeNeedsWellFormedXhtml, error.LineNumber, error.LinePosition ), error );
+            throw new InvalidDataException( ErrorText.Format( TypographyErrors.TextChangeNeedsWellFormedXhtml, error.LineNumber, error.LinePosition ), error );
         }
     }
 

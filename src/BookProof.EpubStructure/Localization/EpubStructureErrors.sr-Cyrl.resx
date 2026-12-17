@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from EpubStructureErrors.sr-Latn.resx by transliteration (#521, docs/design/localization.md). Do not edit: run the tools/BookProof.Catalogs program from the repository root. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EnterABookIdentifier" xml:space="preserve">
+    <value>Унесите идентификатор; EPUB мора да га има.</value>
+  </data>
+  <data name="EnterABookTitle" xml:space="preserve">
+    <value>Унесите наслов; EPUB мора да га има.</value>
+  </data>
+  <data name="ManifestIdInvalid" xml:space="preserve">
+    <value>„{0}” није исправан XML ID.</value>
+  </data>
+  <data name="ManifestIdRepeated" xml:space="preserve">
+    <value>ID {0} користи више од једне ставке.</value>
+  </data>
+  <data name="ManifestItemCannotBeApplied" xml:space="preserve">
+    <value>{0} не може да се примени: {1}</value>
+  </data>
+  <data name="ManifestMediaTypeInvalid" xml:space="preserve">
+    <value>„{0}” није media type.</value>
+  </data>
+  <data name="ManifestNavigationNeedsXhtml" xml:space="preserve">
+    <value>Само XHTML ставка може бити навигациони документ.</value>
+  </data>
+  <data name="ManifestNavigationRepeated" xml:space="preserve">
+    <value>Само једна ставка може бити навигациони документ.</value>
+  </data>
+  <data name="MetadataEntryCannotBeEdited" xml:space="preserve">
+    <value>{0} нема једну вредност која може да се уреди; остаје непромењен.</value>
+  </data>
+  <data name="MetadataValueCannotBeEmpty" xml:space="preserve">
+    <value>{0} не може да буде празно; BookProof задржава постојеће метаподатке уместо да их уклања.</value>
+  </data>
+  <data name="MetadataValueHasCharactersXmlCannotHold" xml:space="preserve">
+    <value>{0} садржи знакове које XML не може да садржи.</value>
+  </data>
+  <data name="OnlyBinaryImagesAndFontsCanBeReplaced" xml:space="preserve">
+    <value>Могу да се замене само PNG, JPEG, GIF и WebP слике и TrueType, OpenType, WOFF и WOFF2 фонтови; {0} је {1}.</value>
+  </data>
+  <data name="StructureFileMissing" xml:space="preserve">
+    <value>Датотека {0} није у књизи.</value>
+  </data>
+  <data name="StructureFileNotInManifest" xml:space="preserve">
+    <value>Манифест не наводи ову датотеку.</value>
+  </data>
+  <data name="StructureSpineItemNotADocument" xml:space="preserve">
+    <value>Ставка редоследа читања {0} није читљив XHTML документ.</value>
+  </data>
+  <data name="StructureSpineItemNotInManifest" xml:space="preserve">
+    <value>Редослед читања наводи ставку „{0}“ коју манифест не садржи.</value>
+  </data>
+  <data name="StructureSpineItemRepeated" xml:space="preserve">
+    <value>Редослед читања наводи {0} више пута.</value>
+  </data>
+  <data name="TheActiveProfileDoesNotPermitMetadata" xml:space="preserve">
+    <value>Активни профил валидације не дозвољава метаподатак {0}.</value>
+  </data>
+  <data name="TheManifestChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Пакет се променио пре примене измене манифеста; поново отворите манифест.</value>
+  </data>
+  <data name="TheMetadataChangedBeforeItWasApplied" xml:space="preserve">
+    <value>Метаподаци пакета су се променили пре него што је измена примењена. Поново отворите Метаподатке.</value>
+  </data>
+  <data name="ThePackageHasNoMetadataElement" xml:space="preserve">
+    <value>Документ пакета нема елемент metadata.</value>
+  </data>
+  <data name="TheReplacementExceedsTheResourceLimit" xml:space="preserve">
+    <value>Замена не сме да пређе ограничење ресурса од 64 MiB.</value>
+  </data>
+  <data name="TheReplacementFormatDiffersFromTheResource" xml:space="preserve">
+    <value>Замена је {0}, а {1} је {2}. Изаберите датотеку истог формата да би референце и ставка манифеста остале тачне.</value>
+  </data>
+  <data name="TheReplacementHasTheSameBytesAs" xml:space="preserve">
+    <value>Замена има исте бајтове као {0}; ништа није промењено.</value>
+  </data>
+  <data name="TheReplacementIsNotARecognizedImageOrFont" xml:space="preserve">
+    <value>Као замену изаберите PNG, JPEG, GIF или WebP слику или TrueType, OpenType, WOFF или WOFF2 фонт.</value>
+  </data>
+  <data name="TheRevisionChangedBeforeWasReplaced" xml:space="preserve">
+    <value>Ревизија се променила пре него што је замењено {0}. Поново изаберите замену.</value>
+  </data>
+</root>

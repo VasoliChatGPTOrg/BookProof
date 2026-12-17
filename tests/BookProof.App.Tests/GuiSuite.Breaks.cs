@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.BlockEditing.Localization;
 using System.Text.RegularExpressions;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Formatting.Localization;
@@ -34,7 +36,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Title", 2 );
             Execute( studio, "insert-thematic-break" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.ThematicBreaksBelongBetweenBlocks ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( BlockEditingErrors.ThematicBreaksBelongBetweenBlocks ),
                 "A thematic break went into a heading: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
@@ -91,7 +93,7 @@ internal sealed partial class GuiSuite
 
             studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "first" );
             Execute( studio, "insert-anchor" );
-            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.Format( ErrorText.AnchorIdAlreadyUsed, "first" ) ),
+            Check( buffer.Draft == chapter && studio.GlobalStatus.Text!.Contains( ErrorText.Format( BlockEditingErrors.AnchorIdAlreadyUsed, "first" ) ),
                 "A duplicate anchor ID was accepted: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
@@ -169,7 +171,7 @@ internal sealed partial class GuiSuite
             studio.DialogAnswers.FileName = _ => Task.FromResult<FileNameChoice?>( new( "book-part.xhtml", null ) );
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "Second", 3 );
             Execute( studio, "insert-section-break" );
-            Check( studio.GlobalStatus.Text!.Contains( ErrorText.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
+            Check( studio.GlobalStatus.Text!.Contains( EpubNavigationErrors.SectionBreaksBelongBetweenTopLevelBlocks ) && !studio.Session.Project.After!.Resources.ContainsKey( "book-part.xhtml" ),
                 "A section break inside paragraph text was not refused: " + studio.GlobalStatus.Text );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", "<p id='second'>", 0 );

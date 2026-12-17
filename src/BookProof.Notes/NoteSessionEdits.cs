@@ -1,3 +1,4 @@
+using Vipl.BookProof.Notes.Localization;
 namespace Vipl.BookProof.Notes;
 
 /// <summary>Stages reciprocal note and index edits through the shared undoable revision transaction.</summary>
@@ -58,7 +59,7 @@ public static class NoteSessionEdits
 
                     changed = documents.Count;
                 },
-                ErrorText.FootnoteContextChanged,
+                NotesErrors.FootnoteContextChanged,
                 ct );
             return changed;
         }
@@ -80,8 +81,8 @@ public static class NoteSessionEdits
                 }
                 result = changes.Active;
             },
-            ErrorText.FootnoteContextChanged,
+            NotesErrors.FootnoteContextChanged,
             ct );
-        return result ?? throw new InvalidOperationException( ErrorText.FootnoteContextChanged );
+        return result ?? throw new InvalidOperationException( NotesErrors.FootnoteContextChanged );
     }
 }

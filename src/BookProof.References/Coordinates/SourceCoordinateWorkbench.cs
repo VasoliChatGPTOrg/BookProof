@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>A coordinate of the chosen scheme as the dialog lists it, with the state the revision gives it.</summary>
@@ -111,7 +112,7 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     public async Task<string> ImportAsync( string scheme, CancellationToken ct = default )
     {
         if ( Library.FindScheme( scheme ) is not { } definition || session.Project.After is not { } revision )
-            return ErrorText.ReferenceSchemeNotFound;
+            return ReferencesErrors.ReferenceSchemeNotFound;
         if ( ScanMarkerReader.ModeOf( definition ) == ScanMarkerMode.Unsupported )
             return ReferenceUiText.SourceCoordinatesUnsupported;
         if ( text is not { HasText: true } layer )
@@ -187,7 +188,7 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
     public async Task<string> ImportPageMarkersAsync( string scheme, BookSide side, CancellationToken ct = default )
     {
         if ( Library.FindScheme( scheme ) is null )
-            return ErrorText.ReferenceSchemeNotFound;
+            return ReferencesErrors.ReferenceSchemeNotFound;
         if ( BookOf( side ) is not { } book )
             return ReferenceUiText.SourceCoordinatesNoSideText;
 

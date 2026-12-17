@@ -1,3 +1,4 @@
+using Vipl.BookProof.BlockEditing.Localization;
 namespace Vipl.BookProof.BlockEditing;
 
 public static partial class SourceParagraphKeys
@@ -16,14 +17,14 @@ public static partial class SourceParagraphKeys
             source.AsSpan( start, end - start ).Contains( XmlSyntax.CommentStart, StringComparison.Ordinal ) ||
             source.AsSpan( start, end - start ).Contains( XmlSyntax.ProcessingInstructionStart, StringComparison.Ordinal ) )
         {
-            throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
+            throw new InvalidDataException( BlockEditingErrors.DesignBlockRangeUnavailable );
         }
         var between = elements.Where( item => start <= item.Start && item.End <= end ).ToArray();
         if ( between.Any( item => item.IsSemanticReference || item.IsNote || item.Namespace != XmlNamespaces.Xhtml ||
             item.Attributes.Any( ParagraphJoin.IsIdentity ) || item.Depth == left.Depth && item.Local != left.Local ||
             !HtmlGrammar.EditableInline.Contains( item.Local ) && item.Local != left.Local && item.Local is not ( HtmlTags.Anchor or HtmlTags.LineBreak ) ) )
         {
-            throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
+            throw new InvalidDataException( BlockEditingErrors.DesignBlockRangeUnavailable );
         }
         EnsureBlockGaps( source, elements, left, right );
         var opening = InlineAt( elements, right, end );
@@ -31,7 +32,7 @@ public static partial class SourceParagraphKeys
         if ( opening.Concat( closing ).Any( item => item.IsSemanticReference || item.Namespace != XmlNamespaces.Xhtml ||
             !HtmlGrammar.EditableInline.Contains( item.Local ) && item.Local != HtmlTags.Anchor ) )
         {
-            throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
+            throw new InvalidDataException( BlockEditingErrors.DesignBlockRangeUnavailable );
         }
 
         var replacement = XmlSyntax.EscapeText( text );
@@ -70,7 +71,7 @@ public static partial class SourceParagraphKeys
         {
             if ( !XmlSpaces( source.AsSpan( end, item.Start - end ) ) )
             {
-                throw new InvalidDataException( ErrorText.DesignBlockRangeUnavailable );
+                throw new InvalidDataException( BlockEditingErrors.DesignBlockRangeUnavailable );
             }
             end = item.End;
         }

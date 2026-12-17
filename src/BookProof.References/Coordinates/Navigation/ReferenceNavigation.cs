@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 using System.Text.RegularExpressions;
 
 namespace Vipl.BookProof.References;
@@ -64,11 +65,11 @@ public static partial class ReferenceNavigation
         ArgumentNullException.ThrowIfNull( source );
         if ( ReferenceMap.PlaceOf( revision, path, 0 ) is null )
         {
-            throw new InvalidDataException( ErrorText.SelectQuotationText );
+            throw new InvalidDataException( ReferencesErrors.SelectQuotationText );
         }
         if ( revision.GetDocumentSource( path ) != source )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceQuotationDraftPending );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceQuotationDraftPending );
         }
 
         var ( start, end ) = ( Math.Min( anchor, active ), Math.Max( anchor, active ) );
@@ -76,7 +77,7 @@ public static partial class ReferenceNavigation
         var text = Whitespace().Replace( selection ?? "", " " ).Trim();
         if ( text.Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.SelectQuotationText );
+            throw new InvalidDataException( ReferencesErrors.SelectQuotationText );
         }
 
         var ( from, to ) = ( ReferenceMap.PlaceOf( revision, path, start )!, ReferenceMap.PlaceOf( revision, path, end )! );

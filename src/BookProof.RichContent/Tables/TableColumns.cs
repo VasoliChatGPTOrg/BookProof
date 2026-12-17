@@ -11,7 +11,7 @@ internal static class TableColumns
     {
         if ( Read( table ).Sum( range => range.Width ) > columns )
         {
-            throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+            throw new InvalidDataException( RichContentText.TableStructureNotEditable );
         }
     }
 
@@ -79,7 +79,7 @@ internal static class TableColumns
             var columns = group.Elements().ToArray();
             if ( columns.Any( column => !TableGrid.Is( column, HtmlTags.TableColumn ) ) || columns.Length > 0 && group.Attribute( MarkupAttributes.Span ) is not null )
             {
-                throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+                throw new InvalidDataException( RichContentText.TableStructureNotEditable );
             }
             foreach ( var column in columns.DefaultIfEmpty( group ) )
             {
@@ -88,7 +88,7 @@ internal static class TableColumns
                 start += width;
                 if ( start > TableGeometry.MaximumColumnSpan )
                 {
-                    throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+                    throw new InvalidDataException( RichContentText.TableStructureNotEditable );
                 }
             }
         }

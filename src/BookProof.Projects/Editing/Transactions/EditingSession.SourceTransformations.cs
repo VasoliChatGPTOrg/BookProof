@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 namespace Vipl.BookProof.Projects;
 
 public sealed partial class EditingSession
@@ -27,7 +28,7 @@ public sealed partial class EditingSession
             }
             return written;
         },
-            ErrorText.SourceTransformationChanged,
+            ProjectsErrors.SourceTransformationChanged,
             ct );
     }
 
@@ -42,7 +43,7 @@ public sealed partial class EditingSession
                 token.ThrowIfCancellationRequested();
                 if ( book.FindDocument( preview.Path ) is null || book.GetDocumentSource( preview.Path ) != preview.Before )
                 {
-                    throw new BookOperationRefusedException( ErrorText.SourceTransformationChanged );
+                    throw new BookOperationRefusedException( ProjectsErrors.SourceTransformationChanged );
                 }
                 if ( preview.Before != preview.After )
                 {

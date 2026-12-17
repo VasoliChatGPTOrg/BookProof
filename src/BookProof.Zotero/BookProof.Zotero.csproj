@@ -4,6 +4,7 @@
     <Description>Read-only local and web Zotero reference providers.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <AdditionalFiles Include="Localization/ZoteroErrors.resx" CatalogNamespace="Vipl.BookProof.Zotero.Localization" CatalogAccess="public" CatalogResourceManager="true" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />

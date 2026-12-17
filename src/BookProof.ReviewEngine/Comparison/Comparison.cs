@@ -1,3 +1,4 @@
+using Vipl.BookProof.ReviewEngine.Localization;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
@@ -235,13 +236,13 @@ public static class TextEditor
         }
         if ( affected.Count == 0 )
         {
-            throw new BookOperationRefusedException( ErrorText.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ThisChangeOnlyAffectsGeneratedBlockSeparatorsEditThe );
         }
 
         var document = affected[ 0 ].Document;
         if ( affected.Any( segment => !ReferenceEquals( segment.Document, document ) ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
+            throw new BookOperationRefusedException( ReviewEngineErrors.ThisChangeCrossesXHTMLDocumentBoundariesEditTheAffected );
         }
 
         document.Edit( _ =>

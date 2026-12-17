@@ -28,13 +28,13 @@ internal sealed class TableGrid
                 group.Elements().Any( row => !Is( row, HtmlTags.TableRow ) ) || group.Nodes().OfType<XText>().Any( text => !string.IsNullOrWhiteSpace( text.Value ) ) ) ||
             new[] { HtmlTags.Caption, HtmlTags.TableHead, HtmlTags.TableFoot }.Any( tag => table.Elements().Count( element => Is( element, tag ) ) > 1 ) )
         {
-            throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+            throw new InvalidDataException( RichContentText.TableStructureNotEditable );
         }
         Rows = [ .. table.Descendants().Where( element => Is( element, HtmlTags.TableRow ) && element.Ancestors().FirstOrDefault( ancestor => Is( ancestor, HtmlTags.Table ) ) == table ) ];
         if ( Rows.Length == 0 || Rows.Length > TableGeometry.MaximumRows || Rows.Any( row => row.Parent is not { } parent || parent != table &&
             ( parent.Parent != table || !TableGeometry.RowGroups.Contains( parent.Name.LocalName ) || parent.Name.Namespace != table.Name.Namespace ) ) )
         {
-            throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+            throw new InvalidDataException( RichContentText.TableStructureNotEditable );
         }
         List<int> takenUntil = [];
         var groupEnds = Rows
@@ -48,7 +48,7 @@ internal sealed class TableGrid
         }
         if ( Columns == 0 || ( long ) Columns * Rows.Length > TableGeometry.MaximumGridSlots || _slots.Count != Columns * Rows.Length )
         {
-            throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+            throw new InvalidDataException( RichContentText.TableStructureNotEditable );
         }
         TableColumns.Validate( table, Columns );
     }
@@ -64,7 +64,7 @@ internal sealed class TableGrid
         if ( int.TryParse( value.Value, NumberStyles.None, CultureInfo.InvariantCulture, out var number ) && number >= ( allowZero ? 0 : 1 ) &&
             number <= ( allowZero ? TableGeometry.MaximumRowSpan : TableGeometry.MaximumColumnSpan ) )
             return number;
-        throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+        throw new InvalidDataException( RichContentText.TableStructureNotEditable );
     }
 
     internal static void SetSpan( XElement element, string attribute, int value ) => element.SetAttributeValue( attribute, value == 1 ? null : value.ToString( CultureInfo.InvariantCulture ) );
@@ -74,7 +74,7 @@ internal sealed class TableGrid
         var children = Rows[ row ].Elements().ToArray();
         if ( children.Any( cell => !Is( cell, HtmlTags.TableCell ) && !Is( cell, HtmlTags.TableHeader ) ) || Rows[ row ].Nodes().OfType<XText>().Any( text => !string.IsNullOrWhiteSpace( text.Value ) ) )
         {
-            throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+            throw new InvalidDataException( RichContentText.TableStructureNotEditable );
         }
         var column = 0;
         foreach ( var element in children )
@@ -85,7 +85,7 @@ internal sealed class TableGrid
             column = TableGeometry.FreeColumn( takenUntil, column, width, row );
             if ( row + height > groupEnd || column + width > TableGeometry.MaximumColumnSpan || ( long ) ( column + width ) * Rows.Length > TableGeometry.MaximumGridSlots )
             {
-                throw new InvalidDataException( ErrorText.TableStructureNotEditable );
+                throw new InvalidDataException( RichContentText.TableStructureNotEditable );
             }
             var cell = new TableCell( element, row, column, height, width, groupEnd );
             Cells.Add( cell );

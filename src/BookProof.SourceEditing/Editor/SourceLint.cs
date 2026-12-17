@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel.Localization;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Dom.Events;
@@ -81,7 +82,7 @@ public static class SourceLint
             ct.ThrowIfCancellationRequested();
             if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Id, Namespace: "" } ) is { } id && !ids.Add( id.Value ) )
             {
-                findings.Add( At( draft, id.ValueStart, id.ValueLength, ErrorText.DuplicateIdRule, ErrorText.Format( ErrorText.DuplicateIdMessage, id.Value ), SourceDiagnosticSeverity.Error ) );
+                findings.Add( At( draft, id.ValueStart, id.ValueLength, SourceEditingErrors.DuplicateIdRule, ErrorText.Format( SourceEditingErrors.DuplicateIdMessage, id.Value ), SourceDiagnosticSeverity.Error ) );
             }
         }
 
@@ -90,7 +91,7 @@ public static class SourceLint
             if ( element.Attributes.FirstOrDefault( attribute => attribute is { Local: MarkupAttributes.Href, Namespace: "" } ) is { } href &&
                 MissingTarget( path, href.Value, ids, book ) )
             {
-                findings.Add( At( draft, href.ValueStart, href.ValueLength, ErrorText.BrokenLinkRule, ErrorText.Format( ErrorText.BrokenLinkMessage, href.Value ),
+                findings.Add( At( draft, href.ValueStart, href.ValueLength, SourceEditingErrors.BrokenLinkRule, ErrorText.Format( SourceEditingErrors.BrokenLinkMessage, href.Value ),
                     SourceDiagnosticSeverity.Warning ) );
             }
 
@@ -146,8 +147,8 @@ public static class SourceLint
             if ( args is not CssErrorEvent error || findings.Count > MaximumFindings ||
                 ( CssParseError ) error.Code is CssParseError.UnknownAtRule or CssParseError.UnknownDeclarationName or CssParseError.InvalidValue )
                 return;
-            var located = SourceDiagnostic.At( css, error.Position.Line, error.Position.Column, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax );
-            findings.Add( At( draft, start + located.Offset, located.Length, ErrorText.CssSyntaxRule, ErrorText.InvalidCssSyntax, SourceDiagnosticSeverity.Error ) );
+            var located = SourceDiagnostic.At( css, error.Position.Line, error.Position.Column, BookModelErrors.CssSyntaxRule, BookModelErrors.InvalidCssSyntax );
+            findings.Add( At( draft, start + located.Offset, located.Length, BookModelErrors.CssSyntaxRule, BookModelErrors.InvalidCssSyntax, SourceDiagnosticSeverity.Error ) );
         };
         var declared = Names( parser.ParseStyleSheet( css ) );
         var known = Names( Parser( includeUnknown: false ).ParseStyleSheet( css ) );
@@ -155,7 +156,7 @@ public static class SourceLint
             .Except( known )
             .Where( name => !name.StartsWith( '-' ) )
             .SelectMany( name => Regex.Matches( css, $@"(?<![\w-]){Regex.Escape( name )}\s*:", RegexOptions.IgnoreCase ),
-                ( name, use ) => At( draft, start + use.Index, name.Length, ErrorText.CssLintRule, ErrorText.Format( ErrorText.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
+                ( name, use ) => At( draft, start + use.Index, name.Length, SourceEditingErrors.CssLintRule, ErrorText.Format( SourceEditingErrors.UnknownCssProperty, name ), SourceDiagnosticSeverity.Warning ) );
         findings.AddRange( unknown );
     }
 

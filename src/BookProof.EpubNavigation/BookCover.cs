@@ -1,3 +1,5 @@
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.BookModel.Localization;
 using System.Xml.Linq;
 
 namespace Vipl.BookProof.EpubNavigation;
@@ -41,12 +43,12 @@ public static class BookCover
     {
         if ( !book.IsEpub || book.PackagePath is null )
         {
-            throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata );
+            throw new InvalidDataException( EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata );
         }
 
         if ( book.FindResource( path ) is not { Group: ResourceGroup.Images } resource || !CoverMediaTypes.Contains( resource.MediaType ) )
         {
-            throw new InvalidDataException( ErrorText.CoverMediaTypeNotSupported );
+            throw new InvalidDataException( EpubNavigationErrors.CoverMediaTypeNotSupported );
         }
 
         BookAssets.Register( book, path, resource.MediaType, ManifestIdStem );
@@ -59,11 +61,11 @@ public static class BookCover
         }
 
         SetCoverProperty( target, true );
-        var id = ( string? ) target.Attribute( MarkupAttributes.Id ) ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+        var id = ( string? ) target.Attribute( MarkupAttributes.Id ) ?? throw new InvalidDataException( BookModelErrors.ResourceCannotBeRegistered );
         var meta = CoverMeta( package );
         if ( meta is null && ( string? ) package.Root!.Attribute( MarkupAttributes.Version ) == Epub2Version )
         {
-            var metadata = package.Root.Element( package.Root.Name.Namespace + EpubElements.Metadata ) ?? throw new InvalidDataException( ErrorText.ResourceCannotBeRegistered );
+            var metadata = package.Root.Element( package.Root.Name.Namespace + EpubElements.Metadata ) ?? throw new InvalidDataException( BookModelErrors.ResourceCannotBeRegistered );
             meta = new XElement( package.Root.Name.Namespace + EpubElements.Meta, new XAttribute( MarkupAttributes.Name, CoverMetaName ) );
             metadata.Add( meta );
         }

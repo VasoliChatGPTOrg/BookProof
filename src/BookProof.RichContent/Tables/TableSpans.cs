@@ -13,7 +13,7 @@ internal static class TableSpans
     {
         if ( selected.Count < 2 )
         {
-            throw new InvalidDataException( ErrorText.SelectTableCellsToMerge );
+            throw new InvalidDataException( RichContentText.SelectTableCellsToMerge );
         }
 
         var top = selected.Min( cell => cell.Row );
@@ -33,12 +33,12 @@ internal static class TableSpans
         if ( covered.Any( cell => cell.Row < top || cell.Column < left || cell.Row + cell.Height > bottom || cell.Column + cell.Width > right ) ||
             covered.Select( cell => cell.Element.Parent?.Parent ).Distinct().Count() != 1 || covered.Any( cell => cell.ToGroupEnd ) )
         {
-            throw new InvalidDataException( ErrorText.TableMergeNotRectangular );
+            throw new InvalidDataException( RichContentText.TableMergeNotRectangular );
         }
 
         if ( covered.Select( cell => ( cell.Element.Name, Attribute( cell, MarkupAttributes.Scope ), Attribute( cell, MarkupAttributes.Headers ) ) ).Distinct().Count() != 1 )
         {
-            throw new InvalidDataException( ErrorText.TableMergeHeadersConflict );
+            throw new InvalidDataException( RichContentText.TableMergeHeadersConflict );
         }
 
         var ordered = covered.OrderBy( cell => cell.Row ).ThenBy( cell => cell.Column ).ToArray();
@@ -69,7 +69,7 @@ internal static class TableSpans
     {
         if ( selected is { Width: 1, Height: 1 } )
         {
-            throw new InvalidDataException( ErrorText.SelectSpanningTableCell );
+            throw new InvalidDataException( RichContentText.SelectSpanningTableCell );
         }
 
         if ( selected.ToGroupEnd )

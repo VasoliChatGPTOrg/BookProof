@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projects.Localization;
 using Avalonia.Automation;
 using Vipl.BookProof.Core.Localization;
 
@@ -98,7 +99,7 @@ internal sealed partial class GuiSuite
             var buffer = AppendToDraft( studio, "book.xhtml", "<broken>" );
             var draft = buffer.Draft;
             Execute( studio, "restore" );
-            Check( studio.GlobalStatus.Text == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );
+            Check( studio.GlobalStatus.Text == ErrorText.Format( ProjectsErrors.FixOrDiscardTheInvalidDraftOf, "book.xhtml" ), "The blocked correction did not explain the pending draft policy" );
             Check( buffer.Draft == draft && ( list.SelectedItem as TextChange )?.Fingerprint == selected.Fingerprint, "A blocked Restore lost the source draft or current hunk" );
             Execute( studio, "accept" );
             Check( buffer.Draft == draft && studio.Session.Project.Reviewed.Contains( selected.Fingerprint ), "Accept did not retain the unapplied source draft" );

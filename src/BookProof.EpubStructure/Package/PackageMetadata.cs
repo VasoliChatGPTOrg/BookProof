@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation.Localization;
 using System.Xml;
 using System.Xml.Linq;
 
@@ -59,13 +60,13 @@ public static class PackageMetadata
         var elements = metadata.Elements().ToArray();
         if ( form.Others.Any( entry => entry.Position >= elements.Length || primary.Contains( elements[ entry.Position ] ) || DisplayName( elements[ entry.Position ] ) != entry.Name ) )
         {
-            throw new BookOperationRefusedException( ErrorText.TheMetadataChangedBeforeItWasApplied );
+            throw new BookOperationRefusedException( EpubStructureErrors.TheMetadataChangedBeforeItWasApplied );
         }
 
-        SetPrimary( metadata, primary.Title, EpubElements.Title, form.Title, value => Required( value, ErrorText.EnterABookTitle ), profile );
+        SetPrimary( metadata, primary.Title, EpubElements.Title, form.Title, value => Required( value, EpubStructureErrors.EnterABookTitle ), profile );
         SetPrimary( metadata, primary.Creator, EpubElements.Creator, form.Creator, value => value.Trim(), profile );
         SetPrimary( metadata, primary.Language, EpubElements.Language, form.Language, value => LanguageTag.Normalize( value.Trim() ), profile );
-        var identifier = SetPrimary( metadata, primary.Identifier, EpubElements.Identifier, form.Identifier, value => Required( value, ErrorText.EnterABookIdentifier ), profile );
+        var identifier = SetPrimary( metadata, primary.Identifier, EpubElements.Identifier, form.Identifier, value => Required( value, EpubStructureErrors.EnterABookIdentifier ), profile );
         if ( primary.Identifier is null && identifier is not null )
         {
             LinkUniqueIdentifier( package, identifier );
@@ -78,7 +79,7 @@ public static class PackageMetadata
                 continue;
             if ( !IsEditable( element ) )
             {
-                throw new InvalidDataException( ErrorText.Format( ErrorText.MetadataEntryCannotBeEdited, entry.Name ) );
+                throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.MetadataEntryCannotBeEdited, entry.Name ) );
             }
 
             SetValue( element, entry.Value );
@@ -106,7 +107,7 @@ public static class PackageMetadata
             return null;
         if ( !profile.AllowedMetadata.Contains( name ) )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.TheActiveProfileDoesNotPermitMetadata, name ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.TheActiveProfileDoesNotPermitMetadata, name ) );
         }
 
         if ( metadata.GetPrefixOfNamespace( DublinCore ) is null )
@@ -150,11 +151,11 @@ public static class PackageMetadata
         return trimmed.Length > 0 ? trimmed : throw new InvalidDataException( message );
     }
 
-    private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( ErrorText.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
+    private static XDocument Package( Book book ) => book.PackagePath is null ? throw new InvalidDataException( EpubNavigationErrors.OpenAnEPUBRevisionToEditItsMetadata ) : PackageDocument.Read( book );
 
     private static XElement MetadataElement( XDocument package )
         => package.Root?.Elements().FirstOrDefault( element => element.Name.LocalName == EpubElements.Metadata )
-            ?? throw new InvalidDataException( ErrorText.ThePackageHasNoMetadataElement );
+            ?? throw new InvalidDataException( EpubStructureErrors.ThePackageHasNoMetadataElement );
 
     /// <summary>EPUB 2 named meta elements keep their value in a content attribute rather than in text.</summary>
     private static bool UsesContentAttribute( XElement element ) => element.Attribute( MarkupAttributes.Content ) is not null && element.Value.Trim().Length == 0;
@@ -172,7 +173,7 @@ public static class PackageMetadata
     {
         if ( value.Trim().Length == 0 )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.MetadataValueCannotBeEmpty, DisplayName( element ) ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.MetadataValueCannotBeEmpty, DisplayName( element ) ) );
         }
 
         Checked( value, DisplayName( element ) );
@@ -194,7 +195,7 @@ public static class PackageMetadata
         }
         catch ( XmlException )
         {
-            throw new InvalidDataException( ErrorText.Format( ErrorText.MetadataValueHasCharactersXmlCannotHold, name ) );
+            throw new InvalidDataException( ErrorText.Format( EpubStructureErrors.MetadataValueHasCharactersXmlCannotHold, name ) );
         }
 
         return value;

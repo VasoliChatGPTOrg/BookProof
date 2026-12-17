@@ -1,3 +1,4 @@
+using Vipl.BookProof.StyleEngine.Localization;
 using System.Security;
 
 namespace Vipl.BookProof.StyleEngine;
@@ -15,7 +16,7 @@ public static class SourceStylesheetLink
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
         var head = elements.FirstOrDefault( element => element is { Local: HtmlTags.Head, Namespace: XmlNamespaces.Xhtml, Empty: false } )
-            ?? throw new InvalidDataException( ErrorText.Format( ErrorText.NeedsAnXHTMLHeadForItsStylesheetLink, path ) );
+            ?? throw new InvalidDataException( ErrorText.Format( StyleEngineErrors.NeedsAnXHTMLHeadForItsStylesheetLink, path ) );
         var links = elements.Where( element => element.Start > head.Start && element.End <= head.End &&
                                                element is { Local: HtmlTags.Link, Namespace: XmlNamespaces.Xhtml } &&
                                                element.Attribute( MarkupAttributes.Rel, "" )?.Split( ( char[]? ) null, StringSplitOptions.RemoveEmptyEntries ).Contains( HtmlGrammar.StylesheetRelation, StringComparer.OrdinalIgnoreCase ) == true &&
@@ -28,8 +29,8 @@ public static class SourceStylesheetLink
         var link = links.FirstOrDefault() is { } existing ? source[ existing.Start .. existing.End ] :
             $"<{name} {MarkupAttributes.Rel}=\"{HtmlGrammar.StylesheetRelation}\" {MarkupAttributes.Type}=\"{EpubFormat.Css}\" {MarkupAttributes.Href}=\"{SecurityElement.Escape( SourceNavigation.Relative( path, stylesheet ) )}\"/>";
         var changes = links.Select( element => new SourceCleanupChange( element.Start, element.End - element.Start,
-            source[ element.Start .. element.End ], "", ErrorText.DirectStylesheetLinkChange ) ).ToList();
-        changes.Add( new( head.CloseStart, 0, "", link, ErrorText.DirectStylesheetLinkChange ) );
+            source[ element.Start .. element.End ], "", StyleEngineErrors.DirectStylesheetLinkChange ) ).ToList();
+        changes.Add( new( head.CloseStart, 0, "", link, StyleEngineErrors.DirectStylesheetLinkChange ) );
         return SourceCleanupPreview.Apply( source, changes, ct );
     }
 

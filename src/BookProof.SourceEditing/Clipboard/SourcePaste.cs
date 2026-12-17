@@ -19,7 +19,7 @@ public static class SourcePaste
                 element.Attributes.Any( IsId ) && element.Start >= start && element.End <= end ) ) ||
             start == end && before.Any( Protected ) )
         {
-            throw new InvalidDataException( ErrorText.PasteRequiresParagraphText );
+            throw new InvalidDataException( SourceEditingErrors.PasteRequiresParagraphText );
         }
         var fragment = ClipboardSanitizer.Prepare( content, mode, profile, ct );
         var retained = mode == PasteMode.MatchTargetStyle ? before.Last( element => after.Any( other => other.Start == element.Start ) ) : block;
@@ -40,9 +40,9 @@ public static class SourcePaste
                 return Enclosing( offset );
             if ( start != end )
             {
-                throw new InvalidDataException( ErrorText.PasteRequiresParagraphText );
+                throw new InvalidDataException( SourceEditingErrors.PasteRequiresParagraphText );
             }
-            SourceStructure.PhrasingParent( elements, start, end, ErrorText.PasteRequiresParagraphText );
+            SourceStructure.PhrasingParent( elements, start, end, SourceEditingErrors.PasteRequiresParagraphText );
             return Enclosing( offset );
         }
 

@@ -1336,4 +1336,7 @@ A named style keeps your book consistent.</value>
   <data name="OptimizationApproveName" xml:space="preserve">
     <value>Select an offered pattern and approve a name for its new style.</value>
   </data>
+  <data name="SelectTextInOneElementForQuotationMarks" xml:space="preserve">
+    <value>Select text inside one element, or place the caret in body text, to add quotation marks.</value>
+  </data>
 </root>

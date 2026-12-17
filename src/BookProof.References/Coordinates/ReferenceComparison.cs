@@ -1,3 +1,4 @@
+using Vipl.BookProof.References.Localization;
 namespace Vipl.BookProof.References;
 
 /// <summary>Which project source a witness is: the editable revision, the read-only original, or the loaded scan.</summary>
@@ -152,15 +153,15 @@ public static class ReferenceComparisons
         ArgumentNullException.ThrowIfNull( witnesses );
         if ( witnesses.Count is 0 or > MaximumWitnesses || witnesses.Select( witness => witness.Kind ).Distinct().Count() != witnesses.Count )
         {
-            throw new ArgumentException( ErrorText.Format( ErrorText.ReferenceComparisonWitnessCount, MaximumWitnesses ), nameof( witnesses ) );
+            throw new ArgumentException( ErrorText.Format( ReferencesErrors.ReferenceComparisonWitnessCount, MaximumWitnesses ), nameof( witnesses ) );
         }
         if ( library.FindScheme( query.Scheme ) is not { } scheme )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceSchemeNotFound );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceSchemeNotFound );
         }
         if ( !scheme.Accepts( query ) )
         {
-            throw new BookOperationRefusedException( ErrorText.ReferenceLabelNotInScheme );
+            throw new BookOperationRefusedException( ReferencesErrors.ReferenceLabelNotInScheme );
         }
 
         Dictionary<BookSide, ReferenceMap.Builder> maps = [];
