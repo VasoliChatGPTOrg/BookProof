@@ -83,7 +83,7 @@ public sealed class ScanMarkerIndex
         foreach ( var document in revision.Documents )
         {
             ct.ThrowIfCancellationRequested();
-            documents.Add( new( document.Path, document.Dom.DocumentElement?.TextContent ?? "", document.Dom.Body?.TextContent, Named( document.Dom.DocumentElement ) ) );
+            documents.Add( IndexDocument( document.Path, document.Dom.DocumentElement, document.Dom.Body?.TextContent ) );
         }
 
         _documents = documents.MoveToImmutable();
@@ -154,8 +154,11 @@ public sealed class ScanMarkerIndex
         return Enumerable.Range( 0, named.Length ).Where( index => matching[ index ] && !containers[ index ] );
     }
 
+    private static IndexedDocument IndexDocument( string path, IElement? root, string? body ) =>
+        new( path, root?.TextContent ?? "", body, NamedElements( root ) );
+
     /// <summary>The elements with an ID under and including the root in document order, each with the nearest named element around it.</summary>
-    private static ImmutableArray<NamedText> Named( IElement? root )
+    private static ImmutableArray<NamedText> NamedElements( IElement? root )
     {
         if ( root is null )
             return [];

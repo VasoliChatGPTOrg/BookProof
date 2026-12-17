@@ -94,7 +94,7 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
         ReferenceQuotation quotation;
         try
         {
-            IEnumerable<string> schemes = scheme is null ? library.Schemes.Select( candidate => candidate.Id ) : [ scheme ];
+            var schemes = scheme is null ? library.Schemes.Select( candidate => candidate.Id ) : [ scheme ];
             quotation = _maps is { } maps
                 ? ReferenceNavigation.Quote( revision, schemes, selection.Path, selection.Source, selection.Anchor, selection.Active, id => MapOf( maps, id ), CancellationToken.None )
                 : ReferenceNavigation.Quote( revision, library, schemes, selection.Path, selection.Source, selection.Anchor, selection.Active );
