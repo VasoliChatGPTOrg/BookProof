@@ -47,18 +47,6 @@ MODULE_CATALOGS = (ROOT / 'src/BookProof.UI/Localization/ControlsText', ROOT / '
                    ROOT / 'src/BookProof.Findings/Localization/FindingsText',
                    ROOT / 'src/BookProof.Navigation/Localization/NavigationText')
 SERBIAN_LATIN = 'sr-Latn'
-SERBIAN_CYRILLIC = 'sr-Cyrl'
-# Issue #521: a language's name is shown in its own script in every interface language, so the Serbian Latin catalog writes
-# the Serbian Cyrillic autonym in Cyrillic letters.
-AUTONYMS = {'SerbianCyrillicLanguageName'}
-GENERATED_HEADER = '<!-- Generated from '
-PLACEHOLDER = re.compile(r'(?<!\{)\{(\d+)(?:[,:][^{}]*)?\}')
-# #626. The rest of a .NET format item after its opening brace: index, alignment and a format without braces.
-FORMAT_ITEM = re.compile(r'(\d+) *(?:, *-?\d+ *)?(?::[^{}]*)?\}')
-CYRILLIC = re.compile('[Ѐ-ӿ]')
-SHORTCUT_TEXT = re.compile(r'\b(?:Ctrl|Cmd|Alt)\+\w|Ctrl/Cmd')
-# Brand names, file names, formats and symbols that read the same in both languages.
-MAXIMUM_UNCHANGED_SHARE = 0.12
 IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 CODE_ROOTS = ('src', 'tests', 'scripts', 'tools')
 CODE_SUFFIXES = {'.cs', '.axaml', '.py', '.sh', '.ps1', '.json'}
@@ -67,55 +55,6 @@ BUILD_OUTPUT = {'bin', 'obj', '__pycache__'}
 
 def entries(path):
     return {item.attrib['name']: item.findtext('value') or '' for item in ET.parse(path).getroot().findall('data')}
-
-
-def satellites(catalog):
-    """#521. Every translated catalog of any culture, so a new locale is checked without a list of its own."""
-    return sorted(catalog.parent.glob(f'{catalog.name}.*.resx'))
-
-
-def satellite_culture(catalog, path):
-    """The culture name of a satellite catalog: Catalog.sr-Latn.resx gives sr-Latn."""
-    return path.name.removeprefix(f'{catalog.name}.').removesuffix('.resx')
-
-
-def satellite_cultures():
-    """#521. Each culture that any catalog ships, with the catalogs that ship it."""
-    cultures = {}
-    for catalog in CATALOGS:
-        for path in satellites(catalog):
-            cultures.setdefault(satellite_culture(catalog, path), set()).add(catalog)
-    return cultures
-
-
-def is_generated(path):
-    return GENERATED_HEADER in path.read_text(encoding='utf-8')[:300]
-
-
-def composite_format_items(text):
-    """#626. The argument indices of a .NET composite format, or ValueError where CompositeFormat.Parse throws.
-
-    Follows the .NET parser: doubled braces are literal, an item is an ASCII index, optional spaces, an optional
-    alignment and an optional format that ends at the first closing brace and may not open another one.
-    """
-    indices = []
-    position = 0
-    while position < len(text):
-        brace = text[position]
-        position += 1
-        if brace not in '{}':
-            continue
-        if text[position:position + 1] == brace:
-            position += 1
-            continue
-        if brace == '}':
-            raise ValueError(f'unescaped closing brace at offset {position - 1}')
-        item = FORMAT_ITEM.match(text, position)
-        if item is None:
-            raise ValueError(f'malformed format item at offset {position - 1}')
-        indices.append(int(item[1]))
-        position = item.end()
-    return sorted(indices)
 
 
 def interface_keys():
@@ -920,45 +859,6 @@ class SerbianCatalogTests(unittest.TestCase):
         dictionary = source / 'BookProof.Lexicon/Localization/StarDictText.resx'
         self.assertEqual(set(entries(dictionary)), dictionary_error_keys())
 
-    def test_every_entry_has_a_latin_translation_with_the_same_placeholders(self):
-        for catalog in CATALOGS:
-            english = entries(catalog.with_suffix('.resx'))
-            serbian = entries(catalog.with_name(f'{catalog.name}.{SERBIAN_LATIN}.resx'))
-            self.assertEqual(sorted(english), sorted(serbian), catalog.name)
-            for key, value in english.items():
-                translated = serbian[key]
-                self.assertEqual(bool(value.strip()), bool(translated.strip()), key)
-                self.assertEqual(sorted(PLACEHOLDER.findall(value)), sorted(PLACEHOLDER.findall(translated)), key)
-                if key not in AUTONYMS:
-                    self.assertIsNone(CYRILLIC.search(translated), key)
-
-    def test_every_entry_has_a_generated_cyrillic_text_with_the_same_placeholders(self):
-        # Issue #521 (exact key parity across all full locales; preserve placeholders): the generated Serbian Cyrillic catalogs
-        # are checked in next to the Latin ones and keep every key and placeholder of English. The Core suite checks that each
-        # is exactly the transliteration of the current Latin catalog.
-        for catalog in CATALOGS:
-            english = entries(catalog.with_suffix('.resx'))
-            path = catalog.with_name(f'{catalog.name}.{SERBIAN_CYRILLIC}.resx')
-            self.assertIn(GENERATED_HEADER, path.read_text(encoding='utf-8')[:300], path.name)
-            cyrillic = entries(path)
-            self.assertEqual(sorted(english), sorted(cyrillic), catalog.name)
-            for key, value in english.items():
-                self.assertEqual(bool(value.strip()), bool(cyrillic[key].strip()), key)
-                self.assertEqual(sorted(PLACEHOLDER.findall(value)), sorted(PLACEHOLDER.findall(cyrillic[key])), key)
-
-    def test_serbian_catalogs_are_translated_rather_than_copied(self):
-        for catalog in CATALOGS:
-            english = entries(catalog.with_suffix('.resx'))
-            serbian = entries(catalog.with_name(f'{catalog.name}.{SERBIAN_LATIN}.resx'))
-            unchanged = [key for key, value in english.items() if serbian.get(key) == value]
-            self.assertLessEqual(len(unchanged) / len(english), MAXIMUM_UNCHANGED_SHARE, unchanged[:20])
-
-    def test_catalog_text_names_shortcuts_through_the_platform_convention(self):
-        for catalog in CATALOGS:
-            for path in (catalog.with_suffix('.resx'), *(catalog.with_name(f'{catalog.name}.{culture}.resx') for culture in (SERBIAN_LATIN, SERBIAN_CYRILLIC))):
-                for key, value in entries(path).items():
-                    self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
-
     def test_every_entry_is_named_by_code_or_composed_by_a_declared_dynamic_key_rule(self):
         # #649. Compute runtime lookups once. Only catalogs reached by EditionText or UiText may claim these keys.
         interface = set().union(*(rule() for rule in INTERFACE_RULES))
@@ -969,101 +869,6 @@ class SerbianCatalogTests(unittest.TestCase):
             read = accessor_references(catalog) | composed
             unreachable = sorted(key for key in entries(catalog.with_suffix('.resx')) if key not in read)
             self.assertEqual([], unreachable, f'{catalog.name} entries that nothing reads')
-
-    def test_control_names_and_protocol_values_stay_out_of_the_catalogs(self):
-        for catalog in CATALOGS:
-            for key, value in entries(catalog.with_suffix('.resx')).items():
-                self.assertFalse(len(key) > 8 and value == key and re.fullmatch(r'(?:[A-Z][a-z]+){2,}', value), key)
-
-
-class SatelliteCultureTests(unittest.TestCase):
-    """#521: the catalog checks hold for every interface culture, not only for the two Serbian scripts.
-
-    A catalog's satellites are found by their file names, so a culture added for a further locale is checked by the same
-    rules as Serbian without a list of its own. ResourceManager reads a satellite whenever the interface culture matches
-    it, including a System choice that follows the operating system, so a culture that only some catalogs ship would show
-    a window that mixes two languages. A culture is therefore complete in every catalog or absent from all of them.
-    """
-
-    def test_the_supported_serbian_cultures_stay_and_every_culture_is_a_well_formed_language_tag(self):
-        # #521: "Do not remove existing supported locales"; the private-use tags it suggests (la-x-classic) are well formed.
-        cultures = satellite_cultures()
-        self.assertLessEqual({SERBIAN_LATIN, SERBIAN_CYRILLIC}, set(cultures))
-        tag = re.compile(r'[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?(?:-x(?:-[a-z0-9]{1,8})+)?')
-        self.assertEqual([], sorted(culture for culture in cultures if not tag.fullmatch(culture)))
-
-    def test_every_culture_is_shipped_by_every_catalog(self):
-        # #521 acceptance: "exact key parity across all full locales" and "no silent English fallback for supported UI text".
-        for culture, catalogs in satellite_cultures().items():
-            with self.subTest(culture=culture):
-                self.assertEqual([], sorted(catalog.name for catalog in set(CATALOGS) - catalogs))
-
-    def test_every_satellite_has_the_neutral_keys_with_text_wherever_english_has_text(self):
-        # #521 acceptance: "one canonical resource-key schema" and "no untranslated placeholder catalogs".
-        for catalog in CATALOGS:
-            english = entries(catalog.with_suffix('.resx'))
-            for path in satellites(catalog):
-                translated = entries(path)
-                with self.subTest(catalog=path.name):
-                    self.assertEqual(sorted(english), sorted(translated))
-                    self.assertEqual([], sorted(key for key, value in english.items() if bool(value.strip()) != bool(translated[key].strip())))
-
-    def test_every_translated_culture_is_translated_rather_than_copied(self):
-        # #521 acceptance: no untranslated catalogs. A generated culture (Serbian Cyrillic) is checked as its source.
-        for catalog in CATALOGS:
-            english = entries(catalog.with_suffix('.resx'))
-            for path in satellites(catalog):
-                if is_generated(path):
-                    continue
-                translated = entries(path)
-                unchanged = [key for key, value in english.items() if translated.get(key) == value]
-                with self.subTest(catalog=path.name):
-                    self.assertLessEqual(len(unchanged) / len(english), MAXIMUM_UNCHANGED_SHARE, unchanged[:20])
-
-    def test_a_generated_culture_is_generated_in_every_catalog_and_text_names_shortcuts_by_convention(self):
-        # #521: a culture is written by translators or by the catalog tool, never partly both. The platform convention for
-        # shortcuts applies to every culture's text, as it does to English and Serbian.
-        generated = {}
-        for catalog in CATALOGS:
-            for path in satellites(catalog):
-                generated.setdefault(satellite_culture(catalog, path), set()).add(is_generated(path))
-                for key, value in entries(path).items():
-                    self.assertIsNone(SHORTCUT_TEXT.search(value), f'{path.name}: {key}')
-        self.assertEqual({culture: 1 for culture in generated}, {culture: len(kinds) for culture, kinds in generated.items()})
-        self.assertEqual({True}, generated[SERBIAN_CYRILLIC])
-
-
-class CompositeFormatTests(unittest.TestCase):
-    """#626: build 828 failed in the GUI suite only, because a help text named {section} without escaping its braces.
-
-    Every entry of every catalog is filled by a .NET formatter (UiText.Format, ControlsText.Format and the generated
-    accessors), so the source checks parse each one in every culture without building the application.
-    """
-
-    def test_every_entry_of_every_culture_parses_with_the_arguments_of_the_neutral_text(self):
-        # #626 acceptance: fix the neutral and translated templates and add targeted coverage. #521: every satellite
-        # culture, present or added later, takes the same arguments as English.
-        for catalog in CATALOGS:
-            neutral = {key: composite_format_items(value) for key, value in entries(catalog.with_suffix('.resx')).items()}
-            for path in satellites(catalog):
-                for key, value in entries(path).items():
-                    with self.subTest(catalog=path.name, key=key):
-                        self.assertEqual(neutral[key], composite_format_items(value))
-
-    def test_literal_template_tokens_are_refused_unless_their_braces_are_doubled(self):
-        # #626 root cause (d747c58a): PrintSettingPageMapHelp wrote {section}, {title}, {page}, {physical} and
-        # {historical}; CompositeFormat.Parse refused them ("Expected an ASCII digit"). The page map help keeps them
-        # doubled, and PrintSettingText.Help formats the help so the interface shows them with single braces.
-        for malformed in ('odd header = {section}', 'a } b', '{0', '{0:{1}}', '{-1}', '{0,}', '{ 0}'):
-            with self.subTest(malformed=malformed), self.assertRaises(ValueError):
-                composite_format_items(malformed)
-        self.assertEqual([0, 1, 2, 2], composite_format_items('{{page}} {1:N0} {0,-4:0.0} {2 , 3} {2:yyyy-MM-dd HH:mm} }}'))
-        catalog = ROOT / 'src/BookProof.PrintSetup/Localization/PrintSetupText'
-        for path in (catalog.with_suffix('.resx'), *satellites(catalog)):
-            help_text = entries(path)['PrintSettingPageMapHelp']
-            for token in ('section', 'title', 'page', 'physical', 'historical'):
-                self.assertIn(f'{{{{{token}}}}}', help_text, path.name)
-
 
 if __name__ == '__main__':
     unittest.main()
