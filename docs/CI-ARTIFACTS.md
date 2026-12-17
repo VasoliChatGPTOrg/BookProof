@@ -58,6 +58,10 @@ use xUnit and VSTest. Run a single project with
 Use `--list-tests` to discover cases or `--filter` to select them. A filter
 that selects no tests fails. Shared settings live in `build/test-host`.
 Include that directory in the registered inputs of each package using them.
+Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Release`
+checks each package and contract against the registry, including fixtures,
+edition imports and test host inputs. The preparation job retains the
+`module-boundaries` TRX even when a dependency violates the graph.
 On macOS the workflow selects the registered test host after a cache miss.
 VSTest results survive test failures in `native-tests-<module ID>`.
 A cache hit reuses the previous pass without producing new results.

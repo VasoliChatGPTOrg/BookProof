@@ -1,0 +1,89 @@
+using System.Reflection;
+using System.Text.Json;
+using System.Xml.Linq;
+using Xunit;
+
+namespace Vipl.BookProof.Architecture.Tests;
+
+public sealed class BoundaryTests
+{
+    private static readonly string Root = typeof( BoundaryTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+        .Single( item => item.Key == "RepositoryRoot" ).Value!;
+    private static readonly JsonElement Registry = JsonElement.Parse( File.ReadAllBytes( Path.Combine( Root, "build", "modules.json" ) ) );
+    private static readonly ModuleGraph Graph = new( Root, Registry );
+
+    public static TheoryData<string> Owners => new( Graph.Owners );
+
+    // MOD-31, #675. Include fixtures, editions and contract projects in each owner's exact dependency set.
+    [ Theory ]
+    [ MemberData( nameof( Owners ) ) ]
+    public void ProjectsMatchRegistry( string owner ) => Graph.Verify( owner );
+
+    // #647. The shell consumes shared contracts and primitives. Feature selection belongs to the host.
+    [ Fact ]
+    public void ShellDoesNotChooseFeatures()
+    {
+        var shell = Registry.GetProperty( "modules" ).EnumerateArray().Single( entry => entry.GetProperty( "id" ).GetString() == "BookProof.Module.Shell" );
+        string[] allowed = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Preferences", "Generators" ];
+        var permitted = allowed.Select( name => "BookProof.Module." + name ).ToHashSet();
+        Assert.All( shell.GetProperty( "dependencies" ).EnumerateArray(), dependency => Assert.Contains( dependency.GetString()!, permitted ) );
+    }
+
+    // #650, #645 and #675. A registered dependency cannot authorize runtime feature imports in a foundation.
+    [ Theory ]
+    [ InlineData( "BookProof.Module.Core" ) ]
+    [ InlineData( "BookProof.Module.Composition" ) ]
+    public void FoundationsAcceptOnlyAnalyzerTools( string owner )
+    {
+        ModuleGraph.CheckFoundation( owner, XElement.Parse( """<BookProofModuleReference Include="BookProof.Module.Generators" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />""" ) );
+        string[] invalid =
+        [
+            """<BookProofModuleReference Include="BookProof.Module.Reading" />""",
+            """<BookProofModuleReference Include="BookProof.Module.Generators" />""",
+            """<PackageReference Include="BookProof.Module.Print" />"""
+        ];
+        foreach ( var item in invalid )
+        {
+            var error = Assert.Throws<InvalidDataException>( () => ModuleGraph.CheckFoundation( owner, XElement.Parse( item ) ) );
+            Assert.Contains( owner, error.Message );
+        }
+    }
+
+    // #664, #667 and #675. Reject bypasses, mismatched targets, hidden fixture inputs and stale graph edges.
+    [ Fact ]
+    public void RejectsUntrackedOrUnnecessaryInputs()
+    {
+        var directory = Directory.CreateTempSubdirectory( "bookproof-graph-" );
+        try
+        {
+            var project = directory.CreateSubdirectory( "src/A" );
+            var tests = directory.CreateSubdirectory( "tests/A" );
+            File.WriteAllText( Path.Combine( project.FullName, "A.csproj" ), "<Project />" );
+            const string target = """<BookProofModuleReference Include="BookProof.Module.A" ProjectPath="../../src/A/A.csproj" />""";
+            Verify( target );
+            Reject( """<ProjectReference Include="../../src/A/A.csproj" />""", "bypasses" );
+            Reject( target.Replace( "/A/A.csproj", "/B/B.csproj" ), "targets differ" );
+            Reject( target + """<ProjectReference Include="../Fixtures/Fixtures.csproj" />""", "untracked fixture" );
+            Reject( target + """<Import Project="../../build/test-host/Tests.props" />""", "missing test host" );
+            Reject( "", "tests must reference" );
+            Reject( target, "unused dependencies", "\"BookProof.Module.UI\"" );
+
+            void Reject( string body, string message, string dependencies = "" ) =>
+                Assert.Contains( message, Assert.Throws<InvalidDataException>( () => Verify( body, dependencies ) ).Message );
+
+            void Verify( string body, string dependencies = "" )
+            {
+                File.WriteAllText( Path.Combine( tests.FullName, "A.csproj" ), $"<Project>{body}</Project>" );
+                var registry = JsonElement.Parse( $$"""
+                    {"modules":[{"id":"BookProof.Module.A","project":"src/A/A.csproj","dependencies":[{{dependencies}}],
+                    "tests":[{"project":"tests/A/A.csproj"}]}]}
+                    """ );
+                new ModuleGraph( directory.FullName, registry ).Verify( "BookProof.Module.A" );
+            }
+        }
+        finally
+        {
+            directory.Delete( true );
+        }
+    }
+}

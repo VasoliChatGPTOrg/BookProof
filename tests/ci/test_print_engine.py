@@ -18,8 +18,6 @@ import bundled_notices
 
 SUBMODULE = 'external/PeachPDF'
 PRINT_PROJECT = ROOT / 'src/BookProof.Print/BookProof.Print.csproj'
-BUILDS = re.compile(r'\bdotnet (?:build|run|publish|restore|test)\b|scripts/(?:publish_browser|dependency_report|package)\.py')
-JOB = re.compile(r'^  ([A-Za-z0-9_-]+):\n((?:    .*\n|\s*\n)*)', re.MULTILINE)
 
 
 class PrintEngineTests(unittest.TestCase):
@@ -33,41 +31,6 @@ class PrintEngineTests(unittest.TestCase):
         entry = subprocess.run(['git', 'ls-files', '--stage', SUBMODULE], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertRegex(entry, r'^160000 [0-9a-f]{40} 0\t' + re.escape(SUBMODULE))
 
-    # Issues #522 and #667: GUI and analysis jobs can skip the fork only when the actual Print project is packaged.
-    def test_every_build_has_the_submodule_or_the_verified_print_package(self):
-        for workflow in sorted((ROOT / '.github/workflows').glob('*.yml')):
-            for name, body in JOB.findall(workflow.read_text(encoding='utf-8')):
-                if BUILDS.search(body):
-                    with self.subTest(workflow=workflow.name, job=name):
-                        if workflow.name == 'build.yml' and name in ('gui-linux', 'gui-macos', 'inspectcode', 'codeql'):
-                            self.assertIn("submodules: ${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", body)
-                            self.assertIn("if: needs.prepare.outputs.has_modules == 'true'\n"
-                                          "        uses: ./.github/actions/restore-module-composition", body)
-                        elif workflow.name == 'build.yml' and name == 'intermodule-tests':
-                            # #668 and #675. Publish the reduced Reading host only against verified contract inputs.
-                            restore = body.index('uses: ./.github/actions/restore-module-composition')
-                            contract = body.index('python3 scripts/module_build.py contract --contract')
-                            publish = body.index('dotnet publish tests/BookProof.Reading.Contracts')
-                            self.assertLess(restore, contract)
-                            self.assertLess(contract, publish)
-                            self.assertIn('-p:BookProofBuildingModule=contract.reading-edition', body[publish:])
-                            self.assertEqual(1, len(BUILDS.findall(body)))
-                        elif workflow.name == 'build.yml' and name == 'module-macos':
-                            # #667, 63465328: native suites run against locked packages. The module matrix test
-                            # separately verifies that Print fetches its PeachPDF fixtures before an uncached run.
-                            self.assertIn("BookProofModulePackageTest: 'true'", body)
-                            self.assertLess(body.index('uses: ./.github/actions/restore-module-composition'),
-                                            body.index('dotnet run --project "$TEST_PROJECT"'))
-                        else:
-                            self.assertRegex(body, r'uses: actions/checkout@\S+\n\s+with:\n(?:\s+\S.*\n)*?\s+submodules: true')
-
-    def test_reusable_qodana_keeps_the_source_checkout_as_its_default(self):
-        workflow = (ROOT / '.github/workflows/qodana.yml').read_text()
-        self.assertIn('has_prebuilt_print:\n        type: boolean\n        default: false', workflow)
-        self.assertIn('submodules: ${{ !inputs.has_prebuilt_print }}', workflow)
-        self.assertIn('if: inputs.has_modules\n        uses: ./.github/actions/restore-module-composition', workflow)
-        caller = (ROOT / '.github/workflows/build.yml').read_text()
-        self.assertIn("has_prebuilt_print: ${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}", caller)
 
     # Issue #522: the fork keeps its own settings. Its src/Directory.Build.props ends the MSBuild walk, and an
     # .editorconfig root above it keeps BookProof's analyzer severities and formatting rules off its sources.

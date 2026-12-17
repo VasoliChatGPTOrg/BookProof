@@ -1,0 +1,85 @@
+using System.Text.RegularExpressions;
+using Xunit;
+using YamlDotNet.RepresentationModel;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed partial class WorkflowTests
+{
+    private const string RestoreComposition = "./.github/actions/restore-module-composition";
+
+    [ GeneratedRegex( @"\bdotnet (?:build|run|publish|restore|test)\b|scripts/(?:publish_browser|dependency_report|package)\.py" ) ]
+    private static partial Regex BuildCommand();
+
+    // #522, #667 and #675. Check every workflow. Only the architecture project runs before the package plan.
+    [ Fact ]
+    public void PrintConsumersHaveSourcesOrVerifiedPackages()
+    {
+        var directory = Path.Combine( Repository.Root, ".github", "workflows" );
+        foreach ( var file in Directory.EnumerateFiles( directory, "*.yml" ) )
+        {
+            var workflow = Path.GetFileName( file );
+            foreach ( var ( key, job ) in ( ( YamlMappingNode ) Load( workflow )[ "jobs" ] ).Children )
+            {
+                if ( Field( job, "uses" ) is not null )
+                    continue;
+                var steps = Steps( job ).ToList();
+                var commands = steps.Select( step => Field( step, "run" ) ?? "" ).ToArray();
+                var count = commands.Sum( command => BuildCommand().Count( command ) );
+                if ( count == 0 )
+                    continue;
+                var restore = steps.FindIndex( step => Field( step, "uses" ) == RestoreComposition );
+                var build = Array.FindIndex( commands, command => BuildCommand().IsMatch( command ) );
+                switch ( workflow == "build.yml" ? key.ToString() : "" )
+                {
+                    case "prepare":
+                        Assert.Equal( 1, count );
+                        Assert.StartsWith( "dotnet test tests/BookProof.Architecture.Tests ", commands[ build ] );
+                        Assert.True( build < steps.FindIndex( step => Field( step, "id" ) == "module-plan" ) );
+                        Assert.Null( Field( steps[ build ], "if" ) );
+                        break;
+                    case "gui-linux" or "gui-macos" or "inspectcode" or "codeql":
+                        Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print != 'true' }}", Submodules( steps ) );
+                        Assert.True( restore >= 0 && restore < build );
+                        Assert.Equal( "needs.prepare.outputs.has_modules == 'true'", Field( steps[ restore ], "if" ) );
+                        break;
+                    case "intermodule-tests":
+                        var contract = Array.FindIndex( commands, command => command.Contains( "module_build.py contract --contract" ) );
+                        Assert.True( restore >= 0 && restore < contract && contract < build );
+                        Assert.Equal( 1, count );
+                        Assert.Contains( "dotnet publish tests/BookProof.Reading.Contracts", commands[ build ] );
+                        Assert.Contains( "-p:BookProofBuildingModule=contract.reading-edition", commands[ build ] );
+                        break;
+                    case "module-macos":
+                        Assert.True( restore >= 0 && restore < build );
+                        Assert.Equal( "true", Field( steps[ build ][ "env" ], "BookProofModulePackageTest" ) );
+                        break;
+                    default:
+                        Assert.Equal( "true", Submodules( steps ) );
+                        break;
+                }
+            }
+        }
+    }
+
+    private static string? Submodules( IEnumerable<YamlNode> steps )
+    {
+        var checkout = Assert.Single( steps, step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        return Field( checkout[ "with" ], "submodules" );
+    }
+
+    // #522 and #667. Reusable Qodana keeps a complete source checkout unless the caller supplies Print.
+    [ Fact ]
+    public void QodanaDefaultsToPrintSources()
+    {
+        var workflow = Load( "qodana.yml" );
+        var input = workflow[ "on" ][ "workflow_call" ][ "inputs" ][ "has_prebuilt_print" ];
+        Assert.Equal( "boolean", Field( input, "type" ) );
+        Assert.Equal( "false", Field( input, "default" ) );
+        var steps = Steps( workflow[ "jobs" ][ "qodana" ] ).ToList();
+        Assert.Equal( "${{ !inputs.has_prebuilt_print }}", Submodules( steps ) );
+        var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );
+        Assert.Equal( "inputs.has_modules", Field( restore, "if" ) );
+        Assert.Equal( "${{ needs.prepare.outputs.has_prebuilt_print == 'true' }}", Field( Jobs[ "qodana" ][ "with" ], "has_prebuilt_print" ) );
+    }
+}

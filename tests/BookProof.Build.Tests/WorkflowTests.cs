@@ -4,16 +4,16 @@ using YamlDotNet.RepresentationModel;
 
 namespace Vipl.BookProof.Build.Tests;
 
-public sealed class WorkflowTests
+public sealed partial class WorkflowTests
 {
     private const string Gui = "dotnet run --project tests/BookProof.App.Tests -c Release --no-build";
     private static readonly YamlNode Workflow = Load();
     private static readonly Dictionary<string, YamlNode> Jobs = ( ( YamlMappingNode ) Workflow[ "jobs" ] ).Children
         .ToDictionary( pair => pair.Key.ToString(), pair => pair.Value );
 
-    private static YamlNode Load()
+    private static YamlNode Load( string name = "build.yml" )
     {
-        using var reader = File.OpenText( Path.Combine( Repository.Root, ".github", "workflows", "build.yml" ) );
+        using var reader = File.OpenText( Path.Combine( Repository.Root, ".github", "workflows", name ) );
         var stream = new YamlStream();
         stream.Load( reader );
         return stream.Documents.Single().RootNode;

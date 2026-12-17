@@ -102,10 +102,19 @@ jobs:
             const version = require("./.github/actions/verification-summary/version.cjs");
             core.setOutput("version", version(stdout.trim(), context.ref, context.runNumber));
             core.setOutput("runtimes", require("./build/desktop-runtimes.json"));
+      - name: Check package and contract boundaries
+        id: boundaries
+        run: dotnet test tests/BookProof.Architecture.Tests -c Release --results-directory artifacts/boundaries
+      - name: Retain boundary test results
+        if: ${{ !cancelled() && steps.boundaries.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: module-boundaries
+          path: artifacts/boundaries/*.trx
+          if-no-files-found: error
       - name: Plan immutable module composition
         id: module-plan
         run: |
-          python3 scripts/module_boundaries.py
           python3 scripts/module_matrix.py workflow
           python3 scripts/module_build.py plan
       - name: Restore the last complete package plan for comparison

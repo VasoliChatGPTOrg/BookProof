@@ -52,6 +52,7 @@
   <Project Path="src/BookProof.Notes/BookProof.Notes.csproj" />
   <Project Path="src/BookProof.PrintModel/BookProof.PrintModel.csproj" />
   <Project Path="src/BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
+  <Project Path="tests/BookProof.Architecture.Tests/BookProof.Architecture.Tests.csproj" />
   <Project Path="tests/BookProof.Build.Tests/BookProof.Build.Tests.csproj" />
   <Project Path="tests/BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
   <Project Path="tests/BookProof.Zotero.TestFixtures/BookProof.Zotero.TestFixtures.csproj" />
