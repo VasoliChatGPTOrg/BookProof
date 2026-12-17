@@ -41,6 +41,15 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   navigation or proofing run started; `AdoptionTask` belongs to a successor window; `FormFactorRefreshTask` is read
   by the single-view suite. Verification: App.Tests build, the full GUI suite 885/885 in four shards for both
   steps, style and clone checks clean for the changed files.
+- **Pushed:** 72100235 (TD-87 idle wait). CI: no main build has covered it yet; builds 2131 and 2138 failed in
+  module jobs owned by other work (cleanup patches, Qodana findings in PrintModel), so their `test` jobs never ran.
+- **Next TD-87 slices are blocked by ownership, not by design.** `DocumentTabActionTask` lives in DocumentSurfaces
+  (#650/#654/#655 are changing it). `BackgroundStyleTask`, `CssSourceTask` (Formatting, #677), `PrintPreviewTask`
+  (Print, #415–#419/#689) and `DomStructureTask` wait for those areas to settle. The remaining preview, PDF,
+  synchronization and position hooks are latest-wins background operations; retiring them needs the idle-participant
+  contract described in the 2026-12-09 coordination note on #640, which belongs to #648/#667.
+- **#427:** the parity matrix's only gap (`--read-metadata-from-opf`, OPF import into the `meta*` overrides) is a
+  PrintSetup command and a PrintModel reader; both modules are under active change by other agents today.
 
 ## 2026-12-17 (later) — #567 locl golden check, typing completion load race, the unregistered `edit` command
 
