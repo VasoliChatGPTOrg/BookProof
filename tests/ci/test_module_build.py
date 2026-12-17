@@ -653,8 +653,9 @@ class ModuleBuildTests(unittest.TestCase):
         # #649: PdfEvidence owns the PDF display and its text, so it consumes the accessor
         # generator and the shared UI package as well.
         # #700: the print preview reuses the bounded PDF image cache. The Compare workspace remains independent.
+        # #684: align the PDF with printed XHTML landmarks from the shared outline reader.
         self.check_session_package('PdfEvidence', 'PdfEvidenceSession', 'PDF evidence', owns_catalog=True, owns_dialogs=True,
-                                   dependents=('BookProof.Module.PrintSetup',))
+                                   uses=('BookProof.Module.DocumentNavigation',), dependents=('BookProof.Module.PrintSetup',))
 
     def test_epub_files_do_not_rebuild_the_structure_workspace(self):
         # #646 and #667. Changing the spine command policy leaves both Edit and Structure layouts unchanged.

@@ -613,7 +613,7 @@
         "lib/net11.0/sr-Latn/BookProof.PdfEvidence.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.PdfEvidence.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["tests/BookProof.TestFixtures"],
       "tests": [
         {

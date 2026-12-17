@@ -2,28 +2,13 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-using AngleSharp.Html.Parser;
 
 namespace Vipl.BookProof.Core;
-
-public enum SourceLandmarkKind
-{
-    Element, Heading, PrintedPage
-}
-
-public sealed record SourceLandmark( string Label, string? Id, int Offset, int Line )
-{
-    public SourceLandmarkKind Kind { get; init; }
-    public string? PrintedLabel { get; init; }
-}
 
 public sealed partial class Book
 {
     [ GeneratedRegex( @"(<meta\b[^>]*\bcharset\s*=\s*['""]?)[a-zA-Z0-9_-]+", RegexOptions.IgnoreCase ) ]
     private static partial Regex MetaCharset();
-
-    [ GeneratedRegex( @"\s+" ) ]
-    private static partial Regex LandmarkWhitespace();
 
     public string GetDocumentSource( string path ) => FindDocument( path )?.Serialize()
         ?? throw new BookOperationRefusedException( ErrorText.SelectAnHTMLXHTMLContentDocument );
@@ -100,42 +85,5 @@ public sealed partial class Book
         var documents = _documents.Contains( previous ) ? _documents : _auxiliaryDocuments;
         documents[ documents.IndexOf( previous ) ] = replacement;
         Resources[ path ] = [ .. Encoding.UTF8.GetBytes( source ) ];
-    }
-
-    private const int OutlineExcerptLength = 80;
-
-    /// <summary>Parse source references rather than searching for heading text or duplicate identifiers.</summary>
-    public static IReadOnlyList<SourceLandmark> GetSourceOutline( string source )
-    {
-        using var dom = new HtmlParser( new HtmlParserOptions
-        {
-            IsKeepingSourceReferences = true
-        } ).ParseDocument( source );
-        return dom.All
-            .Where( e => e.SourceReference is not null && ( !string.IsNullOrEmpty( e.Id ) || Semantics.IsPage( e ) || HtmlGrammar.Headings.Contains( e.LocalName ) ) )
-            .Select( e =>
-            {
-                var text = LandmarkWhitespace().Replace( e.TextContent, " " ).Trim();
-                if ( Semantics.IsPage( e ) )
-                {
-                    return new SourceLandmark( ErrorText.Format( ErrorText.EpubPageLandmark, Semantics.PageLabel( e ) ) + ( !string.IsNullOrEmpty( e.Id ) ? ErrorText.Format( ErrorText.LandmarkIdSuffix, e.Id ) : "" ),
-                        string.IsNullOrEmpty( e.Id ) ? null : e.Id,
-                        e.SourceReference!.Position.Index,
-                        e.SourceReference.Position.Line )
-                    {
-                        Kind = SourceLandmarkKind.PrintedPage,
-                        PrintedLabel = Semantics.PageLabel( e )
-                    };
-                }
-
-                return new SourceLandmark( e.LocalName + ( !string.IsNullOrEmpty( e.Id ) ? " #" + e.Id : "" ) + " · " + text[ .. Math.Min( OutlineExcerptLength, text.Length ) ],
-                    string.IsNullOrEmpty( e.Id ) ? null : e.Id,
-                    e.SourceReference!.Position.Index,
-                    e.SourceReference.Position.Line )
-                {
-                    Kind = HtmlGrammar.Headings.Contains( e.LocalName ) ? SourceLandmarkKind.Heading : SourceLandmarkKind.Element
-                };
-            } )
-            .ToList();
     }
 }

@@ -1,3 +1,4 @@
+using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.Navigation;
@@ -25,7 +26,7 @@ internal sealed class BookPlaces( SearchText text )
         {
             ct.ThrowIfCancellationRequested();
             var book = captured.Books[ document.Side ];
-            foreach ( var landmark in Book.GetSourceOutline( document.Source ) )
+            foreach ( var landmark in SourceOutline.Read( document.Source ) )
             {
                 ct.ThrowIfCancellationRequested();
                 if ( !Matches( landmark.Label, query ) )

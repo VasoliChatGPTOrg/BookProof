@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
+using Vipl.BookProof.DocumentNavigation;
 
 namespace Vipl.BookProof.Navigation;
 
@@ -166,7 +167,7 @@ public sealed class ResourceExplorer( Func<EditingSession> current )
     {
         var buffer = Session.FindBuffer( location.Side, location.Path );
         var source = buffer?.ValidPreview ?? book.GetDocumentSource( location.Path );
-        foreach ( var mark in Book.GetSourceOutline( source ) )
+        foreach ( var mark in SourceOutline.Read( source ) )
         {
             var heading = new TreeViewItem
             {

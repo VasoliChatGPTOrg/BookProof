@@ -1,4 +1,5 @@
 using Avalonia.Automation;
+using Vipl.BookProof.DocumentNavigation;
 
 namespace Vipl.BookProof.PdfEvidence;
 
@@ -180,7 +181,7 @@ public sealed partial class PdfPagePresenter
             {
                 var buffer = Session.Open( BookSide.Original, path );
                 var offset = host.SourceOffset( buffer, location );
-                var sourcePage = Book.GetSourceOutline( buffer.ValidPreview ).LastOrDefault( p => p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
+                var sourcePage = SourceOutline.Read( buffer.ValidPreview ).LastOrDefault( p => p.Kind == SourceLandmarkKind.PrintedPage && p.Offset <= offset );
                 if ( sourcePage is null )
                     return null;
                 var matches = host.BaselinePages.Where( p => p.Key == path + "#" + sourcePage.Id ).ToArray();

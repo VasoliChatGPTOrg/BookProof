@@ -315,19 +315,6 @@ internal sealed partial class CoreSuite
                     File.Delete( path );
                 }
             } );
-        // Issue #125 (FLOW-07): printed EPUB page labels stay distinct from editor pages; this protects the source
-        // outline entries for printed pages, including labels without IDs.
-        await Test( "Source outline explicitly identifies printed EPUB pages including labels without IDs",
-            () =>
-            {
-                const string source = "<html><head><title>Outline</title></head><body><h1>Heading</h1><p><span role='doc-pagebreak' aria-label='vii'></span>Text <span id='numbered' role='doc-pagebreak' aria-label='42'></span>tail.</p></body></html>";
-                var outline = Book.GetSourceOutline( source );
-                var pages = outline.Where( m => m.Kind == SourceLandmarkKind.PrintedPage ).ToArray();
-                Check( pages is [ { Id: null, PrintedLabel: "vii", Label: "EPUB page vii" }, _ ] );
-                Check( pages[ 1 ].Label == "EPUB page 42 · #numbered" && source[ pages[ 0 ].Offset .. ].StartsWith( "<span role=", StringComparison.Ordinal ) );
-                Check( outline.Single( m => m.Kind == SourceLandmarkKind.Heading ).Label.StartsWith( "h1", StringComparison.Ordinal ) );
-                return Task.CompletedTask;
-            } );
         await Test( "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities",
             () =>
             {

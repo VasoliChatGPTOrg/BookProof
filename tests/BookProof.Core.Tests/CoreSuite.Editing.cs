@@ -66,21 +66,6 @@ internal sealed partial class CoreSuite
                 }
                 Check( resourceRejected );
             } );
-        // Introduced by commit 7f799be3 ("Add downloadable desktop builds and tabbed EPUB source workspace"); no issue
-        // is recorded for it. It protects outline offsets that point at their own tags with duplicate headings and CRLF
-        // line ends.
-        await Test( "Source outline offsets target tags, including duplicate headings and CRLF",
-            () =>
-            {
-                const string source = "<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
-                var outline = Book.GetSourceOutline( source );
-                Check( outline.Count == 3 );
-                Check( outline[ 0 ].Offset == source.IndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
-                Check( outline[ 1 ].Offset == source.LastIndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
-                Check( source[ outline[ 2 ].Offset .. ].StartsWith( "<p id='p2'", StringComparison.Ordinal ) );
-                Check( outline[ 2 ].Id == "p2" );
-                return Task.CompletedTask;
-            } );
         await Test( "Auxiliary XHTML source edits survive project save and export",
             async () =>
             {

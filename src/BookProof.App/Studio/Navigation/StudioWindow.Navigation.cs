@@ -1,3 +1,5 @@
+using Vipl.BookProof.DocumentNavigation;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -23,7 +25,7 @@ public sealed partial class StudioWindow
 
             if ( buffer.Revision != landmark.Revision )
             {
-                var matches = Book.GetSourceOutline( buffer.ValidPreview ).Where( m => location.ElementId is not null ? m.Id == location.ElementId : m.Label == landmark.Label ).ToArray();
+                var matches = SourceOutline.Read( buffer.ValidPreview ).Where( m => location.ElementId is not null ? m.Id == location.ElementId : m.Label == landmark.Label ).ToArray();
                 if ( matches.Length != 1 )
                 {
                     RefreshBookOutline();
