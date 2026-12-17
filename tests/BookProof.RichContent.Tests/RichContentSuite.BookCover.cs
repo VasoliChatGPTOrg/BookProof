@@ -1,5 +1,4 @@
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.EpubNavigation;
 using Xunit;
 
@@ -36,6 +35,6 @@ public sealed partial class RichContentSuite
         Assert.Equal( BookCover.Read( revision ).Path, BookCover.Read( session.Project.After! ).Path );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal<byte>( package, session.Project.After!.Resources[ book.PackagePath! ] );
+        Assert.Equal( package, session.Project.After!.Resources[ book.PackagePath! ] );
     }
 }
