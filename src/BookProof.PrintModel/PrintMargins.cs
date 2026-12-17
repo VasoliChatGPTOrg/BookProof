@@ -88,14 +88,9 @@ public static class PrintMargins
             Edge( left, nameof( left ) ) );
         return mirrored ? value + CustomSeparator + MirroredSuffix : value;
 
-        static string Edge( long edge, string parameter )
-        {
-            if ( edge is < 0 or > MaximumCustomEdgeMicrometers )
-            {
-                throw new ArgumentOutOfRangeException( parameter, edge, ErrorText.Format( PrintModelText.CustomMarginRange, MaximumCustomEdgeMicrometers ) );
-            }
-            return edge.ToString( CultureInfo.InvariantCulture );
-        }
+        static string Edge( long edge, string parameter ) => edge is < 0 or > MaximumCustomEdgeMicrometers
+            ? throw new ArgumentOutOfRangeException( parameter, edge, ErrorText.Format( PrintModelText.CustomMarginRange, MaximumCustomEdgeMicrometers ) )
+            : edge.ToString( CultureInfo.InvariantCulture );
     }
 
     /// <summary>The margins a custom value states, or null for any other text or an edge outside the limits.</summary>
