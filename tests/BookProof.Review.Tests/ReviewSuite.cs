@@ -2,7 +2,6 @@ using System.Collections.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Review.Localization;
-using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Synchronization;
 using Vipl.BookProof.TestFixtures;
@@ -29,7 +28,7 @@ public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( 
             commands.Select( entry => entry?.Id ) );
         Assert.Equal( "sr RibbonConfirmChange", commands[ 0 ]?.Header );
         Assert.Equal( ReviewText.RestoreOriginal, commands[ 1 ]?.Header );
-        Assert.Equal( "sr RibbonSelectedChanges", commands[ ^1 ]?.Header );
+        Assert.Equal( "sr RibbonSelectedChanges", commands[ ^ 1 ]?.Header );
     }
 
     // #656, #667. Review observations and footnote pairing read the same default comparison.
