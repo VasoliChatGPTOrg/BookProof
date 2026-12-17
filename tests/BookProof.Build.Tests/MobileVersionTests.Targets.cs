@@ -2,16 +2,12 @@ using System.Xml.Linq;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Xunit;
+using static Vipl.BookProof.Build.Tests.Repository;
 
 namespace Vipl.BookProof.Build.Tests;
 
 public sealed partial class MobileVersionTests
 {
-    private static string Source( string project, string file ) => Path.Combine( Root, "src", "BookProof." + project, file );
-
-    private static CompilationUnitSyntax Parse( string project, string file ) =>
-        SyntaxFactory.ParseCompilationUnit( File.ReadAllText( Source( project, file ) ) );
-
     private static ClassDeclarationSyntax MainActivity => Parse( "Android", "MainActivity.cs" )
         .DescendantNodes().OfType<ClassDeclarationSyntax>().Single( type => type.Identifier.ValueText == "MainActivity" );
 

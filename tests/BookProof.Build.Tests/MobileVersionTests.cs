@@ -1,15 +1,12 @@
-using System.Reflection;
 using System.Xml.Linq;
 using Xunit;
+using static Vipl.BookProof.Build.Tests.Repository;
 
 namespace Vipl.BookProof.Build.Tests;
 
 // #481, 1ed46af9, #667. Keep the shared mobile display version contract from tests/ci/test_build_version.py.
 public sealed partial class MobileVersionTests
 {
-    private static readonly string Root = typeof( MobileVersionTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-        .Single( item => item.Key == "RepositoryRoot" ).Value!;
-
     [ Fact ]
     public void MobileHeadsInheritTheSharedDisplayVersion()
     {
