@@ -117,17 +117,10 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         // #655 and #671. Parse the chapter through the same read-only view used for reflow without EditorSurfaces.
         using var content = ReadingChapter.Open( session, new( side, chapter ) );
         Check( content is { IsCurrent: true, BlockCount: 1 } );
+        var search = await RenderedBookSearch.FindAsync( session, side, "One passage" );
+        var match = search!.Result.Matches.Single();
+        Check( match.Document.ReadOnly && search.SelectionFor( session, match ) is not null );
         var buffer = session.Open( side, chapter );
-        var resources = new Dictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>
-        {
-            [ side ] = book.Resources
-        };
-        var document = new SourceSearchInput( side, chapter, buffer.Draft, true )
-        {
-            RequireXhtml = true
-        };
-        var match = SourceSearch.FindRendered( [ document ], "One passage", resources ).Matches.Single();
-        Check( match.Document.ReadOnly && match.Selection is not null );
         var bookmarks = view.Find<BookmarkSession>()!;
         var mark = bookmarks.Add( buffer, buffer.Draft, match.Offset, match.Offset + match.Length );
         Check( mark is not null && session.Workspace.Bookmarks.Single() == mark );

@@ -14,6 +14,16 @@ public static partial class SourceSearch
     private const int ExcerptLead = 30;
     private const int RawExcerptLength = 100;
 
+    /// <summary>Full and Reading both search the open draft when present. Only Full can offer replacement.</summary>
+    public static SourceSearchInput CaptureInput( EditingSession session, BookSide side, string path, bool readOnly )
+    {
+        var book = session.BookFor( side ) ?? throw new BookOperationRefusedException( ErrorText.OpenABookFirst );
+        return new( side, path, session.FindBuffer( side, path )?.Draft ?? book.GetResourceSource( path ), readOnly || !session.CanEditSource( side, path ) )
+        {
+            RequireXhtml = book.IsEpub && book.FindDocument( path ) is not null
+        };
+    }
+
     public static SourceSearchResult Find( IReadOnlyList<SourceSearchInput> documents, string query, int limit = DefaultMatchLimit, SourceSearchOptions? options = null, CancellationToken ct = default )
     {
         RequireMatchLimit( limit );
