@@ -9,7 +9,7 @@ Last checked: 3 December 2026.
 
 ## Keeping it current
 
-- `python3 scripts/dependency_report.py` lists every restored NuGet package, direct and transitive, with its latest
+- `node scripts/dependency-report.cjs` lists every restored NuGet package, direct and transitive, with its latest
   stable version, NuGet's vulnerability and deprecation findings, the pins, the workflow actions and toolchains, and the
   browser check packages. `--offline` skips the lookups of actions and npm packages; `--fail-on-findings` exits with 1
   for a vulnerable or deprecated package.

@@ -47,7 +47,7 @@ jobs:
           node-version: '26'
       - name: Report dependency freshness and findings
         run: |
-          python3 scripts/dependency_report.py --output dependency-report.md --fail-on-findings || status=$?
+          node scripts/dependency-report.cjs --output dependency-report.md --fail-on-findings || status=$?
           cat dependency-report.md >> "$GITHUB_STEP_SUMMARY"
           exit "${status:-0}"
       - uses: actions/upload-artifact@v7

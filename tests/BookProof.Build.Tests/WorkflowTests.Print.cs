@@ -8,7 +8,7 @@ public sealed partial class WorkflowTests
 {
     private const string RestoreComposition = "./.github/actions/restore-module-composition";
 
-    [ GeneratedRegex( @"\bdotnet (?:build|run|publish|restore|test)\b|scripts/(?:publish_browser|dependency_report|package)\.py" ) ]
+    [ GeneratedRegex( @"\bdotnet (?:build|run|publish|restore|test)\b|scripts/(?:publish_browser|package)\.py|scripts/dependency-report\.cjs" ) ]
     private static partial Regex BuildCommand();
 
     // #664 and #675. Every host must verify its own restore, including each published desktop runtime.
