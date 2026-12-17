@@ -154,7 +154,7 @@ def plan(registry, files):
         for test in tests:
             path = safe_path(test['project'])
             if (path not in files or not path.endswith('.csproj') or test['kind'] not in ('test', 'run')
-                    or 'macos' in test and (not isinstance(test['macos'], bool) or test['kind'] != 'run')
+                    or 'macos' in test and not isinstance(test['macos'], bool)
                     or path in test_projects or path in INTEGRATION_TESTS):
                 raise ValueError(f'Invalid or shared test project for {name}: {test}')
             claim(path)

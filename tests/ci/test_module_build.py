@@ -1345,10 +1345,6 @@ class ModuleBuildTests(unittest.TestCase):
         package_key = job.index('module_build.py package-set-key --module "$MODULE_ID"')
         self.assertLess(job.index('uses: ./.github/actions/restore-module-composition'), package_key)
         self.assertLess(package_key, job.index('uses: actions/cache/restore@'))
-        test_step = job.split('- name: Test the exact module package', 1)[1].split('- name:', 1)[0]
-        self.assertIn("if: steps.evidence.outputs.cache-hit != 'true'", test_step)
-        self.assertIn('MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}', test_step)
-        self.assertLess(test_step.index('checkout_submodules(Path.cwd()'), test_step.index('dotnet run'))
 
 
 if __name__ == '__main__':

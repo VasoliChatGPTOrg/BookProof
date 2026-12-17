@@ -1,99 +1,86 @@
 using System.Text.Json.Serialization;
-using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Preferences.Tests;
 
 [ JsonSerializable( typeof( string[] ) ) ]
 internal sealed partial class TestPreferences : JsonSerializerContext;
 
-internal sealed class PreferenceSuite : BookFixtureSuite
+public sealed class PreferenceSuite : IDisposable
 {
     /// <summary>How long a store operation may take before the test treats it as blocked by another store.</summary>
     private static readonly TimeSpan PreferenceStoreBlockedTimeout = TimeSpan.FromSeconds( 10 );
+    private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory( "bookproof-preferences" );
 
-    internal async Task<int> RunAsync()
+    public void Dispose() => _directory.Delete( true );
+
+    private PreferenceStore<string[]> Store( string file ) =>
+        new( Path.Combine( _directory.FullName, file ), [], TestPreferences.Default.StringArray );
+
+    // #651 and #653: merge another window's update even after a cached read.
+    [ Fact( DisplayName = "Preference updates preserve changes from another window" ) ]
+    public void MergesConcurrentChanges()
     {
-        // #651 and #653: a second module instance must merge a preference update with the newest file, even after a cached read.
-        await Test( "Preference updates preserve changes from another window",
-            () =>
-        {
-            var folder = Directory.CreateTempSubdirectory( "bookproof-preferences" );
-            try
-            {
-                var path = Path.Combine( folder.FullName, "sources.json" );
-                var first = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray );
-                var second = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray );
-                Check( first.Current.Length == 0 );
-                second.Write( [ "Serbian" ] );
-                Check( first.TryUpdate( sources => [ .. sources, "English" ] ) );
-                Check( second.Read().SequenceEqual( [ "Serbian", "English" ] ) );
-            }
-            finally
-            {
-                folder.Delete( true );
-            }
-            return Task.CompletedTask;
-        } );
+        var first = Store( "sources.json" );
+        var second = Store( "sources.json" );
+        Assert.Empty( first.Current );
+        second.Write( [ "Serbian" ] );
+        Assert.True( first.TryUpdate( sources => [ .. sources, "English" ] ) );
+        Assert.Equal( new[] { "Serbian", "English" }, second.Read() );
+    }
 
-        var directory = Directory.CreateTempSubdirectory( "bookproof-stores" );
+    // #651 and #667. Preserve the lazy load check from GuiSuite.PreferenceStores.
+    [ Fact( DisplayName = "Constructing a preference store reads nothing and its first load runs off the calling thread" ) ]
+    public async Task LoadsOnDemand()
+    {
+        // #667. Model a UI caller. A thread pool worker can inline its queued read during a synchronous wait.
+        await Task.Factory.StartNew( CheckFirstLoad, TestContext.Current.CancellationToken,
+            TaskCreationOptions.LongRunning, TaskScheduler.Default );
+    }
+
+    private void CheckFirstLoad()
+    {
+        var path = Path.Combine( _directory.FullName, "first-load.json" );
+        int? loadingThread = null;
+        var store = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray, normalize: value =>
+        {
+            loadingThread = Environment.CurrentManagedThreadId;
+            return value;
+        } );
+        PreferenceFile.WriteJson( path, [ "written after construction" ], TestPreferences.Default.StringArray );
+        Assert.Equal( "written after construction", Assert.Single( store.Current ) );
+        Assert.NotNull( loadingThread );
+        Assert.NotEqual( Environment.CurrentManagedThreadId, loadingThread.Value );
+    }
+
+    // #651 and #667. The other path must finish before the first lock is released.
+    [ Fact( DisplayName = "Preference stores at different paths do not wait for each other" ) ]
+    public async Task WritesIndependently()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var entered = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
+        using var release = new ManualResetEventSlim();
+        var held = Store( "held.json" );
+        var other = Store( "other.json" );
+        var holding = held.UpdateAsync( value =>
+        {
+            entered.SetResult();
+            Assert.True( release.Wait( PreferenceStoreBlockedTimeout, token ) );
+            return [ .. value, "held" ];
+        }, token );
+        var writing = Task.CompletedTask;
         try
         {
-            await IndependentStores( directory );
+            await entered.Task.WaitAsync( PreferenceStoreBlockedTimeout, token );
+            writing = Task.Run( () => other.Write( [ "other" ] ), token );
+            await writing.WaitAsync( PreferenceStoreBlockedTimeout, token );
         }
         finally
         {
-            directory.Delete( true );
+            release.Set();
+            await Task.WhenAll( writing, holding );
         }
-        return Complete();
-    }
-
-    // #651 and #667. Preserve the lazy load and independent update checks from GuiSuite.PreferenceStores.
-    private async Task IndependentStores( DirectoryInfo directory )
-    {
-        await Test( "Constructing a preference store reads nothing and its first load runs off the calling thread",
-            () =>
-        {
-            var path = Path.Combine( directory.FullName, "first-load.json" );
-            int? loadingThread = null;
-            var store = new PreferenceStore<string[]>( path, [], TestPreferences.Default.StringArray, normalize: value =>
-            {
-                loadingThread = Environment.CurrentManagedThreadId;
-                return value;
-            } );
-            PreferenceFile.WriteJson( path, [ "written after construction" ], TestPreferences.Default.StringArray );
-            Check( store.Current.SequenceEqual( [ "written after construction" ] ), "The store read its file while it was constructed." );
-            Check( loadingThread is { } thread && thread != Environment.CurrentManagedThreadId, "The first load ran on the thread that asked for the value." );
-            return Task.CompletedTask;
-        } );
-
-        await Test( "Preference stores at different paths do not wait for each other",
-            async () =>
-        {
-            using var entered = new ManualResetEventSlim();
-            using var release = new ManualResetEventSlim();
-            var held = new PreferenceStore<string[]>( Path.Combine( directory.FullName, "held.json" ), [], TestPreferences.Default.StringArray );
-            var other = new PreferenceStore<string[]>( Path.Combine( directory.FullName, "other.json" ), [], TestPreferences.Default.StringArray );
-            var holding = held.UpdateAsync( value =>
-            {
-                entered.Set();
-                release.Wait( PreferenceStoreBlockedTimeout );
-                return [ .. value, "held" ];
-            },
-                CancellationToken.None );
-            Check( entered.Wait( PreferenceStoreBlockedTimeout ), "The first store never started its update." );
-            var writing = Task.Run( () => other.Write( [ "other" ] ) );
-            // #651 and #667. The other path must finish before the first lock is released. Clean up both tasks even on timeout.
-            try
-            {
-                await writing.WaitAsync( PreferenceStoreBlockedTimeout );
-            }
-            finally
-            {
-                release.Set();
-                await Task.WhenAll( writing, holding );
-            }
-            Check( other.Read().SequenceEqual( [ "other" ] ) && held.Read().SequenceEqual( [ "held" ] ),
-                "A store waited for an update of a store at another path." );
-        } );
+        Assert.Equal( "other", Assert.Single( other.Read() ) );
+        Assert.Equal( "held", Assert.Single( held.Read() ) );
     }
 }

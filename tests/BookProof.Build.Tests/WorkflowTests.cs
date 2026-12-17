@@ -25,6 +25,25 @@ public sealed class WorkflowTests
     private static IEnumerable<YamlNode> Steps( YamlNode job ) =>
         ( ( YamlSequenceNode ) job[ "steps" ] ).Children;
 
+    // #667. Only a native cache miss needs external fixtures and a fresh execution against the locked package.
+    [ Fact ]
+    public void NativeChecksUseTheRegisteredTestHost()
+    {
+        var steps = Steps( Jobs[ "module-macos" ] ).ToList();
+        var inputs = Assert.Single( steps, step => Field( step, "id" ) == "native-inputs" );
+        var tests = Assert.Single( steps, step => Field( step, "name" ) == "Test the exact module package" );
+        Assert.True( steps.IndexOf( inputs ) < steps.IndexOf( tests ) );
+        Assert.All( new[] { inputs, tests }, step => Assert.Equal( "steps.evidence.outputs.cache-hit != 'true'", Field( step, "if" ) ) );
+        Assert.Equal( "${{ toJSON(matrix.submodules) }}", Field( inputs[ "env" ], "MODULE_SUBMODULES" ) );
+        Assert.Contains( "exec.exec('git', ['submodule', 'update'", Field( inputs[ "with" ], "script" ) );
+        Assert.Equal( "${{ steps.native-inputs.outputs.kind }}", Field( tests[ "env" ], "TEST_KIND" ) );
+        Assert.Contains( "test) dotnet test", Field( tests, "run" ) );
+        Assert.Contains( "run) dotnet run", Field( tests, "run" ) );
+        var results = Assert.Single( steps, step => Field( step, "name" ) == "Retain native test results" );
+        Assert.Contains( "!cancelled()", Field( results, "if" ) );
+        Assert.Equal( "error", Field( results[ "with" ], "if-no-files-found" ) );
+    }
+
     // MOD-23, #666. A prepared plan alone cannot prove that the package tests ran.
     [ Fact ]
     public void OnlyVerifiedCompositionReportsPackageProvenance()

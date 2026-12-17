@@ -51,17 +51,20 @@ The prepare job runs the GitHub reporting tests with Node's test runner.
 The module summary links each package to its job and distinguishes freshly
 tested packages, verified cache hits and work that never started.
 
-The generator, Composition, twelve workspace test projects and repository build policy tests
+The generator, Composition, Preferences, twelve workspace test projects and repository build policy tests
 use xUnit and VSTest. Run a single project with
 `dotnet test tests/BookProof.Build.Tests -c Release` or
 `dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
 Use `--list-tests` to discover cases or `--filter` to select them. A filter
 that selects no tests fails. Shared settings live in `build/test-host`.
 Include that directory in the registered inputs of each package using them.
+On macOS the workflow selects the registered test host after a cache miss.
+VSTest results survive test failures in `native-tests-<module ID>`.
+A cache hit reuses the previous pass without producing new results.
 
 In Actions, these tests report passed, failed and skipped cases through
 GitHubActionsTestLogger. The integration source checks retain their TRX in
-`build-policy-tests`. A fresh workspace package job retains TRX and Cobertura
+`build-policy-tests`. A fresh module package job retains TRX and Cobertura
 files in `module-inspections-<module ID>`. ReportGenerator filters the coverage
 summary to the tested package's assemblies. Interpret percentages together
 with coverable line counts. Other package hosts still use their existing

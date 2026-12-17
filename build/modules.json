@@ -527,11 +527,11 @@
       "project": "src/BookProof.Preferences/BookProof.Preferences.csproj",
       "assets": ["lib/net11.0/BookProof.Preferences.dll"],
       "dependencies": ["BookProof.Module.Core"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Preferences.Tests/BookProof.Preferences.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]

@@ -983,17 +983,44 @@ jobs:
         if: steps.evidence.outputs.cache-hit != 'true'
         with:
           dotnet-version: '11.0.100'
+      - name: Prepare native test inputs
+        id: native-inputs
+        if: steps.evidence.outputs.cache-hit != 'true'
+        uses: actions/github-script@v9
+        env:
+          MODULE_ID: ${{ matrix.module }}
+          TEST_PROJECT: ${{ matrix.project }}
+          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
+        with:
+          script: |
+            const owner = require('./build/modules.json').modules.find(item => item.id === process.env.MODULE_ID);
+            const suite = owner.tests.find(item => item.macos && item.project === process.env.TEST_PROJECT);
+            if (!['test', 'run'].includes(suite?.kind)) throw new Error('Unknown native test project');
+            const paths = JSON.parse(process.env.MODULE_SUBMODULES);
+            if (paths.length) await exec.exec('git', ['submodule', 'update', '--init', '--recursive', '--', ...paths]);
+            core.setOutput('kind', suite.kind);
       - name: Test the exact module package
         if: steps.evidence.outputs.cache-hit != 'true'
         env:
           BookProofBuildingModule: ${{ matrix.module }}
           TEST_PROJECT: ${{ matrix.project }}
-          MODULE_SUBMODULES: ${{ toJSON(matrix.submodules) }}
+          TEST_KIND: ${{ steps.native-inputs.outputs.kind }}
           BookProofModulePackageTest: 'true'
         run: |
-          python3 -c 'import json, os; from pathlib import Path; from scripts.module_build import checkout_submodules; checkout_submodules(Path.cwd(), json.loads(os.environ["MODULE_SUBMODULES"]))'
-          dotnet run --project "$TEST_PROJECT" -c Release
+          case "$TEST_KIND" in
+            test) dotnet test "$TEST_PROJECT" -c Release ;;
+            run) dotnet run --project "$TEST_PROJECT" -c Release ;;
+            *) exit 1 ;;
+          esac
           touch .bookproof/module-macos.pass
+      - name: Retain native test results
+        if: ${{ !cancelled() && steps.native-inputs.outputs.kind == 'test' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-tests-${{ matrix.module }}
+          path: .bookproof/module-reports/${{ matrix.module }}/tests/
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Save verified native module test evidence
         if: steps.evidence.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
