@@ -9,10 +9,17 @@ public sealed partial class StudioWindow
     private Button AppearanceGallery() => _ribbonChoices.Appearance( UiText.ApplicationTheme, UiText.Caption,
         () => StudioAppearance.Current, ( id, title ) => Cmd( id, title ) );
 
-    private ReadingPreferenceCommands ReadingChoices => field ??= new( _runtime.Reading, RefreshAfterStructureChangeAsync );
-
-    private void RegisterRibbonAppearance() => ReadingChoices.Register( _commandRouter,
-        current => Dialogs.ReadingAsync( this, current, State.PresentationFor( State.ActiveSide ) ) );
+    private void RegisterPresentationCommands()
+    {
+        PresentationHost host = new( () => State.PresentationFor( State.ActiveSide ),
+            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null,
+            RefreshAfterStructureChangeAsync,
+            ( current, paper ) => Dialogs.ReadingAsync( this, current, paper ) );
+        foreach ( var commands in _runtime.PresentationCommands )
+        {
+            commands.Register( _commandRouter, host );
+        }
+    }
 
     private void RegisterColorCommands()
     {

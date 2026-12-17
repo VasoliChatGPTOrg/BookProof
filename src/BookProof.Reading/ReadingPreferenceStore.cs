@@ -15,6 +15,12 @@ public sealed class ReadingPreferenceStore( string path )
 
     public Task StartLoading() => _store.StartLoading();
 
+    public Task ChooseAsync( ReadingPreferences value, Func<Task> reflow )
+    {
+        Choose( value );
+        return reflow();
+    }
+
     public void Choose( ReadingPreferences value )
     {
         if ( !value.Valid )

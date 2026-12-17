@@ -14,5 +14,9 @@ public sealed class DocumentSurfacesModule : IBookProofModule, ILocalizedModule,
 
     public Styles CreateStyles() => new DocumentSurfacesStyles();
 
-    public void Register( IServiceCollection services ) => services.AddScoped<ISessionParticipant<EditingSession>, DocumentSurfacesSession>();
+    public void Register( IServiceCollection services )
+    {
+        services.AddScoped<ISessionParticipant<EditingSession>, DocumentSurfacesSession>();
+        services.AddSingleton<IPresentationCommands, FitWidthCommands>();
+    }
 }

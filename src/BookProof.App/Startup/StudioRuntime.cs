@@ -34,6 +34,7 @@ internal sealed class StudioRuntime : IDisposable
     internal IExternalLinks ExternalLinks { get; }
     internal StudioAppearance Appearance { get; }
     internal InterfaceLanguageSetting UiLanguage { get; }
+    internal IReadOnlyList<IPresentationCommands> PresentationCommands { get; }
     internal ReadingPreferenceStore Reading { get; }
     internal RecentWorkspaceFiles RecentFiles { get; }
     internal NamedLayoutStore NamedLayouts { get; }
@@ -81,6 +82,7 @@ internal sealed class StudioRuntime : IDisposable
         ClipboardService = provider.GetRequiredService<IWorkspaceClipboard>();
         ExternalLinks = provider.GetRequiredService<IExternalLinks>();
         Appearance = provider.GetRequiredService<StudioAppearance>();
+        PresentationCommands = [ .. provider.GetServices<IPresentationCommands>() ];
         Reading = provider.GetRequiredService<ReadingPreferenceStore>();
         RecentFiles = provider.GetRequiredService<RecentWorkspaceFiles>();
         NamedLayouts = provider.GetRequiredService<NamedLayoutStore>();

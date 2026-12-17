@@ -145,6 +145,34 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
             Check( state.ActiveResources[ BookSide.Original ] == First.Path && state.ActivePath == Second.Path );
         } );
 
+        // #646, #652 and #655. The surface owns fit width even when no reader preferences are installed.
+        await Test( "Fit width follows the current pane and refuses an unavailable presentation",
+            async () =>
+        {
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            var state = new WorkspaceState();
+            var first = state.PresentationFor( BookSide.Original );
+            var second = state.PresentationFor( Side );
+            first.FitToPane = second.FitToPane = false;
+            var active = first;
+            var reflows = 0;
+            var available = false;
+            var commands = host.GetServices<IPresentationCommands>().Single();
+            commands.Register( router, new( () => active, () => available ? null : "closed",
+                () =>
+                {
+                    reflows ++;
+                    return Task.CompletedTask;
+                },
+                ( _, _ ) => throw new InvalidOperationException() ) );
+            const string fit = "reading-fit-width";
+            Check( !router.HasHandler( "reading-settings" ) && router.ContentChangeCommands.Contains( fit ) );
+            Check( await router.ExecuteAsync( fit ) == "closed" && !first.FitToPane && reflows == 0 );
+            available = true;
+            active = second;
+            Check( await router.ExecuteAsync( fit ) is null && second.FitToPane && !first.FitToPane && reflows == 1 );
+        } );
+
         // #652: zoom in a book and zoom in a uniform comparison have different owners even for the same path.
         await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",
             async () =>

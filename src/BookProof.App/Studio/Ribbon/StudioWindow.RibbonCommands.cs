@@ -82,13 +82,6 @@ public sealed partial class StudioWindow
             }
         },
             () => ActiveBuffer is null ? UiText.NoDocumentSelected : null );
-        _commandRouter.Register( "reading-fit-width",
-            async () =>
-        {
-            State.PresentationFor( State.ActiveSide ).FitToPane = true;
-            await RefreshAfterStructureChangeAsync();
-        },
-            () => State.ActivePath is null || PdfFocused ? UiText.NoDocumentSelected : null );
     }
 
     private void RegisterRibbonCommands()
@@ -117,7 +110,7 @@ public sealed partial class StudioWindow
         RegisterRibbonChoices();
         RegisterPrintCommands();
         RegisterAutomationCommands();
-        RegisterRibbonAppearance();
+        RegisterPresentationCommands();
         _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
         AttachSourcePanel();
         RegisterBookmarkCommands();

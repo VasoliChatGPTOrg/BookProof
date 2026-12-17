@@ -119,6 +119,17 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         var reading = new ReadingPosition( new( side, chapter, TextOffset: 4 ), 0.25 );
         Check( DocumentViewport.Store( session.Workspace, reading, EditorView.Design, true ) );
         Check( DocumentViewport.Restore( session.Workspace, side, book, chapter, EditorView.Design ) == reading );
+        // #646 and #671. Both installed providers must bind through the generated edition after trimming.
+        var registry = new CommandRouter( () => null, () => [] );
+        var paper = session.Workspace.PresentationFor( side );
+        var presentation = new PresentationHost( () => paper, () => null, () => Task.CompletedTask,
+            ( _, _ ) => Task.FromResult<ReadingPreferences?>( null ) );
+        foreach ( var provider in services.GetServices<IPresentationCommands>() )
+        {
+            provider.Register( registry, presentation );
+        }
+        Check( registry.HasHandler( "reading-fit-width" ) && registry.HasHandler( "reading-settings" ) );
+        Check( registry.HasHandler( "reading-sepia" ) && registry.HasHandler( "reading-book" ) );
         await CheckNavigationAsync( session, text );
         // #655 and #671. Parse the chapter through the same read-only view used for reflow without EditorSurfaces.
         using var content = ReadingChapter.Open( session, new( side, chapter ) );

@@ -3,7 +3,7 @@ using Vipl.BookProof.DocumentSurfaces;
 namespace Vipl.BookProof.Reading;
 
 /// <summary>Use the current preferences for every gallery choice and reflow only after accepting a change.</summary>
-public sealed class ReadingPreferenceCommands( ReadingPreferenceStore store, Func<Task> reflow )
+internal sealed class ReadingPreferenceCommands( ReadingPreferenceStore store ) : IPresentationCommands
 {
     public const string Settings = "reading-settings";
 
@@ -13,28 +13,22 @@ public sealed class ReadingPreferenceCommands( ReadingPreferenceStore store, Fun
         ( "reading-sepia", ReadingScheme.Sepia ), ( "reading-dark", ReadingScheme.Dark )
     ];
 
-    public void Register<T>( CommandRegistry<T> router, Func<ReadingPreferences, Task<ReadingPreferences?>> prompt ) where T : ICommandDeclaration
+    public void Register<T>( CommandRegistry<T> router, PresentationHost host ) where T : ICommandDeclaration
     {
         foreach ( var ( id, scheme ) in Schemes )
         {
-            router.Register( id, () => ChooseAsync( store.Current with
+            router.Register( id, () => store.ChooseAsync( store.Current with
             {
                 Scheme = scheme
-            } ) );
+            }, host.Reflow ) );
         }
         router.Register( Settings,
             async () =>
         {
-            if ( await prompt( store.Current ) is { } choice )
+            if ( await host.Prompt( store.Current, host.Current() ) is { } choice )
             {
-                await ChooseAsync( choice );
+                await store.ChooseAsync( choice, host.Reflow );
             }
         } );
-    }
-
-    public Task ChooseAsync( ReadingPreferences reading )
-    {
-        store.Choose( reading );
-        return reflow();
     }
 }

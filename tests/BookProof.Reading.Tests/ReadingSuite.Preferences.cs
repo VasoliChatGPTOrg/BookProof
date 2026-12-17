@@ -39,16 +39,19 @@ internal sealed partial class ReadingSuite
                 var reflows = 0;
                 var router = ReadingRouter();
                 ReadingPreferences? choice = null;
-                var commands = new ReadingPreferenceCommands( settings, () =>
+                var commands = host.GetServices<IPresentationCommands>().Single();
+                var presentation = new PresentationHost( () => original, () => null, () =>
                 {
                     reflows ++;
                     return Task.CompletedTask;
-                } );
-                commands.Register( router, current =>
+                },
+                    ( current, paper ) =>
                 {
-                    Check( current == settings.Current );
+                    Check( current == settings.Current && ReferenceEquals( paper, original ) );
                     return Task.FromResult( choice );
                 } );
+                commands.Register( router, presentation );
+                Check( !router.HasHandler( "reading-fit-width" ) );
                 Check( await router.ExecuteAsync( "reading-dark" ) is null );
                 Check( settings.Current == preferences with
                 {
