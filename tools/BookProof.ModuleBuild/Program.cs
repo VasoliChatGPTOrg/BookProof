@@ -27,6 +27,9 @@ switch ( args )
     case [ "prepare", _ ]:
         store.Upstream( module, true );
         break;
+    case [ "retest", _ ]:
+        Console.WriteLine( store.Retest( module ) );
+        break;
     case [ "candidate", _, var commit ]:
         Console.WriteLine( store.Candidate( module, commit ) );
         break;

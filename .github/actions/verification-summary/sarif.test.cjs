@@ -122,3 +122,13 @@ test('only the serialized main writer can update the repository variable', () =>
     "github.ref == 'refs/heads/main'", "!inputs.periodic", "github.event_name != 'pull_request'", "steps.current.outcome == 'success'"])
     assert.ok(workflow.includes(required));
 });
+
+// #670. Reused source evidence never substitutes for a missing test analysis.
+test('retested packages distinguish prior source verification from missing reports', async () => {
+  const core = actions();
+  await publish(core, {PACKAGE_ID: 'Missing', RETESTED_SOURCE: 'b'.repeat(40)});
+  assert.equal(core.failed, true);
+  assert.deepEqual(core.summary.rows.map(row => row.at(-1)), [
+    ...Array(3).fill('Reused bbbbbbbbbbbb'), ...Array(3).fill('No report')
+  ]);
+});

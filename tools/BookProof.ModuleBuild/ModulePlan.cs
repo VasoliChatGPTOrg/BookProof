@@ -8,7 +8,7 @@ internal sealed record TestProject( string Project );
 internal sealed record Contract( string Id, string Project, string[] Dependencies );
 
 internal sealed record Module( string Id, string Version, string Fingerprint, string Project, string[] Assets,
-    TestProject[] Tests, Dictionary<string, string> ResolvedDependencies )
+    TestProject[] Tests, Dictionary<string, string> ResolvedDependencies, string? Binary = null )
 {
     internal string FileName => $"{Id}.{Version}.nupkg";
 }
@@ -16,7 +16,7 @@ internal sealed record Module( string Id, string Version, string Fingerprint, st
 internal sealed record ModulePlan( Module[] Modules, Contract[] Contracts );
 
 [ JsonUnmappedMemberHandling( JsonUnmappedMemberHandling.Disallow ) ]
-internal sealed record Evidence( string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies );
+internal sealed record Evidence( string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies, string? Binary = null );
 
 internal sealed record LockedModule( string Id, string Version, Dictionary<string, string> Dependencies, string Package,
     string Fingerprint, string Sha256, string SourceCommit, Dictionary<string, string> TestedDependencies );

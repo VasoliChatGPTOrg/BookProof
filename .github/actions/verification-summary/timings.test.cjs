@@ -79,6 +79,13 @@ test('complete phase sets require a build and test for every contiguous host', (
   }
   assert.equal(complete([...rows, rows[0]]), false);
   assert.equal(complete(rows.slice(1)), false);
+  // #670. Test-only runs require explicit source verification and all test phases.
+  const tests = rows.filter(row => row.scope !== 'source');
+  assert.equal(complete(tests), false);
+  const check = {scope: 'source', phase: 'Verify cached binary'};
+  assert.equal(complete([check, ...tests]), true);
+  assert.equal(complete([check, ...tests.slice(1)]), false);
+  assert.equal(complete([check, ...rows]), false);
   assert.equal(complete(rows.filter(row => row.scope !== 'test project 1')), false);
 });
 

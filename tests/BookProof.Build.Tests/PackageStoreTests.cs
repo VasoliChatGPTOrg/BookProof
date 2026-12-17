@@ -84,14 +84,55 @@ public sealed class PackageStoreTests : IDisposable
             new XElement( "PropertyGroup", new XElement( "TargetFramework", "net11.0" ) ), items ).Save( project );
         return project;
     }
-    // #666. A cache hit is valid only for the package actually tested against the current upstream bytes.
-    [ Fact ]
-    public void PromotionRequiresUnchangedCandidateAndUpstream()
+
+    private string PrepareUpstream()
     {
         PackagePair();
         File.Copy( Path.Combine( Repository.Root, "BookProof.slnx.DotSettings" ), Path.Combine( _root.FullName, "BookProof.slnx.DotSettings" ) );
         var upstream = Path.Combine( _root.FullName, ".bookproof", "module-upstream" );
         Directory.Move( Cache, upstream );
+        return upstream;
+    }
+
+    // #670. A previous run proves only the binary when private test sources change.
+    [ Fact ]
+    public void RetestRequiresTheSameBinaryAndUnchangedPackageBytes()
+    {
+        var upstream = PrepareUpstream();
+        var package = _consumer with
+        {
+            Binary = new string( 'a', 64 )
+        };
+        _store.Upstream( package, true );
+        var feed = Path.Combine( Work, "feed", package.FileName );
+        File.Copy( Path.Combine( upstream, package.FileName ), feed );
+        var hash = _store.Candidate( package, Commit );
+        _store.Promote( package, Commit, hash );
+        File.Delete( feed );
+        var edited = package with
+        {
+            Fingerprint = "new-tests"
+        };
+        Assert.False( _store.Cached( edited ) );
+        Assert.Null( _store.Retest( edited with
+        {
+            Binary = new string( 'b', 64 )
+        } ) );
+        Assert.False( File.Exists( feed ) );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        Assert.Equal( hash, _store.Candidate( edited, Commit ) );
+        Assert.False( _store.Cached( edited ) );
+        _store.Promote( edited, Commit, hash );
+        Assert.True( _store.Cached( edited ) );
+        File.AppendAllText( Path.Combine( Cache, package.FileName ), "tampered" );
+        Assert.Null( _store.Retest( edited ) );
+    }
+
+    // #666. A cache hit is valid only for the package actually tested against the current upstream bytes.
+    [ Fact ]
+    public void PromotionRequiresUnchangedCandidateAndUpstream()
+    {
+        var upstream = PrepareUpstream();
         var hashes = _store.Upstream( _consumer, true );
         Assert.Equal( _producer.Id, Assert.Single( hashes ).Key );
         Assert.False( _store.Cached( _consumer ) );

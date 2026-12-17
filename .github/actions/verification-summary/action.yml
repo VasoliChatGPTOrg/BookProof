@@ -7,6 +7,9 @@ inputs:
   analyzer:
     description: Analyzer name for an integrated analysis
     default: ''
+  retested-source:
+    description: Previously verified source commit for a test-only change
+    default: ''
   module:
     description: Module with separate source and test analyses
     default: ''
@@ -17,6 +20,7 @@ runs:
       env:
         REPORT: ${{ inputs.report }}
         ANALYZER: ${{ inputs.analyzer }}
+        RETESTED_SOURCE: ${{ inputs.retested-source }}
         PACKAGE_ID: ${{ inputs.module }}
       with:
         script: |

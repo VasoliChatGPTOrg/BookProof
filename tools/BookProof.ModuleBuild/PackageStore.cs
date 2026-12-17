@@ -79,13 +79,22 @@ internal sealed partial class PackageStore( string root, ModulePlan plan )
 
     private LockedModule Verify( Module module, string package, Evidence evidence, Dictionary<string, string> dependencies )
     {
-        if ( evidence.Fingerprint != module.Fingerprint || !Same( evidence.TestedDependencies, dependencies ) ||
+        if ( evidence.Fingerprint != module.Fingerprint )
+        {
+            throw new InvalidDataException( $"Invalid test evidence for {module.Id}" );
+        }
+        VerifyBinary( module, package, evidence, dependencies );
+        return new LockedModule( module.Id, module.Version, module.ResolvedDependencies, module.FileName,
+            module.Fingerprint, evidence.Sha256, evidence.SourceCommit, dependencies );
+    }
+
+    private void VerifyBinary( Module module, string package, Evidence evidence, Dictionary<string, string> dependencies )
+    {
+        if ( !Same( evidence.TestedDependencies, dependencies ) ||
             evidence.Sha256 != PackageVerifier.Hash( package ) )
         {
             throw new InvalidDataException( $"Invalid package evidence for {module.Id}" );
         }
         _verifier.Verify( package, module, evidence.SourceCommit );
-        return new LockedModule( module.Id, module.Version, module.ResolvedDependencies, module.FileName,
-            module.Fingerprint, evidence.Sha256, evidence.SourceCommit, dependencies );
     }
 }
