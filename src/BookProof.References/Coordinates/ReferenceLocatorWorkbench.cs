@@ -16,10 +16,14 @@ public sealed record ReferenceLocatorChoice( ReferencePlace? Start = null, Refer
 /// The locator search, quotation and caret operations of the reference locators dialog (#608) on one committed revision and its
 /// reference systems as they were when the dialog opened. Nothing here changes the book or the project; searches read the book off the
 /// UI thread while the modal dialog keeps it from being edited. <see cref="ShowStatus"/> is the reader's choice to show the canonical
-/// references at the caret in the status bar.
+/// references at the caret in the status bar. <see cref="PrepareAsync"/> places every scheme's coordinates once off the UI thread (#686);
+/// until it has, each operation places the coordinates it needs itself.
 /// </summary>
 public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLibrary library, ReferenceSelection? selection, Func<string, Task> copy )
 {
+    /// <summary>The map of every scheme in library order once <see cref="PrepareAsync"/> has built them; null before.</summary>
+    private ImmutableArray<ReferenceMap>? _maps;
+
     // Session-bound dialogs recheck on the caller's thread. Standalone readers own their snapshots.
     internal Func<bool> IsCurrent { get; init; } = static () => true;
 
@@ -29,6 +33,24 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
 
     public bool ShowStatus { get; set; }
 
+    /// <summary>Whether the maps are built, so the quotation and the references at the selection no longer place coordinates.</summary>
+    public bool Prepared => _maps is not null;
+
+    /// <summary>
+    /// Places the coordinates of every scheme in the revision off the calling thread, once (#686). A very large book is mapped while the
+    /// dialog stays responsive; <see cref="AtSelection"/>, <see cref="Quotation"/> and searches then read these maps. Cancelling leaves the
+    /// workbench as it was, building its maps per operation.
+    /// </summary>
+    public async Task PrepareAsync( CancellationToken ct = default )
+    {
+        ct.ThrowIfCancellationRequested();
+        if ( _maps is not null )
+            return;
+
+        var maps = await Task.Run( () => new ReferenceMap.Builder( revision, BookSide.Revision, library, ct ).All(), ct );
+        _maps ??= maps;
+    }
+
     /// <summary>Looks the text up in the scheme, or in every scheme that reads it; the rows and the summary to show.</summary>
     public async Task<( ImmutableArray<ReferenceLocatorRow> Rows, string Summary )> SearchAsync( string text, string? scheme, CancellationToken ct = default )
     {
@@ -36,7 +58,11 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
         if ( !IsCurrent() )
             return ( [], ReferenceUiText.ReferenceLocatorsContextChanged );
 
-        var lookups = await Task.Run( () => ReferenceNavigation.Search( revision, library, text, scheme, ct ), ct );
+        var prepared = _maps;
+        var lookups = await Task.Run( () => prepared is { } maps
+            ? ReferenceNavigation.Search( library, text, scheme, id => MapOf( maps, id ) )
+            : ReferenceNavigation.Search( revision, library, text, scheme, ct ),
+            ct );
         ct.ThrowIfCancellationRequested();
         if ( !IsCurrent() )
             return ( [], ReferenceUiText.ReferenceLocatorsContextChanged );
@@ -68,13 +94,10 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
         ReferenceQuotation quotation;
         try
         {
-            quotation = ReferenceNavigation.Quote( revision,
-                library,
-                scheme is null ? library.Schemes.Select( candidate => candidate.Id ) : [ scheme ],
-                selection.Path,
-                selection.Source,
-                selection.Anchor,
-                selection.Active );
+            IEnumerable<string> schemes = scheme is null ? library.Schemes.Select( candidate => candidate.Id ) : [ scheme ];
+            quotation = _maps is { } maps
+                ? ReferenceNavigation.Quote( revision, schemes, selection.Path, selection.Source, selection.Anchor, selection.Active, id => MapOf( maps, id ), CancellationToken.None )
+                : ReferenceNavigation.Quote( revision, library, schemes, selection.Path, selection.Source, selection.Anchor, selection.Active );
         }
         catch ( Exception error ) when ( error is BookOperationRefusedException or InvalidDataException )
         {
@@ -118,10 +141,13 @@ public sealed class ReferenceLocatorWorkbench( Book revision, ReferenceSystemLib
             revision.GetDocumentSource( selection.Path ) != selection.Source )
             return ReferenceUiText.ReferenceLocatorAtNothing;
 
-        ReferenceMap.Builder maps = new( revision, BookSide.Revision, library, CancellationToken.None );
-        var labels = LabelsAt( maps.All(), place );
+        var labels = LabelsAt( _maps ?? new ReferenceMap.Builder( revision, BookSide.Revision, library, CancellationToken.None ).All(), place );
         return labels.Length == 0 ? ReferenceUiText.ReferenceLocatorAtNothing : ReferenceUiText.Format( ReferenceUiText.ReferenceLocatorAtSelection, string.Join( " · ", labels ) );
     }
+
+    /// <summary>The prepared map of a scheme; a scheme the library does not define is refused as when a map is built for it.</summary>
+    private static ReferenceMap MapOf( ImmutableArray<ReferenceMap> maps, string scheme ) =>
+        maps.FirstOrDefault( map => map.Scheme.Id == scheme ) ?? throw new BookOperationRefusedException( ErrorText.ReferenceSchemeUnavailable );
 
     /// <summary>The label of each scheme's innermost coordinate at the place, written by its scheme, in the maps' order.</summary>
     public static ImmutableArray<string> LabelsAt( IEnumerable<ReferenceMap> maps, ReferencePlace place ) => [ .. maps

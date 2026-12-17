@@ -306,7 +306,7 @@ internal sealed partial class GuiSuite
         var reviewed = Find<TextBlock>( studio, "StudioStatusReviewed" );
         Execute( studio, "two-way" );
         var total = Find<ListBox>( studio, "StudioChanges" ).ItemCount;
-        Check( reviewed.IsVisible && reviewed.Text == UiText.Format( ShellText.StatusReviewedOfTotal, studio.Session.Project.Reviewed.Count, total ),
+        Check( reviewed.IsVisible && reviewed.Text == UiText.Format( ReviewText.StatusReviewedOfTotal, studio.Session.Project.Reviewed.Count, total ),
             $"Review progress: {reviewed.Text} for {total} changes" );
         Execute( studio, "mode-edit" );
         Check( !reviewed.IsVisible, "The editing workspace still shows review progress" );

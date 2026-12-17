@@ -605,4 +605,7 @@ Revision: {5}</value>
   <data name="SmoothSyncOff" xml:space="preserve">
     <value>Synchronized panes show the passage of the leading pane at once.</value>
   </data>
+  <data name="StatusReviewedOfTotal" xml:space="preserve">
+    <value>{0} / {1} reviewed</value>
+  </data>
 </root>

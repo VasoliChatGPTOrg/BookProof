@@ -102,9 +102,6 @@
   <data name="StatusIssueCount" xml:space="preserve">
     <value>Problema: {0}</value>
   </data>
-  <data name="StatusReviewedOfTotal" xml:space="preserve">
-    <value>Pregledano {0} / {1}</value>
-  </data>
   <data name="ZoomIn" xml:space="preserve">
     <value>Uvećaj</value>
   </data>

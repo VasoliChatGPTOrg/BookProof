@@ -17,6 +17,57 @@ internal sealed partial class ReferenceSuite
         await Test( "A pending clipboard operation cannot report an old quotation after session handover", PendingClipboard );
         await Test( "A backwards selection copies its canonical quotation once and a changed source cannot be quoted", CopySelectedQuotation );
         await Test( "The same Bekker label finds both editions once and names each source in Serbian", CompareSelectedEditions );
+        await Test( "Locator maps prepared off the UI thread give the answers of maps built per operation and a stale opening gives nothing", PreparedLocatorMaps );
+    }
+
+    // Issue #686 (from #608's open point "the quotation preview builds maps on the UI thread for very large books"): "background large-book
+    // mapping". Protects that PrepareAsync builds every scheme's map once and that the quotation, the references at the selection and a
+    // search then answer exactly as the synchronous per-operation path does (which keeps its own API and tests), that a cancelled preparation
+    // leaves the workbench on that path, and that OpenAsync gives no workbench when the session changed while the maps were built.
+    private static async Task PreparedLocatorMaps()
+    {
+        var ( session, _, _ ) = await CoordinateNavigation();
+        var book = session.Project.After!;
+        var selection = SelectedQuotation( book );
+        ReferenceLocatorWorkbench perOperation = new( book, session.Project.References, selection, Ignore );
+        ReferenceLocatorWorkbench prepared = new( book, session.Project.References, selection, Ignore );
+
+        using CancellationTokenSource cancelled = new();
+        await cancelled.CancelAsync();
+        // The preparation checks its token before any work, so the returned task has already ended.
+        Check( Throws<OperationCanceledException>( () => prepared.PrepareAsync( cancelled.Token ).GetAwaiter().GetResult() ) && !prepared.Prepared,
+            "A cancelled preparation kept maps" );
+        await prepared.PrepareAsync();
+        await prepared.PrepareAsync();
+        Check( prepared.Prepared, "The maps were not prepared" );
+
+        Check( prepared.AtSelection() == perOperation.AtSelection() && prepared.AtSelection() != ReferenceUiText.ReferenceLocatorAtNothing,
+            "The references at the selection differ with prepared maps: " + prepared.AtSelection() );
+        foreach ( var scheme in new string?[] { null, KantA.Id, KantB.Id, Stephanus.Id } )
+        {
+            Check( prepared.Quotation( scheme ) == perOperation.Quotation( scheme ), $"The quotation in {scheme ?? "all schemes"} differs with prepared maps" );
+        }
+        foreach ( var text in new[]
+        {
+            "A19–20", "B76", "A53", "514a–c", "B275", "A999"
+        } )
+        {
+            var ( rows, summary ) = await prepared.SearchAsync( text, null );
+            var expected = await perOperation.SearchAsync( text, null );
+            Check( summary == expected.Summary && rows.Select( row => row.Text ).SequenceEqual( expected.Rows.Select( row => row.Text ) ),
+                $"The search for {text} differs with prepared maps" );
+        }
+
+        ReferenceLocatorRequest request = new( session, () => session );
+        Check( await request.OpenAsync( selection, Ignore, true ) is { Prepared: true, ShowStatus: true }, "A current opening did not prepare its maps" );
+
+        // The session is current when the opening starts and has been handed over once the maps are built.
+        var checks = 0;
+        ReferenceLocatorRequest handedOver = new( session, () => checks ++ == 0 ? session : null );
+        Check( await handedOver.OpenAsync( selection, Ignore, false ) is null && checks == 2, "An opening outlived its session while the maps were built" );
+        return;
+
+        static Task Ignore( string text ) => Task.CompletedTask;
     }
 
     private static async Task<( EditingSession Session, SourceCoordinateWorkbench Workbench, ReferenceCoordinate Target )> CoordinateNavigation()

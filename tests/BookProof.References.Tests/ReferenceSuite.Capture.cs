@@ -38,6 +38,7 @@ internal sealed partial class ReferenceSuite
         await Test( "Scan markers are read with their exact evidence, OCR misreads and ambiguous readings, and ordinary words are not markers", ScanMarkerReading );
         await Test( "Printed page labels keep the physical page apart, infer only consecutive gaps, keep nonconsecutive gaps and conflicting labels", PrintedPageCapture );
         await Test( "Imported markers are placed by unique context with provenance; repeats, agreements, conflicts and a replaced scan change nothing", ReferenceMarkerImport );
+        await Test( "One index of the revision places many markers in the innermost named elements, across documents, as placing each alone does", ScanMarkerIndexPlacement );
         await Test( "Import, verification, correction and manual assignment are single Undo steps that keep the scan bytes and drafts", ReferenceCaptureEditing );
         await Test( "Provenance survives save and reopen, version 1 entries migrate, and invalid provenance is refused", ReferenceProvenancePersistence );
     }
@@ -197,6 +198,42 @@ internal sealed partial class ReferenceSuite
             && ScanMarkerPlacements.Place( places, "Alpha beta" ).Status == ScanMarkerPlacementStatus.TooFewWords,
             "A repeated, unnamed, missing or short context was placed" );
         Refused( () => ReferenceCapture.Import( new(), revision, markers, scan, null ), ErrorText.ReferenceSchemeNotFound );
+    }
+
+    // Issue #686 (from #607's open point "placement scans the whole book per marker (slow on very large books)"): "efficient marker
+    // indexing". Protects that an import reads the revision once through ScanMarkerIndex and that the index keeps #607's placement rules:
+    // the innermost named element whose text holds the words is the place (a named container whose named descendant does not hold them is
+    // still a place), words outside every named element are unnamed, a repeat in another document is ambiguous, a document whose text lacks
+    // the words is skipped without changing any answer, and the index answers exactly as placing each marker alone.
+    private static async Task ScanMarkerIndexPlacement()
+    {
+        var book = await ChapterBook(
+            ( "one.xhtml", "<section id='s'><p id='inner'>Nested words only here.</p><p>Section words without paragraph id.</p>" +
+                "<div id='d'><span id='e'>Split</span> words across elements.</div></section>" ),
+            ( "two.xhtml", "<p id='t'>Twice written words appear.</p><p>Loose words outside names.</p>" ),
+            ( "three.xhtml", "<p id='u'>Twice written words appear.</p><p id='v'>Nothing that matters.</p>" ) );
+        ScanMarkerIndex index = new( book );
+        ( string Context, ScanMarkerPlacement Expected )[] cases =
+        [
+            ( "nested words only", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "inner", "Nested words only", 0 ) ) ),
+            ( "Section words without", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "s", "Section words without", 23 ) ) ),
+            ( "split words across", new( ScanMarkerPlacementStatus.Placed, new( "one.xhtml", "d", "Split words across", 0 ) ) ),
+            ( "loose words outside", new( ScanMarkerPlacementStatus.NoElementId ) ),
+            ( "twice written words", new( ScanMarkerPlacementStatus.Ambiguous ) ),
+            ( "no such words", new( ScanMarkerPlacementStatus.NotFound ) ),
+            ( "too short", new( ScanMarkerPlacementStatus.TooFewWords ) )
+        ];
+        foreach ( var ( context, expected ) in cases )
+        {
+            var indexed = index.Place( context );
+            Check( indexed == expected && ScanMarkerPlacements.Place( book, context ) == indexed,
+                $"The index placed \"{context}\" as {indexed.Status} {indexed.Anchor}, not as {expected.Status} {expected.Anchor}" );
+        }
+
+        using CancellationTokenSource cancelled = new();
+        await cancelled.CancelAsync();
+        Check( Throws<OperationCanceledException>( () => new ScanMarkerIndex( book, cancelled.Token ) ) &&
+            Throws<OperationCanceledException>( () => index.Place( "nested words only", cancelled.Token ) ), "A cancelled index or placement went on" );
     }
 
     // Issue #607: "explicit verification and correction workflow", "Keep source scan read-only; canonical edit transactions atomic/undoable",
