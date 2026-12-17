@@ -6,6 +6,13 @@ checkout: /workspace/BookProof. Speak Serbian; code/comments/Markdown are Englis
 Preserve originals/PDF bytes, valid/invalid drafts, selections and reading positions.
 StudioWindow is the only production UI. Commit and push each completed change.
 
+## Claude handoff through 42f38744
+
+The [handoff index on #643](https://github.com/VasoliChatGPTOrg/BookProof/issues/643#issuecomment-7816562396)
+links to the reproduction steps, verification evidence and remaining checks on each owning issue.
+The OPF import decision is tracked separately in [#701](https://github.com/VasoliChatGPTOrg/BookProof/issues/701) under #427.
+The four GUI shards were verified locally. Check GitHub Actions before closing the corresponding issues.
+
 ## Work released to other runners at c53f2713
 
 The following open issues are available for independent work after the handoff.
