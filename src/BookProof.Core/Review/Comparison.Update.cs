@@ -82,17 +82,4 @@ public static partial class ComparisonEngine
         }
         return matchCount == 1;
     }
-
-    public static TextChange? RetainSelection( Comparison previous, TextChange? selected, Comparison current )
-    {
-        if ( selected is null )
-            return null;
-        var exact = current.Changes.Where( c => c.Fingerprint == selected.Fingerprint ).ToArray();
-        if ( exact.Length == 1 )
-            return exact[ 0 ];
-        if ( previous.Before.Text != current.Before.Text || previous.Options != current.Options )
-            return null;
-        var anchors = current.Changes.Where( c => c.BeforeStart == selected.BeforeStart && c.BeforeLength == selected.BeforeLength && c.BeforeText == selected.BeforeText ).ToArray();
-        return anchors.Length == 1 ? anchors[ 0 ] : null;
-    }
 }

@@ -5,37 +5,6 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
-    [ Fact( DisplayName = "Incremental comparison reuses stable outer regions and retains a changed original anchor" ) ]
-    public async Task IncrementalComparison()
-    {
-        var body = string.Join( "",
-            Enumerable.Range( 0, 120 ).Select( i => $"<p id='p{i}'>Paragraph {i} alpha{i} beta{i} gamma{i} delta{i} epsilon{i} zeta{i} eta{i} theta{i} final{i}.</p>" ) );
-        var before = await Html( body, name: "original.html" );
-        var text = body.Replace( "gamma20", "changed20" ).Replace( "gamma80", "changed80" );
-        var after = await Html( text, name: "revision.html" );
-        var previous = ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );
-        var selected = previous.Changes.Last();
-        var revised = await Html( text.Replace( "gamma50", "changed50" ), name: "revision.html" );
-        var updated = ComparisonEngine.Update( previous, before, revised, new(), ct: TestContext.Current.CancellationToken );
-        var full = ComparisonEngine.Compare( before, revised, new(), ct: TestContext.Current.CancellationToken );
-        Assert.True( updated.Changes.SequenceEqual( full.Changes ) );
-        Assert.True( updated.RecomputedTokens < full.RecomputedTokens / 2 );
-        Assert.True( ComparisonEngine.RetainSelection( previous, selected, updated )?.Fingerprint == selected.Fingerprint );
-        var edited = await Html( text.Replace( "changed80", "revised80" ), name: "revision.html" );
-        var next = ComparisonEngine.Update( previous, before, edited, new(), ct: TestContext.Current.CancellationToken );
-        var retained = ComparisonEngine.RetainSelection( previous, selected, next );
-        Assert.True( retained is not null && retained.BeforeStart == selected.BeforeStart && retained.Fingerprint != selected.Fingerprint );
-        var resolved = await Html( text.Replace( "changed80", "gamma80" ), name: "revision.html" );
-        Assert.True( ComparisonEngine.RetainSelection( previous, selected, ComparisonEngine.Update( previous, before, resolved, new(), ct: TestContext.Current.CancellationToken ) ) is null );
-        for ( var round = 0; round < 12; round ++ )
-        {
-            var current = await Html( body.Replace( $"gamma{10 + round * 8}", $"updated{round} čćž" ), name: "revision.html" );
-            var actual = ComparisonEngine.Update( previous, before, current, new(), ct: TestContext.Current.CancellationToken );
-            var expected = ComparisonEngine.Compare( before, current, new(), ct: TestContext.Current.CancellationToken );
-            Assert.True( actual.Changes.SequenceEqual( expected.Changes ), "Incremental result differs from a fresh comparison." );
-            previous = actual;
-        }
-    }
 
     // Issue #138 (DIFF-13): after revision edits only the necessary diff regions are recomputed; repeated anchors fall
     // back to a full comparison, and changed options invalidate the incremental state.
