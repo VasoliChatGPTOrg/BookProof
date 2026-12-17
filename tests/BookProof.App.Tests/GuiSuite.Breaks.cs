@@ -99,7 +99,7 @@ internal sealed partial class GuiSuite
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " after", 0 );
             studio.DialogAnswers.Anchor = ( _, _ ) => Task.FromResult<string?>( "intro-mark" );
             Execute( studio, "insert-anchor" );
-            Check( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( UiText.AnchorInserted, "intro-mark" ),
+            Check( buffer.Draft.Contains( "<p id='first'>Before<span id=\"intro-mark\"></span> after.</p>", StringComparison.Ordinal ) && studio.GlobalStatus.Text == UiText.Format( RichContentText.AnchorInserted, "intro-mark" ),
                 "The anchor was not inserted at the caret: " + buffer.Draft );
             Execute( studio, "undo" );
             Check( buffer.Draft == chapter, "Undo did not remove the anchor" );
@@ -119,6 +119,11 @@ internal sealed partial class GuiSuite
 
             offered = OfferedPageMarker( studio, "after", "page-auto-increment", _ => null );
             Check( offered is { Label: "" }, "A nonnumeric label was guessed: " + offered );
+
+            // #643. The module must keep an existing marker even if the preceding page has a numeric successor.
+            offered = OfferedPageMarker( studio, "aria-label='Plate A'", "page-auto-increment", _ => null );
+            Check( offered is { Existing: true, Label: "Plate A", Id: "p2" } );
+            Check( buffer.Draft == chapter );
 
             PlaceCodeCaret( studio, BookSide.Revision, "book.xhtml", " three", 0 );
             studio.DialogAnswers.PageMarker = ( target, _ ) => Task.FromResult<PageMarkerEdit?>( new( "XIV", target.Id ) );

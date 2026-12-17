@@ -66,7 +66,7 @@ public sealed partial class StudioWindow
 
         await ContentEdits.TransformAsync( context.Selection,
             ( source, anchor, active, ct ) => SourceTables.InsertRows( source, anchor, active, table, headerRow, context.Profile, ct ),
-            UiText.TableUpdatedDraft,
+            RichContentText.TableUpdatedDraft,
             Current );
         return;
 

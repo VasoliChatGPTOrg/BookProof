@@ -46,7 +46,7 @@ internal sealed partial class GuiSuite
             var newer = buffer.Draft;
             choice.SetResult( new( "1", "page-test" ) );
             Pump( editing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.PageMarkerEditContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == RichContentText.PageMarkerEditContextChanged );
         } );
         Test( "The native page marker editor exposes accessible label and ID fields with theme-owned geometry",
             () =>

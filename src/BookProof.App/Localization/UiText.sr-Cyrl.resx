@@ -805,33 +805,6 @@
   <data name="ListStructureUpdatedDraft" xml:space="preserve">
     <value>Структура листе је ажурирана у заједничком нацрту. Опозови је доступно; примените да потврдите.</value>
   </data>
-  <data name="LinkContextChanged" xml:space="preserve">
-    <value>Извор, избор, циљни нацрти или профил су се променили. Поново отворите уређивач веза за тренутни садржај.</value>
-  </data>
-  <data name="LinkUpdatedDraft" xml:space="preserve">
-    <value>Веза је ажурирана у активном нацрту. Опозови враћа претходне ознаке.</value>
-  </data>
-  <data name="ImageEditContextChanged" xml:space="preserve">
-    <value>Извор, избор, ресурси или профил валидације су се променили. Поново отворите уређивач слика за тренутни садржај.</value>
-  </data>
-  <data name="ImageImportedWithManifest" xml:space="preserve">
-    <value>Слика и манифест су ажурирани у једној трансакцији. Опозови враћа претходну тачку извора.</value>
-  </data>
-  <data name="ImageUpdatedDraft" xml:space="preserve">
-    <value>Атрибути слике су ажурирани у активном нацрту. Опозови враћа претходне ознаке.</value>
-  </data>
-  <data name="TableUpdatedDraft" xml:space="preserve">
-    <value>Табела је ажурирана у активном радном нацрту. Поништавање враћа претходни садржај и структуру.</value>
-  </data>
-  <data name="TableEditContextChanged" xml:space="preserve">
-    <value>Извор, избор или профил валидације је промењен. Поново отворите уређивач табеле за тренутни садржај.</value>
-  </data>
-  <data name="PageMarkerEditContextChanged" xml:space="preserve">
-    <value>Контекст ознаке странице се променио док је уређивач био отворен. Новије измене су сачуване.</value>
-  </data>
-  <data name="PageMarkerUpdated" xml:space="preserve">
-    <value>Ознака странице је ажурирана; текст и размаци између речи су сачувани.</value>
-  </data>
   <data name="ClipboardUnavailable" xml:space="preserve">
     <value>Системска остава није доступна.</value>
   </data>
@@ -1654,12 +1627,6 @@
   <data name="ThematicBreakInserted" xml:space="preserve">
     <value>Тематски прелом је уметнут у нацрт; Опозови га уклања заједно са поделом пасуса.</value>
   </data>
-  <data name="AnchorTargetChanged" xml:space="preserve">
-    <value>Извор или курсор су се променили док је сидро именовано; ништа није уметнуто.</value>
-  </data>
-  <data name="AnchorInserted" xml:space="preserve">
-    <value>Сидро {0} је уметнуто у нацрт; везе сада могу да га циљају.</value>
-  </data>
   <data name="PageFromPdfRequiresScan" xml:space="preserve">
     <value>Отворите скенирани PDF и калибришите његове стране пре коришћења PDF стране за маркер.</value>
   </data>
@@ -1714,17 +1681,8 @@
   <data name="LanguageInventoryChanged" xml:space="preserve">
     <value>Књига је измењена. Поново отворите попис језика за навигацију.</value>
   </data>
-  <data name="ImageAlignmentApplied" xml:space="preserve">
-    <value>Поравнање слике је примењено.</value>
-  </data>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Фусноте су пренумерисане у документима: {0}.</value>
-  </data>
-  <data name="CrossReferenceInserted" xml:space="preserve">
-    <value>Унакрсна референца на {0} је додата у нацрт.</value>
-  </data>
-  <data name="CaptionApplied" xml:space="preserve">
-    <value>Натпис је примењен.</value>
   </data>
   <data name="DetectedLanguageApplied" xml:space="preserve">
     <value>Језик је уписан за означени опсег.</value>
@@ -1824,21 +1782,6 @@
   </data>
   <data name="RibbonStartComparison" xml:space="preserve">
     <value>Покрени поређење</value>
-  </data>
-  <data name="NoCaptionedFigures" xml:space="preserve">
-    <value>Књига нема ниједну слику са натписом, па нема шта да се наведе.</value>
-  </data>
-  <data name="FigureListPreview" xml:space="preserve">
-    <value>Биће наведено {0} слика са натписом, редоследом читања.</value>
-  </data>
-  <data name="FigureListPreviewUnlinked" xml:space="preserve">
-    <value>Биће наведено {0} слика са натписом, редоследом читања. {1} нема јединствен идентификатор и биће наведено без везе.</value>
-  </data>
-  <data name="FigureListPreviewLine" xml:space="preserve">
-    <value>{0}. {1}  ({2})</value>
-  </data>
-  <data name="FigureListGenerated" xml:space="preserve">
-    <value>Направљен је списак од {0} слика.</value>
   </data>
   <data name="SwapTextPanes" xml:space="preserve">
     <value>Замени места текстуалним панелима</value>

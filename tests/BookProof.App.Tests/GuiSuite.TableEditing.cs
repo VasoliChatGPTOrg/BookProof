@@ -75,7 +75,7 @@ internal sealed partial class GuiSuite
             var newer = code.Text;
             choice.SetResult( new( TableOperation.Insert ) );
             Pump( editing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.TableEditContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == RichContentText.TableEditContextChanged );
             Check( Preserved( original, baseline ) );
         } );
         Test( "The native table dialog exposes accessible dimensions caption and operation choices and rejects invalid creation sizes",

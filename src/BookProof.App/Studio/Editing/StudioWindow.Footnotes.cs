@@ -5,26 +5,18 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task RunApparatusAsync( string command, Func<ApparatusEdits, Task> edit ) => ContentEdits.RunDialogAsync( command, ( context, work ) =>
-    {
-        var input = context.Selection;
-        return edit( new( input.Source.Session, input.Source.Buffer, input.Range.Anchor, input.Range.Active,
-            () => work.IsCurrent && ContentEdits.IsCurrent( context ), message => GlobalStatus.Text = message,
-            ( result, message ) => ShowContentTransactionAsync( input, result, message ), work.Token ) );
-    } );
-
     private Task EditFootnoteAsync() => EditNoteAsync( ApparatusCommands.Footnote, false );
 
     private Task InsertEndnoteAsync() => EditNoteAsync( ApparatusCommands.Endnote, true );
 
     private Task EditNoteAsync( string command, bool endnote ) =>
-        RunApparatusAsync( command, edit => edit.EditNoteAsync( endnote, ( target, canSet ) => Dialogs.FootnoteAsync( this, target, canSet ) ) );
+        RunRichContentAsync( command, edit => edit.Apparatus.EditNoteAsync( endnote, ( target, canSet ) => Dialogs.FootnoteAsync( this, target, canSet ) ) );
 
     private Task RegenerateIndexAsync() =>
-        RunApparatusAsync( ApparatusCommands.Index, edit => edit.RegenerateIndexAsync( view => DialogViewWindow.ShowAsync<object?>( this, view ) ) );
+        RunRichContentAsync( ApparatusCommands.Index, edit => edit.Apparatus.RegenerateIndexAsync( view => DialogViewWindow.ShowAsync<object?>( this, view ) ) );
 
     private Task AddIndexEntryAsync() =>
-        RunApparatusAsync( ApparatusCommands.IndexEntry, edit => edit.AddIndexEntryAsync( target => Dialogs.IndexEntryAsync( this, target ) ) );
+        RunRichContentAsync( ApparatusCommands.IndexEntry, edit => edit.Apparatus.AddIndexEntryAsync( target => Dialogs.IndexEntryAsync( this, target ) ) );
 
     /// <summary>Removes the note reference at the caret after previewing whether its body goes with it or stays for other references.</summary>
     private Task RemoveFootnoteAsync() => RemoveContentAsync( ApparatusCommands.Remove,

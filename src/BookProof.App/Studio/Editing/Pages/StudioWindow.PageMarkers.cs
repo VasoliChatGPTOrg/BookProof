@@ -2,26 +2,9 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private Task EditPageMarkerAsync() => EditPageMarkerAsync( MarkerCommands.Page, null );
+    private Task EditPageMarkerAsync() => RunRichContentAsync( MarkerCommands.Page, edit => edit.EditPageMarkerAsync() );
 
-    /// <summary>
-    /// Proposes the label after the preceding printed page marker in reading order for a new marker at the caret; a label
-    /// that is neither Arabic nor Roman proposes nothing, so the user enters it.
-    /// </summary>
-    private Task InsertNextPageMarkerAsync()
-    {
-        if ( Session.Project.After is not { } book || ActiveBuffer is not { } buffer )
-            return EditPageMarkerAsync( MarkerCommands.NextPage, null );
-        var path = buffer.Path;
-        string[] preceding = [ .. book.Documents.TakeWhile( document => document.Path != path ).Select( document => Session.FindBuffer( BookSide.Revision, document.Path )?.ValidPreview ?? book.GetDocumentSource( document.Path ) ) ];
-        return EditPageMarkerAsync( MarkerCommands.NextPage,
-            ( input, target ) => target.Existing ? target
-            : target with
-            {
-                Label = PageLabels.Suggest( preceding, input.Source.Text, Math.Max( input.Range.Anchor, input.Range.Active ) ).Next ?? ""
-            } );
-    }
-
+    private Task InsertNextPageMarkerAsync() => RunRichContentAsync( MarkerCommands.NextPage, edit => edit.InsertNextPageMarkerAsync() );
 
     /// <summary>
     /// Proposes the printed label that the calibration assigns to the current physical PDF page and inserts it only after
@@ -37,34 +20,8 @@ public sealed partial class StudioWindow
             [] => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageHasNoPrintedLabel, physical ) ),
             _ => throw new BookOperationRefusedException( UiText.Format( UiText.PdfPageLabelAmbiguous, physical ) )
         };
-        await EditPageMarkerAsync( MarkerCommands.ScanPage, ( _, target ) => target.Existing ? target : target with
-        {
-            Label = page.Label
-        } );
+        await RunRichContentAsync( MarkerCommands.ScanPage, edit => edit.EditPageMarkerAsync( page.Label ) );
     }
-
-    private Task EditPageMarkerAsync( string command, Func<ContentSelection, SourcePageMarkerTarget, SourcePageMarkerTarget>? propose ) => ContentEdits.RunDialogAsync( command,
-        async ( context, work ) =>
-    {
-        var input = context.Selection;
-        var described = await SourceContentEdits.DescribeAsync( input, work, SourcePageMarkers.Describe );
-        var target = propose?.Invoke( input, described ) ?? described;
-        if ( !Current() )
-            return;
-        var choice = await Dialogs.PageMarkerAsync( this, target, SourcePageMarkers.Allows( context.Profile, target ) );
-        if ( choice is null )
-            return;
-        if ( !Current() )
-        {
-            GlobalStatus.Text = UiText.PageMarkerEditContextChanged;
-            return;
-        }
-        var result = await Session.EditPageMarkerAsync( input.Source.Buffer, input.Range.Anchor, input.Range.Active, choice, work.Token );
-        await ShowContentTransactionAsync( input, result, UiText.PageMarkerUpdated );
-        return;
-
-        bool Current() => work.IsCurrent && ContentEdits.IsCurrent( context );
-    } );
 
     private void RegisterPageMarkerCommands()
     {
@@ -72,30 +29,7 @@ public sealed partial class StudioWindow
         markers.Register( _commandRouter, new( EditPageMarkerAsync, InsertNextPageMarkerAsync, InsertPdfPageMarkerAsync, InsertThematicBreakAsync, InsertAnchorAsync ) );
     }
 
-    private const string AnchorIdPrefix = "anchor-";
-
-    /// <summary>
-    /// Asks for an ID that the active resource does not use and inserts an empty target with it at the caret, after
-    /// checking that the source and caret are still the ones the dialog was opened for.
-    /// </summary>
-    private Task InsertAnchorAsync() => ContentEdits.RunDialogAsync( MarkerCommands.Anchor,
-        async ( context, work ) =>
-    {
-        var input = context.Selection;
-        var used = SourceAnchors.UsedIds( input.Source.Text, work.Token );
-        var suggested = Enumerable.Range( 1, used.Count + 1 ).Select( number => AnchorIdPrefix + number ).First( id => !used.Contains( id ) );
-        var id = await Dialogs.AnchorAsync( this, input.Source.Buffer.Path, used, suggested );
-        if ( string.IsNullOrWhiteSpace( id ) )
-            return;
-        if ( !work.IsCurrent || !ContentEdits.IsCurrent( context ) )
-        {
-            GlobalStatus.Text = UiText.AnchorTargetChanged;
-            return;
-        }
-
-        await ContentEdits.TransformAsync( input, ( source, anchor, active, ct ) => SourceAnchors.Insert( source, anchor, active, id, ct ), UiText.Format( UiText.AnchorInserted, id ) );
-    } );
-
+    private Task InsertAnchorAsync() => RunRichContentAsync( MarkerCommands.Anchor, edit => edit.InsertAnchorAsync() );
 
     /// <summary>Inserts a thematic break at the caret as one undoable draft edit, splitting a paragraph when the caret is inside it.</summary>
     private async Task InsertThematicBreakAsync()

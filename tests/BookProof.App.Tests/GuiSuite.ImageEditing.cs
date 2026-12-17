@@ -92,7 +92,7 @@ internal sealed partial class GuiSuite
                 }
                 choice.SetResult( new( new( "", "Image" ), GuiImageAsset() ) );
                 Pump( editing );
-                Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.ImageEditContextChanged, change );
+                Check( buffer.Draft == expected && studio.GlobalStatus.Text == RichContentText.ImageEditContextChanged, change );
                 Check( studio.Session.Project.After!.Resources.Count == resourceCount );
             }
         } );

@@ -375,4 +375,61 @@
   <data name="UpdateSourceLink" xml:space="preserve">
     <value>Ažuriraj vezu u izvoru</value>
   </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>Izvor, izbor, ciljni nacrti ili profil su se promenili. Ponovo otvorite uređivač veza za trenutni sadržaj.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Veza je ažurirana u aktivnom nacrtu. Opozovi vraća prethodne oznake.</value>
+  </data>
+  <data name="ImageEditContextChanged" xml:space="preserve">
+    <value>Izvor, izbor, resursi ili profil validacije su se promenili. Ponovo otvorite uređivač slika za trenutni sadržaj.</value>
+  </data>
+  <data name="ImageImportedWithManifest" xml:space="preserve">
+    <value>Slika i manifest su ažurirani u jednoj transakciji. Opozovi vraća prethodnu tačku izvora.</value>
+  </data>
+  <data name="ImageUpdatedDraft" xml:space="preserve">
+    <value>Atributi slike su ažurirani u aktivnom nacrtu. Opozovi vraća prethodne oznake.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Tabela je ažurirana u aktivnom radnom nacrtu. Poništavanje vraća prethodni sadržaj i strukturu.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>Izvor, izbor ili profil validacije je promenjen. Ponovo otvorite uređivač tabele za trenutni sadržaj.</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Poravnanje slike je primenjeno.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Unakrsna referenca na {0} je dodata u nacrt.</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Natpis je primenjen.</value>
+  </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>Knjiga nema nijednu sliku sa natpisom, pa nema šta da se navede.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>Biće navedeno {0} slika sa natpisom, redosledom čitanja.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>Biće navedeno {0} slika sa natpisom, redosledom čitanja. {1} nema jedinstven identifikator i biće navedeno bez veze.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>Napravljen je spisak od {0} slika.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>Kontekst oznake stranice se promenio dok je uređivač bio otvoren. Novije izmene su sačuvane.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Oznaka stranice je ažurirana; tekst i razmaci između reči su sačuvani.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>Izvor ili kursor su se promenili dok je sidro imenovano; ništa nije umetnuto.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Sidro {0} je umetnuto u nacrt; veze sada mogu da ga ciljaju.</value>
+  </data>
 </root>

@@ -375,4 +375,61 @@
   <data name="UpdateSourceLink" xml:space="preserve">
     <value>Update source link</value>
   </data>
+  <data name="LinkContextChanged" xml:space="preserve">
+    <value>The source, selection, target drafts or profile changed. Reopen the link editor for the current content.</value>
+  </data>
+  <data name="LinkUpdatedDraft" xml:space="preserve">
+    <value>Link updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="ImageEditContextChanged" xml:space="preserve">
+    <value>The source, selection, resources or validation profile changed. Reopen the image editor for the current content.</value>
+  </data>
+  <data name="ImageImportedWithManifest" xml:space="preserve">
+    <value>Image and manifest updated in one transaction. Undo restores the preceding source checkpoint.</value>
+  </data>
+  <data name="ImageUpdatedDraft" xml:space="preserve">
+    <value>Image attributes updated in the active draft. Undo restores the previous markup.</value>
+  </data>
+  <data name="TableUpdatedDraft" xml:space="preserve">
+    <value>Table updated in the active draft. Undo restores its previous content and structure.</value>
+  </data>
+  <data name="TableEditContextChanged" xml:space="preserve">
+    <value>The source, selection or validation profile changed. Reopen the table editor for the current content.</value>
+  </data>
+  <data name="ImageAlignmentApplied" xml:space="preserve">
+    <value>Image alignment applied.</value>
+  </data>
+  <data name="CrossReferenceInserted" xml:space="preserve">
+    <value>Cross-reference to {0} added to the draft.</value>
+  </data>
+  <data name="CaptionApplied" xml:space="preserve">
+    <value>Caption applied.</value>
+  </data>
+  <data name="NoCaptionedFigures" xml:space="preserve">
+    <value>The book has no figure with a caption, so there is nothing to list.</value>
+  </data>
+  <data name="FigureListPreview" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order.</value>
+  </data>
+  <data name="FigureListPreviewUnlinked" xml:space="preserve">
+    <value>{0} captioned figures will be listed in reading order. {1} have no unique identifier and will be listed without a link.</value>
+  </data>
+  <data name="FigureListPreviewLine" xml:space="preserve">
+    <value>{0}. {1}  ({2})</value>
+  </data>
+  <data name="FigureListGenerated" xml:space="preserve">
+    <value>List of {0} figures generated.</value>
+  </data>
+  <data name="PageMarkerEditContextChanged" xml:space="preserve">
+    <value>The page marker context changed while the editor was open. Your newer edits were preserved.</value>
+  </data>
+  <data name="PageMarkerUpdated" xml:space="preserve">
+    <value>Page marker updated; text and word spacing preserved.</value>
+  </data>
+  <data name="AnchorTargetChanged" xml:space="preserve">
+    <value>The source or caret changed while the anchor was being named; nothing was inserted.</value>
+  </data>
+  <data name="AnchorInserted" xml:space="preserve">
+    <value>Inserted the anchor {0} in the draft; links can now target it.</value>
+  </data>
 </root>

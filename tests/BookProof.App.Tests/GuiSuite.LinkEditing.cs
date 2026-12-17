@@ -97,7 +97,7 @@ internal sealed partial class GuiSuite
                 }
                 choice.SetResult( new( "#target" ) );
                 Pump( editing );
-                Check( buffer.Draft == expected && studio.GlobalStatus.Text == UiText.LinkContextChanged, change );
+                Check( buffer.Draft == expected && studio.GlobalStatus.Text == RichContentText.LinkContextChanged, change );
             }
         } );
         Test( "The link editor exposes accessible reference and ID choices with themed geometry and profile-aware actions",
