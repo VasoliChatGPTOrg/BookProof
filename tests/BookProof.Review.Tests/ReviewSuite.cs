@@ -48,7 +48,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] );
         var field = host.GetServices<StatusContribution>().Single( item => item.Id == "StudioStatusReviewed" );
-        Assert.True( field.Position == StatusPosition.BeforeMessage );
+        Assert.Equal( StatusPosition.BeforeMessage, field.Position );
         Assert.True( field.Read( new( null, ( 2, 7 ) ) ) == ControlsText.Format( ReviewText.StatusReviewedOfTotal, 2, 7 ) );
         Assert.True( field.Read( new( "sr", null ) ) is null );
     }
@@ -104,7 +104,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
             async ( decisions, session, queue ) =>
         {
             var approval = decisions.Prepare( queue, ReviewBatchScope.VisibleQueue )!;
-            Assert.True( approval.Preview.Targets.Length == 2 );
+            Assert.Equal( 2, approval.Preview.Targets.Length );
             var first = queue.Visible.First();
             foreach ( var stale in new[]
             {
@@ -239,7 +239,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 return Task.CompletedTask;
             } );
             Assert.True( ids.Length == 7 && !router.HasHandler( "accept-next" ) );
-            Assert.True( await router.ExecuteAsync( "batch-selected" ) == "sr ReviewBatchSelectChanges" );
+            Assert.Equal( "sr ReviewBatchSelectChanges", await router.ExecuteAsync( "batch-selected" ) );
             current = queue with
             {
                 Selected = queue.Visible
@@ -265,8 +265,8 @@ public sealed partial class ReviewSuite : BookFixtureSuite
             Assert.True( await router.ExecuteAsync( "apply-next" ) is not null );
             Assert.True( await router.ExecuteAsync( "accept" ) is null );
             decisions.Dispose();
-            Assert.True( await router.ExecuteAsync( "accept" ) == "sr SelectAVisibleChangeFirst" );
-            Assert.True( await router.ExecuteAsync( "accept-visible" ) == "sr NoChangesMatchTheCurrentFilters" );
+            Assert.Equal( "sr SelectAVisibleChangeFirst", await router.ExecuteAsync( "accept" ) );
+            Assert.Equal( "sr NoChangesMatchTheCurrentFilters", await router.ExecuteAsync( "accept-visible" ) );
             Assert.True( actions is [ ChangeReviewAction.RestoreOriginal, ChangeReviewAction.ApplyCorrection, ChangeReviewAction.AcceptRevision ] );
             Assert.True( scopes is [ ReviewBatchScope.SelectedChanges, ReviewBatchScope.VisibleQueue, ReviewBatchScope.SelectedFile, ReviewBatchScope.WholeBook ] );
         } );
@@ -336,12 +336,12 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 Assert.True( ComparisonCommands.IsChecked( session.Project.Options, id ) );
             }
 
-            Assert.True( applied.Distinct().Count() == 7 );
+            Assert.Equal( 7, applied.Distinct().Count() );
             Assert.True( !router.HasHandler( "compare-all-other" ) && buffer is { Draft: "<pending", Modified: true } );
             decisions.Dispose();
             foreach ( var id in applied )
             {
-                Assert.True( await router.ExecuteAsync( id ) == "sr OpenAnOriginalAndRevisionToCompareContent" );
+                Assert.Equal( "sr OpenAnOriginalAndRevisionToCompareContent", await router.ExecuteAsync( id ) );
             }
         } );
     }
@@ -414,8 +414,8 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 SelectedIndex = - 1,
                 Visible = []
             };
-            Assert.True( await router.ExecuteAsync( "previous" ) == "NoChangesMatchTheCurrentFilters" );
-            Assert.True( await router.ExecuteAsync( "reviewed" ) == "SelectAVisibleChangeFirst" );
+            Assert.Equal( "NoChangesMatchTheCurrentFilters", await router.ExecuteAsync( "previous" ) );
+            Assert.Equal( "SelectAVisibleChangeFirst", await router.ExecuteAsync( "reviewed" ) );
             return;
             Task Select( int index )
             {
@@ -452,7 +452,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 saved = cursor;
                 return Task.CompletedTask;
             } );
-            Assert.True( await router.ExecuteAsync( "mark-unresolved" ) == "ChangeAlreadyUnresolved" );
+            Assert.Equal( "ChangeAlreadyUnresolved", await router.ExecuteAsync( "mark-unresolved" ) );
             Assert.True( await router.ExecuteAsync( "skip-change" ) is null );
             var remaining = view.Visible.Skip( 1 ).ToArray();
             Assert.True( saved?.After( remaining, null ) == remaining.First() );
@@ -502,9 +502,9 @@ public sealed partial class ReviewSuite : BookFixtureSuite
             } );
             Assert.True( await pending is null && session.Workspace.UniformComparison == zoomed );
             session.Workspace.Mode = WorkMode.Edit;
-            Assert.True( await router.ExecuteAsync( "uniform-typography" ) == "UniformTypographyRequiresCompare" );
+            Assert.Equal( "UniformTypographyRequiresCompare", await router.ExecuteAsync( "uniform-typography" ) );
             decisions.Dispose();
-            Assert.True( await router.ExecuteAsync( "uniform-typography-settings" ) == "OpenAnOriginalAndRevisionToCompareContent" );
+            Assert.Equal( "OpenAnOriginalAndRevisionToCompareContent", await router.ExecuteAsync( "uniform-typography-settings" ) );
         } );
     }
 
@@ -534,7 +534,7 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 valid = current;
                 return Task.CompletedTask;
             } );
-            Assert.True( await router.ExecuteAsync( "review-report" ) == "WaitForTheCurrentFileWriteToFinish" );
+            Assert.Equal( "WaitForTheCurrentFileWriteToFinish", await router.ExecuteAsync( "review-report" ) );
             writing = false;
             Assert.True( await router.ExecuteAsync( "review-report" ) is null && valid() );
             view = view with
@@ -542,21 +542,21 @@ public sealed partial class ReviewSuite : BookFixtureSuite
                 IsCurrent = false
             };
             Assert.True( !valid() && await router.ExecuteAsync( "review-report" ) == "CompareBothBooksBeforeExportingTheReviewReport" );
-            Assert.True( await router.ExecuteAsync( "change-types" ) == "ChangeTypesStale" );
+            Assert.Equal( "ChangeTypesStale", await router.ExecuteAsync( "change-types" ) );
             Assert.True( await router.ExecuteAsync( "source-diff" ) is null && shown == 2 );
             view = view with
             {
                 IsCurrent = true
             };
             session.MarkReviewed( view.Focus!, true );
-            Assert.True( !valid() );
+            Assert.False( valid() );
             view = view with
             {
                 Comparison = null
             };
-            Assert.True( await router.ExecuteAsync( "change-types" ) == "ChangeTypesUnavailable" );
+            Assert.Equal( "ChangeTypesUnavailable", await router.ExecuteAsync( "change-types" ) );
             decisions.Dispose();
-            Assert.True( await router.ExecuteAsync( "source-diff" ) == "OpenAnOriginalAndARevisionToCompareTheirSources" );
+            Assert.Equal( "OpenAnOriginalAndARevisionToCompareTheirSources", await router.ExecuteAsync( "source-diff" ) );
         } );
     }
 
