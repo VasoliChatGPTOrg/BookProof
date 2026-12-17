@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>

@@ -1,6 +1,6 @@
-using Vipl.BookProof.References.Localization;
 using System.Globalization;
 using System.Text.Json;
+using Vipl.BookProof.References.Localization;
 using static Vipl.BookProof.References.JsonFields;
 
 namespace Vipl.BookProof.References;

@@ -1,7 +1,8 @@
-using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.EpubNavigation.Localization;
-using Vipl.BookProof.SourceModel.Localization;
 using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.References.Localization;
+using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>

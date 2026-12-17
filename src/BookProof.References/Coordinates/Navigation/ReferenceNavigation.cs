@@ -1,5 +1,5 @@
-using Vipl.BookProof.References.Localization;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 

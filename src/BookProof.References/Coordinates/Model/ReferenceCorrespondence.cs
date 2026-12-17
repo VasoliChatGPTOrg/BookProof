@@ -1,5 +1,5 @@
-using Vipl.BookProof.References.Localization;
 using System.Runtime.CompilerServices;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 

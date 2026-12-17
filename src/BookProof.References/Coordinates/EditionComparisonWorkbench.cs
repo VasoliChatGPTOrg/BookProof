@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>One locator equivalent to the compared one as one source has it, with the comparison it belongs to.</summary>

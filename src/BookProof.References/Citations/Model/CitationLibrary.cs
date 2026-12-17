@@ -1,7 +1,7 @@
-using Vipl.BookProof.References.Localization;
-using System.Text.Json;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 

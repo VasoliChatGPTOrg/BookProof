@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The editor owns selection tracking and the final draft edit at its retained caret.</summary>

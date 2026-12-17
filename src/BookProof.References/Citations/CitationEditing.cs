@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>Finds the linked citation at a selection and changes its cited records and locators while it keeps its identity and anchor.</summary>

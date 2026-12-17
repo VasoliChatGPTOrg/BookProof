@@ -1,5 +1,5 @@
-using Vipl.BookProof.References.Localization;
 using System.Globalization;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 

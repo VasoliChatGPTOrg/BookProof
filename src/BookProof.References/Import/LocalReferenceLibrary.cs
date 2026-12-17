@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The device owns the settings path, cross-process lock and atomic file replacement.</summary>

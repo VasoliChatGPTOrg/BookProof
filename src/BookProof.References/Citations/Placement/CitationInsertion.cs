@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>Where a new citation goes relative to the reader's selection.</summary>

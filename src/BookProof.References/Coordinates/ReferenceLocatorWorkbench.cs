@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The revision text selected when the reference locators opened: its document, the source it was read from and the range.</summary>

@@ -1,5 +1,6 @@
-using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.Projects.Localization;
+using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 public static class ReferenceProject

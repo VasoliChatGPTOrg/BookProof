@@ -1,7 +1,7 @@
-using Vipl.BookProof.References.Localization;
-using Vipl.BookProof.EpubNavigation;
 using System.Net;
 using System.Text.RegularExpressions;
+using Vipl.BookProof.EpubNavigation;
+using Vipl.BookProof.References.Localization;
 
 namespace Vipl.BookProof.References;
 

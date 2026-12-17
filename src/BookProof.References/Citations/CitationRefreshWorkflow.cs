@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>A dismissed or superseded preview has no status to publish to the active workspace.</summary>

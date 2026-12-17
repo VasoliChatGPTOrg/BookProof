@@ -1,3 +1,5 @@
+using Avalonia;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The module selects its views and typed results. The host supplies localized command titles and platform services.</summary>
@@ -5,7 +7,7 @@ public interface IReferenceDialogs<in TOwner> : IDialogPresenter<TOwner>
 {
     string Title( string key );
 
-    Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Avalonia.Visual owner, CancellationToken ct );
+    Task<ImmutableArray<byte>?> ReadCitationStyleFileAsync( Visual owner, CancellationToken ct );
 
     Task<ReferenceImportScope?> ImportReferencesAsync( TOwner owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
         => ShowAsync<ReferenceImportScope?>( owner, new ReferenceImportDialog( Title( "ImportBibliographicLibrary" ), filename, local, project ) );

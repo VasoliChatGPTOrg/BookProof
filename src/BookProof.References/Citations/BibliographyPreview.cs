@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>The project bibliography and its destination as shown before an insertion is confirmed.</summary>

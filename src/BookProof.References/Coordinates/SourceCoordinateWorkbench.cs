@@ -1,4 +1,5 @@
 using Vipl.BookProof.References.Localization;
+
 namespace Vipl.BookProof.References;
 
 /// <summary>A coordinate of the chosen scheme as the dialog lists it, with the state the revision gives it.</summary>
