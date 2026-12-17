@@ -16,7 +16,6 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from module_build import InputIndex, plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, run_contract, native_test_matrix, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
-from check_sarif import findings
 from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
@@ -1201,7 +1200,7 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertEqual(('jb', 'inspectcode'), commands[1][:2])
             self.assertIn('--no-build', commands[1])
             self.assertIn('--properties=BookProofBuildingModule=BookProof.Module.A;BookProofModulePackageTest=true', commands[1])
-            self.assertIn('scripts/check_sarif.py', commands[2])
+            self.assertIn('.github/actions/verification-summary/sarif.cjs', commands[2])
             self.assertIn('scripts/scoped_quality.py', commands[3])
 
     def test_module_qodana_uses_an_explicit_empty_baseline(self):
@@ -1216,9 +1215,9 @@ class ModuleBuildTests(unittest.TestCase):
                 run_qodana(config_path, out)
             scan, gate = [call.args for call in run.call_args_list]
             baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
-            self.assertEqual(0, findings(json.loads(baseline.read_text())))
+            subprocess.check_call(['node', '.github/actions/verification-summary/sarif.cjs', str(baseline)], cwd=ROOT)
             self.assertEqual('/data/project/' + baseline.relative_to(root).as_posix(), scan[scan.index('--baseline') + 1])
-            self.assertEqual(('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json')), gate)
+            self.assertEqual(('node', '.github/actions/verification-summary/sarif.cjs', str(out / 'qodana.sarif.json')), gate)
 
     # #666, build 1781. A Docker startup failure can retry the public pull once.
     # A scanner failure must still block promotion without retrying or skipping the SARIF gate.
@@ -1236,7 +1235,7 @@ class ModuleBuildTests(unittest.TestCase):
                 self.assertIn(pull[-1], scan)
                 self.assertEqual(scan, retry)
                 self.assertEqual(('sudo', 'chown'), cleanup[:2])
-                self.assertIn('scripts/check_sarif.py', gate)
+                self.assertIn('.github/actions/verification-summary/sarif.cjs', gate)
                 run.reset_mock()
                 run.side_effect = [subprocess.CalledProcessError(1, 'docker'), None]
                 with self.assertRaises(subprocess.CalledProcessError):

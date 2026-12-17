@@ -32,7 +32,8 @@ INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
 # module inputs. Other shared inputs must be declared by their module owner.
 GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
                  'Directory.Packages.props', 'NuGet.Config', 'nuget.config',
-                 'scripts/module_build.py', 'scripts/check_sarif.py',
+                 'scripts/module_build.py', '.github/actions/verification-summary/sarif.cjs',
+                 '.github/actions/verification-summary/action.yml',
                  'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module_matrix.py',
                  'scripts/auto_cleanup.py', 'scripts/format_code.py', 'tools/BookProof.CodeMetrics',
                  'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml', *PACKAGE_DOCUMENTS)
@@ -419,7 +420,7 @@ def inspect_code(root, jb, solution, kind, env_args, report_dir):
            '--properties=' + ';'.join(env_args),
            '--caches-home=' + str(work / ('inspect-cache-' + kind)),
            '--format=Sarif', '--output=' + str(report))
-    invoke(root, 'python3', 'scripts/check_sarif.py', str(report))
+    invoke(root, 'node', '.github/actions/verification-summary/sarif.cjs', str(report))
 
 
 def package_name(module):

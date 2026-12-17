@@ -1391,7 +1391,10 @@ jobs:
           category: inspectcode
       - name: Fail for any finding, hints included
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif
+        uses: ./.github/actions/verification-summary
+        with:
+          analyzer: InspectCode
+          report: artifacts/inspectcode/inspectcode.sarif
 
   codeql:
     needs: [prepare, autofix]
@@ -1435,7 +1438,10 @@ jobs:
           if-no-files-found: error
       - name: Fail for any CodeQL finding
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_sarif.py artifacts/codeql/*.sarif
+        uses: ./.github/actions/verification-summary
+        with:
+          analyzer: CodeQL
+          report: artifacts/codeql/*.sarif
 
   # Native mobile heads are independent jobs in the same immutable build, not a second workflow.
   android:

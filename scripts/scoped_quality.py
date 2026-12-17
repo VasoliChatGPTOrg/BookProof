@@ -103,7 +103,7 @@ def run_qodana(config_path, out):
     finally:
         if os.environ.get('GITHUB_ACTIONS') == 'true':
             run('sudo', 'chown', '-R', f'{os.getuid()}:{os.getgid()}', str(ROOT), str(out))
-    run('python3', 'scripts/check_sarif.py', str(out / 'qodana.sarif.json'))
+    run('node', '.github/actions/verification-summary/sarif.cjs', str(out / 'qodana.sarif.json'))
 
 
 def main():
@@ -137,7 +137,7 @@ def main():
         with module_stage(args.owner, 'CodeQL analysis', args.part):
             run(args.codeql, 'database', 'analyze', database, 'codeql/csharp-queries',
                 '--format=sarif-latest', '--output=' + str(out / 'codeql.sarif'), '--threads=2')
-            run('python3', 'scripts/check_sarif.py', str(out / 'codeql.sarif'))
+            run('node', '.github/actions/verification-summary/sarif.cjs', str(out / 'codeql.sarif'))
 
 
 if __name__ == '__main__':

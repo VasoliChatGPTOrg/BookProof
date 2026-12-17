@@ -11,44 +11,9 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'scripts'))
-from check_sarif import annotations, findings, ratchet
-
-
-def sarif(results):
-    return {'version': '2.1.0', 'runs': [{'tool': {'driver': {'name': 'test'}}, 'results': results}]}
-
-
-class SarifGateTests(unittest.TestCase):
-    def test_zero_findings_pass(self):
-        self.assertEqual(0, findings(sarif([])))
-
-    def test_warnings_errors_and_findings_count_across_runs(self):
-        report = sarif([{'level': 'warning'}, {'level': 'error'}])
-        report['runs'].extend(sarif([{'ruleId': 'security'}])['runs'])
-        self.assertEqual(3, findings(report))
-
-    # #543: run 807's InspectCode gate printed only "12 findings" and the SARIF artifact could not be read, so a
-    # failed gate names every finding (bounded) as an annotation with its rule, file and line.
-    def test_each_finding_is_annotated_with_its_location(self):
-        report = sarif([{'ruleId': 'UnusedMember.Local', 'message': {'text': 'Unused\n  method'},
-                         'locations': [{'physicalLocation': {'artifactLocation': {'uri': 'src/A.cs'}, 'region': {'startLine': 4}}}]},
-                        {'ruleId': 'Other'}])
-        self.assertEqual(['::error file=src/A.cs,line=4::src/A.cs:4: UnusedMember.Local: Unused method', '::error::Other:'], annotations(report))
-        self.assertEqual(1, len(annotations(report, limit=1)))
-
-    def test_missing_or_failed_analysis_is_not_clean(self):
-        for report in ({}, {'version': '2.1.0', 'runs': []}, {'version': '2.1.0', 'runs': [{}]}):
-            with self.subTest(report=report), self.assertRaises(ValueError):
-                findings(report)
-        report = sarif([])
-        report['runs'][0]['invocations'] = [{'executionSuccessful': False}]
-        with self.assertRaises(ValueError):
-            findings(report)
 
 
 class ModularInspectionTests(unittest.TestCase):
@@ -73,25 +38,10 @@ class ModularInspectionTests(unittest.TestCase):
         builder = (ROOT / 'scripts/module_build.py').read_text()
         review = (ROOT / '.github/workflows/code-quality-review.yml').read_text()
         self.assertIn("'--no-build', '--no-swea',\n           '--severity=HINT'", builder)
-        self.assertIn('scripts/check_sarif.py', builder)
+        self.assertIn('.github/actions/verification-summary/sarif.cjs', builder)
         self.assertIn('inspectcode BookProof.slnx --no-build --swea --severity=HINT', review)
-        self.assertIn('scripts/check_sarif.py artifacts/inspectcode-global/inspectcode.sarif', review)
+        self.assertIn('report: artifacts/inspectcode-global/inspectcode.sarif', review)
 
-
-class InspectionRatchetTests(unittest.TestCase):
-    """#543, owner request of 2026-12-06: suggestions and hints are counted against a number that cannot grow."""
-
-    def test_a_count_within_the_baseline_passes(self):
-        problems, hints = ratchet([{'ruleId': 'A', 'level': 'note'}], 2)
-        self.assertEqual(([], 1), (problems, hints))
-
-    def test_a_larger_count_fails(self):
-        problems, _ = ratchet([{'ruleId': 'A', 'level': 'note'}, {'ruleId': 'C', 'level': 'note'}], 1)
-        self.assertEqual(1, len(problems))
-
-    def test_a_warning_fails_whatever_the_baseline_permits(self):
-        problems, _ = ratchet([{'ruleId': 'A', 'level': 'warning'}], 5)
-        self.assertEqual(1, len(problems))
 
     # Superseded 2026-12-07 (#543): the shrinking baseline reached zero and zero is hardcoded, so no baseline file
     # may bring a tolerance back.
@@ -164,9 +114,9 @@ class WorkflowGateTests(unittest.TestCase):
         # The owner raised the inspection from WARNING to HINT with a shrinking baseline on 2026-12-06 (#543).
         self.assertIn('--severity=HINT', workflow)
         # Zero is hardcoded since 2026-12-07 (#543): the inspection report is checked without a baseline.
-        self.assertIn('scripts/check_sarif.py artifacts/inspectcode/inspectcode.sarif', workflow)
+        self.assertIn('report: artifacts/inspectcode/inspectcode.sarif', workflow)
         self.assertNotIn('check_sarif.py --baseline', workflow)
-        self.assertIn('scripts/check_sarif.py artifacts/codeql/*.sarif', workflow)
+        self.assertIn('report: artifacts/codeql/*.sarif', workflow)
         self.assertIn('uses: ./.github/workflows/qodana.yml', workflow)
         qodana = (ROOT / '.github/workflows/qodana.yml').read_text(encoding='utf-8')
         self.assertIn('  workflow_call:', qodana)

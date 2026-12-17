@@ -58,7 +58,7 @@ class ModuleTimingTests(unittest.TestCase):
         def invoke(root, *args):
             if 'scripts/auto_cleanup.py' in args:
                 Path(args[args.index('--patch') + 1]).write_bytes(b'')
-            if 'scripts/check_sarif.py' in args:
+            if '.github/actions/verification-summary/sarif.cjs' in args:
                 raise RuntimeError('inspection refused')
 
         with patch('module_build.invoke', side_effect=invoke) as commands:

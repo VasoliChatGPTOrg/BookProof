@@ -76,6 +76,11 @@ jobs:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
           CODEQL: ${{ steps.codeql.outputs.codeql-path }}
         run: python3 scripts/module_matrix.py build --module "$MODULE_ID" --jb "$RUNNER_TEMP/resharper/jb" --codeql "$CODEQL"
+      - name: Summarize source and test analysis
+        if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' }}
+        uses: ./.github/actions/verification-summary
+        with:
+          module: ${{ inputs.module }}
       - name: Identify a verified cleanup patch
         id: patch
         if: failure()

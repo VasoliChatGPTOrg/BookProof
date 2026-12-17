@@ -50,4 +50,4 @@ exclude:
       - tests/BookProof.App.Tests
 
 # No failure condition here: the workflow judges the problem count of every severity against the
-# falling QODANA_BASELINE variable (scripts/qodana_ratchet.py).
+# falling QODANA_BASELINE variable (.github/actions/verification-summary/qodana.cjs).

@@ -88,7 +88,11 @@ jobs:
           dotnet build BookProof.slnx -c Debug -m:1
           mkdir -p artifacts/inspectcode-global
           "$RUNNER_TEMP/resharper/jb" inspectcode BookProof.slnx --no-build --swea --severity=HINT --exclude='external/**;**/external/**' --format=Sarif --output=artifacts/inspectcode-global/inspectcode.sarif
-          python3 scripts/check_sarif.py artifacts/inspectcode-global/inspectcode.sarif
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: InspectCode
+          report: artifacts/inspectcode-global/inspectcode.sarif
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -120,4 +124,8 @@ jobs:
           category: codeql-csharp-global
           output: artifacts/codeql-global
           upload: always
-      - run: python3 scripts/check_sarif.py artifacts/codeql-global/*.sarif
+      - uses: ./.github/actions/verification-summary
+        if: ${{ !cancelled() }}
+        with:
+          analyzer: CodeQL
+          report: artifacts/codeql-global/*.sarif

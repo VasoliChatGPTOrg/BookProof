@@ -1,4 +1,4 @@
-# Qodana inspects the whole solution; scripts/qodana_ratchet.py then holds the problem count to the
+# Qodana inspects the whole solution; the full-source check then holds the problem count to the
 # QODANA_BASELINE repository variable. The baseline only falls: a push to main or a manual run fails
 # unless it has at least 100 problems fewer than the last recorded count (or at most 10, once fewer
 # than 110 remain), and its count becomes the next baseline. Up to 10 problems pass but are reported as
@@ -64,23 +64,31 @@ jobs:
           # The SARIF report and logs are needed to read a failed gate.
           upload-result: true
           push-fixes: 'none'
+      - name: Read the current baseline under the writer lock
+        if: ${{ !inputs.has_modules && !inputs.periodic && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        id: current
+        env:
+          GH_TOKEN: ${{ secrets.QODANA_BASELINE_TOKEN }}
+        run: |
+          baseline=$(gh variable list --repo "$GITHUB_REPOSITORY" --json name,value --jq '.[] | select(.name == "QODANA_BASELINE") | .value')
+          [[ "$baseline" =~ ^[0-9]*$ ]] || exit 1
+          echo "value=$baseline" >> "$GITHUB_OUTPUT"
       - name: Hold the problem count to the falling baseline
         id: baseline
         if: '!inputs.has_modules'
+        uses: actions/github-script@v9
         env:
-          BASELINE: ${{ vars.QODANA_BASELINE }}
-          GH_TOKEN: ${{ secrets.QODANA_BASELINE_TOKEN }}
-        run: |
-          event=pull_request
-          if [ "${{ inputs.periodic }}" != true ] && [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
-            event="$GITHUB_EVENT_NAME"
-            # Read the live value after taking the writer lock.
-            BASELINE=$(gh variable list --repo "$GITHUB_REPOSITORY" --json name,value --jq '.[] | select(.name == "QODANA_BASELINE") | .value')
-          fi
-          python3 scripts/qodana_ratchet.py --sarif "${{ runner.temp }}/qodana/results/qodana.sarif.json" --baseline "$BASELINE" --event "$event"
+          BASELINE: ${{ steps.current.outputs.value || vars.QODANA_BASELINE }}
+          WRITER: ${{ steps.current.outcome == 'success' }}
+          REPORT: ${{ runner.temp }}/qodana/results/qodana.sarif.json
+        with:
+          script: await require('./.github/actions/verification-summary/qodana.cjs').publish(core, process.env)
       - name: Require zero integrated Qodana findings (module scopes have independent zero gates)
         if: inputs.has_modules
-        run: python3 scripts/check_sarif.py "${{ runner.temp }}/qodana/results/qodana.sarif.json"
+        uses: ./.github/actions/verification-summary
+        with:
+          analyzer: Qodana
+          report: ${{ runner.temp }}/qodana/results/qodana.sarif.json
       # GITHUB_TOKEN cannot write repository variables; QODANA_BASELINE_TOKEN is a token with
       # read and write access to this repository's Actions variables.
       - name: Record the new baseline
