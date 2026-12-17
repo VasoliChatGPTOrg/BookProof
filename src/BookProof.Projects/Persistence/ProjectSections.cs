@@ -17,7 +17,7 @@ public interface IProjectSection
     IProjectSection? Relocate( Func<CitationAnchor, CitationAnchor?> move );
 }
 
-public interface IProjectSection<T> : IProjectSection where T : class, IProjectSection<T>
+public interface IProjectSection<out T> : IProjectSection where T : class, IProjectSection<T>
 {
     static abstract string Entry { get; }
 
