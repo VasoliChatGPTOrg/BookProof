@@ -8,7 +8,6 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Catalog.TestFixtures;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.PrintModel;
@@ -138,10 +137,16 @@ public sealed class PrintSetupTests
         stack.Children.Add( panel );
         Assert.Same( panel, workspace.PreparePreviewPane() );
         Assert.Empty( stack.Children );
-        Border frame = new() { Child = panel };
+        Border frame = new()
+        {
+            Child = panel
+        };
         Assert.Same( panel, workspace.PreparePreviewPane() );
         Assert.Null( frame.Child );
-        ContentControl content = new() { Content = panel };
+        ContentControl content = new()
+        {
+            Content = panel
+        };
         Assert.Same( panel, workspace.PreparePreviewPane() );
         Assert.Null( content.Content );
         Assert.Equal( PrintSetupText.PrintPreviewNeedsDesktop, panel.Message );
