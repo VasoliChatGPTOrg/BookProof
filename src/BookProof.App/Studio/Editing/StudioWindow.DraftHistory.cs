@@ -90,9 +90,5 @@ public sealed partial class StudioWindow
         await RefreshAfterStructureChangeAsync();
     }
 
-    private void UpdateHistoryCommands()
-    {
-        DraftHistory.Update( ActiveDraftBuffer, Commands, CommandUnavailable );
-        UpdateHistoryPanel();
-    }
+    private void UpdateHistoryCommands() => DraftHistory.Update( ActiveDraftBuffer, Commands, CommandUnavailable );
 }

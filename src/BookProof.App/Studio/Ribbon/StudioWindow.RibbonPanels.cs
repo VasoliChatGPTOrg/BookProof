@@ -1,3 +1,5 @@
+using Vipl.BookProof.Ribbon;
+
 namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
@@ -48,7 +50,8 @@ public sealed partial class StudioWindow
 
     private Control[] CreatePanelControls( string pane )
     {
-        if ( _runtime.Panels.CreateView<INameScope, Control>( pane, _names ) is not { } view )
+        PanelHost<INameScope, Button> host = new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer );
+        if ( _runtime.Panels.CreateView<PanelHost<INameScope, Button>, Control>( pane, host ) is not { } view )
             return PanelControls( pane );
         ContentControlsChanged += () => view.Refresh( State );
         return [ view.Content ];
@@ -67,7 +70,6 @@ public sealed partial class StudioWindow
         PanelToggles.PublicationPane => [ PublicationPanelContent() ],
 #endif
         PanelToggles.AutomationPane => [ PlanPanel.Build() ],
-        "history" => [ HistoryPanelContent() ],
         _ => []
     };
 

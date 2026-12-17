@@ -9,6 +9,10 @@ public record PanelDefinition( string Id, Func<string> Title )
     public ToolDockRegion? DefaultRegion { get; init; }
 }
 
+/// <summary>Resolve session and active draft at refresh time. The window owns the name scope and routed buttons.</summary>
+public sealed record PanelHost<TNames, TButton>( TNames Names, Func<string, string, string, TButton> Command,
+    Func<EditingSession> Session, Func<SourceBuffer?> ActiveDraft );
+
 /// <summary>Each window supplies its own view context. The module owns controls and receives the latest workspace on refresh.</summary>
 public sealed record PanelDefinition<TContext, TControl>( string Id, Func<string> Title, Func<TContext, PanelView<TControl>> Create )
     : PanelDefinition( Id, Title );

@@ -5,6 +5,7 @@ using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Preferences;
 using Vipl.BookProof.Shell.Status;
 using Vipl.BookProof.Shell.Themes;
@@ -22,7 +23,7 @@ public sealed class ShellModule : IBookProofModule, ILocalizedModule, IStyledMod
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "history", () => ShellText.History ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<PanelHost<INameScope, Button>, Control>( "history", () => ShellText.History, HistoryPanel.Create ) );
         ShellMenu.Register( services );
         services.AddScoped<ISessionParticipant<EditingSession>, ShellSession>();
         services.AddSingleton( provider => new InterfaceLanguageSetting( provider.GetRequiredService<IWorkspacePreferences>().PathFor( "interface-language.json" ) ) );

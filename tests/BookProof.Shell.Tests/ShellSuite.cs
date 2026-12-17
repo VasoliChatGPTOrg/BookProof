@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Dialogs;
 using Vipl.BookProof.Shell.Docking;
 using Vipl.BookProof.Shell.Localization;
 using Vipl.BookProof.Shell.Preferences;
@@ -185,6 +186,34 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         } );
         await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = provider.GetRequiredService<IServiceScopeFactory>();
+
+        // #647 and #651. The same panel must follow a replacement session without rebuilding the window.
+        await Test( "History panel commands and draft rows follow the current session",
+            async () =>
+        {
+            var definition = provider.GetServices<PanelDefinition>().OfType<PanelDefinition<PanelHost<INameScope, Button>, Control>>().Single( panel => panel.Id == "history" );
+            var session = new EditingSession();
+            List<string> commands = [];
+            var view = definition.Create( new( new NameScope(),
+                ( id, _, _ ) =>
+                {
+                    commands.Add( id );
+                    return new Button();
+                },
+                () => session, () => null ) );
+            var panel = ( StackPanel )view.Content;
+            var rows = panel.Children.OfType<ListBox>().Single();
+            view.Refresh( session.Workspace );
+            Check( commands.SequenceEqual( [ "undo", "redo", "history" ] ) && rows.Items.Count == 0 );
+
+            session = new();
+            session.SetBook( BookSide.Revision, await ChapterBook( ( "page.xhtml", "<p>First</p>" ) ) );
+            session.Open( BookSide.Revision, "page.xhtml" );
+            view.Refresh( session.Workspace );
+            var snapshot = session.CaptureHistory( null );
+            Check( panel.Children.OfType<TextBlock>().Single().Text == HistoryPresentation.Summary( snapshot ) );
+            Check( rows.Items.Count == 1 && rows.Items.OfType<string>().SequenceEqual( HistoryPresentation.DraftRows( snapshot ) ) );
+        } );
 
         // #648 and #634. A save keeps the edit version. Each window decides independently which deliveries still matter.
         await Test( "A saved session drops queued edits and a retired window receives no further changes",
