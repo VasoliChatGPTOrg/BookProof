@@ -274,7 +274,7 @@ public sealed partial class PrintModelSuite
 
             async Task AssertOnlyPdfAsync()
             {
-                Assert.Equal<byte>( bytes, await File.ReadAllBytesAsync( pdf, cancellationToken: TestContext.Current.CancellationToken ) );
+                Assert.Equal( bytes, await File.ReadAllBytesAsync( pdf, cancellationToken: TestContext.Current.CancellationToken ) );
                 Assert.Single( Directory.GetFiles( folder ) );
             }
             var report = Path.Combine( folder, "report.txt" );
