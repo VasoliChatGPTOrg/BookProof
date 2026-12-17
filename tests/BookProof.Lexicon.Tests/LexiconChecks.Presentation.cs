@@ -47,7 +47,7 @@ public sealed partial class LexiconChecks
         var row = DictionaryLookupText.Row( dictionary.Find( "knjiga", cancellationToken: TestContext.Current.CancellationToken ).Single() ).ReplaceLineEndings( "\n" );
         Assert.Contains( "knjiga — srpski dictionary", row, StringComparison.Ordinal );
         Assert.True( row.EndsWith( "knjiga & reč\nČitaj 2 < 3\n1 < 2 and 3>2 x<5\n<example> &amp;", StringComparison.Ordinal ), row );
-        Assert.True( !row.Contains( "hidden", StringComparison.Ordinal ) );
+        Assert.False( row.Contains( "hidden", StringComparison.Ordinal ) );
     }
 
     // #653 and #440 extend 15f9df66. Neither a reader's query nor an attributed

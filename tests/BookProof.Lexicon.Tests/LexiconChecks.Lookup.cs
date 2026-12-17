@@ -20,18 +20,18 @@ public sealed partial class LexiconChecks
 
         )
         {
-            Assert.True( Find( [], input, "sr", cancellationToken: TestContext.Current.CancellationToken ).Status == LexicalLookupStatus.NoWord );
+            Assert.Equal( LexicalLookupStatus.NoWord, Find( [], input, "sr", cancellationToken: TestContext.Current.CancellationToken ).Status );
             Assert.True( OnlineLexicalLookup.Address( input, "sr" ) is null );
         }
 
         const string decomposed = " rec\u030C ";
-        Assert.True( Find( [], decomposed, "sr", cancellationToken: TestContext.Current.CancellationToken ).Word == "reč" );
-        Assert.True( OnlineLexicalLookup.Address( decomposed, "sr-Latn" )?.AbsolutePath == "/wiki/re%C4%8D" );
+        Assert.Equal( "reč", Find( [], decomposed, "sr", cancellationToken: TestContext.Current.CancellationToken ).Word );
+        Assert.Equal( "/wiki/re%C4%8D", OnlineLexicalLookup.Address( decomposed, "sr-Latn" )?.AbsolutePath );
         // MediaWiki Manual:Page_title counts UTF-8 bytes, independently of the length accepted by System.Uri.
         var stem = new string( 'ч', 127 );
         Assert.True( OnlineLexicalLookup.Address( stem + "a", "sr" ) is not null );
         Assert.True( OnlineLexicalLookup.Address( stem + "ч", "sr" ) is null );
-        Assert.True( Find( [], stem + "ч", "sr", cancellationToken: TestContext.Current.CancellationToken ).Status == LexicalLookupStatus.NoDictionary );
+        Assert.Equal( LexicalLookupStatus.NoDictionary, Find( [], stem + "ч", "sr", cancellationToken: TestContext.Current.CancellationToken ).Status );
         Assert.True( OnlineLexicalLookup.Address( new string( 'a', 70_000 ), "en" ) is null );
     }
 
@@ -110,7 +110,7 @@ public sealed partial class LexiconChecks
 
         Task<bool> Open( Uri address )
         {
-            Assert.True( requests.Count == 2 );
+            Assert.Equal( 2, requests.Count );
             opened.Add( address );
             return Task.FromResult( true );
         }

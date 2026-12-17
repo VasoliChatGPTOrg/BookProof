@@ -16,8 +16,8 @@ public sealed partial class LexiconChecks
         var type = DictionaryPreferenceJson.Default.LexicalDictionarySourceArray;
         var saved = JsonSerializer.Deserialize( legacy, type )!;
         var kept = LexicalDictionaryLibrary.NormalizeSources( saved );
-        Assert.True( DictionaryPreferenceJson.SettingsFile == "lexical-dictionaries.json" );
-        Assert.True( JsonSerializer.Serialize( kept, type ) == """[{"Path":"missing.ifo","Language":null}]""" );
+        Assert.Equal( DictionaryPreferenceJson.SettingsFile, "lexical-dictionaries.json" );
+        Assert.Equal( """[{"Path":"missing.ifo","Language":null}]""", JsonSerializer.Serialize( kept, type ) );
         var first = new LexicalDictionarySource( Path.Combine( folder, ".", "one.ifo" ), "en" );
         var alias = new LexicalDictionarySource( Path.Combine( folder, "one.ifo" ), "de" );
         var differentCase = new LexicalDictionarySource( Path.Combine( folder, "ONE.ifo" ), "sr" );
@@ -49,11 +49,11 @@ public sealed partial class LexiconChecks
         };
         store.Latest = [ changed ];
         Assert.True( !library.Remove( other.Path ) && library.Sources.SequenceEqual( [ changed ] ) );
-        Assert.True( store.Writes == 1 );
+        Assert.Equal( 1, store.Writes );
         store.Latest = [ changed, english ];
         Assert.True( await library.AddAsync( path, "sr", CancellationToken.None ) is not null );
         Assert.True( library.Sources.SequenceEqual( [ changed, english, new( path, "sr" ) ] ) );
-        Assert.True( store.Writes == 2 );
+        Assert.Equal( 2, store.Writes );
     }
 
     // #653, #440. Extend the shared preferences cases from 2c394284 to imports of the same path.
@@ -91,7 +91,7 @@ public sealed partial class LexiconChecks
                 // A second operation can refresh the same store before the picker returns.
                 if ( displayed.Length == 0 )
                 {
-                    Assert.True( !store.TryUpdate( _ => null ) );
+                    Assert.False( store.TryUpdate( _ => null ) );
                 }
 
                 return Task.FromResult<string?>( Path.Combine( folder, ".", "import.ifo" ) );
@@ -158,7 +158,7 @@ public sealed partial class LexiconChecks
         Assert.True( await delayed is null && store.Writes == 1, "The older import overwrote a newer copy of the same dictionary" );
         var loaded = await library.LoadAsync( CancellationToken.None );
         Assert.True( loaded.Available.Single().Find( "bank", cancellationToken: TestContext.Current.CancellationToken ) is [ { Entry.Parts: [ { Text: "second" } ] } ] );
-        Assert.True( provider.Reads == 2 );
+        Assert.Equal( 2, provider.Reads );
     }
 
     // #653 and #440 (2c394284, 08b08fcf). Only the reimported path loses its old dialog choices.
