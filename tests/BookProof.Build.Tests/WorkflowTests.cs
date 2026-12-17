@@ -18,9 +18,11 @@ public sealed partial class WorkflowTests
         Assert.Equal( "false", Field( input, "default" ) );
     }
 
-    private static YamlNode Load( string name = "build.yml" )
+    private static YamlNode Load( string name = "build.yml" ) => ReadYaml( Path.Combine( Repository.Root, ".github", "workflows", name ) );
+
+    private static YamlNode ReadYaml( string path )
     {
-        using var reader = File.OpenText( Path.Combine( Repository.Root, ".github", "workflows", name ) );
+        using var reader = File.OpenText( path );
         var stream = new YamlStream();
         stream.Load( reader );
         return stream.Documents.Single().RootNode;
@@ -202,7 +204,7 @@ public sealed partial class WorkflowTests
     public void AggregatesRequireAllJobs( string name, params string[] dependencies )
     {
         var job = Jobs[ name ];
-        Assert.Equal( dependencies, ( ( YamlSequenceNode ) job[ "needs" ] ).Children.Select( node => node.ToString() ) );
+        AssertDependencies( name, dependencies );
         Assert.Equal( "${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}", Field( job, "if" ) );
         var gate = Assert.Single( Steps( job ) );
         Assert.Equal( "${{ toJSON(needs) }}", Field( gate[ "env" ], "RESULTS" ) );

@@ -11,12 +11,6 @@ namespace Vipl.BookProof.Build.Tests;
 public sealed partial class NamespaceTests
 {
     private const string Prefix = "Vipl.";
-    private static readonly string[] Trees = [ "src", "tests", "tools" ];
-
-    private static IEnumerable<string> Files( string pattern ) =>
-        Trees.SelectMany( tree => Directory.EnumerateFiles( Path.Combine( Root, tree ), pattern, SearchOption.AllDirectories ) )
-            .Where( path => !Path.GetRelativePath( Root, path ).Split( Path.DirectorySeparatorChar ).Any( part => part is "bin" or "obj" ) );
-
     // #659 (build 1182), #655 and #660 (build 1805). Responsibility folders must not create extra namespaces.
     [ Theory ]
     [ InlineData( "References" ) ]

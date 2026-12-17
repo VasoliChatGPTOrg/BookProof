@@ -70,6 +70,7 @@ public sealed partial class WorkflowTests
     [ InlineData( "publish-pages", "quality-gate" ) ]
     public void DirectChecksControlPublication( string job, params string[] gates )
     {
+        AssertDependencies( job, [ "prepare", .. gates ] );
         var condition = Field( Jobs[ job ], "if" );
         Assert.StartsWith( "${{ !cancelled() && ", condition );
         Assert.Contains( "needs.prepare.result == 'success'", condition );
