@@ -174,6 +174,7 @@ public sealed partial class CoreSuite
         var indented = await PrintBodyBook( "", "", "<p>&#160;&#160;&#160;&#160;One line.</p>\n<p>&#160;&#160;&#160;&#160;Another line.</p>", "sr" );
         var indentedBefore = ResourceBytes( indented );
         var copy = await PreparePrintCopyAsync( indented, PrintProfileStating( ( "heuristics", true ) ) );
+        Assert.True( copy.Refusals.IsEmpty, string.Join( Environment.NewLine, copy.Refusals ) );
         Assert.True( copy.Book.TryGetResource( "OEBPS/glava.xhtml", out var indentedBytes )
             && Book.Decode( indentedBytes ) is var indentedChapter
             && !indentedChapter.Contains( "&#160;", StringComparison.Ordinal )
@@ -181,7 +182,6 @@ public sealed partial class CoreSuite
             && indentedChapter.Split( "<p class=" ).Length == 3
             && copy.Book.TryGetResource( "OEBPS/Styles/bookproof-overrides.css", out var css )
             && Book.Decode( css ).Contains( "text-indent: 1em", StringComparison.Ordinal )
-            && copy.Refusals.IsEmpty
             && PrintLeftBook( indented, indentedBefore ),
             "The output copy did not give typed indents a direct formatting class, or changed the book: " + Book.Decode( indentedBytes ) );
         var output = await PrintOnA6( book, PrintProfileStating( ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ), ( "sceneReplacement", "⁂" ) ) );
