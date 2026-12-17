@@ -14,41 +14,58 @@ const define = (owners, uses) => {
 };
 
 // #644, #646, #648 and #649. Keep the package boundaries explicit. The runtime registry must not be its own oracle.
+define('Automation', 'BookModel Composition Core Generators Markup Preferences Preparation PrintModel Projects ReviewEngine Ribbon.Contracts SourceModel Typography UI WorkspaceModel');
+define('BlockEditing', 'BookModel Core DocumentModel Generators Markup Projects SourceModel Validation');
+define('BookModel', 'Core Generators Markup PortableStorage');
+define('Composition', 'Generators');
+define('Core', '');
+define('DocumentModel', 'BookModel Core Generators Markup SourceModel');
+define('DocumentNavigation', 'BookModel Core DocumentModel Generators Markup Projection Projects ReviewEngine SourceModel WorkspaceModel');
+define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects ReviewEngine StyleEngine UI WorkspaceModel');
+define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects ReviewEngine SourceModel UI WorkspaceModel');
+define('EpubNavigation', 'BookModel Core Generators Markup Projection Projects');
+define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation Generators Markup Projects SourceModel UI Validation');
+define('Findings', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine UI Validation WorkspaceModel');
+define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces EditorSurfaces EpubNavigation Generators Markup PortableStorage Projects Ribbon.Contracts SourceEditing SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('Generators', '');
-define('Composition UI Core', 'Generators');
-define('Typography DocumentNavigation EpubNavigation BlockEditing Preferences ReviewEngine Ribbon.Contracts', 'Core');
-define('Notes', 'Core BlockEditing');
-define('PrintModel', 'Core Generators');
-define('Preparation', 'Core BlockEditing EpubNavigation PrintModel Typography Generators');
-define('Print', 'Core EpubNavigation PrintModel Preparation Notes Generators');
-define('Zotero.Desktop', 'Core Zotero');
-define('Synchronization', 'Composition Core DocumentNavigation');
-define('EditorSurfaces', 'Composition Core DocumentNavigation DocumentSurfaces UI');
-define('Ribbon', 'Composition Core Ribbon.Contracts UI');
-
-const feature = (name, uses) => define(name, 'Composition Core ' + uses + ' Generators UI');
-feature('DocumentSurfaces PdfEvidence', 'DocumentNavigation');
-feature('EpubStructure', 'EpubNavigation');
-feature('Findings', 'ReviewEngine');
-feature('Shell', 'Preferences Ribbon.Contracts');
-feature('References', 'BlockEditing EpubNavigation Preferences');
-feature('Zotero', 'References Preferences');
-feature('Automation', 'Preparation PrintModel Typography ReviewEngine Preferences Ribbon.Contracts');
-feature('Formatting', 'Typography DocumentSurfaces EditorSurfaces SourceEditing EpubNavigation Ribbon.Contracts');
-feature('Lexicon', 'Ribbon.Contracts Shell Preferences Typography');
-feature('Navigation', 'DocumentNavigation EpubNavigation ReviewEngine Ribbon.Contracts');
-feature('PrintSetup', 'PrintModel PdfEvidence Preferences');
-feature('Proofing', 'Findings Typography Preferences Ribbon.Contracts');
-feature('Publishing', 'EpubNavigation Ribbon.Contracts');
-feature('Reading', 'EpubNavigation DocumentSurfaces Ribbon.Contracts Preferences');
-feature('Review', 'ReviewEngine Ribbon.Contracts Synchronization');
-feature('RichContent', 'Notes BlockEditing DocumentNavigation EpubNavigation');
-feature('SourceEditing', 'DocumentNavigation Typography BlockEditing Ribbon.Contracts');
+define('Lexicon', 'Composition Core Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI');
+define('Markup', 'Core Generators');
+define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts SourceModel UI WorkspaceModel');
+define('Notes', 'BlockEditing BookModel Core Generators Markup Projects SourceModel Validation');
+define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Projection Projects ReviewEngine UI Validation WorkspaceModel');
+define('PortableStorage', 'Core Generators');
+define('Preferences', 'Core PortableStorage');
+define('Preparation', 'BlockEditing BookModel Core DocumentModel EpubNavigation Generators Markup PortableStorage PrintModel Projects SourceModel StyleEngine Typography Validation WorkspaceModel');
+define('Print', 'BookModel Core DocumentModel EpubNavigation Generators Markup Notes Preparation PrintModel Projection SourceModel');
+define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage SourceModel StyleEngine Validation WorkspaceModel');
+define('PrintSetup', 'BookModel Composition Core Generators PdfEvidence Preferences PrintModel Projects StyleEngine UI WorkspaceModel');
+define('Projection', 'BookModel Core Generators Markup');
+define('Projects', 'BookModel Core Generators Markup PortableStorage Projection SourceModel Validation WorkspaceModel');
+define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts SourceModel Typography UI Validation WorkspaceModel');
+define('Publishing', 'BookModel Composition Core EpubNavigation Generators Projects Ribbon.Contracts UI Validation');
+define('Reading', 'BookModel Composition Core DocumentSurfaces EpubNavigation Generators Preferences Projects Ribbon.Contracts UI WorkspaceModel');
+define('References', 'BlockEditing BookModel Composition Core EpubNavigation Generators Markup Preferences Projection Projects SourceModel UI Validation');
+define('Review', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine Ribbon.Contracts Synchronization UI Validation WorkspaceModel');
+define('ReviewEngine', 'BookModel Core Generators Markup Projection Projects Validation');
+define('Ribbon', 'Composition Core Markup Projects Ribbon.Contracts UI Validation WorkspaceModel');
+define('Ribbon.Contracts', 'BookModel Core Generators PortableStorage Projects SourceModel WorkspaceModel');
+define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Notes Projection Projects SourceModel StyleEngine UI Validation');
+define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projection Projects Ribbon.Contracts StyleEngine UI Validation WorkspaceModel');
+define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
+define('SourceModel', 'BookModel Core Generators Markup');
+define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projects SourceModel Validation');
+define('Synchronization', 'BookModel Composition Core DocumentNavigation Projection Projects WorkspaceModel');
+define('Typography', 'BookModel Core DocumentModel Generators Markup SourceModel WorkspaceModel');
+define('UI', 'Generators');
+define('Validation', 'BookModel Core Generators Markup Projection SourceModel');
+define('WorkspaceModel', 'BookModel Core Generators Markup PortableStorage SourceModel');
+define('Zotero', 'Composition Core Generators Preferences Projects References UI');
+define('Zotero.Desktop', 'Core Generators Zotero');
 
 // #647. Layouts depend on portable descriptors, never on another layout or its command implementation.
 for (const name of Object.keys(registry.workspaces)) {
   const ribbon = names('Edit Compare Reading Print Publishing Automation').includes(name);
-  define('Workspaces.' + name, 'Composition Core' + (name === 'Print' ? ' PrintModel' : '') + (ribbon ? ' Ribbon.Contracts' : ''));
+  define('Workspaces.' + name, 'Composition Core WorkspaceModel' + (name === 'Print' ? ' PrintModel' : '') + (ribbon ? ' Ribbon.Contracts' : ''));
 }
 
 function consumers(roots) {

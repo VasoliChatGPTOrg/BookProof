@@ -399,9 +399,209 @@ jobs:
       QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
 
+  independent-7:
+    name: Find independent packages in wave 7
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 6 && needs.module-wave-6.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[6]) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+  module-wave-7:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-6, independent-7]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 6 && ((needs.independent-7.result == 'skipped' && needs.module-wave-6.result == 'success') || (needs.independent-7.result == 'success' && needs.independent-7.outputs.workers != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-7.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[6])) }}
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  independent-8:
+    name: Find independent packages in wave 8
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 7 && needs.module-wave-7.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[7]) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+  module-wave-8:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-7, independent-8]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 7 && ((needs.independent-8.result == 'skipped' && needs.module-wave-7.result == 'success') || (needs.independent-8.result == 'success' && needs.independent-8.outputs.workers != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-8.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[7])) }}
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  independent-9:
+    name: Find independent packages in wave 9
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 8 && needs.module-wave-8.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[8]) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+  module-wave-9:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-8, independent-9]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 8 && ((needs.independent-9.result == 'skipped' && needs.module-wave-8.result == 'success') || (needs.independent-9.result == 'success' && needs.independent-9.outputs.workers != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-9.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[8])) }}
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  independent-10:
+    name: Find independent packages in wave 10
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 9 && needs.module-wave-9.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[9]) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+  module-wave-10:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-9, independent-10]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 9 && ((needs.independent-10.result == 'skipped' && needs.module-wave-9.result == 'success') || (needs.independent-10.result == 'success' && needs.independent-10.outputs.workers != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-10.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[9])) }}
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
+  independent-11:
+    name: Find independent packages in wave 11
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 10 && needs.module-wave-10.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: ${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: ${{ toJSON(fromJSON(needs.prepare.outputs.schedule).waves[10]) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+  module-wave-11:
+    name: ${{ matrix.module }}
+    needs: [prepare, module-wave-10, independent-11]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > 10 && ((needs.independent-11.result == 'skipped' && needs.module-wave-10.result == 'success') || (needs.independent-11.result == 'success' && needs.independent-11.outputs.workers != '')) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.independent-11.outputs.workers || toJSON(fromJSON(needs.prepare.outputs.schedule).waves[10])) }}
+    concurrency:
+      group: module-${{ matrix.module }}-${{ github.ref == 'refs/heads/main' && matrix.fingerprint || github.run_id }}
+      cancel-in-progress: false
+    uses: ./.github/workflows/module.yml
+    with:
+      module: ${{ matrix.module }}
+      upstream_pattern: ${{ matrix.pattern }}
+    secrets:
+      QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
+      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+
   module-builds:
     name: Verified module composition
-    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6]
+    needs: [prepare, module-wave-1, module-wave-2, module-wave-3, module-wave-4, module-wave-5, module-wave-6, module-wave-7, module-wave-8, module-wave-9, module-wave-10, module-wave-11]
   # End generated module jobs.
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_modules == 'true' }}
     runs-on: ubuntu-latest
