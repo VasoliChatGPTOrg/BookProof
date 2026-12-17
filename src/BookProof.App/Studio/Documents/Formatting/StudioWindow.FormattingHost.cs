@@ -168,8 +168,19 @@ public sealed partial class StudioWindow
 
         public IParagraphDialogTarget CaptureParagraphs() => window.CaptureParagraphDialog();
 
-        public Task ChangeSelectedParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status ) =>
-            window.ChangeParagraphsAsync( command, change, status );
+        public async Task<bool> TryEditParagraphsAsync( Func<Task> edit )
+        {
+            try
+            {
+                await edit();
+                return true;
+            }
+            catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
+            {
+                window.ShowOperationFailure( error, ControlsText.Paragraph, FormattingText.ParagraphChangeCouldNotBeApplied );
+                return false;
+            }
+        }
 
         public string? CandidateDesign
         {

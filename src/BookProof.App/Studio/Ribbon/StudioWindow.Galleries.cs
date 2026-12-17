@@ -29,7 +29,7 @@ public sealed partial class StudioWindow
         {
             if ( !_showingParagraphTag.Suppressed && _homeBlock.SelectedItem is string tag )
             {
-                _homeBlock.AfterDropDownCloses( () => StartCommand( ParagraphTagPrefix + tag ) );
+                _homeBlock.AfterDropDownCloses( () => StartCommand( ParagraphPropertyWorkflows.TagPrefix + tag ) );
             }
         };
         return _homeBlock;

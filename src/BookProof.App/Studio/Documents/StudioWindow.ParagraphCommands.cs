@@ -6,11 +6,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string ParagraphTagPrefix = "paragraph-tag:";
-
-    /// <summary>The alignment commands and the CSS alignment each gives the selected paragraphs.</summary>
-    private static readonly ImmutableArray<( string Command, string Alignment )> AlignmentCommands = [ ( "align-left", "left" ), ( "align-center", "center" ), ( "align-right", "right" ), ( "justify", "justify" ) ];
-
     private readonly ComboBox _paragraphTagChoice = new()
     {
         Classes = { StudioClasses.Choice },
@@ -21,21 +16,9 @@ public sealed partial class StudioWindow
     private readonly TextBlock _paragraphLanguageControl = Text( StudioControls.NoValue );
     private readonly SuppressionScope _showingParagraphTag = new();
 
-    private IEnumerable<Control> AlignmentControls => AlignmentCommands.SelectMany( entry => Commands.GetValueOrDefault( entry.Command ) ?? [] );
+    private IEnumerable<Control> AlignmentControls => ParagraphPropertyWorkflows.AlignmentIds.SelectMany( id => Commands.GetValueOrDefault( id ) ?? [] );
 
-    private void RegisterParagraphCommands()
-    {
-        _commandRouter.Register( ParagraphPropertyWorkflows.PropertiesCommand, ParagraphWorkflows.EditPropertiesAsync, ParagraphCommandUnavailable );
-        _commandRouter.Register( [ .. AlignmentCommands.Select( entry => entry.Command ) ],
-            command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.AlignParagraphsAsync( selection, indices, AlignmentCommands.Single( entry => entry.Command == command ).Alignment ),
-                FormattingText.ParagraphAlignmentApplied ),
-            _ => ParagraphCommandUnavailable() );
-        _commandRouter.RegisterPrefix( ParagraphTagPrefix,
-            command => ChangeParagraphsAsync( command, ( selection, indices ) => Session.RetagParagraphsAsync( selection, indices, command[ ParagraphTagPrefix.Length .. ] ), FormattingText.ParagraphTagChanged ),
-            ParagraphCommandUnavailable );
-    }
-
-    private string? ParagraphCommandUnavailable() => CanApplyNamedStyle() ? null : FormattingText.SelectAWritableRevisionParagraphFirst;
+    private void RegisterParagraphCommands() => ParagraphWorkflows.Register( _commandRouter, CanApplyNamedStyle );
 
     /// <summary>The Inspector's semantic tag choice, which retags the selected paragraphs once its drop-down closes.</summary>
     private ComboBox ParagraphTagChoice()
@@ -47,7 +30,7 @@ public sealed partial class StudioWindow
             {
                 _paragraphTagChoice.AfterDropDownCloses( () => Events.Start( async () =>
                 {
-                    await ExecuteAsync( ParagraphTagPrefix + tag );
+                    await ExecuteAsync( ParagraphPropertyWorkflows.TagPrefix + tag );
                     UpdateStyleInspector();
                 } ) );
             }
@@ -57,35 +40,6 @@ public sealed partial class StudioWindow
 
     /// <summary>The Inspector's language of the inspected element, with the command that changes it.</summary>
     private StackPanel ParagraphLanguageField() => Row( Named( "StudioParagraphLanguage", _paragraphLanguageControl ), Cmd( "element-language", FormattingText.ChangeLanguage, "typography" ) );
-
-    /// <summary>
-    /// Applies a paragraph change to the paragraphs the selection covers, or the inspected one, as one undoable transaction, and
-    /// keeps the paragraph selection on the changed revision of its document.
-    /// </summary>
-    private async Task ChangeParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status )
-    {
-        if ( CommandRefused( command ) )
-            return;
-        var selection = StyleSelection!;
-        var buffer = Session.Open( selection.Side, selection.Path );
-        var indices = Linked.SourceLocationModel( buffer ).SelectedBlockIndices( State.ViewFor( selection.Side, selection.Path ).Selection, selection.Index );
-        try
-        {
-            await change( selection, indices );
-        }
-        catch ( Exception error ) when ( CommandFailurePolicy.IsExpected( error ) )
-        {
-            ShowOperationFailure( error, ControlsText.Paragraph, FormattingText.ParagraphChangeCouldNotBeApplied );
-            return;
-        }
-
-        StyleSelection = selection with
-        {
-            Revision = Session.Open( selection.Side, selection.Path ).Revision
-        };
-        await RefreshAfterStructureChangeAsync();
-        GlobalStatus.Text = status;
-    }
 
     /// <summary>Shows the paragraph's tag in the tag choice and the inspected element's language, which it inherits when it has none.</summary>
     private void ShowParagraphIdentity( IElement? paragraph, IElement? inspected, bool editable )

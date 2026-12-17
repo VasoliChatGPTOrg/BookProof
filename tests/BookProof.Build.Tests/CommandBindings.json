@@ -3,9 +3,7 @@
     "RegisterAutomationCommands -> commands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Documents/Formatting/StudioWindow.FormatCommands.cs": [
-    "RegisterFormatCommands -> _commandRouter.Register(PageBreakCommand)",
     "RegisterFormatCommands -> _commandRouter.RegisterPrefix(HighlightPrefix)",
-    "RegisterFormatCommands -> _commandRouter.RegisterPrefix(LineSpacingPrefix)",
     "RegisterFormatCommands -> _commandRouter.RegisterPrefix(TextColorPrefix)"
   ],
   "src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs": [
@@ -15,9 +13,7 @@
     "RegisterFontCommands -> commands.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Documents/StudioWindow.ParagraphCommands.cs": [
-    "RegisterParagraphCommands -> _commandRouter.Register(ParagraphPropertyWorkflows.PropertiesCommand)",
-    "RegisterParagraphCommands -> _commandRouter.Register([..AlignmentCommands.Select(entry => entry.Command)])",
-    "RegisterParagraphCommands -> _commandRouter.RegisterPrefix(ParagraphTagPrefix)"
+    "RegisterParagraphCommands -> ParagraphWorkflows.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Documents/StudioWindow.Styles.cs": [
     "RegisterStyleCommands -> styles.Register(_commandRouter)"
@@ -466,6 +462,13 @@
     "Register -> router.Register(Subscript)",
     "Register -> router.Register(Superscript)",
     "Register -> router.Register(Underline)"
+  ],
+  "src/BookProof.Formatting/Paragraphs/ParagraphPropertyWorkflows.cs": [
+    "Register -> router.Register(PageBreakCommand)",
+    "Register -> router.Register(PropertiesCommand)",
+    "Register -> router.Register([..AlignmentIds])",
+    "Register -> router.RegisterPrefix(LineSpacingPrefix)",
+    "Register -> router.RegisterPrefix(TagPrefix)"
   ],
   "src/BookProof.Formatting/StyleCommands.cs": [
     "Register -> Register(router)",

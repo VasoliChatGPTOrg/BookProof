@@ -1,3 +1,4 @@
+using Vipl.BookProof.Modules;
 using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
@@ -15,6 +16,46 @@ namespace Vipl.BookProof.Formatting.Tests;
 // these checks hold the workflows without a window.
 public sealed partial class FormattingSuite
 {
+    // #677. Completing a tag change must not move a newer selection back to the edited paragraph.
+    [ Fact ]
+    public async Task RetagPreservesNewerSelection()
+    {
+        var ( session, host, _, workflows ) = await ParagraphWorkspace();
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        router.RegisterContentGroup( () => workflows.Register( router, () => true ) );
+        host.AfterEdit = () => host.StyleSelection = PromotionParagraph( session, 1 );
+        Assert.Null( await router.ExecuteAsync( "paragraph-tag:h2" ) );
+        Assert.Equal( PromotionParagraph( session, 1 ), host.StyleSelection );
+        Assert.Equal( FormattingText.ParagraphTagChanged, Assert.Single( host.Reports ) );
+    }
+
+    // #677, #218. The shared router must recheck the live target and apply one edit to the selected paragraph only.
+    [ Theory ]
+    [ InlineData( "align-left", CssProperties.TextAlign, "left" ) ]
+    [ InlineData( "align-center", CssProperties.TextAlign, "center" ) ]
+    [ InlineData( "align-right", CssProperties.TextAlign, "right" ) ]
+    [ InlineData( "justify", CssProperties.TextAlign, "justify" ) ]
+    [ InlineData( "line-spacing:1.5", CssProperties.LineHeight, "1.5" ) ]
+    [ InlineData( "insert-page-break", CssProperties.BreakBefore, "page" ) ]
+    [ InlineData( "insert-page-break", CssProperties.PageBreakBefore, "always" ) ]
+    public async Task ParagraphCommandTargets( string command, string property, string value )
+    {
+        var ( session, host, _, workflows ) = await ParagraphWorkspace();
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        var writable = false;
+        router.RegisterContentGroup( () => workflows.Register( router, () => writable ) );
+        var history = session.HistoryCount;
+        var other = DirectValue( session.Project.After!, "#two", property );
+        Assert.Equal( FormattingText.SelectAWritableRevisionParagraphFirst, await router.ExecuteAsync( command ) );
+        Assert.Equal( history, session.HistoryCount );
+        writable = true;
+        Assert.Null( await router.ExecuteAsync( command ) );
+        Assert.Equal( history + 1, session.HistoryCount );
+        Assert.Equal( 1, host.Refreshes );
+        Assert.Equal( value, DirectValue( session.Project.After!, "#one", property ) );
+        Assert.Equal( other, DirectValue( session.Project.After!, "#two", property ) );
+    }
+
     /// <summary>The paragraphs a workflow asked about; a test decides whether they are still current when the answer arrives.</summary>
     private sealed class ParagraphTarget( ParagraphHost host, ParagraphSelection selection ) : IParagraphDialogTarget
     {
@@ -40,17 +81,14 @@ public sealed partial class FormattingSuite
 
         public IParagraphDialogTarget CaptureParagraphs() => new ParagraphTarget( this, StyleSelection! );
 
-        public async Task ChangeSelectedParagraphsAsync( string command, Func<ParagraphSelection, ImmutableArray<int>, Task> change, string status )
+        public async Task<bool> TryEditParagraphsAsync( Func<Task> edit )
         {
-            var selection = StyleSelection!;
-            await change( selection, [ selection.Index ] );
-            StyleSelection = selection with
-            {
-                Revision = Session.Open( selection.Side, selection.Path ).Revision
-            };
-            await RefreshAsync( true );
-            Report( status );
+            await edit();
+            AfterEdit?.Invoke();
+            return true;
         }
+
+        internal Action? AfterEdit { get; set; }
     }
 
     /// <summary>Answers the paragraph questions as a test scripts them; an unscripted question fails the test.</summary>

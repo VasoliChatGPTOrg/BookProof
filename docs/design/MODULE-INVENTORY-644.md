@@ -3144,12 +3144,18 @@ properties to change left the window partials
 direct paragraph formatting, updating a named style from the selection
 and creating a style from it. The window implements
 `IParagraphPropertyHost` (the edit queue, the command refusal, the
-captured paragraphs and the one paragraph transaction) and
+captured paragraphs and expected failure handling) and
 `IParagraphPropertyDialogs` in its Formatting adapter. The
 `paragraph-properties` identity is `ParagraphPropertyWorkflows.PropertiesCommand`.
 The dialog checks that never needed the window left the application's GUI
 suite for the package tests; the application keeps the checks that run a
 command through the window.
+
+Formatting registers alignment, retagging, spacing, page breaks and the
+properties dialog. It resolves the selected block range and completes
+each transaction through BookStyleTargets so a late result cannot
+replace a newer paragraph selection. The host supplies the live source
+model and displays expected workspace errors.
 
 Step 8d is delivered. The last four Formatting dialogs left the
 application as dialog views: the custom palette prompt, the book design
