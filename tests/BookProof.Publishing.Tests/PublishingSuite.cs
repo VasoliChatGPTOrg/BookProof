@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
 

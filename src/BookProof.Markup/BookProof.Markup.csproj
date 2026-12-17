@@ -8,6 +8,5 @@
     <AdditionalFiles Include="Localization/MarkupErrors.resx" CatalogNamespace="Vipl.BookProof.Markup.Localization" CatalogAccess="public" CatalogResourceManager="true" />
     <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
     <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
-    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>
 </Project>

@@ -3,7 +3,6 @@ using Vipl.BookProof.Zotero.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Zotero.Desktop;
 

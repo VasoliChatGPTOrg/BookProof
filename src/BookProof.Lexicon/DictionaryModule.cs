@@ -1,7 +1,6 @@
 using System.Resources;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Lexicon.Localization;
 using Vipl.BookProof.Lexicon.Themes;
 using Vipl.BookProof.Modules;

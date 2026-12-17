@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 
 namespace Vipl.BookProof.Workspaces.Accessibility;

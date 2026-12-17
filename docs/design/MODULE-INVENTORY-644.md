@@ -101,9 +101,12 @@ registration. Removing Reading leaves the surface action available.
 This works in a statically linked, trimmed edition. Loading external desktop
 assemblies remains a separate decision under #674.
 
-At 83ad2be5 the registry contains 49 packages. Following reverse dependency
-edges including tests reaches 46 packages from Core, 35 from Composition,
-four from DocumentSurfaces and one from Reading, counting each owner.
+After the Core extraction the registry contains 60 technical packages.
+Removing 17 direct production references, including all 12 workspace
+projects, leaves 40 direct Core dependencies in the combined test and
+production graph. Publishing still tests with shared document fixtures.
+Following reverse dependencies including tests reaches 56 packages from
+Core, 35 from Composition and 28 from TextComparison, counting each owner.
 These counts describe the potential impact of a change. Cache hits and
 parallel scheduling determine the actual elapsed time.
 
@@ -111,7 +114,10 @@ parallel scheduling determine the actual elapsed time.
 
 The generated Reading composition includes Core, Composition, UI, Preferences,
 Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts,
-Ribbon, Reading and Workspaces.Reading. Its contract checks the package list,
+Ribbon, Reading and Workspaces.Reading. It also includes PortableStorage,
+BookModel, SourceModel, Projects, WorkspaceModel, Markup, Validation,
+Projection, TextComparison, DocumentModel and StyleEngine. The reader uses
+text alignment without ReviewEngine. Its contract checks the package list,
 output assemblies, profile paths, opening, search and bookmarks. The edition
 manifest selects the profile directory. Shell applies that directory to
 appearance, language and recent files. Feature packages use IWorkspacePreferences

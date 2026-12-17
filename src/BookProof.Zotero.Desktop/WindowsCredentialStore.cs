@@ -2,7 +2,6 @@ using Vipl.BookProof.Zotero.Desktop.Localization;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
-using Vipl.BookProof.Core.Localization;
 
 namespace Vipl.BookProof.Zotero.Desktop;
 

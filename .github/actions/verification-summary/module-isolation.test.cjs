@@ -28,13 +28,13 @@ define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation
 define('Findings', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
 define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces EditorSurfaces EpubNavigation Generators Markup PortableStorage Projects ReviewEngine Ribbon.Contracts SourceEditing SourceModel StyleEngine TextComparison Typography UI Validation WorkspaceModel');
 define('Generators', '');
-define('Lexicon', 'Composition Core Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI');
-define('Markup', 'Core Generators');
+define('Lexicon', 'Composition Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI');
+define('Markup', 'Generators');
 define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts SourceModel TextComparison UI Validation WorkspaceModel');
 define('Notes', 'BlockEditing BookModel Core Generators Markup Projects SourceModel Validation WorkspaceModel');
 define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Markup Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
 define('PortableStorage', 'Core Generators');
-define('Preferences', 'Core PortableStorage');
+define('Preferences', 'PortableStorage');
 define('Preparation', 'BlockEditing BookModel Core DocumentModel EpubNavigation Generators Markup PortableStorage PrintModel Projects SourceModel StyleEngine Typography Validation WorkspaceModel');
 define('Print', 'BookModel Core DocumentModel EpubNavigation Generators Markup Notes Preparation PrintModel Projection Projects SourceModel Validation WorkspaceModel');
 define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableStorage Projects SourceModel StyleEngine Validation WorkspaceModel');
@@ -61,12 +61,12 @@ define('UI', 'Generators');
 define('Validation', 'BookModel Core Generators Markup Projection SourceModel');
 define('WorkspaceModel', 'BookModel Core Generators Markup PortableStorage SourceModel');
 define('Zotero', 'BookModel Composition Core Generators Markup Preferences Projects References UI Validation WorkspaceModel');
-define('Zotero.Desktop', 'Core Generators Zotero');
+define('Zotero.Desktop', 'Generators Zotero');
 
 // #647. Layouts depend on portable descriptors, never on another layout or its command implementation.
 for (const name of Object.keys(registry.workspaces)) {
   const ribbon = names('Edit Compare Reading Print Publishing Automation').includes(name);
-  define('Workspaces.' + name, 'Composition Core WorkspaceModel' + (name === 'Print' ? ' PrintModel' : '') + (ribbon ? ' Ribbon.Contracts' : ''));
+  define('Workspaces.' + name, 'Composition WorkspaceModel' + (name === 'Print' ? ' PrintModel' : '') + (ribbon ? ' Ribbon.Contracts' : ''));
 }
 
 function consumers(roots) {
