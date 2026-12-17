@@ -223,7 +223,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
                     return new Button();
                 },
                 () => session, () => null ) );
-            var panel = ( StackPanel )view.Content;
+            var panel = ( StackPanel ) view.Content;
             var rows = panel.Children.OfType<ListBox>().Single();
             view.Refresh( session.Workspace );
             Check( commands.SequenceEqual( [ "undo", "redo", "history" ] ) && rows.Items.Count == 0 );
