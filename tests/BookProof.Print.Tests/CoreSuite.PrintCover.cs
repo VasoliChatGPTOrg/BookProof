@@ -130,6 +130,31 @@ internal sealed partial class CoreSuite
                     "Printing with a replacement cover changed the book or added the image to it" );
             } );
 
+        // Issue #689 (transferred #593 open point "the running header can still print on the cover page"; #590 "blank pages"):
+        // the cover page that opens a print, the book's own or the replacement, carries no header or footer even where a
+        // blank variant of the page map gives picture-only pages running text, keeps its label in the numbering, and the
+        // page after it carries the running text as before. A print that omits the cover has no cover page to spare.
+        await Test( "The cover page that opens a print carries no running text under any page map variant and keeps its label",
+            async () =>
+            {
+                var before = ResourceBytes( withCover );
+                ( string Key, object Value )[] running = [ ( "header", "custom" ), ( "headerText", "{title}" ), ( "footer", "custom" ), ( "footerText", "{page}" ), ( "pageMap", "blank footer = — {page} —" ) ];
+                var own = await Print( withCover, running );
+                var replaced = await Print( coverless, [ .. running, ( "coverFile", image ) ] );
+                foreach ( var ( name, output ) in new[] { ( "book's own cover", own ), ( "replacement cover", replaced ) } )
+                {
+                    var pages = output.Layout.Pages;
+                    Check( pages[ 0 ] is { TextRuns.IsEmpty: true, Running: { Label: "1", Header: "", Footer: "" } } && RunningPdfPages( output )[ 0 ].Trim().Length == 0
+                           && pages[ 1 ].Running is { Label: "2", Header: "Štampa i „korice“", Footer: "2" },
+                        $"The {name} carried running text or lost its label: " + RunningCarried( pages.Select( page => page.Running ) ) );
+                }
+
+                var omitted = ( await Print( withCover, [ .. running, ( "coverMode", "omit" ) ] ) ).Layout.Pages;
+                Check( omitted[ 0 ].Running is { Label: "1", Header: "Štampa i „korice“", Footer: "1" },
+                    "A print without its cover page lost the running text of its first page: " + RunningCarried( omitted.Select( page => page.Running ) ) );
+                Check( PrintLeftBook( withCover, before ), "Printing the running text around the cover changed the book" );
+            } );
+
         // Issue #593 ("complete output metadata mapping (publication date, sort/rating fields where applicable or explicit
         // unsupported diagnostics)"; "preserve license/metadata and output mapping"; "test Unicode, license ... PDF
         // fields"): the PDF read back states the title, author, description, tags and language in its document information,

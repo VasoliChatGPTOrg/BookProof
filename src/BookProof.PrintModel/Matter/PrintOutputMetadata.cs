@@ -48,6 +48,12 @@ public sealed partial record PrintOutputMetadata( string Title,
     private const string FileAs = "file-as", Refines = "refines", IdAttribute = "id", ContentAttribute = "content", FragmentStart = "#";
     private const string CalibreTitleSort = "calibre:title_sort", CalibreRating = "calibre:rating";
 
+    /// <summary>The Serbian language subtag, its two script tags and the region whose likely script is Latin (#689).</summary>
+    private const string SerbianLanguage = "sr", SerbianLatin = "sr-Latn", SerbianCyrillic = "sr-Cyrl", Montenegro = "ME", SubtagSeparator = "-";
+
+    /// <summary>The length of a script subtag, which tells it from a region or variant subtag.</summary>
+    private const int ScriptSubtagLength = 4;
+
     /// <summary>How Calibre joins the sort names of several authors, which a person reading the field recognizes.</summary>
     public const string AuthorSortSeparator = " & ";
 
@@ -146,6 +152,31 @@ public sealed partial record PrintOutputMetadata( string Title,
 
         string Refined( string property ) => metadata.FirstOrDefault( item => item.Property == property )?.Value.Trim() ?? "";
     }
+
+    /// <summary>
+    /// The culture of an output language tag (#689), whose catalog texts the generated matter prints: a Serbian tag without a
+    /// script takes the script CLDR's likely subtags give it, Latin in Montenegro and Cyrillic otherwise, so that its
+    /// headings and labels are in one script. A blank tag, or one that names no culture, is the invariant culture.
+    /// </summary>
+    public static CultureInfo Culture( string? language )
+    {
+        if ( string.IsNullOrWhiteSpace( language ) )
+            return CultureInfo.InvariantCulture;
+
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo( language.Trim() );
+            return culture.TwoLetterISOLanguageName == SerbianLanguage && !HasScript( culture.Name ) ? CultureInfo.GetCultureInfo( LikelySerbianScript( culture.Name ) ) : culture;
+        }
+        catch ( CultureNotFoundException )
+        {
+            return CultureInfo.InvariantCulture;
+        }
+    }
+
+    private static bool HasScript( string name ) => name.Split( SubtagSeparator ).Skip( 1 ).Any( part => part.Length == ScriptSubtagLength );
+
+    private static string LikelySerbianScript( string name ) => name.Split( SubtagSeparator ).Skip( 1 ).Contains( Montenegro, StringComparer.OrdinalIgnoreCase ) ? SerbianLatin : SerbianCyrillic;
 
     /// <summary>Whether a text is a number of stars from 0 to <see cref="MaximumRating"/>, written with digits and a decimal point.</summary>
     public static bool IsRating( string text ) =>
