@@ -123,13 +123,13 @@
     "RegisterTypographyCommands -> typography.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs": [
+    "RegisterFileCommands -> Reports.Register(_commandRouter)",
     "RegisterFileCommands -> files.Register(_commandRouter)",
-    "RegisterFileCommands -> reports.Register(_commandRouter)",
+    "RegisterSessionCommands -> ProblemNavigation.RegisterAudit(_commandRouter)",
     "RegisterSessionCommands -> RegisterDraftActions()",
     "RegisterSessionCommands -> RegisterMetadataCommands()",
     "RegisterSessionCommands -> RegisterProjectCommands()",
-    "RegisterSessionCommands -> RegisterWorkspaceActivation()",
-    "RegisterSessionCommands -> _commandRouter.Register(\"accessibility-audit\")"
+    "RegisterSessionCommands -> RegisterWorkspaceActivation()"
   ],
   "src/BookProof.App/Studio/Ink/StudioWindow.Ink.cs": [
     "RegisterInkCommands -> commands.Register(_commandRouter)"
@@ -420,6 +420,9 @@
     "Register -> router.Register(Cover)",
     "Register -> router.Register(Manifest)",
     "Register -> router.Register(Metadata)"
+  ],
+  "src/BookProof.Findings/Navigation/FindingNavigator.cs": [
+    "RegisterAudit -> router.Register(Audit)"
   ],
   "src/BookProof.Findings/Navigation/ProblemNavigationCommands.cs": [
     "Register -> router.Register(Next)",

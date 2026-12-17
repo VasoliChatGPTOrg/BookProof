@@ -61,23 +61,21 @@ public sealed partial class StudioWindow
     /// </summary>
     private Task RefreshAfterDraftEditAsync() => RefreshLiveAsync( captureLocations: false );
 
-    /// <summary>The refresh both intents share; callers name their intent with the members above (tests/ci/test_refresh_intent.py).</summary>
-    internal Task RefreshLiveAsync( bool captureLocations = true )
-        => _closed ? Task.CompletedTask : _reviewRefresh.RunAsync( async work =>
-        {
-            using var report = Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, _reviewRefresh.Cancel );
-            await RefreshWorkspaceAsync( captureLocations, work );
-        } );
+    private ValidationWorkflow ValidationChecks => field ??= new( Findings, _analysis, _reviewRefresh, () => _closed ? null : Session );
 
-    private async Task RefreshWorkspaceAsync( bool captureLocations, LatestOperation.Ticket work )
+    internal Task RefreshLiveAsync( bool captureLocations = true )
     {
+        if ( _closed )
+            return Task.CompletedTask;
         PositionIndicator.Cancel();
         CancelSynchronization();
-        var session = Session;
         ComparisonSelection previous = new( LiveComparison, _liveChange, _analysis.ComparedOriginal );
-        if ( !await Findings.PrepareValidationAsync( _analysis, session, false, work.Token ) || !work.IsCurrent || _closed || !ReferenceEquals( session, Session ) )
-            return;
-        _analysis.ReconcileReviewDecisions( session );
+        return ValidationChecks.RefreshAsync( cancel => Work.Begin( WorkKind.Refreshing, UiText.WorkRefreshing, cancel ),
+            () => RefreshWorkspaceAsync( captureLocations, previous ) );
+    }
+
+    private async Task RefreshWorkspaceAsync( bool captureLocations, ComparisonSelection previous )
+    {
         if ( captureLocations )
         {
             CaptureWorkspaceReading();

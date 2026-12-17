@@ -168,24 +168,25 @@ public sealed partial class StudioWindow
         _commandRouter.RegisterContentGroup( RegisterProblemNavigation );
     }
 
-    private async Task ValidateRevisionAsync()
+    private Task ValidateRevisionAsync() => ValidationChecks.ValidateAsync(
+        cancel => Work.Begin( WorkKind.Validating, UiText.WorkValidating, cancel ),
+        RenderValidationCommands,
+        () => FocusToolAsync( WorkspaceDockingState.ValidationPane ) );
+
+    private void RenderValidationCommands()
     {
-        await _reviewRefresh.RunAsync( async work =>
-        {
-            using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
-            if ( !await Findings.PrepareValidationAsync( _analysis, Session, true, work.Token ) || !work.IsCurrent )
-                return;
-            RenderValidationState();
-            UpdateFileCommands();
-            await FocusToolAsync( WorkspaceDockingState.ValidationPane );
-        } );
+        RenderValidationState();
+        UpdateFileCommands();
     }
 
     private async Task RefreshValidationProfileAsync()
     {
+        var session = Session;
+        var profile = session.Project.Profile;
         await RefreshAfterStructureChangeAsync();
-        RenderValidationState();
-        UpdateFileCommands();
+        if ( _closed || !ReferenceEquals( session, Session ) || !ReferenceEquals( profile, session.Project.Profile ) )
+            return;
+        RenderValidationCommands();
         GlobalStatus.Text = UiText.ValidationProfileChanged;
     }
 
