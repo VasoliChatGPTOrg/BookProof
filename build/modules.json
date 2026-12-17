@@ -406,11 +406,11 @@
       "project": "src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj",
       "assets": ["lib/net11.0/BookProof.DocumentNavigation.dll"],
       "dependencies": ["BookProof.Module.Core"],
-      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.DocumentNavigation.Tests/BookProof.DocumentNavigation.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
