@@ -25,6 +25,19 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-18 (early) — #696: analyzer guards checked against current runs (no change)
+
+- **Workflow:** `qodana` and `inspectcode` in `build.yml` still carry the #696 guards (`!cancelled()`, prepare and
+  `autofix` succeeded, `autofix.outputs.pushed != 'true'`); `autofix` itself needs successful module builds and
+  contract tests when the composition has them.
+- **Runs:** in every main build from 2261 to 2332 the module builds failed or the run was cancelled by the next push,
+  so `autofix` never ran and the three analyzers were skipped or cancelled before starting (2331: Qodana skipped and
+  InspectCode/CodeQL cancelled at the run's cancellation, 23:30:10Z). That is the required blocking, not the #696
+  defect, but no run since has shown the analyzers starting after a successful cleanup of the same SHA.
+- **Blocking modules in 2332** (`be97cb9e`): Print, Automation, Proofing, Formatting, Zotero.Desktop and the verified
+  composition; 2325 failed in RichContent's analysis. These are areas other runners are changing, so this runner did
+  not touch them. #696, #669, #626 and TD-87 all wait for the first main build whose modules pass.
+
 ## 2026-12-17 (midnight) — TD-87: resource preview, form factor, Find and split preview
 
 - **Two more hooks retire.** `ResourcePreviewTask`: the window tracks the preview that `ShowResourceInspection` starts
