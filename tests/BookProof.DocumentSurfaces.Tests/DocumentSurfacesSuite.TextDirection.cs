@@ -1,7 +1,6 @@
 using System.Globalization;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.DocumentSurfaces.Tests;
