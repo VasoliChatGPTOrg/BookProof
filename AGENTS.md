@@ -13,7 +13,7 @@
 
 ## Workspace bootstrap
 
-- Run `python3 scripts/preflight.py` before starting work in every new workspace,
+- Run `node scripts/preflight.cjs` before starting work in every new workspace,
   worktree, container, VM or cloud session, and again when the environment changes.
   Use `--task gui` (or `browser`, `android`, `ios`) for that kind of work. Never
   assume a tool from another session or the owner's workstation is available here.

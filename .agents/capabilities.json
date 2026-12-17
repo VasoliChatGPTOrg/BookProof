@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Capabilities an agent workspace needs for BookProof. scripts/preflight.py probes each one; machine-specific results stay in artifacts/preflight/ and are never committed.",
+  "description": "Capabilities an agent workspace needs for BookProof. scripts/preflight.cjs probes each one; machine-specific results stay in artifacts/preflight/ and are never committed.",
   "capabilities": [
     {
       "id": "git",

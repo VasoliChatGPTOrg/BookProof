@@ -2,7 +2,7 @@
 
 This page records which tools an AI coding agent can use to build, render and inspect BookProof's
 Avalonia GUI, what each costs and how to enable it. It is development infrastructure; none of it ships
-in the application. The capability list that `scripts/preflight.py` probes is
+in the application. The capability list that `scripts/preflight.cjs` probes is
 [`.agents/capabilities.json`](../.agents/capabilities.json).
 
 ## Project-level checks
@@ -34,9 +34,9 @@ again when the environment changes. A tool installed in another session or on th
 says nothing about the current one.
 
 ```sh
-python3 scripts/preflight.py                # baseline development requirements
-python3 scripts/preflight.py --task gui     # also rendering and inspection capabilities
-python3 scripts/preflight.py --task gui --deep   # also build and render one real capture
+node scripts/preflight.cjs                # baseline development requirements
+node scripts/preflight.cjs --task gui     # also rendering and inspection capabilities
+node scripts/preflight.cjs --task gui --deep   # also build and render one real capture
 ```
 
 `--task browser`, `--task android` and `--task ios` add the platform toolchains; they are never probed

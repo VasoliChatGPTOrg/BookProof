@@ -9,7 +9,7 @@ Apply the general, C#, Avalonia and BookProof coding-style skills first. This sk
 
 ## Before the first change
 
-- Run `python3 scripts/preflight.py --task gui` in every new workspace, worktree, container or runner session, and again when the environment changes. Ask the user for each item it lists under USER ACTION REQUIRED, with the request text it prints. Report optional missing capabilities; request them only when the assigned work needs them. Never claim a capability that the report marks unverified or unavailable.
+- Run `node scripts/preflight.cjs --task gui` in every new workspace, worktree, container or runner session, and again when the environment changes. Ask the user for each item it lists under USER ACTION REQUIRED, with the request text it prints. Report optional missing capabilities; request them only when the assigned work needs them. Never claim a capability that the report marks unverified or unavailable.
 - Read the current design reference in `docs/design/README.md` and the issue's own reference. The latest accepted reference is the authority; do not introduce a competing design.
 - Read `docs/AGENT-TOOLING.md` for the tools that exist, their cost and what each can and cannot verify.
 
