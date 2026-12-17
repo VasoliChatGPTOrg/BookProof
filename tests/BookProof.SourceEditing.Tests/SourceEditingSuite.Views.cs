@@ -14,6 +14,40 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
+    // #409 and #654. Recheck the editor and the exact buffer after asynchronous document navigation.
+    [ Fact( DisplayName = "Problems selects only a matching draft in the original session" ) ]
+    public async Task RejectsReplacedDiagnosticTargets()
+    {
+        var session = await CodeSession();
+        var replacement = await CodeSession();
+        var buffer = session.Open( BookSide.Revision, Path );
+        var source = buffer.Draft;
+        Assert.Equal( source, replacement.Open( BookSide.Revision, Path ).Draft );
+        var offset = source.IndexOf( "After", StringComparison.Ordinal );
+        var diagnostic = new SourceDiagnostic( offset, 5, 1, offset + 1, "test", "After" );
+        var row = new SourceDiagnosticRow( buffer, source, diagnostic, false );
+        var findings = new SourceFindings( source, [ diagnostic ], false );
+        Assert.True( row.IsCurrent( session, current => SourceLint.Current( current, findings ) ) );
+        Assert.False( row.IsCurrent( session, _ => [] ) );
+        await RunViewAsync( () =>
+        {
+            var editor = new TextEditor
+            {
+                Text = source
+            };
+            Assert.False( row.TrySelect( replacement, editor ) );
+            Assert.True( row.TrySelect( session, editor ) );
+            Assert.Equal( "After", editor.SelectedText );
+            editor.Text = "other";
+            Assert.False( row.TrySelect( session, editor ) );
+            editor.Text = source;
+            session.UpdateDraft( buffer, "<html" );
+            Assert.False( row.TrySelect( session, editor ) );
+            Assert.NotNull( buffer.Diagnostic );
+            Assert.Equal( buffer.Diagnostic, Assert.Single( SourceLint.Current( buffer, findings ) ) );
+        } );
+    }
+
     // #654, #578 and #579. A split or floating Code view can close before its owner changes theme.
     [ Fact( DisplayName = "Source colors follow the theme only while the Code view is attached" ) ]
     public Task ReleasesSourceThemeWithEditor()

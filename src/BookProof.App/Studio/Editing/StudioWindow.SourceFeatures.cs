@@ -126,15 +126,10 @@ public sealed partial class StudioWindow
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
     }
 
-    /// <summary>
-    /// A buffer's findings for its exact draft: those of its live Code editor once analyzed, otherwise its authoritative syntax
-    /// diagnostic alone.
-    /// </summary>
     private ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
     {
-        if ( Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) && SourceMarkers.GetValueOrDefault( editor ) is { Findings: { } findings } && findings.Draft == buffer.Draft )
-            return findings.Items;
-        return buffer.Diagnostic is { } diagnostic ? [ diagnostic ] : [];
+        var findings = Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) ? SourceMarkers.GetValueOrDefault( editor )?.Findings : null;
+        return SourceLint.Current( buffer, findings );
     }
 
     private readonly SourceDiagnosticsPanel _sourceDiagnostics;
@@ -150,8 +145,7 @@ public sealed partial class StudioWindow
         var session = Session;
         try
         {
-            var buffer = Session.FindBuffer( row.Side, row.Path );
-            if ( buffer is null || !ReferenceEquals( buffer, row.Buffer ) || buffer.Draft != row.Source || !CurrentFindings( buffer ).Contains( row.Diagnostic ) )
+            if ( !row.IsCurrent( session, CurrentFindings ) )
             {
                 GlobalStatus.Text = UiText.SourceDiagnosticIsStaleSelectTheCurrentError;
                 return;
@@ -161,11 +155,8 @@ public sealed partial class StudioWindow
             {
                 SourceOffset = row.Diagnostic.Offset
             } );
-            if ( !ReferenceEquals( session, Session ) || buffer.Draft != row.Source || !Views[ row.Side ].Editors.TryGetValue( row.Path, out var editor ) )
+            if ( _closed || FileWriteInProgress || !ReferenceEquals( session, Session ) || !Views[ row.Side ].Editors.TryGetValue( row.Path, out var editor ) || !row.TrySelect( session, editor ) )
                 return;
-            editor.Select( row.Diagnostic.Offset, row.Diagnostic.Length );
-            editor.CaretOffset = row.Diagnostic.Offset + row.Diagnostic.Length;
-            editor.TextArea.Focus();
             Linked.RevealCodeCaret( row.Side, editor );
             GlobalStatus.Text = UiText.Format( UiText.SourceError, row.Side, row.Path, row.Diagnostic.Line, row.Diagnostic.Column );
         }
