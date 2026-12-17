@@ -1892,9 +1892,11 @@ jobs:
           merge-multiple: true
       - name: Require one locked composition before promotion
         if: needs.prepare-release.outputs.release_id != ''
-        run: |
-          python3 scripts/release_composition.py artifacts/release-composition \
-            --version "${{ needs.prepare.outputs.version }}" --commit "$GITHUB_SHA"
+        uses: actions/github-script@v9
+        env:
+          BUILD_VERSION: ${{ needs.prepare.outputs.version }}
+        with:
+          script: await require('./.github/actions/verification-summary/release.cjs').record({context, core}, process.env.BUILD_VERSION);
       - name: Retain the platform manifests, first-party module inventory and checksums
         if: needs.prepare-release.outputs.release_id != ''
         uses: actions/upload-artifact@v7
