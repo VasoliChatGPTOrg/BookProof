@@ -580,11 +580,11 @@
       "project": "src/BookProof.EditorSurfaces/BookProof.EditorSurfaces.csproj",
       "assets": ["lib/net11.0/BookProof.EditorSurfaces.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.DocumentSurfaces", "BookProof.Module.UI"],
-      "inputs": ["tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.EditorSurfaces.Tests/BookProof.EditorSurfaces.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
