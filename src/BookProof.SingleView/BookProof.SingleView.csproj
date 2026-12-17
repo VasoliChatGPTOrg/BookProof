@@ -17,7 +17,6 @@
     <EnableConfigurationBindingGenerator>true</EnableConfigurationBindingGenerator>
   </PropertyGroup>
   <ItemGroup>
-    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <Compile Include="$(AppSources)**/*.cs" Exclude="$(AppSources)bin/**;$(AppSources)obj/**;$(AppSources)Program.cs;$(AppSources)App.Desktop.cs;$(AppSources)Startup/DistributionVerification.cs" Link="App/%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaXaml Include="$(AppSources)**/*.axaml" Exclude="$(AppSources)bin/**;$(AppSources)obj/**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <AvaloniaResource Include="$(AppSources)Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />

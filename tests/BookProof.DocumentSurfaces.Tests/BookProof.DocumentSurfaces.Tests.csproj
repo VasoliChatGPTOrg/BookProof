@@ -9,6 +9,7 @@
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <Compile Include="../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs" Link="ComparisonFixtures.cs" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.DocumentSurfaces" ProjectPath="../../src/BookProof.DocumentSurfaces/BookProof.DocumentSurfaces.csproj" />

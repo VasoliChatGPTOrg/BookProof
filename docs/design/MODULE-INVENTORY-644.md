@@ -72,6 +72,8 @@ original folder inventory for these responsibilities.
 | Markup | HTML, EPUB and CSS vocabulary and grammar |
 | BookModel | Book resources, EPUB loading and export, document sources and snapshots |
 | Projection | Text projections, anchor resolution and page mapping |
+| TextComparison | Read-only text alignment, token differences and change fingerprints for navigation and review |
+| ReviewEngine | Review decisions, replacement commands and revision matching for editing sessions |
 | SourceModel | Source transformations, text offsets, inline formatting and language tags |
 | Validation | Inspections, profiles, edit conformance and validation reports |
 | WorkspaceModel | Layout state, preferences, annotations and reading positions |

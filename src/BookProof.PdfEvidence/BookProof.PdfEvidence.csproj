@@ -12,6 +12,7 @@
     <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Composition" ProjectPath="../BookProof.Modules/BookProof.Modules.csproj" />

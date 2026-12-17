@@ -1,3 +1,4 @@
+using Vipl.BookProof.Projection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.ReviewEngine;
 

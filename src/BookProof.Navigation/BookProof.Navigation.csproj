@@ -18,6 +18,7 @@
     <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Ribbon.Contracts" ProjectPath="../BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
     <BookProofModuleReference Include="BookProof.Module.UI" ProjectPath="../BookProof.UI/BookProof.UI.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />

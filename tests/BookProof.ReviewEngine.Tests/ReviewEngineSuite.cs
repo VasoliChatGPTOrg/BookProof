@@ -5,6 +5,8 @@ namespace Vipl.BookProof.ReviewEngine.Tests;
 
 public sealed partial class ReviewEngineSuite : BookFixtureSuite
 {
+    static ReviewEngineSuite() => ReviewEdits.Register();
+
     // #598 and #656: preserve PreparationSuite.Automation's exact before/after comparison after moving it to ReviewEngine.
     [ Fact( DisplayName = "A changed source compares by its lines with both original and resulting numbers" ) ]
     public void ComparesChangedLines()

@@ -18,6 +18,17 @@
     <BookProofModuleReference Include="BookProof.Module.Shell" StudioModule="Vipl.BookProof.Shell.ShellModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Shell/BookProof.Shell.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Reading" StudioModule="Vipl.BookProof.Reading.ReadingModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Reading/BookProof.Reading.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Workspaces.Reading" StudioModule="Vipl.BookProof.Workspaces.Reading.ReadingWorkspaceModule" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Workspaces.Reading/BookProof.Workspaces.Reading.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Projects/BookProof.Projects.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Markup/BookProof.Markup.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Validation/BookProof.Validation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentModel" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.DocumentModel/BookProof.DocumentModel.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="$(MSBuildThisFileDirectory)../../src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
   </ItemGroup>
   <Import Project="GenerateStudioModules.targets" />
 </Project>

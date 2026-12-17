@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.ReviewEngine;
+namespace Vipl.BookProof.TextComparison;
 
 public sealed record ComparedFile( BookSide Side, string Path );
 

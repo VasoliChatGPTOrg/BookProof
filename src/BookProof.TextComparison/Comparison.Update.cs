@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.ReviewEngine;
+namespace Vipl.BookProof.TextComparison;
 
 public static partial class ComparisonEngine
 {

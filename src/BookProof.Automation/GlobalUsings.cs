@@ -18,3 +18,4 @@ global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.SourceModel;
 global using Vipl.BookProof.BookModel;
 global using Vipl.BookProof.Markup;
+global using Vipl.BookProof.TextComparison;

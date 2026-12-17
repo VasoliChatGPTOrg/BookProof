@@ -17,3 +17,4 @@ global using Vipl.BookProof.Validation;
 global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.Projection;
 global using Vipl.BookProof.BookModel;
+global using Vipl.BookProof.TextComparison;

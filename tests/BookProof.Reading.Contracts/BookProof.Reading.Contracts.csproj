@@ -11,8 +11,6 @@
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" Condition="'$(PublishTrimmed)' != 'true'" />
   <ItemGroup>
-    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <Compile Remove="ReadingContractTests.cs" Condition="'$(PublishTrimmed)' == 'true'" />
     <Compile Remove="Program.cs" Condition="'$(PublishTrimmed)' != 'true'" />
   </ItemGroup>

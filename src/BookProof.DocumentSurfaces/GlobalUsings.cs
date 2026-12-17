@@ -15,7 +15,7 @@ global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.UI.Diagnostics;
 global using Vipl.BookProof.StyleEngine;
 global using Vipl.BookProof.DocumentModel;
-global using Vipl.BookProof.ReviewEngine;
+global using Vipl.BookProof.TextComparison;
 global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.Projection;

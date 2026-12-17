@@ -38,8 +38,8 @@ internal sealed class ReadingContractSuite : BookFixtureSuite
         Check( services.GetRequiredService<InterfaceLanguageSetting>().SettingsPath == Path.Combine( "profiles", "BookProof.Reading", "interface-language.json" ) );
         Check( manifest.StartWorkspace == WorkspaceKind.Reading && !string.IsNullOrEmpty( manifest.Version ) );
         Check( manifest.SettingsPath( "profiles" ) == Path.Combine( "profiles", "BookProof.Reading", "appearance.json" ) );
-        // #651 and #671. Reading references storage directly so it can persist settings independently of the shell UI.
-        Check( manifest.Packages.Length == 12 && manifest.Packages.Select( entry => entry.Id ).Distinct().Count() == 12 );
+        // #651 and #671. EditionBoundaryTests checks the exact set. Generated registrations must also be unique.
+        Check( manifest.Packages.Length == manifest.Packages.Select( entry => entry.Id ).Distinct().Count() );
         // #647 and #671. Build the actual ribbon and menu. A reader has no contextual editor or comparison pages.
         var ribbon = services.GetRequiredService<RibbonContributions>();
         Check( ribbon.ContextTabs.IsEmpty );

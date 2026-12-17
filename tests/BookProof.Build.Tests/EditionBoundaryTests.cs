@@ -24,17 +24,17 @@ public sealed class EditionBoundaryTests
         var reader = References( "build/editions/Reading.targets" );
         var studio = References( "src/BookProof.App/Startup/StudioModules.targets" );
         string[] names = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Ribbon", "DocumentNavigation",
-            "EpubNavigation", "DocumentSurfaces", "Preferences", "Shell", "Reading", "Workspaces.Reading" ];
+            "EpubNavigation", "DocumentSurfaces", "Preferences", "Shell", "Reading", "Workspaces.Reading",
+            "PortableStorage", "BookModel", "SourceModel", "Projects", "WorkspaceModel", "Markup", "Validation", "Projection", "TextComparison", "DocumentModel", "StyleEngine" ];
         Assert.Equal( names.Select( name => Prefix + name ).Order(), reader.Keys.Order() );
         Assert.Equal( reader.Keys.Order(), contract.GetProperty( "dependencies" ).EnumerateArray().Select( item => item.GetString() ).Order() );
         foreach ( var ( id, reference ) in reader )
         {
             var module = modules[ id ];
             Assert.Equal( "$(MSBuildThisFileDirectory)../../" + module.GetProperty( "project" ).GetString(), ( string? ) reference.Attribute( "ProjectPath" ) );
-            if ( module.TryGetProperty( "dependencies", out var dependencies ) )
-            {
-                Assert.All( dependencies.EnumerateArray(), item => Assert.Contains( item.GetString(), reader.Keys.Append( Prefix + "Generators" ) ) );
-            }
+            // #643. The CI graph includes test fixtures. Only production references ship with the reader.
+            var production = References( module.GetProperty( "project" ).GetString()! );
+            Assert.All( production.Keys, dependency => Assert.Contains( dependency, reader.Keys.Append( Prefix + "Generators" ) ) );
         }
         foreach ( var name in new[]
         {
@@ -73,7 +73,7 @@ public sealed class EditionBoundaryTests
         const string core = "tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj";
         Assert.Equal( Prefix + "Core", Assert.Single( References( core ).Keys ) );
         var fixtures = XElement.Load( Path.Combine( Repository.Root, core ) ).Descendants( "ProjectReference" );
-        Assert.Equal( "../BookProof.TestFixtures/BookProof.TestFixtures.csproj", ( string? ) Assert.Single( fixtures ).Attribute( "Include" ) );
-        Assert.Equal( [ Prefix + "Core", Prefix + "Print" ], References( "tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj" ).Keys.Order() );
+        Assert.Empty( fixtures );
+        Assert.Equal( [ Prefix + "BookModel", Prefix + "Core", Prefix + "Print", Prefix + "SourceModel" ], References( "tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj" ).Keys.Order() );
     }
 }
