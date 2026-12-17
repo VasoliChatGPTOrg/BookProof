@@ -135,12 +135,10 @@ internal sealed class SecretServiceCredentialStore : ICredentialStore
             start.ArgumentList.Add( argument );
         }
 
-        using Process process = new()
-        {
-            StartInfo = start
-        };
+        using var process = new Process();
         try
         {
+            process.StartInfo = start;
             if ( !process.Start() )
             {
                 throw new CredentialStoreException( ErrorText.CredentialStoreUnavailable );
