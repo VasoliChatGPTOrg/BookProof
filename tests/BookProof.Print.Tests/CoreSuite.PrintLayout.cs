@@ -7,6 +7,15 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #522. Each assertion renders a fresh snapshot with the same paper dimensions.
+    private static PrintProfile A6Profile() => PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
+
+    private static async Task<PrintOutput> RenderA6SampleAsync()
+    {
+        var ( _, _, snapshot ) = await PrintSampleAsync();
+        return await BookPrintService.RenderAsync( snapshot, A6Profile(), cancellationToken: TestContext.Current.CancellationToken );
+    }
+
     /// <summary>A character in the last private use plane that no font assigns a glyph, for the missing-glyph finding.</summary>
     private const string PrintUncoveredCharacter = "\U0010FFFD";
     private const string PrintLatinParagraph = "Neprestanim razgovorima o međunarodnim odnosima, ekonomskoj neravnopravnosti i najrazličitijim nepredvidljivostima svakodnevice.";
@@ -17,9 +26,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A print layout sets the spine documents of a Serbian Latin and Cyrillic book in reading order on the profile's trim, each from a new page, with text runs anchored to their source" ) ]
     public async Task SpineLayout()
     {
-        var ( _, _, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
-        var layout = ( await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
+        var layout = ( await RenderA6SampleAsync() ).Layout;
         var runs = layout.Pages.SelectMany( page => page.TextRuns.Select( run => ( Page: page.Index, Run: run ) ) ).ToArray();
         var firstCyrillic = Array.FindIndex( runs, line => line.Run.Source?.Path == "OEBPS/cirilica.xhtml" );
         Assert.True( layout.PageCount > 1
@@ -101,7 +108,7 @@ public sealed partial class CoreSuite
     public async Task FontFallback()
     {
         var ( bytes, book, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
+        var a6 = A6Profile();
         var before = ResourceBytes( book );
         await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
         await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), a6, cancellationToken: TestContext.Current.CancellationToken );
@@ -117,7 +124,7 @@ public sealed partial class CoreSuite
     public async Task CancelledLayout()
     {
         var ( _, _, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
+        var a6 = A6Profile();
         using var canceled = new CancellationTokenSource();
         await canceled.CancelAsync();
         try
@@ -136,9 +143,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A character without a glyph in any font is a print finding with its code point, document and page" ) ]
     public async Task UncoveredCharacter()
     {
-        var ( _, _, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
-        var output = await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
+        var output = await RenderA6SampleAsync();
         var missing = output.Layout.Findings.Where( reported => reported.Kind == PrintFindingKind.MissingGlyph ).ToArray();
         var page = output.Layout.Pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( PrintUncoveredCharacter, StringComparison.Ordinal ) ) );
         Assert.True( missing is [ { DocumentPath: "OEBPS/latinica.xhtml" } finding ]
@@ -155,7 +160,7 @@ public sealed partial class CoreSuite
     public async Task PdfDrawing()
     {
         var ( _, book, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
+        var a6 = A6Profile();
         var first = await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
         var second = await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), a6, cancellationToken: TestContext.Current.CancellationToken );
         var pdf = Encoding.Latin1.GetString( first.Pdf.AsSpan() );
@@ -178,9 +183,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A footnote leaves the main flow for the footnote area of its call's page" ) ]
     public async Task FootnoteFlow()
     {
-        var ( _, _, snapshot ) = await PrintSampleAsync();
-        var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
-        var pages = ( await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken ) ).Layout.Pages;
+        var pages = ( await RenderA6SampleAsync() ).Layout.Pages;
         var notePage = pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ) ).TextRuns;
         PrintTextRun[] note = [ .. notePage.Where( run => run.Text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ) ];
         var content = notePage.Except( note ).ToArray();

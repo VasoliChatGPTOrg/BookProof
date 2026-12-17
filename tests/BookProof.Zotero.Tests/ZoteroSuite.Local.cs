@@ -8,6 +8,10 @@ namespace Vipl.BookProof.Zotero.Tests;
 
 public sealed partial class ZoteroSuite
 {
+    // #385. Both transports must trim and escape the query without losing the requested page.
+    private static Task<ReferencePage> SearchPageAtOffset100Async( IReferenceProvider provider, string search ) =>
+        provider.ItemsAsync( new( "user:7001", Search: search, Start: 100, Limit: 50 ), ct: TestContext.Current.CancellationToken );
+
     /// <summary>A transport that answers each request from a function and records what was asked, without a network.</summary>
     private sealed class ScriptedTransport( Func<HttpRequestMessage, HttpResponseMessage> answer ) : HttpMessageHandler
     {
@@ -110,7 +114,7 @@ public sealed partial class ZoteroSuite
             "The libraries are not the reader's own under its account ID and the group: " + string.Join( ", ", libraries ) );
         var collections = await provider.CollectionsAsync( "group:88", ct: TestContext.Current.CancellationToken );
         Assert.True( collections.SequenceEqual( [ new( "group:88", "COLL0001", "Novels", null, 12 ), new( "group:88", "COLL0002", "Short", "COLL0001", 0 ) ] ), "The collections were not read with their parents and counts" );
-        var page = await provider.ItemsAsync( new( "user:7001", Search: " Kant & co ", Start: 100, Limit: 50 ), ct: TestContext.Current.CancellationToken );
+        var page = await SearchPageAtOffset100Async( provider, " Kant & co " );
         var asked = handler.Requests[ ^ 1 ];
         Assert.True( AsksForPage( asked, "start=100&limit=50", "q=Kant%20%26%20co" ), "The page, the escaped search or the bibliographic filter were not requested: " + asked.Query );
         Assert.True( page is { Total: 250, Start: 100, Skipped: 2 }
@@ -153,9 +157,10 @@ public sealed partial class ZoteroSuite
         var searched = await reader.ReadAsync( new( "user:7001", Search: "андрић авлија" ), ct: TestContext.Current.CancellationToken );
         Assert.True( searched is { Offline: true, Page.Total: 1 }
             && searched.Page.Items.Single().Key.Item == "ANDR1945", "An offline search does not match remembered non-Latin creators and titles" );
-        Assert.True( ( await reader.ReadAsync( new( "user:7001", Search: "978-3-16" ), ct: TestContext.Current.CancellationToken ) ).Page.Items.Single().Key.Item == "KANT1781"
-            && ( await reader.ReadAsync( new( "user:7001", Search: "1781 kant" ), ct: TestContext.Current.CancellationToken ) ).Page.Total == 1,
-            "An offline search does not match identifiers or year with creator" );
+        var isbn = await reader.ReadAsync( new( "user:7001", Search: "978-3-16" ), ct: TestContext.Current.CancellationToken );
+        Assert.Equal( "KANT1781", Assert.Single( isbn.Page.Items ).Key.Item );
+        var byYear = await reader.ReadAsync( new( "user:7001", Search: "1781 kant" ), ct: TestContext.Current.CancellationToken );
+        Assert.Equal( 1, byYear.Page.Total );
         Assert.True( ( await reader.ReadAsync( new( "user:7001", Search: "Hegel" ), ct: TestContext.Current.CancellationToken ) ).Page is { Total: 0, Items.Length: 0 }
             && ( await reader.ReadAsync( new( "group:9" ), ct: TestContext.Current.CancellationToken ) ).Page.Total == 0,
             "An offline search invented records" );

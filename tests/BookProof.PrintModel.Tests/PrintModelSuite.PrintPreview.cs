@@ -288,8 +288,7 @@ public sealed partial class PrintModelSuite
             var pdf = Path.Combine( folder, "book.pdf" );
             ImmutableArray<byte> bytes = [ .. "%PDF-1.7 test"u8 ];
             await PrintOutputFiles.WritePdfAsync( bytes, pdf, [ null ], ct: TestContext.Current.CancellationToken );
-            Assert.True( ( await File.ReadAllBytesAsync( pdf, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes )
-                && Directory.GetFiles( folder ).Length == 1, "The PDF was not written whole, or a temporary file stayed" );
+            await AssertOnlyPdfAsync();
             var refusals = new[]
             {
                 await PrintOutputFailure( () => PrintOutputFiles.WritePdfAsync( [], pdf, [],ct:TestContext.Current.CancellationToken ) ),
@@ -298,8 +297,13 @@ public sealed partial class PrintModelSuite
                 await PrintOutputFailure( () => PrintOutputFiles.WriteReportAsync( "report", pdf, [],ct:TestContext.Current.CancellationToken ) )
             };
             Assert.True( refusals.SequenceEqual( [ PrintModelText.ThePrintHasNothingToWrite, PrintModelText.ThePrintPdfMustUseADifferentPath, PrintModelText.ChoosePrintPdfDestination, PrintModelText.ChoosePrintReportDestination ] ), "A refused output did not say why: " + string.Join( " | ", refusals ) );
-            Assert.True( ( await File.ReadAllBytesAsync( pdf, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes )
-                && Directory.GetFiles( folder ).Length == 1, "A refused output changed the destination or left a file" );
+            await AssertOnlyPdfAsync();
+
+            async Task AssertOnlyPdfAsync()
+            {
+                Assert.Equal<byte>( bytes, await File.ReadAllBytesAsync( pdf, cancellationToken: TestContext.Current.CancellationToken ) );
+                Assert.Single( Directory.GetFiles( folder ) );
+            }
             var report = Path.Combine( folder, "report.txt" );
             await PrintOutputFiles.WriteReportAsync( "first\nsecond", report, [ pdf ], ct: TestContext.Current.CancellationToken );
             Assert.True( await File.ReadAllTextAsync( report, cancellationToken: TestContext.Current.CancellationToken ) == "first\nsecond", "The report was not written as given" );

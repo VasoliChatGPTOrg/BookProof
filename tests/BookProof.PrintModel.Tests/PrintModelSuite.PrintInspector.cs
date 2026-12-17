@@ -6,6 +6,14 @@ namespace Vipl.BookProof.PrintModel.Tests;
 
 public sealed partial class PrintModelSuite
 {
+    // #443. Preserve both the input bytes and parsed resources when testing print style resolution.
+    private static async Task<( byte[] Original, Book Book, ImmutableDictionary<string, ImmutableArray<byte>> Resources )> LoadStyleBookAsync( string name, byte[] bytes )
+    {
+        var original = bytes.ToArray();
+        var book = await Book.LoadBytesAsync( name, bytes, ct: TestContext.Current.CancellationToken );
+        return ( original, book, book.Resources.Snapshot() );
+    }
+
     // Issue #443 (units/default/inherited/modified/unsupported status): the inspector tells for each field whether the
     // default applies, the book's CSS or the device supplies it, the profile sets it, or the profile sets an explicit
     // zero or empty value, and what resetting would bring back. The status must be the resolver's own answer, so that
@@ -135,9 +143,7 @@ public sealed partial class PrintModelSuite
                 [ "Styles/base.css" ] = "@page { size: A4 } body { font-size: 12pt; text-align: left }",
                 [ "Styles/late.css" ] = "body { text-align: center }"
             } );
-        var original = bytes.ToArray();
-        var book = await Book.LoadBytesAsync( "linked.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var resources = book.Resources.Snapshot();
+        var ( original, book, resources ) = await LoadStyleBookAsync( "linked.epub", bytes );
         var read = PrintAuthorStyle.Read( book, cancellationToken: TestContext.Current.CancellationToken );
         Assert.True( read.Value( "size" ) == Of( 14m ) && read.Value( "align" ) == Of( "center" ) && read.Value( "paper" ) == Of( "A4" ),
             "The linked stylesheets and style elements were not read in reading order, each sheet once where it is first linked: " + string.Join( ", ", read.Values.Select( value => value.Key + "=" + value.Value.Value ) ) );

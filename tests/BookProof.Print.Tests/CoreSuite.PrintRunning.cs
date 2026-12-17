@@ -9,6 +9,14 @@ namespace Vipl.BookProof.Tests;
 // The running matter of a print (#459): headers, footers and page numbering from declarative settings.
 public sealed partial class CoreSuite
 {
+    // #459. Numbering and physical offsets use the same multi-page chapters and title.
+    private static async Task<( Book Book, string Title )> RunningBookAsync()
+    {
+        var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
+        var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" );
+        return ( book, "Štampa i „korice“" );
+    }
+
     // Issue #459 ("header/footer presets/templates", "page/pages/title/author/section tokens", "skip/start numbering,
     // Roman front matter", "Distinguish historical labels, logical labels, physical sheet index", "no arbitrary JS";
     // mockup fields header, footer, headerText, footerText, numberStart, skipNumber, frontRoman): the presets are
@@ -43,9 +51,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Every page of a print carries its header and footer in the PDF as the page model states them, with the section of each page and the profile's page labels, without changing the pagination" ) ]
     public async Task PageHeaders()
     {
-        var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
-        var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" );
-        const string title = "Štampa i „korice“";
+        var ( book, title ) = await RunningBookAsync();
         var before = ResourceBytes( book );
         var bare = await PrintOnA6( book, PrintProfileStating( ( "header", "none" ), ( "footer", "none" ) ) );
         var plain = await PrintOnA6( book, PrintProfileStating() );
@@ -83,9 +89,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Headers and footers stand in the margins at their offsets, and one that does not fit, an unknown token or an unreadable page-map statement is reported rather than printed over the text" ) ]
     public async Task HeaderAndFooter()
     {
-        var filler = string.Concat( Enumerable.Range( 1, 30 ).Select( number => $"<p>Red {number}.</p>" ) );
-        var book = await PrintContentsBook( null, "<h1>Prva глава</h1>" + filler, "<h1>Druga glava</h1><p>Kraj.</p>" );
-        const string title = "Štampa i „korice“";
+        var ( book, title ) = await RunningBookAsync();
         var near = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 2m ), ( "footerOffset", 2m ) ) );
         var far = await PrintOnA6( book, PrintProfileStating( ( "headerOffset", 5m ), ( "footerOffset", 5m ) ) );
         var text = near.Layout.Pages[ 0 ].TextRuns;

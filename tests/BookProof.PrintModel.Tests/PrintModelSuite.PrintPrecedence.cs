@@ -201,9 +201,7 @@ public sealed partial class PrintModelSuite
             [ "a.xhtml" ] = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>A</title><link rel='stylesheet' type='text/css' href='style.css'/></head><body><p>Text</p></body></html>",
             [ "style.css" ] = stylesheet
         } );
-        var original = bytes.ToArray();
-        var book = await Book.LoadBytesAsync( "styled.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var resources = book.Resources.Snapshot();
+        var ( original, book, resources ) = await LoadStyleBookAsync( "styled.epub", bytes );
         var author = PrintAuthorStyle.Read( book.StylesheetPaths.Select( path => Book.Decode( book.Resources[ path ] ) ), cancellationToken: TestContext.Current.CancellationToken );
         var profile = PrintProfiles.Set( PrintProfiles.Set( PrintProfiles.Create( "novel", "Novel" ), "indent", Of( 0m ) ), "gutter", Of( 6m ) );
         var resolved = PrintSettingRegistry.All.Select( definition => PrintSettingResolver.Resolve( profile, definition, author ) ).ToArray();

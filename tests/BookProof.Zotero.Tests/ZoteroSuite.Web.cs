@@ -184,7 +184,7 @@ public sealed partial class ZoteroSuite
         Assert.True( ( await redirected.Provider.LibrariesAsync( ct: TestContext.Current.CancellationToken ) ).Length == 2
             && redirected.Api.Requests.All( request => request.Address.Host == "api.zotero.org" ),
             "A paging link to another host was followed" );
-        var page = await provider.ItemsAsync( new( "user:7001", Search: " Record & co ", Start: 100, Limit: 50 ), ct: TestContext.Current.CancellationToken );
+        var page = await SearchPageAtOffset100Async( provider, " Record & co " );
         var asked = api.Requests[ ^ 1 ].Address;
         Assert.True( asked.AbsolutePath == "/users/7001/items"
             && AsksForPage( asked, "start=100&limit=50", "q=Record%20%26%20co" ), "The page, the escaped search or the bibliographic filter were not requested from the owner's library: " + asked );
@@ -244,10 +244,14 @@ public sealed partial class ZoteroSuite
 
         Assert.True( ZoteroWebProvider.IsWellFormedKey( SimulatedZoteroWeb.ValidKey )
             && !ZoteroWebProvider.IsWellFormedKey( null ), "A real key form is refused" );
-        web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( "{ \"userID\": 7001, \"access\": " + new string( '[', 64 ) + new string( ']', 64 ) + " }" ) : null;
-        Assert.True( ( await new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey ).CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.InvalidResponse, "A key description nested too deeply was not refused as invalid" );
-        web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( "{ \"userID\": " ) : null;
-        Assert.True( ( await new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey ).CheckAsync( ct: TestContext.Current.CancellationToken ) ).Status == ReferenceProviderStatus.InvalidResponse, "A malformed key description was not refused as invalid" );
+        var nested = "{ \"userID\": 7001, \"access\": " + new string( '[', 64 ) + new string( ']', 64 ) + " }";
+        foreach ( var invalid in new[] { nested, "{ \"userID\": " } )
+        {
+            web.Api.Override = request => request.RequestUri!.AbsolutePath == "/keys/current" ? ZoteroAnswer( invalid ) : null;
+            var client = new ZoteroWebProvider( web.Transport, SimulatedZoteroWeb.ValidKey );
+            var check = await client.CheckAsync( ct: TestContext.Current.CancellationToken );
+            Assert.Equal( ReferenceProviderStatus.InvalidResponse, check.Status );
+        }
     }
 
     // Issue #385 (401/403, key not retried silently): a key the API refuses is reported truthfully and never sent

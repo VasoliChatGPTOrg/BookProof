@@ -18,6 +18,22 @@ namespace Vipl.BookProof.Lexicon.Tests;
 public sealed partial class LexiconChecks
 {
     public LexiconChecks() => CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+    // #440. A broken dictionary must report one specific failure, even when the search returns no matches.
+    private static void AssertIncompleteLookup( ILexicalDictionary dictionary, string word, string expected )
+    {
+        var result = Find( [ dictionary ], word, "en", cancellationToken: TestContext.Current.CancellationToken );
+        Assert.Equal( LexicalLookupStatus.Incomplete, result.Status );
+        Assert.Empty( result.Matches );
+        Assert.Equal( expected, Assert.Single( result.Failures ).Reason );
+    }
+
+    private static void AssertInflection( StarDictDictionary dictionary, string word, string headword )
+    {
+        var match = Assert.Single( dictionary.Find( word, cancellationToken: TestContext.Current.CancellationToken ) );
+        Assert.Equal( LexicalMatchKind.Inflected, match.Kind );
+        Assert.Equal( headword, match.Entry.Headword );
+    }
+
     /// <summary>
     /// Writes a StarDict dictionary as the format specifies it: the .ifo file, the .idx index with big-endian offsets
     /// and lengths, the .dict articles (gzip-compressed as .dict.dz on request) and the .syn forms. Returns the .ifo path.
@@ -144,10 +160,9 @@ public sealed partial class LexiconChecks
         var path = WriteStarDict( folder, "forms", [ ( "bank", [ .. "a riverbank"u8 ] ) ], forms: [ ( "banks", 0 ), ( "riverbank", 0 ) ] );
         var header = await File.ReadAllTextAsync( path, CancellationToken.None );
         await File.AppendAllTextAsync( path, "synwordcount=2\n", CancellationToken.None );
-        var dictionary = await ReadDictionaryAsync( path, "en", cancellationToken: TestContext.Current.CancellationToken );
-        Assert.True( dictionary.Find( "banks", cancellationToken: TestContext.Current.CancellationToken ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ]
-            && dictionary.Find( "riverbank", cancellationToken: TestContext.Current.CancellationToken ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ],
-            "The declared form count counted headwords instead of synonym entries" );
+        var dictionary = await Load();
+        AssertInflection( dictionary, "banks", "bank" );
+        AssertInflection( dictionary, "riverbank", "bank" );
         var formPath = Path.ChangeExtension( path, ".syn" );
         await using ( var forms = File.OpenWrite( formPath ) )
         {
@@ -215,12 +230,11 @@ public sealed partial class LexiconChecks
                 && bank.All( match => match.Dictionary == english.Info
                 && match.Entry.Parts is [ { Kind: LexicalTextKind.Plain } ] ),
                 "Homographs are not all returned, exact spelling first: " + string.Join( " | ", bank.Select( match => $"{match.Entry.Headword}:{match.Kind}" ) ) );
-            Assert.True( english.Find( "went", cancellationToken: TestContext.Current.CancellationToken ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "go" } ]
-                && english.Find( "Gone", cancellationToken: TestContext.Current.CancellationToken ) is [ { Entry.Headword: "go" } ]
-                && english.Find( "banks", cancellationToken: TestContext.Current.CancellationToken ) is [ { Kind: LexicalMatchKind.Inflected, Entry.Headword: "bank" } ]
-                && english.Find( "broken", cancellationToken: TestContext.Current.CancellationToken ).IsEmpty
-                && english.Find( "river", cancellationToken: TestContext.Current.CancellationToken ).IsEmpty,
-                "Listed forms do not lead to their headword, or a form of a missing article is answered" );
+            AssertInflection( english, "went", "go" );
+            Assert.Equal( "go", Assert.Single( english.Find( "Gone", cancellationToken: TestContext.Current.CancellationToken ) ).Entry.Headword );
+            AssertInflection( english, "banks", "bank" );
+            Assert.Empty( english.Find( "broken", cancellationToken: TestContext.Current.CancellationToken ) );
+            Assert.Empty( english.Find( "river", cancellationToken: TestContext.Current.CancellationToken ) );
             Assert.True( english.Find( "naïve", cancellationToken: TestContext.Current.CancellationToken ) is [ { Kind: LexicalMatchKind.Exact, Entry.Headword: "naïve" } ], "A decomposed spelling does not find the composed headword" );
             // Typed parts without a type sequence, wide offsets and compressed articles.
             var typed = await ReadDictionaryAsync( WriteStarDict( folder,
@@ -572,8 +586,7 @@ public sealed partial class LexiconChecks
                 && partial.Failures[ 0 ].Dictionary == bad.Info,
                 "A truncated article hid an answer from another dictionary or appeared as an answer" );
             File.Delete( Path.ChangeExtension( badPath, ".dict" ) );
-            Assert.True( Find( [ bad ], "bank", "en", cancellationToken: TestContext.Current.CancellationToken ) is { Status: LexicalLookupStatus.Incomplete, Matches.IsEmpty: true, Failures: [ { Reason: "The StarDict file unreadable.dict is missing." } ] },
-                "A removed article file was reported as a complete search without matches" );
+            AssertIncompleteLookup( bad, "bank", "The StarDict file unreadable.dict is missing." );
         } );
     }
 
@@ -589,8 +602,7 @@ public sealed partial class LexiconChecks
 
             )
             {
-                Assert.True( Find( [ dictionary ], word, "en", cancellationToken: TestContext.Current.CancellationToken ) is { Status: LexicalLookupStatus.Incomplete, Matches.IsEmpty: true, Failures: [ { Reason: "The StarDict file typed-fields.dict is damaged." } ] },
-                    "A malformed binary field did not report a localized article failure" );
+                AssertIncompleteLookup( dictionary, word, "The StarDict file typed-fields.dict is damaged." );
             }
 
             Assert.True( Find( [ dictionary ], "valid", "en", cancellationToken: TestContext.Current.CancellationToken ) is { Matches: [ { Entry.Parts: [ { Text: "ordinary" } ] } ], Failures.IsEmpty: true },
