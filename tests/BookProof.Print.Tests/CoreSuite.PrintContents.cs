@@ -17,9 +17,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "The contents of a print come from the book's navigation, its headings or XPath levels, nested one level at a time, with equal labels kept as separate entries" ) ]
     public async Task ContentsPage()
     {
-        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
-        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
-        var book = await PrintContentsBook( nav, bodies );
+        var ( _, _, book ) = await ContentsSampleAsync();
         Assert.True( ListedEntries( Read( book ) ) == "1 Uvod > prva.xhtml# | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml# | 1 Трећа глава > treca.xhtml#kraj", "The navigation document's contents were not read as nested entries: " + ListedEntries( Read( book ) ) );
         var headings = Read( book, ( "tocMode", "generate-from-headings" ) );
         Assert.True( ListedEntries( headings ) == "1 Uvod > prva.xhtml#/html/body[1]/h1[1] | 2 Prvi deo > prva.xhtml#deo | 3 Tačka > prva.xhtml#tacka | 1 Uvod > druga.xhtml#/html/body[1]/h1[1]" + " | 2 Podnaslov > druga.xhtml#/html/body[1]/h3[1] | 1 Трећа глава > treca.xhtml#kraj", "The headings were not listed by rank, a skipped rank one level deeper: " + ListedEntries( headings ) );
@@ -41,9 +39,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A contents filter leaves out matching entries, an unusable filter or level expression is reported, and a book without navigation lists its detected chapters" ) ]
     public async Task ContentsFilter()
     {
-        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
-        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
-        var book = await PrintContentsBook( nav, bodies );
+        var ( _, bodies, book ) = await ContentsSampleAsync();
         Assert.True( ListedEntries( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) == "1 Prvi deo > prva.xhtml#deo | 2 Tačka > prva.xhtml#tacka", "The filter did not leave out the entries it matches and close the levels: " + ListedEntries( Read( book, ( "tocFilter", "^Uvod$|глава" ) ) ) );
         var unusable = Read( book, ( "tocFilter", "(Uvod" ) );
         Assert.True( unusable.Entries.Length == 5
@@ -65,9 +61,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "The contents are printed at the beginning, at the end or not at all with the final page of each entry, and the PDF outline holds the same entries whether or not they are printed" ) ]
     public async Task ContentsPlacement()
     {
-        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
-        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
-        var book = await PrintContentsBook( nav, bodies );
+        var ( _, _, book ) = await ContentsSampleAsync();
         var before = ResourceBytes( book );
         var none = await PrintOnA6( book, PrintProfileStating( ( "tocTitle", "Sadržaj" ) ) );
         const string chapters = "Uvod Tekst uvoda. Prvi deo Tekst dela. Tačka Tekst tačke. | Uvod Drugi uvod. Podnaslov Tekst. | Pre naslova. Трећа глава Kraj knjige.";
@@ -138,9 +132,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "The contents of an EPUB 2 book come from its NCX, nested and with equal labels kept apart, unless a navigation document with entries gives them" ) ]
     public async Task EpubContents()
     {
-        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
-        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
-        var book = await PrintContentsBook( nav, bodies );
+        var ( nav, bodies, book ) = await ContentsSampleAsync();
         const string ncx = "<?xml version='1.0' encoding='utf-8'?><!DOCTYPE ncx PUBLIC '-//NISO//DTD ncx 2005-1//EN' 'http://www.daisy.org/z3986/2005/ncx-2005-1.dtd'>" + "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/' version='2005-1'><head/><docTitle><text>Knjiga</text></docTitle><navMap>" + "<navPoint id='n1' playOrder='1'><navLabel><text>Uvod</text></navLabel><content src='prva.xhtml'/>" + "<navPoint id='n2' playOrder='2'><navLabel><text>  Prvi\n   deo </text></navLabel><content src='prva.xhtml#deo'/>" + "<navPoint id='n3' playOrder='3'><navLabel><text>Tačka</text></navLabel><content src='prva.xhtml#tacka'/></navPoint></navPoint></navPoint>" + "<navPoint id='n4' playOrder='4'><navLabel><text></text></navLabel><content src='druga.xhtml'/>" + "<navPoint id='n5' playOrder='5'><navLabel><text>Unutra</text></navLabel><content src='druga.xhtml'/></navPoint></navPoint>" + "<navPoint id='n6' playOrder='6'><navLabel><text>Spolja</text></navLabel><content src='https://example.com/knjiga'/></navPoint>" + "<navPoint id='n7' playOrder='7'><navLabel><text>Uvod</text></navLabel><content src='treca.xhtml#kraj'/></navPoint></navMap></ncx>";
         var epub2 = await PrintNcxBook( ncx, null, bodies );
         var listed = ListedEntries( Read( epub2 ) );
@@ -189,9 +181,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Printed contents name the final page labels of a Roman-numbered front matter behind leader dots, and each line links to its entry's page" ) ]
     public async Task NamedContents()
     {
-        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
-        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
-        var book = await PrintContentsBook( nav, bodies );
+        var ( _, _, book ) = await ContentsSampleAsync();
         var before = ResourceBytes( book );
         var ( layout, pdfBytes ) = await PrintOnA6( book, PrintProfileStating( ( "tocPlacement", "beginning" ), ( "tocTitle", "Sadržaj" ), ( "skipNumber", 1m ), ( "frontRoman", true ) ) );
         var pdf = PdfPageSource.Open( [ .. pdfBytes ] );
@@ -297,5 +287,14 @@ public sealed partial class CoreSuite
 
         return await Book.LoadBytesAsync( "knjiga.epub", await EpubBytes( "OEBPS/content.opf", files ), ct: TestContext.Current.CancellationToken );
         static string Document( string body ) => "<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head><title>Knjiga</title></head><body>" + body + "</body></html>";
+    }
+
+    // #667. Create a fresh contents sample for each isolated print scenario.
+    private static async Task<( string Navigation, string[] Bodies, Book Book )> ContentsSampleAsync()
+    {
+        const string nav = "<nav epub:type='toc'><h2>Sadržaj</h2><ol><li><a href='prva.xhtml'>Uvod</a><ol><li><a href='prva.xhtml#deo'>Prvi deo</a><ol><li><a href='prva.xhtml#tacka'>Tačka</a></li></ol></li></ol></li>" + "<li><span>Bez veze</span></li><li><a href='druga.xhtml'>Uvod</a></li><li><a href='treca.xhtml#kraj'>Трећа глава</a></li></ol></nav><nav epub:type='landmarks'><ol><li><a href='prva.xhtml'>Početak</a></li></ol></nav>";
+        string[] bodies = [ "<h1>Uvod</h1><p>Tekst uvoda.</p><h2 id='deo'>Prvi deo</h2><p>Tekst dela.</p><h4 id='tacka'>Tačka</h4><p>Tekst tačke.</p>", "<h1>Uvod</h1><p>Drugi uvod.</p><h3 class='pod'>Podnaslov</h3><p>Tekst.</p>", "<p>Pre naslova.</p><h1 id='kraj'>Трећа глава</h1><p>Kraj knjige.</p>" ];
+        var book = await PrintContentsBook( nav, bodies );
+        return ( nav, bodies, book );
     }
 }

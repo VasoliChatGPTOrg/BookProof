@@ -19,15 +19,16 @@ public sealed partial class CoreSuite
     public async Task StructureDetection()
     {
         var ( book, before, prepared, chapter ) = await PreparedChapterCopy( "<p><img src='cover.png' alt=''/></p>\n<h1 class='title'>One</h1>\n<p>Text.</p>\n<hr class='scene'/>\n<h1>Two</h1>\n<p>More.</p>", ( "chapterXpath", "//h1" ), ( "chapterMark", "both" ), ( "breakXpath", "//hr[@class='scene']" ), ( "removeFirstImage", true ) );
-        Assert.True( chapter.Contains( $"<h1 class='title {PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}'>One</h1>", StringComparison.Ordinal )
-            && chapter.Contains( $"<h1 class=\"{PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}\">Two</h1>", StringComparison.Ordinal )
-            && chapter.Contains( $"<hr class='scene {PrintOutputStructure.PageBreakClass}'/>", StringComparison.Ordinal )
+        Assert.True( ContainsFragments( chapter,
+            $"<h1 class='title {PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}'>One</h1>",
+            $"<h1 class=\"{PrintOutputStructure.PageBreakClass} {PrintOutputStructure.ChapterRuleClass}\">Two</h1>",
+            $"<hr class='scene {PrintOutputStructure.PageBreakClass}'/>" )
             && !chapter.Contains( "<img", StringComparison.Ordinal )
             && prepared.Refusals.IsEmpty
             && PrintLeftBook( book, before ),
             "The output copy did not carry the structure marks or changed the book: " + chapter );
-        var recto = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating( ( "chapterXpath", "//h1" ), ( "chapterMark", "recto" ) ), ct: TestContext.Current.CancellationToken );
-        var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating( ( "chapterXpath", "//p/text()" ), ( "chapterMark", "both" ) ), ct: TestContext.Current.CancellationToken );
+        var recto = await PreparePrintCopyAsync( book, PrintProfileStating( ( "chapterXpath", "//h1" ), ( "chapterMark", "recto" ) ) );
+        var refused = await PreparePrintCopyAsync( book, PrintProfileStating( ( "chapterXpath", "//p/text()" ), ( "chapterMark", "both" ) ) );
         Assert.True( recto.Book.TryGetResource( "OEBPS/glava.xhtml", out var rectoBytes )
             && Book.Decode( rectoBytes ).Contains( $"<h1 class=\"{PrintOutputStructure.RectoBreakClass}\">Two</h1>", StringComparison.Ordinal )
             && refused.Refusals.Length == 1
@@ -73,8 +74,8 @@ public sealed partial class CoreSuite
         var image = Png( ( "tEXt", [ .. "Description"u8, 0, .. "Most na Drini"u8 ] ) );
         var book = await PrintBodyBook( "", "", "<p><img src='slika.png'/></p>\n<p><img src='slika.png' alt=''/></p>\n<p><img src='slika.png' alt='Stari most'/></p>", "sr", font: ( "slika.png", "image/png", image ) );
         var before = ResourceBytes( book );
-        var described = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating( ( PrintOutputAlternateText.SettingKey, true ) ), ct: TestContext.Current.CancellationToken );
-        var plain = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), ct: TestContext.Current.CancellationToken );
+        var described = await PreparePrintCopyAsync( book, PrintProfileStating( ( PrintOutputAlternateText.SettingKey, true ) ) );
+        var plain = await PreparePrintCopyAsync( book, PrintProfileStating() );
         Assert.True( described.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes )
             && Book.Decode( bytes ) is var chapter
             && chapter.Contains( "<p><img src='slika.png' alt=\"Most na Drini\"/></p>\n<p><img src='slika.png' alt=\"Most na Drini\"/></p>", StringComparison.Ordinal )
@@ -97,7 +98,7 @@ public sealed partial class CoreSuite
         var book = await PrintBodyBook( css, "", body, "sr" );
         var before = ResourceBytes( book );
         var profile = PrintProfileStating( ( PrintOutputFakeMargins.SettingKey, true ) );
-        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), profile, ct: TestContext.Current.CancellationToken );
+        var prepared = await PreparePrintCopyAsync( book, profile );
         const string both = $"<p class=\"{PrintOutputFakeMargins.LeftClass} {PrintOutputFakeMargins.RightClass}\">Line 1.</p>";
         Assert.True( prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes )
             && Book.Decode( bytes ) is var chapter
@@ -108,8 +109,8 @@ public sealed partial class CoreSuite
             && PrintLeftBook( book, before ),
             "The output copy did not remove the repeated margins only, or changed the book: " + Book.Decode( bytes ) );
         var brief = await PrintBodyBook( css, "", "<p>One.</p><p>Two.</p>", "sr" );
-        Assert.True( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( brief, ct: TestContext.Current.CancellationToken ), profile, ct: TestContext.Current.CancellationToken ) is { Applied: 0 }
-            && await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), ct: TestContext.Current.CancellationToken ) is { Applied: 0 },
+        Assert.True( await PreparePrintCopyAsync( brief, profile ) is { Applied: 0 }
+            && await PreparePrintCopyAsync( book, PrintProfileStating() ) is { Applied: 0 },
             "A short text or a profile without the setting lost its margins" );
     }
 
@@ -127,16 +128,16 @@ public sealed partial class CoreSuite
         var undeclared = await Legacy( text.Replace( "<?xml version='1.0' encoding='utf-8'?>", "", StringComparison.Ordinal ) );
         var before = ResourceBytes( misdeclared );
         var central = PrintProfileStating( ( PrintInputEncoding.SettingKey, "windows-1250" ) );
-        var fixedCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared, ct: TestContext.Current.CancellationToken ), central, ct: TestContext.Current.CancellationToken );
-        var readCopy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( undeclared, ct: TestContext.Current.CancellationToken ), central, ct: TestContext.Current.CancellationToken );
+        var fixedCopy = await PreparePrintCopyAsync( misdeclared, central );
+        var readCopy = await PreparePrintCopyAsync( undeclared, central );
         Assert.True( new[] { fixedCopy, readCopy }.All( copy => copy is { Applied: 1, Refusals.IsEmpty: true }
             && copy.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes )
             && Book.Decode( bytes ).Contains( "<p>Čačak, Šabac i Žabljak.</p>", StringComparison.Ordinal ) )
             && PrintLeftBook( misdeclared, before ),
             "A legacy document was not read in the chosen encoding, or the book changed" );
-        var kept = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( unicode, ct: TestContext.Current.CancellationToken ), central, ct: TestContext.Current.CancellationToken );
-        var refused = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared, ct: TestContext.Current.CancellationToken ), PrintProfileStating( ( PrintInputEncoding.SettingKey, "utf-8" ) ), ct: TestContext.Current.CancellationToken );
-        var declared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( misdeclared, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), ct: TestContext.Current.CancellationToken );
+        var kept = await PreparePrintCopyAsync( unicode, central );
+        var refused = await PreparePrintCopyAsync( misdeclared, PrintProfileStating( ( PrintInputEncoding.SettingKey, "utf-8" ) ) );
+        var declared = await PreparePrintCopyAsync( misdeclared, PrintProfileStating() );
         Assert.True( kept.Refusals.SequenceEqual( [ ErrorText.Format( PrintText.PrintEncodingKeptUnicode, "OEBPS/glava.xhtml", "windows-1250" ) ] )
             && kept.Book.TryGetResource( "OEBPS/glava.xhtml", out var unchanged )
             && unchanged.SequenceEqual( unicode.Resources[ "OEBPS/glava.xhtml" ] )
@@ -162,19 +163,17 @@ public sealed partial class CoreSuite
     public async Task PreparationProfile()
     {
         var ( book, before, prepared, chapter ) = await PreparedChapterCopy( PreparedChapter, ( "punctuation", "plain-punctuation" ), ( "transliterate", "serbian-cyrillic-latin" ), ( "heuristics", true ), ( "sceneReplacement", "⁂" ) );
-        Assert.True( chapter.Contains( "<p>\"Noć je bila tamna...\"</p>", StringComparison.Ordinal )
-            && chapter.Contains( "<p>⁂</p>", StringComparison.Ordinal )
-            && chapter.Contains( "<p>~</p>", StringComparison.Ordinal )
+        Assert.True( ContainsFragments( chapter, "<p>\"Noć je bila tamna...\"</p>", "<p>⁂</p>", "<p>~</p>" )
             && prepared is { LeftForReview: > 0, Applied: >= 3, Refusals.IsEmpty: true },
             "The output copy was not normalized, or a weak heuristic proposal was applied unattended: " + chapter );
-        Assert.True( await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating(), ct: TestContext.Current.CancellationToken ) is { Applied: 0, LeftForReview: 0 } untouched
+        Assert.True( await PreparePrintCopyAsync( book, PrintProfileStating() ) is { Applied: 0, LeftForReview: 0 } untouched
             && untouched.Book.TryGetResource( "OEBPS/glava.xhtml", out var kept )
             && kept.SequenceEqual( before[ "OEBPS/glava.xhtml" ] ),
             "A profile without preparation steps changed the output copy" );
         // Owner decision of 2026-12-10 on #690: the output copy gets typed indents as a direct formatting class, never inline.
         var indented = await PrintBodyBook( "", "", "<p>&#160;&#160;&#160;&#160;One line.</p>\n<p>&#160;&#160;&#160;&#160;Another line.</p>", "sr" );
         var indentedBefore = ResourceBytes( indented );
-        var copy = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( indented, ct: TestContext.Current.CancellationToken ), PrintProfileStating( ( "heuristics", true ) ), ct: TestContext.Current.CancellationToken );
+        var copy = await PreparePrintCopyAsync( indented, PrintProfileStating( ( "heuristics", true ) ) );
         Assert.True( copy.Book.TryGetResource( "OEBPS/glava.xhtml", out var indentedBytes )
             && Book.Decode( indentedBytes ) is var indentedChapter
             && !indentedChapter.Contains( "&#160;", StringComparison.Ordinal )
@@ -207,7 +206,7 @@ public sealed partial class CoreSuite
                 new( PrintRuleKind.Css, true, "h2.target", "text-align: right" ),
                 new( PrintRuleKind.Text, false, "Final", "Hidden" ) ] );
         var profile = PrintProfileFile.Parse( PrintProfileFile.Serialize( stored ) );
-        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), profile, ct: TestContext.Current.CancellationToken );
+        var prepared = await PreparePrintCopyAsync( book, profile );
         Assert.True( prepared.Refusals.IsEmpty && prepared.Applied >= 4, "The output copy did not apply every enabled imported rule" );
         Assert.True( prepared.Book.TryGetResource( PrintStyleChapter, out var chapter )
             && Book.Decode( chapter ) is var source
@@ -276,7 +275,7 @@ public sealed partial class CoreSuite
         book.Resources[ path ] = [ .. Encoding.Latin1.GetBytes( legacy ) ];
         var original = ResourceBytes( book );
         var profile = PrintProfiles.WithRules( PrintProfileStating(), [ new( PrintRuleKind.Text, true, "avant", "après" ) ] );
-        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), profile, ct: TestContext.Current.CancellationToken );
+        var prepared = await PreparePrintCopyAsync( book, profile );
         Assert.True( prepared.Book.TryGetResource( path, out var changed )
             && Book.Decode( changed ) is var source
             && source.StartsWith( "<?xml version='1.0' encoding='utf-8'?>", StringComparison.Ordinal )
@@ -297,7 +296,7 @@ public sealed partial class CoreSuite
         book.Resources[ navigation ] = [ .. "<?xml version='1.0' encoding='bookproof-unknown'?><html/>"u8 ];
         var original = ResourceBytes( book );
         var profile = PrintProfileStating( ( "heuristics", true ), ( "unwrap", true ), ( "sceneBreaks", true ), ( "sceneReplacement", "⁂" ), ( "tocPlacement", "beginning" ) );
-        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), profile, ct: TestContext.Current.CancellationToken );
+        var prepared = await PreparePrintCopyAsync( book, profile );
         var warning = ErrorText.Format( PrintText.PrintPreparationDocumentUnreadable, navigation );
         Assert.True( prepared.Refusals.Contains( warning )
             && prepared.Book.TryGetResource( book.Documents[ 0 ].Path, out var bytes )
@@ -318,8 +317,18 @@ public sealed partial class CoreSuite
     {
         var book = await PrintBodyBook( "", "", body, "sr" );
         var before = ResourceBytes( book );
-        var prepared = await PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), PrintProfileStating( settings ), ct: TestContext.Current.CancellationToken );
+        var prepared = await PreparePrintCopyAsync( book, PrintProfileStating( settings ) );
         var chapter = prepared.Book.TryGetResource( "OEBPS/glava.xhtml", out var bytes ) ? Book.Decode( bytes ) : "";
         return ( book, before, prepared, chapter );
     }
+
+    // #458, #667. Capture the live book separately for each profile and retain cancellation through preparation.
+    private static Task<PrintPreparationResult> PreparePrintCopyAsync( Book book, PrintProfile profile )
+    {
+        var token = TestContext.Current.CancellationToken;
+        return PrintPreparation.PrepareAsync( BookSnapshot.Capture( book, ct: token ), profile, ct: token );
+    }
+
+    private static bool ContainsFragments( string chapter, params string[] fragments ) =>
+        fragments.All( fragment => chapter.Contains( fragment, StringComparison.Ordinal ) );
 }

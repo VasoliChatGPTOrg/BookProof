@@ -29,12 +29,7 @@ public sealed partial class CoreSuite
         var folder = Directory.CreateTempSubdirectory( "bookproof-cover" ).FullName;
         try
         {
-            var unicodeFolder = Directory.CreateDirectory( Path.Combine( folder, "Корице ž" ) ).FullName;
-            var image = Path.Combine( unicodeFolder, "нова корица.png" );
-            await File.WriteAllBytesAsync( image, Convert.FromBase64String( PrintCoverPng ), cancellationToken: TestContext.Current.CancellationToken );
-            var text = Path.Combine( folder, "korice.png" );
-            await File.WriteAllTextAsync( text, "nije slika", cancellationToken: TestContext.Current.CancellationToken );
-            var missing = Path.Combine( folder, "nema.png" );
+            var ( image, text, missing ) = await CoverFilesAsync( folder );
             var cover = PrintReplacementCover.Load( image, out var problem );
             Assert.True( problem is null
                 && cover is { MediaType: "image/png" }
@@ -81,12 +76,7 @@ public sealed partial class CoreSuite
         var folder = Directory.CreateTempSubdirectory( "bookproof-cover" ).FullName;
         try
         {
-            var unicodeFolder = Directory.CreateDirectory( Path.Combine( folder, "Корице ž" ) ).FullName;
-            var image = Path.Combine( unicodeFolder, "нова корица.png" );
-            await File.WriteAllBytesAsync( image, Convert.FromBase64String( PrintCoverPng ), cancellationToken: TestContext.Current.CancellationToken );
-            var text = Path.Combine( folder, "korice.png" );
-            await File.WriteAllTextAsync( text, "nije slika", cancellationToken: TestContext.Current.CancellationToken );
-            var missing = Path.Combine( folder, "nema.png" );
+            var ( image, text, missing ) = await CoverFilesAsync( folder );
             var withCover = await PrintMatterBook( PrintCoverMetadata, PrintMatterCover, "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
             var coverless = await PrintMatterBook( PrintCoverMetadata, "<h1>Uvod</h1><p>Tekst uvoda.</p>", "<h1>Prva glava</h1><p>" + PrintLatinParagraph + "</p>" );
             var before = ResourceBytes( withCover );
@@ -291,12 +281,7 @@ public sealed partial class CoreSuite
         var folder = Directory.CreateTempSubdirectory( "bookproof-cover" ).FullName;
         try
         {
-            var unicodeFolder = Directory.CreateDirectory( Path.Combine( folder, "Корице ž" ) ).FullName;
-            var image = Path.Combine( unicodeFolder, "нова корица.png" );
-            await File.WriteAllBytesAsync( image, Convert.FromBase64String( PrintCoverPng ), cancellationToken: TestContext.Current.CancellationToken );
-            var text = Path.Combine( folder, "korice.png" );
-            await File.WriteAllTextAsync( text, "nije slika", cancellationToken: TestContext.Current.CancellationToken );
-            var missing = Path.Combine( folder, "nema.png" );
+            var ( image, text, missing ) = await CoverFilesAsync( folder );
             var profile = PrintProfileStating( ( "coverFile", image ),
                 ( "coverAspect", false ),
                 ( "preferSourceCover", false ),
@@ -352,5 +337,17 @@ public sealed partial class CoreSuite
             return null;
         var to = text.IndexOf( end, from, StringComparison.Ordinal ) + end.Length;
         return XElement.Parse( Encoding.UTF8.GetString( Encoding.Latin1.GetBytes( text[ from .. to ] ) ) );
+    }
+
+    // #667. Create a fresh cover sample for each isolated print scenario.
+    private static async Task<( string Image, string Text, string Missing )> CoverFilesAsync( string folder )
+    {
+        var unicodeFolder = Directory.CreateDirectory( Path.Combine( folder, "Корице ž" ) ).FullName;
+        var image = Path.Combine( unicodeFolder, "нова корица.png" );
+        await File.WriteAllBytesAsync( image, Convert.FromBase64String( PrintCoverPng ), cancellationToken: TestContext.Current.CancellationToken );
+        var text = Path.Combine( folder, "korice.png" );
+        await File.WriteAllTextAsync( text, "nije slika", cancellationToken: TestContext.Current.CancellationToken );
+        var missing = Path.Combine( folder, "nema.png" );
+        return ( image, text, missing );
     }
 }

@@ -16,9 +16,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A print layout sets the spine documents of a Serbian Latin and Cyrillic book in reading order on the profile's trim, each from a new page, with text runs anchored to their source" ) ]
     public async Task SpineLayout()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, _, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         var layout = ( await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
         var runs = layout.Pages.SelectMany( page => page.TextRuns.Select( run => ( Page: page.Index, Run: run ) ) ).ToArray();
@@ -45,9 +43,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A narrow print page hyphenates sr-Latn and sr-Cyrl text by its language, and every hyphenated word is a word of the book" ) ]
     public async Task NarrowPage()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, _, snapshot ) = await PrintSampleAsync();
         var narrow = PrintProfiles.Set( PrintProfiles.Create( "uska", "Uska" ), "paper", PrintSettingValue.Of( "custom:70000x120000" ) );
         var layout = ( await BookPrintService.RenderAsync( snapshot, narrow, cancellationToken: TestContext.Current.CancellationToken ) ).Layout;
         var runs = layout.Pages.SelectMany( page => page.TextRuns ).ToArray();
@@ -69,9 +65,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Laying out a book for print leaves its original EPUB bytes and its export unchanged" ) ]
     public async Task FontFallback()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( bytes, book, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         var before = ResourceBytes( book );
         await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
@@ -87,9 +81,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A canceled print layout throws OperationCanceledException" ) ]
     public async Task CancelledLayout()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, _, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         using var canceled = new CancellationTokenSource();
         await canceled.CancelAsync();
@@ -109,9 +101,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A character without a glyph in any font is a print finding with its code point, document and page" ) ]
     public async Task UncoveredCharacter()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, _, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         var output = await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
         var missing = output.Layout.Findings.Where( reported => reported.Kind == PrintFindingKind.MissingGlyph ).ToArray();
@@ -129,9 +119,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "The print PDF is drawn from the layout's pages, and the same book and profile give the same page model and PDF bytes" ) ]
     public async Task PdfDrawing()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, book, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         var first = await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken );
         var second = await BookPrintService.RenderAsync( BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken ), a6, cancellationToken: TestContext.Current.CancellationToken );
@@ -155,9 +143,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A footnote leaves the main flow for the footnote area of its call's page" ) ]
     public async Task FootnoteFlow()
     {
-        var bytes = await PrintSampleBytes();
-        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
-        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        var ( _, _, snapshot ) = await PrintSampleAsync();
         var a6 = PrintProfiles.Set( PrintProfiles.Create( "a6", "A6" ), "paper", PrintSettingValue.Of( "A6" ) );
         var pages = ( await BookPrintService.RenderAsync( snapshot, a6, cancellationToken: TestContext.Current.CancellationToken ) ).Layout.Pages;
         var notePage = pages.Single( page => page.TextRuns.Any( run => run.Text.Contains( "Tekst fusnote", StringComparison.Ordinal ) ) ).TextRuns;
@@ -200,5 +186,14 @@ public sealed partial class CoreSuite
                 [ "OEBPS/cirilica.xhtml" ] = ChapterDocument( "sr-Cyrl", $"<h1>Друго поглавље</h1><p>{cyrillic}</p>" )
             } );
         static string ChapterDocument( string language, string body ) => $"<?xml version='1.0' encoding='utf-8'?><html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops' lang='{language}' xml:lang='{language}'>" + $"<head><title>{language}</title><link rel='stylesheet' href='knjiga.css'/></head><body>{body}</body></html>";
+    }
+
+    // #667. Create a fresh layout sample for each isolated print scenario.
+    private static async Task<( byte[] Bytes, Book Book, BookSnapshot Snapshot )> PrintSampleAsync()
+    {
+        var bytes = await PrintSampleBytes();
+        var book = await Book.LoadBytesAsync( "uzorak.epub", bytes, ct: TestContext.Current.CancellationToken );
+        var snapshot = BookSnapshot.Capture( book, ct: TestContext.Current.CancellationToken );
+        return ( bytes, book, snapshot );
     }
 }
