@@ -1716,12 +1716,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="NoSelectedText" xml:space="preserve">
     <value>Nema izabranog teksta</value>
   </data>
-  <data name="ToolSourceContext" xml:space="preserve">
-    <value>Kontekst izvora</value>
-  </data>
-  <data name="ToolSelection" xml:space="preserve">
-    <value>Izabrani tekst</value>
-  </data>
   <data name="DirectFormattingHelp" xml:space="preserve">
     <value>Podvlači tekst formatiran direktno, atributom style ili generisanom klasom formatiranja, za razliku od teksta koji samo nasleđuje imenovane stilove. Oznake nikada ne ulaze u knjigu.</value>
   </data>

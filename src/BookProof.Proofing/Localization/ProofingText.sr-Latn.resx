@@ -300,4 +300,10 @@ Predlog: {4}</value>
   <data name="RibbonReplaceProofingSuggestion" xml:space="preserve">
     <value>Primeni predlog ispravke</value>
   </data>
+  <data name="ToolSourceContext" xml:space="preserve">
+    <value>Kontekst izvora</value>
+  </data>
+  <data name="ToolSelection" xml:space="preserve">
+    <value>Izabrani tekst</value>
+  </data>
 </root>
