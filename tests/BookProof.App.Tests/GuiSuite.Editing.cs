@@ -17,8 +17,9 @@ internal sealed partial class GuiSuite
 
     // Icon arguments of the control helpers, named icon fields and tuple elements, and glyphs placed directly. Issues
     // #647 and #646: the ribbon pages that modules contribute name their icons through the ribbon tools (Small, Large,
-    // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value.
-    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
+    // Icon), menus and toggles with catalog captions, and the dock actions name theirs as the third record value. #651
+    // (1f621c62) moved the dock actions into Shell, so their captions come from any module catalog, not only UiText.
+    [ GeneratedRegex( "\\b(?:Cmd|IconCommand|OutlineCommand|RibbonSmall|RibbonLarge|RibbonSplit)\\(\\s*\"[^\"]*\",\\s*[^\"()]*,\\s*\"(?<icon>[a-z-]+)\"|\\bRibbon(?:Icon)?Menu\\(\\s*UiText\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"|\\bGlyph\\(\\s*\"(?<icon>[a-z-]+)\"|\\b\\w*Icon\\s*[:=]\\s*\"(?<icon>[a-z-]+)\"|\\btools\\.(?:Small|Large|Icon)\\(\\s*\"[^\"]*\",\\s*\"[^\"]*\",\\s*\"(?<icon>[a-z-]+)\"|\\b(?:Menu|Toggle)\\(\\s*(?:\"[^\"]*\",\\s*)?text\\(\\s*\"[^\"]*\"\\s*\\),\\s*\"(?<icon>[a-z-]+)\"|\\bnew\\(\\s*\"[^\"]*\",\\s*\\w*Text\\.\\w+,\\s*\"(?<icon>[a-z-]+)\"" ) ]
     private static partial Regex PlacedIconSource();
 
     private void Editing()
