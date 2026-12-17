@@ -1,75 +1,28 @@
-using System.Diagnostics;
 using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Tests;
 
-internal sealed partial class CoreSuite : BookFixtureSuite
+public sealed partial class CoreSuite : BookFixtureSuite
 {
     private static readonly string SamplesDirectory = Path.GetFullPath( Path.Combine( AppContext.BaseDirectory, "../../../../../samples" ) );
 
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
+    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ), TestContext.Current.CancellationToken );
 
-    internal async Task<int> Run( string[] args )
+    // #667. The optional real-book round trip from the Core console runner uses a private local EPUB.
+    [ Fact( DisplayName = "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export" ) ]
+    public async Task RealBookRoundTrip()
     {
-        await WorkspaceAndSource();
-        await MarkupAndErrors();
-        await Projections();
-        await Editing();
-        await ResourceEditing();
-        await InlineFormatting();
-        await CharacterFormatting();
-        await PendingChangeStates();
-        await Persistence();
-        await ProjectModules();
-        await CitationChecks();
-        await ReferenceCoordinateChecks();
-        await CitationLinkChecks();
-        await ReadingAnnotationChecks();
-        await ReadingInkChecks();
-        await ReadingMarkHistory();
-        await CitationEqualityChecks();
-        await ProfileChanges();
-        await CssCascade();
-        await RelativeCssUnits();
-        await FontFamilyChecks();
-        await CharacterStyleChecks();
-        await DirectFormattingChecks();
-        await StyleOptimizationChecks();
-        await SuppressionScopeChecks();
-        await ParagraphCommandChecks();
-        await DraftPolicyChecks();
-        await LargeBookChecks();
-        await ChangeLocations();
-        await DiffGranularityChecks();
-        await BookmarkChecks();
-        await WorkspaceCatalogChecks();
-        await ReviewActions();
-        await ReviewBatches();
-        await ReviewDecisions();
-        await DocumentSplitChecks();
-        await NavigationAndValidation();
-        await SourceTransforms();
-        await SearchAndHistory();
-        await ReportsAndPdf();
-        if ( args.Length > 0 )
-        {
-            await Test( "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export",
-                async () =>
-                {
-                    var watch = Stopwatch.StartNew();
-                    var book = await Book.LoadAsync( args[ 0 ] );
-                    var inspection = Inspector.Inspect( book, new ValidationProfile() );
-                    Check( inspection.Count( x => x.Category == "Footnotes" ) == 80 );
-                    Check( inspection.Count( x => x.Category == "Pages" ) == 393 );
-                    Check( inspection.All( x => x.Name != "Broken footnote reference" ) );
-                    Check( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ) ).Changes.Count == 0 );
-                    var bytes = await book.ExportBytesAsync();
-                    var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes );
-                    Check( book.Resources.All( x => reload.Resources.TryGetValue( x.Key, out var y ) && x.Value.SequenceEqual( y ) ), "Changed an unedited resource" );
-                    Console.WriteLine( $"  Real book: {book.Documents.Count} spine documents; {watch.ElapsedMilliseconds:N0} ms." );
-                } );
-        }
-
-        return Complete();
+        var path = Environment.GetEnvironmentVariable( "BOOKPROOF_KANT_EPUB" );
+        Assert.SkipWhen( string.IsNullOrWhiteSpace( path ), "Set BOOKPROOF_KANT_EPUB to run the private book fixture." );
+        var book = await Book.LoadAsync( path, TestContext.Current.CancellationToken );
+        var inspection = Inspector.Inspect( book, new ValidationProfile(), cancellationToken: TestContext.Current.CancellationToken );
+        Assert.Equal( 80, inspection.Count( item => item.Category == "Footnotes" ) );
+        Assert.Equal( 393, inspection.Count( item => item.Category == "Pages" ) );
+        Assert.DoesNotContain( inspection, item => item.Name == "Broken footnote reference" );
+        Assert.Empty( ComparisonEngine.Compare( book, book, new CompareOptions( Scope: TextScope.All ), ct: TestContext.Current.CancellationToken ).Changes );
+        var bytes = await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken );
+        var reload = await Book.LoadBytesAsync( "roundtrip.epub", bytes, ct: TestContext.Current.CancellationToken );
+        Assert.All( book.Resources, resource => Assert.Equal( resource.Value, reload.Resources[ resource.Key ] ) );
     }
 }

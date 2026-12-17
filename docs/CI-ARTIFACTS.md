@@ -59,6 +59,10 @@ Run a single project with
 `dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release`.
 Use `--list-tests` to discover cases or `--filter` to select them. A filter
 that selects no tests fails. Shared settings live in `build/test-host`.
+The Core suite also discovers an optional private EPUB round trip. Set
+`BOOKPROOF_KANT_EPUB` to its full path and run
+`dotnet test tests/BookProof.Core.Tests -c Release --filter FullyQualifiedName~RealBookRoundTrip`.
+Without that variable, the report marks the case as skipped.
 Include that directory in the registered inputs of each package using them.
 Before the matrix starts, `dotnet test tests/BookProof.Architecture.Tests -c Release`
 checks each package and contract against the registry, including fixtures,
