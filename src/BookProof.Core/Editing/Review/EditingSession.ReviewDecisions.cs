@@ -28,27 +28,42 @@ public sealed partial class EditingSession
         return new( BookRevision.Capture( Project.Before ), Project.Reviewed, new( original, Project.Options, reviewed ) );
     }
 
-    private static PreparedRevision PrepareReviewedRevision( Book original, Book revision, CompareOptions options,
-        ImmutableHashSet<string> reviewed, CancellationToken ct ) => new( revision, reviewed.Count == 0 ? [] :
-            MatchReviewed( reviewed, ComparisonEngine.Compare( original, revision, options, ct ) ) );
+    public delegate ImmutableHashSet<string> ReviewMatcher( Book original, Book revision, CompareOptions options,
+        ImmutableHashSet<string> reviewed, CancellationToken ct );
 
-    /// <summary>Only a unique, unchanged baseline/content identity can carry a decision into a new comparison.</summary>
-    private static ImmutableHashSet<string> MatchReviewed( ImmutableHashSet<string> reviewed, Comparison comparison ) => reviewed.Intersect(
-        comparison.Changes
-            .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
-            .Where( group => group.Count() == 1 )
-            .Select( group => group.Key ) );
+    private static ReviewMatcher? _matcher;
 
-    /// <summary>Keep only unambiguous decisions while the compared inputs still own this session.</summary>
-    public bool RetainReviewed( Comparison comparison, BookRevision original, BookRevision revision )
+    public static void RegisterReviewMatcher( ReviewMatcher matcher )
     {
-        if ( !original.MatchesCurrent( Project.Before ) || !revision.MatchesCurrent( Project.After ) )
-            return false;
-        var retained = MatchReviewed( Project.Reviewed, comparison );
-        if ( retained.SetEquals( Project.Reviewed ) )
-            return false;
-        Project.ReplaceReviewed( retained );
+        ArgumentNullException.ThrowIfNull( matcher );
+        if ( Interlocked.CompareExchange( ref _matcher, matcher, null ) is { } existing && existing != matcher )
+        {
+            throw new InvalidOperationException( nameof( ReviewMatcher ) );
+        }
+    }
+
+    private static PreparedRevision PrepareReviewedRevision( Book original, Book revision, CompareOptions options,
+        ImmutableHashSet<string> reviewed, CancellationToken ct ) =>
+        new( revision, Volatile.Read( ref _matcher )?.Invoke( original, revision, options, reviewed, ct ) ?? reviewed );
+
+    public void ReplaceReviewDecisions( ImmutableHashSet<string> decisions )
+    {
+        Project.ReplaceReviewed( decisions );
         Touch();
-        return true;
+    }
+
+    public int AcceptReviewDecisions( IEnumerable<string> fingerprints, CancellationToken ct )
+    {
+        var flags = fingerprints.Distinct( StringComparer.Ordinal ).Where( fingerprint => !Project.Reviewed.Contains( fingerprint ) )
+            .Select( fingerprint => new ReviewFlag( fingerprint, false ) ).ToImmutableArray();
+        if ( flags.IsEmpty )
+            return 0;
+        var revision = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        _history.Push( Capture( revision, ct ) with
+        {
+            ReviewFlags = flags
+        } );
+        ReplaceReviewDecisions( Project.Reviewed.Union( flags.Select( flag => flag.Fingerprint ) ) );
+        return flags.Length;
     }
 }

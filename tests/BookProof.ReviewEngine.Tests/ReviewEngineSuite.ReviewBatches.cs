@@ -1,8 +1,8 @@
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.ReviewEngine.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReviewEngineSuite
 {
     [ Fact( DisplayName = "A file batch includes only the visible hunks anchored in its explicit source file" ) ]
     public async Task FileBatch()

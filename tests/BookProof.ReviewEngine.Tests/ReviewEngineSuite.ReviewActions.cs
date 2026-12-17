@@ -1,9 +1,9 @@
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.ReviewEngine.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReviewEngineSuite
 {
     private static async Task<( EditingSession Session, Comparison Comparison )> ReviewFixture()
     {
@@ -11,13 +11,6 @@ public sealed partial class CoreSuite
         var session = ReviewSession( before, after, new() );
         return ( session, ComparisonEngine.Compare( before, after, session.Project.Options, ct: TestContext.Current.CancellationToken ) );
     }
-
-    private static EditingSession ReviewSession( Book before, Book after, CompareOptions options ) => new( new ReviewProject
-    {
-        Before = before,
-        After = after,
-        Options = options
-    } );
 
     [ Fact( DisplayName = "Accept Revision records an idempotent decision without applying drafts or changing either book" ) ]
     public async Task AcceptRevision()
@@ -191,4 +184,11 @@ public sealed partial class CoreSuite
             && session.Project.After!.GetDocumentSource( "chapter.xhtml" ) == revisionSource
             && session.CanRedo, "A refused correction committed the draft or changed history" );
     }
+
+    private static EditingSession ReviewSession( Book before, Book after, CompareOptions options ) => new( new ReviewProject
+    {
+        Before = before,
+        After = after,
+        Options = options
+    } );
 }

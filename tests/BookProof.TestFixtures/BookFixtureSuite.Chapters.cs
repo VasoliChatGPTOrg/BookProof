@@ -11,13 +11,6 @@ public abstract partial class BookFixtureSuite
     protected static async Task<( Book Before, Book After )> ChapterPair( string before, string after )
         => ( await ChapterBook( ( "chapter.xhtml", before ) ), await ChapterBook( ( "chapter.xhtml", after ) ) );
 
-    /// <summary>The chapter pair and its comparison with default options.</summary>
-    protected static async Task<( Book Before, Book After, Comparison Comparison )> ComparedChapters( string before, string after )
-    {
-        var ( original, revision ) = await ChapterPair( before, after );
-        return ( original, revision, ComparisonEngine.Compare( original, revision, new() ) );
-    }
-
     /// <summary>
     /// Parses the source, so markup that is not well-formed XML fails the test, and checks that its root is the html element.
     /// Issue #500 (TD-53): it replaces the parse calls whose result the tests dropped.

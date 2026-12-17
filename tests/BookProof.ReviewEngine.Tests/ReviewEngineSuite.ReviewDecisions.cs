@@ -1,17 +1,9 @@
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.ReviewEngine.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReviewEngineSuite
 {
-    // afe3b707 and #656. Undo restores the original identities, including decisions invalidated by Apply.
-    private static async Task AssertReviewUndoAsync( EditingSession session, Comparison comparison )
-    {
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        var identities = comparison.Changes.Select( change => change.Fingerprint );
-        Assert.True( session.Project.Reviewed.SetEquals( identities ), "Undo did not restore decisions for the restored text" );
-    }
-
     [ Fact( DisplayName = "A correction invalidates only its content identity and retains repeated unchanged hunks across shifted Revision offsets" ) ]
     public async Task CorrectionInvalidation()
     {
@@ -57,5 +49,12 @@ public sealed partial class CoreSuite
         Assert.True( session.Project.Reviewed.Count == 0, "Decision-only Redo accepted obsolete identities" );
         Assert.True( ReferenceEquals( original, session.Project.Before )
             && ReferenceEquals( revision, session.Project.After ), "Decision-only Redo replaced a live book" );
+    }
+    // afe3b707 and #656. Undo restores the original identities, including decisions invalidated by Apply.
+    private static async Task AssertReviewUndoAsync( EditingSession session, Comparison comparison )
+    {
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        var identities = comparison.Changes.Select( change => change.Fingerprint );
+        Assert.True( session.Project.Reviewed.SetEquals( identities ), "Undo did not restore decisions for the restored text" );
     }
 }

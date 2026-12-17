@@ -55,8 +55,6 @@ public abstract partial class BookFixtureSuite
     protected static bool SameResources( Book book, Dictionary<string, byte[]> bytes ) =>
         book.Resources.Count == bytes.Count && book.Resources.All( entry => bytes.TryGetValue( entry.Key, out var saved ) && entry.Value.AsSpan().SequenceEqual( saved ) );
 
-    protected static Comparison Compare( Book a, Book b, TextScope scope = TextScope.MainText ) => ComparisonEngine.Compare( a, b, new CompareOptions( Scope: scope ) );
-
     /// <summary>Whether <paramref name="action"/> throws <typeparamref name="TException"/> or an exception derived from it.</summary>
     protected static bool Throws<TException>( Action action ) where TException : Exception
     {

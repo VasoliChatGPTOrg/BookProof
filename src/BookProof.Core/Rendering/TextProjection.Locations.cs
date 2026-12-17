@@ -48,7 +48,7 @@ public sealed partial class TextProjection
         };
     }
 
-    internal string? SourceDocumentAt( int position ) => SegmentAt( position ) is { } segment && position < segment.Start + segment.Length
+    public string? SourceDocumentAt( int position ) => SegmentAt( position ) is { } segment && position < segment.Start + segment.Length
         ? segment.Document.Path : null;
 
     /// <summary>The text segment that holds <paramref name="position"/>, or the last one before it; segments are in projection order.</summary>

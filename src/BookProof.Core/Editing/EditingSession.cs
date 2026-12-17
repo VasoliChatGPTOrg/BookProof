@@ -176,9 +176,9 @@ public sealed partial class EditingSession
         Touch( SessionChangeKind.SettingsChanged );
     }
 
-    public void MarkReviewed( TextChange change, bool reviewed )
+    public void MarkReviewedFingerprint( string fingerprint, bool reviewed )
     {
-        Project.SetReviewed( change.Fingerprint, reviewed );
+        Project.SetReviewed( fingerprint, reviewed );
         Touch();
     }
 

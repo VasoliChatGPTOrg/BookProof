@@ -2,33 +2,10 @@ using System.Diagnostics;
 using Xunit;
 using CultureInfo = System.Globalization.CultureInfo;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.ReviewEngine.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class ReviewEngineSuite
 {
-    /// <summary>
-    /// Budgets a large book must meet before acceptance, measured on the CI runner: loading, comparing, inspecting and exporting
-    /// a book of <see cref="LargeChapters"/> chapters with <see cref="LargeParagraphs"/> paragraphs each, and the managed memory
-    /// both books and their comparison hold.
-    /// </summary>
-    private static class LargeBookBudgets
-    {
-        internal static readonly TimeSpan Load = TimeSpan.FromSeconds( 20 );
-        internal static readonly TimeSpan Comparison = TimeSpan.FromSeconds( 30 );
-        internal static readonly TimeSpan Inspect = TimeSpan.FromSeconds( 20 );
-        internal static readonly TimeSpan Export = TimeSpan.FromSeconds( 20 );
-        internal const long ManagedBytes = 800L * 1024 * 1024;
-    }
-
-    private const int LargeChapters = 40;
-    private const int LargeParagraphs = 200;
-    /// <summary>Every this many paragraphs the revised book changes one word, so the comparison has work across the book.</summary>
-    private const int LargeRevisionInterval = 50;
-
-    private static ( string Path, string Body )[] LargeChapterBodies( bool revised ) => [ .. Enumerable.Range( 1, LargeChapters ).Select( chapter => ( $"chapter-{chapter:D2}.xhtml", $"<h1>Chapter {chapter}</h1>\n" + string.Join( "\n",
-        Enumerable.Range( 1, LargeParagraphs ).Select( paragraph => ( paragraph % 25 == 1 ? $"<span role='doc-pagebreak' aria-label='{chapter}-{paragraph}' id='page-{chapter}-{paragraph}'></span>" : "" ) + $"<p id='p-{chapter}-{paragraph}'>Paragraph {paragraph} of chapter {chapter} keeps the reader's {( revised
-        && paragraph % LargeRevisionInterval == 0 ? "revised" : "original" )} argument about judgement, taste and the limits of knowledge in view.</p>" ) ) ) ) ];
-
     [ Fact( DisplayName = "A large book loads, compares, validates and exports within its measured budgets and memory" ) ]
     public async Task LargeBookLoad()
     {
@@ -87,4 +64,26 @@ public sealed partial class CoreSuite
             && edits.Contains( index ) ? "x" + Word( index ) : Word( index ) ) ) + "</p>" ) ) + "\n<p>" + string.Join( " ", Enumerable.Repeat( revised ? "same same changed same" : "same same same same", 50 ) ) + "</p>";
         int Count( IEnumerable<string> texts, string word ) => texts.Sum( text => text.Split( ' ', StringSplitOptions.RemoveEmptyEntries ).Count( token => token == word ) );
     }
+    /// <summary>
+    /// Budgets a large book must meet before acceptance, measured on the CI runner: loading, comparing, inspecting and exporting
+    /// a book of <see cref="LargeChapters"/> chapters with <see cref="LargeParagraphs"/> paragraphs each, and the managed memory
+    /// both books and their comparison hold.
+    /// </summary>
+    private static class LargeBookBudgets
+    {
+        internal static readonly TimeSpan Load = TimeSpan.FromSeconds( 20 );
+        internal static readonly TimeSpan Comparison = TimeSpan.FromSeconds( 30 );
+        internal static readonly TimeSpan Inspect = TimeSpan.FromSeconds( 20 );
+        internal static readonly TimeSpan Export = TimeSpan.FromSeconds( 20 );
+        internal const long ManagedBytes = 800L * 1024 * 1024;
+    }
+
+    private const int LargeChapters = 40;
+    private const int LargeParagraphs = 200;
+    /// <summary>Every this many paragraphs the revised book changes one word, so the comparison has work across the book.</summary>
+    private const int LargeRevisionInterval = 50;
+
+    private static ( string Path, string Body )[] LargeChapterBodies( bool revised ) => [ .. Enumerable.Range( 1, LargeChapters ).Select( chapter => ( $"chapter-{chapter:D2}.xhtml", $"<h1>Chapter {chapter}</h1>\n" + string.Join( "\n",
+        Enumerable.Range( 1, LargeParagraphs ).Select( paragraph => ( paragraph % 25 == 1 ? $"<span role='doc-pagebreak' aria-label='{chapter}-{paragraph}' id='page-{chapter}-{paragraph}'></span>" : "" ) + $"<p id='p-{chapter}-{paragraph}'>Paragraph {paragraph} of chapter {chapter} keeps the reader's {( revised
+        && paragraph % LargeRevisionInterval == 0 ? "revised" : "original" )} argument about judgement, taste and the limits of knowledge in view.</p>" ) ) ) ) ];
 }

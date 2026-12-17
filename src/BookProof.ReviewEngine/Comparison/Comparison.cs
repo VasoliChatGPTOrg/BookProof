@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
 public enum ChangeKind
 {
@@ -51,6 +51,8 @@ public sealed partial record Comparison( TextProjection Before, TextProjection A
 
 public static partial class ComparisonEngine
 {
+    static ComparisonEngine() => ReviewEdits.Register();
+
     private const int FingerprintContextLength = 80;
 
     public static Comparison Compare( Book before, Book after, CompareOptions options, CancellationToken ct = default )

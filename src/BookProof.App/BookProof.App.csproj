@@ -18,6 +18,7 @@
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <EmbeddedResource Include="../../samples/original.html;../../samples/revision.epub;../../samples/source.pdf" LogicalName="BookProof.Bundled.Samples.%(Filename)%(Extension)" />

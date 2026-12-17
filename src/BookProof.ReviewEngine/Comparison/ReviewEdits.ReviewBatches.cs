@@ -1,8 +1,8 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
-public sealed partial class EditingSession
+public static partial class ReviewEdits
 {
-    public ReviewBatchPreview PreviewAcceptBatch( Comparison comparison, IEnumerable<TextChange> visible, ReviewBatchScope scope, ComparedFile? file = null )
+    public static ReviewBatchPreview PreviewAcceptBatch( this EditingSession session, Comparison comparison, IEnumerable<TextChange> visible, ReviewBatchScope scope, ComparedFile? file = null )
     {
         if ( !Enum.IsDefined( scope ) )
         {
@@ -16,52 +16,40 @@ public sealed partial class EditingSession
 
         var candidates = ( scope == ReviewBatchScope.WholeBook ? comparison.Changes : visible ).DistinctBy( change => change.Fingerprint ).ToArray();
         var known = comparison.Changes.ToDictionary( change => change.Fingerprint, StringComparer.Ordinal );
-        if ( comparison.Options != Project.Options || candidates.Any( change => !known.TryGetValue( change.Fingerprint, out var expected ) || expected != change ) )
+        if ( comparison.Options != session.Project.Options || candidates.Any( change => !known.TryGetValue( change.Fingerprint, out var expected ) || expected != change ) )
         {
             throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
         }
 
         var targets = candidates
-            .Select( change => new ReviewBatchTarget( change, comparison.FileOf( change ), Project.Reviewed.Contains( change.Fingerprint ) ) )
+            .Select( change => new ReviewBatchTarget( change, comparison.FileOf( change ), session.Project.Reviewed.Contains( change.Fingerprint ) ) )
             .Where( target => scope != ReviewBatchScope.SelectedFile || target.File == file )
             .ToImmutableArray();
-        return new( ChangeVersion, comparison.Options, scope, scope == ReviewBatchScope.SelectedFile ? file : null, comparison.Changes.Count, targets );
+        return new( session.ChangeVersion, comparison.Options, scope, scope == ReviewBatchScope.SelectedFile ? file : null, comparison.Changes.Count, targets );
     }
 
     /// <summary>Validates the entire approved set before recording one decision transaction; book and draft objects stay intact.</summary>
-    public async Task<ReviewBatchResult> AcceptBatchAsync( ReviewBatchPreview preview, CancellationToken ct = default )
+    public static async Task<ReviewBatchResult> AcceptBatchAsync( this EditingSession session, ReviewBatchPreview preview, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        if ( preview.Version != ChangeVersion || preview.Options != Project.Options || !Enum.IsDefined( preview.Scope ) || preview.Targets.IsDefault ||
+        if ( preview.Version != session.ChangeVersion || preview.Options != session.Project.Options || !Enum.IsDefined( preview.Scope ) || preview.Targets.IsDefault ||
             preview is { Scope: ReviewBatchScope.SelectedFile, File: null } ||
             preview.Targets.Select( target => target.Change.Fingerprint ).Distinct( StringComparer.Ordinal ).Count() != preview.Targets.Length )
         {
             throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
         }
 
-        var context = CaptureReviewContext( ct );
+        var context = CaptureReviewContext( session, ct );
         var inputs = context.Inputs;
         await Task.Run( () => ValidateReviewBatchAsync( inputs, preview, ct ), ct );
         ct.ThrowIfCancellationRequested();
-        if ( !context.IsCurrent( this ) )
+        if ( !context.IsCurrent( session ) )
         {
             throw new BookOperationRefusedException( ErrorText.ReviewBatchIsStale );
         }
 
-        var flags = preview.Targets
-            .Where( target => !Project.Reviewed.Contains( target.Change.Fingerprint ) )
-            .Select( target => new ReviewFlag( target.Change.Fingerprint, false ) )
-            .ToImmutableArray();
-        ReviewBatchResult result = new( flags.Length, preview.Targets.Length - flags.Length );
-        if ( flags.Length == 0 )
-            return result;
-        _history.Push( context.Checkpoint with
-        {
-            ReviewFlags = flags
-        } );
-        Project.ReplaceReviewed( Project.Reviewed.Union( flags.Select( flag => flag.Fingerprint ) ) );
-        Touch();
-        return result;
+        var count = session.AcceptReviewDecisions( preview.Targets.Select( target => target.Change.Fingerprint ), ct );
+        return new( count, preview.Targets.Length - count );
     }
 
     private static async Task ValidateReviewBatchAsync( ReviewBooksSnapshot inputs, ReviewBatchPreview preview, CancellationToken ct )

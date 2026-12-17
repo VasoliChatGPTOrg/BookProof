@@ -437,7 +437,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj",
       "assets": ["lib/net11.0/BookProof.DocumentNavigation.dll"],
-      "dependencies": ["BookProof.Module.DocumentModel", "BookProof.Module.Core"],
+      "dependencies": ["BookProof.Module.ReviewEngine", "BookProof.Module.DocumentModel", "BookProof.Module.Core"],
       "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -611,7 +611,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.EditorSurfaces/BookProof.EditorSurfaces.csproj",
       "assets": ["lib/net11.0/BookProof.EditorSurfaces.dll"],
-      "dependencies": ["BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.DocumentSurfaces", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.ReviewEngine", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.DocumentSurfaces", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -630,7 +630,7 @@
         "lib/net11.0/sr-Latn/BookProof.DocumentSurfaces.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.DocumentSurfaces.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.ReviewEngine", "BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -649,7 +649,7 @@
         "lib/net11.0/sr-Latn/BookProof.PdfEvidence.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.PdfEvidence.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.ReviewEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {

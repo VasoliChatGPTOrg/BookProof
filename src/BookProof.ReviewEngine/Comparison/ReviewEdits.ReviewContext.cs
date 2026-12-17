@@ -1,24 +1,23 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
-public sealed partial class EditingSession
+public static partial class ReviewEdits
 {
     private sealed record ReviewBooksSnapshot( BookSnapshot Original, BookSnapshot Revision, CompareOptions Options );
 
-    private sealed record ReviewContext( long Version, BookRevision Original, BookRevision Revision, Snapshot Checkpoint, ReviewBooksSnapshot Inputs )
+    private sealed record ReviewContext( long Version, BookRevision Original, BookRevision Revision, ReviewBooksSnapshot Inputs )
     {
         internal bool IsCurrent( EditingSession session ) => session.ChangeVersion == Version && session.Project.Options == Inputs.Options &&
             Original.MatchesCurrent( session.Project.Before ) && Revision.MatchesCurrent( session.Project.After );
     }
 
-    private ReviewContext CaptureReviewContext( CancellationToken ct )
+    private static ReviewContext CaptureReviewContext( EditingSession session, CancellationToken ct )
     {
-        var before = Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks );
-        var after = Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
+        var before = session.Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks );
+        var after = session.Project.After ?? throw new BookOperationRefusedException( ErrorText.OpenARevisionFirst );
         var original = BookRevision.Capture( before );
         var revision = BookRevision.Capture( after );
-        var checkpoint = Capture( after, ct );
-        var inputs = new ReviewBooksSnapshot( BookSnapshot.Capture( before, ct ), checkpoint.Book, Project.Options );
-        return new( ChangeVersion, original, revision, checkpoint, inputs );
+        var inputs = new ReviewBooksSnapshot( BookSnapshot.Capture( before, ct ), BookSnapshot.Capture( after, ct ), session.Project.Options );
+        return new( session.ChangeVersion, original, revision, inputs );
     }
 
     private static async Task<Comparison> RestoreReviewComparisonAsync( ReviewBooksSnapshot inputs, CancellationToken ct )

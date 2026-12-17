@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
 /// <summary>Kinds of difference. Paragraph and printed page breaks are their own kinds and never text changes.</summary>
 public enum ChangeAspect

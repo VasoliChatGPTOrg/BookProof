@@ -106,9 +106,6 @@ public sealed partial class EditingSession
             transformations );
     }
 
-    public Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
-        => ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
-
     /// <summary>Adopts the staged content and its matching review decisions as one history transaction.</summary>
     private void CommitRevision( Snapshot snapshot, PreparedRevision staged, Action? acceptCommittedBuffers = null,
         ImmutableArray<SourceFileTransformation> transformations = default, ProjectSections? sections = null )

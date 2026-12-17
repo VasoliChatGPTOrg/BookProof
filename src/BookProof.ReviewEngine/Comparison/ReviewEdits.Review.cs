@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.ReviewEngine;
 
 public enum ChangeReviewAction
 {
@@ -7,14 +7,14 @@ public enum ChangeReviewAction
 
 public sealed record ChangeReviewResult( bool ContentChanged, bool DecisionChanged );
 
-public sealed partial class EditingSession
+public static partial class ReviewEdits
 {
     /// <summary>
     /// Accept records a decision and leaves drafts alone. Restore and Apply are Revision transactions under the draft policy:
     /// valid pending drafts commit with the correction in one step, and the hunk is found again after them, so a hunk the
     /// drafts changed is refused as stale with nothing committed.
     /// </summary>
-    public async Task<ChangeReviewResult> ReviewChangeAsync( Comparison comparison, TextChange change, ChangeReviewAction action,
+    public static async Task<ChangeReviewResult> ReviewChangeAsync( this EditingSession session, Comparison comparison, TextChange change, ChangeReviewAction action,
         string? correction = null, CancellationToken ct = default )
     {
         if ( !Enum.IsDefined( action ) )
@@ -22,47 +22,47 @@ public sealed partial class EditingSession
             throw new ArgumentOutOfRangeException( nameof( action ) );
         }
 
-        if ( comparison.Options != Project.Options || !comparison.Changes.Contains( change ) )
+        if ( comparison.Options != session.Project.Options || !comparison.Changes.Contains( change ) )
         {
             throw new BookOperationRefusedException( ErrorText.ThisChangeIsStaleCompareAgain );
         }
 
         if ( action == ChangeReviewAction.AcceptRevision )
-            return await AcceptChangeAsync( change, ct );
+            return await AcceptChangeAsync( session, change, ct );
         var replacement = action == ChangeReviewAction.RestoreOriginal ? change.BeforeText : correction ?? "";
-        var drafted = HasDrafts;
+        var drafted = session.HasDrafts;
         if ( replacement == change.AfterText && !drafted )
             return new( false, false );
-        return new( await CorrectChangeAsync( change.Fingerprint, action, correction ?? "", ct ) || drafted, false );
+        return new( await CorrectChangeAsync( session, change.Fingerprint, action, correction ?? "", ct ) || drafted, false );
     }
 
-    private async Task<ChangeReviewResult> AcceptChangeAsync( TextChange change, CancellationToken ct )
+    private static async Task<ChangeReviewResult> AcceptChangeAsync( EditingSession session, TextChange change, CancellationToken ct )
     {
-        var context = CaptureReviewContext( ct );
+        var context = CaptureReviewContext( session, ct );
         var inputs = context.Inputs;
         var target = await Task.Run( () => FindReviewTargetAsync( inputs, change.Fingerprint, ct ), ct );
         ct.ThrowIfCancellationRequested();
-        if ( !context.IsCurrent( this ) )
+        if ( !context.IsCurrent( session ) )
         {
             throw new BookOperationRefusedException( ErrorText.TheSessionChangedWhileCorrectingTheDifferenceYourCurrent );
         }
 
-        var decisionChanged = !Project.Reviewed.Contains( target.Fingerprint );
+        var decisionChanged = !session.Project.Reviewed.Contains( target.Fingerprint );
         if ( decisionChanged )
         {
-            MarkReviewed( target, true );
+            session.MarkReviewed( target, true );
         }
 
         return new( false, decisionChanged );
     }
 
     /// <summary>Replaces the fresh hunk in the staged Revision, after any pending drafts, and reports whether its text changed.</summary>
-    private async Task<bool> CorrectChangeAsync( string fingerprint, ChangeReviewAction action, string correction, CancellationToken ct )
+    private static async Task<bool> CorrectChangeAsync( EditingSession session, string fingerprint, ChangeReviewAction action, string correction, CancellationToken ct )
     {
-        var original = BookSnapshot.Capture( Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks ), ct );
-        var options = Project.Options;
+        var original = BookSnapshot.Capture( session.Project.Before ?? throw new BookOperationRefusedException( ErrorText.ReviewNeedsBothBooks ), ct );
+        var options = session.Project.Options;
         var changed = false;
-        await RevisionTransactionAsync( async ( staged, token ) =>
+        await session.EditRevisionAsync( async ( staged, token ) =>
         {
             var before = await original.RestoreAsync( token ).ConfigureAwait( false );
             var fresh = ComparisonEngine.Compare( before, staged, options, token );
