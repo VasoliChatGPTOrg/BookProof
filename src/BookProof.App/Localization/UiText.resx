@@ -171,9 +171,6 @@
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>This edited pane shows its draft or last valid preview without committed difference marks. Comparison and Changes use committed sources.</value>
   </data>
-  <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
-    <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
-  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
@@ -407,9 +404,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Read-only original</value>
-  </data>
-  <data name="Redid" xml:space="preserve">
-    <value>Redid</value>
   </data>
   <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
     <value>The recovery version could not be written: {0}</value>
@@ -728,9 +722,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Toggle reviewed status</value>
-  </data>
-  <data name="Undid" xml:space="preserve">
-    <value>Undid</value>
   </data>
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>There is no replacement to undo in this view.</value>

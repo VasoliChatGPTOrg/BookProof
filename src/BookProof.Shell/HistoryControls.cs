@@ -64,6 +64,97 @@ public sealed class HistoryControls( Func<EditingSession> current, EventWork eve
         menu.Items.Add( new Separator() );
     }
 
+    public void AttachDesignMenu( TextBox edit, SourceBuffer buffer, Func<string, string> text, Func<ContextMenu, Action, Action> contribute )
+    {
+        var menu = new ContextMenu();
+        AddMenu( menu, buffer, EditorView.Design );
+        var cut = new MenuItem
+        {
+            Header = text( "Cut" )
+        };
+        var copy = new MenuItem
+        {
+            Header = text( "Copy" )
+        };
+        var paste = new MenuItem
+        {
+            Header = ControlsText.PasteWithOptions
+        };
+        var all = new MenuItem
+        {
+            Header = text( "SelectAll" )
+        };
+        cut.Click += ( _, _ ) => edit.Cut();
+        copy.Click += ( _, _ ) => edit.Copy();
+        paste.Click += ( _, _ ) => events.Start( () => execute( "paste" ) );
+        all.Click += ( _, _ ) => edit.SelectAll();
+        foreach ( var item in new[] { cut, copy, paste, all } )
+        {
+            menu.Items.Add( item );
+        }
+
+        var showCommands = contribute( menu, () => activate( buffer.Side, buffer.Path, EditorView.Design ) );
+
+        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
+        menu.Tag = ( Action ) ShowState;
+        menu.Opening += ( _, _ ) => ShowState();
+
+        edit.ContextMenu = menu;
+        return;
+
+        void ShowState()
+        {
+            cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
+            copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
+            paste.IsEnabled = !edit.IsReadOnly;
+            showCommands();
+        }
+    }
+
+    /// <summary>Draft history belongs to the active document. Committed history rebuilds the entire workspace.</summary>
+    public async Task StepAsync( SourceBuffer? buffer, bool redo, Func<string, bool> refused,
+        Func<bool> prepare, Action<SourceBuffer> captureCode, Func<bool, Task> refreshDesign,
+        Action refreshCommands, Func<Task> refreshStructure )
+    {
+        if ( refused( redo ? "redo" : "undo" ) )
+            return;
+        var session = current();
+        if ( buffer is null || session.DescribeHistory( buffer, redo ).Scope != HistoryScope.Draft )
+        {
+            await session.StepHistoryAsync( buffer, redo );
+            if ( ReferenceEquals( session, current() ) )
+            {
+                await refreshStructure();
+            }
+            return;
+        }
+
+        var designFocused = prepare();
+        await session.StepHistoryAsync( buffer, redo );
+        if ( !StillOpen() )
+            return;
+        var state = session.Workspace;
+        if ( !designFocused && state.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code )
+        {
+            captureCode( buffer );
+        }
+
+        if ( state.Editor == EditorView.Design || designFocused )
+        {
+            await refreshDesign( designFocused );
+        }
+        else
+        {
+            refreshCommands();
+        }
+        if ( StillOpen() )
+        {
+            status( ControlsText.Format( ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? ShellText.Redid : ShellText.Undid, buffer.Path ) );
+        }
+
+        bool StillOpen() => ReferenceEquals( current(), session ) && session.Buffers.Contains( buffer );
+    }
+
     public void Update( SourceBuffer? buffer, IReadOnlyDictionary<string, List<Control>> commands, Func<string, string?> unavailable )
     {
         const int bytesPerMebibyte = 1 << 20;

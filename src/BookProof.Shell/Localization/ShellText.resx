@@ -906,4 +906,13 @@
   <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
     <value>Interface language: Српски (ћирилица)</value>
   </data>
+  <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
+    <value>{0} {1} draft edit · shared Code/Design history · committed book unchanged</value>
+  </data>
+  <data name="Redid" xml:space="preserve">
+    <value>Redid</value>
+  </data>
+  <data name="Undid" xml:space="preserve">
+    <value>Undid</value>
+  </data>
 </root>

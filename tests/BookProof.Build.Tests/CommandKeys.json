@@ -944,6 +944,37 @@
         "Validation",
         "VisibleReferenceSources"
       ]
+    },
+    "ContentSelection": {
+      "sources": [
+        "BookProof.SourceEditing/Editor/Selection/SourceContentEdits.cs"
+      ],
+      "required": [
+        "FixTheInvalidSourceDraftBeforeTransformingIt",
+        "SelectARevisionParagraphInDesignOrCodeFirst",
+        "SelectAWritableRevisionXHTMLResourceFirst",
+        "SelectWritableRevisionXHTMLInCodeOrSplitFirst",
+        "SelectXhtmlForFormatting"
+      ]
+    },
+    "Clipboard": {
+      "sources": [
+        "BookProof.EditorSurfaces/Editing/EditorClipboard.cs",
+        "BookProof.SourceEditing/Clipboard/SourcePasteCommands.cs",
+        "BookProof.Shell/HistoryControls.cs"
+      ],
+      "required": [
+        "Copy",
+        "Cut",
+        "OpenTheParagraphToCutText",
+        "PasteAddedToDraft",
+        "PasteContextChanged",
+        "SelectAWritableRevisionXHTMLResourceFirst",
+        "SelectAll",
+        "SelectTextToCopyOrCut",
+        "SelectionCopied",
+        "SelectionCut"
+      ]
     }
   }
 }

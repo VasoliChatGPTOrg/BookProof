@@ -8,86 +8,37 @@ public sealed partial class StudioWindow
 
     private HistoryControls DraftHistory => field ??= new( () => Session, Events, ActivateRenderedSubview, ExecuteAsync, message => GlobalStatus.Text = message );
 
-    private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer )
+    private void AttachDesignDraftMenu( TextBox edit, SourceBuffer buffer ) =>
+        DraftHistory.AttachDesignMenu( edit, buffer, UiText.Lookup, AddDesignContextCommands );
+
+    private Task UndoOrRedoAsync( bool redo ) => DraftHistory.StepAsync( ActiveDraftBuffer, redo, CommandRefused,
+        PrepareDraftStep, CaptureHistorySelection, RefreshHistoryDesignAsync, RefreshHistoryCommands, RefreshAfterStructureChangeAsync );
+
+    private bool PrepareDraftStep()
     {
-        var menu = new ContextMenu();
-        DraftHistory.AddMenu( menu, buffer, EditorView.Design );
-        var cut = new MenuItem
-        {
-            Header = UiText.Cut
-        };
-        var copy = new MenuItem
-        {
-            Header = UiText.Copy
-        };
-        var paste = new MenuItem
-        {
-            Header = ControlsText.PasteWithOptions
-        };
-        var all = new MenuItem
-        {
-            Header = UiText.SelectAll
-        };
-        cut.Click += ( _, _ ) => edit.Cut();
-        copy.Click += ( _, _ ) => edit.Copy();
-        paste.Click += ( _, _ ) => StartCommand( "paste" );
-        all.Click += ( _, _ ) => edit.SelectAll();
-        foreach ( var item in new[] { cut, copy, paste, all } )
-        {
-            menu.Items.Add( item );
-        }
+        ActiveSourceCompletion?.Close();
+        CaptureWorkspaceReading();
+        return _activeText?.IsKeyboardFocusWithin == true;
+    }
 
-        var showCommands = AddDesignContextCommands( menu, () => ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Design ) );
-
-        // The menu carries the action that shows its state, so the state can also be shown without a pointer.
-        menu.Tag = ( Action ) ShowState;
-        menu.Opening += ( _, _ ) => ShowState();
-
-        edit.ContextMenu = menu;
-        return;
-
-        void ShowState()
+    private void CaptureHistorySelection( SourceBuffer buffer )
+    {
+        if ( Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
         {
-            cut.IsEnabled = !edit.IsReadOnly && edit.SelectionStart != edit.SelectionEnd;
-            copy.IsEnabled = edit.SelectionStart != edit.SelectionEnd;
-            paste.IsEnabled = !edit.IsReadOnly;
-            showCommands();
+            Linked.CaptureCodeSelection( buffer, code, State.ViewFor( buffer.Side, buffer.Path ) );
         }
     }
 
-    private async Task UndoOrRedoAsync( bool redo )
+    private Task RefreshHistoryDesignAsync( bool focused )
     {
-        if ( CommandRefused( redo ? "redo" : "undo" ) )
-            return;
-        var buffer = ActiveDraftBuffer;
-        if ( buffer is not null && Session.DescribeHistory( buffer, redo ).Scope == HistoryScope.Draft )
-        {
-            ActiveSourceCompletion?.Close();
-            CaptureWorkspaceReading();
-            var designFocused = _activeText?.IsKeyboardFocusWithin == true;
-            await Session.StepHistoryAsync( buffer, redo );
+        _focusRestoredDocument = focused;
+        return RefreshAfterDraftEditAsync();
+    }
 
-            if ( !designFocused && State.ViewFor( buffer.Side, buffer.Path ).ActiveSubview == EditorView.Code && Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var code ) )
-            {
-                Linked.CaptureCodeSelection( buffer, code, State.ViewFor( buffer.Side, buffer.Path ) );
-            }
-
-            if ( State.Editor == EditorView.Design || designFocused )
-            {
-                _focusRestoredDocument = designFocused;
-                await RefreshAfterDraftEditAsync();
-            }
-            else
-            {
-                UpdateDocumentStatus();
-                UpdateFileCommands();
-            }
-            GlobalStatus.Text = UiText.Format( UiText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? UiText.Redid : UiText.Undid, buffer.Path );
-            return;
-        }
-        await Session.StepHistoryAsync( buffer, redo );
-
-        await RefreshAfterStructureChangeAsync();
+    private void RefreshHistoryCommands()
+    {
+        UpdateDocumentStatus();
+        UpdateFileCommands();
     }
 
     private void UpdateHistoryCommands() => DraftHistory.Update( ActiveDraftBuffer, Commands, CommandUnavailable );

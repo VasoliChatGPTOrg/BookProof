@@ -906,4 +906,13 @@
   <data name="SerbianCyrillicInterfaceLanguage" xml:space="preserve">
     <value>Jezik interfejsa: Srpski (ćirilica)</value>
   </data>
+  <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
+    <value>{0} {1} izmena nacrta · zajednička istorija Koda i Dizajna · potvrđena knjiga je nepromenjena</value>
+  </data>
+  <data name="Redid" xml:space="preserve">
+    <value>Ponovljeno</value>
+  </data>
+  <data name="Undid" xml:space="preserve">
+    <value>Opozvano</value>
+  </data>
 </root>

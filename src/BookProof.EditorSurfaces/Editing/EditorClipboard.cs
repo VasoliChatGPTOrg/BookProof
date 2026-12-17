@@ -77,7 +77,7 @@ public sealed class EditorClipboard( IDesignRangeHost host, DocumentViews views,
                 display.Copy();
                 break;
         }
-        host.Report( text( cut ? "SelectionCut" : "SelectionCopied" ) );
+        host.Report( cut ? text( "SelectionCut" ) : text( "SelectionCopied" ) );
     }
 
     private async Task CopyDesignRangeAsync( SourceBuffer buffer, DocumentSelection range, bool cut )

@@ -172,9 +172,6 @@
   <data name="DraftComparisonHelp" xml:space="preserve">
     <value>Ово уређено окно приказује свој нацрт или последњи исправан преглед без ознака потврђених разлика. Поређење и Измене користе потврђене изворе.</value>
   </data>
-  <data name="DraftEditSharedCodeDesignHistoryCommittedBookUnchanged" xml:space="preserve">
-    <value>{0} {1} измена нацрта · заједничка историја Кода и Дизајна · потврђена књига је непромењена</value>
-  </data>
   <data name="EPUB" xml:space="preserve">
     <value>EPUB</value>
   </data>
@@ -408,9 +405,6 @@
   </data>
   <data name="ReadOnlyOriginal" xml:space="preserve">
     <value>Оригинал само за читање</value>
-  </data>
-  <data name="Redid" xml:space="preserve">
-    <value>Поновљено</value>
   </data>
   <data name="RecoveryCopyCouldNotBeWritten" xml:space="preserve">
     <value>Верзију за опоравак није могуће уписати: {0}</value>
@@ -729,9 +723,6 @@
   </data>
   <data name="ToggleReviewedStatus" xml:space="preserve">
     <value>Укључи или искључи статус прегледано</value>
-  </data>
-  <data name="Undid" xml:space="preserve">
-    <value>Опозвано</value>
   </data>
   <data name="NoReplacementToUndo" xml:space="preserve">
     <value>У овом приказу нема замене коју можете да поништите.</value>
