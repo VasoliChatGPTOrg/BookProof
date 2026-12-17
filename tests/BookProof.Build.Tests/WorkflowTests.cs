@@ -25,6 +25,20 @@ public sealed class WorkflowTests
     private static IEnumerable<YamlNode> Steps( YamlNode job ) =>
         ( ( YamlSequenceNode ) job[ "steps" ] ).Children;
 
+    // MOD-23, #666. A prepared plan alone cannot prove that the package tests ran.
+    [ Fact ]
+    public void OnlyVerifiedCompositionReportsPackageProvenance()
+    {
+        Assert.Contains( Steps( Jobs[ "prepare" ] ), step => Field( step, "run" )?.Contains( "module_report.py scope" ) == true );
+        var steps = Steps( Jobs[ "module-builds" ] ).ToList();
+        var verify = steps.FindIndex( step => Field( step, "run" )?.Contains( "module_build.py build --cache-only" ) == true );
+        var report = Assert.Single( steps, step => Field( step, "uses" ) == "actions/github-script@v9"
+            && Field( step[ "with" ], "script" )?.Contains( "verification-summary/packages.cjs" ) == true );
+        Assert.True( verify >= 0 && steps.IndexOf( report ) > verify );
+        Assert.Null( Field( report, "if" ) );
+        Assert.Contains( "composition.lock.json", Field( report[ "with" ], "script" ) );
+    }
+
     // MOD-23, #666. Module builds run by default. Downstream work requires the owner's explicit integration input.
     [ Fact ]
     public void OnlyExplicitDispatchEnablesIntegration()

@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_module_build import FIRST_COMMIT, SECOND_COMMIT, ROOT, inputs, module
+from test_module_build import ROOT, inputs, module
 from module_build import plan
-from module_report import package_report, scope_report
+from module_report import scope_report
 
 
 class ModuleReportTests(unittest.TestCase):
@@ -231,18 +231,3 @@ class ModuleReportTests(unittest.TestCase):
         self.assertIn('| Integration | 0 | 0 | 0 |', report)
         self.assertIn('**0** nonblank application lines in 0 files', report)
         self.assertNotIn('| Source location |', report)
-
-    def test_only_other_commits_are_identified_as_reused(self):
-        # #666: the lock proves provenance but cannot distinguish a same-commit retry from a fresh build.
-        report = package_report([{'id': 'BookProof.Module.A', 'source_commit': FIRST_COMMIT},
-                                 {'id': 'BookProof.Module.B', 'source_commit': SECOND_COMMIT}], SECOND_COMMIT)
-        self.assertIn('Reused **1 of 2** packages from other commits', report)
-        self.assertIn(f'/commit/{FIRST_COMMIT}) | Reused |', report)
-        self.assertIn(f'/commit/{SECOND_COMMIT}) | Current commit |', report)
-
-    def test_only_the_completed_composition_reports_verified_packages(self):
-        # #666: a prepared plan alone must never claim that the package tests ran.
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        self.assertLess(workflow.index('module_report.py scope'), workflow.index('# Generated module jobs'))
-        composition = workflow.split('  module-builds:\n', 1)[1].split('  intermodule-tests:\n', 1)[0]
-        self.assertLess(composition.index('module_build.py build --cache-only'), composition.index('module_report.py packages'))

@@ -756,7 +756,11 @@ jobs:
       - name: Verify receipts and lock the complete composition
         run: python3 scripts/module_build.py build --cache-only
       - name: Show the source of each verified package
-        run: python3 scripts/module_report.py packages >> "$GITHUB_STEP_SUMMARY"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const lock = require("./.bookproof/modules/composition.lock.json");
+            await require("./.github/actions/verification-summary/packages.cjs")({context, core}, lock.modules);
       - name: Publish the exact package composition for platform jobs
         uses: actions/upload-artifact@v7
         with:

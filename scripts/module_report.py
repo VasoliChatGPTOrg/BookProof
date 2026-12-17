@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Describe the registered C# owners and the exact packages selected by the module workflow."""
+"""Describe the registered C# owners."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
 
 from auto_cleanup import git, integration_format_paths, owned_paths
-from module_build import REGISTRY, ROOT, SOURCE_REPOSITORY, WORK, dependency_closure
+from module_build import REGISTRY, ROOT, dependency_closure
 
 
 def scope_report(root, paths, registry):
@@ -158,30 +158,12 @@ def owner_row(owner, paths, sizes):
     return f'| {owner} | ' + ' | '.join(f'{value:,}' for value in values) + ' |'
 
 
-def package_report(entries, commit):
-    """The verified lock records a package's source SHA even when a retry reuses the very same commit."""
-    reused = sum(entry['source_commit'] != commit for entry in entries)
-    rows = [f'### Verified packages ({len(entries)})', '',
-            f'Reused **{reused} of {len(entries)}** packages from other commits. The source SHA identifies the tested binary.',
-            'A cleanup commit appears only when verified corrections change files.', '',
-            '| Package | Source commit | Origin |', '| --- | --- | --- |']
-    for entry in entries:
-        source = entry['source_commit']
-        origin = 'Current commit' if source == commit else 'Reused'
-        rows.append(f"| {entry['id']} | [`{source[:8]}`]({SOURCE_REPOSITORY}/commit/{source}) | {origin} |")
-    return '\n'.join(rows)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('report', choices=('scope', 'packages'))
-    args = parser.parse_args()
-    if args.report == 'scope':
-        paths = git('ls-files', '-z', '--', 'src', 'tests', 'tools').decode().split('\0')
-        print(scope_report(ROOT, paths, json.loads((ROOT / REGISTRY).read_text())))
-    else:
-        lock = json.loads((ROOT / WORK / 'composition.lock.json').read_text())
-        print(package_report(lock['modules'], git('rev-parse', 'HEAD').decode().strip()))
+    parser.add_argument('report', choices=("scope",))
+    parser.parse_args()
+    paths = git("ls-files", "-z", "--", "src", "tests", "tools").decode().split("\0")
+    print(scope_report(ROOT, paths, json.loads((ROOT / REGISTRY).read_text())))
 
 
 if __name__ == '__main__':
