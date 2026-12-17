@@ -81,6 +81,19 @@ jobs:
         uses: ./.github/actions/verification-summary
         with:
           module: ${{ inputs.module }}
+      - name: Report coverage of the tested package
+        if: ${{ !cancelled() && steps.receipt.outputs.verified == 'false' && hashFiles(format('.bookproof/module-reports/{0}/tests/*/*.cobertura.xml', inputs.module)) != '' }}
+        run: |
+          # VSTest also copies attachments under the machine directory. Read only the run-ID copies.
+          reports=".bookproof/module-reports/$MODULE_ID/tests/*/*.cobertura.xml"
+          assemblies=$(jq -er --arg id "$MODULE_ID" '
+            .modules[] | select(.id == $id) |
+            [.assets[] | split("/")[-1] | select(startswith("BookProof.") and endswith(".dll")) | "+" + rtrimstr(".dll")]
+            | unique | join(";") | select(length > 0)' build/modules.json)
+          dotnet tool exec dotnet-reportgenerator-globaltool@5.6.3 --allow-roll-forward -- \
+            "-reports:$reports" "-targetdir:$RUNNER_TEMP/coverage" \
+            "-assemblyfilters:$assemblies" -reporttypes:MarkdownSummaryGithub
+          cat "$RUNNER_TEMP/coverage/SummaryGithub.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Identify a verified cleanup patch
         id: patch
         if: failure()
