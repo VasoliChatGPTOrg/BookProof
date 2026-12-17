@@ -230,8 +230,9 @@ author-character insertion, quote pairing, punctuation, text transformations,
 transliteration, OCR diagnostics and their previews. It depends on Core for
 text ranges, shared script and language primitives, preferences and change
 records. Preparation, Proofing, Automation and Formatting use the same rules.
-Tests for these rules, including persistence and undo scenarios, run in
-`BookProof.Typography.Tests`. The workspace layout is optional.
+Document-only tests run in `BookProof.Typography.Tests` without Projects,
+Validation or the session fixtures. `BookProof.Formatting.Tests` exercises
+draft undo, export and preference persistence with a live session. The workspace layout is optional.
 
 ## Reviewed state
 

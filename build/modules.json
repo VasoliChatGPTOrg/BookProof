@@ -611,8 +611,8 @@
       "version": "1.0.0",
       "project": "src/BookProof.Typography/BookProof.Typography.csproj",
       "assets": ["lib/net11.0/BookProof.Typography.dll"],
-      "dependencies": ["BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Core", "BookProof.Module.Projects", "BookProof.Module.Validation"],
-      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "dependencies": ["BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Core"],
+      "inputs": ["build/test-host", "tests/BookProof.TestFixtures/DocumentFixtures.cs"],
       "tests": [
         {
           "project": "tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj",
@@ -885,7 +885,7 @@
         "lib/net11.0/sr-Cyrl/BookProof.Formatting.resources.dll"
       ],
       "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Typography", "BookProof.Module.DocumentSurfaces", "BookProof.Module.EditorSurfaces", "BookProof.Module.SourceEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.TextComparison"],
-      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.Catalog.TestFixtures", "tests/BookProof.TestFixtures", "tests/BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"],
       "tests": [
         {
           "project": "tests/BookProof.Formatting.Tests/BookProof.Formatting.Tests.csproj",
