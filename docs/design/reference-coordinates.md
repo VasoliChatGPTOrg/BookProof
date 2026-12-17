@@ -183,6 +183,14 @@ read.
 - **Verification and correction**: `Verify` makes a coordinate verified and dismisses its alternatives; `Correct` replaces its label
   with one the scheme accepts and makes it verified; `Assign` adds a verified label by hand on a scan page, unplaced or at an anchor.
   Each is one Undo step through `ChangeReferences`; the evidence that was read always stays.
+- **Caret and page markers (#686)**: `ReferenceCaretAnchors.At` anchors a place of a committed source (the editor caret) by the first
+  words of the visible text after it in the innermost element with an ID, at their offset in that element's text; a caret inside a tag,
+  without following text, outside named elements or in a repeated ID is reported, and a pending draft is refused. `ReferencePageMarkers
+  .Capture` turns the page-break markers and page-list targets a book already carries (#435 `SourcePages`) into observed coordinates of
+  a chosen scheme on the revision or the original, anchored after each marker, with the label as written as evidence; it adds nothing
+  twice, confirms or reports a conflict at an occupied place, keeps unplaceable pages unplaced and reports labels the scheme cannot read.
+  `SourceCoordinateWorkbench.AssignAtCaret` (either side, on the shown scan page) and `ImportPageMarkersAsync` commit them as one Undo
+  step; the dialog does not offer them yet.
 - **GUI**: the `source-coordinates` command (command search, a revision with a loaded scan) opens the Source coordinates dialog. It
   defines a scheme for the scan's edition (a prefix such as A or B, or no prefix for printed page numbers), imports the chosen
   scheme's markers off the UI thread, lists each coordinate with its certainty, other readings, PDF and printed page, misread

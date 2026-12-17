@@ -984,4 +984,25 @@
   <data name="CslTooManyItems" xml:space="preserve">
     <value>More than {0} bibliographic items cannot be rendered at once.</value>
   </data>
+  <data name="SourceCoordinatesAssignedAtCaret" xml:space="preserve">
+    <value>{0} is added at “{1}” on PDF page {2}.</value>
+  </data>
+  <data name="SourceCoordinatesPageMarkersImported" xml:space="preserve">
+    <value>Imported from the book’s page markers: {0} added, {1} already captured, {2} agree with existing places, {3} conflict with them, {4} not placed, {5} not labels of the scheme.</value>
+  </data>
+  <data name="SourceCoordinatesNoSideText" xml:space="preserve">
+    <value>This text is not loaded.</value>
+  </data>
+  <data name="SourceCoordinatesCaretInsideMarkup" xml:space="preserve">
+    <value>Place the caret in the text of a document of the reading order, not inside a tag.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoText" xml:space="preserve">
+    <value>No text follows the caret in this document.</value>
+  </data>
+  <data name="SourceCoordinatesCaretNoElementId" xml:space="preserve">
+    <value>The text after the caret is in no element with an ID; give the paragraph an ID first.</value>
+  </data>
+  <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
+    <value>The ID of the element at the caret is repeated, so the place cannot be anchored.</value>
+  </data>
 </root>

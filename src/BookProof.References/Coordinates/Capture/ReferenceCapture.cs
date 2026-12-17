@@ -232,7 +232,7 @@ public static class ReferenceCapture
         page == marker.PdfPage && string.Equals( provenance.Scan, scan, StringComparison.OrdinalIgnoreCase ) &&
         provenance.Evidence == marker.Evidence;
 
-    private static bool SamePlace( CitationAnchor? existing, CitationAnchor anchor ) => existing is not null && existing.Path == anchor.Path &&
+    internal static bool SamePlace( CitationAnchor? existing, CitationAnchor anchor ) => existing is not null && existing.Path == anchor.Path &&
         existing.ElementId == anchor.ElementId && existing.Start == anchor.Start;
 
     private static string FreeIdentifier( string stem, IEnumerable<string> taken )
