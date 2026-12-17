@@ -53,6 +53,27 @@ public sealed partial class PrintWorkspace( IPrintWorkspaceHost host ) : IDispos
     /// <summary>Whether the workspace shows the print preview: the Print workspace, over an open revision.</summary>
     private bool PrintPreviewOffered => host.PreviewOffered;
 
+    /// <summary>Reuse the live panel and its view when either host rebuilds the workspace layout.</summary>
+    public PrintPreviewPanel PreparePreviewPane()
+    {
+        var panel = PrintPreview;
+        switch ( panel.Parent )
+        {
+            case Panel parent:
+                parent.Children.Remove( panel );
+                break;
+            case Decorator decorator:
+                decorator.Child = null;
+                break;
+            case ContentControl host:
+                host.Content = null;
+                break;
+        }
+
+        QueuePrintPreview();
+        return panel;
+    }
+
     private PrintPreviewPanel BuildPrintPreview()
     {
         var panel = new PrintPreviewPanel( host.Options );

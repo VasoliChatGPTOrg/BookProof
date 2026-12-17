@@ -42,6 +42,24 @@ public sealed partial class PrintWorkspace
         router.Register( "print-profile-export", ExportPrintProfileAsync, host.RevisionUnavailable );
     }
 
+    /// <summary>Refresh view toggles and comparison availability without resolving unrelated profile settings.</summary>
+    public void RefreshPreviewCommands( IEnumerable<PrintRibbonCommand> commands, Action<string, bool> showToggle, Action<PrintRibbonCommand> refreshAvailability )
+    {
+        foreach ( var command in commands )
+        {
+            if ( command.Binding.Preview is not { } preview )
+                continue;
+            if ( command.Checkable )
+            {
+                showToggle( command.Id, PrintPreviewCommandState( preview ) );
+            }
+            if ( preview == PrintPreviewCommand.Compare )
+            {
+                refreshAvailability( command );
+            }
+        }
+    }
+
     /// <summary>Whether a print command that mirrors the profile is on: its toggle is on, or the profile resolves to its choice.</summary>
     public bool? CommandState( PrintRibbonCommand command )
     {

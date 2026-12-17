@@ -98,6 +98,35 @@ public sealed class PrintSetupTests
         }
     }
 
+    // #700, #658. Layout changes must reuse the portable preview even without a desktop print engine.
+    [ AvaloniaFact ]
+    public void PreviewSurvivesLayoutChanges()
+    {
+        LoadPrintStyles();
+        PreviewHost host = new( new PrintSettingsPanel( new NameScope(), new Favorites() ) );
+        using var workspace = new PrintWorkspace( host );
+        var panel = workspace.PrintPreview;
+        StackPanel stack = new();
+        stack.Children.Add( panel );
+        Assert.Same( panel, workspace.PreparePreviewPane() );
+        Assert.Empty( stack.Children );
+        Border frame = new() { Child = panel };
+        Assert.Same( panel, workspace.PreparePreviewPane() );
+        Assert.Null( frame.Child );
+        ContentControl content = new() { Content = panel };
+        Assert.Same( panel, workspace.PreparePreviewPane() );
+        Assert.Null( content.Content );
+        Assert.Equal( PrintSetupText.PrintPreviewNeedsDesktop, panel.Message );
+
+        var commands = PrintRibbonCommands.Create();
+        Dictionary<string, bool> toggles = new();
+        List<PrintRibbonCommand> availability = new();
+        workspace.RefreshPreviewCommands( commands, toggles.Add, availability.Add );
+        Assert.Equal( "print-compare", Assert.Single( availability ).Id );
+        Assert.Equal( commands.Where( command => command.Checkable && command.Binding.Preview.HasValue ).Select( command => command.Id ), toggles.Keys );
+        Assert.Equal( panel.View.Guides, toggles[ "print-margin-guides" ] );
+    }
+
     // #700 and #677: a host can replace a saved metric without changing the defaults for other views.
     [ AvaloniaFact ]
     public void PreviewRespectsHostMetrics()

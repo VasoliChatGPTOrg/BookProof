@@ -3865,6 +3865,11 @@ selection. The shared UI owns command-key recognition, bitmap decoding and the f
 print commands share with Automation dialogs. PrintSetup owns 538 catalog keys, including the names
 derived from the settings registry. Saved geometry keys stay unchanged.
 
+When a host rebuilds its layout, PrintSetup detaches the current preview from its old parent
+and queues a refresh without replacing the panel. It selects the preview toggles and the comparison
+command from the print bindings. Studio supplies the pane frame and applies the resulting command
+states through the shell router. The package test exercises all three parent types without a desktop engine.
+
 The package suite covers both Serbian scripts, dynamic labels, command bindings, history isolation,
 host layout overrides, preview limits and explicit consent for diagnostic book text. The existing
 desktop tests still check the native dialog and rendered output. Single-view checks cover an
