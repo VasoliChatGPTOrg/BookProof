@@ -10,7 +10,7 @@ const job = (id, conclusion, verification) => ({
     {name: 'Publish verified package for dependent modules', conclusion: 'success'}]
 });
 
-async function summary(jobs, results) {
+async function summary(jobs, results, schedule) {
   const record = {};
   const core = {
     setFailed: message => { record.failure = message; },
@@ -23,7 +23,7 @@ async function summary(jobs, results) {
   };
   const github = {rest: {actions: {}}, paginate: async () => jobs};
   const context = {repo: {owner: 'owner', repo: 'repo'}, runId: 1848, serverUrl: 'https://github.com'};
-  await report({github, core, context}, ['A', 'B'], results);
+  await report({github, core, context}, ['A', 'B'], results, undefined, schedule);
   return record;
 }
 
@@ -66,4 +66,17 @@ test('incomplete job timings report only the measured subset', async () => {
     started_at: '2026-12-17T05:00:00Z', completed_at: '2026-12-17T05:00:06Z'}], ['success', 'success']);
   assert.match(partial.text, /Measured 1\/2 module jobs · Window 0m 6s · 0.1 runner-minutes/);
   assert.deepEqual(partial.rows.map(row => row[2]), ['0m 6s', '—']);
+});
+
+// #670. A skipped empty wave is harmless. A skipped scheduled wave blocks composition.
+test('only planned waves can satisfy the composition gate', async () => {
+  const schedule = {cached: ['B'], count: 1};
+  const jobs = [job('A', 'success', 'success')];
+  const ok = await summary(jobs, ['success', 'success', 'skipped'], schedule);
+  assert.equal(ok.failure, undefined);
+  assert.deepEqual(ok.rows.map(row => row[1]), ['Passed', 'Verified in preparation']);
+  assert.ok((await summary([], ['success', 'skipped', 'skipped'], schedule)).failure);
+  assert.ok((await summary([], ['success', 'failure', 'skipped'], schedule)).failure);
+  const cached = await summary([], ['success', 'skipped', 'skipped'], {cached: ['A', 'B'], count: 0});
+  assert.equal(cached.failure, undefined);
 });

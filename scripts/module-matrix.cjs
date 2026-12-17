@@ -52,29 +52,65 @@ function jobs(modules) {
   });
 }
 
-function render(modules) {
+// #670. Compact the dependency graph after verifying the restored archives.
+// A fresh worker needs all of its transitive receipts, even through a cached parent.
+function schedule(modules, selection = {}) {
   const graph = jobs(modules);
+  const levels = new Map();
+  const workers = new Map();
+  const waves = [];
+  const cached = [];
+  for (const {members, upstream} of graph) {
+    for (const module of members) {
+      if (selection[module] === 'verified') {
+        cached.push(module);
+        continue;
+      }
+      const parents = upstream.filter(id => selection[id] !== 'verified');
+      const artifacts = parents.map(id => 'module-package-' + id);
+      if (parents.length < upstream.length || selection[module] === 'retest' ||
+          parents.some(id => selection[id] === 'retest')) artifacts.push('module-package-VerifiedBase');
+      const pattern = artifacts.length > 1 ? '{' + artifacts.join(',') + '}' : artifacts[0] ?? '';
+      workers.set(module, {parents, pattern});
+    }
+  }
+  function assign(module) {
+    if (levels.has(module)) return levels.get(module);
+    const {parents, pattern} = workers.get(module);
+    const index = Math.max(-1, ...parents.map(assign)) + 1;
+    levels.set(module, index);
+    (waves[index] ??= []).push({module, pattern});
+    return index;
+  }
+  for (const id of workers.keys()) assign(id);
+  return {waves, cached, count: waves.length, base: Object.keys(selection).length > 0};
+}
+
+function render(modules) {
+  const needs = ['prepare'];
   let text = `${start}${command}).\n`;
-  for (const {name, members, needs, upstream} of graph) {
-    const packages = upstream.length > 1 ? '{' + upstream.join(',') + '}' : upstream[0];
+  for (let index = 0; index < schedule(modules).count; ++index) {
+    const name = 'module-wave-' + (index + 1);
+    const previous = needs.at(-1);
     text += `  ${name}:
     name: \${{ matrix.module }}
-    needs: [${['prepare', ...needs].join(', ')}]
+    needs: [${index ? 'prepare, ' : ''}${previous}]
+    if: fromJSON(needs.prepare.outputs.schedule).count > ${index}
     strategy:
       fail-fast: false
       matrix:
-        module: [${members.join(', ')}]
+        include: \${{ fromJSON(needs.prepare.outputs.schedule).waves[${index}] }}
     uses: ./.github/workflows/module.yml
     with:
       module: \${{ matrix.module }}
-      upstream_pattern: '${packages ? 'module-package-' + packages : ''}'
+      upstream_pattern: \${{ matrix.pattern }}
     secrets:
       QODANA_TOKEN: \${{ secrets.QODANA_TOKEN }}
       AUTOFIX_TOKEN: \${{ secrets.AUTOFIX_TOKEN }}
 
 `;
+    needs.push(name);
   }
-  const needs = ['prepare', ...graph.map(job => job.name)];
   return text + `  module-builds:
     name: Verified module composition
     needs: [${needs.join(', ')}]
@@ -99,4 +135,4 @@ if (require.main === module) {
   else if (expected !== current) throw new Error(`Module graph changed. Run ${command}`);
 }
 
-module.exports = {jobs, update};
+module.exports = {jobs, schedule, update};

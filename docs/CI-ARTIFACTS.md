@@ -133,11 +133,15 @@ Local and global source inspection builds use its project path; integrated CI re
 into an exact-version PackageReference. Direct ProjectReference to a registered module is
 rejected in integrated mode. Module package tests must consume the package through the
 same reference mechanism. The shared builder rejects undeclared module dependencies
-and direct, unlocked PackageReference entries to registered packages. The planner builds only unavailable fingerprints, in topological
-order. Each module has a named Actions matrix job using the same reusable workflow.
-Only modules with identical prerequisites can share a matrix, and producers get their own
-job so consumers can start as soon as their inputs are ready. Each worker verifies the
-upstream packages from this run before consulting its own cache.
+and direct, unlocked PackageReference entries to registered packages. Before scheduling jobs, the standalone verifier checks archived packages from the previous batch
+in dependency order. It checks package contents, fingerprints and transitive dependency hashes.
+A cache miss or damaged archive schedules that module and affected consumers. Packages needing
+fresh test evidence stay in a separate candidate folder until the worker promotes them.
+
+Only scheduled modules appear in the active matrix. Independent jobs run in parallel within each
+dependency level. The workflow skips unused levels. Each worker verifies its upstream archives
+before consulting its own cache. The composition job checks the full set again before publishing
+a lock. A partially successful batch may seed the next cache but cannot publish a composition.
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate

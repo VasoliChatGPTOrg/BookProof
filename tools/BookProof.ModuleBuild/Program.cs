@@ -14,6 +14,12 @@ if ( args is [ "lock" or "verify" ] )
     return;
 }
 
+if ( args is [ "select" ] )
+{
+    Console.WriteLine( JsonSerializer.Serialize( store.SelectPackages(), BuildJson.Default.PackageHashes ) );
+    return;
+}
+
 var module = plan.Modules.Single( item => item.Id == args[ 1 ] );
 
 switch ( args )

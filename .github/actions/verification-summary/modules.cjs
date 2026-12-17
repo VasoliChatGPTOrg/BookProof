@@ -20,9 +20,9 @@ function outcome(job) {
   return 'No fresh evidence';
 }
 
-function verifiedOwners(registry, jobs) {
+function verifiedOwners(registry, jobs, cached = new Set()) {
   const verified = new Set(registry.modules.map(m => m.id)
-    .filter(id => ['Passed', 'Verified cache'].includes(outcome(jobs.get(id)))));
+    .filter(id => cached.has(id) || ['Passed', 'Verified cache'].includes(outcome(jobs.get(id)))));
   const areas = Object.entries(registry.functional_owners);
   const covered = areas.filter(([, ids]) => ids.length && ids.every(id => verified.has(id))).map(([area]) => area);
   return {
@@ -31,9 +31,14 @@ function verifiedOwners(registry, jobs) {
   };
 }
 
-module.exports = async ({github, context, core}, ids, results, registry) => {
-  // A missing, skipped or failed dependency must stop promotion even when the reporting API is unavailable.
-  if (results.length < 2 || results.some(result => result !== 'success')) {
+module.exports = async ({github, context, core}, ids, results, registry, schedule) => {
+  // Only empty waves may be skipped. The final composition still checks every receipt.
+  const cached = new Set(schedule?.cached);
+  const complete = schedule
+    ? results.filter(result => result === 'success').length === schedule.count + 1 &&
+      results.every(result => result === 'success' || result === 'skipped')
+    : results.length >= 2 && results.every(result => result === 'success');
+  if (!complete) {
     core.setFailed('Module verification is incomplete. The package composition cannot be promoted.');
   }
   const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
@@ -43,7 +48,7 @@ module.exports = async ({github, context, core}, ids, results, registry) => {
     .map(job => [job.name.slice(0, -suffix.length), job]));
   const entries = ids.map(id => {
     const job = byId.get(id);
-    const state = outcome(job);
+    const state = cached.has(id) ? 'Verified in preparation' : outcome(job);
     const link = job ? `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}/job/${job.id}` : '';
     const time = timing(job);
     const label = id.replace(/^BookProof\.Module\./, '');
@@ -54,13 +59,13 @@ module.exports = async ({github, context, core}, ids, results, registry) => {
   const states = Map.groupBy(rows, row => row[1]);
   const totals = Array.from(states, ([state, entries]) => `${state} · ${entries.length}`);
   const summary = core.summary.addHeading('Module verification', 2).addRaw(totals.join(' | '), true);
-  if (registry) summary.addRaw('\n' + verifiedOwners(registry, byId).summary, true);
+  if (registry) summary.addRaw('\n' + verifiedOwners(registry, byId, cached).summary, true);
   const times = entries.map(entry => entry.time).filter(Boolean);
   if (times.length) {
     const first = Math.min(...times.map(time => time.start));
     const last = Math.max(...times.map(time => time.end));
     const minutes = times.reduce((total, time) => total + time.seconds, 0) / 60;
-    summary.addRaw(`\nMeasured ${times.length}/${ids.length} module jobs · Window ${elapsed((last - first) / 1000)} · ` +
+    summary.addRaw(`\nMeasured ${times.length}/${ids.length - cached.size} module jobs · Window ${elapsed((last - first) / 1000)} · ` +
       `${minutes.toFixed(1)} runner-minutes · Longest job ${entries[0].label} (${elapsed(times[0].seconds)})`, true);
   }
   await summary.addTable([['Module', 'Outcome', 'Elapsed'].map(data => ({data, header: true})), ...rows]).write();

@@ -63,7 +63,9 @@ public sealed partial class WorkflowTests
                         Assert.Empty( verifier.Descendants( "BookProofModuleReference" ) );
                         break;
                     case "prepare":
-                        Assert.Equal( 1, count );
+                        // #670. Only the standalone archive verifier may follow the boundary test here.
+                        Assert.Equal( 2, count );
+                        Assert.Contains( "dotnet build tools/BookProof.ModuleBuild -c Release -m:1", commands );
                         Assert.StartsWith( "dotnet test tests/BookProof.Architecture.Tests ", commands[ build ] );
                         Assert.True( build < steps.FindIndex( step => Field( step, "id" ) == "module-plan" ) );
                         Assert.Null( Field( steps[ build ], "if" ) );

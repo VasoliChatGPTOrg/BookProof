@@ -85,6 +85,27 @@ public sealed class PackageStoreTests : IDisposable
         return project;
     }
 
+    // #670. Core test changes must not schedule binary consumers. Tampering must invalidate both.
+    [ Fact ]
+    public void SelectionSeparatesTestChangesFromBrokenDependencies()
+    {
+        PackagePair();
+        var edited = _producer with
+        {
+            Fingerprint = "changed-tests"
+        };
+        var store = new PackageStore( _root.FullName, new ModulePlan( [ edited, _consumer ], [] ) );
+        var selection = store.SelectPackages();
+        Assert.Equal( "retest", selection[ edited.Id ] );
+        Assert.Equal( "verified", selection[ _consumer.Id ] );
+        var ready = Path.Combine( _root.FullName, ".bookproof", "ready" );
+        Assert.True( File.Exists( Path.Combine( ready, "candidates", edited.FileName ) ) );
+        Assert.False( File.Exists( Path.Combine( ready, edited.FileName ) ) );
+        Assert.True( File.Exists( Path.Combine( ready, _consumer.FileName ) ) );
+        File.AppendAllText( Path.Combine( Cache, edited.FileName ), "tampered" );
+        Assert.Empty( store.SelectPackages() );
+    }
+
     private string PrepareUpstream()
     {
         PackagePair();
@@ -99,10 +120,7 @@ public sealed class PackageStoreTests : IDisposable
     public void RetestRequiresTheSameBinaryAndUnchangedPackageBytes()
     {
         var upstream = PrepareUpstream();
-        var package = _consumer with
-        {
-            Binary = new string( 'a', 64 )
-        };
+        var package = _consumer;
         _store.Upstream( package, true );
         var feed = Path.Combine( Work, "feed", package.FileName );
         File.Copy( Path.Combine( upstream, package.FileName ), feed );
@@ -191,8 +209,14 @@ public sealed class PackageStoreTests : IDisposable
     }
 
     private static Module CreateModule( string name, Dictionary<string, string> dependencies ) =>
-        new( "BookProof.Module." + name, Version, name, $"src/{name}/Library.csproj", [ "lib/net11.0/Library.dll" ],
-            [ new TestProject( $"tests/{name}/Tests.csproj" ) ], dependencies );
+        new( "BookProof.Module." + name,
+            Version,
+            name,
+            $"src/{name}/Library.csproj",
+            [ "lib/net11.0/Library.dll" ],
+            [ new TestProject( $"tests/{name}/Tests.csproj" ) ],
+            dependencies,
+            new string( 'a', 64 ) );
 
     private void PackagePair( string defect = "" )
     {
@@ -242,7 +266,7 @@ public sealed class PackageStoreTests : IDisposable
             new XElement( "package", metadata ).Save( manifest );
         }
         var hash = PackageVerifier.Hash( path );
-        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested );
+        var receipt = new Evidence( module.Fingerprint, hash, Commit, tested, module.Binary );
         File.WriteAllBytes( path + ".json", JsonSerializer.SerializeToUtf8Bytes( receipt, BuildJson.Default.Evidence ) );
         return hash;
     }

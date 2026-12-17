@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {test} = require('node:test');
-const {jobs, update} = require('../../../scripts/module-matrix.cjs');
+const {jobs, schedule, update} = require('../../../scripts/module-matrix.cjs');
 const {modules} = require('../../../build/modules.json');
 
 // MOD-23 (#666). The checked-in workflow must expose each package exactly once with only direct producers as prerequisites.
@@ -45,4 +45,24 @@ test('only the marked section is replaced', () => {
   assert.equal(update(next, modules), next);
   assert.throws(() => update(old + old, modules), /one generated/);
   assert.throws(() => update('', modules), /one generated/);
+});
+
+// #670. A Core-only test change schedules exactly one worker across the full registry.
+test('verified archives shrink the real module matrix', () => {
+  const ready = Object.fromEntries(modules.map(m => [m.id, 'verified']));
+  assert.deepEqual(schedule(modules, ready).waves, []);
+  const core = 'BookProof.Module.Core';
+  ready[core] = 'retest';
+  const one = schedule(modules, ready);
+  assert.deepEqual(one.waves, [[{module: core, pattern: 'module-package-VerifiedBase'}]]);
+  assert.equal(one.cached.length, modules.length - 1);
+  const cold = schedule(modules);
+  const seen = new Set();
+  for (const wave of cold.waves) {
+    for (const {module} of wave) {
+      for (const parent of modules.find(m => m.id === module).dependencies ?? []) assert.ok(seen.has(parent));
+    }
+    for (const {module} of wave) seen.add(module);
+  }
+  assert.equal(seen.size, modules.length);
 });

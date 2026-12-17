@@ -57,40 +57,28 @@ internal sealed partial class PackageStore
         File.Copy( Path.Combine( root, "BookProof.slnx.DotSettings" ), path + ".DotSettings", true );
     }
 
-    internal bool Cached( Module module ) => CachedPackage( module, false ) is not null;
-
-    internal string? Retest( Module module ) => CachedPackage( module, true );
-
-    private string? CachedPackage( Module module, bool retest )
+    internal bool Cached( Module module )
     {
         var path = Path.Combine( _cache, module.FileName );
         if ( !File.Exists( path ) || !File.Exists( path + ".json" ) )
+            return false;
+        return PreviousBinary( module, path, Upstream( module, false ) )?.Fingerprint == module.Fingerprint;
+    }
+
+    internal string? Retest( Module module )
+    {
+        var path = Path.Combine( root, ".bookproof", "module-upstream", "candidates", module.FileName );
+        if ( !File.Exists( path ) )
         {
+            path = Path.Combine( _cache, module.FileName );
+        }
+        if ( !File.Exists( path ) || !File.Exists( path + ".json" ) )
             return null;
-        }
-        var dependencies = Upstream( module, false );
-        try
-        {
-            var receipt = Receipt( path );
-            if ( retest )
-            {
-                if ( module.Binary is not { Length: 64 } || module.Binary != receipt.Binary )
-                    return null;
-                // A prior test run can qualify only the immutable package for a fresh test run.
-                VerifyBinary( module, path, receipt, dependencies );
-                File.Copy( path, Path.Combine( Feed, module.FileName ), true );
-            }
-            else
-            {
-                Verify( module, path, receipt, dependencies );
-            }
-            return receipt.SourceCommit;
-        }
-        catch ( Exception error ) when ( error is JsonException or InvalidDataException or IOException or InvalidOperationException or System.Xml.XmlException )
-        {
-            Console.Error.WriteLine( $"Rejected cached package {module.Id}: {error.Message}" );
+        var receipt = PreviousBinary( module, path, Upstream( module, false ) );
+        if ( receipt is null )
             return null;
-        }
+        File.Copy( path, Path.Combine( Feed, module.FileName ), true );
+        return receipt.SourceCommit;
     }
 
     internal string Candidate( Module module, string commit )
