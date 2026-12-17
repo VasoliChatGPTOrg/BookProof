@@ -67,7 +67,7 @@ public sealed partial class RichContentSuite
         refusal = null;
         Assert.True( router.Unavailable( "list" ) is null && await router.ExecuteAsync( "ordered-list" ) == "Profile" );
         Assert.True( await router.ExecuteAsync( "indent-list" ) == ErrorText.SelectListItemsToChangeNesting );
-        Assert.True( applied.Count == 0 );
+        Assert.Empty( applied );
         items = true;
         restricted = false;
         foreach ( var id in ids )
@@ -103,10 +103,10 @@ public sealed partial class RichContentSuite
         var list = XDocument.Parse( result.Text ).Descendants( html + "ol" ).Single();
         var items = list.Elements( html + "li" ).ToArray();
         Assert.True( items is [ { Value: "First" }, { Value: "Second" } ] );
-        Assert.True( items[ 1 ].Descendants( html + "em" ).Single().Value == "Second" );
+        Assert.Equal( "Second", items[ 1 ].Descendants( html + "em" ).Single().Value );
         Assert.True( result.Anchor > result.Active && result.Active == OffsetOf( result.Text, "First" ) );
         Assert.True( pending.IsCurrent() && source == buffer.Draft );
         session.UpdateDraft( buffer, source.Replace( "First", "Updated", StringComparison.Ordinal ) );
-        Assert.True( !pending.IsCurrent() );
+        Assert.False( pending.IsCurrent() );
     }
 }

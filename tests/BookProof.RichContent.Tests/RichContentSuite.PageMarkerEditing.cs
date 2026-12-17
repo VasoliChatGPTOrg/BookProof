@@ -48,8 +48,8 @@ public sealed partial class RichContentSuite
         var xml = XDocument.Parse( result.Text );
         var marker = ListElement( xml, target.Id );
         Assert.True( marker.Value.Length == 0 && !marker.IsEmpty && marker.Attribute( "role" )?.Value == "doc-pagebreak" );
-        Assert.True( marker.Attribute( XName.Get( "type", NoteNamespace ) )?.Value == "pagebreak" );
-        Assert.True( ListElement( xml, "word" ).Value == "phač😀" );
+        Assert.Equal( "pagebreak", marker.Attribute( XName.Get( "type", NoteNamespace ) )?.Value );
+        Assert.Equal( "phač😀", ListElement( xml, "word" ).Value );
         Assert.True( result.Text.StartsWith( source[ .. caret ], StringComparison.Ordinal )
             && result.Text.EndsWith( source[ caret .. ], StringComparison.Ordinal ) );
         var after = TextProjection.Build( session.Project.After!, new(), cancellationToken: TestContext.Current.CancellationToken );
@@ -101,7 +101,7 @@ public sealed partial class RichContentSuite
         Assert.Contains( "../book.xhtml?x=1&amp;y=2#new-page", other.Draft, StringComparison.Ordinal );
         Assert.Contains( "https://example.org/book.xhtml#old-page", other.Draft, StringComparison.Ordinal );
         var navigation = session.Project.After!.GetResourceSource( "navigation.xml" );
-        Assert.True( XDocument.Parse( navigation ).Descendants().Attributes().Count( attribute => attribute.Value == "book.xhtml#new-page" ) == 2 );
+        Assert.Equal( 2, XDocument.Parse( navigation ).Descendants().Attributes().Count( attribute => attribute.Value == "book.xhtml#new-page" ) );
         var reloaded = await Book.LoadBytesAsync( "pages.epub", await session.Project.After.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetResourceSource( "navigation.xml" ) == navigation );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path
@@ -122,7 +122,7 @@ public sealed partial class RichContentSuite
     {
         var source = XhtmlSource( "<p id='taken'>Al&amp;pha<span id='bookproof-page-1' role='doc-pagebreak' aria-label='1'></span></p>" );
         var caret = source.IndexOf( "Al", StringComparison.Ordinal ) + 1;
-        Assert.True( SourcePageMarkers.Describe( source, caret, caret, ct: TestContext.Current.CancellationToken ).Id == "bookproof-page-2" );
+        Assert.Equal( "bookproof-page-2", SourcePageMarkers.Describe( source, caret, caret, ct: TestContext.Current.CancellationToken ).Id );
         foreach ( var edit in new[]
         {
             new PageMarkerEdit( "2", "taken" ),

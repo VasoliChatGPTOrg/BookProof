@@ -48,12 +48,12 @@ public sealed partial class RichContentSuite : BookFixtureSuite
         var actions = TableCommands.Actions;
         Assert.True( actions.Length == 12 && actions.Select( action => action.Id ).Distinct().Count() == actions.Length );
         Assert.True( actions.Select( action => action.Operation ).SequenceEqual( Enum.GetValues<TableOperation>() ) );
-        Assert.True( actions.Single( action => action.OfferedInDialog( false ) ).Id == "insert-table" );
+        Assert.Equal( "insert-table", actions.Single( action => action.OfferedInDialog( false ) ).Id );
         var existing = actions.Where( action => action.OfferedInDialog( true ) ).ToArray();
         Assert.True( existing.Length == 10 && existing.All( action => action.Operation is not ( TableOperation.Insert or TableOperation.MergeCells ) ) );
-        Assert.True( TableCommands.InitialOperation( false, TableOperation.Insert ) == TableOperation.Insert );
-        Assert.True( TableCommands.InitialOperation( true, TableOperation.Insert ) == TableOperation.RowBelow );
-        Assert.True( TableCommands.InitialOperation( true, TableOperation.Caption ) == TableOperation.Caption );
+        Assert.Equal( TableOperation.Insert, TableCommands.InitialOperation( false, TableOperation.Insert ) );
+        Assert.Equal( TableOperation.RowBelow, TableCommands.InitialOperation( true, TableOperation.Insert ) );
+        Assert.Equal( TableOperation.Caption, TableCommands.InitialOperation( true, TableOperation.Caption ) );
     }
 
     // #646. On b943f0c7 the palette offered row operations on plain text while the Inspector hid them.
@@ -88,7 +88,7 @@ public sealed partial class RichContentSuite : BookFixtureSuite
         Assert.True( await router.ExecuteAsync( "insert-table" ) is null && dialogs is [ TableOperation.Insert ] );
         foreach ( var id in ids.Skip( 1 ) )
         {
-            Assert.True( await router.ExecuteAsync( id ) == "sr SelectMatchingDocumentObject" );
+            Assert.Equal( "sr SelectMatchingDocumentObject", await router.ExecuteAsync( id ) );
         }
 
         Assert.True( changes.Count == 0 && dialogs.Count == 1 );

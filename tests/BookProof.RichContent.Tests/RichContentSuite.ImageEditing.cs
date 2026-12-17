@@ -78,7 +78,7 @@ public sealed partial class RichContentSuite
         var package = ImagePackage( book );
         var ids = package.Descendants().Attributes( "id" ).Select( attribute => attribute.Value ).ToArray();
         Assert.True( ids.Distinct().Count() == ids.Length );
-        Assert.True( XDocument.Parse( buffer.Draft ).Descendants().Count( element => element.Name.LocalName == "img" ) == 2 );
+        Assert.Equal( 2, XDocument.Parse( buffer.Draft ).Descendants().Count( element => element.Name.LocalName == "img" ) );
     }
 
     [ Fact( DisplayName = "Image attribute edits preserve IDs classes inline source and explicit decorative alternative text" ) ]
@@ -178,8 +178,8 @@ public sealed partial class RichContentSuite
         session.UpdateDraft( buffer, xhtml + "</body></html>" );
         var result = await session.RemoveImageAsync( buffer, target, target, ct: TestContext.Current.CancellationToken );
         var document = XDocument.Parse( result.Text );
-        Assert.True( document.Descendants().Single( element => element.Name.LocalName == "img" ).Attribute( "alt" )?.Value == "Shared" );
-        Assert.True( document.Descendants().Single( element => element.Name.LocalName == "figcaption" ).Value == "Caption" );
+        Assert.Equal( "Shared", document.Descendants().Single( element => element.Name.LocalName == "img" ).Attribute( "alt" )?.Value );
+        Assert.Equal( "Caption", document.Descendants().Single( element => element.Name.LocalName == "figcaption" ).Value );
         Assert.True( session.Project.After!.Resources[ assetPath ].SequenceEqual( asset.Bytes ) );
     }
 

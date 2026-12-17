@@ -24,7 +24,7 @@ public sealed partial class RichContentSuite
         var offset = buffer.Draft.IndexOf( "Typed", StringComparison.Ordinal );
         session.UpdateDraft( buffer, SourceInlineFormatting.Toggle( buffer.Draft, offset, offset + 5, InlineFormat.Bold, ct: TestContext.Current.CancellationToken ).Text );
         var typed = buffer.Draft;
-        Assert.True( ( await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken ) ).Scope == HistoryScope.Draft );
+        Assert.Equal( HistoryScope.Draft, ( await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken ) ).Scope );
         await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft == source && !session.HasDrafts );
         await session.StepHistoryAsync( buffer, true, ct: TestContext.Current.CancellationToken );
@@ -34,7 +34,7 @@ public sealed partial class RichContentSuite
         snapshots.Add( await HistoryResourcesAsync( session.Project.After! ) );
         var hits = SourceSearch.Find( [ new( BookSide.Revision, buffer.Path, buffer.Draft, false ) ], "Typed", ct: TestContext.Current.CancellationToken ).Matches;
         session.ApplyReplacement( session.PreviewReplacement( hits, "Replaced" ) );
-        Assert.True( session.DescribeHistory( buffer, false ).Scope == HistoryScope.Draft );
+        Assert.Equal( HistoryScope.Draft, session.DescribeHistory( buffer, false ).Scope );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         snapshots.Add( await HistoryResourcesAsync( session.Project.After! ) );
         await session.ModifyStyleAsync( BookStyles.Copy( BookStyles.Defaults[ 0 ] ), ct: TestContext.Current.CancellationToken );
@@ -50,7 +50,7 @@ public sealed partial class RichContentSuite
         snapshots.Add( await HistoryResourcesAsync( session.Project.After! ) );
         for ( var index = snapshots.Count - 2; index >= 0; index -- )
         {
-            Assert.True( ( await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken ) ).Scope == HistoryScope.Revision );
+            Assert.Equal( HistoryScope.Revision, ( await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken ) ).Scope );
             Assert.True( await HistoryMatchesAsync( session.Project.After!, snapshots[ index ] ), "Undo did not restore one complete transaction" );
             if ( index == snapshots.Count - 2 )
             {
@@ -102,7 +102,7 @@ public sealed partial class RichContentSuite
             && await HistoryMatchesAsync( session.Project.After!, resources ) );
         Assert.True( ( await session.StepHistoryAsync( other, false, ct: TestContext.Current.CancellationToken ) ).Scope == HistoryScope.Draft
             && !session.HasDrafts );
-        Assert.True( session.DescribeHistory( active, false ).Scope == HistoryScope.Revision );
+        Assert.Equal( HistoryScope.Revision, session.DescribeHistory( active, false ).Scope );
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync();
         try
@@ -127,7 +127,7 @@ public sealed partial class RichContentSuite
         var typed = buffer.Draft;
         var caret = typed.IndexOf( "Typed", StringComparison.Ordinal ) + 2;
         await session.EditPageMarkerAsync( buffer, caret, caret, new( "1", "transaction-page" ), ct: TestContext.Current.CancellationToken );
-        Assert.True( session.CaptureHistory( buffer ).UndoTransactions == 2 );
+        Assert.Equal( 2, session.CaptureHistory( buffer ).UndoTransactions );
         await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft == typed );
         await session.StepHistoryAsync( buffer, false, ct: TestContext.Current.CancellationToken );

@@ -27,9 +27,9 @@ public sealed partial class RichContentSuite
         var result = SourceTables.Apply( source, caret, caret, new( TableOperation.Insert, 2, 3, "Diagram & figures" ), new(), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         var table = xml.Descendants().Single( element => element.Name.LocalName == "table" );
-        Assert.True( table.Descendants().Count( element => element.Name.LocalName == "tr" ) == 2 );
-        Assert.True( table.Descendants().Count( element => element.Name.LocalName == "th" && element.Attribute( "scope" )?.Value == "col" ) == 3 );
-        Assert.True( table.Elements().First().Value == "Diagram & figures" );
+        Assert.Equal( 2, table.Descendants().Count( element => element.Name.LocalName == "tr" ) );
+        Assert.Equal( 3, table.Descendants().Count( element => element.Name.LocalName == "th" && element.Attribute( "scope" )?.Value == "col" ) );
+        Assert.Equal( "Diagram & figures", table.Elements().First().Value );
         Assert.Contains( "<p id='before'>Before <em>text</em></p>", result.Text, StringComparison.Ordinal );
         Assert.Contains( "<!-- exact --><p id='after'>After</p>", result.Text, StringComparison.Ordinal );
         var target = SourceTables.Describe( result.Text, result.Anchor, result.Active, ct: TestContext.Current.CancellationToken );
@@ -60,15 +60,15 @@ public sealed partial class RichContentSuite
         var source = TableSource( TableMarkup );
         var added = TableAt( source, "Alpha", TableOperation.ColumnBefore );
         var xml = XDocument.Parse( added.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "columns" ).Elements().Count() == 3 );
-        Assert.True( ListElement( xml, "h23" ).Attribute( "colspan" )?.Value == "2" );
+        Assert.Equal( 3, ListElement( xml, "columns" ).Elements().Count() );
+        Assert.Equal( "2", ListElement( xml, "h23" ).Attribute( "colspan" )?.Value );
         Assert.True( SourceTables.Describe( added.Text, added.Anchor, added.Active, ct: TestContext.Current.CancellationToken ) is { Columns: 4, Row: 1, Column: 1 } );
         var removed = SourceTables.Apply( added.Text, added.Anchor, added.Active, new( TableOperation.DeleteColumn ), new(), ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( removed.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "columns" ).Elements().Select( element => ( string? ) element.Attribute( "id" ) ).SequenceEqual( new[] { "col-a", "col-b" } ) );
-        Assert.True( ListElement( xml, "col-b" ).Attribute( "span" )?.Value == "2" );
+        Assert.Equal( "2", ListElement( xml, "col-b" ).Attribute( "span" )?.Value );
         Assert.True( ListElement( xml, "a" ).Value == "Alpha č&😀" && ListElement( xml, "mark" ).Name.LocalName == "em" );
-        Assert.True( SourceTables.Describe( removed.Text, removed.Anchor, removed.Active, ct: TestContext.Current.CancellationToken ).Columns == 3 );
+        Assert.Equal( 3, SourceTables.Describe( removed.Text, removed.Anchor, removed.Active, ct: TestContext.Current.CancellationToken ).Columns );
         Assert.EndsWith( TableTail, removed.Text, StringComparison.Ordinal );
     }
 
@@ -77,10 +77,10 @@ public sealed partial class RichContentSuite
     {
         var result = TableAt( TableSource( TableMarkup ), "Alpha", TableOperation.DeleteRow );
         var xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( !xml.Descendants().Any( element => ( string? ) element.Attribute( "id" ) is "a" or "b" or "mark" ) );
+        Assert.DoesNotContain( xml.Descendants(), element => ( string? ) element.Attribute( "id" ) is "a" or "b" or "mark" );
         Assert.True( ListElement( xml, "row-header" ).Parent == ListElement( xml, "second-row" ) );
         Assert.True( ListElement( xml, "row-header" ).Attribute( "rowspan" ) is null && ListElement( xml, "row-header" ).Value == "Row" );
-        Assert.True( ListElement( xml, "c" ).Attribute( "headers" )?.Value == "h23 row-header" );
+        Assert.Equal( "h23 row-header", ListElement( xml, "c" ).Attribute( "headers" )?.Value );
         Assert.True( SourceTables.Describe( result.Text, result.Anchor, result.Active, ct: TestContext.Current.CancellationToken ) is { Rows: 2, Columns: 3 } );
     }
 
@@ -97,7 +97,7 @@ public sealed partial class RichContentSuite
         result = SourceTables.Apply( result.Text, result.Anchor, result.Active, new( TableOperation.Caption, Caption: "New title" ), new(), ct: TestContext.Current.CancellationToken );
         xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "caption" ).Value == "New title" && ListElement( xml, "caption-word" ).Name.LocalName == "em" );
-        Assert.True( ListElement( xml, "caption-word" ).Value == "title" );
+        Assert.Equal( "title", ListElement( xml, "caption-word" ).Value );
         result = TableAt( result.Text, "Gamma", TableOperation.HeaderColumn );
         xml = XDocument.Parse( result.Text, LoadOptions.PreserveWhitespace );
         Assert.True( ListElement( xml, "c" ).Name.LocalName == "th" && ListElement( xml, "c" ).Attribute( "scope" )?.Value == "row" );

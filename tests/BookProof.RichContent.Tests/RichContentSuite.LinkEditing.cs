@@ -25,7 +25,7 @@ public sealed partial class RichContentSuite
         Assert.True( result.Text.StartsWith( source[ .. start ], StringComparison.Ordinal )
             && result.Text.EndsWith( source[ end .. ], StringComparison.Ordinal ) );
         Assert.True( result.Anchor > result.Active && result.Text[ result.Active .. result.Anchor ] == source[ start .. end ] );
-        Assert.True( SourceLinks.Describe( result.Text, result.Active, result.Active, ct: TestContext.Current.CancellationToken ).Href == "#target" );
+        Assert.Equal( "#target", SourceLinks.Describe( result.Text, result.Active, result.Active, ct: TestContext.Current.CancellationToken ).Href );
     }
 
     [ Fact( DisplayName = "Editing and removing links retain author IDs classes languages inline nodes and unrelated source" ) ]
@@ -37,7 +37,7 @@ public sealed partial class RichContentSuite
         var caret = source.IndexOf( "Word", StringComparison.Ordinal ) + 2;
         var changed = SourceLinks.Apply( source, caret, caret, new( "https://example.com/?a=1&b=2" ), session.Project.Profile, targets, "book.xhtml", ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( changed.Text, LoadOptions.PreserveWhitespace );
-        Assert.True( ListElement( xml, "author" ).Attribute( "href" )?.Value == "https://example.com/?a=1&b=2" );
+        Assert.Equal( "https://example.com/?a=1&b=2", ListElement( xml, "author" ).Attribute( "href" )?.Value );
         Assert.Contains( " exact <a href='#target'>plain</a>", changed.Text, StringComparison.Ordinal );
         var blocked = session.Project.Profile with
         {
@@ -63,7 +63,7 @@ public sealed partial class RichContentSuite
         var targets = LinkTargets.Capture( session );
         var reference = "chapters/next.xhtml#" + Uri.EscapeDataString( "ново" );
         Assert.Contains( reference, targets.Suggestions( "book.xhtml", ct: TestContext.Current.CancellationToken ) );
-        Assert.True( !targets.Suggestions( "book.xhtml", ct: TestContext.Current.CancellationToken ).Any( item => item.EndsWith( "#duplicate", StringComparison.Ordinal ) ) );
+        Assert.DoesNotContain( targets.Suggestions( "book.xhtml", ct: TestContext.Current.CancellationToken ), item => item.EndsWith( "#duplicate", StringComparison.Ordinal ) );
         targets.Validate( "book.xhtml", reference, ct: TestContext.Current.CancellationToken );
         targets.Validate( "book.xhtml", "chapters/next.xhtml", ct: TestContext.Current.CancellationToken );
         foreach ( var invalid in new[]
@@ -83,7 +83,7 @@ public sealed partial class RichContentSuite
         session.UpdateDraft( draft, "<html" );
         targets.Validate( "book.xhtml", reference, ct: TestContext.Current.CancellationToken );
         var newer = LinkTargets.Capture( session );
-        Assert.True( !newer.Suggestions( "book.xhtml", ct: TestContext.Current.CancellationToken ).Contains( reference ) );
+        Assert.DoesNotContain( reference, newer.Suggestions( "book.xhtml", ct: TestContext.Current.CancellationToken ) );
         SourceRejected( () => newer.Validate( "book.xhtml", reference, ct: TestContext.Current.CancellationToken ) );
     }
 
@@ -194,7 +194,7 @@ public sealed partial class RichContentSuite
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
         var reloaded = await Book.LoadBytesAsync( "links.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( reloaded.GetDocumentSource( buffer.Path ) );
-        Assert.True( xml.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value == "#target" );
+        Assert.Equal( "#target", xml.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         Assert.True( original.OriginalContent == originalBytes && ReferenceEquals( session.Project.Before, original ) );
     }
