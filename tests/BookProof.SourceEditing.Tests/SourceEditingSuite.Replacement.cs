@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -12,12 +11,10 @@ public sealed partial class SourceEditingSuite
     [ Fact( DisplayName = "Replacement checks completeness before confirmation and rechecks the view afterwards" ) ]
     public async Task RequiresCompletePreview()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await CodeSession();
         var buffer = session.Open( BookSide.Revision, Path );
         var hits = SourceSearch.Find( [ new( buffer.Side, buffer.Path, buffer.Draft, false ) ], "After", ct: TestContext.Current.CancellationToken ).Matches;
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var replacements = scope.Find<ReplacementSession>()!;
         // #684. A single match may still be replaced in an incomplete result, but only from this search.
         ReplacementQuery query = new( hits, false, hits.Single() );
@@ -36,15 +33,13 @@ public sealed partial class SourceEditingSuite
     [ Fact( DisplayName = "Replace rejects an old row while Replace All previews the current complete result" ) ]
     public async Task RejectsStaleRows()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await CodeSession();
         var buffer = session.Open( BookSide.Revision, Path );
         SourceSearchInput input = new( buffer.Side, buffer.Path, buffer.Draft, false );
         var hits = SourceSearch.Find( [ input ], "After", ct: TestContext.Current.CancellationToken ).Matches;
         var old = SourceSearch.Find( [ input ], "After", ct: TestContext.Current.CancellationToken ).Matches.Single();
         ReplacementQuery query = new( hits, true, old );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var replacements = scope.Find<ReplacementSession>()!;
         Assert.True( await RefusalAsync( replacements, query, false ) == SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         Assert.False( session.HasDrafts );
@@ -61,15 +56,13 @@ public sealed partial class SourceEditingSuite
     [ Fact( DisplayName = "Undo belongs to one view and one revision and retains subsequent typing" ) ]
     public async Task OwnsReplacementUndo()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         const BookSide revision = BookSide.Revision;
         const string chapter = "book.xhtml";
         var session = new EditingSession();
         var book = await LoadSourceSample( "revision.epub" );
         session.SetBook( revision, book );
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var find = first.Find<ReplacementSession>()!;
         var peer = second.Find<ReplacementSession>()!;
         var original = book.GetDocumentSource( chapter );

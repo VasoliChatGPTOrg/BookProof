@@ -4,8 +4,10 @@ using Xunit;
 
 namespace Vipl.BookProof.SourceEditing.Tests;
 
-public sealed partial class SourceEditingSuite : BookFixtureSuite
+public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const string Path = "first.xhtml";
     // #654. Detection uses only the selection, accepts either direction and abstains for mixed scripts.
     [ Fact( DisplayName = "Language detection ignores text outside the selection and declines conflicting evidence" ) ]
@@ -27,10 +29,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Source routing keeps navigation pending and rejects unknown suffixes" ) ]
     public async Task RoutesNavigation()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, _ ) =>
+        await WithEditor( async ( view, _ ) =>
         {
             var router = view.Router;
             Assert.Equal( 9, SourceCommands.Definitions.Length );
@@ -54,11 +53,9 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Checking source availability never opens a draft or borrows another window's editor" ) ]
     public async Task ChecksAvailabilityWithoutOpeningDraft()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await CodeSession();
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var owner = new Editor( first );
         var other = new Editor( second )
         {
@@ -89,10 +86,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "A resource change invalidates the previous source description at the same path" ) ]
     public async Task InvalidatesDescription()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             var resources = session.Project.After!.Resources;
             var bytes = resources[ Path ];
@@ -113,10 +107,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Only a current fold analysis with regions can change the source view" ) ]
     public async Task VerifiesFolds()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, _ ) =>
+        await WithEditor( async ( view, _ ) =>
         {
             var router = view.Router;
             const string toggle = "source-toggle-fold";
@@ -137,10 +128,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Source transforms share the exact palette order and block stale scope choices" ) ]
     public async Task RegistersTransforms()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             var ids = SourceTransformCommands.Formatting.Concat( SourceTransformCommands.Tags ).Concat( SourceTransformCommands.Options ).Select( command => command.Id ).ToArray();
             Assert.True( ids.SequenceEqual( [ "format-source", "source-scope", "clean-html", "source-wrap", "source-unwrap", "source-rename", "source-format-options" ] ) );
@@ -172,10 +160,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Source tag edits keep the reverse range and leave the buffer transaction to the editor" ) ]
     public async Task KeepsReverseSelection()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             var draft = session.Open( BookSide.Revision, Path ).Draft;
             var start = draft.IndexOf( "After", StringComparison.Ordinal );
@@ -195,10 +180,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "CSS formatting follows the active revision buffer without changing stylesheet bytes" ) ]
     public async Task FormatsRevisionCss()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             const string css = "page.css";
             var book = session.Project.After!;
@@ -221,10 +203,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Only a writable Revision accepts transforms and tag edits require a visible code editor" ) ]
     public async Task RefusesReadOnlyEdits()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             const string select = "sr SelectAWritableRevisionXHTMLResourceFirst";
             const string code = "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst";
@@ -256,10 +235,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Disabling automatic completion cancels typing while a newer manual request stays current" ) ]
     public async Task CancelsAutomaticCompletion()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             using LatestOperation pending = new();
             using var first = pending.Begin();
@@ -285,10 +261,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Suggestions use a writable editor and opening CSS resolves the current stylesheet without opening drafts" ) ]
     public async Task SuggestsWritableEdits()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             const string unavailable = "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst";
             Assert.Equal( "sr ThisRevisionHasNoStylesheetResource", await view.Router.ExecuteAsync( "stylesheet" ) );
@@ -310,10 +283,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Language commands distinguish a live paragraph from the chapter root without opening a draft" ) ]
     public async Task RoutesParagraphLanguage()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             var router = view.Router;
             const string element = "element-language";
@@ -341,10 +311,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Language detection follows the current selection and the editor waits for its own dialog" ) ]
     public async Task AwaitsLanguageDialog()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new SourceEditingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( view, session ) =>
+        await WithEditor( async ( view, session ) =>
         {
             view.SelectionError = "select";
             Assert.True( await view.Router.ExecuteAsync( "detect-language" ) == "select" && view.Languages.Count == 0 );
@@ -364,10 +331,10 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
         } );
     }
 
-    private static async Task WithEditor( IServiceScopeFactory factory, Func<Editor, EditingSession, Task> verify )
+    private async Task WithEditor( Func<Editor, EditingSession, Task> verify )
     {
         var session = await CodeSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await verify( new( scope ), session );
     }
 
