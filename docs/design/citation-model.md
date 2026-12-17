@@ -199,6 +199,14 @@ citation writes in that style; a footnote holding anything besides the citation 
 lists these changes as *Note number*, *moves into a footnote* and *moves from its footnote into the text*. A plan that moves citations into
 footnotes is refused, with the same reason as Add citation, under a profile that does not allow their markup.
 
+### Endnotes in another document (#687)
+
+A citation in a note whose ID exactly one note reference of the spine links to, from another document, is read at that reference:
+endnotes collected in a notes document count where the chapter refers to them, in the reading order, the bibliography scope, Refresh
+numbering and Add citation alike (`CitationReadingOrder`). A note with more than one reference, or none, is read where it is. Refresh
+still writes a generated citation in place inside such an endnote; generated note-style citations themselves are always footnotes in
+their own document, and an author's endnote reference labels are not renumbered.
+
 ## Export contract
 
 Citation metadata is project-only. An exported EPUB contains the citation, note and bibliography text as ordinary

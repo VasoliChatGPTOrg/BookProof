@@ -1,4 +1,5 @@
 using AngleSharp.Dom;
+using Vipl.BookProof.EpubNavigation;
 
 namespace Vipl.BookProof.References;
 
@@ -12,14 +13,19 @@ internal sealed record CitationPlacementOrder( ImmutableArray<CitationOccurrence
 /// One citation in the book's reading order: its index in the library, the occurrence with its anchor resolved to the spine
 /// document and offset where it is now, and the document's spine position.
 /// </summary>
-internal sealed record ReadingOrderCitation( int Index, CitationOccurrence Occurrence, int Document );
+/// <param name="Note">
+/// For a citation in a note of another document (an endnote, #687), the path and ID of that note, whose one reference in
+/// <paramref name="Document"/> is where the citation is read; null when the citation is read in its own document.
+/// </param>
+internal sealed record ReadingOrderCitation( int Index, CitationOccurrence Occurrence, int Document, ( string Path, string Id )? Note = null );
 
 /// <summary>
 /// The one owner of the order in which a book's citations are read, shared by Add citation numbering (#388), the generated
 /// bibliography (#393) and Refresh (#394). Reading order is the spine: a citation counts when its anchor resolves in a spine
 /// document (<see cref="CitationAnchors.Resolve"/> looks only there), ordered by the document's spine position, then by where its
 /// anchored text starts in that document's text, so a citation inside the element of another reads before that one's text when it
-/// comes first. A citation in a note is read where the text refers to that note (#394). A citation whose anchor does not
+/// comes first. A citation in a note is read where the text refers to that note (#394), also when that reference is in another
+/// document, as for endnotes collected in a notes document (#687). A citation whose anchor does not
 /// resolve in the spine — its text removed or edited, its ID ambiguous, or its document outside the spine — is left out of every
 /// command alike and counted in <see cref="LeftOut"/>, so each command can tell the reader. Add citation refuses a caret outside
 /// the spine for the same reason.
@@ -47,6 +53,7 @@ public sealed class CitationReadingOrder
         ArgumentNullException.ThrowIfNull( revision );
         var spine = SpinePositions( revision );
         var textStarts = new Dictionary<string, Dictionary<string, int>>( StringComparer.Ordinal );
+        var references = new Lazy<Dictionary<( string Path, string Id ), List<( int Document, int Offset )>>>( () => NoteReferences( revision, ct ) );
         List<( ReadingOrderCitation Citation, int Text )> located = [];
         var leftOut = 0;
         for ( var index = 0; index < library.Occurrences.Length; index ++ )
@@ -68,6 +75,12 @@ public sealed class CitationReadingOrder
                     Start = start
                 }
             };
+            if ( ReferenceElsewhere( revision, path, id, document, references ) is { } elsewhere )
+            {
+                located.Add( ( new( index, resolved, elsewhere.Document, ( path, elsewhere.Note ) ), elsewhere.Offset ) );
+                continue;
+            }
+
             located.Add( ( new( index, resolved, document ), TextPosition( revision, path, id, start, textStarts ) ) );
         }
 
@@ -118,6 +131,16 @@ public sealed class CitationReadingOrder
                 ( citation.Document < current ? before : after ).Add( citation.Occurrence );
                 continue;
             }
+            if ( citation.Note is { } note )
+            {
+                // An endnote citation is read at its one reference in this document (#687).
+                if ( elements.FirstOrDefault( candidate => candidate.IsNoteReference && Target( path, candidate.Attribute( MarkupAttributes.Href, "" ) ) == note ) is { } reference )
+                {
+                    ( reference.OpenEnd <= caret ? before : after ).Add( citation.Occurrence );
+                }
+
+                continue;
+            }
             if ( elements.FirstOrDefault( candidate => candidate.Id == anchor.ElementId ) is not { } element )
                 continue;
 
@@ -134,6 +157,65 @@ public sealed class CitationReadingOrder
             ( precedes ? before : after ).Add( citation.Occurrence );
         }
         return new( [ .. before ], [ .. after ], [ .. enclosing ] );
+    }
+
+    /// <summary>
+    /// Where a citation in a note of another document is read (#687): the note around the citation's element has an ID that exactly one
+    /// note reference of the spine links to, and that reference is in another document; its document and text offset. Null otherwise.
+    /// </summary>
+    private static ( int Document, int Offset, string Note )? ReferenceElsewhere( Book revision, string path, string id, int document,
+        Lazy<Dictionary<( string Path, string Id ), List<( int Document, int Offset )>>> references )
+    {
+        var element = revision.FindDocument( path )!.Dom.All.FirstOrDefault( candidate => candidate.Id == id );
+        var note = element?.Ancestors<IElement>().FirstOrDefault( ancestor => Semantics.IsNote( ancestor ) && ancestor.Id is { Length: > 0 } );
+        if ( note is null || !references.Value.TryGetValue( ( path, note.Id! ), out var found ) || found is not [ var reference ] || reference.Document == document )
+            return null;
+
+        return ( reference.Document, reference.Offset, note.Id! );
+    }
+
+    /// <summary>Every note reference of the spine by the note it links to (path and ID), with its document and text offset there.</summary>
+    private static Dictionary<( string Path, string Id ), List<( int Document, int Offset )>> NoteReferences( Book revision, CancellationToken ct )
+    {
+        Dictionary<( string Path, string Id ), List<( int Document, int Offset )>> references = [];
+        for ( var index = 0; index < revision.Documents.Count; index ++ )
+        {
+            ct.ThrowIfCancellationRequested();
+            var document = revision.Documents[ index ];
+            var offset = 0;
+            foreach ( var node in document.Dom.Descendants() )
+            {
+                if ( node is IText text )
+                {
+                    offset += text.Data.Length;
+                }
+                else if ( node is IElement element && Semantics.IsNoteRef( element ) && Target( document.Path, element.GetAttribute( MarkupAttributes.Href ) ) is { } target )
+                {
+                    if ( !references.TryGetValue( target, out var found ) )
+                    {
+                        found = [];
+                        references[ target ] = found;
+                    }
+
+                    found.Add( ( index, offset ) );
+                }
+            }
+        }
+
+        return references;
+    }
+
+    /// <summary>The document path and ID a note reference in <paramref name="from"/> links to; null for a remote, absolute or fragmentless link.</summary>
+    private static ( string Path, string Id )? Target( string from, string? href )
+    {
+        try
+        {
+            return BookNotes.Target( from, href ) is ( { } path, { } id ) ? ( path, id ) : null;
+        }
+        catch ( InvalidDataException )
+        {
+            return null;
+        }
     }
 
     private static Dictionary<string, int> SpinePositions( Book revision ) => revision.Documents

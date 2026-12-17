@@ -81,7 +81,7 @@ public static partial class BookNotes
     }
 
     /// <summary>The resource and fragment a reference's link names inside the book, or nulls for a remote or fragment-less link.</summary>
-    private static ( string? Path, string? Id ) Target( string from, string? href )
+    public static ( string? Path, string? Id ) Target( string from, string? href )
     {
         var mark = href?.IndexOf( '#' ) ?? - 1;
         if ( href is null || mark < 0 || mark == href.Length - 1 || Book.IsRemote( href ) )
