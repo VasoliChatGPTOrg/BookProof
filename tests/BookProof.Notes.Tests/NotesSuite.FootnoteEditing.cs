@@ -107,7 +107,7 @@ public sealed partial class NotesSuite
         var xml = XDocument.Parse( result.Text );
         Assert.True( ListElement( xml, "back" ).Value == "return" && ListElement( xml, "back" ).Attribute( "href" )?.Value == "#ref" );
         Assert.True( ListElement( xml, "note" ).Value.Contains( "New text", StringComparison.Ordinal ) );
-        Assert.True( SourceFootnotes.Describe( FootnoteCatalog.Capture( session ), buffer.Path, result.Anchor, result.Active, ct: TestContext.Current.CancellationToken ).Text == "New text" );
+        Assert.Equal( "New text", SourceFootnotes.Describe( FootnoteCatalog.Capture( session ), buffer.Path, result.Anchor, result.Active, ct: TestContext.Current.CancellationToken ).Text );
     }
 
     [ Fact( DisplayName = "Shared cross-resource notes repair every reciprocal backlink and missing reference ID in one atomic edit" ) ]
@@ -131,12 +131,12 @@ public sealed partial class NotesSuite
         Assert.True( links.Length == 2 && links.All( element => element.Value == "return" ) );
         Assert.Contains( links, element => element.Attribute( "href" )?.Value == "../book.xhtml#" + reference.Attribute( "id" )!.Value );
         Assert.Contains( links, element => element.Attribute( "href" )?.Value == "#second-ref" );
-        Assert.True( ListElement( xml, "body-text" ).Value == "Shared note" );
+        Assert.Equal( "Shared note", ListElement( xml, "body-text" ).Value );
         Assert.True( SourceFootnotes.Describe( captured, buffer.Path, caret, caret, ct: TestContext.Current.CancellationToken ).Text == "Old", "A captured note catalog changed with the live book" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft == before && other.Draft == otherBefore );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( NoteElements( XDocument.Parse( other.Draft ), "backlink" ).Count() == 2 );
+        Assert.Equal( 2, NoteElements( XDocument.Parse( other.Draft ), "backlink" ).Count() );
     }
 
     // Introduced by caf1dd50 "Implement reciprocal footnote editing across XHTML resources" (no issue cited): invalid
