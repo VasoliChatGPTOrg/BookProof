@@ -248,11 +248,11 @@
         "BookProof.Module.Generators",
         "BookProof.Module.UI"
       ],
-      "inputs": ["tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
+      "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "tests/BookProof.Catalog.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
