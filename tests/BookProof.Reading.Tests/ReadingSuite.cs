@@ -6,8 +6,10 @@ using Xunit;
 
 namespace Vipl.BookProof.Reading.Tests;
 
-public sealed partial class ReadingSuite : BookFixtureSuite
+public sealed partial class ReadingSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const string Start = "first.xhtml";
     private const string End = "second.xhtml";
     private const string Passage = "Bookmark here";
@@ -75,12 +77,10 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Reading is optional and does not require a layout or renderer" ) ]
     public async Task OptionalReading()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         await using var empty = ModuleComposition.Build( new ServiceCollection(), [] );
         var session = await Open();
         using var absent = new SessionScope<EditingSession>( empty.GetRequiredService<IServiceScopeFactory>(), session );
-        using var present = new SessionScope<EditingSession>( factory, session );
+        using var present = new SessionScope<EditingSession>( Factory, session );
         Assert.True( absent.Find<BookmarkSession>() is null && present.Find<BookmarkSession>() is not null );
         Assert.Empty( session.Buffers );
     }
@@ -89,10 +89,8 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Disposing one view retires its dialog and target while the other can still rename" ) ]
     public async Task ViewDisposal()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await Open();
-        using var first = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
         var old = first.Find<BookmarkSession>()!;
         var buffer = session.Open( Revision, End );
         var mark = Mark( old, buffer );
@@ -102,7 +100,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
         var pending = old.RenameAsync( mark, _ => answer.Task );
         var version = session.ChangeVersion;
         first.Dispose();
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var current = second.Find<BookmarkSession>()!;
         answer.SetResult( "Obsolete label" );
         Assert.True( await pending is null && !target.IsCurrent() );
@@ -120,11 +118,9 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Renaming back in another window cannot revive a stale answer" ) ]
     public async Task StaleRename()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await Open();
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var current = first.Find<BookmarkSession>()!;
         var other = second.Find<BookmarkSession>()!;
         var mark = Mark( current, session.Open( Revision, End ) );
@@ -143,10 +139,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Replacing a book retires a pending rename and its resolved range" ) ]
     public async Task BookReplacement()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await CheckView( factory,
-            async ( session, view, scope ) =>
+        await CheckView( async ( session, view, scope ) =>
         {
             var buffer = session.Open( Revision, End );
             var mark = Mark( view, buffer );
@@ -167,10 +160,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Cancellation and unchanged labels preserve identity on a read-only original" ) ]
     public async Task CancelRename()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await CheckView( factory,
-            async ( session, view, _ ) =>
+        await CheckView( async ( session, view, _ ) =>
         {
             var buffer = session.Open( BookSide.Original, End );
             var version = session.ChangeVersion;
@@ -189,10 +179,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Only unique movement updates an anchor and only once" ) ]
     public async Task UniqueMovement()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await CheckView( factory,
-            ( session, view, _ ) =>
+        await CheckView( ( session, view, _ ) =>
         {
             var buffer = session.Open( Revision, End );
             var mark = Mark( view, buffer );
@@ -220,10 +207,7 @@ public sealed partial class ReadingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Reading progress uses current chapter lengths without opening other drafts" ) ]
     public async Task CurrentChapterLengths()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await CheckView( factory,
-            ( session, view, scope ) =>
+        await CheckView( ( session, view, scope ) =>
         {
             var first = session.Project.After!.Documents[ 0 ].OriginalHtml.Length;
             var last = session.Project.After.Documents[ 1 ].OriginalHtml.Length;
@@ -238,10 +222,10 @@ public sealed partial class ReadingSuite : BookFixtureSuite
         } );
     }
 
-    private static async Task CheckView( IServiceScopeFactory factory, Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )
+    private async Task CheckView( Func<EditingSession, BookmarkSession, SessionScope<EditingSession>, Task> run, BookSide side = Revision )
     {
         var session = await Open( side );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await run( session, scope.Find<BookmarkSession>()!, scope );
     }
 }

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -18,15 +17,13 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "A note cannot reach another view or add an undo step after disposal" ) ]
     public async Task StaleNote()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = await Open();
-        using var first = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
         var source = session.Open( Revision, End );
         var answer = NotePrompt();
         var pending = Annotate( first.Find<AnnotationSession>()!, source, AnnotationKind.Note, answer.Task );
         first.Dispose();
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var version = session.ChangeVersion;
         answer.SetResult( new( "Obsolete", "green" ) );
         Assert.True( await pending is null && session.Workspace.Annotations.IsEmpty );
@@ -39,10 +36,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "A pending note cannot reuse an earlier draft after reverting the text" ) ]
     public async Task RevertedDraft()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await CheckStaleNote( factory,
-            ( session, source ) =>
+        await CheckStaleNote( ( session, source ) =>
         {
             var draft = source.Draft;
             session.UpdateDraft( source, draft.Replace( Passage, "Elsewhere", StringComparison.Ordinal ) );
@@ -55,24 +49,19 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "Replacing an identical book retires a pending note before notification" ) ]
     public async Task ReplacedBook()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await CheckStaleNote( factory, async ( session, _ ) => session.SetBook( Revision, await Chapters() ) );
+        await CheckStaleNote( async ( session, _ ) => session.SetBook( Revision, await Chapters() ) );
     }
 
     // #438 and #648 (58d71cb6). An intervening edit retires the prompt even if Undo restores its original list.
     [ Fact( DisplayName = "Undo in a second view cannot revive a stale note editor" ) ]
     public async Task StaleNoteEditor()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithSource( factory,
-            async ( session, source, view, scope ) =>
+        await WithSource( async ( session, source, view, scope ) =>
         {
             var mark = await Annotate( view, source, AnnotationKind.Highlight );
             var answer = NotePrompt();
             var pending = view.EditAsync( mark!, _ => answer.Task );
-            using var peer = new SessionScope<EditingSession>( factory, session );
+            using var peer = new SessionScope<EditingSession>( Factory, session );
             Assert.True( peer.Find<AnnotationSession>()!.Remove( mark! ) );
             scope.OnChanged();
             await session.UndoAsync( ct: TestContext.Current.CancellationToken );
@@ -88,10 +77,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "An unrelated draft survives adding editing removing and undoing a note" ) ]
     public async Task OtherDraft()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithSource( factory,
-            async ( session, source, view, scope ) =>
+        await WithSource( async ( session, source, view, scope ) =>
         {
             var answer = NotePrompt();
             var pending = Annotate( view, source, AnnotationKind.Note, answer.Task );
@@ -109,10 +95,9 @@ public sealed partial class ReadingSuite
         } );
     }
 
-    private static async Task CheckStaleNote( IServiceScopeFactory factory, Func<EditingSession, SourceBuffer, Task> change )
+    private async Task CheckStaleNote( Func<EditingSession, SourceBuffer, Task> change )
     {
-        await WithSource( factory,
-            async ( session, source, view, _ ) =>
+        await WithSource( async ( session, source, view, _ ) =>
         {
             var draft = source.Draft;
             var answer = NotePrompt();
@@ -129,10 +114,10 @@ public sealed partial class ReadingSuite
         } );
     }
 
-    private static async Task WithSource( IServiceScopeFactory factory, Func<EditingSession, SourceBuffer, AnnotationSession, SessionScope<EditingSession>, Task> body )
+    private async Task WithSource( Func<EditingSession, SourceBuffer, AnnotationSession, SessionScope<EditingSession>, Task> body )
     {
         var session = await Open();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await body( session, session.Open( Revision, End ), scope.Find<AnnotationSession>()!, scope );
     }
 }

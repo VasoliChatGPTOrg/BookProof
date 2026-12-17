@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -62,10 +61,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "Note margins stop at both limits and only a supported color can change the next mark" ) ]
     public async Task NoteMargins()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, scope, router ) =>
+        await WithView( async ( session, scope, router ) =>
         {
             AnnotationSession? view = null;
             AnnotationDisplayCommands display = new( () => view, key => key );
@@ -120,10 +116,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "Reading follows the current spine and retires an old boundary request on project replacement" ) ]
     public async Task CurrentSpine()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, _, router ) =>
+        await WithView( async ( session, _, router ) =>
         {
             EditingSession? current = null;
             ReadingNavigationCommands commands = new( () => current, key => key );
@@ -198,10 +191,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "A bookmark command checks the active participant, current row and language on every invocation" ) ]
     public async Task BookmarkParticipant()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, scope, router ) =>
+        await WithView( async ( session, scope, router ) =>
         {
             BookmarkSession? view = null;
             BookBookmark? selected = null;
@@ -235,10 +225,7 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "Annotation tools use their own kind and reject a replaced row even when the ID is unchanged" ) ]
     public async Task AnnotationRow()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, scope, router ) =>
+        await WithView( async ( session, scope, router ) =>
         {
             AnnotationSession? view = null;
             ReadingAnnotation? selected = null;
@@ -301,10 +288,10 @@ public sealed partial class ReadingSuite
         Assert.True( await router.ExecuteAsync( "bookmark-rename" ) is null && called );
     }
 
-    private static async Task WithView( IServiceScopeFactory factory, Func<EditingSession, SessionScope<EditingSession>, CommandRegistry<ReadingDeclaration>, Task> exercise )
+    private async Task WithView( Func<EditingSession, SessionScope<EditingSession>, CommandRegistry<ReadingDeclaration>, Task> exercise )
     {
         var session = await Open();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         await exercise( session, scope, ReadingRouter() );
     }
 

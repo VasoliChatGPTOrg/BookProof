@@ -7,14 +7,9 @@ using Xunit;
 
 namespace Vipl.BookProof.Automation.Tests;
 
-public sealed partial class AutomationSuite : BookFixtureSuite, IAsyncDisposable
+public sealed partial class AutomationSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] ) )
 {
-    // #667. xUnit creates one suite per test. Omission and rule library checks never start the module.
-    private readonly Lazy<ServiceProvider> _provider = new( () => ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] ) );
-
-    private IServiceScopeFactory Factory => _provider.Value.GetRequiredService<IServiceScopeFactory>();
-
-    public ValueTask DisposeAsync() => _provider.IsValueCreated ? _provider.Value.DisposeAsync() : ValueTask.CompletedTask;
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
 
     private static AutomationPlan Plan( string replacement )
     {

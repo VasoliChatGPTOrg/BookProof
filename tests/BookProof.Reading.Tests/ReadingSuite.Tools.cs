@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -12,10 +11,8 @@ public sealed partial class ReadingSuite
     [ Fact( DisplayName = "A read-only reader bookmarks and highlights the same range without changing the original" ) ]
     public async Task ReadingToolsWithoutEditor()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ReadingModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = await Open( BookSide.Original );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var buffer = session.Open( BookSide.Original, End );
         var text = buffer.Draft;
         var start = OffsetOf( text, Passage );
