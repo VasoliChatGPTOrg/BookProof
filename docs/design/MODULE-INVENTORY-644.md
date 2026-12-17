@@ -2561,10 +2561,21 @@ The Source editor keeps its own Find shortcut scope.
 
 ### Optional dock panels and saved layouts (#647)
 
-Each additional dock slot has at most one `PanelDefinition` with a
-localized title. The ten slots follow the project's persisted panel IDs
-and default regions. The host still constructs the stateful document
-controls. Features register `PanelPlacement` actions independently, ordered
+The ten built-in slots keep their project IDs and regions. A new panel
+supplies a stable `module-` ID, a default docking region and a localized
+title. Register a `PanelDefinition<PanelHost<INameScope, Button>, Control>`
+as a singleton `PanelDefinition` from the feature's module. Its factory
+receives the window's name scope, command button factory and accessors for
+the current session and draft. Return a fresh control and an optional
+workspace refresh callback. This path requires no new Studio branch,
+workspace edit or Core declaration.
+
+A feature needing a specialized editor can bind a typed adapter per
+window. Duplicate bindings and missing contexts for installed views fail
+with the panel ID. An action-only definition needs no adapter. An omitted
+feature requests no services and creates no controls.
+
+Features register `PanelPlacement` actions independently, ordered
 by number and then ordinal command ID. The same command can appear on
 several panels. Duplicate placements in one panel fail composition.
 
