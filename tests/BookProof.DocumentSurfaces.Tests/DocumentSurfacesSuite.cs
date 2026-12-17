@@ -12,6 +12,14 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
     private static readonly DocumentLocation Second = new( Side, "second.xhtml" );
     private static readonly DocumentLocation Third = new( Side, "third.xhtml" );
 
+    // #652 and #655. Scope and zoom use separate sessions with the same two-chapter spine.
+    private static async Task<EditingSession> TwoChapterSession()
+    {
+        var session = new EditingSession();
+        session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+        return session;
+    }
+
     internal async Task<int> RunAsync()
     {
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new DocumentSurfacesModule() ] );
@@ -121,8 +129,7 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await Test( "Switching to one chapter preserves the active pane and ignores stale reading anchors",
             async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+            var session = await TwoChapterSession();
             var state = session.Workspace;
             var reading = new Dictionary<BookSide, bool>();
             state.ActiveSide = Side;
@@ -177,8 +184,7 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
         await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",
             async () =>
         {
-            var session = new EditingSession();
-            session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+            var session = await TwoChapterSession();
             var state = session.Workspace;
             BookZoom.Apply( session, Side, 1.5, false );
             Check( state.ViewFor( Side, First.Path ).Zoom == 1.5 && state.ViewFor( Side, Second.Path ).Zoom == 1.5 );
