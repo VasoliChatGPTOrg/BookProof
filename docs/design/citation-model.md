@@ -106,6 +106,18 @@ which Refresh (#394) does not perform yet. When Zotero stops answering,
 the reader shows the same page as read earlier, or searches the records it already received, and says so; it never
 shows a record it did not receive. That memory lasts for the session and holds at most 64 pages.
 
+### Re-reading selected records (#687)
+
+`ReferenceMetadataRefresh` re-reads the selected project records from their provider only when asked (transferred from #394). It
+reads each selected record's library page by page until its selected records are found, then reports each record as `Unchanged`,
+`Changed` (with the differing fields: type, title, date, edition, identifiers, language, container, creators, version), `Missing`
+(the library was read to its end without it, as after a deletion) or `Unavailable` (the provider failed for that library before the
+record was read, with the provider status). A library that fails part of the way keeps the comparisons of the records read before the
+failure. Applying replaces only changed snapshots, in place, as one `ChangeCitations` step against the library that was read; missing
+and unavailable records keep their snapshots and citations, and a provider record with fewer fields is taken as it reads, never filled
+in from the old snapshot. Reading changes nothing, and cancellation stops before the next request. The References command and preview
+dialog that offer it belong to the application.
+
 ## Reading order
 
 `CitationReadingOrder` (TD-68, #525) is the one owner of the order in which the book's citations are read; Add citation

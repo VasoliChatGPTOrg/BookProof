@@ -4,16 +4,22 @@ namespace Vipl.BookProof.References.Tests;
 
 public sealed partial class ReferenceSuite
 {
-    // #659 and #387: a transport may finish after its search was superseded, even when passed a cancellation token.
-    private sealed class DelayedLibrary( Func<Task<ReferencePage>> respond ) : IReferenceProvider
+    /// <summary>A provider whose tests read only library pages; the other members are not part of those scenarios.</summary>
+    private abstract class ItemsOnlyLibrary : IReferenceProvider
     {
-        public Task<ReferencePage> ItemsAsync( ReferenceQuery query, CancellationToken ct = default ) => respond();
+        public abstract Task<ReferencePage> ItemsAsync( ReferenceQuery query, CancellationToken ct = default );
 
         public Task<ReferenceProviderState> CheckAsync( CancellationToken ct = default ) => throw new NotSupportedException();
 
         public Task<ImmutableArray<ReferenceLibraryInfo>> LibrariesAsync( CancellationToken ct = default ) => throw new NotSupportedException();
 
         public Task<ImmutableArray<ReferenceCollection>> CollectionsAsync( string library, CancellationToken ct = default ) => throw new NotSupportedException();
+    }
+
+    // #659 and #387: a transport may finish after its search was superseded, even when passed a cancellation token.
+    private sealed class DelayedLibrary( Func<Task<ReferencePage>> respond ) : ItemsOnlyLibrary
+    {
+        public override Task<ReferencePage> ItemsAsync( ReferenceQuery query, CancellationToken ct = default ) => respond();
     }
 
     // #387 requires real cached records and cancellation. Neither a late page nor a late refusal may answer a cancelled search.
