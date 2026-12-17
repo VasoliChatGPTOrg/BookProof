@@ -118,7 +118,7 @@ public sealed partial class SourceEditingSuite
             panel.Refresh( [ new SourceBuffer( BookSide.Revision, Path, buffer.Draft, false ) ], _ => [ diagnostic ] );
             Assert.True( list.SelectedItem is null && visits == 1 );
             panel.Refresh( [], _ => [] );
-            Assert.True( !panel.Content.IsVisible );
+            Assert.False( panel.Content.IsVisible );
         } );
     }
 }

@@ -35,7 +35,7 @@ public sealed partial class SourceEditingSuite
             && inherited.After.Contains( "id='s'" )
             && inherited.After.Contains( "<!-- <fake lang='pl'/> -->" ) );
         using var json = JsonDocument.Parse( JsonSerializer.Serialize( target, LanguageJson.Default.SourceLanguageTarget ) );
-        Assert.True( !json.RootElement.TryGetProperty( "Source", out _ ) );
+        Assert.False( json.RootElement.TryGetProperty( "Source", out _ ) );
     }
 
     // Issue #176 (EDIT-14): document language changes only its scope; this protects child overrides, the active

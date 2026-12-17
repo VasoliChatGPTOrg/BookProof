@@ -49,9 +49,9 @@ public sealed partial class SourceEditingSuite
         Assert.True( result.MatchAt( start ) == new SourceSpan( css.LastIndexOf( '}' ), 1 ) );
         Assert.True( result.PairAt( css.IndexOf( "{b}", StringComparison.Ordinal ) ) is null );
         Assert.True( result.PairAt( css.IndexOf( "{}", StringComparison.Ordinal ) ) is null );
-        Assert.True( SourceLayout.Analyze( ".x{[)}", true, ct: TestContext.Current.CancellationToken ).Pairs.Count == 0 );
-        Assert.True( SourceLayout.Analyze( ".x{ content:'unclosed {}", true, ct: TestContext.Current.CancellationToken ).Pairs.Count == 0 );
-        Assert.True( SourceLayout.Analyze( ".x{ /* unclosed {}", true, ct: TestContext.Current.CancellationToken ).Pairs.Count == 0 );
+        Assert.Empty( SourceLayout.Analyze( ".x{[)}", true, ct: TestContext.Current.CancellationToken ).Pairs );
+        Assert.Empty( SourceLayout.Analyze( ".x{ content:'unclosed {}", true, ct: TestContext.Current.CancellationToken ).Pairs );
+        Assert.Empty( SourceLayout.Analyze( ".x{ /* unclosed {}", true, ct: TestContext.Current.CancellationToken ).Pairs );
         var url = css.IndexOf( "url(", StringComparison.Ordinal ) + 3;
         Assert.True( result.MatchAt( url ) == new SourceSpan( css.IndexOf( ");", url, StringComparison.Ordinal ), 1 ) );
     }

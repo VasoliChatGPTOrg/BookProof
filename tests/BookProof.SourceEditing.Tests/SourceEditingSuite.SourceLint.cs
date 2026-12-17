@@ -67,11 +67,11 @@ public sealed partial class SourceEditingSuite
         var result = SourceFormatting.FormatXhtml( source );
         Assert.True( result.Edits.Count > 0 && result.Text.Contains( "\r\n  xmlns=" ) );
         var word = source.IndexOf( "word", StringComparison.Ordinal );
-        Assert.True( result.Text.Substring( result.MapOffset( word ), 4 ) == "word" );
+        Assert.Equal( "word", result.Text.Substring( result.MapOffset( word ), 4 ) );
         var attribute = source.IndexOf( "1 > 0", StringComparison.Ordinal );
-        Assert.True( result.Text.Substring( result.MapOffset( attribute ), 5 ) == "1 > 0" );
+        Assert.Equal( "1 > 0", result.Text.Substring( result.MapOffset( attribute ), 5 ) );
         Assert.True( result.Text.Contains( "<!-- <fake a='1' b='2'> -->" ) && result.Text.Contains( "<![CDATA[<fake a='1' b='2'>]]>" ) );
-        Assert.True( SourceFormatting.FormatXhtml( result.Text ).Edits.Count == 0 );
+        Assert.Empty( SourceFormatting.FormatXhtml( result.Text ).Edits );
         try
         {
             SourceFormatting.FormatXhtml( "<html" );
@@ -93,7 +93,7 @@ public sealed partial class SourceEditingSuite
         const string css = ".demo{background-image:" + url + ";color:red;outline:0;opacity:1}";
         var formatted = SourceFormatting.FormatLongCss( css, options, ct: TestContext.Current.CancellationToken );
         Assert.True( formatted.Text.Contains( url, StringComparison.Ordinal ) && formatted.Text.Contains( "\n   color:red", StringComparison.Ordinal ) );
-        Assert.True( SourceFormatting.FormatLongCss( formatted.Text, options, ct: TestContext.Current.CancellationToken ).Edits.Count == 0 );
+        Assert.Empty( SourceFormatting.FormatLongCss( formatted.Text, options, ct: TestContext.Current.CancellationToken ).Edits );
     }
 
     // Introduced by 3678ce7f "Preview opt-in HTML cleanup before editing source drafts" (no issue cited): cleanup
@@ -112,8 +112,8 @@ public sealed partial class SourceEditingSuite
             && all.After.Contains( "<!-- <b class='x x'> -->" )
             && all.After.Contains( "<![CDATA[<b>raw</b>]]>" ) );
         var word = source.IndexOf( "italic", StringComparison.Ordinal );
-        Assert.True( all.After.Substring( all.MapOffset( word ), 6 ) == "italic" );
-        Assert.True( SourceCleanup.Preview( all.After, new( true, true, true ), cancellationToken: TestContext.Current.CancellationToken ).Changes.Count == 0 );
+        Assert.Equal( "italic", all.After.Substring( all.MapOffset( word ), 6 ) );
+        Assert.Empty( SourceCleanup.Preview( all.After, new( true, true, true ), cancellationToken: TestContext.Current.CancellationToken ).Changes );
         const string namespaced = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:b id='x'>Č</h:b></h:body></h:html>";
         Assert.Contains( "<h:strong id='x'>Č</h:strong>", SourceCleanup.Preview( namespaced, new( false, false, true ), cancellationToken: TestContext.Current.CancellationToken ).After );
         try

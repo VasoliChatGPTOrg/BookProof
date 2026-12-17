@@ -24,7 +24,7 @@ public sealed partial class SourceEditingSuite
         Assert.True( await RefusalAsync( replacements, query, true ) == SourceEditingText.ReplaceAllRequiresCompleteResultsWithoutTruncationSkippedResources );
         var message = await replacements.PreviewAsync( query, "Before", false, plan =>
         {
-            Assert.True( plan.Matches == 1 );
+            Assert.Equal( 1, plan.Matches );
             scope.Dispose();
             return Task.FromResult( true );
         } );
@@ -47,7 +47,7 @@ public sealed partial class SourceEditingSuite
         using var scope = new SessionScope<EditingSession>( factory, session );
         var replacements = scope.Find<ReplacementSession>()!;
         Assert.True( await RefusalAsync( replacements, query, false ) == SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
-        Assert.True( !session.HasDrafts );
+        Assert.False( session.HasDrafts );
         var count = 0;
         var message = await replacements.PreviewAsync( query, "Before", true, plan =>
         {

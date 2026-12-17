@@ -47,17 +47,17 @@ public sealed partial class SourceEditingSuite
         view.Position = last;
         Assert.True( selections.IsCurrent( target ) );
         host.PdfFocused = true;
-        Assert.True( !selections.IsCurrent( target ) );
+        Assert.False( selections.IsCurrent( target ) );
         host.PdfFocused = false;
         host.CanApply = false;
-        Assert.True( !selections.IsCurrent( target ) );
+        Assert.False( selections.IsCurrent( target ) );
         host.CanApply = true;
         view.Selection = new( first, last );
-        Assert.True( !selections.IsCurrent( target ) );
+        Assert.False( selections.IsCurrent( target ) );
         view.Selection = target.Design;
         Assert.True( selections.IsCurrent( target ) );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "After", "Changed", StringComparison.Ordinal ) );
-        Assert.True( !selections.IsCurrent( target ) );
+        Assert.False( selections.IsCurrent( target ) );
     }
 
     // #654. Code and command snapshots must reconstruct the same anchor on either side of the caret.

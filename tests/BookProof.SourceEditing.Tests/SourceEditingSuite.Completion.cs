@@ -24,25 +24,25 @@ public sealed partial class SourceEditingSuite
         };
         const string header = "<html xmlns='http://www.w3.org/1999/xhtml' xmlns:epub='http://www.idpf.org/2007/ops'><head/><body>";
         Assert.True( At( "<ul><|>" )!.Entries.Select( e => e.Text ).SequenceEqual( new[] { "li" } ) );
-        Assert.True( At( "<p><st|rong>" )!.Entries.Single().Text == "strong" );
+        Assert.Equal( "strong", At( "<p><st|rong>" )!.Entries.Single().Text );
         var range = At( "<p><st|rong>" )!;
-        Assert.True( range.End - range.Start == 6 );
-        Assert.True( At( "<p></|>" )!.Entries.Single().Text == "p" );
-        Assert.True( At( "<p id='p' cl|ass='x'>" )!.Entries.Single().Text == "class" );
-        Assert.True( !At( "<p id='p' |>" )!.Entries.Select( e => e.Text ).Contains( "id" ) );
+        Assert.Equal( 6, range.End - range.Start );
+        Assert.Equal( "p", At( "<p></|>" )!.Entries.Single().Text );
+        Assert.Equal( "class", At( "<p id='p' cl|ass='x'>" )!.Entries.Single().Text );
+        Assert.DoesNotContain( At( "<p id='p' |>" )!.Entries, e => e.Text == "id" );
         Assert.Contains( At( "<p class='bo|'>" )!.Entries, e => e.Text == "book-class" );
-        Assert.True( At( "<p class='body-text style-|'>" )!.Entries.Single().Text == "style-only" );
-        Assert.True( !At( "<p class='|'>" )!.Entries.Any( e => e.Text is "svg" or "ghost" or "fake" ) );
-        Assert.True( At( "<p class='nested|'>" )!.Entries.Single().Text == "nested" );
-        Assert.True( At( "<p id='here'>Text</p><a href='#he|'>" )!.Entries.Single().Text == "#here" );
+        Assert.Equal( "style-only", At( "<p class='body-text style-|'>" )!.Entries.Single().Text );
+        Assert.DoesNotContain( At( "<p class='|'>" )!.Entries, e => e.Text is "svg" or "ghost" or "fake" );
+        Assert.Equal( "nested", At( "<p class='nested|'>" )!.Entries.Single().Text );
+        Assert.Equal( "#here", At( "<p id='here'>Text</p><a href='#he|'>" )!.Entries.Single().Text );
         Assert.Contains( At( "<a href='notes|'>" )!.Entries, e => e.Text == "notes.xhtml#note-%C4%8D" );
-        Assert.True( At( "<img src='../Images/co|'/>" )!.Entries.Single().Text == "../Images/cover%20%26%20page.png" );
+        Assert.Equal( "../Images/cover%20%26%20page.png", At( "<img src='../Images/co|'/>" )!.Entries.Single().Text );
         Assert.True( At( "<p id='item'/><p id='item|'>" )!.Entries.All( e => e.Text != "item" ) );
-        Assert.True( At( "<p id='label'/><p aria-labelledby='la|'>" )!.Entries.Single().Text == "label" );
+        Assert.Equal( "label", At( "<p id='label'/><p aria-labelledby='la|'>" )!.Entries.Single().Text );
         Assert.True( At( "<!-- <p cl| -->" ) is null && At( "<![CDATA[<p cl|]]>" ) is null && At( "<p>Plain |text" ) is null && At( "<p onclick='|'>" ) is null );
         Assert.True( At( "<p xmlns:c='urn:custom'><c:box cl|>" ) is null );
         const string qualified = "<h:html xmlns:h='http://www.w3.org/1999/xhtml'><h:head/><h:body><h:st";
-        Assert.True( SourceCompletion.Suggest( catalog, qualified, "Text/chapter.xhtml", qualified.Length, cancellationToken: TestContext.Current.CancellationToken )!.Entries.Single().Text == "h:strong" );
+        Assert.Equal( "h:strong", SourceCompletion.Suggest( catalog, qualified, "Text/chapter.xhtml", qualified.Length, cancellationToken: TestContext.Current.CancellationToken )!.Entries.Single().Text );
         var many = catalog with
         {
             Classes = [ .. Enumerable.Range( 0, 250 ).Select( i => "class-" + i ) ]
@@ -81,7 +81,7 @@ public sealed partial class SourceEditingSuite
 
         )
         {
-            Assert.True( !SourceCompletion.TypingOffersCompletion( silent ), "Typing offers completion after: " + silent );
+            Assert.False( SourceCompletion.TypingOffersCompletion( silent ), "Typing offers completion after: " + silent );
         }
 
         var bounded = SourceCompletion.Suggest( many, large, "Text/chapter.xhtml", large.Length, cancellationToken: TestContext.Current.CancellationToken )!;
@@ -169,7 +169,7 @@ public sealed partial class SourceEditingSuite
 
         )
         {
-            Assert.True( !SourceCompletion.TypingOffersCompletion( silent, true ), "Typing CSS offers completion after: " + silent );
+            Assert.False( SourceCompletion.TypingOffersCompletion( silent, true ), "Typing CSS offers completion after: " + silent );
         }
 
         return;

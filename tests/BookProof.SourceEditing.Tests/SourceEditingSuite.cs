@@ -19,8 +19,8 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
         var end = start + text.Length;
         var detected = SourceLanguageDetection.Inspect( source, end, start, ct: TestContext.Current.CancellationToken );
         Assert.True( detected == new DetectedLanguage( "en", LanguageEvidence.Strong ) );
-        Assert.True( SourceLanguageDetection.Inspect( source, start, source.IndexOf( '<', start ), ct: TestContext.Current.CancellationToken ).Evidence == LanguageEvidence.MixedScripts );
-        Assert.True( SourceLanguageDetection.Inspect( source, start, start, ct: TestContext.Current.CancellationToken ).Evidence == LanguageEvidence.Insufficient );
+        Assert.Equal( LanguageEvidence.MixedScripts, SourceLanguageDetection.Inspect( source, start, source.IndexOf( '<', start ), ct: TestContext.Current.CancellationToken ).Evidence );
+        Assert.Equal( LanguageEvidence.Insufficient, SourceLanguageDetection.Inspect( source, start, start, ct: TestContext.Current.CancellationToken ).Evidence );
     }
 
     // #646 and #632. Keep exact IDs and await the active editor's navigation, including local references (5d28a33c).
@@ -33,7 +33,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             async ( view, _ ) =>
         {
             var router = view.Router;
-            Assert.True( SourceCommands.Definitions.Length == 9 );
+            Assert.Equal( 9, SourceCommands.Definitions.Length );
             foreach ( var item in SourceCommands.Definitions )
             {
                 Assert.True( router.HasHandler( item.Id ) && !router.HasHandler( item.Id + "-absent" ) );
@@ -65,24 +65,24 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             Visible = false
         };
         Assert.True( owner.Router.Unavailable( "source-replace" ) is null );
-        Assert.True( other.Router.Unavailable( "source-find" ) == "sr UseCodeOrSplitInATextualBookResource" );
-        Assert.True( session.Buffers.Count == 0 );
+        Assert.Equal( "sr UseCodeOrSplitInATextualBookResource", other.Router.Unavailable( "source-find" ) );
+        Assert.Empty( session.Buffers );
         Assert.True( await owner.Router.ExecuteAsync( "source-replace" ) is null );
         first.Dispose();
-        Assert.True( await owner.Router.ExecuteAsync( "source-find" ) == "sr WorkspaceNotIncluded" );
+        Assert.Equal( "sr WorkspaceNotIncluded", await owner.Router.ExecuteAsync( "source-find" ) );
         // #646 and #648. The former window cannot open a preview or mutate the scope after disposal.
-        Assert.True( await owner.Router.ExecuteAsync( "clean-html" ) == "sr WorkspaceNotIncluded" );
-        Assert.True( await owner.Router.ExecuteAsync( "scope-current-xhtml" ) == "sr WorkspaceNotIncluded" );
-        Assert.True( owner.Transforms.Count == 0 );
+        Assert.Equal( "sr WorkspaceNotIncluded", await owner.Router.ExecuteAsync( "clean-html" ) );
+        Assert.Equal( "sr WorkspaceNotIncluded", await owner.Router.ExecuteAsync( "scope-current-xhtml" ) );
+        Assert.Empty( owner.Transforms );
         Assert.True( owner.Searches is [ true ] );
         other.Visible = true;
         session.SetBook( BookSide.Original, await ChapterBook( ( Path, "<p>Before</p>" ) ) );
         session.Workspace.Editor = EditorView.Design;
         Assert.True( other.Router.Unavailable( "source-go-line" ) is not null );
         session.Workspace.Editor = EditorView.Split;
-        Assert.True( await other.Router.ExecuteAsync( "source-replace" ) == "sr ThisSourceIsReadOnlyUseFindToInspect" );
+        Assert.Equal( "sr ThisSourceIsReadOnlyUseFindToInspect", await other.Router.ExecuteAsync( "source-replace" ) );
         Assert.True( await other.Router.ExecuteAsync( "source-find" ) is null && other.Searches is [ false ] );
-        Assert.True( session.Buffers.Count == 0 );
+        Assert.Empty( session.Buffers );
     }
 
     // #646 and #648. A removed resource must stop accepting navigation before the next session notification.
@@ -120,13 +120,13 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
         {
             var router = view.Router;
             const string toggle = "source-toggle-fold";
-            Assert.True( router.Unavailable( toggle ) == "sr EnableFoldingInCodeAndSplitPreferencesForThis" );
+            Assert.Equal( "sr EnableFoldingInCodeAndSplitPreferencesForThis", router.Unavailable( toggle ) );
             view.Folds = new( false, false, "analysis failed" );
             Assert.True( await router.ExecuteAsync( toggle ) == "analysis failed" && router.Unavailable( "source-go-line" ) is null );
             view.Folds = new( false, false, null );
-            Assert.True( router.Unavailable( toggle ) == "sr SourceFoldingIsRefreshingRetryShortly" );
+            Assert.Equal( "sr SourceFoldingIsRefreshingRetryShortly", router.Unavailable( toggle ) );
             view.Folds = new( true, false, null );
-            Assert.True( router.Unavailable( toggle ) == "sr ThisSourceHasNoCompleteMultilineFoldableRegions" );
+            Assert.Equal( "sr ThisSourceHasNoCompleteMultilineFoldableRegions", router.Unavailable( toggle ) );
             view.Folds = new( true, true, null );
             await view.Execute( toggle, "source-collapse-folds", "source-expand-folds" );
             Assert.True( view.Actions is [ SourceAction.ToggleFold, SourceAction.CollapseFolds, SourceAction.ExpandFolds ] );
@@ -150,11 +150,11 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
                 Assert.True( view.Router.Unavailable( id ) is null );
             }
 
-            Assert.True( session.Buffers.Count == 0 );
+            Assert.Empty( session.Buffers );
             TaskCompletionSource confirm = new();
             view.Cleanup = confirm.Task;
             var pending = view.Router.ExecuteAsync( "clean-html" );
-            Assert.True( !pending.IsCompleted );
+            Assert.False( pending.IsCompleted );
             confirm.SetResult();
             Assert.True( await pending is null );
             await view.Execute( "format-source", "source-format-options", "source-scope", "scope-source-selection", "scope-source-book", "scope-current-xhtml" );
@@ -187,7 +187,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             Assert.True( renamed.Text.Contains( "<strong>After</strong>" ) && renamed.Anchor > renamed.Active );
             var restored = view.Tags[ 2 ].Apply( renamed.Text, renamed.Anchor, renamed.Active, null );
             Assert.True( restored.Text == draft && restored.Active == start && restored.Anchor == start + "After".Length );
-            Assert.True( !session.HasDrafts );
+            Assert.False( session.HasDrafts );
         } );
     }
 
@@ -209,8 +209,8 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             var draft = session.Open( BookSide.Revision, css );
             await view.Execute( "format-source", "source-format-options" );
             Assert.True( view.Transforms is [ "format", "configure" ] );
-            Assert.True( view.Router.Unavailable( "clean-html" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
-            Assert.True( view.Router.Unavailable( "source-wrap" ) == "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst" );
+            Assert.Equal( "sr SelectAWritableRevisionXHTMLResourceFirst", view.Router.Unavailable( "clean-html" ) );
+            Assert.Equal( "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst", view.Router.Unavailable( "source-wrap" ) );
             view.Pdf = true;
             Assert.True( view.Router.Unavailable( "source-format-options" ) is not null );
             Assert.True( !draft.Modified && book.Resources[ css ].AsSpan().SequenceEqual( bytes ) );
@@ -244,8 +244,8 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             session.Workspace.ActiveSide = BookSide.Revision;
             var buffer = session.Open( BookSide.Revision, Path );
             buffer.Update( "<html" );
-            Assert.True( await view.Router.ExecuteAsync( "source-rename" ) == "sr FixTheInvalidSourceDraftBeforeChangingStructure" );
-            Assert.True( await view.Router.ExecuteAsync( "clean-html" ) == "sr FixTheInvalidSourceDraftBeforeTransformingIt" );
+            Assert.Equal( "sr FixTheInvalidSourceDraftBeforeChangingStructure", await view.Router.ExecuteAsync( "source-rename" ) );
+            Assert.Equal( "sr FixTheInvalidSourceDraftBeforeTransformingIt", await view.Router.ExecuteAsync( "clean-html" ) );
             Assert.True( buffer.Draft == "<html" && view.Tags.Count == 0 && view.Transforms.Count == 0 );
             buffer.Discard();
             Assert.True( view.Router.Unavailable( "source-wrap" ) is null );
@@ -291,7 +291,7 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             async ( view, session ) =>
         {
             const string unavailable = "sr SelectWritableRevisionXHTMLInCodeOrSplitFirst";
-            Assert.True( await view.Router.ExecuteAsync( "stylesheet" ) == "sr ThisRevisionHasNoStylesheetResource" );
+            Assert.Equal( "sr ThisRevisionHasNoStylesheetResource", await view.Router.ExecuteAsync( "stylesheet" ) );
             var resources = session.Project.After!.Resources;
             resources.Add( "page.css", [ .. "p { color: red; }"u8 ] );
             await view.Execute( "stylesheet" );
@@ -328,11 +328,11 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             var buffer = session.Open( BookSide.Revision, Path );
             view.Paragraph = new( BookSide.Revision, Path, 0, buffer.Revision );
             await view.Execute( element );
-            Assert.True( view.Languages.Last() == "element" );
+            Assert.Equal( "element", view.Languages.Last() );
             buffer.Update( buffer.Draft + "\n" );
             Assert.True( await router.ExecuteAsync( element ) == select && router.Unavailable( document ) is null );
             buffer.Update( "<html" );
-            Assert.True( await router.ExecuteAsync( document ) == "sr FixTheActiveXHTMLDraftBeforeChangingItsLanguage" );
+            Assert.Equal( "sr FixTheActiveXHTMLDraftBeforeChangingItsLanguage", await router.ExecuteAsync( document ) );
             Assert.True( view.Languages.Count == 3 && buffer.Draft == "<html" );
         } );
     }
@@ -357,10 +357,10 @@ public sealed partial class SourceEditingSuite : BookFixtureSuite
             close.SetResult();
             Assert.True( await editing is null );
             view.Pdf = true;
-            Assert.True( view.Router.Unavailable( "language" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
+            Assert.Equal( "sr SelectAWritableRevisionXHTMLResourceFirst", view.Router.Unavailable( "language" ) );
             view.Pdf = false;
             session.Workspace.ActiveSide = BookSide.Original;
-            Assert.True( view.Router.Unavailable( "document-language" ) == "sr SelectAWritableRevisionXHTMLResourceFirst" );
+            Assert.Equal( "sr SelectAWritableRevisionXHTMLResourceFirst", view.Router.Unavailable( "document-language" ) );
         } );
     }
 

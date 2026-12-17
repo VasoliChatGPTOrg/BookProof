@@ -16,8 +16,8 @@ public sealed partial class SourceEditingSuite
         var sanitized = ClipboardSanitizer.Prepare( new( "native text", html ), PasteMode.SupportedFormatting, new(), ct: TestContext.Current.CancellationToken );
         var xml = PasteXml( sanitized.Xhtml );
         Assert.True( sanitized.HasFormatting && sanitized.Text.Contains( "Bold italic", StringComparison.Ordinal ) );
-        Assert.True( xml.Descendants().Single( element => element.Name.LocalName == "b" ).Value == "Bold" );
-        Assert.True( xml.Descendants().Single( element => element.Name.LocalName == "i" ).Value == "italic" );
+        Assert.Equal( "Bold", xml.Descendants().Single( element => element.Name.LocalName == "b" ).Value );
+        Assert.Equal( "italic", xml.Descendants().Single( element => element.Name.LocalName == "i" ).Value );
         var links = xml.Descendants().Where( element => element.Name.LocalName == "a" ).ToArray();
         Assert.True( links.Length == 1 && links[ 0 ].Attribute( "href" )?.Value == "https://example.org/?a=1&b=2" );
         Assert.True( xml.Descendants().Attributes().All( attribute => attribute.IsNamespaceDeclaration || attribute.Name.LocalName == "href" ) );
@@ -56,7 +56,7 @@ public sealed partial class SourceEditingSuite
             var xml = XDocument.Parse( result.Text );
             var paragraph = ListElement( xml, "paragraph" );
             Assert.True( paragraph.Value == "ABoNEWldZ" && result.Anchor == result.Active );
-            Assert.True( xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "keep" ) == 1 );
+            Assert.Equal( 1, xml.Descendants().Count( element => ( string? ) element.Attribute( "id" ) == "keep" ) );
             Assert.True( xml.Descendants().Attributes( "id" ).All( attribute => attribute.Value != "copied" ) );
             switch ( mode )
             {
@@ -64,7 +64,7 @@ public sealed partial class SourceEditingSuite
                     Assert.True( ListElement( xml, "keep" ).Value == "BoNEWld" && paragraph.Elements().Count() == 1 );
                     break;
                 case PasteMode.SupportedFormatting:
-                    Assert.True( paragraph.Elements().Single( element => element.Name.LocalName == "em" ).Value == "NEW" );
+                    Assert.Equal( "NEW", paragraph.Elements().Single( element => element.Name.LocalName == "em" ).Value );
                     break;
                 case PasteMode.PlainText:
                 default:
@@ -87,7 +87,7 @@ public sealed partial class SourceEditingSuite
         var end = source.IndexOf( ">ta<", StringComparison.Ordinal ) + 2;
         var result = SourcePaste.Apply( source, end, start, new( "NEW", null ), PasteMode.PlainText, new(), ct: TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( result.Text );
-        Assert.True( ListElement( xml, "target" ).Value == "AlpNEWaend" );
+        Assert.Equal( "AlpNEWaend", ListElement( xml, "target" ).Value );
         Assert.True( ListElement( xml, "one" ).Value == "p" && ListElement( xml, "two" ).Value == "a" );
         Assert.EndsWith( "<!-- exact --><p id='outside'>Untouched</p></body></html>", result.Text, StringComparison.Ordinal );
         session.UpdateDraft( buffer, result.Text );
