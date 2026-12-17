@@ -25,6 +25,9 @@ public sealed partial class StudioWindow
 
     internal Task TypingCompletionTask => Completion.TypingCompletionTask;
 
+    /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
+    internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
+
     private Task FormatSourceAsync() => SourceDraftActions.FormatSourceAsync();
 
     private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
@@ -143,6 +146,8 @@ public sealed partial class StudioWindow
         public string FormatTitle => UiText.FormatSource;
 
         public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
+
+        public TimeProvider TypingClock => window.SourceTypingClock;
 
         public bool CommandRefused( string id ) => window.CommandRefused( id );
 

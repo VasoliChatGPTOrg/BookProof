@@ -18,6 +18,9 @@ public interface ISourceCommandHost
     string FormatTitle { get; }
     string UndoShortcut { get; }
 
+    /// <summary>The clock that times the pause before completion is offered while typing.</summary>
+    TimeProvider TypingClock { get; }
+
     bool CommandRefused( string id );
 
     string? CommandUnavailable( string id );

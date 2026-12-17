@@ -61,7 +61,7 @@ public sealed class SourceCompletionPresenter( ISourceCommandHost host, LatestOp
         TypingCompletionTask = requests.RunAsync( async work =>
         {
             view.TrackTyping( work );
-            await Task.Delay( TypingCompletionDelay, work.Token );
+            await Task.Delay( TypingCompletionDelay, host.TypingClock, work.Token );
             if ( work.IsCurrent && editor.CaretOffset == caret && ActiveSourceCompletion is null && host.CommandUnavailable( SourceCompletionCommands.Complete ) is null )
             {
                 await CompleteSourceAsync( work, true );
