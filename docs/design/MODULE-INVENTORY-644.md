@@ -178,6 +178,13 @@ actions and the remaining literal rows in `StudioCommandCatalog`. Use the
 [command matrix](workspaces-v17/command-matrix.md) for the current mapping.
 The original counts later in this inventory describe the migration baseline.
 
+Formatting, RichContent, SourceEditing, DocumentSurfaces and Review implement
+`IEditorCommandSource`. The host collects the installed providers once and
+refreshes their placements when the editor changes. This includes controls
+outside the searchable palette. The router separately tracks commands that
+follow book, draft and selection changes. The Full GUI suite compares the
+editor IDs with the pre-extraction set and rejects duplicate contributions.
+
 | Interaction | Package responsibility | Adapter responsibility |
 | --- | --- | --- |
 | Open, save, replace or close a project | Shell checks the active session, pending writes and the revision after confirmation | File pickers, storage access and window handover |

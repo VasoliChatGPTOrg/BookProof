@@ -85,7 +85,7 @@ public sealed partial class StudioWindow
     private void UpdateEditorContext()
     {
         ShowCommandToggle( AppearanceCommands.Paper, State.DarkPaper, UiText.DisplayDarkDocumentPaperWithoutChangingBookColorsOr );
-        UpdateCommandAvailability( EditorContextCommands );
+        UpdateCommandAvailability( StudioCommandCatalog.EditorContextCommands );
         ShowCommandToggle( "show-blocks", State.ShowBlockBoundaries );
         ShowCommandToggle( "toggle-page-markers", State.PageBreaks != PageBreakDisplay.Hidden );
         ShowCommandToggle( "show-formatting", State.ShowDirectFormatting, UiText.DirectFormattingHelp );
@@ -105,43 +105,6 @@ public sealed partial class StudioWindow
         UpdateRenderedLayoutCommands();
         Panes.UpdateEditorViewCommands( Commands );
     }
-
-    /// <summary>Language, formatting, cleanup, view preference and content scope commands that follow the active editor.</summary>
-    private static string[] EditorContextCommands =>
-    [
-        .. InlineFormattingCommands.ToggleIds,
-        .. InlineFormattingCommands.CharacterIds,
-        .. TypographyCommands.Corrections.Select( entry => entry.Id ),
-        .. TypographyCommands.Tools.Select( entry => entry.Id ),
-        .. TypographyCommands.Characters.Select( entry => entry.Id ),
-        "show-blocks",
-        "show-formatting",
-        "show-ocr-diffs",
-        UniformTypographyCommand,
-        UniformTypographySettingsCommand,
-        "formatting-marks",
-        "whitespace",
-        .. ListCommands.Definitions.Select( command => command.Id ),
-        "insert-link",
-        "insert-image",
-        "insert-footnote",
-        "insert-page",
-        .. TableCommands.Actions.Select( action => action.Id ),
-        "language",
-        "element-language",
-        "document-language",
-        "format-source",
-        "source-format-options",
-        "clean-html",
-        "source-view-preferences",
-        SourceViewCommands.SourceWordWrapCommand,
-        "document-view-preferences",
-        "reset-document-view",
-        "current-html",
-        "entire-epub",
-        "continuous",
-        .. DocumentFlowCommands.Breaks.Select( command => command.Id )
-    ];
 
     /// <summary>Pages and the ruler apply to Design and Split; in Code their tips say so.</summary>
     private void UpdateRenderedLayoutCommands()

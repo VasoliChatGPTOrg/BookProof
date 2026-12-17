@@ -3,7 +3,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     private const string UniformTypographyCommand = ComparisonTools.Uniform;
-    private const string UniformTypographySettingsCommand = ComparisonTools.Settings;
 
     private UniformComparisonLayout? _uniformLayout;
 

@@ -19,6 +19,9 @@ public sealed class DocumentFlowCommands( Func<DocumentSurfacesSession?> current
     private const string Marks = "formatting-marks";
     private const string Whitespace = "whitespace";
 
+    internal static IEnumerable<string> EditorContextCommands =>
+        [ "show-blocks", "show-formatting", "show-ocr-diffs", Marks, Whitespace, Chapter, Book, Continuous, .. Breaks.Select( choice => choice.Id ) ];
+
     public static ImmutableArray<( string Id, string TitleKey, string Icon )> Layout { get; } = [
         ( Pages, "Pages", "pages" ),
         ( Continuous, "ContinuousLayout", "continuous" ),

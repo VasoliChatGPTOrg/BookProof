@@ -8,9 +8,14 @@ using Vipl.BookProof.Ribbon;
 namespace Vipl.BookProof.Review;
 
 /// <summary>Review decisions and previews belong to the active book session.</summary>
-public sealed class ReviewModule : IBookProofModule, ILocalizedModule, IStyledModule
+public sealed class ReviewModule : IBookProofModule, ILocalizedModule, IStyledModule, IEditorCommandSource
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "review" ) );
+
+    public IEnumerable<string> EditorContextCommands =>
+    [
+        .. ComparisonTools.Appearance.Select( entry => entry.Id )
+    ];
 
     public ResourceManager Texts => ReviewText.Resources;
 

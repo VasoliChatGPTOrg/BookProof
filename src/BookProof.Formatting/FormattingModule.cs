@@ -15,9 +15,18 @@ public interface IDraftStyleScheduler
     Task<bool> DispatchAsync( Func<bool> apply );
 }
 
-public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyledModule
+public sealed class FormattingModule : IBookProofModule, ILocalizedModule, IStyledModule, IEditorCommandSource
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "formatting" ) );
+
+    public IEnumerable<string> EditorContextCommands =>
+    [
+        .. InlineFormattingCommands.ToggleIds,
+        .. InlineFormattingCommands.CharacterIds,
+        .. TypographyCommands.Corrections.Select( entry => entry.Id ),
+        .. TypographyCommands.Tools.Select( entry => entry.Id ),
+        .. TypographyCommands.Characters.Select( entry => entry.Id )
+    ];
 
     public ResourceManager Texts => FormattingText.Resources;
 

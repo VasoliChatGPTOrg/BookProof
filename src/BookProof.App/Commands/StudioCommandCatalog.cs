@@ -19,6 +19,9 @@ internal static class StudioCommandCatalog
     private static readonly ImmutableArray<( StudioCommandSurface Surface, string Id )> ModulePlacements =
         [ .. FullStudioModules.Modules.OfType<IStudioCommandModule>().SelectMany( module => module.Placements ) ];
 
+    internal static ImmutableArray<string> EditorContextCommands { get; } =
+        [ .. FullStudioModules.Modules.OfType<IEditorCommandSource>().SelectMany( source => source.EditorContextCommands ) ];
+
     internal static CommandDefinition[] Definitions => Catalogs.GetValue( CultureInfo.CurrentUICulture, _ => CreateDefinitions() );
 
     internal static IEnumerable<CommandDefinition> On( StudioCommandSurface surface ) =>

@@ -85,6 +85,49 @@ internal sealed partial class GuiSuite
         studio.CloseTestSession();
     } );
 
+    // #646. Preserve the Full editor refresh set from 3908edf9 independently of module registration order.
+    private void EditorRefreshContributions() => Test( "Installed features supply each editor refresh command exactly once",
+        () =>
+    {
+        string[] expected = [
+            .. InlineFormattingCommands.ToggleIds,
+            .. InlineFormattingCommands.CharacterIds,
+            .. TypographyCommands.Corrections.Select( entry => entry.Id ),
+            .. TypographyCommands.Tools.Select( entry => entry.Id ),
+            .. TypographyCommands.Characters.Select( entry => entry.Id ),
+            "show-blocks",
+            "show-formatting",
+            "show-ocr-diffs",
+            ComparisonTools.Uniform,
+            ComparisonTools.Settings,
+            "formatting-marks",
+            "whitespace",
+            .. ListCommands.Definitions.Select( command => command.Id ),
+            "insert-link",
+            "insert-image",
+            "insert-footnote",
+            "insert-page",
+            .. TableCommands.Actions.Select( action => action.Id ),
+            "language",
+            "element-language",
+            "document-language",
+            "format-source",
+            "source-format-options",
+            "clean-html",
+            "source-view-preferences",
+            SourceViewCommands.SourceWordWrapCommand,
+            "document-view-preferences",
+            "reset-document-view",
+            "current-html",
+            "entire-epub",
+            "continuous",
+            .. DocumentFlowCommands.Breaks.Select( command => command.Id )
+        ];
+        var actual = StudioCommandCatalog.EditorContextCommands;
+        Check( actual.Order( StringComparer.Ordinal ).SequenceEqual( expected.Order( StringComparer.Ordinal ) ) );
+        Check( actual.Distinct( StringComparer.Ordinal ).Count() == actual.Length );
+    } );
+
     // #646 and TD-82 (#635, fc7acf2f). Every subscribed placement follows the router immediately
     // across book and PDF focus changes, including actions outside the searchable catalog. The return to editing is the
     // Edit mode command ("Return to editor"); the original "edit" was never a registered identifier and did nothing.

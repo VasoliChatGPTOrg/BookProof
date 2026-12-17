@@ -35,6 +35,8 @@ public sealed class SourceTransformCommands( Func<SourceEditingSession?> current
     private const string Rename = "source-rename";
     private const string Configure = "source-format-options";
 
+    internal static IEnumerable<string> EditorContextCommands => [ Format, Configure, Clean ];
+
     public const string Chapter = "scope-current-xhtml";
     public const string Book = "scope-source-book";
     public const string Selection = "scope-source-selection";

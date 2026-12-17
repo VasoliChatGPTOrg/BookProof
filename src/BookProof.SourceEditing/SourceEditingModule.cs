@@ -7,9 +7,15 @@ using Vipl.BookProof.SourceEditing.Themes;
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Source commands follow the active document in one editor view.</summary>
-public sealed class SourceEditingModule : IBookProofModule, ILocalizedModule, IStyledModule
+public sealed class SourceEditingModule : IBookProofModule, ILocalizedModule, IStyledModule, IEditorCommandSource
 {
     public ModuleDescriptor Descriptor { get; } = new( new( "source-editing" ) );
+
+    public IEnumerable<string> EditorContextCommands =>
+    [
+        SourceLanguageCommands.Menu, SourceLanguageCommands.Element, SourceLanguageCommands.Document,
+        .. SourceTransformCommands.EditorContextCommands
+    ];
 
     public ResourceManager Texts => SourceEditingText.Resources;
 

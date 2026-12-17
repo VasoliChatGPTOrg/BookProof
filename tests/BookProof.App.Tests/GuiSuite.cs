@@ -265,6 +265,7 @@ internal sealed partial class GuiSuite : IDisposable
         NavigationCommandAvailability();
         StyleCommandAvailability();
         EmptyProjectCommandAvailability();
+        EditorRefreshContributions();
         ContentPlacementAvailability();
         CommandMatrixChecks();
         FocusCommandRoutingChecks();
