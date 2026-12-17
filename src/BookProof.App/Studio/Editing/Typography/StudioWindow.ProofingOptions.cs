@@ -2,18 +2,9 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private ( WorkspaceState Workspace, ProofingScopeKind Scope )? _proofingScopeOverride;
+    private readonly ProofingScopeCommands _proofingScopes = new();
 
-    private ProofingScopeKind CurrentProofingScopeKind => _proofingScopeOverride is { } chosen && ReferenceEquals( chosen.Workspace, State )
-        ? chosen.Scope : State.Proofing.DefaultScope;
-
-    private static ProofingScopeKind? ProofingScopeForCommand( string command ) => command switch
-    {
-        "proof-scope-book" => ProofingScopeKind.Book,
-        "proof-scope-section" => ProofingScopeKind.Section,
-        "proof-scope-selection" => ProofingScopeKind.Selection,
-        _ => null
-    };
+    private ProofingScopeKind CurrentProofingScopeKind => _proofingScopes.Current( State );
 
     private void RegisterProofingSettings()
     {

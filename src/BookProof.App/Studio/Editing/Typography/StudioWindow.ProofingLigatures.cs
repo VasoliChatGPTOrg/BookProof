@@ -29,32 +29,11 @@ public sealed partial class StudioWindow
         bool Current() => work.IsCurrent && CurrentProofingScope( request );
     } );
 
-    private ProofingScope CaptureProofingScope()
+    private ProofingScope CaptureProofingScope() => _proofingScopes.Capture( Session, () =>
     {
-        var session = Session;
-        var book = session.Project.After!;
-        var scope = CurrentProofingScopeKind;
-        var path = State.ActivePath;
-        var selection = scope == ProofingScopeKind.Selection ? Selections.Capture() : null;
-        var sources = Selections.ReadRevision( book, scope == ProofingScopeKind.Book ? null : path )
-            .Select( source => new ScopedProofingSource( source.Path,
-                source.Text,
-                selection?.Range.Anchor ?? 0,
-                selection?.Range.Active ?? source.Text.Length,
-                [ .. State.ProofingExclusions.Where( exclusion => exclusion.Path == source.Path ) ] ) )
-            .ToArray();
-        var label = scope switch
-        {
-            ProofingScopeKind.Section => ControlsText.RibbonCurrentSection,
-            ProofingScopeKind.Selection => ControlsText.OptimizationSelection,
-            _ => ControlsText.RibbonEntireBook
-        };
-        var selected = selection is null ? null : new ProofingRange( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
-        return new( session, book, session.ChangeVersion, scope, path, selected, sources, label );
-    }
+        var selection = Selections.Capture();
+        return new( selection.Range.Anchor, selection.Range.Active, () => ContentEdits.IsCurrent( selection ) );
+    }, Selections.ReadRevision );
 
-    private bool CurrentProofingScope( ProofingScope request ) =>
-        !_closed && request.IsCurrent( Session ) && request.Kind == CurrentProofingScopeKind &&
-        ( request.Kind == ProofingScopeKind.Book || request.Path == State.ActivePath && ContentEditingUnavailable() is null ) &&
-        request.Selection?.IsCurrent() != false;
+    private bool CurrentProofingScope( ProofingScope request ) => !_closed && _proofingScopes.IsCurrent( request, Session, ContentEditingUnavailable );
 }

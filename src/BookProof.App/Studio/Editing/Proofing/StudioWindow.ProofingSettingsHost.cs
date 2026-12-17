@@ -63,7 +63,7 @@ public sealed partial class StudioWindow
 
         public void Refresh() => window.UpdateContentCommands();
 
-        public void ResetScope() => window._proofingScopeOverride = null;
+        public void ResetScope() => window._proofingScopes.Reset();
 
         public void ClearQueue() => window.ClearProofingQueue();
     }

@@ -226,8 +226,8 @@
   "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs": [
     "RegisterActiveDocumentActions -> _commandRouter.Register(\"validate-active-source\")",
     "RegisterRibbonChoices -> _commandRouter.Register(\"change-status-filter\")",
-    "RegisterRibbonChoices -> _commandRouter.Register([\"proof-scope-book\", \"proof-scope-section\", \"proof-scope-selection\"])",
     "RegisterRibbonChoices -> _commandRouter.Register([\"review-filter-all\", \"review-filter-pending\", \"review-filter-reviewed\", \"review-filter-skipped\", \"review-filter-restored\"])",
+    "RegisterRibbonChoices -> _proofingScopes.Register(_commandRouter)",
     "RegisterRibbonCommands -> RegisterAutomationCommands()",
     "RegisterRibbonCommands -> RegisterBookmarkCommands()",
     "RegisterRibbonCommands -> RegisterColorCommands()",
@@ -572,6 +572,9 @@
     "Register -> router.Register(Ocr)",
     "Register -> router.Register(Spelling)",
     "Register -> router.Register(Typography)"
+  ],
+  "src/BookProof.Proofing/ProofingScopeCommands.cs": [
+    "Register -> router.Register([\"proof-scope-book\", \"proof-scope-section\", \"proof-scope-selection\"])"
   ],
   "src/BookProof.Proofing/ProofingSettingsCommands.cs": [
     "Register -> router.Register(Autocorrect)",

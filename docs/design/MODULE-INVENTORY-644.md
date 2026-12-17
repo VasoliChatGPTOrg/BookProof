@@ -31,7 +31,8 @@ It owns the published queue, its filters, next and previous navigation,
 and the scope and confirmation of ignore rules. A superseded scan cannot
 replace the current results. The host provides the active editor snapshot,
 window lifetime, dialog presentation and the final Code or Design selection.
-Typed input still uses editor callbacks.
+Proofing handles typed boundaries and language fallback. The host supplies
+editor access and detects input method composition.
 
 ## Full and Reading ownership decisions (#644, #671, #699)
 

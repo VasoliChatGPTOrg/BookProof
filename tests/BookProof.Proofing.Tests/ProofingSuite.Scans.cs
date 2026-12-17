@@ -6,6 +6,33 @@ namespace Vipl.BookProof.Proofing.Tests;
 
 public sealed partial class ProofingSuite
 {
+    // #680 and #646. A temporary ribbon choice must not change project defaults or follow another workspace.
+    [ Fact ]
+    public async Task ScopeChoiceStaysWithItsWorkspace()
+    {
+        var session = await Open();
+        var state = session.Workspace;
+        var commands = new ProofingScopeCommands();
+        CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+        var refreshed = 0;
+        string? refusal = "selection";
+        commands.Register( router, () => state, () => refreshed ++, () => refusal, () => null );
+        Assert.Equal( refusal, await router.ExecuteAsync( "proof-scope-selection" ) );
+        Assert.Equal( 0, refreshed );
+        refusal = null;
+        Assert.Null( await router.ExecuteAsync( "proof-scope-selection" ) );
+        Assert.Equal( 1, refreshed );
+        Assert.Equal( ProofingScopeKind.Selection, commands.Current( state ) );
+        var selected = true;
+        var scope = commands.Capture( session, () => new( 4, 1, () => selected ), ( _, _ ) => [ ( Chapter, "first" ) ] );
+        Assert.True( commands.IsCurrent( scope, session, () => null ) );
+        selected = false;
+        Assert.False( commands.IsCurrent( scope, session, () => null ) );
+        Assert.Equal( ProofingScopeKind.Book, commands.Current( ( await Open() ).Workspace ) );
+        commands.Reset();
+        Assert.Equal( ProofingScopeKind.Book, commands.Current( state ) );
+    }
+
     // #680. Ignore all must stay inside the original selection even when the user selected backwards.
     [ Fact ]
     public async Task IgnoreRulePreservesRangeAndLanguage()

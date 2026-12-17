@@ -12,13 +12,7 @@ public sealed partial class StudioWindow
 
     private void RegisterRibbonChoices()
     {
-        _commandRouter.Register( [ "proof-scope-book", "proof-scope-section", "proof-scope-selection" ],
-            id =>
-            {
-                _proofingScopeOverride = ( State, ProofingScopeForCommand( id )!.Value );
-                UpdateContentCommands();
-            },
-            id => id == "proof-scope-selection" ? InlineFormattingUnavailable() : RevisionUnavailable() );
+        _proofingScopes.Register( _commandRouter, () => State, UpdateContentCommands, InlineFormattingUnavailable, RevisionUnavailable );
         _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
             id =>
         {
@@ -41,7 +35,7 @@ public sealed partial class StudioWindow
 
     private bool? RibbonChoiceState( string id )
     {
-        if ( ProofingScopeForCommand( id ) is { } scope )
+        if ( ProofingScopeCommands.ScopeFor( id ) is { } scope )
             return scope == CurrentProofingScopeKind;
         if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
             return ReviewFilterFor( id ) == selected.Value;
