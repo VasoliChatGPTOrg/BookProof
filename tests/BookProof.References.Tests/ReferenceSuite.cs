@@ -8,6 +8,32 @@ namespace Vipl.BookProof.References.Tests;
 // #659 and #644. CSL, style catalog, insertion, notes, refresh and bibliography generation moved here from Core.
 public sealed partial class ReferenceSuite : BookFixtureSuite
 {
+    // #388, #392 and #394. Undo must restore the exact ordered associations, or the full library for a refresh.
+    private static async Task UndoAssociationsAsync( EditingSession session, CitationLibrary expected )
+    {
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.Equal<CitationOccurrence>( expected.Occurrences, session.Project.Citations.Occurrences );
+    }
+
+    private static async Task UndoLibraryChangeAsync( EditingSession session, CitationLibrary expected )
+    {
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( session.Project.Citations.HasSameContent( expected ) );
+    }
+
+    private static async Task UndoRefreshAsync( EditingSession session, CitationLibrary expected, Dictionary<string, string> sources )
+    {
+        await UndoLibraryChangeAsync( session, expected );
+        Assert.True( SameSources( session.Project.After!, sources ) );
+    }
+
+    // #392. Resolve the persisted style using the reopened project for both packaged and imported styles.
+    private static async Task<( ReviewProject Project, CitationStyleResolution Resolution )> ReopenStyleAsync( ReviewProject project )
+    {
+        var reopened = await SavedAndReopened( project );
+        return ( reopened, CitationStyleCatalog.Resolve( reopened.Citations, ct: TestContext.Current.CancellationToken ) );
+    }
+
     private const string BibImportFixture = """
         @string{journal = "Čitanje"}
         @article{duplicate, title = {First}}

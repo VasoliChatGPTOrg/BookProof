@@ -14,6 +14,14 @@ namespace Vipl.BookProof.References.Tests;
 /// </summary>
 public sealed partial class ReferenceSuite
 {
+    // #608. Each canonical export is inspected after loading the resulting EPUB, including explicit range ends.
+    private static async Task<( ReferenceExportResult Export, ImmutableArray<ExportedReference> Markers )> ExportStephanusAsync( Book revision, ReferenceSystemLibrary library )
+    {
+        var canonical = await ReferenceExport.ExportAsync( revision, library, Stephanus.Id, pageList: true, ct: TestContext.Current.CancellationToken );
+        var reopened = await Book.LoadBytesAsync( "s.epub", canonical.Bytes, ct: TestContext.Current.CancellationToken );
+        return ( canonical, ReferenceExport.Read( reopened ) );
+    }
+
     private const string LocatorChapterOne = "kant-1.xhtml";
     private const string LocatorChapterTwo = "kant-2.xhtml";
     private const string LocatorGreek = "stephanus.xhtml";
@@ -421,9 +429,9 @@ public sealed partial class ReferenceSuite
             && text.Contains( "[B33]Erster", StringComparison.Ordinal )
             && text.Contains( "[B76 / B78]Fünfter", StringComparison.Ordinal ),
             "Readable markers without a page list did not keep both readings of an uncertain label: " + text );
-        var canonical = await ReferenceExport.ExportAsync( revision, library, Stephanus.Id, pageList: true, ct: TestContext.Current.CancellationToken );
+        var ( canonical, canonicalMarkers ) = await ExportStephanusAsync( revision, library );
         Assert.True( canonical.Report is { Markers: 1, PageListEntries: 0, PageList: ReferencePageListOutcome.NotAPagination }
-            && ReferenceExport.Read( await Book.LoadBytesAsync( "s.epub", canonical.Bytes, ct: TestContext.Current.CancellationToken ) ) is [ { Label: "514a", PageBreak: false } ],
+            && canonicalMarkers is [ { Label: "514a", PageBreak: false } ],
             "A canonical scheme was written as a page list" );
         var existing = await ReferenceExport.ExportAsync( await LocatorBook( "<span epub:type='pagebreak' role='doc-pagebreak' id='p93' aria-label='93'></span>" ), library, KantA.Id, pageList: true, ct: TestContext.Current.CancellationToken );
         Assert.True( existing.Report is { Markers: 6, PageListEntries: 0, PageList: ReferencePageListOutcome.ExistingPagination }, "An existing pagination was overlaid by another source" );
@@ -485,9 +493,9 @@ public sealed partial class ReferenceSuite
             CheckXhtmlDocument( reopened.GetDocumentSource( document.Path ) );
         }
 
-        var canonical = await ReferenceExport.ExportAsync( revision, library, Stephanus.Id, pageList: true, ct: TestContext.Current.CancellationToken );
+        var ( canonical, canonicalMarkers ) = await ExportStephanusAsync( revision, library );
         Assert.True( canonical.Report is { Markers: 1, RangeEnds: 1 }
-            && ReferenceExport.Read( await Book.LoadBytesAsync( "s.epub", canonical.Bytes, ct: TestContext.Current.CancellationToken ) ) is [ { Label: "514a", PageBreak: false, EndPath: LocatorGreek, EndId: not null } ],
+            && canonicalMarkers is [ { Label: "514a", PageBreak: false, EndPath: LocatorGreek, EndId: not null } ],
             "The Stephanus range did not keep its end on reopen" );
         var pages = await ReferenceExport.ExportAsync( revision, library, KantA.Id, pageList: true, ct: TestContext.Current.CancellationToken );
         Assert.True( pages.Report.RangeEnds == 0

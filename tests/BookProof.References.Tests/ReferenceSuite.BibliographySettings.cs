@@ -190,12 +190,11 @@ public sealed partial class ReferenceSuite
         var reserved = XDocument.Parse( revision.GetResourceSource( packagePath ) ).Descendants( ns + "item" ).Single( item => ( string? ) item.Attribute( "id" ) == "reserved-bibliography" );
         Assert.True( ( string? ) reserved.Attribute( "href" ) == reservedName
             && !revision.Resources.ContainsKey( "bibliography-2.xhtml" ), "Placing the bibliography populated or rewrote a missing manifest resource" );
-        Assert.True( source.Contains( "<title>Izvori &amp; dela</title>", StringComparison.Ordinal )
-            && source.Contains( "<h1>Izvori &amp; dela</h1>", StringComparison.Ordinal )
-            && source.Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal )
-            && BibliographyGeneration.GeneratedIn( revision, TestContext.Current.CancellationToken ) == path
-            && originalPreserved(),
-            "The new document does not hold the titled bibliography alone: " + source );
+        Assert.Contains( "<title>Izvori &amp; dela</title>", source, StringComparison.Ordinal );
+        Assert.Contains( "<h1>Izvori &amp; dela</h1>", source, StringComparison.Ordinal );
+        Assert.Contains( "role=\"doc-bibliography\"", source, StringComparison.Ordinal );
+        Assert.Equal( path, BibliographyGeneration.GeneratedIn( revision, TestContext.Current.CancellationToken ) );
+        Assert.True( originalPreserved() );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.FindDocument( path ) is null
             && session.Project.After!.Documents.Count == 2, "Undo did not remove the new document" );

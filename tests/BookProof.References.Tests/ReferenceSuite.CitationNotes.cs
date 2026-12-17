@@ -104,9 +104,7 @@ public sealed partial class ReferenceSuite
             && session.HistoryCount == history + 1
             && originalPreserved(),
             "The refresh did not renumber the reference and rewrite the footnote in one step: " + refreshed );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( SameSources( session.Project.After!, sources )
-            && session.Project.Citations.HasSameContent( library ), "Undo did not restore the notes and the library in one step" );
+        await UndoRefreshAsync( session, library, sources );
     }
 
     // Issue #394 (preserve manual literal text and warn on manual edits instead of silently overwriting; numbering changes): a footnote

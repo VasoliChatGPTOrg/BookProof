@@ -40,11 +40,7 @@ public sealed partial class ReferenceSuite
     /// <summary>Inserts the generated bibliography at the end of the document's body and applies it as a draft edit.</summary>
     private static async Task InsertRefreshBibliography( EditingSession session, SourceBuffer buffer )
     {
-        var library = session.Project.Citations;
-        var bibliography = BibliographyGeneration.Prepare( CitationScope.Collect( library, session.Project.After!, ct: TestContext.Current.CancellationToken ),
-            CitationStyles.Choice( library, ct: TestContext.Current.CancellationToken ),
-            "Literatura",
-            ct: TestContext.Current.CancellationToken );
+        var bibliography = SettingsBibliography( session, new( "Literatura" ) );
         var caret = buffer.Draft.IndexOf( "</body>", StringComparison.Ordinal );
         session.UpdateDraft( buffer, BibliographyGeneration.Insert( buffer.Draft, caret, caret, bibliography, ct: TestContext.Current.CancellationToken ).Text );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
@@ -123,9 +119,7 @@ public sealed partial class ReferenceSuite
             && originalPreserved(),
             "The library, the history or the original did not record one atomic refresh" );
         Assert.True( PrepareRefresh( session ).Changes.IsEmpty, "A second refresh found changes after the first" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( SameSources( session.Project.After!, sources )
-            && session.Project.Citations.HasSameContent( library ), "Undo did not restore the book and the library in one step" );
+        await UndoRefreshAsync( session, library, sources );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.GetDocumentSource( RefreshLater ) == refreshed, "Redo did not restore the refresh" );
         // Unlinking the first citation leaves its text in the book and renumbers the rest; its record leaves the bibliography.

@@ -241,12 +241,13 @@ public sealed partial class ReferenceSuite
             && project.PdfContent.SequenceEqual( CaptureScanBytes )
             && bible is { Modified: true }
             && bible.Draft == draft, "Capture changed the scan bytes or the draft, or did not record one step per operation" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( project.References == afterVerification, "Undo did not restore the verified library" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( project.References == definitions && bible.Draft == draft, "Undo did not remove the whole import" );
+        foreach ( var expected in new[] { afterVerification, definitions } )
+        {
+            await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+            await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+            Assert.Equal( expected, project.References );
+        }
+        Assert.Equal( draft, bible.Draft );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( project.References == imported, "Redo did not restore the import" );
         var ( scheme, schemeId ) = ReferenceCapture.DefineScanScheme( CaptureDefinitions(), "Meiner Seiten", "", "Kritik", "meiner.pdf" );

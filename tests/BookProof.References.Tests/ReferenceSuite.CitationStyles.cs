@@ -36,8 +36,7 @@ public sealed partial class ReferenceSuite
             && SameResources( revision, bytes ), "Choosing a style was not one step or changed the book" );
         session.ChangeCitations( chosen, CitationStyleCatalog.Choose( chosen, choice ) );
         Assert.True( session.HistoryCount == history + 1, "Choosing the current style again created a step" );
-        var reopened = await SavedAndReopened( session.Project );
-        var resolved = CitationStyleCatalog.Resolve( reopened.Citations, ct: TestContext.Current.CancellationToken );
+        var ( reopened, resolved ) = await ReopenStyleAsync( session.Project );
         Assert.True( resolved is { Problem: null, VersionChanged: false, Option.Id: ApaStyleId }
             && reopened.Citations.StyleLocale == "sr-Cyrl-RS", "The reopened project did not resolve its saved style and locale" );
         Assert.True( SameResources( reopened.After!, bytes ), "Saving the style setting changed the saved book" );

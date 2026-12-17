@@ -72,8 +72,7 @@ public sealed partial class ReferenceSuite
         var expected = CitationScope.Collect( library, session.Project.After!, ct: TestContext.Current.CancellationToken ).Render( choice, ct: TestContext.Current.CancellationToken );
         session.ChangeCitations( library, CitationStyleCatalog.Choose( library, choice ) );
         Assert.True( session.Project.Citations.CustomStyle == imported.Source, "The project did not keep the imported style's source" );
-        var reopened = await SavedAndReopened( session.Project );
-        var resolved = CitationStyleCatalog.Resolve( reopened.Citations, ct: TestContext.Current.CancellationToken );
+        var ( reopened, resolved ) = await ReopenStyleAsync( session.Project );
         Assert.True( resolved is { Problem: null, Option.Origin: CitationStyleOrigin.Imported }, "The reopened project could not read its imported style" );
         var rendered = CitationScope.Collect( reopened.Citations, reopened.After!, ct: TestContext.Current.CancellationToken ).Render( new( resolved.Option!, reopened.Citations.StyleLocale ), ct: TestContext.Current.CancellationToken );
         SameTexts( rendered.Citations.Select( citation => citation.Text ), [ .. expected.Citations.Select( citation => citation.Text ) ] );

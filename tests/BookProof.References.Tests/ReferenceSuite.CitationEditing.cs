@@ -60,8 +60,7 @@ public sealed partial class ReferenceSuite
             && session.Project.After!.Resources.All( entry => entry.Value.SequenceEqual( bytes[ entry.Key ] ) )
             && session.HistoryCount == history + 1,
             "Unlinking removed more than the document's associations or changed the book" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ), "Undo did not restore the associations exactly" );
+        await UndoAssociationsAsync( session, library );
         Assert.True( buffer.Draft == source, "Unlinking touched the open source" );
         return;
         CitationOccurrence Cited( string path, string id, string text, int start ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( path, id, text, start ), [ new( key ) ] );
@@ -125,8 +124,7 @@ public sealed partial class ReferenceSuite
         }
 
         Assert.True( repeated && stale, "A repeated record or a changed anchor was accepted" );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.Citations.Occurrences.SequenceEqual( library.Occurrences ), "Undo did not restore the previous records" );
+        await UndoAssociationsAsync( session, library );
         return;
         CitationOccurrence Cited( string text, int start ) => new( Guid.NewGuid(), CitationOwnership.LinkedExisting, new( "a.xhtml", "a1", text, start ), [ new( records[ 0 ].Key ) ] );
     }

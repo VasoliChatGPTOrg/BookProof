@@ -34,10 +34,8 @@ public sealed partial class ReferenceSuite
             CancellationToken.None );
         Assert.True( changed == ReferenceUiText.BibliographySettingsChanged && session.HistoryCount == history + 2 );
         Assert.Equal( "Izvori", session.Project.Citations.Bibliography?.Heading );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.Citations.HasSameContent( styled ) );
-        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.Citations.HasSameContent( original ) );
+        await UndoLibraryChangeAsync( session, styled );
+        await UndoLibraryChangeAsync( session, original );
     }
 
     // #392, #648 and #659. Changing the revision can retain the exact citation library.
