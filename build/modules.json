@@ -258,10 +258,11 @@
       "version": "1.0.0",
       "project": "src/BookProof.Generators/BookProof.Generators.csproj",
       "assets": ["analyzers/dotnet/cs/BookProof.Generators.dll"],
+      "inputs": ["build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
