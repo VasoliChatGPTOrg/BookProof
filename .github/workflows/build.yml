@@ -397,7 +397,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Collect this run's verified packages
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: module-package-*
           path: .bookproof/module-cache
@@ -1574,7 +1574,7 @@ jobs:
           persist-credentials: false
       - name: Gather the verified Full targets for verification
         if: inputs.verify_only || needs.prepare-release.outputs.release_id != ''
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: BookProof-Full-composition-*
           path: artifacts/release-composition
@@ -1604,7 +1604,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: BookProof-${{ needs.prepare.outputs.version }}-browser
           path: artifacts/browser
