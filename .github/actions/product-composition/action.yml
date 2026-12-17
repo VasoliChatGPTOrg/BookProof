@@ -1,4 +1,4 @@
-name: Record the locked Full composition
+name: Record the locked product composition
 description: Verify the modules selected by NuGet and retain the platform build evidence.
 inputs:
   platform:
@@ -14,15 +14,15 @@ runs:
   using: composite
   steps:
     - name: Compare restored modules to the verified feed
-      shell: bash
+      uses: actions/github-script@v9
       env:
         PLATFORM: ${{ inputs.platform }}
         RUNTIME: ${{ inputs.runtime }}
         BUILD_VERSION: ${{ inputs.version }}
-      run: |
-        python scripts/product_composition.py "$PLATFORM" --version "$BUILD_VERSION" --runtime "$RUNTIME" \
-          --output "artifacts/composition/BookProof-Full-${RUNTIME:-$PLATFORM}.json"
+      with:
+        script: await require('./.github/actions/verification-summary/product.cjs').publish({core, exec}, process.env);
     - uses: actions/upload-artifact@v7
+      if: inputs.platform != 'Reading.Contracts'
       with:
         name: BookProof-Full-composition-${{ inputs.runtime || inputs.platform }}
         path: artifacts/composition/*.json

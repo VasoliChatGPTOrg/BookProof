@@ -936,7 +936,8 @@
       "inputs": [
         "build/editions",
         "build/test-host",
-        "scripts/product_composition.py",
+        ".github/actions/product-composition",
+        ".github/actions/verification-summary/product.cjs",
         "src/BookProof.UI/Assets/Fonts/LICENSE.txt",
         "tests/BookProof.TestFixtures"
       ]

@@ -11,6 +11,21 @@ public sealed partial class WorkflowTests
     [ GeneratedRegex( @"\bdotnet (?:build|run|publish|restore|test)\b|scripts/(?:publish_browser|dependency_report|package)\.py" ) ]
     private static partial Regex BuildCommand();
 
+    // #664 and #675. Every host must verify its own restore, including each published desktop runtime.
+    [ Fact ]
+    public void PlatformBuildsRecordPackageEvidence()
+    {
+        var inputs = Jobs.Values
+            .Where( job => Field( job, "uses" ) is null )
+            .SelectMany( Steps )
+            .Where( step => Field( step, "uses" ) == "./.github/actions/product-composition" )
+            .Select( step => step[ "with" ] )
+            .ToDictionary( node => Field( node, "platform" )! );
+        Assert.Equal( [ "Android", "App", "Browser", "Reading.Contracts", "iOS" ], inputs.Keys.Order( StringComparer.Ordinal ) );
+        Assert.Equal( "${{ matrix.rid }}", Field( inputs[ "App" ], "runtime" ) );
+        Assert.Equal( "linux-x64", Field( inputs[ "Reading.Contracts" ], "runtime" ) );
+    }
+
     // #522, #667 and #675. Check every workflow. Only the architecture project runs before the package plan.
     [ Fact ]
     public void PrintConsumersHaveSourcesOrVerifiedPackages()
