@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -10,9 +9,11 @@ using Vipl.BookProof.CodeMetrics;
 
 if ( args.FirstOrDefault() == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
 
-var options = args.Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ] );
+var report = args.FirstOrDefault() == "report";
 
-var root = Path.GetFullPath( options[ "--root" ] );
+var options = args.Skip( report ? 1 : 0 ).Chunk( 2 ).ToDictionary( pair => pair[ 0 ], pair => pair[ 1 ] );
+
+var root = Path.GetFullPath( options.GetValueOrDefault( "--root", "." ) );
 
 var limit = int.Parse( options.GetValueOrDefault( "--line-limit", "40" ), System.Globalization.CultureInfo.InvariantCulture );
 
@@ -25,19 +26,20 @@ var before = Measure( options[ "--baseline" ] );
 
 var after = Measure( null );
 
-Console.WriteLine( JsonSerializer.Serialize( new Measurement( before, after ), MeasurementJson.Default.Measurement ) );
+if ( report )
+{
+    var comparison = before.ToDictionary( pair => pair.Key, pair => new Comparison( pair.Value, after[ pair.Key ] ) );
+    Console.WriteLine( JsonSerializer.Serialize( comparison, MeasurementJson.Default.DictionaryStringComparison ) );
+}
+else
+{
+    Console.WriteLine( JsonSerializer.Serialize( new Measurement( before, after ), MeasurementJson.Default.Measurement ) );
+}
 
 return 0;
 
 Dictionary<string, Summary> Measure( string? revision )
 {
-    string[] measuredFolders = [ "src", "tests" ];
-    var paths = revision is null
-        ? measuredFolders
-            .Where( folder => Directory.Exists( Path.Combine( root, folder ) ) )
-            .SelectMany( folder => Directory.GetFiles( Path.Combine( root, folder ), "*", SearchOption.AllDirectories ) )
-            .Select( path => Path.GetRelativePath( root, path ).Replace( '\\', '/' ) )
-        : Git( "ls-tree", "-rz", "--name-only", revision, "--", "src", "tests" ).Split( '\0', StringSplitOptions.RemoveEmptyEntries );
     var groups = new Dictionary<string, List<FileMetrics>>
     {
         {
@@ -49,20 +51,31 @@ Dictionary<string, Summary> Measure( string? revision )
             []
         }
     };
-    foreach ( var path in paths )
+    if ( report )
     {
-        if ( path.Split( '/' ).Any( part => part is "Assets" or "bin" or "obj" or "__pycache__" ) )
-            continue;
-        var extension = Path.GetExtension( path );
-        if ( extension != ".cs" && ( !path.StartsWith( "src/", StringComparison.Ordinal ) || extension is not ( ".axaml" or ".resx" or ".json" ) ) )
-            continue;
-        var text = ( revision is null ? File.ReadAllText( Path.Combine( root, path ) ) : Git( "show", revision + ":" + path ) ).TrimStart( '\uFEFF' );
-        groups[ path.StartsWith( "src/", StringComparison.Ordinal ) ? "application" : "tests" ].Add( Count( text, extension ) );
+        groups.Add( "documentation", [] );
     }
-    return groups.ToDictionary( pair => pair.Key, pair => Summarize( pair.Value ) );
+    var totals = groups.Keys.ToDictionary( name => name, _ => new TextTotals() );
+    foreach ( var ( path, data ) in SourceFiles.Read( root, revision, report ) )
+    {
+        var group = path.Split( '/' )[ 0 ] switch
+        {
+            "src" => "application",
+            "docs" => "documentation",
+            _ => "tests"
+        };
+        var extension = Path.GetExtension( path );
+        var text = Encoding.UTF8.GetString( data );
+        totals[ group ].Add( text, data.Length );
+        if ( extension is ".cs" or ".axaml" or ".resx" or ".json" )
+        {
+            groups[ group ].Add( Count( text.TrimStart( '\uFEFF' ), extension ) );
+        }
+    }
+    return groups.ToDictionary( pair => pair.Key, pair => Summarize( pair.Value, totals[ pair.Key ] ) );
 }
 
-Summary Summarize( List<FileMetrics> files )
+Summary Summarize( List<FileMetrics> files, TextTotals totals )
 {
     var lines = files.Where( file => file.Extension is ".cs" or ".axaml" ).SelectMany( file => file.Lines ).Where( count => count > 0 ).Order().ToArray();
     int Tokens( string extension ) => files.Where( file => file.Extension == extension ).Sum( file => file.Lines.Sum() );
@@ -80,7 +93,11 @@ Summary Summarize( List<FileMetrics> files )
         lines.Length == 0 ? 0 : lines[ ( int ) Math.Ceiling( lines.Length * .95 ) - 1 ],
         lines.LastOrDefault(),
         lines.Count( count => count > limit ),
-        limit );
+        limit,
+        totals.Files,
+        totals.Bytes,
+        totals.NonblankLines,
+        totals.NonwhitespaceCharacters );
 }
 
 static FileMetrics Count( string text, string extension )
@@ -199,39 +216,37 @@ static int TagEnd( string text, int start )
     throw new InvalidDataException( "Unterminated markup tag." );
 }
 
-string Git( params string[] arguments )
-{
-    var start = new ProcessStartInfo( "git" )
-    {
-        WorkingDirectory = root,
-        RedirectStandardOutput = true,
-        RedirectStandardError = true,
-        UseShellExecute = false
-    };
-    foreach ( var argument in arguments )
-    {
-        start.ArgumentList.Add( argument );
-    }
-
-    using var process = Process.Start( start ) ?? throw new InvalidOperationException( "Could not start Git." );
-    var output = process.StandardOutput.ReadToEnd();
-    var error = process.StandardError.ReadToEnd();
-    process.WaitForExit();
-    if ( process.ExitCode != 0 )
-    {
-        throw new InvalidOperationException( error );
-    }
-
-    return output;
-}
-
 sealed record FileMetrics( string Extension, int[] Lines );
 
-sealed record Summary( int SyntaxFiles, int SyntaxTokens, int CsharpTokens, int MarkupTokens, int ResourceTokens, int ConfigurationTokens, int CodeLines,
-    int P95TokensPerLine, int MaxTokensPerLine, int LinesAboveLimit, int LineLimit );
+sealed record Summary( int SyntaxFiles,
+    int SyntaxTokens,
+    int CsharpTokens,
+    int MarkupTokens,
+    int ResourceTokens,
+    int ConfigurationTokens,
+    int CodeLines,
+    int P95TokensPerLine,
+    int MaxTokensPerLine,
+    int LinesAboveLimit,
+    int LineLimit,
+    int Files,
+    long Bytes,
+    long NonblankLines,
+    long NonwhitespaceCharacters );
+
+sealed record Comparison( Summary Before, Summary After )
+{
+    public double? TokenReductionPercent => Reduction( Before.SyntaxTokens, After.SyntaxTokens );
+
+    public double? ByteReductionPercent => Reduction( Before.Bytes, After.Bytes );
+
+    private static double? Reduction( long before, long after ) =>
+        before == 0 ? null : Math.Round( 100 * ( 1 - ( double ) after / before ), 2 );
+}
 
 sealed record Measurement( Dictionary<string, Summary> Before, Dictionary<string, Summary> After );
 
 [ JsonSourceGenerationOptions( PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, WriteIndented = true ) ]
 [ JsonSerializable( typeof( Measurement ) ) ]
+[ JsonSerializable( typeof( Dictionary<string, Comparison> ) ) ]
 sealed partial class MeasurementJson : JsonSerializerContext;

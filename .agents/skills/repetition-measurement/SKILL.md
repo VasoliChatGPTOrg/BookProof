@@ -114,7 +114,7 @@ from density, renaming or moving data.
 - The measured application scope is committed `src/**` C#, AXAML, RESX and
   JSON; `bin`, `obj` and `Assets` are excluded. Generated files are counted
   only when they are committed.
-- Locally, `python3 scripts/measure_codebase.py --baseline <commit>` gives the
+- Locally, `dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline <commit>` gives the
   same report but needs the .NET SDK; follow `AGENTS.md`, which reserves local
   builds for an explicit request, and read the CI step instead.
 - The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It

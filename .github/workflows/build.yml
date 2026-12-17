@@ -1162,12 +1162,28 @@ jobs:
         run: python3 -m unittest discover -s tests/packaging -v
       # Reports application syntax tokens against 5c2a070 as a signal for repetition; growth from features is expected.
       - name: Measure application syntax tokens
+        id: metrics
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           SIZE_BASELINE: 5c2a070c99a73a69aab975f05ba7a781feaec808
         run: |
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
-          python3 scripts/measure_codebase.py --baseline "$SIZE_BASELINE"
+          dotnet run --project tools/BookProof.CodeMetrics -c Release --no-build -- report --baseline "$SIZE_BASELINE" | tee "$RUNNER_TEMP/metrics.json"
+        shell: bash
+      - name: Summarize code size and density
+        if: ${{ !cancelled() && steps.metrics.outcome == 'success' }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const report = require(process.env.RUNNER_TEMP + '/metrics.json');
+            const rows = Object.entries(report).map(([name, {before, after}]) => {
+              const delta = key => before[key].toLocaleString('en-US') + ' → ' + after[key].toLocaleString('en-US');
+              const syntax = key => name === 'documentation' ? '—' : delta(key);
+              return [name, syntax('syntax_tokens'), delta('nonblank_lines'), syntax('p95_tokens_per_line')];
+            });
+            const headers = ['Scope', 'Syntax tokens', 'Nonblank lines', 'P95 tokens per line'];
+            await core.summary.addHeading('Code size and density', 3)
+              .addTable([headers.map(data => ({data, header: true})), ...rows]).write();
 
   # The headless GUI suite in parallel shards (#676). BOOKPROOF_TEST_SHARD names this job's part as index/count; the
   # shards of a matrix partition the suite's top-level checks exactly, so the matrix lists 1 to its own job total

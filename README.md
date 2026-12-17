@@ -54,7 +54,7 @@ dotnet run --project src/BookProof.App -- --demo
 GitHub checks C# formatting with `dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check` (replace `--check` with `--write` to apply fixes).
 Short array/collection initializers may stay inline; prefer `List<int> lines = [ 0 ];`
 when the target type is clear. Executable blocks retain the repository brace policy.
-Measure cleanup with `python3 scripts/measure_codebase.py --baseline 9c505b3`;
+Measure cleanup with `dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline 9c505b3`;
 syntax tokens and line density are primary, identifier length is not a size penalty.
 The measurement includes localization RESX and configuration JSON, including generated
 resource accessors; moving text out of C# receives no size-reduction credit.
