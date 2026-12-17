@@ -1062,26 +1062,8 @@
   <data name="OptimizationVisualEmphasis" xml:space="preserve">
     <value>Подели генерисану основу уз визуелне ознаке за подебљано или курзив</value>
   </data>
-  <data name="OptimizationPromotePattern" xml:space="preserve">
-    <value>Промовиши одобрен поновљен образац пасуса</value>
-  </data>
-  <data name="OptimizationSuggestionCount" xml:space="preserve">
-    <value>{0} одговарајућих пасуса</value>
-  </data>
-  <data name="OptimizationSuggestedName" xml:space="preserve">
-    <value>Оптимизован стил</value>
-  </data>
-  <data name="OptimizationNoSafePatterns" xml:space="preserve">
-    <value>У овом опсегу нема поновљеног обрасца пасуса који се може безбедно промовисати.</value>
-  </data>
   <data name="OptimizationTargetChanged" xml:space="preserve">
     <value>Ревизија, нацрти или профил су промењени. Поново прегледајте оптимизацију.</value>
-  </data>
-  <data name="OptimizationChooseScope" xml:space="preserve">
-    <value>Изаберите важећи опсег и режим оптимизације.</value>
-  </data>
-  <data name="OptimizationApproveName" xml:space="preserve">
-    <value>Изаберите понуђен образац и одобрите име његовог новог стила.</value>
   </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Фуснота је додата</value>

@@ -303,15 +303,25 @@ public static partial class BookStyles
         }
     }
 
-    internal sealed record Definition( string Path, ImmutableArray<byte> Bytes );
+    public sealed class Definition
+    {
+        internal Definition( string path, ImmutableArray<byte> bytes )
+        {
+            Path = path;
+            Bytes = bytes;
+        }
+
+        public string Path { get; }
+        public ImmutableArray<byte> Bytes { get; }
+    }
 
     /// <summary>The definitions the named-styles stylesheet holds, as copies.</summary>
     public static IReadOnlyList<NamedStyle> SavedCatalog( Book book ) => ReadManaged( book ).Styles.Select( Copy ).ToArray();
 
-    internal static Definition PrepareDefinition( Book book, NamedStyle requested )
+    public static Definition PrepareDefinition( Book book, NamedStyle requested )
         => PrepareCatalog( book, SavedCatalog( book ).Where( style => style.Id != requested.Id ).Append( requested ), preserveSelectors: true );
 
-    internal static void SaveDefinition( Book book, Definition definition )
+    public static void SaveDefinition( Book book, Definition definition )
     {
         book.Resources[ definition.Path ] = definition.Bytes;
         BookAssets.Register( book, definition.Path, EpubFormat.Css, "bookproof-styles" );

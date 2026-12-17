@@ -2986,7 +2986,9 @@ only they raise moved to `FormattingText`. The check of the removal
 | `BookStyles`: `NamedStyle`, the catalog, validation and the named-styles stylesheet (`Save`, links) | direct formatting validates through it, inspection reads the approved classes, and designs and the library write through it: it is the storage kernel |
 | `ApplyStyleAsync`, `ModifyStyleAsync`, `RetagParagraphsAsync`, paragraph and character properties on `EditingSession` | Core's own history, persistence, resource and workspace tests use them as the representative revision edit; moving them needs those tests reworked first |
 | `Editing/DirectFormatting` | images and the preparation heuristics format through it too |
-| `Editing/Optimization` (step 9) | the kernel normalizes generated styles after each direct-formatting edit and on draft commit, and the preview stages drafts on a book snapshot inside the session; it needs a transaction seam that returns file transformations before it can move |
+| `Editing/Optimization` (step 9) | Direct formatting and draft commits share the generated CSS normalization kernel. Formatting now owns explicit optimization and background draft cleanup. |
+
+**Step 9 update (#677, #650).** Formatting chooses the scope, prepares the preview, suggests named styles and applies approved changes. It owns the background cleanup policy and the optimization tests. Core exposes private revision previews and transactions that return source offset maps. A revision stamp checks the session, book and drafts before adoption. Background cleanup folds into the latest draft history entry. The host still coordinates editor focus, selection and viewport restoration.
 
 The shared test fixtures gained the helpers both test packages use
 (`BookFixtureSuite.Styles.cs`, `BookFixtureSuite.Contents.cs`). Step 5

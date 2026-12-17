@@ -18,7 +18,7 @@ public sealed partial class SourceBuffer
 
     public bool CanRedo => !ReadOnly && _historyPosition < _history.Count;
 
-    internal SourceSpan? LatestDraftChange => _historyPosition == _history.Count && _historyPosition > 0
+    public SourceSpan? LatestDraftChange => _historyPosition == _history.Count && _historyPosition > 0
         ? new( _history[ ^ 1 ].Offset, _history[ ^ 1 ].Inserted.Length ) : null;
 
     /// <summary>Folds proven background cleanup into the latest user edit instead of adding an Undo step.</summary>

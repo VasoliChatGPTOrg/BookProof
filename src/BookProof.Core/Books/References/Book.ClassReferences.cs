@@ -10,7 +10,7 @@ public sealed partial class Book
 {
     private readonly ClassReferenceIndex _classReferences = new();
 
-    internal ImmutableDictionary<string, ImmutableArray<byte>> CaptureSourceResources( CancellationToken ct )
+    public ImmutableDictionary<string, ImmutableArray<byte>> CaptureSourceResources( CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         var resources = Resources.Snapshot();

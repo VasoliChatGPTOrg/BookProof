@@ -3,7 +3,7 @@ using System.Security;
 namespace Vipl.BookProof.Core;
 
 /// <summary>Places the owned override link last in head while retaining source and selection offsets.</summary>
-internal static class SourceStylesheetLink
+public static class SourceStylesheetLink
 {
     internal static SourceStructureResult EnsureLast( string path, SourceStructureResult source, string stylesheet, CancellationToken ct )
     {
@@ -11,7 +11,7 @@ internal static class SourceStylesheetLink
         return new( preview.After, preview.MapOffset( source.Anchor ), preview.MapOffset( source.Active ) );
     }
 
-    internal static SourceCleanupPreview Preview( string path, string source, string stylesheet, CancellationToken ct )
+    public static SourceCleanupPreview Preview( string path, string source, string stylesheet, CancellationToken ct )
     {
         var elements = SourceXml.Read( source, ct ).ToArray();
         var head = elements.FirstOrDefault( element => element is { Local: HtmlTags.Head, Namespace: XmlNamespaces.Xhtml, Empty: false } )

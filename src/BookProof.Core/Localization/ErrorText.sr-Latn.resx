@@ -1061,26 +1061,8 @@ POSLE
   <data name="OptimizationVisualEmphasis" xml:space="preserve">
     <value>Podeli generisanu osnovu uz vizuelne oznake za podebljano ili kurziv</value>
   </data>
-  <data name="OptimizationPromotePattern" xml:space="preserve">
-    <value>Promoviši odobren ponovljen obrazac pasusa</value>
-  </data>
-  <data name="OptimizationSuggestionCount" xml:space="preserve">
-    <value>{0} odgovarajućih pasusa</value>
-  </data>
-  <data name="OptimizationSuggestedName" xml:space="preserve">
-    <value>Optimizovan stil</value>
-  </data>
-  <data name="OptimizationNoSafePatterns" xml:space="preserve">
-    <value>U ovom opsegu nema ponovljenog obrasca pasusa koji se može bezbedno promovisati.</value>
-  </data>
   <data name="OptimizationTargetChanged" xml:space="preserve">
     <value>Revizija, nacrti ili profil su promenjeni. Ponovo pregledajte optimizaciju.</value>
-  </data>
-  <data name="OptimizationChooseScope" xml:space="preserve">
-    <value>Izaberite važeći opseg i režim optimizacije.</value>
-  </data>
-  <data name="OptimizationApproveName" xml:space="preserve">
-    <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
   </data>
   <data name="InspectionRuleFootnoteAdded" xml:space="preserve">
     <value>Fusnota je dodata</value>

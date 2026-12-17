@@ -6,11 +6,11 @@ namespace Vipl.BookProof.Core;
 /// Line anchors retain unchanged CSS rules; character refinement is bounded within each changed region. The mapped sources are
 /// CSS and package documents, so their edits are spliced without XHTML validation.
 /// </summary>
-internal static class SourceOffsetMapping
+public static class SourceOffsetMapping
 {
     private const int MaximumCharacterDiffLength = 16_384;
 
-    internal static ImmutableArray<SourceFileTransformation> MetadataChanges( ImmutableDictionary<string, ImmutableArray<byte>> before,
+    public static ImmutableArray<SourceFileTransformation> MetadataChanges( ImmutableDictionary<string, ImmutableArray<byte>> before,
         Book book, CancellationToken ct )
     {
         var changes = ImmutableArray.CreateBuilder<SourceFileTransformation>();

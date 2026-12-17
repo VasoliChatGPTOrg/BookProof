@@ -1318,4 +1318,22 @@ A named style keeps your book consistent.</value>
   <data name="RibbonSmallCaps" xml:space="preserve">
     <value>Small caps</value>
   </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Promote an approved repeated paragraph pattern</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} matching paragraphs</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Optimized style</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>No repeated paragraph pattern can be safely promoted in this scope.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Choose a valid optimization scope and mode.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Select an offered pattern and approve a name for its new style.</value>
+  </data>
 </root>

@@ -1,10 +1,9 @@
 using System.Text.Json;
-using Vipl.BookProof.Core.Localization;
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.Formatting.Tests;
 
-public sealed partial class CoreSuite
+public sealed partial class FormattingSuite
 {
     private const string OptimizationNamespace = "bp-d-1234abcd-";
     private const string OptimizationHeader = "/* BookProof direct formatting v1\n";
@@ -159,10 +158,15 @@ public sealed partial class CoreSuite
         Assert.True( preview.Summary is { Consolidated: > 0, Rules: 1 }
             && await HistoryMatchesAsync( session.Project.After!, before ), "Dry run changed the book or failed to identify the duplicate rule" );
         await session.ApplyStyleOptimizationAsync( preview, ct: TestContext.Current.CancellationToken );
-        var optimized = await HistoryResourcesAsync( session.Project.After! );
         Assert.True( OptimizationRuleCount( session.Project.After! ) == 1
             && !session.Project.After!.GetDocumentSource( "b.xhtml" ).Contains( OptimizationClass( 2 ), StringComparison.Ordinal ), "Equivalent classes did not share the deterministic canonical rule" );
         Assert.True( await HistoryMatchesAsync( session.Project.Before!, before ), "Optimization changed the Original" );
+        await VerifyOptimizationHistoryAsync( session, before );
+    }
+
+    private static async Task VerifyOptimizationHistoryAsync( EditingSession session, Dictionary<string, byte[]> before )
+    {
+        var optimized = await HistoryResourcesAsync( session.Project.After! );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( await HistoryMatchesAsync( session.Project.After!, before ) && !session.CanUndo, "One Undo did not restore all optimized files" );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
@@ -311,7 +315,8 @@ public sealed partial class CoreSuite
             && style.Properties[ CssProperties.FontFamily ] == CssFontFamilies.Monospace
             && XDocument.Parse( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Descendants().Count( element => ( ( string? ) element.Attribute( "class" ) )?.Contains( style.ClassName, StringComparison.Ordinal ) == true ) == 2,
             "The approved named style was not shared by its complete paragraph pattern" );
-        await CheckStyleUndoAsync( session, before );
+        // #677. The promoted definition, its links and both paragraphs share one history entry.
+        await VerifyOptimizationHistoryAsync( session, before );
     }
 
     // Issue #220 (explicit Optimize Styles): optimization keeps valid draft checkpoints and refuses invalid drafts,
@@ -325,9 +330,9 @@ public sealed partial class CoreSuite
             && buffer.Draft.Contains( OptimizationClass( 2 ), StringComparison.Ordinal ), "Dry run accepted or changed an existing draft" );
         await session.ApplyStyleOptimizationAsync( preview, ct: TestContext.Current.CancellationToken );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.GetDocumentSource( "a.xhtml" ).Contains( "reč", StringComparison.Ordinal ), "Undo of optimization lost its preceding valid draft" );
+        Assert.Contains( "reč", session.Project.After!.GetDocumentSource( "a.xhtml" ), StringComparison.Ordinal );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( session.Project.After!.GetDocumentSource( "a.xhtml" ).Contains( "word", StringComparison.Ordinal ), "The draft checkpoint did not retain its own Undo step" );
+        Assert.Contains( "word", session.Project.After!.GetDocumentSource( "a.xhtml" ), StringComparison.Ordinal );
         var current = await OptimizationPreview( session );
         session.UpdateDraft( buffer, buffer.Draft + "<!-- newer -->" );
         await BookStyleRefusedAsync( session, () => session.ApplyStyleOptimizationAsync( current, ct: TestContext.Current.CancellationToken ) );
@@ -452,12 +457,12 @@ public sealed partial class CoreSuite
         var session = await OptimizationFixture( $"<p><span class='{OptimizationClasses( 2 )}'>word</span></p>", [ OptimizationProperties(), OptimizationProperties() ] );
         session.Project.After!.Resources[ "sprite.svg" ] = [ .. Encoding.UTF8.GetBytes( $"<svg xmlns='http://www.w3.org/2000/svg'><text class='{OptimizationClasses( 2 )}'>foreign</text></svg>" ) ];
         await session.ApplyStyleOptimizationAsync( await OptimizationPreview( session ), ct: TestContext.Current.CancellationToken );
-        Assert.True( OptimizationRuleCount( session.Project.After! ) == 2, "A class referenced outside XHTML was collected" );
+        Assert.Equal( 2, OptimizationRuleCount( session.Project.After! ) );
         session.Project.After!.Resources.Remove( "sprite.svg" );
         await session.ApplyStyleOptimizationAsync( await OptimizationPreview( session ), ct: TestContext.Current.CancellationToken );
-        Assert.True( OptimizationRuleCount( session.Project.After! ) == 1, "A removed resource left stale class counts" );
+        Assert.Equal( 1, OptimizationRuleCount( session.Project.After! ) );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.True( OptimizationRuleCount( session.Project.After! ) == 2, "Undo lost the pre-collection generated catalog" );
+        Assert.Equal( 2, OptimizationRuleCount( session.Project.After! ) );
     }
 
     [ Fact( DisplayName = "Large multi spine background normalization touches only the edited paragraph and preserves all other resource bytes" ) ]

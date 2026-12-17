@@ -26,7 +26,7 @@ public static class CssRules
         string.Join( "\n", properties.OrderBy( property => property.Key, StringComparer.Ordinal ).Select( property => $"  {property.Key}: {property.Value};" ) ) + "\n}";
 
     /// <summary>A stable identity for a property set, independent of display culture and CSS formatting.</summary>
-    internal static string PropertyIdentity( IEnumerable<KeyValuePair<string, string>> properties ) => string.Concat(
+    public static string PropertyIdentity( IEnumerable<KeyValuePair<string, string>> properties ) => string.Concat(
         properties.OrderBy( pair => pair.Key, StringComparer.Ordinal )
             .Select( pair => string.Create( CultureInfo.InvariantCulture, $"{pair.Key.Length}:{pair.Key}{pair.Value.Length}:{pair.Value}" ) ) );
 

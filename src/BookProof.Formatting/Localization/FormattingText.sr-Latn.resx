@@ -1318,4 +1318,22 @@ Imenovani stil održava doslednost knjige.</value>
   <data name="RibbonSmallCaps" xml:space="preserve">
     <value>Mala verzalna slova</value>
   </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Promoviši odobren ponovljen obrazac pasusa</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} odgovarajućih pasusa</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Optimizovan stil</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>U ovom opsegu nema ponovljenog obrasca pasusa koji se može bezbedno promovisati.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Izaberite važeći opseg i režim optimizacije.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Izaberite ponuđen obrazac i odobrite ime njegovog novog stila.</value>
+  </data>
 </root>

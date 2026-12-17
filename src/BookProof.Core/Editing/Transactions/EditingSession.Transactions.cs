@@ -2,6 +2,24 @@ namespace Vipl.BookProof.Core;
 
 public sealed partial class EditingSession
 {
+    /// <summary>Commits a staged revision and its source offset maps together in a single history entry.</summary>
+    public async Task<ImmutableArray<SourceFileTransformation>> TransformRevisionAsync(
+        Func<Book, CancellationToken, Task<( Book Revision, ImmutableArray<SourceFileTransformation> Files )>> transform,
+        string staleMessage, CancellationToken ct = default )
+    {
+        ArgumentNullException.ThrowIfNull( transform );
+        ImmutableArray<SourceFileTransformation> files = [];
+        await RevisionTransactionAsync( async ( book, token ) =>
+        {
+            var result = await transform( book, token ).ConfigureAwait( false );
+            files = result.Files;
+            return new RevisionEdit( result.Revision, files );
+        },
+            staleMessage,
+            ct );
+        return files;
+    }
+
     private sealed record RevisionEdit( Book Book, ImmutableArray<SourceFileTransformation> Transformations,
         ( string From, string To )? ResourceMove = null, CitationLibrary? Citations = null );
 

@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.Formatting;
 
 /// <summary>Suggestions promote complete repeated paragraph patterns only after an explicit name approval.</summary>
 internal static class StyleRefactoring
@@ -9,7 +9,7 @@ internal static class StyleRefactoring
     private sealed record Paragraph( string Path, SourceElement Element, NamedStyle? Basis,
         string Tag, ImmutableSortedDictionary<string, string> Properties );
 
-    internal static ImmutableArray<StyleRefactorSuggestion> Preview( Book book, DirectStylesheet layer,
+    internal static ImmutableArray<StyleRefactorSuggestion> Preview( Book book, GeneratedStyleSheet layer,
         IReadOnlyList<string> paths, StyleSourceRange? range, CancellationToken ct )
     {
         var resources = book.CaptureSourceResources( ct );
@@ -21,9 +21,8 @@ internal static class StyleRefactoring
             ct.ThrowIfCancellationRequested();
             var source = book.GetDocumentSource( path );
             using var model = DesignDocument.WithResources( source, path, resources );
-            if ( !StyleOptimizationSafety.CanNormalize( source, model, layer, null, false, ct ) )
+            if ( layer.Targets( source, model, range, ct ) is not { } targets )
                 continue;
-            var targets = GeneratedStyleNormalization.Targets( source, range, ct );
             foreach ( var block in model.Blocks )
             {
                 ct.ThrowIfCancellationRequested();
@@ -57,7 +56,7 @@ internal static class StyleRefactoring
             ct.ThrowIfCancellationRequested();
             var first = pattern.First();
             var tag = HtmlGrammar.StyleBlocks.Contains( first.Tag ) ? first.Tag : null;
-            var template = new NamedStyle( "suggestion", ErrorText.OptimizationSuggestedName, tag, "suggestion", first.Properties.ToDictionary( StringComparer.Ordinal ) );
+            var template = new NamedStyle( "suggestion", FormattingText.OptimizationSuggestedName, tag, "suggestion", first.Properties.ToDictionary( StringComparer.Ordinal ) );
             var style = BookStyles.CreateUserStyle( template, template.Name ) with
             {
                 Tag = tag
@@ -71,15 +70,15 @@ internal static class StyleRefactoring
                 var source = book.GetDocumentSource( document.Key );
                 var edits = document.Select( paragraph => SourceClassEditing.Replace( source,
                     paragraph.Element,
-                    GeneratedStyleNormalization.Tokens( paragraph.Element )
-                        .Where( token => token != layer.Catalog.ScopeClass && !layer.IsOwnedClass( token ) && token != paragraph.Basis?.ClassName )
+                    layer.AuthorClasses( paragraph.Element )
+                        .Where( token => token != paragraph.Basis?.ClassName )
                         .Append( style.ClassName ),
-                    ErrorText.OptimizationPromotePattern ) ).OfType<SourceCleanupChange>();
+                    FormattingText.OptimizationPromotePattern ) ).OfType<SourceCleanupChange>();
                 var classed = SourceCleanupPreview.Apply( source, edits, ct );
                 var link = SourceStylesheetLink.Preview( document.Key, classed.After, definition.Path, ct );
                 using var before = DesignDocument.WithResources( source, document.Key, resources );
                 using var after = DesignDocument.WithResources( link.After, document.Key, replacementResources );
-                if ( !GeneratedStyleAppearance.Capture( before, null, null, ct ).Matches( GeneratedStyleAppearance.Capture( after, null, null, ct ) ) )
+                if ( !GeneratedStyleSheet.PreservesAppearance( before, after, ct ) )
                 {
                     safe = false;
                     break;
@@ -110,10 +109,6 @@ internal static class StyleRefactoring
             await book.ReplaceDocumentSourceAsync( file.Path, file.After, ct ).ConfigureAwait( false );
         }
         BookStyles.SaveDefinition( book, definition );
-        if ( DirectStylesheet.Existing( book, ct ) is { } layer )
-        {
-            layer.RemoveUnused( book, ct );
-            layer.Save( book );
-        }
+        GeneratedStyleSheet.Existing( book, ct )?.RemoveUnused( ct );
     }
 }

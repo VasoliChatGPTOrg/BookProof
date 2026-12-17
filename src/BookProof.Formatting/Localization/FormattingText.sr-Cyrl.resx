@@ -1319,4 +1319,22 @@ ID: {1}
   <data name="RibbonSmallCaps" xml:space="preserve">
     <value>Мала верзална слова</value>
   </data>
+  <data name="OptimizationPromotePattern" xml:space="preserve">
+    <value>Промовиши одобрен поновљен образац пасуса</value>
+  </data>
+  <data name="OptimizationSuggestionCount" xml:space="preserve">
+    <value>{0} одговарајућих пасуса</value>
+  </data>
+  <data name="OptimizationSuggestedName" xml:space="preserve">
+    <value>Оптимизован стил</value>
+  </data>
+  <data name="OptimizationNoSafePatterns" xml:space="preserve">
+    <value>У овом опсегу нема поновљеног обрасца пасуса који се може безбедно промовисати.</value>
+  </data>
+  <data name="OptimizationChooseScope" xml:space="preserve">
+    <value>Изаберите важећи опсег и режим оптимизације.</value>
+  </data>
+  <data name="OptimizationApproveName" xml:space="preserve">
+    <value>Изаберите понуђен образац и одобрите име његовог новог стила.</value>
+  </data>
 </root>
