@@ -1,7 +1,7 @@
-using Vipl.BookProof.Typography.Localization;
-using Vipl.BookProof.BookModel.Localization;
 using System.Globalization;
 using System.Xml;
+using Vipl.BookProof.BookModel.Localization;
+using Vipl.BookProof.Typography.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;

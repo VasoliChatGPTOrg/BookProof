@@ -1,6 +1,6 @@
 using Vipl.BookProof.Projects.Localization;
-using Xunit;
 using Vipl.BookProof.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
 

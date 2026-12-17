@@ -1,5 +1,5 @@
-using Vipl.BookProof.Projects.Localization;
 using Vipl.BookProof.PrintModel;
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Preparation.Tests;
