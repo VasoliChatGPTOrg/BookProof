@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.BlockEditing;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
@@ -42,9 +41,7 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Nesting follows the current selection and list creation respects the active profile" ) ]
     public async Task Nesting()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using var scope = new SessionScope<EditingSession>( factory, new EditingSession() );
+        using var scope = new SessionScope<EditingSession>( Factory, new EditingSession() );
         var items = false;
         var restricted = true;
         string? refusal = null;
@@ -84,10 +81,8 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "A prepared list edit keeps inline text and loses ownership after a concurrent draft change" ) ]
     public async Task PreparedListEdit()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var ( session, buffer ) = await OpenChapterAsync( "<p>First</p><p><em>Second</em></p>" );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         ListCommands commands = new( scope.Find<RichContentSession>, () => null, () => false, _ => null, key => key );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         ListTransform? pending = null;

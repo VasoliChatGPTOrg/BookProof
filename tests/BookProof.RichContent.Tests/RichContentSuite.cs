@@ -9,8 +9,10 @@ using Xunit;
 
 namespace Vipl.BookProof.RichContent.Tests;
 
-public sealed partial class RichContentSuite : BookFixtureSuite
+public sealed partial class RichContentSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const string Chapter = "chapter.xhtml";
     private const string Cells = "<table id='data'><tbody><tr><td id='cell'>Alpha</td><td>Beta</td></tr></tbody></table>";
     // #654 and #678. Each command captures a live draft belonging to its own revision.
@@ -60,10 +62,8 @@ public sealed partial class RichContentSuite : BookFixtureSuite
     [ Fact( DisplayName = "Exact handlers follow the current view and reject table actions outside a writable selection" ) ]
     public async Task ActiveViewHandlers()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         RichContentSession? view = null;
         var inTable = false;
         string? refusal = null;
@@ -109,13 +109,11 @@ public sealed partial class RichContentSuite : BookFixtureSuite
     [ Fact( DisplayName = "An edit belongs to the captured revision and cannot be adopted by a successor window" ) ]
     public async Task RevisionOwnership()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new RichContentModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var ( session, buffer ) = await OpenChapterAsync( Cells );
         var source = buffer.Draft;
         var caret = OffsetOf( source, "Alpha" ) + 2;
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var old = await Capture( first );
         var current = await Capture( second );
         Assert.True( old.IsCurrent() && current.IsCurrent() );
