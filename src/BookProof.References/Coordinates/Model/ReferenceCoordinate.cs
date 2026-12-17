@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A labelled unit of one scheme in the revision text: where Kant's page A51 or Stephanus 514a begins. Anchor is the #383 stable anchor

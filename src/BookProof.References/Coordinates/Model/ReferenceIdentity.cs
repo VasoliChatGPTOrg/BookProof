@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A work independent of any edition, such as the Critique of Pure Reason or the Republic. Identifiers are optional portable names of

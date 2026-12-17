@@ -9,7 +9,11 @@ internal sealed class WorkspaceFiles( PdfCacheOptions pdf )
 
     internal async Task<( ReviewProject Project, PdfSourceInfo? Pdf )> ReadProjectAsync( string path, CancellationToken cancellationToken )
     {
+#if BOOKPROOF_REFERENCES
+        var project = await Task.Run( () => ReferenceProject.LoadAsync( path, cancellationToken ), cancellationToken );
+#else
         var project = await Task.Run( () => ReviewProject.LoadAsync( path, cancellationToken ), cancellationToken );
+#endif
 
         // Core carries the saved rules files and automation plan as text; their owner drops one that no longer reads (#585, #598).
         SavedRuleFiles.Restore( project.Workspace );

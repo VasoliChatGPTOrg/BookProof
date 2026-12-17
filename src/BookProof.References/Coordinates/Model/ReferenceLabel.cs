@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// The ordered values of a structured reference label, one per level of its scheme from the outermost: [ "514", "a" ] is Stephanus

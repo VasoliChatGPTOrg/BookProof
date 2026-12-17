@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// A correspondence a person confirmed between locators of two different schemes of one work (#609, docs/design/reference-coordinates.md):

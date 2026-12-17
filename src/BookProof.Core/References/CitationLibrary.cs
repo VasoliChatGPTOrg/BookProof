@@ -92,7 +92,7 @@ public sealed record CitationLibrary
             TextBytes( citation.Anchor.Path, citation.Anchor.ElementId, citation.Anchor.Text ) +
             citation.Items.Sum( item => item.HistoryBytes ) );
 
-    internal static long TextBytes( params ReadOnlySpan<string?> fields )
+    public static long TextBytes( params ReadOnlySpan<string?> fields )
     {
         long bytes = 0;
         foreach ( var text in fields )

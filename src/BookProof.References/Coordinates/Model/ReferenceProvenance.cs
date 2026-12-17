@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>How much a coordinate's label is known (#607): read from a source, derived from other labels, or confirmed by a person.</summary>
 public enum ReferenceCertainty

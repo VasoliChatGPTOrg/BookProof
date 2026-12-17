@@ -41,8 +41,9 @@ public sealed partial class ReviewProject
             AdditionalSettings = _additionalSettings
         };
         var json = JsonSerializer.SerializeToUtf8Bytes( manifest, ProjectJson.Default.ProjectManifest );
-        var references = References.IsEmpty ? null : ReferenceSystemFile.Write( References );
-        var attachments = _additionalEntries.ToArray();
+        var sections = Sections.Items;
+        var encoded = sections.Select( entry => ( entry.Key, Bytes: entry.Value.Write() ) ).ToArray();
+        var attachments = _additionalEntries.Where( entry => !sections.ContainsKey( entry.Key ) ).ToArray();
 
         return OutputFile.WriteAsync( path,
             async output =>
@@ -56,9 +57,12 @@ public sealed partial class ReviewProject
             {
                 await writer.WriteAsync( PdfEntry, pdf.AsMemory() ).ConfigureAwait( false );
             }
-            if ( references is not null )
+            foreach ( var ( name, bytes ) in encoded )
             {
-                await writer.WriteAsync( ReferenceSystemFile.ArchiveEntry, references, CompressionLevel.Optimal ).ConfigureAwait( false );
+                if ( bytes is not null )
+                {
+                    await writer.WriteAsync( name, bytes, CompressionLevel.Optimal ).ConfigureAwait( false );
+                }
             }
 
             foreach ( var ( name, data ) in attachments )
@@ -94,10 +98,6 @@ public sealed partial class ReviewProject
             PdfContent = ImmutableCollectionsMarshal.AsImmutableArray( await reader.ReadAsync( PdfEntry ).ConfigureAwait( false ) )
         };
         project.ReplaceCitations( manifest.Citations );
-        if ( await reader.ReadAsync( ReferenceSystemFile.ArchiveEntry ).ConfigureAwait( false ) is { } references )
-        {
-            project.ReplaceReferences( ReferenceSystemFile.Read( references ) );
-        }
         RestoreWorkspace( project, path, manifest.Workspace );
         await reader.ReadAttachmentsAsync( project._additionalEntries ).ConfigureAwait( false );
         cancellationToken.ThrowIfCancellationRequested();

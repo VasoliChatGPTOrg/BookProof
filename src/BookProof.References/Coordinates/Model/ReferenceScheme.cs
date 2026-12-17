@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>How the value of one level of a reference label is written and ordered (docs/design/reference-coordinates.md).</summary>
 public enum ReferenceLevelKind

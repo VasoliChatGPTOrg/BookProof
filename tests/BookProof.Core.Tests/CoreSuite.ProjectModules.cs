@@ -6,6 +6,36 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #650, #659. A project opened without the coordinates module must preserve even a future format.
+    [ Fact ]
+    public async Task UnknownSectionSurvivesSaveWithoutItsOwner()
+    {
+        var folder = Directory.CreateTempSubdirectory( "bookproof-section" );
+        try
+        {
+            var path = Path.Combine( folder.FullName, "project.bookproof" );
+            var project = new ReviewProject
+            {
+                After = await Html( "<p>Book</p>" )
+            };
+            var token = TestContext.Current.CancellationToken;
+            await project.SaveAsync( path, cancellationToken: token );
+            byte[] original = [ 0, 255, 13, 10 ];
+            const string entry = "references.json";
+            await RewriteProjectJson( path, _ =>
+            {
+            }, changeEntries: zip => AddEntry( zip, entry, original ) );
+            var reopened = await ReviewProject.LoadAsync( path, cancellationToken: token );
+            await reopened.SaveAsync( path, cancellationToken: token );
+            await using var archive = await ZipFile.OpenAsync( path, ZipArchiveMode.Read, cancellationToken: token );
+            Assert.Equal( original, await ReadEntryAsync( archive, entry ) );
+        }
+        finally
+        {
+            folder.Delete( true );
+        }
+    }
+
     // #650: an older edition cannot infer ownership or format from an attachment name alone.
     [ Fact ]
     public async Task UnversionedAttachmentsSurviveModuleInstallation()

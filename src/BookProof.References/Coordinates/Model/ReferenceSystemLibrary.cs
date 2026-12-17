@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.References;
 
 /// <summary>
 /// The project's works, sources, reference schemes and the coordinates that place their labels in the revision
@@ -8,8 +8,15 @@ namespace Vipl.BookProof.Core;
 /// independent of the citation library, whose stable anchors (#383) it reuses. Two libraries are equal when they hold equal entries in
 /// the same order.
 /// </summary>
-public sealed record ReferenceSystemLibrary
+public sealed record ReferenceSystemLibrary : IProjectSection<ReferenceSystemLibrary>
 {
+    static string IProjectSection<ReferenceSystemLibrary>.Entry => ReferenceSystemFile.ArchiveEntry;
+
+    static ReferenceSystemLibrary IProjectSection<ReferenceSystemLibrary>.Read( ImmutableArray<byte> content ) =>
+        content.IsDefault ? new() : ReferenceSystemFile.Read( content.ToArray() );
+
+    byte[]? IProjectSection.Write() => IsEmpty ? null : ReferenceSystemFile.Write( this );
+
     /// <summary>
     /// Version 3 (#609) adds the side of coordinates and the confirmed correspondences; versions 1 (#606) and 2 (#607) are read and
     /// migrated.
@@ -112,7 +119,7 @@ public sealed record ReferenceSystemLibrary
         return [ .. coordinates.Select( coordinate => ReferenceCoordinateState.Place( text, coordinate, repeated.Contains( ( coordinate.Scheme, coordinate.Label ) ) ) ) ];
     }
 
-    internal long HistoryBytes => Works.Sum( work => work.HistoryBytes ) + Sources.Sum( source => source.HistoryBytes ) +
+    long IProjectSection.HistoryBytes => Works.Sum( work => work.HistoryBytes ) + Sources.Sum( source => source.HistoryBytes ) +
         Schemes.Sum( scheme => scheme.HistoryBytes ) + Coordinates.Sum( coordinate => coordinate.HistoryBytes ) +
         Correspondences.Sum( correspondence => correspondence.HistoryBytes );
 
@@ -142,7 +149,7 @@ public sealed record ReferenceSystemLibrary
     /// The library with the revision anchors <paramref name="move"/> relocates after a rename or split of the revision, or null when it
     /// moves none; the original is read-only and its anchors stay.
     /// </summary>
-    internal ReferenceSystemLibrary? Relocate( Func<CitationAnchor, CitationAnchor?> move )
+    IProjectSection? IProjectSection.Relocate( Func<CitationAnchor, CitationAnchor?> move )
     {
         var changed = false;
         var coordinates = Coordinates.Select( coordinate =>
@@ -169,7 +176,7 @@ public sealed record ReferenceSystemLibrary
     }
 
     /// <summary>The library with every coordinate of the side unplaced, for a replaced book whose text the anchors no longer describe.</summary>
-    internal ReferenceSystemLibrary Unplaced( BookSide side ) => Coordinates.All( coordinate => coordinate.Side != side || coordinate.Anchor is null ) ? this : this with
+    IProjectSection IProjectSection.Unplaced( BookSide side ) => Coordinates.All( coordinate => coordinate.Side != side || coordinate.Anchor is null ) ? this : this with
     {
         Coordinates = [ .. Coordinates.Select( coordinate => coordinate.Side != side ? coordinate : coordinate with
         {

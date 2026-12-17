@@ -80,7 +80,7 @@ public sealed partial class EditingSession
         if ( side == BookSide.Original )
         {
             Project.ResetPageMapping();
-            Project.ReplaceReferences( Project.References.Unplaced( BookSide.Original ) );
+            Project.Sections = Project.Sections.Update( section => section.Unplaced( BookSide.Original ) ) ?? Project.Sections;
         }
         else
         {
@@ -93,7 +93,7 @@ public sealed partial class EditingSession
                 } );
             }
 
-            Project.ReplaceReferences( Project.References.Unplaced( BookSide.Revision ) );
+            Project.Sections = Project.Sections.Update( section => section.Unplaced( BookSide.Revision ) ) ?? Project.Sections;
         }
     }
 

@@ -1,14 +1,14 @@
 using Vipl.BookProof.Core.Localization;
 using Xunit;
 
-namespace Vipl.BookProof.Tests;
+namespace Vipl.BookProof.References.Tests;
 
 /// <summary>
 /// Issue #606 (parent #605, vision #428): versioned reference schemes and stable textual coordinates that reuse the #383 citation
 /// anchors. The fixtures are Kant A/B with A-only and B-only passages, Plato Stephanus, Aristotle Bekker, Bible book/chapter/verse
 /// and the page labels of a source edition; a user-defined Aquinas scheme shows that these are data, not built-in schemas.
 /// </summary>
-public sealed partial class CoreSuite
+public sealed partial class ReferenceSuite
 {
     // Issue #606: "scheme and ordered structured labels, single/range locators". Protects parsing, formatting, ordering and containment
     // of the five motivating systems, abbreviated range ends as scholars write them, and NFC normalization of Unicode labels.
@@ -473,7 +473,11 @@ public sealed partial class CoreSuite
         static async Task<byte[]> EntryBytes( string path )
         {
             await using var archive = await ZipFile.OpenReadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            return await ReadEntryAsync( archive, "references.json" );
+            var token = TestContext.Current.CancellationToken;
+            await using var stream = await archive.GetEntry( "references.json" )!.OpenAsync( cancellationToken: token );
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync( memory, token );
+            return memory.ToArray();
         }
     }
 
