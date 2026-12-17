@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Rendering;
 using Avalonia.Controls.Templates;
 
 namespace Vipl.BookProof.App;
@@ -35,26 +36,5 @@ public sealed partial class StudioWindow
         return _homeBlock;
     }
 
-    /// <summary>An action row of an expanded gallery: its glyph and label, enabled by the command's real availability.</summary>
-    private Button GalleryListAction( string id, string title, string icon, Flyout flyout ) =>
-        GalleryListAction( id, title, flyout, Row( Glyph( icon ), Text( title ) ) );
-
-    private Button GalleryListAction( string id, string title, Flyout flyout, Control content )
-    {
-        var button = new Button
-        {
-            Tag = id,
-            Content = content,
-            IsEnabled = CommandUnavailable( id ) is null,
-            Classes = { StudioClasses.Command, StudioClasses.GalleryListAction }
-        };
-        Describe( button, title );
-        button.Click += ( _, _ ) => Events.Start( async () =>
-        {
-            Galleries.ClearPreview();
-            flyout.Hide();
-            await ExecuteAsync( id );
-        } );
-        return button;
-    }
+    private GalleryActions GalleryRows => field ??= new( Events, CommandUnavailable, () => Galleries.ClearPreview(), ExecuteAsync );
 }

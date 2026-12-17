@@ -4,7 +4,7 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string NamedLayoutPrefix = "layout-named:";
+    private const string NamedLayoutPrefix = WorkspaceLayoutPicker.NamedLayoutPrefix;
     private const string SaveLayoutAsCommand = "layout-save-as";
     private const string ManageLayoutsCommand = "layout-manage";
 

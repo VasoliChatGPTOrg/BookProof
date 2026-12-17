@@ -229,7 +229,9 @@ internal sealed class CommandSources
                 {
                     _placements[ file ].UnionWith( _handlers[ "ProblemFilterCommands.cs" ].Where( key => key.StartsWith( "problem-category-", StringComparison.Ordinal ) ) );
                 }
-                if ( access.ToString() == "Workspaces.Choices" && file == "StudioWindow.Workspaces.cs" )
+                if ( access.ToString() == "host.BuiltIn" && file == "WorkspaceLayoutPicker.cs" &&
+                    _files[ "StudioWindow.WorkspaceRibbon.cs" ].DescendantNodes().OfType<MemberAccessExpressionSyntax>()
+                        .Any( member => member.ToString() == "window.Workspaces.Choices" ) )
                 {
                     _placements[ file ].UnionWith( _handlers[ "WorkspaceRegistry.cs" ] );
                 }

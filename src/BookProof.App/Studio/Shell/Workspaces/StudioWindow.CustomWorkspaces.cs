@@ -6,8 +6,8 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private const string TemplatePrefix = "workspace-template:";
-    private const string CustomWorkspacePrefix = "workspace-custom:";
+    private const string TemplatePrefix = WorkspaceLayoutPicker.TemplatePrefix;
+    private const string CustomWorkspacePrefix = WorkspaceLayoutPicker.CustomWorkspacePrefix;
     private const string ExportWorkspaceCommand = "workspace-export";
     private const string ImportWorkspaceCommand = "workspace-import";
     private const string CustomizeWorkspaceCommand = "workspace-customize";

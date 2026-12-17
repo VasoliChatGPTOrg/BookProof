@@ -1,3 +1,4 @@
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Proofing.Localization;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
@@ -20,38 +21,26 @@ public sealed partial class StudioWindow
         public WorkspaceLayoutChoice Active => WorkspaceLayoutChoice.Active( WorkspaceLayouts.Current( window.State ), window.State.EditingArrangement );
         public WorkspaceKind Workspace => window.ActiveWorkspace.Kind;
         public string WorkspaceTitle => StudioWorkspaces.Title( Workspace );
-        public string? CustomName => window.CustomTabs.Workspace?.Name;
+        public GalleryActions Rows => window.GalleryRows;
+        public CustomWorkspace? Custom => window.CustomTabs.Workspace;
+        public IEnumerable<( WorkspaceKind Kind, string Command, string Icon )> BuiltIn => window.Workspaces.Choices;
+        public IEnumerable<CustomWorkspace> Templates => window._runtime.WorkspaceTemplates;
+        public IEnumerable<CustomWorkspace> Kept => window.KeptWorkspaces();
+        public IEnumerable<NamedWorkspaceLayout> Saved => window.LayoutsByName.Read();
+        public bool Available( WorkspaceKind kind ) => window.WorkspaceUnavailable( kind ) is null;
+        public bool Available( WorkspaceLayoutKind kind ) => window.WorkspaceLayoutUnavailable( LayoutCommand( kind ) ) is null;
+        public string Title( WorkspaceKind kind ) => StudioWorkspaces.Title( kind );
+        public string Title( WorkspaceLayoutKind kind ) => LayoutTitle( kind );
 
-        public Control WorkspaceChoices( Flyout flyout ) => window.WorkspaceChoices( flyout );
-
-        public Button Choice( string id, string title, Flyout flyout, Control content ) => window.GalleryListAction( id, title, flyout, content );
-
-        public IEnumerable<Button> SavedLayouts( Flyout flyout )
-        {
-            foreach ( var saved in window.LayoutsByName.Read() )
-            {
-                var row = window.GalleryListAction( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
-                row.IsEnabled = window.WorkspaceLayoutUnavailable( LayoutCommand( saved.Kind ) ) is null;
-                ToolTip.SetTip( row, UiText.Format( ControlsText.TwoPartDetail, saved.Name, LayoutTitle( saved.Kind ) ) );
-                yield return row;
-            }
-        }
-
-        public Control Actions( Flyout flyout )
-        {
-            return new StackPanel
-            {
-                Children =
-                {
-                    window.GalleryListAction( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save", flyout ),
-                    window.GalleryListAction( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings", flyout ),
-                    window.GalleryListAction( "layout-reset", UiText.RibbonResetLayout, "reset-layout", flyout ),
-                    window.GalleryListAction( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels", flyout ),
-                    window.GalleryListAction( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open", flyout ),
-                    window.GalleryListAction( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save", flyout ),
-                    window.GalleryListAction( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document", flyout )
-                }
-            };
-        }
+        public IEnumerable<( string Command, string Title, string Icon )> Actions =>
+        [
+            ( SaveLayoutAsCommand, UiText.SaveCurrentLayoutCommand, "save" ),
+            ( ManageLayoutsCommand, UiText.ManageLayoutsCommand, "settings" ),
+            ( "layout-reset", UiText.RibbonResetLayout, "reset-layout" ),
+            ( CustomizeWorkspaceCommand, UiText.CustomizeRibbonCommand, "panels" ),
+            ( ImportWorkspaceCommand, UiText.ImportWorkspaceCommand, "open" ),
+            ( ExportWorkspaceCommand, UiText.ExportWorkspaceCommand, "save" ),
+            ( "maximize-editor", DocumentSurfacesText.MaximizeEditor, "document" )
+        ];
     }
 }

@@ -120,7 +120,7 @@ public sealed partial class StudioWindow
             ( "rename-book-design", ControlsText.RibbonRename ), ( "delete-book-design", ShellText.RibbonDelete )
         ];
 
-        public Button ListAction( string id, string title, string icon, Flyout flyout ) => window.GalleryListAction( id, title, icon, flyout );
+        public Button ListAction( string id, string title, string icon, Flyout flyout ) => window.GalleryRows.Create( id, title, icon, flyout );
 
         public Control Strip( Control cards, string title, Func<Flyout, Control> expand, Action cancel, bool quick = false ) => RibbonGallery.Create( cards, title, expand, cancel, quick );
 

@@ -2,7 +2,10 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using Avalonia.VisualTree;
+using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
@@ -16,20 +19,27 @@ public interface ILayoutPickerHost
     WorkspaceLayoutChoice Active { get; }
     WorkspaceKind Workspace { get; }
     string WorkspaceTitle { get; }
-    string? CustomName { get; }
-
-    Control WorkspaceChoices( Flyout flyout );
-
-    Control Actions( Flyout flyout );
-
-    Button Choice( string id, string title, Flyout flyout, Control content );
-
-    IEnumerable<Button> SavedLayouts( Flyout flyout );
+    GalleryActions Rows { get; }
+    CustomWorkspace? Custom { get; }
+    IEnumerable<( WorkspaceKind Kind, string Command, string Icon )> BuiltIn { get; }
+    IEnumerable<CustomWorkspace> Templates { get; }
+    IEnumerable<CustomWorkspace> Kept { get; }
+    IEnumerable<NamedWorkspaceLayout> Saved { get; }
+    IEnumerable<( string Command, string Title, string Icon )> Actions { get; }
+    bool Available( WorkspaceKind kind );
+    bool Available( WorkspaceLayoutKind kind );
+    string Title( WorkspaceKind kind );
+    string Title( WorkspaceLayoutKind kind );
 }
 
 /// <summary>The workspace and layout gallery uses the same ordering and selection model at every header width.</summary>
 public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host, Func<string, string> text )
 {
+    public const string TemplatePrefix = "workspace-template:";
+    public const string CustomWorkspacePrefix = "workspace-custom:";
+    public const string NamedLayoutPrefix = "layout-named:";
+    private const int WorkspaceChoiceColumns = 2;
+
     private readonly TextBlock _layoutName = ChromeText( "" );
 
     /// <summary>
@@ -57,6 +67,60 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         return picker;
     }
 
+    /// <summary>The picker's workspace section: every built-in workspace, the open one marked.</summary>
+    private UniformGrid WorkspaceChoices( Flyout flyout )
+    {
+        var grid = new UniformGrid
+        {
+            Columns = WorkspaceChoiceColumns
+        };
+        foreach ( var ( kind, command, icon ) in host.BuiltIn )
+        {
+            var row = WorkspaceChoice( command, host.Title( kind ), icon, flyout );
+            row.Name = "StudioWorkspace" + kind;
+            row.Classes.Set( StudioClasses.Selected, kind == host.Workspace );
+            grid.Children.Add( row );
+        }
+
+        var templateSelected = false;
+        foreach ( var template in host.Templates )
+        {
+            var selected = ReferenceEquals( template, host.Custom );
+            templateSelected |= selected;
+            AddChoice( template, TemplatePrefix, selected );
+        }
+        foreach ( var kept in host.Kept )
+        {
+            AddChoice( kept, CustomWorkspacePrefix, !templateSelected && kept.Id == host.Custom?.Id );
+        }
+        return grid;
+
+        void AddChoice( CustomWorkspace workspace, string prefix, bool selected )
+        {
+            var row = WorkspaceChoice( prefix + workspace.Id, workspace.Name, "panels", flyout );
+            row.Classes.Add( StudioClasses.Markers.CustomWorkspace );
+            row.Classes.Set( StudioClasses.Selected, selected );
+            row.IsEnabled = host.Available( workspace.Base );
+            ToolTip.SetTip( row, ControlsText.Format( ControlsText.TwoPartDetail, workspace.Name, host.Title( workspace.Base ) ) );
+            grid.Children.Add( row );
+        }
+    }
+
+    private Button WorkspaceChoice( string command, string title, string icon, Flyout flyout )
+    {
+        var label = Text( title );
+        label.TextWrapping = TextWrapping.Wrap;
+        var content = new Grid
+        {
+            ColumnDefinitions = new( "Auto,*" ),
+            ColumnSpacing = StudioLayout.Number( "Panel.InlineGap", owner ),
+            Children = { Glyph( icon ), At( label, 0, 1 ) }
+        };
+        var row = host.Rows.Create( command, title, flyout, content );
+        row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.WorkspaceChoice ] );
+        return row;
+    }
+
     private StackPanel LayoutPickerPanel( Flyout flyout )
     {
         var active = host.Active;
@@ -65,7 +129,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         {
             var current = choice == active;
             var title = text( choice.TitleKey );
-            var row = host.Choice( choice.Id,
+            var row = host.Rows.Create( choice.Id,
                 title,
                 flyout,
                 new Grid
@@ -88,13 +152,20 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         }
 
         // Layouts the person saved follow the built-in ones; they are told apart by a plain panel glyph instead of a schematic.
-        foreach ( var row in host.SavedLayouts( flyout ) )
+        foreach ( var saved in host.Saved )
         {
+            var row = host.Rows.Create( NamedLayoutPrefix + saved.Name, saved.Name, "panels", flyout );
+            row.IsEnabled = host.Available( saved.Kind );
+            ToolTip.SetTip( row, ControlsText.Format( ControlsText.TwoPartDetail, saved.Name, host.Title( saved.Kind ) ) );
             row.Classes.AddRange( [ StudioClasses.LayoutChoice, StudioClasses.Markers.SavedLayout ] );
             layouts.Children.Add( row );
         }
 
-        var actions = host.Actions( flyout );
+        var actions = new StackPanel();
+        foreach ( var ( command, title, icon ) in host.Actions )
+        {
+            actions.Children.Add( host.Rows.Create( command, title, icon, flyout ) );
+        }
         // Reserve the gallery inset inside and outside the flyout on narrow screens.
         var inset = StudioLayout.Metric<Thickness>( "StyleGallery.Expanded.Padding", owner );
         return new StackPanel
@@ -112,7 +183,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
                         Text( ControlsText.Format( text( "CurrentWorkspaceFormat" ), host.WorkspaceTitle ), StudioClasses.Muted )
                     }
                 },
-                host.WorkspaceChoices( flyout ),
+                WorkspaceChoices( flyout ),
                 new StackPanel
                 {
                     Classes = { StudioClasses.GalleryHeader },
@@ -184,7 +255,7 @@ public sealed class WorkspaceLayoutPicker( Control owner, ILayoutPickerHost host
         var layout = text( host.Active.TitleKey );
         var workspace = host.Workspace;
         // Edit and Compare are told apart by their layouts; every other workspace is named itself.
-        _layoutName.Text = host.CustomName ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : host.WorkspaceTitle );
+        _layoutName.Text = host.Custom?.Name ?? ( workspace is WorkspaceKind.Edit or WorkspaceKind.Compare ? layout : host.WorkspaceTitle );
         if ( _layoutName.GetVisualAncestors().OfType<Button>().FirstOrDefault() is { } picker )
         {
             AutomationProperties.SetHelpText( picker, ControlsText.Format( text( "WorkspacePickerHelp" ), host.WorkspaceTitle, layout ) );

@@ -25,9 +25,15 @@ public sealed class CommandMatrixTests
             var columns = line.Split( '|' ).Select( value => value.Trim() ).ToArray();
             var id = columns[ 1 ].Trim( '`' );
             Assert.False( string.IsNullOrWhiteSpace( columns[ 2 ] ) );
-            Assert.Equal( columns[ 3 ].Trim( '`' ), Assert.Single( sources.Handlers( id ) ) );
+            var handler = Assert.Single( sources.Handlers( id ) );
+            Assert.Equal( columns[ 3 ].Trim( '`' ), handler );
             var placements = columns[ 4 ].Split( "<br>" ).Where( value => value != "—" ).Select( value => value.Trim( '`' ) );
             Assert.Equal( placements, sources.Placements( id ) );
+            // #647. Regenerating the matrix must not silently drop dynamically registered workspace choices.
+            if ( handler == "WorkspaceRegistry.cs" )
+            {
+                Assert.Contains( "WorkspaceLayoutPicker.cs", sources.Placements( id ) );
+            }
         }
     }
 
