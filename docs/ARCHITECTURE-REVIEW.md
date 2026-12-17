@@ -45,7 +45,7 @@ the commit while the editor may still be refreshing buffers.
 [Draft review](../src/BookProof.Findings/DraftReviewMonitor.cs) and
 [style cleanup](../src/BookProof.App/Editing/DraftStyleOptimizer.cs) use this
 lifetime. The remaining window operations still follow the
-[session replacement check](../tests/ci/test_session_lifecycle.py).
+[session replacement check](../tests/BookProof.Build.Tests/SessionLifecycleTests.cs).
 
 ## Measurements
 

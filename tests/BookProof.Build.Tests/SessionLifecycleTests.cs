@@ -1,0 +1,180 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Xunit;
+
+namespace Vipl.BookProof.Build.Tests;
+
+// TD-81 (#634, #648). Follow the original 22 operations from dc266caf across the module boundaries.
+public sealed class SessionLifecycleTests
+{
+    private static readonly Owner Window = ReadOwner( "App", "StudioWindow" );
+    private static readonly string[] Roots = [ "ObserveFileSession", "RetireLiveWorkspace" ];
+
+    [ Fact ]
+    public void EveryWindowOperationHasAnExplicitSessionPolicy()
+    {
+        var replacement = Window.Reachable( Roots );
+        Assert.Subset( replacement, new HashSet<string>( Roots ) );
+        Assert.Subset( Window.Fields.Keys.ToHashSet(), new HashSet<string>
+        {
+            "_inputReplacement", "_reviewRefresh", "_liveProofing", "_pdfDisplayOperation", "_sourceCompletion", "_sourceWork"
+        } );
+        foreach ( var ( field, policy ) in Window.Fields )
+        {
+            const string kept = "// Session: kept, ";
+            const string reset = "// Session: reset by ";
+            Assert.True( policy.EndsWith( '.' ), $"{field} needs a session policy." );
+            if ( policy.StartsWith( kept, StringComparison.Ordinal ) )
+            {
+                Assert.NotEmpty( policy[ kept.Length .. ^ 1 ].Trim() );
+                continue;
+            }
+
+            Assert.StartsWith( reset, policy );
+            var method = policy[ reset.Length .. ^ 1 ].Split( ',' )[ 0 ];
+            Assert.Contains( method, replacement );
+            Window.AssertCall( field, "Cancel", method );
+        }
+    }
+
+    // #634. Both the window call and the cancellation inside the module must survive extraction.
+    [ Theory ]
+    [ InlineData( "DocumentSurfaces", "ResourcePreviewPresenter", "_resourcePreviewWork", "_resourcePreview", "Clear" ) ]
+    [ InlineData( "EditorSurfaces", "ChangeNavigator", "_changeWork", "_changeNavigator", "Cancel" ) ]
+    [ InlineData( "EditorSurfaces", "UniformComparisonLayout", "_uniformMatchWork", "_uniformLayout", "Reset" ) ]
+    [ InlineData( "Navigation", "PositionStatusPresenter", "_positionWork", "PositionIndicator", "Cancel" ) ]
+    [ InlineData( "PdfEvidence", "ScanTextLayer", "_pdfTextWork", "ScanText", "ForgetPdfText" ) ]
+    [ InlineData( "Synchronization", "NavigationMapCache", "_navigationMapWork", "_maps", "Retire" ) ]
+    [ InlineData( "Synchronization", "SyncCoordinator", "_syncWork", "_coordinator", "Cancel" ) ]
+    public void ReplacementCancelsModuleWork( string module, string owner, string field, string receiver, string reset )
+    {
+        Window.AssertCall( receiver, reset, Roots );
+        var feature = ReadOwner( module, owner );
+        Assert.Contains( field, feature.Fields.Keys );
+        feature.AssertCall( field, "Cancel", reset );
+    }
+
+    // #648. The retiring session releases its participants through the scope.
+    [ Fact ]
+    public void ReplacementDisposesThePreviousScope()
+    {
+        Window.AssertCall( "previous", "Dispose", "ObserveFileSession" );
+        ReadOwner( "Shell", "SessionObservation" ).AssertCall( "Participants", "Dispose", "Dispose" );
+        ReadOwner( "Modules", "SessionScope" ).AssertCall( "_scope", "Dispose", "Dispose" );
+    }
+
+    [ Theory ]
+    [ InlineData( "Findings", "DraftReviewMonitor" ) ]
+    [ InlineData( "Navigation", "FindSession" ) ]
+    public void SessionParticipantsAreScoped( string module, string owner )
+    {
+        var calls = Repository.Parse( module, module + "Module.cs" ).DescendantNodes().OfType<InvocationExpressionSyntax>();
+        var registration = SyntaxFactory.ParseName( $"AddScoped<ISessionParticipant<EditingSession>, {owner}>" );
+        Assert.Contains( calls, call => call.Expression is MemberAccessExpressionSyntax access &&
+            access.Name.IsEquivalentTo( registration ) );
+    }
+
+    // #648. Scoped operations and work retained for a snapshot or application lifetime all end with their owner.
+    [ Theory ]
+    [ InlineData( "Findings", "DraftReviewMonitor", "_refresh" ) ]
+    [ InlineData( "Navigation", "FindSession", "_work" ) ]
+    [ InlineData( "PrintSetup", "PrintWorkspace", "_printPreviewRefresh" ) ]
+    [ InlineData( "PrintSetup", "PrintWorkspace", "_printOutput" ) ]
+    [ InlineData( "Review", "ChangeTypeAnalysis", "_work" ) ]
+    [ InlineData( "Review", "ReviewWorkflow", "_reviewActions" ) ]
+    [ InlineData( "Review", "ReviewWorkflow", "_reviewBatches" ) ]
+    [ InlineData( "Shell", "WorkspaceRecovery", "_recoveryWork" ) ]
+    [ InlineData( "Zotero", "ZoteroConnectionWorkflow", "_zoteroWebWork" ) ]
+    public void OwnerDisposesItsOperation( string module, string owner, string field )
+    {
+        var feature = ReadOwner( module, owner );
+        Assert.Contains( field, feature.Fields.Keys );
+        feature.AssertCall( field, "Dispose", "Dispose" );
+    }
+
+    // #667. A call on another object or text resembling a call cannot establish a reset path.
+    [ Fact ]
+    public void ReachabilityFollowsOnlyLocalCalls()
+    {
+        var source = SyntaxFactory.ParseCompilationUnit( """
+            class Example
+            {
+                void Start() { other.Reset(); Log("Reset()"); this.Local(); }
+                void Local() => Start();
+                void Reset() => work.Cancel();
+            }
+            """ );
+        var owner = new Owner( source.DescendantNodes().OfType<MethodDeclarationSyntax>().ToLookup( method => method.Identifier.Text ), [] );
+        Assert.Equal( 2, owner.Reachable( "Start" ).Count );
+        Assert.DoesNotContain( "Reset", owner.Reachable( "Start" ) );
+    }
+
+    private static Owner ReadOwner( string module, string owner )
+    {
+        var options = new CSharpParseOptions( LanguageVersion.Preview,
+            preprocessorSymbols: [ "BOOKPROOF_PUBLISHING", "BOOKPROOF_REFERENCES", "BOOKPROOF_ZOTERO" ] );
+        var members = Directory.EnumerateFiles( Repository.Source( module, "" ), "*.cs", SearchOption.AllDirectories )
+            .Where( path => !path.Split( Path.DirectorySeparatorChar ).Any( part => part is "obj" or "bin" ) )
+            .Select( File.ReadAllText )
+            .Where( text => text.Contains( owner, StringComparison.Ordinal ) )
+            .SelectMany( text => SyntaxFactory.ParseCompilationUnit( text, options: options ).DescendantNodes().OfType<ClassDeclarationSyntax>() )
+            .Where( type => type.Identifier.ValueText == owner )
+            .SelectMany( type => type.Members )
+            .ToArray();
+        var fields = members.OfType<FieldDeclarationSyntax>()
+            .Where( field => field.Declaration.Type.GetLastToken().ValueText == "LatestOperation" )
+            .SelectMany( field => field.Declaration.Variables, ( field, variable ) => ( field, variable ) )
+            .ToDictionary( item => item.variable.Identifier.ValueText,
+                item => item.field.GetLeadingTrivia()
+                .LastOrDefault( trivia => trivia.IsKind( SyntaxKind.SingleLineCommentTrivia ) ).ToString().Trim() );
+        return new Owner( members.OfType<MethodDeclarationSyntax>().ToLookup( method => method.Identifier.ValueText ), fields );
+    }
+
+    private sealed record Owner( ILookup<string, MethodDeclarationSyntax> Methods, Dictionary<string, string> Fields )
+    {
+        internal HashSet<string> Reachable( params string[] roots )
+        {
+            var seen = new HashSet<string>();
+            var pending = new Stack<string>( roots );
+            while ( pending.TryPop( out var name ) )
+            {
+                if ( !Methods.Contains( name ) || !seen.Add( name ) )
+                {
+                    continue;
+                }
+
+                foreach ( var call in Calls( name ) )
+                {
+                    switch ( call.Expression )
+                    {
+                        case SimpleNameSyntax local:
+                            pending.Push( local.Identifier.ValueText );
+                            break;
+                        case MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } member:
+                            pending.Push( member.Name.Identifier.ValueText );
+                            break;
+                    }
+                }
+            }
+
+            return seen;
+        }
+
+        internal void AssertCall( string receiver, string action, params string[] roots )
+        {
+            var calls = Reachable( roots ).SelectMany( Calls );
+            Assert.True( calls.Any( call => call.ArgumentList.Arguments.Count == 0 && call.Expression switch
+            {
+                MemberAccessExpressionSyntax access => access.Expression.ToString() == receiver && access.Name.Identifier.ValueText == action,
+                MemberBindingExpressionSyntax binding => binding.Name.Identifier.ValueText == action &&
+                    binding.FirstAncestorOrSelf<ConditionalAccessExpressionSyntax>()?.Expression.ToString() == receiver,
+                _ => false
+            } ),
+                $"{string.Join( ", ", roots )} must reach {receiver}.{action}()." );
+        }
+
+        private IEnumerable<InvocationExpressionSyntax> Calls( string name ) =>
+            Methods[ name ].SelectMany( method => method.DescendantNodes().OfType<InvocationExpressionSyntax>() );
+    }
+}
