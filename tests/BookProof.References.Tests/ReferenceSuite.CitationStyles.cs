@@ -125,7 +125,7 @@ public sealed partial class ReferenceSuite
         } );
     }
 
-    private async Task TestStylePreview( Action<Book, CitationLibrary, BibliographicItem[]> check )
+    private static async Task TestStylePreview( Action<Book, CitationLibrary, BibliographicItem[]> check )
     {
         var ( session, library ) = await StyledCitationSession();
         var records = Enumerable.Range( 1, 10 ).Select( index => PreviewRecord( library.Items[ 0 ], index ) ).ToArray();

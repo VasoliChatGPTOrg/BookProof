@@ -86,7 +86,7 @@ public sealed partial class ReferenceSuite
         var paragraphStart = source.IndexOf( "See", StringComparison.Ordinal );
         Assert.True( CitationEditing.At( library, revision, "a.xhtml", source, paragraphStart, paragraphStart, ct: TestContext.Current.CancellationToken ) is null, "A caret outside both citations guessed one" );
         ImmutableArray<CitationItem> edited = [ new( records[ 1 ].Key, Prefix: "see " ), new( records[ 0 ].Key, "page", "5", SuppressAuthor: true ) ];
-        var updated = CitationEditing.Replace( library, revision, found!.Id, edited );
+        var updated = CitationEditing.Replace( library, revision, found.Id, edited );
         var occurrence = updated.Occurrences[ 1 ];
         Assert.True( occurrence.Id == found.Id
             && occurrence.Anchor == found.Anchor

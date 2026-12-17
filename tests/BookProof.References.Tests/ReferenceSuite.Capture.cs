@@ -197,8 +197,8 @@ public sealed partial class ReferenceSuite
 
         using CancellationTokenSource cancelled = new();
         await cancelled.CancelAsync();
-        Assert.True( Throws<OperationCanceledException>( () => new ScanMarkerIndex( book, cancelled.Token ) )
-            && Throws<OperationCanceledException>( () => index.Place( "nested words only", cancelled.Token ) ), "A cancelled index or placement went on" );
+        Assert.Throws<OperationCanceledException>( () => new ScanMarkerIndex( book, cancelled.Token ) );
+        Assert.Throws<OperationCanceledException>( () => index.Place( "nested words only", cancelled.Token ) );
     }
 
     // Issue #607: "explicit verification and correction workflow", "Keep source scan read-only; canonical edit transactions atomic/undoable",

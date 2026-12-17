@@ -14,10 +14,11 @@ public sealed partial class ReferenceSuite
         {
             var path = Path.Combine( directory, "references.json" );
             var edit = new SuppressionScope();
+            List<string> suppressedPaths = [];
             var store = new ReferencePreferenceFile( directory,
                 target =>
             {
-                Assert.True( target == path );
+                suppressedPaths.Add( target );
                 return edit.Enter();
             },
                 ( target, library, format ) =>
@@ -30,6 +31,7 @@ public sealed partial class ReferenceSuite
             Assert.True( empty == new CitationLibrary() && !File.Exists( path ) );
             var records = ParseReferences( "works.json", CslImportFixture ).Preview( empty, ct: TestContext.Current.CancellationToken ).Apply( empty );
             Assert.True( await local.TryReplaceAsync( empty, records, CancellationToken.None ) );
+            Assert.Equal( path, Assert.Single( suppressedPaths ) );
             Assert.True( !edit.Suppressed && await local.ReadAsync( CancellationToken.None ) == records );
             var saved = await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             using var json = JsonDocument.Parse( saved );

@@ -140,6 +140,7 @@ public sealed partial class ReferenceSuite
         ReferenceLocatorRequest request = new( session, () => active );
         ReferenceLocatorChoice choice = new( ExportScheme: KantA.Id, PageList: true );
         List<( string Path, string Scheme, bool Pages )> writes = [];
+        List<Book> destinations = [];
         Assert.True( await Pick( () => null ) is null );
         Assert.True( await Pick( () => "first.epub" ) is null );
         Assert.True( writes.Single() == ( "first.epub", KantA.Id, true ) );
@@ -156,13 +157,15 @@ public sealed partial class ReferenceSuite
             session.UpdateDraft( buffer, buffer.Draft + " " );
             return "changed.epub";
         } );
+        Assert.Equal( 4, destinations.Count );
+        Assert.All( destinations, book => Assert.Same( session.Project.After, book ) );
         Assert.True( changed == ReferenceUiText.ReferenceLocatorsContextChanged && writes.Count == 1 );
         return;
         Task<string?> Pick( Func<string?> destination ) => request.ApplyAsync( choice,
             ( _, _ ) => throw new InvalidOperationException(),
             book =>
         {
-            Assert.True( ReferenceEquals( book, session.Project.After ) );
+            destinations.Add( book );
             return Task.FromResult( destination() );
         },
             ( path, scheme, pages ) =>
@@ -238,12 +241,13 @@ public sealed partial class ReferenceSuite
         var book = session.Project.After!;
         var selection = SelectedQuotation( book );
         ReferenceLocatorRequest request = new( session, () => active );
-        var dialog = request.Open( selection, Copy, false )!;
+        var dialog = await request.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( dialog );
         Assert.True( dialog.Quotation( KantA.Id ).Text is not null );
         active = new( session.Project );
         var reason = ReferenceUiText.ReferenceLocatorsContextChanged;
         Assert.True( await dialog.CopyQuotationAsync( KantA.Id ) == reason && copied == 0, "A retired dialog wrote to the clipboard" );
-        Assert.True( request.Open( selection, Copy, false ) is null );
+        Assert.Null( await request.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken ) );
         Assert.True( dialog.Quotation( null ) == ( null, reason ) && dialog.AtSelection() == reason );
         var results = await dialog.SearchAsync( "A19", KantA.Id, ct: TestContext.Current.CancellationToken );
         Assert.True( results.Rows.IsEmpty && results.Summary == reason );
@@ -256,7 +260,8 @@ public sealed partial class ReferenceSuite
         Assert.True( await dialog.CopyQuotationAsync( null ) == reason && copied == 0 );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         ReferenceLocatorRequest reopened = new( session, () => session );
-        var current = reopened.Open( selection, Copy, false )!;
+        var current = await reopened.OpenAsync( selection, Copy, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( current );
         Assert.True( current.Quotation( KantA.Id ).Text is not null );
         session.SetBook( BookSide.Revision, await LocatorBook() );
         Assert.True( await current.CopyQuotationAsync( KantA.Id ) == reason && copied == 0 );
@@ -278,11 +283,12 @@ public sealed partial class ReferenceSuite
         TaskCompletionSource completed = new( TaskCreationOptions.RunContinuationsAsynchronously );
         ReferenceLocatorRequest request = new( session, () => active );
         var copied = new List<string>();
-        var dialog = request.Open( selection, text =>
+        var dialog = await request.OpenAsync( selection, text =>
         {
             copied.Add( text );
             return completed.Task;
-        }, false )!;
+        }, false, TestContext.Current.CancellationToken );
+        Assert.NotNull( dialog );
         var expected = dialog.Quotation( KantA.Id ).Text;
         var pending = dialog.CopyQuotationAsync( KantA.Id );
         Assert.True( !pending.IsCompleted && copied.Single() == expected );

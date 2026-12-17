@@ -77,15 +77,20 @@ public sealed partial class ReferenceSuite
         EditingSession? active = new();
         LocalStore store = new();
         ReferenceImportWorkflow workflow = new( () => active, new( store ) );
+        List<( string Name, ReferenceImportPlan Plan )> previews = [];
         var retired = await workflow.RunAsync( PickReferences,
             ReadReferences,
             ( name, plan ) =>
         {
-            Assert.True( name == "library.json" && plan.Project is null && plan.Local.CanImport );
+            previews.Add( ( name, plan ) );
             active = null;
             return Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local );
         },
             ct: TestContext.Current.CancellationToken );
+        var ( file, preview ) = Assert.Single( previews );
+        Assert.Equal( "library.json", file );
+        Assert.Null( preview.Project );
+        Assert.True( preview.Local.CanImport );
         Assert.True( retired is null && store.Writes == 0 );
         active = new();
         var result = await workflow.RunAsync( PickReferences, ReadReferences, ( _, _ ) => Task.FromResult<ReferenceImportScope?>( ReferenceImportScope.Local ), ct: TestContext.Current.CancellationToken );
