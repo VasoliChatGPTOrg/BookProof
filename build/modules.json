@@ -49,7 +49,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Edit.Tests/BookProof.Workspaces.Edit.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Compare.Tests/BookProof.Workspaces.Compare.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "tests": [
         {
           "project": "tests/BookProof.Workspaces.Publishing.Tests/BookProof.Workspaces.Publishing.Tests.csproj",
-          "kind": "run"
+          "kind": "test"
         }
       ]
     },
