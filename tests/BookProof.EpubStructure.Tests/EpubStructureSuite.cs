@@ -137,7 +137,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
             {
                 TaskCompletionSource<( string Name, string? Title )?> answer = new();
                 var pending = view.ChangeAsync( action, () => path, _ => answer.Task );
-                Assert.True( !pending.IsCompleted );
+                Assert.False( pending.IsCompleted );
                 invalidate();
                 var version = session.ChangeVersion;
                 answer.SetResult( ( Extra, null ) );
@@ -174,7 +174,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
                 return Task.FromResult<( string, string? )?>( ( Extra, "Appendix" ) );
             } );
             Assert.True( result is null && !session.CanUndo && session.ChangeVersion == version );
-            Assert.True( !session.Project.After!.Resources.ContainsKey( Extra ) );
+            Assert.False( session.Project.After!.Resources.ContainsKey( Extra ) );
         } );
     }
 
@@ -236,7 +236,7 @@ public sealed partial class EpubStructureSuite : BookFixtureSuite
 
             Assert.True( actions is [ EpubFileAction.Add, EpubFileAction.Rename, EpubFileAction.Remove, EpubFileAction.MoveUp, EpubFileAction.MoveDown ] );
             view.Dispose();
-            Assert.True( await router.ExecuteAsync( "file-add-document" ) == "sr OpenAnEPUBRevisionToChangeItsFiles" );
+            Assert.Equal( "sr OpenAnEPUBRevisionToChangeItsFiles", await router.ExecuteAsync( "file-add-document" ) );
         } );
     }
 
