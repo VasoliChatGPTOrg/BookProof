@@ -54,10 +54,10 @@ public sealed partial class CoreSuite
         Assert.True( Links( linked ) == "0>1 | 0>https://example.com/knjiga | 1>0", "The PDF does not hold the book's links with their target pages: " + Links( linked ) );
         var target = linked.Layout.Pages[ 1 ].TextRuns.First( run => run.Text.Contains( "Ciljni", StringComparison.Ordinal ) );
         var destination = Opened( linked ).GetLinks( 0 )[ 0 ].Destination;
-        Assert.True( destination is not null
-            && destination.TopPoints <= target.Bounds.Top + PrintMeasureTolerance
+        Assert.NotNull( destination );
+        Assert.True( destination.TopPoints <= target.Bounds.Top + PrintMeasureTolerance
             && destination.TopPoints > target.Bounds.Top - target.Bounds.Height * 2,
-            $"A link inside the book does not lead to the place of its target: {destination?.TopPoints} for a line at {target.Bounds.Top}" );
+            $"A link inside the book does not lead to the place of its target: {destination.TopPoints} for a line at {target.Bounds.Top}" );
         var unlinked = await PrintOnA6( book, PrintProfileStating( ( "pdfLinks", false ) ) );
         Assert.True( Links( unlinked ).Length == 0
             && PrintPagesText( unlinked.Layout ) == PrintPagesText( linked.Layout ), "Switching links off did not leave them out, or changed the pages" );

@@ -159,8 +159,8 @@ public sealed partial class CoreSuite
             && !( await PrintOnA6( source, PrintProfileStating( ( "debugStages", true ) ) ) ).Stages!.PreparedMarkup.Contains( "\n  ", StringComparison.Ordinal ),
             "Stages were kept without debugStages, or indented without pdfPretty" );
         var content = Diagnosed( output, profile );
-        var redacted = Entries( PrintDiagnostics.Write( content, false ) );
-        var included = Entries( PrintDiagnostics.Write( content, true ) );
+        var redacted = ArchiveEntries( PrintDiagnostics.Write( content, false ) );
+        var included = ArchiveEntries( PrintDiagnostics.Write( content, true ) );
         string[] secrets = [ PrintSecretText, PrintSecretAlt, PrintSecretAddress, "tajna.example", PrintSecretTitle, PrintSecretResource, "tajni-id", "TAJN" ];
         Assert.True( redacted.Keys.Order( StringComparer.Ordinal ).SequenceEqual( [ "README.txt", "checks.txt", "findings.txt", "inspection.txt", "settings.txt", "stages/layout.txt", "stages/prepared.xhtml", "stages/print.css", "summary.txt" ] )
             && !redacted.Values.Any( text => text.Contains( "TAJN", StringComparison.OrdinalIgnoreCase )
@@ -181,7 +181,7 @@ public sealed partial class CoreSuite
             && PrintDiagnostics.Write( content, false ).SequenceEqual( PrintDiagnostics.Write( content, false ) ),
             "The diagnostics with the book's text do not hold it, or the same content gave other bytes" );
         var quiet = PrintProfileStating( ( "debugStages", true ) );
-        var normal = Entries( PrintDiagnostics.Write( Diagnosed( await PrintOnA6( source, quiet ), quiet ), false ) );
+        var normal = ArchiveEntries( PrintDiagnostics.Write( Diagnosed( await PrintOnA6( source, quiet ), quiet ), false ) );
         Assert.True( !normal[ "inspection.txt" ].Contains( "page 1 media:", StringComparison.Ordinal )
             && !normal[ "stages/layout.txt" ].Contains( "  [", StringComparison.Ordinal )
             && !normal.ContainsKey( "report.txt" ), "Normal diagnostics list the detail of the detailed and trace levels" );
@@ -200,7 +200,7 @@ public sealed partial class CoreSuite
                 string.Join( "\n", output.Layout.Findings.Select( finding => finding.Message ) ) );
         }
 
-        static Dictionary<string, string> Entries( byte[] zip )
+        static Dictionary<string, string> ArchiveEntries( byte[] zip )
         {
             using var archive = new ZipArchive( new MemoryStream( zip ), ZipArchiveMode.Read );
             Dictionary<string, string> entries = [];

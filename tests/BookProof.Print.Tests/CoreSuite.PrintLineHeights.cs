@@ -130,7 +130,6 @@ public sealed partial class CoreSuite
     public async Task LineHeightOverride()
     {
         var book = await PrintBodyBook( PrintTightCss + " .abs { font-size: 10pt; line-height: 9pt }", "", $"<h1>Prored</h1><div class='tight' style='line-height: 2'>{PrintLatinParagraph} {PrintLatinParagraph} {PrintLatinParagraph}</div>" );
-        Task<PrintOutput> Print( PrintProfile profile, Book? source = null ) => PrintOnA6( source ?? book, PrintProfiles.Set( profile, "sourceCss", PrintSettingValue.Of( true ) ) );
         var before = ResourceBytes( book );
         ( PrintProfile Profile, double Gap, string What )[] cases = [ ( PrintProfileStating(), 10, "the class's own important line height over its style attribute" ),
             ( PrintProfileStating( ( "leading", 2 ) ), 10, "the class's own line height under a stated leading of the body text" ),
@@ -158,5 +157,8 @@ public sealed partial class CoreSuite
         Assert.True( gapsAbsolute.Count >= 2
             && gapsAbsolute.All( measured => Math.Abs( measured - 9 ) < PrintMeasureTolerance ), "An absolute line height was changed by the minimum: " + string.Join( " ", gapsAbsolute ) );
         Assert.True( PrintLeftBook( book, before ), "Laying the book out with a minimum line height changed the book" );
+        return;
+
+        Task<PrintOutput> Print( PrintProfile profile, Book? source = null ) => PrintOnA6( source ?? book, PrintProfiles.Set( profile, "sourceCss", PrintSettingValue.Of( true ) ) );
     }
 }

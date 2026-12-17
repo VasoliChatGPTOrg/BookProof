@@ -70,7 +70,8 @@ public sealed partial class CoreSuite
         Assert.True( new PrintStylePolicy( false, PrintStyleFilters.None, "", false ).InlineStyle( style ) is null, "A profile that does not keep style attributes kept one" );
         Assert.True( PrintStylePolicy.KeepEverything.InlineStyle( style ) is { Changed: false, Text: style }, "A kept style attribute was rewritten" );
         var filtered = new PrintStylePolicy( true, PrintStyleFilters.Fonts | PrintStyleFilters.Colors, "", false ).InlineStyle( style );
-        Assert.True( filtered is { Removed: 2, Text: " margin-left:2em;text-align:center" }, "The filtered style attribute is not the source without the filtered declarations: " + filtered?.Text );
+        Assert.NotNull( filtered );
+        Assert.True( filtered is { Removed: 2, Text: " margin-left:2em;text-align:center" }, "The filtered style attribute is not the source without the filtered declarations: " + filtered.Text );
         Assert.True( new PrintStylePolicy( true, PrintStyleFilters.Colors, "", false ).InlineStyle( " color : red ; " ) is null, "A style attribute with nothing left was kept" );
     }
 
@@ -228,7 +229,7 @@ public sealed partial class CoreSuite
             "The print did not lay the device's pixels out as their physical length, the reference device changed the layout, or the book changed" );
     }
 
-    private async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), profile, cancellationToken: TestContext.Current.CancellationToken ) ).Layout );
+    private static async Task<string> Pages( Book source, PrintProfile profile ) => PrintPagesText( ( await BookPrintService.RenderAsync( BookSnapshot.Capture( source, ct: TestContext.Current.CancellationToken ), profile, cancellationToken: TestContext.Current.CancellationToken ) ).Layout );
     /// <summary>An A6 profile with the given CSS toggles.</summary>
     private static PrintProfile PrintStyleProfile( params ( string Key, bool On )[] toggles ) => toggles.Aggregate( PrintProfiles.Set( PrintProfiles.Create( "stilovi", "Stilovi" ), "paper", PrintSettingValue.Of( "A6" ) ),
         ( profile, toggle ) => PrintProfiles.Set( profile, toggle.Key, PrintSettingValue.Of( toggle.On ) ) );

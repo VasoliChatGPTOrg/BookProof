@@ -48,7 +48,7 @@ public sealed partial class CoreSuite
             }
 
             var large = Path.Combine( folder, "velika.png" );
-            using ( var stream = File.Create( large ) )
+            await using ( var stream = File.Create( large ) )
             {
                 stream.Write( Convert.FromBase64String( PrintCoverPng ) );
                 stream.SetLength( PrintReplacementCover.MaximumBytes + 1 );

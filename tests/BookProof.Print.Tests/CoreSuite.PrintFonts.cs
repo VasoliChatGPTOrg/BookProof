@@ -37,7 +37,7 @@ public sealed partial class CoreSuite
             Assert.True( PrintFontScale.ParseScale( text ) is null, "A scale that is not eight ascending sizes was read: " + text );
         }
 
-        var scale = new PrintFontScale( 10, sizes!.Value );
+        var scale = new PrintFontScale( 10, sizes.Value );
         ( string Written, string? Rescaled )[] cases = [ ( "10pt", "1rem" ),
             ( " 15pt ", "1.5rem" ),
             ( "16px", "1.2rem" ),
@@ -184,14 +184,14 @@ public sealed partial class CoreSuite
             && PrintPagesText( own ) == PrintPagesText( mono )
             && PrintPagesText( serif ) != PrintPagesText( mono ), "A stated body font did not override the book's font, or the book's own font did not stand without one" );
         const string source = "Štampakurzivomimasno,Другопоглавље,ﬁnansijeiﬂota.";
-        Assert.True( Text( own ).StartsWith( source, StringComparison.Ordinal )
-            && Text( serif ).StartsWith( source, StringComparison.Ordinal )
+        Assert.True( CompactPageText( own ).StartsWith( source, StringComparison.Ordinal )
+            && CompactPageText( serif ).StartsWith( source, StringComparison.Ordinal )
             && OnlyGlyphFindings( own )
             && OnlyGlyphFindings( serif ),
-            "Mixed scripts, emphasis or the ligature characters did not reach the page as the source holds them: " + Text( serif ) );
+            "Mixed scripts, emphasis or the ligature characters did not reach the page as the source holds them: " + CompactPageText( serif ) );
         var letters = ( await PrintFontBook( plain, ( "keepLigatures", false ) ) ).Layout;
-        Assert.True( Text( letters ).StartsWith( "Štampakurzivomimasno,Другопоглавље,finansijeiflota.", StringComparison.Ordinal )
-            && letters.Findings.IsEmpty, "The Unicode ligatures were not printed as their letters: " + Text( letters ) );
+        Assert.True( CompactPageText( letters ).StartsWith( "Štampakurzivomimasno,Другопоглавље,finansijeiflota.", StringComparison.Ordinal )
+            && letters.Findings.IsEmpty, "The Unicode ligatures were not printed as their letters: " + CompactPageText( letters ) );
         var limited = await PrintFontBook( plain, ( "embedFamily", "Nepostojeća Familija 447" ), ( "sizeMap", "1, 2" ), ( "embedAll", false ), ( "keepLigatures", false ) );
         Assert.True( limited.Layout.Findings.Select( finding => ( finding.Kind, finding.Message ) ).SequenceEqual( [ ( PrintFindingKind.FontNotAvailable, ErrorText.Format( PrintModelText.PrintFontFamilyNotAvailable, "Nepostojeća Familija 447" ) ),
             ( PrintFindingKind.FontSizeScaleNotValid, ErrorText.Format( PrintText.PrintFontSizeScaleNotValid, 8 ) ),
@@ -204,7 +204,7 @@ public sealed partial class CoreSuite
         Assert.True( SameResources( monospaced, before )
             && monospaced.Documents.All( document => !document.Dirty ), "Printing with font settings changed the book" );
         return;
-        static string Text( PrintLayout layout ) => string.Concat( layout.Pages.SelectMany( page => page.TextRuns ).SelectMany( run => run.Text ).Where( character => !char.IsWhiteSpace( character ) ) );
+        static string CompactPageText( PrintLayout layout ) => string.Concat( layout.Pages.SelectMany( page => page.TextRuns ).SelectMany( run => run.Text ).Where( character => !char.IsWhiteSpace( character ) ) );
         static bool OnlyGlyphFindings( PrintLayout layout ) => layout.Findings.All( finding => finding.Kind == PrintFindingKind.MissingGlyph );
     }
 

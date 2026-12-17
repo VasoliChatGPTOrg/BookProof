@@ -132,13 +132,13 @@ public sealed partial class CoreSuite
         var book = await MeasuredBook( "", $"<p>Pre {word} posle.</p>" );
         var whole = ( await PrintBreakBook( book ) ).Layout;
         var broken = ( await PrintBreakBook( book, ( "longWords", true ) ) ).Layout;
-        Assert.True( RightEdge( whole ) > whole.Pages[ 0 ].WidthPoints
-            && RightEdge( broken ) <= broken.Pages[ 0 ].WidthPoints,
-            $"The long word is not inside the page only with the setting: {RightEdge( whole )} / {RightEdge( broken )}" );
+        Assert.True( RightmostTextEdge( whole ) > whole.Pages[ 0 ].WidthPoints
+            && RightmostTextEdge( broken ) <= broken.Pages[ 0 ].WidthPoints,
+            $"The long word is not inside the page only with the setting: {RightmostTextEdge( whole )} / {RightmostTextEdge( broken )}" );
         Assert.True( PrintLetters( broken ) == "Pre" + word + "posle"
             && PrintLetters( whole ) == PrintLetters( broken ), "Breaking a long word lost or changed letters: " + PrintLetters( broken ) );
         return;
-        static double RightEdge( PrintLayout layout ) => layout.Pages.SelectMany( page => page.TextRuns ).Max( run => run.Bounds.Left + run.Bounds.Width );
+        static double RightmostTextEdge( PrintLayout layout ) => layout.Pages.SelectMany( page => page.TextRuns ).Max( run => run.Bounds.Left + run.Bounds.Width );
     }
 
     [ Fact( DisplayName = "Widows, orphans, headings kept with what follows and paragraphs kept together decide the lines at a page break, and a paragraph taller than a page still ends" ) ]
@@ -147,18 +147,18 @@ public sealed partial class CoreSuite
         var perPage = LinesPerPage( ( await PrintBreakBook( await MeasuredBook( "", $"<p>{Lines( "r", 90 )}</p>" ) ) ).Layout )[ 0 ];
         Assert.True( perPage > 12, $"The page holds too few lines to test breaks: {perPage}" );
         var orphan = $"<p>{Lines( "a", perPage - 1 )}</p><p>{Lines( "b", 6 )}</p>";
-        Assert.True( ( await Pages( orphan ) ).SequenceEqual( [ perPage - 1, 6 ] )
-            && ( await Pages( orphan, ( "orphans", 1 ) ) ).SequenceEqual( [ perPage, 5 ] ),
-            $"One line of a paragraph at the foot of a page did not follow the orphans setting: {string.Join( ",", await Pages( orphan ) )} / {string.Join( ",", await Pages( orphan, ( "orphans", 1 ) ) )}" );
+        Assert.True( ( await ParagraphPageCounts( orphan ) ).SequenceEqual( [ perPage - 1, 6 ] )
+            && ( await ParagraphPageCounts( orphan, ( "orphans", 1 ) ) ).SequenceEqual( [ perPage, 5 ] ),
+            $"One line of a paragraph at the foot of a page did not follow the orphans setting: {string.Join( ",", await ParagraphPageCounts( orphan ) )} / {string.Join( ",", await ParagraphPageCounts( orphan, ( "orphans", 1 ) ) )}" );
         var widow = $"<p>{Lines( "a", perPage - 5 )}</p><p>{Lines( "b", 6 )}</p>";
-        Assert.True( ( await Pages( widow ) ).SequenceEqual( [ perPage - 1, 2 ] )
-            && ( await Pages( widow, ( "widows", 1 ) ) ).SequenceEqual( [ perPage, 1 ] )
-            && ( await Pages( widow, ( "widows", 4 ) ) ).SequenceEqual( [ perPage - 3, 4 ] ),
-            $"The last lines of a paragraph at the head of a page did not follow the widows setting: {string.Join( ",", await Pages( widow ) )} / {string.Join( ",", await Pages( widow, ( "widows", 1 ) ) )} / {string.Join( ",", await Pages( widow, ( "widows", 4 ) ) )}" );
+        Assert.True( ( await ParagraphPageCounts( widow ) ).SequenceEqual( [ perPage - 1, 2 ] )
+            && ( await ParagraphPageCounts( widow, ( "widows", 1 ) ) ).SequenceEqual( [ perPage, 1 ] )
+            && ( await ParagraphPageCounts( widow, ( "widows", 4 ) ) ).SequenceEqual( [ perPage - 3, 4 ] ),
+            $"The last lines of a paragraph at the head of a page did not follow the widows setting: {string.Join( ",", await ParagraphPageCounts( widow ) )} / {string.Join( ",", await ParagraphPageCounts( widow, ( "widows", 1 ) ) )} / {string.Join( ",", await ParagraphPageCounts( widow, ( "widows", 4 ) ) )}" );
         var heading = $"<p>{Lines( "a", perPage - 1 )}</p><h2>Naslov</h2><p>{Lines( "b", 4 )}</p>";
-        Assert.True( ( await Pages( heading ) ).SequenceEqual( [ perPage - 1, 5 ] )
-            && ( await Pages( heading, ( "keepNext", false ) ) ).SequenceEqual( [ perPage, 4 ] ),
-            $"A heading at the foot of a page did not follow the keep-with-next setting: {string.Join( ",", await Pages( heading ) )} / {string.Join( ",", await Pages( heading, ( "keepNext", false ) ) )}" );
+        Assert.True( ( await ParagraphPageCounts( heading ) ).SequenceEqual( [ perPage - 1, 5 ] )
+            && ( await ParagraphPageCounts( heading, ( "keepNext", false ) ) ).SequenceEqual( [ perPage, 4 ] ),
+            $"A heading at the foot of a page did not follow the keep-with-next setting: {string.Join( ",", await ParagraphPageCounts( heading ) )} / {string.Join( ",", await ParagraphPageCounts( heading, ( "keepNext", false ) ) )}" );
         var free = await MeasuredBook( " h2 { break-after: auto }", heading );
         var bound = await MeasuredBook( " h2 { break-after: avoid }", heading );
         var ownBreak = LinesPerPage( ( await PrintBreakBook( free ) ).Layout );
@@ -169,9 +169,9 @@ public sealed partial class CoreSuite
             && ownKeep.SequenceEqual( [ perPage - 1, 5 ] ),
             $"The book's own break after a heading did not apply by default, yield to the stated keep and survive the keep switched off: {string.Join( ",", ownBreak )} / {string.Join( ",", overridden )} / {string.Join( ",", ownKeep )}" );
         var together = $"<p>{Lines( "a", perPage - 4 )}</p><p>{Lines( "b", 8 )}</p>";
-        Assert.True( ( await Pages( together ) ).SequenceEqual( [ perPage, 4 ] )
-            && ( await Pages( together, ( "keepTogether", true ) ) ).SequenceEqual( [ perPage - 4, 8 ] ),
-            $"A paragraph kept together did not move whole to the next page: {string.Join( ",", await Pages( together ) )} / {string.Join( ",", await Pages( together, ( "keepTogether", true ) ) )}" );
+        Assert.True( ( await ParagraphPageCounts( together ) ).SequenceEqual( [ perPage, 4 ] )
+            && ( await ParagraphPageCounts( together, ( "keepTogether", true ) ) ).SequenceEqual( [ perPage - 4, 8 ] ),
+            $"A paragraph kept together did not move whole to the next page: {string.Join( ",", await ParagraphPageCounts( together ) )} / {string.Join( ",", await ParagraphPageCounts( together, ( "keepTogether", true ) ) )}" );
         var tall = await MeasuredBook( "", $"<p>{Lines( "a", 3 )}</p><p>{Lines( "b", perPage * 2 + 5 )}</p><p>{Lines( "c", 3 )}</p>" );
         var kept = await PrintBreakBook( tall, ( "keepTogether", true ) );
         var pages = LinesPerPage( kept.Layout );
@@ -181,7 +181,7 @@ public sealed partial class CoreSuite
             "A paragraph taller than a page did not end with every line on a page: " + string.Join( ",", pages ) );
         Assert.True( kept.Pdf.SequenceEqual( ( await PrintBreakBook( tall, ( "keepTogether", true ) ) ).Pdf ), "The same book and breaking settings did not give the same PDF" );
         return;
-        async Task<int[]> Pages( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await PrintBreakBook( await MeasuredBook( "", body ), values ) ).Layout );
+        async Task<int[]> ParagraphPageCounts( string body, params ( string Key, object Value )[] values ) => LinesPerPage( ( await PrintBreakBook( await MeasuredBook( "", body ), values ) ).Layout );
     }
 
     // Issue #449 ("preserve semantic tables unless explicit output-only layout-table linearization"; "tables"): with
