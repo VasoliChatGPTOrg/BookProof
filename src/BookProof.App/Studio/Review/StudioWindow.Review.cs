@@ -24,7 +24,7 @@ public sealed partial class StudioWindow
         if ( mode == WorkMode.Edit && Session.Project.After is { } revision )
         {
             State.PdfFocused = false;
-            ResumeRevisionDocument( revision );
+            ActiveDocument.ResumeRevision( revision );
         }
         SelectNavigatorTool( WorkspaceTabs.DefaultNavigator( mode ) );
         SelectBottomTool( WorkspaceTabs.DefaultBottom( mode ) );

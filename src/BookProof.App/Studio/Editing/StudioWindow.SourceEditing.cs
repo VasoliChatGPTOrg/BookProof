@@ -104,7 +104,7 @@ public sealed partial class StudioWindow
 
     private Task OpenStylesheetEditorAsync( string css )
     {
-        SelectDocumentForRebuild( BookSide.Revision, css );
+        ActiveDocument.SelectForRebuild( BookSide.Revision, css );
         State.Scope = BookViewScope.CurrentHtml;
         State.ViewFor( BookSide.Revision, css ).Editor = EditorView.Code;
         State.Editor = EditorView.Code;

@@ -7,37 +7,40 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed class DocumentOwnershipTests
 {
-    private const string SelectionOwner = "Studio/Documents/Selection/StudioWindow.ActiveDocument.cs";
+    private const string SelectionOwner = "EditorSurfaces/Views/ActiveDocument.cs";
     private const string RefreshOwner = "Studio/Documents/StudioWindow.Live.cs";
 
-    // TD-83 (#636, 5f7a2a7d) and TD-86 (#639, 0e5a0c86). Check the original application scope once.
+    // TD-83 (#636, 5f7a2a7d) and TD-86 (#639, 0e5a0c86). Check both sides of the editor boundary.
     [ Fact ]
     public void StudioCommandsUseTheDocumentOwners()
     {
-        var app = Repository.Source( "App", "" );
         var writers = new HashSet<string>();
         var callers = new HashSet<string>();
-        foreach ( var path in Directory.EnumerateFiles( app, "*.cs", SearchOption.AllDirectories ) )
+        foreach ( var module in new[] { "App", "EditorSurfaces" } )
         {
-            var relative = Path.GetRelativePath( app, path ).Replace( '\\', '/' );
-            if ( relative.Split( '/' ).Any( part => part is "obj" or "bin" ) )
-                continue;
-
-            foreach ( var node in Statements( Repository.Parse( "App", relative ) ) )
+            var root = Repository.Source( module, "" );
+            foreach ( var path in Directory.EnumerateFiles( root, "*.cs", SearchOption.AllDirectories ) )
             {
-                if ( node is AssignmentExpressionSyntax assignment && WritesSelection( assignment ) )
+                var relative = Path.GetRelativePath( root, path ).Replace( '\\', '/' );
+                if ( relative.Split( '/' ).Any( part => part is "obj" or "bin" ) )
+                    continue;
+
+                foreach ( var node in Statements( Repository.Parse( module, relative ) ) )
                 {
-                    writers.Add( relative );
-                }
-                if ( node is InvocationExpressionSyntax invocation && CallsRefresh( invocation ) )
-                {
-                    callers.Add( relative );
+                    if ( node is AssignmentExpressionSyntax assignment && WritesSelection( assignment ) )
+                    {
+                        writers.Add( module + "/" + relative );
+                    }
+                    if ( node is InvocationExpressionSyntax invocation && CallsRefresh( invocation ) )
+                    {
+                        callers.Add( module + "/" + relative );
+                    }
                 }
             }
         }
 
         Assert.Equal( SelectionOwner, Assert.Single( writers ) );
-        Assert.Equal( RefreshOwner, Assert.Single( callers ) );
+        Assert.Equal( "App/" + RefreshOwner, Assert.Single( callers ) );
     }
 
     // #636 and #639 also cover platform branches disabled in the current compilation.

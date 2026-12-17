@@ -37,7 +37,7 @@ public sealed partial class StudioWindow
         PdfFocused = false;
         if ( side == BookSide.Revision && Session.Project.After is not null )
         {
-            SelectSideForRebuild( side );
+            ActiveDocument.SelectSideForRebuild( side );
         }
 
         SetWorkMode( State.Mode );
@@ -103,7 +103,7 @@ public sealed partial class StudioWindow
         UpdateCompareScopeControls();
         RenderValidationState();
         RefreshBookExplorer();
-        ReconcileActiveDocument( before, after );
+        ActiveDocument.Reconcile();
         UpdateActiveDocumentTabs();
         EditorHost.Content = columns.Count == 0 ? EmptyWorkspace()
             : Panes.Compose( columns, PdfPages.LivePdfPane, UiText.PDF, PrintPreviewPane, UiText.PrintPreviewCaption, AlignmentMenu.Divider, AlignmentMenu.ClearDividers );

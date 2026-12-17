@@ -44,7 +44,7 @@ public sealed partial class StudioWindow
         var caret = Math.Max( input.Range.Anchor, input.Range.Active );
         if ( await RunFileStructureAsync( () => Session.SplitDocumentAsync( path, input.Source.Text, caret, choice.Name, work.Token ) ) is not { } created )
             return;
-        SelectDocumentForRebuild( BookSide.Revision, created );
+        ActiveDocument.SelectForRebuild( BookSide.Revision, created );
         await RefreshAfterStructureChangeAsync();
         GlobalStatus.Text = UiText.Format( UiText.SectionBreakInserted, path, created );
     } );
@@ -88,7 +88,7 @@ public sealed partial class StudioWindow
         var path = changed.Path;
         if ( action == EpubFileAction.Add )
         {
-            SelectDocumentForRebuild( BookSide.Revision, path );
+            ActiveDocument.SelectForRebuild( BookSide.Revision, path );
         }
         await RefreshAfterStructureChangeAsync();
         if ( !ReferenceEquals( view, StructureSession ) )
