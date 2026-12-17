@@ -116,7 +116,6 @@ jobs:
       - name: Plan immutable module composition
         id: module-plan
         run: |
-          python3 scripts/module_matrix.py workflow
           python3 scripts/module_build.py plan > "$RUNNER_TEMP/module-plan.json"
       - name: Restore the last complete package plan for comparison
         uses: actions/cache/restore@v5
@@ -145,7 +144,7 @@ jobs:
             const {trackedReport} = require('./.github/actions/verification-summary/ownership.cjs');
             await core.summary.addRaw(trackedReport(), true).write();
 
-  # Generated module jobs (scripts/module_matrix.py workflow --write).
+  # Generated module jobs (node scripts/module-matrix.cjs --write).
   build-bookproof-module-automation:
     name: ${{ matrix.module }}
     needs: [prepare, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-generators, build-bookproof-module-preferences, build-bookproof-module-preparation, build-bookproof-module-printmodel, build-bookproof-module-reviewengine, build-bookproof-module-ribbon-contracts, build-bookproof-module-typography, build-bookproof-module-ui]

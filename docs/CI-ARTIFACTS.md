@@ -96,7 +96,7 @@ and `tests` (objects with project and kind: test or run). Include all non-module
 references, generators, native assets and shared inputs that affect the package in inputs.
 Module source and tests stay in the full source solution for global analysis.
 
-Run `python3 scripts/module_matrix.py workflow --write` after changing the graph.
+Run `node scripts/module-matrix.cjs --write` after changing the graph.
 The planner checks the generated job dependencies. It also compares each module's
 production references, test references and shared fixtures with its declared
 dependencies. The same check follows edition imports in contract projects.

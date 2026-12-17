@@ -159,7 +159,7 @@
   Keep feature implementation dependencies out of Shell. Register installed
   capabilities through the shared command and session contracts.
 - Declare production and test package dependencies in `build/modules.json`.
-  Refresh the generated workflow with `python3 scripts/module_matrix.py workflow --write`
+  Refresh the generated workflow with `node scripts/module-matrix.cjs --write`
   after graph changes. Record the exact tested SHA. A package job verifies
   its own scope. Full application and platform behavior require integration
   evidence from a run that actually executed those stages.

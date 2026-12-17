@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Actions dependency graph and run one module with its verified upstream packages."""
+"""Run one module with its verified upstream packages."""
 import argparse
 import json
 import os
@@ -9,53 +9,7 @@ import subprocess
 
 import module_build as modules
 
-START = '  # Generated module jobs (scripts/module_matrix.py workflow --write).\n'
-END = '  # End generated module jobs.\n'
 UPSTREAM = '.bookproof/module-upstream'
-
-
-def job_graph(composition):
-    entries = composition['modules']
-    parents = {m['id']: tuple(sorted(m['resolved_dependencies'])) for m in entries}
-    producers = {parent for dependencies in parents.values() for parent in dependencies}
-    groups = {}
-    for name, dependencies in sorted(parents.items()):
-        # Give each producer its own job so its consumers never wait for an unrelated matrix sibling.
-        groups.setdefault((dependencies, name if name in producers else None), []).append(name)
-    jobs = {name: 'build-' + group[0].lower().replace('.', '-') for group in groups.values() for name in group}
-    return [(jobs[group[0]], [jobs[dep] for dep in dependencies], group)
-            for (dependencies, _), group in groups.items()]
-
-
-def workflow_jobs(composition):
-    jobs = job_graph(composition)
-    lines = [START]
-    by_id = {m['id']: m for m in composition['modules']}
-    for job, dependencies, members in jobs:
-        upstream = sorted(modules.dependency_closure(by_id[members[0]], by_id))
-        pattern = ''
-        if upstream:
-            names = upstream[0] if len(upstream) == 1 else '{' + ','.join(upstream) + '}'
-            pattern = 'module-package-' + names
-        lines.append(f'''  {job}:
-    name: ${{{{ matrix.module }}}}
-    needs: [{', '.join(['prepare', *dependencies])}]
-    strategy:
-      fail-fast: false
-      matrix:
-        module: [{', '.join(members)}]
-    uses: ./.github/workflows/module.yml
-    with:
-      module: ${{{{ matrix.module }}}}
-      upstream_pattern: '{pattern}'
-    secrets:
-      QODANA_TOKEN: ${{{{ secrets.QODANA_TOKEN }}}}
-      AUTOFIX_TOKEN: ${{{{ secrets.AUTOFIX_TOKEN }}}}
-
-''')
-    needs = ', '.join(['prepare', *(job for job, _, _ in jobs)])
-    lines.append(f'  module-builds:\n    name: Verified module composition\n    needs: [{needs}]\n')
-    return ''.join(lines) + END
 
 
 def verified_upstream(root, composition, module):
@@ -84,24 +38,13 @@ def output(name, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('workflow', 'key', 'status', 'build'))
-    parser.add_argument('--write', action='store_true')
+    parser.add_argument('command', choices=('key', 'status', 'build'))
     parser.add_argument('--module')
     parser.add_argument('--jb')
     parser.add_argument('--codeql')
     args = parser.parse_args()
     root = modules.ROOT
     composition = modules.plan(json.loads((root / modules.REGISTRY).read_text()), modules.tracked(root))
-    if args.command == 'workflow':
-        path = root / '.github/workflows/build.yml'
-        current = path.read_text()
-        begin, end = current.index(START), current.index(END) + len(END)
-        expected = current[:begin] + workflow_jobs(composition) + current[end:]
-        if args.write:
-            path.write_text(expected)
-        elif current != expected:
-            parser.error('Module graph changed. Run python3 scripts/module_matrix.py workflow --write.')
-        return
     module = next((m for m in composition['modules'] if m['id'] == args.module), None)
     if module is None:
         parser.error('Expected a registered --module')

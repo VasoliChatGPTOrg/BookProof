@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from test_module_build import FIRST_COMMIT, ROOT, inputs, module, package_repository, write_package
+from test_module_build import FIRST_COMMIT, inputs, module, package_repository, write_package
 import auto_cleanup
 import module_build as build
 import module_matrix as matrix
@@ -15,22 +15,6 @@ import publish_module_cleanup as publisher
 
 
 class ModuleMatrixTests(unittest.TestCase):
-    def test_every_module_runs_once_and_consumers_wait_only_for_their_producers(self):
-        registry = json.loads((ROOT / build.REGISTRY).read_text())
-        composition = build.plan(registry, build.tracked(ROOT))
-        workflow = (ROOT / '.github/workflows/build.yml').read_text()
-        self.assertIn(matrix.workflow_jobs(composition), workflow)
-        jobs = matrix.job_graph(composition)
-        members = [name for _, _, group in jobs for name in group]
-        self.assertCountEqual([m['id'] for m in composition['modules']], members)
-        by_id = {m['id']: m for m in composition['modules']}
-        for _, requires, group in jobs:
-            upstream = [name for job, _, parents in jobs if job in requires for name in parents]
-            for name in group:
-                self.assertCountEqual(by_id[name]['resolved_dependencies'], upstream)
-        self.assertIn('fail-fast: false', matrix.workflow_jobs(composition))
-        self.assertEqual([], matrix.job_graph({'modules': []}))
-
     def test_only_module_verification_policy_invalidates_the_module_cache(self):
         entry = module('A')
         files = inputs([entry])
