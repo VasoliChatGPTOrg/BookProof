@@ -175,7 +175,7 @@ public sealed partial class RichContentSuite
     [ Fact( DisplayName = "Link edits share draft history and export valid XHTML while Original and unrelated resources retain their bytes" ) ]
     public async Task LinkHistory()
     {
-        var ( session, book, baseline ) = await SourceWithBaselineAsync();
+        var ( session, _, baseline ) = await SourceWithBaselineAsync();
         var original = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
         session.SetBook( BookSide.Original, original );
         var originalBytes = original.OriginalContent;
