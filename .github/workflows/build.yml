@@ -1084,7 +1084,17 @@ jobs:
       # The same real-window captures an agent renders locally: PNG, control report and manifest per surface.
       - name: Render GUI captures
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: python3 scripts/capture_gui.py --no-build --output artifacts/gui-captures
+        run: dotnet run --project tests/BookProof.App.Tests -c Release --no-build -- --capture-gui "$PWD/artifacts/gui-captures"
+      - name: Summarize GUI captures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          jq -er '
+            .captures | if type != "array" or length == 0 then error("No GUI captures") else . end |
+            "### GUI captures (\(length))",
+            "| Capture | Clipped controls | Unnamed interactive controls |",
+            "| --- | ---: | ---: |",
+            (.[] | "| \(.name | @html) | \(.clippedControls) | \(.unnamedInteractiveControls) |")
+          ' artifacts/gui-captures/manifest.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         continue-on-error: true
