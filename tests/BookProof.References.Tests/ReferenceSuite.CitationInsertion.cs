@@ -355,7 +355,7 @@ public sealed partial class ReferenceSuite
                 $"The citation was not previewed and inserted in the saved {locale} locale: {context.Language} {preview.Text}" );
             var later = buffer.Draft.IndexOf( "Later claim", StringComparison.Ordinal ) + "Later claim".Length;
             var ( _, repeated ) = await InsertCitation( session, buffer, later, later, [ new( keys[ 0 ], "page", "14" ), new( keys[ 2 ] ) ] );
-            var refresh = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+            var refresh = PrepareRefresh( session );
             Assert.True( refresh is { Changes.IsEmpty: true, Kept.IsEmpty: true }
                 && refresh.Language == locale
                 && originalPreserved(),
@@ -381,11 +381,11 @@ public sealed partial class ReferenceSuite
         var english = await CiteClusterAfter( session, session.Open( BookSide.Revision, RefreshLater ), "Later claim", [ new( keys[ 1 ], "page", "3" ) ] );
         Assert.True( serbian.Text.Contains( "str. 12", StringComparison.Ordinal )
             && english.Text.Contains( "p. 3", StringComparison.Ordinal )
-            && CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty,
+            && PrepareRefresh( session ).Changes.IsEmpty,
             $"Citations in two inherited languages were not rendered as Refresh renders them: {serbian.Text} / {english.Text}" );
         var disambiguated = await CiteAfter( session, buffer, "Second claim", keys[ 3 ] );
         var added = session.Project.Citations.Occurrences[ ^ 1 ].Anchor.ElementId;
-        var refresh = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var refresh = PrepareRefresh( session );
         Assert.True( disambiguated.Text.Contains( "2020a", StringComparison.Ordinal )
             && refresh.Changes.Length == 2
             && refresh.Changes.All( change => change.ElementId != added

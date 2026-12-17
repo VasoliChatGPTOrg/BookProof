@@ -115,7 +115,7 @@ public sealed partial class ReferenceSuite
             "The cited record was duplicated or the selected uncited record was omitted" );
         var path = await session.PlaceBibliographyAsync( bibliography, settings.Placement, ct: TestContext.Current.CancellationToken );
         var revision = session.Project.After!;
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, revision, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "Refresh did not preserve the generated bibliography with the same settings" );
+        Assert.True( PrepareRefresh( session, revision ).Changes.IsEmpty, "Refresh did not preserve the generated bibliography with the same settings" );
         var available = session.Project.Citations;
         session.ChangeCitations( available, available with
         {
@@ -127,7 +127,7 @@ public sealed partial class ReferenceSuite
         } );
         var noCitations = SettingsBibliography( session, settings );
         Assert.True( noCitations.Entries.Single().ItemId == CslItemData.IdOf( uncited ), "The selected record could not render by itself" );
-        var refresh = CitationRefresh.Prepare( session.Project.Citations, revision, ct: TestContext.Current.CancellationToken );
+        var refresh = PrepareRefresh( session, revision );
         await session.RefreshCitationsAsync( refresh, ct: TestContext.Current.CancellationToken );
         var refreshed = session.Project.After!.GetDocumentSource( path );
         Assert.True( refreshed.Contains( "Necitirani rukopis", StringComparison.Ordinal )
@@ -199,14 +199,14 @@ public sealed partial class ReferenceSuite
         Assert.True( serbian.Language == "sr-Latn-RS"
             && english.Language == style.LanguageAt( null ), $"The bibliography did not take the document's language: {serbian.Language} / {english.Language}" );
         await book.ReplaceDocumentSourceAsync( BibliographyDocument, BibliographyGeneration.InsertAtEnd( source, serbian, ct: TestContext.Current.CancellationToken ).Text, ct: TestContext.Current.CancellationToken );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "A refresh right after insertion changed the bibliography" );
+        Assert.True( PrepareRefresh( session, book ).Changes.IsEmpty, "A refresh right after insertion changed the bibliography" );
         await book.ReplaceDocumentSourceAsync( BibliographyDocument, BibliographyGeneration.InsertAtEnd( source, english, ct: TestContext.Current.CancellationToken ).Text, ct: TestContext.Current.CancellationToken );
-        var moved = CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken ).Changes;
+        var moved = PrepareRefresh( session, book ).Changes;
         Assert.True( moved.Any( change => change is { Target: CitationRefreshTarget.BibliographyLanguage, After: "sr-Latn-RS" } ), "A bibliography in the style's default language was not moved to its document's language" );
         var saved = BundledStyle( ApaStyleId, "en-US" );
         UseProjectStyle( session, saved );
         Assert.True( BibliographyGeneration.Language( saved, book, holder ) == "en-US"
-            && CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken ).Changes.All( change => change.Target != CitationRefreshTarget.BibliographyLanguage ),
+            && PrepareRefresh( session, book ).Changes.All( change => change.Target != CitationRefreshTarget.BibliographyLanguage ),
             "A saved locale did not decide the bibliography language" );
     }
 
@@ -225,13 +225,13 @@ public sealed partial class ReferenceSuite
         SameTexts( EntryIds( inserted.Text ), first, ids[ 1 ] );
         Assert.True( inserted.Text.Contains( declared, StringComparison.Ordinal ), "Generating a bibliography rewrote the existing anchor" );
         await book.ReplaceDocumentSourceAsync( BibliographyDocument, inserted.Text, ct: TestContext.Current.CancellationToken );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "Refreshing an unchanged bibliography changed its assigned IDs" );
+        Assert.True( PrepareRefresh( session, book ).Changes.IsEmpty, "Refreshing an unchanged bibliography changed its assigned IDs" );
         var linked = inserted.Text.Replace( declared, $"<p><a href='#{first}'>See the entry</a></p>", StringComparison.Ordinal );
         await book.ReplaceDocumentSourceAsync( BibliographyDocument, linked, ct: TestContext.Current.CancellationToken );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "Removing an old ID collision made refresh change the linked bibliography entry ID" );
+        Assert.True( PrepareRefresh( session, book ).Changes.IsEmpty, "Removing an old ID collision made refresh change the linked bibliography entry ID" );
         var duplicate = inserted.Text.Replace( $"id=\"{ids[ 1 ]}\"", $"id=\"{first}\"", StringComparison.Ordinal );
         await book.ReplaceDocumentSourceAsync( BibliographyDocument, duplicate, ct: TestContext.Current.CancellationToken );
-        var refused = CitationRefresh.Prepare( session.Project.Citations, book, ct: TestContext.Current.CancellationToken );
+        var refused = PrepareRefresh( session, book );
         Assert.True( refused.Changes.IsEmpty
             && refused.Kept.Any( item => item.Reason == CitationRefreshKeptReason.BibliographyEdited ), "Refresh attempted to replace an existing bibliography with duplicate entry IDs" );
     }

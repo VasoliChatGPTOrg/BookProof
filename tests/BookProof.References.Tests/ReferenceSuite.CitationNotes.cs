@@ -19,9 +19,9 @@ public sealed partial class ReferenceSuite
     /// <summary>Applies the refresh as prepared now and checks that a second refresh finds nothing to change.</summary>
     private static async Task<CitationRefreshPlan> ApplyRefresh( EditingSession session )
     {
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         await session.RefreshCitationsAsync( plan, ct: TestContext.Current.CancellationToken );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "A second refresh found changes after the first" );
+        Assert.True( PrepareRefresh( session ).Changes.IsEmpty, "A second refresh found changes after the first" );
         return plan;
     }
 
@@ -48,7 +48,7 @@ public sealed partial class ReferenceSuite
         Assert.True( note is { Kind: NoteKind.Footnote, Label: "1", ReferencePath: InsertionChapter, ReferenceId: "bookproof-ref-1", NotePath: InsertionChapter, NoteId: "bookproof-note-1", Problem: NoteProblem.None }
             && note.Text.Contains( preview.Text, StringComparison.Ordinal ),
             "The book's notes do not list the citation's footnote as linked from its reference: " + note );
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         Assert.True( plan.Changes.IsEmpty && plan.Kept.IsEmpty, "A refresh right after the add planned changes: " + string.Join( " | ", plan.Changes ) );
         // A citation added before it gets note 1 and a footnote before the first one's; the first keeps its label until Refresh.
         var start = source.IndexOf( "One", StringComparison.Ordinal );
@@ -57,7 +57,7 @@ public sealed partial class ReferenceSuite
         Assert.True( added.Contains( CitationNoteReference( 2, "1" ) + "One" + CitationNoteReference( 1, "1" ), StringComparison.Ordinal )
             && added.Contains( CitationFootnote( 2, 2, earlier.Xhtml ) + CitationFootnote( 1, 1, preview.Xhtml ), StringComparison.Ordinal ),
             "The earlier citation's footnote was not placed before the later one's: " + added );
-        var renumbering = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var renumbering = PrepareRefresh( session );
         Assert.True( renumbering.Changes.Select( change => ( change.Target, change.ElementId, change.Position ) ).SequenceEqual( [ ( CitationRefreshTarget.Citation, "bookproof-citation-1", 2 ), ( CitationRefreshTarget.NoteNumber, "bookproof-citation-1", 2 ) ] )
             && renumbering.Changes[ 1 ] is { Before: "1", After: "2" }
             && renumbering.Changes[ 0 ].After != preview.Text,

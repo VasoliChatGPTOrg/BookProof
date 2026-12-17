@@ -335,7 +335,7 @@ public sealed partial class ReferenceSuite
             && BibliographyGeneration.GeneratedIn( exported, TestContext.Current.CancellationToken ) == path
             && PassesEpub2Inspection( exported, path ),
             "The generated chapter was not recognized as an EPUB 2 bibliography" );
-        var recheck = CitationRefresh.Prepare( session.Project.Citations, exported, ct: TestContext.Current.CancellationToken );
+        var recheck = PrepareRefresh( session, exported );
         Assert.True( recheck.Changes.IsEmpty && recheck.Kept.IsEmpty, "Refresh did not recognize the EPUB 2 bibliography markup" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.After!.GetResourceSource( ncxPath ) == ncx
@@ -374,26 +374,26 @@ public sealed partial class ReferenceSuite
     {
         var ( session, buffer, _ ) = await BibliographySettingsSession();
         await InsertRefreshBibliography( session, buffer );
-        Assert.False( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.Any( change => change.Target == CitationRefreshTarget.BibliographyHeading ),
+        Assert.False( PrepareRefresh( session ).Changes.Any( change => change.Target == CitationRefreshTarget.BibliographyHeading ),
             "Refresh changed the heading without saved settings" );
         SaveBibliographySettings( session, new( SettingsHeading, 3 ) );
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         Assert.True( plan.Changes.Single( change => change.Target == CitationRefreshTarget.BibliographyHeading ) == new CitationRefreshChange( CitationRefreshTarget.BibliographyHeading, InsertionChapter, "bibliography", 0, "h2 · Literatura", "h3 · " + SettingsHeading ), "The heading change was not previewed" );
         await session.RefreshCitationsAsync( plan, ct: TestContext.Current.CancellationToken );
         var refreshed = session.Project.After!.GetDocumentSource( InsertionChapter );
         Assert.True( refreshed.Contains( "<h3>Izvori &amp; dela</h3>", StringComparison.Ordinal )
             && !refreshed.Contains( "Literatura", StringComparison.Ordinal ), "Refresh did not write the saved heading: " + refreshed );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "A second refresh found changes after the first" );
+        Assert.True( PrepareRefresh( session ).Changes.IsEmpty, "A second refresh found changes after the first" );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "<h3>Izvori &amp; dela</h3>", "<h3><em>Izvori</em> i dela</h3>", StringComparison.Ordinal ) );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var kept = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var kept = PrepareRefresh( session );
         Assert.True( kept.Kept.Single() == new CitationRefreshKept( CitationRefreshKeptReason.HeadingEdited, InsertionChapter, "bibliography", "Izvori i dela", SettingsHeading )
             && kept.Changes.IsEmpty, "A marked-up heading was not kept and reported" );
         // Issues #392 and #393: source markup can carry an author's notes without a nested HTML element.
         const string annotated = "<h3>Izvori<!-- translator's note --> i dela</h3>";
         session.UpdateDraft( buffer, refreshed.Replace( "<h3>Izvori &amp; dela</h3>", annotated, StringComparison.Ordinal ) );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var noted = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var noted = PrepareRefresh( session );
         Assert.True( noted.Changes.IsEmpty
             && noted.Kept is [ { Reason: CitationRefreshKeptReason.HeadingEdited } ]
             && session.Project.After!.GetDocumentSource( InsertionChapter ).Contains( annotated, StringComparison.Ordinal ),

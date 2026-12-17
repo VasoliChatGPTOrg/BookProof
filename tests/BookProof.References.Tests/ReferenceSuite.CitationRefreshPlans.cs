@@ -5,6 +5,12 @@ namespace Vipl.BookProof.References.Tests;
 
 public sealed partial class ReferenceSuite
 {
+    // #394. Read both the library and revision again after each apply, undo or manual edit.
+    private static CitationRefreshPlan PrepareRefresh( EditingSession session ) => PrepareRefresh( session, session.Project.After! );
+
+    private static CitationRefreshPlan PrepareRefresh( EditingSession session, Book revision ) =>
+        CitationRefresh.Prepare( session.Project.Citations, revision, ct: TestContext.Current.CancellationToken );
+
     private const string RefreshLater = "later.xhtml";
     /// <summary>Sets the project style, as Citation style (#392) does, so Add citation and Refresh render with it.</summary>
     private static void UseProjectStyle( EditingSession session, CitationStyleChoice choice ) => session.ChangeCitations( session.Project.Citations, CitationStyleCatalog.Choose( session.Project.Citations, choice ) );
@@ -116,7 +122,7 @@ public sealed partial class ReferenceSuite
             && session.HistoryCount == history + 1
             && originalPreserved(),
             "The library, the history or the original did not record one atomic refresh" );
-        Assert.True( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty, "A second refresh found changes after the first" );
+        Assert.True( PrepareRefresh( session ).Changes.IsEmpty, "A second refresh found changes after the first" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( SameSources( session.Project.After!, sources )
             && session.Project.Citations.HasSameContent( library ), "Undo did not restore the book and the library in one step" );
@@ -128,7 +134,7 @@ public sealed partial class ReferenceSuite
         {
             Occurrences = session.Project.Citations.Occurrences.Remove( zicCitation )
         } );
-        var removal = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var removal = PrepareRefresh( session );
         Assert.True( removal.Changes.Any( change => change is { Target: CitationRefreshTarget.Citation, Before: "[3]", After: "[2]" } )
             && removal.Changes.Any( change => change is { Target: CitationRefreshTarget.BibliographyEntry, After.Length: 0 }
             && change.Before.Contains( "Жић", StringComparison.Ordinal ) )
@@ -157,7 +163,7 @@ public sealed partial class ReferenceSuite
             [ new( session.Project.Citations.Items[ 0 ].Key ) ],
             ct: TestContext.Current.CancellationToken );
         var linked = session.Project.Citations.Occurrences.Single( occurrence => occurrence.Ownership == CitationOwnership.LinkedExisting );
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         var change = plan.Changes.Single();
         Assert.True( generated.Text == "(Kant, 1790)"
             && change is { Target: CitationRefreshTarget.Citation, Position: 1, Before: "(Kant, 1790)", After: "(Kant, 1790b)" }
@@ -187,7 +193,7 @@ public sealed partial class ReferenceSuite
         await CiteAfter( session, buffer, "One", keys[ 1 ] );
         var ibid = await CiteAfter( session, session.Open( BookSide.Revision, RefreshLater ), "Three", keys[ 1 ] );
         await CiteAfter( session, buffer, "Two", keys[ 2 ] );
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         var change = plan.Changes.Single( change => change.Target == CitationRefreshTarget.Citation );
         Assert.True( ibid.Text == "Ibid."
             && change is { Path: RefreshLater, Position: 3, Before: "Ibid." }
@@ -204,13 +210,13 @@ public sealed partial class ReferenceSuite
     public async Task EditedNote()
     {
         var ( session, buffer, originalPreserved, keys ) = await IeeeRefreshSession( "<p id='a'>First claim. Second claim.</p>" );
-        await RefreshRefused( () => Task.FromResult( CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ) ), ReferenceUiText.CitationRefreshHasNothing );
+        await RefreshRefused( () => Task.FromResult( PrepareRefresh( session ) ), ReferenceUiText.CitationRefreshHasNothing );
         await CiteAfter( session, buffer, "First", keys[ 0 ] );
         await CiteAfter( session, buffer, "Second", keys[ 1 ] );
         await CiteAfter( session, buffer, "<p id='a'>", keys[ 2 ] );
         session.UpdateDraft( buffer, buffer.Draft.Replace( ">[2]</span>", ">[2], ed.</span>", StringComparison.Ordinal ) );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var plan = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var plan = PrepareRefresh( session );
         Assert.True( plan.Changes.Single() is { Target: CitationRefreshTarget.Citation, Before: "[1]", After: "[2]", Position: 2 }
             && plan.Kept.Single() is { Reason: CitationRefreshKeptReason.ManualEdit, Text: "[2], ed.", Rendered: "[3]" },
             "The edited generated citation was rewritten or not reported" );
@@ -237,18 +243,18 @@ public sealed partial class ReferenceSuite
             && session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal )
             && plan.Paths.SequenceEqual( [ InsertionChapter ] )
             && session.Project.After!.GetDocumentSource( InsertionChapter ) != sources[ InsertionChapter ]
-            && CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken ).Changes.IsEmpty,
+            && PrepareRefresh( session ).Changes.IsEmpty,
             "The refresh did not keep the other draft as its own step" );
         await session.UndoAsync( CancellationToken.None );
         Assert.True( session.Project.After!.GetDocumentSource( InsertionChapter ) == sources[ InsertionChapter ]
             && session.Project.After!.GetDocumentSource( RefreshLater ).Contains( "Afterwards", StringComparison.Ordinal )
             && session.Project.Citations.HasSameContent( library ),
             "Undoing the refresh did not keep the preceding draft" );
-        var stale = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var stale = PrepareRefresh( session );
         session.UpdateDraft( later, later.Draft.Replace( "Afterwards", "Then", StringComparison.Ordinal ) );
         await session.ApplyDraftsAsync( CancellationToken.None );
         await RefreshRefused( () => session.RefreshCitationsAsync( stale, CancellationToken.None ), ReferenceUiText.CitationRefreshOutOfDate );
-        var current = CitationRefresh.Prepare( session.Project.Citations, session.Project.After!, ct: TestContext.Current.CancellationToken );
+        var current = PrepareRefresh( session );
         session.ChangeCitations( session.Project.Citations, session.Project.Citations with
         {
             StyleLocale = "sr-Latn-RS"
