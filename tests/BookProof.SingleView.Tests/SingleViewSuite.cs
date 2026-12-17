@@ -268,7 +268,8 @@ internal sealed partial class SingleViewSuite( GuiCaptureReport? report )
             Thread.Sleep( 1 );
         }
         startup.GetAwaiter().GetResult();
-        Wait( () => studio.PreviewUpdateTask );
+        var idle = studio.WhenIdleAsync();
+        Wait( () => idle );
         Settle( view );
         return ( view, host, studio );
     }

@@ -14,8 +14,6 @@ public sealed partial class StudioWindow
     private readonly SuppressionScope _rendering = new();
     internal readonly DocumentViews Views = new();
 
-    internal Task PreviewUpdateTask => SplitView.PreviewUpdateTask;
-
     private TextBox? _activeText;
 
     private BookSources Sources => field ??= new( () => _closed ? null : Session, _fileWrites,

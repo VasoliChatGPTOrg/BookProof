@@ -25,7 +25,7 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
-## 2026-12-17 (midnight) — TD-87: resource preview and form factor
+## 2026-12-17 (midnight) — TD-87: resource preview, form factor, Find and split preview
 
 - **Two more hooks retire.** `ResourcePreviewTask`: the window tracks the preview that `ShowResourceInspection` starts
   (`TrackStarted( PreviewPresenter.Loading )`), so the replacement check waits with `WhenIdleAsync`.
@@ -35,14 +35,16 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   commands and event handlers. The Find partial now registers `FindController.Pending` once (`WaitWhenIdle`), and
   `WhenIdleAsync` waits for registered background work too, so `FindTask` and its 16 test waits are gone; no check
   compared it by reference. The Docking check's failure message no longer prints the find's completion.
-- **Kept on purpose:** `PreviewUpdateTask` and `PdfTextTask` start inside modules from buffer and PDF events and are
-  also used by SingleView startup and source coordinates; `BackgroundStyleTask` follows every command, so waiting for
-  it everywhere would change the timing of all checks; `DraftReviewTask`, `PositionStatusTask`, `SelectedChangeTask`
+- **Split preview the same way.** `SplitView.PreviewUpdateTask` is registered with `WaitWhenIdle`, so the window's
+  `PreviewUpdateTask` and its App and SingleView waits are gone (`Settle` had a second idle wait in its place).
+- **Kept on purpose:** `PdfTextTask` is awaited by source coordinates in production; `BackgroundStyleTask` follows
+  every command, so waiting for it everywhere would change the timing of all checks; `DraftReviewTask`, `PositionStatusTask`, `SelectedChangeTask`
   and `SearchTask` are compared by reference to check intermediate states.
 - **Other open items without an owner checked:** TD-79/81/83/84/85/86 (#632–#639) are on main and only wait for
   closure evidence; #669 waits for a hosted GUI job containing ce1d929b, like TD-87. #626 waits for its test jobs.
 - **Verification:** resource preview step full GUI suite 886/886 in four shards, SingleView.Tests 16/16, workspace
-  picker and touch checks; Find step 45 Find checks and full GUI suite 886/886. Style clean. Local builds still need
+  picker and touch checks; Find step 45 Find checks and full GUI suite 886/886; split preview step full GUI suite
+  886/886 and SingleView.Tests 16/16. Style clean. Local builds still need
   the uncommitted `ReferenceDialogPresenter` workaround described below.
 - **CI:** build 2325 (contains a7a9f96e) failed in RichContent's analysis (`UnusedVariable` local `book`, not this
   runner's change) and cancelled its GUI shards, so TD-87 still has no hosted GUI evidence.

@@ -771,7 +771,6 @@ internal sealed partial class GuiSuite : IDisposable
     {
         Dispatcher.UIThread.RunJobs();
         Pump( studio.WhenIdleAsync() );
-        Pump( studio.PreviewUpdateTask );
         Pump( () => studio.SynchronizationTask );
         PumpPosition( studio );
         Dispatcher.UIThread.RunJobs();

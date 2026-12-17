@@ -129,7 +129,7 @@ internal sealed partial class GuiSuite
             source.CaretOffset = 7;
             var offset = source.Text.IndexOf( "OCR error", StringComparison.Ordinal );
             source.Document.Replace( offset, "OCR error".Length, "linked preview" );
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( ReferenceEquals( source, studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ] ) && source.CaretOffset == 7 );
             var visible = string.Concat( studio.EditorHost.GetVisualDescendants().OfType<SelectableTextBlock>().SelectMany( t => t.Inlines!.OfType<Run>() ).Select( r => r.Text ) );
@@ -137,7 +137,7 @@ internal sealed partial class GuiSuite
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             var lastValid = buffer.ValidPreview;
             source.Text = "<html><broken>";
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( buffer is { Draft: "<html><broken>", Error: not null } && buffer.ValidPreview == lastValid );
             // #654: the split surface names the invalid draft and keeps its last valid preview.
@@ -204,7 +204,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             Check( buffer.Modified && source.Text == buffer.Draft && source.Text.Contains( "Design in Split" ) && studio.Session.Buffers.Count( b => b is { Side: BookSide.Revision, Path: "book.xhtml" } ) == 1 );
             source.Text = source.Text.Replace( "Design in Split", "Source in Split" );
-            Pump( studio.PreviewUpdateTask );
+            Pump( studio.WhenIdleAsync() );
             studio.UpdateLayout();
             Check( split.GetVisualDescendants().OfType<TextBox>().Any( t => t.Text?.Contains( "Source in Split" ) == true ) && buffer.Draft == source.Text );
             var path = Path.Combine( TempDirectory, "linked-split.bookproof" );
