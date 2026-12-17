@@ -4,45 +4,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    internal readonly Dictionary<TextEditor, SourceEditorFeatures> SourceFeatures = [];
-
-    internal readonly Dictionary<TextEditor, SourceDiagnosticMarkers> SourceMarkers = [];
-
-    internal readonly Dictionary<TextEditor, SourceAnnotationMarkers> SourceAnnotations = [];
-
-    private void AttachSourceFeatures( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
-    {
-        var feature = new SourceEditorFeatures( this,
-            editor,
-            State.ViewFor( buffer.Side, buffer.Path ),
-            syntax,
-            () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ),
-            () => UpdateSourceFeatureContext( editor ),
-            TimeSpan.FromMilliseconds( Options.Timing.SourceAnalysisMilliseconds ) );
-        SourceFeatures.Add( editor, feature );
-        var markers = new SourceDiagnosticMarkers( this,
-            editor,
-            () => !_closed && Session.Buffers.Contains( buffer ) && Views.IsCurrent( buffer, editor ) ? ( SourceLint.Capture( buffer ), Session.BookFor( buffer.Side ) ) : null,
-            UpdateSourceDiagnostics,
-            TimeSpan.FromMilliseconds( Options.Timing.SourceAnalysisMilliseconds ) );
-        SourceMarkers.Add( editor, markers );
-        var annotations = new SourceAnnotationMarkers( editor,
-            () => State.AnnotationDisplay.Shown
-            ? ReadingAnnotations.In( State.Annotations, buffer.Side, buffer.Path, Session.BookFor( buffer.Side )?.Name ).Select( annotation => ( annotation, AnnotationBrush( annotation.Color ) ) )
-            : [] );
-        editor.TextArea.TextView.BackgroundRenderers.Add( annotations );
-        SourceAnnotations.Add( editor, annotations );
-        Views.Register( () =>
-        {
-            editor.TextArea.TextView.BackgroundRenderers.Remove( annotations );
-            SourceAnnotations.Remove( editor );
-            SourceFeatures.Remove( editor );
-            feature.Dispose();
-            SourceMarkers.Remove( editor );
-            markers.Dispose();
-        } );
-    }
-
     private void UpdateSourceFeatureContext( TextEditor editor )
     {
         if ( !_closed && !_rendering.Suppressed && State.ActivePath is { } path && Views[ State.ActiveSide ].Editors.TryGetValue( path, out var active ) && ReferenceEquals( active, editor ) )
@@ -54,18 +15,18 @@ public sealed partial class StudioWindow
     private SourceFolds? CurrentSourceFolds()
     {
         var editor = Views[ State.ActiveSide ].Editors[ State.ActivePath! ];
-        var feature = SourceFeatures.GetValueOrDefault( editor );
+        var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;
         return feature?.Manager is { } manager ? new( feature.HasCurrentAnalysis, manager.AllFoldings.Any(), feature.AnalysisError ) : null;
     }
 
     private void ChangeSourceFolding( SourceAction action )
     {
-        var feature = SourceFeatures[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ];
+        var feature = CodeView.Tools[ Views[ State.ActiveSide ].Editors[ State.ActivePath! ] ].Features;
         feature.Fold( action );
         GlobalStatus.Text = UiText.Format( UiText.SourceFoldingUpdatedBookTextAndDraftHistoryUnchanged, feature.Truncated ? UiText.Format( UiText.SourceFoldingLimitSuffix, SourceLayout.MaximumRegions ) : "" );
     }
 
-    private CodeSurface CodeView => field ??= new( new CodeSurfaceHost( this ) );
+    internal CodeSurface CodeView => field ??= new( new CodeSurfaceHost( this ) );
 
     private sealed class CodeSurfaceHost( StudioWindow window ) : ICodeSurfaceHost
     {
@@ -83,12 +44,17 @@ public sealed partial class StudioWindow
 
         public void OnDetach( Action cleanup ) => window.Views.Register( cleanup );
 
-        public void Configure( TextEditor editor, SourceBuffer buffer, SourceGrammar syntax )
-        {
-            SourceEditorTheme.Attach( window, editor, syntax, window.Views.Register );
-            window.ApplyCodeGuides( editor );
-            window.AttachSourceFeatures( editor, buffer, syntax );
-        }
+        public Control ThemeHost => window;
+
+        public TimeSpan AnalysisDelay => TimeSpan.FromMilliseconds( window.Options.Timing.SourceAnalysisMilliseconds );
+
+        public IBrush AnnotationBrush( string color ) => window.AnnotationBrush( color );
+
+        public void ApplyGuides( TextEditor editor ) => window.ApplyCodeGuides( editor );
+
+        public void UpdateFeatureContext( TextEditor editor ) => window.UpdateSourceFeatureContext( editor );
+
+        public void UpdateDiagnostics() => window.UpdateSourceDiagnostics();
 
         public void AttachHistory( TextEditor editor, SourceBuffer buffer ) => window.DraftHistory.Attach( editor, buffer, EditorView.Code );
 
@@ -128,7 +94,7 @@ public sealed partial class StudioWindow
 
     private ImmutableArray<SourceDiagnostic> CurrentFindings( SourceBuffer buffer )
     {
-        var findings = Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) ? SourceMarkers.GetValueOrDefault( editor )?.Findings : null;
+        var findings = Views[ buffer.Side ].Editors.TryGetValue( buffer.Path, out var editor ) ? CodeView.Tools.GetValueOrDefault( editor )?.Markers.Findings : null;
         return SourceLint.Current( buffer, findings );
     }
 

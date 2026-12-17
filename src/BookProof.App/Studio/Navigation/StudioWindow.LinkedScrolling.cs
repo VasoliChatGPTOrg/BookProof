@@ -53,7 +53,7 @@ public sealed partial class StudioWindow
 
         public void Restore( TextEditor editor, int anchor, int active ) => new SourceSelection( anchor, active ).Restore( editor );
 
-        public void Reveal( TextEditor editor ) => window.SourceFeatures.GetValueOrDefault( editor )?.Reveal( editor.SelectionStart, editor.SelectionLength );
+        public void Reveal( TextEditor editor ) => window.CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( editor.SelectionStart, editor.SelectionLength );
 
         public void Layout() => window.UpdateLayout();
 

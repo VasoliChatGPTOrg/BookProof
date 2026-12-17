@@ -120,7 +120,7 @@ internal sealed partial class GuiSuite
                 && studio.Session.HistoryCount == history + 2 && Preserved( book, bytes ),
                 "The annotations were not recorded as two Undo steps without changing the book" );
             RenderFrame( studio );
-            Check( studio.SourceAnnotations[ code ].Drawn >= 2, "Code did not draw both annotations" );
+            Check( studio.CodeView.Tools[ code ].Annotations.Drawn >= 2, "Code did not draw both annotations" );
 
             Execute( studio, "view-design", "annotation-margin-left" );
             RenderFrame( studio );

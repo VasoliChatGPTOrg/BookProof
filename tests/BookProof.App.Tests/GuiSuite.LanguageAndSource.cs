@@ -353,8 +353,8 @@ internal sealed partial class GuiSuite
             studio.ActivateBookSource( BookSide.Original, "local-network-probe.html" );
             Execute( studio, "view-code" );
             var originalEditor = studio.Views[ BookSide.Original ].Editors[ "local-network-probe.html" ];
-            Pump( studio.SourceFeatures[ originalEditor ].UpdateNow() );
-            Check( studio.SourceFeatures[ originalEditor ].HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
+            Pump( studio.CodeView.Tools[ originalEditor ].Features.UpdateNow() );
+            Check( studio.CodeView.Tools[ originalEditor ].Features.HasCurrentAnalysis, "XML source analysis must ignore the external DTD without fetching it" );
             studio.State.ViewFor( BookSide.Original, "local-network-probe.html" ).Editor = EditorView.Design;
             studio.ActivateBookSource( BookSide.Revision, "book.xhtml" );
             Execute( studio, "view-split" );
@@ -418,7 +418,7 @@ internal sealed partial class GuiSuite
             Execute( studio, "source-view-preferences" );
             studio.UpdateLayout();
             editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var features = studio.SourceFeatures[ editor ];
+            var features = studio.CodeView.Tools[ editor ].Features;
             Pump( features.UpdateNow() );
             Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() >= 3 && editor.WordWrap && editor.Options.IndentationSize == 2 && editor.Options.ConvertTabsToSpaces );
             Check( !studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].WordWrap && studio.Views[ BookSide.Original ].Editors[ "book.xhtml" ].Options.IndentationSize == 4 );
@@ -476,7 +476,7 @@ internal sealed partial class GuiSuite
             Pump( features.UpdateNow() );
             Check( features.AnalysisError is not null && !features.HasCurrentAnalysis && !features.Manager.AllFoldings.Any() && buffer.Diagnostic is not null && buffer.ValidPreview == text && other.Draft == pending && studio.SourcePositionStatus.Text!.Contains( "unavailable" ) );
             Execute( studio, "view-design" );
-            Check( !studio.SourceFeatures.ContainsKey( editor ) );
+            Check( !studio.CodeView.Tools.ContainsKey( editor ) );
             Pump( features.UpdateNow() );
             features.Fold( SourceAction.CollapseFolds );
             Check( buffer.Draft == "<html><broken>" && other.Draft == pending );
@@ -514,7 +514,7 @@ internal sealed partial class GuiSuite
             } );
             Execute( studio, "source-view-preferences" );
             var editor = studio.Views[ BookSide.Revision ].Editors[ path ];
-            var features = studio.SourceFeatures[ editor ];
+            var features = studio.CodeView.Tools[ editor ].Features;
             Pump( features.UpdateNow() );
             Check( features.HasCurrentAnalysis && features.Manager!.AllFoldings.Count() == 2 && !editor.IsReadOnly && editor.Options.IndentationSize == 8 && !editor.Options.ConvertTabsToSpaces );
             var opening = css.IndexOf( "calc(", StringComparison.Ordinal ) + 4;
@@ -603,7 +603,7 @@ internal sealed partial class GuiSuite
             studio.UpdateLayout();
             using var frame = studio.CaptureRenderedFrame();
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
-            var features = studio.SourceFeatures[ editor ];
+            var features = studio.CodeView.Tools[ editor ].Features;
             Check( features.GuideSegmentsDrawn is > 0 and < 100, "Guide draw work must follow the physical viewport, not all 500 document lines: " + features.GuideSegmentsDrawn );
             Check( !studio.Session.HasDrafts && book.GetDocumentSource( "second.xhtml" ) == source );
         } );

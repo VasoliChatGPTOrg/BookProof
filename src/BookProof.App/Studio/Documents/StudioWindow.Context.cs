@@ -69,7 +69,7 @@ public sealed partial class StudioWindow
             !Views[ State.ActiveSide ].Editors.TryGetValue( path, out var editor ) || Session.BookFor( State.ActiveSide ) is not { } book )
             return;
 
-        var feature = SourceFeatures.GetValueOrDefault( editor );
+        var feature = CodeView.Tools.GetValueOrDefault( editor )?.Features;
         var ( text, detail ) = DocumentStatusText.Source( book, path, buffer, editor.TextArea.Caret.Line, editor.TextArea.Caret.Column, feature?.Truncated == true, feature?.AnalysisError );
 
         SourcePositionStatus.Text = text;

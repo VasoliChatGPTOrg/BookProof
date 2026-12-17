@@ -137,7 +137,7 @@ public sealed partial class StudioWindow
 
     private void SelectSourceRange( NativeCodeEditor editor, SourceBuffer buffer, SourceSpan range )
     {
-        SourceFeatures.GetValueOrDefault( editor )?.Reveal( range.Offset, range.Length );
+        CodeView.Tools.GetValueOrDefault( editor )?.Features.Reveal( range.Offset, range.Length );
         editor.Select( range.Offset, range.Length );
         editor.CaretOffset = range.Offset;
         editor.TextArea.Focus();
