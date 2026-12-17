@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -11,10 +10,8 @@ public sealed partial class ProofingSuite
     [ Fact( DisplayName = "Provider checks retain the project defaults and recheck the active scope before dispatch" ) ]
     public async Task RechecksDefaults()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await Open();
-        using var view = new SessionScope<EditingSession>( factory, session );
+        using var view = new SessionScope<EditingSession>( Factory, session );
         ProofingSession? current = null;
         var kind = ProofingScopeKind.Book;
         var settings = new ProofingSettings( Live: true, CheckSpelling: false );

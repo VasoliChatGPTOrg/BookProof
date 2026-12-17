@@ -7,8 +7,10 @@ using Xunit;
 
 namespace Vipl.BookProof.Proofing.Tests;
 
-public sealed partial class ProofingSuite : BookFixtureSuite
+public sealed partial class ProofingSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private const string Chapter = "first.xhtml";
 
     private static async Task<EditingSession> Open()
@@ -145,12 +147,9 @@ public sealed partial class ProofingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Custom layouts retain separate query and category without changing the session or another window" ) ]
     public async Task SeparatesViewQueries()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, view, router ) =>
+        await WithView( async ( session, view, router ) =>
         {
-            using var peer = new SessionScope<EditingSession>( factory, session );
+            using var peer = new SessionScope<EditingSession>( Factory, session );
             var second = peer.Find<ProofingSession>()!;
             var version = session.ChangeVersion;
             Assert.True( view.EnterWorkspace( null ) && !view.EnterWorkspace( null ) );
@@ -180,10 +179,7 @@ public sealed partial class ProofingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Each category keeps its own findings and respects rule and language exclusions" ) ]
     public async Task FiltersCategories()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        await WithView( factory,
-            async ( session, view, router ) =>
+        await WithView( async ( session, view, router ) =>
         {
             var state = session.Workspace;
             ProofingDiagnostic item = new( Chapter, new( 2, 1 ), "x", Language: "en" );
@@ -221,10 +217,8 @@ public sealed partial class ProofingSuite : BookFixtureSuite
     [ Fact( DisplayName = "Navigation rechecks book, result and selection while filters only require the revision" ) ]
     public async Task RechecksNavigation()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var view = scope.Find<ProofingSession>()!;
         var current = false;
         var selected = false;
@@ -255,10 +249,10 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         Assert.True( view.Filters( "custom" ) == default && !view.EnterWorkspace( "custom" ) );
     }
 
-    private static async Task WithView( IServiceScopeFactory factory, Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run )
+    private async Task WithView( Func<EditingSession, ProofingSession, CommandRegistry<ICommandDeclaration>, Task> run )
     {
         var session = await Open();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var view = scope.Find<ProofingSession>()!;
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         ProofingCommands commands = new( () => view, () => null, () => false, () => false, key => key );

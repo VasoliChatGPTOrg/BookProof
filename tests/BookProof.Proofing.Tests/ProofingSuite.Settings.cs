@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -11,10 +10,8 @@ public sealed partial class ProofingSuite
     [ Fact( DisplayName = "The proofing palette opens each editor once and checks both word scopes at invocation" ) ]
     public async Task OpensEditors()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         ProofingSession? current = null;
         var writing = false;
         string? unavailable = null;
@@ -66,11 +63,9 @@ public sealed partial class ProofingSuite
     [ Fact( DisplayName = "Live proofing clears the owning queue on disable and invalidates pending settings in every view" ) ]
     public async Task RetiresDisabledQueue()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
         var session = await Open();
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var other = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var other = new SessionScope<EditingSession>( Factory, session );
         var view = first.Find<ProofingSession>()!;
         var peer = other.Find<ProofingSession>()!;
         var settings = session.Workspace.Proofing;

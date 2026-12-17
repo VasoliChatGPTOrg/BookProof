@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -11,9 +10,7 @@ public sealed partial class ProofingSuite
     [ Fact( DisplayName = "Proofing corrections resolve selection, pane, open suggestions and registry permissions independently" ) ]
     public async Task ResolvesCorrection()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using var scope = new SessionScope<EditingSession>( factory, await Open() );
+        using var scope = new SessionScope<EditingSession>( Factory, await Open() );
         var hasResults = false;
         var selected = false;
         var listed = false;
@@ -71,9 +68,7 @@ public sealed partial class ProofingSuite
     [ Fact( DisplayName = "A replacement keeps the provider casing and expires when the visible scope or finding changes" ) ]
     public async Task ExpiresReplacement()
     {
-        await using var host = ModuleComposition.Build( new ServiceCollection(), [ new ProofingModule() ] );
-        var factory = host.GetRequiredService<IServiceScopeFactory>();
-        using var scope = new SessionScope<EditingSession>( factory, await Open() );
+        using var scope = new SessionScope<EditingSession>( Factory, await Open() );
         var view = scope.Find<ProofingSession>()!;
         var active = Example( "Typo", "Type", "Typos" );
         var next = Example( "typo", "type", "typos" );
