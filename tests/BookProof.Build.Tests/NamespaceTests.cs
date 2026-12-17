@@ -13,6 +13,8 @@ public sealed partial class NamespaceTests
     private const string Prefix = "Vipl.";
     // #659 (build 1182), #655 and #660 (build 1805). Responsibility folders must not create extra namespaces.
     [ Theory ]
+    // #681. The validation workflow stays in the public Findings namespace.
+    [ InlineData( "Findings" ) ]
     [ InlineData( "References" ) ]
     [ InlineData( "Reading" ) ]
     [ InlineData( "SourceEditing" ) ]
