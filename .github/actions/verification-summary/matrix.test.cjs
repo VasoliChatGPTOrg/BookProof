@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {test} = require('node:test');
-const {jobs, schedule, update} = require('../../../scripts/module-matrix.cjs');
+const {jobs, schedule, update, availableWorkers, recover} = require('../../../scripts/module-matrix.cjs');
 const {modules} = require('../../../build/modules.json');
 
 // MOD-23 (#666). The checked-in workflow must expose each package exactly once with only direct producers as prerequisites.
@@ -65,4 +65,53 @@ test('verified archives shrink the real module matrix', () => {
     for (const {module} of wave) seen.add(module);
   }
   assert.equal(seen.size, modules.length);
+});
+
+// #666. A failed sibling must not suppress an independent consumer in the next matrix.
+test('partial waves retain every independent consumer and require all upstream receipts', () => {
+  const cold = schedule(modules);
+  for (const failed of modules) {
+    const published = [];
+    const blocked = new Set([failed.id]);
+    for (const wave of cold.waves) {
+      const ready = availableWorkers(wave, published);
+      for (const worker of wave) {
+        const entry = modules.find(item => item.id === worker.module);
+        const missing = entry.dependencies?.some(id => blocked.has(id)) ?? false;
+        assert.equal(ready.includes(worker), !missing, failed.id + ' -> ' + entry.id);
+        if (missing) blocked.add(entry.id);
+        if (!blocked.has(entry.id)) published.push({name: 'module-package-' + entry.id});
+      }
+    }
+    assert.equal(published.length + blocked.size, modules.length);
+  }
+});
+
+// #670. Cached dependencies and retest candidates travel in the verified base artifact.
+test('recovery ignores expired or similarly named packages and checks the shared base', () => {
+  const worker = {module: 'C', pattern: '{module-package-A,module-package-VerifiedBase}'};
+  const artifacts = [{name: 'module-package-AA'}, {name: 'module-package-A', expired: true}];
+  assert.deepEqual(availableWorkers([worker], artifacts), []);
+  artifacts.push({name: 'module-package-VerifiedBase'});
+  assert.deepEqual(availableWorkers([worker], artifacts), []);
+  artifacts.push({name: 'module-package-A'});
+  assert.deepEqual(availableWorkers([worker], artifacts), [worker]);
+});
+
+// #666. Recovery uses this run only and leaves a wholly blocked matrix without a job output.
+test('Actions recovery reports blocked workers without producing an empty matrix', async () => {
+  const outputs = [], notices = [];
+  const api = {github: {rest: {actions: {listWorkflowRunArtifacts: 'list'}}, paginate: async (method, args) => {
+    assert.equal(method, 'list');
+    assert.deepEqual(args, {owner: 'o', repo: 'r', run_id: 123, per_page: 100});
+    return [{name: 'module-package-A'}];
+  }}, context: {repo: {owner: 'o', repo: 'r'}, runId: 123},
+  core: {notice: text => notices.push(text), setOutput: (...args) => outputs.push(args)}};
+  const blocked = {module: 'D', pattern: 'module-package-B'};
+  const ready = {module: 'C', pattern: 'module-package-A'};
+  await recover(api, [blocked]);
+  assert.deepEqual(outputs, []);
+  await recover(api, [blocked, ready]);
+  assert.deepEqual(outputs, [['workers', [ready]]]);
+  assert.ok(notices.every(message => message.endsWith('block: D')));
 });

@@ -142,6 +142,10 @@ Only scheduled modules appear in the active matrix. Independent jobs run in para
 dependency level. The workflow skips unused levels. Each worker verifies its upstream archives
 before consulting its own cache. The composition job checks the full set again before publishing
 a lock. A partially successful batch may seed the next cache but cannot publish a composition.
+If a wave fails, GitHub lists the available artifacts from this run before each remaining level.
+Only workers with all required archives can proceed. Each one still verifies its inputs locally.
+An absent dependency blocks its consumers and the original failure still blocks integration.
+Healthy waves skip the recovery jobs.
 Every new package must pass its own source inspection before Release build, and package tests
 have their own inspection before test execution. The Debug bootstrap exists only for analysis;
 failed quality checks cannot produce or publish a Release package. Changed dependency versions propagate

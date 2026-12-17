@@ -109,6 +109,23 @@ public sealed partial class WorkflowTests
         Assert.Contains( "composition.lock.json", Field( report[ "with" ], "script" ) );
     }
 
+    // #666. A failed wave may only trigger read-only artifact selection before the next module matrix.
+    private static void AssertModuleRecovery( YamlNode job )
+    {
+        Assert.Contains( "contains(needs.*.result, 'failure')", Field( job, "if" ) );
+        var permissions = ( YamlMappingNode ) job[ "permissions" ];
+        Assert.Equal( "read", Field( permissions, "actions" ) );
+        Assert.All( permissions.Children.Values, value => Assert.Equal( "read", value.ToString() ) );
+        Assert.Collection( Steps( job ),
+            checkout => Assert.Equal( "actions/checkout@v7", Field( checkout, "uses" ) ),
+            select =>
+            {
+                Assert.Equal( "actions/github-script@v9", Field( select, "uses" ) );
+                Assert.Equal( "await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))",
+                    Field( select[ "with" ], "script" ) );
+            } );
+    }
+
     // MOD-23, #666. Module builds run by default. Downstream work requires the owner's explicit integration input.
     [ Fact ]
     public void OnlyExplicitDispatchEnablesIntegration()
@@ -123,7 +140,10 @@ public sealed partial class WorkflowTests
         Assert.All( Steps( Jobs[ "module-builds" ] ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
         Assert.Null( Field( Jobs[ "module-builds" ], "continue-on-error" ) );
 
-        var remaining = Jobs.Where( job => job.Key is not ( "prepare" or "module-builds" or "cleanup-review" )
+        var recovery = Jobs.Where( job => job.Key.StartsWith( "independent-", StringComparison.Ordinal ) ).ToDictionary();
+        Assert.NotEmpty( recovery );
+        Assert.All( recovery.Values, AssertModuleRecovery );
+        var remaining = Jobs.Where( job => !recovery.ContainsKey( job.Key ) && job.Key is not ( "prepare" or "module-builds" or "cleanup-review" )
                 && Field( job.Value, "uses" ) != "./.github/workflows/module.yml" )
             .ToDictionary( job => job.Key, job => Field( job.Value, "if" ) ?? "" );
         var gated = new HashSet<string>();

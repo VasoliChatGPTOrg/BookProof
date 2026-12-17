@@ -86,20 +86,71 @@ function schedule(modules, selection = {}) {
   return {waves, cached, count: waves.length, base: Object.keys(selection).length > 0};
 }
 
+// #666. A failed matrix member must only block consumers of its missing package.
+// Use the same exact transitive artifact names that the worker downloads. The
+// worker still checks every receipt and the final gate still requires all waves.
+function availableWorkers(wave, artifacts) {
+  const available = new Set(artifacts.filter(item => !item.expired).map(item => item.name));
+  return wave.filter(({pattern}) => !pattern ||
+    pattern.replace(/^\{|\}$/g, '').split(',').every(name => available.has(name)));
+}
+
+async function recover({github, context, core}, wave) {
+  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts,
+    {...context.repo, run_id: context.runId, per_page: 100});
+  const ready = availableWorkers(wave, artifacts);
+  const blocked = wave.filter(item => !ready.includes(item)).map(item => item.module);
+  if (blocked.length) core.notice('Missing upstream packages block: ' + blocked.join(', '));
+  if (ready.length) core.setOutput('workers', ready);
+}
+
 function render(modules) {
   const needs = ['prepare'];
   let text = `${start}${command}).\n`;
   for (let index = 0; index < schedule(modules).count; ++index) {
     const name = 'module-wave-' + (index + 1);
     const previous = needs.at(-1);
+    const recovery = 'independent-' + (index + 1);
+    const planned = 'fromJSON(needs.prepare.outputs.schedule).waves[' + index + ']';
+    const active = "!cancelled() && needs.prepare.result == 'success' && fromJSON(needs.prepare.outputs.schedule).count > " + index;
+    if (index) {
+      text += `  ${recovery}:
+    name: Find independent packages in wave ${index + 1}
+    needs: [${needs.join(', ')}]
+    if: \${{ ${active} && needs.${previous}.result != 'skipped' && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      workers: \${{ steps.select.outputs.workers }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: select
+        uses: actions/github-script@v9
+        env:
+          WAVE: \${{ toJSON(${planned}) }}
+        with:
+          script: await require('./scripts/module-matrix.cjs').recover({github, context, core}, JSON.parse(process.env.WAVE))
+
+`;
+    }
+    const workers = 'needs.' + recovery + '.outputs.workers';
+    const condition = index
+      ? `${active} && ((needs.${recovery}.result == 'skipped' && needs.${previous}.result == 'success') ||` +
+        ` (needs.${recovery}.result == 'success' && ${workers} != ''))`
+      : active;
+    const include = index ? 'fromJSON(' + workers + ' || toJSON(' + planned + '))' : planned;
     text += `  ${name}:
     name: \${{ matrix.module }}
-    needs: [${index ? 'prepare, ' : ''}${previous}]
-    if: fromJSON(needs.prepare.outputs.schedule).count > ${index}
+    needs: [${index ? 'prepare, ' + previous + ', ' + recovery : previous}]
+    if: \${{ ${condition} }}
     strategy:
       fail-fast: false
       matrix:
-        include: \${{ fromJSON(needs.prepare.outputs.schedule).waves[${index}] }}
+        include: \${{ ${include} }}
     uses: ./.github/workflows/module.yml
     with:
       module: \${{ matrix.module }}
@@ -135,4 +186,4 @@ if (require.main === module) {
   else if (expected !== current) throw new Error(`Module graph changed. Run ${command}`);
 }
 
-module.exports = {jobs, schedule, update};
+module.exports = {jobs, schedule, update, recover, availableWorkers};
