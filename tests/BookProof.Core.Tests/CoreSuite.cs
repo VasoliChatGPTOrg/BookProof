@@ -14,8 +14,16 @@ public sealed class CoreSuite
     [ InlineData( null, null, 2, 2, SelectionDirection.None ) ]
     public void SelectionOrder( int? start, int? end, int first, int last, SelectionDirection expected )
     {
-        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" ) { SourceOffset = start, BlockIndex = first };
-        var active = anchor with { SourceOffset = end, BlockIndex = last };
+        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" )
+        {
+            SourceOffset = start,
+            BlockIndex = first
+        };
+        var active = anchor with
+        {
+            SourceOffset = end,
+            BlockIndex = last
+        };
         Assert.Equal( expected, new DocumentSelection( anchor, active ).Direction );
     }
 
