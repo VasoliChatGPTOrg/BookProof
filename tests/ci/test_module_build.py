@@ -716,7 +716,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertEqual(['BookProof.Module.Composition', 'BookProof.Module.Core', 'BookProof.Module.Ribbon.Contracts', 'BookProof.Module.UI'],
                          before[owner]['dependencies'])
         for path in ('src/BookProof.Ribbon/RibbonLayout.cs', 'src/BookProof.Ribbon/RibbonContext.cs',
-                     'src/BookProof.Ribbon/Rendering/RibbonStrip.cs', 'tests/BookProof.Ribbon.Tests/Program.cs'):
+                     'src/BookProof.Ribbon/Rendering/RibbonStrip.cs', 'tests/BookProof.Ribbon.Tests/RibbonTests.cs'):
             with self.subTest(path=path):
                 changed = {**files, path: (files[path][0], 'b' * 40)}
                 after = plan(registry, changed)['modules']
