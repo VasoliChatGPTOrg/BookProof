@@ -902,7 +902,7 @@
     {
       "id": "core-print",
       "project": "tests/BookProof.Print.Contracts/BookProof.Print.Contracts.csproj",
-      "kind": "run",
+      "kind": "test",
       "dependencies": [
         "BookProof.Module.Core",
         "BookProof.Module.Print",
@@ -910,6 +910,7 @@
         "BookProof.Module.References"
       ],
       "inputs": [
+        "build/test-host",
         "tests/BookProof.PrintModel.TestFixtures",
         "tests/BookProof.TestFixtures"
       ]
