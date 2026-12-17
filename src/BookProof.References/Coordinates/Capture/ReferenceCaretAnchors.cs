@@ -36,12 +36,9 @@ public static class ReferenceCaretAnchors
         ArgumentNullException.ThrowIfNull( source );
         if ( ReferenceMap.PlaceOf( book, path, 0 ) is null )
             return new( ReferenceCaretStatus.InsideMarkup );
-        if ( book.GetDocumentSource( path ) != source )
-        {
-            throw new BookOperationRefusedException( ErrorText.ReferenceAnchorDraftPending );
-        }
-
-        return At( book, path, source, caret, [ .. SourceXml.Read( source, ct ).Where( element => element.InBody ) ] );
+        return book.GetDocumentSource( path ) != source
+            ? throw new BookOperationRefusedException( ErrorText.ReferenceAnchorDraftPending )
+            : At( book, path, source, caret, [ .. SourceXml.Read( source, ct ).Where( element => element.InBody ) ] );
     }
 
     /// <summary>The anchor of the text after the caret, with the body elements of the committed source already read.</summary>

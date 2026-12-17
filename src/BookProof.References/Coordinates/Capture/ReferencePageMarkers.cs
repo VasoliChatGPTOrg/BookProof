@@ -70,11 +70,10 @@ public static class ReferencePageMarkers
 
         SourceElement[] Elements( string path )
         {
-            if ( !read.TryGetValue( path, out var elements ) )
-            {
-                elements = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ).Where( element => element.InBody ) ];
-                read.Add( path, elements );
-            }
+            if ( read.TryGetValue( path, out var elements ) )
+                return elements;
+            elements = [ .. SourceXml.Read( book.GetDocumentSource( path ), ct ).Where( element => element.InBody ) ];
+            read.Add( path, elements );
 
             return elements;
         }
@@ -85,10 +84,7 @@ public static class ReferencePageMarkers
     {
         var element = elements.FirstOrDefault( candidate => candidate.Start == page.Offset ) ??
             ( page.ElementId is { } id ? elements.FirstOrDefault( candidate => candidate.Id == id ) : null );
-        if ( element is null )
-            return new( ReferenceCaretStatus.NoText );
-
-        return ReferenceCaretAnchors.At( book, page.Path, book.GetDocumentSource( page.Path ), element.IsPageMarker ? element.End : element.OpenEnd, elements );
+        return element is null ? new( ReferenceCaretStatus.NoText ) : ReferenceCaretAnchors.At( book, page.Path, book.GetDocumentSource( page.Path ), element.IsPageMarker ? element.End : element.OpenEnd, elements );
     }
 
     /// <summary>Whether a coordinate records this page as read from the book's markup: observed, without a scan, with the label as written.</summary>

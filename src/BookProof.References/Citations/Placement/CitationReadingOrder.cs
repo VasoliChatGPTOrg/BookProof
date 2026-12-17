@@ -185,19 +185,19 @@ public sealed class CitationReadingOrder
             var offset = 0;
             foreach ( var node in document.Dom.Descendants() )
             {
-                if ( node is IText text )
+                switch ( node )
                 {
-                    offset += text.Data.Length;
-                }
-                else if ( node is IElement element && Semantics.IsNoteRef( element ) && Target( document.Path, element.GetAttribute( MarkupAttributes.Href ) ) is { } target )
-                {
-                    if ( !references.TryGetValue( target, out var found ) )
-                    {
-                        found = [];
-                        references[ target ] = found;
-                    }
-
-                    found.Add( ( index, offset ) );
+                    case IText text:
+                        offset += text.Data.Length;
+                        break;
+                    case IElement element when Semantics.IsNoteRef( element ) && Target( document.Path, element.GetAttribute( MarkupAttributes.Href ) ) is { } target:
+                        if ( !references.TryGetValue( target, out var found ) )
+                        {
+                            found = [];
+                            references[ target ] = found;
+                        }
+                        found.Add( ( index, offset ) );
+                        break;
                 }
             }
         }

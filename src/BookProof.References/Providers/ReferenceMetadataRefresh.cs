@@ -90,7 +90,7 @@ public sealed class ReferenceMetadataRefresh
     /// <summary>The library with the changed snapshots replaced in place; every other record and every citation stays as it is.</summary>
     public CitationLibrary Apply()
     {
-        Dictionary<BibliographicKey, BibliographicItem> current = Changes
+        var current = Changes
             .Where( change => change.Status == ReferenceMetadataStatus.Changed )
             .ToDictionary( change => change.Saved.Key, change => change.Current! );
         return current.Count == 0 ? Library : Library with
@@ -109,15 +109,15 @@ public sealed class ReferenceMetadataRefresh
     private static ReferenceMetadataChange Compare( BibliographicItem saved, Dictionary<BibliographicKey, BibliographicItem> found,
         Dictionary<string, ReferenceProviderStatus> failed )
     {
-        if ( found.TryGetValue( saved.Key, out var current ) )
+        if ( !found.TryGetValue( saved.Key, out var current ) )
         {
-            ImmutableArray<string> fields = [ .. Differences( saved, current ) ];
-            return new( saved, fields.IsEmpty ? ReferenceMetadataStatus.Unchanged : ReferenceMetadataStatus.Changed, current, fields );
+            return failed.TryGetValue( saved.Key.Library, out var failure )
+                ? new( saved, ReferenceMetadataStatus.Unavailable, Failure: failure )
+                : new( saved, ReferenceMetadataStatus.Missing );
         }
 
-        return failed.TryGetValue( saved.Key.Library, out var failure )
-            ? new( saved, ReferenceMetadataStatus.Unavailable, Failure: failure )
-            : new( saved, ReferenceMetadataStatus.Missing );
+        ImmutableArray<string> fields = [ .. Differences( saved, current ) ];
+        return new( saved, fields.IsEmpty ? ReferenceMetadataStatus.Unchanged : ReferenceMetadataStatus.Changed, current, fields );
     }
 
     /// <summary>The names of the snapshot fields that differ, in the order of the metadata record, and the version.</summary>
