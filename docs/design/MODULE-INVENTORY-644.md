@@ -56,17 +56,32 @@ omission in published artifacts remains a separate check under #671.
 
 ## Stable dependencies and optional behavior (#643, #645–#652)
 
-Core owns document identity, book resources, source locations, atomic edits,
-undo and the compatible project envelope. Keep policy for a particular tool
-in its feature package. When a transaction crosses packages, the feature
-prepares a change and the session validates and commits it as one operation.
-Keep unknown project data intact when the feature is absent (#650, #671).
+Core supplies document locations, selections and a small set of shared value
+helpers. Its project has no module, package or generator references. The
+Core suite checks this boundary and rejects embedded resources. A new
+feature puts its messages and policy in its own package.
 
-Composition owns module discovery within the installed set, session lifetime
-and command dispatch. Neither foundation imports the other. The package
-planner checks both foundations and their isolated tests before scheduling
-the matrix. The only shared BookProof build dependency is the Generators
-analyzer. Test interactions between features in composition contracts.
+The original Core document services row spans several technical packages.
+The [registry](../../build/modules.json) tracks the direct dependencies and
+the functional owner of each package. The following boundaries supersede the
+original folder inventory for these responsibilities.
+
+| Package | Responsibility |
+| --- | --- |
+| PortableStorage | Protected output paths, atomic file writes and JSON collection converters |
+| Markup | HTML, EPUB and CSS vocabulary and grammar |
+| BookModel | Book resources, EPUB loading and export, document sources and snapshots |
+| Projection | Text projections, anchor resolution and page mapping |
+| SourceModel | Source transformations, text offsets, inline formatting and language tags |
+| Validation | Inspections, profiles, edit conformance and validation reports |
+| WorkspaceModel | Layout state, preferences, annotations and reading positions |
+| Projects | Editing sessions, undo, draft transactions and the project envelope |
+
+A feature prepares a change and the session validates and commits it as one
+operation. Unknown project data must survive when the feature is absent
+(#650, #671). The host registers optional document style policy and review
+matching. Composition owns module discovery, session lifetime and command
+dispatch. It uses the Generators analyzer and has no Core dependency.
 
 | Requirement | Existing extension point | Owner |
 | --- | --- | --- |
@@ -654,7 +669,7 @@ never breaks the UI).
 
 | Module (proposed package) | From units | Extraction owner | Required | Optional | Provides (contracts and capabilities) | Platform capabilities | Editions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Core document services** (`BookProof.Core`, existing) | Core shared folders | MOD-07 #650 | Generators (analyzer) | — | `Book`, `EditingSession` transactions and Undo, project format and extension data, validation needed for save and export | none | all |
+| **Core document services** (Core, BookModel, Markup, PortableStorage, Projects) | Core shared folders | MOD-07 #650 | Core has none. See the registry for each package. | Document style policy and review matching | Document locations, book resources, editing transactions, undo and project persistence | none | all |
 | **Module contracts** (new, no Avalonia) | — | MOD-02 #645, MOD-03 #646, MOD-05 #648, MOD-09 #652 | Core | — | Module descriptor, command definitions and handlers, document capabilities, session participants, typed notifications, background-work and idle registration | none | all |
 | **Shared UI** (new) | `shell` (themes, controls, dialog primitives, icons, localization infrastructure) | MOD-06 #649 | Contracts | — | Avalonia controls, `StudioClasses`, `StudioLayout`, dialog base, catalog generator | Avalonia, SkiaSharp, HarfBuzz | all |
 | **Shell** (new) | `shell` minus Shared UI, plus `session` | MOD-04 #647, MOD-05 #648, MOD-08 #651 | Contracts, Shared UI, Core | every feature, only through contributions | Workspace host, ribbon and palette, docking, status, command router, session host (open, save, recovery, history, drafts) | Windowing, storage, clipboard, preferences, crash reports | all |
@@ -813,7 +828,7 @@ at 34 tokens per line. Only References and Zotero change package version.
 The Formatting package owns the per-view queue for #233 (`1dbdf996`).
 It registers the session participant introduced in `c30f79b4` in both
 hosts, regardless of the optional Styles workspace. Studio supplies the
-configured delay and the editor dispatcher. Core owns the draft and the
+configured delay and the editor dispatcher. Projects owns the draft and the
 transaction. Formatting has no dependency on Avalonia or an editor.
 
 Each keystroke gets its own quiet period. A new revision invalidates
@@ -960,8 +975,8 @@ order of the Plan and Run groups.
 
 The separate `BookProof.Workspaces.Automation` package supplies the tab and
 its layout. Omitting that workspace leaves the project data intact. The host
-owns pickers, panel controls and localized status. Core owns the plan file
-format, revision checks and the single undoable Apply transaction. The
+owns pickers, panel controls and localized status. Preparation owns the plan file
+format. Automation checks the revision. Projects commits Apply as one undoable transaction. The
 independent `BookProof.Automation.Tests` host exercises the lifetime contract.
 `GuiSuite.AutomationWorkspace` covers the controls and project round trip.
 
@@ -2244,7 +2259,7 @@ query. Before committing it, Review also checks the current targets. A
 skipped item can leave the pending queue without changing the filter name.
 The old approval cannot accept that item. File approvals compare only the
 chosen file's visible changes. The explicit whole-book action still works
-with an empty filtered list. Core owns the transaction and its undo step.
+with an empty filtered list. Projects owns the transaction and its undo step.
 
 The host reads controls, presents the confirmation dialog and restores
 focus and navigation after an action. Review and Synchronization share
