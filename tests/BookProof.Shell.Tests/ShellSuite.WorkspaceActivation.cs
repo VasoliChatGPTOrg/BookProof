@@ -1,5 +1,4 @@
 using Avalonia.Headless.XUnit;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Shell.Docking;
 using Xunit;
@@ -17,10 +16,19 @@ public sealed partial class ShellSuite
         var view = scope.Find<ShellSession>();
         List<string> actions = [];
         var retire = false;
-        LayoutController layouts = new( () => session, () => { }, () => new(), ( _, _ ) => Task.CompletedTask, kind => kind.ToString(), key => key );
-        WorkspaceActivation activation = new( () => view, () => Task.FromResult( true ), layouts, () => StudioRibbonTab.Home,
-            Change, editor => Record( editor.ToString() ), tab => actions.Add( tab.ToString() ), Record,
-            () => actions.Add( "refresh" ), _ => actions.Add( "custom" ) );
+        LayoutController layouts = new( () => session, () =>
+        {
+        }, () => new(), ( _, _ ) => Task.CompletedTask, kind => kind.ToString(), key => key );
+        WorkspaceActivation activation = new( () => view,
+            () => Task.FromResult( true ),
+            layouts,
+            () => StudioRibbonTab.Home,
+            Change,
+            editor => Record( editor.ToString() ),
+            tab => actions.Add( tab.ToString() ),
+            Record,
+            () => actions.Add( "refresh" ),
+            _ => actions.Add( "custom" ) );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         activation.Register( router, () => null, _ => "hidden" );
         Assert.Equal( "hidden", await router.ExecuteAsync( "layout-proofreading" ) );

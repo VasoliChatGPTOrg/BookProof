@@ -16,7 +16,10 @@ public sealed partial class ShellSuite
     {
         TabControl navigator = new();
         TabControl tools = new();
-        TabItem correction = new() { Tag = CorrectionPane };
+        TabItem correction = new()
+        {
+            Tag = CorrectionPane
+        };
         WorkspaceToolTabs.Navigator( navigator, mode, new Grid(), new Grid() );
         WorkspaceToolTabs.Bottom( tools, mode, correction, new Grid(), new Grid(), "PDF", new Grid() );
         Assert.Equal( side, Assert.IsType<TabItem>( navigator.SelectedItem ).Tag );

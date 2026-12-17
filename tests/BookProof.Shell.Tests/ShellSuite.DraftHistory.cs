@@ -32,8 +32,14 @@ public sealed partial class ShellSuite
         Assert.Equal( [ "design" ], refresh );
         Assert.Single( status );
 
-        Task Step( bool redo ) => controls.StepAsync( draft, redo, _ => false, () => session.Workspace.Editor == EditorView.Design,
-            _ => refresh.Add( "selection" ), RefreshDesign, () => refresh.Add( "commands" ), () => throw new InvalidOperationException() );
+        Task Step( bool redo ) => controls.StepAsync( draft,
+            redo,
+            _ => false,
+            () => session.Workspace.Editor == EditorView.Design,
+            _ => refresh.Add( "selection" ),
+            RefreshDesign,
+            () => refresh.Add( "commands" ),
+            () => throw new InvalidOperationException() );
 
         Task RefreshDesign( bool focused )
         {
