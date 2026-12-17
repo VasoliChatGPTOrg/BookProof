@@ -9,7 +9,7 @@ Review the whole code base at the newest `main` SHA whose test job passed, not
 only the recent changes. Record that SHA and its run first. Every finding
 becomes its own issue from the
 [Technical debt template](https://github.com/VasoliChatGPTOrg/BookProof/issues/new?template=technical-debt.yml)
-in the [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/200);
+in the [code quality epic](https://github.com/VasoliChatGPTOrg/BookProof/issues/611);
 link it in a comment here. A finding needs evidence at the reviewed SHA. A
 suspicion without evidence belongs in a comment, not in an issue.
 

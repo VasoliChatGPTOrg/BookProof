@@ -22,9 +22,11 @@ jobs:
           persist-credentials: false
       # Opens nothing while the previous review is open; the issue checklist lists what to inspect.
       - name: Open this month's review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/open_quality_review.py
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const review = await require('./.github/actions/verification-summary/review.cjs')({github, context});
+            await core.summary.addLink(review.title, review.html_url).write();
 
   # The monthly freshness and security report of every restored package, pin, action and browser check package.
   # It fails for a vulnerable or deprecated package; newer releases are listed for the review to decide on.
