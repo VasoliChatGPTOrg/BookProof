@@ -2,11 +2,26 @@ namespace Vipl.BookProof.ReviewEngine;
 
 public static partial class ReviewEdits
 {
-    public static Task ReplaceChangeAsync( this EditingSession session, Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
-        => session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
+    extension( EditingSession session )
+    {
+        public Task ReplaceChangeAsync( Comparison comparison, TextChange change, string replacement, CancellationToken ct = default )
+            => session.ReviewChangeAsync( comparison, change, ChangeReviewAction.ApplyCorrection, replacement, ct );
 
-    public static void MarkReviewed( this EditingSession session, TextChange change, bool reviewed ) =>
-        session.MarkReviewedFingerprint( change.Fingerprint, reviewed );
+        public void MarkReviewed( TextChange change, bool reviewed ) =>
+            session.MarkReviewedFingerprint( change.Fingerprint, reviewed );
+
+        /// <summary>Keep only unambiguous decisions while the compared inputs still own this session.</summary>
+        public bool RetainReviewed( Comparison comparison, BookRevision original, BookRevision revision )
+        {
+            if ( !original.MatchesCurrent( session.Project.Before ) || !revision.MatchesCurrent( session.Project.After ) )
+                return false;
+            var retained = MatchReviewed( session.Project.Reviewed, comparison );
+            if ( retained.SetEquals( session.Project.Reviewed ) )
+                return false;
+            session.ReplaceReviewDecisions( retained );
+            return true;
+        }
+    }
 
     public static void Register() => EditingSession.RegisterReviewMatcher( MatchRevision );
 
@@ -20,16 +35,4 @@ public static partial class ReviewEdits
             .GroupBy( change => change.Fingerprint, StringComparer.Ordinal )
             .Where( group => group.Count() == 1 )
             .Select( group => group.Key ) );
-
-    /// <summary>Keep only unambiguous decisions while the compared inputs still own this session.</summary>
-    public static bool RetainReviewed( this EditingSession session, Comparison comparison, BookRevision original, BookRevision revision )
-    {
-        if ( !original.MatchesCurrent( session.Project.Before ) || !revision.MatchesCurrent( session.Project.After ) )
-            return false;
-        var retained = MatchReviewed( session.Project.Reviewed, comparison );
-        if ( retained.SetEquals( session.Project.Reviewed ) )
-            return false;
-        session.ReplaceReviewDecisions( retained );
-        return true;
-    }
 }
