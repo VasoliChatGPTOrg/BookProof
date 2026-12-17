@@ -1,7 +1,7 @@
-using Vipl.BookProof.Validation.Localization;
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.Validation.Localization;
 
 namespace Vipl.BookProof.Validation;
 

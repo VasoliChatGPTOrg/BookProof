@@ -1,9 +1,9 @@
-using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Parser;
 using AngleSharp.Dom;
+using Vipl.BookProof.Validation.Localization;
 using static Vipl.BookProof.Validation.InspectionRow;
 
 namespace Vipl.BookProof.Validation;

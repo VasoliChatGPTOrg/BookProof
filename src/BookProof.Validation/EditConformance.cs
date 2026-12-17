@@ -1,4 +1,5 @@
 using Vipl.BookProof.Validation.Localization;
+
 namespace Vipl.BookProof.Validation;
 
 /// <summary>A book's integrity and profile findings, each the inspector rule with the ID, link, element or value it names.</summary>

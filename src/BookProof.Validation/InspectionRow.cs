@@ -1,6 +1,6 @@
-using Vipl.BookProof.Validation.Localization;
 using System.Globalization;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.Validation.Localization;
 
 namespace Vipl.BookProof.Validation;
 
