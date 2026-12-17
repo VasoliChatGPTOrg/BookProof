@@ -78,7 +78,7 @@ public sealed class FindPanelController( IFindPanelHost host, DocumentSearch sea
         }
         while ( Current() && !ReferenceEquals( pending, find.Pending ) );
 
-        return Current() && find.Current is not null && panel.Query == name && panel.Scope == FindScope.Revision && !panel.Rendered
+        return Current() && find.Current is not null && panel.Query == name && panel is { Scope: FindScope.Revision, Rendered: false }
             ? panel.Results.ItemCount : null;
 
         bool Current() => !host.Closed && ReferenceEquals( ActiveFind, find ) && ReferenceEquals( Session.Project.After, book );
