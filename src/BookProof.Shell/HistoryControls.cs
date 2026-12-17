@@ -156,6 +156,7 @@ public sealed class HistoryControls( Func<EditingSession> current, EventWork eve
         {
             status( ControlsText.Format( ShellText.DraftEditSharedCodeDesignHistoryCommittedBookUnchanged, redo ? ShellText.Redid : ShellText.Undid, buffer.Path ) );
         }
+        return;
 
         bool StillOpen() => ReferenceEquals( current(), session ) && session.Buffers.Contains( buffer );
     }

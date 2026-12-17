@@ -36,6 +36,7 @@ public sealed partial class DockTools<TWindow> where TWindow : ContentControl, I
         {
             tabs.SelectionChanged += ( _, _ ) => selectionChanged();
         }
+        return;
 
         IEnumerable<( string Id, string Title, TabItem Tab, DockRegion Region )> Tabs( DockRegion region )
         {

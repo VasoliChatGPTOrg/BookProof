@@ -55,10 +55,9 @@ public sealed class CommandControls( Dictionary<string, List<Control>> placement
         }
 
         list.Add( control );
-        if ( absent.Contains( id ) )
-        {
-            control.IsEnabled = false;
-            ToolTip.SetTip( control, notInstalled );
-        }
+        if ( !absent.Contains( id ) )
+            return;
+        control.IsEnabled = false;
+        ToolTip.SetTip( control, notInstalled );
     }
 }

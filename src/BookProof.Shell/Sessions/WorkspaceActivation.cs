@@ -76,9 +76,9 @@ public sealed class WorkspaceActivation( Func<ShellSession?> current,
 
     private Task OpenArrangementAsync( string id )
     {
-        if ( current() is not { Editing: { } session } shell )
-            return Task.CompletedTask;
-        return ArrangeAsync( session.Workspace, id, () => ReferenceEquals( current(), shell ) && ReferenceEquals( shell.Editing, session ) );
+        return current() is { Editing: { } session } shell
+            ? ArrangeAsync( session.Workspace, id, () => ReferenceEquals( current(), shell ) && ReferenceEquals( shell.Editing, session ) )
+            : Task.CompletedTask;
     }
 
     private async Task ArrangeAsync( WorkspaceState state, string id, Func<bool> isCurrent )
