@@ -1,5 +1,5 @@
 using Avalonia.Input;
-using Vipl.BookProof.Findings.Localization;
+using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Review;
 
 namespace Vipl.BookProof.App;
@@ -190,51 +190,26 @@ public sealed partial class StudioWindow
         RegisterComparisonTools();
         CorrectionPanel.DescribeMergeDirections( Commands );
         RegisterDecisionCommands();
-        _commandRouter.Register( "validation",
-            async () =>
-        {
-            await _reviewRefresh.RunAsync( async work =>
-            {
-                using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
-                if ( !await Findings.PrepareValidationAsync( _analysis, Session, true, work.Token ) || !work.IsCurrent )
-                    return;
-                RenderValidationState();
-                UpdateFileCommands();
-                await FocusToolAsync( WorkspaceDockingState.ValidationPane );
-            } );
-        } );
-        _commandRouter.Register( [ "validation-epub2", "validation-epub3" ],
-            id => ChangeValidationProfileAsync( Session.Project.Profile with
-            {
-                Ruleset = id == "validation-epub2" ? EpubRuleset.Epub2 : EpubRuleset.Epub3
-            } ),
-            _ => RevisionUnavailable() );
-        _commandRouter.Register( "validation-profile", EditValidationProfileAsync, () => Session.Project.After is null ? FindingsText.OpenARevisionToValidateIt : null );
+        ValidationCommands validation = new( () => Session, profile => Dialogs.ValidationProfileAsync( this, profile ), RefreshValidationProfileAsync );
+        validation.Register( _commandRouter, ValidateRevisionAsync, RevisionUnavailable );
         _commandRouter.RegisterContentGroup( RegisterProblemNavigation );
     }
 
-    /// <summary>
-    /// Replaces the active validation profile only when the user applies a changed one. The change is versioned and
-    /// unsaved until the project is saved, and validation and Export then check the revision against it.
-    /// </summary>
-    private async Task EditValidationProfileAsync()
+    private async Task ValidateRevisionAsync()
     {
-        var session = Session;
-        var current = session.Project.Profile;
-        var changed = await Dialogs.ValidationProfileAsync( this, current with
+        await _reviewRefresh.RunAsync( async work =>
         {
-            Ruleset = EpubRuleset.Custom
+            using var report = Work.Begin( WorkKind.Validating, UiText.WorkValidating, _reviewRefresh.Cancel );
+            if ( !await Findings.PrepareValidationAsync( _analysis, Session, true, work.Token ) || !work.IsCurrent )
+                return;
+            RenderValidationState();
+            UpdateFileCommands();
+            await FocusToolAsync( WorkspaceDockingState.ValidationPane );
         } );
-        if ( changed is null || !ReferenceEquals( session, Session ) || changed.ToJson() == current.ToJson() )
-            return;
-        await ChangeValidationProfileAsync( changed );
     }
 
-    private async Task ChangeValidationProfileAsync( ValidationProfile changed )
+    private async Task RefreshValidationProfileAsync()
     {
-        if ( changed.ToJson() == Session.Project.Profile.ToJson() )
-            return;
-        Session.ChangeValidationProfile( changed );
         await RefreshAfterStructureChangeAsync();
         RenderValidationState();
         UpdateFileCommands();

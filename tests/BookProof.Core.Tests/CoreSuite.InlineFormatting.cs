@@ -105,17 +105,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var rejected = false;
-            try
-            {
-                SourceInlineFormatting.Toggle( source, start, start + length, InlineFormat.Bold, ct: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidDataException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected, "An unsafe formatting range was accepted" );
+            Assert.ThrowsAny<InvalidDataException>( () => SourceInlineFormatting.Toggle( source, start, start + length, InlineFormat.Bold, ct: TestContext.Current.CancellationToken ) );
         }
     }
 

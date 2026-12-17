@@ -25,17 +25,9 @@ public sealed partial class CoreSuite
         const string invalidXml = "<package>\n<metadata></package>";
         session.UpdateDraft( package, invalidXml );
         Assert.True( package.Draft == invalidXml && package.ValidPreview == package.Baseline && package.Diagnostic is { Line: 2 } );
-        var rejected = false;
-        try
-        {
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected && ReferenceEquals( session.Project.After, book ) && session.HistoryCount == 0 );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken ) );
+        Assert.Same( book, session.Project.After );
+        Assert.Equal( 0, session.HistoryCount );
         Assert.True( css.Draft == validCss && package.Draft == invalidXml && book.GetResourceSource( css.Path ) == css.Baseline );
         package.Discard();
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
@@ -53,17 +45,10 @@ public sealed partial class CoreSuite
         xml.Descendants().Single( element => element.Name.LocalName == "rootfile" ).SetAttributeValue( "full-path", "missing.opf" );
         session.UpdateDraft( container, xml.ToString( SaveOptions.DisableFormatting ) );
         Assert.True( container.Error is null );
-        var rejected = false;
-        try
-        {
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected && ReferenceEquals( session.Project.After, book ) && container.Modified && !session.CanUndo );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken ) );
+        Assert.Same( book, session.Project.After );
+        Assert.True( container.Modified );
+        Assert.False( session.CanUndo );
         Assert.True( book.GetResourceSource( container.Path ) == container.Baseline );
     }
 

@@ -197,10 +197,8 @@
     "RegisterComparisonCommands -> RegisterComparisonOptionCommands()",
     "RegisterComparisonCommands -> RegisterComparisonTools()",
     "RegisterComparisonCommands -> RegisterDecisionCommands()",
-    "RegisterComparisonCommands -> _commandRouter.Register(\"validation\")",
-    "RegisterComparisonCommands -> _commandRouter.Register(\"validation-profile\")",
-    "RegisterComparisonCommands -> _commandRouter.Register([\"validation-epub2\", \"validation-epub3\"])",
-    "RegisterComparisonCommands -> _commandRouter.RegisterContentGroup(RegisterProblemNavigation)"
+    "RegisterComparisonCommands -> _commandRouter.RegisterContentGroup(RegisterProblemNavigation)",
+    "RegisterComparisonCommands -> validation.Register(_commandRouter)"
   ],
   "src/BookProof.App/Studio/Review/StudioWindow.SourceComparison.cs": [
     "RegisterComparisonTools -> commands.Register(_commandRouter)"
@@ -436,6 +434,11 @@
     "Register -> router.Register(Next)",
     "Register -> router.Register(Previous)",
     "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Findings/Navigation/ValidationCommands.cs": [
+    "Register -> router.Register(\"validation\")",
+    "Register -> router.Register(\"validation-profile\")",
+    "Register -> router.Register([\"validation-epub2\", \"validation-epub3\"])"
   ],
   "src/BookProof.Findings/Navigation/ValidationRunCommands.cs": [
     "Register -> router.Register(CancelValidation)",

@@ -36,17 +36,8 @@ public sealed partial class CoreSuite
         Assert.True( session.Workspace.Annotations[ 1 ].Note == "Compare §23", "Undo did not restore the previous note" );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Workspace.Annotations[ 1 ].Note == "§24", "Redo did not reapply the note" );
-        var stale = false;
-        try
-        {
-            session.ChangeAnnotations( [ highlight ], [] );
-        }
-        catch ( BookOperationRefusedException )
-        {
-            stale = true;
-        }
-
-        Assert.True( stale && session.Workspace.Annotations.Length == 2, "A change against an older list was accepted" );
+        Assert.ThrowsAny<BookOperationRefusedException>( () => session.ChangeAnnotations( [ highlight ], [] ) );
+        Assert.True( session.Workspace.Annotations.Length == 2, "A change against an older list was accepted" );
         Assert.True( book.Resources.All( entry => entry.Value.SequenceEqual( bytes[ entry.Key ] ) ), "Annotating changed the book" );
         var moved = source.Replace( "Kant writes", "In 1790 Kant writes", StringComparison.Ordinal );
         Assert.True( ReadingAnnotations.Resolve( highlight, moved ) is { State: BookmarkState.Moved } place
