@@ -1,5 +1,6 @@
-using Vipl.BookProof.SourceModel.Localization;
 using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Preserves selection direction, markup and ID references while rewriting XHTML tags.</summary>

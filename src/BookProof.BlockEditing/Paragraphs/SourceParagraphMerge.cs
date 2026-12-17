@@ -1,4 +1,5 @@
 using Vipl.BookProof.BlockEditing.Localization;
+
 namespace Vipl.BookProof.BlockEditing;
 
 public static partial class SourceParagraphKeys

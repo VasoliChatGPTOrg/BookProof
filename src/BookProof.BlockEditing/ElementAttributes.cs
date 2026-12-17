@@ -1,6 +1,6 @@
-using Vipl.BookProof.BlockEditing.Localization;
 using System.Security;
 using System.Xml;
+using Vipl.BookProof.BlockEditing.Localization;
 
 namespace Vipl.BookProof.BlockEditing;
 

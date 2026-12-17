@@ -1,7 +1,7 @@
-using Vipl.BookProof.DocumentModel.Localization;
-using Vipl.BookProof.SourceModel.Localization;
 using System.Xml.Linq;
 using AngleSharp.Dom;
+using Vipl.BookProof.DocumentModel.Localization;
+using Vipl.BookProof.SourceModel.Localization;
 
 namespace Vipl.BookProof.BlockEditing;
 

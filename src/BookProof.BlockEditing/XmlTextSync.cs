@@ -1,5 +1,5 @@
-using Vipl.BookProof.DocumentModel.Localization;
 using System.Xml.Linq;
+using Vipl.BookProof.DocumentModel.Localization;
 
 namespace Vipl.BookProof.BlockEditing;
 

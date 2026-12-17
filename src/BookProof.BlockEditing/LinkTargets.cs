@@ -1,8 +1,8 @@
-using Vipl.BookProof.BlockEditing.Localization;
-using Vipl.BookProof.Projects.Localization;
 using System.Net;
 using System.Text.RegularExpressions;
 using System.Xml;
+using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.BlockEditing;
 

@@ -1,4 +1,5 @@
 using Vipl.BookProof.BlockEditing.Localization;
+
 namespace Vipl.BookProof.BlockEditing;
 
 /// <summary>Edits legal XHTML text units without serializing untouched source.</summary>
