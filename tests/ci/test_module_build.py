@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from module_build import InputIndex, plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, native_test_matrix, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
+from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
 from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
@@ -63,21 +63,6 @@ RIBBON_WORKSPACES = {'Edit', 'Compare', 'Reading', 'Print', 'Publishing', 'Autom
 
 
 class ModuleBuildTests(unittest.TestCase):
-    # #665. Indexing must preserve exact files, literal directories, glob matches and
-    # submodule pins without pulling sibling packages into a module's version.
-    def test_input_index_keeps_package_boundaries_and_gitlinks(self):
-        files = {p: ('100644', FIRST_COMMIT) for p in (
-            'src/A/X.cs', 'src/A/Parts/Y.cs', 'src/A.Tests/Z.cs', 'Directory.Build.props', 'LICENSE')}
-        files['external/Engine'] = ('160000', SECOND_COMMIT)
-        index = InputIndex(files)
-        patterns = ['src/A', 'Directory.Build.*', 'external/Engine/src', 'LICENSE']
-        expected = sorted(set(files) - {'src/A.Tests/Z.cs'})
-        self.assertEqual(expected, list(index.select(patterns)))
-        self.assertEqual(expected, list(index.select(reversed(patterns))))
-        self.assertEqual(['src/A/X.cs'], list(index.select(['src/A/?.cs'])))
-        self.assertEqual({}, index.select(['src/Missing']))
-        self.assertEqual(['src/A.Tests/Z.cs'], list(index.select(['src/A.Tests/'])))
-
     def test_ribbon_contract_changes_reach_only_the_renderer_and_contributors(self):
         # #647: a layout change stays in the renderer. A description change reaches its actual consumers.
         registry = json.loads((ROOT / 'build/modules.json').read_text())
@@ -1291,12 +1276,6 @@ class ModuleBuildTests(unittest.TestCase):
 
     def test_native_module_jobs_fetch_owned_fixtures_only_after_a_cache_miss(self):
         # #667: a native suite uses the verified packages and only fetches its own checkout inputs.
-        registry = json.loads((ROOT / 'build/modules.json').read_text())
-        matrix = native_test_matrix(plan(registry, tracked(ROOT)))
-        native_inputs = {item['module']: item['submodules'] for item in matrix}
-        self.assertEqual([], native_inputs['BookProof.Module.Core'])
-        self.assertEqual(['external/PeachPDF'], native_inputs['BookProof.Module.Print'])
-
         workflow = (ROOT / '.github/workflows/build.yml').read_text()
         job = workflow.split('\n  module-macos:\n', 1)[1].split('\n  prebuild-quality:\n', 1)[0]
         self.assertNotIn('submodules: true', job)

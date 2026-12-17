@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Plan and materialize a single, immutable package composition for platform builds."""
 import argparse
-from bisect import bisect_left
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
-from fnmatch import fnmatchcase
 import hashlib
 import json
 import os
@@ -20,26 +18,10 @@ from auto_cleanup import integration_format_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'build/modules.json'
-PRINT_PROJECT = 'src/BookProof.Print/BookProof.Print.csproj'
 WORK = '.bookproof/modules'
 CACHE = '.bookproof/module-cache'
 REPORTS = '.bookproof/module-reports'
 PACKAGE_DOCUMENTS = ('build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md')
-# Integration suites are not assignable to a module; each module owns separate tests.
-INTEGRATION_TESTS = {'tests/BookProof.Tests/BookProof.Tests.csproj',
-                     'tests/BookProof.App.Tests/BookProof.App.Tests.csproj',
-                     'tests/BookProof.SingleView.Tests/BookProof.SingleView.Tests.csproj'}
-# Changes to the toolchain, shared build policy or module builder invalidate all
-# module inputs. Other shared inputs must be declared by their module owner.
-GLOBAL_INPUTS = ('global.json', '.editorconfig', 'Directory.Build.*',
-                 'Directory.Packages.props', 'NuGet.Config', 'nuget.config',
-                 'scripts/module_build.py', '.github/actions/verification-summary/sarif.cjs',
-                 '.github/actions/verification-summary/action.yml',
-                 'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module_matrix.py',
-                 'scripts/auto_cleanup.py', 'tools/BookProof.CodeMetrics',
-                 'scripts/scoped_quality.py', 'qodana.yaml', '.github/workflows/qodana.yml', *PACKAGE_DOCUMENTS)
-PACKAGE_ID = re.compile(r'BookProof\.Module\.[A-Za-z0-9][A-Za-z0-9_.-]*\Z')
-BASE_VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 SOURCE_COMMIT = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
 SOURCE_REPOSITORY = 'https://github.com/VasoliChatGPTOrg/BookProof'
 
@@ -57,54 +39,6 @@ def file_sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def safe_path(value):
-    path = PurePosixPath(value)
-    if not value or path.is_absolute() or '..' in path.parts or '\\' in value:
-        raise ValueError(f'Unsafe repository-relative path: {value}')
-    return path.as_posix()
-
-
-class InputIndex:
-    """Index one Git snapshot. Reuse shared pattern matches only within this plan."""
-
-    def __init__(self, files):
-        self.files = files
-        self.paths = sorted(files)
-        self.submodules = submodules_of(files)
-        self.matches = {}
-
-    def select(self, patterns):
-        selected = set()
-        for pattern in patterns:
-            if pattern not in self.matches:
-                self.matches[pattern] = tuple(self._matching_paths(pattern))
-            selected.update(self.matches[pattern])
-        return {path: self.files[path] for path in sorted(selected)}
-
-    def _matching_paths(self, pattern):
-        # A declared subtree inside a Git submodule is represented by its gitlink.
-        for path in self.submodules:
-            if pattern.startswith(path + '/'):
-                yield path
-        prefix = pattern.rstrip('/') + '/'
-        if any(char in pattern for char in '*?['):
-            for path in self.paths:
-                if path.startswith(prefix) or fnmatchcase(path, pattern):
-                    yield path
-            return
-        if pattern in self.files:
-            yield pattern
-        for index in range(bisect_left(self.paths, prefix), len(self.paths)):
-            path = self.paths[index]
-            if not path.startswith(prefix):
-                break
-            yield path
-
-
-def submodules_of(source):
-    return [path for path, (mode, _) in source.items() if mode == '160000']
-
-
 def tracked(root):
     raw = subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=root)
     files = {}
@@ -120,97 +54,11 @@ def tracked(root):
 
 
 def plan(registry, files):
-    if registry.get('schema') != 1 or not isinstance(registry.get('modules'), list):
-        raise ValueError('Unsupported module registry schema')
-    modules = {}
-    projects = set()
-    test_projects = set()
-    owned_roots = []
-    index = InputIndex(files)
-
-    def claim(project):
-        directory = PurePosixPath(project).parent
-        if any(directory == other or directory in other.parents or other in directory.parents for other in owned_roots):
-            raise ValueError(f'Overlapping project ownership: {directory}')
-        owned_roots.append(directory)
-    for m in registry['modules']:
-        name = m['id']
-        project = safe_path(m['project'])
-        if (not PACKAGE_ID.fullmatch(name) or name.lower() in modules
-                or not BASE_VERSION.fullmatch(m['version'])
-                or not project.endswith('.csproj') or project not in files
-                or project in projects):
-            raise ValueError(f'Invalid or duplicate module: {name}')
-        claim(project)
-        projects.add(project)
-        assets = m.get('assets', [])
-        if (not isinstance(assets, list)
-                or any(not isinstance(asset, str) or asset == '.' or safe_path(asset) != asset for asset in assets)
-                or len(assets) != len(set(assets))):
-            raise ValueError(f'Invalid package assets for module {name}')
-        tests = m.get('tests', [])
-        if not tests:
-            raise ValueError(f'Module {name} must declare package-level tests')
-        for test in tests:
-            path = safe_path(test['project'])
-            if (path not in files or not path.endswith('.csproj') or test['kind'] != 'test'
-                    or 'macos' in test and not isinstance(test['macos'], bool)
-                    or path in test_projects or path in INTEGRATION_TESTS):
-                raise ValueError(f'Invalid or shared test project for {name}: {test}')
-            claim(path)
-            test_projects.add(path)
-        modules[name.lower()] = m
-    result, visiting = {}, set()
-
-    def visit(key):
-        if key in result:
-            return
-        if key in visiting or key not in modules:
-            raise ValueError(f'Cycle or unknown module dependency: {key}')
-        visiting.add(key)
-        m = modules[key]
-        dependencies = [d.lower() for d in m.get('dependencies', [])]
-        if len(set(dependencies)) != len(dependencies):
-            raise ValueError(f'Duplicate dependencies of {m["id"]}')
-        for dependency in dependencies:
-            visit(dependency)
-        inputs = [str(PurePosixPath(m['project']).parent),
-                  *(str(PurePosixPath(t['project']).parent) for t in m['tests']),
-                  *(safe_path(pattern) for pattern in m.get('inputs', [])), *GLOBAL_INPUTS]
-        source = index.select(inputs)
-        deps = {result[d]['id']: result[d]['version'] for d in dependencies}
-        fingerprint = digest({'module': m, 'files': source, 'dependencies': deps})
-        result[key] = {**m, 'fingerprint': fingerprint,
-                       'version': m['version'] + '-ci.h' + fingerprint[:32],
-                       'resolved_dependencies': deps,
-                       'submodules': submodules_of(source)}
-        visiting.remove(key)
-
-    for key in sorted(modules):
-        visit(key)
-    entries = list(result.values())
-    contracts = []
-    contract_ids = set()
-    for test in registry.get('contracts', []):
-        name = test['id']
-        project = safe_path(test['project'])
-        deps = test['dependencies']
-        if (not re.fullmatch(r'[A-Za-z0-9_-]+', name) or name in contract_ids
-                or project not in files or project in test_projects or project in INTEGRATION_TESTS
-                or not project.endswith('.csproj') or not deps or len(set(d.lower() for d in deps)) != len(deps)
-                or test['kind'] != 'test'
-                or any(d.lower() not in result for d in deps)):
-            raise ValueError(f'Invalid inter-module contract: {name}')
-        claim(project)
-        contract_ids.add(name)
-        test_projects.add(project)
-        versions = {result[d.lower()]['id']: result[d.lower()]['version'] for d in deps}
-        scope = [str(PurePosixPath(project).parent), *(safe_path(pattern) for pattern in test.get('inputs', [])), *GLOBAL_INPUTS]
-        source = index.select(scope)
-        contracts.append({**test, 'key': digest({'test': test, 'source': source, 'dependencies': versions}),
-                          'submodules': submodules_of(source)})
-    return {'schema': 1, 'key': digest(entries), 'modules': entries, 'contracts': contracts,
-            'has_prebuilt_print': any(m['project'] == PRINT_PROJECT for m in entries)}
+    result = subprocess.run(['node', str(Path(__file__).with_name('module-plan.cjs')), '--stdin'],
+                            input=json.dumps({'registry': registry, 'files': files}), text=True, capture_output=True)
+    if result.returncode:
+        raise ValueError(result.stderr)
+    return json.loads(result.stdout)
 
 
 def write_xml(path, element):
@@ -698,16 +546,9 @@ def locked_package_hashes(root, dependencies):
     return packages
 
 
-def native_test_matrix(composition):
-    """Carries the owned external inputs alongside each native package test."""
-    return [{'module': module['id'], 'project': test['project'], 'submodules': module['submodules'],
-             'key': digest({'module': module['fingerprint'], 'project': test['project']})}
-            for module in composition['modules'] for test in module['tests'] if test.get('macos')]
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('plan', 'build', 'verify', 'package-set-key', 'cache-status'))
+    parser.add_argument('mode', choices=('build', 'verify', 'package-set-key', 'cache-status'))
     parser.add_argument('--jb', default='jb')
     parser.add_argument('--codeql')
     parser.add_argument('--module')
@@ -726,22 +567,6 @@ def main():
         return
     files = tracked(ROOT)
     composition = plan(json.loads((ROOT / REGISTRY).read_text()), files)
-    if args.mode == 'plan':
-        macos = native_test_matrix(composition)
-        outputs = {'has_modules': 'true' if composition['modules'] else 'false',
-                   'has_prebuilt_print': 'true' if composition['has_prebuilt_print'] else 'false',
-                   'key': composition['key'],
-                   'has_macos_module_tests': 'true' if macos else 'false',
-                   'macos_module_matrix': json.dumps(macos),
-                   'has_contract_tests': 'true' if composition['contracts'] else 'false',
-                   'contract_matrix': json.dumps(composition['contracts']),
-                   'solution': WORK + '/BookProof.Integrated.slnx' if composition['modules'] else 'BookProof.slnx'}
-        print(json.dumps(composition))
-        if os.environ.get('GITHUB_OUTPUT'):
-            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-                for name, value in outputs.items():
-                    print(f'{name}={value}', file=out)
-        return
     if args.mode == 'cache-status':
         complete = len(cached_modules(ROOT, composition)) == len(composition['modules'])
         status = 'true' if complete else 'false'

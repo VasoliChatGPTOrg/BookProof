@@ -1050,7 +1050,7 @@ snapshot, render and PDF inspection path against both locked packages.
 StudioWindow and its native workflow suite remain integration-owned.
 
 The table records changes to fingerprints when substituting one file hash in
-the tracked inputs to `scripts/module_build.py plan`. It measures selection
+the tracked inputs to `node scripts/module-plan.cjs`. It measures selection
 and evidence reuse. The same integrated workflow can still run after each of
 these changes.
 
@@ -1413,7 +1413,7 @@ out of the workflow, as happened with Navigation in run 1328.
 
 ```sh
 node scripts/module-matrix.cjs &&
-python3 scripts/module_build.py plan &&
+node scripts/module-plan.cjs &&
 python3 -m unittest discover -s tests/ci -p test_module_matrix.py
 ```
 
