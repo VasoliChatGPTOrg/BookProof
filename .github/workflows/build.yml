@@ -819,7 +819,7 @@ jobs:
         env:
           CONTRACT_ID: ${{ matrix.contract.id }}
         run: python3 scripts/module_build.py contract --contract "$CONTRACT_ID"
-      - name: Publish and launch the trimmed Reading contract
+      - name: Publish the trimmed Reading contract
         if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
         env:
           BUILD_VERSION: ${{ needs.prepare.outputs.version }}
@@ -829,7 +829,31 @@ jobs:
             -p:PublishTrimmed=true -p:TrimMode=full -o artifacts/reading
           python3 scripts/product_composition.py Reading.Contracts --version "$BUILD_VERSION" --runtime linux-x64 \
             --output artifacts/reading-composition.json
-          python3 tests/BookProof.Reading.Contracts/check_publish.py artifacts/reading
+      - name: Verify notices and launch the trimmed Reading contract
+        if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
+        working-directory: artifacts/reading
+        shell: bash
+        run: |
+          for notice in LICENSE THIRD-PARTY-NOTICES.md FONT-LICENSE.txt; do
+            [[ -f "$notice" && -s "$notice" ]] || { echo "::error::Missing or empty $notice"; exit 1; }
+          done
+          bytes=$(find . -type f -printf '%s\n' | awk '{total += $1} END {printf "%.0f", total}')
+          libraries=$(find . -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.dylib' \) -printf '%f\n' | sort | paste -sd, -)
+          start=$(date +%s%3N)
+          status=0
+          timeout --kill-after=5s 120s ./BookProof.Reading.Contracts || status=$?
+          elapsed=$(( $(date +%s%3N) - start ))
+          outcome=Passed
+          if (( status )); then outcome="Failed (exit $status)"; fi
+          {
+            echo '### Trimmed Reading contract (Linux x64)'
+            echo "| Outcome | Launch through last assertion | Self-contained bytes |"
+            echo "| --- | ---: | ---: |"
+            echo "| $outcome | $elapsed ms | $bytes |"
+            echo
+            echo "Native libraries — $libraries"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - name: Retain the trimmed Reading composition
         if: matrix.contract.id == 'reading-edition' && steps.contract-cache.outputs.cache-hit != 'true'
         uses: actions/upload-artifact@v7
