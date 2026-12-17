@@ -1,5 +1,4 @@
 using Vipl.BookProof.DocumentNavigation;
-using Vipl.BookProof.Modules;
 using Xunit;
 
 namespace Vipl.BookProof.SourceEditing.Tests;

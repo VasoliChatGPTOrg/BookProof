@@ -18,7 +18,7 @@ public sealed partial class SourceEditingSuite
         session.Workspace.ActivePath = buffer.Path;
         var ui = HeadlessUnitTestSession.GetOrStartForAssembly( typeof( SourceEditingSuite ).Assembly );
         var token = TestContext.Current.CancellationToken;
-        var selected = await ui.Dispatch<SourceSpan?>( async () =>
+        var selected = await ui.Dispatch( async () =>
         {
             var editor = new NativeCodeEditor
             {
