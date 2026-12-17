@@ -146,6 +146,7 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
 
+        await NamedLayoutChecks();
         await Recovery();
         await ProjectSaving();
         await ProjectOpening();

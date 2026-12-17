@@ -1,4 +1,5 @@
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.Shell.Docking;

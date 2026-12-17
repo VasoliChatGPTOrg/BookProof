@@ -1,5 +1,7 @@
 using System.Collections.Immutable;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Ribbon;
+using Vipl.BookProof.Shell.Preferences;
 
 namespace Vipl.BookProof.Shell.Dialogs;
 

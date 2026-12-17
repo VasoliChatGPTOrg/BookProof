@@ -15,8 +15,6 @@ internal sealed partial class CoreSuite
     /// <summary>Generated metadata, with the default options, for the values the checks compare or inspect as JSON.</summary>
     [ JsonSerializable( typeof( string ) ) ]
     [ JsonSerializable( typeof( ImmutableArray<NamedStyleSnapshot> ) ) ]
-    [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
-    [ JsonSerializable( typeof( NamedWorkspaceLayout[] ) ) ]
     [ JsonSerializable( typeof( OptimizationMetadata ) ) ]
     private sealed partial class FixtureJson : JsonSerializerContext;
 }

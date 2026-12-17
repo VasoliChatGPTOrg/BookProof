@@ -4,6 +4,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.LogicalTree;
 using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.Formatting.Localization;
+using Vipl.BookProof.Ribbon;
 
 namespace Vipl.BookProof.App.Tests;
 
