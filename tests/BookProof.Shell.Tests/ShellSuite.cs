@@ -22,8 +22,10 @@ using Xunit;
 namespace Vipl.BookProof.Shell.Tests;
 
 // #651. AvaloniaFact keeps control creation, command dispatch and lease disposal on the UI thread across awaits.
-public sealed partial class ShellSuite : BookFixtureSuite
+public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] ) )
 {
+    private IServiceScopeFactory Factory => Services.GetRequiredService<IServiceScopeFactory>();
+
     private static readonly WorkspaceDescriptor EditLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Edit );
     private static readonly WorkspaceDescriptor CompareLayout = WorkspaceCatalog.LegacyLayout( WorkMode.Compare );
     // #647 and #652. A custom menu can outlive a feature. Only installed commands appear, in placement order.
@@ -194,8 +196,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "History panel commands and draft rows follow the current session" ) ]
     public async Task HistoryPanel()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var definition = provider.GetServices<PanelDefinition>().OfType<PanelDefinition<PanelHost<INameScope, Button>, Control>>().Single( panel => panel.Id == "history" );
+        var definition = Services.GetServices<PanelDefinition>().OfType<PanelDefinition<PanelHost<INameScope, Button>, Control>>().Single( panel => panel.Id == "history" );
         var session = new EditingSession();
         List<string> commands = [];
         var view = definition.Create( new( new NameScope(), ( id, _, _ ) =>
@@ -218,10 +219,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
 
     // #648 and #634. A save keeps the edit version. Each window decides independently which deliveries still matter.
     [ AvaloniaFact( DisplayName = "A saved session drops queued edits and a retired window receives no further changes" ) ]
-    public async Task SavedSessionClosing()
+    public void SavedSessionClosing()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
         var queued = new Queue<Action>();
         var seen = new List<SessionChangeKind>();
@@ -243,7 +242,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         live = false;
         queued.Dequeue()();
         Assert.True( queued.Count == 0 && seen.Count == 1 );
-        SessionScope<EditingSession> Open( EditingSession current ) => new( factory, current );
+        SessionScope<EditingSession> Open( EditingSession current ) => new( Factory, current );
     }
 
     // #651: a pending import belongs to this workspace. A close during either await leaves the kept list alone.
@@ -399,8 +398,6 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "A minimal edition retains the stored workspace and responds only to exact commands" ) ]
     public async Task MinimalEdition()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         WorkspaceRegistry layouts = new( [ CompareLayout, EditLayout ], kind => kind.ToString() );
         Assert.True( layouts.Choices.Select( entry => entry.Kind ).SequenceEqual( [ WorkspaceKind.Edit, WorkspaceKind.Compare ] ) );
         WorkspaceState state = new()
@@ -410,7 +407,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         };
         Assert.True( layouts.Current( state ) == EditLayout && state.Workspace == WorkspaceKind.Print );
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var view = scope.Find<ShellSession>()!;
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         List<WorkspaceKind> opened = [];
@@ -441,8 +438,6 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Only the initiating view can store its surface after choosing a comparison source" ) ]
     public async Task InitiatingSurface()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, await BookAsync() );
         var state = session.Workspace;
@@ -454,8 +449,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
             Layout = WorkspaceLayoutKind.Compare
         };
         state.Surfaces[ WorkspaceKind.Compare ] = comparison;
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var expired = first.Find<ShellSession>()!.Prepare( CompareLayout )!;
         var view = second.Find<ShellSession>()!;
         var old = view.Prepare( CompareLayout )!;
@@ -545,10 +540,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "A saved preset survives reset and mode shortcuts restore the complete source arrangement" ) ]
     public async Task PresetReset()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         LayoutCommands commands = new( scope.Find<ShellSession>, key => key );
         List<string> applied = [];
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
@@ -599,12 +592,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Starting comparison ignores a replacement revision or view but accepts the requested original" ) ]
     public async Task ComparisonStart()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
         session.SetBook( BookSide.Revision, await BookAsync() );
-        using var first = new SessionScope<EditingSession>( factory, session );
-        using var second = new SessionScope<EditingSession>( factory, session );
+        using var first = new SessionScope<EditingSession>( Factory, session );
+        using var second = new SessionScope<EditingSession>( Factory, session );
         var view = first.Find<ShellSession>()!;
         LayoutCommands commands = new( () => view, key => key );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
@@ -744,15 +735,13 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Panel layout reads current columns and resets only the active view's preferences" ) ]
     public async Task PanelLayout()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
         var state = session.Workspace;
         state.NavigatorPinned = true;
         state.InspectorPinned = true;
         state.InspectorHidden = true;
         state.RibbonCollapsed = true;
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var view = scope.Find<ShellSession>();
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var columns = false;
@@ -914,10 +903,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Opening and removing book sources uses exact sides and export follows live validation" ) ]
     public async Task BookSources()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var writes = new FileWriteState();
         var validation = new ValidationCheck();
         FileCommandRules rules = new( key => key, ( template, args ) => template + " " + string.Join( " ", args ) );
@@ -973,11 +960,9 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Discard only targets a writable active book and waits for the refresh after a successful reset" ) ]
     public async Task DiscardDraft()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, await BookAsync() );
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var buffer = session.Open( BookSide.Revision, "first.xhtml" );
         var original = buffer.Draft;
         session.UpdateDraft( buffer, "<html" );
@@ -1006,10 +991,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Draft history and pending changes follow live state with distinct shortcuts and selection scope" ) ]
     public async Task LiveHistory()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var session = new EditingSession();
-        using var scope = new SessionScope<EditingSession>( factory, session );
+        using var scope = new SessionScope<EditingSession>( Factory, session );
         var drafts = Commands( scope, new(), () => false );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         List<string> calls = [];
