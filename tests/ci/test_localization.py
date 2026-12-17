@@ -156,9 +156,8 @@ def launcher_placeholder_keys():
 
 def packaged_message_keys():
     """Packaging copies the macOS launch messages, including the readme text, from the catalogs by the names it lists."""
-    package = (ROOT / 'scripts/package.py').read_text(encoding='utf-8')
-    listed = re.search(r'MAC_LAUNCH_MESSAGES = \((?P<names>[^)]*)\)', package)['names']
-    return set(re.findall(r'"([A-Za-z][A-Za-z0-9]*)"', listed))
+    package = (ROOT / 'tools/BookProof.Packaging/MacBundle.cs').read_text(encoding='utf-8')
+    return set(re.findall(r'"(MacLaunch[A-Za-z0-9]+)"', package))
 
 
 def print_setting_keys():

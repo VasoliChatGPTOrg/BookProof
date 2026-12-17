@@ -3,7 +3,7 @@
        libraries embed, read from the external/PeachPDF submodule as the fork ships them. Desktop reads them from the
        Print assembly; single-view heads without the engine embed their own copy (#522, #667).
        The parts of a notice share its name before '#' and follow
-       each other in the ordinal order of their names; scripts/bundled_notices.py writes the same files into packages. -->
+       each other in the ordinal order of their names; BookProof.Packaging and Browser.proj ship the same files. -->
   <PropertyGroup><PeachPdfRoot>$(MSBuildThisFileDirectory)../../external/PeachPDF/</PeachPdfRoot></PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(PeachPdfRoot)LICENSE" LogicalName="BookProof.Bundled.PEACHPDF-LICENSE.txt" />

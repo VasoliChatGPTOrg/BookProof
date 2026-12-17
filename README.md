@@ -135,11 +135,11 @@ See [CI/packages/versioning/quota](docs/CI-ARTIFACTS.md), [dependencies](docs/DE
 
 ```sh
 sh scripts/publish.sh linux-x64
-python3 scripts/package.py --runtime linux-x64 --publish-dir artifacts/linux-x64
+dotnet run --project tools/BookProof.Packaging -c Release -- linux-x64 0.3.0.0 artifacts/linux-x64 artifacts/downloads
 ```
 
-Windows: `./scripts/publish.ps1 -Runtime win-arm64`, then `scripts/package.py`.
-Packaging requires Python 3.11+. Windows x64/x86 EXEs receive native execution
+Windows: `./scripts/publish.ps1 -Runtime win-arm64`, then run the packaging command above with `win-arm64` in both places.
+Use the four-part publish version. Windows x64/x86 EXEs receive native execution
 checks; ARM64 is cross-published without claiming native execution coverage.
 
 ## Local spelling dictionaries
