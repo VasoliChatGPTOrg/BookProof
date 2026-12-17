@@ -328,10 +328,11 @@
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
+      "inputs": ["build/test-host"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
