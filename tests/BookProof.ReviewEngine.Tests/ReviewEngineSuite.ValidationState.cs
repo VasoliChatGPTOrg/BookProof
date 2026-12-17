@@ -172,6 +172,12 @@ public sealed partial class ReviewEngineSuite
         Assert.True( report.AtExport is { CommittedResultsStale: true, ContentChanged: true, HasUnvalidatedDrafts: false } );
         await WriteExtraResourceAsync( false );
         await WriteExtraResourceAsync( true );
+        book.ReplaceMetadata( [] );
+        Assert.False( analysis.IsContentCurrent( project ) );
+        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
+        Assert.True( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
+        return;
 
         async Task WriteExtraResourceAsync( bool expectedCurrent )
         {
@@ -179,11 +185,6 @@ public sealed partial class ReviewEngineSuite
             book.Resources[ "extra.bin" ] = [ 1, 2, 3 ];
             Assert.Equal( expectedCurrent, analysis.IsContentCurrent( project ) );
         }
-        book.ReplaceMetadata( [] );
-        Assert.False( analysis.IsContentCurrent( project ) );
-        Assert.True( await analysis.PrepareAsync( project, session.ChangeVersion, ct: TestContext.Current.CancellationToken ) );
-        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
-        Assert.True( !analysis.IsContentCurrent( project ) && analysis.StateFor( session ).ContentChanged );
     }
 
     // #648 extends the private snapshot contract from #10 (0bd20d72). A second
