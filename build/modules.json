@@ -455,11 +455,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Preparation.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Core", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.Generators"],
-      "inputs": ["samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Preparation.Tests/BookProof.Preparation.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
