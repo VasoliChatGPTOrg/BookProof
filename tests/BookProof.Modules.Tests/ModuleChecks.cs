@@ -191,7 +191,7 @@ public sealed partial class ModuleChecks
         var declared = new[] { module, dependency, upstream };
         Assert.True( Throws<InvalidOperationException>( () => ModuleComposition.Build( new ServiceCollection(), declared ), cycle ) && Throws<InvalidOperationException>( () => ModuleComposition.Order( declared.Reverse() ), cycle ),
             "The required and optional edges did not report the same complete cycle for both declaration orders" );
-        Assert.True( registrations == 0 );
+        Assert.Equal( 0, registrations );
     }
 
     private static bool Throws<TException>( Action action, string? expectedMessage = null )

@@ -54,14 +54,14 @@ public sealed partial class ModuleChecks
             applied = true;
             return Task.CompletedTask;
         } ) );
-        Assert.True( command.Unavailable() == "missing" );
+        Assert.Equal( "missing", command.Unavailable() );
         focus = new( book, "first.xhtml" );
         var ready = new TaskCompletionSource( TaskCreationOptions.RunContinuationsAsynchronously );
         command.Register( book,
             new( async ( target, _, current ) =>
         {
             await ready.Task;
-            Assert.True( target.Path == "first.xhtml" );
+            Assert.Equal( "first.xhtml", target.Path );
             applied = current();
         },
                 target => target.ReadOnly ? "locked" : null ) );
@@ -70,7 +70,7 @@ public sealed partial class ModuleChecks
         focus = new( book, "second.xhtml" );
         ready.SetResult();
         await work;
-        Assert.True( !applied );
+        Assert.False( applied );
         focus = focus with
         {
             ReadOnly = true

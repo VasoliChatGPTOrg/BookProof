@@ -93,7 +93,7 @@ public sealed partial class ModuleChecks
         scope.OnChanged();
         version = 3;
         scope.OnChanged();
-        Assert.True( editor.Changes == 3 );
+        Assert.Equal( 3, editor.Changes );
         Assert.True( observed.SequenceEqual( [ 2, 3 ] ) );
     }
 

@@ -177,9 +177,9 @@ public sealed partial class ModuleChecks
             commands.RegisterPrefix( first, _ => Task.CompletedTask, () => "Prefix" );
             Assert.True( Throws<InvalidOperationException>( () => commands.RegisterPrefix( second, _ => Task.CompletedTask ) ) );
             Assert.True( Throws<InvalidOperationException>( () => commands.RegisterPrefix( first, _ => Task.CompletedTask ) ) );
-            Assert.True( commands.Unavailable( "style:new:1" ) == "Prefix" );
+            Assert.Equal( "Prefix", commands.Unavailable( "style:new:1" ) );
             commands.Register( "style:new:1", () => Task.CompletedTask, () => "Exact" );
-            Assert.True( commands.Unavailable( "style:new:1" ) == "Exact" );
+            Assert.Equal( "Exact", commands.Unavailable( "style:new:1" ) );
         }
     }
 
@@ -194,7 +194,7 @@ public sealed partial class ModuleChecks
         commands.Register( required.Id, () => Task.CompletedTask );
         Assert.True( Throws<InvalidOperationException>( () => commands.Register( [ "fixture-edit", "fixture-save" ], _ => Task.CompletedTask ) ) );
         Assert.True( Throws<InvalidOperationException>( () => commands.Register( [ "fixture-edit", "fixture-edit" ], _ => Task.CompletedTask ) ) );
-        Assert.True( !commands.HasHandler( "fixture-edit" ) );
+        Assert.False( commands.HasHandler( "fixture-edit" ) );
         commands.VerifyHandlers( [ "fixture-save", "fixture-edit" ], [ "fixture-edit" ] );
         Assert.True( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [], [ "fixture-edit" ] ) ) );
         Assert.True( Throws<InvalidOperationException>( () => commands.VerifyHandlers( [ "fixture-save" ], [ "fixture-save" ] ) ) );
@@ -235,7 +235,7 @@ public sealed partial class ModuleChecks
         var pending = commands.LastExecution;
         Assert.True( !picker.IsCompleted && !pending.IsCompleted && commands.CurrentId == "validate" );
         await commands.ExecuteAsync( "pick" );
-        Assert.True( await commands.ExecuteAsync( "disabled" ) == "disabled" );
+        Assert.Equal( "disabled", await commands.ExecuteAsync( "disabled" ) );
         await commands.ExecuteAsync( "cancel" );
         Assert.True( prompts == 1 && cancellations == 1 && commands is { IsExecuting: true, CurrentId: "validate" } );
         Assert.True( ReferenceEquals( commands.LastExecution, pending ) );
@@ -267,7 +267,7 @@ public sealed partial class ModuleChecks
         Assert.Equal( "Fixture", failure.Message );
         Assert.True( commands is { IsExecuting: false, CurrentId: null } );
         await commands.ExecuteAsync( "fixture-next" );
-        Assert.True( calls == 1 );
+        Assert.Equal( 1, calls );
     }
 
     // #667, moved from GuiSuite.CommandMatrix. #646/#652 (eade5619, c485287b, a5916656)

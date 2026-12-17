@@ -15,8 +15,8 @@ public sealed partial class ModuleChecks
         Assert.True( CommandSearch.Find( "  Izmene   BELEŠKU  insert ", catalog ).SequenceEqual( [ latin ] ) );
         Assert.True( CommandSearch.Find( "beleškuInsertNote", catalog ).SequenceEqual( [ latin ] ) );
         Assert.True( CommandSearch.Find( "ЧИТАЊЕ čitajБЕЛЕШКУ", catalog ).SequenceEqual( [ cyrillic ] ) );
-        Assert.True( !CommandSearch.Find( "izme-ne", catalog ).Any() );
-        Assert.True( !CommandSearch.Find( "izmene read", catalog ).Any() );
+        Assert.Empty( CommandSearch.Find( "izme-ne", catalog ) );
+        Assert.Empty( CommandSearch.Find( "izmene read", catalog ) );
     }
 
     // #646, #471: a symbol-only term has no compact spelling. Treating it as an empty substring

@@ -129,7 +129,7 @@ public sealed partial class ModuleChecks
         var token = TestContext.Current.CancellationToken;
         var first = await slots.EnterAsync( token ).WaitAsync( SlotWaitLimit, token );
         var waiting = slots.EnterAsync( token );
-        Assert.True( !waiting.IsCompleted, "A second job entered a single slot." );
+        Assert.False( waiting.IsCompleted, "A second job entered a single slot." );
         slots.Dispose();
         Assert.True( slots.Retired );
         first.Dispose();
@@ -144,7 +144,7 @@ public sealed partial class ModuleChecks
         using var owner = new LatestOperation();
         using var first = owner.Begin();
         LatestOperation.Ticket latest = default;
-        using var registration = first.Token.Register( () => latest = owner.Begin() );
+        await using var registration = first.Token.Register( () => latest = owner.Begin() );
         await supersede( owner );
         Assert.True( first is { IsCurrent: false, Token.IsCancellationRequested: true } );
         Assert.True( latest.IsCurrent && owner.IsRunning );
