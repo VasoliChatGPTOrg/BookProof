@@ -7,8 +7,12 @@ namespace Vipl.BookProof.Build.Tests;
 // #670. The former test_code_tools cases exercise the actual CLI and its Git baseline reader.
 public sealed partial class MetricsTests : IDisposable
 {
-    private static readonly string Tool = typeof( MetricsTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-        .Single( item => item.Key == "MetricsTool" ).Value!;
+    private static readonly string Tool = ToolPath( "MetricsTool" );
+    private static readonly string StyleTool = ToolPath( "StyleTool" );
+
+    private static string ToolPath( string key ) => typeof( MetricsTests ).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+        .Single( item => item.Key == key ).Value!;
+
     private readonly DirectoryInfo _root = Directory.CreateTempSubdirectory( "bookproof-metrics-" );
 
     public void Dispose() => _root.Delete( true );

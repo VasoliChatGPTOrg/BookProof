@@ -20,6 +20,26 @@ test('selection preserves project boundaries and pinned dependencies', () => {
   assert.deepEqual(Object.keys(select(['src/A.Tests/'])), ['src/A.Tests/Z.cs']);
 });
 
+// #670. Only the formatter runs inside each package job. Metrics and catalog reports run separately.
+test('formatter and cleanup policy invalidate packages independently of reporting tools', () => {
+  const project = 'src/A/A.csproj';
+  const tests = [{project: 'tests/A/T.csproj', kind: 'test'}];
+  const modules = [{id: 'BookProof.Module.A', version: '1.0.0', project, tests}];
+  const files = {[project]: ['100644', 'a'], [tests[0].project]: ['100644', 'b']};
+  const key = () => plan({schema: 1, modules}, files).modules[0].fingerprint;
+  const initial = key();
+  files['tools/BookProof.CodeMetrics/CommandMatrix.cs'] = ['100644', 'changed'];
+  files['tools/BookProof.CodeMetrics/CloneCheck.cs'] = ['100644', 'changed'];
+  assert.equal(key(), initial);
+  for (const name of ['BookProof.CodeStyle.csproj', 'CodeStyle.cs', 'cleanup.json']) {
+    const path = 'tools/BookProof.CodeStyle/' + name;
+    files[path] = ['100644', 'first'];
+    const before = key();
+    files[path] = ['100644', 'second'];
+    assert.notEqual(key(), before, name);
+  }
+});
+
 // #667. The native test matrix carries only the checkout inputs of the package under test.
 test('macOS jobs receive their own fixtures and deterministic keys', () => {
   const current = snapshot(process.cwd());

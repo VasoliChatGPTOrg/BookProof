@@ -55,7 +55,7 @@ jobs:
         run: |
           dotnet build BookProof.slnx -c Debug -m:1
           "$RUNNER_TEMP/resharper/jb" cleanupcode BookProof.slnx --profile="Built-in: Full Cleanup" --include='src/**/*.cs;tests/**/*.cs' --exclude='**/external/**;**/obj/**;**/bin/**;**/*.g.cs;**/*.generated.cs;**/*.designer.cs' --no-updates
-          dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --write
+          dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --write
       - name: Export review patch (never publish or change the baseline)
         if: ${{ !cancelled() }}
         run: |
@@ -1153,7 +1153,7 @@ jobs:
       - name: Check integration formatting
         if: ${{ !cancelled() }}
         run: >-
-          dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check
+          dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --check
           ${{ needs.prepare.outputs.has_modules == 'true' && '--files-from .bookproof/modules/integration-format.txt' || '' }}
       - name: Run catalog integration tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -1246,7 +1246,7 @@ jobs:
           SIZE_BASELINE: 5c2a070c99a73a69aab975f05ba7a781feaec808
         run: |
           git fetch --no-tags --depth=1 origin "$SIZE_BASELINE"
-          dotnet run --project tools/BookProof.CodeMetrics -c Release --no-build -- report --baseline "$SIZE_BASELINE" | tee "$RUNNER_TEMP/metrics.json"
+          dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline "$SIZE_BASELINE" | tee "$RUNNER_TEMP/metrics.json"
         shell: bash
       - name: Summarize code size and density
         if: ${{ !cancelled() && steps.metrics.outcome == 'success' }}

@@ -7,9 +7,9 @@ using Microsoft.CodeAnalysis.Formatting;
 using Microsoft.CodeAnalysis.Host.Mef;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Vipl.BookProof.CodeMetrics;
+namespace Vipl.BookProof.CodeStyle;
 
-internal static class CodeStyle
+internal static class Program
 {
     private const int MaximumFormattingPasses = 8;
     private const int MaximumInlineTokens = 40;
@@ -19,7 +19,7 @@ internal static class CodeStyle
     private const int MaximumInlineInitializerWidth = 80;
     private const int IndentationSize = 4;
 
-    internal static async Task<int> RunAsync( string[] args )
+    private static async Task<int> Main( string[] args )
     {
         var root = Path.GetFullPath( args[ Array.IndexOf( args, "--root" ) + 1 ] );
         var write = args.Contains( "--write" );

@@ -14,7 +14,7 @@ run these commands from the repository root.
 ```sh
 dotnet msbuild tests/BookProof.Workspaces.Designer.Tests -getProperty:IsTestProject,VSTestLogger,RunSettingsFilePath
 dotnet test tests/BookProof.Workspaces.Designer.Tests -c Release
-dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check --files-from paths.txt
+dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --check --files-from paths.txt
 ```
 
 The optional formatter list contains one repository-relative path per line. Omit

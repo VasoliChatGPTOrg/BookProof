@@ -4,7 +4,7 @@
 const {execFileSync} = require('node:child_process');
 const {readFileSync} = require('node:fs');
 const {posix: path} = require('node:path');
-const policy = require('../../../tools/BookProof.CodeMetrics/cleanup.json');
+const policy = require('../../../tools/BookProof.CodeStyle/cleanup.json');
 
 const count = n => n.toLocaleString('en-US');
 const percent = (n, total) => total ? (100 * n / total).toFixed(1) + '%' : 'n/a';

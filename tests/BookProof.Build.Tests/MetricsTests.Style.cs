@@ -12,9 +12,9 @@ public sealed partial class MetricsTests
         {
             await Baseline();
         }
-        await Run( 1, "dotnet", Tool, "style", "--root", _root.FullName, "--check" );
-        await Run( 0, "dotnet", Tool, "style", "--root", _root.FullName, "--write" );
-        await Run( 0, "dotnet", Tool, "style", "--root", _root.FullName, "--check" );
+        await Run( 1, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
+        await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--write" );
+        await Run( 0, "dotnet", StyleTool, "--root", _root.FullName, "--check" );
         if ( preserveTokens )
         {
             var ( before, after ) = await Application();

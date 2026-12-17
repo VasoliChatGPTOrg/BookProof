@@ -51,7 +51,7 @@ dotnet run --project src/BookProof.App
 dotnet run --project src/BookProof.App -- --demo
 ```
 
-GitHub checks C# formatting with `dotnet run --project tools/BookProof.CodeMetrics -c Release -- style --root . --check` (replace `--check` with `--write` to apply fixes).
+GitHub checks C# formatting with `dotnet run --project tools/BookProof.CodeStyle -c Release -- --root . --check` (replace `--check` with `--write` to apply fixes).
 Short array/collection initializers may stay inline; prefer `List<int> lines = [ 0 ];`
 when the target type is clear. Executable blocks retain the repository brace policy.
 Measure cleanup with `dotnet run --project tools/BookProof.CodeMetrics -c Release -- report --baseline 9c505b3`;

@@ -7,7 +7,7 @@ const {tmpdir} = require('node:os');
 const {join, posix} = require('node:path');
 const {parseArgs} = require('node:util');
 const diagnostics = ['IDE0001', 'IDE0002', 'IDE0004', 'IDE0005', 'IDE0047'];
-const policy = require('../tools/BookProof.CodeMetrics/cleanup.json');
+const policy = require('../tools/BookProof.CodeStyle/cleanup.json');
 
 function eligible(path) {
   const parts = path.split('/');
@@ -86,8 +86,8 @@ function clean(root, {owner, part = 'all', solution, patch, jb}, run) {
   try {
     writeFileSync(list, formatted(owned).join('\n'));
     const build = () => run('dotnet', 'build', solution, '-c', 'Debug', '-m:1');
-    const style = mode => run('dotnet', 'run', '--project', 'tools/BookProof.CodeMetrics', '-c', 'Release',
-      '--', 'style', '--root', '.', mode, '--files-from', list);
+    const style = mode => run('dotnet', 'run', '--project', 'tools/BookProof.CodeStyle', '-c', 'Release',
+      '--', '--root', '.', mode, '--files-from', list);
     if (!allowed.size) {
       if (part !== 'all') build();
       checked();

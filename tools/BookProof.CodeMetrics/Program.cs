@@ -7,8 +7,6 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using Vipl.BookProof.CodeMetrics;
 
-if ( args.FirstOrDefault() == "style" ) return await CodeStyle.RunAsync( args[ 1 .. ] );
-
 if ( args.FirstOrDefault() == "clones" ) return CloneCheck.Run( args[ 1 .. ] );
 
 if ( args.FirstOrDefault() == "move-catalog" ) return CatalogMove.Run( args[ 1 .. ] );

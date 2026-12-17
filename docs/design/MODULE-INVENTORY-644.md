@@ -209,7 +209,7 @@ exact member counts, and are context rather than targets.
 | `tests/BookProof.Tests` | net11.0 | Core and Print suite (144 files, 27.7k lines) | Core, Print, Generators | Microsoft.CodeAnalysis.CSharp | — |
 | `tests/BookProof.App.Tests` | net11.0 | Headless GUI suite (209 files, 34.9k lines) | App | Avalonia.Headless | — |
 | `tests/BookProof.SingleView.Tests` | net11.0 | Single-view checks | SingleView (and two linked App test files) | Avalonia.Headless, Avalonia.Skia | — |
-| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics` | net11.0 | Localization catalogs; token and style tool | Core / none | — | — |
+| `tools/BookProof.Catalogs`, `tools/BookProof.CodeMetrics`, `tools/BookProof.CodeStyle` | net11.0 | Localization catalogs, metrics and formatting | Core / none / none | — | — |
 
 `BookProof.slnx` contains Core, App, Generators, Print and the two main test
 projects. The single-view projects are built by path (TD-45).
