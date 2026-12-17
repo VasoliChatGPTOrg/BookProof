@@ -14,15 +14,19 @@ public sealed partial class StudioWindow
     private readonly LatestOperation _sourceCompletion = new();
 
     private SourceCommandHost SourceHost => field ??= new( this );
+
     private SourceDraftCommands SourceDraftActions => field ??= new( SourceHost );
+
     private SourceCompletionPresenter Completion => field ??= new( SourceHost, _sourceCompletion );
+
     private SourceLanguageEditor LanguageEditor => field ??= new( SourceHost );
 
     internal CompletionWindow? ActiveSourceCompletion => Completion.ActiveSourceCompletion;
+
     internal Task TypingCompletionTask => Completion.TypingCompletionTask;
-    internal Task LanguageTask { get; private set; } = Task.CompletedTask;
 
     private Task FormatSourceAsync() => SourceDraftActions.FormatSourceAsync();
+
     private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
 
     private async Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map )
@@ -86,7 +90,7 @@ public sealed partial class StudioWindow
     {
         SourceLanguageCommands languages = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             () => Selections.UsesCode, () => StyleSelection, InlineFormattingUnavailable, UiText.Lookup );
-        languages.Register( _commandRouter, OpenLanguageMenu, document => LanguageTask = EditLanguageAsync( document ), DetectLanguageAsync );
+        languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, DetectLanguageAsync );
         SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
         transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, SourceDraftActions.CleanSourceAsync,
@@ -115,37 +119,63 @@ public sealed partial class StudioWindow
     private sealed class SourceCommandHost( StudioWindow window ) : ISourceCommandHost
     {
         public EditingSession Session => window.Session;
+
         public SourceEditingSession? SourceSession => window.SessionParticipants?.Find<SourceEditingSession>();
+
         public SourceSelectionState Selections => window.Selections;
+
         public EventWork Events => window.Events;
+
         public ParagraphSelection? StyleSelection
         {
             get => window.StyleSelection;
             set => window.StyleSelection = value;
         }
+
         public SourceBuffer? ActiveBuffer => window.ActiveBuffer;
+
         public bool Closed => window._closed;
+
         public bool Scoped => window._sourceScope is not null;
+
         public bool ActiveSourceIsCss => window.ActiveSourceIsCss;
+
         public string FormatTitle => UiText.FormatSource;
+
         public string UndoShortcut => ShortcutConvention.Current.Describe( Key.Z, ShortcutKeys.Command );
 
         public bool CommandRefused( string id ) => window.CommandRefused( id );
+
         public string? CommandUnavailable( string id ) => window.CommandUnavailable( id );
+
         public string ValidationProfileKey() => window.ValidationProfileKey();
+
         public Task ExecuteAsync( string id ) => window.ExecuteAsync( id );
+
         public void ActivateRenderedSubview( BookSide side, string path, EditorView renderer ) => window.ActivateRenderedSubview( side, path, renderer );
+
         public void ShowStatus( string message ) => window.GlobalStatus.Text = message;
+
         public void CancelSynchronization() => window.CancelSynchronization();
+
         public void UpdateDocumentStatus() => window.UpdateDocumentStatus();
+
         public void UpdateStyleInspector() => window.UpdateStyleInspector();
+
         public NativeEditor? RevisionEditor( string path ) => window.Views[ BookSide.Revision ].Editors.GetValueOrDefault( path );
+
         public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => window.Views.IsCurrent( buffer, editor );
+
         public Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css ) => window.FormatConfiguredSourceAsync( buffer, options, css );
+
         public Task TransformScopedSourceAsync( string command, string title, bool clean ) => window.TransformScopedSourceAsync( command, title, clean );
+
         public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => window.ReplaceSourceAsync( buffer, text, map );
+
         public Task<SourceCleanupPreview?> CleanupAsync( string source ) => window.Dialogs.CleanupAsync( window, source );
+
         public Task<string?> SourceTagAsync( bool wrap ) => window.Dialogs.SourceTagAsync( window, wrap );
+
         public Task<LanguageSetting?> LanguageAsync( string path, SourceLanguageTarget target, bool canSet ) => window.Dialogs.LanguageAsync( window, path, target, canSet );
     }
 }

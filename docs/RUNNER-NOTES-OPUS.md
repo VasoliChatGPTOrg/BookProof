@@ -69,7 +69,7 @@ VasoliChatGPT asked on 2026-12-15 to reproduce each of the three load-sensitive 
   "Manual completion cancels an already queued typing popup…" fails under load at its first check, before the test runs a
   command: 3 of 15 loaded runs without the idle wait, 1 of 15 with it. The typing request was not pending right after the
   keystroke; it is not yet reproduced deterministically.
-- **Commits.** e04d307f (load races), ce50b5be (blocked write refusal), f42d6d02 (dock icon pattern) and 5a17855a (idle
+- **Commits.** e04d307f (load races), ce50b5be (blocked write refusal), f42d6d02 (dock icon pattern) and 0e568a56 (idle
   wait), pushed to main. Next TD-87 slices: retire feature hooks whose uses the idle wait covers.
 
 ## 2026-12-15 — Handoff: modularization stopped at the owner's request (#649, #677, epic #643)
