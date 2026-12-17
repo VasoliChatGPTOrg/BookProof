@@ -51,7 +51,9 @@ public sealed partial class StudioWindow
     private Control[] CreatePanelControls( string pane )
     {
         PanelHost<INameScope, Button> host = new( _names, ( id, label, icon ) => Cmd( id, label, icon ), () => Session, () => ActiveDraftBuffer );
-        if ( _runtime.Panels.CreateView<PanelHost<INameScope, Button>, Control>( pane, host ) is not { } view )
+        var view = _runtime.Panels.CreateView<PanelHost<INameScope, Button>, Control>( pane, host )
+            ?? _runtime.Panels.CreateView<ReadingTools, Control>( pane, Reader );
+        if ( view is null )
             return PanelControls( pane );
         ContentControlsChanged += () => view.Refresh( State );
         return [ view.Content ];
@@ -63,8 +65,6 @@ public sealed partial class StudioWindow
         "styles" => [ StylesPanelList ],
         "issues" => ProofingPanelControls(),
         PanelToggles.SourceToolPane => [ SourcePanelEditor ],
-        "bookmarks" => [ Reader.BookmarksPanelContent() ],
-        PanelToggles.AnnotationsPane => [ Reader.AnnotationsPanelContent() ],
         PanelToggles.NotesPane => [ Notes.Build() ],
 #if BOOKPROOF_PUBLISHING
         PanelToggles.PublicationPane => [ PublicationPanelContent() ],

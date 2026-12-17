@@ -10,7 +10,6 @@ public sealed partial class StudioWindow
 
     private void RegisterBookmarkCommands()
     {
-        ContentControlsChanged += () => Reader.ShowBookmarks();
         Reader.RegisterCommands( _commandRouter, UiText.Lookup );
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
