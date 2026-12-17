@@ -1,7 +1,6 @@
-using Vipl.BookProof.EpubStructure.Localization;
 using System.Text;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubStructure.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.EpubStructure.Tests;

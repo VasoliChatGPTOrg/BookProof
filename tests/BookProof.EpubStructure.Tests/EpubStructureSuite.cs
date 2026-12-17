@@ -1,7 +1,6 @@
-using Vipl.BookProof.EpubNavigation.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
