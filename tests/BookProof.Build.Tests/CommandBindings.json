@@ -1,0 +1,822 @@
+{
+  "src/BookProof.App/Studio/Automation/StudioWindow.AutomationPanel.cs": [
+    "RegisterAutomationCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Documents/Formatting/StudioWindow.FormatCommands.cs": [
+    "RegisterFormatCommands -> _commandRouter.Register(PageBreakCommand)",
+    "RegisterFormatCommands -> _commandRouter.RegisterPrefix(HighlightPrefix)",
+    "RegisterFormatCommands -> _commandRouter.RegisterPrefix(LineSpacingPrefix)",
+    "RegisterFormatCommands -> _commandRouter.RegisterPrefix(TextColorPrefix)"
+  ],
+  "src/BookProof.App/Studio/Documents/StudioWindow.DocumentTabs.cs": [
+    "RegisterDocumentTabCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Documents/StudioWindow.Fonts.cs": [
+    "RegisterFontCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Documents/StudioWindow.ParagraphCommands.cs": [
+    "RegisterParagraphCommands -> _commandRouter.Register(ParagraphPropertyWorkflows.PropertiesCommand)",
+    "RegisterParagraphCommands -> _commandRouter.Register([..AlignmentCommands.Select(entry => entry.Command)])",
+    "RegisterParagraphCommands -> _commandRouter.RegisterPrefix(ParagraphTagPrefix)"
+  ],
+  "src/BookProof.App/Studio/Documents/StudioWindow.Styles.cs": [
+    "RegisterStyleCommands -> styles.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Documents/StudioWindow.ViewPreferences.cs": [
+    "CreateZoomCommand -> command.Register(BookZoom.Capability)",
+    "CreateZoomCommand -> command.Register(PdfZoom.Capability)",
+    "RegisterDocumentViewCommands -> _commandRouter.Register(\"split-scroll-link\")",
+    "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-active\")",
+    "RegisterDocumentViewCommands -> _commandRouter.Register(\"zoom-reset\")",
+    "RegisterDocumentViewCommands -> commands.Register(_commandRouter)",
+    "RegisterDocumentViewCommands -> flow.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Documents/Tabs/StudioWindow.DocumentSplit.cs": [
+    "RegisterDocumentPaneCommands -> PaneCommands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Clipboard/StudioWindow.ClipboardCommands.cs": [
+    "RegisterClipboardCommands -> _commandRouter.Register([\"cut\", \"copy\"])"
+  ],
+  "src/BookProof.App/Studio/Editing/Clipboard/StudioWindow.Paste.cs": [
+    "RegisterPasteCommands -> _commandRouter.Register(\"paste\")",
+    "RegisterPasteCommands -> _commandRouter.Register(\"paste-plain\")",
+    "RegisterPasteCommands -> _commandRouter.Register(\"table-from-clipboard\")"
+  ],
+  "src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs": [
+    "RegisterDraftActions -> drafts.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/History/StudioWindow.History.cs": [
+    "RegisterHistoryCommands -> history.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Pages/StudioWindow.PageMarkers.cs": [
+    "RegisterPageMarkerCommands -> markers.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Proofing/StudioWindow.ProofingReplacement.cs": [
+    "RegisterProofingCorrections -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.ContentEditing.cs": [
+    "RegisterContentCommands -> _commandRouter.Register([..commands.Ids])",
+    "RegisterEditingCommands -> RegisterAttributeCommands()",
+    "RegisterEditingCommands -> RegisterClipboardCommands()",
+    "RegisterEditingCommands -> RegisterContentCommands()",
+    "RegisterEditingCommands -> RegisterFontCommands()",
+    "RegisterEditingCommands -> RegisterFormatCommands()",
+    "RegisterEditingCommands -> RegisterImageCommands()",
+    "RegisterEditingCommands -> RegisterInkCommands()",
+    "RegisterEditingCommands -> RegisterInlineFormattingCommands()",
+    "RegisterEditingCommands -> RegisterLinkCommands()",
+    "RegisterEditingCommands -> RegisterListCommands()",
+    "RegisterEditingCommands -> RegisterParagraphCommands()",
+    "RegisterEditingCommands -> RegisterTableCommands()",
+    "RegisterEditingCommands -> RegisterTypographyCommands()"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.Footnotes.cs": [
+    "RegisterFootnoteCommands -> apparatus.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.ImageEditing.cs": [
+    "RegisterImageCommands -> images.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.InlineFormatting.cs": [
+    "RegisterInlineFormattingCommands -> formatting.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.LinkEditing.cs": [
+    "RegisterLinkCommands -> links.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.ListEditing.cs": [
+    "RegisterListCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.SourceEditing.cs": [
+    "RegisterSourceCommands -> commands.Register(_commandRouter)",
+    "RegisterSourceCommands -> completion.Register(_commandRouter)",
+    "RegisterSourceCommands -> languages.Register(_commandRouter)",
+    "RegisterSourceCommands -> transforms.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/StudioWindow.TableEditing.cs": [
+    "RegisterTableCommands -> _commandRouter.Register(\"insert-caption\")",
+    "RegisterTableCommands -> _commandRouter.Register(\"list-of-figures\")",
+    "RegisterTableCommands -> _commandRouter.Register(\"table-delete\")",
+    "RegisterTableCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Typography/StudioWindow.ProofingNavigation.cs": [
+    "RegisterProofingNavigation -> ProofingTools.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Typography/StudioWindow.ProofingOptions.cs": [
+    "RegisterProofingSettings -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Typography/StudioWindow.ProofingRun.cs": [
+    "RegisterProofingScans -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Editing/Typography/StudioWindow.Typography.cs": [
+    "RegisterTypographyCommands -> RegisterProofingCorrections()",
+    "RegisterTypographyCommands -> RegisterProofingNavigation()",
+    "RegisterTypographyCommands -> RegisterProofingScans()",
+    "RegisterTypographyCommands -> RegisterProofingSettings()",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"book-languages\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"cleanup-confusables\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"cleanup-mixed\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"cleanup-repeated\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"cleanup-unicode\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"cleanup-whitespace\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"dehyphenate\")",
+    "RegisterTypographyCommands -> _commandRouter.Register(\"expand-ligatures\")",
+    "RegisterTypographyCommands -> _commandRouter.Register([\"transliterate\", \"transliterate-to-cyrillic\", \"transliterate-to-latin\"])",
+    "RegisterTypographyCommands -> typography.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Files/StudioWindow.FileOperations.cs": [
+    "RegisterFileCommands -> files.Register(_commandRouter)",
+    "RegisterFileCommands -> reports.Register(_commandRouter)",
+    "RegisterSessionCommands -> RegisterDraftActions()",
+    "RegisterSessionCommands -> RegisterMetadataCommands()",
+    "RegisterSessionCommands -> RegisterProjectCommands()",
+    "RegisterSessionCommands -> RegisterWorkspaceActivation()",
+    "RegisterSessionCommands -> _commandRouter.Register(\"accessibility-audit\")"
+  ],
+  "src/BookProof.App/Studio/Ink/StudioWindow.Ink.cs": [
+    "RegisterInkCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Navigation/StudioWindow.Bookmarks.cs": [
+    "RegisterBookmarkCommands -> Reader.RegisterCommands(_commandRouter)",
+    "RegisterBookmarkCommands -> _commandRouter.RegisterContentGroup(RegisterReadingRibbonCommands)",
+    "RegisterBookmarkCommands -> _commandRouter.RegisterContentGroup(RegisterSourcePages)"
+  ],
+  "src/BookProof.App/Studio/Navigation/StudioWindow.Explorer.cs": [
+    "RegisterBookNavigation -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Navigation/StudioWindow.SourcePages.cs": [
+    "RegisterSourcePages -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Navigation/StudioWindow.Sync.cs": [
+    "RegisterSynchronizationCommands -> _commandRouter.Register(\"sync\")",
+    "RegisterSynchronizationCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Pdf/StudioWindow.Pdf.cs": [
+    "RegisterPdfCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Print/StudioWindow.PreparationReviews.cs": [
+    "RegisterPreparationReviewCommands -> _commandRouter.Register(DetectChaptersCommand)",
+    "RegisterPreparationReviewCommands -> _commandRouter.Register(HeuristicsCommand)",
+    "RegisterPreparationReviewCommands -> _commandRouter.Register(NormalizeTextCommand)",
+    "RegisterPreparationReviewCommands -> _commandRouter.Register(PageBreakRulesCommand)"
+  ],
+  "src/BookProof.App/Studio/Print/StudioWindow.PrintSettings.cs": [
+    "RegisterPrintCommands -> Printing.RegisterCommands(_commandRouter)",
+    "RegisterPrintCommands -> RegisterPreparationReviewCommands()",
+    "RegisterPrintCommands -> RegisterTransformRuleCommands()"
+  ],
+  "src/BookProof.App/Studio/Print/StudioWindow.TransformRules.cs": [
+    "RegisterTransformRuleCommands -> _commandRouter.Register(AddTextRuleCommand)",
+    "RegisterTransformRuleCommands -> _commandRouter.Register(CssRulesCommand)",
+    "RegisterTransformRuleCommands -> _commandRouter.Register(HtmlRulesCommand)",
+    "RegisterTransformRuleCommands -> _commandRouter.Register(MoveElementsCommand)",
+    "RegisterTransformRuleCommands -> _commandRouter.Register(TextRulesCommand)"
+  ],
+  "src/BookProof.App/Studio/References/StudioWindow.ReferenceCommands.cs": [
+    "RegisterReferenceCommands -> RegisterZoteroCommands()",
+    "RegisterReferenceCommands -> references.RegisterLibrary(_commandRouter.Register)",
+    "RegisterReferenceCommands -> references.RegisterTools(_commandRouter.Register)"
+  ],
+  "src/BookProof.App/Studio/Review/Decisions/StudioWindow.ReviewBatches.cs": [
+    "RegisterDecisionCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.CompareOptions.cs": [
+    "RegisterComparisonOptionCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.Find.cs": [
+    "RegisterFindCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.Problems.cs": [
+    "RegisterProblemNavigation -> RegisterValidationRibbonCommands()",
+    "RegisterProblemNavigation -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.ReferenceSources.cs": [
+    "RegisterReferenceSources -> _commandRouter.Register([ReferenceSourceCommands.Original, ReferenceSourceCommands.Pdf])"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.Review.cs": [
+    "RegisterChangeNavigation -> commands.Register(_commandRouter)",
+    "RegisterComparisonCommands -> RegisterChangeNavigation()",
+    "RegisterComparisonCommands -> RegisterComparisonOptionCommands()",
+    "RegisterComparisonCommands -> RegisterComparisonTools()",
+    "RegisterComparisonCommands -> RegisterDecisionCommands()",
+    "RegisterComparisonCommands -> _commandRouter.Register(\"validation\")",
+    "RegisterComparisonCommands -> _commandRouter.Register(\"validation-profile\")",
+    "RegisterComparisonCommands -> _commandRouter.Register([\"validation-epub2\", \"validation-epub3\"])",
+    "RegisterComparisonCommands -> _commandRouter.RegisterContentGroup(RegisterProblemNavigation)"
+  ],
+  "src/BookProof.App/Studio/Review/StudioWindow.SourceComparison.cs": [
+    "RegisterComparisonTools -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Ribbon/Reading/StudioWindow.ReadingRibbons.cs": [
+    "RegisterReadingRibbonCommands -> navigation.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Ribbon/StudioWindow.ApplicationMenu.cs": [
+    "RegisterApplicationMenu -> QuickAccess.RegisterRecent(_commandRouter)",
+    "RegisterApplicationMenu -> _commandRouter.Register(\"application-menu\")",
+    "RegisterProjectCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Ribbon/StudioWindow.BookColors.cs": [
+    "RegisterBookColorCommands -> _commandRouter.Register(\"use-design-colors\")",
+    "RegisterBookColorCommands -> _commandRouter.Register(BookColorsCommand)",
+    "RegisterBookColorCommands -> _commandRouter.Register([\"edit-book-palette\", \"custom-book-colors\"])",
+    "RegisterBookColorCommands -> _commandRouter.RegisterPrefix(BookColorsPrefix)"
+  ],
+  "src/BookProof.App/Studio/Ribbon/StudioWindow.DesignGallery.cs": [
+    "RegisterBookDesignCommands -> RegisterBookColorCommands()",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"apply-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"delete-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"duplicate-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"edit-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"export-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"import-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"new-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"preview-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"rename-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.Register(\"restore-book-design\")",
+    "RegisterBookDesignCommands -> _commandRouter.RegisterPrefix(\"apply-design:\")"
+  ],
+  "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonAppearance.cs": [
+    "RegisterColorCommands -> _commandRouter.Register(\"color-default\")",
+    "RegisterColorCommands -> _commandRouter.Register([\"custom-text-color\", \"custom-highlight\"])",
+    "RegisterPresentationCommands -> foreach commands in _runtime.PresentationCommands commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs": [
+    "RegisterActiveDocumentActions -> _commandRouter.Register(\"validate-active-source\")",
+    "RegisterRibbonChoices -> _commandRouter.Register(\"change-status-filter\")",
+    "RegisterRibbonChoices -> _commandRouter.Register([\"proof-scope-book\", \"proof-scope-section\", \"proof-scope-selection\"])",
+    "RegisterRibbonChoices -> _commandRouter.Register([\"review-filter-all\", \"review-filter-pending\", \"review-filter-reviewed\", \"review-filter-skipped\", \"review-filter-restored\"])",
+    "RegisterRibbonCommands -> RegisterAutomationCommands()",
+    "RegisterRibbonCommands -> RegisterBookmarkCommands()",
+    "RegisterRibbonCommands -> RegisterColorCommands()",
+    "RegisterRibbonCommands -> RegisterPresentationCommands()",
+    "RegisterRibbonCommands -> RegisterPrintCommands()",
+    "RegisterRibbonCommands -> RegisterRibbonChoices()",
+    "RegisterRibbonCommands -> RegisterRibbonLayouts()",
+    "RegisterRibbonCommands -> _commandRouter.Register(\"footnote-go-reference\")",
+    "RegisterRibbonCommands -> _commandRouter.Register(\"maximize-editor\")",
+    "RegisterRibbonCommands -> _commandRouter.Register(\"open-link-target\")",
+    "RegisterRibbonCommands -> _commandRouter.Register(\"swap-text-panes\")",
+    "RegisterRibbonCommands -> _commandRouter.Register(\"toggle-page-markers\")",
+    "RegisterRibbonCommands -> _commandRouter.RegisterContentGroup(RegisterActiveDocumentActions)",
+    "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)",
+    "RegisterRibbonCommands -> foreach gap in _ribbonGaps.Values _commandRouter.Register(gap.Id)",
+    "RegisterRibbonLayouts -> _commandRouter.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"
+  ],
+  "src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs": [
+    "RegisterValidationRibbonCommands -> ProblemFilterCommands.Register(_commandRouter)",
+    "RegisterValidationRibbonCommands -> ValidationRunCommands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Shell/Commands/StudioWindow.Actions.cs": [
+    "AttachActions -> RegisterCommands()",
+    "RegisterCommands -> RegisterApplicationMenu()",
+    "RegisterCommands -> RegisterBookNavigation()",
+    "RegisterCommands -> RegisterCommandMenus()",
+    "RegisterCommands -> RegisterComparisonCommands()",
+    "RegisterCommands -> RegisterContentsCommands()",
+    "RegisterCommands -> RegisterDocumentPaneCommands()",
+    "RegisterCommands -> RegisterDocumentViewCommands()",
+    "RegisterCommands -> RegisterFileCommands()",
+    "RegisterCommands -> RegisterFileStructureCommands()",
+    "RegisterCommands -> RegisterFindCommands()",
+    "RegisterCommands -> RegisterFootnoteCommands()",
+    "RegisterCommands -> RegisterHistoryCommands()",
+    "RegisterCommands -> RegisterNamedLayouts()",
+    "RegisterCommands -> RegisterPageMarkerCommands()",
+    "RegisterCommands -> RegisterPasteCommands()",
+    "RegisterCommands -> RegisterPdfCommands()",
+    "RegisterCommands -> RegisterReferenceCommands()",
+    "RegisterCommands -> RegisterResourceCommands()",
+    "RegisterCommands -> RegisterRibbonCommands()",
+    "RegisterCommands -> RegisterSourceCommands()",
+    "RegisterCommands -> RegisterStyleCommands()",
+    "RegisterCommands -> RegisterSynchronizationCommands()",
+    "RegisterCommands -> RegisterWorkspaceCommands()",
+    "RegisterCommands -> _commandRouter.Register(\"command-search\")",
+    "RegisterCommands -> _commandRouter.Register(\"licenses\")",
+    "RegisterCommands -> _commandRouter.Register(\"search-everywhere\")",
+    "RegisterCommands -> _commandRouter.RegisterContentGroup(RegisterEditingCommands)",
+    "RegisterCommands -> _commandRouter.RegisterGroup(RegisterSessionCommands)"
+  ],
+  "src/BookProof.App/Studio/Shell/Commands/StudioWindow.CommandMenus.cs": [
+    "RegisterCommandMenus -> _commandRouter.Register([\"settings\", \"line-spacing\", \"heading\", \"text-color\", \"highlight\"])"
+  ],
+  "src/BookProof.App/Studio/Shell/Docking/StudioWindow.NamedLayouts.cs": [
+    "RegisterNamedLayouts -> _commandRouter.Register(ManageLayoutsCommand)",
+    "RegisterNamedLayouts -> _commandRouter.Register(SaveLayoutAsCommand)",
+    "RegisterNamedLayouts -> _commandRouter.RegisterPrefix(NamedLayoutPrefix)"
+  ],
+  "src/BookProof.App/Studio/Shell/StudioWindow.cs": [
+    "Named -> RegisterControl(_names)"
+  ],
+  "src/BookProof.App/Studio/Shell/StudioWindow.InterfaceLanguage.cs": [
+    "RegisterInterfaceLanguageCommands -> _commandRouter.Register([\"interface-language-system\", \"interface-language-english\", \"interface-language-serbian\", \"interface-language-serbian-cyrillic\"])"
+  ],
+  "src/BookProof.App/Studio/Shell/StudioWindow.WorkspaceLayout.cs": [
+    "RegisterAppearanceCommands -> RegisterInterfaceLanguageCommands()",
+    "RegisterAppearanceCommands -> _commandRouter.Register(\"paper-theme\")",
+    "RegisterAppearanceCommands -> _commandRouter.Register([..StudioThemes.Choices.Select(choice => choice.Command)])",
+    "RegisterLayoutCommands -> commands.Register(_commandRouter)",
+    "RegisterPanelCommands -> DockCommands.Register(_commandRouter)",
+    "RegisterPanelCommands -> PanelFocusCommands.Register(_commandRouter)",
+    "RegisterPanelCommands -> PanelToggles.Register(_commandRouter)",
+    "RegisterPanelCommands -> layout.Register(_commandRouter)",
+    "RegisterWorkspaceActivation -> StudioWorkspaces.Register(_commandRouter)",
+    "RegisterWorkspaceCommands -> RegisterAppearanceCommands()",
+    "RegisterWorkspaceCommands -> RegisterCustomWorkspaces()",
+    "RegisterWorkspaceCommands -> RegisterDocumentTabCommands()",
+    "RegisterWorkspaceCommands -> RegisterLayoutCommands()",
+    "RegisterWorkspaceCommands -> RegisterPanelCommands()",
+    "RegisterWorkspaceCommands -> RegisterReferenceSources()"
+  ],
+  "src/BookProof.App/Studio/Shell/Workspaces/StudioWindow.CustomWorkspaces.cs": [
+    "RegisterCustomWorkspaces -> _commandRouter.Register(CustomizeWorkspaceCommand)",
+    "RegisterCustomWorkspaces -> _commandRouter.Register(ExportWorkspaceCommand)",
+    "RegisterCustomWorkspaces -> _commandRouter.Register(ImportWorkspaceCommand)",
+    "RegisterCustomWorkspaces -> _commandRouter.RegisterPrefix(CustomWorkspacePrefix)",
+    "RegisterCustomWorkspaces -> foreach template in _runtime.WorkspaceTemplates _commandRouter.Register(TemplatePrefix + template.Id)"
+  ],
+  "src/BookProof.App/Studio/Shell/Workspaces/StudioWorkspaces.cs": [
+    "Register -> WorkspaceRegistry.Register(router)"
+  ],
+  "src/BookProof.App/Studio/Structure/StudioWindow.Attributes.cs": [
+    "RegisterAttributeCommands -> _commandRouter.Register(\"element-attributes\")"
+  ],
+  "src/BookProof.App/Studio/Structure/StudioWindow.Files.cs": [
+    "RegisterFileStructureCommands -> commands.Register(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Structure/StudioWindow.Metadata.cs": [
+    "RegisterContentsCommands -> StructureEditor.RegisterContents(_commandRouter)",
+    "RegisterMetadataCommands -> StructureEditor.RegisterPackage(_commandRouter)"
+  ],
+  "src/BookProof.App/Studio/Structure/StudioWindow.ResourceInspection.cs": [
+    "RegisterResourceCommands -> _commandRouter.Register(\"replace-resource\")"
+  ],
+  "src/BookProof.App/Studio/Structure/StudioWindow.ZoteroConnection.cs": [
+    "RegisterZoteroCommands -> ZoteroWorkflow.Register(_commandRouter.Register)"
+  ],
+  "src/BookProof.Automation/AutomationCommands.cs": [
+    "Register -> router.Register(Apply)",
+    "Register -> router.Register(DryRun)",
+    "Register -> router.Register(Export)",
+    "Register -> router.Register(Import)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.DocumentSurfaces/DocumentFlowCommands.cs": [
+    "Register -> router.Register(\"show-blocks\")",
+    "Register -> router.Register(\"show-formatting\")",
+    "Register -> router.Register(\"show-ocr-diffs\")",
+    "Register -> router.Register(Book)",
+    "Register -> router.Register(Chapter)",
+    "Register -> router.Register(Continuous)",
+    "Register -> router.Register(Hidden)",
+    "Register -> router.Register(Line)",
+    "Register -> router.Register(Marks)",
+    "Register -> router.Register(Pages)",
+    "Register -> router.Register(Ruler)",
+    "Register -> router.Register(Whitespace)",
+    "Register -> router.Register(Zigzag)"
+  ],
+  "src/BookProof.DocumentSurfaces/DocumentPaneCommands.cs": [
+    "Register -> router.Register(Close)",
+    "Register -> router.Register(Down)",
+    "Register -> router.Register(FloatDocument)",
+    "Register -> router.Register(Redock)",
+    "Register -> router.Register(Right)"
+  ],
+  "src/BookProof.DocumentSurfaces/DocumentTabCommands.cs": [
+    "Register -> router.Register(Close)",
+    "Register -> router.Register(Left)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Pin)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(Right)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.DocumentSurfaces/DocumentViewCommands.cs": [
+    "Register -> router.Register(Code)",
+    "Register -> router.Register(Design)",
+    "Register -> router.Register(Document)",
+    "Register -> router.Register(Reset)",
+    "Register -> router.Register(Source)",
+    "Register -> router.Register(Split)",
+    "Register -> router.Register(WordWrap)"
+  ],
+  "src/BookProof.DocumentSurfaces/InkCommands.cs": [
+    "Register -> router.Register(Eraser)",
+    "Register -> router.Register(Marker)",
+    "Register -> router.Register(Pen)",
+    "Register -> router.Register(Pencil)"
+  ],
+  "src/BookProof.EpubStructure/ContentsCommands.cs": [
+    "Register -> router.Register(Edit)",
+    "Register -> router.Register(Generate)",
+    "Register -> router.Register(Overview)",
+    "Register -> router.Register(PageList)"
+  ],
+  "src/BookProof.EpubStructure/EpubFileCommands.cs": [
+    "Register -> router.Register(Add)",
+    "Register -> router.Register(MoveDown)",
+    "Register -> router.Register(MoveUp)",
+    "Register -> router.Register(References)",
+    "Register -> router.Register(Remove)",
+    "Register -> router.Register(Rename)",
+    "Register -> router.Register(SectionBreak)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.EpubStructure/Package/EpubStructureEditor.Contents.cs": [
+    "RegisterContents -> contents.Register(router)"
+  ],
+  "src/BookProof.EpubStructure/Package/EpubStructureEditor.cs": [
+    "RegisterPackage -> package.Register(router)"
+  ],
+  "src/BookProof.EpubStructure/PackageCommands.cs": [
+    "Register -> router.Register(Cover)",
+    "Register -> router.Register(Manifest)",
+    "Register -> router.Register(Metadata)"
+  ],
+  "src/BookProof.Findings/Navigation/ProblemNavigationCommands.cs": [
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Findings/Navigation/ValidationRunCommands.cs": [
+    "Register -> router.Register(CancelValidation)",
+    "Register -> router.Register(EpubCheck)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Findings/ProblemFilterCommands.cs": [
+    "Register -> foreach command in Severities router.Register(command.Id)",
+    "Register -> foreach command in ValidationCategoryCommands.Commands router.Register(command.Id)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Findings/Reports/ValidationReportCommands.cs": [
+    "Register -> router.Register(Html)",
+    "Register -> router.Register(Report)",
+    "Register -> router.Register(Text)"
+  ],
+  "src/BookProof.Formatting/FontCommands.cs": [
+    "Register -> router.Register(Decrease)",
+    "Register -> router.Register(Increase)",
+    "Register -> router.Register(SmallCaps)",
+    "Register -> router.RegisterPrefix(CharacterChoices.FontFamilyCommandPrefix)",
+    "Register -> router.RegisterPrefix(CharacterChoices.FontSizeCommandPrefix)"
+  ],
+  "src/BookProof.Formatting/InlineFormattingCommands.cs": [
+    "Register -> router.Register(Apply)",
+    "Register -> router.Register(Bold)",
+    "Register -> router.Register(Clear)",
+    "Register -> router.Register(Copy)",
+    "Register -> router.Register(Italic)",
+    "Register -> router.Register(Strikethrough)",
+    "Register -> router.Register(Subscript)",
+    "Register -> router.Register(Superscript)",
+    "Register -> router.Register(Underline)"
+  ],
+  "src/BookProof.Formatting/StyleCommands.cs": [
+    "Register -> router.Register(Delete)",
+    "Register -> router.Register(Duplicate)",
+    "Register -> router.Register(Export)",
+    "Register -> router.Register(FindInstances)",
+    "Register -> router.Register(FromSelection)",
+    "Register -> router.Register(Import)",
+    "Register -> router.Register(Inventory)",
+    "Register -> router.Register(Merge)",
+    "Register -> router.Register(Modify)",
+    "Register -> router.Register(New)",
+    "Register -> router.Register(Optimize)",
+    "Register -> router.Register(RemoveUnused)",
+    "Register -> router.Register(Rename)",
+    "Register -> router.Register(Replace)",
+    "Register -> router.Register(Themes)",
+    "Register -> router.Register(Update)",
+    "Register -> router.Register(Usage)",
+    "Register -> router.RegisterGroup(lambda)",
+    "Register -> router.RegisterGroup(lambda)",
+    "Register -> router.RegisterPrefix(DeletePrefix)",
+    "Register -> router.RegisterPrefix(DuplicatePrefix)",
+    "Register -> router.RegisterPrefix(ModifyPrefix)",
+    "Register -> router.RegisterPrefix(RenamePrefix)",
+    "Register -> router.RegisterPrefix(SelectPrefix)",
+    "Register -> router.RegisterPrefix(UpdatePrefix)"
+  ],
+  "src/BookProof.Formatting/TypographyCommands.cs": [
+    "Register -> router.Register(\"case-lower\")",
+    "Register -> router.Register(\"case-sentence\")",
+    "Register -> router.Register(\"case-upper\")",
+    "Register -> router.Register(ChangeCase)",
+    "Register -> router.Register(Dash)",
+    "Register -> router.Register(Hyphen)",
+    "Register -> router.Register(Quotes)",
+    "Register -> router.Register(Review)",
+    "Register -> router.Register(Space)",
+    "Register -> router.Register(Symbol)",
+    "Register -> router.Register(Variants)"
+  ],
+  "src/BookProof.Navigation/BookNavigationCommands.cs": [
+    "Register -> router.Register(Back)",
+    "Register -> router.Register(Book)",
+    "Register -> router.Register(Forward)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Notes)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.RegisterContentGroup(lambda)"
+  ],
+  "src/BookProof.PdfEvidence/PdfCommands.cs": [
+    "Register -> router.Register(ClearRegion)",
+    "Register -> router.Register(Continuous)",
+    "Register -> router.Register(Detach)",
+    "Register -> router.Register(FitPage)",
+    "Register -> router.Register(FitWidth)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Night)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(Region)",
+    "Register -> router.Register(RemoveAnchor)",
+    "Register -> router.Register(ResetAnchors)",
+    "Register -> router.Register(Retry)",
+    "Register -> router.Register(SetAnchor)",
+    "Register -> router.Register(Verify)",
+    "Register -> router.Register(ZoomIn)",
+    "Register -> router.Register(ZoomOut)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Proofing/ProofingCommands.cs": [
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(Reveal)",
+    "Register -> router.Register(Show)",
+    "Register -> router.Register(id)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Proofing/ProofingCorrectionCommands.cs": [
+    "Register -> router.Register(Exclude)",
+    "Register -> router.Register(IgnoreAll)",
+    "Register -> router.Register(IgnoreOnce)",
+    "Register -> router.Register(Replace)",
+    "Register -> router.Register(ReplaceAll)",
+    "Register -> router.Register(ReplaceListed)"
+  ],
+  "src/BookProof.Proofing/ProofingScanCommands.cs": [
+    "Register -> router.Register(Check)",
+    "Register -> router.Register(Grammar)",
+    "Register -> router.Register(Ligatures)",
+    "Register -> router.Register(Ocr)",
+    "Register -> router.Register(Spelling)",
+    "Register -> router.Register(Typography)"
+  ],
+  "src/BookProof.Proofing/ProofingSettingsCommands.cs": [
+    "Register -> router.Register(Autocorrect)",
+    "Register -> router.Register(Dictionaries)",
+    "Register -> router.Register(Export)",
+    "Register -> router.Register(Ignores)",
+    "Register -> router.Register(Import)",
+    "Register -> router.Register(Languages)",
+    "Register -> router.Register(Live)",
+    "Register -> router.Register(Options)",
+    "Register -> router.Register(PersonalWord)",
+    "Register -> router.Register(ProjectWord)",
+    "Register -> router.Register(Replacements)",
+    "Register -> router.Register(Rules)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Reading/AnnotationCommands.cs": [
+    "Register -> router.Register(Edit)",
+    "Register -> router.Register(Go)",
+    "Register -> router.Register(Highlight)",
+    "Register -> router.Register(Note)",
+    "Register -> router.Register(Remove)",
+    "Register -> router.Register(Underline)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Reading/AnnotationDisplayCommands.cs": [
+    "Register -> foreach color in ReadingAnnotations.Colors router.Register(Swatch(color))",
+    "Register -> router.Register(Both)",
+    "Register -> router.Register(Left)",
+    "Register -> router.Register(Narrower)",
+    "Register -> router.Register(None)",
+    "Register -> router.Register(Right)",
+    "Register -> router.Register(Show)",
+    "Register -> router.Register(Wider)"
+  ],
+  "src/BookProof.Reading/BookmarkCommands.cs": [
+    "Register -> router.Register(Add)",
+    "Register -> router.Register(Go)",
+    "Register -> router.Register(Remove)",
+    "Register -> router.Register(Rename)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Reading/Panels/ReadingTools.Commands.cs": [
+    "RegisterCommands -> annotations.Register(router)",
+    "RegisterCommands -> bookmarks.Register(router)",
+    "RegisterCommands -> display.Register(router)",
+    "RegisterCommands -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Reading/ReadingNavigationCommands.cs": [
+    "Register -> router.Register(Clean)",
+    "Register -> router.Register(First)",
+    "Register -> router.Register(Justify)",
+    "Register -> router.Register(Last)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(ScreenBack)",
+    "Register -> router.Register(ScreenForward)"
+  ],
+  "src/BookProof.Reading/SourcePageCommands.cs": [
+    "Register -> router.Register(GoToPage)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)"
+  ],
+  "src/BookProof.References/ReferenceCommandBindings.cs": [
+    "RegisterLibrary -> register(Add)",
+    "RegisterLibrary -> register(Import)",
+    "RegisterLibrary -> register(Link)",
+    "RegisterTools -> register(Bibliography)",
+    "RegisterTools -> register(Compare)",
+    "RegisterTools -> register(Coordinates)",
+    "RegisterTools -> register(Edit)",
+    "RegisterTools -> register(Locators)",
+    "RegisterTools -> register(Refresh)",
+    "RegisterTools -> register(Settings)",
+    "RegisterTools -> register(Style)",
+    "RegisterTools -> register(Unlink)",
+    "RegisterTools -> register(Usage)"
+  ],
+  "src/BookProof.Review/ChangeQueueCommands.cs": [
+    "Register -> router.Register(First)",
+    "Register -> router.Register(Group)",
+    "Register -> router.Register(Last)",
+    "Register -> router.Register(Next)",
+    "Register -> router.Register(Previous)",
+    "Register -> router.Register(Reviewed)",
+    "Register -> router.Register(Skip)",
+    "Register -> router.Register(Unresolved)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Review/ComparisonCommands.cs": [
+    "Register -> router.Register(All)",
+    "Register -> router.Register(Granularity)",
+    "Register -> router.Register(Hidden)",
+    "Register -> router.Register(Hyphens)",
+    "Register -> router.Register(Main)",
+    "Register -> router.Register(Notes)",
+    "Register -> router.Register(Whitespace)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Review/ComparisonTools.cs": [
+    "Register -> router.Register(Report)",
+    "Register -> router.Register(Settings)",
+    "Register -> router.Register(Sources)",
+    "Register -> router.Register(Types)",
+    "Register -> router.Register(Uniform)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Review/ReviewCommands.cs": [
+    "Register -> router.Register(Accept)",
+    "Register -> router.Register(Apply)",
+    "Register -> router.Register(File)",
+    "Register -> router.Register(Restore)",
+    "Register -> router.Register(Selected)",
+    "Register -> router.Register(Visible)",
+    "Register -> router.Register(WholeBook)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.RichContent/ApparatusCommands.cs": [
+    "Register -> router.Register(Endnote)",
+    "Register -> router.Register(Footnote)",
+    "Register -> router.Register(Index)",
+    "Register -> router.Register(IndexEntry)",
+    "Register -> router.Register(Remove)",
+    "Register -> router.Register(Renumber)"
+  ],
+  "src/BookProof.RichContent/ImageCommands.cs": [
+    "Register -> router.Register(Align)",
+    "Register -> router.Register(Edit)",
+    "Register -> router.Register(Remove)"
+  ],
+  "src/BookProof.RichContent/LinkCommands.cs": [
+    "Register -> router.Register(CrossReference)",
+    "Register -> router.Register(Link)"
+  ],
+  "src/BookProof.RichContent/ListCommands.cs": [
+    "Register -> router.Register(Bulleted)",
+    "Register -> router.Register(Indent)",
+    "Register -> router.Register(Numbered)",
+    "Register -> router.Register(Outdent)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.RichContent/MarkerCommands.cs": [
+    "Register -> router.Register(Anchor)",
+    "Register -> router.Register(NextPage)",
+    "Register -> router.Register(Page)",
+    "Register -> router.Register(ScanPage)",
+    "Register -> router.Register(ThematicBreak)"
+  ],
+  "src/BookProof.RichContent/TableCommands.cs": [
+    "Register -> foreach action in Actions router.Register(action.Id)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Shell/Dialogs/History/HistoryCommand.cs": [
+    "Register -> router.Register(\"history\")"
+  ],
+  "src/BookProof.Shell/Docking/DockCommands.cs": [
+    "Register -> Register(router)",
+    "Register -> foreach action in actions router.Register(action.Command(pane))"
+  ],
+  "src/BookProof.Shell/Docking/PanelToggles.cs": [
+    "Register -> Register(router)",
+    "Register -> RegisterToggle(command)",
+    "Register -> foreach pane in Defaults.Select(slot => slot.Id).Concat(installed.Where(IsModulePane)) RegisterToggle(TogglePanelPrefix + pane)",
+    "Register -> router.Register(command)"
+  ],
+  "src/BookProof.Shell/DraftCommands.cs": [
+    "Register -> router.Register(Apply)",
+    "Register -> router.Register(Discard)",
+    "Register -> router.Register(Pending)",
+    "Register -> router.Register(Redo)",
+    "Register -> router.Register(Selected)",
+    "Register -> router.Register(Undo)"
+  ],
+  "src/BookProof.Shell/LayoutCommands.cs": [
+    "Register -> router.Register(Compare)",
+    "Register -> router.Register(CompareMode)",
+    "Register -> router.Register(Edit)",
+    "Register -> router.Register(EditMode)",
+    "Register -> router.Register(Pdf)",
+    "Register -> router.Register(Reset)",
+    "Register -> router.Register(Save)",
+    "Register -> router.Register(ThreeWay)",
+    "Register -> router.Register(TwoWay)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Shell/PanelFocusCommands.cs": [
+    "Register -> foreach command in Navigation.Concat(Tools) router.Register(command.Id)"
+  ],
+  "src/BookProof.Shell/PanelLayoutCommands.cs": [
+    "Register -> router.Register(Automatic)",
+    "Register -> router.Register(Balance)",
+    "Register -> router.Register(Collapse)",
+    "Register -> router.Register(Divider)",
+    "Register -> router.Register(Dock)",
+    "Register -> router.Register(Hide)",
+    "Register -> router.Register(Refresh)"
+  ],
+  "src/BookProof.Shell/Projects/ProjectFileCommands.cs": [
+    "Register -> router.Register(Export)",
+    "Register -> router.Register(OpenProject)",
+    "Register -> router.Register(Original)",
+    "Register -> router.Register(Pdf)",
+    "Register -> router.Register(Readiness)",
+    "Register -> router.Register(RemoveOriginal)",
+    "Register -> router.Register(RemoveRevision)",
+    "Register -> router.Register(Revision)",
+    "Register -> router.Register(Save)",
+    "Register -> router.Register(ShowBlock)"
+  ],
+  "src/BookProof.Shell/Projects/ProjectLifecycleCommands.cs": [
+    "Register -> router.Register(Close)",
+    "Register -> router.Register(Create)",
+    "Register -> router.Register(Properties)",
+    "Register -> router.Register(Revert)",
+    "Register -> router.Register(SaveAs)"
+  ],
+  "src/BookProof.Shell/WorkspaceRegistry.cs": [
+    "Register -> router.Register(command)"
+  ],
+  "src/BookProof.SourceEditing/SourceCommands.cs": [
+    "Register -> foreach command in Definitions router.Register(command.Id)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.SourceEditing/SourceCompletionCommands.cs": [
+    "Register -> router.Register(Automatic)",
+    "Register -> router.Register(Complete)",
+    "Register -> router.Register(Stylesheet)"
+  ],
+  "src/BookProof.SourceEditing/SourceLanguageCommands.cs": [
+    "Register -> router.Register(Detect)",
+    "Register -> router.Register(Document)",
+    "Register -> router.Register(Element)",
+    "Register -> router.Register(Menu)"
+  ],
+  "src/BookProof.SourceEditing/SourceTransformCommands.cs": [
+    "Register -> router.Register(Clean)",
+    "Register -> router.Register(Configure)",
+    "Register -> router.Register(Format)",
+    "Register -> router.Register(Rename)",
+    "Register -> router.Register(Scope)",
+    "Register -> router.Register(Unwrap)",
+    "Register -> router.Register(Wrap)",
+    "Register -> router.Register([Chapter, Book, Selection])"
+  ],
+  "src/BookProof.Synchronization/SyncCommands.cs": [
+    "Register -> foreach group in Groups router.Register(group.Id)",
+    "Register -> foreach mode in Modes router.Register(mode.Id)",
+    "Register -> router.Register(Now)",
+    "Register -> router.Register(Smooth)",
+    "Register -> router.RegisterGroup(lambda)"
+  ],
+  "src/BookProof.Zotero/Presentation/ZoteroCommandState.cs": [
+    "Register -> register(ConnectWeb)",
+    "Register -> register(Desktop)",
+    "Register -> register(DisconnectWeb)",
+    "Register -> register(Library)",
+    "Register -> register(RefreshWeb)"
+  ]
+}
