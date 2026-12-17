@@ -16,3 +16,4 @@ global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.Projection;
 global using Vipl.BookProof.BookModel;
 global using Vipl.BookProof.Markup;
+global using Vipl.BookProof.PortableStorage;

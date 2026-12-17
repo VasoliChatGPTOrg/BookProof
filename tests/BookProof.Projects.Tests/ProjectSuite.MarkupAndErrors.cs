@@ -18,7 +18,7 @@ public sealed partial class ProjectSuite
         try
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
-            var resources = ErrorText.Resources.GetResourceSet( CultureInfo.CurrentUICulture, true, true )!;
+            var resources = BookModelErrors.Resources.GetResourceSet( CultureInfo.CurrentUICulture, true, true )!;
             foreach ( DictionaryEntry entry in resources )
             {
                 if ( entry.Value is string text )

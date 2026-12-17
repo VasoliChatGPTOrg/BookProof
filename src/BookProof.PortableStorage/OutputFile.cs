@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.PortableStorage;
 
 /// <summary>Writes a file a feature exports, without ever replacing one of the inputs the workspace protects.</summary>
 public static class OutputFile
@@ -48,7 +48,7 @@ public static class OutputFile
             var target = info.ResolveLinkTarget( true )?.FullName;
             if ( target is null || depth >= MaximumLinkDepth )
             {
-                throw new IOException( ErrorText.Format( ErrorText.CannotResolveTheExportPath, next ) );
+                throw new IOException( ErrorText.Format( StorageErrors.CannotResolveTheExportPath, next ) );
             }
 
             resolved = ResolveLinks( Path.GetFullPath( target ), depth + 1 );

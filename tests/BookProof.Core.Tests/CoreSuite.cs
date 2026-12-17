@@ -1,5 +1,4 @@
-using System.Globalization;
-using Vipl.BookProof.Core.Localization;
+using System.Xml.Linq;
 using Xunit;
 
 namespace Vipl.BookProof.Tests;
@@ -39,15 +38,43 @@ public sealed class CoreSuite
     [ InlineData( null, false ) ]
     public void PortableNames( string? name, bool valid ) => Assert.Equal( valid, PortableIdentifier.IsValid( name ) );
 
-    // #643. Core must resolve its own localized failure even when no application module is loaded.
-    [ Theory ]
-    [ InlineData( "sr-Latn" ) ]
-    [ InlineData( "sr-Cyrl" ) ]
-    public void ExportPathError( string language )
+    // #643. A feature dependency or embedded catalog would make feature edits rebuild the shared assembly.
+    [ Fact ]
+    public void ContractsStayIndependent()
     {
-        var key = nameof( ErrorText.CannotResolveTheExportPath );
-        var translated = ErrorText.Lookup( key, CultureInfo.GetCultureInfo( language ) );
-        Assert.NotEqual( ErrorText.Lookup( key, CultureInfo.InvariantCulture ), translated );
-        Assert.Contains( "book.epub", ErrorText.Format( translated, "book.epub" ), StringComparison.Ordinal );
+        var assembly = typeof( DocumentLocation ).Assembly;
+        Assert.Empty( assembly.GetManifestResourceNames() );
+        using var source = typeof( CoreSuite ).Assembly.GetManifestResourceStream( "CoreProject" )!;
+        var project = XElement.Load( source );
+        Assert.Empty( project.Descendants( "BookProofModuleReference" ) );
+        Assert.Empty( project.Descendants( "ProjectReference" ) );
+        Assert.Empty( project.Descendants( "PackageReference" ) );
+    }
+
+    // #643. Immutable values from separate modules must hash alike regardless of backing storage.
+    [ Fact ]
+    public void ContentBasedEquality()
+    {
+        ImmutableArray<int> first = [ 3, 7 ];
+        ImmutableArray<int> second = [ 3, 7 ];
+        Assert.True( ContentEquality.Same( first, second ) );
+        Assert.Equal( ContentEquality.Hash( first ), ContentEquality.Hash( second ) );
+        Assert.False( ContentEquality.Same( default, ImmutableArray<int>.Empty ) );
+        Assert.False( ContentEquality.Same( first, [ 7, 3 ] ) );
+    }
+
+    // #643. Disposing a nested callback guard twice must leave its outer owner suppressed.
+    [ Fact ]
+    public void NestedSuppression()
+    {
+        var scope = new SuppressionScope();
+        using ( scope.Enter() )
+        {
+            var nested = scope.Enter();
+            nested.Dispose();
+            nested.Dispose();
+            Assert.True( scope.Suppressed );
+        }
+        Assert.False( scope.Suppressed );
     }
 }

@@ -82,7 +82,7 @@ public sealed class ProjectPolicyTests
     // #521. Both host and domain catalogs must produce typed accessors at compile time.
     [ Theory ]
     [ InlineData( "App", "UiText", "internal" ) ]
-    [ InlineData( "Core", "ErrorText", "public" ) ]
+    [ InlineData( "PortableStorage", "StorageErrors", "public" ) ]
     public void CatalogsDeclareGeneratedAccess( string module, string name, string access )
     {
         var item = Assert.Single( Project( module ).Descendants( "AdditionalFiles" ), file => ( string? ) file.Attribute( "Include" ) == $"Localization/{name}.resx" );

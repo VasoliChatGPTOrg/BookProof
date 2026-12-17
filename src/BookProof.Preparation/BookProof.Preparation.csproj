@@ -4,6 +4,7 @@
     <Description>Reviewed preparation of a book revision: ordered text, CSS and HTML rules, OCR heuristics, text normalization, structure detection and automation plans.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
     <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Markup" ProjectPath="../BookProof.Markup/BookProof.Markup.csproj" />
     <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />

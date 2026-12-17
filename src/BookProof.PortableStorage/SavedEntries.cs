@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.PortableStorage;
 
 /// <summary>
 /// Reading policy for saved data. A value read with <see cref="Annotated"/> options satisfies the nullable annotations of

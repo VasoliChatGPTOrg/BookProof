@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Modules;
-using CoreErrorText = Vipl.BookProof.Core.Localization.ErrorText;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.App.Tests;
 
@@ -227,7 +227,7 @@ internal sealed partial class GuiSuite
         {
             // The catalog culture itself without parents, so a missing satellite assembly cannot pass by falling back to English.
             var cyrillic = CultureInfo.GetCultureInfo( "sr-Cyrl" );
-            foreach ( var resources in new[] { UiText.Resources, CoreErrorText.Resources } )
+            foreach ( var resources in new[] { UiText.Resources, BookModelErrors.Resources } )
             {
                 var english = resources.GetResourceSet( CultureInfo.InvariantCulture, true, false )!;
                 var translated = resources.GetResourceSet( cyrillic, true, false );

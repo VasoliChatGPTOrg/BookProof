@@ -3,6 +3,7 @@
        solution leaves them out and every file is inspected once, in the project that owns it (TD-45). CI and
        scripts/dependency-report.cjs build and list them by project path. -->
   <Project Path="src/BookProof.Core/BookProof.Core.csproj" />
+  <Project Path="src/BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
   <Project Path="src/BookProof.Markup/BookProof.Markup.csproj" />
   <Project Path="src/BookProof.BookModel/BookProof.BookModel.csproj" />
   <Project Path="src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
@@ -107,6 +108,7 @@
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />
   <Project Path="tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj" />
   <Project Path="tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj" />
+  <Project Path="tests/BookProof.PortableStorage.Tests/BookProof.PortableStorage.Tests.csproj" />
   <Project Path="tests/BookProof.Markup.Tests/BookProof.Markup.Tests.csproj" />
   <Project Path="tests/BookProof.BookModel.Tests/BookProof.BookModel.Tests.csproj" />
   <Project Path="tests/BookProof.SourceModel.Tests/BookProof.SourceModel.Tests.csproj" />

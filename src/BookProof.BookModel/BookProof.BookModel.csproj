@@ -4,6 +4,7 @@
     <Description>Book resources, EPUB loading and export, document sources and revisions.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/BookModelErrors.resx" CatalogNamespace="Vipl.BookProof.BookModel.Localization" CatalogAccess="public" CatalogResourceManager="true" />
     <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />

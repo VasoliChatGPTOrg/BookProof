@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Vipl.BookProof.PortableStorage.Tests</RootNamespace>
+  </PropertyGroup>
+  <Import Project="../../build/test-host/Tests.props" />
+  <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.PortableStorage" ProjectPath="../../src/BookProof.PortableStorage/BookProof.PortableStorage.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
+  </ItemGroup>
+</Project>
