@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Net;
 using System.Text.Json;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.Findings.Localization;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.ReviewEngine;

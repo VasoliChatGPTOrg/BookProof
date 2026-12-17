@@ -1,5 +1,4 @@
 using System.Globalization;
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.Findings.Tests;

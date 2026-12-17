@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Findings.Navigation;
 using Vipl.BookProof.Modules;
 using Xunit;
