@@ -63,7 +63,6 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         {
             Sources = [ new( Chapter, "cdx", 0, 3, [] ) ]
         };
-        FindingsRun Begin() => registry.Begin( FindingSource.Proofing, scope.Input );
         Assert.True( results.Publish( Begin(), scope, new(), [ issue ] ) );
         // #680. A rescan can publish the same finding while its confirmation dialog is open.
         var confirmed = results.Current( session )!;
@@ -88,6 +87,9 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         Assert.True( results.Current( session )!.Open.Single() == issue && !results.Ignored( session ).Any() );
         results.Clear( session );
         Assert.True( results.Current( session ) is null );
+        return;
+
+        FindingsRun Begin() => registry.Begin( FindingSource.Proofing, scope.Input );
     }
 
     // #650 and #677: source corrections and dictionary selection must use the same inherited language.
@@ -127,12 +129,16 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         ProofingDiagnostic accepted = new( Chapter, new( 4, 1 ), "y" );
         ProofingDiagnostic last = new( Chapter, new( 6, 1 ), "z" );
         ProofingList list = new( [ new( first, FindingResolution.Open ), new( accepted, FindingResolution.Accepted ), new( last, FindingResolution.Open ) ], accepted );
-        Assert.True( list.ContainsActive && list.Position == 0 && list.Unresolved is [ var start, var finish ] && start == first && finish == last );
+        Assert.True( list.ContainsActive );
+        Assert.Equal( 0, list.Position );
+        Assert.Equal( [ first, last ], list.Unresolved );
         Assert.True( list.Next( - 1 ) == first && list.Next( 1 ) == last );
         ProofingList end = new( list.Rows, last );
         Assert.True( end.Position == 2 && end.Next( 1 ) == first );
         ProofingList hidden = new( [ new( first, FindingResolution.Ignored ) ], last );
-        Assert.True( !hidden.ContainsActive && hidden.Unresolved.IsEmpty && hidden.Next( - 1 ) is null );
+        Assert.False( hidden.ContainsActive );
+        Assert.Empty( hidden.Unresolved );
+        Assert.Null( hidden.Next( - 1 ) );
     }
 
     // #602 (827e427b), #648 and #661. Workspace selection is local to a view even when two views share the same book.
