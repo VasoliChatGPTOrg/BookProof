@@ -153,10 +153,10 @@ public sealed class PrintSetupTests
 
         var commands = PrintRibbonCommands.Create();
         Dictionary<string, bool> toggles = new();
-        List<PrintRibbonCommand> availability = new();
+        List<PrintRibbonCommand> availability = [];
         workspace.RefreshPreviewCommands( commands, toggles.Add, availability.Add );
         Assert.Equal( "print-compare", Assert.Single( availability ).Id );
-        Assert.Equal( commands.Where( command => command.Checkable && command.Binding.Preview.HasValue ).Select( command => command.Id ), toggles.Keys );
+        Assert.Equal( commands.Where( command => command is { Checkable: true, Binding.Preview: not null } ).Select( command => command.Id ), toggles.Keys );
         Assert.Equal( panel.View.Guides, toggles[ "print-margin-guides" ] );
     }
 
