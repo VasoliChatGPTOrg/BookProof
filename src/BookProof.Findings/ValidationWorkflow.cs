@@ -26,8 +26,6 @@ public sealed class ValidationWorkflow(
         var input = FindingsInput.Of( session );
         return operations.RunAsync( async work =>
         {
-            bool Current() => work.IsCurrent && ReferenceEquals( current(), session ) && input.IsCurrent( FindingSource.Validation );
-
             if ( !Current() )
                 return;
             using var report = progress( work.Dispose );
@@ -45,6 +43,9 @@ public sealed class ValidationWorkflow(
             {
                 await present();
             }
+            return;
+
+            bool Current() => work.IsCurrent && ReferenceEquals( current(), session ) && input.IsCurrent( FindingSource.Validation );
         } );
     }
 }

@@ -52,12 +52,10 @@ public sealed class FindingNavigator( FindingsRegistry registry, ReviewAnalysis 
                     host.Report( reason );
                     return Task.CompletedTask;
                 }
-                if ( !ReferenceEquals( session.Project.After, revision ) )
-                {
-                    host.Report( FindingsText.AccessibilityFindingsStale );
-                    return Task.CompletedTask;
-                }
-                return AuditAsync( () => work.IsCurrent, work.Token );
+                if ( ReferenceEquals( session.Project.After, revision ) )
+                    return AuditAsync( () => work.IsCurrent, work.Token );
+                host.Report( FindingsText.AccessibilityFindingsStale );
+                return Task.CompletedTask;
             } );
         }
     }
