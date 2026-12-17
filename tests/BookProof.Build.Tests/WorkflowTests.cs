@@ -1,0 +1,135 @@
+using System.Globalization;
+using Xunit;
+using YamlDotNet.RepresentationModel;
+
+namespace Vipl.BookProof.Build.Tests;
+
+public sealed class WorkflowTests
+{
+    private const string Gui = "dotnet run --project tests/BookProof.App.Tests -c Release --no-build";
+    private static readonly YamlNode Workflow = Load();
+    private static readonly Dictionary<string, YamlNode> Jobs = ( ( YamlMappingNode ) Workflow[ "jobs" ] ).Children
+        .ToDictionary( pair => pair.Key.ToString(), pair => pair.Value );
+
+    private static YamlNode Load()
+    {
+        using var reader = File.OpenText( Path.Combine( Repository.Root, ".github", "workflows", "build.yml" ) );
+        var stream = new YamlStream();
+        stream.Load( reader );
+        return stream.Documents.Single().RootNode;
+    }
+
+    private static string? Field( YamlNode node, string key ) =>
+        ( ( YamlMappingNode ) node ).Children.TryGetValue( key, out var value ) ? value.ToString() : null;
+
+    private static IEnumerable<YamlNode> Steps( YamlNode job ) =>
+        ( ( YamlSequenceNode ) job[ "steps" ] ).Children;
+
+    // MOD-23, #666. Module builds run by default. Downstream work requires the owner's explicit integration input.
+    [ Fact ]
+    public void OnlyExplicitDispatchEnablesIntegration()
+    {
+        var input = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "run_integration" ];
+        Assert.Equal( "boolean", Field( input, "type" ) );
+        Assert.Equal( "false", Field( input, "default" ) );
+        Assert.False( string.IsNullOrWhiteSpace( Field( input, "description" ) ) );
+        foreach ( var id in new[] { "prepare", "module-builds" } )
+        {
+            Assert.DoesNotContain( Jobs[ id ].AllNodes.OfType<YamlScalarNode>(), node => node.Value?.Contains( "inputs.run_integration" ) == true );
+        }
+        Assert.All( Steps( Jobs[ "module-builds" ] ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
+        Assert.Null( Field( Jobs[ "module-builds" ], "continue-on-error" ) );
+
+        var remaining = Jobs.Where( job => job.Key is not ( "prepare" or "module-builds" or "cleanup-review" )
+                && Field( job.Value, "uses" ) != "./.github/workflows/module.yml" )
+            .ToDictionary( job => job.Key, job => Field( job.Value, "if" ) ?? "" );
+        var gated = new HashSet<string>();
+        while ( remaining.Count > 0 )
+        {
+            var ready = remaining
+                .Where( job => job.Value.Contains( "inputs.run_integration && " )
+                || gated.Any( parent => job.Value.Split( " && (", 2 )[ 0 ].Contains( $"needs.{parent}.result == 'success'" ) ) )
+                .Select( job => job.Key )
+                .ToArray();
+            Assert.True( ready.Length > 0, string.Join( ", ", remaining.Keys ) );
+            foreach ( var name in ready )
+            {
+                remaining.Remove( name );
+                gated.Add( name );
+            }
+        }
+    }
+
+    // #675. Package failures must not hide repository checks, which run once and participate in the Linux result.
+    [ Fact ]
+    public void SourceChecksOnlyDependOnPreparation()
+    {
+        var source = Jobs[ "source-checks" ];
+        Assert.Equal( "prepare", Field( source, "needs" ) );
+        Assert.Contains( "inputs.run_integration && !inputs.full_cleanup_review && !cancelled()", Field( source, "if" ) );
+        Assert.Contains( "needs.prepare.result == 'success'", Field( source, "if" ) );
+        Assert.Null( Field( source, "continue-on-error" ) );
+        Assert.All( Steps( source ), step => Assert.Null( Field( step, "continue-on-error" ) ) );
+        Assert.Contains( Steps( source ), step => Field( step, "uses" )?.StartsWith( "actions/setup-dotnet@", StringComparison.Ordinal ) == true );
+        Assert.DoesNotContain( Steps( source ), step => Field( step, "uses" ) == "./.github/actions/restore-module-composition" );
+        var checkout = Assert.Single( Steps( source ), step => Field( step, "uses" )?.StartsWith( "actions/checkout@", StringComparison.Ordinal ) == true );
+        Assert.Equal( "true", Field( checkout[ "with" ], "submodules" ) );
+    }
+
+    // #675 and #667. Keep repository policy checks independent of package reuse.
+    [ Theory ]
+    [ InlineData( "python3 -m unittest discover -s tests/ci -v" ) ]
+    [ InlineData( "python3 scripts/check_clones.py" ) ]
+    [ InlineData( "dotnet test tests/BookProof.Build.Tests" ) ]
+    public void PolicyRunsOnceEvenAfterFailure( string command )
+    {
+        var steps = Jobs.Values.Where( job => Field( job, "uses" ) is null ).SelectMany( Steps );
+        var match = Assert.Single( steps, step => Field( step, "run" )?.Contains( command ) == true );
+        Assert.Contains( match, Steps( Jobs[ "source-checks" ] ) );
+        Assert.Equal( "${{ !cancelled() }}", Field( match, "if" ) );
+    }
+
+    // #676. A standalone GUI run must be a shard and every shard number must occur exactly once.
+    [ Fact ]
+    public void OnlyGuiJobsRunTheSuiteAndUseCompleteShardMatrices()
+    {
+        foreach ( var ( name, job ) in Jobs.Where( pair => Field( pair.Value, "uses" ) is null ) )
+        {
+            var sharded = Steps( job ).Where( step => Field( step, "run" )?.Split( '\n', StringSplitOptions.TrimEntries ).Contains( Gui ) == true
+                || step is YamlMappingNode map && map.Children.TryGetValue( "env", out var env ) && Field( env, "BOOKPROOF_TEST_SHARD" ) != null ).ToArray();
+            if ( name is not ( "gui-linux" or "gui-macos" ) )
+            {
+                Assert.Empty( sharded );
+                continue;
+            }
+            var run = Assert.Single( sharded );
+            Assert.Equal( Gui, Field( run, "run" ) );
+            Assert.Equal( "${{ matrix.shard }}/${{ strategy.job-total }}", Field( run[ "env" ], "BOOKPROOF_TEST_SHARD" ) );
+            var strategy = job[ "strategy" ];
+            Assert.Equal( "false", Field( strategy, "fail-fast" ) );
+            var shards = ( YamlSequenceNode ) strategy[ "matrix" ][ "shard" ];
+            Assert.NotEmpty( shards.Children );
+            var indices = Enumerable.Range( 1, shards.Children.Count ).Select( i => i.ToString( CultureInfo.InvariantCulture ) );
+            Assert.Equal( indices, shards.Children.Select( node => node.ToString() ) );
+        }
+    }
+
+    // #675, #676. GitHub resolves the YAML alias to the same required-success gate for both OS aggregates.
+    [ Theory ]
+    [ InlineData( "test", "linux-checks", "gui-linux", "source-checks" ) ]
+    [ InlineData( "test-macos", "macos-checks", "gui-macos" ) ]
+    public void AggregatesRequireAllJobs( string name, params string[] dependencies )
+    {
+        var job = Jobs[ name ];
+        Assert.Equal( dependencies, ( ( YamlSequenceNode ) job[ "needs" ] ).Children.Select( node => node.ToString() ) );
+        Assert.Equal( "${{ inputs.run_integration && !inputs.full_cleanup_review && !cancelled() }}", Field( job, "if" ) );
+        var gate = Assert.Single( Steps( job ) );
+        Assert.Equal( "${{ toJSON(needs) }}", Field( gate[ "env" ], "RESULTS" ) );
+        Assert.Contains( "v[\"result\"] != \"success\"", Field( gate[ "with" ], "script" ) );
+        Assert.Contains( "core.setFailed", Field( gate[ "with" ], "script" ) );
+        if ( name == "test" )
+        {
+            Assert.Equal( "${{ needs.linux-checks.outputs.compiled }}", Field( job[ "outputs" ], "compiled" ) );
+        }
+    }
+}

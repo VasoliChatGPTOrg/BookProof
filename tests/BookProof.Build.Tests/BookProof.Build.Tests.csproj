@@ -7,5 +7,6 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" PrivateAssets="all" />
     <AssemblyMetadata Include="RepositoryRoot" Value="$(MSBuildThisFileDirectory)../../" />
+    <PackageReference Include="YamlDotNet" Version="18.1.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>

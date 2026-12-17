@@ -1260,13 +1260,7 @@ jobs:
         uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        with:
-          script: |
-            const jobs = Object.entries(JSON.parse(process.env.RESULTS));
-            const failed = jobs.filter(([, v]) => v["result"] != "success");
-            if (!jobs.length || failed.length) core.setFailed('Required macOS checks did not pass: ' + failed.map(([id]) => id).join(', '));
-            await core.summary.addHeading('macOS', 3)
-              .addTable(jobs.map(([id, job]) => [id, job.result])).write();
+        with: *requiredChecks
 
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
