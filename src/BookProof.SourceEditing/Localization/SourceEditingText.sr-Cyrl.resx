@@ -548,4 +548,19 @@
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Недостаје боја синтаксе извора: {0}</value>
   </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>URL-ови са CSS избегавањем захтевају експлицитну навигацију до ресурса у Књизи.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Поставите курсор унутар потпуне CSS url(...) референце или @import референце под наводницима.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Поставите курсор унутар потпуне вредности атрибута href, src, poster или data.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Поставите курсор унутар потпуне вредности локалне референце на ресурс.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>Атрибут референце је дуплиран; користите једнозначну референцу.</value>
+  </data>
 </root>

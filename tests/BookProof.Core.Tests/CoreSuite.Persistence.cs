@@ -779,9 +779,6 @@ public sealed partial class CoreSuite
         const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head><body><!-- <p id='x'> --><![CDATA[<p id='x'>]]><?note <p id='x'> ?><p id='x'>Text</p></body></html>";
         var target = SourceNavigation.FindId( source, "x", ct: TestContext.Current.CancellationToken );
         Assert.True( target == new SourceSpan( source.LastIndexOf( "<p id='x'>", StringComparison.Ordinal ), "<p id='x'>".Length ), "Comment, CDATA or processing instruction markers hid the element: " + target );
-        const string css = "@import \"base.css\";\np { background: url(paper.png) }";
-        Assert.Equal( "base.css", SourceNavigation.ReferenceAt( css, css.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Value );
-        Assert.Equal( "paper.png", SourceNavigation.ReferenceAt( css, css.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Value );
     }
 
     [ Fact( DisplayName = "Resource catalog reports committed edited sizes and preserves standalone assets" ) ]

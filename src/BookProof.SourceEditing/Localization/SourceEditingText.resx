@@ -547,4 +547,19 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="MissingSourceSyntaxColor" xml:space="preserve">
     <value>Missing source syntax color: {0}</value>
   </data>
+  <data name="CSSEscapedURLsRequireExplicitResourceNavigationInBook" xml:space="preserve">
+    <value>CSS-escaped URLs require explicit resource navigation in Book.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteCSSUrlOr" xml:space="preserve">
+    <value>Place the caret inside a complete CSS url(...) or quoted @import reference.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteHrefSrcPoster" xml:space="preserve">
+    <value>Place the caret inside a complete href, src, poster or data attribute value.</value>
+  </data>
+  <data name="PlaceTheCaretInsideACompleteLocalResourceReference" xml:space="preserve">
+    <value>Place the caret inside a complete local resource reference value.</value>
+  </data>
+  <data name="TheReferenceAttributeIsDuplicatedUseAnUnambiguousReference" xml:space="preserve">
+    <value>The reference attribute is duplicated; use an unambiguous reference.</value>
+  </data>
 </root>

@@ -73,7 +73,7 @@ public sealed partial class StudioWindow
         var target = await Task.Run( () =>
             {
                 if ( !css )
-                    return SourceNavigation.MatchingTag( context.Text, caret, token );
+                    return SourceCaretNavigation.MatchingTag( context.Text, caret, token );
                 var layout = SourceLayout.Analyze( context.Text, true, token );
                 return new SourceTagTarget( layout.MatchAt( caret ) ?? throw new InvalidDataException( layout.Truncated ? UiText.CSSBracketIndexingReachedItsRegionLimitUseExplicit : UiText.PlaceTheCaretOnAPairedCSSDelimiter ), UiText.PairedCSSBracket, false );
             },
@@ -92,7 +92,7 @@ public sealed partial class StudioWindow
     private async Task FollowSourceReferenceAsync( SourceContext context, BookResource resource, bool css, CancellationToken token )
     {
         var html = !context.Book.IsEpub && resource.IsContent;
-        var reference = await Task.Run( () => SourceNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
+        var reference = await Task.Run( () => SourceCaretNavigation.ReferenceAt( context.Text, context.Caret, css, html, token ), token );
         token.ThrowIfCancellationRequested();
         var destination = SourceNavigation.Resolve( context.Book, context.Buffer.Path, reference.Value );
         if ( !Selections.IsCurrentCode( context ) )

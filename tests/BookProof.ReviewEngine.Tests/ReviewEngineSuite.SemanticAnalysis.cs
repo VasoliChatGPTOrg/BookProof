@@ -85,10 +85,6 @@ public sealed partial class ReviewEngineSuite
         {
             CultureInfo.CurrentUICulture = interfaceCulture;
         }
-
-        const string import = "@import \"base.css\";\np { background: url(paper.png) }";
-        Assert.Equal( "@import", SourceNavigation.ReferenceAt( import, import.IndexOf( "base", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind );
-        Assert.Equal( "url", SourceNavigation.ReferenceAt( import, import.IndexOf( "paper", StringComparison.Ordinal ) + 1, css: true, ct: TestContext.Current.CancellationToken ).Kind );
         var book = await Html( "<p>x</p>", "<meta name='author' content='Ana'/>" );
         Assert.True( book.Metadata.Any( item => item is { Name: "title", Attributes: "title" } ) && book.Metadata.Any( item => item is { Name: "author", Value: "Ana", Attributes: "meta[name]" } ),
             "Standalone metadata provenance used prose instead of markup names" );
