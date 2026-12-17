@@ -9,11 +9,16 @@ using Vipl.BookProof.Shell;
 namespace Vipl.BookProof.App.Tests;
 
 /// <summary>Answers individual editors for one test window and shows the real dialogs for the rest.</summary>
-internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IReferenceDialogs, IDictionaryLookupDialogs
+internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDialogs, IReferenceDialogs<Window>, IDictionaryLookupDialogs
 {
     private readonly IStudioDialogs _native = new StudioDialogs( storage );
-    private readonly ReferenceDialogs _references = new( storage );
+    private readonly IReferenceDialogs<Window> _references = new ReferenceDialogs( storage );
     private readonly DictionaryLookupDialogs _dictionaryLookup = new();
+
+    string IReferenceDialogs<Window>.Title( string key ) => UiText.Lookup( key );
+
+    Task<ImmutableArray<byte>?> IReferenceDialogs<Window>.ReadCitationStyleFileAsync( Visual owner, CancellationToken ct ) =>
+        _references.ReadCitationStyleFileAsync( owner, ct );
 
     // #649 and #651. Unscripted module dialogs still use the real host for the requested window.
     public Task<TResult> ShowAsync<TResult>( Window owner, DialogView view ) => _native.ShowAsync<TResult>( owner, view );
@@ -182,29 +187,11 @@ internal sealed class ScriptedDialogs( IWorkspaceStorage storage ) : IStudioDial
     public Task<ReferenceImportScope?> ImportReferencesAsync( Window owner, string filename, ReferenceImportPreview local, ReferenceImportPreview? project )
         => ReferenceDestination?.Invoke( project ) ?? _references.ImportReferencesAsync( owner, filename, local, project );
 
-    public Task<CitationStyleChoice?> CitationStyleAsync( Window owner, CitationStyleOptions options )
-        => _references.CitationStyleAsync( owner, options );
-
-    public Task<bool?> RefreshCitationsAsync( Window owner, CitationRefreshPlan plan )
-        => _references.RefreshCitationsAsync( owner, plan );
-
-    public Task<string?> BibliographyHeadingAsync( Window owner, GeneratedBibliography preview, string intro, int citations )
-        => _references.BibliographyHeadingAsync( owner, preview, intro, citations );
-
-    public Task<BibliographySettings?> BibliographySettingsAsync( Window owner, BibliographySettings saved, CitationStyleResolution style, ImmutableArray<BibliographicItem> records )
-        => _references.BibliographySettingsAsync( owner, saved, style, records );
-
     public Task<CitationInsertChoice?> CitationInsertAsync( Window owner, CitationInsertionContext context )
         => CitationInsert?.Invoke( context ) ?? _references.CitationInsertAsync( owner, context );
 
     public Task<CitationItem[]?> CitationLinkAsync( Window owner, CitationLinkTarget target, IReadOnlyList<BibliographicItem> records )
         => CitationLink?.Invoke( target, records ) ?? _references.CitationLinkAsync( owner, target, records );
-
-    public Task<CitationItem[]?> CitationEditAsync( Window owner, CitationOccurrence occurrence, IReadOnlyList<BibliographicItem> records )
-        => _references.CitationEditAsync( owner, occurrence, records );
-
-    public Task<CitationUnlinkScope?> UnlinkCitationsAsync( Window owner, IReadOnlyDictionary<CitationUnlinkScope, ImmutableArray<CitationOccurrence>> scopes, CitationUnlinkScope initial )
-        => _references.UnlinkCitationsAsync( owner, scopes, initial );
 
     public Task<string?> CrossReferenceAsync( Window owner, IReadOnlyList<CrossReferenceTarget> targets )
         => CrossReference?.Invoke( targets ) ?? _native.CrossReferenceAsync( owner, targets );

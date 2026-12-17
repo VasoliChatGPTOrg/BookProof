@@ -48,10 +48,10 @@ internal sealed class StudioRuntime : IDisposable
     internal PaperFavorites PaperFavorites { get; }
 #if BOOKPROOF_REFERENCES
     internal LocalReferenceLibrary LocalReferences { get; }
-    internal IReferenceDialogs ReferenceDialogs { get; }
+    internal IReferenceDialogs<Window> ReferenceDialogs { get; }
 #endif
 #if BOOKPROOF_ZOTERO
-    internal IZoteroDialogs ZoteroDialogs { get; }
+    internal IZoteroDialogs<Window> ZoteroDialogs { get; }
     internal ReferenceProviders ReferenceProviders { get; }
 #endif
     internal PersonalProofingDictionary PersonalDictionary { get; }
@@ -95,10 +95,10 @@ internal sealed class StudioRuntime : IDisposable
         PaperFavorites = provider.GetRequiredService<PaperFavorites>();
 #if BOOKPROOF_REFERENCES
         LocalReferences = provider.GetRequiredService<LocalReferenceLibrary>();
-        ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs>();
+        ReferenceDialogs = provider.GetRequiredService<IReferenceDialogs<Window>>();
 #endif
 #if BOOKPROOF_ZOTERO
-        ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs>();
+        ZoteroDialogs = provider.GetRequiredService<IZoteroDialogs<Window>>();
         ReferenceProviders = provider.GetRequiredService<ReferenceProviders>();
 #endif
         PersonalDictionary = provider.GetRequiredService<PersonalProofingDictionary>();
