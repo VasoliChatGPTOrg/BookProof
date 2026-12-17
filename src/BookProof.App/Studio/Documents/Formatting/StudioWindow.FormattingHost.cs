@@ -142,8 +142,6 @@ public sealed partial class StudioWindow
 
         public string? ActiveRevisionPath => window.State is { ActiveSide: BookSide.Revision, ActivePath: { } path } ? path : null;
 
-        public string LiveRevisionSource( Book book, string path ) => window.LiveRevisionSource( book, path );
-
         public Task RunAsync( Func<LatestOperation.Ticket, Task> workflow ) => window._sourceEdits.RunAsync( workflow );
 
         public void Report( string status ) => window.GlobalStatus.Text = status;
@@ -196,6 +194,11 @@ public sealed partial class StudioWindow
     /// <summary>Shows the Formatting module's questions as the window's dialogs, which a test may answer instead.</summary>
     private sealed class FormattingDialogs( StudioWindow window ) : IStyleLibraryDialogs, IBookDesignDialogs, IParagraphPropertyDialogs
     {
+        public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
+            window.Dialogs.StyleUsageAsync( window, title ?? UiText.RibbonStyleUsage, usage, selectedStyleId );
+
+        public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => window.Dialogs.StyleInventoryAsync( window, request );
+
         public Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context ) => window.Dialogs.StyleAsync( window, style, create, context );
 
         public Task<string?> RenameAsync( NamedStyle style ) => window.Dialogs.RenameStyleAsync( window, style );

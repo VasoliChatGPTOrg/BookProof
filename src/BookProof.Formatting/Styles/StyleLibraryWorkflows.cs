@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Formatting;
 /// The style library's workflows. Each one asks its dialog, checks that the answer still belongs to the book it was
 /// asked for, changes the session in one undoable step and reports the result. A cancelled or outdated answer changes nothing.
 /// </summary>
-public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibraryDialogs dialogs )
+public sealed partial class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibraryDialogs dialogs )
 {
     private readonly BookStyleTargets _targets = new( host );
 
@@ -19,7 +19,7 @@ public sealed class StyleLibraryWorkflows( IStyleLibraryHost host, IStyleLibrary
         var name = command == StyleCommands.Duplicate ? ControlsText.Format( FormattingText.NamedStyleCopy, BookStyles.DisplayName( template ) ) : FormattingText.NewStyle;
         var style = create ? BookStyles.CreateUserStyle( template, name ) : BookStyles.Copy( template );
         // A new style has no uses yet; an existing one says how many elements its definition changes.
-        int? uses = create ? null : StyleUsage.Locate( target.Book, [ template ], path => host.LiveRevisionSource( target.Book, path ) ).Sum( entry => entry.Uses.Length );
+        int? uses = create ? null : StyleUsage.Locate( target.Book, [ template ], new NavigationSources( target ).Read ).Sum( entry => entry.Uses.Length );
         var selected = await dialogs.EditAsync( style, create, new( target.Book, uses ) );
         if ( selected is null || !StillCurrent( work, target ) )
             return;

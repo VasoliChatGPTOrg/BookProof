@@ -41,14 +41,20 @@ public sealed partial class FormattingSuite
     /// <summary>The recording workspace of the style library and the book designs, which also records what they write.</summary>
     private sealed class LibraryHost( EditingSession session ) : RecordingHost( session ), IStyleLibraryHost, IBookDesignHost
     {
+        internal List<DocumentLocation> Locations { get; } = [];
+
+        public Task NavigateAsync( DocumentLocation location )
+        {
+            Locations.Add( location );
+            return Task.CompletedTask;
+        }
+
         internal Func<string?> SavePath { get; set; } = () => null;
         internal string? PickedPath { get; set; }
         internal string LibraryText { get; set; } = "";
         internal ( IReadOnlyList<NamedStyle> Styles, string Path )? Written { get; private set; }
         internal ( BookTheme Design, string Path )? WrittenDesign { get; private set; }
         public string? ActiveRevisionPath { get; set; }
-
-        public string LiveRevisionSource( Book book, string path ) => book.GetDocumentSource( path );
 
         public Task<string?> PickLibraryAsync( string title ) => Task.FromResult( PickedPath );
 
@@ -82,6 +88,14 @@ public sealed partial class FormattingSuite
     /// <summary>Answers the style library's questions as a test scripts them; an unscripted question fails the test.</summary>
     private sealed class LibraryDialogs : IStyleLibraryDialogs
     {
+        internal Func<IReadOnlyList<StyleUsageEntry>, StyleUse?>? Usage { get; set; }
+        internal Func<StyleInventoryRequest, StyleInventoryChoice?>? Inventory { get; set; }
+
+        public Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId ) =>
+            Task.FromResult( Scripted( Usage )( usage ) );
+
+        public Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request ) => Task.FromResult( Scripted( Inventory )( request ) );
+
         internal Func<NamedStyle, bool, StyleEditorContext, NamedStyle?>? Edit { get; set; }
         internal Func<NamedStyle, string?>? Rename { get; set; }
         internal Func<StyleCatalogRequest, string?, StyleReplacementChoice?>? Replace { get; set; }

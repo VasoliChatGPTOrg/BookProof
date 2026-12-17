@@ -75,6 +75,25 @@ public sealed class StyleCommands( Func<string?> revisionUnavailable,
     /// <summary>The exact selection bindings, for the host to refresh when the caret moves.</summary>
     public ImmutableArray<string> SelectionCommands { get; private set; } = [];
 
+    /// <summary>Bind the module's library and paragraph workflows to the shared command router.</summary>
+    public void Register<T>( CommandRegistry<T> router, StyleLibraryWorkflows workflows, ParagraphInspector inspector,
+        ParagraphPropertyWorkflows paragraphs, Func<Task> optimize ) where T : ICommandDeclaration =>
+        Register( router,
+            new( workflows.EditAsync,
+                workflows.RenameAsync,
+                workflows.DeleteAsync,
+                workflows.ShowUsageAsync,
+                workflows.RemoveUnusedAsync,
+                workflows.FindInstancesAsync,
+                workflows.ShowInventoryAsync,
+                workflows.ReplaceAsync,
+                workflows.MergeAsync,
+                workflows.ImportAsync,
+                workflows.ExportAsync,
+                workflows.ThemesAsync,
+                optimize ),
+            new( inspector.ApplySelectedStyleAsync, paragraphs.UpdateStyleAsync, paragraphs.CreateStyleAsync ) );
+
     public void Register<T>( CommandRegistry<T> router, StyleLibraryActions library, StyleSelectionActions selection ) where T : ICommandDeclaration
     {
         LibraryCommands = router.RegisterGroup( () =>

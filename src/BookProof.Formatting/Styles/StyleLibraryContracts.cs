@@ -26,6 +26,10 @@ public sealed record BookThemeRequest( ImmutableArray<BookTheme> Themes, BookThe
 /// </summary>
 public interface IStyleLibraryDialogs
 {
+    Task<StyleUse?> UsageAsync( string? title, IReadOnlyList<StyleUsageEntry> usage, string selectedStyleId );
+
+    Task<StyleInventoryChoice?> InventoryAsync( StyleInventoryRequest request );
+
     Task<NamedStyle?> EditAsync( NamedStyle style, bool create, StyleEditorContext context );
 
     Task<string?> RenameAsync( NamedStyle style );
@@ -50,13 +54,12 @@ public interface IStyleLibraryDialogs
 /// </summary>
 public interface IStyleLibraryHost : IStyleTargetHost
 {
+    Task NavigateAsync( DocumentLocation location );
+
     string SelectedStyleId { get; set; }
 
     /// <summary>The path of the active document when it is on the revision side.</summary>
     string? ActiveRevisionPath { get; }
-
-    /// <summary>The source the user sees for a revision document: its valid draft, or the book's source.</summary>
-    string LiveRevisionSource( Book book, string path );
 
     /// <summary>
     /// Runs a workflow that changes sources. The host runs one at a time and the newest wins: a superseded workflow's

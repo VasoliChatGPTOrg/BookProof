@@ -13,7 +13,7 @@ public sealed partial class StudioWindow
         if ( Session.Project.After is not { } book || ActiveBuffer is not { } buffer )
             return EditPageMarkerAsync( MarkerCommands.NextPage, null );
         var path = buffer.Path;
-        string[] preceding = [ .. book.Documents.TakeWhile( document => document.Path != path ).Select( document => LiveRevisionSource( book, document.Path ) ) ];
+        string[] preceding = [ .. book.Documents.TakeWhile( document => document.Path != path ).Select( document => Session.FindBuffer( BookSide.Revision, document.Path )?.ValidPreview ?? book.GetDocumentSource( document.Path ) ) ];
         return EditPageMarkerAsync( MarkerCommands.NextPage,
             ( input, target ) => target.Existing ? target
             : target with
