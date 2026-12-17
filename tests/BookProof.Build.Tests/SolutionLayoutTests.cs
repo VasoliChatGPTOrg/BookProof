@@ -15,7 +15,8 @@ public sealed class SolutionLayoutTests
         Assert.NotEmpty( projects );
         // #643. Isolated suites may share test fixtures only when they invalidate the consuming package.
         using var registry = JsonDocument.Parse( File.ReadAllBytes( Path.Combine( Repository.Root, "build/modules.json" ) ) );
-        var modules = registry.RootElement.GetProperty( "modules" ).EnumerateArray().ToArray();
+        var modules = registry.RootElement.GetProperty( "modules" ).EnumerateArray()
+            .Concat( registry.RootElement.GetProperty( "contracts" ).EnumerateArray() ).ToArray();
         foreach ( var project in projects )
         {
             foreach ( var link in LinkedSources( project ) )
@@ -27,8 +28,9 @@ public sealed class SolutionLayoutTests
                     "../BookProof.ReviewEngine.Tests/ComparisonFixtures.cs",
                     "../BookProof.StyleEngine.Tests/StyleFixtureSuite.cs"
                 } );
-                var owner = Assert.Single( modules, module => module.TryGetProperty( "tests", out var tests ) &&
-                    tests.EnumerateArray().Any( test => test.GetProperty( "project" ).GetString() == project ) );
+                var owner = Assert.Single( modules, module => module.TryGetProperty( "tests", out var tests )
+                    ? tests.EnumerateArray().Any( test => test.GetProperty( "project" ).GetString() == project )
+                    : module.GetProperty( "project" ).GetString() == project );
                 Assert.Contains( "tests/" + link[ 3.. ], owner.GetProperty( "inputs" ).EnumerateArray().Select( input => input.GetString() ) );
             }
         }

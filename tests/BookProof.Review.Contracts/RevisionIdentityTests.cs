@@ -1,12 +1,18 @@
-using System.Text.Json;
-using System.Text.Json.Nodes;
-using System.Text.Json.Serialization;
-using Xunit;
+using Vipl.BookProof.Core;
+using Vipl.BookProof.Projection;
+using Vipl.BookProof.StyleEngine;
 
-namespace Vipl.BookProof.StyleEngine.Tests;
+namespace Vipl.BookProof.Review.Contracts;
 
-public sealed partial class StyleSuite
+// #643 and #667. Preserve StyleSuite.Persistence across the style and review package boundary.
+public sealed class RevisionIdentityTests : BookFixtureSuite
 {
+    static RevisionIdentityTests()
+    {
+        ManagedStyles.Register();
+        ReviewEdits.Register();
+    }
+
     [ Fact( DisplayName = "Revision input identity survives draft, style, correction and Undo transactions" ) ]
     public async Task RevisionIdentity()
     {

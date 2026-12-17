@@ -1,11 +1,11 @@
-using System.Xml.Linq;
 using Vipl.BookProof.Core;
-using Xunit;
+using Vipl.BookProof.EpubNavigation;
+using Vipl.BookProof.Projection;
 
-namespace Vipl.BookProof.EpubNavigation.Tests;
+namespace Vipl.BookProof.Review.Contracts;
 
 // #679 and #667: preserve CoreSuite.Citations, ReferenceCoordinates and ReviewDecisions cases that use EPUB path changes.
-public sealed partial class EpubNavigationSuite
+public sealed class RelocationTests : ComparisonFixtures
 {
     [ Fact( DisplayName = "Renaming a Revision file preserves review identities without depending on resource names" ) ]
     public async Task KeepsReviewIdentity()
@@ -34,9 +34,7 @@ public sealed partial class EpubNavigationSuite
     [ Fact( DisplayName = "History never resurrects decisions from another baseline or comparison scope" ) ]
     public async Task RejectsUnrelatedHistory()
     {
-        foreach ( var replaceBaseline in new[] { false, true }
-
-        )
+        foreach ( var replaceBaseline in new[] { false, true } )
         {
             var ( session, comparison ) = await BatchFixture();
             session.MarkReviewed( comparison.Changes.Last(), true );

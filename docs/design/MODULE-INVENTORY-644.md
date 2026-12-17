@@ -106,7 +106,11 @@ Removing 17 direct production references, including all 12 workspace
 projects, leaves 40 direct Core dependencies in the combined test and
 production graph. Publishing still tests with shared document fixtures.
 Following reverse dependencies including tests reaches 56 packages from
-Core, 35 from Composition and 28 from TextComparison, counting each owner.
+Core, 35 from Composition, 17 from TextComparison and 11 from ReviewEngine,
+counting each owner. The review-transactions contract tests revision identity
+and undo after EPUB moves, style changes and review corrections against the
+combined packages. Changing review commands invalidates the contract while
+leaving the EPUB navigation and style engine builds reusable.
 These counts describe the potential impact of a change. Cache hits and
 parallel scheduling determine the actual elapsed time.
 

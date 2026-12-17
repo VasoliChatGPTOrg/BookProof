@@ -23,10 +23,10 @@ define('DocumentModel', 'BookModel Core Generators Markup Projection Projects So
 define('DocumentNavigation', 'BookModel Core DocumentModel Generators Markup Projection Projects SourceModel TextComparison Validation WorkspaceModel');
 define('DocumentSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects StyleEngine TextComparison UI Validation WorkspaceModel');
 define('EditorSurfaces', 'BookModel Composition Core DocumentModel DocumentNavigation DocumentSurfaces Markup Projection Projects ReviewEngine SourceModel TextComparison UI Validation WorkspaceModel');
-define('EpubNavigation', 'BookModel Core Generators Markup Projection Projects ReviewEngine TextComparison Validation WorkspaceModel');
+define('EpubNavigation', 'BookModel Core Generators Markup Projection Projects Validation WorkspaceModel');
 define('EpubStructure', 'BookModel Composition Core DocumentModel EpubNavigation Generators Markup Projects SourceModel UI Validation WorkspaceModel');
 define('Findings', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine TextComparison UI Validation WorkspaceModel');
-define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces EditorSurfaces EpubNavigation Generators Markup PortableStorage Projects ReviewEngine Ribbon.Contracts SourceEditing SourceModel StyleEngine TextComparison Typography UI Validation WorkspaceModel');
+define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces EditorSurfaces EpubNavigation Generators Markup PortableStorage Projects Ribbon.Contracts SourceEditing SourceModel StyleEngine TextComparison Typography UI Validation WorkspaceModel');
 define('Generators', '');
 define('Lexicon', 'Composition Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI');
 define('Markup', 'Generators');
@@ -54,7 +54,7 @@ define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel Doc
 define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
 define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projection Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('SourceModel', 'BookModel Core Generators Markup');
-define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projection Projects ReviewEngine SourceModel TextComparison Validation WorkspaceModel');
+define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projection Projects SourceModel Validation WorkspaceModel');
 define('Synchronization', 'BookModel Composition Core DocumentNavigation Markup Projection Projects Validation WorkspaceModel');
 define('Typography', 'BookModel Core DocumentModel Generators Markup Projects SourceModel Validation WorkspaceModel');
 define('UI', 'Generators');
@@ -129,4 +129,24 @@ test('fixtures, shared notices and submodule pins have separate scopes', () => {
   change('Directory.Build.targets', ['100644', 'changed'], new Set(dependencies.keys()));
   const print = change('external/PeachPDF', ['160000', 'changed'], consumers(['Print']));
   assert.deepEqual(print.modules.filter(entry => entry.submodules.length).map(entry => entry.id), [id('Print')]);
+});
+
+// #643 and #667. Revision history crosses package boundaries without making either producer depend on ReviewEngine.
+test('review transactions track both producers and shared fixtures without rebuilding unrelated packages', () => {
+  const contract = snapshot => snapshot.contracts.find(item => item.id === 'review-transactions').key;
+  for (const name of ['EpubNavigation', 'StyleEngine', 'ReviewEngine']) {
+    const path = 'src/BookProof.' + name + '/Change.cs';
+    const after = plan(registry, {...files, [path]: ['100644', 'changed']});
+    assert.notEqual(contract(after), contract(original));
+    if (name === 'ReviewEngine') {
+      for (const producer of ['EpubNavigation', 'StyleEngine', 'DocumentNavigation', 'DocumentSurfaces']) {
+        const key = snapshot => snapshot.modules.find(item => item.id === id(producer)).fingerprint;
+        assert.equal(key(after), key(original), producer);
+      }
+    }
+  }
+  const path = 'tests/BookProof.ReviewEngine.Tests/ComparisonFixtures.cs';
+  const after = plan(registry, {...files, [path]: ['100644', 'changed']});
+  assert.notEqual(contract(after), contract(original));
+  assert.deepEqual(after.modules.map(item => item.version), original.modules.map(item => item.version));
 });
