@@ -109,22 +109,22 @@ public sealed class DesktopStoreSuite : IDisposable
         var token = TestContext.Current.CancellationToken;
         var store = CreateStore( "ok" );
         var other = new CredentialIdentity( Key.Service, "other-account" );
-        const string OtherSecret = "OtherAccountSecret000001";
+        const string otherSecret = "OtherAccountSecret000001";
         Assert.Equal( CredentialStoreAvailability.Available, await store.AvailabilityAsync( token ) );
         Assert.Null( await store.ReadAsync( Key, token ) );
         await store.WriteAsync( Key, Secret, token );
-        await store.WriteAsync( other, OtherSecret, token );
+        await store.WriteAsync( other, otherSecret, token );
         Assert.Equal( Secret, await store.ReadAsync( Key, token ) );
         await store.WriteAsync( Key, Replacement, token );
         Assert.Equal( Replacement, await store.ReadAsync( Key, token ) );
         await store.DeleteAsync( Key, token );
         await store.DeleteAsync( Key, token );
         Assert.Null( await store.ReadAsync( Key, token ) );
-        Assert.Equal( OtherSecret, await store.ReadAsync( other, token ) );
-        var arguments = File.ReadAllText( Path.Combine( _folder.FullName, "arguments.log" ) );
+        Assert.Equal( otherSecret, await store.ReadAsync( other, token ) );
+        var arguments = await File.ReadAllTextAsync( Path.Combine( _folder.FullName, "arguments.log" ), token );
         Assert.DoesNotContain( Secret, arguments );
         Assert.DoesNotContain( Replacement, arguments );
-        Assert.DoesNotContain( OtherSecret, arguments );
+        Assert.DoesNotContain( otherSecret, arguments );
         Assert.Contains( "store --label=" + Key.QualifiedName + " application BookProof service zotero-web-api account api-key", arguments );
     }
 
