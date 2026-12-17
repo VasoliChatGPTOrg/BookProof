@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Workspaces.BookStructure;
 using Vipl.BookProof.Workspaces.TestFixtures;
 
 namespace Vipl.BookProof.Workspaces.BookStructure.Tests;
