@@ -1,5 +1,5 @@
-using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.StyleEngine;
+using Vipl.BookProof.TestFixtures;
 
 namespace Vipl.BookProof.Tests;
 
