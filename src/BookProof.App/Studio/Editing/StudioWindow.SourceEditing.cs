@@ -1,3 +1,4 @@
+using Vipl.BookProof.Formatting.Localization;
 using Avalonia.Input;
 using AvaloniaEdit.CodeCompletion;
 using NativeEditor = AvaloniaEdit.TextEditor;
@@ -27,8 +28,6 @@ public sealed partial class StudioWindow
 
     /// <summary>The clock of the typing pause. A GUI test holds it to act while a keystroke's completion is still queued (#640).</summary>
     internal TimeProvider SourceTypingClock { get; set; } = TimeProvider.System;
-
-    private Task FormatSourceAsync() => SourceDraftActions.FormatSourceAsync();
 
     private string? ProfileElementsUnavailable( string[] tags ) => SourceDraftActions.ProfileElementsUnavailable( tags );
 
@@ -96,8 +95,7 @@ public sealed partial class StudioWindow
         languages.Register( _commandRouter, OpenLanguageMenu, EditLanguageAsync, DetectLanguageAsync );
         SourceTransformCommands transforms = new( () => SessionParticipants?.Find<SourceEditingSession>(), () => PdfFocused,
             HasSourceEditor, ContentEditingUnavailable, UiText.Lookup );
-        transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, SourceDraftActions.CleanSourceAsync,
-            SelectSourceScopeAsync, SetSourceScope, SourceDraftActions.EditSourceStructureAsync ) );
+        transforms.Register( _commandRouter, SourceDraftActions.Actions );
         SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
         commands.Register( _commandRouter, ChangeSourceFolding, NavigateSourceAsync, FindSourceAsync );
         SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
@@ -139,9 +137,14 @@ public sealed partial class StudioWindow
 
         public bool Closed => window._closed;
 
-        public bool Scoped => window._sourceScope is not null;
+        public ViewChoice<string>[] SourceScopes => [ new( SourceTransformCommands.Chapter, FormattingText.OptimizationCurrentHtml ),
+            new( SourceTransformCommands.Book, UiText.RibbonWholeBook ), new( SourceTransformCommands.Selection, ControlsText.OptimizationSelection ) ];
 
-        public bool ActiveSourceIsCss => window.ActiveSourceIsCss;
+        public SourceCommandWorkflows SourceEdits => window._sourceEdits;
+
+        public SourceContentEdits ContentEdits => window.ContentEdits;
+
+        public bool ActiveSourceIsCss => !window.PdfFocused && SourceTransformCommands.WritableStylesheet( Session );
 
         public string FormatTitle => UiText.FormatSource;
 
@@ -171,9 +174,13 @@ public sealed partial class StudioWindow
 
         public bool IsCurrent( SourceBuffer buffer, NativeEditor editor ) => window.Views.IsCurrent( buffer, editor );
 
-        public Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css ) => window.FormatConfiguredSourceAsync( buffer, options, css );
+        public Task<T> ShowAsync<T>( DialogView view ) => DialogViewWindow.ShowAsync<T>( window, view );
 
-        public Task TransformScopedSourceAsync( string command, string title, bool clean ) => window.TransformScopedSourceAsync( command, title, clean );
+        public string Text( string key ) => UiText.Lookup( key );
+
+        public void CaptureWorkspaceReading() => window.CaptureWorkspaceReading();
+
+        public Task RefreshAfterDraftEditAsync() => window.RefreshAfterDraftEditAsync();
 
         public Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map ) => window.ReplaceSourceAsync( buffer, text, map );
 

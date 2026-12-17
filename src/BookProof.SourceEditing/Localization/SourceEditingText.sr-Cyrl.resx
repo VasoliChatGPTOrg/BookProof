@@ -608,4 +608,13 @@
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · локална референца је отворена</value>
   </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Прво означите опсег извора за измену.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Број редова који после форматирања имају више од {1} колона: {0}.</value>
+  </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Форматирај границу реда извора.</value>
+  </data>
 </root>

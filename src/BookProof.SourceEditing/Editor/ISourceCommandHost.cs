@@ -13,7 +13,9 @@ public interface ISourceCommandHost
     ParagraphSelection? StyleSelection { get; set; }
     SourceBuffer? ActiveBuffer { get; }
     bool Closed { get; }
-    bool Scoped { get; }
+    ViewChoice<string>[] SourceScopes { get; }
+    SourceCommandWorkflows SourceEdits { get; }
+    SourceContentEdits ContentEdits { get; }
     bool ActiveSourceIsCss { get; }
     string FormatTitle { get; }
     string UndoShortcut { get; }
@@ -43,9 +45,13 @@ public interface ISourceCommandHost
 
     bool IsCurrent( SourceBuffer buffer, NativeEditor editor );
 
-    Task FormatConfiguredSourceAsync( SourceBuffer buffer, SourceLineFormat options, bool css );
+    Task<T> ShowAsync<T>( DialogView view );
 
-    Task TransformScopedSourceAsync( string command, string title, bool clean );
+    string Text( string key );
+
+    void CaptureWorkspaceReading();
+
+    Task RefreshAfterDraftEditAsync();
 
     Task ReplaceSourceAsync( SourceBuffer buffer, string text, Func<int, int> map );
 

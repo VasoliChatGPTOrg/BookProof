@@ -1717,9 +1717,6 @@
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Поравнање слике је примењено.</value>
   </data>
-  <data name="SelectSourceRangeFirst" xml:space="preserve">
-    <value>Прво означите опсег извора за измену.</value>
-  </data>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Фусноте су пренумерисане у документима: {0}.</value>
   </data>
@@ -1779,9 +1776,6 @@
   </data>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Уметнут је прелом реда.</value>
-  </data>
-  <data name="SourceFormattingLongLines" xml:space="preserve">
-    <value>Број редова који после форматирања имају више од {1} колона: {0}.</value>
   </data>
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Пасуси су спојени.</value>
@@ -2199,8 +2193,5 @@
   </data>
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Веза са Zotero веб API-јем</value>
-  </data>
-  <data name="SourceLineFormattingChange" xml:space="preserve">
-    <value>Форматирај границу реда извора.</value>
   </data>
 </root>

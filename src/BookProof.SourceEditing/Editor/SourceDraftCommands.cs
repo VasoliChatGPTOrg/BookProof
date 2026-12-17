@@ -1,7 +1,7 @@
 namespace Vipl.BookProof.SourceEditing;
 
 /// <summary>Applies formatting, cleanup and structural edits to the selected draft after checking the live target.</summary>
-public sealed class SourceDraftCommands( ISourceCommandHost host )
+public sealed partial class SourceDraftCommands( ISourceCommandHost host )
 {
     private EditingSession Session => host.Session;
 
@@ -17,17 +17,17 @@ public sealed class SourceDraftCommands( ISourceCommandHost host )
         var settings = State.ViewFor( buffer.Side, buffer.Path ).SourceFormat;
         if ( host.ActiveSourceIsCss )
         {
-            await host.FormatConfiguredSourceAsync( buffer, settings ?? new(), true );
+            await FormatConfiguredSourceAsync( buffer, settings ?? new(), true );
             return;
         }
-        if ( host.Scoped )
+        if ( _sourceScope is not null )
         {
-            await host.TransformScopedSourceAsync( "format-source", host.FormatTitle, false );
+            await TransformScopedSourceAsync( "format-source", host.FormatTitle, false );
             return;
         }
         if ( settings is not null )
         {
-            await host.FormatConfiguredSourceAsync( buffer, settings, false );
+            await FormatConfiguredSourceAsync( buffer, settings, false );
             return;
         }
         var result = SourceFormatting.FormatXhtml( buffer.Draft );
@@ -64,9 +64,9 @@ public sealed class SourceDraftCommands( ISourceCommandHost host )
     {
         if ( host.CommandRefused( "clean-html" ) )
             return;
-        if ( host.Scoped )
+        if ( _sourceScope is not null )
         {
-            await host.TransformScopedSourceAsync( "clean-html", SourceEditingText.PreviewCleanHTML, true );
+            await TransformScopedSourceAsync( "clean-html", SourceEditingText.PreviewCleanHTML, true );
             return;
         }
         var snapshot = Selections.CaptureSource( Session.Open( BookSide.Revision, State.ActivePath! ) );

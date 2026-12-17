@@ -607,4 +607,13 @@ Changes remain source drafts. Undo replacement restores this entire batch; Apply
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · local reference opened</value>
   </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Select the source range to transform first.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Lines still longer than {1} columns after formatting: {0}.</value>
+  </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Format source line boundary.</value>
+  </data>
 </root>

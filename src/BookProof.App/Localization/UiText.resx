@@ -1716,9 +1716,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Image alignment applied.</value>
   </data>
-  <data name="SelectSourceRangeFirst" xml:space="preserve">
-    <value>Select the source range to transform first.</value>
-  </data>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Footnotes renumbered in {0} documents.</value>
   </data>
@@ -1778,9 +1775,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Line break inserted.</value>
-  </data>
-  <data name="SourceFormattingLongLines" xml:space="preserve">
-    <value>Lines still longer than {1} columns after formatting: {0}.</value>
   </data>
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Paragraphs joined.</value>
@@ -2198,8 +2192,5 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   </data>
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Zotero web API connection</value>
-  </data>
-  <data name="SourceLineFormattingChange" xml:space="preserve">
-    <value>Format source line boundary.</value>
   </data>
 </root>

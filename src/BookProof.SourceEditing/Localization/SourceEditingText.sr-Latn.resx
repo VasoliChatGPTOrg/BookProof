@@ -607,4 +607,13 @@ Izmene ostaju nacrti izvora. Poništavanje zamene vraća celu grupu; Primeni nac
   <data name="LocalReferenceOpened" xml:space="preserve">
     <value>{0} · {1}{2} · lokalna referenca je otvorena</value>
   </data>
+  <data name="SelectSourceRangeFirst" xml:space="preserve">
+    <value>Prvo označite opseg izvora za izmenu.</value>
+  </data>
+  <data name="SourceFormattingLongLines" xml:space="preserve">
+    <value>Broj redova koji posle formatiranja imaju više od {1} kolona: {0}.</value>
+  </data>
+  <data name="SourceLineFormattingChange" xml:space="preserve">
+    <value>Formatiraj granicu reda izvora.</value>
+  </data>
 </root>

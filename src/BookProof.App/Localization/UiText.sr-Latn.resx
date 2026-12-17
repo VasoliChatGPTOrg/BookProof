@@ -1716,9 +1716,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="ImageAlignmentApplied" xml:space="preserve">
     <value>Poravnanje slike je primenjeno.</value>
   </data>
-  <data name="SelectSourceRangeFirst" xml:space="preserve">
-    <value>Prvo označite opseg izvora za izmenu.</value>
-  </data>
   <data name="FootnotesRenumbered" xml:space="preserve">
     <value>Fusnote su prenumerisane u dokumentima: {0}.</value>
   </data>
@@ -1778,9 +1775,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="DesignSoftBreakInserted" xml:space="preserve">
     <value>Umetnut je prelom reda.</value>
-  </data>
-  <data name="SourceFormattingLongLines" xml:space="preserve">
-    <value>Broj redova koji posle formatiranja imaju više od {1} kolona: {0}.</value>
   </data>
   <data name="DesignParagraphsMerged" xml:space="preserve">
     <value>Pasusi su spojeni.</value>
@@ -2198,8 +2192,5 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   </data>
   <data name="ZoteroWebConnectionTitle" xml:space="preserve">
     <value>Veza sa Zotero veb API-jem</value>
-  </data>
-  <data name="SourceLineFormattingChange" xml:space="preserve">
-    <value>Formatiraj granicu reda izvora.</value>
   </data>
 </root>
