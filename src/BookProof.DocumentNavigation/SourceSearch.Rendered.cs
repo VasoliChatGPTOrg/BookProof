@@ -1,6 +1,6 @@
-using Vipl.BookProof.DocumentNavigation.Localization;
 using System.Text.RegularExpressions;
 using System.Xml;
+using Vipl.BookProof.DocumentNavigation.Localization;
 
 namespace Vipl.BookProof.DocumentNavigation;
 

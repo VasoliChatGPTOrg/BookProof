@@ -1,7 +1,6 @@
-using Vipl.BookProof.DocumentNavigation.Localization;
 using System.Text.RegularExpressions;
 using AngleSharp.Html.Parser;
-using Vipl.BookProof.Markup;
+using Vipl.BookProof.DocumentNavigation.Localization;
 
 namespace Vipl.BookProof.DocumentNavigation;
 
