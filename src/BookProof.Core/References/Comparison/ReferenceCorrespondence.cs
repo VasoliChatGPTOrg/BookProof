@@ -96,6 +96,43 @@ public static class ReferenceCorrespondences
         }, confirmed.Id );
     }
 
+    /// <summary>
+    /// The pairs a person may confirm in one action (#686): for each coordinate of the locator's scheme whose label lies in the locator,
+    /// the label of every coordinate of another scheme of the same work anchored at the same place of the same text, as A19 and B33 at the
+    /// start of one paragraph. They are offered, never recorded on their own (#609 decision: no co-location inference); uncertain labels,
+    /// unplaced coordinates and pairs already recorded in either direction are left out. In library order, each pair once.
+    /// </summary>
+    public static ImmutableArray<( ReferenceLocator From, ReferenceLocator To )> Colocated( ReferenceSystemLibrary library, ReferenceLocator locator )
+    {
+        ArgumentNullException.ThrowIfNull( library );
+        ArgumentNullException.ThrowIfNull( locator );
+        if ( library.FindScheme( locator.Scheme ) is not { } scheme )
+            return [];
+
+        HashSet<( ReferenceLocator, ReferenceLocator )> recorded = [ .. library.Correspondences.Select( existing => existing.Pair ) ];
+        List<( ReferenceLocator From, ReferenceLocator To )> pairs = [];
+        foreach ( var coordinate in library.Find( locator ).Where( Certain ) )
+        {
+            ReferenceLocator from = new( scheme.Id, coordinate.Label );
+            foreach ( var other in library.Coordinates.Where( other => other.Scheme != scheme.Id && Certain( other ) && other.Side == coordinate.Side &&
+                library.FindScheme( other.Scheme )?.Work == scheme.Work && SamePlace( other.Anchor!, coordinate.Anchor! ) ) )
+            {
+                ReferenceLocator to = new( other.Scheme, other.Label );
+                var pair = new ReferenceCorrespondence( Guid.Empty, from, to, new( ReferenceCertainty.Verified ) ).Pair;
+                if ( recorded.Add( pair ) )
+                {
+                    pairs.Add( ( from, to ) );
+                }
+            }
+        }
+
+        return [ .. pairs ];
+
+        static bool Certain( ReferenceCoordinate coordinate ) => coordinate.Anchor is not null && coordinate.Alternatives.IsDefaultOrEmpty;
+
+        static bool SamePlace( CitationAnchor first, CitationAnchor second ) => first.Path == second.Path && first.ElementId == second.ElementId && first.Start == second.Start;
+    }
+
     /// <summary>Removes a recorded correspondence; one that is no longer recorded is refused as a stale library.</summary>
     public static ReferenceSystemLibrary Remove( ReferenceSystemLibrary library, Guid correspondence )
     {

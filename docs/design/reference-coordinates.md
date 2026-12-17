@@ -309,6 +309,11 @@ its sources are the panes that workspace shows, each keeps its own role and stat
   synchronization held back, so no other pane follows and every pane keeps its own position, selection, zoom and mode. A source that
   changed since the comparison, a hidden pane or a document with a pending draft is reported and left as it is.
 
+- **Co-located labels (#686).** `ReferenceCorrespondences.Colocated` offers, for a locator, the certain labels of other schemes of the
+  same work anchored at the same place of the same text (A19 and B33 at one paragraph start); `EditionComparisonWorkbench.ConfirmColocated`
+  records an offered pair as a correspondence in one Undo step, with the reader's basis or the stated basis that both labels stand at one
+  place. Nothing is recorded without that confirmation, so the decision below stands.
+
 ### Design decisions
 
 - **Correspondences are their own data referring to locators**, as reserved by #606, not coordinates and not a crosswalk table: a

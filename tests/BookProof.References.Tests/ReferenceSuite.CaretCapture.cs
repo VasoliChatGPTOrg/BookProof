@@ -130,4 +130,38 @@ public sealed partial class ReferenceSuite
         await session.UndoAsync( TestContext.Current.CancellationToken );
         Assert.Empty( session.Project.References.Coordinates );
     }
+
+    // Issue #686 (from #609's open point "confirming a co-located label pair with one action"): "original-side and co-located labels".
+    // Protects that labels of other schemes of the same work at the same place are offered, never recorded on their own (#609 decision: no
+    // co-location inference), that uncertain labels, other places, other works and recorded pairs are not offered, and that confirming an
+    // offered pair is one Undo step with a stated basis while a pair that is not offered is refused without a change.
+    [ Fact( DisplayName = "Co-located labels of one work are offered and confirmed as a correspondence in one Undo step, never recorded on their own" ) ]
+    public async Task ColocatedConfirmation()
+    {
+        var session = new EditingSession( new()
+        {
+            After = await LocatorBook()
+        } );
+        session.ChangeReferences( session.Project.References, LocatorSystems() );
+        EditionComparisonWorkbench workbench = new( session, null );
+        ReferenceLocator a19 = new( KantA.Id, Label( "19" ) );
+        ReferenceLocator b33 = new( KantB.Id, Label( "33" ) );
+        Assert.Equal( [ ( a19, b33 ), ( a19, new ReferenceLocator( MeinerPages.Id, Label( "93" ) ) ) ], ReferenceCorrespondences.Colocated( session.Project.References, a19 ) );
+        Assert.Empty( ReferenceCorrespondences.Colocated( session.Project.References, new( KantA.Id, Label( "52" ) ) ) );
+        Assert.Empty( ReferenceCorrespondences.Colocated( session.Project.References, new( Stephanus.Id, Label( "514", "a" ) ) ) );
+        Assert.Empty( session.Project.References.Correspondences );
+        Assert.Equal( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonColocatedPair, "A19", "B33" ), workbench.Colocated( a19 )[ 0 ].Text );
+
+        var history = session.HistoryCount;
+        Assert.Equal( ReferenceUiText.EditionComparisonNotColocated, workbench.ConfirmColocated( new( KantA.Id, Label( "20" ) ), b33, "" ) );
+        Assert.Equal( history, session.HistoryCount );
+        Assert.Equal( string.Format( CultureInfo.CurrentCulture, ReferenceUiText.EditionComparisonConfirmedStatus, "A19", "B33" ), workbench.ConfirmColocated( a19, b33, " " ) );
+        var confirmed = Assert.Single( session.Project.References.Correspondences );
+        Assert.True( confirmed is { Provenance: { Certainty: ReferenceCertainty.Verified, Evidence: var evidence } } && evidence == ReferenceUiText.EditionComparisonColocatedBasis,
+            "The confirmed pair does not record its basis" );
+        Assert.Equal( history + 1, session.HistoryCount );
+        Assert.DoesNotContain( ( a19, b33 ), ReferenceCorrespondences.Colocated( session.Project.References, a19 ) );
+        await session.UndoAsync( TestContext.Current.CancellationToken );
+        Assert.Empty( session.Project.References.Correspondences );
+    }
 }

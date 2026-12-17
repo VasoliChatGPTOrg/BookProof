@@ -1005,4 +1005,13 @@
   <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
     <value>The ID of the element at the caret is repeated, so the place cannot be anchored.</value>
   </data>
+  <data name="EditionComparisonColocatedPair" xml:space="preserve">
+    <value>{0} = {1} (same place)</value>
+  </data>
+  <data name="EditionComparisonNotColocated" xml:space="preserve">
+    <value>These labels no longer stand at one place, or the correspondence is already recorded.</value>
+  </data>
+  <data name="EditionComparisonColocatedBasis" xml:space="preserve">
+    <value>Both labels stand at the same place in the text.</value>
+  </data>
 </root>

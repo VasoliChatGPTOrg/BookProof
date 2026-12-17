@@ -1005,4 +1005,13 @@
   <data name="SourceCoordinatesCaretAmbiguous" xml:space="preserve">
     <value>ID elementa kod kursora se ponavlja, pa se mesto ne može usidriti.</value>
   </data>
+  <data name="EditionComparisonColocatedPair" xml:space="preserve">
+    <value>{0} = {1} (isto mesto)</value>
+  </data>
+  <data name="EditionComparisonNotColocated" xml:space="preserve">
+    <value>Ove oznake više ne stoje na istom mestu ili je podudarnost već zabeležena.</value>
+  </data>
+  <data name="EditionComparisonColocatedBasis" xml:space="preserve">
+    <value>Obe oznake stoje na istom mestu u tekstu.</value>
+  </data>
 </root>
