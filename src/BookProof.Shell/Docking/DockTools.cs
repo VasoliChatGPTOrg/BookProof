@@ -2,7 +2,7 @@ using System.Diagnostics;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Shell.Panels;
 using Vipl.BookProof.UI.Diagnostics;
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 using static Vipl.BookProof.Shell.Panels.DocumentSurface;
 
 namespace Vipl.BookProof.Shell.Docking;

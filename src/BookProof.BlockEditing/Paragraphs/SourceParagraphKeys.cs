@@ -68,7 +68,7 @@ public static partial class SourceParagraphKeys
     private static SourceStructureResult InsertAt( string source, int offset, string value, int caret )
     {
         var output = source.Insert( offset, value );
-        SourceBuffer.ValidateXhtml( output );
+        SourceText.ValidateXhtml( output );
         return new( output, caret, caret );
     }
 }

@@ -67,7 +67,4 @@ public abstract partial class BookFixtureSuite
             return EpubBook( "css.epub", "package.opf", files );
         }
     }
-
-    /// <summary>The element of a parsed document that carries the given ID.</summary>
-    protected static XElement ListElement( XContainer xml, string id ) => xml.Descendants().Single( element => ( string? ) element.Attribute( "id" ) == id );
 }

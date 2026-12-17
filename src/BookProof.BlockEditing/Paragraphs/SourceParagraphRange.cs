@@ -38,7 +38,7 @@ public static partial class SourceParagraphKeys
         var seam = replacement + string.Concat( closing.Reverse().Select( item => "</" + item.Name + ">" ) )
             + ParagraphJoin.IdentityAnchor( source, right ) + string.Concat( opening.Select( item => source[ item.Start .. item.OpenEnd ] ) );
         var output = source[ .. start ] + seam + source[ end .. right.CloseStart ] + source[ left.CloseStart .. left.End ] + source[ right.End .. ];
-        SourceBuffer.ValidateXhtml( output );
+        SourceText.ValidateXhtml( output );
         var caret = start + replacement.Length;
         return new( output, caret, caret );
     }

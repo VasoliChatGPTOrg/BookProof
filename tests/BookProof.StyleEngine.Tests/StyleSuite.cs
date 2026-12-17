@@ -1,4 +1,4 @@
-using System.Globalization;
+using CultureInfo = System.Globalization.CultureInfo;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.TestFixtures;

@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using System.Globalization;
 using System.Text;
 using System.Xml;
@@ -7,6 +8,33 @@ namespace Vipl.BookProof.Core;
 public static class SourceText
 {
     private const int CancellationPollMask = 4095;
+
+    public static SourceSpan ChangedRange( string before, string after )
+    {
+        var start = 0;
+        while ( start < before.Length && start < after.Length && before[ start ] == after[ start ] )
+        {
+            start ++;
+        }
+
+        var suffix = 0;
+        while ( suffix < before.Length - start && suffix < after.Length - start && before[ ^ ( suffix + 1 ) ] == after[ ^ ( suffix + 1 ) ] )
+        {
+            suffix ++;
+        }
+
+        return new( start, after.Length - start - suffix );
+    }
+
+    public static void ValidateXhtml( string source )
+    {
+        using var reader = SourceText.ReadXml( source );
+        var document = XDocument.Load( reader );
+        if ( document.Root?.Name != XName.Get( HtmlTags.Html, XmlNamespaces.Xhtml ) )
+        {
+            throw new InvalidDataException( ErrorText.EPUBSourceRequiresAnHtmlRootInTheXHTML );
+        }
+    }
 
     /// <summary>Appends the decoded text of a source range without markup, with the source range behind every UTF-16 character.</summary>
     public static void Decode( string source, int start, int end, StringBuilder text, ImmutableArray<SourceTextRange>.Builder origins, CancellationToken ct )
@@ -59,7 +87,7 @@ public static class SourceText
     public static string ApplyEdits( string source, IEnumerable<( int Start, int Length, string Text )> ordered, CancellationToken cancellationToken = default )
     {
         var updated = Splice( source, ordered, cancellationToken );
-        SourceBuffer.ValidateXhtml( updated );
+        SourceText.ValidateXhtml( updated );
         return updated;
     }
 

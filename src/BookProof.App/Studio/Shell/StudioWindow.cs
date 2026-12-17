@@ -3,7 +3,7 @@ using Avalonia.Layout;
 using Vipl.BookProof.Formatting.Localization;
 using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.App;
 

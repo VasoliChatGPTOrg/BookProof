@@ -82,7 +82,7 @@ public static class ProofingRun
     {
         if ( baseline == source )
             return new( 0, source.Length );
-        var changed = SourceBuffer.ChangedRange( baseline, source );
+        var changed = SourceText.ChangedRange( baseline, source );
         var start = changed.Offset;
         var end = start + changed.Length;
         if ( SourceText.SplitsSurrogate( source, start ) )

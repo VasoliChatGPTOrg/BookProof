@@ -83,7 +83,7 @@ public sealed class SourceDraftCommands( ISourceCommandHost host )
             throw new InvalidDataException( SourceEditingText.TheCleanupPreviewDoesNotMatchThisDraft );
         }
 
-        SourceBuffer.ValidateXhtml( preview.After );
+        SourceText.ValidateXhtml( preview.After );
         if ( preview.Before == preview.After )
         {
             host.ShowStatus( SourceEditingText.NoCleanupChangesSelected );

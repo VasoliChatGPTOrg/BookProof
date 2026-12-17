@@ -78,7 +78,7 @@ public static partial class SourceIndex
         if ( list is not null )
         {
             updated = source[ .. list.OpenEnd ] + markup + source[ list.CloseStart .. ];
-            SourceBuffer.ValidateXhtml( updated );
+            SourceText.ValidateXhtml( updated );
         }
         else
         {

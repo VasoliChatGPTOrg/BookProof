@@ -5,6 +5,7 @@
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
     <ProjectReference Include="../BookProof.Catalog.TestFixtures/BookProof.Catalog.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.PrintSetup" ProjectPath="../../src/BookProof.PrintSetup/BookProof.PrintSetup.csproj" />
     <PackageReference Include="Avalonia.Headless.XUnit" Version="$(AvaloniaVersion)" />

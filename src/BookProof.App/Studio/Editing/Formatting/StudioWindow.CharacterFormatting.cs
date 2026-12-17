@@ -34,7 +34,7 @@ public sealed partial class StudioWindow
         var profile = Session.Project.Profile;
         var version = Session.ChangeVersion;
         await ContentEdits.TransformAsync( Selections.Capture(),
-            ( source, anchor, active, ct ) => SourceInlineFormatting.Paint( source, anchor, active, formats, profile, ct ),
+            ( source, anchor, active, ct ) => ProfileFormatting.Paint( source, anchor, active, formats, profile, ct ),
             FormattingText.CopiedFormattingApplied,
             () => Session.ChangeVersion == version );
     }

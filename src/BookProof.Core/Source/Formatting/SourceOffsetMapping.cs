@@ -36,7 +36,7 @@ public static class SourceOffsetMapping
         ct.ThrowIfCancellationRequested();
         if ( before == after )
             return SourceCleanupPreview.Splice( before, [], ct );
-        var changed = SourceBuffer.ChangedRange( before, after );
+        var changed = SourceText.ChangedRange( before, after );
         var oldLength = changed.Length + before.Length - after.Length;
         if ( oldLength + changed.Length <= MaximumCharacterDiffLength )
         {

@@ -160,7 +160,7 @@ public static partial class SourceParagraphKeys
         var opening = StartTag( source, heading, HtmlTags.Paragraph, _ => true );
         var output = source[ .. heading.Start ] + opening + source[ heading.OpenEnd .. heading.CloseStart ] +
             Closed( NameIn( heading, HtmlTags.Paragraph ) ) + source[ heading.End .. ];
-        SourceBuffer.ValidateXhtml( output );
+        SourceText.ValidateXhtml( output );
         var caret = heading.Start + opening.Length;
         return new( output, caret, caret );
     }
@@ -175,7 +175,7 @@ public static partial class SourceParagraphKeys
                     source[ .. ( owner.OpenEnd - 1 ) ] + stabilize + source[ ( owner.OpenEnd - 1 ) .. item.Start ] + source[ item.End .. owner.End ];
         var opening = StartTag( source, item, HtmlTags.Paragraph, attribute => attribute.Local != MarkupAttributes.Value );
         var output = prefix + opening + Closed( NameIn( item, HtmlTags.Paragraph ) ) + source[ owner.End .. ];
-        SourceBuffer.ValidateXhtml( output );
+        SourceText.ValidateXhtml( output );
         var caret = prefix.Length + opening.Length;
         return new( output, caret, caret );
     }
@@ -188,7 +188,7 @@ public static partial class SourceParagraphKeys
         var splitMarkup = string.Concat( inline.Reverse().Select( item => Closed( item.Name ) ) ) + closing + opening +
             string.Concat( inline.Select( item => Reopen( source, item ) ) );
         var result = source[ .. owner.OpenEnd ] + opening + source[ owner.OpenEnd .. caret ] + splitMarkup + source[ caret .. owner.CloseStart ] + closing + source[ owner.CloseStart .. ];
-        SourceBuffer.ValidateXhtml( result );
+        SourceText.ValidateXhtml( result );
         var position = caret + opening.Length + splitMarkup.Length;
         return new( result, position, position );
     }

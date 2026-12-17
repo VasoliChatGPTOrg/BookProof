@@ -5,3 +5,5 @@ global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Typography;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Preparation.Localization;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.WorkspaceModel;

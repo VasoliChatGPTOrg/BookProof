@@ -10,3 +10,6 @@ global using Vipl.BookProof.UI.Localization;
 global using Vipl.BookProof.UI.Themes;
 global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using static Vipl.BookProof.UI.Dialogs.DialogForms;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.Validation;
+global using Vipl.BookProof.WorkspaceModel;

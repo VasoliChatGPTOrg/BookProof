@@ -8,7 +8,7 @@ public static class SourceStructure
     public static void CheckRange( string source, int anchor, int active, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
-        SourceBuffer.ValidateXhtml( source );
+        SourceText.ValidateXhtml( source );
         if ( anchor < 0 || active < 0 || anchor > source.Length || active > source.Length )
         {
             throw new InvalidDataException( ErrorText.TheSourceSelectionIsOutOfDate );

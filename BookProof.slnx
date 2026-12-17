@@ -3,6 +3,9 @@
        solution leaves them out and every file is inspected once, in the project that owns it (TD-45). CI and
        scripts/dependency-report.cjs build and list them by project path. -->
   <Project Path="src/BookProof.Core/BookProof.Core.csproj" />
+  <Project Path="src/BookProof.Projects/BookProof.Projects.csproj" />
+  <Project Path="src/BookProof.Validation/BookProof.Validation.csproj" />
+  <Project Path="src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
   <Project Path="src/BookProof.Modules/BookProof.Modules.csproj" />
   <Project Path="src/BookProof.Ribbon/BookProof.Ribbon.csproj" />
   <Project Path="src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
@@ -100,6 +103,9 @@
   <Project Path="tests/BookProof.Lexicon.Tests/BookProof.Lexicon.Tests.csproj" />
   <Project Path="tests/BookProof.Generators.Tests/BookProof.Generators.Tests.csproj" />
   <Project Path="tests/BookProof.Core.Tests/BookProof.Core.Tests.csproj" />
+  <Project Path="tests/BookProof.Projects.Tests/BookProof.Projects.Tests.csproj" />
+  <Project Path="tests/BookProof.Validation.Tests/BookProof.Validation.Tests.csproj" />
+  <Project Path="tests/BookProof.WorkspaceModel.Tests/BookProof.WorkspaceModel.Tests.csproj" />
   <Project Path="tests/BookProof.Print.Tests/BookProof.Print.Tests.csproj" />
   <Project Path="tests/BookProof.Preparation.Tests/BookProof.Preparation.Tests.csproj" />
   <Project Path="tests/BookProof.Typography.Tests/BookProof.Typography.Tests.csproj" />

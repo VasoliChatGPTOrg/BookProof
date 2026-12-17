@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>EPUB editing, rendering, validation and optional source comparison.</Description>
+    <Description>Book resources, source primitives, document positions and text projection.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />

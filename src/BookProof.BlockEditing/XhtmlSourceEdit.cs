@@ -19,7 +19,7 @@ public sealed class XhtmlSourceEdit : IDisposable
 
     public XhtmlSourceEdit( string source, CancellationToken ct )
     {
-        SourceBuffer.ValidateXhtml( source );
+        SourceText.ValidateXhtml( source );
         _source = source;
         using var reader = SourceText.ReadXml( source );
         Document = XDocument.Load( reader, LoadOptions.PreserveWhitespace );

@@ -1,0 +1,174 @@
+using Xunit;
+using CompareOptions = Vipl.BookProof.Core.CompareOptions;
+
+namespace Vipl.BookProof.Projects.Tests;
+
+public sealed partial class ProjectSuite
+{
+    [ Fact( DisplayName = "PDF reference rectangles validate explicit coordinates and persist their exact source identity" ) ]
+    public async Task PdfReference()
+    {
+        var hash = new string( 'A', 64 );
+        var region = new PdfReferenceRegion( hash, 2, .1, .2, .3, .4 );
+        Assert.True( region.IsValid( 3 ) );
+        Assert.True( !( region with
+        {
+            X = .9
+        } ).IsValid( 3 )
+            && !( region with
+            {
+                Width = 0
+            } ).IsValid( 3 )
+            && !( region with
+            {
+                Y = double.NaN
+            } ).IsValid( 3 )
+            && !region.IsValid( 1 )
+            && !( region with
+            {
+                SourceHash = "bad"
+            } ).IsValid( 3 ) );
+        var project = new ReviewProject
+        {
+            PdfRegions = [ region ]
+        };
+        await WithReopenedProjectAsync( project, loaded =>
+        {
+            Assert.True( loaded.PdfRegions.Single() == region );
+        } );
+    }
+
+    [ Fact( DisplayName = "PDF verification records exact change and source context and ignores only its display timestamp" ) ]
+    public async Task PdfVerification()
+    {
+        var proof = new PdfVerification( "change", new string( 'A', 64 ), 2, 10, 3, 15, 4, "a.xhtml", "b.xhtml", "anchor", null, DateTimeOffset.UtcNow );
+        Assert.True( proof.Matches( proof with
+        {
+            RecordedAt = proof.RecordedAt.AddHours( 1 )
+        } ) );
+        Assert.True( !proof.Matches( proof with
+        {
+            AfterStart = 16
+        } )
+            && !proof.Matches( proof with
+            {
+                MappingSignature = "new anchor"
+            } )
+            && !proof.Matches( proof with
+            {
+                SourceHash = new string( 'B', 64 )
+            } )
+            && !proof.Matches( proof with
+            {
+                Fingerprint = "edited"
+            } )
+            && !proof.Matches( proof with
+            {
+                Scope = TextScope.Footnotes
+            } ) );
+        var project = new ReviewProject
+        {
+            PdfVerifications = [ proof ]
+        };
+        await WithTemporaryProjectAsync( async path =>
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( ( await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).PdfVerifications.Single() == proof );
+        } );
+    }
+
+    [ Fact( DisplayName = "PDF scans rectangles verifications anchors offset and comparison options change only through the session and each edit advances its version" ) ]
+    public void PdfScans()
+    {
+        var hash = new string( 'A', 64 );
+        var proof = new PdfVerification( "change", hash, 2, 10, 3, 15, 4, "a.xhtml", "b.xhtml", "anchor", null, DateTimeOffset.UtcNow );
+        var session = new EditingSession( new ReviewProject
+        {
+            PdfVerifications = [ proof ],
+            PdfRegions = [ PdfReferenceRegion.Default( hash, 2 ) ]
+        } );
+        var version = session.ChangeVersion;
+        session.SetPdfRegion( PdfReferenceRegion.Default( hash, 2 ) with
+        {
+            X = .3
+        } );
+        Assert.True( session.Project.PdfRegions.Single().X == .3 && session.ChangeVersion == version + 1 && session.Dirty );
+        Assert.True( !session.ClearPdfRegion( hash, 3 ) && session.ChangeVersion == version + 1 );
+        Assert.True( session.ClearPdfRegion( hash, 2 ) && session.Project.PdfRegions.Count == 0 && session.ChangeVersion == version + 2 );
+        var relocated = proof with
+        {
+            Fingerprint = "edited",
+            Page = 3
+        };
+        session.RecordPdfVerification( relocated );
+        Assert.True( session.Project.PdfVerifications.Single() == relocated && session.ChangeVersion == version + 3 );
+        Assert.True( !session.ClearPdfVerification( "change" )
+            && session.ClearPdfVerification( "edited" )
+            && session.Project.PdfVerifications.Count == 0
+            && session.ChangeVersion == version + 4 );
+        var marker = new PageMarker( "book.xhtml#p7", "7", "book.xhtml", 0, 0 );
+        session.CalibratePdfPage( marker, 9 );
+        Assert.True( session.Project.PageMapping.Anchors.Single() == new PageCalibration( marker.Key, 9 ) && session.ChangeVersion == version + 5 );
+        Assert.True( session.RemovePdfAnchors( marker.Key )
+            && !session.RemovePdfAnchors( marker.Key )
+            && !session.ResetPdfAnchors()
+            && session.ChangeVersion == version + 6 );
+        Assert.True( session.SetPdfPageOffset( 2 )
+            && !session.SetPdfPageOffset( 2 )
+            && session.Project.PageMapping.Offset == 2
+            && session.ChangeVersion == version + 7 );
+        Assert.True( !session.ChangeComparisonOptions( session.Project.Options ) && session.ChangeVersion == version + 7 );
+        Assert.True( session.ChangeComparisonOptions( session.Project.Options with
+        {
+            Scope = TextScope.Footnotes
+        } )
+            && session.Project.Options.Scope == TextScope.Footnotes
+            && session.ChangeVersion == version + 8 );
+        session.SetPdfRegion( PdfReferenceRegion.Default( hash, 1 ) );
+        session.RecordPdfVerification( proof );
+        session.CalibratePdfPage( marker, 4 );
+        session.ShowPdfPage( 5 );
+        version = session.ChangeVersion;
+        session.ReplacePdf( [ 1, 2 ], "kept.pdf", 3, preserveAlignment: true, markChanged: false );
+        Assert.True( session.Project is { PdfPage: 3, PdfName: "kept.pdf", PdfRegions.Count: 1, PdfVerifications.Count: 1 }
+            && session.ChangeVersion == version );
+        session.ReplacePdf( [ 3 ], "new.pdf", 9, preserveAlignment: false );
+        Assert.True( session.Project.PdfRegions.Count == 0
+            && session.Project.PdfVerifications.Count == 0
+            && session.Project.PageMapping is { Offset: 0, Anchors.Count: 0 } );
+        Assert.True( session.Project is { PdfPage: 1, PdfName: "new.pdf" }
+            && session.Project.PdfContent.SequenceEqual( new byte[] { 3 } )
+            && session.ChangeVersion == version + 1 );
+    }
+
+    // Issue #154 (CODE-04): diagnostics identify the actual line, column and range; this protects CRLF, Unicode,
+    // end-of-file and root ranges and clearing only once the text is valid.
+    [ Fact( DisplayName = "Source diagnostics retain exact CRLF Unicode EOF and root ranges and clear only with valid text" ) ]
+    public async Task SourceDiagnostics()
+    {
+        const string valid = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body><p>Valid</p></body></html>";
+        var buffer = new SourceBuffer( BookSide.Revision, "chapter.xhtml", valid, false );
+        const string bad = "<html xmlns='http://www.w3.org/1999/xhtml'>\r\n<head/><body>\r\n<p>Čć 😀</wrong></body></html>";
+        buffer.Update( bad );
+        var error = buffer.Diagnostic!;
+        Assert.True( buffer.Error is not null && error.Line == 3 && bad.Substring( error.Offset, error.Length ) == "wrong" && buffer.ValidPreview == valid );
+        Assert.True( error.Column == error.Offset - bad.LastIndexOf( '\n', error.Offset ) && buffer.Draft == bad );
+        buffer.Update( "<html xmlns='http://www.w3.org/1999/xhtml'>" );
+        Assert.True( buffer.Diagnostic is { Length: 0 } eof && eof.Offset == buffer.Draft.Length );
+        buffer.Update( "<?xml version='1.0'?>\r\n<html><head/><body/></html>" );
+        Assert.True( buffer.Diagnostic is { Rule: "XHTML root", Line: 2, Column: 1 } root && buffer.Draft.Substring( root.Offset, root.Length ) == "<html>" );
+        buffer.Discard();
+        Assert.True( buffer is { Draft: valid, Error: null, Diagnostic: null } );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
+        book.Resources[ "book.xhtml" ] = [ .. Encoding.UTF8.GetBytes( bad ) ];
+        var imported = await Book.LoadBytesAsync( book.Name, await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, imported );
+        var baseline = session.Open( BookSide.Revision, "book.xhtml" );
+        Assert.True( baseline is { Modified: false, Diagnostic: not null } );
+        baseline.Update( valid );
+        Assert.True( baseline.Diagnostic is null );
+        baseline.Discard();
+        Assert.True( baseline is { Modified: false, Diagnostic: not null, Draft: bad } );
+    }
+}

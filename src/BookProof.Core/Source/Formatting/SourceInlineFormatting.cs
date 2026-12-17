@@ -46,19 +46,6 @@ public static class SourceInlineFormatting
         InlineFormats.Individual.Aggregate( new SourceStructureResult( source, anchor, active ),
             ( result, format ) => Change( result.Text, result.Anchor, result.Active, format, true, ct ) );
 
-    public static SourceStructureResult Paint( string source, int anchor, int active, InlineFormat formats, ValidationProfile profile, CancellationToken ct = default )
-    {
-        profile.ValidateConfiguration();
-        if ( ( formats & ~ InlineFormats.All ) != InlineFormat.None )
-        {
-            throw new InvalidDataException( ErrorText.UnknownInlineFormatting );
-        }
-        var marks = InlineFormats.Individual.Where( format => formats.HasFlag( format ) ).ToArray();
-        return marks.Any( format => !profile.AllowedElements.Contains( InlineFormats.TagFor( format ) ) )
-            ? throw new InvalidDataException( ErrorText.ProfileDisallowsInlineFormatting )
-            : marks.Aggregate( Clear( source, anchor, active, ct ), ( result, format ) => Toggle( result.Text, result.Anchor, result.Active, format, ct ) );
-    }
-
     /// <summary>
     /// Gives the selected text one class. A span whose whole text the selection covers takes the class in place of the classes
     /// <paramref name="replaces"/> accepts; any other selected text is wrapped in a new span with the class, inside its marks.

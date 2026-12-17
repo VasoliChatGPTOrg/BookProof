@@ -29,7 +29,7 @@ public static partial class SourceParagraphKeys
 
         var identity = ParagraphJoin.IdentityAnchor( source, right );
         var merged = source[ .. left.CloseStart ] + identity + source[ right.OpenEnd .. right.CloseStart ] + source[ left.CloseStart .. left.End ] + source[ right.End .. ];
-        SourceBuffer.ValidateXhtml( merged );
+        SourceText.ValidateXhtml( merged );
         var caret = left.CloseStart;
         return new( merged, caret, caret );
     }

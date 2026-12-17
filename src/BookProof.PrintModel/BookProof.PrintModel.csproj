@@ -4,6 +4,8 @@
     <Description>The platform-neutral model of a print: profiles and their settings, paper and device catalogs, print styles, running matter, imposition and preview plans, and PDF inspection.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <InternalsVisibleTo Include="BookProof.PrintModel.Tests" />

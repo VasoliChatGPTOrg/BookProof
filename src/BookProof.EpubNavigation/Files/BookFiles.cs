@@ -112,8 +112,8 @@ public static partial class BookFiles
         var body = SourceXml.Read( source ).First( element => element is { Local: HtmlTags.Body, Namespace: XmlNamespaces.Xhtml } );
         var first = source[ .. split ] + source[ body.CloseStart .. ];
         var second = source[ .. body.OpenEnd ] + source[ split .. ];
-        SourceBuffer.ValidateXhtml( first );
-        SourceBuffer.ValidateXhtml( second );
+        SourceText.ValidateXhtml( first );
+        SourceText.ValidateXhtml( second );
         var target = NewPath( book, Folder( path ), name );
         var moved = BodyIds( second );
         var kept = BodyIds( first );

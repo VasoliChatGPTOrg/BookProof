@@ -62,7 +62,7 @@ public static partial class SourceBreaks
     private static SourceStructureResult Insert( string source, int offset, string markup, int? caretAfter = null )
     {
         var result = source[ .. offset ] + markup + source[ offset .. ];
-        SourceBuffer.ValidateXhtml( result );
+        SourceText.ValidateXhtml( result );
         var caret = offset + ( caretAfter ?? markup.Length );
         return new( result, caret, caret );
     }

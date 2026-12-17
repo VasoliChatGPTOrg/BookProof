@@ -27,7 +27,7 @@ public static partial class SourceSearch
                 {
                     if ( document.RequireXhtml )
                     {
-                        SourceBuffer.ValidateXhtml( document.Source );
+                        SourceText.ValidateXhtml( document.Source );
                     }
 
                     valid.Add( document );

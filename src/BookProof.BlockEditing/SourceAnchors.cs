@@ -34,7 +34,7 @@ public static class SourceAnchors
         var prefix = parent.Name[ .. ( parent.Name.IndexOf( ':' ) + 1 ) ];
         var markup = $"<{prefix}{HtmlTags.Span} {MarkupAttributes.Id}=\"{id}\"></{prefix}{HtmlTags.Span}>";
         var result = source[ .. caret ] + markup + source[ caret .. ];
-        SourceBuffer.ValidateXhtml( result );
+        SourceText.ValidateXhtml( result );
         var after = caret + markup.Length;
         return new( result, after, after );
     }

@@ -4,6 +4,7 @@
     <Description>Read-only local and web Zotero reference providers.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <!-- Rider loads its project settings directly from this sidecar. -->
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <InternalsVisibleTo Include="BookProof.Zotero.Tests" />

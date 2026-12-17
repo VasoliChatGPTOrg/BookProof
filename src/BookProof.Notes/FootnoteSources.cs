@@ -22,7 +22,7 @@ internal sealed class FootnoteSources : IDisposable
         foreach ( var ( sourcePath, source ) in catalog.Sources )
         {
             ct.ThrowIfCancellationRequested();
-            SourceBuffer.ValidateXhtml( source );
+            SourceText.ValidateXhtml( source );
             var elements = SourceXml.Read( source, ct ).ToArray();
             _elements.Add( sourcePath, elements );
             _ids.UnionWith( elements.Select( element => element.Id ).OfType<string>() );

@@ -36,7 +36,7 @@ public sealed class ManagedStyles : IDocumentStylePolicy
         foreach ( var input in inputs.Where( input => staged.FindDocument( input.Path ) is not null ) )
         {
             ct.ThrowIfCancellationRequested();
-            var range = SourceBuffer.ChangedRange( input.Baseline, input.Draft );
+            var range = SourceText.ChangedRange( input.Baseline, input.Draft );
             var source = staged.GetDocumentSource( input.Path );
             var committedSource = SourceOffsetMapping.Between( input.Draft, source, ct );
             var layer = DirectStylesheet.Existing( staged, ct )!;

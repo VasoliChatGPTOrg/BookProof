@@ -1,5 +1,5 @@
 using Avalonia.Controls.Primitives;
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.Shell.Docking;
 

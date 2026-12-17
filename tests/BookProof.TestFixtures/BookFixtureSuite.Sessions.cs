@@ -114,11 +114,6 @@ public abstract partial class BookFixtureSuite
         After = await ChapterBook( chapters )
     } );
 
-    protected const string NoteNamespace = "http://www.idpf.org/2007/ops";
-
-    protected static string XhtmlSource( string body ) => "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body>" + body + "</body></html>";
-
-    protected static string NoteSource( string body ) => XhtmlSource( body ).Replace( "<html ", "<html xmlns:epub='" + NoteNamespace + "' ", StringComparison.Ordinal );
 
     // Shared by SourceSession and the draft and replacement preview tests: one owner for an editing session whose only
     // book is the given revision, required by the duplicate-code gate (scripts/check_clones.py);

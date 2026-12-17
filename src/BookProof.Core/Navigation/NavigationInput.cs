@@ -2,6 +2,12 @@ using AngleSharp.Dom;
 
 namespace Vipl.BookProof.Core;
 
+public interface INavigationSource
+{
+    string Path { get; }
+    string ValidPreview { get; }
+}
+
 public sealed record NavigationDocument( string Path, string Source, bool InSpine );
 
 public sealed record NavigationInput( string Name, ImmutableArray<NavigationDocument> Documents, ImmutableDictionary<string, ImmutableArray<byte>> Resources )
@@ -11,7 +17,7 @@ public sealed record NavigationInput( string Name, ImmutableArray<NavigationDocu
     {
     }
 
-    public static NavigationInput Capture( Book book, IEnumerable<SourceBuffer> buffers )
+    public static NavigationInput Capture( Book book, IEnumerable<INavigationSource> buffers )
     {
         var drafts = buffers.ToDictionary( b => b.Path, b => b.ValidPreview, StringComparer.Ordinal );
         return new( book.Name,

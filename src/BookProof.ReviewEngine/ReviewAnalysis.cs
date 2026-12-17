@@ -1,4 +1,4 @@
-using static Vipl.BookProof.Core.InspectionRow;
+using static Vipl.BookProof.Validation.InspectionRow;
 
 namespace Vipl.BookProof.ReviewEngine;
 

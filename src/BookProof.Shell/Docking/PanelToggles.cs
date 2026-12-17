@@ -1,7 +1,7 @@
 using System.Globalization;
 using Avalonia.Automation;
 using Vipl.BookProof.Shell.Routing;
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 
 namespace Vipl.BookProof.Shell.Docking;
 

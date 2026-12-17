@@ -1,4 +1,4 @@
-using static Vipl.BookProof.Core.WorkspaceDockingState;
+using static Vipl.BookProof.WorkspaceModel.WorkspaceDockingState;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Vipl.BookProof.Review.Localization;

@@ -104,7 +104,7 @@ public static partial class PageList
             updated = source[ .. target.OpenEnd ] + Items( entries, "\n" + IndentUnit ) + "\n" + source[ target.CloseStart .. ];
         }
 
-        SourceBuffer.ValidateXhtml( updated );
+        SourceText.ValidateXhtml( updated );
         return updated;
     }
 

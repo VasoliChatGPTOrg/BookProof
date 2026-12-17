@@ -44,7 +44,7 @@ public sealed partial class DesignDocument
         }
 
         var original = EditingText( element );
-        var ( start, length ) = SourceBuffer.ChangedRange( original, value );
+        var ( start, length ) = SourceText.ChangedRange( original, value );
         var oldEnd = start + length + original.Length - value.Length;
         var inserted = value.Substring( start, length );
         // Choose an actual text node at the edit boundary first. An empty line instead gets a new node beside its break.

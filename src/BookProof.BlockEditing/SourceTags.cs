@@ -42,7 +42,7 @@ public static class SourceTags
         var prefix = parent?.Name is { } name ? name[ .. ( name.IndexOf( ':' ) + 1 ) ] : "";
         var opening = "<" + prefix + tag + ">";
         var result = source[ .. start ] + opening + source[ start .. end ] + "</" + prefix + tag + ">" + source[ end .. ];
-        SourceBuffer.ValidateXhtml( result );
+        SourceText.ValidateXhtml( result );
         var elements = Elements( result );
         var wrapper = elements.SingleOrDefault( e => e.Start == start && e.Local == tag && e.Namespace == XmlNamespaces.Xhtml );
         if ( wrapper is null || !wrapper.InBody || !AllowsPhrasingParent( elements, wrapper ) || HasUnsupportedDescendant( elements, wrapper ) )

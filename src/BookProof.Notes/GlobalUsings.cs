@@ -3,3 +3,5 @@ global using Vipl.BookProof.BlockEditing;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Core.Markup;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.Validation;

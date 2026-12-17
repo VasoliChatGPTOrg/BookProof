@@ -13,3 +13,5 @@ global using static Vipl.BookProof.UI.Controls.StudioControls;
 global using static Vipl.BookProof.UI.Dialogs.DialogForms;
 global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.Preparation;
+global using Vipl.BookProof.Projects;
+global using Vipl.BookProof.WorkspaceModel;

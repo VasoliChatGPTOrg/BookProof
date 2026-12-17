@@ -91,7 +91,7 @@ public static partial class SourceIndex
         var span = SourceXml.Read( wrapped, ct ).Single( element => element.Start == start && element is { Local: HtmlTags.Span, AttributeCount: 0 } );
         var attributes = $" {MarkupAttributes.Id}=\"{id}\" {EpubNamespace} epub:type=\"{TermType}\"";
         var text = wrapped[ .. ( span.OpenEnd - 1 ) ] + attributes + wrapped[ ( span.OpenEnd - 1 ) .. ];
-        SourceBuffer.ValidateXhtml( text );
+        SourceText.ValidateXhtml( text );
         return ( text, span.OpenEnd + attributes.Length );
     }
 
@@ -130,7 +130,7 @@ public static partial class SourceIndex
     {
         var text = newIndex ? $"<section {EpubNamespace} epub:type=\"{IndexType}\"><ul epub:type=\"{EntryListType}\">{markup}</ul></section>" : markup;
         var result = source[ .. offset ] + text + source[ offset .. ];
-        SourceBuffer.ValidateXhtml( result );
+        SourceText.ValidateXhtml( result );
         return result;
     }
 
