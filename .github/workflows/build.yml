@@ -84,6 +84,8 @@ jobs:
       solution: ${{ steps.module-plan.outputs.solution }}
     steps:
       - uses: actions/checkout@v7
+      - name: Verify GitHub reporting rules
+        run: node --test .github/actions/verification-summary/*.test.cjs
       - name: Generate major.minor.modification.build
         id: version
         run: |
@@ -716,12 +718,24 @@ jobs:
     name: Verified module composition
     needs: [prepare, build-bookproof-module-automation, build-bookproof-module-blockediting, build-bookproof-module-composition, build-bookproof-module-core, build-bookproof-module-documentnavigation, build-bookproof-module-documentsurfaces, build-bookproof-module-editorsurfaces, build-bookproof-module-epubnavigation, build-bookproof-module-epubstructure, build-bookproof-module-findings, build-bookproof-module-formatting, build-bookproof-module-generators, build-bookproof-module-lexicon, build-bookproof-module-navigation, build-bookproof-module-notes, build-bookproof-module-pdfevidence, build-bookproof-module-preferences, build-bookproof-module-preparation, build-bookproof-module-print, build-bookproof-module-printmodel, build-bookproof-module-printsetup, build-bookproof-module-proofing, build-bookproof-module-publishing, build-bookproof-module-reading, build-bookproof-module-references, build-bookproof-module-review, build-bookproof-module-reviewengine, build-bookproof-module-ribbon, build-bookproof-module-ribbon-contracts, build-bookproof-module-richcontent, build-bookproof-module-shell, build-bookproof-module-sourceediting, build-bookproof-module-synchronization, build-bookproof-module-typography, build-bookproof-module-ui, build-bookproof-module-workspaces-accessibility, build-bookproof-module-workspaces-automation, build-bookproof-module-workspaces-print, build-bookproof-module-zotero, build-bookproof-module-zotero-desktop]
   # End generated module jobs.
-    if: needs.prepare.outputs.has_modules == 'true'
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_modules == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Summarize this attempt and require all module jobs
+        uses: actions/github-script@v9
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        with:
+          script: |
+            const ids = require('./build/modules.json').modules.map(item => item.id);
+            await require('./.github/actions/verification-summary/modules.cjs')(
+              {github, context, core}, ids, JSON.parse(process.env.RESULTS));
       - name: Collect this run's verified packages
         uses: actions/download-artifact@v7
         with:
@@ -1113,9 +1127,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require repository policies, Linux checks and every GUI shard
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with: &requiredChecks
+          script: |
+            const jobs = Object.entries(JSON.parse(process.env.RESULTS));
+            const failed = jobs.filter(([, v]) => v["result"] != "success");
+            if (!jobs.length || failed.length) core.setFailed('Required checks did not pass: ' + failed.map(([id]) => id).join(', '));
+            await core.summary.addHeading(process.env.GITHUB_JOB, 3)
+              .addTable(jobs.map(([id, job]) => [id, job.result])).write();
 
   # The same Release build and the Core and headless GUI suites on macOS, so every push is checked on the Mac as on Linux:
   # the Cmd shortcut convention, macOS-only chrome and clipboard formats run their real branches here.
@@ -1179,9 +1200,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require the macOS checks and every GUI shard
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with:
+          script: |
+            const jobs = Object.entries(JSON.parse(process.env.RESULTS));
+            const failed = jobs.filter(([, v]) => v["result"] != "success");
+            if (!jobs.length || failed.length) core.setFailed('Required macOS checks did not pass: ' + failed.map(([id]) => id).join(', '));
+            await core.summary.addHeading('macOS', 3)
+              .addTable(jobs.map(([id, job]) => [id, job.result])).write();
 
   # The WebAssembly site: built and smoke-tested in Chromium for every push, published to GitHub Pages from tested main.
   # It publishes from its own build, so it starts with the tests instead of after them (#676); a source that does not
@@ -1193,12 +1221,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require all integrated test suites
+        uses: actions/github-script@v9
         env:
-          LINUX: ${{ needs.test.result }}
-          MACOS: ${{ needs.test-macos.result }}
-        run: |
-          test "$LINUX" = success
-          test "$MACOS" = success
+          RESULTS: ${{ toJSON(needs) }}
+        with: *requiredChecks
 
   browser:
     needs: [prepare, prebuild-quality, integration-tests]
@@ -1525,9 +1551,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Require every dependency to succeed
+        uses: actions/github-script@v9
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: python3 -c 'import json, os, sys; results = json.loads(os.environ["RESULTS"]); failed = {k:v["result"] for k,v in results.items() if v["result"] != "success"}; print(failed); sys.exit(bool(failed))'
+        with: *requiredChecks
 
   prepare-release:
     needs: [prepare, checks]
