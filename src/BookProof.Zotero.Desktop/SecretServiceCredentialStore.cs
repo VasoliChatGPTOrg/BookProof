@@ -1,8 +1,8 @@
-using Vipl.BookProof.Zotero.Desktop.Localization;
-using Vipl.BookProof.Zotero.Localization;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
+using Vipl.BookProof.Zotero.Desktop.Localization;
+using Vipl.BookProof.Zotero.Localization;
 
 namespace Vipl.BookProof.Zotero.Desktop;
 
