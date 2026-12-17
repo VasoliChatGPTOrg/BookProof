@@ -6,12 +6,15 @@ internal sealed partial class PrintModelSuite
 {
     private async Task PaperCatalogChecks()
     {
+        // Issue #445 (versioned paper catalog). Issue #415 grew the table to version 2 with the formats its acceptance list names
+        // (ISO 217, ARCH, Canadian P, GB/T 148, SIS 01 47 11, trade, photo and card sizes), so the exact count moved from 62
+        // to 154; the check still pins the count and the version, so that any further change to the table is deliberate.
         await Test( "The paper catalog lists portrait trim and sheet formats once with their standard, aliases and historical labels",
             () =>
             {
                 var all = PaperCatalog.All;
-                Check( PaperCatalog.Version == 1 && all.Length == 62 && all.Select( format => format.Id ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() == all.Length,
-                    "The catalog does not hold 62 distinct versioned formats" );
+                Check( PaperCatalog.Version == 2 && all.Length == 154 && all.Select( format => format.Id ).Distinct( StringComparer.OrdinalIgnoreCase ).Count() == all.Length,
+                    "The catalog does not hold 154 distinct versioned formats" );
                 Check( all.All( format => format.WidthMicrometers <= format.HeightMicrometers && format.Standard.Length > 0 && !format.IsCustom ),
                     "A catalog format is landscape, custom or without its standard" );
                 Check( PaperCatalog.Find( "A4" ) is { WidthMicrometers: 210_000, HeightMicrometers: 297_000, Family: PaperFamily.IsoA }

@@ -29,6 +29,7 @@ internal sealed partial class PrintModelSuite : PrintFixtureSuite
         await PrintComparisonChecks();
         await PrintRibbonChecks();
         await PaperCatalogChecks();
+        await PaperSourceChecks();
         return Complete();
     }
 }
