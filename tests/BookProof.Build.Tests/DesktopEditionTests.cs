@@ -35,7 +35,7 @@ public sealed class DesktopEditionTests
         Assert.Contains( "Shell/Ribbon/RibbonHost.cs", files );
         Assert.DoesNotContain( "Shell/Ribbon/RibbonModule.cs", files );
         Assert.DoesNotContain( "Shell/Ribbon/ReferencesRibbon.cs", files );
-        var ribbon = await ItemsAsync( "Ribbon", "Compile" );
+        var ribbon = await Repository.ItemsAsync( "Ribbon", "Compile" );
         Assert.Contains( "RibbonModule.cs", Identities( ribbon, "Compile" ) );
         Assert.Contains( "ReferencesRibbon.cs", Identities( ribbon, "Compile" ) );
         Assert.Equal( [ "References/ReferenceCommands.cs" ], files.Where( path => path.StartsWith( "References/", StringComparison.Ordinal ) ) );
@@ -47,19 +47,11 @@ public sealed class DesktopEditionTests
 
     private static async Task<( HashSet<string> Modules, HashSet<string> Files )> DesktopAsync( params string[] properties )
     {
-        var items = await ItemsAsync( "App", "Compile,AdditionalFiles,EmbeddedResource,BookProofModuleReference", properties );
+        var items = await Repository.ItemsAsync( "App", "Compile,AdditionalFiles,EmbeddedResource,BookProofModuleReference", properties );
         var files = new[] { "Compile", "AdditionalFiles", "EmbeddedResource" }.SelectMany( kind => Identities( items, kind ) );
         return ( Identities( items, "BookProofModuleReference" ).ToHashSet(), files.ToHashSet() );
     }
 
     private static IEnumerable<string> Identities( JsonElement items, string kind ) =>
         items.GetProperty( kind ).EnumerateArray().Select( item => item.GetProperty( "Identity" ).GetString()!.Replace( '\\', '/' ) );
-
-    private static async Task<JsonElement> ItemsAsync( string project, string kinds, params string[] properties )
-    {
-        var output = await Repository.RunAsync( Repository.Root, 0, "dotnet",
-            [ "msbuild", "src/BookProof." + project, "-nologo", "-getItem:" + kinds, .. properties ] );
-        using var document = JsonDocument.Parse( output );
-        return document.RootElement.GetProperty( "Items" ).Clone();
-    }
 }

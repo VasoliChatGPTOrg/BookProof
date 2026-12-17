@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Diagnostics;
 using System.Reflection;
 using Microsoft.CodeAnalysis.CSharp;
@@ -34,5 +35,13 @@ internal static class Repository
         await process.WaitForExitAsync( TestContext.Current.CancellationToken );
         Assert.True( expected == process.ExitCode, await error + await output );
         return await output;
+    }
+
+    internal static async Task<JsonElement> ItemsAsync( string project, string kinds, params string[] properties )
+    {
+        var output = await RunAsync( Root, 0, "dotnet",
+            [ "msbuild", "src/BookProof." + project, "-nologo", "-getItem:" + kinds, .. properties ] );
+        using var document = JsonDocument.Parse( output );
+        return document.RootElement.GetProperty( "Items" ).Clone();
     }
 }
