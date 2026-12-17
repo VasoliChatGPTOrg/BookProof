@@ -15,13 +15,12 @@ public sealed partial class StudioWindow
 
     private ReplacementSession? Replacements => SessionParticipants?.Find<ReplacementSession>();
 
-    internal Task FindTask => FindController.Pending;
-
     private void EnsureFindPaneSpace() => EnsureBottomToolSpace( WorkspaceDockingState.FindPane, "Panel.FindMinimumHeight" );
 
     private void AttachFindActions()
     {
         FindController.Attach( _navigation.Changes.Filter, _navigation.Changes.Query, StartCommand );
+        WaitWhenIdle( () => FindController.Pending );
         var tabs = _document.Tools;
         tabs.SelectionChanged += ( _, e ) =>
         {

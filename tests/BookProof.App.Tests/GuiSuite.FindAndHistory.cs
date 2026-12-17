@@ -173,7 +173,7 @@ internal sealed partial class GuiSuite
             Check( list.ItemCount == 1 && buffer.Error is not null );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !representation.IsEnabled );
         } );
 
@@ -194,15 +194,15 @@ internal sealed partial class GuiSuite
             Check( results.ItemCount == 3 );
             matchCase.IsChecked = true;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 2 );
             whole.IsChecked = true;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 1 );
             matchCase.IsChecked = false;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 2 );
             regex.IsChecked = true;
             RunFind( studio, "čaj(?:nik)?", 0 );
@@ -219,11 +219,11 @@ internal sealed partial class GuiSuite
             Check( results.Bounds.Height >= 64, "Find options left no readable result area at minimum size" );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !Find<Button>( studio, "StudioFindOptions" ).IsEnabled );
             Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<Button>( studio, "StudioFindOptions" ).IsEnabled && buffer.Draft == draft );
         } );
 
@@ -355,7 +355,7 @@ internal sealed partial class GuiSuite
             var selected = changes.SelectedItem;
             KeyStroke( studio, Key.F3, RawInputModifiers.None, PhysicalKey.F3, null );
             Pump( studio.CommandTask );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( ReferenceEquals( selected, changes.SelectedItem ), "Find selected a change from obsolete comparison settings" );
             Check( hits.ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text == NavigationText.SearchResultsChangedRunFindAgain );
             Check( Find<TextBox>( studio, "StudioChangeSearch" ).Text == "error" && !studio.Session.HasDrafts );
@@ -392,7 +392,7 @@ internal sealed partial class GuiSuite
             Check( studio.CommandUnavailable( "undo-replacement" ) is null );
 
             Pump( studio.LoadProjectLiveAsync( path ) );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( !ReferenceEquals( previous, studio.Session ) );
             Check( undo.All( control => !control.IsEnabled ), "The replacement from the previous project still offers Undo" );
             Check( studio.CommandUnavailable( "undo-replacement" ) == reason );

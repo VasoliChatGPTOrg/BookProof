@@ -728,11 +728,11 @@ internal sealed partial class GuiSuite
             studio.Session.MarkReviewed( change, true );
             Find<ComboBox>( studio, "StudioReviewFilter" ).SelectedIndex = 2;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "Reviewed filter" ) && results.Items.OfType<FindPanelResult>().All( r => r.Target is TextChange c && studio.Session.Project.Reviewed.Contains( c.Fingerprint ) ) );
             Find<TextBox>( studio, "StudioFind" ).Text = "";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( string.IsNullOrEmpty( Find<TextBox>( studio, "StudioChangeSearch" ).Text ) );
             Check( !studio.Session.HasDrafts && studio.Session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "OCR error" ) );
             studio.CloseTestSession();
@@ -748,7 +748,7 @@ internal sealed partial class GuiSuite
             Dispatcher.UIThread.RunJobs();
             query.Text = "No such needle";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<ListBox>( studio, "StudioFindResults" ).ItemCount == 0 && Find<TextBlock>( studio, "StudioFindStatus" ).Text!.Contains( "0 results" ) );
             var buffer = studio.Session.Open( BookSide.Revision, "book.xhtml" );
             studio.Session.UpdateDraft( buffer, "<html><broken>needle draft" );

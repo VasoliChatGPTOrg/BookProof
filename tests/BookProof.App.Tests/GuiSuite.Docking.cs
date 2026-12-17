@@ -378,17 +378,17 @@ internal sealed partial class GuiSuite
             Pump( studio.ChangeToolDockAsync( "float", "find" ) );
             field.Text = "judgement";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount > 0 && studio.ToolDock!.FloatingWindow( "find" )!.GetVisualDescendants().Contains( field ) );
             field.Text = "new-hidden-needle";
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Pump( studio.ChangeToolDockAsync( "hide", "find" ) );
             studio.Session.UpdateDraft( buffer, buffer.Draft + "<!-- new-hidden-needle -->" );
             Execute( studio, "focus-find" );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( results.ItemCount == 1 && buffer.Modified && buffer.Draft.Contains( "unique-floating-needle" ) && Preserved( original, bytes ),
-                $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, complete={studio.FindTask.IsCompleted}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
+                $"Hidden Find result count {results.ItemCount}, {studio.State.ActiveSide}/{studio.State.ActivePath}, status={Find<TextBlock>( studio, "StudioFindStatus" ).Text}" );
             studio.CloseTestSession();
         } );
         Test( "Visible floating Find refreshes after project replacement with identical paths and unchanged session version",
@@ -430,7 +430,7 @@ internal sealed partial class GuiSuite
             var version = studio.Session.ChangeVersion;
             Pump( studio.LoadProjectLiveAsync( paths[ 1 ], confirmReplacement: true ) );
             Check( !studio.EditorMaximized );
-            Pump( studio.FindTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.Session.ChangeVersion == version && studio.ToolDock!.IsFloating( "find" ) && list.ItemCount == 0 );
         } );
 

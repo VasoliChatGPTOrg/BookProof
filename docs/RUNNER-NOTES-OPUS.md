@@ -31,12 +31,21 @@ No pending handover entries. Record only new evidence below this checkpoint; iss
   (`TrackStarted( PreviewPresenter.Loading )`), so the replacement check waits with `WhenIdleAsync`.
   `FormFactorRefreshTask` only stored the rebuild that `Events.Start` already counts; the property is gone and the App
   and SingleView touch checks wait for the idle window. No assertion changed.
+- **Find waits through a background registration.** A search is queued again by document and pane changes, outside
+  commands and event handlers. The Find partial now registers `FindController.Pending` once (`WaitWhenIdle`), and
+  `WhenIdleAsync` waits for registered background work too, so `FindTask` and its 16 test waits are gone; no check
+  compared it by reference. The Docking check's failure message no longer prints the find's completion.
 - **Kept on purpose:** `PreviewUpdateTask` and `PdfTextTask` start inside modules from buffer and PDF events and are
   also used by SingleView startup and source coordinates; `BackgroundStyleTask` follows every command, so waiting for
   it everywhere would change the timing of all checks; `DraftReviewTask`, `PositionStatusTask`, `SelectedChangeTask`
   and `SearchTask` are compared by reference to check intermediate states.
 - **Other open items without an owner checked:** TD-79/81/83/84/85/86 (#632–#639) are on main and only wait for
-  closure evidence; #669 waits for a hosted GUI job containing ce1d929b, like TD-87.
+  closure evidence; #669 waits for a hosted GUI job containing ce1d929b, like TD-87. #626 waits for its test jobs.
+- **Verification:** resource preview step full GUI suite 886/886 in four shards, SingleView.Tests 16/16, workspace
+  picker and touch checks; Find step 45 Find checks and full GUI suite 886/886. Style clean. Local builds still need
+  the uncommitted `ReferenceDialogPresenter` workaround described below.
+- **CI:** build 2325 (contains a7a9f96e) failed in RichContent's analysis (`UnusedVariable` local `book`, not this
+  runner's change) and cancelled its GUI shards, so TD-87 still has no hosted GUI evidence.
 
 ## 2026-12-17 (late night) — TD-87: DOM inspector and CSS rule links
 
