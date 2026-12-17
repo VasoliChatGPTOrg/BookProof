@@ -97,8 +97,9 @@ public sealed partial class PreparationSuite
         Assert.True( unreadable.Unreadable is [ { Path: "broken.xhtml" } ] && unreadable.Entries.All( entry => entry.Match.Anchor.Path == "a.xhtml" ), "A document that cannot be read was not listed exactly once" );
         var invalid = ReplaceRevisionDraftText( session, "ch1.xhtml", "</html>", "</html><broken>" );
         var broken = invalid.Draft;
-        Assert.True( await TransformRefusal( () => session.PreviewStructureAsync( ReviewedStructure, ct: TestContext.Current.CancellationToken ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "ch1.xhtml" ) && invalid.Draft == broken && SameBooks( session, original, revision ) && !session.CanUndo,
-            "An invalid draft did not refuse the preview, or it was changed" );
+        await AssertInvalidDraftRefusedAsync( () => session.PreviewStructureAsync( ReviewedStructure, ct: TestContext.Current.CancellationToken ), invalid, broken );
+        Assert.True( SameBooks( session, original, revision ) );
+        Assert.False( session.CanUndo );
         invalid.Discard();
         Assert.True( await TransformCanceled( () => session.PreviewStructureAsync( ReviewedStructure, new CancellationToken( true ) ) ), "A cancelled preview ran to its end" );
         var originalOnly = new EditingSession();

@@ -50,14 +50,15 @@ public sealed partial class PreparationSuite
         var ( original, revision ) = BookSnapshots( session );
         var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
         var broken = invalid.Draft;
-        Assert.True( await TransformRefusal( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ), ct: TestContext.Current.CancellationToken ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" ) && invalid.Draft == broken && SameBooks( session, original, revision ),
-            "An invalid draft did not refuse the preview, or it was changed" );
+        await AssertInvalidDraftRefusedAsync( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ), ct: TestContext.Current.CancellationToken ), invalid, broken );
+        Assert.True( SameBooks( session, original, revision ) );
         invalid.Discard();
         var preview = await session.PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ), ct: TestContext.Current.CancellationToken );
         var foreign = await ( await NormalizationSession() ).PreviewTextNormalizationAsync( new( TextNormalizationKind.CyrillicToLatin ), ct: TestContext.Current.CancellationToken );
         var loose = TextNormalization.Preview( [ .. preview.Documents.Select( document => new TransformSource( document.Path, document.Before ) ) ], preview.Options, null, ct: TestContext.Current.CancellationToken );
-        Assert.True( await TransformRefusal( () => foreign.ApplyAsync( session, [ 1 ], ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && await TransformRefusal( () => loose.ApplyAsync( session, [ 1 ], ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
-            "Another session's preview, or a preview of loose sources, was applied" );
+        await AssertStalePreviewAsync( session, foreign );
+        await AssertStalePreviewAsync( session, loose );
+        Assert.False( session.CanUndo );
         var canceled = new CancellationToken( canceled: true );
         Assert.True( await TransformCanceled( () => preview.ApplyAsync( session, [ 1 ], canceled ) ) && await TransformCanceled( () => session.PreviewTextNormalizationAsync( new( TextNormalizationKind.AsciiFolding ), canceled ) ) && !session.CanUndo,
             "A cancelled preview or apply ran to its end" );

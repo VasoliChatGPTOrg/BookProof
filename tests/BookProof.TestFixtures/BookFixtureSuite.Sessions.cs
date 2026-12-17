@@ -37,8 +37,8 @@ public abstract partial class BookFixtureSuite
         return await Book.LoadBytesAsync( name, bytes, ct: cancellationToken );
     }
 
-    protected static Task<Book> LoadSourceSample( string name ) =>
-        Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
+    protected static Task<Book> LoadSourceSample( string name, CancellationToken ct = default ) =>
+        Book.LoadAsync( Path.Combine( SamplesDirectory, name ), ct );
 
     protected static async Task<EditingSession> SourceSession()
     {

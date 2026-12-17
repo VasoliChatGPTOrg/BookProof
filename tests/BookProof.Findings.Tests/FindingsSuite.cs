@@ -9,7 +9,6 @@ namespace Vipl.BookProof.Findings.Tests;
 
 public sealed partial class FindingsSuite : BookFixtureSuite
 {
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ), ct: TestContext.Current.CancellationToken );
     // Issue #602 (typed finding identity, source and scope, category/severity, stable anchor, input revision/draft version):
     // validation, proofing and the accessibility audit keep their own evidence, but every finding answers the same questions,
     // and no two runs share an identity, so an outdated finding can never pass for a current one.
@@ -160,11 +159,11 @@ public sealed partial class FindingsSuite : BookFixtureSuite
             && registry.Publish( comparisonResult ), "Changing comparison settings invalidated committed validation" );
         buffer.Discard();
         var pending = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         Assert.False( registry.Publish( Validated( pending, "previous book" ) ) );
         Assert.True( ReferenceEquals( registry.Current( session, FindingSource.Validation ), comparisonResult ) );
         var beforeOriginal = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
-        session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ) );
         Assert.False( registry.Publish( Validated( beforeOriginal, "without original" ) ), "Validation published after its original changed" );
         var beforeProfile = registry.Begin( FindingSource.Validation, FindingsInput.Of( session ) );
         session.ChangeValidationProfile( session.Project.Profile with
@@ -755,7 +754,7 @@ public sealed partial class FindingsSuite : BookFixtureSuite
     private static async Task<EditingSession> RegistrySession()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         return session;
     }
 

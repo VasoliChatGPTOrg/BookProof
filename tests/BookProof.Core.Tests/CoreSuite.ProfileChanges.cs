@@ -58,7 +58,7 @@ public sealed partial class CoreSuite
 
     private static async Task<( EditingSession Session, SourceBuffer Buffer )> ApplyBesideFinding( string existing, string addition, string expected, string message )
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         const string path = "book.xhtml";
         var source = book.GetDocumentSource( path );
         await book.ReplaceDocumentSourceAsync( path, source.Replace( "</body>", existing + "</body>", StringComparison.Ordinal ), ct: TestContext.Current.CancellationToken );

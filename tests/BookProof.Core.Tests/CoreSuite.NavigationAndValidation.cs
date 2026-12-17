@@ -6,6 +6,17 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #667. Workspace round trips use the same revision and document view.
+    private static async Task<( Book Book, ReviewProject Project, DocumentViewState View )> RevisionWorkspaceAsync()
+    {
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
+        var project = new ReviewProject
+        {
+            After = book
+        };
+        return ( book, project, project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" ) );
+    }
+
     // Issue #109 (EPUB-02): selecting a heading or ID navigates to its actual location; this protects duplicate
     // headings, inline IDs and containers without inventing hidden blocks.
     [ Fact( DisplayName = "Design anchors resolve exact duplicate headings, inline IDs and containers without inventing hidden blocks" ) ]
@@ -22,7 +33,7 @@ public sealed partial class CoreSuite
     public async Task SourceOverview()
     {
         var before = await Html( "<p>Original</p>" );
-        var after = await Sample( "revision.epub" );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var project = new ReviewProject
         {
             Before = before,
@@ -101,12 +112,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Portable workspace preserves reverse selections and sanitizes malformed selection locations" ) ]
     public async Task PortableWorkspace()
     {
-        var book = await Sample( "revision.epub" );
-        var project = new ReviewProject
-        {
-            After = book
-        };
-        var view = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
+        var ( book, project, view ) = await RevisionWorkspaceAsync();
         view.Selection = new( new( BookSide.Revision, "book.xhtml" )
         {
             SourceOffset = 120
@@ -164,8 +170,8 @@ public sealed partial class CoreSuite
     public async Task ReadingAndPdfLocations()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Original, await Sample( "original.html" ) );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var original = session.Workspace.ViewFor( BookSide.Original, "original.html" );
         original.Reading = new( new( BookSide.Original, "original.html" )
         {
@@ -190,7 +196,7 @@ public sealed partial class CoreSuite
             && restored.ViewFor( BookSide.Revision, "book.xhtml" ).SourceHorizontalOffset == 0 );
         Assert.True( restored.PdfView is { Zoom: 1, ViewportX: 0, ViewportY: 0, Page: 1 }
             && restored.ReadingResources[ BookSide.Original ] == "original.html" );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         Assert.True( ReferenceEquals( original, session.Workspace.ViewFor( BookSide.Original, "original.html" ) )
             && !session.Workspace.Documents.ContainsKey( "Revision:book.xhtml" )
             && session.Workspace.ReadingResources[ BookSide.Original ] == "original.html" );
@@ -199,7 +205,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Synchronization groups persist every pair and migrate legacy preferences" ) ]
     public async Task SyncNavigation()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         await WithTemporaryProjectAsync( async path =>
         {
             foreach ( var group in new[]
@@ -282,12 +288,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Split scroll settings and separate viewport anchors persist and sanitize safely" ) ]
     public async Task SplitScrollSettings()
     {
-        var book = await Sample( "revision.epub" );
-        var project = new ReviewProject
-        {
-            After = book
-        };
-        var view = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
+        var ( book, project, view ) = await RevisionWorkspaceAsync();
         project.Workspace.SplitScrollLinks[ BookSide.Revision ] = false;
         project.Workspace.SplitScrollLinks[ BookSide.Original ] = false;
         view.CodeReading = new( new( BookSide.Revision, "book.xhtml" )

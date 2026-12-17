@@ -25,7 +25,7 @@ public sealed partial class CoreSuite
             senders.Add( current );
             delivered.Add( change );
         } );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         ReplaceRevisionDraftText( session, "book.xhtml", "universal", "revised" );
         var draftVersion = session.ChangeVersion;
         Assert.False( session.MarkSaved( draftVersion ) );
@@ -49,7 +49,7 @@ public sealed partial class CoreSuite
     public async Task SettingsHistory()
     {
         EditingSession session = new();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var buffer = ReplaceRevisionDraftText( session, "book.xhtml", "universal", "updated" );
         var source = buffer.Baseline;
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
@@ -237,7 +237,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Committed snapshots share unchanged assets and retain independent bytes after caller mutation" ) ]
     public async Task CommittedSnapshot()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var asset = new byte[ 1024 * 1024 ];
         new Random( 47 ).NextBytes( asset );
         book.Resources[ "large.bin" ] = [ .. asset ];
@@ -258,7 +258,7 @@ public sealed partial class CoreSuite
     public async Task CommittedHistory()
     {
         var session = new EditingSession( historyLimit: 2 );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var buffer = await CommitThreeChanges( session, "round" );
 
         Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
@@ -267,7 +267,7 @@ public sealed partial class CoreSuite
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( buffer.Draft.Contains( "round1" ) && !buffer.Draft.Contains( "round2" ) && session.HistoryCount == 2 );
         var bounded = new EditingSession( historyByteLimit: 1 );
-        bounded.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        bounded.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var draft = bounded.Open( BookSide.Revision, "book.xhtml" );
         for ( var round = 0; round < 3; round ++ )
         {
@@ -279,7 +279,7 @@ public sealed partial class CoreSuite
         await bounded.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( bounded is { CanUndo: false, CanRedo: true } && !draft.Draft.Contains( "budget2" ) );
         var growing = new EditingSession( historyByteLimit: 50_000 );
-        growing.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        growing.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var current = growing.Open( BookSide.Revision, "book.xhtml" );
         for ( var round = 0; round < 2; round ++ )
         {
@@ -310,7 +310,7 @@ public sealed partial class CoreSuite
     public async Task DirtyState()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         session.MarkSaved();
         var original = buffer.Draft;
@@ -320,7 +320,7 @@ public sealed partial class CoreSuite
         buffer.Discard();
         Assert.True( session.ChangeVersion == version + 1 && !session.HasDrafts && buffer.Draft == original );
         Assert.True( session.Buffers is ICollection<SourceBuffer> { IsReadOnly: true } );
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var detachedVersion = session.ChangeVersion;
         buffer.Update( original + "<!-- detached -->" );
         Assert.True( session.ChangeVersion == detachedVersion && !session.HasDrafts );
@@ -550,8 +550,8 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Versioned project manifests retain review proof calibration profile and independent editor locations together" ) ]
     public async Task ProjectVersion()
     {
-        var before = await Sample( "original.html" );
-        var after = await Sample( "revision.epub" );
+        var before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var pdf = await File.ReadAllBytesAsync( Path.Combine( SamplesDirectory, "source.pdf" ), cancellationToken: TestContext.Current.CancellationToken );
         var options = new CompareOptions( false, false, true, TextScope.All );
         var comparison = ComparisonEngine.Compare( before, after, options, ct: TestContext.Current.CancellationToken );
@@ -764,7 +764,7 @@ public sealed partial class CoreSuite
         Assert.Equal( WorkspaceLayoutKind.PdfCompare, WorkspaceLayouts.Current( state ) );
         state.Mode = WorkMode.Edit;
         Assert.Equal( WorkspaceLayoutKind.Edit, WorkspaceLayouts.Current( state ) );
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var original = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
         state.ToolLayout = new()
         {
@@ -807,7 +807,7 @@ public sealed partial class CoreSuite
     {
         var project = new ReviewProject
         {
-            After = await Sample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         };
         project.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ] = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
         var loaded = await ReopenFutureWorkspace( project, workspace => workspace[ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
@@ -881,7 +881,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Workspaces restore resource-local source editing preferences" ) ]
     public async Task RestoredWorkspace()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var state = new WorkspaceState();
         var view = state.ViewFor( BookSide.Revision, "book.xhtml" );
         view.SourceWordWrap = true;

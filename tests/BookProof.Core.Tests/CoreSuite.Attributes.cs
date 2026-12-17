@@ -64,7 +64,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "A projected position names its document, its paragraph number there, the paragraph's source line and the page before it" ) ]
     public async Task ProjectedPosition()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var projection = DefaultProjection( book );
         var position = projection.Text.IndexOf( "Numbers matter", StringComparison.Ordinal );
         var block = projection.BlockAt( position )!;

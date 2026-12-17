@@ -61,16 +61,17 @@ public sealed partial class PreparationSuite
             "A scene break replacement that cannot run did not refuse the preview with its reason" );
         var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
         var broken = invalid.Draft;
-        Assert.True( await TransformRefusal( () => session.PreviewOcrHeuristicsAsync( ReviewedHeuristics, ct: TestContext.Current.CancellationToken ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" ) && invalid.Draft == broken && SameBooks( session, original, revision ),
-            "An invalid draft did not refuse the preview, or it was changed" );
+        await AssertInvalidDraftRefusedAsync( () => session.PreviewOcrHeuristicsAsync( ReviewedHeuristics, ct: TestContext.Current.CancellationToken ), invalid, broken );
+        Assert.True( SameBooks( session, original, revision ) );
         invalid.Discard();
         var unreadable = OcrHeuristicReview.Preview( new( [ new( "a.xhtml", XhtmlSource( FirstHeuristicChapter ) ), new( "b.xhtml", "<p>broken" ) ], [] ), ReviewedHeuristics, ct: TestContext.Current.CancellationToken );
         Assert.True( unreadable.Notes is [ { Path: "b.xhtml", Text: "" } note ] && note.Reason == PreparationText.HeuristicDocumentUnreadable && unreadable.Changes.All( change => change.Path == "a.xhtml" ) && unreadable.Changes.Length == 3,
             "A document the heuristics cannot read was not listed as left as written" );
         var preview = await session.PreviewOcrHeuristicsAsync( ReviewedHeuristics, ct: TestContext.Current.CancellationToken );
         var foreign = await ( await HeuristicSession() ).PreviewOcrHeuristicsAsync( ReviewedHeuristics, ct: TestContext.Current.CancellationToken );
-        Assert.True( await TransformRefusal( () => foreign.ApplyAsync( session, [ 1 ], ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && await TransformRefusal( () => unreadable.ApplyAsync( session, [ 1 ], ct: TestContext.Current.CancellationToken ) ) == ErrorText.SourceTransformationChanged && !session.CanUndo,
-            "Another session's preview, or a preview of loose sources, was applied" );
+        await AssertStalePreviewAsync( session, foreign );
+        await AssertStalePreviewAsync( session, unreadable );
+        Assert.False( session.CanUndo );
         Assert.True( await TransformCanceled( () => preview.ApplyAsync( session, [ 1 ], new CancellationToken( true ) ) ) && !session.CanUndo, "A cancelled apply ran to its end" );
         await CheckStalePreparationRefused( session, preview, [ 1, 4 ], ( "a.xhtml", "dark", "black" ), original, revision );
     }

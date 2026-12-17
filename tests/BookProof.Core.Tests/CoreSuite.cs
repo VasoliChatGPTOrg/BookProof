@@ -54,7 +54,6 @@ public sealed partial class CoreSuite : BookFixtureSuite
     private static TextProjection DefaultProjection( Book book ) =>
         TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
 
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ), TestContext.Current.CancellationToken );
 
     // #667. The optional real-book round trip from the Core console runner uses a private local EPUB.
     [ Fact( DisplayName = "Real Kant EPUB: 80 note references, 80 bodies, 393 page markers; lossless no-edit export" ) ]

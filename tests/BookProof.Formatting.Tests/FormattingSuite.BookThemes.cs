@@ -96,7 +96,7 @@ public sealed partial class FormattingSuite
     {
         var session = new EditingSession( new ReviewProject
         {
-            After = await Sample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         } );
         var book = session.Project.After!;
         const string collision = "Styles/bookproof-themes.json";

@@ -79,8 +79,8 @@ public sealed partial class CoreSuite
     {
         var project = new ReviewProject
         {
-            Before = await Sample( "original.html" ),
-            After = await Sample( "revision.epub" ),
+            Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ),
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ),
             PdfContent = [ 1, 2, 3 ]
         };
         var state = new WorkspaceState
@@ -217,7 +217,7 @@ public sealed partial class CoreSuite
     {
         var project = new ReviewProject
         {
-            After = await Sample( "revision.epub" ),
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ),
             Reviewed = [ "retained" ]
         };
         foreach ( var kind in new[] { "legacy", "future", "malformed" }
@@ -258,7 +258,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Workspace restoration rejects stale resources and bounds invalid view values without mutating live state" ) ]
     public async Task RestoreWorkspace()
     {
-        var after = await Sample( "revision.epub" );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var raw = new WorkspaceState
         {
             Mode = ( WorkMode ) 99,
@@ -296,8 +296,8 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Workspace retains a different current resource for each source" ) ]
     public async Task RetainWorkspace()
     {
-        var before = await Sample( "original.html" );
-        var after = await Sample( "revision.epub" );
+        var before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var state = new WorkspaceState
         {
             ActiveSide = BookSide.Original,
@@ -321,7 +321,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Peeking a side's resource resolves what ResourceFor resolves without changing the active document" ) ]
     public async Task SidePreview()
     {
-        var after = await Sample( "revision.epub" );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var state = new WorkspaceState
         {
             ActiveSide = BookSide.Revision,
@@ -445,7 +445,7 @@ public sealed partial class CoreSuite
     public async Task SaveAcknowledgement()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var version = session.ChangeVersion;
         session.Touch();
         Assert.True( !session.MarkSaved( version ) && session.Dirty );
@@ -460,7 +460,7 @@ public sealed partial class CoreSuite
     public async Task ApplySnapshot()
     {
         var session = new EditingSession();
-        session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
+        session.SetBook( BookSide.Revision, await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken ) );
         var main = session.Open( BookSide.Revision, "book.xhtml" );
         var nav = session.Open( BookSide.Revision, "nav.xhtml" );
         session.UpdateDraft( main, main.Draft.Replace( "OCR error", "Captured main" ) );
@@ -520,7 +520,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Reviewed EPUB copy retains package resources, spine and required ZIP layout" ) ]
     public async Task ReviewedEpub()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var resources = book.Resources.ToDictionary( r => r.Key, r => r.Value.ToArray() );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "Č ć Ж — exported" ), ct: TestContext.Current.CancellationToken );
         var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".epub" );
@@ -639,7 +639,7 @@ public sealed partial class CoreSuite
         var path = Path.Combine( SamplesDirectory, "revision.epub" );
         var session = new EditingSession( new ReviewProject
         {
-            Before = await Sample( "original.html" )
+            Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken )
         } );
         session.SetBook( BookSide.Revision, await Book.LoadAsync( path, ct: TestContext.Current.CancellationToken ) );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );

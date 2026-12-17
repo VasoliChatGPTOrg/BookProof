@@ -9,8 +9,6 @@ namespace Vipl.BookProof.Formatting.Tests;
 
 public sealed partial class FormattingSuite : BookFixtureSuite
 {
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ), ct: TestContext.Current.CancellationToken );
-
     private const string Chapter = "text.xhtml";
     private const BookSide Revision = BookSide.Revision;
     /// <summary>Control the editor handoff without a dispatcher thread or a timing assumption.</summary>

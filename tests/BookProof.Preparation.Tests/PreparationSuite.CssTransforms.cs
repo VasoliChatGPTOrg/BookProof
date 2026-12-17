@@ -146,8 +146,7 @@ public sealed partial class PreparationSuite
         Assert.True( preview.Findings.Select( finding => ( finding.Offset == preview.Findings[ 0 ].Offset, finding.After ) ).SequenceEqual( [ ( true, "red" ), ( false, "red" ), ( true, "green" ), ( true, "0" ) ] ),
             "The findings were not numbered in rule order, then document order" );
         Assert.True( WrittenBody( preview, 2, 4 ) == "<p style=\"margin: 0\">One</p>\n<p style=\"color: red\">Two</p>", "A subset wrote other changes than the accepted ones" );
-        Assert.True( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 3 ], ct: TestContext.Current.CancellationToken ) ) ) == ErrorText.Format( PreparationText.CssRuleChangeNeedsEarlierChange, 3, 1 ),
-            "A change was written without the change whose declaration it reads" );
+        AssertChangeRefused( preview, 3, ErrorText.Format( PreparationText.CssRuleChangeNeedsEarlierChange, 3, 1 ) );
         Assert.True( preview.Accept( [], ct: TestContext.Current.CancellationToken ).IsEmpty, "Accepting nothing wrote a document" );
         // Issue #455 (preview matched nodes and effective changes; reject/accept individually): a selection takes along the
         // changes linked to a decided change and compares a change in its exact start tag, before and as accepted.

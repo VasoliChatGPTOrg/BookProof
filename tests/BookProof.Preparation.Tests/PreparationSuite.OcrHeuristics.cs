@@ -56,8 +56,6 @@ public sealed partial class PreparationSuite
             "A rule proposed another rule's edits or missed its own" );
     }
 
-    /// <summary>A sample book the project copies beside the suite.</summary>
-    private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ), ct: TestContext.Current.CancellationToken );
     // Issue #452 (test noisy OCR and clean books): every rule stays silent on a well-formed book, so proposals appear only where
     // OCR damage leaves evidence and a clean book is never rewritten by guesswork.
     [ Fact( DisplayName = "Every OCR heuristic leaves the clean sample books without a proposal" ) ]
@@ -67,7 +65,7 @@ public sealed partial class PreparationSuite
 
         )
         {
-            var input = OcrHeuristicInput.Capture( await Sample( name ) );
+            var input = OcrHeuristicInput.Capture( await LoadSourceSample( name, TestContext.Current.CancellationToken ) );
             var result = OcrHeuristics.Analyze( input, EveryHeuristic, ct: TestContext.Current.CancellationToken );
             Assert.True( input.Documents.Length > 0 && result is { Proposals.Length: 0, UnreadableDocuments.Length: 0 },
                 $"{name} was not read or got proposals: " + string.Join( " | ", result.Proposals.Select( proposal => proposal.Description ) ) );

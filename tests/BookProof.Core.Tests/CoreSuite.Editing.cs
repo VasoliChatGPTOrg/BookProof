@@ -10,7 +10,7 @@ public sealed partial class CoreSuite
     // #654. Both editors start with the supplied XHTML as the committed revision.
     private static async Task<( Book Book, EditingSession Session, SourceBuffer Buffer )> EditingSampleAsync( string path, string source )
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         await book.ReplaceDocumentSourceAsync( path, source, ct: TestContext.Current.CancellationToken );
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
@@ -24,7 +24,7 @@ public sealed partial class CoreSuite
     // #667 and #677. Load the same sample while keeping the stylesheet under test in each case.
     private static async Task<( Book Book, EditingSession Session )> StyleSampleAsync( string source )
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
         var session = new EditingSession( new ReviewProject
         {
@@ -39,7 +39,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "HTML source edits refresh projections and preserve all other EPUB resources" ) ]
     public async Task HtmlEdits()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var original = book.Resources.ToDictionary( x => x.Key, x => x.Value.ToArray() );
         var source = book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR correction" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
@@ -57,7 +57,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Malformed XHTML and non-content source edits are rejected atomically" ) ]
     public async Task MalformedXhtml()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var source = book.GetDocumentSource( "book.xhtml" );
         var dom = book.Documents[ 0 ].Dom;
         foreach ( var invalid in new[]
@@ -89,7 +89,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Auxiliary XHTML source edits survive project save and export" ) ]
     public async Task AuxiliaryDocuments()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var source = book.GetDocumentSource( "nav.xhtml" ).Replace( "A small editorial test", "Navigation title" );
         await book.ReplaceDocumentSourceAsync( "nav.xhtml", source, ct: TestContext.Current.CancellationToken );
         var project = new ReviewProject
@@ -166,7 +166,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Shared drafts are atomic, retain invalid source and support Undo/Redo" ) ]
     public async Task SharedDrafts()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var session = RevisionSession( book );
         Assert.True( session.Workspace.Mode == WorkMode.Edit && session.Project.Before is null );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
@@ -190,8 +190,8 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Rejected correction leaves revision and Undo history unchanged" ) ]
     public async Task RejectedCorrections()
     {
-        var before = await Sample( "original.html" );
-        var after = await Sample( "revision.epub" );
+        var before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
+        var after = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var session = new EditingSession( new ReviewProject
         {
             Before = before,
@@ -279,7 +279,7 @@ public sealed partial class CoreSuite
     {
         var session = new EditingSession( new ReviewProject
         {
-            After = await Sample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         } );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
         session.UpdateDraft( buffer, buffer.Draft.Replace( "OCR error", "Edited before styling" ) );
@@ -330,7 +330,7 @@ public sealed partial class CoreSuite
     {
         var session = new EditingSession( new ReviewProject
         {
-            After = await Sample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         } );
         var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] ) with
         {
@@ -407,8 +407,8 @@ public sealed partial class CoreSuite
 
         var session = new EditingSession( new ReviewProject
         {
-            Before = await Sample( "original.html" ),
-            After = await Sample( "revision.epub" )
+            Before = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ),
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         } );
         var previous = session.Project.After;
         var rejected = false;
@@ -466,7 +466,7 @@ public sealed partial class CoreSuite
         BookStyles.Validate( created );
         var session = new EditingSession( new ReviewProject
         {
-            After = await Sample( "revision.epub" )
+            After = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken )
         } );
         await session.ModifyStyleAsync( created, ct: TestContext.Current.CancellationToken );
         Assert.Equal( "#334455", BookStyles.Catalog( session.Project.After! ).Single( style => style.Id == created.Id ).Properties[ CssProperties.Color ] );

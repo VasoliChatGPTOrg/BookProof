@@ -29,7 +29,7 @@ public sealed partial class CoreSuite
     public async Task CssPendingState()
     {
         var session = await SourceSession();
-        session.SetBook( BookSide.Original, await Sample( "original.html" ) );
+        session.SetBook( BookSide.Original, await LoadSourceSample( "original.html", TestContext.Current.CancellationToken ) );
         session.Project.After!.Resources[ "state.css" ] = [ .. "p { color: black }"u8 ];
         var first = session.Open( BookSide.Revision, "book.xhtml" );
         var css = session.Open( BookSide.Revision, "state.css" );

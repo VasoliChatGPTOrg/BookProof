@@ -369,8 +369,8 @@ public sealed partial class PreparationSuite
         Assert.True( drafted.Unchanged, "The preview changed a resource, a draft or the history" );
         var invalid = ReplaceRevisionDraftText( session, "a.xhtml", "</html>", "</html><broken>" );
         var broken = invalid.Draft;
-        Assert.True( await TransformRefusal( () => session.PreviewTextTransformsAsync( DashRules(), ct: TestContext.Current.CancellationToken ) ) == ErrorText.Format( ErrorText.FixOrDiscardTheInvalidDraftOf, "a.xhtml" ) && invalid.Draft == broken && invalid.Error is not null,
-            "An invalid draft did not refuse the preview, or it was changed" );
+        await AssertInvalidDraftRefusedAsync( () => session.PreviewTextTransformsAsync( DashRules(), ct: TestContext.Current.CancellationToken ), invalid, broken );
+        Assert.NotNull( invalid.Error );
     }
 
     // Issue #454 (explicit Automation transaction/Undo, unchanged original): an apply writes the accepted changes of every

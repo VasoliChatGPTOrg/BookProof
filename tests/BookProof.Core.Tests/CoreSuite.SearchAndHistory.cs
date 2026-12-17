@@ -24,8 +24,8 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Shared draft history restores valid previews through invalid edits and clears redo only on a new branch" ) ]
     public async Task SharedDraftHistory()
     {
-        var book = await Sample( "revision.epub" );
-        var original = await Sample( "original.html" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
+        var original = await LoadSourceSample( "original.html", TestContext.Current.CancellationToken );
         var session = new EditingSession( new ReviewProject
         {
             Before = original
@@ -109,7 +109,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Apply rejects a stale staged book and retains both the draft and the newer resource" ) ]
     public async Task InvalidApply()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var session = new EditingSession( new ReviewProject
         {
             After = book

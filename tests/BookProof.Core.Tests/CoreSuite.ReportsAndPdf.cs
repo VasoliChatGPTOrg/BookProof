@@ -8,7 +8,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "PDF night colors persist as view preferences without changing book or PDF data and default off for older projects" ) ]
     public async Task NightColors()
     {
-        var book = await Sample( "revision.epub" );
+        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var bytes = new byte[] { 1, 2, 3 };
         var project = new ReviewProject
         {

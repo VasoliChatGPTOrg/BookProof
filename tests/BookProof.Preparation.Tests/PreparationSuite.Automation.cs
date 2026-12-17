@@ -15,7 +15,7 @@ public sealed partial class PreparationSuite
     {
         TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p>a a</p>" ) ) ];
         var plan = new AutomationPlan( [ LiteralStage( "First", ( "a", "b" ) ), LiteralStage( "Second", ( "b", "c" ) ) ] );
-        var preview = AutomationPipeline.Preview( plan, book, ct: TestContext.Current.CancellationToken );
+        var preview = PreviewAutomation( plan, book );
         var first = preview.Changes.Where( change => change.Stage == 1 ).ToArray();
         var second = preview.Changes.Where( change => change.Stage == 2 ).ToArray();
         Assert.True( first.Select( change => change.Occurrence ).SequenceEqual( [ 0, 1 ] ) && second.Length == 2 && preview.LeftOut.IsEmpty && BodyOf( preview.Files.Single().After ).Trim() == "<p>c c</p>",
@@ -41,7 +41,7 @@ public sealed partial class PreparationSuite
     {
         TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<p class='note'>Alpha</p>" ) ), new( "b.xhtml", HtmlChapter( "<p class='note'>Beta</p>" ) ) ];
         var plan = AutomationHeadingPlan();
-        var preview = AutomationPipeline.Preview( plan, book, ct: TestContext.Current.CancellationToken );
+        var preview = PreviewAutomation( plan, book );
         Assert.True( preview.Stages.Select( stage => ( stage.Number, stage.Kind, stage.Ran, stage.Changes ) ).SequenceEqual( [ ( 1, AutomationStageKind.Html, true, 2 ), ( 2, AutomationStageKind.Text, true, 1 ), ( 3, AutomationStageKind.Html, true, 2 ) ] ) && preview.Stages[ 1 ].ChangedPaths.SequenceEqual( [ "a.xhtml" ] ) && preview.Refusal is null,
             "The stages did not each report what they changed: " + string.Join( " ", preview.Stages.Select( stage => stage.Changes ) ) );
         Assert.True( preview.Files.Select( file => BodyOf( file.After ).Trim() ).SequenceEqual( [ "<h2 class='title'>Gamma</h2>", "<h2 class='title'>Beta</h2>" ] ) && preview.Files.Select( file => file.Before ).SequenceEqual( book.Select( document => document.Source ) ),
@@ -171,7 +171,7 @@ public sealed partial class PreparationSuite
         TransformSource[] book = [ new( "a.xhtml", HtmlChapter( "<section id='s'><h2>Title</h2></section><aside><p class='note'>Alpha</p></aside>" ) ) ];
         var move = new HtmlMoveRule( "Notes in", "aside p", "section#s", HtmlMovePosition.LastChild );
         var plan = new AutomationPlan( [ LiteralStage( "Rename", ( "Alpha", "Gamma" ) ), AutomationStage.Of( "Notes in", move ) ] );
-        var preview = AutomationPipeline.Preview( plan, book, ct: TestContext.Current.CancellationToken );
+        var preview = PreviewAutomation( plan, book );
         Assert.True( preview.Refusal is null && preview.Stages[ 1 ] is { Kind: AutomationStageKind.Move, Ran: true, Changes: 1 } && BodyOf( preview.Files.Single().After ).Contains( "<section id='s'><h2>Title</h2><p class='note'>Gamma</p></section><aside></aside>", StringComparison.Ordinal ),
             "The move stage did not move what the earlier stage wrote: " + BodyOf( preview.Files.Single().After ) );
         var refused = AutomationPipeline.Preview( new( [ AutomationStage.Of( "Into a paragraph", move with
@@ -194,7 +194,7 @@ public sealed partial class PreparationSuite
         TransformSource[] book = [ .. Enumerable.Range( 0, chapters ).Select( chapter => new TransformSource( $"c{chapter}.xhtml",
             HtmlChapter( "<p class='note'>Alpha</p>" + string.Concat( Enumerable.Range( 0, paragraphs ).Select( index => $"<p>Line {index} of {chapter}</p>" ) ) ) ) ) ];
         var plan = AutomationHeadingPlan();
-        var preview = AutomationPipeline.Preview( plan, book, ct: TestContext.Current.CancellationToken );
+        var preview = PreviewAutomation( plan, book );
         Assert.True( preview.Stages.Select( stage => stage.Changes ).SequenceEqual( [ chapters, chapters, chapters ] ) && preview.Files.Length == chapters && preview.Files.All( file => file.After.Contains( "<h2 class='title'>Gamma</h2><p>Line 0 of ", StringComparison.Ordinal ) && file.After.Length == file.Before.Length + "<h2 class='title'>Gamma</h2>".Length - "<p class='note'>Alpha</p>".Length ),
             "The plan did not change every chapter of a large book and nothing else: " + string.Join( " ", preview.Stages.Select( stage => stage.Changes ) ) );
         using var cancellation = new CancellationTokenSource();
@@ -213,6 +213,9 @@ public sealed partial class PreparationSuite
     }
 
     /// <summary>A plan whose stages depend on each other: paragraphs of class note become headings, one word is replaced, and headings get the class title.</summary>
+    private static AutomationPreview PreviewAutomation( AutomationPlan plan, IReadOnlyList<TransformSource> book ) =>
+        AutomationPipeline.Preview( plan, book, ct: TestContext.Current.CancellationToken );
+
     private static AutomationPlan AutomationHeadingPlan() => new( [ AutomationStage.Of( "Headings", new HtmlTransformRuleSet( [ HtmlRule( "p.note", "h2" ) ] ) ),
         AutomationStage.Of( "Rename", new TransformRuleSet( [ TextTransformRule.Create( "Alpha", TextMatchKind.Literal, "Alpha", "Gamma" ) ] ) ),
         AutomationStage.Of( "Title class", new HtmlTransformRuleSet( [ HtmlRule( "h2", "set class=title" ) ] ) ) ] );

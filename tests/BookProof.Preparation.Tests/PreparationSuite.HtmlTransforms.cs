@@ -6,6 +6,14 @@ namespace Vipl.BookProof.Preparation.Tests;
 // protection, the replay of accepted changes, the rules file and the explicit apply through the editing session.
 public sealed partial class PreparationSuite
 {
+    // #586. Direct and staged transforms both preserve the original NCX bytes and the referenced target.
+    private static void AssertNcxPreserved( EditingSession session, string path, ImmutableArray<byte> original, string expectedBody )
+    {
+        var revision = session.Project.After!;
+        Assert.Equal( expectedBody, BodyOf( revision.GetDocumentSource( "a.xhtml" ) ).Trim() );
+        Assert.Equal<byte>( original, revision.Resources[ path ] );
+    }
+
     // Issue #456 (supported structural operations; no arbitrary scripts/remote load): the one-line operation text reads
     // back to the same typed operation, and an operation that would add script, an event handler, embedded content, a
     // namespace declaration or a remote reference is refused.
@@ -80,8 +88,8 @@ public sealed partial class PreparationSuite
             ( "span", HtmlElementOperationKind.SetAttribute ) ] ),
             "The changes were not listed in rule order, with no change inside an element an earlier rule removed: " + string.Join( " ", preview.Findings.Select( finding => finding.Element + ":" + finding.Operation ) ) );
         Assert.True( WrittenBody( preview ) == "<section><em class=\"x\">b</em></section>" && WrittenBody( preview, 1, 3 ) == "<section><div><em>a</em></div><span>b</span></section>", "All changes together, or a subset, wrote other source: " + WrittenBody( preview ) + " | " + WrittenBody( preview, 1, 3 ) );
-        Assert.True( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 5 ], ct: TestContext.Current.CancellationToken ) ) ) == ErrorText.Format( PreparationText.HtmlRuleChangeNeedsEarlierChange, 5, 2 ) && await TransformRefusal( () => Task.FromResult( preview.Accept( [ 6 ], ct: TestContext.Current.CancellationToken ) ) ) == ErrorText.Format( PreparationText.HtmlRuleChangeNeedsEarlierChange, 6, 4 ),
-            "A change was written without the earlier change of its element" );
+        AssertChangeRefused( preview, 5, ErrorText.Format( PreparationText.HtmlRuleChangeNeedsEarlierChange, 5, 2 ) );
+        AssertChangeRefused( preview, 6, ErrorText.Format( PreparationText.HtmlRuleChangeNeedsEarlierChange, 6, 4 ) );
         var selection = HtmlTransformSelection.All( preview ).Reject( 2 );
         Assert.True( selection.Accepted.SequenceEqual( [ 1, 3, 4, 6 ] ) && selection.Accept( 5 ).Accepted.Count == 6 && selection.Found( rules[ 1 ].Id ) == ( 2, 2 ) && selection.Compare( 4 ) is { Before: "<span>", After: "<em class=\"x\">", Accepted: true } && selection.Reject( 4 ).Compare( 6 ) is { After: "<span>", Accepted: false },
             "A selection did not take linked changes along or did not compare a change at its tag" );
@@ -103,8 +111,7 @@ public sealed partial class PreparationSuite
             "The changes that would break a link were not named with their target and linking document" );
         Assert.True( preview.Acceptable.SequenceEqual( [ 1, 3 ] ) && HtmlTransformSelection.All( preview ).Accept( 2 ).Accept( 5 ).Accepted.SequenceEqual( [ 1, 3 ] ),
             "A blocked change, or a change that builds on one, could be accepted" );
-        Assert.True( await TransformRefusal( () => Task.FromResult( preview.Accept( [ 2 ], ct: TestContext.Current.CancellationToken ) ) ) == ErrorText.Format( PreparationText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ),
-            "A change that breaks a link was written" );
+        AssertChangeRefused( preview, 2, ErrorText.Format( PreparationText.HtmlRuleChangeBreaksLink, 2, "inner", "text/b.xhtml" ) );
         var written = preview.AcceptAll( ct: TestContext.Current.CancellationToken ).Single();
         Assert.True( written.Path == "text/a.xhtml" && BodyOf( written.After ).Trim() == "<h1 id='t'>Title</h1><div id='box'><p id='inner'>x</p></div>y<a href='#t'>up</a>", "The acceptable changes wrote other source: " + BodyOf( written.After ) );
     }
@@ -151,7 +158,7 @@ public sealed partial class PreparationSuite
         var own = await session.PreviewHtmlTransformsAsync( new( [ HtmlRule( "p", "unset id" ) ] ), ct: TestContext.Current.CancellationToken );
         Assert.True( own.Findings.Select( finding => ( finding.BrokenTarget, finding.LinkedFrom ) ).SequenceEqual( [ ( "t", "toc.ncx" ), ( null, null ) ] ), "The session did not protect the target of its Revision's NCX" );
         await session.ApplyHtmlTransformsAsync( own, ct: TestContext.Current.CancellationToken );
-        Assert.True( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='t'>x</p><p>z</p>" && session.Project.After.Resources[ "toc.ncx" ].SequenceEqual( toc ), "Applying the session preview took away the NCX target or changed the NCX" );
+        AssertNcxPreserved( session, "toc.ncx", toc, "<p id='t'>x</p><p>z</p>" );
     }
 
     // #586 and #456. Protect a nested target linked by any XLink prefix, a query-only link into
@@ -221,7 +228,7 @@ public sealed partial class PreparationSuite
         var plan = await session.PreviewAutomationAsync( new( [ AutomationStage.Of( "Remove unused ids", rules ) ] ), ct: TestContext.Current.CancellationToken );
         Assert.True( plan.Files is [ { } chapter ] && BodyOf( chapter.After ).Trim() == "<p id='odeljak'>Odeljak</p><p>Other</p>", "Automation did not honor the declared NCX" );
         await session.ApplyAutomationAsync( plan, [ 1 ], ct: TestContext.Current.CancellationToken );
-        Assert.True( BodyOf( session.Project.After!.GetDocumentSource( "a.xhtml" ) ).Trim() == "<p id='odeljak'>Odeljak</p><p>Other</p>" && session.Project.After.Resources[ ncxPath ].SequenceEqual( bytes ), "Applying the selected stage removed the target or rewrote the NCX" );
+        AssertNcxPreserved( session, ncxPath, bytes, "<p id='odeljak'>Odeljak</p><p>Other</p>" );
         // Issue #586: a broken navigation resource cannot safely supply the protected IDs.
         var staged = session.Project.After!;
         staged.Resources[ ncxPath ] = [ .. "<ncx xmlns='http://www.daisy.org/z3986/2005/ncx/'><navMap>"u8 ];

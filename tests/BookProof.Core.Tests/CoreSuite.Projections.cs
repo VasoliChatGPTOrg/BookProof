@@ -273,7 +273,7 @@ public sealed partial class CoreSuite
     [ Fact( DisplayName = "Edited EPUB remains XML and preserves unedited resources" ) ]
     public async Task EditedEpub()
     {
-        var b = await Sample( "revision.epub" );
+        var b = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         var before = b.Resources.ToDictionary( x => x.Key, x => x.Value );
         var p = DefaultProjection( b );
         var token = p.Tokens.First( x => x.Value == "error" );
