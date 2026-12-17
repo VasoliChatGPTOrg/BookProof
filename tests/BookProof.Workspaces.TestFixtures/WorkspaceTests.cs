@@ -8,6 +8,8 @@ namespace Vipl.BookProof.Workspaces.TestFixtures;
 /// <summary>The four package contracts from WorkspaceChecks (44dd63a6, #647, #667).</summary>
 public abstract class WorkspaceTests( IBookProofModule module, WorkspaceDescriptor expected )
 {
+    protected void AssertModuleId( string id ) => Assert.Equal( id, module.Descriptor.Id.Value );
+
     protected ServiceProvider Compose() => ModuleComposition.Build( new ServiceCollection(), [ module ] );
 
     // #647 and #412. Check every field and the default selection against the original package fixture.

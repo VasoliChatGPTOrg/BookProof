@@ -1,5 +1,6 @@
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Workspaces.TestFixtures;
+using Xunit;
 
 namespace Vipl.BookProof.Workspaces.Review.Tests;
 
@@ -10,4 +11,9 @@ public sealed class ReviewTests() : WorkspaceTests( new ReviewWorkspaceModule(),
         StudioRibbonTab.Proofing,
         [ StudioRibbonTab.Proofing, StudioRibbonTab.Validation, StudioRibbonTab.View ],
         [ StudioRibbonTab.Home, StudioRibbonTab.Styles, StudioRibbonTab.References, StudioRibbonTab.Epub ],
-        EditingArrangement.Proofreading ) );
+        EditingArrangement.Proofreading ) )
+{
+    // #647. The saved module selection uses the stable ID even when the workspace label changes.
+    [ Fact ]
+    public void KeepsSelectionId() => AssertModuleId( "workspace.review" );
+}
