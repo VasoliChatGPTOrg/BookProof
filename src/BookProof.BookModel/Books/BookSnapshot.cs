@@ -18,7 +18,7 @@ public sealed class BookSnapshot
     private readonly string[] _warnings;
     private readonly ClassReferenceIndex.Snapshot? _classReferences;
 
-    internal IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
+    public IEnumerable<ImmutableArray<byte>> Assets => _resources.Values;
 
     public IReadOnlyDictionary<string, ImmutableArray<byte>> Resources => _resources;
 
@@ -53,9 +53,9 @@ public sealed class BookSnapshot
         }
     }
 
-    internal bool HasSource( string path, string source ) => _resources.TryGetValue( path, out var bytes ) && Book.Decode( bytes ) == source;
+    public bool HasSource( string path, string source ) => _resources.TryGetValue( path, out var bytes ) && Book.Decode( bytes ) == source;
 
-    internal IEnumerable<KeyValuePair<string, ImmutableArray<byte>>> StandaloneAssets => _epub ? [] : _resources.Where( entry => entry.Key != _main );
+    public IEnumerable<KeyValuePair<string, ImmutableArray<byte>>> StandaloneAssets => _epub ? [] : _resources.Where( entry => entry.Key != _main );
 
     private BookSnapshot( Book book, ImmutableDictionary<string, ImmutableArray<byte>> resources, CancellationToken ct )
     {

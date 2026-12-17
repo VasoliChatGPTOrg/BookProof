@@ -15,6 +15,7 @@ public sealed partial class SourceBuffer( BookSide side, string path, string sou
     public string Draft { get; private set; } = source;
     public string ValidPreview { get; private set; } = source;
     public string? Error { get; private set; }
+    bool IValidationDraft.HasSyntaxError => Error is not null;
     public SourceDiagnostic? Diagnostic { get; private set; }
     public int Revision { get; private set; }
 

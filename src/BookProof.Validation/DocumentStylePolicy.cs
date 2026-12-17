@@ -16,7 +16,7 @@ public static class DocumentStylePolicy
 {
     private static IDocumentStylePolicy? _current;
 
-    internal static IDocumentStylePolicy? Current => Volatile.Read( ref _current );
+    public static IDocumentStylePolicy? Current => Volatile.Read( ref _current );
 
     public static void Register( IDocumentStylePolicy policy )
     {

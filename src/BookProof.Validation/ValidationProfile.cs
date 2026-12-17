@@ -249,4 +249,5 @@ public enum FindingLevel
 
 [ JsonSourceGenerationOptions( WriteIndented = true, PropertyNameCaseInsensitive = true, Converters = [ typeof( ProfileNameSetConverter ) ] ) ]
 [ JsonSerializable( typeof( ValidationProfile ) ) ]
+[ JsonSerializable( typeof( string[] ) ) ]
 internal sealed partial class ValidationJson : JsonSerializerContext;

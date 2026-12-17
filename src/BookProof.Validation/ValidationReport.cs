@@ -9,7 +9,7 @@ public interface IValidationDraft
     string Path { get; }
     int Revision { get; }
     bool Modified { get; }
-    string? Error { get; }
+    bool HasSyntaxError { get; }
 }
 
 public sealed record ValidationReportFinding( string Category, string Rule, string Severity, string Message, string Location, string Detail );
@@ -82,7 +82,7 @@ public sealed class ValidationReportSnapshot
         [
             .. buffers
                 .Where( buffer => buffer is { Side: BookSide.Revision, Modified: true } )
-                .Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.Error is not null ) )
+                .Select( buffer => new ValidationReportDraft( buffer.Path, buffer.Revision, buffer.HasSyntaxError ) )
         ];
         var drafts = Array.AsReadOnly( pending );
         return new( SchemaVersion,

@@ -1,13 +1,11 @@
-using Vipl.BookProof.BlockEditing.Localization;
 using Vipl.BookProof.BookModel.Localization;
 using System.Collections;
 using System.Globalization;
-using Vipl.BookProof.Core.Localization;
 using Xunit;
 
-namespace Vipl.BookProof.Projects.Tests;
+namespace Vipl.BookProof.BookModel.Tests;
 
-public sealed partial class ProjectSuite
+public sealed partial class BookSuite
 {
     // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): domain
     // errors come from neutral resources with culture fallback, valid templates and preserved parameters.
@@ -31,7 +29,7 @@ public sealed partial class ProjectSuite
             try
             {
                 SourceNavigation.AtLine( source, 999 );
-                throw new CheckFailedException( "Invalid source line was accepted." );
+                Assert.Fail( "Invalid source line was accepted." );
             }
             catch ( InvalidDataException error )
             {
@@ -39,7 +37,7 @@ public sealed partial class ProjectSuite
             }
 
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "de-DE" );
-            Assert.True( BlockEditingErrors.ChooseASupportedInlineWrapper == BlockEditingErrors.Resources.GetString( nameof( BlockEditingErrors.ChooseASupportedInlineWrapper ), CultureInfo.InvariantCulture ) );
+            Assert.True( BookModelErrors.ChooseALineWithinTheCurrentSource == BookModelErrors.Resources.GetString( nameof( BookModelErrors.ChooseALineWithinTheCurrentSource ), CultureInfo.InvariantCulture ) );
         }
         finally
         {
