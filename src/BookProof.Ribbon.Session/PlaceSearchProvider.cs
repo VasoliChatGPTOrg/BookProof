@@ -1,4 +1,7 @@
+using Vipl.BookProof.BookModel;
 using Vipl.BookProof.Core;
+using Vipl.BookProof.Projects;
+using Vipl.BookProof.SourceModel;
 
 namespace Vipl.BookProof.Ribbon;
 

@@ -2,14 +2,12 @@ using Vipl.BookProof.Ribbon.Localization;
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Vipl.BookProof.Core;
-using Vipl.BookProof.TestFixtures;
 using Xunit;
 using ErrorText = Vipl.BookProof.Core.Localization.ErrorText;
 
 namespace Vipl.BookProof.Ribbon.Contracts.Tests;
 
-public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
+public sealed partial class CustomWorkspaceSuite
 {
     // #647, #621. The legacy layout fixture needs the same default serializer options in the standalone suite.
     [ JsonSerializable( typeof( NamedWorkspaceLayout ) ) ]
@@ -80,8 +78,8 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
     }
 
     // Issue #432 (versioned custom workspace import and export): a malformed, oversized, foreign, newer or
-    // contradictory workspace file is refused as a whole and names the reason. Issue #503 (TD-56): the reasons come
-    // from the suite's shared Refusal, which an identical local copy used to hide.
+    // contradictory workspace file is refused as a whole and names the reason. Issue #503 (TD-56): xUnit checks the
+    // exception type before checking its localized message.
     [ Fact( DisplayName = "Workspace files refuse malformed, oversized, foreign, newer and contradictory definitions as a whole and name the reason" ) ]
     public void RejectsInvalidWorkspace()
     {
@@ -137,8 +135,8 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
         } ) == RibbonContractsErrors.WorkspaceHasNoTabs,
             "A contradictory definition was accepted" );
         return;
-        string Read( string text ) => Refusal( () => CustomWorkspaceFile.Parse( text, Known ) );
-        string Checked( CustomWorkspace workspace ) => Refusal( () => CustomWorkspaces.Validate( workspace, Known ) );
+        string Read( string text ) => Assert.Throws<InvalidDataException>( () => CustomWorkspaceFile.Parse( text, Known ) ).Message;
+        string Checked( CustomWorkspace workspace ) => Assert.Throws<InvalidDataException>( () => CustomWorkspaces.Validate( workspace, Known ) ).Message;
     }
 
     [ Fact( DisplayName = "Ribbon edits add, place, resize, rename, move and remove entries of a workspace's own tabs without changing the definition they start from" ) ]
@@ -209,8 +207,7 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
     }
 
     // Issue #432 (versioned custom workspace import and export): an import replaces or keeps both workspaces on a
-    // collision and a full list refuses it unchanged. Issue #503 (TD-56): the refusal comes from the suite's shared
-    // Refusal, which an identical local copy used to hide.
+    // collision and a full list refuses it unchanged. Issue #503 (TD-56): assert the exception directly.
     [ Fact( DisplayName = "Importing a workspace is transactional: a collision replaces or keeps both under a numbered name, and a full list refuses without changing" ) ]
     public void ImportsAtomically()
     {
@@ -234,7 +231,7 @@ public sealed partial class CustomWorkspaceSuite : BookFixtureSuite
         {
             Id = "w" + index, Name = "Workspace " + index
         } ) ];
-        Assert.True( Refusal( () => CustomWorkspaces.Import( full, renamed, WorkspaceCollision.KeepBoth ) ) == ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, CustomWorkspaces.MaximumCount ) && full.Length == CustomWorkspaces.MaximumCount,
+        Assert.True( Assert.Throws<InvalidDataException>( () => CustomWorkspaces.Import( full, renamed, WorkspaceCollision.KeepBoth ) ).Message == ErrorText.Format( RibbonContractsErrors.TooManyCustomWorkspaces, CustomWorkspaces.MaximumCount ) && full.Length == CustomWorkspaces.MaximumCount,
             "A full list accepted another workspace" );
         Assert.True( CustomWorkspaces.Normalize( [ desk, null, desk, desk with
         {

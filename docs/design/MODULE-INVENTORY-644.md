@@ -101,11 +101,11 @@ registration. Removing Reading leaves the surface action available.
 This works in a statically linked, trimmed edition. Loading external desktop
 assemblies remains a separate decision under #674.
 
-After the Core extraction the registry contains 60 technical packages.
+After the Core extraction the registry contains 61 technical packages.
 Removing 17 direct production references, including all 12 workspace
 projects, leaves 40 direct Core dependencies in the combined test and
 production graph. Publishing still tests with shared document fixtures.
-Following reverse dependencies including tests reaches 56 packages from
+Following reverse dependencies including tests reaches 57 packages from
 Core, 35 from Composition, 17 from TextComparison, 7 from StyleEngine and 7 from ReviewEngine,
 counting each owner. The review-transactions contract tests revision identity
 and undo after EPUB moves, style changes and review corrections against the
@@ -123,7 +123,7 @@ chain spans 10 packages instead of 11 (#667).
 ## Edition and editor dependencies (#651, #654, #656, #671)
 
 The generated Reading composition includes Core, Composition, UI, Preferences,
-Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts,
+Shell, DocumentSurfaces, DocumentNavigation, EpubNavigation, Ribbon.Contracts, Ribbon.Session,
 Ribbon, Reading and Workspaces.Reading. It also includes PortableStorage,
 BookModel, SourceModel, Projects, WorkspaceModel, Markup, Validation,
 Projection, TextComparison and DocumentModel. The reader uses
@@ -632,6 +632,11 @@ explains the omission and a saved selection falls back to the current
 mode's default without deleting the saved value. The shared audit
 command remains available in Review. Custom workspaces are user data
 based on these layouts and keep their own tabs and filters.
+
+The Ribbon.Session package owns the live panel bindings and search providers
+that need an editing session (#643, #647). The portable layout contracts have
+no Projects dependency. Session edits now reach 35 packages instead of 40.
+The Print workspace still depends on Projects through PrintModel tests.
 
 The shared UI package `BookProof.Module.Ribbon.Contracts` supplies
 portable page, section and item descriptions. The renderer and workspaces

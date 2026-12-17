@@ -30,7 +30,7 @@ define('Formatting', 'BookModel Composition Core DocumentModel DocumentSurfaces 
 define('Generators', '');
 define('Lexicon', 'Composition Generators Preferences Ribbon.Contracts Shell SourceModel Typography UI');
 define('Markup', 'Generators');
-define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts SourceModel TextComparison UI Validation WorkspaceModel');
+define('Navigation', 'BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Projection Projects ReviewEngine Ribbon.Contracts Ribbon.Session SourceModel TextComparison UI Validation WorkspaceModel');
 define('Notes', 'BlockEditing BookModel Core Generators Markup Projects SourceModel Validation WorkspaceModel');
 define('PdfEvidence', 'BookModel Composition Core DocumentNavigation Generators Markup Projection Projects TextComparison UI Validation WorkspaceModel');
 define('PortableStorage', 'Core Generators');
@@ -41,17 +41,18 @@ define('PrintModel', 'BookModel Core DocumentModel Generators Markup PortableSto
 define('PrintSetup', 'BookModel Composition Core Generators PdfEvidence Preferences PrintModel Projects UI WorkspaceModel');
 define('Projection', 'BookModel Core Generators Markup');
 define('Projects', 'BookModel Core Generators Markup PortableStorage Projection SourceModel Validation WorkspaceModel');
-define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts SourceModel Typography UI Validation WorkspaceModel');
+define('Proofing', 'BookModel Composition Core Findings Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session SourceModel Typography UI Validation WorkspaceModel');
 define('Publishing', 'BookModel Composition Core EpubNavigation Generators Markup Projects Ribbon.Contracts UI Validation WorkspaceModel');
 define('Reading', 'BookModel Composition Core DocumentSurfaces EpubNavigation Generators Markup Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
 define('References', 'BlockEditing BookModel Composition Core EpubNavigation Generators Markup Preferences Projection Projects SourceModel UI Validation WorkspaceModel');
 define('Review', 'BookModel Composition Core Generators Markup PortableStorage Projection Projects ReviewEngine Ribbon.Contracts Synchronization TextComparison UI Validation WorkspaceModel');
 define('TextComparison', 'BookModel Core Projection');
 define('ReviewEngine', 'BookModel Core Generators Markup Projection Projects TextComparison Validation WorkspaceModel');
-define('Ribbon', 'Composition Core Markup Projects Ribbon.Contracts UI Validation WorkspaceModel');
-define('Ribbon.Contracts', 'BookModel Core Generators Markup PortableStorage Projects SourceModel Validation WorkspaceModel');
+define('Ribbon', 'Composition Core Markup Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
+define('Ribbon.Contracts', 'Core Generators PortableStorage WorkspaceModel');
+define('Ribbon.Session', 'BookModel Core Projects SourceModel');
 define('RichContent', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation EpubNavigation Generators Markup Notes Projection Projects ReviewEngine SourceModel StyleEngine TextComparison UI Validation WorkspaceModel');
-define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts UI Validation WorkspaceModel');
+define('Shell', 'BookModel Composition Core Generators Markup PortableStorage Preferences Projects Ribbon.Contracts Ribbon.Session UI Validation WorkspaceModel');
 define('SourceEditing', 'BlockEditing BookModel Composition Core DocumentModel DocumentNavigation Generators Markup Projects Ribbon.Contracts SourceModel StyleEngine Typography UI Validation WorkspaceModel');
 define('SourceModel', 'BookModel Core Generators Markup');
 define('StyleEngine', 'BookModel Core DocumentModel Generators Markup PortableStorage Projection Projects SourceModel Validation WorkspaceModel');
@@ -160,5 +161,16 @@ test('document design follows project edits independently of document-only tests
     const after = plan(registry, {...files, [path]: ['100644', 'edited']});
     assert.equal(model(after), model(original), path);
     assert.notEqual(contract(after), contract(original), path);
+  }
+});
+
+// #643 and #647. Session changes belong to search and panels. Layout-only packages stay reusable.
+test('editing sessions leave portable ribbon layouts reusable', () => {
+  const after = plan(registry, {...files, 'src/BookProof.Projects/Editing/EditingSession.cs': ['100644', 'edited']});
+  const version = (result, name) => result.modules.find(entry => entry.id === id(name)).version;
+  assert.notEqual(version(after, 'Ribbon.Session'), version(original, 'Ribbon.Session'));
+  for (const name of ['Ribbon.Contracts', 'Workspaces.Edit', 'Workspaces.Compare', 'Workspaces.Reading',
+    'Workspaces.Publishing', 'Workspaces.Automation']) {
+    assert.equal(version(after, name), version(original, name), name);
   }
 });

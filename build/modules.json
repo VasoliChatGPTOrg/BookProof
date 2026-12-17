@@ -3,7 +3,7 @@
   "functional_owners": {
     "Core document services": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Core", "BookProof.Module.Projects"],
     "Module contracts": ["BookProof.Module.Composition"],
-    "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
+    "Shared UI": ["BookProof.Module.Ribbon", "BookProof.Module.Ribbon.Session", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
     "Shell": ["BookProof.Module.WorkspaceModel", "BookProof.Module.Shell", "BookProof.Module.Preferences"],
     "Book document surfaces": ["BookProof.Module.Projection", "BookProof.Module.DocumentModel", "BookProof.Module.DocumentSurfaces", "BookProof.Module.EditorSurfaces"],
     "Edit workspace and source editor": ["BookProof.Module.SourceModel", "BookProof.Module.SourceEditing"],
@@ -397,12 +397,35 @@
       ]
     },
     {
+      "id": "BookProof.Module.Ribbon.Session",
+      "version": "1.0.0",
+      "project": "src/BookProof.Ribbon.Session/BookProof.Ribbon.Session.csproj",
+      "assets": [
+        "lib/net11.0/BookProof.Ribbon.Session.dll"
+      ],
+      "inputs": [
+        "build/test-host"
+      ],
+      "dependencies": [
+        "BookProof.Module.BookModel",
+        "BookProof.Module.SourceModel",
+        "BookProof.Module.Projects",
+        "BookProof.Module.Core"
+      ],
+      "tests": [
+        {
+          "project": "tests/BookProof.Ribbon.Session.Tests/BookProof.Ribbon.Session.Tests.csproj",
+          "kind": "test"
+        }
+      ]
+    },
+    {
       "id": "BookProof.Module.Ribbon.Contracts",
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.Contracts.dll"],
-      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
-      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.Core", "BookProof.Module.Markup", "BookProof.Module.Validation"],
+      "inputs": ["build/test-host"],
+      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.Generators", "BookProof.Module.WorkspaceModel", "BookProof.Module.Core"],
       "tests": [
         {
           "project": "tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj",
@@ -434,7 +457,7 @@
       "version": "1.0.0",
       "project": "src/BookProof.Ribbon/BookProof.Ribbon.csproj",
       "assets": ["lib/net11.0/BookProof.Ribbon.dll"],
-      "dependencies": ["BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.UI"],
       "inputs": ["build/test-host"],
       "tests": [
         {
@@ -645,7 +668,7 @@
         "lib/net11.0/sr-Latn/BookProof.Navigation.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Navigation.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.EpubNavigation", "BookProof.Module.ReviewEngine", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.Validation", "BookProof.Module.TextComparison"],
+      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.WorkspaceModel", "BookProof.Module.DocumentModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.DocumentNavigation", "BookProof.Module.EpubNavigation", "BookProof.Module.ReviewEngine", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.Validation", "BookProof.Module.TextComparison"],
       "inputs": ["build/test-host", "tests/BookProof.View.TestFixtures", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -664,7 +687,7 @@
         "lib/net11.0/sr-Latn/BookProof.Proofing.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Proofing.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Typography", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Findings", "BookProof.Module.Typography", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -698,7 +721,7 @@
         "lib/net11.0/sr-Latn/BookProof.Shell.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.Shell.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
+      "dependencies": ["BookProof.Module.PortableStorage", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.WorkspaceModel", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Ribbon.Session", "BookProof.Module.Generators", "BookProof.Module.UI"],
       "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -1132,6 +1155,7 @@
         "BookProof.Module.Composition",
         "BookProof.Module.UI",
         "BookProof.Module.Ribbon.Contracts",
+        "BookProof.Module.Ribbon.Session",
         "BookProof.Module.Ribbon",
         "BookProof.Module.DocumentNavigation",
         "BookProof.Module.EpubNavigation",

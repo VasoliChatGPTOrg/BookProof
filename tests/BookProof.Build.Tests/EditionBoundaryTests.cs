@@ -23,7 +23,7 @@ public sealed class EditionBoundaryTests
             item.GetProperty( "id" ).GetString() == "reading-edition" );
         var reader = References( "build/editions/Reading.targets" );
         var studio = References( "src/BookProof.App/Startup/StudioModules.targets" );
-        string[] names = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Ribbon", "DocumentNavigation",
+        string[] names = [ "Core", "Composition", "UI", "Ribbon.Contracts", "Ribbon.Session", "Ribbon", "DocumentNavigation",
             "EpubNavigation", "DocumentSurfaces", "Preferences", "Shell", "Reading", "Workspaces.Reading",
             "PortableStorage", "BookModel", "SourceModel", "Projects", "WorkspaceModel", "Markup", "Validation", "Projection", "TextComparison", "DocumentModel" ];
         Assert.Equal( names.Select( name => Prefix + name ).Order(), reader.Keys.Order() );

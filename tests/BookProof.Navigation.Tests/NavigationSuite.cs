@@ -115,7 +115,7 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         await using var empty = ModuleComposition.Build( new ServiceCollection(), [] );
         Assert.False( empty.GetServices<PlaceSearchProvider>().Any() );
         Assert.True( providers.Keys.Order().SequenceEqual( [ SearchCategory.Structure, SearchCategory.Files ] ) );
-        Assert.Equal( "BookProof.Ribbon.Contracts", typeof( PlaceSearchProvider ).Assembly.GetName().Name );
+        Assert.Equal( "BookProof.Ribbon.Session", typeof( PlaceSearchProvider ).Assembly.GetName().Name );
     }
 
     // #223 (84bf36b9). Both books contribute, with the revision first and a per-category preview limit.

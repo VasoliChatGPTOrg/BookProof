@@ -14,6 +14,7 @@
   <Project Path="src/BookProof.Modules/BookProof.Modules.csproj" />
   <Project Path="src/BookProof.Ribbon/BookProof.Ribbon.csproj" />
   <Project Path="src/BookProof.Ribbon.Contracts/BookProof.Ribbon.Contracts.csproj" />
+  <Project Path="src/BookProof.Ribbon.Session/BookProof.Ribbon.Session.csproj" />
   <Project Path="src/BookProof.Automation/BookProof.Automation.csproj" />
   <Project Path="src/BookProof.Navigation/BookProof.Navigation.csproj" />
   <Project Path="src/BookProof.Proofing/BookProof.Proofing.csproj" />
@@ -71,6 +72,7 @@
   <Project Path="tests/BookProof.Modules.Tests/BookProof.Modules.Tests.csproj" />
   <Project Path="tests/BookProof.Ribbon.Tests/BookProof.Ribbon.Tests.csproj" />
   <Project Path="tests/BookProof.Ribbon.Contracts.Tests/BookProof.Ribbon.Contracts.Tests.csproj" />
+  <Project Path="tests/BookProof.Ribbon.Session.Tests/BookProof.Ribbon.Session.Tests.csproj" />
   <Project Path="tests/BookProof.View.TestFixtures/BookProof.View.TestFixtures.csproj" />
   <Project Path="tests/BookProof.UI.Tests/BookProof.UI.Tests.csproj" />
   <Project Path="tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj" />
