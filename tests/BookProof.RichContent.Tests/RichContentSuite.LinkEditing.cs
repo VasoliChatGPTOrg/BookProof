@@ -192,7 +192,7 @@ public sealed partial class RichContentSuite
         Assert.True( session.UndoDraft( buffer ) && buffer.Draft == source );
         Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "links.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "links.epub", session.Project.After!, TestContext.Current.CancellationToken );
         var xml = XDocument.Parse( reloaded.GetDocumentSource( buffer.Path ) );
         Assert.Equal( "#target", xml.Descendants().Single( element => element.Name.LocalName == "a" ).Attribute( "href" )?.Value );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );

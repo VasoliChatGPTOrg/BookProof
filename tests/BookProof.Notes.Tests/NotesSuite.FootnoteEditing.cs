@@ -43,7 +43,7 @@ public sealed partial class NotesSuite
         Assert.True( buffer.Draft == source && other.Draft == other.Baseline );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "notes.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "notes.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetDocumentSource( other.Path ) == otherDraft );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path && entry.Key != other.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
         Assert.True( originalBytes.All( entry => original.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );

@@ -33,7 +33,7 @@ public sealed partial class EpubNavigationSuite
         var applied = session.Project.After!.GetDocumentSource( "nav.xhtml" );
         Assert.True( applied.Contains( "<nav epub:type=\"page-list\" hidden=\"hidden\">" ) && applied.Contains( "<li><a href=\"b.xhtml#p3\">1</a></li>" ) && TableOfContents.Read( session.Project.After! ).Entries.Length == 3 && applied.Contains( "epub:type=\"landmarks\"" ),
             "The page list was not added beside the toc: " + applied );
-        var reopened = await Book.LoadBytesAsync( "reopened.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "reopened.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( PageList.Read( reopened ).Entries.SequenceEqual( markers ), "The saved package lost the page list" );
         var edited = PageList.Read( session.Project.After! );
         await session.EditPageListAsync( edited, [ markers[ 2 ] ], ct: TestContext.Current.CancellationToken );

@@ -95,7 +95,7 @@ public sealed partial class SourceEditingSuite
         Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
         session.UpdateDraft( other, other.Baseline );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "paste.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "paste.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
     }
 

@@ -62,7 +62,7 @@ public sealed partial class CoreSuite
         {
             await session.Project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var saved = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var exported = await Book.LoadBytesAsync( "linked.epub", await saved.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+            var exported = await ReloadExportAsync( "linked.epub", saved.After!, TestContext.Current.CancellationToken );
             var ( restored, current ) = ( saved.Citations.Occurrences.Single(), session.Project.Citations.Occurrences.Single() );
             Assert.True( restored.Id == current.Id
                 && restored.Anchor == current.Anchor

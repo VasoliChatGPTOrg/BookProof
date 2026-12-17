@@ -138,7 +138,7 @@ public sealed partial class RichContentSuite
         Assert.True( session.UndoDraft( buffer ) && buffer.Draft == valid );
         Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "tables.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "tables.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path ).All( entry => reloaded.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
     }

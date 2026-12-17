@@ -339,7 +339,7 @@ public sealed partial class CoreSuite
         Assert.Contains( "Note text", p.Text );
         var token = p.Tokens.First( x => x.Value == "Note" );
         TextEditor.Replace( p, token.Start, token.Length, "Edited" );
-        var reloaded = await Book.LoadBytesAsync( "notes.epub", await b.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "notes.epub", b, TestContext.Current.CancellationToken );
         Assert.Contains( "Edited text", TextProjection.Build( reloaded, new CompareOptions( Scope: TextScope.Footnotes ), cancellationToken: TestContext.Current.CancellationToken ).Text );
     }
 }

@@ -18,7 +18,7 @@ public sealed partial class CoreSuite
         var source = book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR correction" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
         Assert.Contains( "OCR correction", TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
-        var reload = await Book.LoadBytesAsync( "edited.epub", await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reload = await ReloadExportAsync( "edited.epub", book, TestContext.Current.CancellationToken );
         Assert.True( reload.GetDocumentSource( "book.xhtml" ) == source, "Applied source formatting was lost" );
         Assert.True( original.Where( x => x.Key != "book.xhtml" ).All( x => reload.Resources[ x.Key ].SequenceEqual( x.Value ) ), "Unrelated resources changed" );
         var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
@@ -99,7 +99,7 @@ public sealed partial class CoreSuite
     {
         var book = await Html( "<p>Old</p>" );
         await book.ReplaceDocumentSourceAsync( "test.html", "<html><head><meta charset='windows-1250'></head><body><p>č ć ш</p></body></html>", ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "test.html", await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "test.html", book, TestContext.Current.CancellationToken );
         Assert.Equal( "č ć ш", reloaded.Documents[ 0 ].Dom.Body!.TextContent );
     }
 
@@ -152,7 +152,7 @@ public sealed partial class CoreSuite
         Assert.True( design.Source == expected, "Design rewrote XML outside the changed text" );
         session.UpdateDraft( buffer, design.Source );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reopened = await Book.LoadBytesAsync( "verified.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "verified.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reopened.GetDocumentSource( path ) == expected );
         Assert.True( book.Resources.Where( resource => resource.Key != path ).All( entry => reopened.Resources[ entry.Key ].SequenceEqual( entry.Value ) ) );
     }
@@ -257,7 +257,7 @@ public sealed partial class CoreSuite
         style.Properties[ "font-size" ] = "1.1em";
         await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
         Assert.True( cssBuffer.Draft.Contains( "font-size: 1.1em;" ), "Open stylesheet source stayed stale after Modify style" );
-        var reloaded = await Book.LoadBytesAsync( "export.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "export.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( imported.SequenceEqual( reloaded.Resources[ "OPS/Styles/bookproof.css" ] ) );
         const string path = "OPS/Styles/bookproof-1.css";
         Assert.True( reloaded.Resources.ContainsKey( path ) );

@@ -145,7 +145,7 @@ public sealed partial class TypographySuite
         Assert.True( session.UndoDraft( buffer ) && buffer.Draft == baseline && session.RedoDraft( buffer ) );
         session.UpdateDraft( other, other.Baseline );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reload = await Book.LoadBytesAsync( "typography.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reload = await ReloadExportAsync( "typography.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reload.GetDocumentSource( buffer.Path ) == preview.After && session.Project.Before.OriginalContent.SequenceEqual( original ) );
         Assert.True( session.Project.PdfContent.SequenceEqual( new byte[] { 1, 2, 3 } ) );
         Assert.True( before.Where( pair => pair.Key != buffer.Path ).All( pair => reload.Resources[ pair.Key ].SequenceEqual( pair.Value ) ) );

@@ -84,7 +84,7 @@ public sealed partial class CoreSuite
                 } == source.Metadata );
             }
 
-            var exported = await Book.LoadBytesAsync( "plain.epub", await saved.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+            var exported = await ReloadExportAsync( "plain.epub", saved.After!, TestContext.Current.CancellationToken );
             var result = CitationAnchors.Resolve( exported, occurrence.Anchor );
             Assert.True( result.Status == CitationAnchorStatus.Resolved && result.Start == CitationLead.Length && result.Length == CitationQuote.Length );
             Assert.True( revision.Resources.All( entry => entry.Value.SequenceEqual( exported.Resources[ entry.Key ] ) ), "Recording a citation changed the exported EPUB's XHTML or its other resources" );

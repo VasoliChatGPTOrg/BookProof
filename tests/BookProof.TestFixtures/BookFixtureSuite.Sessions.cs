@@ -16,6 +16,13 @@ public abstract partial class BookFixtureSuite
     // #650, #667. Core and the link and clipboard modules exercise the same source books and buffers.
     protected static string SamplesDirectory { get; } = Path.Combine( AppContext.BaseDirectory, "Samples" );
 
+    // #667. Keep the scenario's file name and cancellation token across both halves of the export round trip.
+    protected static async Task<Book> ReloadExportAsync( string name, Book book, CancellationToken cancellationToken )
+    {
+        var bytes = await book.ExportBytesAsync( ct: cancellationToken );
+        return await Book.LoadBytesAsync( name, bytes, ct: cancellationToken );
+    }
+
     protected static Task<Book> LoadSourceSample( string name ) =>
         Book.LoadAsync( Path.Combine( SamplesDirectory, name ) );
 

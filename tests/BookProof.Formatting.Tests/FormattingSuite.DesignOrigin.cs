@@ -15,7 +15,7 @@ public sealed partial class FormattingSuite
         await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, BookThemes.Presets[ 2 ] ), ct: TestContext.Current.CancellationToken );
         await session.ChangeBookThemeAsync( new( BookThemeOperation.Apply, BookThemes.Presets[ 3 ] ), ct: TestContext.Current.CancellationToken );
         Assert.True( BookDesignOrigin.IsAvailable( session.Project.After! ), "The original styling was not recorded" );
-        var reopened = await Book.LoadBytesAsync( "saved.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "saved.epub", session.Project.After!, TestContext.Current.CancellationToken );
         var later = new EditingSession( new ReviewProject
         {
             After = reopened

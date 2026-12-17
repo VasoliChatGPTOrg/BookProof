@@ -71,7 +71,7 @@ public sealed partial class CoreSuite
             await book.ReplaceDocumentSourceAsync( document.Path, source, ct: TestContext.Current.CancellationToken );
         }
 
-        var reopened = await Book.LoadBytesAsync( "optimization.epub", await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "optimization.epub", book, TestContext.Current.CancellationToken );
         return new( new ReviewProject
         {
             Before = reopened,
@@ -182,7 +182,7 @@ public sealed partial class CoreSuite
         var source = after.GetDocumentSource( "a.xhtml" );
         Assert.True( source.Contains( protectedMarkup, StringComparison.Ordinal )
             && source.Contains( ">word tail</span>", StringComparison.Ordinal ), "Wrapper normalization changed a semantic boundary or text" );
-        var reopened = await Book.LoadBytesAsync( "normalized.epub", await after.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "normalized.epub", after, TestContext.Current.CancellationToken );
         Assert.True( reopened.GetDocumentSource( "a.xhtml" ) == source, "Export or reopen changed the normalized source" );
     }
 

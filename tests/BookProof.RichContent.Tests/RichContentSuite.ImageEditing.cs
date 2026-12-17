@@ -51,7 +51,7 @@ public sealed partial class RichContentSuite
         Assert.True( buffer.Draft == source && session.Project.After!.Resources[ other.Path ].SequenceEqual( baseline[ other.Path ] ) );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "image.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "image.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reloaded.Resources[ imagePath ].SequenceEqual( asset.Bytes ) && reloaded.GetDocumentSource( buffer.Path ) == result.Text );
         Assert.True( baseline.Where( item => item.Key != buffer.Path
             && item.Key != other.Path

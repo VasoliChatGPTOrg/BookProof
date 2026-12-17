@@ -82,7 +82,7 @@ public sealed partial class CoreSuite
         Assert.True( session.UndoDraft( buffer ) && buffer.Draft == source );
         Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "formatted.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "formatted.epub", session.Project.After!, TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text );
         Assert.True( Inspector.Inspect( reloaded, session.Project.Profile, cancellationToken: TestContext.Current.CancellationToken ).All( row => row.Name != "Unapproved element" ), "An XHTML namespace prefix changed the allowed element name" );
         var foreign = result.Text.Replace( "<h:b>", "<h:b xmlns:h='urn:foreign'>", StringComparison.Ordinal );

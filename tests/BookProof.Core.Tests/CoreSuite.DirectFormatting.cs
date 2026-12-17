@@ -26,7 +26,7 @@ public sealed partial class CoreSuite
         Assert.True( DirectValue( after, "#two", CssProperties.FontFamily ) == DirectValue( original, "#two", CssProperties.FontFamily ), "The shared style's other consumer changed" );
         var sheet = DirectSheet( after );
         Assert.False( Book.Decode( after.Resources[ sheet ] ).Contains( "!important", StringComparison.Ordinal ), "The generated CSS forced every declaration important" );
-        var reopened = await Book.LoadBytesAsync( "roundtrip.epub", await after.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "roundtrip.epub", after, TestContext.Current.CancellationToken );
         Assert.True( DirectValue( reopened, "#meaning span", CssProperties.FontFamily ) == CssFontFamilies.Monospace, "Export lost the selected font" );
         Assert.True( await HistoryMatchesAsync( original, before ), "Formatting changed the Original book" );
         await StyleHistoryRoundtripAsync( session, before, "#meaning span", onlyEdit: true );
@@ -43,7 +43,7 @@ public sealed partial class CoreSuite
         var ownedPath = DirectSheet( formatted );
         Assert.True( formatted.GetDocumentSource( "a.xhtml" ) == firstSource, "Formatting a second file rewrote the first file" );
         Assert.True( formatted.StylesheetPaths.Count( path => path == ownedPath ) == 1, "Formatting another file duplicated the direct layer" );
-        var reopened = await Book.LoadBytesAsync( "multiple.epub", await formatted.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "multiple.epub", formatted, TestContext.Current.CancellationToken );
         foreach ( var ( path, selector ) in new[] { ( "a.xhtml", "#meaning span" ), ( "b.xhtml", "#three span" ) }
 
         )

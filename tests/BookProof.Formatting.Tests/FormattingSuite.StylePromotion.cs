@@ -42,7 +42,7 @@ public sealed partial class FormattingSuite
             Assert.True( font.Declarations.Single( declaration => declaration.Applied ).Selector == named.Selector, "A redundant local font still hides the named rule" );
         }
 
-        var reopened = await Book.LoadBytesAsync( "promoted.epub", await after.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "promoted.epub", after, TestContext.Current.CancellationToken );
         Assert.True( DirectValue( reopened, "#three", CssProperties.FontFamily, "b.xhtml" ) == CssFontFamilies.Monospace, "Export lost the shared style in another resource" );
         await StyleHistoryRoundtripAsync( session, beforePromotion, "#two" );
     }

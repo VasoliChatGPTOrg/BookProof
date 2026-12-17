@@ -143,7 +143,7 @@ public sealed partial class BlockEditingSuite
         Assert.True( session.UndoDraft( buffer ) && buffer.Draft == created );
         Assert.True( session.RedoDraft( buffer ) && buffer.Draft == result.Text );
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        var reloaded = await Book.LoadBytesAsync( "lists.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "lists.epub", session.Project.After!, TestContext.Current.CancellationToken );
         CheckXhtmlDocument( reloaded.GetDocumentSource( buffer.Path ) );
         Assert.True( original.Where( item => item.Key != buffer.Path ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );
     }

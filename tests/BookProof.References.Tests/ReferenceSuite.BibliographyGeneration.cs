@@ -171,7 +171,7 @@ public sealed partial class ReferenceSuite
         // Issue #393: the inserted EPUB text must separate a numeric label from its entry without CSL CSS.
         Assert.Contains( "</span> <span class=\"csl-right-inline\">", regenerated.Text, StringComparison.Ordinal );
         await revision.ReplaceDocumentSourceAsync( "b.xhtml", inserted.Text, ct: TestContext.Current.CancellationToken );
-        var exported = await Book.LoadBytesAsync( "bibliography.epub", await revision.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var exported = await ReloadExportAsync( "bibliography.epub", revision, TestContext.Current.CancellationToken );
         Assert.True( exported.GetDocumentSource( "b.xhtml" ).Contains( "role=\"doc-bibliography\"", StringComparison.Ordinal )
             && BibliographyGeneration.GeneratedIn( exported, TestContext.Current.CancellationToken ) == "b.xhtml", "The exported EPUB did not keep the generated bibliography" );
     }

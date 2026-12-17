@@ -102,7 +102,7 @@ public sealed partial class RichContentSuite
         Assert.Contains( "https://example.org/book.xhtml#old-page", other.Draft, StringComparison.Ordinal );
         var navigation = session.Project.After!.GetResourceSource( "navigation.xml" );
         Assert.Equal( 2, XDocument.Parse( navigation ).Descendants().Attributes().Count( attribute => attribute.Value == "book.xhtml#new-page" ) );
-        var reloaded = await Book.LoadBytesAsync( "pages.epub", await session.Project.After.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "pages.epub", session.Project.After, TestContext.Current.CancellationToken );
         Assert.True( reloaded.GetDocumentSource( buffer.Path ) == result.Text && reloaded.GetResourceSource( "navigation.xml" ) == navigation );
         Assert.True( baseline.Where( entry => entry.Key != buffer.Path
             && entry.Key != other.Path

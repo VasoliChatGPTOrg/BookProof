@@ -171,7 +171,7 @@ public sealed partial class ReviewEngineSuite
             Assert.True( DesignDocument.Formatting( paragraph )[ "font-size" ] == "22px", "Applied CSS was absent from Design" );
         }
 
-        var reloaded = await Book.LoadBytesAsync( "edited.epub", await applied.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reloaded = await ReloadExportAsync( "edited.epub", applied, TestContext.Current.CancellationToken );
         Assert.True( reloaded.Title == "Edited package" && reloaded.GetResourceSource( css.Path ) == editedCss );
         Assert.Contains( "Staged paragraph", reloaded.GetDocumentSource( content.Path ), StringComparison.Ordinal );
         Assert.True( original.Where( item => item.Key is not ( "theme.css" or "book.opf" or "book.xhtml" ) ).All( item => reloaded.Resources[ item.Key ].SequenceEqual( item.Value ) ) );

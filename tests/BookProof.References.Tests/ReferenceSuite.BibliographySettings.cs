@@ -221,7 +221,7 @@ public sealed partial class ReferenceSuite
             "The new document was not linked as the final top-level contents entry" );
         const string entry = "<li><a href=\"../bibliography.xhtml\">Izvori &amp; dela</a></li>";
         Assert.True( updated.GetDocumentSource( navPath ).Replace( entry, "", StringComparison.Ordinal ) == oldSource, "Adding the bibliography link rewrote the previous navigation markup" );
-        var exported = await Book.LoadBytesAsync( "contents-export.epub", await updated.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var exported = await ReloadExportAsync( "contents-export.epub", updated, TestContext.Current.CancellationToken );
         Assert.True( exported.Documents[ ^ 1 ].Path == path
             && TableOfContents.Read( exported ).Entries[ ^ 1 ].Href == "../bibliography.xhtml", "The exported EPUB did not keep the document and its contents link" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
@@ -251,7 +251,7 @@ public sealed partial class ReferenceSuite
         var book = await WithNcx( ncx );
         var ( session, bibliography ) = StandaloneBibliography( book );
         var path = await session.PlaceBibliographyAsync( bibliography, BibliographyPlacement.OwnDocument, ct: TestContext.Current.CancellationToken );
-        var exported = await Book.LoadBytesAsync( "hybrid-export.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var exported = await ReloadExportAsync( "hybrid-export.epub", session.Project.After!, TestContext.Current.CancellationToken );
         var expectedNcx = ncx.Replace( "</navMap>", expectedEntry + "</navMap>", StringComparison.Ordinal );
         Assert.True( exported.GetResourceSource( ncxPath ) == expectedNcx, "Export lost the NCX link or rewrote its earlier entries" );
         var targets = TableOfContents.Read( exported ).Entries.Select( entry => entry.Href );
@@ -324,7 +324,7 @@ public sealed partial class ReferenceSuite
         var expected = ncx.Replace( "</n:navMap>", addition + "</n:navMap>", StringComparison.Ordinal );
         Assert.True( revised.GetResourceSource( ncxPath ) == expected
             && revised.Documents[ ^ 1 ].Path == path, "NCX placement changed existing entries, reused a point ID, or lost the new spine document" );
-        var exported = await Book.LoadBytesAsync( "legacy-export.epub", await revised.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var exported = await ReloadExportAsync( "legacy-export.epub", revised, TestContext.Current.CancellationToken );
         Assert.True( exported.GetResourceSource( ncxPath ) == expected
             && exported.FindDocument( path ) is not null, "The exported EPUB lost the NCX link or new document" );
         var container = XDocument.Parse( exported.GetDocumentSource( path ) ).Descendants().Single( element => ( string? ) element.Attribute( "id" ) == "bibliography" );

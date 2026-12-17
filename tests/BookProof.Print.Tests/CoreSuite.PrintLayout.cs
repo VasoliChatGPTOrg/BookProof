@@ -79,7 +79,7 @@ public sealed partial class CoreSuite
         Assert.True( book.OriginalContent.AsSpan().SequenceEqual( bytes ), "The book's original bytes changed" );
         Assert.True( SameResources( book, before ) && book.Documents.All( document => !document.Dirty ), "The layout changed the book" );
         // Build 762: the export writes fresh ZIP timestamps. Compare the paths and all entry bytes independently.
-        var exported = await Book.LoadBytesAsync( "exported.epub", await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var exported = await ReloadExportAsync( "exported.epub", book, TestContext.Current.CancellationToken );
         Assert.True( SameResources( exported, before ), "The layout changed the exported resources" );
     }
 

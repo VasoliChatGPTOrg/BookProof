@@ -50,7 +50,7 @@ public sealed partial class FormattingSuite
             && after.Resources[ "a.xhtml" ].SequenceEqual( before[ "a.xhtml" ] )
             && after.Resources[ "b.xhtml" ].SequenceEqual( before[ "b.xhtml" ] ),
             "The theme rewrote authored XHTML or direct CSS" );
-        var reopened = await Book.LoadBytesAsync( "themed.epub", await after.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "themed.epub", after, TestContext.Current.CancellationToken );
         Assert.True( DirectValue( reopened, "#three", CssProperties.FontFamily, "b.xhtml" ) == "Arial, sans-serif", "Export lost the book theme" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( await HistoryMatchesAsync( session.Project.After!, before ), "One Undo did not restore the complete previous book" );
@@ -72,7 +72,7 @@ public sealed partial class FormattingSuite
         custom.Properties[ CssProperties.Color ] = "#ff0000";
         Assert.True( captured.Styles.Single( style => style.Id == custom.Id ).Properties[ CssProperties.Color ] == "#abcdef", "A captured theme retained mutable style input" );
         await session.ChangeBookThemeAsync( new( BookThemeOperation.Save, captured ), ct: TestContext.Current.CancellationToken );
-        var reopened = await Book.LoadBytesAsync( "theme-library.epub", await session.Project.After!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ), ct: TestContext.Current.CancellationToken );
+        var reopened = await ReloadExportAsync( "theme-library.epub", session.Project.After!, TestContext.Current.CancellationToken );
         var saved = BookThemes.Catalog( reopened ).Single( theme => theme.Id == captured.Id );
         Assert.True( saved.Name == captured.Name && saved.Styles.Length == captured.Styles.Length, "Theme metadata did not round-trip" );
         Assert.True( Book.ReadXml( reopened.Resources[ reopened.PackagePath! ] ).Descendants().Any( item => ( string? ) item.Attribute( "media-type" ) == "application/json" ), "The theme library was not registered in the manifest" );
