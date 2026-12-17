@@ -188,6 +188,8 @@ public sealed class RibbonTests
             "All five contextual tabs retain their order and tools independent of registration order" );
         Assert.True( shared.Sections( StudioRibbonTab.Source ).Last().Create() is { Caption: "sr/View", Items: [ RibbonColumn { Items: [ RibbonButton { Id: "source-word-wrap", Checkable: true, Label: "sr/SourceWordWrapCommand" }, RibbonButton { Id: "source-auto-complete", Checkable: true }, RibbonButton { Id: "source-format-options" } ] } ] },
             "Source retains both live toggles and its formatting command" );
+        return;
+
         string Translate( string key ) => $"{locale}/{key}";
     }
 
@@ -253,6 +255,8 @@ public sealed class RibbonTests
             && panelChoices[ 4 ].Label == "sr/RibbonSearch"
             && icons[ 5 ].Label == "sr/RibbonSourceEditor"
             && panelChoices[ 5 ].Label == "sr/Source", "Short menu captions preserve the longer accessible names of the Search and Source buttons" );
+        return;
+
         string Translate( string key ) => $"{locale}/{key}";
     }
 
@@ -384,6 +388,8 @@ public sealed class RibbonTests
             && !minimal.Commands( application.Id ).Any()
             && !minimal.Commands( "absent" ).Any(), "An omitted settings provider and missing host leave no empty sections or actions" );
         Assert.True( RejectsDuplicateMenuItem( save ), "A section cannot register one command twice" );
+        return;
+
         ApplicationMenuLayout Menu( params MenuPlacement[] entries ) => new( [ project, application ], entries, new HashSet<string>( StringComparer.Ordinal ) { "save" }, id => id );
         bool RejectsDuplicateMenuItem( MenuPlacement item )
         {
@@ -495,6 +501,8 @@ public sealed class RibbonTests
             {
                 Position = ( StatusPosition ) int.MaxValue
             } ), "Duplicate fields and unknown status positions fail during composition" );
+        return;
+
         bool InvalidField( StatusContribution field )
         {
             try
@@ -565,6 +573,8 @@ public sealed class RibbonTests
         Assert.True( interrupted
             && matches.Count == 3
             && searches.SequenceEqual( [ SearchCategory.Structure ] ), "Cancelling a streamed group prevents both its remaining matches and the next provider" );
+        return;
+
         PlaceSearchProvider Provider( SearchCategory category ) => new( category,
             ( _, request, _, _ ) =>
         {

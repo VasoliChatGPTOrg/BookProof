@@ -242,6 +242,8 @@ public sealed partial class ShellSuite() : ModuleBookFixture<ServiceProvider>( (
         live = false;
         queued.Dequeue()();
         Assert.True( queued.Count == 0 && seen.Count == 1 );
+        return;
+
         SessionScope<EditingSession> Open( EditingSession current ) => new( Factory, current );
     }
 
