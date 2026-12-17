@@ -27,7 +27,7 @@ internal sealed partial class EditorSurfacesSuite
             Check( sync.Apply( [ new NavigationTarget( caret, false ) ], .25, false, messages, CancellationToken.None ).Count == 0 );
             var view = state.ViewFor( Side, peer.Path );
             Check( messages.Count == 0 && state.ActiveSide == BookSide.Original && state.ActiveResources[ Side ] == peer.Path );
-            Check( view.Editor == EditorView.Code && view.Position == caret && view.SelectionStart == 12 && view.SelectionEnd == 12 );
+            Check( view is { Editor: EditorView.Code, SelectionStart: 12, SelectionEnd: 12 } && view.Position == caret );
             var reading = peer with
             {
                 SourceOffset = 20
@@ -35,7 +35,7 @@ internal sealed partial class EditorSurfacesSuite
             Check( sync.Apply( [ new NavigationTarget( reading, false ) ], .75, true, messages, CancellationToken.None ).Count == 0 );
             Check( view.Position == caret && view.SelectionStart == 12 && host.Reading == new ReadingPosition( reading, .75 ) );
             Check( ReferenceEquals( buffer, session.Open( Side, peer.Path ) ) );
-            Check( host.Layouts == 2 && !host.Following.Suppressed && !host.Restoring.Suppressed );
+            Check( host is { Layouts: 2, Following.Suppressed: false, Restoring.Suppressed: false } );
             Check( sync.Unavailable( new( Side, "third.xhtml" ) ) is { Length: > 0 } );
         } );
 
