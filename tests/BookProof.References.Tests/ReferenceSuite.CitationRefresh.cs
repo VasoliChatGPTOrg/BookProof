@@ -1,12 +1,15 @@
 using System.Globalization;
 using Vipl.BookProof.Core.Localization;
+using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
 
-internal sealed partial class ReferenceSuite
+public sealed partial class ReferenceSuite
 {
+    // #659 and #394: command preview and confirmation are bound to the starting editor and library.
     // #659 and #394: the command must recheck editability after the preview, even if the two sessions share a project.
-    private static async Task RefreshContext()
+    [ Fact( DisplayName = "Citation refresh refuses a switched session a read-only target and cancellation during preview" ) ]
+    public async Task RefreshContext()
     {
         var ( session, buffer ) = await RefreshSession();
         var active = session;
@@ -17,16 +20,14 @@ internal sealed partial class ReferenceSuite
         Action change = () => active = new( session.Project );
         var previews = 0;
         var workflow = new CitationRefreshWorkflow( () => active, () => reason, Preview );
-
-        Check( await workflow.RunAsync() == default );
-        Check( active != session && active.HistoryCount == 0 && active.Project.Citations == library );
+        Assert.True( await workflow.RunAsync( ct: TestContext.Current.CancellationToken ) == default );
+        Assert.True( active != session && active.HistoryCount == 0 && active.Project.Citations == library );
         active = session;
         change = () => reason = ReferenceUiText.RefreshCitationsRevisionOnly;
-        var blocked = await workflow.RunAsync();
-        Check( !blocked.Applied && blocked.Message == ReferenceUiText.RefreshCitationsRevisionOnly );
-        Check( await workflow.RunAsync() == blocked && previews == 2 );
+        var blocked = await workflow.RunAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( !blocked.Applied && blocked.Message == ReferenceUiText.RefreshCitationsRevisionOnly );
+        Assert.True( await workflow.RunAsync( ct: TestContext.Current.CancellationToken ) == blocked && previews == 2 );
         reason = null;
-
         using var stop = new CancellationTokenSource();
         change = stop.Cancel;
         var cancelled = workflow.RunAsync( stop.Token );
@@ -37,13 +38,13 @@ internal sealed partial class ReferenceSuite
         catch ( OperationCanceledException ) when ( stop.IsCancellationRequested )
         {
         }
-        Check( cancelled.IsCanceled && previews == 3 );
-        Check( session.HistoryCount == history && session.Project.Citations == library && buffer.Draft == before && !buffer.Modified );
-        return;
 
+        Assert.True( cancelled.IsCanceled && previews == 3 );
+        Assert.True( session.HistoryCount == history && session.Project.Citations == library && buffer.Draft == before && !buffer.Modified );
+        return;
         Task<bool?> Preview( CitationRefreshPlan plan )
         {
-            Check( plan.Changes.Single().After == "[1]" );
+            Assert.True( plan.Changes.Single().After == "[1]" );
             previews ++;
             change();
             return Task.FromResult<bool?>( true );
@@ -51,7 +52,8 @@ internal sealed partial class ReferenceSuite
     }
 
     // #659 moves #394's offline preview, stale library refusal and atomic Apply into References. Core still owns Undo.
-    private static async Task RefreshApplication()
+    [ Fact( DisplayName = "Offline citation refresh rechecks the library applies once and undoes generated text" ) ]
+    public async Task RefreshApplication()
     {
         var ( session, buffer ) = await RefreshSession();
         var before = buffer.Draft;
@@ -59,16 +61,17 @@ internal sealed partial class ReferenceSuite
         var history = session.HistoryCount;
         var apply = false;
         var refresh = new CitationRefreshWorkflow( () => session, () => null, _ => Task.FromResult<bool?>( apply ) );
-        Check( await refresh.RunAsync() == default && session.HistoryCount == history && buffer.Draft == before );
+        Assert.True( await refresh.RunAsync( ct: TestContext.Current.CancellationToken ) == default
+            && session.HistoryCount == history
+            && buffer.Draft == before );
         apply = true;
-        var result = await refresh.RunAsync();
-        Check( result.Applied && result.Message == string.Format( CultureInfo.CurrentCulture, ReferenceUiText.RefreshCitationsApplied, 1, 1 ) );
-        Check( buffer.Draft.Contains( "[1]", StringComparison.Ordinal ) && session.HistoryCount == history + 1 );
-        var unchanged = await refresh.RunAsync();
-        Check( !unchanged.Applied && unchanged.Message == ReferenceUiText.RefreshCitationsUpToDate && session.HistoryCount == history + 1 );
-        await session.UndoAsync();
-        Check( buffer.Draft == before && session.Project.Citations.HasSameContent( library ) );
-
+        var result = await refresh.RunAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( result.Applied && result.Message == string.Format( CultureInfo.CurrentCulture, ReferenceUiText.RefreshCitationsApplied, 1, 1 ) );
+        Assert.True( buffer.Draft.Contains( "[1]", StringComparison.Ordinal ) && session.HistoryCount == history + 1 );
+        var unchanged = await refresh.RunAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( !unchanged.Applied && unchanged.Message == ReferenceUiText.RefreshCitationsUpToDate && session.HistoryCount == history + 1 );
+        await session.UndoAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( buffer.Draft == before && session.Project.Citations.HasSameContent( library ) );
         var stale = new CitationRefreshWorkflow( () => session,
             () => null,
             _ =>
@@ -80,8 +83,8 @@ internal sealed partial class ReferenceSuite
             } );
             return Task.FromResult<bool?>( true );
         } );
-        var refused = await stale.RunAsync();
-        Check( !refused.Applied && refused.Message == ErrorText.CitationLibraryChanged && buffer.Draft == before );
+        var refused = await stale.RunAsync( ct: TestContext.Current.CancellationToken );
+        Assert.True( !refused.Applied && refused.Message == ErrorText.CitationLibraryChanged && buffer.Draft == before );
     }
 
     private static async Task<( EditingSession Session, SourceBuffer Buffer )> RefreshSession()
@@ -90,8 +93,7 @@ internal sealed partial class ReferenceSuite
         var book = await ChapterBook( ( chapter, "<p>See <span id='bookproof-citation-1'>(Žić, 2024)</span>.</p>" ) );
         var ( session, buffer, _ ) = CitationLinkSession( chapter, book );
         var library = session.Project.Citations;
-        CitationOccurrence occurrence = new( Guid.NewGuid(), CitationOwnership.Generated,
-            new( chapter, "bookproof-citation-1", "(Žić, 2024)" ), [ new( library.Items[ 0 ].Key ) ] );
+        CitationOccurrence occurrence = new( Guid.NewGuid(), CitationOwnership.Generated, new( chapter, "bookproof-citation-1", "(Žić, 2024)" ), [ new( library.Items[ 0 ].Key ) ] );
         session.ChangeCitations( library, CitationStyleCatalog.Choose( library with
         {
             Occurrences = [ occurrence ]
