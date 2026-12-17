@@ -10,7 +10,9 @@ namespace Vipl.BookProof.Workspaces.Print.Tests;
 
 // #647, #430 and #470 preserve the V17 print pages plus optional Validation (#442).
 public sealed class PrintTests() : WorkspaceTests( new PrintWorkspaceModule(),
-    new( WorkspaceKind.Print, WorkMode.Edit, StudioRibbonTab.PageLayout,
+    new( WorkspaceKind.Print,
+        WorkMode.Edit,
+        StudioRibbonTab.PageLayout,
         [ StudioRibbonTab.PageLayout, StudioRibbonTab.Typesetting, StudioRibbonTab.Preparation, StudioRibbonTab.BookMatter, StudioRibbonTab.PrintOutput, StudioRibbonTab.View ],
         [ StudioRibbonTab.Validation ] ) )
 {
