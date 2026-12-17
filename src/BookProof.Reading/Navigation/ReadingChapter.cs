@@ -55,6 +55,24 @@ public sealed class ReadingChapter : IDisposable
         return _scroll;
     }
 
+    /// <summary>Capture a logical block and fraction so a different paper width can restore the same passage.</summary>
+    public ReadingPosition? CapturePosition()
+    {
+        if ( !IsCurrent || _scroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
+            return null;
+        return flow.ReadPosition( scroll.Offset.Y, _document.DesignBlocks );
+    }
+
+    public bool RestorePosition( ReadingPosition position )
+    {
+        var location = position.Location;
+        var buffer = _document.Buffer;
+        if ( !IsCurrent || location.Side != buffer.Side || location.Path != buffer.Path || location.BlockIndex is not { } index ||
+             _scroll is not { Bounds.Height: > 0 } || !double.IsFinite( position.Fraction ) )
+            return false;
+        return _document.ScrollDesignBlock( _scroll, index, position.Fraction ) is not null;
+    }
+
     public void Dispose()
     {
         _viewport?.Dispose();

@@ -1,6 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using IPointer = Avalonia.Input.IPointer;
 
 namespace Vipl.BookProof.DocumentSurfaces;
@@ -16,6 +17,49 @@ public sealed class RenderedDesignDocument( SourceBuffer buffer, Book? book ) : 
     public DesignImages Images { get; } = new( book, buffer.Path );
 
     public Dictionary<int, Control> Blocks { get; } = [];
+
+    public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => Blocks.Select( block => ( ( Buffer.Path, block.Key ),
+        block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) );
+
+    public Control? RealizeBlock( int index )
+    {
+        var block = Blocks.GetValueOrDefault( index );
+        if ( block is not DeferredDesignParagraph deferred )
+            return block;
+        var unloaded = deferred.Child is null;
+        block = deferred.Realize();
+        if ( unloaded )
+        {
+            deferred.UpdateLayout();
+        }
+        return block;
+    }
+
+    public Control? ScrollDesignBlock( ScrollViewer? scroll, int index, double fraction )
+    {
+        if ( scroll is null || DesignBlockOffset( scroll, index, fraction ) is not { } offset )
+            return null;
+        scroll.Offset = new( scroll.Offset.X, offset );
+        var target = RealizeBlock( index );
+        if ( target is not null && scroll.Content is DocumentFlowPanel flow && offset < scroll.Extent.Height - scroll.Viewport.Height )
+        {
+            flow.RememberColumnBlock( target, fraction );
+        }
+        return target;
+    }
+
+    /// <summary>
+    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable
+    /// range; it realizes a deferred paragraph so the offset is measured on its laid-out height.
+    /// </summary>
+    public double? DesignBlockOffset( ScrollViewer? scroll, int index, double fraction )
+    {
+        if ( scroll is not { Content: DocumentFlowPanel flow } ||
+             RealizeBlock( index ) is not { } target || !target.GetVisualAncestors().Contains( flow ) )
+            return null;
+        var offset = ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height;
+        return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
+    }
 
     public bool IsOpen { get; private set; } = true;
 

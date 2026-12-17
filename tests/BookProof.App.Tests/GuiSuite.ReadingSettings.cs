@@ -19,6 +19,30 @@ internal sealed partial class GuiSuite
         Check( flow.Presentation is { Width: 760, Columns: 2 } );
         Check( flow.Children.OfType<SelectableTextBlock>().Any() );
         Check( !flow.Children.OfType<EditableDesignParagraph>().Any() );
+        // #655 and #671, d11da37b. Restoring a reader anchor must respect chapter and side without editing the book.
+        Check( chapter.CapturePosition() is null );
+        var reader = Track( new Window
+        {
+            Width = 820,
+            Height = 360,
+            Content = scroll
+        } );
+        reader.Show( studio );
+        reader.UpdateLayout();
+        var position = chapter.CapturePosition();
+        Check( position?.Location is { Side: BookSide.Revision, Path: "book.xhtml", BlockIndex: not null } );
+        Check( chapter.RestorePosition( position! ) );
+        var location = position!.Location;
+        Check( !chapter.RestorePosition( new( location with
+        {
+            Side = BookSide.Original
+        } ) ) );
+        Check( !chapter.RestorePosition( new( location with
+        {
+            Path = "other.xhtml"
+        } ) ) );
+        Check( !chapter.RestorePosition( new( location, double.NaN ) ) );
+        reader.Close();
         Check( !session.HasDrafts && session.ChangeVersion == version );
         studio.CloseTestSession();
     } );

@@ -111,9 +111,7 @@ public sealed class BookPaneViews
     private readonly Dictionary<string, RenderedDesignDocument> _currentDesign = [];
     private readonly HashSet<RenderedDesignDocument> _designDocuments = [];
 
-    public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => _currentDesign
-        .SelectMany( entry => entry.Value.Blocks.Select( block => ( ( entry.Key, block.Key ),
-            block.Value is DeferredDesignParagraph { Child: { } child } ? child : block.Value ) ) );
+    public IEnumerable<( ( string Path, int Index ) Key, Control Value )> DesignBlocks => _currentDesign.Values.SelectMany( document => document.DesignBlocks );
 
     public IEnumerable<( IElement Element, SelectableTextBlock Display )> VisibleDesignText()
     {
@@ -183,17 +181,8 @@ public sealed class BookPaneViews
     /// <summary>The block's paragraph control, realizing a deferred paragraph so it can be selected or edited.</summary>
     public bool TryGetDesignBlock( ( string Path, int Index ) location, [ NotNullWhen( true ) ] out Control? block )
     {
-        if ( !TryGetLaidOutDesignBlock( location, out block ) )
-            return false;
-        if ( block is not DeferredDesignParagraph deferred )
-            return true;
-        var unloaded = deferred.Child is null;
-        block = deferred.Realize();
-        if ( unloaded )
-        {
-            deferred.UpdateLayout();
-        }
-        return true;
+        block = _currentDesign.GetValueOrDefault( location.Path )?.RealizeBlock( location.Index );
+        return block is not null;
     }
 
     public void ScrollCodeLine( TextEditor editor, int offset, double fraction, double? horizontal = null )
@@ -218,30 +207,11 @@ public sealed class BookPaneViews
         scroll?.Offset = new( x ?? scroll.Offset.X, y ?? scroll.Offset.Y );
     }
 
-    public Control? ScrollDesignBlock( string path, int index, double fraction )
-    {
-        if ( DesignScroll is not { } scroll || DesignBlockOffset( path, index, fraction ) is not { } offset )
-            return null;
-        scroll.Offset = new( scroll.Offset.X, offset );
-        if ( TryGetDesignBlock( ( path, index ), out var target ) && scroll.Content is DocumentFlowPanel flow && offset < scroll.Extent.Height - scroll.Viewport.Height )
-        {
-            flow.RememberColumnBlock( target, fraction );
-        }
-        return target;
-    }
+    public Control? ScrollDesignBlock( string path, int index, double fraction ) =>
+        _currentDesign.GetValueOrDefault( path )?.ScrollDesignBlock( DesignScroll, index, fraction );
 
-    /// <summary>
-    /// The Design viewport offset that shows a block with the given share of it above the viewport, within the scrollable
-    /// range; it realizes a deferred paragraph so the offset is measured on its laid-out height.
-    /// </summary>
-    public double? DesignBlockOffset( string path, int index, double fraction )
-    {
-        if ( DesignScroll is not { Content: DocumentFlowPanel flow } scroll ||
-             !TryGetDesignBlock( ( path, index ), out var target ) || !target.GetVisualAncestors().Contains( flow ) )
-            return null;
-        var offset = ( target.TranslatePoint( default, flow )?.Y ?? 0 ) + fraction * target.Bounds.Height;
-        return Math.Clamp( offset, 0, Math.Max( 0, scroll.Extent.Height - scroll.Viewport.Height ) );
-    }
+    public double? DesignBlockOffset( string path, int index, double fraction ) =>
+        _currentDesign.GetValueOrDefault( path )?.DesignBlockOffset( DesignScroll, index, fraction );
 
     public void ReleaseDesign( RenderedDesignDocument document )
     {
