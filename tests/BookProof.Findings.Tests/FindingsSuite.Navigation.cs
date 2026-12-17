@@ -48,6 +48,20 @@ public sealed partial class FindingsSuite
         Assert.True( host.Failure == failure );
     }
 
+    // #681 regression of 5b0f2cf3: before navigation moved into Findings, a blocked write without an invalid draft or an
+    // error to select restored its refusal after the Validation panel reported itself. GuiSuite.FileCommands ("Blocked
+    // semantic Export navigates committed errors…", #646 and b9ec5fc8) expects "Validation failed" after a failed run.
+    [ Fact( DisplayName = "A blocked write with no error to select keeps its refusal after the Validation panel opens" ) ]
+    public async Task BlockedWriteWithoutError()
+    {
+        var session = new EditingSession();
+        session.SetBook( BookSide.Revision, await ChapterBook( ( "book.xhtml", "<p>Original</p>" ) ) );
+        var host = new BlockHost( session );
+        host.OnFocus = () => host.Report( "Opened Validation" );
+        await new FileBlockNavigator( host ).ShowAsync( "Validation failed", true );
+        Assert.True( host is { Message: "Validation failed", Visits: 0, Failure: null } );
+    }
+
     private sealed class BlockHost( EditingSession session ) : IFileBlockHost
     {
         public EditingSession? AvailableSession { get; internal set; } = session;

@@ -62,8 +62,11 @@ public sealed class FileBlockNavigator( IFileBlockHost host )
                 ? ControlsText.Format( FindingsText.NoFilesWereWrittenAllDraftsRemainPending, reason, detail )
                 : FindingsText.TheDraftChangedWhileOpeningItsErrorRetrySave;
         }
-        if ( !ReferenceEquals( check, host.Validation ) || check.FirstError is not { } problem )
+        if ( !ReferenceEquals( check, host.Validation ) )
             return null;
+        // Opening the panel reports itself. A refusal with no error to select, such as a failed validation run, stays the status.
+        if ( check.FirstError is not { } problem )
+            return reason;
         host.SelectProblem( problem );
         if ( !Current() || !ReferenceEquals( check, host.Validation ) )
             return null;
