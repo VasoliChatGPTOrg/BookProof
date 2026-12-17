@@ -85,7 +85,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify GitHub reporting rules
-        run: node --test .github/actions/verification-summary/*.test.cjs
+        uses: actions/github-script@v9
+        with:
+          script: await require('./.github/actions/verification-summary/policy-tests.cjs')(core);
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
