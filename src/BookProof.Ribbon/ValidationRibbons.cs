@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Ribbon;
 
 /// <summary>The host supplies the document language, available categories and counts from the current report.</summary>

@@ -6,7 +6,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Vipl.BookProof.Ribbon.Rendering;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.UI.Controls;
 using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.UI.Themes;
@@ -26,9 +25,13 @@ public interface ILayoutPickerHost
     IEnumerable<CustomWorkspace> Kept { get; }
     IEnumerable<NamedWorkspaceLayout> Saved { get; }
     IEnumerable<( string Command, string Title, string Icon )> Actions { get; }
+
     bool Available( WorkspaceKind kind );
+
     bool Available( WorkspaceLayoutKind kind );
+
     string Title( WorkspaceKind kind );
+
     string Title( WorkspaceLayoutKind kind );
 }
 

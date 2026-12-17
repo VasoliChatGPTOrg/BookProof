@@ -1,5 +1,3 @@
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.Ribbon.Pages;
 
 public enum ViewRibbonField

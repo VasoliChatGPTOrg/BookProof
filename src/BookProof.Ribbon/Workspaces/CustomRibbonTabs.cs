@@ -1,6 +1,5 @@
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
-using Vipl.BookProof.Core;
 using Vipl.BookProof.Ribbon.Rendering;
 using Vipl.BookProof.UI.Themes;
 using static Vipl.BookProof.UI.Controls.StudioControls;
