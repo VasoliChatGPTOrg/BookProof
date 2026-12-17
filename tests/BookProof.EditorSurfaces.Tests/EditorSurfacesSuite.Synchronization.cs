@@ -42,7 +42,9 @@ internal sealed partial class EditorSurfacesSuite
     private sealed class FollowerHost( EditingSession session ) : ISynchronizedBookHost
     {
         public EditingSession Session => session;
+
         public bool PdfFocused => false;
+
         internal SuppressionScope Following { get; } = new();
         internal SuppressionScope Restoring { get; } = new();
         internal int Layouts { get; private set; }
@@ -58,7 +60,9 @@ internal sealed partial class EditorSurfacesSuite
 
         public void UpdateTabs() => throw new InvalidOperationException();
 
-        public void Rebuild( BookSide side ) { }
+        public void Rebuild( BookSide side )
+        {
+        }
 
         public void StoreReading( ReadingPosition reading ) => Reading = reading;
 

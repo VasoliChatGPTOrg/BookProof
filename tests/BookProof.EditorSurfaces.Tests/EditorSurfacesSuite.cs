@@ -50,7 +50,11 @@ internal sealed partial class EditorSurfacesSuite : BookFixtureSuite
         await Test( "A selected change targets only the visible linked panes",
             () =>
         {
-            WorkspaceState state = new() { SyncMode = SynchronizationMode.Locked, SyncGroup = SyncPanes.All };
+            WorkspaceState state = new()
+            {
+                SyncMode = SynchronizationMode.Locked,
+                SyncGroup = SyncPanes.All
+            };
             Check( ChangeNavigator.Targets( state, SyncPanes.Revision, SyncPanes.Books ) == ( SyncPanes.Books, true ) );
             state.SyncGroup = SyncPanes.Books;
             Check( ChangeNavigator.Targets( state, SyncPanes.Pdf, SyncPanes.All ) == ( SyncPanes.Pdf, false ) );
@@ -63,11 +67,20 @@ internal sealed partial class EditorSurfacesSuite : BookFixtureSuite
         await Test( "Design leaves local caret movement to the paragraph and owns cross-block ranges in both directions",
             () =>
         {
-            var first = First with { BlockIndex = 0 };
-            var last = First with { BlockIndex = 2 };
+            var first = First with
+            {
+                BlockIndex = 0
+            };
+            var last = First with
+            {
+                BlockIndex = 2
+            };
             Check( DesignRangeController.AcrossBlocks( new( first, last ) ) );
             Check( DesignRangeController.AcrossBlocks( new( last, first ) ) );
-            Check( !DesignRangeController.AcrossBlocks( new( first, first with { TextOffset = 2 } ) ) );
+            Check( !DesignRangeController.AcrossBlocks( new( first, first with
+            {
+                TextOffset = 2
+            } ) ) );
             Check( !DesignRangeController.AcrossBlocks( new( first, First ) ) );
             Check( !DesignRangeController.AcrossBlocks( null ) );
             return Task.CompletedTask;
