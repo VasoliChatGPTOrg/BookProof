@@ -36,6 +36,7 @@ public sealed partial class ReadingSuite
             // #655 and #671. The reader gallery and settings dialog share a store even without Studio.
             var reflows = 0;
             var router = ReadingRouter();
+            List<( ReadingPreferences Expected, ReadingPreferences Actual, DocumentPresentation Paper )> prompts = [];
             ReadingPreferences? choice = null;
             var commands = host.GetServices<IPresentationCommands>().Single();
             var presentation = new PresentationHost( () => original,
@@ -47,8 +48,7 @@ public sealed partial class ReadingSuite
             },
                 ( current, paper ) =>
             {
-                Assert.Equal( settings.Current, current );
-                Assert.Same( original, paper );
+                prompts.Add( ( settings.Current, current, paper ) );
                 return Task.FromResult( choice );
             } );
             commands.Register( router, presentation );
@@ -61,6 +61,12 @@ public sealed partial class ReadingSuite
             Assert.True( await router.ExecuteAsync( "reading-settings" ) is null && reflows == 1 );
             choice = preferences;
             Assert.True( await router.ExecuteAsync( "reading-settings" ) is null && reflows == 2 );
+            Assert.Equal( 2, prompts.Count );
+            foreach ( var prompt in prompts )
+            {
+                Assert.Equal( prompt.Expected, prompt.Actual );
+                Assert.Same( original, prompt.Paper );
+            }
             Assert.True( new ReadingPreferenceStore( path ).Current == preferences );
             settings.Choose( new() );
             Assert.True( settings.Current == new ReadingPreferences() );

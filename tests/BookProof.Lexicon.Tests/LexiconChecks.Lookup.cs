@@ -128,7 +128,7 @@ public sealed partial class LexiconChecks
         var current = true;
         var library = new LexicalDictionaryLibrary( new MemorySourceStore(), tag => tag );
         List<DictionaryLookupRequest> requests = [];
-        List<( int Anchor, int Active )> resolved = [];
+        List<( int Anchor, int Active, string Source, CancellationToken Token )> resolved = [];
         DictionaryLookupHost host = new( () => current,
             request =>
         {
@@ -142,7 +142,7 @@ public sealed partial class LexiconChecks
         await Lookup( offset + 2, offset + 2, token: TestContext.Current.CancellationToken );
         await Lookup( start + 1, start + 3, token: TestContext.Current.CancellationToken );
         Assert.True( requests is [ { Word: "reč", Language: "sr" }, { Word: "reč", Language: "sr" }, { Word: "", Language: "en" } ] );
-        Assert.True( resolved.SequenceEqual( [ ( offset, offset ), ( offset, offset ), ( start + 1, start + 3 ) ] ) );
+        Assert.Equal( [ ( offset, offset ), ( offset, offset ), ( start + 1, start + 3 ) ], resolved.Select( item => ( item.Anchor, item.Active ) ) );
         // A reloaded book invalidates the dialog even when the background language check finished successfully.
         await Lookup( start, end, replace: true, token: TestContext.Current.CancellationToken );
         await Lookup( start, end, token: TestContext.Current.CancellationToken );
@@ -150,6 +150,11 @@ public sealed partial class LexiconChecks
         current = true;
         Assert.True( await Refuses<OperationCanceledException>( () => Lookup( start, end, token: new( canceled: true ) ) ) );
         Assert.True( requests.Count == 3 && resolved.Count == 4 );
+        Assert.All( resolved, item =>
+        {
+            Assert.Equal( source, item.Source );
+            Assert.Equal( TestContext.Current.CancellationToken, item.Token );
+        } );
         return;
         Task Lookup( int anchor, int active, bool replace = false, CancellationToken token = default ) => DictionaryLookup.RunAtSelectionAsync( library,
             host,
@@ -158,8 +163,7 @@ public sealed partial class LexiconChecks
             active,
             ( text, first, last, ct ) =>
         {
-            Assert.True( text == source && ct == token );
-            resolved.Add( ( first, last ) );
+            resolved.Add( ( first, last, text, ct ) );
             current = !replace;
             return first == offset ? "sr" : "en";
         },

@@ -18,11 +18,12 @@ public sealed partial class ZoteroSuite
         var original = session.Project.Citations;
         var record = CitationRecords().Items[ 0 ];
         BibliographicItem[]? selection = null;
+        List<( bool DesktopOnly, CitationLibrary Expected, CitationLibrary Actual )> prompts = [];
         var import = new ZoteroLibraryWorkflow( new( desktop, store.Web ),
             () => session,
             ( sources, snapshot ) =>
         {
-            Assert.True( sources is [ { Source: ZoteroSource.Desktop } ] && ReferenceEquals( session.Project.Citations, snapshot ) );
+            prompts.Add( ( sources is [ { Source: ZoteroSource.Desktop } ], session.Project.Citations, snapshot ) );
             return Task.FromResult( selection );
         } );
         Assert.True( await import.RunAsync( CancellationToken.None ) is null && !session.Dirty );
@@ -32,6 +33,12 @@ public sealed partial class ZoteroSuite
         Assert.True( session.Project.Citations.Items.SequenceEqual( selection ) && session.HistoryCount == 1 );
         Assert.True( await import.RunAsync( CancellationToken.None ) == string.Format( CultureInfo.CurrentCulture, ZoteroUiText.ZoteroRecordsAdded, 0, 1, 0 ) );
         Assert.True( session.ChangeVersion == version && session.HistoryCount == 1 );
+        Assert.Equal( 3, prompts.Count );
+        foreach ( var prompt in prompts )
+        {
+            Assert.True( prompt.DesktopOnly );
+            Assert.Same( prompt.Expected, prompt.Actual );
+        }
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
         Assert.True( session.Project.Citations.HasSameContent( original ) );
     }

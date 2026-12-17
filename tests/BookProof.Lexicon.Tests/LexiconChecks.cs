@@ -172,8 +172,9 @@ public sealed partial class LexiconChecks
         var services = new ServiceCollection();
         var module = new DictionaryModule();
         module.Register( services );
-        var command = module.Definitions.Single();
-        Assert.True( command.Id == "dictionary-lookup" && command.RequiredContentScope == ContentCommandScope.All );
+        var command = Assert.Single( module.Definitions );
+        Assert.Equal( "dictionary-lookup", command.Id );
+        Assert.Equal( ContentCommandScope.All, command.RequiredContentScope );
         Assert.True( services.Single( entry => entry.ServiceType == typeof( IStudioContentCommand ) ).ImplementationType == typeof( DictionaryLookupCommand ) );
         Assert.True( module.Placements.All( item => item.Id == command.Id ) );
         Assert.True( module.Placements.Select( item => item.Surface ).ToHashSet().SetEquals( [ StudioCommandSurface.ReadingDictionaries, StudioCommandSurface.ProofingDictionaries, StudioCommandSurface.DesignText ] ) );

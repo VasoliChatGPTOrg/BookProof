@@ -21,12 +21,12 @@ namespace Vipl.BookProof.PrintSetup.Tests;
 
 public sealed class PrintSetupTests
 {
-    private readonly PrintSetupModule module = new();
+    private readonly PrintSetupModule _module = new();
 
     private void LoadPrintStyles()
     {
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "en" );
-        Application.Current!.Styles.Add( module.CreateStyles() );
+        Application.Current!.Styles.Add( _module.CreateStyles() );
     }
 
     // #700 and #521: both hosts can change language without the optional Print workspace or the desktop engine.
@@ -34,7 +34,7 @@ public sealed class PrintSetupTests
     [ Fact ]
     public async Task SerbianPrintCatalogs()
     {
-        await SerbianCatalogChecks.Verify( module.Texts );
+        await SerbianCatalogChecks.Verify( _module.Texts );
     }
 
     // #658 and #700. The same portable profile and paper choices survive a new host without Studio or a desktop engine.
@@ -45,7 +45,7 @@ public sealed class PrintSetupTests
         try
         {
             var path = Path.Combine( directory.FullName, "appearance.json" );
-            ServiceProvider OpenHost() => ModuleComposition.Build( new ServiceCollection().AddSingleton<IWorkspacePreferences>( new Preferences( path ) ), [ module ] );
+            ServiceProvider OpenHost() => ModuleComposition.Build( new ServiceCollection().AddSingleton<IWorkspacePreferences>( new Preferences( path ) ), [ _module ] );
             var profile = PrintProfiles.Create( PrintProfiles.NewId(), "Proof copy" );
             var paper = PaperCatalog.All.First( format => !format.IsCustom ).Id;
             await using ( var first = OpenHost() )
@@ -94,7 +94,7 @@ public sealed class PrintSetupTests
             // #442 (5d4d26fc) and #700: the same bindings get fresh captions even when the layout that places them is absent.
             var commands = PrintRibbonCommands.Create();
             Assert.True( commands.Select( command => command.Binding ).SequenceEqual( PrintRibbons.Commands ), $"Ribbon bindings in {language}" );
-            Assert.True( commands.Single( command => command.Id == "print-profile" ).Title == module.Texts.GetString( "PrintCommandProfile", CultureInfo.CurrentUICulture ), $"Current profile command language in {language}" );
+            Assert.True( commands.Single( command => command.Id == "print-profile" ).Title == _module.Texts.GetString( "PrintCommandProfile", CultureInfo.CurrentUICulture ), $"Current profile command language in {language}" );
         }
     }
 
