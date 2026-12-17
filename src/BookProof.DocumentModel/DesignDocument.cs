@@ -1,9 +1,9 @@
-using Vipl.BookProof.DocumentModel.Localization;
-using static Vipl.BookProof.BookModel.DocumentBlocks;
 using System.Xml;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Vipl.BookProof.DocumentModel.Localization;
+using static Vipl.BookProof.BookModel.DocumentBlocks;
 
 namespace Vipl.BookProof.DocumentModel;
 
