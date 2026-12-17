@@ -220,6 +220,42 @@ public sealed partial class PreparationSuite
         Assert.True( await TransformCanceled( () => session.PreviewCssTransformsAsync( rules, cancellation.Token ) ), "A cancelled preview ran to its end" );
     }
 
+    // Issue #585 (shared Text/CSS/HTML rule editor workflow: "Test ... rule order, disabled rules, scope, cancellation"), on #455's CSS
+    // engine. The text (#454) and HTML (#456) engines already test these; this protects the same contract for CSS: a disabled valid rule
+    // changes nothing while the rules around it keep their order, a rule listed for one content document changes only that document, and a
+    // cancelled apply of a session preview leaves the Revision, the Original and the history as they were.
+    [ Fact( DisplayName = "A disabled CSS rule changes nothing, a scoped CSS rule changes only its listed document, and a cancelled CSS apply writes nothing" ) ]
+    public async Task CssRuleStateScopeAndCancellation()
+    {
+        TransformSource[] documents = [ new( "a.xhtml", Chapter( "<p class='note'>Alpha</p>" ) ), new( "b.xhtml", Chapter( "<p class='note'>Beta</p>" ) ) ];
+        var first = CssRule( "p.note", "color: red" );
+        var disabled = CssRule( "p.note", "replace color: red with blue" ) with
+        {
+            Enabled = false
+        };
+        var last = CssRule( "p", "text-indent: 0" ) with
+        {
+            Scope = TransformScope.Listed( [ "b.xhtml" ] )
+        };
+        var preview = CssTransformPipeline.Preview( new( [ first, disabled, last ] ), documents, ct: TestContext.Current.CancellationToken );
+        Assert.Equal( [ ( "a.xhtml", "color", "red" ), ( "b.xhtml", "color", "red" ), ( "b.xhtml", "text-indent", "0" ) ],
+            preview.Findings.Select( finding => ( finding.Path, finding.Property, finding.After ) ) );
+        var written = preview.AcceptAll( ct: TestContext.Current.CancellationToken ).ToDictionary( file => file.Path, file => BodyOf( file.After ) );
+        Assert.Equal( "\n<p class='note' style=\"color: red\">Alpha</p>\n", written[ "a.xhtml" ] );
+        Assert.Equal( "\n<p class='note' style=\"color: red; text-indent: 0\">Beta</p>\n", written[ "b.xhtml" ] );
+
+        var session = await CssSession();
+        session.ChangeValidationProfile( session.Project.Profile with
+        {
+            AllowInlineStyles = true
+        } );
+        var ( original, revision ) = BookSnapshots( session );
+        var history = session.HistoryCount;
+        var sessionPreview = await session.PreviewCssTransformsAsync( new( [ first ] ), ct: TestContext.Current.CancellationToken );
+        Assert.True( await TransformCanceled( () => session.ApplyCssTransformsAsync( sessionPreview, ct: new( true ) ) ), "A cancelled CSS apply ran to its end" );
+        Assert.True( SameBooks( session, original, revision ) && session.HistoryCount == history, "A cancelled CSS apply changed a book or the history" );
+    }
+
     private static string Chapter( string body ) => CssPage( body );
     /// <summary>An enabled rule named after its selector whose operations are read from their one-line text.</summary>
     private static CssTransformRule CssRule( string selector, string operations ) => CssTransformRule.Create( selector, selector, CssStyleOperations.Parse( operations, out _ )!.Value );
