@@ -82,11 +82,11 @@ public sealed partial class EpubStructureSuite
             && replaced.GetResource( "images/cover.png" ).MediaType == "image/png",
             "A replacement did not keep its path, media type and manifest" );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal<byte>( trueType, session.Project.After!.Resources[ "fonts/body.ttf" ] );
-        Assert.Equal<byte>( otherPng, session.Project.After.Resources[ "images/cover.png" ] );
+        Assert.Equal( trueType, session.Project.After!.Resources[ "fonts/body.ttf" ] );
+        Assert.Equal( otherPng, session.Project.After.Resources[ "images/cover.png" ] );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal<byte>( png, session.Project.After!.Resources[ "images/cover.png" ] );
+        Assert.Equal( png, session.Project.After!.Resources[ "images/cover.png" ] );
         await session.RedoAsync( ct: TestContext.Current.CancellationToken );
-        Assert.Equal<byte>( otherPng, session.Project.After!.Resources[ "images/cover.png" ] );
+        Assert.Equal( otherPng, session.Project.After!.Resources[ "images/cover.png" ] );
     }
 }
