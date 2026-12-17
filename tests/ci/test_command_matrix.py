@@ -231,9 +231,9 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertFalse(any('Ribbon' in path for path in header['placements']))
 
     def test_reading_commands_need_both_startup_and_exact_bindings(self):
-        # #646, #471 and #632. A stale panel, a commented host call or an open prefix cannot prove a handler.
+        # #655, #646, #471 and #632. A stale panel, a commented host call or an open prefix cannot prove a handler.
         bookmarks, annotations = command_matrix.BOOKMARK_COMMANDS, command_matrix.ANNOTATION_COMMANDS
-        panel, notes, startup = command_matrix.BOOKMARK_PANEL, command_matrix.ANNOTATION_PANEL, command_matrix.READING_STARTUP
+        panel, notes, startup = command_matrix.BOOKMARK_PANEL, command_matrix.READING_TOOLS, command_matrix.READING_STARTUP
         sources = {path: path.read_text(encoding='utf-8') for path in (bookmarks, annotations, panel, notes, startup)}
         ids = [row['id'] for row in self.rows]
         self.assertEqual(['annotate-note', 'ink-pen', 'ink-pencil', 'ink-marker', 'ink-eraser', 'annotation-edit'],
@@ -244,9 +244,10 @@ class CommandMatrixTests(unittest.TestCase):
         self.assertEqual(6, len(expected[annotations]))
         for path, old, new, remaining in (
                 (startup, 'RegisterBookmarkCommands();', '// RegisterBookmarkCommands();', {}),
-                (panel, 'RegisterAnnotationCommands();', 'Other();', {bookmarks: expected[bookmarks]}),
-                (panel, 'commands.Register( _commandRouter,', 'commands.Register( other,', {annotations: expected[annotations]}),
-                (notes, 'commands.Register(', '// commands.Register(', {bookmarks: expected[bookmarks]}),
+                (panel, 'Reader.RegisterCommands( _commandRouter,', 'Reader.RegisterCommands( other,', {}),
+                (notes, 'CommandRegistry<T> router,', 'CommandRegistry<T> other,', {}),
+                (notes, 'bookmarks.Register( router,', 'bookmarks.Register( other,', {annotations: expected[annotations]}),
+                (notes, 'annotations.Register(', '// annotations.Register(', {bookmarks: expected[bookmarks]}),
                 (bookmarks, 'router.Register( Go,', 'router.RegisterPrefix( Go,',
                  {**expected, bookmarks: expected[bookmarks] - {'BookmarkCommands.Go'}}),
                 (annotations, 'router.Register( Go,', 'router.RegisterPrefix( Go,',
@@ -1394,9 +1395,9 @@ class CommandMatrixTests(unittest.TestCase):
                          set(command_matrix.portable_commands(owner, 'Margins')))
 
     def test_reading_display_and_navigation_use_the_correct_groups_and_exact_router(self):
-        # #646, #441, #435 and #632. Follow all three registration paths through the bookmark adapter.
+        # #655, #646, #441, #435 and #632. Follow all three registration paths through the bookmark adapter.
         start, group = command_matrix.READING_STARTUP, command_matrix.BOOKMARK_PANEL
-        notes, ribbon = command_matrix.ANNOTATION_PANEL, command_matrix.READING_CONTROLS
+        notes, ribbon = command_matrix.READING_TOOLS, command_matrix.READING_CONTROLS
         display, navigation = command_matrix.DISPLAY_COMMANDS, command_matrix.READING_NAVIGATION
         pages, picker = command_matrix.SOURCE_PAGES, command_matrix.PAGE_CONTROLS
         sources = {path: path.read_text(encoding='utf-8') for path in (start, group, notes, ribbon, display, navigation, pages, picker)}
@@ -1414,10 +1415,10 @@ class CommandMatrixTests(unittest.TestCase):
                         self.assertEqual({**expected, owner: remaining}, dict(command_matrix.bound_reading_controls(changed)))
         for path, call, owner in (
                 (start, 'RegisterBookmarkCommands();', None),
-                (group, 'RegisterAnnotationCommands();', display),
+                (group, 'Reader.RegisterCommands( _commandRouter, UiText.Lookup );', display),
                 (group, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );', navigation),
                 (group, '_commandRouter.RegisterContentGroup( RegisterSourcePages );', pages),
-                (notes, 'display.Register( _commandRouter,', display),
+                (notes, 'display.Register( router,', display),
                 (picker, 'commands.Register( _commandRouter,', pages),
                 (ribbon, 'navigation.Register( _commandRouter,', navigation)):
             with self.subTest(call=call):

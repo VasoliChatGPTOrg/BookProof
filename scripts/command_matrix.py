@@ -98,7 +98,7 @@ PROBLEM_PANEL = ROOT / 'src/BookProof.App/Studio/Review/StudioWindow.Problems.cs
 PROBLEM_STARTUP = PROBLEM_PANEL.with_name('StudioWindow.Review.cs')
 READING_STARTUP = ROOT / 'src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs'
 BOOKMARK_PANEL = ROOT / 'src/BookProof.App/Studio/Navigation/StudioWindow.Bookmarks.cs'
-ANNOTATION_PANEL = PROBLEM_PANEL.with_name('StudioWindow.Annotations.cs')
+READING_TOOLS = ROOT / 'src/BookProof.Reading/Panels/ReadingTools.Commands.cs'
 BOOKMARK_COMMANDS = ROOT / 'src/BookProof.Reading/BookmarkCommands.cs'
 DISPLAY_COMMANDS = BOOKMARK_COMMANDS.with_name('AnnotationDisplayCommands.cs')
 READING_NAVIGATION = BOOKMARK_COMMANDS.with_name('ReadingNavigationCommands.cs')
@@ -392,26 +392,35 @@ def exact_module_bindings(owner, sources):
             if key in constants}
 
 
+def reading_startup(sources):
+    if re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
+        return without_comments(sources[BOOKMARK_PANEL])
+    return ''
+
+
+def reading_tool_registered(sources, owner):
+    """Follow the shell's shared registry into the standalone reader."""
+    call = 'Reader.RegisterCommands( _commandRouter, UiText.Lookup );'
+    if not re.search(r'^\s*' + re.escape(call), reading_startup(sources), re.MULTILINE):
+        return False
+    code = without_comments(sources[READING_TOOLS])
+    return bool(re.search(r'public void RegisterCommands<T>\( CommandRegistry<T> router,', code)
+                and shared_router(sources, owner, READING_TOOLS, 'router'))
+
+
 def bound_reading_commands(sources):
     """The default reading panel wires both groups regardless of the optional ribbon layout."""
-    if not re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
-        return
-    for owner, panel in ((BOOKMARK_COMMANDS, BOOKMARK_PANEL), (ANNOTATION_COMMANDS, ANNOTATION_PANEL)):
-        if panel == ANNOTATION_PANEL and not re.search(r'^\s*RegisterAnnotationCommands\(\);',
-                                                       without_comments(sources[BOOKMARK_PANEL]), re.MULTILINE):
-            continue
-        adapter = without_comments(sources[panel])
-        if re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', adapter):
+    for owner in (BOOKMARK_COMMANDS, ANNOTATION_COMMANDS):
+        if reading_tool_registered(sources, owner):
             yield owner, exact_module_bindings(owner, sources)
 
 
 def bound_reading_controls(sources):
     """Only count registrations reachable through the actual Reading adapters."""
-    if not re.search(r'^\s*RegisterBookmarkCommands\(\);', without_comments(sources[READING_STARTUP]), re.MULTILINE):
-        return
-    startup = without_comments(sources[BOOKMARK_PANEL])
-    for owner, panel, call in ((DISPLAY_COMMANDS, ANNOTATION_PANEL, 'RegisterAnnotationCommands();'),
-                               (SOURCE_PAGES, PAGE_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterSourcePages );'),
+    if reading_tool_registered(sources, DISPLAY_COMMANDS):
+        yield DISPLAY_COMMANDS, exact_module_bindings(DISPLAY_COMMANDS, sources)
+    startup = reading_startup(sources)
+    for owner, panel, call in ((SOURCE_PAGES, PAGE_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterSourcePages );'),
                                (READING_NAVIGATION, READING_CONTROLS, '_commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );')):
         if re.search(r'^\s*' + re.escape(call), startup, re.MULTILINE) and shared_router(sources, owner, panel):
             yield owner, exact_module_bindings(owner, sources)
@@ -431,8 +440,8 @@ def editing_adapter(sources, owner, panel, *calls):
     return shared_router(sources, owner, panel)
 
 
-def shared_router(sources, owner, panel):
-    return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter,', without_comments(sources[panel])))
+def shared_router(sources, owner, panel, router='_commandRouter'):
+    return bool(re.search(rf'\b{owner.stem} (\w+) = new\( [^;]+;\s*\1\.Register\( {router},', without_comments(sources[panel])))
 
 
 def bound_editing_commands(sources, owner, panel):

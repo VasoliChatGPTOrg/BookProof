@@ -1,0 +1,19 @@
+namespace Vipl.BookProof.Reading;
+
+public sealed partial class ReadingTools
+{
+    public void RegisterCommands<T>( CommandRegistry<T> router, Func<string, string> text ) where T : ICommandDeclaration
+    {
+        router.RegisterGroup( () =>
+        {
+            AnnotationCommands annotations = new( () => ActiveAnnotations, () => SelectedAnnotation, () => ActiveBuffer is not null, text );
+            annotations.Register( router, AnnotateAsync, EditSelectedAnnotationAsync, RemoveSelectedAnnotationAsync, GoToSelectedAnnotationAsync );
+
+            AnnotationDisplayCommands display = new( () => ActiveAnnotations, text );
+            display.Register( router, RefreshAnnotationDisplayAsync );
+
+            BookmarkCommands bookmarks = new( () => ActiveBookmarks, () => SelectedBookmark, HasReadingPosition, text );
+            bookmarks.Register( router, AddBookmark, RemoveSelectedBookmark, GoToSelectedBookmarkAsync, RenameSelectedBookmarkAsync );
+        } );
+    }
+}

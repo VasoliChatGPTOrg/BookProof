@@ -19,8 +19,19 @@ internal sealed partial class ReadingSuite
             var start = OffsetOf( text, Passage );
             var host = new ReaderHost( session, scope, new( buffer, text, start + Passage.Length, start ) );
             var tools = new ReadingTools( host );
-            tools.AddBookmark();
-            await tools.AnnotateAsync( AnnotationKind.Highlight );
+            var router = ReadingRouter();
+            tools.RegisterCommands( router, key => key );
+            var active = new DocumentLocation( buffer.Side, buffer.Path )
+            {
+                SourceOffset = start
+            };
+            session.Workspace.ViewFor( buffer.Side, buffer.Path ).Selection = new( active with
+            {
+                SourceOffset = start + Passage.Length
+            }, active );
+            Check( await router.ExecuteAsync( BookmarkCommands.Add ) is null );
+            Check( await router.ExecuteAsync( AnnotationCommands.Highlight ) is null );
+            Check( router.HasHandler( AnnotationDisplayCommands.Show ) );
 
             var bookmark = session.Workspace.Bookmarks.Single();
             var mark = session.Workspace.Annotations.Single();

@@ -14,7 +14,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
 
     private BookmarksPanel? _bookmarksPanel;
 
-    public BookmarkSession? ActiveBookmarks => host.Scope?.Find<BookmarkSession>();
+    private BookmarkSession? ActiveBookmarks => host.Scope?.Find<BookmarkSession>();
 
     public BookBookmark? SelectedBookmark => _bookmarksPanel?.Selected;
 
@@ -86,7 +86,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         return ( input.Buffer, input.Active );
     }
 
-    public bool HasReadingPosition()
+    private bool HasReadingPosition()
     {
         if ( ActiveBuffer is not { } buffer )
             return false;
@@ -95,7 +95,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
     }
 
     /// <summary>Bookmarks the selection, or the caret, of the active resource without changing its source or selection.</summary>
-    public void AddBookmark()
+    private void AddBookmark()
     {
         var input = host.Peek();
         if ( ActiveBookmarks?.Add( input.Buffer, input.Text, input.Anchor, input.Active ) is not { } bookmark )
@@ -104,7 +104,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         host.ShowStatus( ControlsText.Format( ReadingText.BookmarkAdded, bookmark.Label ) );
     }
 
-    public void RemoveSelectedBookmark()
+    private void RemoveSelectedBookmark()
     {
         if ( SelectedBookmark is not { } bookmark || ActiveBookmarks?.Remove( bookmark ) != true )
             return;
@@ -112,7 +112,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         host.ShowStatus( ControlsText.Format( ReadingText.BookmarkRemoved, bookmark.Label ) );
     }
 
-    public async Task RenameSelectedBookmarkAsync()
+    private async Task RenameSelectedBookmarkAsync()
     {
         if ( ActiveBookmarks is not { } bookmarks || SelectedBookmark is not { } selected )
             return;
@@ -122,7 +122,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         host.ShowStatus( ControlsText.Format( ReadingText.BookmarkRenamed, renamed.Label ) );
     }
 
-    public async Task GoToSelectedBookmarkAsync()
+    private async Task GoToSelectedBookmarkAsync()
     {
         if ( SelectedBookmark is not { } bookmark || ActiveBookmarks?.Locate( bookmark ) is not { } target )
             return;

@@ -10,18 +10,12 @@ public sealed partial class StudioWindow
 
     private void RegisterBookmarkCommands()
     {
-        ContentControlsChanged += ShowBookmarks;
-        RegisterAnnotationCommands();
+        ContentControlsChanged += () => Reader.ShowBookmarks();
+        Reader.RegisterCommands( _commandRouter, UiText.Lookup );
         _commandRouter.RegisterContentGroup( RegisterReadingRibbonCommands );
         _commandRouter.RegisterContentGroup( RegisterSourcePages );
         CleanView.Attach();
-        BookmarkCommands commands = new( () => Reader.ActiveBookmarks, () => SelectedBookmark, Reader.HasReadingPosition, UiText.Lookup );
-        commands.Register( _commandRouter, Reader.AddBookmark, Reader.RemoveSelectedBookmark, Reader.GoToSelectedBookmarkAsync, Reader.RenameSelectedBookmarkAsync );
     }
-
-    private Control BookmarksPanelContent() => Reader.BookmarksPanelContent();
-    private void ShowBookmarks() => Reader.ShowBookmarks();
-    private ( SourceBuffer Buffer, int Offset )? ReadingPlace() => Reader.ReadingPlace();
 
     private sealed class ReadingToolsHost( StudioWindow window ) : IReadingToolsHost
     {

@@ -54,8 +54,8 @@ public sealed partial class StudioWindow
         "issues" => ProofingPanelControls(),
         PanelToggles.SourceToolPane => [ SourcePanelEditor ],
         "dictionaries" => [ ( _proofingDictionariesPanel = new( _names ) ).Content ],
-        "bookmarks" => [ BookmarksPanelContent() ],
-        PanelToggles.AnnotationsPane => [ AnnotationsPanelContent() ],
+        "bookmarks" => [ Reader.BookmarksPanelContent() ],
+        PanelToggles.AnnotationsPane => [ Reader.AnnotationsPanelContent() ],
         PanelToggles.NotesPane => [ Notes.Build() ],
 #if BOOKPROOF_PUBLISHING
         PanelToggles.PublicationPane => [ PublicationPanelContent() ],

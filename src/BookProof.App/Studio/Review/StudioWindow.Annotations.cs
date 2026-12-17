@@ -2,19 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    private void RegisterAnnotationCommands()
-    {
-        AnnotationCommands commands = new( () => Reader.ActiveAnnotations, () => Reader.SelectedAnnotation, () => ActiveBuffer is not null, UiText.Lookup );
-        commands.Register( _commandRouter, Reader.AnnotateAsync, Reader.EditSelectedAnnotationAsync, Reader.RemoveSelectedAnnotationAsync, Reader.GoToSelectedAnnotationAsync );
-        AnnotationDisplayCommands display = new( () => Reader.ActiveAnnotations, UiText.Lookup );
-        display.Register( _commandRouter, Reader.RefreshAnnotationDisplayAsync );
-    }
-
-    private StackPanel AnnotationsPanelContent() => Reader.AnnotationsPanelContent();
-
-    private Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) =>
-        Reader.ChangeAnnotationDisplayAsync( change );
-
     private void RedrawSourceAnnotations()
     {
         foreach ( var editor in SourceAnnotations.Keys )

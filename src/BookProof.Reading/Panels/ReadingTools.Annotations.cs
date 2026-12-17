@@ -10,11 +10,11 @@ public sealed partial class ReadingTools
     private ListBox? _annotationList;
     private TextBox? _annotationFilter;
 
-    public ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
+    private ReadingAnnotation? SelectedAnnotation => ( _annotationList?.SelectedItem as ViewChoice<ReadingAnnotation> )?.Value;
 
-    public AnnotationSession? ActiveAnnotations => host.Scope?.Find<AnnotationSession>();
+    private AnnotationSession? ActiveAnnotations => host.Scope?.Find<AnnotationSession>();
 
-    public async Task AnnotateAsync( AnnotationKind kind )
+    private async Task AnnotateAsync( AnnotationKind kind )
     {
         if ( ActiveAnnotations is not { } view )
             return;
@@ -26,7 +26,7 @@ public sealed partial class ReadingTools
         }
     }
 
-    public async Task EditSelectedAnnotationAsync()
+    private async Task EditSelectedAnnotationAsync()
     {
         if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } selected )
             return;
@@ -37,7 +37,7 @@ public sealed partial class ReadingTools
         }
     }
 
-    public async Task RemoveSelectedAnnotationAsync()
+    private async Task RemoveSelectedAnnotationAsync()
     {
         if ( SelectedAnnotation is { } selected && ActiveAnnotations?.Remove( selected ) == true )
         {
@@ -46,7 +46,7 @@ public sealed partial class ReadingTools
     }
 
     /// <summary>Opens the annotation's resource and selects its text where it is now; text that is gone is reported, not guessed.</summary>
-    public async Task GoToSelectedAnnotationAsync()
+    private async Task GoToSelectedAnnotationAsync()
     {
         if ( ActiveAnnotations is not { } view || SelectedAnnotation is not { } annotation || !view.Owns( annotation ) )
             return;
@@ -77,7 +77,7 @@ public sealed partial class ReadingTools
     public Task ChangeAnnotationDisplayAsync( Func<AnnotationDisplay, AnnotationDisplay> change ) =>
         ActiveAnnotations?.ChangeDisplay( change ) == true ? RefreshAnnotationDisplayAsync() : Task.CompletedTask;
 
-    public async Task RefreshAnnotationDisplayAsync()
+    private async Task RefreshAnnotationDisplayAsync()
     {
         if ( await ShowAnnotationsAsync( SelectedAnnotation?.Id ) )
         {
