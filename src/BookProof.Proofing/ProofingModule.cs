@@ -39,7 +39,9 @@ public sealed class ProofingModule : IBookProofModule, ILocalizedModule, IStyled
         services.AddSingleton<PanelDefinition>( provider =>
         {
             var personal = provider.GetRequiredService<PersonalProofingDictionary>();
-            return new PanelDefinition<PanelHost<INameScope, Button>, Control>( "dictionaries", () => ProofingText.RibbonDictionaries, host =>
+            return new PanelDefinition<PanelHost<INameScope, Button>, Control>( "dictionaries",
+                () => ProofingText.RibbonDictionaries,
+                host =>
             {
                 var panel = new ProofingDictionariesPanel( host.Names );
                 return new( panel.Content, state => panel.Show( state.ProjectDictionary, personal.Current ) );

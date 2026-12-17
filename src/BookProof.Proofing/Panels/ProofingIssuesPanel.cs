@@ -103,7 +103,15 @@ public sealed class ProofingIssuesPanel
                 StudioControls.Row( Text( ProofingText.ToolSourceContext ), _proofContext ),
                 StudioControls.Row( Text( ProofingText.ToolSelection ), _proofSelection ),
                 StudioControls.Row( Text( ControlsText.Language ), _proofLanguage ),
-                _count, _basis, _search, FindingsTable.Header(), Findings, _detail, _suggestionsCaption, _suggestions, reveal
+                _count,
+                _basis,
+                _search,
+                FindingsTable.Header(),
+                Findings,
+                _detail,
+                _suggestionsCaption,
+                _suggestions,
+                reveal
             }
         };
     }
