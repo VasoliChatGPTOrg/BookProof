@@ -1,6 +1,6 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Collections;
 using System.Globalization;
+using Vipl.BookProof.BookModel.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.BookModel.Tests;

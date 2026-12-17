@@ -1,8 +1,9 @@
+using Vipl.BookProof.TestFixtures;
 using Xunit;
 
 namespace Vipl.BookProof.BookModel.Tests;
 
-public sealed partial class BookSuite : Vipl.BookProof.TestFixtures.DocumentFixtures
+public sealed partial class BookSuite : DocumentFixtures
 {
     private static Task<Book> LoadSourceSample( string name, CancellationToken token ) =>
         Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ), token );
