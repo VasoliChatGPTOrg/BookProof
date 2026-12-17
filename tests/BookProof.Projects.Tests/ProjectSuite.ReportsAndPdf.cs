@@ -23,7 +23,8 @@ public sealed partial class ProjectSuite
             Assert.True( loaded.Workspace.PdfView.NightColors
                 && loaded.PdfContent.SequenceEqual( bytes )
                 && original.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
 
         Assert.False( WorkspaceState.Restore( project.Workspace, null, book, false ).PdfView.NightColors );
         var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"PdfView\":{\"Zoom\":1}}", WorkspaceJson );

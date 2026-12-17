@@ -1,10 +1,7 @@
-using Vipl.BookProof.Projects.Localization;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.Projects.Localization;
 using Xunit;
-using CultureInfo = System.Globalization.CultureInfo;
 
 namespace Vipl.BookProof.Projects.Tests;
 
@@ -518,7 +515,8 @@ public sealed partial class ProjectSuite
                 && loaded.Before!.GetDocumentSource( "closed.html" ) == book.GetDocumentSource( "closed.html" ) );
             loaded.Workspace.ActivePath = "closed.html";
             Assert.True( loaded.Workspace.OpenDocumentPathsFor( BookSide.Original, loaded.Before! ).SequenceEqual( new[] { "closed.html" } ) );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     // Introduced by 51f56cb2 "Persist open document state and validate versioned project review data" (no issue cited):
@@ -559,7 +557,8 @@ public sealed partial class ProjectSuite
                             json[ "Profile" ]![ field ] = null;
                             break;
                     }
-                }, token: TestContext.Current.CancellationToken );
+                },
+                    token: TestContext.Current.CancellationToken );
                 var ex = await RejectedArchiveAsync( path );
                 Assert.True( ex.Message.Contains( field switch
                 {
@@ -693,7 +692,8 @@ public sealed partial class ProjectSuite
             var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( !project.RequiresCompatibilityCopy
                 && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     // Introduced by a8248cbe "Verify portable project payloads and moved Edit-only sessions" (no issue cited): a
@@ -864,7 +864,8 @@ public sealed partial class ProjectSuite
                     "duplicate-nested" => json.Replace( "\"Profile\":{", "\"Profile\":{\"AllowInlineStyles\":false," ),
                     _ => json
                 },
-                    zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask, token: TestContext.Current.CancellationToken );
+                    zip => kind is "duplicate-entry" or "unsafe-entry" ? AddEntry( zip, kind == "duplicate-entry" ? "project.json" : "../outside.txt", [ 42 ] ) : Task.CompletedTask,
+                    token: TestContext.Current.CancellationToken );
                 var ex = await RejectedArchiveAsync( path );
                 Assert.True( ex.Message.Length > 30
                     && ( kind != "future"

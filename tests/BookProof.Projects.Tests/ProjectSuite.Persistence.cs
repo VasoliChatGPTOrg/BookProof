@@ -237,7 +237,8 @@ public sealed partial class ProjectSuite
                             node[ "Workspace" ]![ "Mode" ] = "unsupported-mode";
                             break;
                     }
-                }, token: TestContext.Current.CancellationToken );
+                },
+                    token: TestContext.Current.CancellationToken );
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( loaded.After!.GetDocumentSource( "book.xhtml" ) == project.After.GetDocumentSource( "book.xhtml" )
                     && loaded.Reviewed.Contains( "retained" ) );
@@ -385,7 +386,8 @@ public sealed partial class ProjectSuite
                     zip.GetEntry( "before.bin" )!.Delete();
                     await AddEntry( zip, "before.bin", Encoding.UTF8.GetBytes( source ) );
                     await AddEntry( zip, "before-assets/legacy.html", raw );
-                }, token: TestContext.Current.CancellationToken );
+                },
+                    token: TestContext.Current.CancellationToken );
                 var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
                 Assert.True( ( await loaded.Before!.ExportBytesAsync( ct: TestContext.Current.CancellationToken ) ).SequenceEqual( raw ) );
                 Assert.True( loaded.Before.GetDocumentSource( "legacy.html" ) == source );

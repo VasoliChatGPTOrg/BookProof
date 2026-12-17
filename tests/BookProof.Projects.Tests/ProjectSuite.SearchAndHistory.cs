@@ -1,5 +1,4 @@
 using Vipl.BookProof.Projects.Localization;
-using Vipl.BookProof.Core.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.Projects.Tests;

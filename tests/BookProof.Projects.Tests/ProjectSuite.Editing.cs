@@ -1,6 +1,4 @@
-using System.Text.Json;
 using System.Xml;
-using AngleSharp.Css.Parser;
 using Xunit;
 
 namespace Vipl.BookProof.Projects.Tests;
@@ -49,12 +47,14 @@ public sealed partial class ProjectSuite
         {
             After = book
         };
-        await WithReopenedProjectAsync( project, loaded =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
             var revision = loaded.After!;
             Assert.Equal( source, revision.GetDocumentSource( "nav.xhtml" ) );
             Assert.Single( revision.AuxiliaryDocuments );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "HTML source edits normalize legacy encoding declarations for UTF-8 export" ) ]

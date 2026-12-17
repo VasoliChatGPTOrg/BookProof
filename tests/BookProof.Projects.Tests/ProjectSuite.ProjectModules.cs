@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Xunit;
@@ -41,7 +42,7 @@ public sealed partial class ProjectSuite
         public static SampleSection Read( ImmutableArray<byte> content ) =>
             new( content.IsDefault ? ( byte ) 0 : JsonElement.Parse( content.AsSpan() ).GetByte() );
 
-        public byte[] Write() => Encoding.UTF8.GetBytes( Value.ToString( System.Globalization.CultureInfo.InvariantCulture ) );
+        public byte[] Write() => Encoding.UTF8.GetBytes( Value.ToString( CultureInfo.InvariantCulture ) );
 
         public void Validate() => ArgumentOutOfRangeException.ThrowIfGreaterThan( Value, ( byte ) 9 );
 

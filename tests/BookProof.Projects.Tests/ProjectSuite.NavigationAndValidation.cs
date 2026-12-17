@@ -105,7 +105,8 @@ public sealed partial class ProjectSuite
             var clean = WorkspaceState.Restore( project.Workspace, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( clean.Selection is { Direction: SelectionDirection.Backward, Anchor.SourceOffset: 15, Active.SourceOffset: 10 }
                 && clean.Position?.BlockIndex is null );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "Reading and PDF view preferences restore safely and replacing one book retains its peer" ) ]
@@ -237,7 +238,8 @@ public sealed partial class ProjectSuite
             Assert.True( clean.ViewFor( BookSide.Revision, "book.xhtml" ).CodeReading is { Fraction: 0, Location.BlockIndex: null }
                 && clean.ViewFor( BookSide.Revision, "book.xhtml" ).DesignReading?.Fraction == 0 );
             Assert.True( !clean.CodeReadingResources.ContainsKey( BookSide.Original ) && new WorkspaceState().IsSplitScrollLinked( BookSide.Revision ) );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "PDF mapping exposes exact numeric ordinal and unresolved provenance without inventing identities" ) ]
@@ -327,7 +329,8 @@ public sealed partial class ProjectSuite
                 Top = - 5
             } );
             Assert.True( bad is { Width: 740, Height: 240, Left: 25, Right: 222, Top: 0 } );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "Code appearance and Split orientation persist independently of reading zoom" ) ]
@@ -355,7 +358,8 @@ public sealed partial class ProjectSuite
                 && loaded.Workspace.StackedSplits[ BookSide.Revision ] );
             view.SourceZoom = double.NaN;
             Assert.Equal( 1, WorkspaceState.Restore( state, null, book, false ).ViewFor( BookSide.Revision, book.Documents[ 0 ].Path ).SourceZoom );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
     }
 
     [ Fact( DisplayName = "Source column weights and explicit Inspector hiding persist with conservative layout defaults" ) ]
@@ -389,7 +393,8 @@ public sealed partial class ProjectSuite
             Assert.True( persisted.InspectorHidden );
             Assert.True( persisted.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights ) );
             Assert.True( persisted.ThreeWayPaneWeights.SequenceEqual( clean.ThreeWayPaneWeights ) );
-        }, TestContext.Current.CancellationToken );
+        },
+            TestContext.Current.CancellationToken );
 
         saved.TwoWayPaneWeights = [ double.NaN, 1 ];
         saved.ThreeWayPaneWeights = [ 0, - 1, 2 ];
