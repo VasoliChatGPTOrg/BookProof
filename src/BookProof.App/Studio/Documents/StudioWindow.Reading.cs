@@ -50,17 +50,7 @@ public sealed partial class StudioWindow
     private async Task SetBookScopeAsync( BookViewScope scope )
     {
         CaptureWorkspaceReading();
-        if ( scope == BookViewScope.CurrentHtml )
-        {
-            foreach ( var ( side, path ) in State.ReadingResources )
-            {
-                if ( !_syncReading.GetValueOrDefault( side ) || Session.BookFor( side ) is not { } book || !WorkspaceState.IsTextResource( book, path ) )
-                    continue;
-                DocumentPanes.RememberDocument( State, side, path );
-            }
-        }
-
-        State.Scope = scope;
+        DocumentViewport.ChangeScope( Session, scope, _syncReading );
         await RefreshAfterDraftEditAsync();
     }
 }

@@ -40,20 +40,6 @@ public interface IDocumentPaneHost
 /// <summary>Owns book pane identity, source selection, document boundaries and the lifetime of the rendered editors.</summary>
 public sealed partial class DocumentPanes( IDocumentPaneHost host, SplitSurface splitView, DesignSurface designView )
 {
-    /// <summary>
-    /// Remembers the document a side shows, as reading or synchronization moves it, and makes it the active path when that
-    /// side is active. Returns whether the side is the active one.
-    /// </summary>
-    public static bool RememberDocument( WorkspaceState state, BookSide side, string path )
-    {
-        state.ActiveResources[ side ] = path;
-        if ( state.ActiveSide != side )
-            return false;
-
-        state.ActivePath = path;
-        return true;
-    }
-
     private EditingSession Session => host.Session;
 
     private WorkspaceState State => Session.Workspace;

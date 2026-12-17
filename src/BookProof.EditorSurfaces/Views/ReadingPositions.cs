@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using Avalonia.VisualTree;
 using NativeCodeEditor = AvaloniaEdit.TextEditor;
 
 namespace Vipl.BookProof.EditorSurfaces;
@@ -138,22 +137,7 @@ public sealed class ReadingPositions( IReadingPositionHost host )
     {
         if ( Views[ side ].DesignScroll is not { Content: DocumentFlowPanel flow } scroll || scroll.Bounds.Height <= 0 )
             return null;
-        if ( flow.ReadColumn() is { } column )
-            return column;
-        var target = Views[ side ].DesignBlocks
-            .Where( entry => entry.Value.GetVisualAncestors().Contains( flow ) )
-            .Select( entry => ( entry.Key, Control: entry.Value, Top: entry.Value.TranslatePoint( default, flow )?.Y ?? 0 ) )
-            .Where( entry => entry.Top + entry.Control.Bounds.Height >= scroll.Offset.Y )
-            .OrderBy( entry => entry.Top ).FirstOrDefault();
-        if ( target.Control is null )
-            return null;
-        var location = ( DocumentLocation ) target.Control.Tag!;
-        return new( location with
-        {
-            BlockIndex = target.Key.Index,
-            SourceOffset = null
-        },
-            Math.Clamp( ( scroll.Offset.Y - target.Top ) / Math.Max( 1, target.Control.Bounds.Height ), 0, 1 ) );
+        return flow.ReadPosition( scroll.Offset.Y, Views[ side ].DesignBlocks );
     }
 
     private void CaptureCodeReading( BookSide side )

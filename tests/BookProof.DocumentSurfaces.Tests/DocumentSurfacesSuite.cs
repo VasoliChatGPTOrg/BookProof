@@ -117,6 +117,34 @@ internal sealed partial class DocumentSurfacesSuite : BookFixtureSuite
                 Check( DocumentViewport.Restore( state, Side, book, First.Path, EditorView.Design )?.Location == First );
             } );
 
+        // #655 and #656. Only a synchronized pane may follow a visible chapter when leaving continuous reading.
+        await Test( "Switching to one chapter preserves the active pane and ignores stale reading anchors",
+            async () =>
+        {
+            var session = new EditingSession();
+            session.SetBook( Side, await ChapterBook( ( First.Path, "<p>A</p>" ), ( Second.Path, "<p>B</p>" ) ) );
+            var state = session.Workspace;
+            var reading = new Dictionary<BookSide, bool>();
+            state.ActiveSide = Side;
+            DocumentViewport.RememberDocument( state, Side, First.Path );
+            state.ReadingResources[ Side ] = Second.Path;
+            DocumentViewport.ChangeScope( session, BookViewScope.CurrentHtml, reading );
+            Check( state.ActivePath == First.Path );
+
+            reading[ Side ] = true;
+            DocumentViewport.ChangeScope( session, BookViewScope.EntireEpub, reading );
+            Check( state.ActivePath == First.Path );
+            DocumentViewport.ChangeScope( session, BookViewScope.CurrentHtml, reading );
+            Check( state.Scope == BookViewScope.CurrentHtml && state.ActivePath == Second.Path );
+            Check( state.ActiveResources[ Side ] == Second.Path );
+
+            state.ReadingResources[ Side ] = Third.Path;
+            DocumentViewport.ChangeScope( session, BookViewScope.CurrentHtml, reading );
+            Check( state.ActivePath == Second.Path );
+            Check( !DocumentViewport.RememberDocument( state, BookSide.Original, First.Path ) );
+            Check( state.ActiveResources[ BookSide.Original ] == First.Path && state.ActivePath == Second.Path );
+        } );
+
         // #652: zoom in a book and zoom in a uniform comparison have different owners even for the same path.
         await Test( "Book zoom applies across chapters and preserves independent values in uniform comparison",
             async () =>

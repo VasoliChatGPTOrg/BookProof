@@ -87,7 +87,7 @@ public sealed class SynchronizedBooks( ISynchronizedBookHost host, DocumentViews
             view.Editor ??= State.ViewFor( side, previousPath ).Editor;
         }
 
-        if ( DocumentPanes.RememberDocument( State, side, path ) )
+        if ( DocumentViewport.RememberDocument( State, side, path ) )
         {
             if ( !host.PdfFocused )
             {

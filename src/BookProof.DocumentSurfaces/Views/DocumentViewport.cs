@@ -6,6 +6,38 @@ public static class DocumentViewport
     // Reflow can report the same anchor again with a rounding difference in the fraction of the top line.
     private const double UnmovedFraction = 1e-6;
 
+    /// <summary>When leaving continuous reading, keep each synchronized pane on its visible chapter.</summary>
+    public static void ChangeScope( EditingSession session, BookViewScope scope, IReadOnlyDictionary<BookSide, bool> reading )
+    {
+        var state = session.Workspace;
+        if ( scope == BookViewScope.CurrentHtml )
+        {
+            foreach ( var ( side, path ) in state.ReadingResources )
+            {
+                if ( reading.GetValueOrDefault( side ) && session.BookFor( side ) is { } book && WorkspaceState.IsTextResource( book, path ) )
+                {
+                    RememberDocument( state, side, path );
+                }
+            }
+        }
+
+        state.Scope = scope;
+    }
+
+    /// <summary>
+    /// Remembers the document a side shows, as reading or synchronization moves it, and makes it the active path when that
+    /// side is active. Returns whether the side is the active one.
+    /// </summary>
+    public static bool RememberDocument( WorkspaceState state, BookSide side, string path )
+    {
+        state.ActiveResources[ side ] = path;
+        if ( state.ActiveSide != side )
+            return false;
+
+        state.ActivePath = path;
+        return true;
+    }
+
     /// <summary>Returns whether the active renderer moved enough to navigate a linked pane.</summary>
     public static bool Store( WorkspaceState state, ReadingPosition reading, EditorView renderer, bool active )
     {
