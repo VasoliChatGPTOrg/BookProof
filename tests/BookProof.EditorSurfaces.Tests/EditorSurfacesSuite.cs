@@ -26,7 +26,7 @@ public sealed partial class EditorSurfacesSuite : BookFixtureSuite
         Assert.True( DocumentPanes.VisibleSides( state, true ) is [ BookSide.Revision, BookSide.Original ] );
         state.ThreeWay = true;
         Assert.True( DocumentPanes.VisibleSides( state, true ) is [ BookSide.Revision ] );
-        Assert.True( state.ActiveSide == BookSide.Revision );
+        Assert.Equal( BookSide.Revision, state.ActiveSide );
     }
 
     // #654 and #656. The active caret and anchor must not swap when Design reports a backward range.
@@ -35,7 +35,7 @@ public sealed partial class EditorSurfacesSuite : BookFixtureSuite
     {
         SourceBuffer buffer = new( Side, First.Path, "<p>text</p>", false );
         var selected = LinkedEditors.DesignSelection( buffer, 2, "", 7, - 1, 4, 7, 3 );
-        Assert.True( selected.Direction == SelectionDirection.Backward );
+        Assert.Equal( SelectionDirection.Backward, selected.Direction );
         Assert.True( selected.Anchor is { TextOffset: 4, SourceOffset: 7, BlockIndex: 2, ElementId: null } );
         Assert.True( selected.Active is { TextOffset: 0, SourceOffset: 3, BlockIndex: 2, ElementId: null } );
     }
@@ -70,11 +70,11 @@ public sealed partial class EditorSurfacesSuite : BookFixtureSuite
         };
         Assert.True( DesignRangeController.AcrossBlocks( new( first, last ) ) );
         Assert.True( DesignRangeController.AcrossBlocks( new( last, first ) ) );
-        Assert.True( !DesignRangeController.AcrossBlocks( new( first, first with
+        Assert.False( DesignRangeController.AcrossBlocks( new( first, first with
         {
             TextOffset = 2
         } ) ) );
-        Assert.True( !DesignRangeController.AcrossBlocks( new( first, First ) ) );
-        Assert.True( !DesignRangeController.AcrossBlocks( null ) );
+        Assert.False( DesignRangeController.AcrossBlocks( new( first, First ) ) );
+        Assert.False( DesignRangeController.AcrossBlocks( null ) );
     }
 }

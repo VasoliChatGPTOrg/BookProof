@@ -26,7 +26,7 @@ public sealed partial class EditorSurfacesSuite
             SourceOffset = 12
         };
         List<string> messages = [];
-        Assert.True( sync.Apply( [ new NavigationTarget( caret, false ) ], .25, false, messages, CancellationToken.None ).Count == 0 );
+        Assert.Empty( sync.Apply( [ new NavigationTarget( caret, false ) ], .25, false, messages, CancellationToken.None ) );
         var view = state.ViewFor( Side, peer.Path );
         Assert.True( messages.Count == 0 && state.ActiveSide == BookSide.Original && state.ActiveResources[ Side ] == peer.Path );
         Assert.True( view is { Editor: EditorView.Code, SelectionStart: 12, SelectionEnd: 12 } && view.Position == caret );
@@ -34,7 +34,7 @@ public sealed partial class EditorSurfacesSuite
         {
             SourceOffset = 20
         };
-        Assert.True( sync.Apply( [ new NavigationTarget( reading, false ) ], .75, true, messages, CancellationToken.None ).Count == 0 );
+        Assert.Empty( sync.Apply( [ new NavigationTarget( reading, false ) ], .75, true, messages, CancellationToken.None ) );
         Assert.True( view.Position == caret && view.SelectionStart == 12 && host.Reading == new ReadingPosition( reading, .75 ) );
         Assert.True( ReferenceEquals( buffer, session.Open( Side, peer.Path ) ) );
         Assert.True( host is { Layouts: 2, Following.Suppressed: false, Restoring.Suppressed: false } );
