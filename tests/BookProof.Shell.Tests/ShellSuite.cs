@@ -69,13 +69,17 @@ internal sealed partial class ShellSuite : BookFixtureSuite
             FileWriteState writes = new();
             List<string> revealed = [];
             router.Register( ProjectFileCommands.Export, () => Task.FromException( new InvalidOperationException() ), () => "invalid" );
-            using ( inputs.Lock( new Button() ) )
+            Button export = new();
+            using ( inputs.Lock( export ) )
             {
                 Check( await Export() == ShellText.WaitForTheDocumentChangeToFinish );
-                await writes.Begin( FileWrite.Project, () => Task.CompletedTask );
+                // #651, build 1805. Force a continuation before the lease restores the control.
+                await writes.Begin( FileWrite.Project, async () => await Task.Yield() );
+                Check( !export.IsEnabled );
                 Check( await Export() == ShellText.AFileWriteIsInProgressNewEditsRemain );
                 writes.End();
             }
+            Check( export.IsEnabled );
             Check( revealed.Count == 0 );
             Check( await Export() is null && revealed is [ "invalid" ] );
             return;
