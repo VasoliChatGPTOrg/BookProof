@@ -6,6 +6,40 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #650: an older edition cannot infer ownership or format from an attachment name alone.
+    [ Fact ]
+    public async Task UnversionedAttachmentsSurviveModuleInstallation()
+    {
+        var folder = Directory.CreateTempSubdirectory( "bookproof-attachments" );
+        try
+        {
+            var path = Path.Combine( folder.FullName, "project.bookproof" );
+            var project = new ReviewProject
+            {
+                After = await Html( "<p>Book</p>" )
+            };
+            var section = new ProjectModuleSection( 1, JsonElement.Parse( "true" ) );
+            ImmutableArray<byte> original = [ 1, 7, 9 ];
+            var files = ImmutableDictionary<string, ImmutableArray<byte>>.Empty.Add( "index.bin", original );
+            Assert.True( project.TryWriteModule( "notes", 0, section, files ) );
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            await RewriteProjectJson( path, node => node.Remove( "module.notes" ) );
+            var reader = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var replacement = files.SetItem( "index.bin", [ 2 ] );
+            Assert.False( reader.TryWriteModule( "notes", 0, section, replacement ) );
+            Assert.False( reader.TryReadModule( "notes", 1, out _ ) );
+            Assert.False( reader.TryWriteModule( "Notes", 0, section ) );
+            Assert.True( reader.TryWriteModule( "note", 0, section, replacement ) );
+            var restored = await ReopenAtAsync( reader, path );
+            Assert.True( restored.ReadModuleAttachment( "notes", "index.bin" ).SequenceEqual( original ) );
+            Assert.False( restored.TryReadModule( "notes", 1, out _ ) );
+        }
+        finally
+        {
+            folder.Delete( true );
+        }
+    }
+
     // #650: a Reading edition without the optional module saves a Full project without interpreting its payload.
     [ Fact( DisplayName = "Project module sections and attachments survive Full to Reading to Full and explicit migration" ) ]
     public async Task ModuleState()

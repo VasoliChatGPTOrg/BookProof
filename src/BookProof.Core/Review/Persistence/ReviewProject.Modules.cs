@@ -8,7 +8,7 @@ public sealed record ProjectModuleSection( int Version, JsonElement Data );
 public sealed partial class ReviewProject
 {
     /// <summary>
-    /// A missing section is readable and returns null. An unfamiliar envelope or newer version is read-only.
+    /// A missing section without attachments is readable and returns null. An unfamiliar envelope or newer version is read-only.
     /// Leaving the section untouched preserves it even when the module is absent from this edition.
     /// </summary>
     public bool TryReadModule( string moduleId, int supportedVersion, out ProjectModuleSection? section )
@@ -16,12 +16,14 @@ public sealed partial class ReviewProject
         section = null;
         if ( !ValidModuleName( moduleId ) || supportedVersion < 1 )
             return false;
-        if ( _additionalSettings is null )
-            return true;
-
         var key = ModuleKey( moduleId );
-        if ( !_additionalSettings.TryGetValue( key, out var saved ) )
-            return !_additionalSettings.Keys.Contains( key, StringComparer.OrdinalIgnoreCase );
+        if ( _additionalSettings is null || !_additionalSettings.TryGetValue( key, out var saved ) )
+        {
+            // Without a version the owner cannot safely interpret or replace existing files.
+            var directory = ModuleAttachment( moduleId, string.Empty );
+            return _additionalSettings?.Keys.Contains( key, StringComparer.OrdinalIgnoreCase ) != true &&
+                   !_additionalEntries.Keys.Any( path => path.StartsWith( directory, StringComparison.OrdinalIgnoreCase ) );
+        }
         if ( saved.ValueKind != JsonValueKind.Object || saved.GetPropertyCount() != 2 ||
              !saved.TryGetProperty( nameof( ProjectModuleSection.Version ), out var number ) ||
              number.ValueKind != JsonValueKind.Number || !number.TryGetInt32( out var version ) ||
