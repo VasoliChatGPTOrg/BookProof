@@ -244,12 +244,7 @@ public sealed partial class CoreSuite
         book.Resources[ "large.bin" ] = [ .. asset ];
         var session = new EditingSession();
         session.SetBook( BookSide.Revision, book );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        for ( var round = 0; round < 3; round ++ )
-        {
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>asset{round}</p></body>" ) );
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
+        var buffer = await CommitThreeChanges( session, "asset" );
 
         var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
         style.Properties[ "color" ] = "#334455";
@@ -266,12 +261,7 @@ public sealed partial class CoreSuite
     {
         var session = new EditingSession( historyLimit: 2 );
         session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        for ( var round = 0; round < 3; round ++ )
-        {
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>round{round}</p></body>" ) );
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
+        var buffer = await CommitThreeChanges( session, "round" );
 
         Assert.True( session is { HistoryCount: 2, TrimmedHistoryCount: 1, HistoryBytes: > 0 } );
         await session.UndoAsync( ct: TestContext.Current.CancellationToken );
@@ -447,31 +437,9 @@ public sealed partial class CoreSuite
                 Docking = WorkspaceDockingState.Normalize( null )
             }
         };
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
-        {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var bytes = await RewriteProjectJson( path, node => node[ "Workspace" ]![ "Docking" ]![ "Version" ] = 999 );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded.RequiresCompatibilityCopy
-                && loaded.LoadWarnings.Any( warning => warning.Contains( "docking" ) )
-                && loaded.Workspace.Docking!.Version == WorkspaceDockingState.CurrentVersion );
-            var rejected = false;
-            try
-            {
-                await loaded.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidOperationException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        var loaded = await ReopenFutureWorkspace( project, workspace => workspace[ "Docking" ]![ "Version" ] = 999 );
+        Assert.Contains( loaded.LoadWarnings, warning => warning.Contains( "docking" ) );
+        Assert.Equal( WorkspaceDockingState.CurrentVersion, loaded.Workspace.Docking!.Version );
     }
 
     // Issue #502 (TD-55): saved docking and layout members are init-only, set by initializers and the project reader;
@@ -869,31 +837,9 @@ public sealed partial class CoreSuite
             After = await Sample( "revision.epub" )
         };
         project.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ] = WorkspaceLayouts.Default( WorkspaceLayoutKind.Edit );
-        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ".bookproof" );
-        try
-        {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var original = await RewriteProjectJson( path, json => json[ "Workspace" ]![ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            Assert.True( loaded.RequiresCompatibilityCopy
-                && loaded.LoadWarnings.Any( message => message.Contains( "saved workspace layout" ) )
-                && !loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
-            var rejected = false;
-            try
-            {
-                await loaded.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidOperationException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( original ) );
-        }
-        finally
-        {
-            File.Delete( path );
-        }
+        var loaded = await ReopenFutureWorkspace( project, workspace => workspace[ "LayoutPresets" ]![ "Edit" ]![ "Version" ] = 999 );
+        Assert.Contains( loaded.LoadWarnings, message => message.Contains( "saved workspace layout" ) );
+        Assert.False( loaded.Workspace.LayoutPresets[ WorkspaceLayoutKind.Edit ].Tools.BottomVisible );
     }
 
     [ Fact( DisplayName = "Language tags normalize BCP 47 scripts regions extensions and grandfathered forms without changing culture" ) ]
@@ -1609,5 +1555,37 @@ public sealed partial class CoreSuite
             && loaded.RequiresCompatibilityCopy
             && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
         return loaded;
+    }
+
+    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
+    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
+    {
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        for ( var round = 0; round < 3; round ++ )
+        {
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
+            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        }
+        return buffer;
+    }
+
+    // #512, #667. Loading a newer workspace must preserve the original bytes even after an attempted overwrite.
+    private static async Task<ReviewProject> ReopenFutureWorkspace( ReviewProject project, Action<JsonObject> upgrade )
+    {
+        var path = Path.Combine( Path.GetTempPath(), Guid.NewGuid() + ReviewProject.FileExtension );
+        try
+        {
+            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            var original = await RewriteWorkspace( path, upgrade );
+            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Assert.True( loaded.RequiresCompatibilityCopy );
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => loaded.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            Assert.Equal( original, await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) );
+            return loaded;
+        }
+        finally
+        {
+            File.Delete( path );
+        }
     }
 }
