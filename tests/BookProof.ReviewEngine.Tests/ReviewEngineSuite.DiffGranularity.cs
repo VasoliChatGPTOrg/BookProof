@@ -4,6 +4,8 @@ namespace Vipl.BookProof.ReviewEngine.Tests;
 
 public sealed partial class ReviewEngineSuite
 {
+    private static readonly CompareOptions CharacterGranularity = new( Granularity: DiffGranularity.Character );
+
     [ Fact( DisplayName = "Character granularity reports grapheme runs inside repeated words and keeps changes that read the same at both granularities stable" ) ]
     public async Task CharacterLevelChanges()
     {

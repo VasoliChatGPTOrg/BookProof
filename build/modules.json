@@ -569,7 +569,7 @@
       "project": "src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj",
       "assets": ["lib/net11.0/BookProof.ReviewEngine.dll"],
       "dependencies": ["BookProof.Module.Generators", "BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.Core", "BookProof.Module.WorkspaceModel"],
-      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "samples/source.pdf", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.ReviewEngine.Tests/BookProof.ReviewEngine.Tests.csproj",

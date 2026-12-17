@@ -1,5 +1,5 @@
 using Vipl.BookProof.ReviewEngine.Localization;
-using System.Globalization;
+using StringInfo = System.Globalization.StringInfo;
 using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
