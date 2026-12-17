@@ -57,17 +57,7 @@ public sealed partial class CoreSuite
             Assert.True( book.GetDocumentSource( "book.xhtml" ) == source );
         }
 
-        var resourceRejected = false;
-        try
-        {
-            await book.ReplaceDocumentSourceAsync( "book.opf", source, ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidOperationException )
-        {
-            resourceRejected = true;
-        }
-
-        Assert.True( resourceRejected );
+        await Assert.ThrowsAnyAsync<InvalidOperationException>( () => book.ReplaceDocumentSourceAsync( "book.opf", source, ct: TestContext.Current.CancellationToken ) );
     }
 
     [ Fact( DisplayName = "Auxiliary XHTML source edits survive project save and export" ) ]
@@ -169,17 +159,8 @@ public sealed partial class CoreSuite
         session.UpdateDraft( buffer, original.Replace( "OCR error", "Edited text" ) );
         session.UpdateDraft( nav, "<html><broken>" );
         Assert.True( nav.Error is not null && nav.ValidPreview == nav.Baseline );
-        var rejected = false;
-        try
-        {
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected && ReferenceEquals( session.Project.After, book ) );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken ) );
+        Assert.Same( book, session.Project.After );
         Assert.Contains( "Edited text", buffer.Draft );
         nav.Discard();
         await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
@@ -347,17 +328,9 @@ public sealed partial class CoreSuite
         var modified = Encoding.UTF8.GetBytes( Encoding.UTF8.GetString( book.Resources[ path ].AsSpan() ) + ".external { color: black; }" );
         book.Resources[ path ] = [ .. modified ];
         Assert.True( BookStyles.Catalog( book ).Single( item => item.Id == "body" ).Name == style.Name );
-        var rejected = false;
-        try
-        {
-            await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
-        }
-        catch ( InvalidDataException )
-        {
-            rejected = true;
-        }
-
-        Assert.True( rejected && ReferenceEquals( book, session.Project.After ) && book.Resources[ path ].SequenceEqual( modified ) );
+        await Assert.ThrowsAnyAsync<InvalidDataException>( () => session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken ) );
+        Assert.Same( book, session.Project.After );
+        Assert.Equal( modified, book.Resources[ path ] );
         var css = Book.Decode( book.Resources[ path ] );
         var damaged = Encoding.UTF8.GetBytes( css.Insert( css.IndexOf( '[', StringComparison.Ordinal ), "invalid metadata " ) );
         book.Resources[ path ] = [ .. damaged ];

@@ -875,17 +875,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var rejected = false;
-            try
-            {
-                LanguageTag.Normalize( input );
-            }
-            catch ( InvalidDataException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected, input );
+            Assert.ThrowsAny<InvalidDataException>( () => LanguageTag.Normalize( input ) );
         }
 
         Assert.True( ReferenceEquals( culture, CultureInfo.CurrentCulture ) && ReferenceEquals( ui, CultureInfo.CurrentUICulture ) );
@@ -1337,17 +1327,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var rejected = false;
-            try
-            {
-                SourceNavigation.Resolve( book, path, value );
-            }
-            catch ( InvalidDataException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected, value );
+            Assert.ThrowsAny<InvalidDataException>( () => SourceNavigation.Resolve( book, path, value ) );
         }
 
         const string text = "<r>\r\n<p id='a b' title='>'>Text</p></r>";
@@ -1358,17 +1338,7 @@ public sealed partial class CoreSuite
 
         )
         {
-            var rejected = false;
-            try
-            {
-                SourceNavigation.FindId( source, "a", ct: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidDataException )
-            {
-                rejected = true;
-            }
-
-            Assert.True( rejected );
+            Assert.ThrowsAny<InvalidDataException>( () => SourceNavigation.FindId( source, "a", ct: TestContext.Current.CancellationToken ) );
         }
     }
 

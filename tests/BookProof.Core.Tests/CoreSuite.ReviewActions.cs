@@ -87,20 +87,12 @@ public sealed partial class CoreSuite
         var change = comparison.Changes.Single();
         foreach ( var action in Enum.GetValues<ChangeReviewAction>() )
         {
-            var refused = false;
-            try
+            await Assert.ThrowsAnyAsync<InvalidOperationException>( () => session.ReviewChangeAsync( comparison, change with
             {
-                await session.ReviewChangeAsync( comparison, change with
-                {
-                    BeforeText = "forged"
-                }, action, "replacement", ct: TestContext.Current.CancellationToken );
-            }
-            catch ( InvalidOperationException )
-            {
-                refused = true;
-            }
-
-            Assert.True( refused && !session.CanUndo && session.Project.Reviewed.Count == 0, "A forged request mutated review state" );
+                BeforeText = "forged"
+            }, action, "replacement", ct: TestContext.Current.CancellationToken ) );
+            Assert.False( session.CanUndo );
+            Assert.Empty( session.Project.Reviewed );
         }
 
         var book = session.Project.After!;
