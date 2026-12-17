@@ -12,6 +12,42 @@ technical-debt findings TD-79 to TD-87 (#632–#640) and TD-28 (#581). It does n
 repeat their findings; it measures what they mean for module boundaries. It
 changes no source code, tests or workflows.
 
+## Stable dependencies and optional behavior (#643, #645–#652)
+
+Core owns document identity, book resources, source locations, atomic edits,
+undo and the compatible project envelope. Keep policy for a particular tool
+in its feature package. When a transaction crosses packages, the feature
+prepares a change and the session validates and commits it as one operation.
+Keep unknown project data intact when the feature is absent (#650, #671).
+
+Composition owns module discovery within the installed set, session lifetime
+and command dispatch. Neither foundation imports the other. The package
+planner checks both foundations and their isolated tests before scheduling
+the matrix. The only shared BookProof build dependency is the Generators
+analyzer. Test interactions between features in composition contracts.
+
+| Requirement | Existing extension point | Owner |
+| --- | --- | --- |
+| Open and retire session state (#634, #648) | `ISessionParticipant<TSession>` | Feature module, disposed with its session |
+| Supply a workspace, menu, panel or ribbon (#411, #429, #647) | `WorkspaceDescriptor`, `MenuPlacement`, `PanelDefinition`, `WorkspaceRibbonFactory` | Installed workspace or feature |
+| Route by selection or document (#440, #636, #652) | `IStudioContentCommand`, `DocumentCommand<TContext,TInput>` | Provider for the supported capability |
+| Add view actions (#434, #655, #671) | `IPresentationCommands` in DocumentSurfaces | Surface and Reading providers, bound per window |
+| Add references, proofing or print settings (#415, #605, #680) | Feature-owned stores, scoped participants and versioned project extensions | Owning feature, with round-trip coverage when omitted |
+
+For example, `ReadingModule` contributes settings and schemes while
+`DocumentSurfacesModule` contributes fit width. Each window resolves all
+installed providers and supplies current presentation callbacks. A provider
+must not capture a window in a singleton. A duplicate handler fails during
+registration. Removing Reading leaves the surface action available.
+This works in a statically linked, trimmed edition. Loading external desktop
+assemblies remains a separate decision under #674.
+
+At 83ad2be5 the registry contains 49 packages. Following reverse dependency
+edges including tests reaches 46 packages from Core, 35 from Composition,
+four from DocumentSurfaces and one from Reading, counting each owner.
+These counts describe the potential impact of a change. Cache hits and
+parallel scheduling determine the actual elapsed time.
+
 ## Edition and editor dependencies (#651, #654, #656, #671)
 
 The generated Reading composition includes Core, Composition, UI, Preferences,

@@ -7,6 +7,25 @@ import xml.etree.ElementTree as ET
 from module_build import ROOT, REGISTRY
 
 
+FOUNDATIONS = {'BookProof.Module.Core', 'BookProof.Module.Composition'}
+GENERATORS = 'BookProof.Module.Generators'
+
+
+def check_foundation(owner, source, document):
+    """Keep both foundations independent, including their isolated tests and shared fixtures."""
+    if owner not in FOUNDATIONS:
+        return
+    for item in document.iter():
+        name = item.get('Include', '')
+        if item.tag == 'PackageReference' and name.startswith('BookProof.Module.'):
+            raise ValueError(f'{source.name}: direct package reference bypasses the package graph: {name}')
+        if item.tag != 'BookProofModuleReference' or name == owner:
+            continue
+        if name == GENERATORS and item.get('OutputItemType') == 'Analyzer' and item.get('ReferenceOutputAssembly') == 'false':
+            continue
+        raise ValueError(f'{owner}: {source.name} cannot depend on {name}. Register contributions in the feature module.')
+
+
 def dependencies(root, projects, owner, files):
     """Include test-only dependencies, shared fixtures and edition imports in the verification graph."""
     inputs = owner.get('inputs', [])
@@ -18,6 +37,7 @@ def dependencies(root, projects, owner, files):
             continue
         visited.add(source)
         document = ET.parse(source)
+        check_foundation(owner['id'], source, document)
         for reference in document.iter('BookProofModuleReference'):
             name = reference.get('Include')
             if not name:
