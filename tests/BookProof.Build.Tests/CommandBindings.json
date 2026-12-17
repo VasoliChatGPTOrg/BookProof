@@ -225,8 +225,7 @@
   ],
   "src/BookProof.App/Studio/Ribbon/StudioWindow.RibbonCommands.cs": [
     "RegisterActiveDocumentActions -> _commandRouter.Register(\"validate-active-source\")",
-    "RegisterRibbonChoices -> _commandRouter.Register(\"change-status-filter\")",
-    "RegisterRibbonChoices -> _commandRouter.Register([\"review-filter-all\", \"review-filter-pending\", \"review-filter-reviewed\", \"review-filter-skipped\", \"review-filter-restored\"])",
+    "RegisterRibbonChoices -> ReviewActions.RegisterFilters(_commandRouter)",
     "RegisterRibbonChoices -> _proofingScopes.Register(_commandRouter)",
     "RegisterRibbonCommands -> RegisterAutomationCommands()",
     "RegisterRibbonCommands -> RegisterBookmarkCommands()",
@@ -695,7 +694,9 @@
   "src/BookProof.Review/ReviewWorkflow.cs": [
     "Register -> decisions.Register(router)",
     "Register -> options.Register(router)",
-    "Register -> queue.Register(router)"
+    "Register -> queue.Register(router)",
+    "RegisterFilters -> router.Register(\"change-status-filter\")",
+    "RegisterFilters -> router.Register([\"review-filter-all\", \"review-filter-pending\", \"review-filter-reviewed\", \"review-filter-skipped\", \"review-filter-restored\"])"
   ],
   "src/BookProof.RichContent/ApparatusCommands.cs": [
     "Register -> router.Register(Endnote)",

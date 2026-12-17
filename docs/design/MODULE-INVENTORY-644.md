@@ -172,6 +172,7 @@ The original counts later in this inventory describe the migration baseline.
 | Navigate a book | Navigation owns contents history and note traversal. Reading follows page markers and clean view | Open the target and report the current reading position |
 | Split, float or annotate a pane | DocumentSurfaces owns pane transitions and ink mode. EditorSurfaces supplies linked editor selections | Place native windows and relay the active document |
 | Change type or check spelling | Formatting owns font actions. Proofing publishes only current results | Present the selection and refresh command availability on publication |
+| Review differences (#656) | Review owns status filter choices and the ordered decision menu. Ribbon renders shared list menus and reads availability on opening | Supply the active changes panel, refusal reason and window lifetime |
 
 The session replacement test follows the original 22 background operations.
 Six fields remain in StudioWindow. Seven operations receive explicit reset

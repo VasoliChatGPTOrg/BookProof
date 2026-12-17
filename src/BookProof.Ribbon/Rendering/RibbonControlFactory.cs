@@ -130,6 +130,46 @@ public sealed class RibbonControlFactory( IRibbonControlHost host, RibbonContrib
         return reason;
     }
 
+    /// <summary>
+    /// A context menu of registered commands for the target a list has selected; an empty entry separates groups. Each item
+    /// runs its command and reads the command's availability, with the reason as its tooltip, when the menu is requested.
+    /// </summary>
+    public ContextMenu CommandMenu( IEnumerable<( string Id, string Header )?> entries, Func<bool> closed )
+    {
+        var menu = new ContextMenu();
+        foreach ( var entry in entries )
+        {
+            if ( entry is not var ( id, header ) )
+            {
+                menu.Items.Add( new Separator() );
+                continue;
+            }
+
+            var item = new MenuItem
+            {
+                Header = header,
+                Tag = id
+            };
+            item.Click += ( _, _ ) =>
+            {
+                if ( !closed() )
+                {
+                    host.Start( id );
+                }
+            };
+            menu.Items.Add( item );
+        }
+
+        menu.Opening += ( _, _ ) =>
+        {
+            foreach ( var item in menu.Items.OfType<MenuItem>() )
+            {
+                ToolTip.SetTip( item, ReadAvailability( item ) );
+            }
+        };
+        return menu;
+    }
+
     private MenuFlyout RibbonChoices( ( string Label, string Id )[] options )
     {
         var menu = new MenuFlyout();

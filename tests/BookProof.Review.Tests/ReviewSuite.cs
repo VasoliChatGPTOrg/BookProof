@@ -14,6 +14,18 @@ namespace Vipl.BookProof.Review.Tests;
 
 public sealed partial class ReviewSuite() : ModuleBookFixture<ServiceProvider>( () => ModuleComposition.Build( new ServiceCollection(), [ new ReviewModule() ] ) )
 {
+    // #656. The differences menu keeps the batch separate and resolves localized labels when it is built.
+    [ Fact ]
+    public void ChangeMenuUsesCurrentLabels()
+    {
+        var commands = ChangeMenu.Commands( key => "sr " + key );
+        Assert.Equal( [ "accept", "restore", "focus-correction", "skip-change", "mark-unresolved", null, "batch-selected" ],
+            commands.Select( entry => entry?.Id ) );
+        Assert.Equal( "sr RibbonConfirmChange", commands[ 0 ]?.Header );
+        Assert.Equal( ReviewText.RestoreOriginal, commands[ 1 ]?.Header );
+        Assert.Equal( "sr RibbonSelectedChanges", commands[ ^1 ]?.Header );
+    }
+
     // #656, #667. Review observations and footnote pairing read the same default comparison.
     private static Comparison CompareBooks( Book before, Book after ) =>
         ComparisonEngine.Compare( before, after, new(), ct: TestContext.Current.CancellationToken );

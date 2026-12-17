@@ -44,6 +44,32 @@ public sealed class ReviewWorkflow( IReviewWorkspaceHost host, Func<string, stri
     private ImmutableArray<string> _navigation = [];
     private ImmutableArray<string> _decisions = [];
 
+    public void RegisterFilters<T>( CommandRegistry<T> router, Func<string?> unavailable ) where T : ICommandDeclaration
+    {
+        router.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
+            id =>
+        {
+            var value = ReviewFilterFor( id );
+            host.Changes.Filter.SelectedItem = host.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
+        },
+            _ => unavailable() );
+        // The status filter's own command opens the same choice the menu entries set.
+        router.Register( "change-status-filter", () => host.Changes.Filter.IsDropDownOpen = true, unavailable );
+    }
+
+    private static ChangeFilter ReviewFilterFor( string id ) => id switch
+    {
+        "review-filter-pending" => ChangeFilter.Pending,
+        "review-filter-reviewed" => ChangeFilter.Reviewed,
+        "review-filter-skipped" => ChangeFilter.Skipped,
+        "review-filter-restored" => ChangeFilter.Restored,
+        _ => ChangeFilter.All
+    };
+
+    public bool? FilterState( string id ) =>
+        id.StartsWith( "review-filter-", StringComparison.Ordinal ) && host.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected
+            ? ReviewFilterFor( id ) == selected.Value : null;
+
     public void Register<T>( CommandRegistry<T> router ) where T : ICommandDeclaration
     {
         ChangeQueueCommands queue = new( () => host.Decisions, CurrentReviewQueue, text );

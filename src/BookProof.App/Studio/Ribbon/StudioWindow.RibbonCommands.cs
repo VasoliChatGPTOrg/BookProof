@@ -1,5 +1,4 @@
 using AngleSharp.Dom;
-using Vipl.BookProof.Review;
 using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
@@ -13,32 +12,15 @@ public sealed partial class StudioWindow
     private void RegisterRibbonChoices()
     {
         _proofingScopes.Register( _commandRouter, () => State, UpdateContentCommands, InlineFormattingUnavailable, RevisionUnavailable );
-        _commandRouter.Register( [ "review-filter-all", "review-filter-pending", "review-filter-reviewed", "review-filter-skipped", "review-filter-restored" ],
-            id =>
-        {
-            var value = ReviewFilterFor( id );
-            _navigation.Changes.Filter.SelectedItem = _navigation.Changes.Filter.Items.OfType<ViewChoice<ChangeFilter>>().Single( item => item.Value == value );
-        },
-            _ => ComparisonContentUnavailable() );
-        // The status filter's own command opens the same choice the menu entries set.
-        _commandRouter.Register( "change-status-filter", () => _navigation.Changes.Filter.IsDropDownOpen = true, ComparisonContentUnavailable );
+        ReviewActions.RegisterFilters( _commandRouter, ComparisonContentUnavailable );
     }
-
-    private static ChangeFilter ReviewFilterFor( string id ) => id switch
-    {
-        "review-filter-pending" => ChangeFilter.Pending,
-        "review-filter-reviewed" => ChangeFilter.Reviewed,
-        "review-filter-skipped" => ChangeFilter.Skipped,
-        "review-filter-restored" => ChangeFilter.Restored,
-        _ => ChangeFilter.All
-    };
 
     private bool? RibbonChoiceState( string id )
     {
         if ( ProofingScopeCommands.ScopeFor( id ) is { } scope )
             return scope == CurrentProofingScopeKind;
-        if ( id.StartsWith( "review-filter-", StringComparison.Ordinal ) && _navigation.Changes.Filter.SelectedItem is ViewChoice<ChangeFilter> selected )
-            return ReviewFilterFor( id ) == selected.Value;
+        if ( ReviewActions.FilterState( id ) is { } filtered )
+            return filtered;
         if ( id == ComparisonCommands.Granularity )
             return ComparisonCommands.IsChecked( Session.Project.Options, id );
         if ( PrintCommandState( id ) is { } printed )
