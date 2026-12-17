@@ -474,11 +474,11 @@
         "lib/net11.0/sr-Cyrl/BookProof.Automation.resources.dll"
       ],
       "dependencies": ["BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Preparation", "BookProof.Module.PrintModel", "BookProof.Module.Typography", "BookProof.Module.ReviewEngine", "BookProof.Module.Preferences", "BookProof.Module.Ribbon.Contracts", "BookProof.Module.Generators", "BookProof.Module.UI"],
-      "inputs": ["samples/revision.epub", "tests/BookProof.TestFixtures"],
+      "inputs": ["build/test-host", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
           "project": "tests/BookProof.Automation.Tests/BookProof.Automation.Tests.csproj",
-          "kind": "run",
+          "kind": "test",
           "macos": true
         }
       ]
