@@ -142,7 +142,7 @@ function analyze(root, scope, run, env = process.env) {
   });
 }
 
-module.exports = {inputs, config, configure, downstream, analyze};
+module.exports = {inputs, config, configure, downstream, analyze, stage, gate};
 if (require.main === module) {
   const options = Object.fromEntries(['solution', 'owner', 'part', 'output', 'codeql'].map(key => [key, {type: 'string'}]));
   const {values} = parseArgs({options});

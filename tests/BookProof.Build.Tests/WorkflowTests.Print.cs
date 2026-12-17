@@ -46,6 +46,12 @@ public sealed partial class WorkflowTests
                     continue;
                 var restore = steps.FindIndex( step => Field( step, "uses" ) == RestoreComposition );
                 var build = Array.FindIndex( commands, command => BuildCommand().IsMatch( command ) );
+                if ( workflow == "module.yml" && key.ToString() == "verify" )
+                {
+                    Assert.Equal( 1, count );
+                    Assert.Equal( "dotnet build tools/BookProof.ModuleBuild -c Release -m:1", commands[ build ] );
+                    continue;
+                }
                 switch ( workflow == "build.yml" ? key.ToString() : "" )
                 {
                     case "module-builds":

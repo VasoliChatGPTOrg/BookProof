@@ -1414,7 +1414,7 @@ out of the workflow, as happened with Navigation in run 1328.
 ```sh
 node scripts/module-matrix.cjs &&
 node scripts/module-plan.cjs &&
-python3 -m unittest discover -s tests/ci -p test_module_matrix.py
+node --test .github/actions/verification-summary/module-*.test.cjs
 ```
 
 The preparation summary lists the areas and layouts that still lack

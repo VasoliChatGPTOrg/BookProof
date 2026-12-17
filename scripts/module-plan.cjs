@@ -8,9 +8,9 @@ const {join, posix} = require('node:path');
 
 const registryPath = 'build/modules.json';
 const globalInputs = ['global.json', '.editorconfig', 'Directory.Build.*', 'Directory.Packages.props',
-  'NuGet.Config', 'nuget.config', 'scripts/module_build.py', 'scripts/module-plan.cjs',
+  'NuGet.Config', 'nuget.config', 'scripts/module-plan.cjs',
   '.github/actions/verification-summary/sarif.cjs', '.github/actions/verification-summary/action.yml',
-  'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module_matrix.py',
+  'BookProof.slnx.DotSettings', '.github/workflows/module.yml', 'scripts/module-worker.cjs',
   'scripts/cleanup.cjs', 'tools/BookProof.CodeMetrics', 'tools/BookProof.ModuleBuild', 'scripts/scoped-quality.cjs',
   'qodana.yaml', '.github/workflows/qodana.yml', 'build/module-package/README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
 const integration = new Set(['BookProof.Tests', 'BookProof.App.Tests', 'BookProof.SingleView.Tests']

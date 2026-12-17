@@ -1173,29 +1173,5 @@ class ModuleBuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan({'schema': 1, 'modules': [a]}, inputs([a]))
 
-    def test_module_job_checks_receipts_before_deciding_whether_to_start_scanners(self):
-        # #670: cache service hits alone do not authorize skipping verification.
-        job = (ROOT / '.github/workflows/module.yml').read_text()
-        probe = job.index('python3 scripts/module_matrix.py status')
-        self.assertLess(probe, job.index('github/codeql-action/setup-codeql@v4'))
-        for step in ('actions/setup-dotnet@', 'github/codeql-action/setup-codeql@', 'Install module inspection tools',
-                     'Clean, inspect, build and test the module'):
-            self.assertIn("if: steps.receipt.outputs.verified == 'false'", job.split(step, 1)[1].split('\n      - ', 1)[0])
-        self.assertIn('python3 scripts/module_matrix.py build', job)
-
-    # #666, build 1799. Overlap only the image download with setup, never the required scan.
-    def test_qodana_prefetch_starts_after_a_miss_before_tool_setup(self):
-        workflow = (ROOT / '.github/workflows/module.yml').read_text()
-        before, after = workflow.split('- name: Prefetch Qodana during tool installation')
-        self.assertIn('module_matrix.py status', before)
-        prefetch, tools = after.split('- uses: actions/setup-dotnet@', 1)
-        self.assertIn("if: steps.receipt.outputs.verified == 'false'", prefetch)
-        self.assertIn('scripts/scoped-quality.cjs', prefetch)
-        self.assertIn('docker pull --quiet "$image"', prefetch)
-        self.assertTrue(prefetch.rstrip().endswith('&'))
-        self.assertNotIn('QODANA_TOKEN', prefetch)
-        self.assertIn('module_matrix.py build', tools)
-
-
 if __name__ == '__main__':
     unittest.main()
