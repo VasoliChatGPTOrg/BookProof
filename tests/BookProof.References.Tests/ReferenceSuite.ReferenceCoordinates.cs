@@ -1,5 +1,5 @@
-using Vipl.BookProof.References.Localization;
 using Vipl.BookProof.Core.Localization;
+using Vipl.BookProof.References.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.References.Tests;

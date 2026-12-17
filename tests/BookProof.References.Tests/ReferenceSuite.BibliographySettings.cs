@@ -1,7 +1,7 @@
-using Vipl.BookProof.References.Localization;
-using Vipl.BookProof.EpubNavigation.Localization;
 using Vipl.BookProof.Core.Localization;
 using Vipl.BookProof.EpubNavigation;
+using Vipl.BookProof.EpubNavigation.Localization;
+using Vipl.BookProof.References.Localization;
 using Xunit;
 
 namespace Vipl.BookProof.References.Tests;

@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Xunit;
 
 namespace Vipl.BookProof.References.Tests;
@@ -19,7 +20,7 @@ public sealed partial class ReferenceSuite
             };
             var token = TestContext.Current.CancellationToken;
             await project.SaveAsync( path, cancellationToken: token );
-            RewriteProjectManifest( path, manifest => manifest[ "Citations" ] = System.Text.Json.Nodes.JsonNode.Parse( json ) );
+            RewriteProjectManifest( path, manifest => manifest[ "Citations" ] = JsonNode.Parse( json ) );
             await Assert.ThrowsAsync<InvalidDataException>( () => ReferenceProject.LoadAsync( path, token ) );
         } );
     }

@@ -25,7 +25,7 @@ public sealed partial class ReferenceSuite
     {
         var book = await LocatorBook();
         var source = book.GetDocumentSource( LocatorChapterOne );
-        Assert.Equal( new( ReferenceCaretStatus.Placed, new( LocatorChapterOne, "b", "Zweiter Absatz über Zeit", 0 ) ), Caret( "<p id='b'>", - 1 ) );
+        Assert.Equal( new( ReferenceCaretStatus.Placed, new( LocatorChapterOne, "b", "Zweiter Absatz über Zeit" ) ), Caret( "<p id='b'>", - 1 ) );
         Assert.Equal( new( ReferenceCaretStatus.Placed, new( LocatorChapterOne, "b", "über Zeit", 15 ) ), Caret( "über Zeit" ) );
         Assert.Equal( ReferenceCaretStatus.InsideMarkup, Caret( "<p id='b'>", 2 ).Status );
         Assert.Equal( ReferenceCaretStatus.NoText, Caret( "nur in A.", "nur in A.".Length ).Status );
@@ -88,7 +88,7 @@ public sealed partial class ReferenceSuite
         var page = Assert.Single( captured.Pages );
         var coordinate = Assert.Single( captured.Library.Coordinates );
         Assert.True( page is { Outcome: ScanMarkerOutcome.Added, Placement: ReferenceCaretStatus.Placed } && page.Coordinate == coordinate.Id, "The page marker was not added at a place" );
-        Assert.Equal( new CitationAnchor( LocatorChapterTwo, "d", "Vierter Absatz der zweiten Auflage", 0 ), coordinate.Anchor );
+        Assert.Equal( new CitationAnchor( LocatorChapterTwo, "d", "Vierter Absatz der zweiten Auflage" ), coordinate.Anchor );
         Assert.Equal( new ReferenceProvenance( ReferenceCertainty.Observed )
         {
             Source = "kant-kdrv-meiner",
