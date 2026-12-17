@@ -111,8 +111,7 @@ public sealed partial class WorkflowTests
     {
         var workflow = Load( "qodana.yml" );
         var input = workflow[ "on" ][ "workflow_call" ][ "inputs" ][ "has_prebuilt_print" ];
-        Assert.Equal( "boolean", Field( input, "type" ) );
-        Assert.Equal( "false", Field( input, "default" ) );
+        AssertOptIn( input );
         var steps = Steps( workflow[ "jobs" ][ "qodana" ] ).ToList();
         Assert.Equal( "${{ !inputs.has_prebuilt_print }}", Submodules( steps ) );
         var restore = Assert.Single( steps, step => Field( step, "uses" ) == RestoreComposition );

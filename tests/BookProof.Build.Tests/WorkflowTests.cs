@@ -12,6 +12,12 @@ public sealed partial class WorkflowTests
     private static readonly Dictionary<string, YamlNode> Jobs = ( ( YamlMappingNode ) Workflow[ "jobs" ] ).Children
         .ToDictionary( pair => pair.Key.ToString(), pair => pair.Value );
 
+    private static void AssertOptIn( YamlNode input )
+    {
+        Assert.Equal( "boolean", Field( input, "type" ) );
+        Assert.Equal( "false", Field( input, "default" ) );
+    }
+
     private static YamlNode Load( string name = "build.yml" )
     {
         using var reader = File.OpenText( Path.Combine( Repository.Root, ".github", "workflows", name ) );
@@ -106,8 +112,7 @@ public sealed partial class WorkflowTests
     public void OnlyExplicitDispatchEnablesIntegration()
     {
         var input = Workflow[ "on" ][ "workflow_dispatch" ][ "inputs" ][ "run_integration" ];
-        Assert.Equal( "boolean", Field( input, "type" ) );
-        Assert.Equal( "false", Field( input, "default" ) );
+        AssertOptIn( input );
         Assert.False( string.IsNullOrWhiteSpace( Field( input, "description" ) ) );
         foreach ( var id in new[] { "prepare", "module-builds" } )
         {

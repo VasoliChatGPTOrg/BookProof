@@ -45,15 +45,20 @@ public sealed partial class MetricsTests : IDisposable
 
     private static long Number( JsonElement data, string field = "syntax_tokens" ) => data.GetProperty( field ).GetInt64();
 
+    private async Task<( JsonElement Before, JsonElement After )> CompareSyntax( string original, string revised )
+    {
+        Write( original );
+        await Baseline();
+        Write( revised );
+        return await UnchangedSyntax();
+    }
+
     // TD-13. Names and literal length affect bytes but leave syntax size unchanged.
     [ Fact ]
     public async Task RenamingKeepsSyntaxSize()
     {
-        Write( "class Sample { int Read(int x) => x + 1; }" );
-        await Baseline();
-        Write( "class Sample { int Read(int sourcePosition) => sourcePosition + 1; } // Explanation" );
-        var ( before, after ) = await Application();
-        Assert.Equal( Number( before ), Number( after ) );
+        var ( before, after ) = await CompareSyntax( "class Sample { int Read(int x) => x + 1; }",
+            "class Sample { int Read(int sourcePosition) => sourcePosition + 1; } // Explanation" );
         Assert.True( Number( before, "bytes" ) < Number( after, "bytes" ) );
     }
 
@@ -61,13 +66,17 @@ public sealed partial class MetricsTests : IDisposable
     [ Fact ]
     public async Task CompressionRaisesDensity()
     {
-        Write( "class Sample\n{\n    int Read(int x) => x + 1;\n}\n" );
-        await Baseline();
-        Write( "class Sample{int Read(int x)=>x+1;}" );
-        var ( before, after ) = await Application();
-        Assert.Equal( Number( before ), Number( after ) );
+        var ( before, after ) = await CompareSyntax( "class Sample\n{\n    int Read(int x) => x + 1;\n}\n",
+            "class Sample{int Read(int x)=>x+1;}" );
         Assert.True( Number( after, "code_lines" ) < Number( before, "code_lines" ) );
         Assert.True( Number( after, "lines_above_limit" ) > Number( before, "lines_above_limit" ) );
+    }
+
+    private async Task<( JsonElement Before, JsonElement After )> UnchangedSyntax()
+    {
+        var ( before, after ) = await Application();
+        Assert.Equal( Number( before ), Number( after ) );
+        return ( before, after );
     }
 
     // TD-13. Names and values are single syntax units in AXAML.
@@ -78,8 +87,7 @@ public sealed partial class MetricsTests : IDisposable
         Write( """<Panel><Text Text="Short" /></Panel>""", name );
         await Baseline();
         Write( """<DocumentWorkspace><Caption Caption="Descriptive text" /></DocumentWorkspace>""", name );
-        var ( before, after ) = await Application();
-        Assert.Equal( Number( before ), Number( after ) );
+        var ( _, after ) = await UnchangedSyntax();
         Assert.Equal( 0, Number( after, "csharp_tokens" ) );
         Assert.Equal( Number( after ), Number( after, "markup_tokens" ) );
     }
@@ -94,8 +102,7 @@ public sealed partial class MetricsTests : IDisposable
         {
             Write( "class Extra { int Value; }", $"src/{folder}/Ignored.cs" );
         }
-        var ( before, after ) = await Application();
-        Assert.Equal( Number( before ), Number( after ) );
+        var ( _, after ) = await UnchangedSyntax();
         Assert.Equal( 1, Number( after, "syntax_files" ) );
     }
 
