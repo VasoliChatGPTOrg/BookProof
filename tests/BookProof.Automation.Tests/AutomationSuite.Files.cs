@@ -73,7 +73,7 @@ public sealed partial class AutomationSuite
             var retired = await editor.ExportPlanAsync( PickPlan,
                 ( plan, path ) =>
             {
-                Assert.True( ReferenceEquals( editor.Plan, plan ) && Path.GetFileName( path ) == current?.FileName );
+                Assert.True( ReferenceEquals( editor.Plan, plan ) && Path.GetFileName( path ) == current.FileName );
                 editor.Keep( Plan( "newer" ) );
                 return Task.FromException( failure );
             } );

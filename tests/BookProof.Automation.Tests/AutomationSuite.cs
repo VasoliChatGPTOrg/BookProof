@@ -161,7 +161,7 @@ public sealed partial class AutomationSuite() : ModuleBookFixture<ServiceProvide
         }, _ =>
         {
         } );
-        automation.Applied( preview! );
+        automation.Applied( preview );
         Assert.True( fresh is not null && ReferenceEquals( automation.Preview, fresh ) );
         document.Dispose();
         Assert.True( automation.Preview is null && !session.CanUndo );

@@ -18,7 +18,7 @@ public sealed partial class AutomationSuite
             editor.Keep( new( [ AutomationStage.Of( "Spelling", spelling ) ] ) );
             var preview = await PreviewPlan( editor );
             Assert.True( preview is { Refusal: null, Changes.Length: 2 }, "The dry run did not list both spellings" );
-            var rejected = preview!.Changes[ 0 ];
+            var rejected = preview.Changes[ 0 ];
             var reconsidered = await editor.ChooseChangeAsync( rejected, accepted: false );
             Assert.True( reconsidered is not null && ReferenceEquals( editor.Preview, reconsidered ) && !reconsidered.Writes( rejected ) && reconsidered.Rejected.SetEquals( [ rejected ] ) && reconsidered.Changes.Skip( 1 ).All( reconsidered.Writes ) );
             var restored = await editor.ChooseChangeAsync( rejected, accepted: true );
@@ -145,7 +145,7 @@ public sealed partial class AutomationSuite
             Assert.True( session.ChangeVersion == version );
             var edit = await editor.EditStageAsync( 0, _ => Task.FromResult<AutomationStage?>( next ) );
             Assert.True( edit is { Selected: 0, Stage.Enabled: false, Stage.Scope: [ "a.xhtml", "b.xhtml" ] } );
-            Assert.True( ReferenceEquals( edit!.Stage.TextRules, next.TextRules ) );
+            Assert.True( ReferenceEquals( edit.Stage.TextRules, next.TextRules ) );
             Assert.True( await editor.EditStageAsync( null, _ => Task.FromResult<AutomationStage?>( initial ) ) is { Selected: 1 } );
             Assert.True( editor.MoveStage( 0, - 1 ) is null && editor.MoveStage( 1, 1 ) is null );
             Assert.True( editor.MoveStage( 0, 1 ) is { Selected: 1, Stage.Enabled: false } );
