@@ -46,7 +46,7 @@ public sealed partial class ProofingSuite
         hasResults = true;
         Assert.True( await router.ExecuteAsync( "replace-listed-proof" ) == pane );
         pane = null;
-        Assert.True( await router.ExecuteAsync( "replace-listed-proof" ) == "sr NoProofingReplacement" );
+        Assert.Equal( "sr NoProofingReplacement", await router.ExecuteAsync( "replace-listed-proof" ) );
         listed = true;
         Assert.True( router.Unavailable( "replace-listed-proof" ) is null && router.Unavailable( "replace-proof-issue" ) == "SelectProofingIssueFirst" );
         selected = true;
@@ -83,9 +83,9 @@ public sealed partial class ProofingSuite
         };
         Assert.True( !view.Choose( active, "unlisted" ) && view.Replacement( active ) == "Type" );
         Assert.True( view.Choose( active, "Typos" ) && view.Replacement( active ) == "Typos" );
-        Assert.True( view.Replacement( active with
+        Assert.Equal( "Type", view.Replacement( active with
         {
-        } ) == "Type" );
+        } ) );
         ProofingBatch matching = new( [ active, next, other ], active, view.Replacement( active )! );
         Assert.True( matching.Choices is [ { Suggestion.After: "Typos" }, { Suggestion.After: "typos" } ] );
         Assert.True( matching.StillListed( [ active, next, other ] ) && !matching.StillListed( [ active, other ] ) );

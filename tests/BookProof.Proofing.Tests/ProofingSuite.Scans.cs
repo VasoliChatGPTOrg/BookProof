@@ -77,7 +77,7 @@ public sealed partial class ProofingSuite
         ProofingScan scan = new( [ first, next, changed ], "en" );
         var ocr = scan.InspectOcr( [], [], CancellationToken.None );
         Assert.True( ocr is [ { Path: second }, { Path: Chapter } ] && ocr.All( item => item.Finding.Range.Offset == offset ) );
-        Assert.True( scan.InspectOcr( [ new( ProofingRuleKind.OcrLineWrap, null ) ], [], CancellationToken.None ).Count == 0 );
+        Assert.Empty( scan.InspectOcr( [ new( ProofingRuleKind.OcrLineWrap, null ) ], [], CancellationToken.None ) );
         ProofingSettings options = new( CheckGrammar: false, CheckSpelling: false, CheckTypography: false );
         var completed = new List<int>();
         var findings = scan.Inspect( options, new( null ), new ScanProgress( completed.Add ), CancellationToken.None );

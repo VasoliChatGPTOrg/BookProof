@@ -68,9 +68,9 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         var confirmed = results.Current( session )!;
         Assert.True( results.Publish( Begin(), scope, new(), [ issue ] ) );
         var queue = results.Current( session )!;
-        Assert.True( !confirmed.MatchesConfirmation( queue, issue, issue ) );
+        Assert.False( confirmed.MatchesConfirmation( queue, issue, issue ) );
         Assert.True( queue.MatchesConfirmation( queue, issue, issue ) );
-        Assert.True( !queue.MatchesConfirmation( queue, issue, null ) );
+        Assert.False( queue.MatchesConfirmation( queue, issue, null ) );
         Assert.True( queue.MatchesConfirmation( queue, null, issue ) );
         Assert.True( results.IgnoreOnce( queue, issue ) );
         Assert.True( results.Current( session )!.Open.IsEmpty );
@@ -78,7 +78,7 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         var latest = Begin();
         // #648 and #654. Only a published queue may clear the active finding and refresh the host commands.
         var before = published;
-        Assert.True( !results.Publish( late, changed, new(), [ issue ] ) );
+        Assert.False( results.Publish( late, changed, new(), [ issue ] ) );
         Assert.True( published == before );
         Assert.True( results.Publish( latest, scope, new(), [ issue ] ) );
         Assert.True( published == before + 1 );
@@ -103,7 +103,7 @@ public sealed partial class ProofingSuite : BookFixtureSuite
         Assert.True( term == ( "teh", "en" ) );
         AutocorrectOptions options = new( Enabled: true );
         AutocorrectRule[] rules = [ new( "en", "teh", "the &" ) ];
-        Assert.True( options.ForXhtmlBoundary( source, end, " ", "sr", rules )?.After == "the &amp; " );
+        Assert.Equal( "the &amp; ", options.ForXhtmlBoundary( source, end, " ", "sr", rules )?.After );
         Assert.True( options.ForTypedBoundary( term.Text, term.Text.Length, " ", "sr", rules ) is null );
     }
 
@@ -208,12 +208,12 @@ public sealed partial class ProofingSuite : BookFixtureSuite
             Assert.True( await router.ExecuteAsync( "proof-filter-ocr" ) is null );
             Assert.True( view.Filters( null ).Includes( state, ocr, true ) );
             state.DisabledProofingRules.Add( new( ProofingRuleKind.OcrLineWrap, "en" ) );
-            Assert.True( !view.Filters( null ).Includes( state, ocr, true ) );
+            Assert.False( view.Filters( null ).Includes( state, ocr, true ) );
             Assert.True( await router.ExecuteAsync( "proof-filter-unresolved" ) is null );
             var unresolved = view.Filters( null );
             Assert.True( unresolved.Includes( state, item, true ) && !unresolved.Includes( state, item, false ) );
             state.DisabledProofingLanguages.Add( "EN" );
-            Assert.True( !unresolved.Includes( state, item, true ) );
+            Assert.False( unresolved.Includes( state, item, true ) );
         } );
     }
 
@@ -237,19 +237,19 @@ public sealed partial class ProofingSuite : BookFixtureSuite
             steps.Add( direction );
             return Task.CompletedTask;
         }, () => Task.CompletedTask, () => refreshes ++ );
-        Assert.True( await router.ExecuteAsync( "proof-filter-grammar" ) == "sr OpenARevisionEPUBFirst" );
+        Assert.Equal( "sr OpenARevisionEPUBFirst", await router.ExecuteAsync( "proof-filter-grammar" ) );
         session.SetBook( BookSide.Revision, ( await Open() ).Project.After! );
         Assert.True( await router.ExecuteAsync( "proof-filter-grammar" ) is null && refreshes == 1 );
         Assert.True( view.Filters( "custom" ).Category == ProofingFilter.Grammar && view.Filters( null ) == default );
-        Assert.True( await router.ExecuteAsync( "issue-navigation" ) == "sr ProofingQueueRequiresCheck" );
+        Assert.Equal( "sr ProofingQueueRequiresCheck", await router.ExecuteAsync( "issue-navigation" ) );
         current = true;
-        Assert.True( await router.ExecuteAsync( "proof-issue-reveal" ) == "sr SelectProofingIssueFirst" );
+        Assert.Equal( "sr SelectProofingIssueFirst", await router.ExecuteAsync( "proof-issue-reveal" ) );
         selected = true;
         Assert.True( await router.ExecuteAsync( "proof-issue-reveal" ) is null );
         Assert.True( await router.ExecuteAsync( "proof-issue-previous" ) is null );
         Assert.True( await router.ExecuteAsync( "proof-issue-next" ) is null );
         current = false;
-        Assert.True( await router.ExecuteAsync( "proof-issue-next" ) == "sr ProofingQueueRequiresCheck" );
+        Assert.Equal( "sr ProofingQueueRequiresCheck", await router.ExecuteAsync( "proof-issue-next" ) );
         Assert.True( steps.SequenceEqual( [ - 1, 1 ] ) );
         scope.Dispose();
         Assert.True( view.Filters( "custom" ) == default && !view.EnterWorkspace( "custom" ) );

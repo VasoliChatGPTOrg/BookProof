@@ -44,7 +44,7 @@ public sealed partial class ProofingSuite
         unavailable = "NoSelection";
         Assert.True( router.Unavailable( "import-dictionary" ) is null && await router.ExecuteAsync( "export-dictionary" ) == "sr WaitForTheCurrentFileWriteToFinish" );
         Assert.True( await router.ExecuteAsync( "add-personal-word" ) == unavailable && await router.ExecuteAsync( "add-project-word" ) == unavailable );
-        Assert.True( opened.Count == 0 );
+        Assert.Empty( opened );
         writing = false;
         unavailable = null;
         var dialogs = ids.Where( id => id != "proof-live" ).ToArray();
