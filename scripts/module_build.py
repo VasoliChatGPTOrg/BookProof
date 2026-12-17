@@ -251,7 +251,7 @@ def inspect_projects(root, module, projects, kind, jb, report_dir, codeql=None):
     with module_stage(module['id'], 'InspectCode', kind):
         inspect_code(root, jb, solution, kind, env_args, report_dir)
     if codeql:
-        invoke(root, 'env', *env_args, 'python3', 'scripts/scoped_quality.py', 'module',
+        invoke(root, 'env', *env_args, 'node', 'scripts/scoped-quality.cjs',
                '--solution', str(solution.relative_to(root)), '--owner', module['id'],
                '--part', kind, '--output', str(report_dir / kind), '--codeql', codeql)
 

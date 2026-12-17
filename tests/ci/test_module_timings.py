@@ -10,7 +10,6 @@ from unittest.mock import patch
 from test_module_build import FIRST_COMMIT, module
 import module_build as build
 import module_matrix as matrix
-import scoped_quality
 
 
 class ModuleTimingTests(unittest.TestCase):
@@ -68,21 +67,6 @@ class ModuleTimingTests(unittest.TestCase):
         self.assertRegex(report, r'\| source \| InspectCode \| .* \| failed \|')
         self.assertNotIn('Pack and verify', report)
         self.assertEqual(3, commands.call_count)
-
-    # #670: the subprocess running Qodana and CodeQL contributes to the same job summary in order.
-    def test_codeql_traced_build_and_analysis_have_separate_outcomes(self):
-        args = ['scoped_quality.py', 'module', '--owner', self.owner, '--part', 'tests',
-                '--output', str(self.root / 'reports'), '--codeql', 'codeql', '--solution', 'test.slnx']
-        with (patch('sys.argv', args), patch.object(scoped_quality, 'ROOT', self.root),
-              patch.object(scoped_quality, 'config', return_value='config'),
-              patch.object(scoped_quality, 'run_qodana'),
-              patch.object(scoped_quality, 'run', side_effect=[None, None, RuntimeError('SARIF failed')])):
-            with self.assertRaisesRegex(RuntimeError, 'SARIF failed'):
-                scoped_quality.main()
-        rows = [line.split(' | ') for line in self.summary.read_text().splitlines()]
-        self.assertEqual(['Qodana', 'CodeQL traced build', 'CodeQL analysis'], [row[1] for row in rows])
-        self.assertEqual(['finished |', 'finished |', 'failed |'], [row[-1] for row in rows])
-        self.assertTrue(all(row[0] == '| tests' for row in rows))
 
     # #670 and #666: a valid package receipt means no fresh work. A miss must never make that claim.
     def test_cache_reuse_never_invents_zero_duration_measurements(self):

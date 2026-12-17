@@ -16,7 +16,6 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from module_build import plan, tracked, write_references, verified_receipt, cached_modules, materialize, verify, build_one, build_isolated, inspect_projects, package_name, file_sha, WORK, CACHE, PACKAGE_DOCUMENTS, SOURCE_REPOSITORY
-from scoped_quality import config, run_qodana, DOWNSTREAM_USAGE_RULES
 
 FIRST_COMMIT = 'a' * 40
 SECOND_COMMIT = 'b' * 40
@@ -268,23 +267,9 @@ class ModuleBuildTests(unittest.TestCase):
             for dependency in contract['dependencies']:
                 item = references.find(f".//BookProofModuleReference[@Update='{dependency}']")
                 self.assertIn("'contract.core-print'", item.find('BookProofAllowedDependency').get('Condition'))
-        integrated = config(ROOT, solution, 'integration', 'all')
         for module in modules:
-            with self.subTest(module=module['id']):
-                source = config(ROOT, WORK + '/Inspect.source.slnx', module['id'], 'source')
-                tests = config(ROOT, WORK + '/Inspect.tests.slnx', module['id'], 'tests')
-                source_project = module['project']
-                source_root = json.dumps(str(Path(source_project).parent))
-                self.assertNotIn('../../' + source_project, projects)
-                self.assertIn(source_root, integrated)
-                self.assertNotIn(source_root, source.rsplit('  - name: All\n', 1)[1])
-                self.assertIn(source_root, tests)
-                for test in module['tests']:
-                    test_root = json.dumps(str(Path(test['project']).parent))
-                    self.assertNotIn('../../' + test['project'], projects)
-                    self.assertIn(test_root, integrated)
-                    self.assertIn(test_root, source)
-                    self.assertNotIn(test_root, tests)
+            for item in [module, *module['tests']]:
+                self.assertNotIn('../../' + item['project'], projects)
 
     def test_findings_registry_changes_are_isolated_from_core_and_other_consumers(self):
         # #602: editing the registry or its tests must leave the mandatory save validator and its consumers reusable.
@@ -774,22 +759,6 @@ class ModuleBuildTests(unittest.TestCase):
                 after = versions({**files, path: (mode, 'a' * 40)})
                 self.assertEqual(expected, {m for m in before if before[m] != after[m]})
 
-    def test_qodana_checks_package_api_usage_only_with_downstream_callers(self):
-        # #670, builds 939, 940 and 961: keep global usage rules out of the isolated
-        # producer scope only. The periodic full-source configuration retains them.
-        module_id = 'BookProof.Module.Core'
-        source = config(ROOT, WORK + '/Inspect.source.slnx', module_id, 'source')
-        tests = config(ROOT, WORK + '/Inspect.tests.slnx', module_id, 'tests')
-        integrated = config(ROOT, WORK + '/BookProof.Integrated.slnx', 'integration', 'all')
-        full = (ROOT / 'qodana.yaml').read_text()
-        for rule in DOWNSTREAM_USAGE_RULES:
-            with self.subTest(rule=rule):
-                exclusion = '  - name: ' + rule
-                self.assertIn(exclusion + '\n    paths:\n      - "src/BookProof.Core"', source)
-                for other in tests, integrated, full:
-                    self.assertNotIn(exclusion, other)
-        self.assertNotIn('  - name: LocalizableElement', source)
-
     def test_core_checks_only_consume_the_core_package(self):
         # #663 and #667: unit checks must resolve Core from the composition;
         # print engine scenarios use the separate Print package host.
@@ -1145,46 +1114,7 @@ class ModuleBuildTests(unittest.TestCase):
             self.assertIn('--no-build', commands[1])
             self.assertIn('--properties=BookProofBuildingModule=BookProof.Module.A;BookProofModulePackageTest=true', commands[1])
             self.assertIn('.github/actions/verification-summary/sarif.cjs', commands[2])
-            self.assertIn('scripts/scoped_quality.py', commands[3])
-
-    def test_module_qodana_uses_an_explicit_empty_baseline(self):
-        # #670: a Cloud baseline cannot decide which findings count for a required module check.
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            config_path = root / WORK / 'qodana-scope.yaml'
-            config_path.parent.mkdir(parents=True)
-            out = root / 'reports'
-            with patch('scoped_quality.ROOT', root), patch.dict('os.environ', {'GITHUB_ACTIONS': 'false'}), \
-                    patch('scoped_quality.run') as run:
-                run_qodana(config_path, out)
-            scan, gate = [call.args for call in run.call_args_list]
-            baseline = config_path.with_name('qodana-empty-baseline.sarif.json')
-            subprocess.check_call(['node', '.github/actions/verification-summary/sarif.cjs', str(baseline)], cwd=ROOT)
-            self.assertEqual('/data/project/' + baseline.relative_to(root).as_posix(), scan[scan.index('--baseline') + 1])
-            self.assertEqual(('node', '.github/actions/verification-summary/sarif.cjs', str(out / 'qodana.sarif.json')), gate)
-
-    # #666, build 1781. A Docker startup failure can retry the public pull once.
-    # A scanner failure must still block promotion without retrying or skipping the SARIF gate.
-    def test_module_qodana_recovers_only_from_docker_startup_failure(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            config_path = root / 'scope.yaml'
-            with patch('scoped_quality.ROOT', root), patch.dict('os.environ', {'GITHUB_ACTIONS': 'true'}), \
-                    patch('scoped_quality.run') as run:
-                run.side_effect = [subprocess.CalledProcessError(125, 'docker'), None, None, None, None]
-                run_qodana(config_path, root)
-                scan, pull, retry, cleanup, gate = [call.args for call in run.call_args_list]
-                self.assertEqual(('docker', '--config'), pull[:2])
-                self.assertEqual(('pull', 'jetbrains/qodana-dotnet:2026.3'), pull[3:])
-                self.assertIn(pull[-1], scan)
-                self.assertEqual(scan, retry)
-                self.assertEqual(('sudo', 'chown'), cleanup[:2])
-                self.assertIn('.github/actions/verification-summary/sarif.cjs', gate)
-                run.reset_mock()
-                run.side_effect = [subprocess.CalledProcessError(1, 'docker'), None]
-                with self.assertRaises(subprocess.CalledProcessError):
-                    run_qodana(config_path, root)
-                self.assertEqual([scan, cleanup], [call.args for call in run.call_args_list])
+            self.assertIn('scripts/scoped-quality.cjs', commands[3])
 
     def test_failed_module_keeps_verified_independent_packages_without_a_lock(self):
         # #663 and #667: a failure cannot publish a composition or start its
@@ -1268,7 +1198,7 @@ class ModuleBuildTests(unittest.TestCase):
         self.assertIn('module_matrix.py status', before)
         prefetch, tools = after.split('- uses: actions/setup-dotnet@', 1)
         self.assertIn("if: steps.receipt.outputs.verified == 'false'", prefetch)
-        self.assertIn('from scoped_quality import QODANA_IMAGE', prefetch)
+        self.assertIn('scripts/scoped-quality.cjs', prefetch)
         self.assertIn('docker pull --quiet "$image"', prefetch)
         self.assertTrue(prefetch.rstrip().endswith('&'))
         self.assertNotIn('QODANA_TOKEN', prefetch)

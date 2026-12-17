@@ -54,7 +54,7 @@ jobs:
         run: |
           # A cold pull took 61–63 s per runner in build 1799. Only warm Docker's
           # cache here. The required scan still pulls on a miss and verifies SARIF.
-          image=$(PYTHONPATH=scripts python3 -c 'from scoped_quality import QODANA_IMAGE; print(QODANA_IMAGE)')
+          image=$(node -p 'require("./scripts/scoped-quality.cjs").inputs(".").image')
           nohup timeout 120s docker pull --quiet "$image" </dev/null >"$RUNNER_TEMP/qodana-pull.log" 2>&1 &
       - uses: actions/setup-dotnet@v6
         if: steps.receipt.outputs.verified == 'false'
