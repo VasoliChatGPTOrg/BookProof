@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Vipl.BookProof.Print;
 using Xunit;
 
@@ -58,6 +59,40 @@ public sealed partial class CoreSuite
             && layout.Pages.All( page => Math.Abs( page.WidthPoints - 70 * 72 / 25.4 ) < 0.01 ), "The page is not the custom trim of the profile" );
         Assert.True( broken.Any( word => !word.Cyrillic ) && broken.Any( word => word.Cyrillic ), "Neither or only one script was hyphenated" );
         Assert.True( broken.All( word => words.Contains( word.Word ) ), "A hyphenated line does not continue a word of the source: " + string.Join( ", ", broken.Select( word => word.Word ) ) );
+    }
+
+    // Issue #567 (restored #522), open point 2 of its 17 December audit: "nothing in tests/BookProof.Print.Tests checks that
+    // italic Serbian Cyrillic text reaches the PDF in its locl forms"; only the fork's own suite checked the shaping settings.
+    // DejaVu Serif Italic draws б г д п т differently in Serbian and also maps those Serbian forms to U+F6C4–U+F6C8. An
+    // italic sr-Cyrl span must paint exactly the glyphs of those Serbian forms, the same letters in Russian must not, and
+    // the PDF's text layer must still read the letters of the book.
+    [ Fact( DisplayName = "Italic Serbian Cyrillic reaches the PDF in its Serbian letter forms while its text layer keeps the letters of the book" ) ]
+    public async Task SerbianItalicForms()
+    {
+        const string letters = "бгдпт";
+        const string serbianForms = "\uF6C5\uF6C4\uF6C6\uF6C7\uF6C8";
+        var font = PrintTestFont( "DejaVuSerif-Italic.ttf" );
+        var serbian = await PrintItalicOnA6( letters, "sr-Cyrl" );
+        var russian = await PrintItalicOnA6( letters, "ru" );
+        var drawnForms = await PrintItalicOnA6( serbianForms, "sr-Cyrl" );
+        Assert.True( new[] { serbian, russian, drawnForms }.All( output => output.Layout.Fonts.Any( used => used.Face == "DejaVu Serif Italic" ) ),
+            "The italic text was not set in the book's DejaVu Serif Italic: " + Faces( serbian ) + " / " + Faces( russian ) );
+        Assert.True( TextContent( serbian ) == TextContent( drawnForms ), "Italic Serbian Cyrillic did not paint the glyphs of its Serbian forms" );
+        Assert.True( TextContent( serbian ) != TextContent( russian ), "Italic Russian painted the Serbian letter forms, or Serbian the Russian ones" );
+        Assert.True( PdfText( serbian ).Split( ' ' ).Contains( letters ) && PdfText( russian ).Split( ' ' ).Contains( letters ),
+            "The PDF's text layer does not read the book's letters: " + PdfText( serbian ) + " / " + PdfText( russian ) );
+        return;
+        async Task<PrintOutput> PrintItalicOnA6( string text, string language )
+        {
+            var book = await PrintFontBook( "@font-face { font-family: 'Probni locl'; src: url(fonts/probni.ttf); font-style: italic } p { font-family: 'Probni locl'; font-style: italic }", $"<p lang='{language}' xml:lang='{language}'>{text}</p>", font );
+            return await PrintOnA6( book, PrintProfileStating( ( "pdfCompress", false ) ) );
+        }
+
+        // The uncompressed content streams that draw text; the font resource names and glyph codes are those of the page.
+        static string TextContent( PrintOutput output ) => string.Join( "\n",
+            Regex.Matches( Encoding.Latin1.GetString( output.Pdf.AsSpan() ), @"stream\r?\n(.*?)endstream", RegexOptions.Singleline )
+            .Select( match => match.Groups[ 1 ].Value )
+            .Where( content => content.Contains( "BT", StringComparison.Ordinal ) ) );
     }
 
     // Issue #522 (no change to the author EPUB): the layout reads a copy of the snapshot, so the book it was taken from keeps
