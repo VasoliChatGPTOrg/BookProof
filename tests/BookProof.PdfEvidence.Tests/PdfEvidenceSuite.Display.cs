@@ -49,9 +49,9 @@ public sealed partial class PdfEvidenceSuite
     public void BoundsZoom()
     {
         var raster = new Size( 1000, 2000 );
-        Assert.True( PdfZoom.Fit( false, new Size( 520, 400 ), raster, 120, 20 ) == .5 );
-        Assert.True( PdfZoom.Fit( true, new Size( 520, 420 ), raster, 120, 20 ) == .2 );
-        Assert.True( PdfZoom.Fit( false, new Size( 50, 400 ), raster, 120, 20 ) == .12 );
+        Assert.Equal( .5, PdfZoom.Fit( false, new Size( 520, 400 ), raster, 120, 20 ) );
+        Assert.Equal( .2, PdfZoom.Fit( true, new Size( 520, 420 ), raster, 120, 20 ) );
+        Assert.Equal( .12, PdfZoom.Fit( false, new Size( 50, 400 ), raster, 120, 20 ) );
         Assert.True( PdfZoom.Stepped( 1, true ) == 1.25 && PdfZoom.Stepped( 1, false ) == .75 );
         Assert.True( PdfZoom.Stepped( PdfViewState.MaximumZoom, true ) == PdfViewState.MaximumZoom && PdfZoom.Stepped( PdfViewState.MinimumZoom, false ) == PdfViewState.MinimumZoom );
     }
@@ -118,7 +118,7 @@ public sealed partial class PdfEvidenceSuite
             Pump( cache.GetAsync( 3 ) );
             Assert.True( calls[ 1 ] == 1 && cache is { CachedPages: 2, CachedBytes: 16 } && ranOnUi == 0 );
             Pump( cache.GetAsync( 2 ) );
-            Assert.True( calls[ 2 ] == 2 );
+            Assert.Equal( 2, calls[ 2 ] );
             Pump( cache.GetAsync( 4 ) );
             Pump( cache.GetAsync( 4 ) );
             Assert.True( calls[ 4 ] == 2 && cache.CachedBytes <= 18 );

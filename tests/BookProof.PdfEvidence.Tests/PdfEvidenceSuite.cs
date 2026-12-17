@@ -31,10 +31,10 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         )
         {
             Assert.True( scan.Router.HasHandler( id ) && !scan.Router.HasHandler( id + "-unknown" ) );
-            Assert.True( await scan.Router.ExecuteAsync( id ) == "sr OpenAnOriginalPDFFirst" );
+            Assert.Equal( "sr OpenAnOriginalPDFFirst", await scan.Router.ExecuteAsync( id ) );
         }
 
-        Assert.True( scan.Events.Count == 0 );
+        Assert.Empty( scan.Events );
         scan.Load();
         var view = scan.Session.Workspace.PdfView;
         await scan.Run( "pdf-next", "pdf-previous", "pdf-fit-page" );
@@ -53,10 +53,10 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         using Scan scan = new( factory );
         scan.Load();
         var project = scan.Session.Project;
-        Assert.True( await scan.Router.ExecuteAsync( "reset-anchors" ) == "sr NoExplicitAnchorsToReset" );
-        Assert.True( await scan.Router.ExecuteAsync( "set-anchor" ) == "sr SelectAnUnambiguousOriginalPageMarkerFirst" );
+        Assert.Equal( "sr NoExplicitAnchorsToReset", await scan.Router.ExecuteAsync( "reset-anchors" ) );
+        Assert.Equal( "sr SelectAnUnambiguousOriginalPageMarkerFirst", await scan.Router.ExecuteAsync( "set-anchor" ) );
         scan.Marker = new( "a#i", "i", "a", 0, 1 );
-        Assert.True( await scan.Router.ExecuteAsync( "remove-anchor" ) == "sr ThisMarkerHasNoExplicitAnchor" );
+        Assert.Equal( "sr ThisMarkerHasNoExplicitAnchor", await scan.Router.ExecuteAsync( "remove-anchor" ) );
         scan.Session.ShowPdfPage( 2 );
         await scan.Run( "set-anchor" );
         var anchor = project.PageMapping.Anchors.Single();
@@ -64,14 +64,14 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         scan.Selected = anchor;
         scan.Marker = null;
         scan.Writing = true;
-        Assert.True( await scan.Router.ExecuteAsync( "remove-anchor" ) == "sr WaitForTheCurrentFileWriteToFinish" );
+        Assert.Equal( "sr WaitForTheCurrentFileWriteToFinish", await scan.Router.ExecuteAsync( "remove-anchor" ) );
         Assert.True( project.PageMapping.Anchors.Single() == anchor );
         scan.Writing = false;
         await scan.Run( "remove-anchor" );
         Assert.True( project.PageMapping.Anchors.Count == 0 && scan.Selected is null );
         scan.Marker = new( "a#ii", "ii", "a", 3, 2 );
         await scan.Run( "set-anchor", "remove-anchor", "set-anchor", "reset-anchors" );
-        Assert.True( project.PageMapping.Anchors.Count == 0 );
+        Assert.Empty( project.PageMapping.Anchors );
         Assert.True( scan.Events.SequenceEqual( Enumerable.Repeat( new[] { "cancel", "follow" }, 6 ).SelectMany( pair => pair ) ) );
     }
 
@@ -85,23 +85,23 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         scan.Session.SetBook( BookSide.Revision, await ChapterBook( ( "a.xhtml", "<p>A</p>" ) ) );
         scan.Load();
         var state = scan.Session.Workspace;
-        Assert.True( await scan.Router.ExecuteAsync( "verify-pdf" ) == "sr SelectACommittedChangeFirst" );
+        Assert.Equal( "sr SelectACommittedChangeFirst", await scan.Router.ExecuteAsync( "verify-pdf" ) );
         scan.Change = true;
-        Assert.True( await scan.Router.ExecuteAsync( "pdf-reference-region" ) == "sr ShowTheOriginalPDFInThreeWayCompareFirst" );
+        Assert.Equal( "sr ShowTheOriginalPDFInThreeWayCompareFirst", await scan.Router.ExecuteAsync( "pdf-reference-region" ) );
         state.ThreeWay = true;
         state.Mode = WorkMode.Compare;
         state.PdfView.Continuous = true;
-        Assert.True( await scan.Router.ExecuteAsync( "pdf-clear-region" ) == "sr PdfRegionNeedsSinglePage" );
+        Assert.Equal( "sr PdfRegionNeedsSinglePage", await scan.Router.ExecuteAsync( "pdf-clear-region" ) );
         state.PdfView.Continuous = false;
-        Assert.True( await scan.Router.ExecuteAsync( "verify-pdf" ) == "sr WaitForTheSelectedPDFPageToRenderSuccessfully" );
+        Assert.Equal( "sr WaitForTheSelectedPDFPageToRenderSuccessfully", await scan.Router.ExecuteAsync( "verify-pdf" ) );
         scan.Ready = true;
         await scan.Run( "pdf-reference-region", "pdf-clear-region" );
-        Assert.True( await scan.Router.ExecuteAsync( "verify-pdf" ) == "sr ShowTheSelectedChangeSResolvedPhysicalPDFPage" );
+        Assert.Equal( "sr ShowTheSelectedChangeSResolvedPhysicalPDFPage", await scan.Router.ExecuteAsync( "verify-pdf" ) );
         scan.Resolved = true;
         await scan.Run( "verify-pdf" );
         var buffer = scan.Session.Open( BookSide.Revision, "a.xhtml" );
         scan.Session.UpdateDraft( buffer, "<invalid" );
-        Assert.True( await scan.Router.ExecuteAsync( "verify-pdf" ) == "sr ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification" );
+        Assert.Equal( "sr ApplyOrDiscardRevisionDraftsBeforeRecordingPDFVerification", await scan.Router.ExecuteAsync( "verify-pdf" ) );
         scan.Verified = true;
         scan.Ready = false;
         await scan.Run( "verify-pdf" );
@@ -115,13 +115,13 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         await using var host = ModuleComposition.Build( new ServiceCollection(), [ new PdfEvidenceModule() ] );
         var factory = host.GetRequiredService<IServiceScopeFactory>();
         using Scan scan = new( factory );
-        Assert.True( await scan.Router.ExecuteAsync( "remove-pdf-source" ) == "sr NoPDFLoaded2" );
+        Assert.Equal( "sr NoPDFLoaded2", await scan.Router.ExecuteAsync( "remove-pdf-source" ) );
         scan.Load();
         var state = scan.Session.Workspace;
         state.ThreeWay = state.OriginalReferenceHidden = state.PdfFocused = true;
         state.PdfView.NightColors = true;
         scan.Writing = true;
-        Assert.True( await scan.Router.ExecuteAsync( "remove-pdf-source" ) == "sr WaitForTheCurrentFileWriteToFinish" );
+        Assert.Equal( "sr WaitForTheCurrentFileWriteToFinish", await scan.Router.ExecuteAsync( "remove-pdf-source" ) );
         scan.Writing = false;
         await scan.Run( "remove-pdf-source" );
         Assert.True( scan.Events.Count == 0 && !scan.Session.Project.PdfContent.IsDefault );
@@ -129,7 +129,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         TaskCompletionSource<bool> response = new();
         scan.Confirm = () => response.Task;
         var pending = scan.Router.ExecuteAsync( "remove-pdf-source" );
-        Assert.True( !pending.IsCompleted );
+        Assert.False( pending.IsCompleted );
         scan.Load();
         response.SetResult( true );
         Assert.True( await pending is null && scan.Events.Count == 0 );
@@ -155,7 +155,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
         };
         await scan.Run( "remove-pdf-source" );
         Assert.True( scan.Events.Count == 0 && !scan.Session.Project.PdfContent.IsDefault );
-        Assert.True( await scan.Router.ExecuteAsync( "pdf-next" ) == "sr OpenAnOriginalPDFFirst" );
+        Assert.Equal( "sr OpenAnOriginalPDFFirst", await scan.Router.ExecuteAsync( "pdf-next" ) );
     }
 
     private sealed class Scan : IDisposable
@@ -203,7 +203,7 @@ public sealed partial class PdfEvidenceSuite : BookFixtureSuite
 
         private void Release()
         {
-            Assert.True( !Session.Project.PdfContent.IsDefault );
+            Assert.False( Session.Project.PdfContent.IsDefault );
             Events.Add( "release" );
         }
 
