@@ -84,7 +84,7 @@
   Directory.Build.props sets `RootNamespace` to `Vipl.$(MSBuildProjectName)`; a new project, namespace
   or generator inherits or states the prefix. Assembly, package, executable and project file names,
   `avares://BookProof/` URIs and embedded resource names keep the product name. Only top-level program
-  files stay in the global namespace. `tests/ci/test_namespaces.py` enforces this.
+  files stay in the global namespace. Run `dotnet test tests/BookProof.Build.Tests --filter FullyQualifiedName~NamespaceTests` to check this.
 - Split long LINQ chains into one operation per line with one continuation indent.
   Keep short chains inline when they are easy to read.
 - Apply .editorconfig when editing C#. GitHub runs the repository style check.
@@ -144,6 +144,12 @@
   Measure the effect on agent context, tool latency and correctness.
 
 ## Module changes
+
+- #643, #666, #667 and #670 prohibit new first-party Python, including temporary
+  CI glue. Retire existing scripts as their checks migrate. Use standard SDK,
+  MSBuild, Roslyn, xUnit and GitHub Actions capabilities before writing custom
+  tooling. Use GitHub Script for Actions API and job summaries. Preserve test
+  provenance and negative cases, and verify equivalent coverage before removal.
 
 - Use [the module inventory](docs/design/MODULE-INVENTORY-644.md) and
   [CI and composition guide](docs/CI-ARTIFACTS.md) to identify owners.
