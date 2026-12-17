@@ -28,7 +28,7 @@ public static class OutputFile
     /// The path with every link resolved, component by component. A link's target is resolved again, because it may itself pass
     /// through linked directories, as /var does to /private/var on macOS.
     /// </summary>
-    internal static string ResolveLinks( string full ) => ResolveLinks( full, 0 );
+    public static string ResolveLinks( string full ) => ResolveLinks( full, 0 );
 
     private static string ResolveLinks( string full, int depth )
     {
@@ -56,7 +56,7 @@ public static class OutputFile
         return resolved;
     }
 
-    internal static async Task WriteAsync( string path, Func<Stream, Task> write, Action validate, CancellationToken ct = default )
+    public static async Task WriteAsync( string path, Func<Stream, Task> write, Action validate, CancellationToken ct = default )
     {
         ct.ThrowIfCancellationRequested();
         var temporary = path + "." + Guid.NewGuid().ToString( "N" ) + ".tmp";

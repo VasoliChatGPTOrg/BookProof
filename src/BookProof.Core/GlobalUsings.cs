@@ -1,3 +1,2 @@
 global using System.Collections.Immutable;
-global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.Core.Localization;

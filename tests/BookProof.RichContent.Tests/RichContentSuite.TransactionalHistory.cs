@@ -1,6 +1,6 @@
 using System.Text;
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Markup;
 using Vipl.BookProof.DocumentNavigation;
 using Xunit;
 

@@ -1,5 +1,5 @@
 using Vipl.BookProof.Core;
-using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Markup;
 
 namespace Vipl.BookProof.Shell.Panels;
 

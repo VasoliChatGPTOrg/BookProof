@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Xml;
-using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Markup;
 
 namespace Vipl.BookProof.Proofing;
 

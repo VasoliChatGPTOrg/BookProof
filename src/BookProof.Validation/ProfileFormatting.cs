@@ -1,4 +1,4 @@
-using static Vipl.BookProof.Core.SourceInlineFormatting;
+using static Vipl.BookProof.SourceModel.SourceInlineFormatting;
 
 namespace Vipl.BookProof.Validation;
 

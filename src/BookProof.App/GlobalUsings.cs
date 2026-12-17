@@ -63,7 +63,7 @@ global using Vipl.BookProof.Zotero;
 #endif
 global using Vipl.BookProof.Review;
 global using Vipl.BookProof.Review.Localization;
-global using Vipl.BookProof.Core.Markup;
+global using Vipl.BookProof.Markup;
 global using Vipl.BookProof.App.Files;
 global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.EpubStructure;
@@ -90,3 +90,4 @@ global using Vipl.BookProof.Validation;
 global using Vipl.BookProof.WorkspaceModel;
 global using Vipl.BookProof.Projection;
 global using Vipl.BookProof.SourceModel;
+global using Vipl.BookProof.BookModel;

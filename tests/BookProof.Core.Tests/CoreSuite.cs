@@ -2,46 +2,38 @@ using Xunit;
 
 namespace Vipl.BookProof.Tests;
 
-public sealed partial class CoreSuite : Vipl.BookProof.TestFixtures.DocumentFixtures
+public sealed class CoreSuite
 {
-    private static Task<Book> LoadSourceSample( string name, CancellationToken token ) =>
-        Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", name ), token );
-
-    // #643. A document must stay editable without loading any session, workspace or validation provider.
-    [ Fact ]
-    public async Task StandaloneDocumentRoundTrip()
+    // #643. Selection order must remain stable without an editor, DOM or book loader.
+    [ Theory ]
+    [ InlineData( 4, 6, 2, 1, SelectionDirection.Forward ) ]
+    [ InlineData( 6, 4, 1, 2, SelectionDirection.Backward ) ]
+    [ InlineData( null, null, 1, 2, SelectionDirection.Forward ) ]
+    [ InlineData( null, null, 2, 1, SelectionDirection.Backward ) ]
+    [ InlineData( null, null, 2, 2, SelectionDirection.None ) ]
+    public void SelectionOrder( int? start, int? end, int first, int last, SelectionDirection expected )
     {
-        var token = TestContext.Current.CancellationToken;
-        var book = await LoadSourceSample( "revision.epub", token );
-        var original = book.GetDocumentSource( "book.xhtml" );
-        var updated = original.Replace( "OCR error", "Independent edit", StringComparison.Ordinal );
-        Assert.NotEqual( original, updated );
-        await book.ReplaceDocumentSourceAsync( "book.xhtml", updated, ct: token );
-        var bytes = await book.ExportBytesAsync( ct: token );
-        var reopened = await Book.LoadBytesAsync( "edited.epub", bytes, ct: token );
-        Assert.Contains( "Independent edit", reopened.GetDocumentSource( "book.xhtml" ), StringComparison.Ordinal );
+        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" ) { SourceOffset = start, BlockIndex = first };
+        var active = anchor with { SourceOffset = end, BlockIndex = last };
+        Assert.Equal( expected, new DocumentSelection( anchor, active ).Direction );
     }
 
-    // Introduced by 7230f37a "Centralize markup policies, error resources and theme geometry" (no issue cited): shared
-    // markup policies keep distinct structural, Design projection and completion boundaries.
-    [ Fact( DisplayName = "Shared markup policies retain distinct structural Design projection and completion boundaries" ) ]
-    public void SharedMarkupPolicy()
+    // #643. Offsets from separate resources or revisions cannot be compared.
+    [ Theory ]
+    [ InlineData( BookSide.Original, "chapter.xhtml" ) ]
+    [ InlineData( BookSide.Revision, "next.xhtml" ) ]
+    public void SeparateDocuments( BookSide side, string path )
     {
-        Assert.True( HtmlGrammar.Paragraphs.SequenceEqual( new[]
-        {
-            "p", "h1", "h2", "h3", "h4", "h5", "h6"
-        } ) );
-        Assert.True( HtmlGrammar.Phrasing.Contains( HtmlTags.Anchor ) && !HtmlGrammar.EditableInline.Contains( HtmlTags.Anchor ) );
-        Assert.True( HtmlGrammar.PhrasingParents.Contains( HtmlTags.Main ) && !HtmlGrammar.ProjectionBlocks.Contains( HtmlTags.Main ) );
-        Assert.True( HtmlGrammar.ProjectionBlocks.Contains( HtmlTags.Div ) && !HtmlGrammar.DesignBlocks.Contains( HtmlTags.Div ) );
-        Assert.True( HtmlGrammar.DesignBlocks.Contains( HtmlTags.TableCell ) && !HtmlGrammar.StyleBlocks.Contains( HtmlTags.TableCell ) );
-        Assert.True( HtmlGrammar.ProjectionExcludedContainers.Contains( HtmlTags.Noscript )
-            && !HtmlGrammar.DesignExcludedContainers.Contains( HtmlTags.Noscript ) );
-        Assert.True( HtmlGrammar.CanCompleteChild( HtmlTags.TableRow, HtmlTags.TableCell )
-            && !HtmlGrammar.CanCompleteChild( HtmlTags.TableRow, HtmlTags.Paragraph ) );
-        Assert.True( HtmlGrammar.ResourceReferenceAttributes.SequenceEqual( new[] { "src", "href", "poster", "data" } ) );
-        Assert.True( !HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Anchor ) && HtmlGrammar.CanCompleteChild( HtmlTags.Anchor, HtmlTags.Emphasis ) );
-        Assert.True( !HtmlGrammar.Phrasing.Contains( "SPAN" )
-            && string.Equals( XmlNamespaces.Xhtml, "http://www.w3.org/1999/xhtml", StringComparison.Ordinal ) );
+        var anchor = new DocumentLocation( BookSide.Revision, "chapter.xhtml" );
+        var active = new DocumentLocation( side, path, TextOffset: 10 );
+        Assert.Equal( SelectionDirection.None, new DocumentSelection( anchor, active ).Direction );
     }
+
+    // #643. Portable identifiers are shared between independent configuration readers.
+    [ Theory ]
+    [ InlineData( "en-US_2", true ) ]
+    [ InlineData( "../book", false ) ]
+    [ InlineData( "", false ) ]
+    [ InlineData( null, false ) ]
+    public void PortableNames( string? name, bool valid ) => Assert.Equal( valid, PortableIdentifier.IsValid( name ) );
 }

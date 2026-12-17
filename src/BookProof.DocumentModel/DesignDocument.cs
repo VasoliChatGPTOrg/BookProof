@@ -1,4 +1,4 @@
-using static Vipl.BookProof.Core.DocumentBlocks;
+using static Vipl.BookProof.BookModel.DocumentBlocks;
 using System.Xml;
 using AngleSharp;
 using AngleSharp.Dom;

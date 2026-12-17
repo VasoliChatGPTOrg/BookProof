@@ -1,2 +1,3 @@
 global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.Validation;
+global using Vipl.BookProof.BookModel;

@@ -6,6 +6,7 @@
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.BookModel" ProjectPath="../../src/BookProof.BookModel/BookProof.BookModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../../src/BookProof.Projection/BookProof.Projection.csproj" />
     <Compile Include="../BookProof.TestFixtures/DocumentFixtures.cs" Link="DocumentFixtures.cs" />
     <None Include="../../samples/*" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

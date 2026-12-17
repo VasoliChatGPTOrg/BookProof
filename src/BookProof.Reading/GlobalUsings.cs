@@ -12,3 +12,4 @@ global using static Vipl.BookProof.UI.Dialogs.DialogForms;
 global using Vipl.BookProof.Modules;
 global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.WorkspaceModel;
+global using Vipl.BookProof.BookModel;

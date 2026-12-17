@@ -1,5 +1,5 @@
 using AngleSharp.Dom;
-using Vipl.BookProof.Core.Markup;
+using Vipl.BookProof.Markup;
 
 namespace Vipl.BookProof.Navigation;
 

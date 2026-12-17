@@ -12,7 +12,7 @@ public static partial class ErrorText
 
     private static string Get( [ CallerMemberName ] string key = "" ) => Lookup( key, CultureInfo.CurrentUICulture );
 
-    internal static string Lookup( string key, CultureInfo culture ) => Lookup( Resources, key, culture );
+    public static string Lookup( string key, CultureInfo culture ) => Lookup( Resources, key, culture );
 
     /// <summary>The text of a key of any catalog in a stated language, for text that follows the book's language instead of the interface's.</summary>
     public static string Lookup( ResourceManager catalog, string key, CultureInfo culture ) =>

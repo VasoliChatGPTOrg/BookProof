@@ -1,3 +1,4 @@
+using Vipl.BookProof.BookModel;
 using System.Text;
 using System.Xml.Linq;
 using Vipl.BookProof.Core;
