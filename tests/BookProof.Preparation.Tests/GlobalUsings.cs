@@ -7,3 +7,4 @@ global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Preparation.Localization;
 global using Vipl.BookProof.Projects;
 global using Vipl.BookProof.WorkspaceModel;
+global using Vipl.BookProof.SourceModel;

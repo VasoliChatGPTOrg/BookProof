@@ -5,6 +5,7 @@
   </PropertyGroup>
   <Import Project="../../build/test-host/Tests.props" />
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../../src/BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />

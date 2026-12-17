@@ -4,6 +4,7 @@
     <Description>Formatting, typography and styles for BookProof: commands, draft style optimization and their interface text.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />

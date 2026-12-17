@@ -4,6 +4,8 @@
     <Description>Search in source and rendered text, location mapping and alignment of scanned pages.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.WorkspaceModel" ProjectPath="../BookProof.WorkspaceModel/BookProof.WorkspaceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />

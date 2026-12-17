@@ -4,6 +4,7 @@
     <Description>Design document model, editable XHTML source mapping, computed CSS and font inspection.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <None Remove="$(MSBuildProjectFile).DotSettings" />
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
   </ItemGroup>

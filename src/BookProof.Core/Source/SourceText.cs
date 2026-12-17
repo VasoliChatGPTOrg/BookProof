@@ -5,6 +5,8 @@ using System.Xml;
 
 namespace Vipl.BookProof.Core;
 
+public sealed record SourceTextRange( int Offset, int Length );
+
 public static class SourceText
 {
     private const int CancellationPollMask = 4095;
@@ -62,7 +64,7 @@ public static class SourceText
     public static bool SplitsSurrogate( string source, int offset ) => offset > 0 && offset < source.Length
         && char.IsHighSurrogate( source[ offset - 1 ] ) && char.IsLowSurrogate( source[ offset ] );
 
-    internal static int LineEnd( string source, int[] starts, int index )
+    public static int LineEnd( string source, int[] starts, int index )
     {
         var end = index + 1 < starts.Length ? starts[ index + 1 ] : source.Length;
         while ( end > starts[ index ] && source[ end - 1 ] is '\r' or '\n' )

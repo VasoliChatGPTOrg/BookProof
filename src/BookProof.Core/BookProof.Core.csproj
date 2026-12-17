@@ -1,12 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Description>Book resources, source primitives, document positions and text projection.</Description>
+    <Description>Book resources, source primitives, document positions and markup primitives.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="$(AngleSharpVersion)" />
     <PackageReference Include="AngleSharp.Css" Version="$(AngleSharpCssVersion)" />
-    <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />
     <BookProofModuleReference Include="BookProof.Module.Generators" ProjectPath="../BookProof.Generators/BookProof.Generators.csproj" IncludeAssets="analyzers" PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" SkipGetTargetFrameworkProperties="true" />
     <AdditionalFiles Include="Localization/ErrorText.resx" CatalogNamespace="Vipl.BookProof.Core.Localization" CatalogAccess="public" />
   </ItemGroup>

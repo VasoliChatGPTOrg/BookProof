@@ -6,3 +6,4 @@ global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.PrintModel;
 global using Vipl.BookProof.StyleEngine;
+global using Vipl.BookProof.SourceModel;

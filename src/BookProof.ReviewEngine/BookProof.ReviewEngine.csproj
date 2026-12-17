@@ -4,6 +4,7 @@
     <Description>Book comparison analysis, semantic audit, footnote pairing and draft validation without desktop controls.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <BookProofModuleReference Include="BookProof.Module.Projection" ProjectPath="../BookProof.Projection/BookProof.Projection.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../BookProof.Validation/BookProof.Validation.csproj" />
     <PackageReference Include="DiffPlex" Version="$(DiffPlexVersion)" />

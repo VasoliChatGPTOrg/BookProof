@@ -8,3 +8,5 @@ global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.PrintModel;
 global using Vipl.BookProof.DocumentModel;
+global using Vipl.BookProof.Projection;
+global using Vipl.BookProof.SourceModel;

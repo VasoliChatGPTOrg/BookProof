@@ -18,7 +18,7 @@ public static class ResourceSource
     public static ResourceSyntax SyntaxFor( BookResource resource ) => resource.Group == ResourceGroup.Styles ? ResourceSyntax.Css :
         resource.MediaType.EndsWith( "xml", StringComparison.OrdinalIgnoreCase ) ? ResourceSyntax.Xml : ResourceSyntax.PlainText;
 
-    internal static SourceDiagnostic? Diagnose( string source, ResourceSyntax syntax )
+    public static SourceDiagnostic? Diagnose( string source, ResourceSyntax syntax )
     {
         switch ( syntax )
         {
