@@ -33,4 +33,20 @@ public sealed partial class BookSuite : Vipl.BookProof.TestFixtures.DocumentFixt
     {
         Assert.Equal( ( length, characters ), SourceText.TextUnitAt( source, 1, end ) );
     }
+
+    // #643. Design and export strip injected decorations without mutating the editor DOM.
+    [ Fact ]
+    public async Task SerializationKeepsEditorMetadataIntact()
+    {
+        var book = await Html( "<p>Book</p>", "<meta charset='windows-1250'><style data-bookproof-injected='true'>.demo{}</style>" );
+        var document = Assert.Single( book.Documents ).Dom;
+        var design = ContentDocument.SerializeXhtml( document, normalizeEncoding: false );
+        var exported = ContentDocument.SerializeXhtml( document, normalizeEncoding: true );
+        Assert.Contains( "windows-1250", design, StringComparison.Ordinal );
+        Assert.DoesNotContain( "windows-1250", exported, StringComparison.Ordinal );
+        Assert.DoesNotContain( ".demo", design, StringComparison.Ordinal );
+        Assert.DoesNotContain( ".demo", exported, StringComparison.Ordinal );
+        Assert.NotNull( document.QuerySelector( HtmlGrammar.InjectedDecoration ) );
+        Assert.Equal( "windows-1250", document.QuerySelector( HtmlGrammar.CharsetMetadata )?.GetAttribute( MarkupAttributes.Charset ) );
+    }
 }

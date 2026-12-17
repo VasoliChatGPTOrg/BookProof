@@ -9,7 +9,7 @@ namespace Vipl.BookProof.BookModel;
 public sealed class ContentDocument
 {
     // Explicit closing tags keep empty page-marker spans from swallowing following text on HTML reload.
-    internal static readonly XhtmlMarkupFormatter Formatter = new( false );
+    private static readonly XhtmlMarkupFormatter Formatter = new( false );
 
     public required string Path { get; init; }
     public required string OriginalHtml { get; init; }
@@ -91,7 +91,7 @@ public sealed class ContentDocument
 
     public string Title => Dom.QuerySelector( HtmlGrammar.TitleSelector )?.TextContent.Trim() ?? Path;
 
-    public string Serialize() => Dirty ? _serialized ??= SerializeDom() : OriginalHtml;
+    public string Serialize() => Dirty ? _serialized ??= SerializeXhtml( Dom, normalizeEncoding: true ) : OriginalHtml;
 
     internal ImmutableArray<byte> SerializeUtf8()
     {
@@ -103,24 +103,28 @@ public sealed class ContentDocument
         return _encoded;
     }
 
-    private string SerializeDom()
+    /// <summary>Serializes a clean copy without editor decorations. Export also normalizes charset metadata.</summary>
+    public static string SerializeXhtml( IDocument document, bool normalizeEncoding )
     {
-        using var clone = ( IDocument ) Dom.Clone();
+        using var clone = ( IDocument ) document.Clone();
         foreach ( var item in clone.QuerySelectorAll( HtmlGrammar.InjectedDecoration ) )
         {
             item.Remove();
         }
 
-        foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.CharsetMetadata ) )
+        if ( normalizeEncoding )
         {
-            meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
-        }
-
-        foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.HttpEquivMetadata ) )
-        {
-            if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
+            foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.CharsetMetadata ) )
             {
-                meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
+                meta.SetAttribute( MarkupAttributes.Charset, "utf-8" );
+            }
+
+            foreach ( var meta in clone.QuerySelectorAll( HtmlGrammar.HttpEquivMetadata ) )
+            {
+                if ( string.Equals( meta.GetAttribute( MarkupAttributes.HttpEquiv ), "content-type", StringComparison.OrdinalIgnoreCase ) )
+                {
+                    meta.SetAttribute( MarkupAttributes.Content, EpubFormat.Xhtml + EpubFormat.Utf8Parameter );
+                }
             }
         }
 
