@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Vipl.BookProof.DocumentNavigation;
 
 namespace Vipl.BookProof.Synchronization;
