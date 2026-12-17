@@ -839,10 +839,10 @@ jobs:
       - name: Run remaining CI policy tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests/ci -v
-      # Fails for a new duplicated block in src and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
+      # Fails for a new duplicated block in src or tests and for listed clones that were removed or shrank; see the established owners in docs/ARCHITECTURE-REVIEW.md.
       - name: Check duplicated code blocks
         if: ${{ !cancelled() }}
-        run: python3 scripts/check_clones.py
+        run: dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones
 
   intermodule-tests:
     name: Inter-module tests (${{ matrix.contract.id }})
@@ -1268,7 +1268,7 @@ jobs:
 
   # The headless GUI suite in parallel shards (#676). BOOKPROOF_TEST_SHARD names this job's part as index/count; the
   # shards of a matrix partition the suite's top-level checks exactly, so the matrix lists 1 to its own job total
-  # (tests/ci/test_gui_shards.py). Each shard builds the GUI test project and what it references, nothing else.
+  # (BookProof.Build.Tests/WorkflowTests.cs). Each shard builds the GUI test project and what it references, nothing else.
   gui-linux:
     name: GUI tests (Linux ${{ matrix.shard }})
     needs: [prepare, prebuild-quality]

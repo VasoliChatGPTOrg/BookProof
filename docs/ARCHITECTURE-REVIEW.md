@@ -151,7 +151,7 @@ owner. Open technical debt is tracked in the
 | Grammar and profile name sets | Named groups and one set helper | `ea4e444` |
 | Search preparation and comparison projection | `SourceSearch.Prepare` and `ComparisonEngine.Project` | `808e592` |
 
-The **Check duplicated code blocks** step runs `scripts/check_clones.py`. It
+The **Check duplicated code blocks** step runs `dotnet run --project tools/BookProof.CodeMetrics -c Release -- clones`. It
 checks `src` and `tests` independently for runs of at least 40 syntax tokens,
 with identifiers compared exactly and literals as placeholders. Existing entries
 live in `scripts/clone-allowlist.json` and `scripts/test-clone-allowlist.json`;
