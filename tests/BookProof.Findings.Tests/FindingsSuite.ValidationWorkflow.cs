@@ -34,6 +34,7 @@ public sealed partial class FindingsSuite
         Assert.Equal( [ "render", "focus", "rebuild", "render" ], events );
         Assert.False( operations.IsRunning );
         Assert.False( progress.Suppressed );
+        return;
 
         Task Record( string name )
         {

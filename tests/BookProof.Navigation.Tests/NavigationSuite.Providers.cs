@@ -1,5 +1,4 @@
 using Vipl.BookProof.Core;
-using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 using Xunit;
 

@@ -2,7 +2,6 @@ using Avalonia.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.TestFixtures;
 using Xunit;
@@ -54,12 +53,15 @@ public sealed partial class NavigationSuite : BookFixtureSuite
         var document = book.FindDocument( Chapter )!.Dom;
         List<DocumentLocation> opened = [];
         List<string> status = [];
-        NoteNavigator notes = new( () => session, _ => throw new InvalidOperationException(), ( location, current ) =>
+        NoteNavigator notes = new( () => session,
+            _ => throw new InvalidOperationException(),
+            ( location, current ) =>
         {
             Assert.True( current() );
             opened.Add( location );
             return Task.CompletedTask;
-        }, status.Add );
+        },
+            status.Add );
         var body = document.GetElementById( "body" );
         await notes.FollowAsync( body, false, () => "missing" );
         await notes.FollowAsync( body, true, () => "missing" );

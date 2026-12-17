@@ -47,6 +47,7 @@ public sealed partial class FindingsSuite
         Assert.Null( await pending );
         Assert.Same( profile, session.Project.Profile );
         Assert.Equal( version, original.ChangeVersion );
+        return;
 
         static Task UnexpectedCall() => throw new InvalidOperationException();
     }

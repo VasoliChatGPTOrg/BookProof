@@ -23,7 +23,7 @@ public sealed partial class FindingsSuite
         var navigation = new FindingNavigator( registry, analysis, host );
         using var work = new LatestOperation();
         using var previous = work.Begin();
-        using var registration = previous.Token.Register( () =>
+        await using var registration = previous.Token.Register( () =>
         {
             if ( replaceSession )
             {

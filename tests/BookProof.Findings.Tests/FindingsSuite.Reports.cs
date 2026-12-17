@@ -73,18 +73,20 @@ public sealed partial class FindingsSuite
     {
         using var analysis = new ReviewAnalysis( _ => [] );
         var session = await PreparedReportSessionAsync( analysis );
-        EditingSession? current = session;
+        var current = session;
         var reports = new ValidationReports( analysis, () => current );
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         var input = Path.GetFullPath( "protected" + extension );
         var path = "output" + extension;
         List<string> calls = [];
+        List<( string ApplicationVersion, long ProjectVersion )> written = [];
+        List<string> confirmations = [];
         var close = false;
         ValidationReportOutput output = new( "test-version",
             () => null,
             requested =>
             {
-                Assert.Equal( extension, requested );
+                calls.Add( requested );
                 return Task.FromResult<string?>( path );
             },
             () => [ input ],
@@ -96,8 +98,7 @@ public sealed partial class FindingsSuite
             },
             ( report, destination, inputs ) =>
             {
-                Assert.Equal( "test-version", report.ApplicationVersion );
-                Assert.Equal( session.ChangeVersion, report.CapturedProjectVersion );
+                written.Add( ( report.ApplicationVersion, report.CapturedProjectVersion ) );
                 Assert.Equal( Path.GetFullPath( path ), destination );
                 Assert.Equal( input, Assert.Single( inputs ) );
                 calls.Add( "write" );
@@ -109,16 +110,19 @@ public sealed partial class FindingsSuite
             },
             message =>
             {
-                Assert.False( string.IsNullOrWhiteSpace( message ) );
+                confirmations.Add( message );
                 calls.Add( "confirmed" );
             } );
         reports.Register( router, output );
         Assert.Null( await router.ExecuteAsync( command ) );
-        Assert.Equal( [ "begin", "write", "confirmed", "end" ], calls );
+        Assert.Equal( [ extension, "begin", "write", "confirmed", "end" ], calls );
         calls.Clear();
         close = true;
         Assert.Null( await router.ExecuteAsync( command ) );
-        Assert.Equal( [ "begin", "write", "end" ], calls );
+        Assert.Equal( [ extension, "begin", "write", "end" ], calls );
+        Assert.False( string.IsNullOrWhiteSpace( Assert.Single( confirmations ) ) );
+        var expected = ( "test-version", session.ChangeVersion );
+        Assert.Equal( [ expected, expected ], written );
     }
 
     // #681. A protected path or a busy output must be rejected before acquiring the shared write gate.
