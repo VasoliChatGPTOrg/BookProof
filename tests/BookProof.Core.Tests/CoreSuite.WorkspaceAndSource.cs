@@ -18,11 +18,12 @@ public sealed partial class CoreSuite
         EditingSession session = new();
         Queue<Action> pending = new();
         List<SessionChangedEventArgs> delivered = [];
+        List<EditingSession> senders = [];
         var legacy = 0;
         session.Changed += ( _, _ ) => legacy ++;
         using var observer = session.ObserveChanges( pending.Enqueue, ( current, change ) =>
         {
-            Assert.True( ReferenceEquals( current, session ) );
+            senders.Add( current );
             delivered.Add( change );
         } );
         session.SetBook( BookSide.Revision, await Sample( "revision.epub" ) );
@@ -38,6 +39,7 @@ public sealed partial class CoreSuite
             deliver();
         }
 
+        Assert.All( senders, sender => Assert.Same( session, sender ) );
         Assert.True( delivered is [ { Kind: SessionChangeKind.BookReplaced, Side: BookSide.Revision }, { Kind: SessionChangeKind.DraftChanged, Side: BookSide.Revision, Path: "book.xhtml", Dirty: true }, { Kind: SessionChangeKind.RevisionCommitted, Side: BookSide.Revision, Dirty: true }, { Kind: SessionChangeKind.Saved, Dirty: false } ] );
         Assert.True( delivered[ 1 ].Version == draftVersion && delivered[ 2 ].Version == committed && delivered[ 3 ].Version == committed );
         Assert.True( draftVersion < committed && session.HistoryCount == 1 );
@@ -80,20 +82,20 @@ public sealed partial class CoreSuite
         await Task.Run( session.Touch, TestContext.Current.CancellationToken );
         Assert.True( pending.Count == 2 && oldCalls == 0 && otherCalls == 0 );
         old.Dispose();
-        var adoptedCalls = 0;
-        using var adopted = session.ObserveChanges( deliver => deliver(), current =>
-        {
-            Assert.True( ReferenceEquals( session, current ) && !current.Dirty );
-            adoptedCalls ++;
-        } );
+        List<( EditingSession Sender, bool Dirty )> adoptedCalls = [];
+        using var adopted = session.ObserveChanges( deliver => deliver(), current => adoptedCalls.Add( ( current, current.Dirty ) ) );
         while ( pending.TryDequeue( out var deliver ) )
         {
             deliver();
         }
 
-        Assert.True( oldCalls == 0 && adoptedCalls == 0 && otherCalls == 1 );
+        Assert.True( oldCalls == 0 && otherCalls == 1 );
+        Assert.Empty( adoptedCalls );
         session.MarkSaved();
-        Assert.True( adoptedCalls == 1 && pending.Count == 1 );
+        var saved = Assert.Single( adoptedCalls );
+        Assert.Same( session, saved.Sender );
+        Assert.False( saved.Dirty );
+        Assert.Single( pending );
         other.Dispose();
         pending.Dequeue()();
         Assert.True( otherCalls == 1 && oldCalls == 0 );
