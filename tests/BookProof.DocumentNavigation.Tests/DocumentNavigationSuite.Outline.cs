@@ -12,11 +12,11 @@ public sealed partial class DocumentNavigationSuite
     {
         const string source = "<!-- <h1>Fake</h1> -->\r\n<html><body><h1>Ćirilica</h1>\r\n<h1>Ćirilica</h1><p id='p2' title='a > b'>Text</p></body></html>";
         var outline = SourceOutline.Read( source );
-        Assert.True( outline.Count == 3 );
+        Assert.Equal( 3, outline.Count );
         Assert.True( outline[ 0 ].Offset == source.IndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
         Assert.True( outline[ 1 ].Offset == source.LastIndexOf( "<h1>Ćirilica", StringComparison.Ordinal ) );
         Assert.StartsWith( "<p id='p2'", source[ outline[ 2 ].Offset .. ], StringComparison.Ordinal );
-        Assert.True( outline[ 2 ].Id == "p2" );
+        Assert.Equal( "p2", outline[ 2 ].Id );
     }
 
     // Issue #125 (FLOW-07): printed EPUB page labels stay distinct from editor pages; this protects the source

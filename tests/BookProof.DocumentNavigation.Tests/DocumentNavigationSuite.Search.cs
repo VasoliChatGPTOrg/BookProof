@@ -32,10 +32,10 @@ public sealed partial class DocumentNavigationSuite
             new SourceSearchInput( BookSide.Revision, "one.xhtml", "first needle needle", false ),
             new SourceSearchInput( BookSide.Revision, "two.xhtml", "second needle", false )
         };
-        Assert.True( SourceSearch.Find( inputs, "first needle needle second", ct: TestContext.Current.CancellationToken ).Matches.Count == 0 );
+        Assert.Empty( SourceSearch.Find( inputs, "first needle needle second", ct: TestContext.Current.CancellationToken ).Matches );
         var limited = SourceSearch.Find( inputs, "needle", 2, ct: TestContext.Current.CancellationToken );
         Assert.True( limited is { Truncated: true, Matches.Count: 2 } && limited.Matches.All( m => m.Document.Path == "one.xhtml" ) );
-        Assert.True( SourceSearch.Find( inputs, "", 2, ct: TestContext.Current.CancellationToken ).Matches.Count == 0 );
+        Assert.Empty( SourceSearch.Find( inputs, "", 2, ct: TestContext.Current.CancellationToken ).Matches );
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
         var stopped = false;
@@ -71,7 +71,7 @@ public sealed partial class DocumentNavigationSuite
         Assert.True( session.UndoDraft( css ) && css.Draft == css.Baseline );
         Assert.True( session.Open( BookSide.Original, css.Path ).ReadOnly );
         Assert.True( session.Open( BookSide.Original, "book.opf" ).ReadOnly );
-        Assert.True( !session.CanEditSource( BookSide.Revision, "asset.bin" ) );
+        Assert.False( session.CanEditSource( BookSide.Revision, "asset.bin" ) );
     }
 
     // Introduced by 5ba2f3ab "Separate rendered proofreading search from raw EPUB source search" (no issue cited):
@@ -118,7 +118,7 @@ public sealed partial class DocumentNavigationSuite
                 query );
         }
 
-        Assert.True( SourceSearch.FindRendered( new[] { input }, "NoteNeedle", resources, ct: TestContext.Current.CancellationToken ).Matches.Count == 1 );
+        Assert.Single( SourceSearch.FindRendered( new[] { input }, "NoteNeedle", resources, ct: TestContext.Current.CancellationToken ).Matches );
         var limited = SourceSearch.FindRendered( new[] { input }, "Needle", resources, limit: 1, ct: TestContext.Current.CancellationToken );
         Assert.True( limited is { Truncated: true, Matches.Count: 1 } );
         var broken = input with
@@ -132,7 +132,7 @@ public sealed partial class DocumentNavigationSuite
         {
             Source = "<html xmlns='http://www.w3.org/1999/xhtml'><head/><body>Unsupported direct text</body></html>"
         };
-        Assert.True( SourceSearch.FindRendered( new[] { noBlock }, "Unsupported", resources, ct: TestContext.Current.CancellationToken ).Unmapped == 1 );
+        Assert.Equal( 1, SourceSearch.FindRendered( new[] { noBlock }, "Unsupported", resources, ct: TestContext.Current.CancellationToken ).Unmapped );
         var first = input with
         {
             Path = "first.xhtml",
@@ -356,7 +356,7 @@ public sealed partial class DocumentNavigationSuite
         session.UpdateDraft( buffer, source.Replace( body, "<p>repeat<b id='one'>word</b>repeat<b id='two'>word</b></p>" ) );
         var repeated = buffer.Draft;
         var hits = Find( "repeatword" ).Matches;
-        Assert.True( hits.Count == 2 );
+        Assert.Equal( 2, hits.Count );
         undo = session.ApplyReplacement( session.PreviewReplacement( hits, "X" ) );
         Assert.Contains( "<p>X<b id='one'></b>X<b id='two'></b></p>", buffer.Draft );
         session.ApplyReplacement( undo );
@@ -387,7 +387,7 @@ public sealed partial class DocumentNavigationSuite
         var resources = ImmutableDictionary<BookSide, IReadOnlyDictionary<string, ImmutableArray<byte>>>.Empty;
         Reject( Rendered( "😀\nNext" ).Matches, "X", "generated separator" );
         var partial = Rendered( "\uD83D", new( UseRegex: true ) ).Matches.Where( m => m.TextRanges is null ).ToArray();
-        Assert.True( partial.Length == 1 );
+        Assert.Single( partial );
         Reject( partial, "X", "partial text boundary" );
         var split = SourceSearch.Find( [ Input() ], "\uD83D", options: new( UseRegex: true ), ct: TestContext.Current.CancellationToken ).Matches;
         Reject( split, "X", "Unicode scalar" );

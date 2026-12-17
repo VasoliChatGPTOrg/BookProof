@@ -122,7 +122,7 @@ public sealed partial class DocumentNavigationSuite
         buffer.Update( "<html" );
         Assert.True( buffer.Error is not null );
         using var map = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( revision, [ buffer ] ) );
-        Assert.True( map.Map( new( BookSide.Original, "a.html", "p", 6 ), BookSide.Revision )?.Location.TextOffset == 15 );
+        Assert.Equal( 15, map.Map( new( BookSide.Original, "a.html", "p", 6 ), BookSide.Revision )?.Location.TextOffset );
         Assert.True( map.Map( new( BookSide.Original, "a.html", "missing" ), BookSide.Revision ) is null );
         var other = await Html( "<p>Different</p>" );
         using var unrelated = new NavigationMap( NavigationInput.Capture( original, [] ), NavigationInput.Capture( other, [] ) );
@@ -140,8 +140,8 @@ public sealed partial class DocumentNavigationSuite
         var mapping = new PageMapping();
         Assert.True( map.FromPdf( 2, mapping, BookSide.Revision ) is null );
         mapping.Calibrate( map.OriginalPages[ 0 ], 1 );
-        Assert.True( map.FromPdf( 2, mapping, BookSide.Revision )?.Location.ElementId == "beta" );
-        Assert.True( map.PageFor( new( BookSide.Revision, "revision.html", "beta", 1 ) )?.Label == "ii" );
+        Assert.Equal( "beta", map.FromPdf( 2, mapping, BookSide.Revision )?.Location.ElementId );
+        Assert.Equal( "ii", map.PageFor( new( BookSide.Revision, "revision.html", "beta", 1 ) )?.Label );
         mapping.Calibrate( map.OriginalPages[ 1 ], 1 );
         Assert.True( map.FromPdf( 1, mapping, BookSide.Revision ) is null );
         Assert.True( map.FromPdf( 3, mapping, BookSide.Original ) is null && map.OriginalPages[ 0 ].Label == "i" );
