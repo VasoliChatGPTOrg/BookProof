@@ -1,5 +1,5 @@
-using Vipl.BookProof.SourceModel.Localization;
 using System.Text.Json.Serialization;
+using Vipl.BookProof.SourceModel.Localization;
 
 namespace Vipl.BookProof.SourceEditing;
 

@@ -1,6 +1,5 @@
 using Vipl.BookProof.DocumentNavigation;
 using Vipl.BookProof.Modules;
-using Vipl.BookProof.ReviewEngine;
 
 namespace Vipl.BookProof.Navigation;
 

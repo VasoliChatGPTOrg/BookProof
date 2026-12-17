@@ -1,8 +1,8 @@
-using Vipl.BookProof.BookModel.Localization;
 using System.Text.RegularExpressions;
 using AngleSharp.Css.Dom;
 using AngleSharp.Css.Dom.Events;
 using AngleSharp.Css.Parser;
+using Vipl.BookProof.BookModel.Localization;
 
 namespace Vipl.BookProof.SourceEditing;
 

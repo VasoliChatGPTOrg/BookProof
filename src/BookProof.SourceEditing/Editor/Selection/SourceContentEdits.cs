@@ -65,10 +65,14 @@ public sealed class SourceContentEdits( ISourceEditHost host, SourceCommandWorkf
     public bool IsCurrent( ContentDialogContext context ) => IsCurrent( context.Selection ) && context.Version == host.Session.ChangeVersion;
 
     /// <summary>Preview and confirm a removal against the same document version and selection.</summary>
-    public Task RemoveAsync( string command, string message, string stale, string status,
+    public Task RemoveAsync( string command,
+        string message,
+        string stale,
+        string status,
         SourceRemoval remove,
         Func<ContentSelection, LatestOperation.Ticket, Task<string>>? describe,
-        Func<string, Task<bool>> confirm ) => RunDialogAsync( command, async ( context, work ) =>
+        Func<string, Task<bool>> confirm ) => RunDialogAsync( command,
+            async ( context, work ) =>
     {
         var input = context.Selection;
         var detail = describe is null ? message : await describe( input, work );

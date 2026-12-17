@@ -1,8 +1,8 @@
-using Vipl.BookProof.SourceModel.Localization;
-using Vipl.BookProof.BlockEditing.Localization;
 using System.Net;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Vipl.BookProof.BlockEditing.Localization;
+using Vipl.BookProof.SourceModel.Localization;
 
 namespace Vipl.BookProof.SourceEditing;
 

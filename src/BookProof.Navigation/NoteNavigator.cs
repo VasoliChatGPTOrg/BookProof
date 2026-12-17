@@ -1,5 +1,4 @@
 using AngleSharp.Dom;
-using Vipl.BookProof.Markup;
 
 namespace Vipl.BookProof.Navigation;
 
@@ -44,7 +43,8 @@ public sealed class NoteNavigator( Func<EditingSession?> current, Func<SourceBuf
         await open( new DocumentLocation( buffer.Side, target.Path )
         {
             ElementId = target.Fragment
-        }, () => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( buffer.Side ), book ) );
+        },
+            () => ReferenceEquals( current(), session ) && ReferenceEquals( session.BookFor( buffer.Side ), book ) );
     }
 
     /// <summary>

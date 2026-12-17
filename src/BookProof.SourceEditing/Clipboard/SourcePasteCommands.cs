@@ -12,7 +12,8 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
     Action<string> report,
     Func<string, string> text )
 {
-    public void Register<T, TTable>( CommandRegistry<T> router, Func<string?> unavailable,
+    public void Register<T, TTable>( CommandRegistry<T> router,
+        Func<string?> unavailable,
         Func<ClipboardContent, CancellationToken, TTable> parse,
         Func<TTable, Task<bool?>> preview,
         Func<string, int, int, TTable, bool, ValidationProfile, CancellationToken, SourceStructureResult> insert,
@@ -22,13 +23,17 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
         router.Register( "paste", () => PasteAsync( null ), unavailable );
         router.Register( "paste-plain", () => PasteAsync( PasteMode.PlainText ), unavailable );
 
-        Task PasteTableAsync() => RunAsync( "table-from-clipboard", false,
-            ( content, _, ct ) => parse( content, ct ), preview,
+        Task PasteTableAsync() => RunAsync( "table-from-clipboard",
+            false,
+            ( content, _, ct ) => parse( content, ct ),
+            preview,
             ( context, _, table, header, ct ) => insert( context.Selection.Source.Text, context.Selection.Range.Anchor,
-                context.Selection.Range.Active, table, header, context.Profile, ct ), tableStatus );
+                context.Selection.Range.Active, table, header, context.Profile, ct ),
+            tableStatus );
     }
 
-    private Task PasteAsync( PasteMode? requested ) => RunAsync( "paste", true,
+    private Task PasteAsync( PasteMode? requested ) => RunAsync( "paste",
+        true,
         ( content, profile, ct ) => ClipboardSanitizer.Prepare( content, PasteMode.SupportedFormatting, profile, ct ),
         preview => requested is null ? choose( preview ) : Task.FromResult( requested ),
         ( context, content, _, mode, ct ) =>
@@ -39,13 +44,16 @@ public sealed class SourcePasteCommands( SourceContentEdits edits,
                 return SourcePaste.Apply( source, range.Anchor, range.Active, content, mode, context.Profile, ct );
             var reduced = SourceParagraphKeys.ReplaceAcrossBlocks( source, range.Anchor, range.Active, "", ct );
             return SourcePaste.Apply( reduced.Text, reduced.Anchor, reduced.Active, content, mode, context.Profile, ct );
-        }, () => text( "PasteAddedToDraft" ) );
+        },
+        () => text( "PasteAddedToDraft" ) );
 
-    private Task RunAsync<TPreview, TChoice>( string command, bool restoreFocus,
+    private Task RunAsync<TPreview, TChoice>( string command,
+        bool restoreFocus,
         Func<ClipboardContent, ValidationProfile, CancellationToken, TPreview> prepare,
         Func<TPreview, Task<TChoice?>> confirm,
         Func<ContentDialogContext, ClipboardContent, TPreview, TChoice, CancellationToken, SourceStructureResult> transform,
-        Func<string> status ) where TChoice : struct => edits.RunDialogAsync( command, async ( context, work ) =>
+        Func<string> status ) where TChoice : struct => edits.RunDialogAsync( command,
+            async ( context, work ) =>
     {
         var resumeEditing = restoreFocus && ( acrossBlocks( context.Selection.Design ) || editingParagraph() );
         var content = await read( work.Token );
