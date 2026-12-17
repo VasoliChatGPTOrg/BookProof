@@ -1,8 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.IO.Compression;
-using System.Text;
-using System.Xml.Linq;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;

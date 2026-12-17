@@ -1,5 +1,3 @@
-using System.Text;
-using System.Xml.Linq;
 using Vipl.BookProof.Core;
 
 namespace Vipl.BookProof.TestFixtures;

@@ -1,4 +1,3 @@
-using System.Xml.Linq;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Markup;
 

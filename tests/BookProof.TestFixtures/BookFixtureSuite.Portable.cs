@@ -1,5 +1,4 @@
 using System.IO.Compression;
-using System.Text;
 
 namespace Vipl.BookProof.TestFixtures;
 

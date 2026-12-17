@@ -1,8 +1,3 @@
-using Vipl.BookProof.BookModel;
-using System.Text;
-using System.Xml.Linq;
-using Vipl.BookProof.Core;
-
 namespace Vipl.BookProof.TestFixtures;
 
 // #643. Shared document-only inputs deliberately have no project or workspace dependencies.
