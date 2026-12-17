@@ -6,8 +6,8 @@ using Vipl.BookProof.Review.Localization;
 using Vipl.BookProof.ReviewEngine;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Synchronization;
-using Vipl.BookProof.UI.Localization;
 using Vipl.BookProof.TestFixtures;
+using Vipl.BookProof.UI.Localization;
 
 namespace Vipl.BookProof.Review.Tests;
 
