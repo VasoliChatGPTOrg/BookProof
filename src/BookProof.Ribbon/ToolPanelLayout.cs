@@ -48,10 +48,28 @@ public sealed class ToolPanelLayout
 
     public bool Contains( string id ) => _panels.ContainsKey( id );
 
-    public PanelView<TControl>? CreateView<TContext, TControl>( string id, TContext context ) =>
-        _panels.GetValueOrDefault( id ) is PanelDefinition<TContext, TControl> panel ? panel.Create( context ) : null;
+    public PanelViews<TControl> Views<TControl>() => new( _panels.Values );
 
     public string? Title( string id ) => _panels.GetValueOrDefault( id )?.Title();
 
     public IEnumerable<PanelPlacement> Actions( string id ) => _actions[ id ];
+}
+
+/// <summary>Bind window services once. Only an installed panel being opened can construct its controls.</summary>
+public sealed class PanelViews<TControl>
+{
+    private readonly IEnumerable<PanelDefinition> _definitions;
+    private readonly Dictionary<string, Func<PanelView<TControl>>> _factories = new( StringComparer.Ordinal );
+
+    internal PanelViews( IEnumerable<PanelDefinition> definitions ) => _definitions = definitions;
+
+    public void Bind<TContext>( Func<TContext> context )
+    {
+        foreach ( var panel in _definitions.OfType<PanelDefinition<TContext, TControl>>() )
+        {
+            _factories.Add( panel.Id, () => panel.Create( context() ) );
+        }
+    }
+
+    public PanelView<TControl>? Create( string id ) => _factories.GetValueOrDefault( id )?.Invoke();
 }

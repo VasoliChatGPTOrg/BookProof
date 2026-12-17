@@ -18,7 +18,8 @@ public sealed class AutomationModule : IBookProofModule, ILocalizedModule, IStyl
 
     public void Register( IServiceCollection services )
     {
-        services.AddSingleton( new PanelDefinition( "automation", () => AutomationText.AutomationPanel ) );
+        services.AddSingleton<PanelDefinition>( new PanelDefinition<AutomationPanel, Control>( "automation", () => AutomationText.AutomationPanel,
+            panel => new( panel.Build() ) ) );
         services.AddScoped<ISessionParticipant<EditingSession>, AutomationSession>();
         services.AddSingleton( provider => new RuleLibraryStore( provider.GetRequiredService<IWorkspacePreferences>().PathFor( RuleLibraryStore.SettingsFileName ) ) );
     }

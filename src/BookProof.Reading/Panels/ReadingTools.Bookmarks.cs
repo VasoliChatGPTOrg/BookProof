@@ -18,7 +18,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
 
     public BookBookmark? SelectedBookmark => _bookmarksPanel?.Selected;
 
-    public Control BookmarksPanelContent()
+    internal Control BookmarksPanelContent()
     {
         _bookmarksPanel = new( host.Names,
             () => host.StartCommand( BookmarkCommands.Go ),
@@ -31,7 +31,7 @@ public sealed partial class ReadingTools( IReadingToolsHost host )
         return _bookmarksPanel.Content;
     }
 
-    public void ShowBookmarks( string? select = null )
+    internal void ShowBookmarks( string? select = null )
     {
         if ( _bookmarksPanel is null )
             return;
