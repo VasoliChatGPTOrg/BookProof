@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using System.Text;
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
@@ -16,12 +15,9 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "An import cannot replace a plan already saved by a second view" ) ]
     public async Task ProtectsCompetingSave()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithoutRevision( factory,
-            async ( session, first, reader ) =>
+        await WithoutRevision( async ( session, first, reader ) =>
         {
-            using SessionScope<EditingSession> next = new( factory, session );
+            using SessionScope<EditingSession> next = new( Factory, session );
             TaskCompletionSource<ImmutableArray<byte>> read = new( TaskCreationOptions.RunContinuationsAsynchronously );
             var pending = reader.ImportPlanAsync( PickPlan, ( _, _ ) => read.Task );
             Assert.False( pending.IsCompleted );
@@ -41,10 +37,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "A UTF-8 signature is allowed and an invalid byte inside a rule refuses the entire import" ) ]
     public async Task RejectsInvalidBytes()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithoutRevision( factory,
-            async ( session, _, editor ) =>
+        await WithoutRevision( async ( session, _, editor ) =>
         {
             var text = AutomationPlanFile.Serialize( Plan( "colour" ) );
             ImmutableArray<byte> bytes = [ .. Encoding.UTF8.Preamble, .. Encoding.UTF8.GetBytes( text ) ];
@@ -65,10 +58,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Only the current export can write after a picker or report its final outcome" ) ]
     public async Task RestrictsExports()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithoutRevision( factory,
-            async ( _, scope, editor ) =>
+        await WithoutRevision( async ( _, scope, editor ) =>
         {
             editor.Keep( Plan( "aroma" ) );
             TaskCompletionSource<string?> picker = new( TaskCreationOptions.RunContinuationsAsynchronously );
@@ -98,10 +88,10 @@ public sealed partial class AutomationSuite
     }
 
     // #598. Portable plans must remain usable before the first book opens.
-    private static async Task WithoutRevision( IServiceScopeFactory factory, Func<EditingSession, SessionScope<EditingSession>, AutomationSession, Task> run )
+    private async Task WithoutRevision( Func<EditingSession, SessionScope<EditingSession>, AutomationSession, Task> run )
     {
         EditingSession session = new();
-        using SessionScope<EditingSession> scope = new( factory, session );
+        using SessionScope<EditingSession> scope = new( Factory, session );
         await run( session, scope, scope.Find<AutomationSession>()! );
         Assert.True( session.Project.After is null && !session.CanUndo );
     }

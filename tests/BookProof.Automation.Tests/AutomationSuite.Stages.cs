@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preparation;
@@ -13,10 +12,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Rejecting one change of the shown dry run reconsiders the plan and Apply writes only the accepted changes" ) ]
     public async Task ReevaluatesRejectedChanges()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, _, editor ) =>
+        await WithEditor( async ( session, _, editor ) =>
         {
             TransformRuleSet spelling = new( [ TextTransformRule.Create( "Spelling", TextMatchKind.Literal, "judgement", "judgment" ) ] );
             editor.Keep( new( [ AutomationStage.Of( "Spelling", spelling ) ] ) );
@@ -38,10 +34,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "A partial Apply preserves execution order, ignores disabled rows and creates one undo step" ) ]
     public async Task AppliesEnabledRows()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, _, editor ) =>
+        await WithEditor( async ( session, _, editor ) =>
         {
             var original = session.Project.After!.GetDocumentSource( "book.xhtml" );
             var first = Plan( "scent" ).Stages[ 0 ];
@@ -68,14 +61,11 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Apply cannot use an old plan or a matching document in a replacement book" ) ]
     public async Task RejectsStalePlans()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, view, editor ) =>
+        await WithEditor( async ( session, view, editor ) =>
         {
             editor.Keep( Plan( "scent" ) );
             Assert.True( await PreviewPlan( editor ) is { Files.Length: 1 } );
-            using SessionScope<EditingSession> peer = new( factory, session );
+            using SessionScope<EditingSession> peer = new( Factory, session );
             peer.Find<AutomationSession>()!.Keep( Plan( "flavour" ) );
             session.MarkSaved();
             Assert.True( await editor.ApplyAsync( [ 0 ], ct: TestContext.Current.CancellationToken ) is null );
@@ -94,12 +84,9 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Neither a new stage nor replacement rules overwrite another view's saved plan" ) ]
     public async Task ProtectsConcurrentEdits()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, first, editor ) =>
+        await WithEditor( async ( session, first, editor ) =>
         {
-            using SessionScope<EditingSession> second = new( factory, session );
+            using SessionScope<EditingSession> second = new( Factory, session );
             var peer = second.Find<AutomationSession>()!;
             editor.Keep( Plan( "aroma" ) );
             second.OnChanged();
@@ -122,17 +109,14 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Retiring the editor or replacing its revision discards a late answer" ) ]
     public async Task DiscardsLateAnswers()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, first, editor ) =>
+        await WithEditor( async ( session, first, editor ) =>
         {
             TaskCompletionSource<AutomationStage?> answer = new( TaskCreationOptions.RunContinuationsAsynchronously );
             var retired = editor.EditStageAsync( null, _ => answer.Task );
             first.Dispose();
             answer.SetResult( Plan( "aroma" ).Stages[ 0 ] );
             Assert.True( await retired is null && session.Workspace.AutomationPlan is null );
-            using SessionScope<EditingSession> second = new( factory, session );
+            using SessionScope<EditingSession> second = new( Factory, session );
             TaskCompletionSource<AutomationStage?> replacement = new( TaskCreationOptions.RunContinuationsAsynchronously );
             var replaced = second.Find<AutomationSession>()!.EditStageAsync( null, _ => replacement.Task );
             var other = await RevisionSessionAsync();
@@ -148,10 +132,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Rule edits keep scope and enablement and stage actions follow the selected row" ) ]
     public async Task PreservesRuleScope()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( session, _, editor ) =>
+        await WithEditor( async ( session, _, editor ) =>
         {
             var initial = Plan( "aroma" ).Stages[ 0 ];
             var next = Plan( "scent" ).Stages[ 0 ];
@@ -178,10 +159,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "The stage limit applies to additions only and an invalid selection is harmless" ) ]
     public async Task EnforcesStageLimit()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        await WithEditor( factory,
-            async ( _, _, editor ) =>
+        await WithEditor( async ( _, _, editor ) =>
         {
             var initial = Plan( "scent" ).Stages[ 0 ];
             editor.Keep( new( [ .. Enumerable.Repeat( initial, AutomationPlan.MaximumStages ) ] ) );
@@ -196,10 +174,10 @@ public sealed partial class AutomationSuite
         } );
     }
 
-    private static async Task WithEditor( IServiceScopeFactory factory, Func<EditingSession, SessionScope<EditingSession>, AutomationSession, Task> run )
+    private async Task WithEditor( Func<EditingSession, SessionScope<EditingSession>, AutomationSession, Task> run )
     {
         var session = await RevisionSessionAsync();
-        using SessionScope<EditingSession> view = new( factory, session );
+        using SessionScope<EditingSession> view = new( Factory, session );
         await run( session, view, view.Find<AutomationSession>()! );
     }
 

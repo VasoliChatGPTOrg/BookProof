@@ -7,8 +7,15 @@ using Xunit;
 
 namespace Vipl.BookProof.Automation.Tests;
 
-public sealed partial class AutomationSuite : BookFixtureSuite
+public sealed partial class AutomationSuite : BookFixtureSuite, IAsyncDisposable
 {
+    // #667. xUnit creates one suite per test. Omission and rule library checks never start the module.
+    private readonly Lazy<ServiceProvider> _provider = new( () => ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] ) );
+
+    private IServiceScopeFactory Factory => _provider.Value.GetRequiredService<IServiceScopeFactory>();
+
+    public ValueTask DisposeAsync() => _provider.IsValueCreated ? _provider.Value.DisposeAsync() : ValueTask.CompletedTask;
+
     private static AutomationPlan Plan( string replacement )
     {
         var rules = ReviewRules( replacement );
@@ -61,14 +68,11 @@ public sealed partial class AutomationSuite : BookFixtureSuite
 
     // #648 and #598. Save the plan before notifying other participants. Equal files must not create edits.
     [ Fact( DisplayName = "A second view adopts a plan change once without borrowing its dry run" ) ]
-    public async Task SharesChangesWithoutPreview()
+    public void SharesChangesWithoutPreview()
     {
-        var module = new AutomationModule();
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
-        using SessionScope<EditingSession> first = new( factory, session );
-        using SessionScope<EditingSession> next = new( factory, session );
+        using SessionScope<EditingSession> first = new( Factory, session );
+        using SessionScope<EditingSession> next = new( Factory, session );
         var writer = first.Find<AutomationSession>()!;
         var reader = next.Find<AutomationSession>()!;
         var plan = Plan( "scent" );
@@ -90,12 +94,9 @@ public sealed partial class AutomationSuite : BookFixtureSuite
     [ Fact( DisplayName = "Retiring the first view cancels only its pending plan read" ) ]
     public async Task RetiresOnlyPendingView()
     {
-        var module = new AutomationModule();
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
-        using SessionScope<EditingSession> first = new( factory, session );
-        using SessionScope<EditingSession> next = new( factory, session );
+        using SessionScope<EditingSession> first = new( Factory, session );
+        using SessionScope<EditingSession> next = new( Factory, session );
         TaskCompletionSource release = new( TaskCreationOptions.RunContinuationsAsynchronously );
         var accepted = new List<string>();
         var retired = Read( first, "retired" );
@@ -121,11 +122,8 @@ public sealed partial class AutomationSuite : BookFixtureSuite
     [ Fact( DisplayName = "A new file choice and a subsequent stage edit each retire the prior import" ) ]
     public async Task CancelsSupersededImport()
     {
-        var module = new AutomationModule();
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         EditingSession session = new();
-        using SessionScope<EditingSession> document = new( factory, session );
+        using SessionScope<EditingSession> document = new( Factory, session );
         var automation = document.Find<AutomationSession>()!;
         await automation.ImportAsync( async older =>
         {
@@ -144,14 +142,11 @@ public sealed partial class AutomationSuite : BookFixtureSuite
     [ Fact( DisplayName = "Cancel and replacement discard the dry run without touching the revision or history" ) ]
     public async Task DiscardsCancelledPreview()
     {
-        var module = new AutomationModule();
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ module ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
         var book = await Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", "revision.epub" ), ct: TestContext.Current.CancellationToken );
         var source = book.GetDocumentSource( "book.xhtml" );
         EditingSession session = new();
         session.SetBook( BookSide.Revision, book );
-        using SessionScope<EditingSession> document = new( factory, session );
+        using SessionScope<EditingSession> document = new( Factory, session );
         var automation = document.Find<AutomationSession>()!;
         automation.Keep( Plan( "scent" ) );
         session.MarkSaved();

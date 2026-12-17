@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Vipl.BookProof.Core;
 using Vipl.BookProof.Modules;
 using Xunit;
@@ -37,9 +36,7 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "Import and export need no revision and a missing view cannot run any action" ) ]
     public async Task AllowsFileCommandsWithoutRevision()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        using SessionScope<EditingSession> view = new( factory, new() );
+        using SessionScope<EditingSession> view = new( Factory, new() );
         var active = view.Find<AutomationSession>();
         List<string> executed = [];
         AutomationCommands commands = new( () => active, () => "revision", () => false, key => "localized/" + key );
@@ -75,11 +72,8 @@ public sealed partial class AutomationSuite
     [ Fact( DisplayName = "The router rechecks the running state and selection without re-registering the plan" ) ]
     public async Task RechecksPlanState()
     {
-        await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new AutomationModule() ] );
-        var factory = provider.GetRequiredService<IServiceScopeFactory>();
-        EditingSession session = new();
-        session.SetBook( BookSide.Revision, await Book.LoadAsync( Path.Combine( AppContext.BaseDirectory, "Samples", "revision.epub" ), ct: TestContext.Current.CancellationToken ) );
-        using SessionScope<EditingSession> view = new( factory, session );
+        var session = await RevisionSessionAsync();
+        using SessionScope<EditingSession> view = new( Factory, session );
         var active = view.Find<AutomationSession>()!;
         var chosen = false;
         AutomationCommands commands = new( () => active, () => null, () => chosen, key => key );
