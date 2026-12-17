@@ -11,11 +11,8 @@
     <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Projects" ProjectPath="../../src/BookProof.Projects/BookProof.Projects.csproj" />
     <BookProofModuleReference Include="BookProof.Module.Validation" ProjectPath="../../src/BookProof.Validation/BookProof.Validation.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.ReviewEngine" ProjectPath="../../src/BookProof.ReviewEngine/BookProof.ReviewEngine.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.TextComparison" ProjectPath="../../src/BookProof.TextComparison/BookProof.TextComparison.csproj" />
     <None Include="../../samples/revision.epub;../../samples/original.html" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../BookProof.TestFixtures/BookProof.TestFixtures.csproj" />
     <BookProofModuleReference Include="BookProof.Module.RichContent" ProjectPath="../../src/BookProof.RichContent/BookProof.RichContent.csproj" />
-    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
   </ItemGroup>
 </Project>

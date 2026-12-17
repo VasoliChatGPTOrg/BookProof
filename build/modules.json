@@ -865,7 +865,7 @@
         "lib/net11.0/sr-Latn/BookProof.RichContent.resources.dll",
         "lib/net11.0/sr-Cyrl/BookProof.RichContent.resources.dll"
       ],
-      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Notes", "BookProof.Module.BlockEditing", "BookProof.Module.DocumentNavigation", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.ReviewEngine", "BookProof.Module.WorkspaceModel", "BookProof.Module.TextComparison"],
+      "dependencies": ["BookProof.Module.BookModel", "BookProof.Module.Markup", "BookProof.Module.Projection", "BookProof.Module.SourceModel", "BookProof.Module.Projects", "BookProof.Module.Validation", "BookProof.Module.DocumentModel", "BookProof.Module.StyleEngine", "BookProof.Module.Composition", "BookProof.Module.Core", "BookProof.Module.Notes", "BookProof.Module.BlockEditing", "BookProof.Module.EpubNavigation", "BookProof.Module.Generators", "BookProof.Module.UI", "BookProof.Module.WorkspaceModel"],
       "inputs": ["build/test-host", "samples/original.html", "samples/revision.epub", "tests/BookProof.TestFixtures"],
       "tests": [
         {
@@ -1107,11 +1107,14 @@
       "dependencies": [
         "BookProof.Module.BookModel",
         "BookProof.Module.Core",
+        "BookProof.Module.DocumentNavigation",
         "BookProof.Module.EpubNavigation",
         "BookProof.Module.Markup",
         "BookProof.Module.Projection",
         "BookProof.Module.Projects",
         "BookProof.Module.ReviewEngine",
+        "BookProof.Module.RichContent",
+        "BookProof.Module.SourceModel",
         "BookProof.Module.StyleEngine",
         "BookProof.Module.TextComparison",
         "BookProof.Module.Validation",

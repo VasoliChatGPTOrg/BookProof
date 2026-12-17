@@ -16,6 +16,9 @@
     <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../../src/BookProof.Core/BookProof.Core.csproj" />
     <BookProofModuleReference Include="BookProof.Module.EpubNavigation" ProjectPath="../../src/BookProof.EpubNavigation/BookProof.EpubNavigation.csproj" />
     <BookProofModuleReference Include="BookProof.Module.StyleEngine" ProjectPath="../../src/BookProof.StyleEngine/BookProof.StyleEngine.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.DocumentNavigation" ProjectPath="../../src/BookProof.DocumentNavigation/BookProof.DocumentNavigation.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.RichContent" ProjectPath="../../src/BookProof.RichContent/BookProof.RichContent.csproj" />
+    <BookProofModuleReference Include="BookProof.Module.SourceModel" ProjectPath="../../src/BookProof.SourceModel/BookProof.SourceModel.csproj" />
     <None Include="../../samples/revision.epub;../../samples/original.html" Link="Samples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
