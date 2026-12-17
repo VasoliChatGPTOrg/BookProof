@@ -26,7 +26,8 @@ public sealed class ToolPanelLayout
             }
         }
 
-        var extensions = _panels.Values.Where( panel => panel.DefaultRegion.HasValue )
+        var extensions = _panels.Values
+            .Where( panel => panel.DefaultRegion.HasValue )
             .OrderBy( panel => panel.Id, StringComparer.Ordinal )
             .Select( panel => ( panel.Id, panel.DefaultRegion.GetValueOrDefault() ) );
         Panes = [ .. WorkspaceDockingState.AdditionalPanes.Where( pane => Contains( pane.Id ) ), .. extensions ];
@@ -85,8 +86,8 @@ public sealed class PanelViews<TControl>
     {
         if ( _factories.TryGetValue( id, out var create ) )
             return create();
-        if ( _definitions.GetValueOrDefault( id ) is { HasView: true } )
-            throw new InvalidOperationException( _invalid( id ) );
-        return null;
+        return _definitions.GetValueOrDefault( id ) is { HasView: true }
+            ? throw new InvalidOperationException( _invalid( id ) )
+            : null;
     }
 }
