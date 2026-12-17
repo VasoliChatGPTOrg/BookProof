@@ -1,4 +1,3 @@
-using Vipl.BookProof.Core;
 using Xunit;
 
 namespace Vipl.BookProof.EditorSurfaces.Tests;
@@ -9,7 +8,12 @@ public sealed partial class EditorSurfacesSuite
     [ Fact( DisplayName = "Only adjacent books offer text alignment" ) ]
     public void AlignsOnlyBookPairs()
     {
-        var state = new WorkspaceState { Mode = WorkMode.Compare, ThreeWay = true, OriginalReferenceHidden = true };
+        var state = new WorkspaceState
+        {
+            Mode = WorkMode.Compare,
+            ThreeWay = true,
+            OriginalReferenceHidden = true
+        };
         var hidden = new DocumentColumns( state, true, true );
         Assert.Equal( 2, hidden.Count );
         Assert.False( hidden.Preview );
@@ -27,7 +31,11 @@ public sealed partial class EditorSurfacesSuite
     [ Fact( DisplayName = "Print columns require a revision and persist their own widths" ) ]
     public void SeparatesPrintWidths()
     {
-        var state = new WorkspaceState { Mode = WorkMode.Edit, ThreeWay = true };
+        var state = new WorkspaceState
+        {
+            Mode = WorkMode.Edit,
+            ThreeWay = true
+        };
         Assert.Equal( 0, new DocumentColumns( state, false, true ).Count );
         var print = new DocumentColumns( state, true, true );
         Assert.Equal( 2, print.Count );

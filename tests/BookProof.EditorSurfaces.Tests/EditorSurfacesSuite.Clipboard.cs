@@ -15,12 +15,26 @@ public sealed partial class EditorSurfacesSuite
         var session = RevisionSession( await ChapterBook( ( First.Path, "<p>Alpha</p><p>Beta</p>" ) ) );
         var buffer = session.Open( Side, First.Path );
         var view = session.Workspace.ViewFor( Side, First.Path );
-        view.Selection = new( First with { BlockIndex = 1, TextOffset = 2 }, First with { BlockIndex = 0, TextOffset = 1 } );
+        view.Selection = new( First with
+        {
+            BlockIndex = 1,
+            TextOffset = 2
+        }, First with
+        {
+            BlockIndex = 0,
+            TextOffset = 1
+        } );
         var host = new ClipboardHost( session );
         DocumentViews views = new();
         DesignRangeController ranges = new( host, views, new( error => throw error ) );
         string? copied = null;
-        EditorClipboard clipboard = new( host, views, ranges, _ => false, () => null, key => key, ( source, value, start, end ) =>
+        EditorClipboard clipboard = new( host,
+            views,
+            ranges,
+            _ => false,
+            () => null,
+            key => key,
+            ( source, value, start, end ) =>
         {
             copied = value;
             Assert.Same( buffer, source );
@@ -48,7 +62,9 @@ public sealed partial class EditorSurfacesSuite
     private sealed class ClipboardHost( EditingSession session ) : IDesignRangeHost
     {
         public EditingSession Session => session;
+
         public bool UsesCode => false;
+
         internal string? Replacement { get; private set; }
 
         public Task ReplaceAsync( string value )
