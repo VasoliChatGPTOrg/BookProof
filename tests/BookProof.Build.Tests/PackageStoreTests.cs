@@ -106,6 +106,32 @@ public sealed class PackageStoreTests : IDisposable
         Assert.Empty( store.SelectPackages() );
     }
 
+    // #666, #670. Run 2138 restored a valid Core archive from another build. Preferences had tested different bytes.
+    [ Fact ]
+    public void TestOnlyChangesKeepThePackageUsedByConsumers()
+    {
+        var upstream = PrepareUpstream();
+        var candidate = Path.Combine( upstream, "candidates", _producer.FileName );
+        Directory.CreateDirectory( Path.GetDirectoryName( candidate )! );
+        var original = Path.Combine( upstream, _producer.FileName );
+        File.Move( original, candidate );
+        File.Move( original + ".json", candidate + ".json" );
+        var pinned = PackageVerifier.Hash( candidate );
+        var edited = _producer with
+        {
+            Fingerprint = "revised tests"
+        };
+        Directory.CreateDirectory( Cache );
+        var competing = Package( edited, [], "", "another build" );
+        Assert.NotEqual( pinned, competing );
+        Assert.False( _store.Cached( edited ) );
+        _store.Upstream( edited, true );
+        Assert.Equal( Commit, _store.Retest( edited ) );
+        Assert.Equal( pinned, _store.Candidate( edited, Commit ) );
+        _store.Promote( edited, Commit, pinned );
+        Assert.True( _store.Cached( edited ) );
+    }
+
     private string PrepareUpstream()
     {
         PackagePair();
@@ -227,11 +253,12 @@ public sealed class PackageStoreTests : IDisposable
         }, defect );
     }
 
-    private string Package( Module module, Dictionary<string, string> tested, string defect )
+    private string Package( Module module, Dictionary<string, string> tested, string defect, string comment = "" )
     {
         var path = Path.Combine( Cache, module.FileName );
         using ( var zip = ZipFile.Open( path, ZipArchiveMode.Create ) )
         {
+            zip.Comment = comment;
             foreach ( var file in PackageVerifier.Documents )
             {
                 var name = Path.GetFileName( file );

@@ -57,17 +57,28 @@ internal sealed partial class PackageStore
         File.Copy( Path.Combine( root, "BookProof.slnx.DotSettings" ), path + ".DotSettings", true );
     }
 
+    private string SelectedCandidate( Module module ) =>
+        Path.Combine( root, ".bookproof", "module-upstream", "candidates", module.FileName );
+
     internal bool Cached( Module module )
     {
         var path = Path.Combine( _cache, module.FileName );
         if ( !File.Exists( path ) || !File.Exists( path + ".json" ) )
             return false;
-        return PreviousBinary( module, path, Upstream( module, false ) )?.Fingerprint == module.Fingerprint;
+        var dependencies = Upstream( module, false );
+        var cached = PreviousBinary( module, path, dependencies );
+        if ( cached is null || cached.Fingerprint != module.Fingerprint )
+            return false;
+
+        // A test-only change retains consumers verified against the selected archive. Another build of the
+        // same source can have a different NuGet hash, even when its version and test fingerprint match.
+        var selected = SelectedCandidate( module );
+        return !File.Exists( selected ) || PreviousBinary( module, selected, dependencies )?.Sha256 == cached.Sha256;
     }
 
     internal string? Retest( Module module )
     {
-        var path = Path.Combine( root, ".bookproof", "module-upstream", "candidates", module.FileName );
+        var path = SelectedCandidate( module );
         if ( !File.Exists( path ) )
         {
             path = Path.Combine( _cache, module.FileName );
