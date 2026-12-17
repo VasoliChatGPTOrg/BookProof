@@ -227,13 +227,13 @@
     "RegisterActiveDocumentActions -> _commandRouter.Register(\"validate-active-source\")",
     "RegisterRibbonChoices -> ReviewActions.RegisterFilters(_commandRouter)",
     "RegisterRibbonChoices -> _proofingScopes.Register(_commandRouter)",
+    "RegisterRibbonCommands -> Activation.Register(_commandRouter)",
     "RegisterRibbonCommands -> RegisterAutomationCommands()",
     "RegisterRibbonCommands -> RegisterBookmarkCommands()",
     "RegisterRibbonCommands -> RegisterColorCommands()",
     "RegisterRibbonCommands -> RegisterPresentationCommands()",
     "RegisterRibbonCommands -> RegisterPrintCommands()",
     "RegisterRibbonCommands -> RegisterRibbonChoices()",
-    "RegisterRibbonCommands -> RegisterRibbonLayouts()",
     "RegisterRibbonCommands -> _commandRouter.Register(\"footnote-go-reference\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"maximize-editor\")",
     "RegisterRibbonCommands -> _commandRouter.Register(\"open-link-target\")",
@@ -241,8 +241,7 @@
     "RegisterRibbonCommands -> _commandRouter.Register(\"toggle-page-markers\")",
     "RegisterRibbonCommands -> _commandRouter.RegisterContentGroup(RegisterActiveDocumentActions)",
     "RegisterRibbonCommands -> _commandRouter.RegisterGroup(RegisterBookDesignCommands)",
-    "RegisterRibbonCommands -> foreach gap in _ribbonGaps.Values _commandRouter.Register(gap.Id)",
-    "RegisterRibbonLayouts -> _commandRouter.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"
+    "RegisterRibbonCommands -> foreach gap in _ribbonGaps.Values _commandRouter.Register(gap.Id)"
   ],
   "src/BookProof.App/Studio/Ribbon/Validation/StudioWindow.ValidationRibbon.cs": [
     "RegisterValidationRibbonCommands -> ProblemFilterCommands.Register(_commandRouter)",
@@ -843,5 +842,8 @@
     "Register -> foreach choice in Languages router.Register(choice.Id)",
     "Register -> foreach theme in StudioThemes.Choices router.Register(theme.Command)",
     "Register -> router.Register(Paper)"
+  ],
+  "src/BookProof.Shell/Sessions/WorkspaceActivation.cs": [
+    "Register -> router.Register([\"layout-reading\", \"layout-source\", \"layout-proofreading\", \"layout-validation\", \"layout-custom\"])"
   ]
 }

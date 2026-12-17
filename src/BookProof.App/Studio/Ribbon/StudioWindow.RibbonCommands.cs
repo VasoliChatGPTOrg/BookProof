@@ -1,5 +1,4 @@
 using AngleSharp.Dom;
-using Vipl.BookProof.Ribbon.Workspaces;
 
 namespace Vipl.BookProof.App;
 
@@ -89,7 +88,7 @@ public sealed partial class StudioWindow
         RegisterPresentationCommands();
         _bookDesignCommands = _commandRouter.RegisterGroup( RegisterBookDesignCommands );
         RegisterBookmarkCommands();
-        RegisterRibbonLayouts();
+        Activation.Register( _commandRouter, RevisionUnavailable, PanelUnavailable );
         RegisterColorCommands();
     }
 
@@ -164,29 +163,5 @@ public sealed partial class StudioWindow
         {
             ElementId = target.Fragment
         } );
-    }
-
-    private void RegisterRibbonLayouts() =>
-        _commandRouter.Register( [ "layout-reading", "layout-source", "layout-proofreading", "layout-validation", "layout-custom" ], OpenEditingArrangementAsync,
-            id => RevisionUnavailable() ?? ( id == "layout-proofreading" ? PanelUnavailable( "issues" ) : null ) );
-
-    /// <summary>Opens one arrangement of the editing workspace: its panels, its editor view and the tools the task uses.</summary>
-    private async Task OpenEditingArrangementAsync( string id )
-    {
-        if ( id == "layout-custom" )
-        {
-            await ChangeWorkspaceLayoutAsync( LayoutCommand( WorkspaceLayouts.Current( State ) ) );
-            return;
-        }
-
-        await ChangeWorkspaceLayoutAsync( WorkspaceLayoutChoice.Edit );
-        RememberEditingArrangement( id );
-        await SetActiveEditorAsync( id == "layout-source" ? EditorView.Code : EditorView.Design );
-        if ( id is "layout-proofreading" or "layout-validation" )
-        {
-            SelectRibbonTab( id == "layout-proofreading" ? StudioRibbonTab.Proofing : StudioRibbonTab.Epub );
-            await FocusToolAsync( id == "layout-proofreading" ? "issues" : WorkspaceDockingState.ValidationPane );
-        }
-        LayoutPicker.Refresh();
     }
 }

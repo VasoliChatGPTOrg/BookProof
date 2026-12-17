@@ -12,6 +12,25 @@ public sealed class LayoutController( Func<EditingSession?> current,
     Func<WorkspaceLayoutKind, string> title,
     Func<string, string> text )
 {
+    internal void Prepare() => prepare();
+
+    internal WorkspaceSurfaceState Capture( WorkspaceState state, StudioRibbonTab tab ) => new()
+    {
+        RibbonTab = tab,
+        Layout = WorkspaceLayouts.Current( state ),
+        Arrangement = state.EditingArrangement,
+        Preset = capture()
+    };
+
+    internal bool Available( EditingSession session, WorkspaceLayoutKind kind ) =>
+        LayoutCommands.Refusal( session.Project, WorkspaceLayoutChoice.CommandFor( kind ), text ) is null;
+
+    internal Task RestoreAsync( WorkspaceState state, WorkspaceLayoutKind layout, EditingArrangement arrangement, WorkspaceLayoutPreset? preset )
+    {
+        state.EditingArrangement = arrangement;
+        return apply( layout, WorkspaceLayouts.Normalize( preset, layout ) );
+    }
+
     /// <summary>A saved layout never replaces the document or becomes a project slot just by being applied.</summary>
     public Task<string?> ApplyNamedAsync( NamedWorkspaceLayout layout ) => ChangeAsync( WorkspaceLayoutChoice.CommandFor( layout.Kind ), layout );
 

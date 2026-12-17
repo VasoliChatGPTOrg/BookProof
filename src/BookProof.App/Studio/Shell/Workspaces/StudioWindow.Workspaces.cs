@@ -1,6 +1,5 @@
 using Avalonia.Controls.Primitives;
 using Vipl.BookProof.Ribbon;
-using Vipl.BookProof.Ribbon.Workspaces;
 using Vipl.BookProof.Shell;
 
 namespace Vipl.BookProof.App;
@@ -69,61 +68,34 @@ public sealed partial class StudioWindow
         return row;
     }
 
-    /// <summary>
-    /// Opens a workspace over the same session. The workspace being left keeps its ribbon tab and arrangement, and the one
-    /// being opened gets its own back; drafts, history, selections and the sources' roles are not part of either.
-    /// </summary>
+    private WorkspaceActivation Activation => field ??= new( () => _closed ? null : WorkspaceSession, ComparisonSourcesReadyAsync,
+        Layouts, () => SelectedRibbonTab, ChangeWorkspaceLayoutAsync, SetActiveEditorAsync, SelectRibbonTab, FocusToolAsync,
+        () => LayoutPicker.Refresh(), ShowCustomWorkspace );
+
     private async Task SwitchWorkspaceAsync( WorkspaceKind kind )
     {
-        var current = ActiveWorkspace.Kind;
-        if ( kind == current )
+        if ( kind == ActiveWorkspace.Kind )
         {
             GlobalStatus.Text = UiText.Format( UiText.WorkspaceAlreadyOpen, StudioWorkspaces.Title( kind ) );
             return;
         }
-        if ( Refused( WorkspaceUnavailable( kind ) ) )
-            return;
-        var descriptor = Workspaces.For( kind );
-        var change = WorkspaceSession?.Prepare( descriptor );
-        if ( change is null || descriptor.Mode == WorkMode.Compare && !await ComparisonSourcesReadyAsync() || !change.IsCurrent )
-            return;
-
-        CaptureWorkspaceReading();
-        CancelSynchronization();
-        ActiveSourceCompletion?.Close();
-        ShowCustomWorkspace( null );
-        WorkspaceSurfaceState outgoing = new()
+        if ( await ActivateWorkspaceAsync( kind ) )
         {
-            RibbonTab = SelectedRibbonTab,
-            Layout = WorkspaceLayouts.Current( State ),
-            Arrangement = State.EditingArrangement,
-            Preset = Arrangement.Capture()
-        };
-        if ( !change.TryEnter( current, outgoing, out var saved ) )
-            return;
-        if ( WorkspaceCatalog.Restorable( descriptor, saved ) && WorkspaceLayoutUnavailable( LayoutCommand( saved!.Layout ) ) is null )
-        {
-            State.EditingArrangement = saved.Arrangement;
-            await Arrangement.ApplyAsync( saved.Layout, WorkspaceLayouts.Normalize( saved.Preset, saved.Layout ) );
+            GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
         }
-        else
-        {
-            await OpenDefaultSurfaceAsync( descriptor );
-        }
+    }
 
-        if ( !change.IsCurrent )
-            return;
+    private async Task<bool> ActivateWorkspaceAsync( WorkspaceKind kind )
+    {
+        var previous = ActiveWorkspace.Kind;
+        if ( kind == previous )
+            return true;
+        if ( Refused( WorkspaceUnavailable( kind ) ) || !await Activation.SwitchAsync( previous, Workspaces.For( kind ) ) )
+            return false;
         _problems.SetContext( State, null );
-        SelectRibbonTab( WorkspaceCatalog.Ribbon( descriptor, saved?.RibbonTab ) );
         TabHeader.Fit();
         LayoutPicker.Refresh();
         UpdateRibbonAvailability();
-        GlobalStatus.Text = UiText.Format( ShellText.WorkspaceOpened, StudioWorkspaces.Title( kind ) );
+        return true;
     }
-
-    /// <summary>A workspace opened for the first time starts from the arrangement its definition names.</summary>
-    private Task OpenDefaultSurfaceAsync( WorkspaceDescriptor descriptor ) =>
-        descriptor.Mode == WorkMode.Compare
-            ? ChangeWorkspaceLayoutAsync( State.ThreeWay && CanUsePdfLayout ? "layout-pdf" : "layout-compare" )
-            : OpenEditingArrangementAsync( WorkspaceLayoutChoice.Active( WorkspaceLayoutKind.Edit, descriptor.Arrangement ).Id );
 }

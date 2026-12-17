@@ -15,9 +15,6 @@ public sealed partial class StudioWindow
             ( ControlsText.RibbonImport, "import-dictionary" ),
             ( ControlsText.RibbonExport, "export-dictionary" ) ] );
 
-    private void RememberEditingArrangement( string command ) =>
-        State.EditingArrangement = WorkspaceLayoutChoice.ArrangementFor( command );
-
     private sealed class LayoutPickerHost( StudioWindow window ) : ILayoutPickerHost
     {
         public WorkspaceLayoutChoice Active => WorkspaceLayoutChoice.Active( WorkspaceLayouts.Current( window.State ), window.State.EditingArrangement );

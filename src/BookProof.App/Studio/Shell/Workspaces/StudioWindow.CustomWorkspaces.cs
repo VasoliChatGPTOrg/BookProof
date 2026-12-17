@@ -71,24 +71,10 @@ public sealed partial class StudioWindow
 
     private async Task OpenWorkspaceDefinitionAsync( CustomWorkspace workspace )
     {
-        if ( workspace.Base != ActiveWorkspace.Kind )
+        if ( await Activation.OpenCustomAsync( workspace, ActivateWorkspaceAsync ) )
         {
-            await SwitchWorkspaceAsync( workspace.Base );
-            if ( workspace.Base != ActiveWorkspace.Kind || _closed )
-                return;
+            GlobalStatus.Text = Library.Opened( workspace );
         }
-
-        if ( workspace.Preset is { } preset && WorkspaceLayoutUnavailable( LayoutCommand( workspace.Layout ) ) is null )
-        {
-            CaptureWorkspaceReading();
-            CancelSynchronization();
-            ActiveSourceCompletion?.Close();
-            State.EditingArrangement = workspace.Arrangement;
-            await Arrangement.ApplyAsync( workspace.Layout, WorkspaceLayouts.Normalize( preset, workspace.Layout ) );
-        }
-
-        ShowCustomWorkspace( workspace );
-        GlobalStatus.Text = Library.Opened( workspace );
     }
 
     private void ShowCustomWorkspace( CustomWorkspace? workspace )

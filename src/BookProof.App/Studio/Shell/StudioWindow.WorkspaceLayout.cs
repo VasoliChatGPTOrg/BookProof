@@ -204,8 +204,6 @@ public sealed partial class StudioWindow
 
     private void ShowBottomTools() => _panels.ShowBottom( State.ToolLayout );
 
-    private bool CanUsePdfLayout => LayoutCommands.HasPdfLayout( Session.Project );
-
     private string? WorkspaceLayoutUnavailable( string command ) => LayoutCommands.Refusal( Session.Project, command, UiText.Lookup );
 
     private LayoutController Layouts => field ??= new( () => _closed ? null : Session, PrepareLayoutChange,
