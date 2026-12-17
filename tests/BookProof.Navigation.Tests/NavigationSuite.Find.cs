@@ -72,7 +72,7 @@ public sealed partial class NavigationSuite
         {
             Selection = selection
         };
-        var selected = false;
+        ( SourceBuffer Source, DocumentSelection Range, DocumentViewState Target )? applied = null;
         SearchMatchNavigation navigation = new( () => session, ( location, current ) =>
         {
             Assert.True( current() && location == first );
@@ -81,23 +81,27 @@ public sealed partial class NavigationSuite
         await navigation.OpenAsync( rendered,
             snapshot.Books,
             _ => throw new InvalidOperationException(),
-            ( source, range, target ) =>
-        {
-            Assert.True( source == buffer && range == selection && target == view );
-            selected = true;
-        } );
-        Assert.True( selected && view.Selection == selection && view is { ActiveSubview: EditorView.Design, Editor: EditorView.Split } );
-        selected = false;
+            ( source, range, target ) => applied = ( source, range, target ) );
+        Assert.NotNull( applied );
+        Assert.Same( buffer, applied.Value.Source );
+        Assert.Equal( selection, applied.Value.Range );
+        Assert.Same( view, applied.Value.Target );
+        Assert.Equal( selection, view.Selection );
+        Assert.True( view is { ActiveSubview: EditorView.Design, Editor: EditorView.Split } );
+        var selected = false;
+        DocumentLocation? opened = null;
         navigation = new( () => session,
             ( location, current ) =>
         {
-            Assert.True( location.SourceOffset == hit.Offset );
+            opened = location;
             session.UpdateDraft( buffer, buffer.Draft + "<!-- edited -->" );
             Assert.False( current() );
             return Task.CompletedTask;
         } );
         var message = await navigation.OpenAsync( hit, snapshot.Books, _ => selected = true, ( _, _, _ ) => throw new InvalidOperationException() );
-        Assert.True( message is null && !selected );
+        Assert.Equal( hit.Offset, opened?.SourceOffset );
+        Assert.Null( message );
+        Assert.False( selected );
     }
 
     // #648 and #634 (dc266caf). Omitted modules leave no pending work or replacement state in a new view.
