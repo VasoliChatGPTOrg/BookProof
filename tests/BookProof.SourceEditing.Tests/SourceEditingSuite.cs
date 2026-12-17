@@ -54,8 +54,8 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
     public async Task ChecksAvailabilityWithoutOpeningDraft()
     {
         var session = await CodeSession();
-        using var first = new SessionScope<EditingSession>( Factory, session );
-        using var second = new SessionScope<EditingSession>( Factory, session );
+        using var first = OpenView( session );
+        using var second = OpenView( session );
         var owner = new Editor( first );
         var other = new Editor( second )
         {
@@ -334,9 +334,11 @@ public sealed partial class SourceEditingSuite() : ModuleBookFixture<ServiceProv
     private async Task WithEditor( Func<Editor, EditingSession, Task> verify )
     {
         var session = await CodeSession();
-        using var scope = new SessionScope<EditingSession>( Factory, session );
+        using var scope = OpenView( session );
         await verify( new( scope ), session );
     }
+
+    private SessionScope<EditingSession> OpenView( EditingSession session ) => new( Factory, session );
 
     private static async Task<EditingSession> CodeSession()
     {

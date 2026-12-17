@@ -6,6 +6,56 @@ namespace Vipl.BookProof.SourceEditing.Tests;
 
 public sealed partial class SourceEditingSuite
 {
+    // #654. Two live views can share one book. A dialog opened for the first must never edit the second.
+    [ Theory ]
+    [ InlineData( true ) ]
+    [ InlineData( false ) ]
+    public async Task RetainsReplacementOwner( bool switchDuringConfirmation )
+    {
+        var session = await CodeSession();
+        using var first = OpenView( session );
+        using var second = OpenView( session );
+        var owner = first.Find<ReplacementSession>()!;
+        var peer = second.Find<ReplacementSession>()!;
+        var active = owner;
+        var buffer = session.Open( BookSide.Revision, Path );
+        var original = buffer.Draft;
+        var matches = SourceSearch.Find( [ new( buffer.Side, buffer.Path, original, false ) ], "After", ct: TestContext.Current.CancellationToken ).Matches;
+        ReplacementQuery query = new( matches, true, matches.Single() );
+        var messages = new List<string>();
+        var refreshes = 0;
+        ReplacementWorkflow workflow = new( () => active,
+            () => Task.FromResult<ReplacementQuery?>( query ),
+            () => "Before",
+            _ =>
+            {
+                if ( switchDuringConfirmation )
+                {
+                    active = peer;
+                }
+                return Task.FromResult( true );
+            },
+            () =>
+            {
+                refreshes ++;
+                active = peer;
+                return Task.CompletedTask;
+            },
+            messages.Add );
+
+        await workflow.PreviewAsync( false );
+        Assert.False( workflow.CanUndo );
+        await workflow.UndoAsync();
+        Assert.Equal( switchDuringConfirmation ? 0 : 1, refreshes );
+        Assert.Empty( messages );
+        active = owner;
+        Assert.Equal( !switchDuringConfirmation, workflow.CanUndo );
+        await workflow.UndoAsync();
+        Assert.Equal( original, buffer.Draft );
+        Assert.Equal( switchDuringConfirmation ? 0 : 2, refreshes );
+        Assert.Empty( messages );
+    }
+
     // #684. Keep the original NavigationSuite checks with the per-view owner of replacement history.
     // #684 and #159. A truncated result cannot replace all. A closed view cannot commit a delayed confirmation.
     [ Fact( DisplayName = "Replacement checks completeness before confirmation and rechecks the view afterwards" ) ]
@@ -14,7 +64,7 @@ public sealed partial class SourceEditingSuite
         var session = await CodeSession();
         var buffer = session.Open( BookSide.Revision, Path );
         var hits = SourceSearch.Find( [ new( buffer.Side, buffer.Path, buffer.Draft, false ) ], "After", ct: TestContext.Current.CancellationToken ).Matches;
-        using var scope = new SessionScope<EditingSession>( Factory, session );
+        using var scope = OpenView( session );
         var replacements = scope.Find<ReplacementSession>()!;
         // #684. A single match may still be replaced in an incomplete result, but only from this search.
         ReplacementQuery query = new( hits, false, hits.Single() );
@@ -39,7 +89,7 @@ public sealed partial class SourceEditingSuite
         var hits = SourceSearch.Find( [ input ], "After", ct: TestContext.Current.CancellationToken ).Matches;
         var old = SourceSearch.Find( [ input ], "After", ct: TestContext.Current.CancellationToken ).Matches.Single();
         ReplacementQuery query = new( hits, true, old );
-        using var scope = new SessionScope<EditingSession>( Factory, session );
+        using var scope = OpenView( session );
         var replacements = scope.Find<ReplacementSession>()!;
         Assert.True( await RefusalAsync( replacements, query, false ) == SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
         Assert.False( session.HasDrafts );
@@ -61,8 +111,8 @@ public sealed partial class SourceEditingSuite
         var session = new EditingSession();
         var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
         session.SetBook( revision, book );
-        using var first = new SessionScope<EditingSession>( Factory, session );
-        using var second = new SessionScope<EditingSession>( Factory, session );
+        using var first = OpenView( session );
+        using var second = OpenView( session );
         var find = first.Find<ReplacementSession>()!;
         var peer = second.Find<ReplacementSession>()!;
         var original = book.GetDocumentSource( chapter );

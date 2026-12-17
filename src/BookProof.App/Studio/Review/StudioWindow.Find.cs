@@ -122,29 +122,11 @@ public sealed partial class StudioWindow
         UpdateDocumentStatus();
     }
 
-    private async Task PreviewFindReplacementAsync( bool all )
+    private async Task<ReplacementQuery?> ReplacementQueryAsync()
     {
-        if ( ActiveFind is not { } find || Replacements is not { } replacements ||
-             await find.ResultAsync() is not { } snapshot || !ReferenceEquals( ActiveFind, find ) || !ReferenceEquals( Replacements, replacements ) )
-        {
-            throw new BookOperationRefusedException( SourceEditingText.RunFindInTheCurrentSessionBeforeReplacing );
-        }
-
-        ReplacementQuery query = new( snapshot.Result.Matches, snapshot.Complete, _findPanel.Selected?.Target as SourceSearchMatch );
-        var message = await replacements.PreviewAsync( query, _findPanel.Replacement, all,
-            plan => DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ) );
-        if ( message is null )
-            return;
-        await RefreshAfterStructureChangeAsync();
-        QueueFind( true );
-        GlobalStatus.Text = message;
-    }
-
-    private async Task RefreshAfterReplacementUndoAsync()
-    {
-        await RefreshAfterStructureChangeAsync();
-        QueueFind( true );
-        GlobalStatus.Text = SourceEditingText.ReplacementBatchUndoneOtherDraftsRetained;
+        if ( ActiveFind is not { } find || await find.ResultAsync() is not { } snapshot || !ReferenceEquals( ActiveFind, find ) )
+            return null;
+        return new( snapshot.Result.Matches, snapshot.Complete, _findPanel.Selected?.Target as SourceSearchMatch );
     }
 
     private void UpdateReplacementUndo()
@@ -157,7 +139,19 @@ public sealed partial class StudioWindow
 
     private Task FocusFindAsync() => FocusToolAsync( WorkspaceDockingState.FindPane );
 
-    private void RegisterFindCommands() => FindController.Register( _commandRouter, UiText.Lookup, FocusFindAsync,
-        new( PreviewFindReplacementAsync, () => Replacements?.CanUndo == true,
-            () => Replacements?.UndoReplacement() == true, RefreshAfterReplacementUndoAsync ) );
+    private void RegisterFindCommands()
+    {
+        ReplacementWorkflow editing = new( () => _closed ? null : Replacements,
+            ReplacementQueryAsync,
+            () => _findPanel.Replacement,
+            plan => DialogViewWindow.ShowAsync<bool>( this, new ReplacementPreviewDialog( plan ) ),
+            RefreshAfterStructureChangeAsync,
+            message =>
+            {
+                QueueFind( true );
+                GlobalStatus.Text = message;
+            } );
+        FindController.Register( _commandRouter, UiText.Lookup, FocusFindAsync,
+            new( editing.PreviewAsync, () => editing.CanUndo, editing.UndoAsync ) );
+    }
 }

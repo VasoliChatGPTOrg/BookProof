@@ -99,15 +99,15 @@ public sealed partial class NavigationSuite
                 _ => "invalid"
             } ),
             () => Record( "selected" ),
-            new( all => Record( all ? "all" : "one" ), () => _undo is not null && _active == _replacementOwner, Undo, () => Record( "refresh" ) ) );
+            new( all => Record( all ? "all" : "one" ), () => _undo is not null && _active == _replacementOwner, Undo ) );
 
-        private bool Undo()
+        private Task Undo()
         {
             if ( _undo is null || _active != _replacementOwner )
-                return false;
+                return Task.CompletedTask;
             _undo();
             _undo = null;
-            return true;
+            return Record( "refresh" );
         }
 
         private Task Record( string name )
