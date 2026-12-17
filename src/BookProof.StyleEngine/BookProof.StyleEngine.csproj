@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Description>Managed styles, direct formatting and normalization of generated CSS.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="$(MSBuildProjectFile).DotSettings" />
+    <BookProofModuleReference Include="BookProof.Module.Core" ProjectPath="../BookProof.Core/BookProof.Core.csproj" />
+  </ItemGroup>
+</Project>

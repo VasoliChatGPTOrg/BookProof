@@ -6,7 +6,7 @@ namespace Vipl.BookProof.Core.Markup;
 
 public static class CssRules
 {
-    internal static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
+    public static readonly ImmutableArray<string> BasicColorFunctions = [ "rgb(", "rgba(", "hsl(", "hsla(" ];
     public const string ImportRule = "@import";
     internal const string FontFaceRule = "@font-face";
     internal const string NamespaceRule = "@namespace";
@@ -22,7 +22,7 @@ public static class CssRules
     internal static bool HidesContent( ICssStyleDeclaration? style )
         => CssProperties.HidesContent( style?.GetPropertyValue( CssProperties.Display ), style?.GetPropertyValue( CssProperties.Visibility ) );
 
-    internal static string SerializeRule( string selector, IReadOnlyDictionary<string, string> properties ) => selector + " {\n" +
+    public static string SerializeRule( string selector, IReadOnlyDictionary<string, string> properties ) => selector + " {\n" +
         string.Join( "\n", properties.OrderBy( property => property.Key, StringComparer.Ordinal ).Select( property => $"  {property.Key}: {property.Value};" ) ) + "\n}";
 
     /// <summary>A stable identity for a property set, independent of display culture and CSS formatting.</summary>

@@ -82,3 +82,4 @@ global using WorkerSlots = Vipl.BookProof.Modules.WorkerSlots;
 global using Vipl.BookProof.Findings.Localization;
 global using Vipl.BookProof.Navigation;
 global using Vipl.BookProof.Navigation.Localization;
+global using Vipl.BookProof.StyleEngine;

@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Vipl.BookProof.Formatting.Tests;
 
-public sealed partial class FormattingSuite : BookFixtureSuite
+public sealed partial class FormattingSuite : StyleFixtureSuite
 {
     // #648. Each scenario owns a provider and a scheduler so teardown cannot affect another editor.
     private static ServiceProvider DraftHost( out Schedule schedule, out IServiceScopeFactory factory )

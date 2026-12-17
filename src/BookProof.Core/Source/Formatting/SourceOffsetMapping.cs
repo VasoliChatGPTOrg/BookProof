@@ -31,7 +31,7 @@ public static class SourceOffsetMapping
         return changes.ToImmutable();
     }
 
-    internal static SourceCleanupPreview Between( string before, string after, CancellationToken ct )
+    public static SourceCleanupPreview Between( string before, string after, CancellationToken ct )
     {
         ct.ThrowIfCancellationRequested();
         if ( before == after )

@@ -67,7 +67,7 @@ public static class SourceInlineFormatting
         => ApplyClasses( source, anchor, active, [ className ], classes => classes
             .Where( token => token != className && !replaces( token ) ).Append( className ).ToArray(), ct );
 
-    internal static SourceStructureResult ApplyClasses( string source, int anchor, int active, IReadOnlyList<string> classes,
+    public static SourceStructureResult ApplyClasses( string source, int anchor, int active, IReadOnlyList<string> classes,
         Func<IReadOnlyList<string>, IReadOnlyList<string>> rewrite, CancellationToken ct )
     {
         var range = ReadSelection( source, anchor, active, false, ct );

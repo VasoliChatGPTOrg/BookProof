@@ -70,7 +70,9 @@ public sealed partial class EditingSession
             var raw = await reviewInputs.PrepareAsync( applied, ct ).ConfigureAwait( false );
             if ( unselected.Length > 0 )
                 return ( Raw: raw, Normalized: raw, Transformations: ImmutableArray<SourceFileTransformation>.Empty );
-            var normalized = await DraftStyleNormalization.PrepareAsync( applied, styleInputs, profile, ct ).ConfigureAwait( false );
+            var normalized = DocumentStylePolicy.Current is { } policy
+                ? await policy.PrepareAsync( applied, styleInputs, profile, ct ).ConfigureAwait( false )
+                : new PreparedDraft( applied, [] );
             if ( !normalized.Transformations.IsEmpty )
             {
                 EditConformance.ThrowIfIntroduced( existing, normalized.Book, profile, ct );

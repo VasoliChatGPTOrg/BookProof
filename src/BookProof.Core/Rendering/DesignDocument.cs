@@ -19,7 +19,7 @@ public sealed partial class DesignDocument : IDisposable
 
     public IDocument Document { get; }
 
-    internal bool HasUnresolvedStylesheets { get; }
+    public bool HasUnresolvedStylesheets { get; }
 
     public bool IsInjectedStylesheet( IElement element ) => _injectedStylesheets.Contains( element );
 
@@ -95,7 +95,7 @@ public sealed partial class DesignDocument : IDisposable
     private static bool RenderedBlock( IElement element ) => element.NamespaceUri == XmlNamespaces.Xhtml &&
         ( HtmlGrammar.ContextTextBlocks.Contains( element.LocalName ) || !string.IsNullOrWhiteSpace( element.TextContent ) );
 
-    internal static IElement[] RequireBlocks( IReadOnlyList<IElement> blocks, IEnumerable<int> indices )
+    public static IElement[] RequireBlocks( IReadOnlyList<IElement> blocks, IEnumerable<int> indices )
     {
         int[] selected = [ .. indices ];
         if ( selected.Length == 0 || selected.Any( index => index < 0 || index >= blocks.Count ) )

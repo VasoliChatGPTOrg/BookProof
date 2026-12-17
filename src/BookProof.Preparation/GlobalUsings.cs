@@ -5,3 +5,4 @@ global using Vipl.BookProof.Typography;
 global using Vipl.BookProof.Core.Localization;
 global using Vipl.BookProof.Core.Markup;
 global using Vipl.BookProof.Preparation.Localization;
+global using Vipl.BookProof.StyleEngine;

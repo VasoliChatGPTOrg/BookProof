@@ -137,6 +137,7 @@ internal sealed class StudioRuntime : IDisposable
 
     private static ServiceProvider Compose( IConfiguration configuration, ReviewAnalysis? analysis, Action<IServiceCollection>? configure )
     {
+        ManagedStyles.Register();
         var services = new ServiceCollection();
         services.AddSingleton<IConfiguration>( configuration );
         services.AddOptions<StudioOptions>().Bind( configuration.GetSection( StudioOptions.SectionName ) )

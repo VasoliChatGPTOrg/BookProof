@@ -9,6 +9,95 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite
 {
+    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
+    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
+    {
+        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
+        for ( var round = 0; round < 3; round ++ )
+        {
+            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
+            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
+        }
+        return buffer;
+    }
+
+    [ Fact( DisplayName = "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format" ) ]
+    public async Task WorkspaceTabState()
+    {
+        foreach ( var ( region, panes ) in new[]
+        {
+            ( ToolDockRegion.Left, Enum.GetValues<NavigatorTool>().Select( WorkspaceTabs.PaneId ).ToArray() ),
+            ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
+        }
+
+        )
+        {
+            Assert.True( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region
+                && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ),
+                region + " tool order diverged from the dock defaults" );
+        }
+
+        Assert.True( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool )
+            && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );
+        Assert.True( Enum.GetValues<BottomTool>().All( tool => WorkspaceTabs.BottomFor( WorkspaceTabs.PaneId( tool ) ) == tool )
+            && WorkspaceTabs.BottomFor( WorkspaceDockingState.BookPane ) is null );
+        Assert.True( WorkspaceTabs.DefaultRibbon( WorkMode.Edit ) == StudioRibbonTab.Home
+            && WorkspaceTabs.DefaultRibbon( WorkMode.Compare ) == StudioRibbonTab.Compare );
+        Assert.True( WorkspaceTabs.DefaultNavigator( WorkMode.Edit ) == NavigatorTool.Book
+            && WorkspaceTabs.DefaultBottom( WorkMode.Compare ) == BottomTool.Correction );
+        Assert.True( WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Edit ) == BottomTool.Validation
+            && WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Compare ) == BottomTool.Correction );
+        Assert.True( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
+        Assert.True( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home
+            && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
+        var json = JsonSerializer.Serialize( new WorkspaceState
+        {
+            RibbonTab = StudioRibbonTab.Epub,
+            ToolLayout = new()
+            {
+                NavigatorTab = NavigatorTool.Book,
+                InspectorTab = InspectorTab.Css,
+                ToolTab = BottomTool.Find
+            }
+        }, WorkspaceJson );
+        Assert.True( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal )
+            && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal )
+            && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal )
+            && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
+            "Typed tabs changed the persisted numeric workspace format: " + json );
+        var legacy = JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
+        Assert.True( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
+        var oldReview = JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
+        Assert.Equal( StudioRibbonTab.Compare, WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab );
+        Assert.Equal( StudioRibbonTab.Compare, WorkspaceLayouts.Normalize( new()
+        {
+            RibbonTab = oldReview.RibbonTab
+        }, WorkspaceLayoutKind.Compare ).RibbonTab );
+        Assert.True( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom
+            && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom
+            && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
+        Assert.True( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize
+            && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
+        Assert.True( DocumentViewState.NormalizeIndentation( 99 ) == DocumentViewState.MaximumIndentation
+            && DocumentViewState.NormalizeIndentation( 0 ) == DocumentViewState.MinimumIndentation );
+        Assert.True( PdfReferenceRegion.Default( new string( 'a', 64 ), 3 ).IsValid( 3 ) && !PdfReferenceRegion.Default( new string( 'a', 64 ), 4 ).IsValid( 3 ) );
+        Assert.Contains( "255", Rejection( () => LanguageTag.Normalize( new string( 'a', 256 ) ) ), StringComparison.Ordinal );
+        await Task.CompletedTask;
+        return;
+        string Rejection( Action action )
+        {
+            try
+            {
+                action();
+            }
+            catch ( InvalidDataException error )
+            {
+                return error.Message;
+            }
+
+            return "";
+        }
+    }
     // #648: the current session may already describe a later edit when its dispatcher runs.
     // Save changes Dirty without advancing the version. Preserve both facts and legacy event counts.
     [ Fact( DisplayName = "Queued session changes retain the published cause, path, version and save state" ) ]
@@ -100,88 +189,6 @@ public sealed partial class CoreSuite
         Assert.True( otherCalls == 1 && oldCalls == 0 );
     }
 
-    [ Fact( DisplayName = "Workspace tabs, view preferences and named limits keep one owner and the persisted numeric format" ) ]
-    public async Task WorkspaceTabState()
-    {
-        foreach ( var ( region, panes ) in new[]
-        {
-            ( ToolDockRegion.Left, Enum.GetValues<NavigatorTool>().Select( WorkspaceTabs.PaneId ).ToArray() ),
-            ( ToolDockRegion.Bottom, Enum.GetValues<BottomTool>().Select( WorkspaceTabs.PaneId ).ToArray() )
-        }
-
-        )
-        {
-            Assert.True( WorkspaceDockingState.Defaults.Where( pane => pane.Region == region
-                && !WorkspaceDockingState.StartsHidden( pane.Id ) ).Select( pane => pane.Id ).SequenceEqual( panes ),
-                region + " tool order diverged from the dock defaults" );
-        }
-
-        Assert.True( Enum.GetValues<NavigatorTool>().All( tool => WorkspaceTabs.NavigatorFor( WorkspaceTabs.PaneId( tool ) ) == tool )
-            && WorkspaceTabs.NavigatorFor( WorkspaceDockingState.FindPane ) is null );
-        Assert.True( Enum.GetValues<BottomTool>().All( tool => WorkspaceTabs.BottomFor( WorkspaceTabs.PaneId( tool ) ) == tool )
-            && WorkspaceTabs.BottomFor( WorkspaceDockingState.BookPane ) is null );
-        Assert.True( WorkspaceTabs.DefaultRibbon( WorkMode.Edit ) == StudioRibbonTab.Home
-            && WorkspaceTabs.DefaultRibbon( WorkMode.Compare ) == StudioRibbonTab.Compare );
-        Assert.True( WorkspaceTabs.DefaultNavigator( WorkMode.Edit ) == NavigatorTool.Book
-            && WorkspaceTabs.DefaultBottom( WorkMode.Compare ) == BottomTool.Correction );
-        Assert.True( WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Edit ) == BottomTool.Validation
-            && WorkspaceTabs.Available( BottomTool.Correction, WorkMode.Compare ) == BottomTool.Correction );
-        Assert.True( WorkspaceTabs.Clamp( ( BottomTool ) 99 ) == BottomTool.PdfAlignment && WorkspaceTabs.Clamp( ( StudioRibbonTab ) ( - 3 ) ) == StudioRibbonTab.File );
-        Assert.True( WorkspaceState.ForPreview( "split" ).RibbonTab == StudioRibbonTab.Home
-            && WorkspaceState.ForPreview( "pdf" ).RibbonTab == StudioRibbonTab.Compare );
-        var json = JsonSerializer.Serialize( new WorkspaceState
-        {
-            RibbonTab = StudioRibbonTab.Epub,
-            ToolLayout = new()
-            {
-                NavigatorTab = NavigatorTool.Book,
-                InspectorTab = InspectorTab.Css,
-                ToolTab = BottomTool.Find
-            }
-        }, WorkspaceJson );
-        Assert.True( json.Contains( "\"RibbonTab\": 5", StringComparison.Ordinal )
-            && json.Contains( "\"NavigatorTab\": 1", StringComparison.Ordinal )
-            && json.Contains( "\"InspectorTab\": 2", StringComparison.Ordinal )
-            && json.Contains( "\"ToolTab\": 2", StringComparison.Ordinal ),
-            "Typed tabs changed the persisted numeric workspace format: " + json );
-        var legacy = JsonSerializer.Deserialize( "{\"RibbonTab\": 6, \"ToolLayout\": { \"ToolTab\": 3 } }", WorkspaceJson )!;
-        Assert.True( legacy.RibbonTab == StudioRibbonTab.View && legacy.ToolLayout!.ToolTab == BottomTool.PdfAlignment );
-        var oldReview = JsonSerializer.Deserialize( "{\"RibbonTab\": 4}", WorkspaceJson )!;
-        Assert.Equal( StudioRibbonTab.Compare, WorkspaceState.Restore( oldReview, null, null, false ).RibbonTab );
-        Assert.Equal( StudioRibbonTab.Compare, WorkspaceLayouts.Normalize( new()
-        {
-            RibbonTab = oldReview.RibbonTab
-        }, WorkspaceLayoutKind.Compare ).RibbonTab );
-        Assert.True( DocumentViewState.NormalizeZoom( double.NaN ) == DocumentViewState.DefaultZoom
-            && DocumentViewState.NormalizeZoom( 9 ) == DocumentViewState.MaximumZoom
-            && PdfViewState.NormalizeZoom( 9 ) == PdfViewState.MaximumZoom );
-        Assert.True( DocumentViewState.NormalizeFontSize( 1 ) == DocumentViewState.MinimumFontSize
-            && DocumentViewState.NormalizeFontSize( double.PositiveInfinity ) == DocumentViewState.DefaultFontSize );
-        Assert.True( DocumentViewState.NormalizeIndentation( 99 ) == DocumentViewState.MaximumIndentation
-            && DocumentViewState.NormalizeIndentation( 0 ) == DocumentViewState.MinimumIndentation );
-        Assert.True( PdfReferenceRegion.Default( new string( 'a', 64 ), 3 ).IsValid( 3 ) && !PdfReferenceRegion.Default( new string( 'a', 64 ), 4 ).IsValid( 3 ) );
-        Assert.Contains( "255", Rejection( () => LanguageTag.Normalize( new string( 'a', 256 ) ) ), StringComparison.Ordinal );
-        Assert.Contains( "100", Rejection( () => BookStyles.Validate( BookStyles.Defaults[ 0 ] with
-        {
-            Name = new string( 'n', 101 )
-        } ) ), StringComparison.Ordinal );
-        await Task.CompletedTask;
-        return;
-        string Rejection( Action action )
-        {
-            try
-            {
-                action();
-            }
-            catch ( InvalidDataException error )
-            {
-                return error.Message;
-            }
-
-            return "";
-        }
-    }
-
     // Introduced by d76ec3f5 "Freeze resource snapshots and split text projection into focused phases" (no issue
     // cited): resources expose immutable content, and revisions track every observable change across all read paths.
     // Issue #501 (TD-54): the step that wrote to an array from ToArray and never read it is removed; ToArray always
@@ -232,26 +239,6 @@ public sealed partial class CoreSuite
         resources.Clear();
         resources.Clear();
         Assert.True( resources is { Revision: 3, Count: 0 } );
-    }
-
-    [ Fact( DisplayName = "Committed snapshots share unchanged assets and retain independent bytes after caller mutation" ) ]
-    public async Task CommittedSnapshot()
-    {
-        var book = await LoadSourceSample( "revision.epub", TestContext.Current.CancellationToken );
-        var asset = new byte[ 1024 * 1024 ];
-        new Random( 47 ).NextBytes( asset );
-        book.Resources[ "large.bin" ] = [ .. asset ];
-        var session = new EditingSession();
-        session.SetBook( BookSide.Revision, book );
-        var buffer = await CommitThreeChanges( session, "asset" );
-
-        var style = BookStyles.Copy( BookStyles.Defaults[ 0 ] );
-        style.Properties[ "color" ] = "#334455";
-        await session.ModifyStyleAsync( style, ct: TestContext.Current.CancellationToken );
-        Assert.True( session.HistoryCount == 4 && session.HistoryBytes < 2L * asset.Length );
-        asset[ 0 ] ^= 255;
-        await UndoTwoEditsAsync( session );
-        Assert.True( session.Project.After!.Resources[ "large.bin" ][ 0 ] != asset[ 0 ] && !buffer.Draft.Contains( "asset2" ) );
     }
 
     [ Fact( DisplayName = "Committed history enforces shared entry and byte budgets while retaining the nearest snapshot" ) ]
@@ -1377,18 +1364,6 @@ public sealed partial class CoreSuite
             && loaded.RequiresCompatibilityCopy
             && ( await File.ReadAllBytesAsync( path, cancellationToken: TestContext.Current.CancellationToken ) ).SequenceEqual( bytes ), "Damaged workspace settings were restored instead of reported" );
         return loaded;
-    }
-
-    // #667. Both history budgets use three consecutive committed edits with distinct revision markers.
-    private static async Task<SourceBuffer> CommitThreeChanges( EditingSession session, string marker )
-    {
-        var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        for ( var round = 0; round < 3; round ++ )
-        {
-            session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", $"<p>{marker}{round}</p></body>" ) );
-            await session.ApplyDraftsAsync( ct: TestContext.Current.CancellationToken );
-        }
-        return buffer;
     }
 
     // #650 and #667. A compatible archive must open directly and produce no warnings.

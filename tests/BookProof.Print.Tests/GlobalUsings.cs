@@ -5,3 +5,4 @@ global using System.Xml.Linq;
 global using Vipl.BookProof.Core;
 global using Vipl.BookProof.Preparation;
 global using Vipl.BookProof.PrintModel;
+global using Vipl.BookProof.StyleEngine;

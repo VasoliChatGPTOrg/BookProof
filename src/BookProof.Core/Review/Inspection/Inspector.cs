@@ -53,7 +53,7 @@ public static partial class Inspector
         private readonly HashSet<IElement> _referenceTargets = [];
         private readonly List<( ContentDocument Doc, IElement Note )> _allNotes = [];
         private readonly ImmutableHashSet<string> _generatedClasses = profile.AllowGeneratedStyleClasses
-            ? BookStyles.ApprovedGeneratedClasses( book, profile ).Union( DirectStylesheet.ApprovedGeneratedClasses( book, profile ) ) : [];
+            ? DocumentStylePolicy.Current?.ApprovedClasses( book, profile ) ?? [] : [];
         private int _noteNumber, _pageNumber;
 
         private void Issue( InspectionRule rule, string message, string location, string severity = WarningSeverity, InspectionSource? source = null, InspectionMessage? caption = null )

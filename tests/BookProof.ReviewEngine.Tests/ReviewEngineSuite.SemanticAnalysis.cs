@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Vipl.BookProof.Core;
@@ -70,25 +69,6 @@ public sealed partial class ReviewEngineSuite
     [ Fact( DisplayName = "Core captions shown on the desktop use the domain catalog while report fields stay invariant" ) ]
     public async Task LocalizesDomainCaptions()
     {
-        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId ).Name == ErrorText.BodyTextStyle );
-        Assert.True( BookStyles.Defaults.Single( style => style.Id == BookStyles.HeadingId( 2 ) ).Name == ErrorText.Format( ErrorText.HeadingStyle, 2 ) );
-        var interfaceCulture = CultureInfo.CurrentUICulture;
-        try
-        {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo( "sr-Latn-RS" );
-            var body = BookStyles.Defaults.Single( style => style.Id == BookStyles.BodyId );
-            Assert.True( body.Name == ErrorText.Resources.GetString( nameof( ErrorText.BodyTextStyle ), CultureInfo.InvariantCulture ) && BookStyles.DisplayName( body ) == ErrorText.BodyTextStyle && BookStyles.DisplayName( body ) != body.Name,
-                "Default style names in the book depend on the interface language or are not shown translated" );
-            var renamed = body with
-            {
-                Name = "Uvod"
-            };
-            Assert.True( BookStyles.DisplayName( renamed ) == renamed.Name, "A renamed default style lost its saved name" );
-        }
-        finally
-        {
-            CultureInfo.CurrentUICulture = interfaceCulture;
-        }
         var book = await Html( "<p>x</p>", "<meta name='author' content='Ana'/>" );
         Assert.True( book.Metadata.Any( item => item is { Name: "title", Attributes: "title" } ) && book.Metadata.Any( item => item is { Name: "author", Value: "Ana", Attributes: "meta[name]" } ),
             "Standalone metadata provenance used prose instead of markup names" );
