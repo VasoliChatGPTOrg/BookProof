@@ -1295,31 +1295,6 @@
     "code": "} ) ; await Test ( L , async ( ) => { Encoding . RegisterProvider ( CodePagesEncodingProvider . Instance ) ; foreach ( var encoding in new [ ] { Encoding . GetEncoding ( L ) , Encoding . Unicode } ) { var"
   },
   {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.ProfileChanges.cs",
-    "tokens": 134,
-    "code": "await Test ( L , async ( ) => { var book = await Sample ( L ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L , StringComparison . Ordinal ) ) ; var session = new EditingSession ( new ReviewProject { After = book } ) ; var buffer = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ; await session . ApplyDraftsAsync ( ) ; Check ( ! session . HasDrafts && session . Project . After ! . GetDocumentSource ( L ) . Contains ( L , StringComparison . Ordinal ) , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.ProfileChanges.cs",
-    "tokens": 48,
-    "code": "L , StringComparison . Ordinal ) ; session . UpdateDraft ( buffer , draft ) ; string ? refusal = null ; try { await session . ApplyDraftsAsync ( ) ; } catch ( InvalidOperationException error ) { refusal = error . Message ; } Check ( refusal"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.ProfileChanges.cs",
-    "tokens": 134,
-    "code": "await Test ( L , async ( ) => { var book = await Sample ( L ) ; await book . ReplaceDocumentSourceAsync ( L , book . GetDocumentSource ( L ) . Replace ( L , L , StringComparison . Ordinal ) ) ; var session = new EditingSession ( new ReviewProject { After = book } ) ; var buffer = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ; await session . ApplyDraftsAsync ( ) ; Check ( ! session . HasDrafts && session . Project . After ! . GetDocumentSource ( L ) . Contains ( L , StringComparison . Ordinal ) , L ) ;"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.ProfileChanges.cs",
-    "tokens": 48,
-    "code": "L , StringComparison . Ordinal ) ; session . UpdateDraft ( buffer , draft ) ; string ? refusal = null ; try { await session . ApplyDraftsAsync ( ) ; } catch ( InvalidOperationException error ) { refusal = error . Message ; } Check ( refusal"
-  },
-  {
-    "path": "tests/BookProof.Core.Tests/CoreSuite.ProfileChanges.cs",
-    "tokens": 40,
-    "code": ") ; await session . ApplyDraftsAsync ( ) ; Check ( ! session . HasDrafts && session . Project . After ! . GetDocumentSource ( L ) . Contains ( L , StringComparison . Ordinal ) , L ) ;"
-  },
-  {
     "path": "tests/BookProof.Core.Tests/CoreSuite.Projections.cs",
     "tokens": 47,
     "code": "} ) ; await Test ( L , async ( ) => { var a = await Html ( L ) ; var b = await Html ( L ) ; Check ( Compare ( a , b ) . Changes . Count == L ) ;"
@@ -1381,8 +1356,8 @@
   },
   {
     "path": "tests/BookProof.Core.Tests/CoreSuite.ReviewDecisions.cs",
-    "tokens": 131,
-    "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var ( session , comparison ) = await BatchFixture ( ) ; foreach ( var change in comparison . Changes ) { session . MarkReviewed ( change , true ) ; } var retained = comparison . Changes . Where ( change => comparison . FileOf ( change ) ?. Path == L ) . Select ( change => change . Fingerprint ) . ToArray ( ) ; var buffer = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ; await session . ApplyDraftsAsync ( ) ; Check ( !"
+    "tokens": 124,
+    "code": ", L ) ; } ) ; await Test ( L , async ( ) => { var ( session , comparison ) = await BatchFixture ( ) ; foreach ( var change in comparison . Changes ) { session . MarkReviewed ( change , true ) ; } var retained = comparison . Changes . Where ( change => comparison . FileOf ( change ) ?. Path == L ) . Select ( change => change . Fingerprint ) . ToArray ( ) ; var buffer = session . Open ( BookSide . Revision , L ) ; session . UpdateDraft ( buffer , buffer . Draft . Replace ( L , L , StringComparison . Ordinal ) ) ; await session ."
   },
   {
     "path": "tests/BookProof.Core.Tests/CoreSuite.SourceTransforms.cs",

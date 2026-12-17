@@ -4,19 +4,12 @@ internal sealed partial class CoreSuite
 {
     private async Task ProfileChanges()
     {
+        // #47. Existing integrity findings must not prevent edits, but new ones must be named.
         await Test( "Applying drafts refuses new duplicate IDs, broken internal links and unlabeled page markers by name, keeps the drafts and allows findings the book already had",
             async () =>
             {
-                var book = await Sample( "revision.epub" );
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p id='known'>One</p><p id='known'>Two</p></body>", StringComparison.Ordinal ) );
-                var session = new EditingSession( new ReviewProject
-                {
-                    After = book
-                } );
-                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-                session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", "<p id='known'>Three</p><p>Unrelated edit</p></body>", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync();
-                Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "Unrelated edit", StringComparison.Ordinal ), "A duplicate ID the book already had blocked an edit" );
+                var ( session, buffer ) = await ApplyBesideFinding( "<p id='known'>One</p><p id='known'>Two</p>", "<p id='known'>Three</p><p>Unrelated edit</p>",
+                    "Unrelated edit", "A duplicate ID the book already had blocked an edit" );
 
                 foreach ( var ( addition, named ) in new[]
                          {
@@ -28,15 +21,7 @@ internal sealed partial class CoreSuite
                     var committed = session.Project.After!.GetDocumentSource( "book.xhtml" );
                     var draft = buffer.Draft.Replace( "</body>", addition + "</body>", StringComparison.Ordinal );
                     session.UpdateDraft( buffer, draft );
-                    string? refusal = null;
-                    try
-                    {
-                        await session.ApplyDraftsAsync();
-                    }
-                    catch ( InvalidOperationException error )
-                    {
-                        refusal = error.Message;
-                    }
+                    var refusal = await ApplyRefusal( session );
 
                     Check( refusal?.Contains( named, StringComparison.Ordinal ) == true, $"Applying {addition} was not refused by name: {refusal}" );
                     Check( buffer.Draft == draft && session.Project.After!.GetDocumentSource( "book.xhtml" ) == committed, "A refused apply changed the book or the draft" );
@@ -44,33 +29,17 @@ internal sealed partial class CoreSuite
                 }
             } );
 
+        // #48. The active profile decides whether newly introduced markup may be committed.
         await Test( "Applying drafts refuses kinds of profile findings they introduce by name, keeps the drafts, and allows existing findings, copies of them and an explicitly widened profile",
             async () =>
             {
-                var book = await Sample( "revision.epub" );
-                await book.ReplaceDocumentSourceAsync( "book.xhtml", book.GetDocumentSource( "book.xhtml" ).Replace( "</body>", "<p><mark>Existing</mark></p></body>", StringComparison.Ordinal ) );
-                var session = new EditingSession( new ReviewProject
-                {
-                    After = book
-                } );
-                var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-                session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", "<p><mark>Another</mark></p></body>", StringComparison.Ordinal ) );
-                await session.ApplyDraftsAsync();
-                Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "Another", StringComparison.Ordinal ),
-                    "A copy of an element the book already had was refused" );
+                var ( session, buffer ) = await ApplyBesideFinding( "<p><mark>Existing</mark></p>", "<p><mark>Another</mark></p>",
+                    "Another", "A copy of an element the book already had was refused" );
 
                 var committed = session.Project.After!.GetDocumentSource( "book.xhtml" );
                 var draft = buffer.Draft.Replace( "</body>", "<p class='unlisted-class' data-check='x' style='color:red'><blink>New</blink></p></body>", StringComparison.Ordinal );
                 session.UpdateDraft( buffer, draft );
-                string? refusal = null;
-                try
-                {
-                    await session.ApplyDraftsAsync();
-                }
-                catch ( InvalidOperationException error )
-                {
-                    refusal = error.Message;
-                }
+                var refusal = await ApplyRefusal( session );
 
                 Check( refusal is not null && new[] { "<blink>", "data-check", ".unlisted-class", "color:red" }.All( finding => refusal.Contains( finding, StringComparison.Ordinal ) ),
                     "Applying did not name every introduced finding: " + refusal );
@@ -88,5 +57,35 @@ internal sealed partial class CoreSuite
                 Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( "book.xhtml" ).Contains( "<blink>New</blink>", StringComparison.Ordinal ),
                     "Drafts were refused after the profile explicitly permitted them" );
             } );
+    }
+
+    private static async Task<( EditingSession Session, SourceBuffer Buffer )> ApplyBesideFinding( string existing, string addition, string expected, string message )
+    {
+        var book = await Sample( "revision.epub" );
+        const string path = "book.xhtml";
+        var source = book.GetDocumentSource( path );
+        await book.ReplaceDocumentSourceAsync( path, source.Replace( "</body>", existing + "</body>", StringComparison.Ordinal ) );
+        var session = new EditingSession( new ReviewProject
+        {
+            After = book
+        } );
+        var buffer = session.Open( BookSide.Revision, path );
+        session.UpdateDraft( buffer, buffer.Draft.Replace( "</body>", addition + "</body>", StringComparison.Ordinal ) );
+        await session.ApplyDraftsAsync();
+        Check( !session.HasDrafts && session.Project.After!.GetDocumentSource( path ).Contains( expected, StringComparison.Ordinal ), message );
+        return ( session, buffer );
+    }
+
+    private static async Task<string?> ApplyRefusal( EditingSession session )
+    {
+        try
+        {
+            await session.ApplyDraftsAsync();
+            return null;
+        }
+        catch ( InvalidOperationException error )
+        {
+            return error.Message;
+        }
     }
 }
