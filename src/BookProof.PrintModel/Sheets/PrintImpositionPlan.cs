@@ -113,6 +113,19 @@ public sealed record PrintImpositionPlan( PrintImpositionSettings Settings, Immu
             : pages;
     }
 
+    /// <summary>
+    /// The intentional blanks on the sheets (#419: "blank padding"; "validate even/odd page counts"): the positions that
+    /// carry no page of the book because the sheets hold more positions than the book has pages.
+    /// </summary>
+    public int BlankPages => Sides.Sum( side => side.Pages.Count( page => page is null ) );
+
+    /// <summary>
+    /// The pages of the book in the last signature when it holds fewer than the stated count (#419: "signature
+    /// remainders"), or null when every signature is full or the plan has no signatures.
+    /// </summary>
+    public int? SignatureRemainder( int pageCount ) =>
+        Settings is { Kind: PrintImpositionKind.Signatures, SignaturePages: > 0 } && pageCount % Settings.SignaturePages is var remainder and > 0 ? remainder : null;
+
     /// <summary>The length of pages in a row or a column with the gutter between them.</summary>
     public static long BlockLength( int pages, long pageLength, long gutter ) => pages * pageLength + Math.Max( pages - 1, 0 ) * gutter;
 

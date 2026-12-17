@@ -140,16 +140,79 @@ public sealed class SourceCoordinateWorkbench( EditingSession session, string sc
         : ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesLabelUnreadable, written.Trim() );
 
     /// <summary>Adds a verified label on the scan page shown, without a place in the text; Import or a later placement locates it.</summary>
-    public string Assign( string scheme, string written )
+    public string Assign( string scheme, string written ) => Assign( scheme, written, BookSide.Revision, null,
+        label => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
+
+    /// <summary>
+    /// Adds a verified label at the editor caret on the scan page shown (#686), anchored by the words after the caret in the innermost
+    /// element with an ID; <paramref name="side"/> is the revision or the read-only original, whose bytes stay as they are.
+    /// </summary>
+    public string AssignAtCaret( string scheme, string written, BookSide side, string path, string source, int caret )
+    {
+        if ( BookOf( side ) is not { } book )
+            return ReferenceUiText.SourceCoordinatesNoSideText;
+
+        ReferenceCaretPlacement placement;
+        try
+        {
+            placement = ReferenceCaretAnchors.At( book, path, source, caret );
+        }
+        catch ( BookOperationRefusedException error )
+        {
+            return error.Message;
+        }
+
+        return placement.Anchor is { } anchor
+            ? Assign( scheme, written, side, anchor,
+                label => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAssignedAtCaret, Format( scheme, label ), anchor.Text, pdfPage ) )
+            : Refusal( placement.Status );
+    }
+
+    /// <summary>Adds the written label as a verified coordinate on the scan page shown, at the anchor when there is one, as one step.</summary>
+    private string Assign( string scheme, string written, BookSide side, CitationAnchor? anchor, Func<ReferenceLabel, string> done )
     {
         if ( Library.FindScheme( scheme )?.Parse( written.Trim() ) is not { } label )
             return ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesLabelUnreadable, written.Trim() );
 
-        var source = ReferenceCapture.SourceTitled( Library, scanName );
+        var edition = ReferenceCapture.SourceTitled( Library, scanName );
         return Commit( Library,
-            library => ReferenceCapture.Assign( library, scheme, label, null, scan, pdfPage, source ).Library,
-            () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesAssigned, Format( scheme, label ), pdfPage ) );
+            library => ReferenceCapture.Assign( library, scheme, label, anchor, scan, pdfPage, edition, side ).Library,
+            () => done( label ) );
     }
+
+    /// <summary>
+    /// Captures the scheme's labels from the page-break markers and page list the text on <paramref name="side"/> already carries (#686),
+    /// off the UI thread, and commits them as one step against the library they were prepared from.
+    /// </summary>
+    public async Task<string> ImportPageMarkersAsync( string scheme, BookSide side, CancellationToken ct = default )
+    {
+        if ( Library.FindScheme( scheme ) is null )
+            return ErrorText.ReferenceSchemeNotFound;
+        if ( BookOf( side ) is not { } book )
+            return ReferenceUiText.SourceCoordinatesNoSideText;
+
+        var current = Library;
+        var result = await Task.Run( () => ReferencePageMarkers.Capture( current, book, side, scheme, ct ), ct );
+        return Commit( current,
+            result.Library,
+            () => ReferenceUiText.Format( ReferenceUiText.SourceCoordinatesPageMarkersImported,
+                result.Count( ScanMarkerOutcome.Added ),
+                result.Count( ScanMarkerOutcome.AlreadyCaptured ),
+                result.Count( ScanMarkerOutcome.Confirmed ),
+                result.Count( ScanMarkerOutcome.Conflict ),
+                result.Pages.Count( page => page.Outcome == ScanMarkerOutcome.Added && page.Placement != ReferenceCaretStatus.Placed ),
+                result.Unreadable.Length ) );
+    }
+
+    private Book? BookOf( BookSide side ) => side == BookSide.Original ? session.Project.Before : session.Project.After;
+
+    private static string Refusal( ReferenceCaretStatus status ) => status switch
+    {
+        ReferenceCaretStatus.NoText => ReferenceUiText.SourceCoordinatesCaretNoText,
+        ReferenceCaretStatus.NoElementId => ReferenceUiText.SourceCoordinatesCaretNoElementId,
+        ReferenceCaretStatus.Ambiguous => ReferenceUiText.SourceCoordinatesCaretAmbiguous,
+        _ => ReferenceUiText.SourceCoordinatesCaretInsideMarkup
+    };
 
     public string Format( string scheme, ReferenceLabel label ) => Library.FindScheme( scheme )?.Format( label ) ?? string.Join( " ", label.Values );
 

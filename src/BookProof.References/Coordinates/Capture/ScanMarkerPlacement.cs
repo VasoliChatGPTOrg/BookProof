@@ -43,7 +43,7 @@ public static partial class ScanMarkerPlacements
     private static readonly TimeSpan MatchTimeout = TimeSpan.FromSeconds( 2 );
 
     [ GeneratedRegex( @"[\p{L}\p{N}]+" ) ]
-    private static partial Regex Word();
+    internal static partial Regex Word();
 
     /// <summary>Places one marker; reads the whole revision, so an import of many markers places them through one index instead.</summary>
     public static ScanMarkerPlacement Place( Book revision, string context, CancellationToken ct = default ) => new ScanMarkerIndex( revision, ct ).Place( context, ct );
