@@ -868,7 +868,7 @@
         "BookProof.Ribbon/ReferencesRibbon.cs",
         "BookProof.Ribbon/RibbonContext.cs",
         "BookProof.Ribbon/RibbonContributions.cs",
-        "BookProof.Ribbon/RibbonLayout.cs",
+        "BookProof.Ribbon/Layout/RibbonLayout.cs",
         "BookProof.Ribbon/RibbonModule.cs",
         "BookProof.Ribbon/RibbonTypeForwards.cs",
         "BookProof.Ribbon/ValidationRibbons.cs",

@@ -40,6 +40,8 @@ public abstract class ComparisonFixtures : BookFixtureSuite
 
     public static async Task<( EditingSession Session, Comparison Comparison )> BatchFixture( long historyBytes = EditingSession.DefaultHistoryByteLimit )
     {
+        // #643. Match the host when a fixture applies review decisions across changes.
+        ReviewEdits.Register();
         var before = await ChapterBook( ( "a.xhtml", "<p>First old ending. Another old ending.</p>" ), ( "b.xhtml", "<p>Third old ending. Fourth old ending.</p>" ) );
         var after = await ChapterBook( ( "a.xhtml", "<p>First new ending. Another new ending.</p>" ), ( "b.xhtml", "<p>Third new ending. Fourth new ending.</p>" ) );
         var session = new EditingSession( new ReviewProject

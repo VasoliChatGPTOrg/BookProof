@@ -1,3 +1,4 @@
+using Vipl.BookProof.EpubNavigation;
 using Vipl.BookProof.EpubNavigation.Localization;
 using System.Text;
 using System.Xml;

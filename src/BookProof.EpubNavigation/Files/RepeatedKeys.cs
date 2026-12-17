@@ -1,4 +1,4 @@
-namespace Vipl.BookProof.Core;
+namespace Vipl.BookProof.EpubNavigation;
 
 /// <summary>Finds the trimmed keys that more than one item of a list uses, for editors that refuse repeated names or targets.</summary>
 public static class RepeatedKeys

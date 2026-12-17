@@ -51,7 +51,7 @@ public sealed class PrintEngineTests
         Assert.Equal( "all", analyzer.Attribute( "PrivateAssets" )?.Value );
         Assert.Equal( "false", analyzer.Attribute( "ReferenceOutputAssembly" )?.Value );
         references.Remove( analyzer );
-        string[] names = [ "Core", "EpubNavigation", "PrintModel", "Preparation", "Notes" ];
+        string[] names = [ "BookModel", "Markup", "Projection", "SourceModel", "Core", "DocumentModel", "EpubNavigation", "PrintModel", "Preparation", "Notes" ];
         Assert.Equal( names.Select( name => $"BookProof.Module.{name}" ), references.Select( item => item.Attribute( "Include" )?.Value ) );
         Assert.Equal( names.Select( name => $"../BookProof.{name}/BookProof.{name}.csproj" ), references.Select( item => item.Attribute( "ProjectPath" )?.Value ) );
 

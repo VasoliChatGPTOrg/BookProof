@@ -9,29 +9,14 @@ public sealed class ProjectPolicyTests
 {
     private static XElement Project( string module ) => XElement.Load( Source( module, $"BookProof.{module}.csproj" ) );
 
-    // #650 and #663. Core accepts the generator as an analyzer and has no native UI or rendering imports.
+    // #650 and #663. Core must build without a generator, other projects or external packages.
     [ Fact ]
     public void CoreRemainsIndependentOfRendering()
     {
         var core = Project( "Core" );
-        var generator = Assert.Single( core.Descendants( "BookProofModuleReference" ) );
-        Assert.Equal( "BookProof.Module.Generators", ( string? ) generator.Attribute( "Include" ) );
-        Assert.EndsWith( "BookProof.Generators.csproj", ( string? ) generator.Attribute( "ProjectPath" ) );
-        Assert.Equal( "analyzers", ( string? ) generator.Attribute( "IncludeAssets" ) );
-        Assert.Equal( "all", ( string? ) generator.Attribute( "PrivateAssets" ) );
-        foreach ( var edge in core.Descendants( "ProjectReference" ).Append( generator ) )
-        {
-            if ( edge != generator )
-            {
-                Assert.EndsWith( "BookProof.Generators.csproj", ( string? ) edge.Attribute( "Include" ) );
-            }
-            Assert.Equal( "Analyzer", ( string? ) edge.Attribute( "OutputItemType" ) );
-            Assert.Equal( "false", ( string? ) edge.Attribute( "ReferenceOutputAssembly" ) );
-        }
-        foreach ( var package in core.Descendants( "PackageReference" ).Attributes( "Include" ) )
-        {
-            Assert.DoesNotMatch( "Avalonia|Skia|PDFium|PDFtoImage", package.Value );
-        }
+        Assert.Empty( core.Descendants( "BookProofModuleReference" ) );
+        Assert.Empty( core.Descendants( "ProjectReference" ) );
+        Assert.Empty( core.Descendants( "PackageReference" ) );
         var sources = Files( "*.cs" ).Where( file => file.Split( Path.DirectorySeparatorChar ).Contains( "BookProof.Core" ) ).ToArray();
         Assert.NotEmpty( sources );
         foreach ( var file in sources )

@@ -6,11 +6,11 @@ namespace Vipl.BookProof.Build.Tests;
 
 public sealed class WorkspaceRegistryTests
 {
-    // #647. The registry follows the persisted Core workspace identities in declaration order.
+    // #647. The registry follows the persisted workspace identities in declaration order.
     [ Fact ]
     public void RegistryCoversEachWorkspaceInOrder()
     {
-        var catalog = Repository.Parse( "Core", "Workspace/Surfaces/WorkspaceCatalog.cs" );
+        var catalog = Repository.Parse( "WorkspaceModel", "Surfaces/WorkspaceCatalog.cs" );
         var workspace = Assert.Single( catalog.DescendantNodes().OfType<EnumDeclarationSyntax>(),
             declaration => declaration.Identifier.ValueText == "WorkspaceKind" );
         using var registry = JsonDocument.Parse( File.ReadAllText( Path.Combine( Repository.Root, "build", "modules.json" ) ) );
