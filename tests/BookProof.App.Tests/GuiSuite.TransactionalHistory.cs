@@ -105,7 +105,7 @@ internal sealed partial class GuiSuite
             var newer = buffer.Draft;
             answer.SetResult( HistoryDirection.Undo );
             Pump( showing );
-            Check( buffer.Draft == newer && studio.GlobalStatus.Text == UiText.HistoryContextChanged );
+            Check( buffer.Draft == newer && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
             entered = new TaskCompletionSource();
             answer = new TaskCompletionSource<HistoryDirection?>();
             showing = studio.ExecuteAsync( "history" );
@@ -115,7 +115,7 @@ internal sealed partial class GuiSuite
             var unchanged = other.Draft;
             answer.SetResult( HistoryDirection.Undo );
             Pump( showing );
-            Check( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == UiText.HistoryContextChanged );
+            Check( buffer.Draft == newer && other.Draft == unchanged && studio.GlobalStatus.Text == ShellText.HistoryContextChanged );
         } );
 
         Test( "The native history overview lists inactive invalid drafts and keeps committed steps disabled with accessible themed controls",

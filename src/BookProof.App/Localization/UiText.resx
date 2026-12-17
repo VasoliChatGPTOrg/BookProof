@@ -954,9 +954,6 @@ This document has an unapplied draft. Save project includes all open drafts. Dis
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>View-only guides: · space, → tab, ° nonbreaking space, ¬ soft hyphen, ↵ line break, ¶ paragraph end. Copy and export retain the original text.</value>
   </data>
-  <data name="HistoryContextChanged" xml:space="preserve">
-    <value>History changed while its overview was open. Reopen it before choosing a step.</value>
-  </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Drafts changed while the list was open. Reopen it before choosing an action.</value>
   </data>

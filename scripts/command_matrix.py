@@ -178,6 +178,9 @@ STRUCTURE_PANEL = ROOT / 'src/BookProof.App/Studio/Structure/StudioWindow.Metada
 CONTENTS_PANEL = CONTENTS_COMMANDS.parent / 'Package/EpubStructureEditor.Contents.cs'
 PACKAGE_COMMANDS = CONTENTS_COMMANDS.with_name('PackageCommands.cs')
 PACKAGE_PANEL = CONTENTS_PANEL.with_name('EpubStructureEditor.cs')
+HISTORY_COMMAND = LAYOUT_COMMANDS.parent / 'Dialogs/History/HistoryCommand.cs'
+HISTORY_PANEL = HISTORY_COMMAND.with_name('HistoryPanel.cs')
+HISTORY_HOST = ROOT / 'src/BookProof.App/Studio/Editing/History/StudioWindow.History.cs'
 DRAFT_COMMANDS = LAYOUT_COMMANDS.with_name('DraftCommands.cs')
 DRAFT_PANEL = ROOT / 'src/BookProof.App/Studio/Editing/Drafts/StudioWindow.PendingDrafts.cs'
 REPORT_COMMANDS = ROOT / 'src/BookProof.Findings/Reports/ValidationReportCommands.cs'
@@ -290,6 +293,16 @@ def bound_zotero_commands(sources, manifest=COMPOSITION):
             forward, without_comments(sources[ZOTERO_WORKFLOW])):
         return set()
     return reference_handlers(sources, ZOTERO_STATE, 'Register')
+
+
+def history_registered(sources):
+    """Follow the window's adapter to the exact history dialog command."""
+    startup = without_comments(sources[EDITING_STARTUP])
+    adapter = without_comments(sources[HISTORY_HOST])
+    command = without_comments(sources[HISTORY_COMMAND])
+    return bool(re.search(r'^\s*RegisterHistoryCommands\(\);', startup, re.MULTILINE)
+                and re.search(r'\bHistoryCommand (\w+) = new\( [^;]+;\s*\1\.Register\( _commandRouter \);', adapter)
+                and re.search(r'^\s*router\.Register\( "history", ShowAsync, Unavailable \);', command, re.MULTILINE))
 
 
 def bound_draft_commands(sources):
@@ -1139,6 +1152,8 @@ def rows():
         registrations.setdefault(REFERENCE_BINDINGS, set()).update(commands)
     if commands := bound_zotero_commands(sources):
         registrations.setdefault(ZOTERO_STATE, set()).update(commands)
+    if history_registered(sources):
+        registrations.setdefault(HISTORY_COMMAND, set()).add('"history"')
     if commands := bound_draft_commands(sources):
         registrations.setdefault(DRAFT_COMMANDS, set()).update(commands)
     for owner in (PROJECT_FILES, REPORT_COMMANDS):
@@ -1158,7 +1173,7 @@ def rows():
         typed_placements.setdefault(WORKSPACE_PICKER, set()).add(WORKSPACE_IDS)
     # A project such as BookProof.Workspaces.Compare also holds command logic. Only its UI files place commands.
     placement_sources = {path: text for path, text in sources.items()
-                         if any(part in '/'.join(path.relative_to(ROOT / 'src').parts[1:]) for part in PLACEMENT_PARTS)}
+                         if path == HISTORY_PANEL or any(part in '/'.join(path.relative_to(ROOT / 'src').parts[1:]) for part in PLACEMENT_PARTS)}
     placement_surfaces = {path: set(re.findall(r'StudioCommandSurface\.\w+', text)) for path, text in placement_sources.items()}
     projections = projected_commands()
     owners = {identifier: owner for owner, group in projections.values() for identifier, _ in group}

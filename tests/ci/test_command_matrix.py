@@ -935,6 +935,18 @@ class CommandMatrixTests(unittest.TestCase):
                     changed = sources[path].replace(call, '// ' + call)
                     self.assertEqual(set(), command_matrix.bound_editing_commands({**sources, path: changed}, owner, panel))
 
+    # #646 and #651. A visible History panel does not prove an installed dialog handler.
+    def test_history_requires_the_live_router_and_exact_binding(self):
+        start, host, command = command_matrix.EDITING_STARTUP, command_matrix.HISTORY_HOST, command_matrix.HISTORY_COMMAND
+        sources = {path: path.read_text(encoding='utf-8') for path in (start, host, command)}
+        self.assertTrue(command_matrix.history_registered(sources))
+        for path, old, new in ((start, 'RegisterHistoryCommands();', '// RegisterHistoryCommands();'),
+                               (host, 'history.Register( _commandRouter );', 'history.Register( other );'),
+                               (command, 'router.Register(', 'router.RegisterPrefix(')):
+            with self.subTest(path=path):
+                changed = {**sources, path: sources[path].replace(old, new)}
+                self.assertFalse(command_matrix.history_registered(changed))
+
     def test_drafts_require_exact_handlers_in_the_session_refresh_group(self):
         # #646, #471 and #632. The Apply check introduced in 2019c944 follows the session owner.
         owner, panel = command_matrix.DRAFT_COMMANDS, command_matrix.DRAFT_PANEL

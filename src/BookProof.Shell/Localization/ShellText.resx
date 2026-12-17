@@ -873,4 +873,7 @@
   <data name="NoSavedProject" xml:space="preserve">
     <value>Save or open a project first.</value>
   </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>History changed while its overview was open. Reopen it before choosing a step.</value>
+  </data>
 </root>

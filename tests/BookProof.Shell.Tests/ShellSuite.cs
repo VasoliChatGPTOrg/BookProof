@@ -187,6 +187,28 @@ internal sealed partial class ShellSuite : BookFixtureSuite
         await using var provider = ModuleComposition.Build( new ServiceCollection(), [ new ShellModule() ] );
         var factory = provider.GetRequiredService<IServiceScopeFactory>();
 
+        // #648 and #651. A replacement session may reuse both the path and the draft version in the open dialog.
+        await Test( "History refuses a pending choice after the window changes session",
+            async () =>
+        {
+            var session = new EditingSession();
+            CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
+            TaskCompletionSource<HistoryDirection?> answer = new();
+            string? status = null;
+            var history = new HistoryCommand( () => session, () => null, _ => answer.Task,
+                _ => throw new InvalidOperationException(), message => status = message );
+            history.Register( router );
+            Check( router.Unavailable( "history" ) is not null );
+            var book = await ChapterBook( ( "page.xhtml", "<p>Original</p>" ) );
+            session.SetBook( BookSide.Revision, book );
+            var pending = router.ExecuteAsync( "history" );
+            Check( !pending.IsCompleted );
+            session = new();
+            session.SetBook( BookSide.Revision, book );
+            answer.SetResult( HistoryDirection.Undo );
+            Check( await pending is null && status == ShellText.HistoryContextChanged );
+        } );
+
         // #647 and #651. The same panel must follow a replacement session without rebuilding the window.
         await Test( "History panel commands and draft rows follow the current session",
             async () =>

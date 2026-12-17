@@ -873,4 +873,7 @@
   <data name="NoSavedProject" xml:space="preserve">
     <value>Prvo sačuvajte ili otvorite projekat.</value>
   </data>
+  <data name="HistoryContextChanged" xml:space="preserve">
+    <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
+  </data>
 </root>

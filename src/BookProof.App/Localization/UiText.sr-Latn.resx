@@ -954,9 +954,6 @@ Ovaj dokument ima neprimenjeni nacrt. Sačuvaj projekat obuhvata sve otvorene na
   <data name="EditingGuidesHelp" xml:space="preserve">
     <value>Oznake samo za prikaz: · razmak, → tabulator, ° nerastavljivi razmak, ¬ meki prelom reči, ↵ prelom reda, ¶ kraj pasusa. Kopiranje i izvoz zadržavaju izvorni tekst.</value>
   </data>
-  <data name="HistoryContextChanged" xml:space="preserve">
-    <value>Istorija je promenjena dok je pregled bio otvoren. Otvorite ga ponovo pre izbora koraka.</value>
-  </data>
   <data name="PendingDraftListChanged" xml:space="preserve">
     <value>Nacrti su promenjeni dok je spisak bio otvoren. Otvorite ga ponovo pre izbora radnje.</value>
   </data>
