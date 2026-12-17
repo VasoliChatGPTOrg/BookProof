@@ -1,5 +1,5 @@
-using Vipl.BookProof.Projects.Localization;
 using System.Xml;
+using Vipl.BookProof.Projects.Localization;
 
 namespace Vipl.BookProof.Preparation;
 

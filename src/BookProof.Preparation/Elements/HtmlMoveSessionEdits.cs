@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>Moves of elements within documents of the Revision (#601): a dry run that changes nothing, then an explicit apply.</summary>

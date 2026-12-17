@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>What every previewed transform of the Revision shares: its sources and the apply of what a preview accepts.</summary>

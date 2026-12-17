@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>The content and navigation sources used to decide which ids an HTML transform can remove.</summary>

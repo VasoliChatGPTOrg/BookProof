@@ -1,4 +1,5 @@
 using Vipl.BookProof.Typography.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>One content document a reviewed preparation read, with its source before any change.</summary>

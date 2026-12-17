@@ -1,4 +1,5 @@
 using Vipl.BookProof.Projects.Localization;
+
 namespace Vipl.BookProof.Preparation;
 
 /// <summary>Reviewed preparations over the Revision: a preview that changes nothing, then an explicit apply of chosen changes.</summary>
