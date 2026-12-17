@@ -1,4 +1,5 @@
 using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.SourceModel;
 
 /// <summary>Offline RFC 5646 well-formedness and conventional casing; no registry lookup or culture mutation.</summary>

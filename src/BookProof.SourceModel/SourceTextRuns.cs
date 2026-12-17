@@ -1,4 +1,5 @@
 using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.SourceModel;
 
 public sealed record SourceTextRun( int Start, int End, SourceElement[] Ancestors )

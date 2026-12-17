@@ -1,4 +1,5 @@
 using Vipl.BookProof.SourceModel.Localization;
+
 namespace Vipl.BookProof.SourceModel;
 
 public sealed record SourceStructureResult( string Text, int Anchor, int Active );

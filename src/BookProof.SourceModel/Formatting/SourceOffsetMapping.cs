@@ -1,5 +1,5 @@
-using Vipl.BookProof.SourceModel.Localization;
 using DiffPlex;
+using Vipl.BookProof.SourceModel.Localization;
 
 namespace Vipl.BookProof.SourceModel;
 
