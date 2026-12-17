@@ -76,8 +76,7 @@ public sealed partial class StudioWindow
             if ( _commandRouter.Shortcut( e ) is not { } command )
                 return;
             e.Handled = true;
-            ChangeShortcutTask = ExecuteAsync( command );
-            await ChangeShortcutTask;
+            await ExecuteAsync( command );
         } ),
             RoutingStrategies.Tunnel,
             true );
@@ -131,7 +130,15 @@ public sealed partial class StudioWindow
         };
     }
 
-    internal async Task ExecuteAsync( string id )
+    /// <summary>Dispatches a command; <see cref="WhenIdleAsync"/> waits for it wherever it was started (TD-87, #640).</summary>
+    internal Task ExecuteAsync( string id )
+    {
+        var dispatch = DispatchCommandAsync( id );
+        Track( dispatch );
+        return dispatch;
+    }
+
+    private async Task DispatchCommandAsync( string id )
     {
         CultureInfo.CurrentUICulture = _interfaceCulture;
         try

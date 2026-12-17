@@ -9,8 +9,6 @@ public sealed partial class StudioWindow
     // Session: reset by CancelSourceWork.
     private readonly LatestOperation _sourceWork = new();
 
-    internal Task SourceNavigationTask { get; private set; } = Task.CompletedTask;
-
     private void CancelSourceWork() => _sourceWork.Cancel();
 
     private SourceNavigator Navigator => field ??= new( SourceSelectionHost );
@@ -54,8 +52,7 @@ public sealed partial class StudioWindow
                 return;
             e.Handled = true;
             ActivateRenderedSubview( buffer.Side, buffer.Path, EditorView.Code );
-            SourceNavigationTask = ExecuteAsync( id );
-            await SourceNavigationTask;
+            await ExecuteAsync( id );
         } );
         editor.AddHandler( KeyDownEvent, handler, RoutingStrategies.Tunnel );
         Views.Register( () => editor.RemoveHandler( KeyDownEvent, handler ) );

@@ -99,7 +99,7 @@ public sealed partial class StudioWindow
         transforms.Register( _commandRouter, new( FormatSourceAsync, ConfigureSourceFormattingAsync, SourceDraftActions.CleanSourceAsync,
             SelectSourceScopeAsync, SetSourceScope, SourceDraftActions.EditSourceStructureAsync ) );
         SourceCommands commands = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, CurrentSourceFolds, UiText.Lookup );
-        commands.Register( _commandRouter, ChangeSourceFolding, action => SourceNavigationTask = NavigateSourceAsync( action ), FindSourceAsync );
+        commands.Register( _commandRouter, ChangeSourceFolding, NavigateSourceAsync, FindSourceAsync );
         SourceCompletionCommands completion = new( () => SessionParticipants?.Find<SourceEditingSession>(), HasSourceEditor, UiText.Lookup );
         completion.Register( _commandRouter, Completion.CompleteSourceAsync, CompletionPreferenceChanged, OpenStylesheetEditorAsync );
     }

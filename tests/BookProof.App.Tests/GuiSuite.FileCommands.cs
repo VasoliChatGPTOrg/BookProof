@@ -320,7 +320,7 @@ internal sealed partial class GuiSuite
                 Key = Key.S,
                 KeyModifiers = CommandKeyModifiers
             } );
-            Pump( studio.FileBlockNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State is { ActivePath: "second.xhtml", Editor: EditorView.Code } && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectedText == "wrong" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin );
             Check( Find<TabControl>( studio, "StudioToolTabs" ).SelectedIndex == 1 && studio.GlobalStatus.Text!.Contains( "No files were written" ) && studio.GlobalStatus.Text.Contains( "second.xhtml" ) );
             Check( first.Draft == pending && second.Draft == bad && studio.Session.ChangeVersion == version && Preserved( book, bytes ) && saves == 0 && exports == 0 );

@@ -11,8 +11,6 @@ public sealed partial class StudioWindow
 
     internal Task SelectedChangeTask => _changeNavigator?.Completion ?? Task.CompletedTask;
 
-    internal Task ChangeShortcutTask { get; private set; } = Task.CompletedTask;
-
     private void CancelChangeNavigation() => _changeNavigator?.Cancel();
 
     private void QueueSelectedChange()

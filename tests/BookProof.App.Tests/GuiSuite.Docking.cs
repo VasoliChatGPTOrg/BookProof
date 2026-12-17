@@ -454,7 +454,7 @@ internal sealed partial class GuiSuite
             var window = studio.ToolDock.FloatingWindow( "validation" )!;
             window.KeyPress( Key.S, CommandKey, PhysicalKey.S, "s" );
             window.KeyRelease( Key.S, CommandKey, PhysicalKey.S, "s" );
-            Pump( studio.FloatingToolCommandTask );
+            Pump( studio.WhenIdleAsync() );
             var reading = ReviewProject.LoadAsync( path );
             Pump( reading );
             Check( reading.GetAwaiter().GetResult().After!.GetDocumentSource( "book.xhtml" ).Contains( "floating shortcut save" ) && window is { IsVisible: true, IsEnabled: true } && ReferenceEquals( content, studio.ToolDock.ContentFor( "validation" ) ) );

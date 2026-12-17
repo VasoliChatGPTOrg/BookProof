@@ -129,7 +129,6 @@ internal sealed partial class GuiSuite
         {
             answer = choose;
             Execute( studio, "structure-overview" );
-            Pump( studio.FollowUpCommandTask );
         }
 
         // A contents node opens its document in the real editor; a broken anchor opens the document, a missing file opens nothing.

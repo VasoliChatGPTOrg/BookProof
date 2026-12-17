@@ -11,12 +11,19 @@ public sealed partial class StudioWindow
     private sealed class StructureHost( StudioWindow window ) : IEpubStructureHost<Window>
     {
         public EditingSession Session => window.Session;
+
         public Window Owner => window;
+
         public IEpubStructureDialogs<Window> Dialogs => window.Dialogs;
+
         public bool Closed => window._closed;
+
         public string ContentsTitle => ControlsText.Contents;
+
         public string BookTitle => UiText.Book;
+
         public Task<string?> PickResourceAsync( string title, string[] patterns ) => window.PickLiveAsync( title, patterns );
+
         public Task<ImmutableArray<byte>> ReadResourceAsync( string file ) => window.Storage.ReadResourceAsync( file, CancellationToken.None );
 
         public string? Status
@@ -26,9 +33,13 @@ public sealed partial class StudioWindow
         }
 
         public bool IsExpected( Exception failure ) => CommandFailurePolicy.IsExpected( failure );
+
         public void Report( Exception failure, string operation, string context ) => window.ShowOperationFailure( failure, operation, context );
-        public void FollowUp( string command ) => window.FollowUpCommandTask = window.RunAfterCurrentCommandAsync( command );
+
+        public void FollowUp( string command ) => window.Track( window.RunAfterCurrentCommandAsync( command ) );
+
         public Task OpenAsync( DocumentLocation location ) => window.OpenExplorerLocationAsync( location );
+
         public Task RefreshAsync() => window.RefreshAfterStructureChangeAsync();
 
         public async Task<Func<Task>?> PrepareCoverAsync( EditingSession session, BookCoverChoice choice )

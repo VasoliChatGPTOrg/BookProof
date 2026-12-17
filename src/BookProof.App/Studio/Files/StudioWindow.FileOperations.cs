@@ -311,11 +311,9 @@ public sealed partial class StudioWindow
 
     private FileBlockNavigator FileBlocks => field ??= new( new ProblemNavigationHost( this ) );
 
-    internal Task FileBlockNavigationTask { get; private set; } = Task.CompletedTask;
-
     private string? BlockingFileIssue() => FileRules.BlockingIssue( _fileWrites.Active, Session, _analysis.Validation );
 
-    private Task ShowFileBlockAsync( string reason ) => FileBlockNavigationTask =
+    private Task ShowFileBlockAsync( string reason ) =>
         FileBlocks.ShowAsync( reason, !CommandExecuting || _commandRouter.CurrentId == "show-blocking-error" );
 
     private string? ReportUnavailable() => FileRules.ReportUnavailable( _fileWrites.Active, _analysis.Validation );

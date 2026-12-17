@@ -25,6 +25,23 @@ All handover entries through the recorded 9 December snapshot have been transfer
 
 No pending handover entries. Record only new evidence below this checkpoint; issue bodies are the source of current task status.
 
+## 2026-12-17 (evening) — GUI suite under load, six more TD-87 hooks retired
+
+- **Load run.** The full GUI suite (885 checks, four shards) beside two busy processes on four CPUs passed 885/885
+  with the typing clock, the `Execute` handler guard and the `mode-edit` repair. No further load-sensitive check
+  appeared.
+- **TD-87: the idle wait covers every command and navigation the interface starts.** `StudioWindow.Track` remembers
+  work until it returns, and `WhenIdleAsync` waits for it as well as for the router's `LastExecution` and `Work`.
+  `ExecuteAsync` tracks every dispatch, so commands a shortcut, a floating tool window or the file block reveal
+  starts are covered; follow-up commands of the publication dashboard and the structure overview and the source
+  diagnostic rows are tracked too. Six hooks are gone: `ChangeShortcutTask`, `FloatingToolCommandTask`,
+  `SourceNavigationTask`, `FileBlockNavigationTask`, `FollowUpCommandTask` and `DiagnosticNavigationTask`. Their
+  test waits now call `WhenIdleAsync`, or are removed where `Execute` already waits. No assertion changed.
+  `ProblemNavigationTask` and `LiveProofingTask` stay because checks compare them by reference to prove that no
+  navigation or proofing run started; `AdoptionTask` belongs to a successor window; `FormFactorRefreshTask` is read
+  by the single-view suite. Verification: App.Tests build, the full GUI suite 885/885 in four shards for both
+  steps, style and clone checks clean for the changed files.
+
 ## 2026-12-17 (later) — #567 locl golden check, typing completion load race, the unregistered `edit` command
 
 - **TD-87 hook retirement.** `LanguageTask` had no reader in any test and is gone (04ceaadf); 31 language GUI checks

@@ -8,6 +8,9 @@ public sealed partial class StudioWindow
     /// <summary>The long operations of this window that the status bar reports and cancels.</summary>
     private WorkProgress Work { get; } = new();
 
+    // Window: the commands and navigations started from the interface that have not returned yet.
+    private readonly List<Task> _started = [];
+
     private readonly ProgressBar _workProgressControl = new()
     {
         IsIndeterminate = true,
@@ -52,16 +55,33 @@ public sealed partial class StudioWindow
     }
 
     /// <summary>
-    /// Completes once the last command has returned and no operation the status bar reports is running (TD-87, #640). A command
-    /// can start a reported operation and an operation can run a command, so both are checked again until neither runs. Whoever
-    /// awaited a command observes its failure; this wait only waits.
+    /// Completes once every tracked command or navigation has returned and no operation the status bar reports is running
+    /// (TD-87, #640). A command can start a reported operation and an operation can run a command, so both are checked again
+    /// until neither runs. Whoever awaited a command observes its failure; this wait only waits.
     /// </summary>
     internal async Task WhenIdleAsync()
     {
-        while ( !CommandTask.IsCompleted || !Work.WhenIdle().IsCompleted )
+        while ( true )
         {
-            await CommandTask.ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing );
+            _started.RemoveAll( work => work.IsCompleted );
+            if ( _started.Count == 0 && CommandTask.IsCompleted && Work.WhenIdle().IsCompleted )
+                return;
+            await Task.WhenAll( [ .. _started, CommandTask ] ).ConfigureAwait( ConfigureAwaitOptions.ContinueOnCapturedContext | ConfigureAwaitOptions.SuppressThrowing );
             await Work.WhenIdle();
+        }
+    }
+
+    /// <summary>
+    /// Remembers a command or navigation that the interface started until it returns, so that <see cref="WhenIdleAsync"/> waits
+    /// for it: a shortcut, a floating tool window, a file block, a follow-up command or a diagnostic row starts work outside the
+    /// router's own last execution.
+    /// </summary>
+    private void Track( Task work )
+    {
+        _started.RemoveAll( started => started.IsCompleted );
+        if ( !work.IsCompleted )
+        {
+            _started.Add( work );
         }
     }
 

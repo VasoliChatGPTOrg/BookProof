@@ -18,8 +18,7 @@ public sealed partial class StudioWindow
 
         public async Task<string?> OpenDraftAsync( SourceBuffer buffer, string source, SourceDiagnostic diagnostic )
         {
-            window.DiagnosticNavigationTask = window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
-            await window.DiagnosticNavigationTask;
+            await window.NavigateSourceDiagnosticAsync( new( buffer, source, diagnostic, true ) );
             return window.GlobalStatus.Text;
         }
 

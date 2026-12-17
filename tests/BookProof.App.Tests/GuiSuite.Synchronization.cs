@@ -490,7 +490,7 @@ internal sealed partial class GuiSuite
                 studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ].TextArea.Focus();
                 var input = studio.Session.Project.After!.Documents.ToDictionary( d => d.Path, d => d.Serialize() );
                 KeyStroke( studio, Key.Down, RawInputModifiers.Alt, PhysicalKey.ArrowDown, null );
-                Pump( studio.ChangeShortcutTask );
+                Pump( studio.WhenIdleAsync() );
                 Check( studio.State.ActivePath == "second.xhtml" && ( ( TextChange ) list.SelectedItem! ).AfterText == "twenty",
                     $"{scope}: {studio.GlobalStatus.Text}; path={studio.State.ActivePath}; selected={list.SelectedIndex}; drafts={studio.Session.HasDrafts}" );
                 Check( studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].IsKeyboardFocusWithin && !studio.Session.HasDrafts && input.All( p => studio.Session.Project.After.GetDocumentSource( p.Key ) == p.Value ),
@@ -498,7 +498,7 @@ internal sealed partial class GuiSuite
                 Execute( studio, "next" );
                 Check( studio.GlobalStatus.Text == "Last visible change", $"{scope}: {studio.GlobalStatus.Text}" );
                 KeyStroke( studio, Key.Up, RawInputModifiers.Alt, PhysicalKey.ArrowUp, null );
-                Pump( studio.ChangeShortcutTask );
+                Pump( studio.WhenIdleAsync() );
                 Check( studio.State.ActivePath == "book.xhtml" && ( ( TextChange ) list.SelectedItem! ).AfterText == "mistake" );
                 Execute( studio, "previous" );
                 Check( studio.GlobalStatus.Text == "First visible change", $"{scope}: {studio.GlobalStatus.Text}" );

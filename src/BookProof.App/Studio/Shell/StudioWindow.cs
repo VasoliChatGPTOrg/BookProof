@@ -115,7 +115,7 @@ public sealed partial class StudioWindow : Window
         _document = new( _names, this );
         _ribbon = new( _names, Mockup ? Preview.Title : UiText.StartOpenBook, Mockup, BrandMark.Create(), Galleries.BuildStyles( BookStyles.Defaults ) );
         _validation = new( _names );
-        _sourceDiagnostics = new( _names, row => DiagnosticNavigationTask = NavigateSourceDiagnosticAsync( row ) );
+        _sourceDiagnostics = new( _names, row => Track( NavigateSourceDiagnosticAsync( row ) ) );
         _findPanel = new( _names, ( id, title, icon ) => Cmd( id, title, icon ), ( id, title, icon ) => IconCommand( id, title, icon ) );
         _problems = new( _names, Glyph, row => ProblemNavigationTask = NavigateProblemAsync( row ), UpdateContentCommands,
             finding => ProblemNavigationTask = NavigateAccessibilityFindingAsync( finding ) );
@@ -270,8 +270,10 @@ public sealed partial class StudioWindow : Window
     private Control PreviewDocument( string screen ) => screen switch
     {
         "edit" => Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Paper( false, true ) ),
-        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", Preview.Code() ), Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Preview.Paper( false, false ) ) ),
-        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Code( true ) ), Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Code() ) ),
+        "split" => Columns( Panes.Frame( SourcePaneKind.Code, UiText.HtmlSourceHeading, "Predgovor.xhtml", Preview.Code() ),
+            Panes.Frame( SourcePaneKind.Design, DesignSourceCaption, UiText.LinkedPreviewEditable, Preview.Paper( false, false ) ) ),
+        "code" => Columns( Panes.Frame( SourcePaneKind.Original, SideSourceCaption( BookSide.Original ), "Kant_original.epub", Preview.Code( true ) ),
+            Panes.Frame( SourcePaneKind.Revision, SideSourceCaption( BookSide.Revision ), "Kant_revision.epub", Preview.Code() ) ),
         "pdf" => Columns( Panes.Frame( SourcePaneKind.Pdf, PdfSourceCaption, "Kant_scan.pdf", PdfPreview() ),
             Panes.Frame( SourcePaneKind.Original, DocumentSurfacesText.OriginalEpubSourceHeader, "Kant_original.epub", Preview.Paper( true, false ) ),
             Panes.Frame( SourcePaneKind.Revision, UiText.RevisedEpubSourceHeader, "Kant_revision.epub", Preview.Paper( false, false ) ) ),

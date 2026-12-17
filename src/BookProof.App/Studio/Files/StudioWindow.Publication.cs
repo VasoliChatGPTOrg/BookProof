@@ -2,9 +2,6 @@ namespace Vipl.BookProof.App;
 
 public sealed partial class StudioWindow
 {
-    /// <summary>The command a dashboard or overview was closed with, running after that dialog's own command; tests wait for it.</summary>
-    internal Task FollowUpCommandTask { get; private set; } = Task.CompletedTask;
-
     /// <summary>Runs <paramref name="command"/> once the command that asked for it has returned, since commands do not nest.</summary>
     private async Task RunAfterCurrentCommandAsync( string command )
     {
@@ -36,7 +33,7 @@ public sealed partial class StudioWindow
         GlobalStatus.Text = UiText.Format( PublishingText.PublicationReadinessShown, PublicationReadinessText.Summary( readiness ) );
         if ( await Dialogs.PublicationReadinessAsync( this, readiness ) is { } command && !_closed )
         {
-            FollowUpCommandTask = RunAfterCurrentCommandAsync( command );
+            Track( RunAfterCurrentCommandAsync( command ) );
         }
     }
 #else

@@ -100,8 +100,6 @@ public sealed partial class StudioWindow
 
     private readonly SourceDiagnosticsPanel _sourceDiagnostics;
 
-    internal Task DiagnosticNavigationTask { get; private set; } = Task.CompletedTask;
-
     private void UpdateSourceDiagnostics() => _sourceDiagnostics.Refresh( Session.Buffers, CurrentFindings );
 
     internal async Task NavigateSourceDiagnosticAsync( SourceDiagnosticRow row )

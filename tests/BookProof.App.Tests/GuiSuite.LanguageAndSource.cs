@@ -529,7 +529,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
             studio.KeyRelease( Key.B, CommandKey | RawInputModifiers.Shift, PhysicalKey.B, "b" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( editor.SelectedText == ")" && editor.SelectionStart == css.IndexOf( "));", StringComparison.Ordinal ) + 1 && studio.GlobalStatus.Text == "Paired CSS bracket" );
             Execute( studio, "source-match-bracket" );
             Check( editor.SelectionStart == opening );
@@ -895,7 +895,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.G, CommandKey, PhysicalKey.G, "g" );
             studio.KeyRelease( Key.G, CommandKey, PhysicalKey.G, "g" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( editor.TextArea.Caret.Line == 2 && editor.TextArea.Caret.Column == 1 );
             var pending = new TaskCompletionSource<SourceLineChoice?>();
             studio.DialogAnswers.SourceLine = _ => pending.Task;
@@ -916,7 +916,7 @@ internal sealed partial class GuiSuite
             editor.TextArea.Focus();
             studio.KeyPress( Key.H, CommandKey, PhysicalKey.H, "h" );
             studio.KeyRelease( Key.H, CommandKey, PhysicalKey.H, "h" );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( Find<ComboBox>( studio, "StudioFindScope" ).SelectedIndex == 0 && Find<ComboBox>( studio, "StudioFindRepresentation" ).SelectedIndex == 0 && Find<TextBox>( studio, "StudioReplace" ).IsFocused );
             editor.Text = "<html><broken>";
             editor.CaretOffset = 8;
@@ -944,7 +944,7 @@ internal sealed partial class GuiSuite
             nav.TextArea.Focus();
             studio.KeyPress( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
             studio.KeyRelease( Key.F12, RawInputModifiers.None, PhysicalKey.F12, null );
-            Pump( studio.SourceNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State is { ActiveSide: BookSide.Revision, ActivePath: "second.xhtml", Editor: EditorView.Code } );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ];
             Check( editor.SelectedText.Contains( "target-heading" ) && editor.SelectionStart == draft.IndexOf( "<h2", StringComparison.Ordinal ) && target.Draft == draft );

@@ -57,7 +57,6 @@ internal sealed partial class GuiSuite
             {
                 editor.CaretOffset = editor.Text.IndexOf( link, StringComparison.Ordinal ) + 1;
                 Execute( studio, "source-open-reference" );
-                Pump( studio.SourceNavigationTask );
                 Check( studio.State.ActivePath == "second.xhtml" && studio.GlobalStatus.Text?.Contains( ErrorText.ThisSourceDeclaresABaseURIUseBookTo, StringComparison.Ordinal ) == true,
                     $"Opening {link} under a base URI was not refused: {studio.GlobalStatus.Text}" );
                 var refusal = "";

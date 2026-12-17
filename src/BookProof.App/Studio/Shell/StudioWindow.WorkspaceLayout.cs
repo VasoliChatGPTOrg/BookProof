@@ -9,7 +9,6 @@ namespace Vipl.BookProof.App;
 public sealed partial class StudioWindow
 {
     internal DockWorkspace? ToolDock { get; private set; }
-    internal Task FloatingToolCommandTask { get; private set; } = Task.CompletedTask;
 
     private string ToolTitle( string id ) => id switch
     {
@@ -97,8 +96,7 @@ public sealed partial class StudioWindow
         if ( id is null )
             return;
         e.Handled = true;
-        FloatingToolCommandTask = ExecuteAsync( id );
-        await FloatingToolCommandTask;
+        await ExecuteAsync( id );
     }
 
     private bool ToolPaneSelected( string id ) => ToolDock?.IsSelected( id ) ?? ( id == FindPane && SelectedPane( _document.Tools ) == FindPane );

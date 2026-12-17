@@ -119,7 +119,7 @@ internal sealed partial class GuiSuite
             studio.State.Scope = BookViewScope.EntireEpub;
             list.SelectedItem = row;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.DiagnosticNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             var editor = studio.Views[ BookSide.Revision ].Editors[ "book.xhtml" ];
             Check( editor is { SelectedText: "wrong", IsKeyboardFocusWithin: true } && studio.State.Scope == BookViewScope.EntireEpub && first.Draft == bad && second.Modified && Preserved( book, bytes ) );
             studio.Session.UpdateDraft( first, valid );
@@ -131,7 +131,7 @@ internal sealed partial class GuiSuite
             studio.State.Scope = BookViewScope.CurrentHtml;
             list.SelectedItem = row;
             Dispatcher.UIThread.RunJobs();
-            Pump( studio.DiagnosticNavigationTask );
+            Pump( studio.WhenIdleAsync() );
             Check( studio.State.ActivePath == "second.xhtml" && studio.Views[ BookSide.Revision ].Editors[ "second.xhtml" ].SelectionLength == row.Diagnostic.Length && second.Draft == row.Source );
             Execute( studio, "discard-draft" );
             Check( list.ItemCount == 0 && !Find<StackPanel>( studio, "StudioSourceDiagnosticsPanel" ).IsVisible && Preserved( book, bytes ) );

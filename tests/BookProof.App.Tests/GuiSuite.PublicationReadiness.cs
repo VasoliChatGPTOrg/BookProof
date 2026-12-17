@@ -100,7 +100,6 @@ internal sealed partial class GuiSuite
         {
             answer = command;
             Execute( studio, "publication-readiness" );
-            Pump( studio.FollowUpCommandTask );
         }
     } );
 }
