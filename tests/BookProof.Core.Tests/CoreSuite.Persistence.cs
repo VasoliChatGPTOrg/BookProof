@@ -383,7 +383,7 @@ public sealed partial class CoreSuite
         const string original = "<html><head><meta charset='windows-1250'/></head><body><p>Old text.</p></body></html>";
         var bytes = Encoding.GetEncoding( 1250 ).GetBytes( original );
         var book = await Book.LoadBytesAsync( "legacy.html", bytes, ct: TestContext.Current.CancellationToken );
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         TextEditor.Replace( projection, 0, 3, "Edited" );
         var edited = await book.ExportBytesAsync( ct: TestContext.Current.CancellationToken );
         var reloaded = await Book.LoadBytesAsync( "legacy.html", edited, ct: TestContext.Current.CancellationToken );
@@ -788,7 +788,7 @@ public sealed partial class CoreSuite
         book.Resources[ "image.png" ] = [ 0xff, 0x80 ];
         book.Resources[ "font.woff2" ] = [ 0x80, 0xff ];
         book.Resources[ "main.css" ] = [ .. "p { color: blue; }"u8 ];
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         TextEditor.Replace( projection, 0, 5, "Longer committed text" );
         var catalog = book.GetResourceCatalog();
         Assert.True( catalog.Single( r => r.IsContent ).ByteLength == Encoding.UTF8.GetByteCount( book.Documents[ 0 ].Serialize() ) );

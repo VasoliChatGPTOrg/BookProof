@@ -124,7 +124,7 @@ public sealed partial class CoreSuite
     public async Task HiddenContent()
     {
         var a = await Html( "<p>Vidljivo</p><p class='gone'>Sakriveno</p>", "<style>.gone{display:none}</style>" );
-        Assert.DoesNotContain( "Sakriveno", TextProjection.Build( a, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
+        Assert.DoesNotContain( "Sakriveno", DefaultProjection( a ).Text );
         Assert.Contains( "Sakriveno", TextProjection.Build( a, new CompareOptions( IncludeHidden: true ), cancellationToken: TestContext.Current.CancellationToken ).Text );
     }
 
@@ -132,7 +132,7 @@ public sealed partial class CoreSuite
     public async Task ScriptContent()
     {
         var a = await Html( "<p>Text</p><script>alert('junk')</script>" );
-        Assert.DoesNotContain( "alert", TextProjection.Build( a, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
+        Assert.DoesNotContain( "alert", DefaultProjection( a ).Text );
         Assert.Contains( Inspector.Inspect( a, new ValidationProfile(), cancellationToken: TestContext.Current.CancellationToken ), x => x is { Severity: "Error", Name: "Unapproved element" } );
     }
 
@@ -274,7 +274,7 @@ public sealed partial class CoreSuite
         Encoding.RegisterProvider( CodePagesEncodingProvider.Instance );
         var bytes = Encoding.GetEncoding( 1250 ).GetBytes( "<html><head><meta charset='windows-1250'></head><body><p>č ć š ž đ</p></body></html>" );
         var b = await Book.LoadBytesAsync( "old.html", bytes, ct: TestContext.Current.CancellationToken );
-        Assert.Contains( "č ć š ž đ", TextProjection.Build( b, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
+        Assert.Contains( "č ć š ž đ", DefaultProjection( b ).Text );
     }
 
     // Imported with the original source (f19c93bd), without an issue: an edited EPUB exports XML and keeps unedited resources.
@@ -284,7 +284,7 @@ public sealed partial class CoreSuite
     {
         var b = await Sample( "revision.epub" );
         var before = b.Resources.ToDictionary( x => x.Key, x => x.Value );
-        var p = TextProjection.Build( b, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var p = DefaultProjection( b );
         var token = p.Tokens.First( x => x.Value == "error" );
         TextEditor.Replace( p, token.Start, token.Length, "correction" );
         var bytes = await b.ExportBytesAsync( ct: TestContext.Current.CancellationToken );
@@ -313,7 +313,7 @@ public sealed partial class CoreSuite
             await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var restored = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( restored.Before!.Resources.ContainsKey( "style.css" ) );
-            Assert.DoesNotContain( "hidden", TextProjection.Build( restored.Before, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
+            Assert.DoesNotContain( "hidden", DefaultProjection( restored.Before ).Text );
         }
         finally
         {

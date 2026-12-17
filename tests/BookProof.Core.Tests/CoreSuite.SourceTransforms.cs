@@ -92,10 +92,8 @@ public sealed partial class CoreSuite
         {
             PdfRegions = [ region ]
         };
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project, loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( loaded.PdfRegions.Single() == region );
         } );
     }

@@ -5,6 +5,19 @@ namespace Vipl.BookProof.Tests;
 
 public sealed partial class CoreSuite : BookFixtureSuite
 {
+    // #650, #667. Keep the saved project available during the assertions and clean it up on failure.
+    private static Task WithReopenedProjectAsync( ReviewProject project, Action<ReviewProject> verify ) =>
+        WithTemporaryProjectAsync( async path =>
+        {
+            var token = TestContext.Current.CancellationToken;
+            await project.SaveAsync( path, cancellationToken: token );
+            verify( await ReviewProject.LoadAsync( path, cancellationToken: token ) );
+        } );
+
+    // #667. Rebuild after each edit so no projection survives a revision change.
+    private static TextProjection DefaultProjection( Book book ) =>
+        TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+
     private static Task<Book> Sample( string name ) => Book.LoadAsync( Path.Combine( SamplesDirectory, name ), TestContext.Current.CancellationToken );
 
     // #667. The optional real-book round trip from the Core console runner uses a private local EPUB.

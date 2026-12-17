@@ -56,7 +56,7 @@ public sealed partial class CoreSuite
         var paragraph = DesignDocument.Formatting( model.Blocks[ ^ 1 ] );
         Assert.True( paragraph.GetValueOrDefault( CssProperties.MarginLeft ) == "64px"
             && paragraph.GetValueOrDefault( CssProperties.TextIndent ) == "32px", "Paragraph values did not compute viewport and font-relative indents" );
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         Assert.True( projection.Text.Contains( "Title", StringComparison.Ordinal )
             && projection.Text.Contains( "Body text", StringComparison.Ordinal ), "The projection lost text styled with relative lengths" );
     }
@@ -65,7 +65,7 @@ public sealed partial class CoreSuite
     public async Task ProjectedPosition()
     {
         var book = await Sample( "revision.epub" );
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         var position = projection.Text.IndexOf( "Numbers matter", StringComparison.Ordinal );
         var block = projection.BlockAt( position )!;
         var location = projection.LocationAt( position );
@@ -88,7 +88,7 @@ public sealed partial class CoreSuite
         var serialized = document.Serialize();
         var paragraph = serialized.IndexOf( "<p ", StringComparison.Ordinal );
         var expectedLine = serialized[ .. paragraph ].Count( character => character == '\n' ) + 1;
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         var position = projection.Text.IndexOf( "Nested", StringComparison.Ordinal );
         Assert.True( projection.LocationAt( position )?.Line == expectedLine, "Inline text did not use the current paragraph source line" );
         Assert.True( Encoding.UTF8.GetString( book.OriginalContent.AsSpan() ) == source, "Location indexing changed the original bytes" );

@@ -116,10 +116,9 @@ public sealed partial class CoreSuite
             SourceOffset = 100
         } );
         view.Position = view.Selection.Active;
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( restored is { Selection: { Direction: SelectionDirection.Backward, Anchor.SourceOffset: 120, Active.SourceOffset: 100 }, SelectionStart: 100, SelectionEnd: 120 } );
             Assert.True( book.Resources.All( r => loaded.After!.Resources[ r.Key ].SequenceEqual( r.Value ) ) );
@@ -303,10 +302,9 @@ public sealed partial class CoreSuite
             BlockIndex = 2
         }, .6 );
         project.Workspace.CodeReadingResources[ BookSide.Revision ] = project.Workspace.DesignReadingResources[ BookSide.Revision ] = "book.xhtml";
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var restored = loaded.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( !loaded.Workspace.IsSplitScrollLinked( BookSide.Revision ) && !loaded.Workspace.IsSplitScrollLinked( BookSide.Original ) );
             Assert.True( restored.CodeReading?.Location.BlockIndex == 1
@@ -397,10 +395,9 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = clean
         };
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             Assert.True( loaded.Workspace.EditingArrangement == EditingArrangement.Proofreading, "The editing arrangement did not survive the project file" );
             Assert.True( loaded.Workspace.InspectorHidden
                 && loaded.Workspace.TwoWayPaneWeights.SequenceEqual( clean.TwoWayPaneWeights )
@@ -441,10 +438,9 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = workspace
         };
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var paper = loaded.Workspace.PresentationFor( BookSide.Revision );
             Assert.True( paper is { Width: 960, Height: 1200, Left: 60, Right: 70, Top: 40, Bottom: 50, FitToPane: false } );
             Assert.True( loaded.Workspace.PresentationFor( BookSide.Original ) is { Width: 740, Left: 25, FitToPane: true } );
@@ -476,10 +472,9 @@ public sealed partial class CoreSuite
             After = book,
             Workspace = state
         };
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( project,
+            loaded =>
         {
-            await project.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
             var restored = loaded.Workspace.ViewFor( BookSide.Revision, book.Documents[ 0 ].Path );
             Assert.True( loaded.Workspace.GroupChangesByFile
                 && restored is { SourceFontSize: 21, SourceZoom: 1.7, Zoom: 1.2 }

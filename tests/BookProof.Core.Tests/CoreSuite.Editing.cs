@@ -17,11 +17,11 @@ public sealed partial class CoreSuite
         var original = book.Resources.ToDictionary( x => x.Key, x => x.Value.ToArray() );
         var source = book.GetDocumentSource( "book.xhtml" ).Replace( "OCR error", "OCR correction" );
         await book.ReplaceDocumentSourceAsync( "book.xhtml", source, ct: TestContext.Current.CancellationToken );
-        Assert.Contains( "OCR correction", TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text );
+        Assert.Contains( "OCR correction", DefaultProjection( book ).Text );
         var reload = await ReloadExportAsync( "edited.epub", book, TestContext.Current.CancellationToken );
         Assert.True( reload.GetDocumentSource( "book.xhtml" ) == source, "Applied source formatting was lost" );
         Assert.True( original.Where( x => x.Key != "book.xhtml" ).All( x => reload.Resources[ x.Key ].SequenceEqual( x.Value ) ), "Unrelated resources changed" );
-        var projection = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken );
+        var projection = DefaultProjection( book );
         var token = projection.Tokens.First( x => x.Value == "correction" );
         TextEditor.Replace( projection, token.Start, token.Length, "fixed" );
         Assert.True( book.GetDocumentSource( "book.xhtml" ).Contains( "OCR fixed" ), "Text corrections did not use the replacement DOM" );
@@ -376,7 +376,7 @@ public sealed partial class CoreSuite
             After = book
         } );
         var buffer = session.Open( BookSide.Revision, "book.xhtml" );
-        var text = TextProjection.Build( book, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text;
+        var text = DefaultProjection( book ).Text;
         foreach ( var style in BookStyles.Defaults )
         {
             await session.ApplyStyleAsync( new( BookSide.Revision, buffer.Path, 0, buffer.Revision ), style.Id, ct: TestContext.Current.CancellationToken );
@@ -388,8 +388,8 @@ public sealed partial class CoreSuite
             var classes = ( ( string? ) target.Attribute( "class" ) )!.Split( ' ' );
             Assert.True( classes.Contains( "prose" ) && classes.Contains( "keep" ) && classes.Count( c => c.StartsWith( "bp-", StringComparison.Ordinal ) ) == 1 );
             Assert.DoesNotContain( xml.Descendants(), e => e.Attribute( "style" ) is not null );
-            Assert.True( TextProjection.Build( session.Project.After!, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text == text,
-                style.Id + " changed projection: " + JsonSerializer.Serialize( TextProjection.Build( session.Project.After!, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text, FixtureJson.Default.String ) + " vs " + JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
+            Assert.True( DefaultProjection( session.Project.After! ).Text == text,
+                style.Id + " changed projection: " + JsonSerializer.Serialize( DefaultProjection( session.Project.After! ).Text, FixtureJson.Default.String ) + " vs " + JsonSerializer.Serialize( text, FixtureJson.Default.String ) );
         }
 
         var cssPath = session.Project.After!.Resources.Keys.Single( k => k.Contains( "bookproof" ) );

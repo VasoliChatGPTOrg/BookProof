@@ -532,14 +532,13 @@ public sealed partial class CoreSuite
         };
         state.ViewFor( BookSide.Original, "closed.html" ).SelectionStart = 4;
         state.ViewFor( BookSide.Original, "closed.html" ).SelectionEnd = 10;
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( new ReviewProject
         {
-            await new ReviewProject
-            {
-                Before = book,
-                Workspace = state
-            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var loaded = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            Before = book,
+            Workspace = state
+        },
+            loaded =>
+        {
             Assert.True( loaded.Workspace.ActivePath is null
                 && loaded.Workspace.OpenDocuments[ BookSide.Original ].Count == 0
                 && loaded.Workspace.ResourceFor( BookSide.Original, loaded.Before! ) is null
@@ -913,14 +912,13 @@ public sealed partial class CoreSuite
         var legacy = JsonSerializer.Deserialize( "{\"Version\":1,\"Documents\":{\"Revision:book.xhtml\":{}}}", WorkspaceJson )!;
         var defaults = WorkspaceState.Restore( legacy, null, book, false ).ViewFor( BookSide.Revision, "book.xhtml" );
         Assert.True( defaults is { SourceWordWrap: false, SourceIndentationSize: 4, SourceTabsToSpaces: true, SourceFolding: false, SourceIndentationGuides: false, SourceMatchBrackets: true } );
-        await WithTemporaryProjectAsync( async path =>
+        await WithReopenedProjectAsync( new ReviewProject
         {
-            await new ReviewProject
-            {
-                After = book,
-                Workspace = state
-            }.SaveAsync( path, cancellationToken: TestContext.Current.CancellationToken );
-            var project = await ReviewProject.LoadAsync( path, cancellationToken: TestContext.Current.CancellationToken );
+            After = book,
+            Workspace = state
+        },
+            project =>
+        {
             var saved = project.Workspace.ViewFor( BookSide.Revision, "book.xhtml" );
             Assert.True( !project.RequiresCompatibilityCopy
                 && saved is { SourceWordWrap: true, SourceIndentationSize: 8, SourceTabsToSpaces: false, SourceFolding: true, SourceIndentationGuides: true, SourceMatchBrackets: false } );
@@ -1011,7 +1009,7 @@ public sealed partial class CoreSuite
                     && loaded.PdfName == "scan.pdf", name + " PDF" );
                 if ( project.Before == html )
                 {
-                    Assert.True( !TextProjection.Build( loaded.Before!, new CompareOptions(), cancellationToken: TestContext.Current.CancellationToken ).Text.Contains( "Hidden original" )
+                    Assert.True( !DefaultProjection( loaded.Before! ).Text.Contains( "Hidden original" )
                         && loaded.Before!.Resources.ContainsKey( "assets/pixel.png" ) );
                 }
 
