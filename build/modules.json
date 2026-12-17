@@ -1049,19 +1049,13 @@
       "kind": "test",
       "dependencies": [
         "BookProof.Module.Composition",
-        "BookProof.Module.Core",
         "BookProof.Module.Lexicon",
         "BookProof.Module.Preferences",
         "BookProof.Module.Ribbon.Contracts",
         "BookProof.Module.Shell",
-        "BookProof.Module.UI",
-        "BookProof.Module.BookModel",
-        "BookProof.Module.Markup",
-        "BookProof.Module.Projects",
-        "BookProof.Module.Validation",
-        "BookProof.Module.WorkspaceModel"
+        "BookProof.Module.UI"
       ],
-      "inputs": ["build/test-host", "tests/BookProof.TestFixtures"]
+      "inputs": ["build/test-host"]
     },
     {
       "id": "review-transactions",

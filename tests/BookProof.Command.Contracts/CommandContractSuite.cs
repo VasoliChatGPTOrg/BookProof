@@ -4,13 +4,12 @@ using Vipl.BookProof.Modules;
 using Vipl.BookProof.Preferences;
 using Vipl.BookProof.Ribbon;
 using Vipl.BookProof.Shell.Routing;
-using Vipl.BookProof.TestFixtures;
 using Vipl.BookProof.UI.Dialogs;
 using Xunit;
 
 namespace Vipl.BookProof.Command.Contracts;
 
-public sealed class CommandContractSuite : BookFixtureSuite
+public sealed class CommandContractSuite
 {
     private const string Lookup = "dictionary-lookup";
     // #668, #653 and #440. The compiled provider must consume Shell's invocation and Typography's XHTML language range.
@@ -29,12 +28,10 @@ public sealed class CommandContractSuite : BookFixtureSuite
             var placements = commands.Placements.Where( placement => placement.Id == Lookup ).Select( placement => placement.Surface ).ToArray();
             Assert.True( placements.Contains( StudioCommandSurface.ReadingDictionaries ) && placements.Contains( StudioCommandSurface.DesignText ) );
             ContentCommandRegistry<IStudioContentCommand> handlers = new( provider.GetServices<IStudioContentCommand>(), commands.Definitions.ToArray() );
-            var source = XhtmlSource( "<p lang='en'>A <em lang='fr'>livre</em>.</p>" );
+            const string source = "<html xmlns='http://www.w3.org/1999/xhtml'><head><title></title></head><body><p lang='en'>A <em lang='fr'>livre</em>.</p></body></html>";
             var start = source.IndexOf( "livre", StringComparison.Ordinal );
             using var work = new LatestOperation();
-            foreach ( var scope in new[] { ContentCommandScope.ReadOnly, ContentCommandScope.Writable }
-
-            )
+            foreach ( var scope in new[] { ContentCommandScope.ReadOnly, ContentCommandScope.Writable } )
             {
                 var handler = handlers.Resolve( Lookup, scope )!;
                 using var ticket = work.Begin();
