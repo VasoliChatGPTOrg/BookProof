@@ -1,7 +1,7 @@
-using StringInfo = System.Globalization.StringInfo;
 using System.Security.Cryptography;
 using System.Text;
 using DiffPlex;
+using StringInfo = System.Globalization.StringInfo;
 
 namespace Vipl.BookProof.TextComparison;
 
