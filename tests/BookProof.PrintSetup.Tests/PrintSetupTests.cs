@@ -112,11 +112,11 @@ public sealed class PrintSetupTests
         // #446 and #591: the host supplies the cache limits and the preview must work before an engine produces a PDF.
         PrintPreviewOptions options = new();
         Assert.True( options.IsValid, "The default preview options are valid" );
-        Assert.True( !new PrintPreviewOptions
+        Assert.False( new PrintPreviewOptions
         {
             MaximumZoomDpi = options.PreviewDpi - 1
         }.IsValid, "Zoom resolution cannot fall below preview resolution" );
-        Assert.True( !new PrintPreviewOptions
+        Assert.False( new PrintPreviewOptions
         {
             CachedPages = 0
         }.IsValid, "A preview must have space for at least one page" );
@@ -134,7 +134,7 @@ public sealed class PrintSetupTests
         var initial = panel.Profile;
         var changed = PrintProfiles.Edit( initial, "gutter", PrintSettingValue.Of( 7.5m ) );
         panel.Change( changed, "Gutter" );
-        Assert.True( !second.UndoChange(), "The other window has no history" );
+        Assert.False( second.UndoChange(), "The other window has no history" );
         Assert.True( panel.UndoChange() && panel.Profile == initial, "Undo restores the initial profile" );
         Assert.True( panel.RedoChange() && panel.Profile == changed, "Redo restores the edited profile" );
         // #700 and TD-78. Updating the print ribbon must not record a change. Typing twice in one field makes one undo step.
@@ -217,7 +217,7 @@ public sealed class PrintSetupTests
         {
             using var dialog = new PrintPreflightDialog( report );
             var consent = dialog.FindControl<CheckBox>( "PrintPreflightIncludeBookText" )!;
-            Assert.True( consent.IsChecked == false, "Book text starts excluded" );
+            Assert.False( consent.IsChecked, "Book text starts excluded" );
             if ( include )
             {
                 consent.IsChecked = true;
