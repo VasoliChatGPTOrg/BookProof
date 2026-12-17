@@ -27,7 +27,7 @@ public sealed partial class ShellSuite
         var pending = host.Closures.Single();
         Assert.True( pending() );
         host.Session = new();
-        Assert.True( !pending() );
+        Assert.False( pending() );
         return;
         void Cancel() => canceled ++;
     }
@@ -69,7 +69,7 @@ public sealed partial class ShellSuite
         using var operation = new LatestOperation();
         using var first = operation.Begin();
         var waiting = reader.ConfirmReplacementAsync( first );
-        Assert.True( !waiting.IsCompleted );
+        Assert.False( waiting.IsCompleted );
         using var next = operation.Begin();
         host.Answer.SetResult( ConfirmationChoice.Discard );
         Assert.True( !await waiting && session.Dirty && draft.Modified && draft.Draft == pending );
@@ -117,7 +117,7 @@ public sealed partial class ShellSuite
 
         public void Remember( RecentFileKind kind, string path ) => Recent = new( kind, path );
 
-        public void Status( string message ) => Assert.True( !string.IsNullOrEmpty( message ) );
+        public void Status( string message ) => Assert.False( string.IsNullOrEmpty( message ) );
 
         public Task<( ReviewProject Project, string? Pdf )> ReadProjectAsync( string path, CancellationToken ct ) => throw new NotSupportedException();
 

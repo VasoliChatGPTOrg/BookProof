@@ -24,7 +24,7 @@ public sealed partial class ShellSuite
         await writes.Begin( FileWrite.Project, () => Task.CompletedTask );
         Assert.True( status.ProjectStatus( session, true ) == ( ShellText.Saving, ShellText.ProjectSavedHelp, false ) );
         writes.End();
-        Assert.True( writes.FailureFor( FileWrite.Revision ) == "export" );
+        Assert.Equal( "export", writes.FailureFor( FileWrite.Revision ) );
         session.SetBook( BookSide.Revision, await BookAsync() );
         Assert.True( status.ProjectStatus( session, false ).Label == ShellText.Unsaved );
     }
@@ -54,7 +54,7 @@ public sealed partial class ShellSuite
         var original = host.Session;
         host.Finished.SetResult();
         await host.Writes.SaveProjectToAsync( "retired.bookproof" );
-        Assert.True( !ReferenceEquals( original, host.Session ) );
+        Assert.False( ReferenceEquals( original, host.Session ) );
         Assert.True( host is { Saves: 0, InputChanges: 0, Remembered: false, Cleared: false, Reported: null } );
     }
 

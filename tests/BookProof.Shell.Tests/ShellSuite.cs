@@ -34,7 +34,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         var catalog = definitions.ToDictionary( definition => definition.Id, StringComparer.Ordinal );
         ContextCommandGroup files = new( null, null, "open", "print", "save" );
         Assert.True( files.Installed( catalog ).SequenceEqual( definitions.Reverse() ) );
-        Assert.True( new ContextCommandGroup( "Print", null, "print" ).Installed( catalog ).Length == 0 );
+        Assert.Empty( new ContextCommandGroup( "Print", null, "print" ).Installed( catalog ) );
     }
 
     // #646 and #652. F5 belongs to the explorer alone. An absent file module leaves no empty group.
@@ -48,7 +48,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
             Key = Key.F5
         };
         Assert.True( router.Shortcut( refresh ) is null && router.Shortcut( refresh, true ) is null );
-        Assert.True( router.ExplorerShortcut( refresh ) == "refresh-outline" );
+        Assert.Equal( "refresh-outline", router.ExplorerShortcut( refresh ) );
         Assert.True( router.ExplorerShortcut( new()
         {
             Key = Key.F5,
@@ -74,13 +74,13 @@ public sealed partial class ShellSuite : BookFixtureSuite
             Assert.True( await Export() == ShellText.WaitForTheDocumentChangeToFinish );
             // #651, build 1805. Force a continuation before the lease restores the control.
             await writes.Begin( FileWrite.Project, async () => await Task.Yield() );
-            Assert.True( !export.IsEnabled );
+            Assert.False( export.IsEnabled );
             Assert.True( await Export() == ShellText.AFileWriteIsInProgressNewEditsRemain );
             writes.End();
         }
 
         Assert.True( export.IsEnabled );
-        Assert.True( revealed.Count == 0 );
+        Assert.Empty( revealed );
         Assert.True( await Export() is null && revealed is [ "invalid" ] );
         return;
         Task<string?> Export() => router.DispatchAsync( ProjectFileCommands.Export, writes, inputs, () => "problem", reason =>
@@ -147,10 +147,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
     [ AvaloniaFact( DisplayName = "Workspace form factors use the touch breakpoint and preserve wide desktop layouts" ) ]
     public void TouchBreakpoint()
     {
-        Assert.True( WorkspaceFormFactors.Classify( new( 600, 900 ), true ) == WorkspaceFormFactor.Tablet );
-        Assert.True( WorkspaceFormFactors.Classify( new( 900, 599 ), true ) == WorkspaceFormFactor.Phone );
-        Assert.True( WorkspaceFormFactors.Classify( new( 599, 900 ), false ) == WorkspaceFormFactor.Phone );
-        Assert.True( WorkspaceFormFactors.Classify( new( 900, 599 ), false ) == WorkspaceFormFactor.Desktop );
+        Assert.Equal( WorkspaceFormFactor.Tablet, WorkspaceFormFactors.Classify( new( 600, 900 ), true ) );
+        Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 900, 599 ), true ) );
+        Assert.Equal( WorkspaceFormFactor.Phone, WorkspaceFormFactors.Classify( new( 599, 900 ), false ) );
+        Assert.Equal( WorkspaceFormFactor.Desktop, WorkspaceFormFactors.Classify( new( 900, 599 ), false ) );
     }
 
     // #646 and #651: shortcuts and palette results resolve against this window's contributed catalog, including replacements.
@@ -183,7 +183,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         var book = await ChapterBook( ( "page.xhtml", "<p>Original</p>" ) );
         session.SetBook( BookSide.Revision, book );
         var pending = router.ExecuteAsync( "history" );
-        Assert.True( !pending.IsCompleted );
+        Assert.False( pending.IsCompleted );
         session = new();
         session.SetBook( BookSide.Revision, book );
         answer.SetResult( HistoryDirection.Undo );
@@ -228,7 +228,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         var live = true;
         using var first = new SessionObservation( session, Open, queued.Enqueue, _ => live, change => seen.Add( change.Kind ) );
         using var second = new SessionObservation( session, Open, queued.Enqueue, _ => true, _ => throw new InvalidOperationException() );
-        Assert.True( !ReferenceEquals( first.Participants.Find<ShellSession>(), second.Participants.Find<ShellSession>() ) );
+        Assert.False( ReferenceEquals( first.Participants.Find<ShellSession>(), second.Participants.Find<ShellSession>() ) );
         session.Touch();
         session.MarkSaved();
         second.Dispose();
@@ -303,10 +303,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
         ( DockRegion, Rect )[] strips = [ ( DockRegion.Left, new Rect( 0, 0, 200, 600 ) ), ( DockRegion.Right, new Rect( 800, 0, 200, 600 ) ) ];
         Assert.True( DockDropTargets.RegionAt( new Point( 100, 100 ), size, strips ) == DockRegion.Left
             && DockDropTargets.RegionAt( new Point( 900, 100 ), size, strips ) == DockRegion.Right );
-        Assert.True( DockDropTargets.RegionAt( new Point( 500, 700 ), size, strips ) == DockRegion.Bottom );
+        Assert.Equal( DockRegion.Bottom, DockDropTargets.RegionAt( new Point( 500, 700 ), size, strips ) );
         Assert.True( DockDropTargets.RegionAt( new Point( 150, 500 ), size, [] ) == DockRegion.Left
             && DockDropTargets.RegionAt( new Point( 750, 100 ), size, [] ) == DockRegion.Right );
-        Assert.True( DockDropTargets.RegionAt( new Point( 500, 100 ), size, [] ) == DockRegion.Bottom );
+        Assert.Equal( DockRegion.Bottom, DockDropTargets.RegionAt( new Point( 500, 100 ), size, [] ) );
         Rect?[] headers = [ new Rect( 0, 0, 100, 20 ), null, new Rect( 200, 0, 100, 20 ) ];
         Assert.True( DockDropTargets.InsertionIndex( 10, headers ) == 0
             && DockDropTargets.InsertionIndex( 60, headers ) == 2
@@ -427,13 +427,13 @@ public sealed partial class ShellSuite : BookFixtureSuite
             Assert.True( id == "workspace-" + kind.ToString().ToLowerInvariant() && router.HasHandler( id ) );
         }
 
-        Assert.True( !router.HasHandler( "workspace-unknown" ) );
-        Assert.True( await router.ExecuteAsync( "workspace-compare" ) == "sr OpenABookSourceBeforeUsingOrSavingA" );
+        Assert.False( router.HasHandler( "workspace-unknown" ) );
+        Assert.Equal( "sr OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( "workspace-compare" ) );
         session.SetBook( BookSide.Original, await BookAsync() );
-        Assert.True( await router.ExecuteAsync( "workspace-edit" ) == "sr OpenARevisionEPUBFirst" );
+        Assert.Equal( "sr OpenARevisionEPUBFirst", await router.ExecuteAsync( "workspace-edit" ) );
         Assert.True( await router.ExecuteAsync( "workspace-compare" ) is null );
         session.SetBook( BookSide.Revision, await BookAsync() );
-        Assert.True( await router.ExecuteAsync( "workspace-print" ) == "sr WorkspaceNotIncluded" );
+        Assert.Equal( "sr WorkspaceNotIncluded", await router.ExecuteAsync( "workspace-print" ) );
         Assert.True( await router.ExecuteAsync( "workspace-edit" ) is null && opened is [ WorkspaceKind.Compare, WorkspaceKind.Edit ] );
     }
 
@@ -468,10 +468,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
         second.OnChanged();
         Assert.True( !superseded.TryEnter( WorkspaceKind.Edit, new(), out _ ) && state.ActiveWorkspace == WorkspaceKind.Print );
         state.Workspace = WorkspaceKind.Edit;
-        Assert.True( !superseded.IsCurrent );
+        Assert.False( superseded.IsCurrent );
         var earlier = view.Prepare( CompareLayout )!;
         var change = view.Prepare( CompareLayout )!;
-        Assert.True( !earlier.TryEnter( WorkspaceKind.Edit, new(), out _ ) );
+        Assert.False( earlier.TryEnter( WorkspaceKind.Edit, new(), out _ ) );
         session.SetBook( BookSide.Original, await BookAsync() );
         second.OnChanged();
         WorkspaceSurfaceState outgoing = new()
@@ -535,7 +535,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
             Name = "reader",
             Kind = WorkspaceLayoutKind.Edit
         } );
-        Assert.True( !loading.IsCompleted );
+        Assert.False( loading.IsCompleted );
         host.Session = new();
         pending.SetResult();
         Assert.True( await loading is null && host.Session.Workspace.LayoutPresets.Count == 0 );
@@ -553,13 +553,13 @@ public sealed partial class ShellSuite : BookFixtureSuite
         List<string> applied = [];
         CommandRegistry<ICommandDeclaration> router = new( () => null, () => [] );
         commands.Register( router, Arrange, () => Task.FromResult( true ), Enter );
-        Assert.True( await router.ExecuteAsync( "mode-edit" ) == "OpenARevisionEPUBFirst" );
-        Assert.True( await router.ExecuteAsync( "layout-edit" ) == "OpenARevisionEPUBForTheEditLayout" );
-        Assert.True( await router.ExecuteAsync( "layout-compare" ) == "OpenABookSourceBeforeUsingOrSavingA" );
-        Assert.True( await router.ExecuteAsync( "layout-save" ) == "OpenABookSourceBeforeUsingOrSavingA" );
+        Assert.Equal( "OpenARevisionEPUBFirst", await router.ExecuteAsync( "mode-edit" ) );
+        Assert.Equal( "OpenARevisionEPUBForTheEditLayout", await router.ExecuteAsync( "layout-edit" ) );
+        Assert.Equal( "OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( "layout-compare" ) );
+        Assert.Equal( "OpenABookSourceBeforeUsingOrSavingA", await router.ExecuteAsync( "layout-save" ) );
         Assert.True( applied.Count == 0 && !router.HasHandler( "layout-edit-other" ) );
         session.SetBook( BookSide.Revision, await BookAsync() );
-        Assert.True( await router.ExecuteAsync( "layout-pdf" ) == "OpenOriginalRevisionAndPDFSourcesForThePDF" );
+        Assert.Equal( "OpenOriginalRevisionAndPDFSourcesForThePDF", await router.ExecuteAsync( "layout-pdf" ) );
         foreach ( var id in new[] { "layout-edit", "layout-compare", "layout-save", "layout-reset" }
 
         )
@@ -620,7 +620,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
             return Task.CompletedTask;
         } );
         var pending = router.ExecuteAsync( "mode-compare" );
-        Assert.True( !pending.IsCompleted );
+        Assert.False( pending.IsCompleted );
         session.SetBook( BookSide.Revision, await BookAsync() );
         choice.SetResult();
         Assert.True( await pending is null && entered.Count == 0 && cancelled == 0 );
@@ -637,7 +637,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         choice.SetResult();
         Assert.True( await pending is null && entered.SequenceEqual( [ WorkMode.Compare ] ) );
         Assert.True( await view.ComparisonReadyAsync( () => throw new InvalidOperationException(), () => cancelled ++ ) );
-        Assert.True( cancelled == 1 );
+        Assert.Equal( 1, cancelled );
     }
 
     // #646 and #651. A pane omitted from the edition has neither a docking handler nor a palette entry.
@@ -678,7 +678,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         }, pane => pane == "issues" ? "absent" : null );
         Assert.True( await router.ExecuteAsync( "panel-history" ) is null );
         Assert.True( await router.ExecuteAsync( "toggle-panel:history" ) is null );
-        Assert.True( await router.ExecuteAsync( "panel-issues" ) == "absent" );
+        Assert.Equal( "absent", await router.ExecuteAsync( "panel-issues" ) );
         Assert.True( selected is [ "history", "history" ] );
     }
 
@@ -721,16 +721,16 @@ public sealed partial class ShellSuite : BookFixtureSuite
         Assert.True( tools.Single( item => item.Key is not null ) is { Id: "focus-find", Key: ConsoleKey.F, ExplorerOnly: false } );
         foreach ( var ( pane, _ ) in WorkspaceDockingState.AdditionalPanes )
         {
-            Assert.True( !router.HasHandler( "focus-" + pane ) );
+            Assert.False( router.HasHandler( "focus-" + pane ) );
         }
 
         foreach ( var item in navigation.Concat( tools ) )
         {
-            Assert.True( !router.HasHandler( item.Id + "-extra" ) );
+            Assert.False( router.HasHandler( item.Id + "-extra" ) );
             var pending = router.ExecuteAsync( item.Id );
             if ( selected.Count == 1 )
             {
-                Assert.True( !pending.IsCompleted );
+                Assert.False( pending.IsCompleted );
                 ready.SetResult();
             }
 
@@ -772,10 +772,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
         Assert.True( PanelLayoutCommands.Ribbon.Single() is { Key: ConsoleKey.F1, ExplorerOnly: false } );
         foreach ( var item in PanelLayoutCommands.Columns )
         {
-            Assert.True( await router.ExecuteAsync( item.Id ) == "sr ShowAtLeastTwoSourceColumnsFirst" );
+            Assert.Equal( "sr ShowAtLeastTwoSourceColumnsFirst", await router.ExecuteAsync( item.Id ) );
         }
 
-        Assert.True( operations.Count == 0 );
+        Assert.Empty( operations );
         columns = true;
         string[] layoutChanges = [ "balance-source-columns", "focus-source-divider", "tool-docking", "auto-panels" ];
         foreach ( var id in layoutChanges )
@@ -789,7 +789,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         Assert.True( await router.ExecuteAsync( "refresh-outline" ) is null );
         Assert.True( operations is [ .., "refresh", "sr BookOutlineRefreshedFromCurrentDrafts" ] );
         var pending = router.ExecuteAsync( "hide-inspector" );
-        Assert.True( !pending.IsCompleted );
+        Assert.False( pending.IsCompleted );
         hiding.SetResult();
         Assert.True( await pending is null );
         scope.Dispose();
@@ -894,7 +894,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
                 Assert.True( refusal is not null );
                 if ( kind == FileWrite.ProofingDictionary )
                 {
-                    Assert.True( refusal == "sr WaitForTheCurrentFileWriteToFinish" );
+                    Assert.Equal( "sr WaitForTheCurrentFileWriteToFinish", refusal );
                 }
             }
 
@@ -937,8 +937,8 @@ public sealed partial class ShellSuite : BookFixtureSuite
                 calls.Add ) );
         Assert.True( ProjectFileCommands.Shortcut( "open-revision" ) == ConsoleKey.O && ProjectFileCommands.Shortcut( "save" ) == ConsoleKey.S );
         Assert.True( !router.HasHandler( "open-pdf-more" ) && ProjectFileCommands.Shortcut( "save-as" ) is null );
-        Assert.True( await router.ExecuteAsync( "remove-original-source" ) == "NoBookSelected" );
-        Assert.True( await router.ExecuteAsync( "save" ) == "OpenABookOrSourcePDFBeforeSavingA" );
+        Assert.Equal( "NoBookSelected", await router.ExecuteAsync( "remove-original-source" ) );
+        Assert.Equal( "OpenABookOrSourcePDFBeforeSavingA", await router.ExecuteAsync( "save" ) );
         // #681. Shell supplies the write refusal. The Findings suite covers the three format bindings.
         Assert.True( !router.HasHandler( "report-html" )
             && rules.ReportUnavailable( writes.Active, validation ) == "OpenARevisionAndRunValidationBeforeExportingIts" );
@@ -958,7 +958,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         var draft = session.Open( BookSide.Revision, "first.xhtml" );
         session.UpdateDraft( draft, "<html" );
         var block = await router.ExecuteAsync( "export" );
-        Assert.True( block == "FixOrDiscardTheInvalidDraftInBefore first.xhtml BeforeExportingFragment" );
+        Assert.Equal( "FixOrDiscardTheInvalidDraftInBefore first.xhtml BeforeExportingFragment", block );
         Assert.True( await router.ExecuteAsync( "show-blocking-error" ) is null );
         Assert.True( calls[ ^ 1 ] == "FixOrDiscardTheInvalidDraftInBefore first.xhtml BeforeSavingFragment" && draft.Draft == "<html" );
         return;
@@ -988,10 +988,10 @@ public sealed partial class ShellSuite : BookFixtureSuite
         var drafts = Commands( scope, writes, () => pdf );
         drafts.Register( router, new( Done, Done, Done, () => refresh.Task, _ => Done() ) );
         const string discard = "discard-draft";
-        Assert.True( await router.ExecuteAsync( discard ) == "sr TheActiveResourceHasNoDraftToDiscard" );
+        Assert.Equal( "sr TheActiveResourceHasNoDraftToDiscard", await router.ExecuteAsync( discard ) );
         pdf = false;
         await writes.Begin( FileWrite.ProofingDictionary, Done );
-        Assert.True( await router.ExecuteAsync( discard ) == "sr WaitForTheCurrentFileWriteToFinish" );
+        Assert.Equal( "sr WaitForTheCurrentFileWriteToFinish", await router.ExecuteAsync( discard ) );
         Assert.True( buffer is { Draft: "<html", Modified: true } );
         writes.End();
         var pending = router.ExecuteAsync( discard );
@@ -999,7 +999,7 @@ public sealed partial class ShellSuite : BookFixtureSuite
         refresh.SetResult();
         Assert.True( await pending is null && router.Unavailable( discard ) is not null );
         scope.Dispose();
-        Assert.True( await router.ExecuteAsync( "undo" ) == "sr WorkspaceNotIncluded" );
+        Assert.Equal( "sr WorkspaceNotIncluded", await router.ExecuteAsync( "undo" ) );
     }
 
     // #646, #471 and #632. The session group uses exact keys and keeps Apply All independent of the current selection.
@@ -1017,15 +1017,15 @@ public sealed partial class ShellSuite : BookFixtureSuite
             new( () => Call( "open" ), () => Call( "selected" ), () => Call( "all" ), Done, redo => Call( redo ? "redo" : "undo" ) ) );
         Assert.True( DraftCommands.Shortcut( "undo" ) == ( ConsoleKey.Z, false ) && DraftCommands.Shortcut( "redo" ) == ( ConsoleKey.Z, true ) );
         Assert.True( DraftCommands.Shortcut( "apply-drafts" ) == ( ConsoleKey.Enter, false ) && !router.HasHandler( "apply-drafts-more" ) );
-        Assert.True( await router.ExecuteAsync( "drafts" ) == "sr OpenARevisionEPUBFirst" );
+        Assert.Equal( "sr OpenARevisionEPUBFirst", await router.ExecuteAsync( "drafts" ) );
         session.SetBook( BookSide.Revision, await BookAsync() );
         Assert.True( await router.ExecuteAsync( "drafts" ) is null );
-        Assert.True( await router.ExecuteAsync( "apply-selected-drafts" ) == "sr NoPendingDrafts" );
+        Assert.Equal( "sr NoPendingDrafts", await router.ExecuteAsync( "apply-selected-drafts" ) );
         var draft = session.Open( BookSide.Revision, "first.xhtml" );
         session.UpdateDraft( draft, draft.Draft + "\n" );
         // #651 and #654. Both editor menus must stop addressing a draft when the workspace is replaced.
-        Assert.True( HistoryControls.MenuStep( session, draft, false ).Scope == HistoryScope.Draft );
-        Assert.True( !HistoryControls.MenuStep( new EditingSession(), draft, false ).CanStep );
+        Assert.Equal( HistoryScope.Draft, HistoryControls.MenuStep( session, draft, false ).Scope );
+        Assert.False( HistoryControls.MenuStep( new EditingSession(), draft, false ).CanStep );
         Assert.True( await router.ExecuteAsync( "apply-selected-drafts" ) is null );
         Assert.True( await router.ExecuteAsync( "apply-drafts" ) is null );
         Assert.True( await router.ExecuteAsync( "undo" ) is null );

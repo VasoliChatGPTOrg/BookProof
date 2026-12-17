@@ -100,7 +100,7 @@ public sealed partial class ShellSuite
             await recovery.WriteAsync();
             Assert.True( failures.Count == 0 && Directory.GetDirectories( recovery.Directory ).Length == 1 );
             await recovery.ClearAfterSaveAsync();
-            Assert.True( !Directory.EnumerateDirectories( recovery.Directory ).Any() );
+            Assert.False( Directory.EnumerateDirectories( recovery.Directory ).Any() );
             await recovery.OfferAsync( Restore, _ => Task.FromResult( false ), messages.Add );
             Assert.True( messages.Count == 0 && RecoverySession.FindAbandoned( folder.FullName ).Count == 1 );
             var restored = await GeneratedProjectSession();
